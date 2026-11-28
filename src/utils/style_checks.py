@@ -20,6 +20,13 @@ Checks (``KINDS``):
                      off until the writer ticks them (not in DEFAULT_KINDS)
   homonym, sensory, sentence_structure, vague — P.2b, in ``style_reports_more``
                      (and ``homonyms``); off until ticked, likewise
+  breath, hard_to_say, say_aloud, misheard, lost_thread — F.5, checks for the
+                     ear, in ``ear_checks``; off until ticked (a Video series
+                     or a Podcast starts with the measured ones ticked)
+  claim            — F.8, unsourced claims of a true story, in ``claim_flags``
+                     (it needs the project and its source links, so
+                     ``analyze_paragraph`` never runs it); off until ticked
+                     (Journalism and Editorial series start with it ticked)
 """
 
 from __future__ import annotations
@@ -65,14 +72,25 @@ KINDS: Dict[str, Tuple[str, str, bool]] = {
     "sensory": ("Sensory detail", _PALETTE["warning_tint"], True),
     "sentence_structure": ("Sentence structure", _PALETTE["violet_tint"], True),
     "vague": ("Vague words", _PALETTE["info_ink"], False),
+    # F.5 (ear_checks.py): checks for the ear, colours from the palette.
+    "breath": ("Too long for one breath", _PALETTE["primary_border"], True),
+    "hard_to_say": ("Hard to say", _PALETTE["violet_ink"], False),
+    "say_aloud": ("Reads badly aloud", _PALETTE["success_ink"], False),
+    "misheard": ("Could be misheard", _PALETTE["warning_ink"], False),
+    "lost_thread": ("Losing the thread", _PALETTE["accent_ink"], False),
+    # F.8 (claim_checks.py, claim_flags.py): a true story's claims with no source
+    # attached; drawn with a dotted line, read with the project (never here).
+    "claim": ("Unsourced claims", _PALETTE["error_ink"], False),
 }
 # On in a fresh editor. The P.2a and P.2b kinds stay off until the writer ticks
 # them, so every existing project shows what it showed before (rule 11).
 from src.utils.style_reports import NEW_KINDS  # noqa: E402
 from src.utils.style_reports_more import MORE_KINDS  # noqa: E402
-DEFAULT_KINDS = set(KINDS) - set(NEW_KINDS) - set(MORE_KINDS)
+from src.utils.ear_checks import EAR_KINDS  # noqa: E402
+DEFAULT_KINDS = set(KINDS) - set(NEW_KINDS) - set(MORE_KINDS) - set(EAR_KINDS) - {"claim"}
 NEW_KIND_SET = frozenset(NEW_KINDS)
 MORE_KIND_SET = frozenset(MORE_KINDS)
+EAR_KIND_SET = frozenset(EAR_KINDS)
 
 GLUE = set("""the a an and or but in on at to for of with by from as is was are were been be
 have has had do does did will would could should may might must shall can need it its this
@@ -321,6 +339,9 @@ def _analyze(text: str, kinds, document: Optional[str] = None) -> List[StyleIssu
     if kinds & MORE_KIND_SET:
         from src.utils import style_reports_more
         style_reports_more.analyze(text, sentences, kinds, add, document)
+    if kinds & EAR_KIND_SET:
+        from src.utils import ear_checks
+        ear_checks.analyze(text, sentences, kinds, add, document)
     return sorted(issues, key=lambda x: (x.start, -(x.end - x.start)))
 
 

@@ -19,11 +19,15 @@ one segment). They can then:
 The deck lives on ``VideoStudio.chapter_decks`` so the writer
 can come back to a half-edited deck across sessions.
 
-**Kept with no way in (D.12, D.14).** Nothing opens this editor yet: the
-Studio's "Export chapter deck" uses ``ChapterDeckExportDialog``, which has
-none of the reordering, per-segment transitions or voice-over. It is kept,
-on the writer's word (27 Nov 2026), because F.10 is to reuse it; deleting
-it would cut planned abilities that have no other home.
+**Its ways in (F.10).** Kept by D.12 and D.14 on the writer's word (27 Nov
+2026) for F.10, which gave it its ways in (``chapter_video_ui``): a
+chapter's right-click in the manuscript tree, ▶ Video ▸ 🎞 Arrange,
+transitions and voice-over…, and the same entry on a Studio card's
+right-click (a card with a chapter). The host's ``on_export`` renders with
+``chapter_video.render_deck``. The Studio's "📑 Export" still opens
+``ChapterDeckExportDialog`` as before. F.10 also fitted it to a small
+screen (``fit_to_screen``), gave ↑ and ↓ words, let its segment buttons
+wrap, and suggests a file name that is not taken.
 """
 
 from __future__ import annotations
@@ -43,6 +47,7 @@ from PyQt6.QtWidgets import (
 from src.video_studio.models import (
     CHAPTER_TRANSITIONS, ChapterDeck, ChapterDeckSegment,
 )
+from src.ui.ui_kit import PALETTE, FlowLayout, fit_to_screen, short_label  # one look (D.8); F.10
 
 
 class ChapterDeckEditorDialog(QDialog):
@@ -71,8 +76,8 @@ class ChapterDeckEditorDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(f"Chapter deck editor — {chapter_label}")
         self.setModal(True)
-        self.resize(960, 680)
-        self.setMinimumSize(720, 520)
+        self.setMinimumSize(600, 440)
+        fit_to_screen(self, 960, 680, min_width=600, min_height=440)  # F.10: 1024 × 600, 150%
         self._studio = studio
         self._chapter_id = chapter_id
         self._chapter_label = chapter_label
@@ -130,7 +135,8 @@ class ChapterDeckEditorDialog(QDialog):
             "and (optionally) layer voiceover over the whole "
             "thing. The export renders everything in one pass.")
         header.setWordWrap(True)
-        header.setStyleSheet("color: #475569; font-size: 11px;")
+        from src.ui.kind_words import app_text; app_text(header)   # F.15: the kind's words
+        header.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         outer.addWidget(header)
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
@@ -141,15 +147,19 @@ class ChapterDeckEditorDialog(QDialog):
         left_v.setContentsMargins(0, 0, 0, 0)
         left_v.addWidget(QLabel("Segments (plays in this order):"))
         self._segment_list = QListWidget()
+        self._segment_list.setWordWrap(True)   # F.10: details wrap, no sideways scroll
+        self._segment_list.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self._segment_list.itemSelectionChanged.connect(
             self._on_segment_selected)
         left_v.addWidget(self._segment_list, stretch=1)
-        seg_btns = QHBoxLayout()
-        self._move_up_btn = QPushButton("↑")
+        seg_btns = FlowLayout()              # F.10: wraps in a narrow pane
+        seg_btns.setContentsMargins(0, 0, 0, 0)
+        self._move_up_btn = QPushButton("↑ Up")
         self._move_up_btn.setToolTip("Move selected segment up.")
         self._move_up_btn.clicked.connect(
             lambda: self._move_segment(-1))
-        self._move_down_btn = QPushButton("↓")
+        self._move_down_btn = QPushButton("↓ Down")
         self._move_down_btn.setToolTip("Move selected segment down.")
         self._move_down_btn.clicked.connect(
             lambda: self._move_segment(+1))
@@ -162,9 +172,8 @@ class ChapterDeckEditorDialog(QDialog):
         self._remove_seg_btn.clicked.connect(self._on_remove_segment)
         seg_btns.addWidget(self._move_up_btn)
         seg_btns.addWidget(self._move_down_btn)
-        seg_btns.addWidget(self._add_file_btn)
+        seg_btns.addWidget(short_label(self._add_file_btn, "📥 Add"))
         seg_btns.addWidget(self._remove_seg_btn)
-        seg_btns.addStretch()
         left_v.addLayout(seg_btns)
         splitter.addWidget(left)
 
@@ -172,11 +181,14 @@ class ChapterDeckEditorDialog(QDialog):
         right = QScrollArea()
         right.setWidgetResizable(True)
         right.setFrameShape(QScrollArea.Shape.NoFrame)
+        right.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff)   # F.10: rows wrap instead
         right_inner = QWidget()
         right_v = QVBoxLayout(right_inner)
 
         detail_box = QGroupBox("Selected segment")
         form = QFormLayout(detail_box)
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self._label_edit = QLineEdit()
         self._label_edit.editingFinished.connect(
             self._commit_segment_fields)
@@ -227,6 +239,7 @@ class ChapterDeckEditorDialog(QDialog):
         # Master deck settings.
         master_box = QGroupBox("Deck defaults")
         master_form = QFormLayout(master_box)
+        master_form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self._default_transition_combo = QComboBox()
         for key, label in CHAPTER_TRANSITIONS:
             self._default_transition_combo.addItem(label, key)
@@ -253,9 +266,11 @@ class ChapterDeckEditorDialog(QDialog):
         # but bound to the deck's master timeline.
         vo_box = QGroupBox("Master voiceover")
         vo_v = QVBoxLayout(vo_box)
-        vo_v.addWidget(QLabel(
+        vo_note = QLabel(
             "Record, import, and arrange voiceover takes that "
-            "play OVER the whole chapter deck."))
+            "play OVER the whole chapter deck.")
+        vo_note.setWordWrap(True)                # F.10: fits a narrow pane
+        vo_v.addWidget(vo_note)
         self._vo_count_label = QLabel("")
         vo_v.addWidget(self._vo_count_label)
         self._open_vo_btn = QPushButton(
@@ -380,6 +395,7 @@ class ChapterDeckEditorDialog(QDialog):
                 f"   ({self._segment_duration(seg):.1f}s) — {transition}"
                 f"{mark}")
             item = QListWidgetItem(text)
+            item.setToolTip(text)
             item.setData(Qt.ItemDataRole.UserRole, seg.id)
             self._segment_list.addItem(item)
         # Restore selection.
@@ -594,9 +610,7 @@ class ChapterDeckEditorDialog(QDialog):
         out_str, _ = QFileDialog.getSaveFileName(
             self,
             "Save chapter deck (MP4)",
-            str(
-                self._output_dir
-                / f"{self._chapter_label.replace('/', '-')}_edited.mp4"),
+            str(self._free_name(".mp4")),
             "MP4 video (*.mp4)")
         if not out_str:
             return
@@ -626,9 +640,7 @@ class ChapterDeckEditorDialog(QDialog):
         out_str, _ = QFileDialog.getSaveFileName(
             self,
             "Save chapter deck (PowerPoint)",
-            str(
-                self._output_dir
-                / f"{self._chapter_label.replace('/', '-')}_edited.pptx"),
+            str(self._free_name(".pptx")),
             "PowerPoint (*.pptx)")
         if not out_str:
             return
@@ -676,6 +688,19 @@ class ChapterDeckEditorDialog(QDialog):
                 + ("\n  • …" if len(skipped) > 10 else ""))
         QMessageBox.information(
             self, "PowerPoint deck saved", body)
+
+    def _free_name(self, suffix: str) -> Path:
+        """``<label>_edited<suffix>``, or ``_edited_02`` … when that is
+        taken: the suggestion never names a file already there (F.10; the
+        save box still asks before replacing one the writer picks)."""
+        safe = (self._chapter_label.replace("/", "-").replace(":", "-").strip()
+                or "chapter")
+        path = self._output_dir / f"{safe}_edited{suffix}"
+        n = 1
+        while path.exists():
+            n += 1
+            path = self._output_dir / f"{safe}_edited_{n:02d}{suffix}"
+        return path
 
     def _slice_master_voiceovers(
         self, resolved_segments,

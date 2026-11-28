@@ -1,0 +1,263 @@
+{
+ "about": "Hand-marked spoken scripts for the hook and retention report (piece F.6). Original text written for the benchmark: two short series (a podcast of four episodes, a video series of three) and four videos or episodes on their own, written as a Podcast's or a Video series' scripts are (speaker labels, cues, headings). Each script says where it sits (index, of count) and is marked by hand for each part of the report, as an editor of scripts would judge it on hearing it: hook (a question, turn or reveal in the first 30 seconds at 150 words a minute that makes you want the next minute), promise (the first 30 seconds say what the viewer or listener will get), kept (the ending comes back to that promise; null when there is no promise), flat (snippets inside each stretch of over a minute where nothing new is asked, turned or revealed; [] when none), forward (the end gives a reason to watch the next one; null for the last or only one), way_in (after the first, the first 30 seconds give someone new a way in; null for the first or only one), close (a clear close: a sign-off or a line that ends the part on purpose) and cta (a call to action). A flag is right when the mark says the problem is there. Scored by scripts/score_hook_checks.py. The marks are a draft by the session that built F.6, for the writer to review.",
+ "status": "draft — to be reviewed by the writer",
+ "speakers": [
+  "Mara Quinn",
+  "Walt Hensley",
+  "Dennis Carr",
+  "Witness"
+ ],
+ "pace": 150,
+ "scripts": [
+  {
+   "id": "cold-case-1",
+   "index": 0,
+   "count": 4,
+   "text": "## Cold open\n[MUSIC: low drone]\nNARRATOR: On the night of March the ninth, every light on Harbour Road went out at once. By morning a man was missing, and the only witness was a fisherman nobody believed.\nHOST: I'm Mara Quinn, and this is Cold Case. Over the next four episodes we'll find out who cut the power on Harbour Road, and why the police stopped looking.\n## The pier\nHOST: Walt Hensley has fished off the end of the pier for forty years. He keeps his rods in a shed by the steps, and he knows every boat that ties up there.\nWALT: I was there from ten. I had two lines out. The tide was turning.\nHOST: The pier is long, about three hundred yards, with a café at the land end and a lifeboat station halfway along. In winter the café shuts at six. The lifeboat crew go home at eight unless there is a shout. Walt says that on the ninth there was no shout, so by ten he had the pier to himself. He had a flask of tea, a radio tuned to the shipping forecast, and a lamp clipped to his bucket. The forecast said wind from the west, force four, rain later. He wrote it in the notebook he keeps for the tides, as he does every night. He wrote the time of high water, a quarter to eleven, and the boats that had come in: the Mary Ellen, the Kestrel and the pilot launch. He wrote the wind again at half past ten, still from the west. He poured a second cup of tea. He changed the bait on the left-hand line, a strip of mackerel, and cast it out past the lifeboat ramp, where the bass come in on a rising tide.\nWALT: Then the lamps went. All of them, the whole road, like a switch.\nHOST: Next week: the truck that drove past Walt in the dark, and the driver who says he was never there.\n[MUSIC: drone out]",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [
+     "The pier is long, about three hundred yards"
+    ],
+    "forward": true,
+    "way_in": null,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "cold-case-2",
+   "index": 1,
+   "count": 4,
+   "text": "HOST: Last week, Walt Hensley told us the lights on Harbour Road went out at ten past ten. If you're just joining us, start with episode one; it's short. This week we'll hear from the driver of the truck Walt saw.\n[MUSIC: drone in]\nHOST: His name is Dennis Carr. He drove for the cannery for eleven years.\nDENNIS: I wasn't on Harbour Road that night. I was home by nine.\nHOST: But the cannery's own log puts his truck at the gate at a quarter past ten.\n[VISUAL: the gate log, 22:15 circled]\nHOST: So who was driving it?\nHOST: That's where we'll pick up next time. I'm Mara Quinn. Thanks for listening.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": true,
+    "way_in": true,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "cold-case-3",
+   "index": 2,
+   "count": 4,
+   "text": "[SOUND: rain on a tin roof]\nNARRATOR: The shed at the end of the pier has one window and one lock. Walt Hensley keeps the key on a string round his neck.\nWALT: I keep the rods in here, and the bait freezer, and the tide books going back to 1981.\nHOST: The tide books are school exercise books, the kind with a red cover and a table of weights and measures on the back. Walt buys them in packs of ten from the newsagent on Station Street. Each night he writes the date at the top of a fresh page in blue biro, then the time of high water, the height of the tide, the wind and the boats that came in. On a busy night there are twelve boats. On a quiet night there are two or three. He numbers the pages himself, top right, and when a book is full he writes the first and last dates on the cover and puts it on the shelf above the freezer. The shelf holds forty-three books. They are in order. The oldest ones have gone soft at the corners from the damp, and the ink on the first few has faded to grey, so he keeps those in a biscuit tin.\nHOST: And on the page for March the ninth, someone had torn out the bottom half.\nHOST: Who else had a key? Next time.",
+   "marks": {
+    "hook": false,
+    "promise": false,
+    "kept": null,
+    "flat": [
+     "The tide books are school exercise books"
+    ],
+    "forward": true,
+    "way_in": false,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "cold-case-4",
+   "index": 3,
+   "count": 4,
+   "text": "HOST: Previously on Cold Case: a blackout, a missing man, a truck that wasn't where its driver said it was, and a page torn from Walt's tide book. Today, the answer.\n[MUSIC: drone in]\nHOST: The power company's report came back in June. It says the supply to Harbour Road was switched off by hand at the substation on Mill Lane, at eight minutes past ten.\nHOST: The substation has a steel door and a padlock. Three people had a key: an engineer who was in Spain that week, the harbour master, and the cannery's night manager, Dennis Carr.\nDENNIS: I've said all I'm going to say.\nHOST: The missing man, Peter Lusk, was found in October, alive, in a hostel in Hull. He had owed Carr money.\nHOST: So the lights on Harbour Road were cut by hand, by someone with a key, and the man with the key was the man whose truck was at the gate. That's the story, as far as anyone can tell it. Thanks for listening to Cold Case. If it helped, leave us a review, and tell a friend.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": null,
+    "way_in": true,
+    "close": true,
+    "cta": true
+   }
+  },
+  {
+   "id": "small-engines-1",
+   "index": 0,
+   "count": 3,
+   "text": "[VISUAL: a lawnmower engine on a bench]\nHOST: This engine has not started in six years. By the end of this video it will run, and you'll know the three things that kill most small engines.\n## Fuel\nHOST: First, fuel. Drain the tank into a jar and look at it. Fresh petrol is clear and smells sharp. Old petrol goes yellow, then brown, and smells of varnish. Tip it into a sealed can for the tip and refill with fresh fuel, about half a litre to start.\n## Spark\nHOST: Second, spark. Pull the lead off the plug, undo the plug with a sixteen millimetre socket, and look at the tip. Black and dry means it is running rich; oily means worn rings; clean and tan is right. Clip the plug back into its lead, rest the thread against the metal of the engine and pull the cord. You want a fat blue spark.\n## Air\nHOST: Third, air. Unclip the filter cover. Paper filters go in the bin if they are black. Foam ones wash out in warm soapy water; squeeze, dry and add a few drops of oil.\n[VISUAL: the engine running]\nHOST: And it runs. Next video: the carburettor, and why you should never spray it with cleaner. Subscribe so you don't miss it.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": true,
+    "way_in": null,
+    "close": true,
+    "cta": true
+   }
+  },
+  {
+   "id": "small-engines-2",
+   "index": 1,
+   "count": 3,
+   "text": "HOST: The carburettor is the small metal box on the side of the engine, between the air filter and the cylinder. It mixes air and fuel.\n## Taking it off\nHOST: Take off the air filter housing with a ten millimetre spanner. Pull the fuel line off its spigot and plug it with a bolt. Undo the two nuts that hold the carburettor to the engine, and ease it off the studs, keeping the gasket in one piece. Unhook the throttle link as it comes free.\n## Cleaning\nHOST: Undo the bowl screw at the bottom, catch the bowl and tip the fuel into a jar. Lift out the float, its pin and the needle. Blow through every jet with a can of air, and push a strand of copper wire through the main jet. Put it back together in the same order.\nHOST: Put the cover back on, and that is the carburettor done.",
+   "marks": {
+    "hook": false,
+    "promise": false,
+    "kept": null,
+    "flat": [],
+    "forward": false,
+    "way_in": false,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "small-engines-3",
+   "index": 2,
+   "count": 3,
+   "text": "HOST: Last time we cleaned the carburettor. If you're new here, the first video in this series gets a dead engine running. Today: the spark plug, and the one mistake that cracks it.\nHOST: The mistake is torque. A plug in an aluminium head wants a quarter turn past finger tight, no more. People reach for a long bar, lean on it, and strip the thread or crack the porcelain.\n[VISUAL: a cracked plug]\nHOST: So: finger tight, a quarter turn, done. That's the series. Thanks for watching.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": null,
+    "way_in": true,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "baker-interview",
+   "index": 0,
+   "count": 1,
+   "text": "HOST: Hello and welcome to the show. My guest today is a baker from Leeds. She has been baking for twenty years, and she runs a shop on the high street with her sister.\nGUEST: Hello. Thanks for having me.\nHOST: Tell me about the shop.\nGUEST: We open at seven. We do bread, mostly sourdough and a white tin loaf, and on Saturdays we do a cake table. My sister does the cakes. I do the bread. We start at four in the morning, and by seven the first loaves are cooling in the window.\nHOST: That's all for this week. Thanks for listening.",
+   "marks": {
+    "hook": false,
+    "promise": false,
+    "kept": null,
+    "flat": [],
+    "forward": null,
+    "way_in": null,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "bus-essay",
+   "index": 0,
+   "count": 1,
+   "text": "HOST: Why does every city bus in Britain look the same? It isn't an accident. In the next ten minutes I'll show you the one rule from 1986 that decided it.\n[B-ROLL: buses in Manchester, Leeds and Bristol]\nHOST: In 1986 the bus companies were sold off. The new owners had to buy buses fast, and there were only two makers left who could build them in numbers.\nHOST: Then came the rule. Every bus had to have its doors at the front, by the driver, so one person could drive and take fares.\nHOST: So the next time a bus pulls up, look at the doors. That's the rule from 1986, still deciding what you ride. Thanks for watching.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": null,
+    "way_in": null,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "grandmas-letters",
+   "index": 0,
+   "count": 1,
+   "text": "NARRATOR: Grandma kept every letter she was ever sent. They were in shoeboxes in the wardrobe in the back bedroom, one box for each decade, with the year written on the lid in pencil.\n[B-ROLL: shoeboxes stacked in a wardrobe]\nNARRATOR: The first box was 1950. The letters in it were mostly from her mother, written on thin blue airmail paper, folded into three. Her mother wrote every Sunday. She wrote about the weather in Cork, the price of coal, who had married and who had moved to England. Each letter ended the same way, with a line about the garden and a line asking whether Grandma was eating properly. There were fifty-two in a year, give or take. Grandma had kept them in order, each one back in its envelope, and the envelopes held together in bundles of ten with a rubber band. The rubber bands had gone hard and snapped when I touched them. The stamps were green, with a harp on them, and a few had been torn off by someone who collected them.\nNARRATOR: She put the last letter back in the drawer and went to bed.",
+   "marks": {
+    "hook": false,
+    "promise": false,
+    "kept": null,
+    "flat": [
+     "The letters in it were mostly from her mother"
+    ],
+    "forward": null,
+    "way_in": null,
+    "close": false,
+    "cta": false
+   }
+  },
+  {
+   "id": "dunmore-news",
+   "index": 0,
+   "count": 1,
+   "text": "HOST: Three hundred homes in Dunmore lost power last night, some of them for nine hours. Here's what happened, and what it means for your bill.\n[VISUAL: a map of Dunmore, the affected streets shaded]\nHOST: A cable joint failed under the high street at about eleven. Engineers found it by four and had it repaired by eight.\nHOST: Under the rules, if you were off for more than twelve hours you can claim. Nine hours does not qualify, so there is nothing to claim this time.\nHOST: Links to the council's statement are in the description. I'm off to the substation; see you tomorrow.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": null,
+    "way_in": null,
+    "close": true,
+    "cta": true
+   }
+  },
+  {
+   "id": "harbour-walk",
+   "index": 0,
+   "count": 1,
+   "text": "[B-ROLL: the harbour at dawn]\nNARRATOR: The harbour wall was built in 1840 from granite brought by sea from Cornwall. It runs for half a mile, curving out to a lighthouse painted white with a red band.\nNARRATOR: Today we're walking it end to end, and at the far end there's something that should not be there.\nNARRATOR: The first stretch is the fish quay. The boats unload here at six, the crates go straight into the auction shed, and by eight the gulls have the place to themselves. Past the quay is the old ice house, a squat brick building with no windows, now a café that sells bacon rolls to walkers. Then the wall narrows. There is a rail on the harbour side and none on the sea side, and the stones are worn smooth in a groove down the middle where two hundred years of boots have gone. Every fifty yards there is an iron ring set into the stone, for mooring, each one rusted to the colour of a fox. The lighthouse keeper's cottage stands at the bend, its garden walled against the spray, with a bench outside that faces the town.\nNARRATOR: And at the end, chained to the last ring, is a rowing boat with no name, no oars and no owner.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [
+     "The first stretch is the fish quay"
+    ],
+    "forward": null,
+    "way_in": null,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "tay-bridge-1",
+   "index": 0,
+   "count": 3,
+   "text": "HOST: On the last Sunday of December 1879, in a storm, the Tay Bridge fell into the river with a train on it. Today: why the bridge fell, and who knew it might.\n[B-ROLL: the stumps of the old piers beside the new bridge]\nHOST: The train left Edinburgh at four. It was the mail, with six carriages and a guard's van, and it was due in Dundee at a quarter past seven. The driver was David Mitchell, thirty-seven, who had driven the line for two years. His fireman was John Marshall. Mitchell lived in Dundee with his wife and five children, in a flat above a grocer's on the Perth Road. His wife kept the rent book, and the book shows the rent paid every Friday that winter, four shillings, in her hand.\nHOST: Next time: the inquiry.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": false,
+    "flat": [
+     "The train left Edinburgh at four"
+    ],
+    "forward": true,
+    "way_in": null,
+    "close": true,
+    "cta": false
+   }
+  },
+  {
+   "id": "tay-bridge-2",
+   "index": 1,
+   "count": 3,
+   "text": "HOST: In the first part, the Tay Bridge came down in a storm with the evening mail on it, and seventy-five people died. This time, the inquiry, and the man it blamed.\nHOST: The court sat in Dundee in January, then in London. It heard from the engineer, the contractors, the ironfounders and the men who had painted the girders.\nWITNESS: The bolts were loose. You could hear them rattle when a train went over.\nHOST: The inquiry sat for nineteen days, and its report ran to six hundred pages.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": false,
+    "flat": [],
+    "forward": false,
+    "way_in": true,
+    "close": false,
+    "cta": false
+   }
+  },
+  {
+   "id": "lighthouse-2",
+   "index": 1,
+   "count": 3,
+   "text": "HOST: Last week we climbed the hundred and twelve steps of the Rubh Re light and found the keeper's log open on the desk. If you're new, that's episode one. This week: the night the light went dark.\n[SOUND: wind against glass]\nHOST: The log's last entry is at eleven, in pencil: lamp lit, wind north-west, sea moderate. After that, the page is blank.\nGUEST: The relief boat came on the Thursday. The keeper's coat was on its peg and his boots were by the stove.\nHOST: The relief keeper climbed the stairs with a torch. At the top he stopped.\nHOST: And the lamp room door was open.",
+   "marks": {
+    "hook": true,
+    "promise": true,
+    "kept": true,
+    "flat": [],
+    "forward": true,
+    "way_in": true,
+    "close": true,
+    "cta": false
+   }
+  }
+ ]
+}

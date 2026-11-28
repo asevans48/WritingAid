@@ -41,6 +41,7 @@ from PyQt6.QtWidgets import (
 
 from src.video_studio.models import Scene, VoiceoverSegment
 from src.video_studio.tts.base import probe_audio_duration_seconds
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 _AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac",
@@ -111,7 +112,7 @@ class VoiceoverEditorDialog(QDialog):
             "stingers in front of slide flips, or split a long "
             "read into trimmed segments.")
         header.setWordWrap(True)
-        header.setStyleSheet("color: #475569; font-size: 11px;")
+        header.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         outer.addWidget(header)
 
         # Splitter: segment list on the left, segment detail
@@ -126,7 +127,7 @@ class VoiceoverEditorDialog(QDialog):
         timeline_label = QLabel(
             f"Scene visual duration: ~{self._scene_visual_duration():.1f}s")
         timeline_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         left_v.addWidget(timeline_label)
 
         self._segment_list = QListWidget()
@@ -297,7 +298,7 @@ class VoiceoverEditorDialog(QDialog):
 
         self._playback_status = QLabel("Idle.")
         self._playback_status.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         preview_v.addWidget(self._playback_status)
 
         right_v.addWidget(preview_box)

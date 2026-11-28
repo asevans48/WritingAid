@@ -34,7 +34,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Dict, Set, Tuple
+from typing import Any, Dict, Optional, Set, Tuple
 
 from src.data import companion_state
 from src.utils.style_checks import DEFAULT_KINDS, KINDS
@@ -86,10 +86,15 @@ MEETS_TARGET = frozenset({"intensifier", "wordy", "hard_sentence", "pronoun", "a
                           "preference", "homonym"})
 
 
-def default_kinds(project: Any) -> Set[str]:
-    if is_new_project(project):
-        return set(MEETS_TARGET)
-    return set(DEFAULT_KINDS)
+def default_kinds(project: Any, kind: Optional[str] = None) -> Set[str]:
+    """The ticks a project starts with: by its date (above), less the style
+    kinds its kind starts with off (F.2, ``project_kind.CHECKS``; none for a
+    Novel), plus those it starts with on (F.5: the measured ear checks for
+    Video series and Podcast; none for a Novel). ``kind`` overrides the
+    project's own."""
+    base = set(MEETS_TARGET) if is_new_project(project) else set(DEFAULT_KINDS)
+    from src.models import project_kind as pk
+    return pk.style_start(kind or pk.kind_of(project), base)   # F.5: + the ear checks
 
 
 def _stored(project: Any) -> Dict[str, Any]:

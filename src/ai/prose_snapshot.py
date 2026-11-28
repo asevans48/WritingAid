@@ -122,7 +122,9 @@ def measure(project: Any, text: str, chapter_title: str = "",
     from src.ai import genre_baseline as gb
     from src.data.publishing_goal import genre_of
     pp = getattr(project, "prose_profile", None)
+    from src.models.project_kind import kind_of
     key = (hash(text or ""), chapter_title, scope, gb.fingerprint(genre_of(project)[0]),
+           kind_of(project), _runtime_key(project),
            tuple((getattr(pp, a, "") or "") for a in ("genre", "tone", "style", "voice")))
     if key in _CACHE:
         return _CACHE[key]
@@ -138,9 +140,12 @@ def _measure(project: Any, text: str, chapter_title: str, scope: Optional[str]) 
     from src.ai.chapter_analysis_agent import resolve_genre_profile
     from src.data.publishing_goal import genre_of
 
-    text = text or ""
+    from src.data import script_marks                # F.4: a script's cues are not prose
+    text = script_marks.mask(project, text or "")
     words = len(text.split())
     genre_key, genre_name = genre_of(project)
+    from src.data import kind_checks                 # F.2: no novels' figures for a script
+    genre_key = kind_checks.genre_for(project, genre_key)
     stated = (getattr(getattr(project, "prose_profile", None), "genre", "") or "").strip()
     profile = resolve_genre_profile(stated)
     label = genre_name or (profile.name if profile.key != "default" else "general fiction")
@@ -204,7 +209,12 @@ def _measure(project: Any, text: str, chapter_title: str, scope: Optional[str]) 
     snap.rows.append(Row("Readability", f"{v:.0f}",
                          f"{r.low:.0f}–{r.high:.0f}" if r else "",
                          _band(v, r.low, r.high) if r else "", src))
+    _article_rows(project, snap)                     # F.15: no fiction figures for an article
     # Length
+    from src.data import runtime
+    if runtime.applies(project):                     # F.3: beside the writer's target
+        snap.rows.append(_kind_length(project, text, words))
+        return snap
     from src.ai.readiness_checks.structure import TYPICAL_CHAPTER
     r, src = published("chapter_length")
     lo, hi = (r.low, r.high) if r else TYPICAL_CHAPTER
@@ -212,3 +222,48 @@ def _measure(project: Any, text: str, chapter_title: str, scope: Optional[str]) 
                          f"{int(round(lo, -1)):,}–{int(round(hi, -1)):,} words",
                          _band(words, lo, hi), src or "a common guide"))
     return snap
+
+
+ARTICLE_KINDS = ("editorial_series", "journalism")
+ARTICLE_NOTE = "information: no fiction guide for an article"
+FICTION_ROWS = {"Sentence length": "Sentence length", "Sentence variety": "Sentence variety",
+                "Dialogue": "In quotation marks"}
+
+
+def _article_rows(project: Any, snap: Snapshot) -> None:
+    """F.15 (F.2 (e)): for an Editorial series or Journalism the rows measured
+    against a novel's guide (sentence length and variety, the dialogue
+    share) are shown as information: the value, no target, no verdict. The
+    dialogue share is what is in quotation marks (quotes are not dialogue,
+    F.0 §3). Every other kind, a Novel too, is unchanged."""
+    try:
+        from src.models import project_kind as pk
+        if pk.kind_of(project) not in ARTICLE_KINDS:
+            return
+    except Exception:
+        return
+    for r in snap.rows:
+        if r.label in FICTION_ROWS:
+            r.label, r.target, r.verdict, r.source = FICTION_ROWS[r.label], "", "", ARTICLE_NOTE
+    snap.genre_label = "an article (no fiction guide)"
+
+
+def _runtime_key(project: Any) -> str:
+    from src.data import runtime, script_marks
+    return runtime.fingerprint(project) + script_marks.fingerprint(project)
+
+
+def _kind_length(project: Any, text: str, words: int) -> "Row":
+    """F.3: the length in the kind's unit beside the writer's target (no
+    novel figure)."""
+    from src.data import runtime
+    timed_count = runtime.timed_words(project, text)
+    m = runtime.measure(project, words, timed_count)
+    t = runtime.target(project, runtime.CHAPTER)
+    value = (f"{runtime.shown_words(project, words, timed_count):,} words, "
+             f"{runtime.time_part(project, words, timed_count)}")
+    if not t:
+        return Row("Length", value, "", "", "no target set (Length, above)")
+    low, high = t
+    return Row("Length", value, runtime.fmt_target(project, t),
+               _band(round(m) if runtime.timed(project) else m, low, high), "your target")

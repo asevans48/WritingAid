@@ -15,6 +15,7 @@ from PyQt6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout,
     QLabel, QVBoxLayout, QWidget,
 )
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 class ChapterDeckExportDialog(QDialog):
@@ -39,11 +40,13 @@ class ChapterDeckExportDialog(QDialog):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(
+        intro = QLabel(
             "Pick a chapter and the output format. Each scene's "
             "favorite output (image, video, or stitched slide "
             "deck) becomes one segment of the export, in scene "
-            "order."))
+            "order.")
+        intro.setWordWrap(True)        # a detail: it wraps (U.3b)
+        layout.addWidget(intro)
         form = QFormLayout()
         self._chapter_combo = QComboBox()
         for ch_id, label, count in self._chapters:
@@ -91,7 +94,7 @@ class ChapterDeckExportDialog(QDialog):
         self._summary_label = QLabel("")
         self._summary_label.setWordWrap(True)
         self._summary_label.setStyleSheet(
-            "color: #475569; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         layout.addWidget(self._summary_label)
         self._chapter_combo.currentIndexChanged.connect(
             self._refresh_summary)

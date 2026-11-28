@@ -31,6 +31,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.ai.mlx_utils import can_use_mlx
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 @dataclass
@@ -794,7 +795,7 @@ class ModelPickerWidget(QGroupBox):
             "Selecting a row only previews — click <b>Download Selected "
             "Model</b> to fetch it.")
         hint.setWordWrap(True)
-        hint.setStyleSheet("color: #6b7280; font-size: 11px; padding: 4px;")
+        hint.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; padding: 4px;")
         layout.addWidget(hint)
 
         self.model_list = QListWidget()
@@ -806,7 +807,7 @@ class ModelPickerWidget(QGroupBox):
         self.details_label = QLabel("Select a model to see details…")
         self.details_label.setWordWrap(True)
         self.details_label.setStyleSheet(
-            "background: #f9fafb; border: 1px solid #e5e7eb; "
+            f"background: {PALETTE['surface_soft']}; border: 1px solid {PALETTE['border']}; "
             "border-radius: 4px; padding: 6px 8px; font-size: 11px;")
         layout.addWidget(self.details_label)
 
@@ -816,7 +817,7 @@ class ModelPickerWidget(QGroupBox):
 
         self.status_label = QLabel("")
         self.status_label.setVisible(False)
-        self.status_label.setStyleSheet("font-size: 11px; color: #6b7280;")
+        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
         layout.addWidget(self.status_label)
 
         btns = QHBoxLayout()
@@ -882,7 +883,7 @@ class ModelPickerWidget(QGroupBox):
         self.downloaded_label.setVisible(False)
         self.downloaded_label.setStyleSheet(
             "font-size: 11px; padding: 6px 8px; "
-            "background: #ecfdf5; border-radius: 4px; color: #065f46;")
+            f"background: {PALETTE['success_tint']}; border-radius: 4px; color: {PALETTE['success_ink']};")
         layout.addWidget(self.downloaded_label)
 
     # ── catalog wiring ──
@@ -905,7 +906,7 @@ class ModelPickerWidget(QGroupBox):
                 f"{prefix}{model.display_name} — {model.size_gb}GB")
             item.setData(Qt.ItemDataRole.UserRole, model)
             if is_downloaded:
-                item.setForeground(QColor("#059669"))
+                item.setForeground(QColor(PALETTE['success_ink']))
                 item.setToolTip(f"✓ Downloaded: {model.model_id}")
             else:
                 item.setToolTip(f"Not downloaded: {model.model_id}")
@@ -1141,7 +1142,7 @@ class BaseModelManagerDialog(QDialog):
             "id directly in Step 2 to use something that's not on this "
             "list.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         # Scroll area so the full catalog fits on small screens.

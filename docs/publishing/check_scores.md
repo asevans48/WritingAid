@@ -1,6 +1,6 @@
 # How good are the checks?
 
-Written by `scripts/score_checks.py` (piece Q.2) on 2026-11-23. Rerun it after any
+Written by `scripts/score_checks.py` (piece Q.2) on 2026-11-27. Rerun it after any
 change to a check and compare with this table. The numbers are also in
 `check_scores.json`.
 
@@ -8,17 +8,17 @@ change to a check and compare with this table. The numbers are also in
 
 - **seeded**: 12 passages of published prose with 58 known mistakes inserted;
 - **clean**: the same 4,210 words untouched, where nearly every flag is a false alarm;
-- **marked**: 24 short passages with every style problem marked by hand, including deliberate choices where a flag would be wrong.
+- **marked**: 50 short passages with every style problem marked by hand, including deliberate choices where a flag would be wrong.
 
-Checks run as the editor shows them, with its quick rules for dialogue and names, with LanguageTool.
+Checks run as the editor shows them, with its quick rules for dialogue and names, with LanguageTool and its n-gram data.
 
 **Targets** (open decision 3, provisional): at least **4 in 5 flags right** (80%), and no more than **3 flags per 1,000 words** on clean prose.
 
 | Check | Scored on | Found | Missed | Flags right | Flags wrong | Right (precision) | Found (recall) | Clean prose, per 1,000 words | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| Spelling | seeded | 12 | 0 | 15 | 23 | 39% | 100% | 5.7 | below 4 in 5; too many on clean prose |
+| Spelling | seeded | 12 | 0 | 15 | 7 | 68% | 100% | 1.9 | below 4 in 5 |
 | Grammar | seeded | 43 | 3 | 41 | 7 | 85% | 93% | 1.7 | meets both targets |
-| Overused words | clean only | — | — | — | — | — | — | 22.3 | too many on clean prose |
+| Overused words | clean only | — | — | — | — | — | — | 23.8 | too many on clean prose |
 | Repeated phrases | clean only | — | — | — | — | — | — | 10.0 | too many on clean prose |
 | Passive voice | marked | 3 | 0 | 3 | 3 | 50% | 100% | 2.4 | below 4 in 5 |
 | Adverbs | marked | 4 | 0 | 4 | 4 | 50% | 100% | 10.7 | below 4 in 5; too many on clean prose |
@@ -31,11 +31,19 @@ Checks run as the editor shows them, with its quick rules for dialogue and names
 | Hard-to-read sentences | marked | 1 | 1 | 1 | 0 | 100% | 50% | 2.9 | meets both targets |
 | Sticky sentences | marked | 1 | 0 | 1 | 16 | 6% | 100% | 34.4 | below 4 in 5; too many on clean prose |
 | Overly descriptive | marked | 4 | 0 | 4 | 3 | 57% | 100% | 8.1 | below 4 in 5; too many on clean prose |
+| Few transitions | marked | 1 | 0 | 1 | 1 | 50% | 100% | 0.0 | below 4 in 5 |
+| Pronouns | marked | 2 | 0 | 2 | 0 | 100% | 100% | 0.2 | meets both targets |
+| Alliteration | marked | 1 | 0 | 1 | 1 | 50% | 100% | 0.7 | below 4 in 5 |
+| Acronyms | marked | 2 | 0 | 2 | 0 | 100% | 100% | 0.0 | meets both targets |
+| Homonyms | marked | 5 | 2 | 5 | 0 | 100% | 71% | 0.0 | meets both targets |
+| Sensory detail | marked | 1 | 0 | 1 | 1 | 50% | 100% | 0.5 | below 4 in 5 |
+| Sentence structure | marked | 2 | 0 | 2 | 1 | 67% | 100% | 0.0 | below 4 in 5 |
+| Vague words | marked | 6 | 0 | 6 | 3 | 67% | 100% | 0.0 | below 4 in 5 |
 
 ## The worst checks
 
 - **Sticky sentences**: 6% of flags right, 34.4 flags per 1,000 words of clean prose (below 4 in 5; too many on clean prose).
-- **Overused words**: — of flags right, 22.3 flags per 1,000 words of clean prose (too many on clean prose).
+- **Overused words**: — of flags right, 23.8 flags per 1,000 words of clean prose (too many on clean prose).
 - **Adverbs**: 50% of flags right, 10.7 flags per 1,000 words of clean prose (below 4 in 5; too many on clean prose).
 - **Echoes**: 20% of flags right, 5.5 flags per 1,000 words of clean prose (below 4 in 5; too many on clean prose).
 
@@ -56,18 +64,21 @@ Checks run as the editor shows them, with its quick rules for dialogue and names
 | Flag | Count | Per 1,000 words | Examples |
 |---|---|---|---|
 | sticky_sentence | 145 | 34.4 | “"What they must have cost at this season”, “the lady was saying in a sighing staccat”, “Archer bowed, and she continued: "My Ell” |
-| overuse | 94 | 22.3 | “know”, “know”, “spirit” |
+| overuse | 100 | 23.8 | “know”, “know”, “spirit” |
 | adverb | 45 | 10.7 | “reprovingly”, “hastily”, “happily” |
 | overused_phrase | 42 | 10.0 | “scratched his head”, “scratched his head”, “man had gone” |
 | overdescribed | 34 | 8.1 | “The boys, who had to wriggle hastily dow”, “At last he said with an almost touching ”, “When those four quite honest men said th” |
-| spelling | 24 | 5.7 | “Agathon”, “bloweth”, “listeth” |
 | echo | 23 | 5.5 | “poetry”, “witty”, “once” |
 | long_sentence | 21 | 5.0 | “I came from Cuba, where I have been spen”, “The boys, who had to wriggle hastily dow”, “Anne could run like a deer, however; run” |
 | hard_sentence | 12 | 2.9 | “I came from Cuba, where I have been spen”, “The boys, who had to wriggle hastily dow”, “Ruby Gillis, who got a glimpse of it as ” |
 | intensifier | 11 | 2.6 | “just”, “fairly”, “rather” |
 | passive | 10 | 2.4 | “was swept”, “were beaten”, “was required” |
+| spelling | 8 | 1.9 | “un”, “peu”, “sauvage” |
 | grammar | 7 | 1.7 | “last”, “ hopefully”, “it” |
 | wordy | 5 | 1.2 | “shrugged his shoulders”, “made an attempt”, “began to” |
+| alliteration | 3 | 0.7 | “pale with pity, plucked”, “Suddenly she stepped swiftly”, “never knew the names” |
+| sensory | 2 | 0.5 | “But it was in giving the law and making ”, “I was jealous of Tony’s admiration for C” |
+| pronoun | 1 | 0.2 | “him when he went hunting, to mend his ba” |
 
 ## The two style analysers side by side (for R.4)
 

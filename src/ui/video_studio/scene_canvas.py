@@ -26,6 +26,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.video_studio.models import Scene, SceneHop, VideoStudio
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 # Pixel geometry. Card cells are wide enough for a name + a couple
@@ -85,6 +86,7 @@ class SceneCardItem(QGraphicsObject):
         # paint() can draw it in its pressed state.
         self._button_rects: dict = {}
         self._pressed_btn: Optional[str] = None
+        self._note = ""   # F.10: "⚠ file missing" on a chapter's video card
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable)
         self.setFlag(
@@ -94,6 +96,12 @@ class SceneCardItem(QGraphicsObject):
     @property
     def scene_id(self) -> str:
         return self._scene_id
+
+    def set_note(self, text: str) -> None:
+        """A short note shown first in the footer (F.10), "" for none."""
+        if text != self._note:
+            self._note = text or ""
+            self.update()
 
     def update_from_scene(self, scene: Scene) -> None:
         """Refresh display data from the underlying scene model.
@@ -119,17 +127,17 @@ class SceneCardItem(QGraphicsObject):
         rect = self.boundingRect().adjusted(0.5, 0.5, -0.5, -0.5)
         selected = self.isSelected()
         # Card body
-        bg = QColor("#ffffff") if not selected else QColor("#eef2ff")
+        bg = QColor(PALETTE['surface']) if not selected else QColor(PALETTE['primary_tint'])
         painter.setBrush(QBrush(bg))
         painter.setPen(QPen(
-            QColor("#6366f1" if selected else "#cbd5e1"),
+            QColor(PALETTE['primary'] if selected else PALETTE['border_strong']),
             2 if selected else 1))
         path = QPainterPath()
         path.addRoundedRect(rect, 10, 10)
         painter.drawPath(path)
         # Title strip
         title_rect = QRectF(rect.x(), rect.y(), rect.width(), 32)
-        painter.setBrush(QBrush(QColor("#f1f5f9")))
+        painter.setBrush(QBrush(QColor(PALETTE['surface_muted'])))
         painter.setPen(Qt.PenStyle.NoPen)
         title_path = QPainterPath()
         title_path.addRoundedRect(title_rect, 10, 10)
@@ -140,7 +148,7 @@ class SceneCardItem(QGraphicsObject):
             title_rect.x(), title_rect.bottom() - 6,
             title_rect.width(), 6))
         # Title text
-        painter.setPen(QPen(QColor("#0f172a")))
+        painter.setPen(QPen(QColor(PALETTE['ink'])))
         font = QFont()
         font.setPointSize(11)
         font.setBold(True)
@@ -159,12 +167,12 @@ class SceneCardItem(QGraphicsObject):
         chip_x = title_rect.right() - chip_w - 8
         chip_y = title_rect.y() + (title_rect.height() - chip_h) / 2
         chip_rect = QRectF(chip_x, chip_y, chip_w, chip_h)
-        chip_bg = (QColor("#fef3c7") if is_slideshow
-                   else QColor("#dbeafe"))
-        chip_border = (QColor("#d97706") if is_slideshow
-                       else QColor("#2563eb"))
-        chip_text_color = (QColor("#92400e") if is_slideshow
-                           else QColor("#1d4ed8"))
+        chip_bg = (QColor(PALETTE['warning_tint']) if is_slideshow
+                   else QColor(PALETTE['info_tint']))
+        chip_border = (QColor(PALETTE['warning']) if is_slideshow
+                       else QColor(PALETTE['info']))
+        chip_text_color = (QColor(PALETTE['warning_ink']) if is_slideshow
+                           else QColor(PALETTE['info_ink']))
         painter.setBrush(QBrush(chip_bg))
         painter.setPen(QPen(chip_border, 1))
         chip_path = QPainterPath()
@@ -183,7 +191,7 @@ class SceneCardItem(QGraphicsObject):
             chip_label)
         # Description preview — shrunken to leave room for the
         # button row painted just above the footer.
-        painter.setPen(QPen(QColor("#475569")))
+        painter.setPen(QPen(QColor(PALETTE['ink_soft'])))
         font = QFont()
         font.setPointSize(9)
         painter.setFont(font)
@@ -203,7 +211,7 @@ class SceneCardItem(QGraphicsObject):
         footer_rect = QRectF(rect.x() + 12,
                              rect.bottom() - 24,
                              rect.width() - 24, 18)
-        footer_text_parts = []
+        footer_text_parts = [self._note] if self._note else []
         if self._chapter_number:
             footer_text_parts.append(f"Ch. {self._chapter_number}")
         footer_text_parts.append(
@@ -220,7 +228,8 @@ class SceneCardItem(QGraphicsObject):
             footer_text_parts.append("📜 prose")
         if self._favorite_set:
             footer_text_parts.append("★ favorite set")
-        painter.setPen(QPen(QColor("#64748b")))
+        painter.setPen(QPen(QColor(
+            PALETTE['warning_ink'] if self._note else PALETTE['ink_faint'])))
         font = QFont()
         font.setPointSize(8)
         painter.setFont(font)
@@ -240,11 +249,11 @@ class SceneCardItem(QGraphicsObject):
         are cached on ``self._button_rects`` for hit testing.
         """
         self._button_rects = {}
-        keys = [("video", "🎬 Video", "#2563eb", "#dbeafe"),
-                ("image", "🖼 Image", "#d97706", "#fef3c7")]
+        keys = [("video", "🎬 Video", PALETTE['info'], PALETTE['info_tint']),
+                ("image", "🖼 Image", PALETTE['warning'], PALETTE['warning_tint'])]
         if self._action_count:
             keys.append(
-                ("deck", "📑 Deck", "#059669", "#d1fae5"))
+                ("deck", "📑 Deck", PALETTE['success_ink'], PALETTE['success_tint']))
         n = len(keys)
         # Buttons live in a 28px-tall band 28px above the bottom
         # edge, leaving 24px below for the footer text.
@@ -368,7 +377,7 @@ class SceneCanvasView(QGraphicsView):
             Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self.setBackgroundBrush(QBrush(QColor("#f8fafc")))
+        self.setBackgroundBrush(QBrush(QColor(PALETTE['surface_soft'])))
         # ScrollHandDrag on empty-canvas middle-click would be nice
         # too, but RubberBandDrag would conflict with card drags.
         # Keep the default NoDrag mode so card drags route to the
@@ -501,7 +510,7 @@ class SceneCanvasView(QGraphicsView):
         if self._studio is None:
             return
         s = self.scene()
-        pen = QPen(QColor("#e2e8f0"), 1, Qt.PenStyle.DashLine)
+        pen = QPen(QColor(PALETTE['border']), 1, Qt.PenStyle.DashLine)
         cols = self._studio.grid_cols
         rows = self._studio.grid_rows
         x_extent = cols * CELL_W
@@ -532,7 +541,20 @@ class SceneCanvasView(QGraphicsView):
         card.generateSlideDeckClicked.connect(
             self.generateSlideDeckRequested)
         card.setZValue(1)
+        card.set_note(self._note_for(scene))
         return card
+
+    def _note_for(self, scene: Scene) -> str:
+        """The card's footer note from ``card_note`` (set by
+        ``chapter_video_ui.install``, F.10); "" without it."""
+        fn = getattr(self, "card_note", None)
+        if fn is None:
+            return ""
+        try:
+            return fn(scene) or ""
+        except Exception as e:
+            print(f"[studio] card note failed: {e}")
+            return ""
 
     @staticmethod
     def _cell_to_pixel(col: int, row: int) -> QPointF:
@@ -579,7 +601,7 @@ class SceneCanvasView(QGraphicsView):
                        - 22 if start.y() == end.y() else 0)
         path.quadTo(ctrl, end)
         item = QGraphicsPathItem(path)
-        pen = QPen(QColor("#6366f1"), 1.8)
+        pen = QPen(QColor(PALETTE['primary']), 1.8)
         pen.setCapStyle(Qt.PenCapStyle.RoundCap)
         item.setPen(pen)
         # ``setBrush`` wants a QBrush, not the BrushStyle enum.
@@ -594,8 +616,8 @@ class SceneCanvasView(QGraphicsView):
         arrow_poly = _arrowhead(end, start)
         arrow_item = s.addPolygon(
             arrow_poly,
-            QPen(QColor("#6366f1"), 1),
-            QBrush(QColor("#6366f1")))
+            QPen(QColor(PALETTE['primary']), 1),
+            QBrush(QColor(PALETTE['primary'])))
         arrow_item.setZValue(0)
         self._hop_items.append(arrow_item)
 
@@ -699,6 +721,7 @@ class SceneCanvasView(QGraphicsView):
         menu.addAction(
             "📤 Upload image / video…",
             lambda: self.uploadClipRequested.emit(scene_id))
+        self._add_card_actions(menu, scene_id)  # F.10: the chapter deck editor
         menu.addSeparator()
         # Quick render-mode toggle so writers can mix video and
         # slideshow scenes on one board without opening the editor
@@ -754,6 +777,7 @@ class SceneCanvasView(QGraphicsView):
         menu.addAction(
             "Add scene here",
             lambda: self.addSceneRequested.emit(scene_pos))
+        self._add_project_actions(menu)  # F.10: ▶ Add a video… (a saved project)
         if self._connect_from_id is not None:
             menu.addSeparator()
             menu.addAction(
@@ -761,6 +785,28 @@ class SceneCanvasView(QGraphicsView):
                 lambda: self._cancel_connect())
         self._add_extra_actions(menu)
         menu.exec(event.globalPos())
+
+    def _add_card_actions(self, menu, scene_id: str) -> None:
+        """Entries for one card from ``extra_card_actions`` (a callable
+        scene id → [(text, callback)], F.10); nothing without it."""
+        self._add_from(menu, getattr(self, "extra_card_actions", None), scene_id)
+
+    def _add_project_actions(self, menu) -> None:
+        """Entries from ``extra_project_actions`` (a callable → [(text,
+        callback)], F.10: empty with no saved project); nothing without it."""
+        self._add_from(menu, getattr(self, "extra_project_actions", None))
+
+    @staticmethod
+    def _add_from(menu, fn, *args) -> None:
+        if fn is None:
+            return
+        try:
+            pairs = fn(*args) or []
+        except Exception as e:
+            print(f"[studio] menu entries failed: {e}")
+            pairs = []
+        for text, callback in pairs:
+            menu.addAction(text, callback)
 
     def _add_extra_actions(self, menu) -> None:
         """The Studio's own entries (Backend status…, Hints…; 26 Nov),
@@ -784,6 +830,7 @@ class SceneCanvasView(QGraphicsView):
         if s is None or card is None:
             return
         card.update_from_scene(s)
+        card.set_note(self._note_for(s))
         card.setPos(self._cell_to_pixel(s.grid_col, s.grid_row))
         self._refresh_hops()
 

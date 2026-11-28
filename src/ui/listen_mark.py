@@ -219,8 +219,10 @@ class ListenSession(QObject):
         doc = self.editor.document()
         text = self.editor.toPlainText()
         self.selection_only = to_pos is not None
-        spans = sentence_spans(text, from_pos, to_pos) if self.selection_only \
-            else sentence_spans(text)
+        from src.data import script_marks          # F.4: a script's cues are not read
+        heard = script_marks.mask(self.project, text)
+        spans = sentence_spans(heard, from_pos, to_pos) if self.selection_only \
+            else sentence_spans(heard)
         if not spans:
             return False
         self.cursors = [_cursor(doc, s, e) for s, e in spans]
@@ -270,7 +272,8 @@ class ListenSession(QObject):
             return
         self._restart = False
         self._paint()
-        self.speaker.speak(self.current_text())
+        from src.data import script_marks
+        self.speaker.speak(script_marks.aloud(self.project, self.current_text()))
         self._changed()
 
     def _tick(self) -> None:

@@ -24,6 +24,7 @@ from PyQt6.QtWidgets import (
     QPlainTextEdit, QFrame, QScrollArea, QWidget, QMessageBox,
     QLineEdit, QComboBox, QGroupBox, QSizePolicy, QInputDialog,
 )
+from src.ui.ui_kit import PALETTE, make_main, plain, stay_plain  # one look (D.8)
 
 
 _KEEP = "keep"
@@ -61,7 +62,7 @@ class _ParagraphRow(QFrame):
 
         head = QLabel(
             f"<b>Paragraph {self._index + 1}</b> "
-            f"<span style='color:#6b7280;font-size:10px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
             f"({len(self._source_text)} chars)</span>")
         outer.addWidget(head)
 
@@ -70,22 +71,22 @@ class _ParagraphRow(QFrame):
         src_box.setReadOnly(True)
         src_box.setPlainText(self._source_text)
         src_box.setStyleSheet(
-            "background:#f9fafb;color:#4b5563;font-size:11px;"
-            "border:1px solid #e5e7eb;border-radius:4px;")
+            f"background:{PALETTE['surface_soft']};color:{PALETTE['ink_soft']};font-size:11px;"
+            f"border:1px solid {PALETTE['border']};border-radius:4px;")
         src_box.setFixedHeight(
             min(160, 30 + 18 * (self._source_text.count('\n') + 2)))
         outer.addWidget(src_box)
 
         # Working text — what ends up in the new draft.
         work_label = QLabel(
-            "<span style='color:#6b7280;font-size:10px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
             "Your version (edits go in here):</span>")
         outer.addWidget(work_label)
         self._work_box = QPlainTextEdit()
         self._work_box.setPlainText(self._source_text)
         self._work_box.setStyleSheet(
-            "background:#fff;color:#1f2937;font-size:12px;"
-            "border:1px solid #d1d5db;border-radius:4px;")
+            f"background:{PALETTE['surface']};color:{PALETTE['ink']};font-size:12px;"
+            f"border:1px solid {PALETTE['border_strong']};border-radius:4px;")
         self._work_box.setFixedHeight(
             min(200, 40 + 20 * (self._source_text.count('\n') + 2)))
         # Detect manual edits → flip status to "edit".
@@ -96,31 +97,22 @@ class _ParagraphRow(QFrame):
         actions = QHBoxLayout()
         actions.setSpacing(6)
         self._keep_btn = self._mk_action_btn(
-            "✓ Keep", "#16a34a", _KEEP,
+            "✓ Keep", PALETTE['success_ink'], _KEEP,
             "Keep this paragraph (uses the working text exactly as "
             "shown above).")
         actions.addWidget(self._keep_btn)
         self._reject_btn = self._mk_action_btn(
-            "✗ Reject", "#dc2626", _REJECT,
+            "✗ Reject", PALETTE['error_ink'], _REJECT,
             "Drop this paragraph from the new draft.")
         actions.addWidget(self._reject_btn)
         reset_btn = QPushButton("↺ Reset to source")
-        reset_btn.setStyleSheet(
-            "QPushButton { padding:4px 10px;border-radius:4px;"
-            "background:transparent;color:#6b7280;"
-            "border:1px solid #d1d5db;font-size:11px; }"
-            "QPushButton:hover { color:#1f2937;background:#f3f4f6; }")
+        plain(reset_btn, 11, "4px 10px")
         reset_btn.clicked.connect(self._reset_work_text)
         actions.addWidget(reset_btn)
         actions.addStretch()
         if self._ask_ai_callback is not None:
             ai_btn = QPushButton("🤖 Ask AI")
-            ai_btn.setStyleSheet(
-                "QPushButton { padding:4px 10px;border-radius:4px;"
-                "background:#eef2ff;color:#4338ca;"
-                "border:1px solid #c7d2fe;font-size:11px;"
-                "font-weight:bold; }"
-                "QPushButton:hover { background:#e0e7ff; }")
+            plain(ai_btn, 11, "4px 10px", bold=True)
             ai_btn.setToolTip(
                 "Ask the configured AI to suggest 1-2 rephrased "
                 "versions of this paragraph. Pick one to replace "
@@ -136,8 +128,8 @@ class _ParagraphRow(QFrame):
         btn.setCheckable(True)
         btn.setStyleSheet(
             "QPushButton { padding:4px 10px;border-radius:4px;"
-            "background:#f3f4f6;color:#374151;"
-            "border:1px solid #d1d5db;font-size:11px;"
+            f"background:{PALETTE['surface_muted']};color:{PALETTE['ink']};"
+            f"border:1px solid {PALETTE['border_strong']};font-size:11px;"
             "font-weight:bold; }"
             f"QPushButton:checked {{ background:{color};"
             f" color:white;border-color:{color}; }}")
@@ -163,13 +155,13 @@ class _ParagraphRow(QFrame):
 
     def _apply_status_style(self):
         colours = {
-            _KEEP:   ("#16a34a", "#f0fdf4"),
-            _REJECT: ("#dc2626", "#fef2f2"),
-            _EDIT:   ("#f59e0b", "#fffbeb"),
+            _KEEP:   (PALETTE['success_ink'], PALETTE['success_tint']),
+            _REJECT: (PALETTE['error_ink'], PALETTE['error_tint']),
+            _EDIT:   (PALETTE['warning'], PALETTE['warning_tint']),
         }
-        border, bg = colours.get(self._status, ("#e5e7eb", "#fff"))
+        border, bg = colours.get(self._status, (PALETTE['border'], PALETTE['surface']))
         self.setStyleSheet(
-            f"_ParagraphRow {{ border:1px solid #e5e7eb;"
+            f"_ParagraphRow {{ border:1px solid {PALETTE['border']};"
             f" border-left:4px solid {border};"
             f" border-radius:6px; background:{bg}; }}")
 
@@ -271,6 +263,8 @@ class CheckpointManifestDialog(QDialog):
         self.setMinimumSize(820, 640)
         self.resize(960, 720)
         self._build_ui()
+        from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
+        scroll_dialog(self, 960, 720)
 
     def _build_ui(self):
         outer = QVBoxLayout(self)
@@ -286,14 +280,14 @@ class CheckpointManifestDialog(QDialog):
             "you can drop in. When you're done, save the result "
             "as a new draft — your original is left untouched.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;padding-bottom:4px;")
+        intro.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;padding-bottom:4px;")
         outer.addWidget(intro)
 
         # Live counter strip — updates as the user toggles statuses.
         self._counter_label = QLabel("")
         self._counter_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;padding:6px 10px;"
-            "color:#374151;font-size:11px;")
+            f"background:{PALETTE['surface_muted']};border-radius:4px;padding:6px 10px;"
+            f"color:{PALETTE['ink']};font-size:11px;")
         outer.addWidget(self._counter_label)
 
         # Scrollable paragraph list.
@@ -313,7 +307,7 @@ class CheckpointManifestDialog(QDialog):
             empty = QLabel(
                 "<i>(no paragraphs detected — source text is empty "
                 "or whitespace-only)</i>")
-            empty.setStyleSheet("color:#6b7280;padding:20px;")
+            empty.setStyleSheet(f"color:{PALETTE['ink_faint']};padding:20px;")
             scroll_lay.addWidget(empty)
         else:
             ai_cb = (self._on_ask_ai
@@ -333,15 +327,11 @@ class CheckpointManifestDialog(QDialog):
         # Save / Cancel row.
         actions = QHBoxLayout()
         actions.addStretch()
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = stay_plain(QPushButton("Cancel"))  # Save is the coloured one
         cancel_btn.clicked.connect(self.reject)
         actions.addWidget(cancel_btn)
         self._save_btn = QPushButton("✓ Save as new draft…")
-        self._save_btn.setStyleSheet(
-            "QPushButton { background-color:#10b981;color:white;"
-            " padding:6px 14px;border-radius:5px;font-weight:bold; }"
-            "QPushButton:hover { background-color:#059669; }"
-            "QPushButton:disabled { background-color:#86efac; }")
+        make_main(self._save_btn, pad="6px 14px", bold=True)
         self._save_btn.clicked.connect(self._on_save)
         actions.addWidget(self._save_btn)
         outer.addLayout(actions)
@@ -380,9 +370,9 @@ class CheckpointManifestDialog(QDialog):
         emit_count = kept + edited
         self._counter_label.setText(
             f"<b>{len(self._rows)}</b> paragraphs in source · "
-            f"<span style='color:#16a34a;'>kept {kept}</span> · "
-            f"<span style='color:#f59e0b;'>edited {edited}</span> · "
-            f"<span style='color:#dc2626;'>rejected {rejected}</span>"
+            f"<span style='color:{PALETTE['success_ink']};'>kept {kept}</span> · "
+            f"<span style='color:{PALETTE['warning']};'>edited {edited}</span> · "
+            f"<span style='color:{PALETTE['error_ink']};'>rejected {rejected}</span>"
             f"  →  new draft will have <b>{emit_count}</b> paragraphs")
         self._save_btn.setEnabled(emit_count > 0)
 

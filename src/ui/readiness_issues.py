@@ -17,6 +17,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from PyQt6.QtCore import QUrl, pyqtSignal
 from PyQt6.QtWidgets import QSizePolicy, QTextBrowser
 
+from src.ui import kind_html                     # F.15: the kind's words, the writer's kept
+from src.ui.kind_html import mine
 from src.ui.ui_kit import PALETTE, STAGE_COLOURS
 
 MAX_PER_CHECK = 60          # groups shown per check; the rest are counted
@@ -167,11 +169,13 @@ class ChapterIssues(QTextBrowser):
                 f"{len(self.style_sheet)} facts recorded from {chapters} "
                 f"chapter{'s' if chapters != 1 else ''}; each later chapter is read against "
                 f"them. <a href='{self._link('sheet', None)}'>Show the style sheet</a></p>")
+        if ch.chapter_id == rd.BOOK_ROW:
+            from src.ui import final_sweep; parts.append(final_sweep.book_row_html(self))  # 9.1
         if ch.chapter_id not in (rd.BOOK_ROW, rd.OPENING_ROW):
             parts.append(f"<p style='color:{PALETTE['ink_faint']}'>For this chapter's full "
                          "reports (pacing, voice, dialogue and the rest), <b>Run Critique</b> "
                          "below; it is set to this chapter.</p>")
-        self.setHtml("".join(parts))
+        self.setHtml(kind_html.words("".join(parts)))     # F.15: the kind's words
         self._fit()
 
     def show_style_sheet(self) -> None:
@@ -205,7 +209,7 @@ class ChapterIssues(QTextBrowser):
                     f"{_e(f.get('subject', ''))}: {_e(f.get('fact', ''))} · "
                     f"{_e(f.get('chapter', ''))} · "
                     f"<a href='{self._link('sheet-restore', f)}'>put back</a></div>")
-        self.setHtml("".join(parts))
+        self.setHtml(kind_html.words("".join(parts)))     # F.15: the kind's words
         self._fit()
 
     def show_letter(self, titles: Optional[Dict[str, str]] = None) -> None:
@@ -219,14 +223,15 @@ class ChapterIssues(QTextBrowser):
         back = (f"<div style='color:{PALETTE['ink_faint']}'>"
                 f"<a href='{self._link('all', None)}'>back to the checks</a> · "
                 f"<a href='{self._link('letter-write', None)}'>write it again</a></div>")
-        self.setHtml(to_html(self.letter, getattr(self, "_titles", {}) or {},
-                             lambda cid: self._link("chapter", cid), PALETTE) + back)
+        self.setHtml(kind_html.words(to_html(self.letter, getattr(self, "_titles", {}) or {},
+                                             lambda cid: self._link("chapter", cid), PALETTE)
+                                     + back))                     # F.15: the kind's words
         self._fit()
 
     def show_message(self, text: str) -> None:
         self._chapter = None
         self._links = []
-        self.setHtml(f"<p style='color:{PALETTE['ink_faint']}'><i>{_e(text)}</i></p>")
+        self.setHtml(kind_html.words(f"<p style='color:{PALETTE['ink_faint']}'><i>{_e(text)}</i></p>"))
         self._fit()
 
     def _check_html(self, name: str, result, text: Optional[str], ch) -> str:
@@ -355,7 +360,7 @@ class ChapterIssues(QTextBrowser):
             if len(group) > 1 else ""
         bits = []
         if name == "overdescribed":
-            bits.append(f"“{_e(first.text)}”{times}")
+            bits.append(f"“{mine(_e(first.text))}”{times}")
             bits.append(f"<br><span style='color:{PALETTE['ink_soft']}'>{_e(first.reason)}</span>")
             if first.suggestions:
                 bits.append(f"<br><span style='color:{PALETTE['ink_faint']}'>A trim: "
@@ -365,8 +370,8 @@ class ChapterIssues(QTextBrowser):
             return "".join(bits) + where
         kind = {"spelling": "Spelling", "grammar": "Grammar"}.get(first.kind, "")
         showable = self._showable(first, ch)
-        shown = (f"<a href='{self._link('show', first)}'><b>{_e(first.text)}</b></a>"
-                 if showable else f"<b>{_e(first.text)}</b>")
+        shown = (f"<a href='{self._link('show', first)}'><b>{mine(_e(first.text))}</b></a>"
+                 if showable else f"<b>{mine(_e(first.text))}</b>")
         bits.append(f"{shown}{times} "
                     + (f"<span style='color:{PALETTE['ink_faint']}'>{_e(kind)}</span>"
                        if kind else ""))
@@ -376,9 +381,9 @@ class ChapterIssues(QTextBrowser):
         sentence = _sentence(text, first.start, first.end)
         if sentence:
             before, word, after = sentence
-            bits.append(f"<br><span style='color:{PALETTE['ink_soft']}'>…{_e(before)}"
-                        f"<b style='background:{PALETTE['primary_tint']}'>{_e(word)}</b>"
-                        f"{_e(after)}…</span>")
+            bits.append(f"<br><span style='color:{PALETTE['ink_soft']}'>…{mine(_e(before))}"
+                        f"<b style='background:{PALETTE['primary_tint']}'>{mine(_e(word))}</b>"
+                        f"{mine(_e(after))}…</span>")
         if first.verdict == "problem" and first.note:
             bits.append(f"<br><span style='color:{PALETTE['ink_soft']}'>The model: {_e(first.note)}"
                         "</span>")
@@ -455,6 +460,8 @@ class ChapterIssues(QTextBrowser):
             self.letter_requested.emit(kind[7:])
         elif kind == "chapter":
             self.chapter_requested.emit(item)
+        elif kind.startswith("sweep-"):            # the final sweep (9.1)
+            from src.ui import final_sweep; final_sweep.on_issues_link(self, kind, item)
         elif kind.startswith("sheet-"):
             self.sheet_change_requested.emit(kind[6:], item)
         elif kind == "fact":

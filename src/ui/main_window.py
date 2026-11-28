@@ -3001,6 +3001,8 @@ class MainWindow(QMainWindow):
         super().__init__()
         from src.ui.store_notice import install as _install_store_notice
         _install_store_notice(self)  # tell the writer if a stored file is unreadable
+        from src.ui.model_notice import install as _install_model_notice
+        _install_model_notice(self)  # V.6: a task's server didn't answer (status bar)
 
         self.current_project: Optional[WriterProject] = None
         self._loading_project = False  # Guard against auto-save during load
@@ -3272,6 +3274,7 @@ class MainWindow(QMainWindow):
 
         # Connect attributions tab jump signal
         self.attributions_tab.jump_to_annotation.connect(self._jump_to_annotation)
+        self.attributions_tab.sources_changed.connect(self._on_annotations_changed)  # F.7
 
         # Add tabs with icons for visual appeal
         self.tab_widget.addTab(self.manuscript_editor, f"{get_icon('manuscript')} Write")
@@ -3550,6 +3553,7 @@ class MainWindow(QMainWindow):
         export_docx_action = QAction("Export as &Word Document", self)
         export_docx_action.triggered.connect(lambda: self._export_manuscript("docx"))
         export_menu.addAction(export_docx_action)
+        from src.ui import script_export_ui; script_export_ui.install(self, export_menu, export_publisher_action)  # F.11
         from src.ui import export_route; export_route.install(self, export_menu)   # 9.2
 
         export_menu.addSeparator()
@@ -3762,6 +3766,10 @@ class MainWindow(QMainWindow):
         self.manuscript_editor.content_changed.connect(self._on_content_changed)
         self.prose_profile_widget.content_changed.connect(self._on_content_changed)
         from src.ui import prose_profile_chapter; prose_profile_chapter.install(self)   # this chapter's measures
+        from src.ui import kind_words; kind_words.install(self)        # F.1: the kind's words
+        from src.ui import kind_checks_ui; kind_checks_ui.install(self)  # F.2: checks by kind
+        from src.ui import runtime_ui; runtime_ui.install(self)          # F.3: minutes and targets
+        from src.ui import people_timeline_ui; people_timeline_ui.install(self)  # F.9: People, Timeline
         self.agent_manager.content_changed.connect(self._on_content_changed)   # pen name (9.2)
 
         # Plot tab's Discuss-with-AI: hand it a context provider that
@@ -3892,17 +3900,15 @@ class MainWindow(QMainWindow):
         if self.current_project and not self._confirm_unsaved_changes():
             return
 
-        from PyQt6.QtWidgets import QInputDialog
+        from src.ui import new_project_box                   # F.1: name and kind
+        project_name, kind = new_project_box.ask(self)
 
-        project_name, ok = QInputDialog.getText(
-            self, "New Project", "Enter project name:"
-        )
-
-        if ok and project_name:
+        if project_name:
             self.current_project = WriterProject(
                 name=project_name,
                 manuscript=Manuscript(title=project_name)
             )
+            new_project_box.set_kind(self.current_project, kind)
             self._load_project_into_ui()
             self.project_name_label.setText(project_name)
             self.statusBar().showMessage(f"Created new project: {project_name}")
@@ -4135,9 +4141,10 @@ class MainWindow(QMainWindow):
                     pass
                 return
             try:
+                from src.models.project_kind import title_name
                 self.setWindowTitle(
                     f"Writer Platform - "
-                    f"{self.current_project.name}")
+                    f"{title_name(self.current_project)}")
             except Exception:
                 pass
         finally:
@@ -7323,6 +7330,7 @@ class MainWindow(QMainWindow):
             self.image_generator.set_plot_events([])
         self.agent_manager.load_data(self.current_project.agent_contacts)
         self.agent_manager.set_project(self.current_project)  # publishing route (1.1)
+        self.prose_profile_widget.set_project(self.current_project)   # F.1: Kind row
         self.prose_profile_widget.load_data(self.current_project.prose_profile)
         self.attributions_tab.set_manuscript(self.current_project.manuscript)
 
@@ -7885,7 +7893,8 @@ class MainWindow(QMainWindow):
         """Handle content changes in any widget."""
         # Mark project as modified
         if self.current_project:
-            window_title = f"Writer Platform - {self.current_project.name}*"
+            from src.models.project_kind import title_name
+            window_title = f"Writer Platform - {title_name(self.current_project)}*"
             self.setWindowTitle(window_title)
 
             # Update characters in image generator when characters change
@@ -14419,7 +14428,8 @@ class MainWindow(QMainWindow):
         except Exception as e:
             print(f"[export] collect failed: {e}")
         manuscript = self.current_project.manuscript
-        if not manuscript.chapters:
+        from src.ui import export_choice                          # F.14
+        if not export_choice.has_content(self.current_project):
             QMessageBox.warning(
                 self, "No Content",
                 "This project has no chapters to export.")
@@ -14437,6 +14447,7 @@ class MainWindow(QMainWindow):
         if not dlg.exec():
             return
         scope = dlg.scope()
+        manuscript = getattr(dlg.picked(), "manuscript", None) or manuscript   # F.14
         fmt = dlg.fmt()
         ext = dlg.extension()
 
@@ -14476,8 +14487,8 @@ class MainWindow(QMainWindow):
         if ok:
             notify.done(
                 self, "Export Successful",
-                f"Exported {len(chapters)} "
-                f"chapter{'s' if len(chapters) != 1 else ''} to:\n"
+                f"Exported {export_choice.chapter_count(chapters)} "
+                f"chapter{'s' if export_choice.chapter_count(chapters) != 1 else ''} to:\n"
                 f"{file_path}", path=file_path)
         else:
             QMessageBox.critical(
@@ -14487,7 +14498,10 @@ class MainWindow(QMainWindow):
 
     def _export_manuscript(self, format_type: str):
         """Export manuscript in specified format."""
-        if not self.current_project or not self.current_project.manuscript.chapters:
+        from src.ui import export_choice, script_export_ui        # F.14; F.11
+        if script_export_ui.takes(self.current_project, format_type):
+            return script_export_ui.export(self)                  # F.11: Script or Transcript
+        if not export_choice.has_content(self.current_project):
             QMessageBox.warning(
                 self,
                 "No Content",
@@ -14497,6 +14511,9 @@ class MainWindow(QMainWindow):
 
         # Collect current manuscript data
         self._collect_project_data()
+        choice = export_choice.choose(self, self.current_project, format_type)  # F.14
+        if choice is None:
+            return
 
         # Determine file extension and filter
         extensions = {
@@ -14509,7 +14526,7 @@ class MainWindow(QMainWindow):
         ext, file_filter = extensions.get(format_type, ("docx", "Word Documents (*.docx)"))
 
         # Get output file path
-        default_name = f"{self.current_project.manuscript.title}.{ext}"
+        default_name = f"{choice.title}.{ext}"
         file_path, _ = QFileDialog.getSaveFileName(
             self,
             f"Export Manuscript - {format_type.replace('_', ' ').title()}",
@@ -14521,7 +14538,7 @@ class MainWindow(QMainWindow):
             return
 
         # Export manuscript
-        exporter = ManuscriptExporter(self.current_project.manuscript)
+        exporter = ManuscriptExporter(choice.manuscript)
 
         try:
             success = False
@@ -14530,9 +14547,8 @@ class MainWindow(QMainWindow):
             elif format_type == "barnes_noble":
                 success = exporter.export_for_barnes_noble(file_path)
             elif format_type == "publisher":
-                from src.ui.export_route import kind_label                # 9.2
                 success = exporter.export_publisher_ready(  # D.13b: marked scenes get "#"
-                    file_path, kind=kind_label(self.current_project), project=self.current_project)
+                    file_path, kind=choice.call, project=self.current_project)  # F.14: its word
             elif format_type == "docx":
                 success = exporter.export_to_docx(file_path)
 

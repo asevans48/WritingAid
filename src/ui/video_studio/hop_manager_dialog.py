@@ -49,12 +49,17 @@ class HopManagerDialog(QDialog):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
         scene_label = (self._scene.name if self._scene else "scene")
-        layout.addWidget(QLabel(
-            f"<b>{scene_label}</b><br>"
+        # The scene's name is a title: one line, shortened with … when
+        # the window is narrow; the explanation under it wraps (U.3b).
+        from src.ui.ui_kit import ElidedLabel
+        layout.addWidget(ElidedLabel(f"<b>{scene_label}</b>"))
+        about = QLabel(
             "Hops are directed edges between scene cards. The "
             "stitcher walks them in BFS order when assembling a "
             "chapter deck, so the order you set here controls "
-            "playback sequence."))
+            "playback sequence.")
+        about.setWordWrap(True)
+        layout.addWidget(about)
 
         # ── Outgoing hops ────────────────────────────────────────
         out_box = QGroupBox("Outgoing hops (this scene → …)")

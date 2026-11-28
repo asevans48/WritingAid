@@ -67,6 +67,8 @@ class Checker:
             pf.LanguageToolEngine.ensure_started = lambda self: False
         import src.ai.word_suggest as ws
         ws.get_llm = lambda: None               # the editor's own background review stays off
+        from src.utils import spelling_auto
+        spelling_auto.set_for_session("auto")   # spelling as a new project gets it (P.5)
         from src.ui.enhanced_text_editor import CheckMode
         self.CheckMode = CheckMode
         self._editor = None

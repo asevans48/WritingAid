@@ -1,0 +1,332 @@
+{
+ "about": "Hand-marked nonfiction passages for the unsourced-claim check (piece F.8). Original text written for the benchmark in the manner of local news, features, columns and a true-story podcast; no real article is copied and none comes from the writer's projects. Each passage has a kind (journalism, editorial_series, podcast) and, in 'links', the words that are pointed at a source (F.7's links), as the writer would have linked them. Each mark names the kind 'claim', a snippet of the passage, and whether a flag there would be RIGHT (flag: true: a sentence stating a checkable fact, figure, date, quote or allegation that has no source attached and that an editor or a fact-checker would ask the source of) or WRONG (flag: false: common knowledge, an opinion, a figure of speech, a sentence whose source is linked, or the writer's own first-hand account). The passages are fully marked: a claim flag that matches no mark counts as wrong. Marks with 'plain': true are claims a pattern cannot see (no figure, date, quote or signal word); they measure what the scan misses and what a model adds. Scored by scripts/score_claims.py. The marks are a draft by the session that built F.8, for the writer to review. Passages with 'people' (added by F.9) name the project's People: a one-word name from them counts as a named person.",
+ "status": "draft — to be reviewed by the writer",
+ "passages": [
+  {
+   "id": "council-vote",
+   "kind": "journalism",
+   "text": "The city council voted 5–2 on Tuesday to sell the reservoir to a private operator, ending ninety years of public ownership.\n“We had no choice,” said Mayor Ana Ruiz.\nThe sale is worth $40 million, the largest in the county's history.",
+   "links": ["said Mayor Ana Ruiz"],
+   "marks": [
+    {"kind": "claim", "text": "voted 5–2 on Tuesday", "flag": true, "why": "The vote and the ninety years: from the minutes or a clerk; no source attached."},
+    {"kind": "claim", "text": "We had no choice", "flag": false, "why": "The quote's sentence is linked to Mayor Ruiz."},
+    {"kind": "claim", "text": "$40 million, the largest", "flag": true, "why": "A figure and a superlative with no source."}
+   ]
+  },
+  {
+   "id": "council-vote-sourced",
+   "kind": "journalism",
+   "text": "The contract runs for forty years, according to a copy seen by this newspaper.\nUnder its terms the operator may raise rates by up to 6 percent a year.\nThe council's own audit found the reservoir lost $1.2 million in 2024.",
+   "links": ["The contract runs for forty years", "may raise rates by up to 6 percent", "The council's own audit"],
+   "marks": [
+    {"kind": "claim", "text": "forty years", "flag": false, "why": "Linked to the contract."},
+    {"kind": "claim", "text": "6 percent", "flag": false, "why": "Linked to the contract."},
+    {"kind": "claim", "text": "$1.2 million", "flag": false, "why": "Linked to the audit."}
+   ]
+  },
+  {
+   "id": "well-test",
+   "kind": "journalism",
+   "text": "Tests at the Miller Road well found nitrate levels of 14 milligrams per litre, above the federal limit of 10.\nResidents were not told until March 3, 2025.\nThe water looked clear, and most people kept drinking it.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "14 milligrams per litre", "flag": true, "why": "A test result and a legal limit: from the lab report and the regulation."},
+    {"kind": "claim", "text": "March 3, 2025", "flag": true, "why": "When residents were told is a checkable fact."},
+    {"kind": "claim", "text": "most people kept drinking it", "flag": true, "plain": true, "why": "A claim about what residents did, with no pattern to find it."}
+   ]
+  },
+  {
+   "id": "allegation-named",
+   "kind": "journalism",
+   "text": "Councillor Dana Shaw accused the mayor's office of hiding the audit from the public.\nThe office denies it.\nThe audit was finished in January 2025 but not published until June.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "Councillor Dana Shaw accused", "flag": true, "why": "A named allegation: who said it, where, and is there a record?"},
+    {"kind": "claim", "text": "The office denies it", "flag": true, "plain": true, "why": "A denial needs its source as much as the charge does."},
+    {"kind": "claim", "text": "January 2025", "flag": true, "why": "Dates of the audit: from the audit itself or the records office."}
+   ]
+  },
+  {
+   "id": "allegation-sourced",
+   "kind": "journalism",
+   "text": "In a sworn statement, former treasurer Paul Vance said he was told to move the money “before anyone asks questions.”\nVance was charged with fraud in 2023; the case was dropped.",
+   "links": ["In a sworn statement", "Vance was charged with fraud in 2023"],
+   "marks": [
+    {"kind": "claim", "text": "before anyone asks questions", "flag": false, "why": "Linked to the sworn statement."},
+    {"kind": "claim", "text": "charged with fraud in 2023", "flag": false, "why": "Linked to the court record."}
+   ]
+  },
+  {
+   "id": "studies-show",
+   "kind": "editorial_series",
+   "text": "Studies show that children who walk to school do better in class.\nI walked to school every day, and I hated it.\nThe city should still build the footpath.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "Studies show", "flag": true, "why": "Which studies? The classic unsourced claim."},
+    {"kind": "claim", "text": "I walked to school", "flag": false, "why": "The columnist's own life."},
+    {"kind": "claim", "text": "should still build", "flag": false, "why": "An opinion."}
+   ]
+  },
+  {
+   "id": "opinion-superlatives",
+   "kind": "editorial_series",
+   "text": "This is the worst decision the council has made, and the best argument yet for an elected water board.\nNobody voted for a private reservoir.\nWe deserve better than this.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "the worst decision", "flag": false, "why": "A judgement, not a fact."},
+    {"kind": "claim", "text": "Nobody voted for a private reservoir", "flag": false, "why": "Rhetoric (no election offered it), not a checkable claim."},
+    {"kind": "claim", "text": "We deserve better", "flag": false, "why": "Opinion."}
+   ]
+  },
+  {
+   "id": "common-knowledge",
+   "kind": "editorial_series",
+   "text": "Water boils at a lower temperature on a mountain.\nThe Second World War ended in 1945, and the dam was the first big project after it.\nEveryone in the valley remembers the flood.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "ended in 1945", "flag": false, "why": "Common knowledge (the sentence's other claim, about the dam, is separate below)."},
+    {"kind": "claim", "text": "the dam was the first big project", "flag": true, "plain": true, "why": "That the dam was the first big project after the war is a claim about local history."},
+    {"kind": "claim", "text": "Everyone in the valley remembers", "flag": false, "why": "A figure of speech."}
+   ]
+  },
+  {
+   "id": "memoir-numbers",
+   "kind": "editorial_series",
+   "text": "I have written this column for twelve years.\nI must have driven that road a hundred times, and I still miss the turn.\nFor the first time in years, I cried at a council meeting.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "twelve years", "flag": false, "why": "The columnist's own record, not a claim to source."},
+    {"kind": "claim", "text": "a hundred times", "flag": false, "why": "A figure of speech."},
+    {"kind": "claim", "text": "For the first time in years", "flag": false, "why": "The writer's own feeling."}
+   ]
+  },
+  {
+   "id": "budget-figures",
+   "kind": "journalism",
+   "text": "The school district's budget for next year is $86.4 million, up 3.1% from this year.\nTeacher salaries make up about two thirds of it.\nThe board will vote on it in May.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "$86.4 million, up 3.1%", "flag": true, "why": "Budget figures: from the district's budget document."},
+    {"kind": "claim", "text": "two thirds of it", "flag": true, "plain": true, "why": "A share of the budget, written in words."},
+    {"kind": "claim", "text": "vote on it in May", "flag": true, "plain": true, "why": "The date of a vote: from the board's agenda."}
+   ]
+  },
+  {
+   "id": "feature-scene",
+   "kind": "journalism",
+   "text": "At first light the lake is the colour of slate.\nWalt Hensley, 71, has fished from the same rock for 30 years.\n“It used to be full of trout,” he says, “and now it's full of weed.”",
+   "links": ["“It used to be full of trout,” he says"],
+   "marks": [
+    {"kind": "claim", "text": "At first light", "flag": false, "why": "Scene-setting the reporter saw."},
+    {"kind": "claim", "text": "30 years", "flag": true, "why": "How long he has fished there: from him, but no source is attached to this sentence."},
+    {"kind": "claim", "text": "It used to be full of trout", "flag": false, "why": "Linked to Walt Hensley."}
+   ]
+  },
+  {
+   "id": "according-to",
+   "kind": "journalism",
+   "text": "According to neighbours, the house stood empty for most of 2024.\nThe owner could not be reached.\nA sign on the gate reads “No entry by order of the court.”",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "According to neighbours", "flag": true, "why": "Credited in the text to unnamed neighbours; no source attached."},
+    {"kind": "claim", "text": "could not be reached", "flag": false, "why": "The reporter's own attempt."},
+    {"kind": "claim", "text": "No entry by order of the court", "flag": false, "why": "The reporter read the sign; quoting a sign is first-hand."}
+   ]
+  },
+  {
+   "id": "record-and-first",
+   "kind": "journalism",
+   "text": "Turnout reached a record 61 percent, the highest in the state since 1992.\nShe became the first woman to lead the county board.\nThe count took two days.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "a record 61 percent", "flag": true, "why": "A figure and a superlative: from the elections office."},
+    {"kind": "claim", "text": "the first woman to lead", "flag": true, "why": "A 'first' needs a source."},
+    {"kind": "claim", "text": "The count took two days", "flag": true, "plain": true, "why": "A checkable fact (two days, in words)."}
+   ]
+  },
+  {
+   "id": "record-player",
+   "kind": "editorial_series",
+   "text": "My father put on a record and turned the volume up.\nHe was the only one in the house who liked jazz.\nThe last time I heard that song, I was nine.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "put on a record", "flag": false, "why": "A record on a turntable."},
+    {"kind": "claim", "text": "the only one in the house", "flag": false, "why": "Family memory."},
+    {"kind": "claim", "text": "The last time I heard", "flag": false, "why": "Memory."}
+   ]
+  },
+  {
+   "id": "percent-words",
+   "kind": "journalism",
+   "text": "Forty percent of the wells tested were above the limit.\nThe state has 1,250 registered wells in the valley.\nNone of the owners was told.",
+   "links": ["The state has 1,250 registered wells"],
+   "marks": [
+    {"kind": "claim", "text": "Forty percent of the wells", "flag": true, "why": "A share from a test programme: which one?"},
+    {"kind": "claim", "text": "1,250 registered wells", "flag": false, "why": "Linked to the state register."},
+    {"kind": "claim", "text": "None of the owners was told", "flag": true, "plain": true, "why": "A claim about notice, with no pattern."}
+   ]
+  },
+  {
+   "id": "officials-said",
+   "kind": "journalism",
+   "text": "Officials said the pipe had been inspected in 2019.\nIt burst on Sunday night, flooding three streets.\nCrews worked through the night.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "Officials said", "flag": true, "why": "Which officials? Credited in the text, nothing attached."},
+    {"kind": "claim", "text": "flooding three streets", "flag": true, "plain": true, "why": "How many streets flooded is a fact to source."},
+    {"kind": "claim", "text": "Crews worked through the night", "flag": false, "why": "Seen by the reporter; minor."}
+   ]
+  },
+  {
+   "id": "podcast-true",
+   "kind": "podcast",
+   "text": "[MUSIC: low drone]\nNARRATOR: On the night of March 9, every light on Harbour Road went out at once.\nHOST: Police logged 14 calls in the first hour.\n[NOTE: source? the police log]\nHOST: By morning, Walt Hensley was missing.",
+   "links": ["Police logged 14 calls in the first hour"],
+   "marks": [
+    {"kind": "claim", "text": "March 9", "flag": true, "why": "The date of the blackout: from the utility or the police."},
+    {"kind": "claim", "text": "14 calls", "flag": false, "why": "Linked to the police log."},
+    {"kind": "claim", "text": "source? the police log", "flag": false, "why": "A note cue, not spoken (F.4)."},
+    {"kind": "claim", "text": "Walt Hensley was missing", "flag": true, "plain": true, "why": "That he was missing by morning needs a source."}
+   ]
+  },
+  {
+   "id": "questions",
+   "kind": "editorial_series",
+   "text": "Who decided that $40 million was a fair price?\nWhy was the audit kept quiet until June?\nThe council owes us an answer.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "Who decided", "flag": false, "why": "A question (the figure was sourced in the news story it answers)."},
+    {"kind": "claim", "text": "Why was the audit", "flag": false, "why": "A question."},
+    {"kind": "claim", "text": "owes us an answer", "flag": false, "why": "Opinion."}
+   ]
+  },
+  {
+   "id": "scare-quotes-title",
+   "kind": "editorial_series",
+   "text": "The so-called “reform” was nothing of the kind.\nThe report, “Water for All,” was never read aloud.\nIt sat on a shelf.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "reform", "flag": false, "why": "A scare quote."},
+    {"kind": "claim", "text": "Water for All", "flag": false, "why": "A title (three words)."},
+    {"kind": "claim", "text": "never read aloud", "flag": true, "plain": true, "why": "That it was never read at a meeting is checkable."}
+   ]
+  },
+  {
+   "id": "long-quote-unlinked",
+   "kind": "journalism",
+   "text": "“The operator will set the price, and we will have no say in it,” said Tom Ellery, who chairs the residents' group.\nEllery has lived in the valley since 1988.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "The operator will set the price", "flag": true, "why": "A quote with no source attached (the interview, the meeting?)."},
+    {"kind": "claim", "text": "since 1988", "flag": true, "why": "A date about a named person."}
+   ]
+  },
+  {
+   "id": "embezzled",
+   "kind": "journalism",
+   "text": "Prosecutors say Karen Holt embezzled more than $300,000 from the charity between 2019 and 2022.\nHolt has pleaded not guilty.",
+   "links": ["Holt has pleaded not guilty"],
+   "marks": [
+    {"kind": "claim", "text": "Karen Holt embezzled", "flag": true, "why": "A named allegation and a figure: the charge sheet is the source."},
+    {"kind": "claim", "text": "pleaded not guilty", "flag": false, "why": "Linked to the court record."}
+   ]
+  },
+  {
+   "id": "clean-feature",
+   "kind": "journalism",
+   "text": "The path down to the shore is steep and the steps are worn.\nGulls sit on the railing and do not move when you pass.\nAt the bottom, the tide is out and the boats lie on their sides in the mud.",
+   "links": [],
+   "marks": [
+
+   ]
+  },
+  {
+   "id": "clean-column",
+   "kind": "editorial_series",
+   "text": "I like the town at this hour, before the shops open.\nThe baker waves.\nThere is a kind of peace in a place that knows what it is, and I hope we keep it.",
+   "links": [],
+   "marks": [
+
+   ]
+  },
+  {
+   "id": "clean-sourced",
+   "kind": "journalism",
+   "text": "The utility said the outage began at 9:42 p.m. and lasted six hours.\nIn a statement, it blamed a fault at the Bay Street substation.",
+   "links": ["The utility said the outage began", "In a statement, it blamed a fault"],
+   "marks": [
+
+   ]
+  },
+  {
+   "id": "times-and-rooms",
+   "kind": "journalism",
+   "text": "The hearing starts at 10 a.m. in Room 204 of the county building.\nIt is open to the public.\nBring photo ID.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "The hearing starts", "flag": false, "why": "A notice, not a claim to source."}
+   ]
+  },
+  {
+   "id": "years-ago",
+   "kind": "editorial_series",
+   "text": "Twenty years ago this valley had three dairies.\nNow it has none, and the barns are holiday lets.\nThat is not progress.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "had three dairies", "flag": true, "plain": true, "why": "A checkable count (three dairies, in words; 'twenty years ago' alone is not a figure)."},
+    {"kind": "claim", "text": "That is not progress", "flag": false, "why": "Opinion."}
+   ]
+  },
+  {
+   "id": "hundreds-protest",
+   "kind": "journalism",
+   "text": "Hundreds of residents marched to city hall on Saturday.\nOrganisers put the crowd at 2,000; police said about 800.\nThe march passed off peacefully.",
+   "links": ["police said about 800"],
+   "marks": [
+    {"kind": "claim", "text": "Hundreds of residents", "flag": true, "why": "A crowd figure with no source."},
+    {"kind": "claim", "text": "2,000", "flag": false, "why": "The sentence's police figure is linked; the organisers' figure is in the same sentence (a finer link would be better, but the sentence has a source)."},
+    {"kind": "claim", "text": "passed off peacefully", "flag": false, "why": "Seen by the reporter."}
+   ]
+  },
+  {
+   "id": "reportedly",
+   "kind": "journalism",
+   "text": "The operator reportedly offered the mayor a seat on its board.\nThe mayor's office did not reply to questions.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "reportedly offered", "flag": true, "why": "'Reportedly': reported by whom?"},
+    {"kind": "claim", "text": "did not reply", "flag": false, "why": "The reporter's own attempt."}
+   ]
+  },
+  {
+   "id": "people-surname",
+   "kind": "journalism",
+   "people": ["Dana Shaw"],
+   "text": "Shaw accused the clerk of shredding the minutes.\nThe meeting ran late, and the room emptied before ten.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "Shaw accused the clerk", "flag": true, "why": "An allegation against a named person from People, with no source attached."}
+   ]
+  },
+  {
+   "id": "people-surname-linked",
+   "kind": "journalism",
+   "people": ["Ana Ruiz"],
+   "text": "Ruiz denied that she misled the council, she told this newspaper.\nShe left the building by the side door.",
+   "links": ["she told this newspaper"],
+   "marks": [
+    {"kind": "claim", "text": "Ruiz denied that she misled", "flag": false, "why": "The sentence is linked to its source (the interview)."}
+   ]
+  },
+  {
+   "id": "people-first-name",
+   "kind": "podcast",
+   "people": ["Marcus Bell"],
+   "text": "HOST: Marcus lied to the investigators, his brother says.\nHOST: We drove out to the farm the next morning.",
+   "links": [],
+   "marks": [
+    {"kind": "claim", "text": "Marcus lied to the investigators", "flag": true, "why": "An allegation against a person from People; the brother is not a linked source."}
+   ]
+  }
+ ]
+}

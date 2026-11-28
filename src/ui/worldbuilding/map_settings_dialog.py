@@ -22,6 +22,8 @@ class MapSettingsDialog(QDialog):
         self.setWindowTitle("Map Settings")
         self.resize(500, 600)
         self._init_ui()
+        from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
+        scroll_dialog(self, 500, 680)
         self._load_settings()
 
     def _init_ui(self):

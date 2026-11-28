@@ -52,6 +52,34 @@ def _share_languagetool_program() -> None:
 _share_languagetool_program()
 
 
+def _drop_deleted_tasks() -> None:
+    """Forget background tasks whose Qt object is gone."""
+    try:
+        from PyQt6 import sip
+        from src.ui import background
+    except Exception:
+        return
+    for task in list(background._RUNNING):
+        if sip.isdeleted(task):
+            background._RUNNING.discard(task)
+
+
+@pytest.fixture(autouse=True)
+def _no_deleted_background_tasks():
+    """Some fixtures make the QApplication as a local
+    (``QApplication.instance() or QApplication([])``) and drop it at
+    teardown. When such a file runs first, the application is destroyed
+    after each test, and with it any finished background Task still held in
+    ``background._RUNNING`` (its "finished, let go" message never
+    delivered, as no events ran). A later test that waits on ``_RUNNING``
+    then failed with "wrapped C/C++ object of type Task has been deleted".
+    The app keeps one QApplication for its whole life, so this happens only
+    in tests: forget such tasks before and after every test."""
+    _drop_deleted_tasks()
+    yield
+    _drop_deleted_tasks()
+
+
 @pytest.fixture(autouse=True)
 def _isolated_critique_history(tmp_path, monkeypatch):
     """Critique runs record history; keep it out of the user's home folder."""
@@ -107,10 +135,13 @@ def _isolated_window_geometry(tmp_path, monkeypatch):
 def _american_spelling_by_default():
     """The British / period spelling settings start off in every test (and
     never read the writer's real settings)."""
+    from src.utils import spelling_auto
     from src.utils import spelling_varieties as sv
     sv.set_for_session(False, False)
+    spelling_auto.set_for_session(None)          # each project's own (P.5)
     yield
     sv.set_for_session(False, False)
+    spelling_auto.set_for_session(None)
 
 
 @pytest.fixture(autouse=True)
@@ -210,3 +241,33 @@ def _isolated_voice_groups(tmp_path, monkeypatch):
     theirs in a temporary folder."""
     import src.data.voice_groups_store as vgs
     monkeypatch.setattr(vgs, "groups_path", lambda: tmp_path / "voice_groups.json")
+
+
+@pytest.fixture(autouse=True)
+def _no_project_kind_left_over(tmp_path, monkeypatch):
+    """The open project's kind and words (F.1) start empty in every test (no
+    project is current, so every screen shows a Novel's words), and the
+    kind's side files (``kind.json``, ``sources.json``, written by later
+    phase F pieces) go to a temporary folder for an unsaved project."""
+    from src.models import project_kind as pk
+    for name in ("kind_path", "sources_path"):
+        original = getattr(pk, name)
+
+        def path(project, _o=original, _n=name):
+            if getattr(project, "project_path", ""):
+                return _o(project)
+            return tmp_path / "project_kind" / f"{_n}.json"
+        monkeypatch.setattr(pk, name, path)
+    pk.set_current(None)
+    try:
+        from src.ui import kind_words
+        kind_words._STATE["active"] = False
+    except Exception:
+        pass
+    yield
+    pk.set_current(None)
+    try:
+        from src.ui import kind_words
+        kind_words._STATE["active"] = False
+    except Exception:
+        pass

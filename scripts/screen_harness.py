@@ -154,13 +154,306 @@ for _name, _tab in LEFT_OFF_SCREENS.items():
                               "tab shown (D.13c)")
 SCREENS["feedback_sources"] = ("panel", "Write side panel: Feedback with sample items from the "
                                         "Companion, the Critique and the Improve window (D.13c)")
+# Added by U.3b's second session: windows that open on something (a deck,
+# a scene, a training database, a chapter …), each built on a sample in a
+# scratch folder (``harness_windows.py``): no model, no network, nothing
+# of the writer's. Drawn and counted; their counts joined the baseline as
+# found (27 Nov 2026).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness_windows  # noqa: E402
+
+WINDOW_SCREENS = harness_windows.WINDOWS
+for _name, (_where, _make) in WINDOW_SCREENS.items():
+    SCREENS[_name] = ("dialog", f"{_where} (sample; U.3b, second session)")
+# Added by 9.1: the final sweep under way (Write with the Companion's card at
+# copyedit, on a three-chapter sample, no model) and the Critique's record
+# of what a sweep changed (a sample record). Drawn, not counted ("write",
+# "companion" and "critique" are counted).
+FINAL_SWEEP_SCREENS = {
+    "final_sweep": "Write during the final sweep: the Companion's card at copyedit, "
+                   "“chapter 1 of 3, … left in the book” (9.1)",
+    "final_sweep_end": "Write at the end of the final sweep: what is still left, and "
+                       "what changed (9.1)",
+    "final_sweep_record": "Critique ▸ Whole manuscript ▸ What the last sweep changed, on a "
+                          "sample record (9.1)"}
+for _name, _what in FINAL_SWEEP_SCREENS.items():
+    SCREENS[_name] = ("page", _what)
+# Added by F.1: each kind other than Novel on the screens whose words it
+# changes (Write with the tree and the Companion's card, and the Prose
+# Profile's Kind row), the Kind row with its words open, and the New Project
+# box. Drawn, not counted: a Novel's are "write", "write_tree" and
+# "prose_profile"; each kind's counts are reported beside them ("kinds"),
+# not against the baseline.
+KINDS_DRAWN = ("video_series", "podcast", "editorial_series", "journalism")
+KIND_SCREENS = {f"kind_write_{k}": k for k in KINDS_DRAWN}
+KIND_SCREENS.update({f"kind_profile_{k}": k for k in KINDS_DRAWN})
+KIND_SCREENS.update({"kind_profile_words": "podcast", "new_project": "novel"})
+for _name, _k in KIND_SCREENS.items():
+    SCREENS[_name] = ("page", "File ▸ New Project: the name and the kind (F.1)"
+                      if _name == "new_project" else
+                      f"Prose Profile with the Kind row's words open, a {_k} (F.1)"
+                      if _name == "kind_profile_words" else
+                      f"{'Write with the tree' if 'write' in _name else 'Prose Profile'}, "
+                      f"a {_k.replace('_', ' ')} project: its words (F.1)")
+# Added by F.14: what to export and what to call it, on a project with
+# novellas (the Export menu's box with the open manuscript, one novella and
+# a compilation chosen; File ▸ Export Chapter / Book with the same choice; a
+# Podcast's box in its words) and the Publishing tab's routes with the word
+# each title page says. Drawn, not counted ("publishing" is counted).
+EXPORT_SCREENS = {
+    "export_choice": "Export ▸ Publisher Ready in a project with novellas: the open "
+                     "manuscript chosen (F.14)",
+    "export_choice_one": "Export ▸ Publisher Ready: one novella on its own (F.14)",
+    "export_choice_all": "Export ▸ Publisher Ready: the whole project as a compilation, "
+                         "its order and title (F.14)",
+    "export_document_novellas": "File ▸ Export Chapter / Book in a project with novellas, "
+                                "the compilation chosen (F.14)",
+    "export_choice_podcast": "Export ▸ Publisher Ready in a Podcast with seasons: its words "
+                             "(F.14)",
+    "publishing_called": "Publishing tab with novellas: each manuscript's route and what "
+                         "its title page calls it (F.14)",
+    # Added by F.12: Export ▸ Export Article's box (the open part first).
+    "export_article": "Export ▸ Export Article, Journalism with one series: the open article "
+                      "or the whole series (F.12)",
+    "export_article_series": "Export ▸ Export Article, an Editorial series with two series: "
+                             "the open part, the open series, another, or all (F.12)"}
+for _name, _what in EXPORT_SCREENS.items():
+    SCREENS[_name] = ("page", _what)
+# Added by F.2: the Prose Profile with its Checks list open, for a Novel and
+# each other kind (which checks the kind starts with), and the Critique for
+# each other kind (its report tick boxes as the kind starts them). Drawn,
+# not counted: a Novel's are "prose_profile" and "critique".
+CHECK_SCREENS = {f"checks_profile_{k}": k for k in ("novel", *KINDS_DRAWN)}
+CHECK_SCREENS.update({f"checks_critique_{k}": k for k in KINDS_DRAWN})
+for _name, _k in CHECK_SCREENS.items():
+    SCREENS[_name] = ("page", f"{'Prose Profile with the Checks list open' if 'profile' in _name else 'Critique'}"
+                              f", a {_k.replace('_', ' ')} project: the checks it starts with (F.2)")
+# Added by F.3: the Prose Profile with its Length row open for each kind but
+# Novel (a Novel has no Length row), and a Podcast with a pace and targets on
+# Write (the minutes beside the words) and on the Publishing tab (the length
+# beside the target). Drawn, not counted: a Novel's are "prose_profile",
+# "write" and "publishing".
+RUNTIME_SCREENS = {f"runtime_profile_{k}": k for k in KINDS_DRAWN}
+RUNTIME_SCREENS.update({"runtime_write_podcast": "podcast",
+                        "runtime_publishing_podcast": "podcast"})
+for _name, _k in RUNTIME_SCREENS.items():
+    SCREENS[_name] = ("page", f"{'Prose Profile with the Length row open' if 'profile' in _name else 'Write with the tree' if 'write' in _name else 'Publishing tab'}"
+                              f", a {_k.replace('_', ' ')} project: minutes and targets (F.3)")
+# Added by F.4: a script's cues and speakers on Write, drawn quietly (a Video
+# series and a Podcast), the same text in a Novel (plain, as before), and the
+# 🎬 Cue or speaker menu as Ctrl+Shift+K opens it. Drawn, not counted: a
+# Novel's Write is "write"; each kind's right-click is reported in F.4's
+# Outcome.
+SCRIPT_TEXT = ("## Cold open\n"
+               "NARRATOR: Nobody saw the truck leave the pier that night.\n"
+               "[B-ROLL: the pier at night, rain on the boards]\n"
+               "WALT: I told them twice. [MUSIC: low drone fades in] Nobody wrote it down.\n"
+               "## The call\n"
+               "HOST: Welcome back. The call log tells a different story.\n"
+               "[AD BREAK]\n"
+               "[VISUAL: the call log, 2:14 a.m. circled in red]\n")
+CUE_SCREENS = {"cues_write_video_series": "video_series", "cues_write_podcast": "podcast",
+               "cues_write_novel": "novel", "cues_menu_podcast": "podcast"}
+for _name, _k in CUE_SCREENS.items():
+    SCREENS[_name] = ("page", "The 🎬 Cue or speaker menu at the text cursor (Ctrl+Shift+K), "
+                              "a podcast (F.4)" if "menu" in _name else
+                      f"Write with a script's cues and speakers, a {_k.replace('_', ' ')} "
+                      "project: " + ("plain text, as before (F.4)" if _k == "novel"
+                                     else "drawn quietly (F.4)"))
+# Added by F.5: checks for the ear. A script on Write with Style highlighting
+# on and the ear checks a Podcast starts with ticked (and the same text in a
+# Novel, where none is ticked); the Companion's next-fix card offering
+# listening first; and ✓ Checks ▾ ▸ Style checks open, with the five ear
+# checks at its foot. Drawn, not counted.
+EAR_TEXT = ("## Cold open\n"
+            "NARRATOR: Nobody saw it except Walt, who had been fishing off the end of the "
+            "pier since the cannery closed, and who watched the lights go out one by one "
+            "before the truck rolled past him.\n"
+            "[B-ROLL: the pier at night, rain on the boards]\n"
+            "HOST: The contract was worth $40m, up 15% on the year before.\n"
+            "HOST: The report (which nobody on the council had actually read) was filed "
+            "on time.\n"
+            "WALT: I told them twice. Nobody wrote it down.\n")
+EAR_SCREENS = {"ear_write_podcast": "podcast", "ear_write_novel": "novel",
+               "ear_card_podcast": "podcast", "ear_card_novel": "novel",
+               "ear_menu_podcast": "podcast", "ear_menu_novel": "novel"}
+for _name, _k in EAR_SCREENS.items():
+    SCREENS[_name] = ("page", (
+        "✓ Checks ▾ ▸ Style checks open, the checks for the ear at its foot"
+        if "menu" in _name else
+        "Write with the Companion's next-fix card" + (", listening offered first"
+                                                     if _k != "novel" else ", as before")
+        if "card" in _name else
+        "Write with a script, Style highlighting on" + (", the ear checks a Podcast starts "
+                                                       "with ticked" if _k != "novel" else
+                                                       ", no ear check ticked"))
+        + f", a {_k.replace('_', ' ')} project (F.5)")
+# Added by F.6: the Critique's Hook and retention report on a Podcast's and
+# a Video series' first episode (a no-model run: the scan, in minutes), and
+# the scene outline in the Critique with each scene's start and length in
+# minutes (a Podcast; a Novel's outline is unchanged). The Reports to run
+# box is on F.2's checks_critique_<kind> screens. Drawn, not counted.
+HOOK_SCREENS = {"hook_report_podcast": "podcast", "hook_report_video_series": "video_series",
+                "hook_outline_podcast": "podcast", "hook_outline_novel": "novel"}
+for _name, _k in HOOK_SCREENS.items():
+    SCREENS[_name] = ("page", ("Critique with the scene outline open" + (
+        ", each scene in minutes" if _k != "novel" else ", as before")
+        if "outline" in _name else "Critique showing the Hook and retention report")
+        + f", a {_k.replace('_', ' ')} project (F.6)")
+# Added by F.10: a chapter's video. Write with the tree marking the chapters
+# that have a video (▶), for a Novel and a Video series; the chapter's
+# right-click with ▶ Video ▸; and the Studio opened on a chapter's video
+# card whose file is missing (⚠ on the card). The chapter-deck editor is a
+# window (vs_chapter_deck). Drawn, not counted: "write" and "video_studio"
+# are counted, and nothing is added to them.
+VIDEO_SCREENS = {"video_tree_novel": "novel", "video_tree_video_series": "video_series",
+                 "video_menu_video_series": "video_series",
+                 "video_studio_card": "video_series"}
+for _name, _k in VIDEO_SCREENS.items():
+    SCREENS[_name] = ("page", (
+        "Write ▸ a chapter's right-click with ▶ Video ▸, a video series (F.10)"
+        if "menu" in _name else
+        "Video Studio opened on a chapter's video card, its file missing, a video series (F.10)"
+        if "studio" in _name else
+        f"Write with the tree: ▶ beside the chapters with a video, a {_k.replace('_', ' ')} "
+        "project (F.10)"))
+# Added by F.7: the sources list of a true story. Revise ▸ Attributions with
+# the sources list and a source's page (Journalism, Editorial series, and a
+# Podcast and a Video series ticked "A true story"; a Novel's is
+# "attributions", unchanged), Write with words pointed at a source drawn
+# quietly (and the same text in a Novel, plain), the right-click's 🔗 Source
+# ▸ on linked words, and the ＋ New source… box. Drawn, not counted:
+# "attributions" and "write" are counted and nothing is added to them for a
+# Novel; each kind's Attributions counts are reported ("kind … attributions").
+SOURCE_TEXT = ("The council voted 5–2 on Tuesday to sell the reservoir to a private "
+               "operator, the third sale of public water in the county this year.\n"
+               "Nobody on the council had read the 2025 audit before the vote, the clerk "
+               "said.\n"
+               "“We were told it was routine,” said Councillor Ana Shaw.\n")
+SOURCE_SCREENS = {f"sources_attributions_{k}": k for k in
+                  ("journalism", "editorial_series", "podcast", "video_series")}
+SOURCE_SCREENS.update({"sources_write_journalism": "journalism",
+                       "sources_write_novel": "novel",
+                       "sources_menu_journalism": "journalism",
+                       "sources_new_box": "journalism"})
+for _name, _k in SOURCE_SCREENS.items():
+    SCREENS[_name] = ("page", (
+        "Write ▸ right-click on linked words: 🔗 Source ▸ Open, Unlink, a journalism project (F.7)"
+        if "menu" in _name else
+        "Write ▸ 🔗 Source ▸ ＋ New source…: its name and kind (F.7)" if "box" in _name else
+        f"Write with words pointed at a source, a {_k.replace('_', ' ')} project: "
+        + ("plain, as before (F.7)" if _k == "novel" else "drawn quietly (F.7)")
+        if "write" in _name else
+        f"Revise ▸ Attributions with the sources list and a source's page, a "
+        f"{_k.replace('_', ' ')} project" + (" ticked “A true story”" if _k in
+                                             ("podcast", "video_series") else "") + " (F.7)"))
+# Added by F.8: unsourced claims of a true story. Write with each unsourced
+# claim's dotted line (Style highlighting off; the quote's sentence linked to
+# its source, so not marked), the same text in a Novel (plain), the hover
+# card on a claim (Link a source…, Not a claim, Common knowledge, More ▾),
+# ✓ Checks ▾ ▸ Style checks with "For a true story:", the Critique's Claims
+# report after a no-model run, and a true-story Podcast's Reports to run with
+# Claims offered unticked. Drawn, not counted: nothing is added to a Novel's
+# counted screens, and the card and menu are not counted screens.
+CLAIM_TEXT = ("The city council voted 5–2 on Tuesday to sell the reservoir to a private "
+              "operator, ending ninety years of public ownership.\n"
+              "“We had no choice,” said Mayor Ana Ruiz.\n"
+              "The sale is worth $40 million, the largest in the county's history.\n"
+              "## What the contract says\n"
+              "The contract runs for forty years. Councillor Dana Shaw accused the mayor's "
+              "office of hiding the audit from the public.\n"
+              "It was a grey morning, and the water was still.\n")
+CLAIM_SCREENS = {"claims_write_journalism": "journalism", "claims_write_novel": "novel",
+                 "claims_card_journalism": "journalism", "claims_menu_journalism": "journalism",
+                 "claims_report_journalism": "journalism",
+                 "claims_critique_podcast": "podcast"}
+for _name, _k in CLAIM_SCREENS.items():
+    SCREENS[_name] = ("page", (
+        "The hover card on an unsourced claim: Link a source…, Not a claim, Common knowledge"
+        if "card" in _name else
+        "✓ Checks ▾ ▸ Style checks open, Unsourced claims under “For a true story:”"
+        if "menu" in _name else
+        "Critique showing the Claims report (no model), a journalism project"
+        if "report" in _name else
+        "Critique ▸ Reports to run with Claims offered unticked, a podcast ticked "
+        "“A true story”" if "critique" in _name else
+        "Write with unsourced claims marked by a dotted line, Style off, a journalism project"
+        if _k != "novel" else "Write with the same text in a Novel: no claims marked")
+        + " (F.8)")
+# Added by F.9: People and the Timeline of a true story. Story ▸ Characters
+# as People (a real person's fields, the arc and backstory hidden), Story ▸
+# Plot with its events as the Timeline by date (dates, the chapters that
+# tell each event, its sources, one event told differently in a chapter),
+# the same by act, and the event editor's date, chapters and sources; each
+# beside the same project as a Novel (today's screens). Drawn, not counted:
+# nothing is added to a Novel's counted "characters" and "plot"; each kind's
+# own counts are reported ("kind … characters", "kind … plot").
+PEOPLE_KINDS = ("journalism", "editorial_series", "podcast", "video_series", "novel")
+PEOPLE_SCREENS = {f"people_characters_{k}": k for k in PEOPLE_KINDS}
+PEOPLE_SCREENS.update({f"timeline_plot_{k}": k for k in PEOPLE_KINDS})
+PEOPLE_SCREENS.update({"timeline_plot_by_act_journalism": "journalism",
+                       "timeline_event_editor": "journalism"})
+for _name, _k in PEOPLE_SCREENS.items():
+    _true = " ticked “A true story”" if _k in ("podcast", "video_series") else ""
+    SCREENS[_name] = ("page", (
+        "Story ▸ Plot ▸ Timeline ▸ Edit: the event's date, the chapters that tell it and its "
+        "sources, a journalism project" if "editor" in _name else
+        "Story ▸ Plot ▸ Timeline by act (today's view, with the dates), a journalism project"
+        if "by_act" in _name else
+        (f"Story ▸ Characters of a {_k.replace('_', ' ')} project: today's page"
+         if _k == "novel" else
+         f"Story ▸ People: a real person's page, a {_k.replace('_', ' ')} project{_true}")
+        if "characters" in _name else
+        (f"Story ▸ Plot of the same project as a Novel: plot events by act, as before"
+         if _k == "novel" else
+         f"Story ▸ Plot ▸ Timeline by date, a {_k.replace('_', ' ')} project{_true}"))
+        + " (F.9)")
+# Added by F.13: the series page, the Critique's scorecard with its
+# Progress columns first (Status, Length, Video or link, Publish date) and
+# the "What's next" line, for each kind (on from the start) and a Novel
+# with the columns turned on; and a Novel's scorecard as before, with
+# "Show status, length, video and date" offered under the table. Drawn, not
+# counted: the Novel's counted "critique" gains a link only (not counted).
+SERIES_SCREENS = {f"series_{k}": k for k in KINDS_DRAWN}
+SERIES_SCREENS.update({"series_novel_on": "novel", "series_novel_off": "novel"})
+for _name, _k in SERIES_SCREENS.items():
+    SCREENS[_name] = ("page", (
+        "Critique's scorecard of a Novel as before, the status columns offered under the "
+        "table" if _name == "series_novel_off" else
+        f"Critique's scorecard with the status columns first and What's next, a "
+        f"{_k.replace('_', ' ')} project" + (" with them turned on" if _k == "novel" else ""))
+        + " (F.13)")
 SWEEP_SCREENS = ("write_tree", "write_tiled", "critique_window", "fix_all", "hover_card",
                  "chapter_stages", "settings", *TILED_SCREENS, *DIALOG_SCREENS,
-                 *RIBBON_SCREENS, *LEFT_OFF_SCREENS, "feedback_sources")
+                 *RIBBON_SCREENS, *LEFT_OFF_SCREENS, "feedback_sources",
+                 *FINAL_SWEEP_SCREENS, *KIND_SCREENS, *EXPORT_SCREENS, *CHECK_SCREENS,
+                 *RUNTIME_SCREENS, *CUE_SCREENS, *VIDEO_SCREENS, *EAR_SCREENS,
+                 *SOURCE_SCREENS, *CLAIM_SCREENS, *PEOPLE_SCREENS, *SERIES_SCREENS)
 # The Publishing tab with the submission package open (9.3): drawn and
 # counted on its own ("publishing" is the tab with nothing chosen in its
 # list); its figures joined the baseline on 26 Nov 2026.
 PACKAGE_SCREENS = ("publishing_package",)
+# Added by F.11: the Publishing tab with a Video series' and a Podcast's own
+# package open in the same place (no model: filled in from the script), for
+# one video or episode and for a whole season. Drawn and counted beside
+# publishing_package (not in the baseline; the figures are put to the writer).
+MEDIA_PACKAGE_SCREENS = {"package_video_series": ("video_series", "chapter:c1",
+                                                  "video_description"),
+                         "package_podcast": ("podcast", "chapter:c1", "podcast_notes"),
+                         "package_podcast_season": ("podcast", "main", "podcast_transcript"),
+                         # F.12: the Article package, one article and a whole series
+                         "package_journalism": ("journalism", "chapter:c1", "article_standfirst"),
+                         "package_editorial_series": ("editorial_series", "main",
+                                                      "article_pull_quotes")}
+for _name, (_k, _part, _doc) in MEDIA_PACKAGE_SCREENS.items():
+    _art = _k in ("journalism", "editorial_series")
+    SCREENS[_name] = ("page", f"Publishing tab with the {_k.replace('_', ' ')}'s own package "
+                              f"open ({_doc.split('_', 1)[1].replace('_', ' ')}, "
+                              + (('one article' if _part != 'main' else 'the whole series')
+                                 + '; F.12)' if _art else
+                                 ('one episode' if _part != 'main' else 'the whole season')
+                                 + '; F.11)'))
+PACKAGE_SCREENS = PACKAGE_SCREENS + tuple(MEDIA_PACKAGE_SCREENS)
 # The Improve window, one picture per tab (D.2b, D.2c): drawn and counted;
 # its figures joined the baseline on 26 Nov 2026.
 IMPROVE_SCREENS = {"improve": "suggestions", "improve_critique": "critique",
@@ -182,6 +475,24 @@ CHARACTER_SCREENS = ("character_book",)
 # dialog, on sample ratings in a database of its own (V.5): drawn, not
 # counted (the Training Studio is not in the 0.2 baseline).
 VOICE_SCREENS = ("ratings_by_voice",)
+# Added by V.6: V.5's screen with model-made voice profiles (sample ones,
+# no model), Settings on Per-Task Models with Voice profiling on its own
+# server, and the "A server…" box after Test (a sample answer, no
+# network). Drawn, not counted.
+V6_SCREENS = {"voice_profiles": ("dialog", "Training Studio ▸ Browse rows…, rated rewrites by "
+                                           "voice, with voice profiles (sample ones; V.6)"),
+              "settings_task_models": ("dialog", "Settings on Per-Task Models, Voice profiling "
+                                                 "on its own server (V.6)"),
+              "task_server_box": ("dialog", "A task's “A server…” box after Test, a sample "
+                                            "answer, no network (V.6)")}
+SCREENS.update(V6_SCREENS)
+VOICE_SCREENS = VOICE_SCREENS + tuple(V6_SCREENS)
+# Added by F.15: every main screen for a sample of each new kind, with the
+# words left on screen checked (``harness_kind_sweep``). Drawn, not counted.
+import harness_kind_sweep as kind_sweep  # noqa: E402
+
+for _name in kind_sweep.SCREENS:
+    SCREENS[_name] = ("page", kind_sweep.describe(_name))
 # The side panel's tabs, by the widget each is (D.6 retired the Style tab,
 # so numbers would shift; the widgets do not).
 PANELS = {"planner": lambda ed: ed.planner_widget,
@@ -307,6 +618,7 @@ def compare_counts(counts: Dict[str, Any], baseline: Dict[str, Any]) -> List[str
         base = baseline.get("main_window", {}).get(key)
         if base is not None and value > base:
             rises.append(f"main window {key}: {base} → {value}")
+    rises += kind_sweep.compare(counts.get("kinds", {}), baseline)        # F.15: each kind
     return rises
 
 
@@ -400,6 +712,8 @@ def main(argv: List[str]) -> int:
         for tab, c in counts.get("write_ribbon", {}).items():
             print(f"  write ribbon {tab:7} buttons {c['buttons']}  menu items {c['menu_items']}"
                   f" {{{c['menu_items_itemised']}}}  " + " · ".join(c.get("shown", [])))
+        for key, c in counts.get("kinds", {}).items():
+            print(f"  kind {key:26} " + "  ".join(f"{k} {v}" for k, v in c.items()))
         for key, value in counts.get("main_window", {}).items():
             print(f"  main window {key}: {value} ({baseline.get('main_window', {}).get(key, '?')})")
         every = counts.get("right_click_itemised", {})
@@ -459,7 +773,8 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
             least = top.minimumSizeHint().expandedTo(top.minimumSize())
             info = {"image": img.name, "window": [top.width(), top.height()],
                     "needs": [least.width(), least.height()],   # its smallest (U.3a)
-                    "problems": _check(top, focus, app)}
+                    "problems": _check(top, focus, app)
+                    + kind_sweep.problems(top, focus)}      # F.15: words left, any kind
             report["screens"][name] = info
             top.close()
             top.deleteLater()
@@ -554,6 +869,33 @@ def _show_full(widget) -> None:
 
 def _build(name: str, project):
     """(window to draw, widget to count in) for a screen."""
+    _kind_off()                              # every other screen is drawn as a Novel (F.1)
+    if name in KIND_SCREENS:
+        return _kind_screen(name)
+    if name in EXPORT_SCREENS:
+        return _export_screen(name)
+    if name in CHECK_SCREENS:
+        return _checks_screen(name)
+    if name in RUNTIME_SCREENS:
+        return _runtime_screen(name)
+    if name in CUE_SCREENS:
+        return _cue_screen(name)
+    if name in VIDEO_SCREENS:
+        return _video_screen(name)
+    if name in EAR_SCREENS:
+        return _ear_screen(name)
+    if name in SOURCE_SCREENS:
+        return _source_screen(name)
+    if name in HOOK_SCREENS:
+        return _hook_screen(name)
+    if name in CLAIM_SCREENS:
+        return _claim_screen(name)
+    if name in PEOPLE_SCREENS:
+        return _people_screen(name)
+    if name in SERIES_SCREENS:
+        return _series_screen(name)
+    if name in kind_sweep.SCREENS:
+        return kind_sweep.build(sys.modules[__name__], name)
     kind = SCREENS[name][0]
     if name in IMPROVE_SCREENS:
         return _improve(project, IMPROVE_SCREENS[name])
@@ -565,10 +907,14 @@ def _build(name: str, project):
         return _character_screen(name, project)
     if name in VOICE_SCREENS:
         return _voice_screen(name, project)
+    if name in MEDIA_PACKAGE_SCREENS:
+        return _media_package_screen(name)
     if name in PACKAGE_SCREENS:
         return _package_screen(project)
     if name in SWEEP_SCREENS:
         return _sweep_screen(name, project)
+    if name in WINDOW_SCREENS:
+        return _window_screen(name, project)
     if name in TAB_SCREENS:
         win = _main_tabs(project)
         _show_full(win)
@@ -730,6 +1076,43 @@ def _package_screen(project):
     return w, w
 
 
+def _media_package_screen(name: str):
+    """F.11: Publish ▸ Publishing with a Video series' or Podcast's package
+    open, on the marked set's Cold Case scripts (no model). Its drafts file
+    goes under the scratch HOME (the sample is never saved)."""
+    from src.models import project_kind as pk
+    from src.models.project import Character
+    from src.ui import kind_words
+    from src.ui.agent_manager_widget import AgentManagerWidget
+    kind, part, doc = MEDIA_PACKAGE_SCREENS[name]
+    p = _kind_project(kind)
+    p.characters = [Character(id="w", name="Walt Hensley", character_type="major",
+                              personality="A night watchman on the pier for thirty years.")]
+    if kind in ("journalism", "editorial_series"):     # F.12: the sample's prose, a summary
+        p.get_main_manuscript().author = "Ann Writer"
+        p.manuscript.chapters[0].planning.description = (
+            "How the harbour's night watch missed the truck that left the pier, and who "
+            "asked them to look away")
+    else:
+        data = json.loads((ROOT / "benchmark" / "spoken" / "hooks.json").read_text(
+            encoding="utf-8"))
+        for ch, sc in zip(p.manuscript.chapters, data["scripts"]):
+            ch.content = sc["text"]
+            ch.word_count = len(ch.content.split())
+    pk.set_current(p)
+    kind_words.install_filter()
+    w = AgentManagerWidget()
+    w.set_project(p)
+    w.load_data(p.agent_contacts)
+    w.agent_list.setCurrentRow(0)
+    view = w.package_view
+    view.part_pick.setCurrentIndex(view.part_pick.findData(part))
+    view.doc_pick.setCurrentIndex(view.doc_pick.findData(doc))
+    _show_full(w)
+    kind_words.relabel(w)
+    return w, w
+
+
 def _character_screen(name: str, project):
     """Story ▸ Characters with Tobin open and Across the book open (P.8)."""
     from src.ui import character_book_section
@@ -754,7 +1137,11 @@ def _character_screen(name: str, project):
 def _voice_screen(name: str, project):
     """Browse rows… showing rated rewrites by voice: three projects in two
     voices, a narrator, one project kept to itself, one still unsorted, and
-    a suggestion waiting (V.5). Ratings and groups in a folder of their own."""
+    a suggestion waiting (V.5). Ratings and groups in a folder of their own.
+    V.6's screens: the same with voice profiles, Settings' task models and
+    the server box (``_v6_screen``)."""
+    if name in ("settings_task_models", "task_server_box"):
+        return _v6_screen(name)
     import random
     from src.data import rephrase_database as rd
     from src.data import ratings_privacy, voice_groups_store as vgs
@@ -788,6 +1175,21 @@ def _voice_screen(name: str, project):
     vgs.run_check(db)
     vr.new_group(db, "Harbour books", [vg.source_key(paths["Born in Blood"])])
     ratings_privacy.set_private(paths["Born in Blood"], True)
+    if name == "voice_profiles":                    # V.6: sample profiles, no model
+        from src.ai import voice_profiles as vp
+        state = vgs.load_state()
+        sample = {"text": "Diction: plain, concrete words; nothing ornate.\nRhythm: short "
+                          "sentences that stop and look.\nImagery: weather and streets, seen "
+                          "not felt.\nAvoid: long clauses and abstractions.",
+                  "model": "qwen3.5-122b", "made_at": "2026-11-28T10:00:00", "edited": False}
+        profiles = {gid: dict(sample, signature=vp.signature(state, gid))
+                    for gid in state["groups"]}
+        first = sorted(profiles)[0] if profiles else None
+        if first:
+            profiles[first].update(text="Diction: my own words for this voice, plain and "
+                                        "close to the street.", edited=True)
+        profiles[vp.YOU] = dict(sample, signature=vp.signature(state, vp.YOU))
+        vp._save(profiles)
     dlg = _CorpusBrowserDialog(rd.DEFAULT_DB_PATH)
     from PyQt6.QtWidgets import QApplication
     avail = QApplication.primaryScreen().availableGeometry()
@@ -801,6 +1203,27 @@ def _voice_screen(name: str, project):
         src.setExpanded(True)
         if src.childCount():
             src.child(1).setSelected(True)
+    return dlg, dlg
+
+
+def _v6_screen(name: str):
+    """Settings on Per-Task Models with Voice profiling on its own server;
+    the server box after Test (V.6). No network: the box shows a sample
+    answer."""
+    from src.config.creativeos_config import get_creativeos_config
+    spec = "server:http://192.168.1.50:8080/v1|qwen3.5-122b"
+    get_creativeos_config().settings["model_for_voice"] = spec     # in memory, never saved
+    if name == "task_server_box":
+        from src.ui.task_server_dialog import TaskServerDialog
+        dlg = TaskServerDialog("Voice profiling", spec)
+        dlg.show_result({"ok": True, "message": "Connected. Models: qwen3.5-122b, gemma-4-26b",
+                         "models": ["qwen3.5-122b", "gemma-4-26b"]})
+        dlg.show()
+        return dlg, dlg
+    dlg = _settings_dialog()
+    for i in range(dlg._category_list.count()):
+        if "Per-Task Models" in dlg._category_list.item(i).text():
+            dlg._category_list.setCurrentRow(i)
     return dlg, dlg
 
 
@@ -866,6 +1289,86 @@ def _feedback_sources_screen(project):
     return ed, ed.feedback_widget
 
 
+def _final_sweep_project():
+    """Three chapters, the first and last with misspellings (9.1)."""
+    from src.models.project import Chapter, WriterProject
+    p = WriterProject(name="Sample")
+    for i, text in ((1, FIX_ALL_TEXT), (2, SAMPLE_TEXT), (3, FIX_ALL_TEXT)):
+        p.manuscript.chapters.append(Chapter(id=f"c{i}", number=i, title=f"Chapter {i}",
+                                             content=text))
+    return p
+
+
+def _final_sweep_screen(name: str):
+    """The sweep started on its sample (counts given, so nothing else is
+    checked), or its end, or a sample record in the Critique."""
+    from src.ui import final_sweep
+    p = _final_sweep_project()
+    if name == "final_sweep_record":
+        from src.data import sweep_record
+        from src.ui.readiness_issues import ChapterIssues
+        sid = sweep_record.start(p, None)
+        text = FIX_ALL_TEXT.replace("teh", "the").replace("Teh", "The")
+        for c in final_sweep.changes_between(FIX_ALL_TEXT, text):
+            sweep_record.add_change(p, None, sid, dict(
+                c, chapter_id="c1", chapter="1. Chapter 1", check="spelling_grammar",
+                label="Spelling and grammar left", how="accept", put_back=""))
+        from PyQt6.QtWidgets import QApplication
+        avail = QApplication.primaryScreen().availableGeometry()
+        issues = ChapterIssues()
+        final_sweep.show_record(issues, p, None)
+        issues.resize(min(900, avail.width()), avail.height())
+        issues.move(avail.topLeft())
+        issues.show()
+        return issues, issues
+    w = _page("write", p)
+    _show_full(w)
+    end = name == "final_sweep_end"
+    if end:                                # the last chapter's queue comes back empty
+        from src.ui import next_fixes
+        real = next_fixes.Queue.set_report
+
+        def empty(queue, report, stage):
+            real(queue, report, stage)
+            queue.entries = []
+            queue.show()
+        next_fixes.Queue.set_report = empty
+    try:
+        s = final_sweep.begin(w, p, None, p.manuscript.chapters,
+                              {"c1": 0, "c2": 0, "c3": 4} if end else {"c1": 4, "c2": 0, "c3": 4})
+        from PyQt6.QtCore import QEvent
+        from PyQt6.QtWidgets import QApplication
+        QApplication.processEvents()                        # its focus call lands first
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)   # the chapter left
+        if end:
+            s.passed, s.left["c1"] = ["c1"], 2
+            s.changes = [{"chapter_id": "c1"}, {"chapter_id": "c1"}, {"chapter_id": "c3"}]
+            _settle(QApplication.instance())
+    finally:
+        if end:
+            next_fixes.Queue.set_report = real
+    return w, w
+
+
+
+_GUARDED = []
+
+
+def _window_screen(name: str, project):
+    """One of ``harness_windows``' windows, built on its sample in a
+    scratch folder under the harness's HOME, and shown as the app opens
+    it (at the size it gives itself). The first one built shuts off the
+    network, other programs and the camera and microphone for the rest
+    of the run (they come after every other screen)."""
+    if not _GUARDED:
+        harness_windows.guard()
+        _GUARDED.append(True)
+    folder = Path(tempfile.mkdtemp(prefix="window_", dir=os.environ["HOME"]))
+    win = harness_windows.build(name, project, folder)
+    win.show()
+    return win, win
+
+
 def _sweep_screen(name: str, project):
     """The screens U.3a added to the sweep."""
     from PyQt6.QtWidgets import QApplication
@@ -895,6 +1398,8 @@ def _sweep_screen(name: str, project):
         return w, w
     if name == "feedback_sources":
         return _feedback_sources_screen(project)
+    if name in FINAL_SWEEP_SCREENS:
+        return _final_sweep_screen(name)
     if name in RIBBON_SCREENS:
         from src.ui import write_ribbon
         w = _page("write", project)
@@ -957,6 +1462,657 @@ def _sweep_screen(name: str, project):
         dlg = _settings_dialog()
         return dlg, dlg
     raise KeyError(name)
+
+
+def _kind_off() -> None:
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    pk.set_current(None)
+    kind_words._STATE["active"] = False
+
+
+def _kind_project(kind: str):
+    """Two manuscripts (the main one and a novella), three chapters, of a kind."""
+    from src.models import project_kind as pk
+    from src.models.project import Chapter, Manuscript, WriterProject
+    p = WriterProject(name="Night Shift", manuscript=Manuscript(title="Night Shift"))
+    p.manuscript.chapters = [Chapter(id=f"c{i}", number=i, content=SAMPLE_TEXT, title=t)
+                             for i, t in ((1, "Cold Case"), (2, "The Pier"), (3, "Ash Road"))]
+    sp = p.create_subproject("The Fall")
+    sp.manuscript.chapters = [Chapter(id="f1", number=1, content="Text.", title="Low Tide")]
+    p._normalize_manuscript_roots()
+    pk.set_kind(p, kind)
+    return p
+
+
+def _kind_screen(name: str):
+    """A screen F.1 changes, on a project of one kind, with its words shown
+    as the app shows them (``kind_words``)."""
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    kind = KIND_SCREENS[name]
+    p = _kind_project(kind)
+    pk.set_current(p)
+    kind_words.install_filter()
+    if name == "new_project":
+        from src.ui.new_project_box import NewProjectBox
+        box = NewProjectBox()
+        box.name_edit.setText("Night Shift")
+        box.kind_combo.setCurrentIndex(box.kind_combo.findData("podcast"))
+        box.show()
+        return box, box
+    if name.startswith("kind_write_"):
+        w = _page("write", p)
+        _show_full(w)
+        w.manuscript_tree.rebuild()
+        kind_words.relabel(w)
+        return w, w
+    w = _page("prose_profile", p)
+    if name == "kind_profile_words":
+        pk.set_word(p, "chapter", "Show", "Shows")
+        w.kind_row.set_project(p)
+        w.kind_row.toggle_words()
+    _show_full(w)
+    kind_words.relabel(w)
+    return w, w
+
+
+def _checks_screen(name: str):
+    """F.2: the checks a project of one kind starts with."""
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    kind = CHECK_SCREENS[name]
+    p = _kind_project(kind)
+    if kind != "novel":
+        pk.set_current(p)
+        kind_words.install_filter()
+    if "profile" in name:
+        w = _page("prose_profile", p)
+        w.checks_row.toggle()
+    else:
+        w = _page("critique", p)
+        setup = getattr(w, "critique_setup", None)
+        if setup is not None:
+            setup.set_open(True)                 # the report tick boxes in view
+    _show_full(w)
+    if kind != "novel":
+        kind_words.relabel(w)
+    return w, w
+
+
+def _runtime_screen(name: str):
+    """F.3: minutes and targets, on a project of one kind (a Podcast with a
+    pace of 160 and targets set; the others with an article's targets)."""
+    from src.data import runtime
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    kind = RUNTIME_SCREENS[name]
+    p = _kind_project(kind)
+    p.project_path = str(Path(os.environ["HOME"]) / "runtime" / f"{kind}.writerproj")
+    Path(p.project_path).parent.mkdir(parents=True, exist_ok=True)
+    pk.kind_path(p).unlink(missing_ok=True)
+    if runtime.timed(p):
+        runtime.set_pace(p, 160)
+        runtime.set_target(p, runtime.CHAPTER, 18, 25)
+        runtime.set_target(p, runtime.MANUSCRIPT, 90, 120)
+    else:
+        runtime.set_target(p, runtime.CHAPTER, 800, 1200)
+    pk.set_current(p)
+    kind_words.install_filter()
+    if "write" in name:
+        w = _page("write", p)
+        _show_full(w)
+        w.manuscript_tree.rebuild()
+    elif "publishing" in name:
+        w = _page("publishing", p)
+        _show_full(w)
+    else:
+        from PyQt6.QtWidgets import QScrollArea
+        w = _page("prose_profile", p)
+        w.length_row.toggle()
+        _show_full(w)
+        for area in w.findChildren(QScrollArea):
+            area.ensureWidgetVisible(w.length_row.panel)
+    kind_words.relabel(w)
+    return w, w
+
+
+def _cue_screen(name: str):
+    """F.4: a script on Write (cues and speakers drawn quietly), the same
+    text in a Novel, and the Cue or speaker menu at the cursor."""
+    from src.models import project_kind as pk
+    from src.models.project import Character
+    from src.ui import kind_words
+    kind = CUE_SCREENS[name]
+    p = _kind_project(kind)
+    p.characters = [Character(id="w", name="Walt Hensley", character_type="major")]
+    for ch in p.manuscript.chapters:
+        ch.content = SCRIPT_TEXT
+        ch.word_count = len(SCRIPT_TEXT.split())
+    if kind != "novel":
+        pk.set_current(p)
+        kind_words.install_filter()
+    w = _page("write", p)
+    _show_full(w)
+    w.manuscript_tree.rebuild()
+    if kind != "novel":
+        kind_words.relabel(w)
+    ce = w.current_chapter_editor
+    hl = getattr(ce.editor, "writing_highlighter", None)
+    if hl is not None:
+        hl.rehighlight()
+    if "menu" in name:
+        from PyQt6.QtGui import QTextCursor
+        from src.ui import script_marks_ui
+        cur = ce.editor.textCursor()
+        cur.setPosition(SCRIPT_TEXT.index("Welcome"))
+        ce.editor.setTextCursor(cur)
+        menu = script_marks_ui.popup(ce)
+        if menu is not None:
+            menu.adjustSize()
+            w._harness_menu = menu
+            menu.aboutToHide.connect(w.close)    # the screen goes with its menu
+            return menu, menu
+    return w, w
+
+
+def _ear_screen(name: str):
+    """F.5: the checks for the ear on a script (Write, Style highlighting on),
+    the next-fix card offering listening first, and the Style checks menu."""
+    from src.models import project_kind as pk
+    from src.models.project import Character
+    from src.ui import kind_words
+    kind = EAR_SCREENS[name]
+    p = _kind_project(kind)
+    p.characters = [Character(id="w", name="Walt Hensley", character_type="major")]
+    for ch in p.manuscript.chapters:
+        ch.content = EAR_TEXT
+        ch.word_count = len(EAR_TEXT.split())
+    if kind != "novel":
+        pk.set_current(p)
+        kind_words.install_filter()
+    w = _page("write", p)
+    _show_full(w)
+    w.manuscript_tree.rebuild()
+    if kind != "novel":
+        kind_words.relabel(w)
+    ce = w.current_chapter_editor
+    if "write" in name:
+        style = getattr(ce, "_check_actions", {}).get("style")
+        if style is not None:                    # shown, not remembered for the project
+            style.blockSignals(True)
+            style.setChecked(True)
+            style.blockSignals(False)
+            ce._apply_check_modes()
+        hl = getattr(ce.editor, "writing_highlighter", None)
+        if hl is not None:
+            hl.rehighlight()
+    elif "card" in name:
+        ce._show_right_panel(ce.companion.panel)
+        ce.companion.panel.open_section("fixes")
+        from PyQt6.QtCore import QTimer
+        panel = ce.companion.panel                # the card in view once laid out
+        QTimer.singleShot(0, lambda: panel.scroll.ensureWidgetVisible(panel.queue, 0, 160))
+    else:
+        sub = next((a.menu() for a in ce.checks_menu.actions()
+                    if a.menu() is not None and a.text() == "Style checks"), None)
+        if sub is not None:
+            sub.aboutToShow.emit()
+            sub.adjustSize()
+            w._harness_menu = sub
+            sub.aboutToHide.connect(w.close)
+            return sub, sub
+    return w, w
+
+
+def _hook_screen(name: str):
+    """F.6: the Hook and retention report (no model) on the marked set's
+    Cold Case scripts, and the scene outline in minutes."""
+    from src.models import project_kind as pk
+    from src.models.project import Character
+    from src.ui import kind_words
+    kind = HOOK_SCREENS[name]
+    p = _kind_project(kind)
+    p.characters = [Character(id="w", name="Walt Hensley", character_type="major")]
+    data = json.loads((ROOT / "benchmark" / "spoken" / "hooks.json").read_text(encoding="utf-8"))
+    for ch, sc in zip(p.manuscript.chapters, data["scripts"]):
+        ch.content = sc["text"].replace("## The pier", "***\n## The pier")
+        ch.word_count = len(ch.content.split())
+    if kind != "novel":
+        pk.set_current(p)
+        kind_words.install_filter()
+    from src.ui.grader_widget import GraderWidget
+    g = GraderWidget()
+    g.set_project(p)
+    if "outline" in name:
+        from src.ai import readiness as rd
+        sc = g.scorecard
+        sc._render(rd.book_report(p))
+        sc.issues.outline_open = True
+        sc._select_row(sc._row_of("c1"), None)
+    else:
+        from src.ai.analysis_reports import AnalysisKind
+        from src.ai.chapter_analysis_agent import CritiqueOrchestrator
+        from src.ai.critique_parts import run_in_parts
+        from src.ui import analysis_menu
+        ch = p.manuscript.chapters[0]
+        report = run_in_parts(CritiqueOrchestrator(primary_llm=None, project=p),
+                              [{"title": ch.title, "text": ch.content, "index": 0,
+                                "id": ch.id}], [AnalysisKind.HOOK], "default", "")
+        g._on_critique_finished(report)
+    _show_full(g)
+    if "outline" not in name:
+        analysis_menu._show_result(g, AnalysisKind.HOOK)
+    if kind != "novel":
+        kind_words.relabel(g)
+    return g, g
+
+
+def _video_screen(name: str):
+    """F.10: chapters with a video (two on "The Pier", one on "Cold Case",
+    the last one's file gone), on a saved sample under the harness's HOME.
+    No ffprobe runs (the length is not looked up)."""
+    from PyQt6.QtWidgets import QMenu
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    from src.video_studio import chapter_video as cv
+    kind = VIDEO_SCREENS[name]
+    p = _kind_project(kind)
+    folder = Path(tempfile.mkdtemp(prefix="video_", dir=os.environ["HOME"]))
+    p.project_path = str(folder / "Night Shift.writerproj")
+    p.save_project(p.project_path)
+    cv._probe = lambda path: 0.0
+    clip = folder / "my videos" / "Night Shift trailer, the long cut.mp4"
+    clip.parent.mkdir()
+    clip.write_bytes(b"sample")
+    chapters = p.manuscript.chapters
+    cv.add_video(p, clip, chapters[1], in_main=True, description="The video for “The Pier”.")
+    cv.add_video(p, clip, chapters[1], in_main=True, name="Reading")
+    gone, _ = cv.add_video(p, clip, chapters[0], in_main=True, name=LONG_CHAPTER)
+    Path(gone.favorite_clip().file_path).unlink()
+    if kind != "novel":
+        pk.set_current(p)
+        kind_words.install_filter()
+    if "studio" in name:
+        from src.ui.video_studio import chapter_video_ui
+        w = _page("video_studio", p)
+        _show_full(w)
+        chapter_video_ui.open_card(None, w, gone.id)
+        kind_words.relabel(w)
+        return w, w
+    w = _page("write", p)
+    _show_full(w)
+    w.manuscript_tree.rebuild()
+    if kind != "novel":
+        kind_words.relabel(w)
+    if "menu" in name:
+        tree = w.manuscript_tree
+        item = tree.chapter_item(None, chapters[1].id)
+        captured = []
+        original = QMenu.exec
+        QMenu.exec = lambda self, *a, **k: captured.append(self)
+        try:
+            tree.chapter_menu(None, chapters[1].id,
+                              tree.viewport().mapToGlobal(tree.visualItemRect(item).center()))
+        finally:
+            QMenu.exec = original
+        if captured:
+            menu = captured[-1]
+            w._harness_menu = menu
+            menu.popup(tree.viewport().mapToGlobal(tree.visualItemRect(item).center()))
+            menu.adjustSize()
+            menu.aboutToHide.connect(w.close)
+            return menu, menu
+    return w, w
+
+
+def _export_screen(name: str):
+    """F.14's choice, on a sample with a long novella name (titles elide)."""
+    from src.models import project_kind as pk
+    from src.models.project import Chapter
+    kind = {"export_choice_podcast": "podcast", "export_article": "journalism",
+            "export_article_series": "editorial_series"}.get(name, "novel")
+    p = _kind_project(kind)
+    p.get_main_manuscript().author = "Ann Writer"
+    p.create_subproject(f"Novella 2: {LONG_NAME}").manuscript.chapters = [
+        Chapter(id="g1", number=1, content=SAMPLE_TEXT, title="Harbour")]
+    if name == "export_article":                 # F.12: one series, no novellas
+        p.subprojects.clear()
+    p._normalize_manuscript_roots()
+    if kind != "novel":
+        from src.ui import kind_words
+        pk.set_current(p)
+        kind_words.install_filter()
+    if name == "publishing_called":
+        w = _page("publishing", p)
+        _show_full(w)
+        return w, w
+    if name == "export_document_novellas":
+        from src.ui.export_document_dialog import ExportDocumentDialog
+        dlg = ExportDocumentDialog(True, project=p)
+        dlg._book_radio.setChecked(True)
+        dlg.choice_widget.all_radio.setChecked(True)
+        dlg.show()
+        return dlg, dlg
+    from src.ui.export_choice import ExportChoiceBox
+    if name in ("export_article", "export_article_series"):       # F.12
+        p.manuscript.chapters[0].title = LONG_NAME
+        box = ExportChoiceBox(p, "Article", show_call=False, part=p.manuscript.chapters[0])
+        box.show()
+        from src.ui import kind_words
+        kind_words.relabel(box)
+        return box, box
+    box = ExportChoiceBox(p, "Publisher Ready", show_call=True)
+    w = box.choice_widget
+    if name == "export_choice_one":
+        w.one_radio.setChecked(True)
+    elif name in ("export_choice_all", "export_choice_podcast"):
+        w.all_radio.setChecked(True)
+        w.list.setCurrentRow(0)
+    box.show()
+    if kind != "novel":
+        from src.ui import kind_words
+        kind_words.relabel(box)
+    return box, box
+
+
+def _source_screen(name: str):
+    """F.7: a true story's sources (three, one off the record, two linked),
+    on a saved sample under the harness's HOME."""
+    from src.data import source_links as sl
+    from src.data import sources_store as store
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    kind = SOURCE_SCREENS[name]
+    p = _kind_project(kind)
+    if kind in ("podcast", "video_series"):
+        pk.set_true_story(p, True)
+    folder = Path(tempfile.mkdtemp(prefix="sources_", dir=os.environ["HOME"]))
+    p.project_path = str(folder / "Water Rights.writerproj")
+    for ch in p.manuscript.chapters:
+        ch.content = SOURCE_TEXT
+        ch.word_count = len(SOURCE_TEXT.split())
+    if kind != "novel":
+        clerk = store.add(p, "Maria Ortiz", "person", about="Clerk to the council, Ashford "
+                          "County, who kept the minutes of every meeting this year",
+                          date="12 Nov 2026", reach="555 0134 (after six)",
+                          notes="Asked not to be quoted on the operator's name.")
+        store.add(p, "2025 water audit", "document", about="Ashford County audit, section 4",
+                  date="March 2025", reach="https://example.org/ashford-audit-2025.pdf")
+        tip = store.add(p, "A council employee", "person", about="Works in the water office",
+                        on_record=False)
+        for ch in p.manuscript.chapters[:2]:
+            sl.make(ch, clerk, "Nobody on the council had read the 2025 audit before the vote",
+                    2)
+        sl.make(p.manuscript.chapters[0], tip, "the third sale of public water in the county "
+                                               "this year", 1)
+        pk.set_current(p)
+        kind_words.install_filter()
+    if name.startswith("sources_attributions_"):
+        w = _page("attributions", p)
+        _show_full(w)
+        w.set_manuscript(p.manuscript)
+        w.refresh_sources(keep=clerk["id"])
+        kind_words.relabel(w)
+        return w, w
+    w = _page("write", p)
+    _show_full(w)
+    w.manuscript_tree.rebuild()
+    if kind != "novel":
+        kind_words.relabel(w)
+    ce = w.current_chapter_editor
+    hl = getattr(ce.editor, "writing_highlighter", None)
+    if hl is not None:
+        hl.rehighlight()
+    if "menu" in name or "box" in name:
+        from PyQt6.QtGui import QTextCursor
+        from PyQt6.QtWidgets import QMenu
+        from src.ui import source_links_ui
+        cur = ce.editor.textCursor()
+        if "box" in name:                         # the quote highlighted, the box over it
+            cur.setPosition(SOURCE_TEXT.index("“We were"))
+            cur.setPosition(SOURCE_TEXT.index("said Councillor") - 2,
+                            QTextCursor.MoveMode.KeepAnchor)
+            ce.editor.setTextCursor(cur)
+            box = source_links_ui.NewSourceBox(w, "“We were told it was routine,”")
+            box.name_edit.setText("Councillor Ana Shaw")
+            box.show()
+            w._harness_box = box
+            box.finished.connect(w.close)
+            return box, box
+        cur.setPosition(SOURCE_TEXT.index("2025 audit"))   # on linked words
+        ce.editor.setTextCursor(cur)
+        menu = QMenu(ce.editor)
+        source_links_ui.fill(ce, menu, None)
+        menu.adjustSize()
+        rect = ce.editor.cursorRect()
+        menu.popup(ce.editor.viewport().mapToGlobal(rect.bottomLeft()))
+        w._harness_menu = menu
+        menu.aboutToHide.connect(w.close)
+        return menu, menu
+    return w, w
+
+
+PEOPLE_TEXT = ("When the dam failed in 1963, the water reached the church steps within the "
+               "hour.\n"
+               "Dana Shaw had kept the minutes of every meeting since the spring.\n"
+               "Two days later the mill closed its doors.\n")
+
+
+def _people_screen(name: str):
+    """F.9: a true story's People and Timeline (and the same project as a
+    Novel), on a saved sample under the harness's HOME."""
+    from src.data import people_timeline as pt
+    from src.data import sources_store as store
+    from src.models import project_kind as pk
+    from src.models.project import Character, PlotEvent
+    from src.ui import kind_words
+    from src.ui.plot import timeline_by_date
+    kind = PEOPLE_SCREENS[name]
+    p = _kind_project(kind)
+    if kind in ("podcast", "video_series"):
+        pk.set_true_story(p, True)
+    folder = Path(tempfile.mkdtemp(prefix="people_", dir=os.environ["HOME"]))
+    p.project_path = str(folder / "Valley Water.writerproj")
+    for ch in p.manuscript.chapters:
+        ch.content = PEOPLE_TEXT
+        ch.word_count = len(PEOPLE_TEXT.split())
+    p.characters = [
+        Character(id="dana", name="Dana Shaw", character_type="major",
+                  physical_description="Tall, grey coat, reading glasses on a cord.",
+                  backstory="Grew up by the river.", want="To be believed",
+                  character_arc="Positive change"),
+        Character(id="walt", name="Walt Hensley", character_type="minor")]
+    pyr = p.story_planning.freytag_pyramid
+    pyr.events = [PlotEvent(id="e1", title="The dam fails", act=2, stage="climax",
+                            intensity=90, description="Three days of rain; the spillway gives."),
+                  PlotEvent(id="e2", title="The mill closes", act=3, stage="falling_action",
+                            intensity=40),
+                  PlotEvent(id="e3", title="Engineers warn of cracks", act=1,
+                            stage="exposition", intensity=30),
+                  PlotEvent(id="e4", title="The town meeting", act=1, stage="rising_action")]
+    if kind != "novel":
+        clerk = store.add(p, "Dana Shaw", "person", about="Clerk to the council",
+                          reach="555 0134", notes="Prefers mornings.")
+        archive = store.add(p, "County flood report, 1962", "document")
+        pt.set_person(p, "dana", role="Council clerk who kept the minutes",
+                      on_record="Read the engineers' letter aloud at the 1961 meeting.",
+                      source=clerk["id"], say_as="DAY-nuh SHAW")
+        pt.set_event(p, "e1", date="1962-03-04", chapters=["c1", "c2"],
+                     sources=[archive["id"]])
+        pt.set_event(p, "e2", date="March 1962", chapters=["c2"])
+        pt.set_event(p, "e3", date="1961", chapters=["c1"], sources=[clerk["id"]])
+    pk.set_current(p)
+    if kind != "novel":
+        kind_words.install_filter()
+    timeline_by_date.set_order("act" if "by_act" in name else "date")
+    if "editor" in name:
+        from src.ui.plot.plot_event_editor import PlotEventEditor
+        ed = PlotEventEditor(event=pyr.events[0], num_acts=pyr.num_acts,
+                             act_names=pyr.act_names)
+        ed.show()
+        return ed, ed
+    if "characters" in name:
+        w = _page("characters", p)
+        _show_full(w)
+        w.character_list.setCurrentRow(0)
+        if kind != "novel":
+            kind_words.relabel(w)
+        return w, w
+    w = _page("plot", p)
+    _show_full(w)
+    from src.ui import people_timeline_ui
+    people_timeline_ui.apply_plot(w.plot_manager, p)
+    if kind != "novel":
+        kind_words.relabel(w)
+    return w, w
+
+
+def _claim_screen(name: str):
+    """F.8: a true story's unsourced claims (the quote's attribution linked to
+    a source), on a saved sample under the harness's HOME."""
+    from src.data import source_links as sl
+    from src.data import sources_store as store
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    kind = CLAIM_SCREENS[name]
+    p = _kind_project(kind)
+    if kind == "podcast":
+        pk.set_true_story(p, True)
+    folder = Path(tempfile.mkdtemp(prefix="claims_", dir=os.environ["HOME"]))
+    p.project_path = str(folder / "Water Rights.writerproj")
+    for ch in p.manuscript.chapters:
+        ch.content = CLAIM_TEXT
+        ch.word_count = len(CLAIM_TEXT.split())
+    if kind != "novel":
+        ruiz = store.add(p, "Mayor Ana Ruiz", "person", about="Interviewed 12 Nov 2026")
+        sl.make(p.manuscript.chapters[0], ruiz, "said Mayor Ana Ruiz", 2)
+        pk.set_current(p)
+        kind_words.install_filter()
+    if "report" in name or "critique" in name:
+        from src.ui.grader_widget import GraderWidget
+        g = GraderWidget()
+        g.set_project(p)
+        if "critique" in name:
+            setup = getattr(g, "critique_setup", None)
+            if setup is not None:
+                setup.set_open(True)
+            _show_full(g)
+        else:
+            from src.ai import claims_report
+            from src.ai.chapter_analysis_agent import CritiqueOrchestrator
+            from src.ai.critique_parts import run_in_parts
+            from src.ui import analysis_menu
+            ch = p.manuscript.chapters[0]
+            report = run_in_parts(CritiqueOrchestrator(primary_llm=None, project=p),
+                                  [{"title": ch.title, "text": ch.content, "index": 0,
+                                    "id": ch.id}], [claims_report.KIND], "default", "")
+            g._on_critique_finished(report)
+            _show_full(g)
+            analysis_menu._show_result(g, claims_report.KIND)
+        kind_words.relabel(g)
+        return g, g
+    w = _page("write", p)
+    _show_full(w)
+    w.manuscript_tree.rebuild()
+    if kind != "novel":
+        kind_words.relabel(w)
+    ce = w.current_chapter_editor
+    hl = getattr(ce.editor, "writing_highlighter", None)
+    if hl is not None:
+        hl.rehighlight()
+    if "card" in name:
+        from PyQt6.QtWidgets import QApplication
+        ed = ce.editor
+        at = CLAIM_TEXT.index("$40")
+        block = ed.document().findBlock(at)
+        err = hl.get_error_at(block.blockNumber(), at - block.position())
+        if err is not None:
+            ed.error_card.show_for(err, block, ed.viewport().mapToGlobal(
+                ed.cursorRect(ed._cursor_at(at + 1)).center()))
+            QApplication.processEvents()
+            card = ed.error_card
+            card.destroyed.connect(w.close)
+            w._harness_card = card
+            return card, card
+    if "menu" in name:
+        sub = next((a.menu() for a in ce.checks_menu.actions()
+                    if a.menu() is not None and a.text() == "Style checks"), None)
+        if sub is not None:
+            sub.aboutToShow.emit()
+            sub.adjustSize()
+            w._harness_menu = sub
+            sub.aboutToHide.connect(w.close)
+            return sub, sub
+    return w, w
+
+
+def _series_screen(name: str):
+    """F.13: the scorecard with the status columns, on a project of one
+    kind: the first part published (a link and a date), the second
+    recorded (filed), the third at Copyedit (revised), the novella's part
+    drafted."""
+    from src.ai import chapter_stages as cst
+    from src.ai import readiness as rd
+    from src.data import series_status as ss
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    kind = SERIES_SCREENS[name]
+    p = _kind_project(kind)
+    p.project_path = str(Path(os.environ["HOME"]) / "series" / f"{name}.writerproj")
+    Path(p.project_path).parent.mkdir(parents=True, exist_ok=True)
+    pk.kind_path(p).unlink(missing_ok=True)
+    if name != "series_novel_off":
+        ss.set_status(p, "c1", ss.PUBLISHED)
+        ss.set_link(p, "c1", "https://example.com/night-shift/cold-case")
+        ss.set_date(p, "c1", "2026-11-20")
+        ss.set_status(p, "c2", ss.RECORDED)
+        ss.set_date(p, "c2", "2026-12-04")
+        cst.set_stage(p, None, ["c3"], "copyedit")
+    if name == "series_novel_on":
+        ss.set_shown(p, True)
+    if kind != "novel":
+        pk.set_current(p)
+        kind_words.install_filter()
+    from src.ui.grader_widget import GraderWidget
+    g = GraderWidget()
+    g.set_project(p)
+    g.scorecard._render(rd.book_report(p))
+    _show_full(g)
+    if kind != "novel":
+        kind_words.relabel(g)
+    return g, g
+
+
+def _kind_counts(app) -> Dict[str, Any]:
+    """Each kind's counts on the screens F.1 changes, on the count project
+    (reported beside the baseline, not against it)."""
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    out: Dict[str, Any] = {}
+    for kind in KINDS_DRAWN:
+        p = _count_project()
+        pk.set_kind(p, kind)
+        pk.set_current(p)
+        kind_words.install_filter()
+        for screen in ("write", "prose_profile", "critique",     # critique: F.2
+                       "attributions",                         # F.7: the sources list
+                       "characters", "plot",                   # F.9: People, Timeline
+                       *kind_sweep.MORE_COUNTED):              # F.15: every main screen
+            try:
+                w = _page(screen, p)
+                _show_full(w)
+                kind_words.relabel(w)
+                _settle(app)
+                c = count_widget(w)
+                out[f"{kind} {screen}"] = {k: c[k] for k in
+                                           ("buttons", "menu_items", "sections", "inner_tabs")}
+                w.close()
+            except Exception as e:
+                out[f"{kind} {screen}"] = {"error": str(e)[:200]}
+        out.update(kind_sweep.counts(sys.modules[__name__], app, kind, p))   # F.15
+    _kind_off()
+    return out
 
 
 def _settings_dialog():
@@ -1195,7 +2351,10 @@ def grouped(title: str) -> bool:
     """Is a menu with this title (or a menu button with this text) one
     closely related group, counted as one entry (decision 11)?"""
     title = (title or "").replace("&&", "&").strip()
-    return any(title.startswith(p) for p in GROUPED_MENUS)
+    if any(title.startswith(p) for p in GROUPED_MENUS):
+        return True
+    from src.models import project_kind as pk      # F.15: the same menu in a kind's words
+    return not pk.unchanged() and any(title.startswith(pk.say(None, p)) for p in GROUPED_MENUS)
 
 
 def _menu_items(menu, itemised: bool = False) -> int:
@@ -1303,19 +2462,23 @@ def _write_ribbon(top, out: Dict[str, Any], app) -> None:
 
 def _counts(names: List[str], project, app) -> Dict[str, Any]:
     from PyQt6.QtWidgets import QMenu
+    _kind_off()                              # counted as a Novel, whatever was drawn last
     out: Dict[str, Any] = {"screens": {}, "right_click": {}}
     for name in names:
-        if name in IMPROVE_SCREENS or name in PACKAGE_SCREENS:  # windows of their own
+        if name in IMPROVE_SCREENS or name in PACKAGE_SCREENS \
+                or name in WINDOW_SCREENS:                      # windows of their own
             try:
                 top, focus = _build(name, project)
                 _settle(app)
                 out["screens"][name] = count_widget(focus)
                 top.close()
+                _kind_off()                  # a kind's package leaves no kind behind (F.12)
             except Exception as e:
                 out["screens"][name] = {"error": str(e)[:200]}
             continue
         if name == "suggestions" or name in HABIT_SCREENS or name in ANALYSIS_SCREENS \
-                or name in CHARACTER_SCREENS or name in VOICE_SCREENS or name in SWEEP_SCREENS:
+                or name in CHARACTER_SCREENS or name in VOICE_SCREENS or name in SWEEP_SCREENS \
+                or name in kind_sweep.SCREENS:
             continue                                    # not in the 0.2 baseline
         if name in TAB_SCREENS:
             if name == "main_tabs":                     # the baseline's top_level_tabs
@@ -1351,6 +2514,8 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
             out["screens"][name] = {"error": str(e)[:200]}
         _settle(app, 2)
     out["screens"] = {k: v for k, v in out["screens"].items() if "error" not in v}
+    if "write" in names:                                # F.1: each kind, beside the baseline
+        out["kinds"] = _kind_counts(app)
 
     # Right-click in the chapter text, without and with a selection.
     try:

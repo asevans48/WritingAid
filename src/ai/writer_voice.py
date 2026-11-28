@@ -331,8 +331,13 @@ def project_voice(project, chapter=None, chapter_text: str = "",
         targets = {"Voice": getattr(pp, "voice", ""), "Style": getattr(pp, "style", ""),
                    "Tone": getattr(pp, "tone", ""), "Notes": getattr(pp, "notes", "")}
     try:
-        voice = analyze_writer_voice(manuscript_sample(project, chapter, chapter_text),
-                                     selection=selection, stated_targets=targets)
+        sample = manuscript_sample(project, chapter, chapter_text)
+        try:                                   # F.15: a script's voice is what is said
+            from src.data import script_marks  # (cues, speaker labels and headings left out)
+            sample = script_marks.for_speech(project, sample)
+        except Exception:
+            pass
+        voice = analyze_writer_voice(sample, selection=selection, stated_targets=targets)
         from src.ai import voice_profile       # the AI reading, if one is stored
         return voice_profile.attach_cached(
             voice, project, voice_profile.scope_of_chapter(project, chapter))

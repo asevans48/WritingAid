@@ -49,6 +49,7 @@ class ContactForm(QWidget):
         self.name = self._line("name", "Your real name, as on contracts")
         self.pen = QLineEdit()
         self.pen.setPlaceholderText("Byline for this book (blank = your name)")
+        from src.ui.kind_words import app_text; app_text(self.pen)       # F.15: the kind's word
         self.pen.textChanged.connect(self._pen_changed)
         self.phone = self._line("phone", "")
         self.email = self._line("email", "")

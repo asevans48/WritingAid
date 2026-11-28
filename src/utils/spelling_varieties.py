@@ -18,7 +18,7 @@ No Qt. The settings live with the app's other settings (``ai_config``).
 from __future__ import annotations
 
 import re
-from typing import Callable, Dict, Iterable, List
+from typing import Callable, Dict, Iterable, List, Optional
 
 KEY_BRITISH = "spelling_british"
 KEY_PERIOD = "spelling_period"
@@ -113,8 +113,15 @@ _RULES = [
 ]
 
 
-def american_forms(word_lower: str) -> List[str]:
-    """American spellings ``word_lower`` could be the British form of."""
+# The rules a book's own spelling may use without the writer's setting
+# (P.5, ``spelling_auto``): not ae/oe, which turn too many typos into words
+# (raed → red).
+_SAFE_RULES = [r for r in _RULES if r[0].pattern not in ("ae", "oe")]
+
+
+def american_forms(word_lower: str, safe: bool = False) -> List[str]:
+    """American spellings ``word_lower`` could be the British form of.
+    ``safe``: only the rules a book's own spelling may use (P.5)."""
     out: List[str] = []
     base = word_lower
     if base in _PAIRS:
@@ -122,11 +129,55 @@ def american_forms(word_lower: str) -> List[str]:
     for plural in ("s", "es", "d", "ed"):
         if base.endswith(plural) and base[:-len(plural)] in _PAIRS:
             out.append(_PAIRS[base[:-len(plural)]] + plural)
-    for rx, repl in _RULES:
+    for rx, repl in (_SAFE_RULES if safe else _RULES):
         new = rx.sub(repl, base)
         if new != base and new not in out:
             out.append(new)
     return out
+
+
+def british_form(word_lower: str, is_known: Callable[[str], bool]) -> bool:
+    """An unknown word that is the British form of a known American word
+    (``safe`` rules only), whole or as the first part of a compound
+    (parlourmaid: parlour → parlor, + maid). ``is_known``: the base
+    dictionary."""
+    if not word_lower.isalpha():
+        return False
+    if len(word_lower) < 5:                           # grey, tyre: only the listed pairs
+        return word_lower in _PAIRS and is_known(_PAIRS[word_lower])
+    if any(is_known(a) for a in american_forms(word_lower, safe=True)):
+        return True
+    for i in range(4, len(word_lower) - 2):
+        left, right = word_lower[:i], word_lower[i:]
+        if (is_known(right) and not is_known(left)
+                and any(is_known(a) for a in american_forms(left, safe=True))):
+            return True
+    return False
+
+
+# ── Older verb forms: bloweth, goeth, sitteth (P.5) ────────────────────
+
+def archaic_bases(word_lower: str) -> List[str]:
+    """The verbs an -eth form could come from (goeth → go, maketh → make,
+    sitteth → sit, crieth → cry)."""
+    if not word_lower.endswith("eth") or len(word_lower) < 5 or not word_lower.isalpha():
+        return []
+    stem = word_lower[:-3]
+    out = [stem, stem + "e"]
+    if len(stem) >= 3 and stem[-1] == stem[-2]:
+        out.append(stem[:-1])
+    if stem.endswith("i"):
+        out.append(stem[:-1] + "y")
+    return [b for b in out if len(b) >= 2]
+
+
+def archaic_form(word_lower: str, is_known: Callable[[str], bool],
+                 near_common: Optional[Callable[[str], bool]] = None) -> bool:
+    """An -eth form of a known verb, and not one letter from a common word
+    (beneth is beneath misspelt, not "ben" + eth)."""
+    if not any(is_known(b) for b in archaic_bases(word_lower)):
+        return False
+    return not (near_common is not None and near_common(word_lower))
 
 
 # ── Period spellings ───────────────────────────────────────────────────
@@ -147,13 +198,17 @@ dreamt learnt burnt spelt wont
 """.split())
 
 
-def accepts(word_lower: str, is_known: Callable[[str], bool]) -> bool:
+def accepts(word_lower: str, is_known: Callable[[str], bool],
+            near_common: Optional[Callable[[str], bool]] = None) -> bool:
     """True when an unknown word is fine under the writer's settings.
-    ``is_known`` tests a word against the base dictionary."""
+    ``is_known`` tests a word against the base dictionary; ``near_common``
+    (optional) says whether a common word is one letter away."""
     s = current()
     if s["period"] and word_lower.replace("'", "") in PERIOD_WORDS or \
             (s["period"] and word_lower in PERIOD_WORDS):
         return True
+    if s["period"] and archaic_form(word_lower, is_known, near_common):
+        return True                                   # bloweth, goeth (P.5)
     if s["british"]:
         return any(is_known(form) for form in american_forms(word_lower))
     return False

@@ -36,6 +36,7 @@ from PyQt6.QtWidgets import (
 from src.video_studio.models import (
     SlideDeckProject, SlideGroup, SlidePage,
 )
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 class SlidePreviewWindow(QDialog):
@@ -152,8 +153,8 @@ class SlidePreviewWindow(QDialog):
         self._image_label.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
         self._image_label.setStyleSheet(
-            "background: #0f172a; color: #94a3b8; "
-            "border: 1px solid #1e293b;")
+            f"background: {PALETTE['console_bg']}; color: {PALETTE['ink_disabled']}; "
+            f"border: 1px solid {PALETTE['ink']};")
         self._image_label.setSizePolicy(
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Expanding)
@@ -191,7 +192,7 @@ class SlidePreviewWindow(QDialog):
         transport.addStretch()
         self._position_label = QLabel("")
         self._position_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         transport.addWidget(self._position_label)
         outer.addLayout(transport)
 

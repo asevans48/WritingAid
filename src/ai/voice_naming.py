@@ -16,8 +16,9 @@ ignores them); a merged group whose part had the writer's name keeps it
 (``voice_groups.merge_groups``). Without a model, or with a failed or
 unreadable reply, nothing changes and the plain-words description stands.
 
-**The model** is the one Rephrase uses (``word_suggest.get_llm``: the
-Rephrase task model, else the default). Work runs on a background thread,
+**The model** is the Voice profiling model when one is set in Settings
+(V.6, ``voice_llm``); otherwise, as before, the one Rephrase uses
+(``word_suggest.get_llm``: the Rephrase task model, else the default). Work runs on a background thread,
 never the GUI thread. An on-device model is never loaded for this: it is
 used only when it is already in memory, and only while no other feature
 is generating with it (``mlx_utils.MLX_GENERATE_LOCK``, tried without
@@ -182,7 +183,7 @@ def _configured_local() -> Optional[str]:
             return (res.get("trained_model") or {}).get("path", "") or None
         if kind in ("hf", "mlx", "local"):
             return spec.get("model_id", "") or None
-        if kind == "cloud":
+        if kind in ("cloud", "server"):
             return ""
         from src.config.ai_config import get_ai_config
         s = get_ai_config().get_settings()
@@ -208,8 +209,23 @@ def _resident(model_id: str) -> bool:
 
 
 def model_if_ready():
-    """The writing model if it can be used now without loading anything
-    heavy, else None. Never raises."""
+    """The Voice profiling model when it is set (V.6; a server that doesn't
+    answer hands over to the writing model), else the writing model, if it
+    can be used now without loading anything heavy; else None. Never
+    raises."""
+    try:
+        from src.ai import voice_llm
+        if voice_llm.configured():
+            return voice_llm.for_background(_writing_model_if_ready)
+    except Exception as e:
+        print(f"[voice naming] voice model unavailable: {e}")
+        return None
+    return _writing_model_if_ready()
+
+
+def _writing_model_if_ready():
+    """The writing model (V.3's choice) if it can be used now without
+    loading anything heavy, else None. Never raises."""
     try:
         from src.ai import word_suggest as ws
         with ws._LOCK:
@@ -549,6 +565,23 @@ def name_groups(db=None, llm=None, *, wait: float = BUSY_WAIT) -> Dict[str, Any]
 
 # ── In the background ────────────────────────────────────────────────
 
+def _profiles_after(db, llm, named: Dict[str, Any]) -> Dict[str, Any]:
+    """V.6: with a Voice profiling model set, write the voice profiles that
+    are due (new groups, changed samples) after naming. Without one,
+    nothing (today's behaviour)."""
+    try:
+        from src.ai import voice_llm, voice_profiles
+        if not voice_llm.configured() or named.get("busy"):
+            return {}
+        got = voice_profiles.make_profiles(db, llm)
+        if got.get("made"):
+            print(f"[voice profiles] wrote {len(got['made'])} profile(s)")
+        return got
+    except Exception as e:
+        print(f"[voice profiles] not written: {e}")
+        return {}
+
+
 _job: Dict[str, Any] = {"thread": None, "at": 0.0}
 AGAIN_AFTER = 120.0             # seconds before an unasked-for run repeats
 
@@ -587,7 +620,10 @@ def start_naming(db=None, on_done: Optional[Callable[[Dict[str, Any]], None]] = 
             got = name_groups(db, llm)
             if got.get("named"):
                 print(f"[voice naming] named {len(got['named'])} group(s)")
-            if on_done is not None and (got.get("named") or got.get("asked")):
+            got["profiles"] = _profiles_after(db, llm, got)     # V.6
+            if on_done is not None and (got.get("named") or got.get("asked")
+                                        or got["profiles"].get("made")
+                                        or got["profiles"].get("stale")):
                 on_done(got)
         except Exception as e:
             print(f"[voice naming] stopped: {e}")

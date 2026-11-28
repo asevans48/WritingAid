@@ -33,6 +33,8 @@ class CreativeOSSettingsDialog(QDialog):
         self.setMinimumHeight(640)
         self.config = get_creativeos_config()
         self._init_ui()
+        from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
+        scroll_dialog(self, 680, 760)
 
     def _init_ui(self):
         layout = QVBoxLayout(self)
@@ -415,8 +417,10 @@ class CreativeOSSettingsDialog(QDialog):
         combo = QComboBox()
         h.addWidget(combo, stretch=1)
         state = populate_task_combo(combo, self.config.get(key, ""))
+        from src.config.creativeos_config import TASK_MODEL_HELP, TASK_MODEL_LABELS
         combo.currentIndexChanged.connect(
-            attach_custom_handler(state, self))
+            attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, "")))
+        combo.setToolTip(TASK_MODEL_HELP.get(key, ""))    # V.6
         return row, state
 
     def _read_task_row_spec(self, state: dict) -> str:

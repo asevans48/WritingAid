@@ -43,7 +43,10 @@ from src.data.rephrase_database import (
     SOURCE_CORPUS, SOURCE_AGENT,
     SOURCE_WORLDBUILDING, SOURCE_CHARACTER, SOURCE_PLOT, SOURCE_CRITIQUE,
 )
-from src.ui.ui_kit import compact_button  # narrow buttons show their symbol
+from src.ui.ui_kit import PALETTE, TINTS, compact_button, make_main, make_remove, plain, stay_plain  # D.8
+from src.ui.fold_log import fold_log  # D.8: the library's log folds on a short screen
+from src.ui.ui_kit import (  # U.3b
+    fit_to_screen, flow_row, scroll_dialog, short_label, wrap_details)
 
 
 class _TrainingWorker(QThread):
@@ -868,8 +871,8 @@ class _CorpusDashboardWidget(QWidget):
         # Frame styled as an inset panel.
         self._panel = QFrame()
         self._panel.setStyleSheet(
-            "QFrame { background: #f9fafb; "
-            "border: 1px solid #e5e7eb; border-radius: 6px; }")
+            f"QFrame {{ background: {PALETTE['surface_soft']}; "
+            f"border: 1px solid {PALETTE['border']}; border-radius: 6px; }}")
         layout = QVBoxLayout(self._panel)
         layout.setContentsMargins(12, 10, 12, 10)
         layout.setSpacing(6)
@@ -882,7 +885,7 @@ class _CorpusDashboardWidget(QWidget):
         self._refresh_btn = QPushButton("⟳ Refresh")
         self._refresh_btn.setStyleSheet(
             "QPushButton { padding: 2px 8px; font-size: 11px; "
-            "background: transparent; border: 1px solid #d1d5db; "
+            f"background: transparent; border: 1px solid {PALETTE['border_strong']}; "
             "border-radius: 3px; }")
         self._refresh_btn.setToolTip(
             "Re-scan the training DB. Cheap; safe to click anytime.")
@@ -899,7 +902,7 @@ class _CorpusDashboardWidget(QWidget):
         # Source breakdown bar.
         self._source_label = QLabel("")
         self._source_label.setStyleSheet(
-            "color: #4b5563; font-size: 11px; padding-top: 4px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px; padding-top: 4px;")
         self._source_label.setWordWrap(True)
         layout.addWidget(self._source_label)
 
@@ -976,7 +979,7 @@ class _CorpusDashboardWidget(QWidget):
     def _render_placeholder(self):
         self._clear_grid()
         self._stats_grid.addWidget(
-            QLabel("<i style='color:#9ca3af'>"
+            QLabel(f"<i style='color:{PALETTE['ink_disabled']}'>"
                    "Click ⟳ Refresh to scan your DB</i>"),
             0, 0, 1, 4)
         self._source_label.setText("")
@@ -986,7 +989,7 @@ class _CorpusDashboardWidget(QWidget):
     def _render_empty(self):
         self._clear_grid()
         self._stats_grid.addWidget(
-            QLabel("<i style='color:#6b7280'>"
+            QLabel(f"<i style='color:{PALETTE['ink_faint']}'>"
                    "Training DB is empty. Upload your writing, "
                    "import a project, or pick corpora from the "
                    "Library.</i>"),
@@ -998,7 +1001,7 @@ class _CorpusDashboardWidget(QWidget):
     def _render_error(self, msg: str):
         self._clear_grid()
         self._stats_grid.addWidget(
-            QLabel(f"<span style='color:#b91c1c'>"
+            QLabel(f"<span style='color:{PALETTE['error_ink']}'>"
                    f"{msg}</span>"),
             0, 0, 1, 4)
         self._source_label.setText("")
@@ -1021,31 +1024,31 @@ class _CorpusDashboardWidget(QWidget):
                     else f"{stats.db_size_kb} KB")
 
         self._stats_grid.addWidget(
-            QLabel("<span style='color:#6b7280;font-size:11px;'>"
+            QLabel(f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
                    "Rows</span>"), 0, 0)
         self._stats_grid.addWidget(
             QLabel(f"<b style='font-size:16px;'>"
                    f"{stats.total_rows:,}</b>"
-                   f" <span style='color:#9ca3af;font-size:11px;'>"
+                   f" <span style='color:{PALETTE['ink_disabled']};font-size:11px;'>"
                    f"in {size_str}</span>"),
             1, 0)
 
         self._stats_grid.addWidget(
-            QLabel("<span style='color:#6b7280;font-size:11px;'>"
+            QLabel(f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
                    "Median output</span>"), 0, 1)
         self._stats_grid.addWidget(
             QLabel(f"<b style='font-size:16px;'>"
                    f"{stats.median_output_chars}</b>"
-                   f" <span style='color:#9ca3af;font-size:11px;'>"
+                   f" <span style='color:{PALETTE['ink_disabled']};font-size:11px;'>"
                    f"chars</span>"),
             1, 1)
 
         self._stats_grid.addWidget(
-            QLabel("<span style='color:#6b7280;font-size:11px;'>"
+            QLabel(f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
                    "Voice-tagged</span>"), 0, 2)
         self._stats_grid.addWidget(
             QLabel(f"<b style='font-size:16px;'>{voice_pct:.0f}%</b>"
-                   f" <span style='color:#9ca3af;font-size:11px;'>"
+                   f" <span style='color:{PALETTE['ink_disabled']};font-size:11px;'>"
                    f"({stats.n_voice_tagged:,} rows)</span>"),
             1, 2)
 
@@ -1056,7 +1059,7 @@ class _CorpusDashboardWidget(QWidget):
                                  key=lambda kv: -kv[1]):
                 pct = n / stats.total_rows * 100.0
                 parts.append(f"<b>{st}</b>: "
-                             f"{n:,} <span style='color:#9ca3af;'>"
+                             f"{n:,} <span style='color:{PALETTE['ink_disabled']};'>"
                              f"({pct:.0f}%)</span>")
             self._source_label.setText(
                 "Source breakdown: " + " · ".join(parts))
@@ -1066,15 +1069,15 @@ class _CorpusDashboardWidget(QWidget):
         # Junk-row hint with severity coloring.
         if stats.n_likely_junk > 0:
             if stats.junk_pct >= 5:
-                color, bg = "#b91c1c", "#fee2e2"
+                color, bg = PALETTE['error_ink'], PALETTE['error_tint']
                 tone = ("⚠ Significant junk in your DB. "
                         "Run the cleaner before training.")
             elif stats.junk_pct >= 1:
-                color, bg = "#92400e", "#fef3c7"
+                color, bg = PALETTE['warning_ink'], PALETTE['warning_tint']
                 tone = ("Some boilerplate / metadata-only rows "
                         "detected. Consider cleaning.")
             else:
-                color, bg = "#065f46", "#ecfdf5"
+                color, bg = PALETTE['success_ink'], PALETTE['success_tint']
                 tone = ("Mostly clean — a small fraction looks "
                         "like junk.")
             self._junk_hint.setText(
@@ -1102,7 +1105,7 @@ class _CorpusDashboardWidget(QWidget):
                 stats.n_short_source / corpus_rows * 100.0
                 if corpus_rows else 0)
             self._short_source_hint.setText(
-                f"<span style='color:#374151;'>"
+                f"<span style='color:{PALETTE['ink']};'>"
                 f"<b>ℹ {stats.n_short_source:,}</b> corpus rows have "
                 f"a short source ({short_pct_of_corpus:.0f}% of "
                 f"corpus) — typical for title→plot datasets and "
@@ -1110,8 +1113,8 @@ class _CorpusDashboardWidget(QWidget):
                 f"in the right prompt template at training time."
                 f"</span>")
             self._short_source_hint.setStyleSheet(
-                "background: #eff6ff; "
-                "border-left: 3px solid #3b82f6; "
+                f"background: {PALETTE['info_tint']}; "
+                f"border-left: 3px solid {PALETTE['info']}; "
                 "border-radius: 3px; padding: 4px 8px; "
                 "font-size: 11px; margin-top: 2px;")
             self._short_source_hint.setVisible(True)
@@ -1208,6 +1211,7 @@ class _CorpusQualityDialog(QDialog):
         self.setWindowTitle("Pre-training corpus quality check")
         self.setMinimumSize(720, 640)
         self._build_ui()
+        scroll_dialog(self, 720, 640)          # fits a small screen (U.3b)
         self._run_scan()
 
     def _build_ui(self):
@@ -1224,7 +1228,7 @@ class _CorpusQualityDialog(QDialog):
             "before spending GPU time — or hit 'Continue Anyway' if "
             "you know what you're doing.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']};")
         layout.addWidget(intro)
 
         # Tabs: overview (verdict + samples for the SELECTED corpus
@@ -1247,7 +1251,7 @@ class _CorpusQualityDialog(QDialog):
         self.stats_label = QLabel("Scanning…")
         self.stats_label.setWordWrap(True)
         self.stats_label.setStyleSheet(
-            "background: #f3f4f6; border-radius: 4px; "
+            f"background: {PALETTE['surface_muted']}; border-radius: 4px; "
             "padding: 10px; font-family: monospace; font-size: 11px;")
         self.stats_label.setTextInteractionFlags(
             Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -1274,7 +1278,7 @@ class _CorpusQualityDialog(QDialog):
         self.samples_view.setReadOnly(True)
         self.samples_view.setStyleSheet(
             "font-family: monospace; font-size: 10px; "
-            "background: #f9fafb; color: #111827;")
+            f"background: {PALETTE['surface_soft']}; color: {PALETTE['ink']};")
         self.samples_view.setMaximumHeight(180)
         ov_layout.addWidget(self.samples_view)
         ov_layout.addStretch()
@@ -1343,7 +1347,7 @@ class _CorpusQualityDialog(QDialog):
         ph = QLabel(placeholder)
         ph.setWordWrap(True)
         ph.setStyleSheet(
-            "color:#374151;background:#f3f4f6;border-radius:6px;"
+            f"color:{PALETTE['ink']};background:{PALETTE['surface_muted']};border-radius:6px;"
             "padding:12px;")
         wrap_layout.addWidget(ph)
 
@@ -1489,7 +1493,7 @@ class _CorpusQualityDialog(QDialog):
                 n_samples=5)
         except Exception as e:
             self.stats_label.setText(
-                f"<span style='color:#b91c1c'>Could not scan: {e}</span>")
+                f"<span style='color:{PALETTE['error_ink']}'>Could not scan: {e}</span>")
             return
         self._stats = stats
         self.stats_label.setText(self._render_stats(stats))
@@ -1498,21 +1502,12 @@ class _CorpusQualityDialog(QDialog):
                               label="Deterministic verdict")
         # Auto-set Continue button styling based on severity.
         if verdict.severity == "fail":
-            self.continue_btn.setStyleSheet(
-                "QPushButton { background-color: #fee2e2; "
-                "color: #991b1b; padding: 6px 14px; "
-                "border-radius: 5px; }")
+            plain(self.continue_btn, 13, "6px 14px")
             self.cancel_btn.setDefault(True)
         elif verdict.severity == "warn":
-            self.continue_btn.setStyleSheet(
-                "QPushButton { background-color: #fef3c7; "
-                "color: #92400e; padding: 6px 14px; "
-                "border-radius: 5px; }")
+            plain(self.continue_btn, 13, "6px 14px")
         else:
-            self.continue_btn.setStyleSheet(
-                "QPushButton { background-color: #16a34a; "
-                "color: white; padding: 6px 14px; "
-                "border-radius: 5px; font-weight: bold; }")
+            make_main(self.continue_btn, pad="6px 14px", bold=True)
             self.continue_btn.setDefault(True)
 
         # Render samples.
@@ -1575,7 +1570,7 @@ class _CorpusQualityDialog(QDialog):
 
     def _render_verdict(self, verdict, *, target, label: str):
         body = (f"<div style='border-left: 4px solid {verdict.color}; "
-                f"padding: 8px 12px; background: #fafafa; "
+                f"padding: 8px 12px; background: {PALETTE['surface_soft']}; "
                 f"margin-top: 6px;'>"
                 f"<div style='font-weight: bold; color: {verdict.color};'>"
                 f"{verdict.emoji} {label}: {verdict.severity.upper()}"
@@ -1597,14 +1592,14 @@ class _CorpusQualityDialog(QDialog):
     def _on_request_llm_opinion(self):
         if self.llm_generate is None:
             self.llm_label.setText(
-                "<i style='color:#6b7280;'>No LLM configured — "
+                f"<i style='color:{PALETTE['ink_faint']};'>No LLM configured — "
                 "deterministic verdict only.</i>")
             return
         if self._llm_worker is not None and self._llm_worker.isRunning():
             return
         self.llm_btn.setEnabled(False)
         self.llm_label.setText(
-            "<i style='color:#6b7280;'>Asking the configured LLM "
+            f"<i style='color:{PALETTE['ink_faint']};'>Asking the configured LLM "
             "for an honest review…</i>")
         self._llm_worker = _CorpusQualityWorker(
             stats=self._stats,
@@ -1624,7 +1619,7 @@ class _CorpusQualityDialog(QDialog):
     def _on_llm_failed(self, msg: str):
         self.llm_btn.setEnabled(True)
         self.llm_label.setText(
-            f"<span style='color:#b45309;'>LLM verdict failed: "
+            f"<span style='color:{PALETTE['warning_ink']};'>LLM verdict failed: "
             f"{msg}</span>")
 
     def _on_clean_first(self):
@@ -1695,8 +1690,8 @@ class _ModalConfirmDialog(QDialog):
             f"<b>Epochs:</b> {self._epochs} &nbsp;·&nbsp; "
             f"<b>QLoRA:</b> {'on' if self._use_qlora else 'off'}")
         summary.setStyleSheet(
-            "background: #f3f4f6; border-radius: 4px; "
-            "padding: 8px 10px; color: #374151;")
+            f"background: {PALETTE['surface_muted']}; border-radius: 4px; "
+            f"padding: 8px 10px; color: {PALETTE['ink']};")
         layout.addWidget(summary)
 
         # Preset picker. Create the warnings_label FIRST so the
@@ -1736,7 +1731,7 @@ class _ModalConfirmDialog(QDialog):
 
         # Tail note.
         tail = QLabel(
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "The trained LoRA adapter downloads back to your local "
             "registry automatically. Your dataset only sits on "
             "Modal's machine for the duration of the run."
@@ -1752,11 +1747,7 @@ class _ModalConfirmDialog(QDialog):
         actions.addWidget(cancel)
         actions.addStretch()
         submit = QPushButton("☁️ Submit to Modal")
-        submit.setStyleSheet(
-            "QPushButton { background-color: #6366f1; color: white; "
-            "padding: 6px 14px; border-radius: 5px; "
-            "font-weight: bold; }"
-            "QPushButton:hover { background-color: #4f46e5; }")
+        make_main(submit, pad="6px 14px", bold=True)
         submit.clicked.connect(self.accept)
         submit.setDefault(True)
         actions.addWidget(submit)
@@ -1782,12 +1773,12 @@ class _ModalConfirmDialog(QDialog):
     def _render_warnings(self, warnings):
         if not warnings:
             self._warnings_label.setText(
-                "<span style='color:#16a34a;'>"
+                f"<span style='color:{PALETTE['success_ink']};'>"
                 "✅ No overspend concerns flagged for this combo."
                 "</span>")
             self._warnings_label.setStyleSheet(
-                "background: #ecfdf5; color: #065f46; "
-                "border-left: 3px solid #10b981; "
+                f"background: {PALETTE['success_tint']}; color: {PALETTE['success_ink']}; "
+                f"border-left: 3px solid {PALETTE['success']}; "
                 "border-radius: 4px; padding: 8px 12px; "
                 "margin-top: 4px;")
             return
@@ -1796,8 +1787,8 @@ class _ModalConfirmDialog(QDialog):
             body += f"<br>&nbsp;&nbsp;• {w}"
         self._warnings_label.setText(body)
         self._warnings_label.setStyleSheet(
-            "background: #fef3c7; color: #92400e; "
-            "border-left: 3px solid #f59e0b; "
+            f"background: {PALETTE['warning_tint']}; color: {PALETTE['warning_ink']}; "
+            f"border-left: 3px solid {PALETTE['warning']}; "
             "border-radius: 4px; padding: 8px 12px; "
             "margin-top: 4px;")
 
@@ -1840,7 +1831,7 @@ class _ModalCredentialsDialog(QDialog):
             "Secret Service). The studio will inject them as "
             "environment variables before each cloud-training run.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #4b5563; padding-bottom: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_soft']}; padding-bottom: 6px;")
         layout.addWidget(intro)
 
         get_link = QLabel(
@@ -1853,8 +1844,8 @@ class _ModalCredentialsDialog(QDialog):
         self.source_label = QLabel("")
         self.source_label.setWordWrap(True)
         self.source_label.setStyleSheet(
-            "background: #f3f4f6; border-radius: 4px; "
-            "padding: 8px 10px; color: #374151;")
+            f"background: {PALETTE['surface_muted']}; border-radius: 4px; "
+            f"padding: 8px 10px; color: {PALETTE['ink']};")
         layout.addWidget(self.source_label)
 
         form = QFormLayout()
@@ -1877,10 +1868,7 @@ class _ModalCredentialsDialog(QDialog):
         # Action buttons.
         actions = QHBoxLayout()
         self.save_btn = QPushButton("💾 Save to Keystore")
-        self.save_btn.setStyleSheet(
-            "QPushButton { background-color: #16a34a; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #15803d; }")
+        make_main(self.save_btn, pad="6px 14px", bold=True)
         self.save_btn.clicked.connect(self._on_save)
         actions.addWidget(self.save_btn)
 
@@ -1893,7 +1881,7 @@ class _ModalCredentialsDialog(QDialog):
 
         actions.addStretch()
         self.clear_btn = QPushButton("🗑 Clear keystore")
-        self.clear_btn.setStyleSheet("color: #b91c1c;")
+        self.clear_btn.setStyleSheet(f"color: {PALETTE['error_ink']};")
         self.clear_btn.clicked.connect(self._on_clear)
         actions.addWidget(self.clear_btn)
         layout.addLayout(actions)
@@ -1902,7 +1890,7 @@ class _ModalCredentialsDialog(QDialog):
         self.status_label = QLabel("")
         self.status_label.setWordWrap(True)
         self.status_label.setStyleSheet(
-            "color: #6b7280; padding: 4px 0;")
+            f"color: {PALETTE['ink_faint']}; padding: 4px 0;")
         layout.addWidget(self.status_label)
 
         layout.addStretch()
@@ -2032,7 +2020,7 @@ class _ModalCostDialog(QDialog):
             "estimates, or pull the latest prices from "
             "modal.com/pricing.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #4b5563;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_soft']};")
         layout.addWidget(intro)
 
         # ── Section 1: lifetime spend ─────────────────────────
@@ -2043,7 +2031,7 @@ class _ModalCostDialog(QDialog):
         self.spend_label.setFont(f)
         spend_layout.addWidget(self.spend_label)
         self.spend_caveat = QLabel(
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "Estimated from elapsed time × the rate that was active "
             "when each run finished. Modal's billing dashboard is "
             "the source of truth for actual charges.</span>")
@@ -2075,7 +2063,7 @@ class _ModalCostDialog(QDialog):
         runs_btn_row.addWidget(refresh_runs_btn)
         runs_btn_row.addStretch()
         clear_btn = QPushButton("🗑 Clear history")
-        clear_btn.setStyleSheet("color: #b91c1c;")
+        clear_btn.setStyleSheet(f"color: {PALETTE['error_ink']};")
         clear_btn.setToolTip(
             "Delete the local cost log. Doesn't touch Modal's "
             "billing records — only the studio's local mirror.")
@@ -2090,8 +2078,8 @@ class _ModalCostDialog(QDialog):
         self.price_source_label = QLabel("")
         self.price_source_label.setWordWrap(True)
         self.price_source_label.setStyleSheet(
-            "background: #f3f4f6; padding: 6px 8px; "
-            "border-radius: 4px; color: #374151;")
+            f"background: {PALETTE['surface_muted']}; padding: 6px 8px; "
+            f"border-radius: 4px; color: {PALETTE['ink']};")
         price_outer.addWidget(self.price_source_label)
         # The grid of editable spinboxes — populated in _refresh so
         # adding a new GPU upstream doesn't require code edits here.
@@ -2105,10 +2093,7 @@ class _ModalCostDialog(QDialog):
 
         price_btn_row = QHBoxLayout()
         save_btn = QPushButton("💾 Save prices")
-        save_btn.setStyleSheet(
-            "QPushButton { background-color: #16a34a; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #15803d; }")
+        make_main(save_btn, pad="6px 14px", bold=True)
         save_btn.clicked.connect(self._on_save_prices)
         price_btn_row.addWidget(save_btn)
 
@@ -2132,7 +2117,7 @@ class _ModalCostDialog(QDialog):
         self.price_status_label = QLabel("")
         self.price_status_label.setWordWrap(True)
         self.price_status_label.setStyleSheet(
-            "color: #6b7280; padding-top: 4px;")
+            f"color: {PALETTE['ink_faint']}; padding-top: 4px;")
         price_outer.addWidget(self.price_status_label)
         layout.addWidget(price_box)
 
@@ -2182,11 +2167,11 @@ class _ModalCostDialog(QDialog):
             for col, txt in enumerate(cells):
                 item = QTableWidgetItem(txt)
                 if r.status == "cancelled":
-                    item.setForeground(QColor("#b45309"))
+                    item.setForeground(QColor(PALETTE['warning_ink']))
                 elif r.status == "failed":
-                    item.setForeground(QColor("#b91c1c"))
+                    item.setForeground(QColor(PALETTE['error_ink']))
                 elif r.status == "running":
-                    item.setForeground(QColor("#1d4ed8"))
+                    item.setForeground(QColor(PALETTE['info_ink']))
                 self.runs_table.setItem(row_idx, col, item)
 
     def _render_price_source(self, state):
@@ -2375,23 +2360,23 @@ class _TileButton(QWidget):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setStyleSheet(
             "_TileButton {"
-            " border: 1px solid #d1d5db; border-radius: 8px;"
-            " background-color: #ffffff;"
+            f" border: 1px solid {PALETTE['border_strong']}; border-radius: 8px;"
+            f" background-color: {PALETTE['surface']};"
             "}"
             "_TileButton:hover {"
-            " background-color: #f3f4f6;"
-            " border: 1px solid #6366f1;"
+            f" background-color: {PALETTE['surface_muted']};"
+            f" border: 1px solid {PALETTE['primary']};"
             "}")
         lay = QVBoxLayout(self)
         lay.setContentsMargins(12, 10, 12, 10)
         lay.setSpacing(2)
         title_lbl = QLabel(f"{emoji}  {title}")
         title_lbl.setStyleSheet(
-            "font-size:13px;font-weight:bold;color:#1f2937;"
+            f"font-size:13px;font-weight:bold;color:{PALETTE['ink']};"
             "background:transparent;border:0;")
         sub_lbl = QLabel(subtitle)
         sub_lbl.setStyleSheet(
-            "font-size:11px;color:#6b7280;"
+            f"font-size:11px;color:{PALETTE['ink_faint']};"
             "background:transparent;border:0;")
         sub_lbl.setWordWrap(True)
         lay.addWidget(title_lbl)
@@ -2435,7 +2420,7 @@ class _ChoiceTileDialog(QDialog):
         if intro:
             head = QLabel(intro)
             head.setWordWrap(True)
-            head.setStyleSheet("color:#4b5563;padding-bottom:6px;")
+            head.setStyleSheet(f"color:{PALETTE['ink_soft']};padding-bottom:6px;")
             layout.addWidget(head)
 
         for key, emoji, title, subtitle in tiles:
@@ -2501,8 +2486,8 @@ class _GenreScopeWidget(QWidget):
         self._summary_label = QLabel(self._format_summary())
         self._summary_label.setWordWrap(True)
         self._summary_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;"
-            "padding:8px 10px;color:#374151;font-size:11px;")
+            f"background:{PALETTE['surface_muted']};border-radius:4px;"
+            f"padding:8px 10px;color:{PALETTE['ink']};font-size:11px;")
         layout.addWidget(self._summary_label)
 
         # Refine toggle row.
@@ -2511,9 +2496,9 @@ class _GenreScopeWidget(QWidget):
         self._refine_btn = QPushButton("✏ Refine scope…")
         self._refine_btn.setStyleSheet(
             "QPushButton { padding: 4px 10px; border-radius: 4px;"
-            " background: transparent; color: #2563eb;"
-            " border: 1px solid #d1d5db; font-size: 11px; }"
-            "QPushButton:hover { background: #eef2ff; }")
+            f" background: transparent; color: {PALETTE['info']};"
+            f" border: 1px solid {PALETTE['border_strong']}; font-size: 11px; }}"
+            f"QPushButton:hover {{ background: {PALETTE['primary_tint']}; }}")
         self._refine_btn.clicked.connect(self._toggle_grid)
         refine_row.addWidget(self._refine_btn)
         refine_row.addStretch()
@@ -2522,12 +2507,12 @@ class _GenreScopeWidget(QWidget):
         # Hidden-by-default genre grid.
         self._grid_frame = QFrame()
         self._grid_frame.setStyleSheet(
-            "QFrame { background:#fff; border:1px solid #e5e7eb;"
+            f"QFrame {{ background:{PALETTE['surface']}; border:1px solid {PALETTE['border']};"
             " border-radius:6px; padding:8px; }")
         grid_lay = QVBoxLayout(self._grid_frame)
         grid_lay.setContentsMargins(8, 6, 8, 6)
         grid_hint = QLabel(
-            "<span style='color:#6b7280;font-size:10px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
             "Pre-checked from your Step 1 picks. Tick to add a "
             "genre, untick to remove. Sibling genres still auto-"
             "include in the result (western pulls in frontier, "
@@ -2561,22 +2546,18 @@ class _GenreScopeWidget(QWidget):
         self._reset_btn = QPushButton("↺ Reset to Step 1 picks")
         self._reset_btn.setStyleSheet(
             "QPushButton { padding: 4px 10px; border-radius: 4px;"
-            " background: transparent; color: #6b7280;"
-            " border: 1px solid #d1d5db; font-size: 11px; }"
-            "QPushButton:hover { color: #1f2937;"
-            " background: #f3f4f6; }"
-            "QPushButton:disabled { color: #d1d5db;"
-            " border-color: #f3f4f6; }")
+            f" background: transparent; color: {PALETTE['ink_faint']};"
+            f" border: 1px solid {PALETTE['border_strong']}; font-size: 11px; }}"
+            f"QPushButton:hover {{ color: {PALETTE['ink']};"
+            f" background: {PALETTE['surface_muted']}; }}"
+            f"QPushButton:disabled {{ color: {PALETTE['border_strong']};"
+            f" border-color: {PALETTE['surface_muted']}; }}")
         self._reset_btn.clicked.connect(self._reset_to_inherited)
         self._reset_btn.setEnabled(False)
         commit_row.addWidget(self._reset_btn)
         commit_row.addStretch()
         self._apply_btn = QPushButton("✓ Apply refinement")
-        self._apply_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white;"
-            " padding: 5px 14px; border-radius: 4px; font-weight: bold;"
-            " font-size: 11px; }"
-            "QPushButton:hover { background-color: #059669; }")
+        make_main(self._apply_btn, pad="5px 14px", size=11, bold=True)
         self._apply_btn.clicked.connect(self._apply_and_collapse)
         commit_row.addWidget(self._apply_btn)
         grid_lay.addLayout(commit_row)
@@ -2628,7 +2609,7 @@ class _GenreScopeWidget(QWidget):
         # after 1.5 s. Cheap visual confirmation.
         original = self._format_summary()
         self._summary_label.setText(
-            "<span style='color:#10b981;'>✓ Applied — </span>" + original)
+            f"<span style='color:{PALETTE['success']};'>✓ Applied — </span>" + original)
         try:
             QTimer.singleShot(
                 1500,
@@ -2642,7 +2623,7 @@ class _GenreScopeWidget(QWidget):
         )
         if not self._scope:
             return ("<b>Scope:</b> all genres "
-                    "<span style='color:#6b7280;'>"
+                    f"<span style='color:{PALETTE['ink_faint']};'>"
                     "(no genre ticks; runs on the full DB)</span>")
         expanded = sorted(expand_with_ancillaries(set(self._scope)))
         added = [g for g in expanded if g not in self._scope]
@@ -2658,14 +2639,14 @@ class _GenreScopeWidget(QWidget):
         if added:
             added_names = ", ".join(display_name(g) for g in added)
             ancillary_note = (
-                f"<br><span style='color:#6b7280;'>"
+                f"<br><span style='color:{PALETTE['ink_faint']};'>"
                 f"+ auto-included sibling genres: "
                 f"{added_names}</span>")
         # Always make the fuzzy keep-craft escape visible so users
         # know plot/theory/instructional documents survive the
         # genre filter regardless of their tagged genre.
         craft_note = (
-            f"<br><span style='color:#6b7280;'>"
+            f"<br><span style='color:{PALETTE['ink_faint']};'>"
             f"+ craft / theory / instructional documents kept "
             f"regardless of genre tag (auto-detected)"
             f"</span>")
@@ -2697,7 +2678,7 @@ class _FixDataPickerDialog(QDialog):
         # Default to a comfortable size on a typical laptop; min
         # height stays small so a tall content area scrolls instead
         # of pushing Cancel off-screen on smaller displays.
-        self.resize(620, 600)
+        fit_to_screen(self, 620, 600)          # opens within the screen (U.3b)
         self.setMinimumSize(560, 360)
         self._chosen_key: str = ""
         self._scope_widget: Optional[_GenreScopeWidget] = None
@@ -2710,7 +2691,7 @@ class _FixDataPickerDialog(QDialog):
             "Which data-quality tool do you want to run? Each one "
             "targets a different problem.")
         head.setWordWrap(True)
-        head.setStyleSheet("color:#4b5563;padding-bottom:4px;")
+        head.setStyleSheet(f"color:{PALETTE['ink_soft']};padding-bottom:4px;")
         outer.addWidget(head)
 
         # Scrollable content area. Wraps the scope widget + tool
@@ -2739,7 +2720,7 @@ class _FixDataPickerDialog(QDialog):
         # Footnote so users know which tools currently honour the
         # scope without having to click each one to find out.
         footnote = QLabel(
-            "<span style='color:#6b7280;font-size:10px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
             "Respected by: <b>🎯 Audit</b> (groups by scope) and "
             "<b>🎯 Apply genre scope</b> (drops out-of-scope rows). "
             "Other tools operate DB-wide regardless of scope."
@@ -2792,7 +2773,7 @@ class TrainingToolWindow(QMainWindow):
         # CreativeOS launcher behind it. Step 1 is the densest page —
         # if its content overflows, the inner QScrollArea kicks in and
         # the header + nav stay fixed at top/bottom.
-        self.resize(820, 600)
+        fit_to_screen(self, 820, 600)          # opens within the screen (U.3b)
         self.setMinimumSize(640, 460)
 
         self.db_path: Path = DEFAULT_DB_PATH
@@ -2836,7 +2817,7 @@ class TrainingToolWindow(QMainWindow):
 
         # Header / step indicator
         header = QLabel("Model Training Studio")
-        header.setStyleSheet("font-size: 22px; font-weight: bold; color: #1f2937;")
+        header.setStyleSheet(f"font-size: 22px; font-weight: bold; color: {PALETTE['ink']};")
         outer.addWidget(header)
 
         sub = QLabel(
@@ -2845,7 +2826,7 @@ class TrainingToolWindow(QMainWindow):
             "can stop at any point and export the dataset for training "
             "elsewhere.")
         sub.setWordWrap(True)
-        sub.setStyleSheet("color: #6b7280; font-size: 12px;")
+        sub.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 12px;")
         outer.addWidget(sub)
 
         # Each step page is wrapped in its own QScrollArea so users on
@@ -2887,15 +2868,15 @@ class TrainingToolWindow(QMainWindow):
         """
         header = QLabel(
             f"<div style='margin-top:14px;'>"
-            f"<span style='font-size:13px;font-weight:bold;color:#1f2937;'>"
+            f"<span style='font-size:13px;font-weight:bold;color:{PALETTE['ink']};'>"
             f"{number} · {title}</span></div>")
         layout.addWidget(header)
         if description:
             sub = QLabel(description)
             sub.setWordWrap(True)
             sub.setStyleSheet(
-                "color:#6b7280;font-size:11px;"
-                "padding:0 0 4px 0;border-bottom:1px solid #e5e7eb;"
+                f"color:{PALETTE['ink_faint']};font-size:11px;"
+                f"padding:0 0 4px 0;border-bottom:1px solid {PALETTE['border']};"
                 "margin-bottom:6px;")
             layout.addWidget(sub)
 
@@ -2903,9 +2884,9 @@ class TrainingToolWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.addWidget(QLabel(
-            "<div style='font-size:15px;font-weight:bold;color:#111827;'>"
+            f"<div style='font-size:15px;font-weight:bold;color:{PALETTE['ink']};'>"
             "Step 1 — Describe &amp; assemble your dataset</div>"
-            "<div style='color:#6b7280;font-size:12px;margin-top:2px;'>"
+            f"<div style='color:{PALETTE['ink_faint']};font-size:12px;margin-top:2px;'>"
             "Tell the studio what you want to build, then bring in the "
             "writing the model will learn from. The numbered sections "
             "below walk top-to-bottom.</div>"))
@@ -2960,7 +2941,7 @@ class TrainingToolWindow(QMainWindow):
             "below will pick the right data sources and an appropriate "
             "training format for you.")
         describe_label.setWordWrap(True)
-        describe_label.setStyleSheet("color: #6b7280; font-size: 12px;")
+        describe_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 12px;")
         layout.addWidget(describe_label)
 
         desc_row = QHBoxLayout()
@@ -3012,7 +2993,7 @@ class TrainingToolWindow(QMainWindow):
         from src.data import genres as _genre_taxonomy
         genre_label = QLabel(
             "<b>Genres</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "(check any — multi-select mixes corpora &amp; authors)</span>")
         layout.addWidget(genre_label)
         genre_grid = QHBoxLayout()
@@ -3044,7 +3025,7 @@ class TrainingToolWindow(QMainWindow):
         from src.data import tones as _tone_taxonomy
         tone_label = QLabel(
             "<b>Tone</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "(optional — leave all unchecked for any tone)</span>")
         layout.addWidget(tone_label)
         tone_grid = QHBoxLayout()
@@ -3078,10 +3059,7 @@ class TrainingToolWindow(QMainWindow):
             "Use the configured LLM (or offline heuristics) to turn your "
             "description into a full training recipe — source mix, "
             "corpora to download, format, base model, hyperparameters.")
-        self.build_recipe_btn.setStyleSheet(
-            "QPushButton { background-color: #6366f1; color: white; "
-            "padding: 5px 12px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #4f46e5; }")
+        plain(self.build_recipe_btn, 13, "5px 12px", bold=True)
         self.build_recipe_btn.clicked.connect(self._build_recipe_clicked)
         action_row.addWidget(self.build_recipe_btn)
 
@@ -3099,8 +3077,8 @@ class TrainingToolWindow(QMainWindow):
         self.recommendation_label = QLabel("")
         self.recommendation_label.setWordWrap(True)
         self.recommendation_label.setStyleSheet(
-            "background: #ecfdf5; border: 1px solid #6ee7b7; "
-            "border-radius: 6px; padding: 8px 10px; color: #065f46;")
+            f"background: {PALETTE['success_tint']}; border: 1px solid {PALETTE['success_border']}; "
+            f"border-radius: 6px; padding: 8px 10px; color: {PALETTE['success_ink']};")
         self.recommendation_label.setVisible(False)
         layout.addWidget(self.recommendation_label)
         self._current_recipe = None
@@ -3220,10 +3198,7 @@ class TrainingToolWindow(QMainWindow):
         corpus_row = QHBoxLayout()
 
         self.add_data_btn = QPushButton("➕ Add Data…")
-        self.add_data_btn.setStyleSheet(
-            "QPushButton { background-color: #2563eb; color: white; "
-            "padding: 6px 14px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #1d4ed8; }")
+        make_main(self.add_data_btn, pad="6px 14px", bold=True)
         self.add_data_btn.setToolTip(
             "Bring new writing into the training DB — local files, "
             "project chapters, or curated catalogs.")
@@ -3231,10 +3206,7 @@ class TrainingToolWindow(QMainWindow):
         corpus_row.addWidget(self.add_data_btn)
 
         self.fix_data_btn = QPushButton("🩹 Fix Data…")
-        self.fix_data_btn.setStyleSheet(
-            "QPushButton { background-color: #f59e0b; color: white; "
-            "padding: 6px 14px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #d97706; }")
+        plain(self.fix_data_btn, 13, "6px 14px", bold=True)
         self.fix_data_btn.setToolTip(
             "Inspect quality, clean junk rows, scrub inline garbage, "
             "prune for variability, or rebuild catalog downloads.")
@@ -3331,7 +3303,7 @@ class TrainingToolWindow(QMainWindow):
 
         self.db_summary = QLabel("")
         self.db_summary.setStyleSheet(
-            "padding: 10px; background-color: #f9fafb; border-radius: 6px;")
+            f"padding: 10px; background-color: {PALETTE['surface_soft']}; border-radius: 6px;")
         self.db_summary.setWordWrap(True)
         layout.addWidget(self.db_summary)
 
@@ -3421,7 +3393,7 @@ class TrainingToolWindow(QMainWindow):
                     rec_html = (
                         f"<br>💡 <b>Recommended base:</b> "
                         f"<code>{rec_id}</code><br>"
-                        f"<span style='color:#6b7280;font-size:11px;'>"
+                        f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
                         f"{rec_why}</span>")
             except Exception:
                 pass
@@ -4057,7 +4029,7 @@ class TrainingToolWindow(QMainWindow):
         def _corpus_block(ids, header):
             lines = "<br>&nbsp;&nbsp;• ".join(
                 f"<b>{cat_by_id[c].name}</b>"
-                f" <span style='color:#6b7280'>({cat_by_id[c].license})</span>"
+                f" <span style='color:{PALETTE['ink_faint']}'>({cat_by_id[c].license})</span>"
                 for c in ids if c in cat_by_id)
             if not lines:
                 return ""
@@ -4129,7 +4101,7 @@ class TrainingToolWindow(QMainWindow):
             oversample_line = (
                 f"User-voice oversample: <b>{recipe.user_voice_oversample}×"
                 f"</b> "
-                f"<span style='color:#6b7280;font-size:11px;'>"
+                f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
                 f"(your rephrase rows get repeated so the trained model "
                 f"learns *your* voice as the dominant one)"
                 f"</span><br>")
@@ -4142,9 +4114,9 @@ class TrainingToolWindow(QMainWindow):
         tone_result = getattr(self, '_last_tone_filter_result', None)
         if (tone_result is not None
                 and tone_result.status not in ("opted_out", "intersection")):
-            color = ("#b45309"
+            color = (PALETTE['warning_ink']
                      if tone_result.status == "augmented_with_genre_pool"
-                     else "#6b7280")
+                     else PALETTE['ink_faint'])
             tone_status_line = (
                 f"<span style='color:{color};font-size:11px;'>"
                 f"Tone filter: {tone_result.explain()}"
@@ -4751,7 +4723,7 @@ class TrainingToolWindow(QMainWindow):
             # Subtle highlight so the user notices they've narrowed
             # the set.
             self.corpus_filter_btn.setStyleSheet(
-                "QPushButton { background-color: #fef3c7; }")
+                f"QPushButton {{ background-color: {PALETTE['warning_tint']}; }}")
 
     @staticmethod
     def _ingest_corpus_text(db: RephraseDatabase, text: str,
@@ -4841,7 +4813,7 @@ class TrainingToolWindow(QMainWindow):
             "Either way, training writes to a NEW output directory — "
             "your existing trained models are never overwritten.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']};")
         layout.addWidget(intro)
 
         form = QFormLayout()
@@ -4864,8 +4836,8 @@ class TrainingToolWindow(QMainWindow):
         self.recommendation_banner = QLabel("")
         self.recommendation_banner.setWordWrap(True)
         self.recommendation_banner.setStyleSheet(
-            "background: #ecfdf5; border: 1px solid #6ee7b7; "
-            "border-radius: 6px; padding: 8px 10px; color: #065f46;"
+            f"background: {PALETTE['success_tint']}; border: 1px solid {PALETTE['success_border']}; "
+            f"border-radius: 6px; padding: 8px 10px; color: {PALETTE['success_ink']};"
             "font-size: 11px;")
         self.recommendation_banner.setVisible(False)
         rec_row.addWidget(self.recommendation_banner)
@@ -5024,7 +4996,7 @@ class TrainingToolWindow(QMainWindow):
         marker = " ✓ already selected" if already_using else ""
         self.recommendation_banner.setText(
             f"💡 <b>Recommended:</b> <code>{rec_id}</code>{marker}<br>"
-            f"<span style='color:#047857;'>{why}</span>"
+            f"<span style='color:{PALETTE['success_ink']};'>{why}</span>"
         )
         self.recommendation_banner.setVisible(True)
         self.use_recommended_btn.setVisible(not already_using)
@@ -5160,8 +5132,8 @@ class TrainingToolWindow(QMainWindow):
         self.epochs_rationale_label = QLabel("")
         self.epochs_rationale_label.setWordWrap(True)
         self.epochs_rationale_label.setStyleSheet(
-            "padding: 6px 8px; background: #ecfdf5; "
-            "border-radius: 4px; color: #065f46; font-size: 11px;")
+            f"padding: 6px 8px; background: {PALETTE['success_tint']}; "
+            f"border-radius: 4px; color: {PALETTE['success_ink']}; font-size: 11px;")
         self.epochs_rationale_label.setVisible(False)
         form.addRow("", self.epochs_rationale_label)
 
@@ -5203,8 +5175,8 @@ class TrainingToolWindow(QMainWindow):
         self.lora_rationale_label = QLabel("")
         self.lora_rationale_label.setWordWrap(True)
         self.lora_rationale_label.setStyleSheet(
-            "padding: 6px 8px; background: #ecfdf5; "
-            "border-radius: 4px; color: #065f46; font-size: 11px;")
+            f"padding: 6px 8px; background: {PALETTE['success_tint']}; "
+            f"border-radius: 4px; color: {PALETTE['success_ink']}; font-size: 11px;")
         self.lora_rationale_label.setVisible(False)
         form.addRow("", self.lora_rationale_label)
 
@@ -5290,9 +5262,7 @@ class TrainingToolWindow(QMainWindow):
 
         btn_row = QHBoxLayout()
         self.start_btn = QPushButton("▶ Start Training")
-        self.start_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white; "
-            "padding: 6px 16px; border-radius: 6px; font-weight: bold; }")
+        make_main(self.start_btn, pad="6px 16px", bold=True)
         self.start_btn.clicked.connect(self._start_training)
         btn_row.addWidget(self.start_btn)
 
@@ -5302,10 +5272,7 @@ class TrainingToolWindow(QMainWindow):
         # but visible so users know the option exists. Tooltip shows
         # estimated cost when the recipe is set.
         self.modal_train_btn = QPushButton("☁️  Train on Modal…")
-        self.modal_train_btn.setStyleSheet(
-            "QPushButton { background-color: #6366f1; color: white; "
-            "padding: 6px 16px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #4f46e5; }")
+        plain(self.modal_train_btn, 13, "6px 16px", bold=True)
         self.modal_train_btn.setToolTip(
             "Submit this training run to Modal's cloud GPUs (pay per "
             "second). Use this when your local machine can't fit the "
@@ -5329,9 +5296,9 @@ class TrainingToolWindow(QMainWindow):
             "Modal settings — credentials and cost / pricing.")
         self.modal_settings_btn.setStyleSheet(
             "QToolButton { padding: 6px 10px; border-radius: 6px; "
-            "border: 1px solid #d1d5db; background: #ffffff; "
+            f"border: 1px solid {PALETTE['border_strong']}; background: {PALETTE['surface']}; "
             "font-size: 14px; }"
-            "QToolButton:hover { background: #f3f4f6; }"
+            f"QToolButton:hover {{ background: {PALETTE['surface_muted']}; }}"
             "QToolButton::menu-indicator { image: none; width: 0; }")
         self.modal_settings_btn.setPopupMode(
             QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -5347,11 +5314,7 @@ class TrainingToolWindow(QMainWindow):
         # flight. Wired to ``_cancel_modal_run`` which terminates the
         # remote container (so billing stops) and ends the worker.
         self.modal_cancel_btn = QPushButton("⏹ Cancel Modal run")
-        self.modal_cancel_btn.setStyleSheet(
-            "QPushButton { background-color: #dc2626; color: white; "
-            "padding: 6px 14px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #b91c1c; }"
-            "QPushButton:disabled { background-color: #fca5a5; }")
+        make_remove(self.modal_cancel_btn, bold=True)
         self.modal_cancel_btn.setToolTip(
             "Stop the running Modal job and terminate its GPU "
             "container. Billing stops as soon as the container "
@@ -5366,8 +5329,8 @@ class TrainingToolWindow(QMainWindow):
         # handlers.
         self.modal_cost_label = QLabel("")
         self.modal_cost_label.setStyleSheet(
-            "color: #b45309; font-weight: bold; "
-            "padding: 6px 10px; background: #fef3c7; "
+            f"color: {PALETTE['warning_ink']}; font-weight: bold; "
+            f"padding: 6px 10px; background: {PALETTE['warning_tint']}; "
             "border-radius: 6px;")
         self.modal_cost_label.setVisible(False)
         btn_row.addWidget(self.modal_cost_label)
@@ -5406,7 +5369,7 @@ class TrainingToolWindow(QMainWindow):
         self.train_log.setReadOnly(True)
         self.train_log.setStyleSheet(
             "font-family: monospace; font-size: 11px; "
-            "background-color: #111827; color: #d1d5db;")
+            f"background-color: {PALETTE['console_bg']}; color: {PALETTE['border_strong']};")
         layout.addWidget(self.train_log, 1)
         return page
 
@@ -5441,13 +5404,13 @@ class TrainingToolWindow(QMainWindow):
         row.addWidget(self.analyze_dataset_btn)
         v.addLayout(row)
         self.readiness_label = QLabel(
-            "<span style='color:#6b7280'>Pick the task(s) and click "
+            f"<span style='color:{PALETTE['ink_faint']}'>Pick the task(s) and click "
             "<b>Analyze dataset</b> to see how many examples you have vs. "
             "how many the task needs. Training also runs this check.</span>")
         self.readiness_label.setWordWrap(True)
         self.readiness_label.setTextFormat(Qt.TextFormat.RichText)
         self.readiness_label.setStyleSheet(
-            "padding: 6px 8px; background: #f9fafb; border-radius: 4px;")
+            f"padding: 6px 8px; background: {PALETTE['surface_soft']}; border-radius: 4px;")
         v.addWidget(self.readiness_label)
         self._last_readiness = None
         self._last_reg_plan = None
@@ -5570,7 +5533,7 @@ class TrainingToolWindow(QMainWindow):
         row.addStretch()
         v.addLayout(row)
         self.pref_label = QLabel(
-            "<span style='color:#6b7280'>Feedback availability is shown after "
+            f"<span style='color:{PALETTE['ink_faint']}'>Feedback availability is shown after "
             "<b>Analyze dataset</b>.</span>")
         self.pref_label.setWordWrap(True)
         self.pref_label.setTextFormat(Qt.TextFormat.RichText)
@@ -5589,7 +5552,7 @@ class TrainingToolWindow(QMainWindow):
                     self._selected_source_types() or None)
             except Exception as e:
                 self.pref_label.setText(
-                    f"<span style='color:#b91c1c'>Couldn't read feedback: "
+                    f"<span style='color:{PALETTE['error_ink']}'>Couldn't read feedback: "
                     f"{_html.escape(str(e))}</span>")
                 self._pref_data, self._pref_plan = None, None
                 return None
@@ -5599,7 +5562,7 @@ class TrainingToolWindow(QMainWindow):
         if plan.method != "off" and abs(self.pref_beta_spin.value() - 0.1) > 1e-9:
             plan.beta = self.pref_beta_spin.value()  # user override
         self._pref_plan = plan
-        color = "#15803d" if plan.method != "off" else "#6b7280"
+        color = PALETTE['success_ink'] if plan.method != "off" else PALETTE['ink_faint']
         verdict = (f"Will run <b>{plan.method.upper()}</b> after SFT"
                    if plan.method != "off" else "Preference stage will be skipped")
         self.pref_label.setText(
@@ -5607,7 +5570,7 @@ class TrainingToolWindow(QMainWindow):
             f"selected sources: <b>{plan.n_pairs}</b> same-passage pairs "
             f"({plan.n_edit_pairs} from your edits), <b>{plan.n_desirable}</b> liked "
             f"and <b>{plan.n_undesirable}</b> disliked outputs.<br>"
-            f"<span style='color:#374151'>{_html.escape(plan.reason)}</span>")
+            f"<span style='color:{PALETTE['ink']}'>{_html.escape(plan.reason)}</span>")
         return plan
 
     def _selected_tasks(self) -> list:
@@ -5619,7 +5582,7 @@ class TrainingToolWindow(QMainWindow):
         # A previous analysis no longer matches the selection.
         if getattr(self, "_last_readiness", None) is not None:
             self.readiness_label.setText(
-                "<span style='color:#b45309'>Task selection changed — click "
+                f"<span style='color:{PALETTE['warning_ink']}'>Task selection changed — click "
                 "<b>Analyze dataset</b> again for updated numbers.</span>")
             self._last_readiness = None
             self._last_reg_plan = None
@@ -5642,7 +5605,7 @@ class TrainingToolWindow(QMainWindow):
         from src.ui.training_insights_widgets import ReadinessWorker
         self.analyze_dataset_btn.setEnabled(False)
         self.readiness_label.setText(
-            "<span style='color:#6b7280'>Analyzing dataset…</span>")
+            f"<span style='color:{PALETTE['ink_faint']}'>Analyzing dataset…</span>")
         self._readiness_worker = ReadinessWorker(
             dataset_path, self._selected_tasks(),
             eval_fraction=self.val_split_spin.value() / 100.0, parent=self)
@@ -5664,7 +5627,7 @@ class TrainingToolWindow(QMainWindow):
     def _on_readiness_failed(self, msg: str) -> None:
         self.analyze_dataset_btn.setEnabled(True)
         self.readiness_label.setText(
-            f"<span style='color:#b91c1c'>Analysis failed: {msg}</span>")
+            f"<span style='color:{PALETTE['error_ink']}'>Analysis failed: {msg}</span>")
 
     def _apply_recommended_regularization(self) -> None:
         plan = getattr(self, "_last_reg_plan", None)
@@ -6423,7 +6386,7 @@ class TrainingToolWindow(QMainWindow):
             f"(non-quantized fallback).<br>"
             f"&nbsp;&nbsp;2. Quantize and save the MLX-native "
             f"version as <code>{entry['name']}-mlx/</code>.<br><br>"
-            f"<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             f"The original adapter is not touched. Conversion takes "
             f"a few minutes and ~10-30 GB of disk depending on base "
             f"size.</span>")
@@ -7260,7 +7223,7 @@ class TrainingToolWindow(QMainWindow):
             f"adds two new entries (<code>{adapter_name}-fused</code> "
             f"and <code>{adapter_name}-mlx</code>) without touching "
             f"it.<br><br>"
-            f"<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             f"You can also do this later from Step 4 — "
             f""
             f"this prompt is the convenient default.</span>")
@@ -7677,7 +7640,7 @@ class TrainingToolWindow(QMainWindow):
             "for native Apple-Silicon inference (when available)."
         )
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding-bottom: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding-bottom: 6px;")
         layout.addWidget(intro)
 
         form = QFormLayout()
@@ -7823,10 +7786,7 @@ class TrainingToolWindow(QMainWindow):
         action_row.addStretch()
 
         self.done_btn = QPushButton("✓ Done — Save & Close")
-        self.done_btn.setStyleSheet(
-            "QPushButton { background-color: #16a34a; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #15803d; }")
+        make_main(self.done_btn, pad="6px 14px", bold=True)
         self.done_btn.setToolTip(
             "Confirm the trained model is saved to your local-models list "
             "and close the wizard. Models are auto-saved at training time, "
@@ -7984,8 +7944,8 @@ class TrainingToolWindow(QMainWindow):
             from PyQt6.QtWidgets import QLabel
             self._continue_banner = QLabel()
             self._continue_banner.setStyleSheet(
-                "QLabel { background-color: #fef3c7; color: #92400e; "
-                "padding: 6px 10px; border-left: 3px solid #f59e0b; "
+                f"QLabel {{ background-color: {PALETTE['warning_tint']}; color: {PALETTE['warning_ink']}; "
+                f"padding: 6px 10px; border-left: 3px solid {PALETTE['warning']}; "
                 "border-radius: 3px; }")
             self._continue_banner.setWordWrap(True)
             # Insert at the top of Step 2 if we can find its layout.
@@ -8501,7 +8461,7 @@ class _SmartDownloadDialog(QDialog):
             f"corpora are skipped. Deselect any you don't want, "
             f"then click Download.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding-bottom: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding-bottom: 6px;")
         layout.addWidget(intro)
 
         # Suggestions list — populated in _populate.
@@ -8519,11 +8479,11 @@ class _SmartDownloadDialog(QDialog):
         self._status_label = QLabel("")
         self._status_label.setWordWrap(True)
         self._status_label.setStyleSheet(
-            "color: #6b7280; padding-top: 4px;")
+            f"color: {PALETTE['ink_faint']}; padding-top: 4px;")
         layout.addWidget(self._status_label)
 
         actions = QHBoxLayout()
-        self._cancel_btn = QPushButton("Cancel")
+        self._cancel_btn = stay_plain(QPushButton("Cancel"))
         self._cancel_btn.clicked.connect(self.reject)
         actions.addWidget(self._cancel_btn)
         self._refresh_btn = QPushButton("⟳ Re-recommend")
@@ -8535,11 +8495,7 @@ class _SmartDownloadDialog(QDialog):
         actions.addWidget(self._refresh_btn)
         actions.addStretch()
         self._download_btn = QPushButton("📥 Download selected")
-        self._download_btn.setStyleSheet(
-            "QPushButton { background-color: #6366f1; color: white; "
-            "padding: 6px 14px; border-radius: 5px; "
-            "font-weight: bold; }"
-            "QPushButton:hover { background-color: #4f46e5; }")
+        make_main(self._download_btn, pad="6px 14px", bold=True)
         self._download_btn.clicked.connect(self._on_download_clicked)
         actions.addWidget(self._download_btn)
         layout.addLayout(actions)
@@ -8561,7 +8517,7 @@ class _SmartDownloadDialog(QDialog):
                 llm_generate=self._llm_generate)
         except Exception as e:
             self._status_label.setText(
-                f"<span style='color:#b91c1c;'>"
+                f"<span style='color:{PALETTE['error_ink']};'>"
                 f"Couldn't run recommender: {e}</span>")
             return
 
@@ -8583,16 +8539,16 @@ class _SmartDownloadDialog(QDialog):
             row.addWidget(cb)
             text = (
                 f"<div><b>{s.name}</b> "
-                f"<span style='color:#6b7280;'>"
+                f"<span style='color:{PALETTE['ink_faint']};'>"
                 f"({s.size_kb} KB · {s.license})</span></div>"
-                f"<div style='color:#374151;font-size:11px;"
+                f"<div style='color:{PALETTE['ink']};font-size:11px;"
                 f"margin-top:2px;'>{s.reason}</div>")
             label = QLabel(text)
             label.setWordWrap(True)
             row.addWidget(label, 1)
             row_widget.setStyleSheet(
-                "QWidget { background: #f9fafb; border-radius: 4px; "
-                "border-left: 3px solid #818cf8; }")
+                f"QWidget {{ background: {PALETTE['surface_soft']}; border-radius: 4px; "
+                f"border-left: 3px solid {PALETTE['primary_light']}; }}")
             self._list_layout.addWidget(row_widget)
             self._row_widgets.append((cb, s))
 
@@ -8607,7 +8563,7 @@ class _SmartDownloadDialog(QDialog):
             s for cb, s in self._row_widgets if cb.isChecked()]
         if not self._download_queue:
             self._status_label.setText(
-                "<span style='color:#b45309;'>"
+                f"<span style='color:{PALETTE['warning_ink']};'>"
                 "Pick at least one entry to download.</span>")
             return
         self._completed = []
@@ -8705,7 +8661,7 @@ class _CorpusLibraryDialog(QDialog):
         # filtered-out items lost their ticks.
         self._checked_ids: set = set()
         self.setWindowTitle("Corpus Library")
-        self.resize(820, 600)
+        fit_to_screen(self, 820, 600)          # opens within the screen (U.3b)
         self.setMinimumSize(640, 460)
         self._init_ui()
         self._refresh_list()
@@ -8718,7 +8674,7 @@ class _CorpusLibraryDialog(QDialog):
             "custom URLs require attestation. ✓ marks corpora already in "
             "your training DB.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         # ── Filter row ──
@@ -8748,7 +8704,7 @@ class _CorpusLibraryDialog(QDialog):
             ("Uncheck all",           self._uncheck_all),
             ("Check missing PD only", self._check_missing_pd),
         ):
-            b = QPushButton(label)
+            b = stay_plain(QPushButton(label))
             b.clicked.connect(slot)
             quick.addWidget(b)
         # Smart Pick — runs the recommender against the user's
@@ -8757,11 +8713,7 @@ class _CorpusLibraryDialog(QDialog):
         # stands out as the "do the smart thing" path next to the
         # generic Check-all/Uncheck-all defaults.
         self.smart_pick_btn = QPushButton("🎯 Smart Pick")
-        self.smart_pick_btn.setStyleSheet(
-            "QPushButton { padding: 4px 10px; "
-            "background-color: #ddd6fe; color: #5b21b6; "
-            "border-radius: 3px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #c4b5fd; }")
+        plain(self.smart_pick_btn, 13, "4px 10px", bold=True)
         self.smart_pick_btn.setToolTip(
             "Recommend a small set of catalog entries based on "
             "your current intent / genres / tones. Already-"
@@ -8774,6 +8726,7 @@ class _CorpusLibraryDialog(QDialog):
         quick.addWidget(self.smart_pick_btn)
         quick.addStretch()
         layout.addLayout(quick)
+        flow_row(quick)                        # wraps when narrow (U.3b)
 
         # ── List ──
         self.list_widget = QListWidget()
@@ -8794,8 +8747,8 @@ class _CorpusLibraryDialog(QDialog):
         # ── Status footer ──
         self.status_label = QLabel("")
         self.status_label.setStyleSheet(
-            "padding: 6px 8px; background: #f9fafb; "
-            "border-radius: 4px; font-size: 11px; color: #374151;")
+            f"padding: 6px 8px; background: {PALETTE['surface_soft']}; "
+            f"border-radius: 4px; font-size: 11px; color: {PALETTE['ink']};")
         layout.addWidget(self.status_label)
 
         # ── Progress + log ──
@@ -8805,7 +8758,7 @@ class _CorpusLibraryDialog(QDialog):
         # user gets motion even for huge HF streams that don't
         # increment the entry counter for many minutes.
         self.progress_label = QLabel("")
-        self.progress_label.setStyleSheet("font-size: 11px; color: #6b7280;")
+        self.progress_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
         layout.addWidget(self.progress_label)
 
         self.aggregate_bar = QProgressBar()
@@ -8827,16 +8780,14 @@ class _CorpusLibraryDialog(QDialog):
         self.log_box.setMaximumHeight(110)
         self.log_box.setStyleSheet(
             "font-family: monospace; font-size: 11px; "
-            "background-color: #111827; color: #d1d5db;")
+            f"background-color: {PALETTE['console_bg']}; color: {PALETTE['border_strong']};")
         layout.addWidget(self.log_box)
+        fold_log(self.log_box)
 
         # ── Action buttons ──
         btn_row = QHBoxLayout()
         self.download_btn = QPushButton("⬇ Download checked")
-        self.download_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white; "
-            "padding: 6px 14px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:disabled { background-color: #d1d5db; }")
+        make_main(self.download_btn, pad="6px 14px", bold=True)
         self.download_btn.setToolTip(
             "Download every checked entry that isn't already "
             "ingested. Already-downloaded entries are skipped.")
@@ -8850,12 +8801,7 @@ class _CorpusLibraryDialog(QDialog):
         # these corpora.
         self.use_for_training_btn = QPushButton(
             "🎯 Use checked for training")
-        self.use_for_training_btn.setStyleSheet(
-            "QPushButton { background-color: #6366f1; color: white; "
-            "padding: 6px 14px; border-radius: 6px; "
-            "font-weight: bold; }"
-            "QPushButton:hover { background-color: #4f46e5; }"
-            "QPushButton:disabled { background-color: #d1d5db; }")
+        plain(self.use_for_training_btn, 13, "6px 14px", bold=True)
         self.use_for_training_btn.setToolTip(
             "Build a training-ready subset from what's checked: "
             "downloads anything not yet ingested, then sets this "
@@ -8873,10 +8819,7 @@ class _CorpusLibraryDialog(QDialog):
         # for it (a recommend-and-download action belongs next to
         # the catalog list, not the trainer recipe).
         self.smart_pick_btn = QPushButton("🎯 Smart Pick…")
-        self.smart_pick_btn.setStyleSheet(
-            "QPushButton { padding: 6px 12px; border-radius: 5px; "
-            "background-color: #ddd6fe; color: #5b21b6; }"
-            "QPushButton:hover { background-color: #c4b5fd; }")
+        plain(self.smart_pick_btn, 13, "6px 12px")
         self.smart_pick_btn.setToolTip(
             "Recommend a small set of catalog entries to download "
             "based on the wizard's current intent / genres / "
@@ -8914,6 +8857,13 @@ class _CorpusLibraryDialog(QDialog):
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         layout.addLayout(btn_row)
+        # U.3b: shorter words, then wrap, in a narrow window; Close stays right.
+        short_label(self.download_btn, "⬇ Download")
+        short_label(self.use_for_training_btn, "🎯 Use for training")
+        short_label(self.add_btn, "➕ Add URL…")
+        short_label(self.add_local_btn, "📁 Add folder…")
+        short_label(self.remove_btn, "🗑 Remove")
+        flow_row(btn_row)
 
     # ── List rendering ──
 
@@ -9016,7 +8966,7 @@ class _CorpusLibraryDialog(QDialog):
                     if e.id in previously_checked
                     else Qt.CheckState.Unchecked)
                 if is_downloaded:
-                    item.setForeground(QColor("#059669"))
+                    item.setForeground(QColor(PALETTE['success_ink']))
                     item.setToolTip(
                         f"✓ Already in your DB.\n{e.name}\n"
                         f"id: {e.id}")
@@ -9182,7 +9132,7 @@ class _CorpusLibraryDialog(QDialog):
             tag = ("⬇ download" if s.requires_download
                    else "✓ already in DB")
             lines.append(
-                f"<b>{s.name}</b> <span style='color:#6b7280'>"
+                f"<b>{s.name}</b> <span style='color:{PALETTE['ink_faint']}'>"
                 f"({s.size_kb} KB · {tag})</span><br>"
                 f"&nbsp;&nbsp;<i>{s.reason}</i>")
         notes_html = ""
@@ -9231,7 +9181,7 @@ class _CorpusLibraryDialog(QDialog):
         msg = (f"<b>{len(entries)}</b> corpora checked, "
                f"~{size_label} total to download.")
         if n_attested:
-            msg += (f"  <span style='color:#b45309;'>"
+            msg += (f"  <span style='color:{PALETTE['warning_ink']};'>"
                     f"{n_attested} require attestation</span>")
         self.status_label.setText(msg)
         self.download_btn.setEnabled(True)
@@ -9543,7 +9493,7 @@ class _CorpusLibraryDialog(QDialog):
                              + ("…" if len(skipped) > 5 else ""))
         if failed:
             msg_parts.append(
-                f"<br><span style='color:#dc2626;'>{len(failed)} "
+                f"<br><span style='color:{PALETTE['error_ink']};'>{len(failed)} "
                 f"failed:</span> "
                 + "; ".join(f"{n} ({e[:40]})" for n, e in failed[:3])
                 + ("…" if len(failed) > 3 else ""))
@@ -9637,8 +9587,8 @@ class _AddCorpusDialog(QDialog):
             "you can't attest to.")
         warning.setWordWrap(True)
         warning.setStyleSheet(
-            "background: #fef3c7; border: 1px solid #fcd34d; "
-            "padding: 8px; border-radius: 6px; color: #78350f;")
+            f"background: {PALETTE['warning_tint']}; border: 1px solid {PALETTE['warning_border']}; "
+            f"padding: 8px; border-radius: 6px; color: {PALETTE['warning_ink']};")
         layout.addWidget(warning)
 
         form = QFormLayout()
@@ -9745,7 +9695,7 @@ class _ManagePresetsDialog(QDialog):
             "Preset combo. Recent training history is automatic — only "
             "the last 3 are kept and they aren't shown here.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         self.list_widget = QListWidget()
@@ -9754,7 +9704,7 @@ class _ManagePresetsDialog(QDialog):
         layout.addWidget(self.list_widget, 1)
 
         btn_row = QHBoxLayout()
-        self.delete_btn = QPushButton("🗑 Delete selected")
+        self.delete_btn = stay_plain(QPushButton("🗑 Delete selected"))  # not coloured as a main action
         self.delete_btn.clicked.connect(self._delete_selected)
         btn_row.addWidget(self.delete_btn)
         btn_row.addStretch()
@@ -9835,6 +9785,8 @@ class _ProjectImportDialog(QDialog):
         self._project_path: Optional[Path] = None
 
         self._init_ui()
+        wrap_details(self)                     # U.3b: hints wrap, a short screen
+        scroll_dialog(self, 720, 600)          # scrolls
         self._try_load_last_project()
 
     def _init_ui(self) -> None:
@@ -9845,7 +9797,7 @@ class _ProjectImportDialog(QDialog):
             "+ genre(s). The chapters become corpus rows that train "
             "your model in your voice on the genres you select.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 4px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 4px;")
         layout.addWidget(intro)
 
         # ── Project picker row ──
@@ -9865,7 +9817,7 @@ class _ProjectImportDialog(QDialog):
 
         self.project_summary = QLabel("(no project loaded)")
         self.project_summary.setStyleSheet(
-            "padding: 6px 8px; background: #f9fafb; "
+            f"padding: 6px 8px; background: {PALETTE['surface_soft']}; "
             "border-radius: 4px; font-size: 11px;")
         self.project_summary.setWordWrap(True)
         layout.addWidget(self.project_summary)
@@ -9916,8 +9868,8 @@ class _ProjectImportDialog(QDialog):
         self.import_log = QLabel("")
         self.import_log.setWordWrap(True)
         self.import_log.setStyleSheet(
-            "padding: 6px 8px; background: #ecfdf5; "
-            "border-radius: 4px; color: #065f46; font-size: 11px;")
+            f"padding: 6px 8px; background: {PALETTE['success_tint']}; "
+            f"border-radius: 4px; color: {PALETTE['success_ink']}; font-size: 11px;")
         self.import_log.setVisible(False)
         layout.addWidget(self.import_log)
 
@@ -9925,13 +9877,11 @@ class _ProjectImportDialog(QDialog):
         bb = QHBoxLayout()
         bb.addStretch()
         self.import_btn = QPushButton("📥 Import selected chapters")
-        self.import_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white; "
-            "padding: 6px 16px; border-radius: 6px; font-weight: bold; }")
+        make_main(self.import_btn, pad="6px 16px", bold=True)
         self.import_btn.setEnabled(False)
         self.import_btn.clicked.connect(self._do_import)
         bb.addWidget(self.import_btn)
-        close_btn = QPushButton("Close")
+        close_btn = stay_plain(QPushButton("Close"))
         close_btn.clicked.connect(self.accept)
         bb.addWidget(close_btn)
         layout.addLayout(bb)
@@ -10113,7 +10063,7 @@ class _ProjectImportDialog(QDialog):
             if not text or wc < 50:
                 # Greyed-out: not enough text to be useful as corpus.
                 item.setFlags(Qt.ItemFlag.ItemIsSelectable)
-                item.setForeground(QColor("#9ca3af"))
+                item.setForeground(QColor(PALETTE['ink_disabled']))
                 item.setToolTip(
                     "Skipped — chapter content empty or too short to "
                     "produce useful training passages.")
@@ -10177,7 +10127,7 @@ class _ProjectImportDialog(QDialog):
             item.setData(Qt.ItemDataRole.UserRole, ch.id)
             if not completion or len(completion) < 80:
                 item.setFlags(Qt.ItemFlag.ItemIsSelectable)
-                item.setForeground(QColor("#9ca3af"))
+                item.setForeground(QColor(PALETTE['ink_disabled']))
                 item.setToolTip(
                     "Skipped — character has too little detail to be "
                     "useful as training data (need personality / "
@@ -10538,7 +10488,7 @@ class _TrainedModelsDialog(QDialog):
             "was pointing at it — settings revert to defaults so "
             "nothing breaks.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         self.list_widget = QListWidget()
@@ -10551,17 +10501,14 @@ class _TrainedModelsDialog(QDialog):
         self.references_label = QLabel("")
         self.references_label.setWordWrap(True)
         self.references_label.setStyleSheet(
-            "padding: 6px 8px; background: #fef3c7; "
-            "border-radius: 4px; color: #78350f; font-size: 11px;")
+            f"padding: 6px 8px; background: {PALETTE['warning_tint']}; "
+            f"border-radius: 4px; color: {PALETTE['warning_ink']}; font-size: 11px;")
         self.references_label.setVisible(False)
         layout.addWidget(self.references_label)
 
         btn_row = QHBoxLayout()
         self.delete_btn = QPushButton("🗑 Delete selected (with files)")
-        self.delete_btn.setStyleSheet(
-            "QPushButton { background-color: #dc2626; color: white; "
-            "padding: 5px 12px; border-radius: 5px; }"
-            "QPushButton:disabled { background-color: #d1d5db; }")
+        make_remove(self.delete_btn, pad="5px 12px")
         self.delete_btn.setEnabled(False)
         # Lambda absorbs Qt's ``checked`` bool — without this the
         # signal would pass it as a positional arg and the keyword-
@@ -10928,6 +10875,7 @@ class _GenreScopeApplyDialog(QDialog):
         self._scope = list(initial_genres or [])
         self._plan = None
         self._build_ui()
+        scroll_dialog(self, 820, 640)          # fits a small screen (U.3b)
 
     def _build_ui(self):
         layout = QVBoxLayout(self)
@@ -10946,7 +10894,7 @@ class _GenreScopeApplyDialog(QDialog):
             "Click Plan to scan and preview; nothing is deleted "
             "until you click Apply.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;")
+        intro.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;")
         layout.addWidget(intro)
 
         # Scope summary (read-only — inherited from Fix Data picker)
@@ -10962,11 +10910,11 @@ class _GenreScopeApplyDialog(QDialog):
             if added:
                 added_names = ", ".join(display_name(g) for g in added)
                 summary_text += (
-                    f"<br><span style='color:#6b7280;'>"
+                    f"<br><span style='color:{PALETTE['ink_faint']};'>"
                     f"+ auto-included sibling genres: "
                     f"{added_names}</span>")
             summary_text += (
-                f"<br><span style='color:#6b7280;'>"
+                f"<br><span style='color:{PALETTE['ink_faint']};'>"
                 f"+ craft / theory / instructional documents kept "
                 f"regardless of genre tag</span>")
         else:
@@ -10978,8 +10926,8 @@ class _GenreScopeApplyDialog(QDialog):
         scope_label = QLabel(summary_text)
         scope_label.setWordWrap(True)
         scope_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;"
-            "padding:8px 10px;color:#374151;font-size:11px;")
+            f"background:{PALETTE['surface_muted']};border-radius:4px;"
+            f"padding:8px 10px;color:{PALETTE['ink']};font-size:11px;")
         layout.addWidget(scope_label)
 
         self.drop_untagged_cb = QCheckBox(
@@ -10995,7 +10943,7 @@ class _GenreScopeApplyDialog(QDialog):
         self.status_label = QLabel(
             "Click Plan to scan the DB.")
         self.status_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;padding:8px;"
+            f"background:{PALETTE['surface_muted']};border-radius:4px;padding:8px;"
             "font-family:monospace;font-size:11px;")
         layout.addWidget(self.status_label)
         self.scan_bar = QProgressBar()
@@ -11009,7 +10957,7 @@ class _GenreScopeApplyDialog(QDialog):
         from PyQt6.QtWidgets import QFrame
         review_intro = QLabel(
             "<b>Unmatched genres</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "(uncheck a genre to <i>keep</i> its rows; "
             "the Apply count updates live)</span>")
         review_intro.setWordWrap(True)
@@ -11043,11 +10991,7 @@ class _GenreScopeApplyDialog(QDialog):
         # Action row.
         actions = QHBoxLayout()
         self.plan_btn = QPushButton("🔍 Plan (preview drops)")
-        self.plan_btn.setStyleSheet(
-            "QPushButton { background-color: #2563eb; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #1d4ed8; }"
-            "QPushButton:disabled { background-color: #93c5fd; }")
+        make_main(self.plan_btn, pad="6px 14px", bold=True)
         self.plan_btn.clicked.connect(self._on_plan)
         if not self._scope:
             self.plan_btn.setEnabled(False)
@@ -11057,11 +11001,7 @@ class _GenreScopeApplyDialog(QDialog):
         self.cancel_btn.clicked.connect(self.reject)
         actions.addWidget(self.cancel_btn)
         self.apply_btn = QPushButton("✓ Apply (delete planned rows)")
-        self.apply_btn.setStyleSheet(
-            "QPushButton { background-color: #dc2626; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #b91c1c; }"
-            "QPushButton:disabled { background-color: #fca5a5; }")
+        make_remove(self.apply_btn, bold=True)
         self.apply_btn.setEnabled(False)
         self.apply_btn.clicked.connect(self._on_apply)
         actions.addWidget(self.apply_btn)
@@ -11154,7 +11094,7 @@ class _GenreScopeApplyDialog(QDialog):
         for genre_label, ids in sorted_genres:
             row = QFrame()
             row.setStyleSheet(
-                "QFrame { background:#fff; border:1px solid #e5e7eb;"
+                f"QFrame {{ background:{PALETTE['surface']}; border:1px solid {PALETTE['border']};"
                 " border-radius:4px; padding:6px 8px; }")
             row_lay = QVBoxLayout(row)
             row_lay.setContentsMargins(6, 4, 6, 4)
@@ -11162,7 +11102,7 @@ class _GenreScopeApplyDialog(QDialog):
             cb = QCheckBox(
                 f"{genre_label}  ({len(ids):,} rows)")
             cb.setChecked(True)  # default: drop
-            cb.setStyleSheet("font-weight: bold; color:#991b1b;")
+            cb.setStyleSheet(f"font-weight: bold; color:{PALETTE['error_ink']};")
             cb.toggled.connect(
                 lambda _checked: self._refresh_apply_count())
             self._genre_drop_checkboxes[genre_label] = cb
@@ -11170,7 +11110,7 @@ class _GenreScopeApplyDialog(QDialog):
             sample = plan.first_samples_by_genre.get(genre_label, "")
             if sample:
                 lbl = QLabel(
-                    f"<span style='color:#6b7280;font-size:10px;'>"
+                    f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
                     f"e.g.: {_html_escape(sample)}</span>")
                 lbl.setWordWrap(True)
                 lbl.setStyleSheet("padding-left: 22px;")
@@ -11336,6 +11276,7 @@ class _PromptFitAuditDialog(QDialog):
         self._scope_widget: Optional[_GenreScopeWidget] = None
         self._initial_genres = list(initial_genres or [])
         self._build_ui()
+        scroll_dialog(self, 820, 720)          # fits a small screen (U.3b)
 
     def _build_ui(self):
         layout = QVBoxLayout(self)
@@ -11352,7 +11293,7 @@ class _PromptFitAuditDialog(QDialog):
             "previewed sample rows of each checked cluster are "
             "deleted, not the whole cluster.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;")
+        intro.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;")
         layout.addWidget(intro)
 
         # Inherited-scope summary with collapsible Refine grid.
@@ -11366,17 +11307,14 @@ class _PromptFitAuditDialog(QDialog):
         run_row = QHBoxLayout()
         run_row.addStretch()
         self.run_btn = QPushButton("▶ Run audit")
-        self.run_btn.setStyleSheet(
-            "QPushButton { background-color: #2563eb; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #1d4ed8; }")
+        make_main(self.run_btn, pad="6px 14px", bold=True)
         self.run_btn.clicked.connect(self._kick_off)
         run_row.addWidget(self.run_btn)
         layout.addLayout(run_row)
 
         self.status_label = QLabel("Click Run audit to start.")
         self.status_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;padding:8px;"
+            f"background:{PALETTE['surface_muted']};border-radius:4px;padding:8px;"
             "font-family:monospace;font-size:11px;")
         layout.addWidget(self.status_label)
 
@@ -11403,15 +11341,11 @@ class _PromptFitAuditDialog(QDialog):
         # Action row.
         actions = QHBoxLayout()
         actions.addStretch()
-        self.close_btn = QPushButton("Close")
+        self.close_btn = stay_plain(QPushButton("Close"))
         self.close_btn.clicked.connect(self.reject)
         actions.addWidget(self.close_btn)
         self.apply_btn = QPushButton("✓ Drop checked clusters")
-        self.apply_btn.setStyleSheet(
-            "QPushButton { background-color: #dc2626; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #b91c1c; }"
-            "QPushButton:disabled { background-color: #fca5a5; }")
+        make_remove(self.apply_btn, bold=True)
         self.apply_btn.setEnabled(False)
         self.apply_btn.clicked.connect(self._on_apply)
         actions.addWidget(self.apply_btn)
@@ -11514,7 +11448,7 @@ class _PromptFitAuditDialog(QDialog):
             st, shape = bucket.bucket_key
             card = QFrame()
             card.setStyleSheet(
-                "QFrame { background:#fff; border:1px solid #e5e7eb;"
+                f"QFrame {{ background:{PALETTE['surface']}; border:1px solid {PALETTE['border']};"
                 " border-radius:6px; padding:10px; }")
             card_lay = QVBoxLayout(card)
             card_lay.setContentsMargins(10, 8, 10, 8)
@@ -11523,7 +11457,7 @@ class _PromptFitAuditDialog(QDialog):
                 f"<b>{st}</b> · <i>{shape_label(shape)}</i> &nbsp;—&nbsp; "
                 f"{bucket.total_rows:,} rows in {bucket.n_clusters} clusters; "
                 f"<b>{len(bucket.outlier_clusters)}</b> flagged as outliers")
-            head.setStyleSheet("color:#1f2937;font-size:12px;")
+            head.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;")
             card_lay.addWidget(head)
 
             for cluster in bucket.outlier_clusters:
@@ -11535,7 +11469,7 @@ class _PromptFitAuditDialog(QDialog):
                     f"{', '.join(cluster.top_terms[:3]) or '—'}")
                 cb = QCheckBox(cb_label)
                 cb.setStyleSheet(
-                    "QCheckBox { color:#991b1b; font-weight:bold; }")
+                    f"QCheckBox {{ color:{PALETTE['error_ink']}; font-weight:bold; }}")
                 card_lay.addWidget(cb)
                 self._cluster_checkboxes.append((cluster, cb))
 
@@ -11543,15 +11477,15 @@ class _PromptFitAuditDialog(QDialog):
                 for in_text, out_text in zip(
                         cluster.sample_inputs, cluster.sample_outputs):
                     row = QLabel(
-                        f"<span style='color:#6b7280;'>in:</span> "
+                        f"<span style='color:{PALETTE['ink_faint']};'>in:</span> "
                         f"{_html_escape(in_text)}<br>"
-                        f"<span style='color:#6b7280;'>out:</span> "
+                        f"<span style='color:{PALETTE['ink_faint']};'>out:</span> "
                         f"{_html_escape(out_text)}")
                     row.setWordWrap(True)
                     row.setStyleSheet(
-                        "background:#f9fafb;border-left:3px solid #fca5a5;"
+                        f"background:{PALETTE['surface_soft']};border-left:3px solid {PALETTE['error_border']};"
                         "border-radius:3px;padding:6px 8px;"
-                        "font-size:11px;color:#374151;margin-left:18px;")
+                        f"font-size:11px;color:{PALETTE['ink']};margin-left:18px;")
                     card_lay.addWidget(row)
 
             self._cards_layout.addWidget(card)
@@ -11636,6 +11570,7 @@ class _VariabilityPruneDialog(QDialog):
         self.setWindowTitle("Prune corpus for variability")
         self.setMinimumSize(720, 600)
         self._build_ui()
+        scroll_dialog(self, 720, 600)          # fits a small screen (U.3b)
         self._kick_off_audit()
 
     def _build_ui(self):
@@ -11653,13 +11588,13 @@ class _VariabilityPruneDialog(QDialog):
             "rows</i>: this drops <b>redundant</b> rows, not "
             "<b>bad</b> ones.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;")
+        intro.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;")
         layout.addWidget(intro)
 
         # Status / scanning indicator.
         self.status_label = QLabel("Scanning DB…")
         self.status_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;padding:8px;"
+            f"background:{PALETTE['surface_muted']};border-radius:4px;padding:8px;"
             "font-family:monospace;font-size:11px;")
         layout.addWidget(self.status_label)
 
@@ -11697,8 +11632,8 @@ class _VariabilityPruneDialog(QDialog):
             desc=("Same output_text as another row, byte-for-"
                   "byte. Always safe to drop — keeps the oldest "
                   "copy of each."),
-            color_bg="#fef2f2", color_border="#fecaca",
-            color_text="#991b1b")
+            color_bg=TINTS["red"][0], color_border=TINTS["red"][1],
+            color_text=TINTS["red"][2])
         cards_layout.addWidget(self.exact_box["frame"])
 
         self.opener_box = self._build_category_box(
@@ -11707,8 +11642,8 @@ class _VariabilityPruneDialog(QDialog):
                   "characters of output. Caps each opener at 5 "
                   "rows — beyond that we're oversampling the "
                   "same starting cadence."),
-            color_bg="#fefce8", color_border="#fde68a",
-            color_text="#854d0e")
+            color_bg=TINTS["yellow"][0], color_border=TINTS["yellow"][1],
+            color_text=TINTS["yellow"][2])
         cards_layout.addWidget(self.opener_box["frame"])
 
         self.source_box = self._build_category_box(
@@ -11717,8 +11652,8 @@ class _VariabilityPruneDialog(QDialog):
                   "randomly sampled down to 40%. Prevents one "
                   "corpus from drowning out the others. Applied "
                   "AFTER dedup — recomputed on what survives."),
-            color_bg="#eff6ff", color_border="#bfdbfe",
-            color_text="#1e40af")
+            color_bg=TINTS["blue"][0], color_border=TINTS["blue"][1],
+            color_text=TINTS["blue"][2])
         cards_layout.addWidget(self.source_box["frame"])
 
         self.repetitive_box = self._build_category_box(
@@ -11728,8 +11663,8 @@ class _VariabilityPruneDialog(QDialog):
                   "outputs, and repeated tokens that surface-byte "
                   "dedup misses. Lower compression = more "
                   "repetitive."),
-            color_bg="#fdf2f8", color_border="#fbcfe8",
-            color_text="#9d174d")
+            color_bg=TINTS["pink"][0], color_border=TINTS["pink"][1],
+            color_text=TINTS["pink"][2])
         cards_layout.addWidget(self.repetitive_box["frame"])
 
         self.low_div_box = self._build_category_box(
@@ -11739,8 +11674,8 @@ class _VariabilityPruneDialog(QDialog):
                   "compression looks fine — e.g. \"Alice said. "
                   "Bob said. Carol said.\" has decent compression "
                   "but very low TTR."),
-            color_bg="#f0fdf4", color_border="#bbf7d0",
-            color_text="#14532d")
+            color_bg=TINTS["green"][0], color_border=TINTS["green"][1],
+            color_text=TINTS["green"][2])
         cards_layout.addWidget(self.low_div_box["frame"])
 
         self.near_dup_box = self._build_category_box(
@@ -11749,8 +11684,8 @@ class _VariabilityPruneDialog(QDialog):
                   "overlap with another row. Catches paraphrased "
                   "/ lightly-edited duplicates exact-dedup misses. "
                   "Drops all but the oldest in each cluster."),
-            color_bg="#fff7ed", color_border="#fed7aa",
-            color_text="#9a3412")
+            color_bg=TINTS["orange"][0], color_border=TINTS["orange"][1],
+            color_text=TINTS["orange"][2])
         cards_layout.addWidget(self.near_dup_box["frame"])
 
         self.lang_box = self._build_category_box(
@@ -11760,8 +11695,8 @@ class _VariabilityPruneDialog(QDialog):
                   "non-English content in supposedly-English "
                   "splits. Requires the `langdetect` package — "
                   "the audit notes when it's missing."),
-            color_bg="#f5f3ff", color_border="#ddd6fe",
-            color_text="#5b21b6")
+            color_bg=TINTS["violet"][0], color_border=TINTS["violet"][1],
+            color_text=TINTS["violet"][2])
         cards_layout.addWidget(self.lang_box["frame"])
 
         # Topic-clustering card has an extra "Analyze topics" button
@@ -11786,20 +11721,17 @@ class _VariabilityPruneDialog(QDialog):
         self.summary_label = QLabel("")
         self.summary_label.setWordWrap(True)
         self.summary_label.setStyleSheet(
-            "padding:8px;background:#f9fafb;border-radius:4px;"
-            "color:#111827;")
+            f"padding:8px;background:{PALETTE['surface_soft']};border-radius:4px;"
+            f"color:{PALETTE['ink']};")
         layout.addWidget(self.summary_label)
 
         actions = QHBoxLayout()
-        self.cancel_btn = QPushButton("Close")
+        self.cancel_btn = stay_plain(QPushButton("Close"))
         self.cancel_btn.clicked.connect(self.reject)
         actions.addWidget(self.cancel_btn)
         actions.addStretch()
         self.apply_btn = QPushButton("✓ Apply approved categories")
-        self.apply_btn.setStyleSheet(
-            "QPushButton { background:#10b981; color:white; "
-            "padding:6px 14px; border-radius:5px; font-weight:bold; } "
-            "QPushButton:disabled { background:#d1d5db; }")
+        make_main(self.apply_btn, pad="6px 14px", bold=True)
         self.apply_btn.setEnabled(False)
         self.apply_btn.clicked.connect(self._on_apply_clicked)
         actions.addWidget(self.apply_btn)
@@ -11836,14 +11768,14 @@ class _VariabilityPruneDialog(QDialog):
         stats_lbl = QLabel("")
         stats_lbl.setWordWrap(True)
         stats_lbl.setStyleSheet(
-            "color:#111827; font-size:11px; font-weight:normal;")
+            f"color:{PALETTE['ink']}; font-size:11px; font-weight:normal;")
         v.addWidget(stats_lbl)
 
         examples_lbl = QLabel("")
         examples_lbl.setWordWrap(True)
         examples_lbl.setTextFormat(Qt.TextFormat.RichText)
         examples_lbl.setStyleSheet(
-            "color:#374151; font-size:10px; font-weight:normal; "
+            f"color:{PALETTE['ink']}; font-size:10px; font-weight:normal; "
             "font-family:monospace; padding-top:4px;")
         v.addWidget(examples_lbl)
 
@@ -11864,9 +11796,9 @@ class _VariabilityPruneDialog(QDialog):
         """
         frame = QGroupBox("Topic over-representation (TF-IDF + KMeans)")
         frame.setStyleSheet(
-            "QGroupBox { background:#ecfeff; border:1px solid #a5f3fc; "
+            f"QGroupBox {{ background:{PALETTE['info_tint']}; border:1px solid {PALETTE['info_border']}; "
             "border-radius:6px; padding-top:18px; margin-top:6px; "
-            "font-weight:bold; color:#155e75; }")
+            f"font-weight:bold; color:{PALETTE['info_ink']}; }}")
         v = QVBoxLayout(frame)
 
         desc_lbl = QLabel(
@@ -11879,16 +11811,13 @@ class _VariabilityPruneDialog(QDialog):
             "it runs only when you click the button below.")
         desc_lbl.setWordWrap(True)
         desc_lbl.setStyleSheet(
-            "color:#155e75; font-size:11px; font-weight:normal;")
+            f"color:{PALETTE['info_ink']}; font-size:11px; font-weight:normal;")
         v.addWidget(desc_lbl)
 
         # The "compute" button itself + a status-on-click line.
         btn_row = QHBoxLayout()
         analyze_btn = QPushButton("🔬 Analyze topics")
-        analyze_btn.setStyleSheet(
-            "QPushButton { background:#0891b2; color:white; "
-            "padding:5px 12px; border-radius:5px; }"
-            "QPushButton:disabled { background:#cbd5e1; color:#64748b; }")
+        plain(analyze_btn, 13, "5px 12px")
         analyze_btn.clicked.connect(self._on_analyze_topics_clicked)
         btn_row.addWidget(analyze_btn)
         btn_row.addStretch()
@@ -11905,14 +11834,14 @@ class _VariabilityPruneDialog(QDialog):
             "on a large corpus.</i>")
         stats_lbl.setWordWrap(True)
         stats_lbl.setStyleSheet(
-            "color:#155e75; font-size:11px; font-weight:normal;")
+            f"color:{PALETTE['info_ink']}; font-size:11px; font-weight:normal;")
         v.addWidget(stats_lbl)
 
         examples_lbl = QLabel("")
         examples_lbl.setWordWrap(True)
         examples_lbl.setTextFormat(Qt.TextFormat.RichText)
         examples_lbl.setStyleSheet(
-            "color:#374151; font-size:10px; font-weight:normal; "
+            f"color:{PALETTE['ink']}; font-size:10px; font-weight:normal; "
             "font-family:monospace; padding-top:4px;")
         v.addWidget(examples_lbl)
 
@@ -11968,12 +11897,12 @@ class _VariabilityPruneDialog(QDialog):
         self.apply_btn.setEnabled(True)
         if not analysis.available:
             self.topic_box["stats"].setText(
-                f"<span style='color:#b91c1c;'>"
+                f"<span style='color:{PALETTE['error_ink']};'>"
                 f"{analysis.error}</span>")
             return
         if analysis.error:
             self.topic_box["stats"].setText(
-                f"<span style='color:#b91c1c;'>"
+                f"<span style='color:{PALETTE['error_ink']};'>"
                 f"{analysis.error}</span>")
             return
         if analysis.total_drops == 0:
@@ -12012,7 +11941,7 @@ class _VariabilityPruneDialog(QDialog):
         self.audit_bar.setVisible(False)
         self.apply_btn.setEnabled(True)
         self.topic_box["stats"].setText(
-            f"<span style='color:#b91c1c;'>"
+            f"<span style='color:{PALETTE['error_ink']};'>"
             f"Topic analysis failed: {msg}</span>")
 
     # ── Audit ─────────────────────────────────────────────
@@ -12047,7 +11976,7 @@ class _VariabilityPruneDialog(QDialog):
 
     def _on_audit_failed(self, msg: str):
         self.status_label.setText(
-            f"<span style='color:#b91c1c'>Audit failed: {msg}</span>")
+            f"<span style='color:{PALETTE['error_ink']}'>Audit failed: {msg}</span>")
 
     def _render_report(self, report):
         # Exact dupes
@@ -12189,7 +12118,7 @@ class _VariabilityPruneDialog(QDialog):
             self.lang_box["stats"].setText(
                 f"<b>{report.non_target_lang_drops:,}</b> rows "
                 f"detected as non-English.<br>"
-                f"<span style='color:#374151;font-size:11px;'>"
+                f"<span style='color:{PALETTE['ink']};font-size:11px;'>"
                 f"Detected languages: {breakdown}</span>")
             lines = ["<i>Examples:</i><br>"]
             for ex in report.non_target_lang_examples[:6]:
@@ -12514,40 +12443,40 @@ class _RowScrubberDialog(QDialog):
          "Catches \"the the the the\" / \"said said said\" / "
          "tokenizer-spam without affecting legitimate emphasis "
          "(\"no, no, no\" — different words, kept).",
-         "#fef3c7", "#fde68a", "#92400e"),
+         *TINTS["yellow"]),
         ("char_repetition",
          "Repeated characters",
          "Cap 7+ consecutive identical chars at 3. Preserves "
          "emphasis (\"wow!!!\", \"ohhh\") while killing garbage "
          "(\"aaaaaaaaa\", \"!!!!!!!!!!!!\").",
-         "#fce7f3", "#fbcfe8", "#9d174d"),
+         *TINTS["pink"]),
         ("html_entity",
          "Undecoded HTML entities",
          "Replace <code>&amp;amp;</code>, <code>&amp;quot;</code>, "
          "<code>&amp;#39;</code> etc. with their actual characters. "
          "These leak in from web-scraped corpora and confuse the "
          "tokenizer.",
-         "#dbeafe", "#bfdbfe", "#1e40af"),
+         *TINTS["blue"]),
         ("mojibake",
          "Mojibake (encoding artifacts)",
          "Fix UTF-8 bytes round-tripped through Latin-1 — "
          "<code>â€™</code> → <code>’</code>, "
          "<code>Ã©</code> → <code>é</code>. Caused by tools that "
          "guessed the wrong encoding when scraping.",
-         "#fed7aa", "#fdba74", "#9a3412"),
+         *TINTS["orange"]),
         ("control_char",
          "Control characters",
          "Strip non-printable bytes (\\x00–\\x1f and the C1 "
          "control range) except tab / newline / carriage "
          "return. Almost always indicates corruption.",
-         "#fee2e2", "#fecaca", "#991b1b"),
+         *TINTS["red"]),
         ("whitespace",
          "Excess whitespace",
          "Collapse runs of multiple spaces to one, runs of 3+ "
          "blank lines to two, and replace exotic Unicode "
          "whitespace (NBSP, thin space, ideographic space) "
          "with regular space.",
-         "#dcfce7", "#bbf7d0", "#14532d"),
+         *TINTS["green"]),
         ("copyright_notice",
          "Copyright / license notices",
          "Strip Project Gutenberg markers, license preambles, "
@@ -12558,7 +12487,7 @@ class _RowScrubberDialog(QDialog):
          "a notice will be DELETED</b> — the audit reports the "
          "delete count separately from the update count so you "
          "see exactly what's leaving the DB.",
-         "#e0e7ff", "#c7d2fe", "#3730a3"),
+         *TINTS["indigo"]),
     ]
 
     def __init__(self, db_path: Path, *, parent=None):
@@ -12571,6 +12500,7 @@ class _RowScrubberDialog(QDialog):
         self.setWindowTitle("Scrub records (per-row content cleanup)")
         self.setMinimumSize(820, 640)
         self._build_ui()
+        scroll_dialog(self, 820, 640)          # fits a small screen (U.3b)
         self._kick_off_audit()
 
     def _build_ui(self):
@@ -12587,12 +12517,12 @@ class _RowScrubberDialog(QDialog):
             "approved separately and shown with before/after "
             "examples first.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;")
+        intro.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;")
         layout.addWidget(intro)
 
         self.status_label = QLabel("Scanning DB…")
         self.status_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;padding:8px;"
+            f"background:{PALETTE['surface_muted']};border-radius:4px;padding:8px;"
             "font-family:monospace;font-size:11px;")
         layout.addWidget(self.status_label)
 
@@ -12628,20 +12558,17 @@ class _RowScrubberDialog(QDialog):
         self.summary_label = QLabel("")
         self.summary_label.setWordWrap(True)
         self.summary_label.setStyleSheet(
-            "padding:8px;background:#f9fafb;border-radius:4px;"
-            "color:#111827;")
+            f"padding:8px;background:{PALETTE['surface_soft']};border-radius:4px;"
+            f"color:{PALETTE['ink']};")
         layout.addWidget(self.summary_label)
 
         actions = QHBoxLayout()
-        self.cancel_btn = QPushButton("Close")
+        self.cancel_btn = stay_plain(QPushButton("Close"))
         self.cancel_btn.clicked.connect(self.reject)
         actions.addWidget(self.cancel_btn)
         actions.addStretch()
         self.apply_btn = QPushButton("✓ Apply approved fixes")
-        self.apply_btn.setStyleSheet(
-            "QPushButton { background:#10b981; color:white; "
-            "padding:6px 14px; border-radius:5px; font-weight:bold; } "
-            "QPushButton:disabled { background:#d1d5db; }")
+        make_main(self.apply_btn, pad="6px 14px", bold=True)
         self.apply_btn.setEnabled(False)
         self.apply_btn.clicked.connect(self._on_apply_clicked)
         actions.addWidget(self.apply_btn)
@@ -12667,13 +12594,13 @@ class _RowScrubberDialog(QDialog):
         stats_lbl = QLabel("")
         stats_lbl.setWordWrap(True)
         stats_lbl.setStyleSheet(
-            "color:#111827; font-size:11px; font-weight:normal;")
+            f"color:{PALETTE['ink']}; font-size:11px; font-weight:normal;")
         v.addWidget(stats_lbl)
         diffs_lbl = QLabel("")
         diffs_lbl.setWordWrap(True)
         diffs_lbl.setTextFormat(Qt.TextFormat.RichText)
         diffs_lbl.setStyleSheet(
-            "color:#374151; font-size:10px; font-weight:normal; "
+            f"color:{PALETTE['ink']}; font-size:10px; font-weight:normal; "
             "font-family:monospace; padding-top:4px;")
         v.addWidget(diffs_lbl)
         return {"frame": frame, "checkbox": cb,
@@ -12718,7 +12645,7 @@ class _RowScrubberDialog(QDialog):
     def _on_audit_failed(self, msg: str):
         self.audit_bar.setVisible(False)
         self.status_label.setText(
-            f"<span style='color:#b91c1c'>Audit failed: {msg}</span>")
+            f"<span style='color:{PALETTE['error_ink']}'>Audit failed: {msg}</span>")
 
     def _render_report(self, report):
         for issue, _, _, _, _, _ in self._ISSUE_CARDS:
@@ -12765,9 +12692,9 @@ class _RowScrubberDialog(QDialog):
                     after_short = "<i>(empty — row would be deleted)</i>"
                 lines.append(
                     f"<i>id={ex.row_id}</i><br>"
-                    f"&nbsp;&nbsp;<span style='color:#b91c1c'>"
+                    f"&nbsp;&nbsp;<span style='color:{PALETTE['error_ink']}'>"
                     f"−</span> {before_short}<br>"
-                    f"&nbsp;&nbsp;<span style='color:#15803d'>"
+                    f"&nbsp;&nbsp;<span style='color:{PALETTE['success_ink']}'>"
                     f"+</span> {after_short}")
             box["diffs"].setText("<br><br>".join(lines))
 
@@ -12972,7 +12899,7 @@ class _CorpusBrowserDialog(QDialog):
         # Title + intro
         outer.addWidget(QLabel(
             "<b>Browse training DB</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "— search by title, free text, or filter by source / "
             "genre / corpus.</span>"))
 
@@ -13037,7 +12964,7 @@ class _CorpusBrowserDialog(QDialog):
         # Status / paging row
         status_row = QHBoxLayout()
         self.status_label = QLabel("")
-        self.status_label.setStyleSheet("color:#374151;font-size:12px;")
+        self.status_label.setStyleSheet(f"color:{PALETTE['ink']};font-size:12px;")
         status_row.addWidget(self.status_label, 1)
 
         self.prev_btn = QPushButton("◀ Prev")
@@ -13081,17 +13008,17 @@ class _CorpusBrowserDialog(QDialog):
         detail_layout.setContentsMargins(0, 4, 0, 0)
         detail_layout.addWidget(QLabel(
             "<b>Selected row</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "— full source (prompt) + output (completion)"
             "</span>"))
         self.detail_meta = QLabel("Pick a row to see its full text.")
-        self.detail_meta.setStyleSheet("color:#6b7280;font-size:11px;")
+        self.detail_meta.setStyleSheet(f"color:{PALETTE['ink_faint']};font-size:11px;")
         detail_layout.addWidget(self.detail_meta)
         self.detail_text = QPlainTextEdit()
         self.detail_text.setReadOnly(True)
         self.detail_text.setStyleSheet(
             "font-family: monospace; font-size: 11px; "
-            "background-color: #1f2937; color: #d1d5db;")
+            f"background-color: {PALETTE['ink']}; color: {PALETTE['border_strong']};")
         detail_layout.addWidget(self.detail_text)
         splitter.addWidget(detail_wrap)
 
@@ -13109,12 +13036,7 @@ class _CorpusBrowserDialog(QDialog):
         # same chunked helper the audit uses.
         self.drop_matching_btn = QPushButton(
             "🗑 Drop matching rows…")
-        self.drop_matching_btn.setStyleSheet(
-            "QPushButton { background-color: #dc2626; color: white; "
-            "padding: 6px 14px; border-radius: 5px; "
-            "font-weight: bold; }"
-            "QPushButton:hover { background-color: #b91c1c; }"
-            "QPushButton:disabled { background-color: #fca5a5; }")
+        make_remove(self.drop_matching_btn, bold=True)
         self.drop_matching_btn.setToolTip(
             "Delete every row matching the current filter "
             "(source / genre / corpus / query). Only the matching "
@@ -13231,7 +13153,7 @@ class _CorpusBrowserDialog(QDialog):
             self._render_status()
         except Exception as e:
             self.status_label.setText(
-                f"<span style='color:#b91c1c;'>Search failed: "
+                f"<span style='color:{PALETTE['error_ink']};'>Search failed: "
                 f"{e}</span>")
         finally:
             QApplication.restoreOverrideCursor()
@@ -13360,7 +13282,7 @@ class _CorpusFilterDialog(QDialog):
             "Default: all collections checked, which matches the "
             "previous behavior of \"every corpus row goes in.\"")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 4px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 4px;")
         layout.addWidget(intro)
 
         # Build the checklist
@@ -13513,6 +13435,7 @@ class _UploadCorpusDialog(QDialog):
         self.setMinimumSize(640, 560)
         self._picked_paths: List[Path] = []
         self._init_ui(seeded_voice, seeded_genre)
+        scroll_dialog(self, 640, 560)          # fits a small screen (U.3b)
 
     def _init_ui(self, seeded_voice: str, seeded_genre: str) -> None:
         layout = QVBoxLayout(self)
@@ -13524,7 +13447,7 @@ class _UploadCorpusDialog(QDialog):
             "them correctly: genre filter, source-type prompts, and "
             "the per-corpus filter all read these tags.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         # ── File picker ──
@@ -13541,7 +13464,7 @@ class _UploadCorpusDialog(QDialog):
         self.picked_label = QLabel("(no files picked yet)")
         self.picked_label.setWordWrap(True)
         self.picked_label.setStyleSheet(
-            "padding: 6px 8px; background: #f9fafb; "
+            f"padding: 6px 8px; background: {PALETTE['surface_soft']}; "
             "border-radius: 4px; font-size: 11px;")
         layout.addWidget(self.picked_label)
 
@@ -13601,8 +13524,8 @@ class _UploadCorpusDialog(QDialog):
         self.log_label = QLabel("")
         self.log_label.setWordWrap(True)
         self.log_label.setStyleSheet(
-            "padding: 6px 8px; background: #ecfdf5; "
-            "border-radius: 4px; color: #065f46; font-size: 11px;")
+            f"padding: 6px 8px; background: {PALETTE['success_tint']}; "
+            f"border-radius: 4px; color: {PALETTE['success_ink']}; font-size: 11px;")
         self.log_label.setVisible(False)
         layout.addWidget(self.log_label)
 
@@ -13610,14 +13533,11 @@ class _UploadCorpusDialog(QDialog):
         bb = QHBoxLayout()
         bb.addStretch()
         self.ingest_btn = QPushButton("📥 Ingest into training DB")
-        self.ingest_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white; "
-            "padding: 6px 16px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:disabled { background-color: #d1d5db; }")
+        make_main(self.ingest_btn, pad="6px 16px", bold=True)
         self.ingest_btn.setEnabled(False)
         self.ingest_btn.clicked.connect(self._do_ingest)
         bb.addWidget(self.ingest_btn)
-        close_btn = QPushButton("Close")
+        close_btn = stay_plain(QPushButton("Close"))
         close_btn.clicked.connect(self.accept)
         bb.addWidget(close_btn)
         layout.addLayout(bb)
@@ -13758,7 +13678,7 @@ class _UploadCorpusDialog(QDialog):
                 f"{'…' if len(description) > 120 else ''}\"</i>")
         if errors:
             msg_parts.append(
-                f"<span style='color:#dc2626;'>"
+                f"<span style='color:{PALETTE['error_ink']};'>"
                 f"{len(errors)} read error(s):</span> "
                 f"{'; '.join(errors[:3])}"
                 f"{'…' if len(errors) > 3 else ''}")
@@ -13888,6 +13808,7 @@ class _PacingPairsDialog(QDialog):
         self.setWindowTitle("Generate Pacing Training Pairs")
         self.setMinimumSize(640, 540)
         self._init_ui()
+        scroll_dialog(self, 640, 660)          # fits a small screen (U.3b)
         self._refresh_genres()
 
     def _init_ui(self) -> None:
@@ -13904,7 +13825,7 @@ class _PacingPairsDialog(QDialog):
             "<b>Cost reminder:</b> each pair = 1 LLM call. Set the "
             "cap below before running.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         form = QFormLayout()
@@ -13948,8 +13869,8 @@ class _PacingPairsDialog(QDialog):
         self.baseline_label = QLabel("")
         self.baseline_label.setWordWrap(True)
         self.baseline_label.setStyleSheet(
-            "padding: 6px 8px; background: #ecfdf5; "
-            "border-radius: 4px; color: #065f46; font-size: 11px;")
+            f"padding: 6px 8px; background: {PALETTE['success_tint']}; "
+            f"border-radius: 4px; color: {PALETTE['success_ink']}; font-size: 11px;")
         self.baseline_label.setVisible(False)
         layout.addWidget(self.baseline_label)
         self.genre_combo.currentIndexChanged.connect(self._refresh_baseline)
@@ -13965,12 +13886,12 @@ class _PacingPairsDialog(QDialog):
         from PyQt6.QtWidgets import QFrame, QGridLayout
         tone_box = QFrame()
         tone_box.setStyleSheet(
-            "QFrame { background:#fff; border:1px solid #e5e7eb;"
+            f"QFrame {{ background:{PALETTE['surface']}; border:1px solid {PALETTE['border']};"
             " border-radius:6px; padding:8px; }")
         tone_lay = QVBoxLayout(tone_box)
         tone_head = QLabel(
             "<b>Tone variants per source row</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "(each ticked tone = one rewrite per source, asked to "
             "hit both the genre pacing AND the tone register; "
             "leave all unticked for tone-agnostic rewrites)</span>")
@@ -13996,7 +13917,7 @@ class _PacingPairsDialog(QDialog):
             tone_lay.addWidget(QLabel(f"(tone list unavailable: {e})"))
         self._tone_cost_label = QLabel("")
         self._tone_cost_label.setStyleSheet(
-            "color:#6b7280;font-size:10px;padding-top:4px;")
+            f"color:{PALETTE['ink_faint']};font-size:10px;padding-top:4px;")
         tone_lay.addWidget(self._tone_cost_label)
         for cb in self._tone_checkboxes.values():
             cb.toggled.connect(self._refresh_tone_cost_preview)
@@ -14011,20 +13932,17 @@ class _PacingPairsDialog(QDialog):
         self.log_box.setMinimumHeight(180)
         self.log_box.setStyleSheet(
             "font-family: monospace; font-size: 11px; "
-            "background-color: #111827; color: #d1d5db;")
+            f"background-color: {PALETTE['console_bg']}; color: {PALETTE['border_strong']};")
         layout.addWidget(self.log_box, 1)
 
         # Action buttons
         btn_row = QHBoxLayout()
         btn_row.addStretch()
         self.run_btn = QPushButton("⚙ Run synthesizer")
-        self.run_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white; "
-            "padding: 6px 14px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:disabled { background-color: #d1d5db; }")
+        make_main(self.run_btn, pad="6px 14px", bold=True)
         self.run_btn.clicked.connect(lambda _=False: self._run())
         btn_row.addWidget(self.run_btn)
-        close_btn = QPushButton("Close")
+        close_btn = stay_plain(QPushButton("Close"))
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         layout.addLayout(btn_row)
@@ -14273,8 +14191,8 @@ class _AddLocalCorpusDialog(QDialog):
             "or content under a permissive license are fine.")
         intro.setWordWrap(True)
         intro.setStyleSheet(
-            "background: #fef3c7; border: 1px solid #fcd34d; "
-            "padding: 8px; border-radius: 6px; color: #78350f;")
+            f"background: {PALETTE['warning_tint']}; border: 1px solid {PALETTE['warning_border']}; "
+            f"padding: 8px; border-radius: 6px; color: {PALETTE['warning_ink']};")
         layout.addWidget(intro)
 
         # ── File picker ──
@@ -14291,7 +14209,7 @@ class _AddLocalCorpusDialog(QDialog):
         self.path_label = QLabel("(no path picked yet)")
         self.path_label.setWordWrap(True)
         self.path_label.setStyleSheet(
-            "padding: 6px 8px; background: #f9fafb; "
+            f"padding: 6px 8px; background: {PALETTE['surface_soft']}; "
             "border-radius: 4px; font-size: 11px; font-family: monospace;")
         layout.addWidget(self.path_label)
 
@@ -14412,7 +14330,7 @@ class _AddLocalCorpusDialog(QDialog):
         except Exception as e:
             self.path_label.setText(
                 f"<b>{self._picked_path}</b><br>"
-                f"   <span style='color:#dc2626;'>preview failed: {e}</span>")
+                f"   <span style='color:{PALETTE['error_ink']};'>preview failed: {e}</span>")
 
     def _count_eligible_files(self) -> int:
         TEXT_EXTS = {".txt", ".md", ".markdown", ".text", ".rtf", ".tex"}
@@ -14521,6 +14439,7 @@ class _RephrasePairsDialog(QDialog):
         self.setWindowTitle("Synthesize Rephrase Training Pairs")
         self.setMinimumSize(620, 580)
         self._init_ui()
+        scroll_dialog(self, 620, 740)          # fits a small screen (U.3b)
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -14542,7 +14461,7 @@ class _RephrasePairsDialog(QDialog):
             "<b>Cost reminder:</b> each pair = 1 LLM call. Set the "
             "cap below before running.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
 
         form = QFormLayout()
@@ -14625,12 +14544,12 @@ class _RephrasePairsDialog(QDialog):
         from PyQt6.QtWidgets import QFrame, QGridLayout
         tone_box = QFrame()
         tone_box.setStyleSheet(
-            "QFrame { background:#fff; border:1px solid #e5e7eb;"
+            f"QFrame {{ background:{PALETTE['surface']}; border:1px solid {PALETTE['border']};"
             " border-radius:6px; padding:8px; }")
         tone_lay = QVBoxLayout(tone_box)
         tone_head = QLabel(
             "<b>Tone variants per source row</b> "
-            "<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             "(each ticked tone = one rephrase per source row, "
             "tagged so the trainer's prompt becomes tone-"
             "conditional; leave all unticked for tone-agnostic "
@@ -14657,7 +14576,7 @@ class _RephrasePairsDialog(QDialog):
         # count, which the user is paying for.
         self._tone_cost_label = QLabel("")
         self._tone_cost_label.setStyleSheet(
-            "color:#6b7280;font-size:10px;padding-top:4px;")
+            f"color:{PALETTE['ink_faint']};font-size:10px;padding-top:4px;")
         tone_lay.addWidget(self._tone_cost_label)
         for cb in self._tone_checkboxes.values():
             cb.toggled.connect(self._refresh_tone_cost_preview)
@@ -14672,17 +14591,14 @@ class _RephrasePairsDialog(QDialog):
         self.log_box.setMinimumHeight(180)
         self.log_box.setStyleSheet(
             "font-family: monospace; font-size: 11px; "
-            "background-color: #111827; color: #d1d5db;")
+            f"background-color: {PALETTE['console_bg']}; color: {PALETTE['border_strong']};")
         layout.addWidget(self.log_box, 1)
 
         # Action buttons
         btn_row = QHBoxLayout()
         btn_row.addStretch()
         self.run_btn = QPushButton("✏ Run synthesizer")
-        self.run_btn.setStyleSheet(
-            "QPushButton { background-color: #10b981; color: white; "
-            "padding: 6px 14px; border-radius: 6px; font-weight: bold; }"
-            "QPushButton:disabled { background-color: #d1d5db; }")
+        make_main(self.run_btn, pad="6px 14px", bold=True)
         self.run_btn.clicked.connect(lambda _=False: self._run())
         btn_row.addWidget(self.run_btn)
         close_btn = QPushButton("Close")

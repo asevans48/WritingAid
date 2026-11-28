@@ -53,6 +53,8 @@ class LLMPackageImportDialog(QDialog):
         self._importer = LLMPackageImporter(self._source_dir)
         self._plan: Optional[ImportPlan] = None
         self._build_ui()
+        from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
+        scroll_dialog(self, 720, 620)
         self._rebuild_plan()
 
     # ------------------------------------------------------------------
@@ -83,20 +85,31 @@ class LLMPackageImportDialog(QDialog):
         mode_layout = QVBoxLayout(mode_box)
 
         self._mode_group = QButtonGroup(self)
-        self._update_radio = QRadioButton(
-            "Update — additive (safe). New entities in the package "
-            "are created, existing entities are updated by id, "
-            "entities not in the package are left untouched.")
+        # Each mode's name on its button and what it does in words
+        # under it, which wrap (a radio button's words cannot; U.3b).
+        # Clicking the words picks the mode, as before.
+        self._update_radio = QRadioButton("Update — additive (safe).")
         self._overwrite_radio = QRadioButton(
-            "Overwrite — replace non-chapter element sets. New "
-            "entities are still created and existing ones updated; "
-            "any entity missing from the package is deleted "
-            "(except chapters — chapter prose is always preserved).")
+            "Overwrite — replace non-chapter element sets.")
         self._update_radio.setChecked(True)
         self._mode_group.addButton(self._update_radio)
         self._mode_group.addButton(self._overwrite_radio)
-        mode_layout.addWidget(self._update_radio)
-        mode_layout.addWidget(self._overwrite_radio)
+        for radio, words in (
+                (self._update_radio,
+                 "New entities in the package are created, existing "
+                 "entities are updated by id, entities not in the "
+                 "package are left untouched."),
+                (self._overwrite_radio,
+                 "New entities are still created and existing ones "
+                 "updated; any entity missing from the package is "
+                 "deleted (except chapters — chapter prose is always "
+                 "preserved).")):
+            about = QLabel(words)
+            about.setWordWrap(True)
+            about.setContentsMargins(24, 0, 0, 4)
+            about.mousePressEvent = lambda _e, r=radio: r.setChecked(True)
+            mode_layout.addWidget(radio)
+            mode_layout.addWidget(about)
         layout.addWidget(mode_box)
 
         # Always-visible reassurance about the chapter-prose guarantee

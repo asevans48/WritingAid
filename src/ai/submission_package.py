@@ -474,11 +474,13 @@ def _is_local(llm: Any) -> bool:
         return False
 
 
-def generate(llm: Any, prompt: str, max_tokens: int) -> str:
+def generate(llm: Any, prompt: str, max_tokens: int, system: str = "") -> str:
     """One call. An on-device model is used under ``MLX_GENERATE_LOCK``,
-    waiting for any other feature that is generating with it."""
+    waiting for any other feature that is generating with it. ``system``:
+    another instruction than the submission package's (F.11's packages)."""
     def call():
-        return llm.generate_text(prompt, SYSTEM, max_tokens=max_tokens, temperature=0.5) or ""
+        return llm.generate_text(prompt, system or SYSTEM, max_tokens=max_tokens,
+                                 temperature=0.5) or ""
     if _is_local(llm):
         from src.ai.mlx_utils import MLX_GENERATE_LOCK
         with MLX_GENERATE_LOCK:

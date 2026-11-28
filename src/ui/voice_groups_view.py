@@ -33,6 +33,7 @@ from PyQt6.QtWidgets import (
 from src.ai import voice_fingerprint as vf
 from src.data import voice_ratings as vr
 from src.ui import ui_kit
+from src.ui import voice_profiles_view as vpv    # V.6: the model-made voice profiles
 
 VOICE = "__by_voice__"          # the Source picker's entry
 RATINGS = ("excellent", "good", "neutral", "poor", "bad")
@@ -133,6 +134,7 @@ class VoiceGroupsView(QWidget):
     def refresh(self, query: str = "") -> None:
         """Read the groups and ratings again and redraw (keeps what was open)."""
         self._query = (query or "").strip()
+        vpv.take_undo(self)
         open_keys = self._open_keys()
         if not self.shared:
             self._data = {}
@@ -151,8 +153,8 @@ class VoiceGroupsView(QWidget):
         all_ids = [i for e in self._data["sources"].values() for i in e["ids"]]
         self._hits = vr.find(self.db, self._query, all_ids) if self._query else None
         self._draw(open_keys)
-        self.header.setText(self.summary() if self._data["sources"] or self._data["groups"]
-                            else "")
+        self.header.setText(vpv.with_note(self, self.summary() if self._data["sources"]
+                                          or self._data["groups"] else ""))
 
     def _draw(self, open_keys: set) -> None:
         t = self.tree
@@ -177,6 +179,9 @@ class VoiceGroupsView(QWidget):
             label.setStyleSheet(ui_kit.text_style("ink", 12, extra="padding: 2px;"))
             label.linkActivated.connect(lambda link, i=i: self._on_proposal(i, link))
             t.setItemWidget(item, 0, label)
+        self._profiles = {} if self._hits is not None else vpv.vp.load()
+        if self._hits is None:
+            vpv.add_you_row(self)
         for g in d["groups"]:
             self._add_group(g, open_keys)
         if d["unsorted"]:
@@ -219,6 +224,7 @@ class VoiceGroupsView(QWidget):
         item.setToolTip(0, "\n".join(tip))
         if g["loose"]:
             item.setForeground(2, Qt.GlobalColor.darkYellow)
+        vpv.add_group_row(item, g["id"], getattr(self, "_profiles", {}))
         for e in g["sources"]:
             self._add_source(item, e, open_keys)
         item.setExpanded(("group", g["id"]) in open_keys or bool(self._query)
@@ -378,6 +384,7 @@ class VoiceGroupsView(QWidget):
             ids = [t[1] for t in ratings]
             menu.addAction("Remove this rating…" if len(ids) == 1 else
                            f"Remove {len(ids)} ratings…", lambda: self.remove_ratings(ids))
+        vpv.fill_menu(self, menu, sel)
         if not menu.isEmpty():
             menu.addSeparator()
         menu.addAction("New group…", lambda: self.new_group(sources))

@@ -367,7 +367,7 @@ class SpellChecker:
             known = self._base_known(unaccented(word_lower))
         if not known:
             # British or period spellings, when the writer's settings accept them.
-            known = sv.accepts(word_lower, self._base_known)
+            known = sv.accepts(word_lower, self._base_known, self.near_common_word)
         if len(cache) > 50000:
             cache.clear()
         cache[word_lower] = known
@@ -388,6 +388,19 @@ class SpellChecker:
     # A sentence-initial unknown word is treated as a misspelling (not a
     # name) when its best correction is at least this common in English.
     COMMON_CORRECTION_FREQ = 1e-6
+
+    def near_common_word(self, word_lower: str) -> bool:
+        """A common English word is one letter away (beneth → beneath), so
+        an unknown word is more likely a slip than an older form (P.5).
+        Without pyspellchecker: False."""
+        sp = self._pyspellchecker if self._use_pyspellchecker else None
+        if sp is None:
+            return False
+        try:
+            near = sp.known(sp.edit_distance_1(word_lower))
+            return any(sp.word_usage_frequency(w) >= self.COMMON_CORRECTION_FREQ for w in near)
+        except Exception:
+            return False
 
     def looks_like_common_word_typo(self, word: str) -> bool:
         lower = _apos(word.lower())

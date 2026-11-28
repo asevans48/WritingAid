@@ -64,14 +64,20 @@ def surname(author: str) -> str:
     return parts[-1] if parts else ""
 
 
+def _say(text: str) -> str:
+    """The open project's words (F.1): "Chapter N" for a Novel, as before."""
+    from src.models.project_kind import say
+    return say(None, text)
+
+
 def chapter_heading_lines(chapter: Any, index: int) -> List[str]:
     title = (getattr(chapter, "title", "") or "").strip()
     number = getattr(chapter, "number", None) or index
     if not title:
-        return [f"Chapter {number}"]
+        return [_say(f"Chapter {number}")]
     if title.lower().startswith(NAMED_STARTS):
         return [title]
-    return [f"Chapter {number}", title]
+    return [_say(f"Chapter {number}"), title]
 
 
 def _set_font(style_or_run_font) -> None:
@@ -91,7 +97,13 @@ def _style(doc) -> None:
     pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
     # Chapter headings keep the Heading 1 style (Word's navigation pane and
     # the app's own import use it), drawn in the body font.
-    h1 = doc.styles["Heading 1"]
+    _heading_style(doc, "Heading 1")
+
+
+def _heading_style(doc, name: str) -> None:
+    """A heading style drawn in the body font, centered (Heading 1; in a
+    compilation, F.14, also Heading 2 for the chapters under each part)."""
+    h1 = doc.styles[name]
     _set_font(h1.font)
     h1.font.bold = False
     h1.font.italic = False
@@ -175,8 +187,13 @@ def write(manuscript: Any, output_path: str, kind: str = "Novel",
     from src.data import writer_contact
     if contact is None:
         contact = writer_contact.load()
+    from src.export.compilation import is_part, parts_of
+    from src.data.export_choices import byline
+    parts = parts_of(manuscript)                  # F.14: a compilation
     doc = Document()
     _style(doc)
+    if parts:
+        _heading_style(doc, "Heading 2")
     title = (getattr(manuscript, "title", "") or "Untitled").strip()
     author = writer_contact.byline(getattr(manuscript, "author", "") or "", contact)
     block = writer_contact.contact_block(getattr(manuscript, "author", "") or "", contact)
@@ -196,9 +213,14 @@ def write(manuscript: Any, output_path: str, kind: str = "Novel",
     # The title stays about halfway down however long the block is.
     drop = TITLE_DROP if len(block) <= 1 else max(Inches(1), TITLE_DROP - Pt(12) * (len(block) - 1))
     _plain(doc, title, align=WD_ALIGN_PARAGRAPH.CENTER, before=drop)
-    if author:
-        _plain(doc, f"A {kind} by {author}", align=WD_ALIGN_PARAGRAPH.CENTER)
+    if author:                                    # "A Novel by …", or the writer's word (F.14)
+        _plain(doc, byline(kind, author), align=WD_ALIGN_PARAGRAPH.CENTER)
     _plain(doc, approximate_words(words), align=WD_ALIGN_PARAGRAPH.CENTER, before=WORDS_DROP)
+    if parts:                                     # one table of contents
+        _plain(doc, "Contents", align=WD_ALIGN_PARAGRAPH.CENTER).paragraph_format \
+            .page_break_before = True
+        for part in parts:
+            _plain(doc, f"{part.title}, {approximate_words(part.words)}")
 
     # The text: a new section with the running header, numbered from 1.
     text = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -214,10 +236,20 @@ def write(manuscript: Any, output_path: str, kind: str = "Novel",
     hp.add_run(f"{name} / {title} / " if name else f"{title} / ")
     _page_field(hp.add_run())
 
+    within = 0                                    # a compilation numbers per part
     for i, chapter in enumerate(chapters, 1):
-        lines = chapter_heading_lines(chapter, i)
+        if is_part(chapter):                      # its part page: title, word, length
+            h = doc.add_paragraph(chapter.title, style="Heading 1")
+            h.paragraph_format.space_before = CHAPTER_DROP
+            h.paragraph_format.page_break_before = i > 1
+            _plain(doc, byline(chapter.call), align=WD_ALIGN_PARAGRAPH.CENTER)
+            _plain(doc, approximate_words(chapter.words), align=WD_ALIGN_PARAGRAPH.CENTER)
+            within = 0
+            continue
+        within += 1
+        lines = chapter_heading_lines(chapter, within if parts else i)
         for n, line in enumerate(lines):
-            h = doc.add_paragraph(line, style="Heading 1")
+            h = doc.add_paragraph(line, style="Heading 2" if parts else "Heading 1")
             if n == 0:
                 h.paragraph_format.space_before = CHAPTER_DROP
                 h.paragraph_format.page_break_before = i > 1

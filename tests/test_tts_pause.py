@@ -84,23 +84,36 @@ def _play_in_thread(svc, path, player):
 def test_pause_stops_the_player_and_resume_plays_on_from_the_place(tmp_path):
     path = _wav(tmp_path, 4.0)
     svc, player = _service(), _Player()
+    before_start = time.monotonic()
     th = _play_in_thread(svc, path, player)
-    assert _wait(lambda: svc._audio_proc is not None)
+    assert _wait(lambda: svc._audio_proc is not None, 10)
+    seen_playing = time.monotonic()         # the player started before this
     first = svc._audio_proc
     time.sleep(1.0)
+    paused = time.monotonic()
     assert svc.pause() is True and svc.is_paused
-    assert _wait(lambda: first.poll() is not None)          # stopped, not frozen
-    assert svc._audio_proc is None
+    assert _wait(lambda: first.poll() is not None, 10)      # stopped, not frozen
+    # The loop lets go of the player just after ending it: wait for that
+    # (checking at once raced the playback thread).
+    assert _wait(lambda: svc._audio_proc is None, 10)
+    stopped = time.monotonic()              # the pause was noticed before this
     time.sleep(0.3)
     assert len(player.played) == 1                          # nothing plays while paused
     assert svc.resume() is True
-    assert _wait(lambda: len(player.played) == 2)
+    assert _wait(lambda: len(player.played) == 2, 10)
     rest_path, rest = player.played[1]
     assert rest_path != path
-    # About 1 s was played; the rest is ~3 s plus the quarter-second back.
-    assert 2.6 < rest < 3.6
+    # It plays on from the place: the rest is the 4 s less what was played,
+    # plus the quarter-second back. What was played lies between the times
+    # measured here (a busy machine widens the window, never misplaces it);
+    # it was at least the 1 s waited, so the rest is never the whole sound.
+    back = tts_service.TTSService.RESUME_BACK_S
+    played_least, played_most = paused - seen_playing, stopped - before_start
+    assert played_least >= 1.0
+    assert 4.0 - played_most + back - 0.01 <= rest <= 4.0 - played_least + back + 0.01
+    assert rest < 4.0 - 1.0 + back + 0.01
     svc._stop_requested = True
-    th.join(3)
+    th.join(10)
     assert not th.is_alive()
     assert not os.path.exists(rest_path)                    # the copy is removed
     assert os.path.exists(path)                             # the voice's own file is left

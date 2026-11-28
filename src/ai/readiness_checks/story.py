@@ -90,12 +90,45 @@ def plot_jumps(ctx: CheckContext) -> CheckOutput:
     return _output(ctx, "jump", "No unbridged jumps.")
 
 
+def _continuity_key(ctx: CheckContext) -> str:
+    """The style sheet, and (F.9) a true story's dated timeline: "" for any
+    other project, so a Novel's key is as before."""
+    from src.data import people_timeline
+    return _sheet_key(ctx) + people_timeline.fingerprint(ctx.project)
+
+
 @check(name="continuity", stage="scene", label="Continuity", tier="major",
-       needs_model=True, judge=False, version=2, weight=95, depends=_sheet_key,
+       needs_model=True, judge=False, version=2, weight=95, depends=_continuity_key,
        description="A fact that contradicts an earlier one: an object, an injury, a name, a "
                    "date, the time of day, who is present, who knows what. Read against "
                    "the chapter, the previous chapter's ending, your character records, "
                    "your story decisions, and the style sheet: the facts recorded from "
                    "every earlier chapter.")
 def continuity(ctx: CheckContext) -> CheckOutput:
-    return _output(ctx, "continuity", "No contradictions found.")
+    out = _output(ctx, "continuity", "No contradictions found.")
+    return _against_timeline(ctx, out)
+
+
+def _against_timeline(ctx: CheckContext, out: CheckOutput) -> CheckOutput:
+    """F.9: a true story's chapter read against its timeline (no model): a
+    date or an order the text tells differently. Nothing for any other
+    project, or while the check is below its target."""
+    from src.data import people_timeline
+    from src.utils import timeline_checks as tc
+    events = people_timeline.dated_events(ctx.project)
+    if not events or not tc.meets():
+        return out
+    found = tc.find(ctx.text, events)
+    items = [Item(start=c.start, end=c.end, text=c.quote[:200], reason=c.message,
+                  kind="continuity", key=f"timeline:{c.quote[:60].lower()}",
+                  verdict="problem", paragraph=ctx.paragraph_of(c.start))
+             for c in found]
+    n = len(events)
+    note = (f" Read against your timeline ({n} dated event{'s' if n != 1 else ''}): "
+            + (f"{len(items)} told differently." if items else "nothing told differently."))
+    message = out.message or ""
+    if items and message.startswith("No contradictions found."):
+        message = message[len("No contradictions found."):]
+    return CheckOutput(items=list(out.items) + items,
+                       measure=float(len(out.items) + len(items)),
+                       message=(message.strip() + note).strip(), status=out.status)

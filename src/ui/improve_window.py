@@ -339,10 +339,14 @@ class ImproveWindow(QDialog):
 
     def keyPressEvent(self, event) -> None:
         # Return in a one-line box (Focus, a direction, Talk it through) does
-        # that box's action; it must not also press ✓ Accept.
+        # that box's action; it must not also press ✓ Accept. Asked of Qt
+        # (inherits), not isinstance: the focus can be a box Qt made itself
+        # (inside a combo box), and PyQt can hand back an older wrapper of
+        # another type for such an object (as write_ribbon._placed_widget).
+        focus = self.focusWidget()
         if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter) \
                 and not event.modifiers() & Qt.KeyboardModifier.ControlModifier \
-                and isinstance(self.focusWidget(), QLineEdit):
+                and focus is not None and focus.inherits("QLineEdit"):
             event.accept()
             return
         super().keyPressEvent(event)

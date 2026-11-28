@@ -313,7 +313,8 @@ class WorldWordDialog(QDialog):
     def _init_ui(self):
         self.setWindowTitle("AI Thesaurus")
         self.setMinimumSize(480, 400)
-        self.resize(600, 560)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 600, 560)
 
         outer_layout = QVBoxLayout(self)
         outer_layout.setContentsMargins(0, 0, 0, 0)

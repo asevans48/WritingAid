@@ -133,13 +133,19 @@ class FlagRules:
             from src.utils.style_reports import acronym_signature
             document = self._full_text
             sig = acronym_signature(document)
-        key = (text, frozenset(self._style_kinds), sig)
+        from src.utils import ear_flags                    # F.5: checks for the ear
+        from src.utils import claim_flags                  # F.8: a true story's claims
+        kinds, claims = claim_flags.split(self, self._style_kinds)
+        kinds, ear = ear_flags.split(kinds)
+        key = (text, frozenset(kinds), sig)
         issues = self._style_cache.get(key)
         if issues is None:
-            issues = analyze_paragraph(text, self._style_kinds, document)
+            issues = analyze_paragraph(text, kinds, document)
             if len(self._style_cache) > 4000:
                 self._style_cache.clear()
             self._style_cache[key] = issues
+        if ear:
+            issues = issues + ear_flags.issues(self, text, ear)
         from src.ai import flag_judge as fj
         from src.ai import style_sheet as ss
         from src.ai.word_suggest import sentence_around
@@ -163,6 +169,9 @@ class FlagRules:
                 if v is None or not v[0]:
                     continue
             kept.append(i)
+        if claims:                                # not judged as style (sources, not prose)
+            kept += [i for i in claim_flags.issues(self, text)
+                     if (i.kind, _apos(i.text.strip().lower())) not in self._style_ignored]
         if project is not None:
             kept += [i for i in ss.preference_issues(project, text)
                      if (i.kind, _apos(i.text.strip().lower())) not in self._style_ignored]
@@ -218,12 +227,27 @@ class FlagRules:
         cache[key] = result
         return result
 
+    # A title's full stop doesn't end a sentence ("Dr. Agathon Carver", P.5).
+    _TITLE_RX = re.compile(r"(?:^|[^A-Za-z])(?:Mr|Mrs|Ms|Mx|Dr|St|Mt|Sr|Jr|Prof|Rev|Revd|Capt|"
+                           r"Col|Gen|Lt|Sgt|Cpl|Maj|Adm|Gov|Sen|Rep|Hon|Messrs|Mme|Mlle|Fr|Br)$")
+
     @classmethod
     def _starts_sentence(cls, text: str, pos: int) -> bool:
         i = pos
         while i > 0 and (text[i - 1] in cls._BEFORE_SENTENCE_CHARS or text[i - 1].isspace()):
             i -= 1
+        if i > 0 and text[i - 1] == "." and cls._TITLE_RX.search(text[max(0, i - 8):i - 1]):
+            return False
         return i == 0 or text[i - 1] in ".!?…:"
+
+    def _own_spelling(self, word: str) -> bool:
+        """The book's own spelling: a British or older form (P.5, ``spelling_auto``)."""
+        try:
+            from src.utils import spelling_auto
+            return spelling_auto.accepts(word, self._full_text or "", self.spell_checker,
+                                         self.project)
+        except Exception:
+            return False
 
     # ── The decision for one paragraph ───────────────────────────
 
@@ -238,9 +262,12 @@ class FlagRules:
         drafting = self.phase == "drafting"
 
         # Style checks — first, so the error underlines layer on top.
-        if self._should_check(self._style_mode) and not drafting:
+        style_on = self._should_check(self._style_mode)
+        if (style_on or "claim" in self._style_kinds) and not drafting:
             from src.utils.style_checks import KINDS
-            for issue in self.style_issues_for(text):
+            from src.utils import claim_flags          # F.8: claims show with Style off too
+            for issue in (self.style_issues_for(text) if style_on else
+                          claim_flags.only(self, text)):
                 if issue.kind not in KINDS or issue.end <= issue.start:
                     continue
                 err = WritingError(
@@ -271,6 +298,8 @@ class FlagRules:
                 if (not is_correct and sentence_start and word[:1].isupper()
                         and self._probably_a_name(word)):
                     is_correct = True
+                if not is_correct and self._own_spelling(word):
+                    is_correct = True        # British or older spelling, the book's own (P.5)
                 if not is_correct and self._word_intended(word):
                     is_correct = True        # a name or a word of the story's world
                 if not is_correct:
@@ -380,6 +409,10 @@ class FlagRules:
                                    or "Consider rephrasing.")),
                         suggestions=None,   # computed on demand (get_error_at)
                     ))
+
+        if errors and self.project is not None:                # F.4: not on a script's cues
+            from src.data import script_marks
+            errors = script_marks.drop_inside(self.project, text, errors)
 
         if self._hide_intended and self.project is not None and errors:
             from src.ai.intentional import hide_intended       # 4.1

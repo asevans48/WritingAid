@@ -27,6 +27,9 @@ from src.utils.markdown_editor import (
     MarkdownStyle, STYLE_NAMES, STYLE_TO_NAME, get_line_style,
     apply_heading_to_line, strip_markdown
 )
+from src.data import script_marks              # F.4: what a script says aloud
+from src.ui import script_marks_ui             # F.4: its cues drawn quietly
+from src.ui import source_links_ui            # F.7: words linked to a source
 
 # TTS imports (lazy loaded)
 try:
@@ -73,6 +76,7 @@ from src.utils.overuse import OveruseDetector, _sentence_at, _sentences_with  # 
 from src.utils.writing_stats import ProWritingAnalyzer, WritingStats  # noqa: E402,F401
 from src.utils.grammar_checker import GrammarChecker  # noqa: E402,F401
 from src.ui import notify  # D.9: messages that need no click
+from src.ui.ui_kit import scroll_dialog  # U.3b: a short screen scrolls
 
 
 # Running grammar workers, held here (not parented to an editor) so a
@@ -481,6 +485,8 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
                 fmt.setUnderlineStyle(QTextCharFormat.UnderlineStyle.DashUnderline)
                 fmt.setUnderlineColor(QColor(color))
             formats[kind] = fmt
+        if "claim" in formats:                   # F.8: an unsourced claim, a dotted line
+            formats["claim"].setUnderlineStyle(QTextCharFormat.UnderlineStyle.DotLine)
         return formats
 
     def set_style_mode(self, mode: CheckMode):
@@ -503,7 +509,7 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
         self._style_ignored.add((kind, _apos((text or "").strip().lower())))
         if self.learn_callback is not None:
             self.learn_callback("ignore_style", kind)
-        if self._style_mode != CheckMode.OFF:
+        if self._style_mode != CheckMode.OFF or kind == "claim":    # F.8: drawn with Style off
             self.rehighlight()
 
     def set_overuse_mode(self, mode: CheckMode):
@@ -527,7 +533,7 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
 
     def update_full_text(self, text: str):
         """Update the full document text for overuse analysis."""
-        self._full_text = text
+        self._full_text = script_marks.mask(self.project, text)   # F.4: a script's cues aside
         self._full_text_fresh = True
 
     def do_full_recheck(self):
@@ -812,6 +818,8 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
 
         # Apply Markdown formatting first (before error checks)
         self._apply_markdown_formatting(text)
+        script_marks_ui.draw(self, text)            # F.4: a script's cues, quietly
+        source_links_ui.draw(self, text)            # F.7: words linked to a source, quietly
         if not self._highlights_visible:
             return
 
@@ -853,6 +861,8 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
             # Focus: only this paragraph's most important issues stay marked.
             self.setFormat(0, len(text), QTextCharFormat())
             self._apply_markdown_formatting(text)
+            script_marks_ui.draw(self, text)
+            source_links_ui.draw(self, text)
             for e in focus_keep:
                 fmt = self._format_for(e)
                 if fmt is None or e.end <= e.start:
@@ -1031,6 +1041,7 @@ class ErrorCard(QWidget):
             self._action(actions, "Add to dictionary", self._add_word)
         from src.ui import fix_all; fix_all.add_to_card(self, actions, error)   # 3.4
         self._action(actions, "Ignore", self._ignore)
+        from src.ui import claims_ui; claims_ui.add_to_card(self, actions, error)   # F.8
         from src.ui import write_toolbar; write_toolbar.fold_card_row(self, actions)   # D.7
         actions.addStretch()
         self._layout.addLayout(actions)
@@ -1294,7 +1305,7 @@ class EnhancedTextEditor(QTextEdit):
         # Update overuse detection when text changes (with longer debounce for performance)
         self.textChanged.connect(self._on_text_changed)
         self.cursorPositionChanged.connect(self._on_cursor_moved)
-        self._update_timer = QTimer()
+        self._update_timer = QTimer(self)
         self._update_timer.setSingleShot(True)
         self._update_timer.timeout.connect(self._update_realtime_analysis)
         # Model review of light repeats, a moment after the text settles.
@@ -1664,7 +1675,7 @@ class EnhancedTextEditor(QTextEdit):
             return True
         if getattr(self, "_error_card", None) is not None:
             self._error_card.schedule_hide()
-        return False
+        from src.ui import claims_ui; return claims_ui.source_tip(self, global_pos, viewport_pos)  # F.8
 
     def _legacy_error_tooltip(self, global_pos: QPoint, viewport_pos: QPoint) -> bool:
         """Old read-only tooltip (kept for reference / fallback)."""
@@ -2657,7 +2668,7 @@ class EnhancedTextEditor(QTextEdit):
             return
 
         # Strip Markdown formatting before speaking
-        clean_text = strip_markdown(text)
+        clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
 
         # Optional: AI enhancement for more natural prosody (adds pauses,
         # expands abbreviations). Controlled by the tts_ai_enhance setting.
@@ -2684,7 +2695,7 @@ class EnhancedTextEditor(QTextEdit):
             text = cursor.selectedText().replace('\u2029', '\n')
             if text.strip():
                 # Strip Markdown formatting before speaking
-                clean_text = strip_markdown(text)
+                clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
                 self._tts_service.speak(clean_text)
             else:
                 notify.empty(self, "Nothing Selected", "Please select some text to read aloud.")
@@ -2705,7 +2716,7 @@ class EnhancedTextEditor(QTextEdit):
         text = self.toPlainText()
         if text.strip():
             # Strip Markdown formatting before speaking
-            clean_text = strip_markdown(text)
+            clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
             self._tts_service.speak(clean_text)
         else:
             notify.empty(self, "Empty Document", "The document is empty.")
@@ -2727,7 +2738,7 @@ class EnhancedTextEditor(QTextEdit):
         text = full_text[position:]
         if text.strip():
             # Strip Markdown formatting before speaking
-            clean_text = strip_markdown(text)
+            clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
             self._tts_service.speak(clean_text)
         else:
             notify.empty(self, "Nothing to Speak", "No text after cursor position.")
@@ -2836,7 +2847,7 @@ class EnhancedTextEditor(QTextEdit):
             return
 
         # Strip Markdown formatting before generating TTS document
-        clean_text = strip_markdown(text)
+        clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
 
         # Get chapter name from parent if available
         chapter_name = "chapter"
@@ -2978,6 +2989,7 @@ class TTSSettingsDialog(QDialog):
         close_btn = QPushButton("Close")
         close_btn.clicked.connect(self.accept)
         layout.addWidget(close_btn)
+        scroll_dialog(self, 420, 680)
 
     def _populate_voices(self):
         """Populate voice combo box."""
@@ -3054,6 +3066,7 @@ class TTSDocumentGeneratorDialog(QDialog):
         self.setMinimumSize(550, 500)
 
         self._init_ui()
+        scroll_dialog(self, 550, 760)
 
     def _init_ui(self):
         layout = QVBoxLayout(self)

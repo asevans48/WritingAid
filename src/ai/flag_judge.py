@@ -202,6 +202,8 @@ def collect(highlighter: Any, document: Any, around_block: int = 0) -> Dict[str,
                 continue                    # lowercase misspellings always show
             sentence = sentence_around(paragraph, e.start, e.end).text
             kind = getattr(e, "style_kind", "") if category == "style" else ""
+            if kind == "claim":
+                continue                    # F.8: a claim is sourced, not judged as style
             k = key(category, e.word, sentence, kind)
             if k in seen or verdict(category, e.word, sentence, kind) is not None:
                 continue

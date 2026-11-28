@@ -49,7 +49,8 @@ def _remember(_key: str, collapsed: bool) -> None:
 
 def build(character_widget) -> CollapsibleSection:
     """The section for ``character_widget`` (a ``CharacterWidget``)."""
-    section = CollapsibleSection("Across the book", OPEN_KEY)
+    from src.models.project_kind import say       # F.15: the kind's word for the book
+    section = CollapsibleSection(say(None, "Across the book"), OPEN_KEY)
     # The page is a long form in a scroll area that gives each part its
     # minimum height; keep the header readable there.
     section.header.setStyleSheet(section.header.styleSheet().replace(

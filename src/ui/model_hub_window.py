@@ -51,6 +51,7 @@ from src.data.model_registry import (
     ModelEntry,
 )
 from src.ai.model_cache import get_default_cache
+from src.ui.ui_kit import PALETTE, make_main  # one look (D.8)
 
 
 # Agent-prompt presets — what users probe a model with on first load.
@@ -319,7 +320,7 @@ class ModelHubWindow(QMainWindow):
         actions.addWidget(self.unload_btn)
         actions.addStretch()
         self.delete_btn = QPushButton("🗑 Delete…")
-        self.delete_btn.setStyleSheet("color: #b91c1c;")
+        self.delete_btn.setStyleSheet(f"color: {PALETTE['error_ink']};")
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         actions.addWidget(self.delete_btn)
         left_layout.addLayout(actions)
@@ -362,9 +363,7 @@ class ModelHubWindow(QMainWindow):
 
         run_row = QHBoxLayout()
         self.run_btn = QPushButton("▶ Run on selected model")
-        self.run_btn.setStyleSheet(
-            "QPushButton { background-color: #6366f1; color: white; "
-            "padding: 6px 14px; border-radius: 5px; font-weight: bold; }")
+        make_main(self.run_btn, pad="6px 14px", bold=True)
         self.run_btn.clicked.connect(self._on_run_test_clicked)
         run_row.addWidget(self.run_btn)
         run_row.addStretch()
@@ -401,7 +400,7 @@ class ModelHubWindow(QMainWindow):
         # place loads/test runs report their progress.
         self.status_label = QLabel("")
         self.status_label.setStyleSheet(
-            "color: #6b7280; padding: 4px;")
+            f"color: {PALETTE['ink_faint']}; padding: 4px;")
         right_layout.addWidget(self.status_label)
         splitter.addWidget(right)
         splitter.setStretchFactor(0, 3)
@@ -458,7 +457,7 @@ class ModelHubWindow(QMainWindow):
         loaded = cache.loaded_summary()
         if not loaded:
             self.loaded_label.setText(
-                "<i style='color:#9ca3af'>(none — load a model from the "
+                f"<i style='color:{PALETTE['ink_disabled']}'>(none — load a model from the "
                 "list)</i>")
         else:
             lines = []
@@ -466,7 +465,7 @@ class ModelHubWindow(QMainWindow):
                 ts = datetime.fromtimestamp(e["last_used"]).strftime("%H:%M:%S")
                 lines.append(
                     f"<b>{e['id']}</b> &nbsp;"
-                    f"<span style='color:#6b7280'>"
+                    f"<span style='color:{PALETTE['ink_faint']}'>"
                     f"({e['ram_gb']}GB · used {ts})"
                     f"</span>")
             self.loaded_label.setText("<br>".join(lines))

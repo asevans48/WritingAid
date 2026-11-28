@@ -410,8 +410,9 @@ class CritiqueWorker(QThread):
                     self.project, None, "\n\n".join(c.get("text", "") for c in self.chapters))
                 if llm is not None and "scope" in self.chapters[0]:   # AI reading of the voice
                     from src.ai.voice_profile import ensure
+                    from src.ai.voice_llm import for_critique   # V.6: Voice profiling model
                     ensure(orchestrator.writer_voice, self.project,
-                           self.chapters[0]["scope"] or None, llm, progress_cb)
+                           self.chapters[0]["scope"] or None, for_critique(llm), progress_cb)
             if self.chapters:
                 from src.ai.critique_parts import run_in_parts   # report by report
                 report = run_in_parts(
@@ -594,6 +595,7 @@ class GraderWidget(QWidget):
             "or a metrics dashboard when one isn't."
         )
         description.setWordWrap(True)
+        from src.ui.kind_words import app_text; app_text(description)   # F.15: the kind's words
         description.setStyleSheet(text_style(extra="padding: 5px;"))
         layout.addWidget(description)
 
@@ -749,6 +751,8 @@ class GraderWidget(QWidget):
             self.report_checkboxes[rt] = cb
             reports_grid.addWidget(cb, i // 3, i % 3)
         reports_outer.addLayout(reports_grid)
+        from src.ui import hook_report_ui; hook_report_ui.add_box(self, reports_grid)  # F.6
+        from src.ui import claims_report_ui; claims_report_ui.add_box(self, reports_grid)  # F.8
 
         # Select-all / clear shortcuts
         select_row = QHBoxLayout()
@@ -830,7 +834,7 @@ class GraderWidget(QWidget):
         scope_label.setStyleSheet("font-size: 11px;")
         context_controls_layout.addWidget(scope_label)
 
-        self.context_scope_combo = QComboBox()
+        self.context_scope_combo = _app_text(QComboBox())          # F.15: the kind's words
         self.context_scope_combo.addItem("This Chapter", "chapter")
         self.context_scope_combo.addItem("Entire Project", "project")
         self.context_scope_combo.setToolTip("Choose where to save/load context from")
@@ -974,6 +978,7 @@ class GraderWidget(QWidget):
         # Refresh chapter picker and manuscript info so the multi /
         # manuscript scopes are immediately usable.
         self.refresh_manuscripts(follow_active=True)
+        from src.ui import kind_checks_ui; kind_checks_ui.follow_reports(self)  # F.2
 
     # ── Manuscripts (main + novellas) ─────────────────────────────
 
@@ -1086,7 +1091,7 @@ class GraderWidget(QWidget):
         self._current_chapter_title = title
         self._current_chapter_scope = self._active_scope()
         word_count = len(text.split()) if text else 0
-        self.chapter_info_label.setText(f"Chapter: {title} ({word_count:,} words)")
+        self.chapter_info_label.setText(_say("Chapter: ") + f"{title} ({word_count:,} words)")
 
         # Load saved context for this chapter
         self._load_chapter_context()
@@ -1177,7 +1182,7 @@ class GraderWidget(QWidget):
                     self._current_chapter_text = content
                     self._current_chapter_title = title
                     word_count = len(content.split())
-                    self.chapter_info_label.setText(f"Chapter: {title} ({word_count:,} words)")
+                    self.chapter_info_label.setText(_say("Chapter: ") + f"{title} ({word_count:,} words)")
             except Exception as e:
                 print(f"Error refreshing content: {e}")
 
@@ -1233,7 +1238,7 @@ class GraderWidget(QWidget):
                 confirm=False, on_done=on_done, on_progress=on_progress)
         else:
             self.scope_single_radio.setChecked(True)
-            wanted = set(self.report_checkboxes)
+            from src.ui import kind_checks_ui; wanted = kind_checks_ui.chat_reports(self)  # F.2
         chapters = self._get_chapters_for_run()
         if not chapters:
             return ("There's no chapter text to critique yet." if scope != "manuscript"
@@ -2082,7 +2087,7 @@ class GraderWidget(QWidget):
         lines.append(
             f"<h2>{title} — {report.genre.name}</h2>"
             f"<p style='color:{PALETTE['ink_faint']}; font-size:11px;'>"
-            f"{len(sections)} chapter section(s).</p>")
+            + _say(f"{len(sections)} chapter section(s).</p>"))
         from src.ui.analysis_menu import tab_links; lines.append(tab_links(rt))   # D.5
         for s in sections:
             lines.append(self._format_section_html(s))
@@ -2131,7 +2136,7 @@ class GraderWidget(QWidget):
         ]
         if uid:
             parts.append(
-                "<div class='chapter-meta'>Rate this chapter's report: "
+                _say("<div class='chapter-meta'>Rate this chapter's report: ")
                 + self._rate_links(f"rate-section:{uid}",
                                    self._section_ratings.get(uid, "")) + "</div>")
         if section.summary:
@@ -2951,3 +2956,15 @@ class GraderWidget(QWidget):
     def get_data(self):
         """Get grader data (placeholder for future use)."""
         return None
+
+
+def _say(text: str) -> str:
+    """The open project's words (F.1); a Novel's text is unchanged."""
+    from src.models.project_kind import say
+    return say(None, text)
+
+
+def _app_text(widget):
+    """F.15: a widget whose text is the app's own, shown in the kind's words."""
+    from src.ui.kind_words import app_text
+    return app_text(widget)

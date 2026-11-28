@@ -216,7 +216,7 @@ def critique_items(project: Any, chapter: Any, text: str) -> List[Item]:
         dismissed = set(dismissed) if isinstance(dismissed, dict) else set()
         stale = bool(results) and entry.get("text_hash") != rd.text_hash(text)
         when = str(entry.get("made_at", "") or "")
-        specs = {s.name: s for s in rd.checks_for(level="chapter")}
+        specs = {s.name: s for s in rd.checks_for(level="chapter", project=project)}  # F.2: on
         for name in [n for n in specs if n in results]:
             try:
                 r = rd.CheckResult.from_dict(results[name])
@@ -587,7 +587,8 @@ class SourcesView(QWidget):
             items = found.get(source) or []
             self.sections[source].set_count(len(items))
             if not items:
-                body.addWidget(_note(EMPTY[source]))
+                from src.models.project_kind import say       # F.15: the kind's words
+                body.addWidget(_note(say(None, EMPTY[source])))
                 continue
             for item in items[:MAX_SHOWN]:
                 self.items.append(item)

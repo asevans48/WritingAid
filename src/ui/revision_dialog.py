@@ -12,6 +12,7 @@ from PyQt6.QtGui import QFont
 
 from src.models.project import Chapter, ChapterRevision
 from src.ui.styles import SYSTEM_FONT
+from src.ui.ui_kit import PALETTE, make_main, make_remove, plain  # one look (D.8)
 
 
 def _age_label(timestamp) -> str:
@@ -61,6 +62,8 @@ class RevisionDialog(QDialog):
         self.resize(1200, 700)
 
         self._init_ui()
+        from src.ui.ui_kit import scroll_dialog    # a small screen scrolls (U.3b)
+        scroll_dialog(self, 1200, 700)
         self._populate_revision_list()
         self._populate_compare_combo()
 
@@ -84,62 +87,41 @@ class RevisionDialog(QDialog):
 
         self.revision_list = QListWidget()
         self.revision_list.setMinimumWidth(240)
-        self.revision_list.setStyleSheet("""
-            QListWidget {
-                border: 1px solid #d1d5db;
+        self.revision_list.setStyleSheet(f"""
+            QListWidget {{
+                border: 1px solid {PALETTE['border_strong']};
                 border-radius: 6px;
                 font-size: 12px;
-            }
-            QListWidget::item {
+            }}
+            QListWidget::item {{
                 padding: 8px 6px;
-                border-bottom: 1px solid #e5e7eb;
-            }
-            QListWidget::item:selected {
-                background-color: #6366f1;
+                border-bottom: 1px solid {PALETTE['border']};
+            }}
+            QListWidget::item:selected {{
+                background-color: {PALETTE['primary']};
                 color: white;
-            }
+            }}
         """)
         self.revision_list.currentRowChanged.connect(self._on_revision_selected)
         left_layout.addWidget(self.revision_list)
 
-        btn_style = """
-            QPushButton {
-                padding: 8px 12px;
-                border-radius: 6px;
-                font-size: 12px;
-                font-weight: 500;
-            }
-        """
-
         new_blank_btn = QPushButton("New Blank Draft")
-        new_blank_btn.setStyleSheet(btn_style + """
-            QPushButton { background-color: #10b981; color: white; border: none; }
-            QPushButton:hover { background-color: #059669; }
-        """)
+        plain(new_blank_btn, 12, "8px 12px")
         new_blank_btn.clicked.connect(self._create_blank_revision)
         left_layout.addWidget(new_blank_btn)
 
         snapshot_btn = QPushButton("Snapshot Current Draft")
-        snapshot_btn.setStyleSheet(btn_style + """
-            QPushButton { background-color: #6366f1; color: white; border: none; }
-            QPushButton:hover { background-color: #4f46e5; }
-        """)
+        make_main(snapshot_btn, pad="8px 12px", size=12)
         snapshot_btn.clicked.connect(self._snapshot_current)
         left_layout.addWidget(snapshot_btn)
 
         edit_btn = QPushButton("Edit Alongside Selected")
-        edit_btn.setStyleSheet(btn_style + """
-            QPushButton { background-color: #3b82f6; color: white; border: none; }
-            QPushButton:hover { background-color: #2563eb; }
-        """)
+        plain(edit_btn, 12, "8px 12px")
         edit_btn.clicked.connect(self._edit_alongside_selected)
         left_layout.addWidget(edit_btn)
 
         restore_btn = QPushButton("Set as Active Draft")
-        restore_btn.setStyleSheet(btn_style + """
-            QPushButton { background-color: #f59e0b; color: white; border: none; }
-            QPushButton:hover { background-color: #d97706; }
-        """)
+        plain(restore_btn, 12, "8px 12px")
         restore_btn.clicked.connect(self._restore_selected)
         left_layout.addWidget(restore_btn)
 
@@ -148,18 +130,12 @@ class RevisionDialog(QDialog):
             "Copy the selected revision into a brand-new revision and make "
             "it the active one. The original revision is preserved and the "
             "new revision will record it as its parent.")
-        promote_btn.setStyleSheet(btn_style + """
-            QPushButton { background-color: #10b981; color: white; border: none; }
-            QPushButton:hover { background-color: #059669; }
-        """)
+        plain(promote_btn, 12, "8px 12px")
         promote_btn.clicked.connect(self._promote_selected)
         left_layout.addWidget(promote_btn)
 
         delete_btn = QPushButton("Delete Selected")
-        delete_btn.setStyleSheet(btn_style + """
-            QPushButton { background-color: #ef4444; color: white; border: none; }
-            QPushButton:hover { background-color: #dc2626; }
-        """)
+        make_remove(delete_btn, pad="8px 12px", size=12)
         delete_btn.clicked.connect(self._delete_selected)
         left_layout.addWidget(delete_btn)
 
@@ -179,9 +155,9 @@ class RevisionDialog(QDialog):
         compare_bar.addStretch()
 
         self.left_wc_label = QLabel("")
-        self.left_wc_label.setStyleSheet("color: #6b7280; font-size: 11px;")
+        self.left_wc_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         self.right_wc_label = QLabel("")
-        self.right_wc_label.setStyleSheet("color: #6b7280; font-size: 11px;")
+        self.right_wc_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         compare_bar.addWidget(self.left_wc_label)
         compare_bar.addWidget(QLabel("  |  "))
         compare_bar.addWidget(self.right_wc_label)
@@ -201,13 +177,13 @@ class RevisionDialog(QDialog):
         self.left_pane = QTextEdit()
         self.left_pane.setReadOnly(True)
         self.left_pane.setFont(QFont(SYSTEM_FONT, 10))
-        self.left_pane.setStyleSheet("""
-            QTextEdit {
-                border: 1px solid #d1d5db;
+        self.left_pane.setStyleSheet(f"""
+            QTextEdit {{
+                border: 1px solid {PALETTE['border_strong']};
                 border-radius: 6px;
                 padding: 8px;
-                background-color: #fefefe;
-            }
+                background-color: {PALETTE['surface']};
+            }}
         """)
         left_pane_layout.addWidget(self.left_pane)
         pane_splitter.addWidget(left_pane_widget)
@@ -223,13 +199,13 @@ class RevisionDialog(QDialog):
         self.right_pane = QTextEdit()
         self.right_pane.setReadOnly(True)
         self.right_pane.setFont(QFont(SYSTEM_FONT, 10))
-        self.right_pane.setStyleSheet("""
-            QTextEdit {
-                border: 1px solid #d1d5db;
+        self.right_pane.setStyleSheet(f"""
+            QTextEdit {{
+                border: 1px solid {PALETTE['border_strong']};
                 border-radius: 6px;
                 padding: 8px;
-                background-color: #fefefe;
-            }
+                background-color: {PALETTE['surface']};
+            }}
         """)
         right_pane_layout.addWidget(self.right_pane)
         pane_splitter.addWidget(right_pane_widget)
@@ -244,13 +220,7 @@ class RevisionDialog(QDialog):
         bottom_bar = QHBoxLayout()
         bottom_bar.addStretch()
         close_btn = QPushButton("Close")
-        close_btn.setStyleSheet("""
-            QPushButton {
-                padding: 8px 24px; border-radius: 6px; font-size: 13px;
-                background-color: #e5e7eb; border: none;
-            }
-            QPushButton:hover { background-color: #d1d5db; }
-        """)
+        plain(close_btn, 13, "8px 24px")  # was grey with white words: looked disabled
         close_btn.clicked.connect(self.close)
         bottom_bar.addWidget(close_btn)
         layout.addLayout(bottom_bar)

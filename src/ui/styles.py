@@ -54,6 +54,8 @@ COLORS = {
     'info_ink': '#0369a1', 'info_tint': '#f0f9ff',
     'violet': '#8b5cf6', 'violet_ink': '#6d28d9', 'violet_tint': '#ede9fe',
     'accent_ink': '#be185d',
+    # D.8 third session: a run log's dark box, and two more borders.
+    'console_bg': '#111827', 'success_border': '#6ee7b7', 'info_border': '#bfdbfe',
 }
 
 # Modern stylesheet

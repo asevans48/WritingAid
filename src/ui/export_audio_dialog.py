@@ -247,8 +247,10 @@ class _ExportWorker(QThread):
     error = pyqtSignal(str)
 
     def __init__(self, chapters: list, engine: str, voice: str,
-                 output_dir: str, per_chapter: bool, format_with_llm: bool):
+                 output_dir: str, per_chapter: bool, format_with_llm: bool,
+                 project=None):
         super().__init__()
+        self.project = project                   # F.4: a script's cues are skipped
         self.chapters = chapters
         self.engine = engine
         self.voice = voice
@@ -283,7 +285,8 @@ class _ExportWorker(QThread):
                           f"'{getattr(ch, 'title', '?')}': SKIPPED (no content)")
                     continue
 
-                plain = strip_markdown(content)
+                from src.data import script_marks
+                plain = strip_markdown(script_marks.aloud(self.project, content))
                 chunks = _chunk_text(plain, max_chars=chunk_size)
                 if chunks:
                     total_chars = sum(len(c) for c in chunks)
@@ -678,6 +681,8 @@ class ExportAudioDialog(QDialog):
         self._worker: Optional[_ExportWorker] = None
         self._tts_service = None
         self._init_ui()
+        from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
+        scroll_dialog(self, 600, 680)
 
     def _get_tts_service(self):
         """Get or create a TTS service for voice listings."""
@@ -1008,11 +1013,20 @@ class ExportAudioDialog(QDialog):
             output_dir=folder,
             per_chapter=self.per_chapter_cb.isChecked(),
             format_with_llm=self.format_cb.isChecked(),
+            project=self._project(),
         )
         self._worker.progress.connect(self._on_progress)
         self._worker.finished.connect(self._on_finished)
         self._worker.error.connect(self._on_error)
         self._worker.start()
+
+    def _project(self):
+        """The open project (for a script's cues; None reads every line)."""
+        try:
+            from src.models import project_kind
+            return project_kind.current()
+        except Exception:
+            return None
 
     def _cancel(self):
         if self._worker and self._worker.isRunning():

@@ -18,6 +18,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.video_studio.models import TitleCard
+from src.ui.ui_kit import fit_to_screen   # opens within the screen (U.3b)
 
 
 class CardEditorDialog(QDialog):
@@ -55,10 +56,10 @@ class CardEditorDialog(QDialog):
         if canvas_mode:
             # Fits a 13" laptop (min height ~600); the content scrolls
             # so every control stays reachable on a small screen.
-            self.resize(900, 680)
+            fit_to_screen(self, 900, 680, min_width=640, min_height=480)
             self.setMinimumSize(640, 480)
         else:
-            self.resize(460, 640)
+            fit_to_screen(self, 460, 640, min_width=380, min_height=420)
             self.setMinimumSize(380, 420)
         self._build_ui()
         self._load_from_card()

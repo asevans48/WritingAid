@@ -29,7 +29,10 @@ back. No Qt.
   the new id when the moved chapter came from the main manuscript; when it
   came from a novella they are left alone (they mean the chapter that
   stays). Folders on disk are not renamed: a deck keeps its own
-  ``working_dir``. Undo and a failed move put the old ids back.
+  ``working_dir``. Undo and a failed move put the old ids back. The
+  chapter videos listed in ``<project>.kind.json`` (F.10) follow their
+  cards in the same way (``_move_videos``), and a part's series status,
+  link and date (F.13) are copied to the new id (``_move_series``).
 * **What travels in the project file** (the chapter's own entry): its
   text, title, drafts list, outline and planning (events, notes, to-dos,
   subplot notes, feedback) and annotations.
@@ -133,6 +136,18 @@ def _read_bytes(path: Path) -> Optional[bytes]:
         return path.read_bytes() if path.is_file() else None
     except OSError:
         return None
+
+
+def _record(result: "MoveResult", path: Path, before: Optional[bytes]) -> None:
+    """Record a state file's bytes before and after a change. A file
+    changed twice in one move (F.9's timeline and F.10's videos share
+    ``kind.json``) keeps its first "before" and its last "after"."""
+    key = str(path)
+    for i, (p, b, _a) in enumerate(result.state_files):
+        if p == key:
+            result.state_files[i] = (key, b, _read_bytes(path))
+            return
+    result.state_files.append((key, before, _read_bytes(path)))
 
 
 def _put_bytes(path: Path, data: Optional[bytes]) -> None:
@@ -277,6 +292,77 @@ def _retarget_studio(project: Any, renamed: List[Tuple[str, str]]
         studio.active_chapter_id = ids[old]
         changed.append((studio, "active_chapter_id", old, ids[old]))
     return changed
+
+
+def _move_videos(project: Any, result: MoveResult) -> None:
+    """After ``_retarget_studio``: the chapter videos in ``kind.json``
+    (F.10) are put under their cards' new chapter id, the file's bytes
+    before and after recorded for a rollback and for Undo."""
+    from src.models import project_kind as pk
+    from src.video_studio import chapter_video
+    path = pk.kind_path(project)
+    before = _read_bytes(path)
+    if before is None:
+        return
+    done = chapter_video.follow_cards(project)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the chapter videos in the kind file could not be saved")
+    _record(result, path, before)
+
+
+def _move_packages(project: Any, renamed: List[Tuple[str, str]], result: MoveResult) -> None:
+    """After an id clash: a video's or episode's package (F.11, kept by
+    chapter id in ``<project>.submission.json``) is copied to the new id,
+    the file's bytes before and after recorded for a rollback and Undo."""
+    from src.data import submission_store
+    path = submission_store.path_for(project)
+    before = _read_bytes(path)
+    if before is None:
+        return
+    done = submission_store.copy_chapters(project, renamed)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the packages file could not be saved")
+    result.state_files.append((str(path), before, _read_bytes(path)))
+
+
+def _move_timeline(project: Any, renamed: List[Tuple[str, str]], result: MoveResult) -> None:
+    """After an id clash: a timeline event's chapters (F.9, kept by chapter
+    id in ``kind.json``) list the chapter's new id, the file's bytes before
+    and after recorded for a rollback and Undo."""
+    from src.data import people_timeline
+    from src.models import project_kind as pk
+    path = pk.kind_path(project)
+    before = _read_bytes(path)
+    if before is None:
+        return
+    done = people_timeline.follow_chapters(project, renamed)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the timeline in the kind file could not be saved")
+    _record(result, path, before)
+
+
+def _move_series(project: Any, renamed: List[Tuple[str, str]], result: MoveResult) -> None:
+    """After an id clash: a part's status, link and date (F.13, kept by
+    chapter id in ``kind.json``) are copied to the new id, the file's bytes
+    before and after recorded for a rollback and Undo."""
+    from src.data import series_status
+    from src.models import project_kind as pk
+    path = pk.kind_path(project)
+    before = _read_bytes(path)
+    if before is None:
+        return
+    done = series_status.copy_chapters(project, renamed)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the series status in the kind file could not be saved")
+    _record(result, path, before)
 
 
 # ── The move ───────────────────────────────────────────────────────────
@@ -464,6 +550,12 @@ def move_chapters(project: Any, chapters: Sequence[Tuple[Optional[str], str]],
 
         # ── What is kept beside the project ──
         _move_state(project, moves, renamed, result)
+        if renamed:
+            _move_packages(project, renamed, result)     # F.11: a video's package follows
+            _move_timeline(project, renamed, result)     # F.9: the timeline's chapters follow
+            _move_series(project, renamed, result)       # F.13: a part's status follows
+        if from_main:
+            _move_videos(project, result)        # F.10: kind.json's chapter videos follow
 
         if project_file:
             project.save_project(project_file)

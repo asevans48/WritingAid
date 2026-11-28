@@ -41,6 +41,7 @@ from src.video_studio.slide_deck import (
     stitch_slide_deck_to_mp4, suggest_timings_from_script,
 )
 from src.video_studio.tts.base import probe_audio_duration_seconds
+from src.ui.ui_kit import PALETTE, fit_to_screen, flow_row, short_label, wrap_details
 
 
 def _concat_mp4_segments(
@@ -474,7 +475,7 @@ class SlideEditorDialog(QDialog):
         # slide list on the left and a tabbed work surface on
         # the right so only ONE big section needs horizontal
         # room at a time.
-        self.resize(1100, 680)
+        fit_to_screen(self, 1100, 680, min_width=760, min_height=460)
         # Keep the floor low enough to fit small / display-scaled
         # laptops (a 768px panel at 150% scaling is only ~512 logical
         # px tall). Every heavy panel — the slide list, the slide
@@ -529,6 +530,7 @@ class SlideEditorDialog(QDialog):
         self._refresh_slides()
         self._refresh_bg_status()
         self._refresh_export_size_status()
+        wrap_details(self)
 
     # ------------------------------------------------------------------
     # UI
@@ -543,7 +545,7 @@ class SlideEditorDialog(QDialog):
             "script + use ✨ Suggest timings to map words to slides "
             "with a WPM estimate.")
         header.setWordWrap(True)
-        header.setStyleSheet("color: #475569; font-size: 11px;")
+        header.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         outer.addWidget(header)
 
         # Outer horizontal splitter — slide list on the left,
@@ -596,6 +598,7 @@ class SlideEditorDialog(QDialog):
         slide_btns.addWidget(self._remove_group_btn)
         slide_btns.addStretch()
         left_v.addLayout(slide_btns)
+        flow_row(slide_btns)
         left.setMinimumWidth(180)
         splitter.addWidget(left)
 
@@ -738,9 +741,9 @@ class SlideEditorDialog(QDialog):
             "the deck.")
         self._stitch_remove_btn.clicked.connect(
             self._on_stitch_remove_group)
-        stitch_row.addWidget(self._stitch_up_btn)
-        stitch_row.addWidget(self._stitch_down_btn)
-        stitch_row.addWidget(self._stitch_remove_btn)
+        stitch_row.addWidget(short_label(self._stitch_up_btn, "↑ Up"))
+        stitch_row.addWidget(short_label(self._stitch_down_btn, "↓ Down"))
+        stitch_row.addWidget(short_label(self._stitch_remove_btn, "🗑 Remove"))
         stitch_row.addWidget(QLabel("  Transition in:"))
         self._stitch_trans_combo = QComboBox()
         # Reuse the chapter transitions list so writers get the
@@ -777,6 +780,7 @@ class SlideEditorDialog(QDialog):
         stitch_row.addWidget(self._stitch_black_secs)
         stitch_row.addStretch()
         stitch_v.addLayout(stitch_row)
+        flow_row(stitch_row)
         group_v.addWidget(stitch_box)
 
         # ── Deck background bed ──────────────────────────────
@@ -944,8 +948,8 @@ class SlideEditorDialog(QDialog):
         self._slide_image_thumb.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
         self._slide_image_thumb.setStyleSheet(
-            "border:1px solid #cbd5e1; background:#0f172a; "
-            "color:#64748b; font-size:10px;")
+            f"border:1px solid {PALETTE['border_strong']}; background:{PALETTE['console_bg']}; "
+            f"color:{PALETTE['ink_faint']}; font-size:10px;")
         img_row.addWidget(self._slide_image_thumb)
         img_btns = QVBoxLayout()
         self._set_image_btn = QPushButton("🖼 Set / import image…")
@@ -957,7 +961,7 @@ class SlideEditorDialog(QDialog):
         self._image_path_label = QLabel("")
         self._image_path_label.setWordWrap(True)
         self._image_path_label.setStyleSheet(
-            "color:#6b7280; font-size:10px;")
+            f"color:{PALETTE['ink_faint']}; font-size:10px;")
         img_btns.addWidget(self._image_path_label)
         img_btns.addStretch()
         img_row.addLayout(img_btns)
@@ -1033,7 +1037,7 @@ class SlideEditorDialog(QDialog):
         av = QVBoxLayout(audio_box)
         self._audio_status_label = QLabel("(no audio)")
         self._audio_status_label.setStyleSheet(
-            "color: #475569; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         av.addWidget(self._audio_status_label)
         # Recording moved to the group editor — see the
         # 🧩 Groups tab → 🧩 Edit group… The slide editor only
@@ -1051,9 +1055,9 @@ class SlideEditorDialog(QDialog):
         )
         recording_hint.setWordWrap(True)
         recording_hint.setStyleSheet(
-            "color: #475569; font-size: 11px; "
-            "padding: 4px 6px; background: #f1f5f9; "
-            "border: 1px solid #cbd5e1; border-radius: 4px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px; "
+            f"padding: 4px 6px; background: {PALETTE['surface_muted']}; "
+            f"border: 1px solid {PALETTE['border_strong']}; border-radius: 4px;")
         av.addWidget(recording_hint)
         rec_row = QHBoxLayout()
         self._import_audio_btn = QPushButton(
@@ -1121,7 +1125,7 @@ class SlideEditorDialog(QDialog):
         self._preview_hint = QLabel(
             "Opens in a separate window — park it anywhere.")
         self._preview_hint.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         preview_row.addWidget(self._preview_hint)
         preview_row.addStretch()
         slide_tab_v.addLayout(preview_row)
@@ -1291,7 +1295,7 @@ class SlideEditorDialog(QDialog):
         # cheap and survives across tab switches.
         self._status_label = QLabel("Idle.")
         self._status_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px; padding: 2px 4px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px; padding: 2px 4px;")
         outer.addWidget(self._status_label)
 
         # Footer — Close only. Preview deck + Export MP4 +

@@ -312,8 +312,28 @@ class AgentManagerWidget(QWidget):
         self.route_form.set_project(project)
         self.contact_form.set_project(project)
         self.project = project
+        self._label_package_item()
         if self.package_view is not None:
             self.package_view.set_project(project)
+
+    def _label_package_item(self):
+        """The first entry says which package: a Video series' or a
+        Podcast's own (F.11), else the submission package, as before."""
+        from src.ai import media_package as mp
+        item = self.agent_list.item(0) if self.agent_list.count() else None
+        if item is None or item.data(Qt.ItemDataRole.UserRole) != self.PACKAGE:
+            return
+        kind = mp.package_kind(self.project)
+        item.setText(f"📦 {mp.name(self.project)}")
+        item.setToolTip(mp.ABOUT[kind] if kind else
+                        "Synopsis, query letter, blurb, and readers and comparable titles")
+
+    def showEvent(self, event):
+        try:
+            self._label_package_item()          # the kind may have changed since (F.11)
+        except Exception as e:                  # never let an exception escape a Qt event
+            print(f"[publishing] {e}")
+        super().showEvent(event)
 
     def _add_package_item(self):
         """The list's first entry opens the submission package (9.3)."""
@@ -327,6 +347,7 @@ class AgentManagerWidget(QWidget):
         self.agents = agents
         self.agent_list.clear()
         self._add_package_item()
+        self._label_package_item()
         if self.package_view is not None and self.details_scroll.widget() is self.package_view:
             self.agent_list.blockSignals(True)          # still showing: keep it chosen
             self.agent_list.setCurrentRow(0)

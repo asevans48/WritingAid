@@ -134,7 +134,7 @@ def first_plot_event(ctx: CheckContext) -> CheckOutput:
     if event is None:
         return NOT_APPLICABLE
     book = ctx.book
-    whole = "\n".join(book.texts.get(ch.id, "") for ch in book.chapters).lower()
+    whole = "\n".join(book.prose(ch.id) for ch in book.chapters).lower()      # F.15: no cues
     counts = Counter(re.findall(r"[a-z']{4,}", whole))
     words = [w for w in re.findall(r"[a-z']{4,}", f"{event.title} {event.description}".lower())
              if w not in _STOP and counts.get(w)]
@@ -146,7 +146,7 @@ def first_plot_event(ctx: CheckContext) -> CheckOutput:
     need = 2 if len(keys) >= 2 else 1
     words_before = 0
     for ch in book.chapters:
-        text = book.texts.get(ch.id, "")
+        text = book.prose(ch.id)                                            # F.15: no cues
         for start, end, sent in _sentences(text):
             low = sent.lower()
             if sum(1 for k in keys if k in low) >= need:

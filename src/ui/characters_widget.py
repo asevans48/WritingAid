@@ -222,6 +222,7 @@ class CharacterWidget(QWidget):
         self._image_worker: Optional[ImageGenerationWorker] = None
         self._init_ui()
         self._load_character()
+        from src.ui import people_ui; people_ui.attach(self)   # F.9: a real person's fields
 
     def _init_ui(self):
         """Initialize user interface."""
@@ -1319,10 +1320,12 @@ class CharactersWidget(QWidget):
         """Add new character."""
         from PyQt6.QtWidgets import QInputDialog
 
+        from src.ui import people_ui
+        words = people_ui.words(self._project)            # F.9: "New Person" in a true story
         name, ok = QInputDialog.getText(
             self,
-            "New Character",
-            "Enter character name:"
+            words["new_title"],
+            words["new_ask"]
         )
 
         if ok and name:
@@ -1360,7 +1363,8 @@ class CharactersWidget(QWidget):
             row = self.character_list.row(current_item)
             self.character_list.takeItem(row)
 
-            self.details_scroll.setWidget(empty_state("Select or add a character"))
+            from src.ui import people_ui
+            self.details_scroll.setWidget(empty_state(people_ui.words(self._project)["empty"]))
             self.content_changed.emit()
 
     def _on_character_selected(self, current, previous):
@@ -1457,6 +1461,7 @@ class CharactersWidget(QWidget):
             item = QListWidgetItem(character.name)
             item.setData(Qt.ItemDataRole.UserRole, character.id)
             self.character_list.addItem(item)
+        from src.ui import people_ui; people_ui.apply_list(self)   # F.9: People in a true story
 
     def get_data(self) -> List[Character]:
         """Get characters data."""

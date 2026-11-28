@@ -58,10 +58,15 @@ def relevant(project: Any, text: str = "", limit: int = MAX_IN_PROMPT) -> list:
 
 def prompt_block(project: Any, text: str = "", limit: int = MAX_IN_PROMPT) -> str:
     chosen = relevant(project, text, limit) if project is not None else []
+    # F.1: what the project is, for every kind but a Novel (a Novel's
+    # prompts stay the same, byte for byte).
+    from src.models.project_kind import prompt_line
+    kind = prompt_line(project)
     if not chosen:
-        return ""
-    return ("STORY DECISIONS the author has settled (always respect these):\n"
-            + "\n".join(f"- {e.text}" for e in chosen))
+        return kind
+    block = ("STORY DECISIONS the author has settled (always respect these):\n"
+             + "\n".join(f"- {e.text}" for e in chosen))
+    return f"{kind}\n\n{block}" if kind else block
 
 
 def add(project: Any, text: str, *, source: str = "manual", pinned: bool = False,

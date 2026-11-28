@@ -16,7 +16,7 @@ from src.ai.conversation_store import (
     create_conversation_from_messages
 )
 from src.config import get_ai_config
-from src.ui.ui_kit import compact_button  # narrow buttons show their symbol
+from src.ui.ui_kit import PALETTE, compact_button, make_main, plain  # narrow buttons show their symbol; D.8
 
 
 # Visible-row bounds for the prompt box. The user can grow/shrink
@@ -47,7 +47,7 @@ class _GripHandle(QSplitterHandle):
             painter.setPen(Qt.PenStyle.NoPen)
             # Indigo dots that match the hover colour so the
             # affordance feels like one continuous design.
-            painter.setBrush(QColor("#6366f1"))
+            painter.setBrush(QColor(PALETTE['primary']))
             cx = self.width() // 2
             cy = self.height() // 2
             r = 2  # dot radius
@@ -105,10 +105,10 @@ class _ChatInput(QPlainTextEdit):
             f" padding: 8px 12px;"
             f" font-size: {_INPUT_FONT_PX}px;"
             f" border-radius: 8px;"
-            f" border: 1px solid #e5e7eb;"
+            f" border: 1px solid {PALETTE['border']};"
             f" background-color: white;"
             f" }}"
-            f"QPlainTextEdit:focus {{ border: 2px solid #6366f1; }}")
+            f"QPlainTextEdit:focus {{ border: 2px solid {PALETTE['primary']}; }}")
         self._rows = _INPUT_ROWS_DEFAULT
         self._apply_height()
 
@@ -350,20 +350,13 @@ class ChatWidget(QWidget):
         # container (in main_window) owns the show/hide for the
         # whole assistant + outline area.
         self.header_frame = QFrame()
-        self.header_frame.setStyleSheet("""
-            QFrame {
-                background-color: #6366f1;
-                border-radius: 6px;
-            }
-        """)
+        self.header_frame.setStyleSheet(f"QFrame {{ background-color: {PALETTE['surface_muted']}; border-radius: 6px; }}")
         header_layout = QHBoxLayout(self.header_frame)
         header_layout.setContentsMargins(10, 6, 10, 6)
         header_layout.setSpacing(8)
 
         title_label = QLabel("✨ AI Assistant")
-        title_label.setStyleSheet(
-            "QLabel { background-color: transparent; color: white; "
-            " font-size: 13px; font-weight: 600; padding: 2px; }")
+        title_label.setStyleSheet(f"QLabel {{ background-color: transparent; color: {PALETTE['ink']}; font-size: 13px; font-weight: 600; padding: 2px; }}")
         header_layout.addWidget(title_label)
         header_layout.addStretch()
 
@@ -371,20 +364,7 @@ class ChatWidget(QWidget):
         self.clear_btn = QPushButton("Clear")
         self.clear_btn.setToolTip("Clear conversation history")
         self.clear_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.clear_btn.setStyleSheet("""
-            QPushButton {
-                background-color: transparent;
-                color: rgba(255, 255, 255, 0.7);
-                border: 1px solid rgba(255, 255, 255, 0.3);
-                border-radius: 4px;
-                font-size: 11px;
-                padding: 2px 8px;
-            }
-            QPushButton:hover {
-                background-color: rgba(255, 255, 255, 0.15);
-                color: white;
-            }
-        """)
+        plain(self.clear_btn, 11, "2px 8px")
         self.clear_btn.clicked.connect(self._clear_conversation)
         header_layout.addWidget(self.clear_btn)
 
@@ -428,26 +408,26 @@ class ChatWidget(QWidget):
         mode_layout.setSpacing(6)
 
         mode_label = QLabel("Mode:")
-        mode_label.setStyleSheet("font-size: 11px; color: #6b7280; font-weight: 500;")
+        mode_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
         mode_layout.addWidget(mode_label)
 
         self.mode_combo = QComboBox()
-        self.mode_combo.setStyleSheet("""
-            QComboBox {
+        self.mode_combo.setStyleSheet(f"""
+            QComboBox {{
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid #d1d5db;
+                border: 1px solid {PALETTE['border_strong']};
                 background-color: white;
                 min-width: 120px;
-            }
-            QComboBox:hover {
-                border-color: #6366f1;
-            }
-            QComboBox::drop-down {
+            }}
+            QComboBox:hover {{
+                border-color: {PALETTE['primary']};
+            }}
+            QComboBox::drop-down {{
                 border: none;
                 padding-right: 4px;
-            }
+            }}
         """)
         for mode in ChatMode:
             self.mode_combo.addItem(CHAT_MODE_INFO[mode]["name"], mode.value)
@@ -460,13 +440,13 @@ class ChatWidget(QWidget):
         # Subtitle (dynamic based on mode)
         self.subtitle = QLabel(CHAT_MODE_INFO[self._current_mode]["subtitle"])
         self.subtitle.setProperty("muted", True)
-        self.subtitle.setStyleSheet("font-size: 11px; color: #a3a3a3;")
+        self.subtitle.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_disabled']};")
         content_layout.addWidget(self.subtitle)
 
         # Mode description
         self.mode_description = QLabel(CHAT_MODE_INFO[self._current_mode]["description"])
         self.mode_description.setWordWrap(True)
-        self.mode_description.setStyleSheet("font-size: 10px; color: #9ca3af; font-style: italic; margin-bottom: 4px;")
+        self.mode_description.setStyleSheet(f"font-size: 10px; color: {PALETTE['ink_disabled']}; font-style: italic; margin-bottom: 4px;")
         content_layout.addWidget(self.mode_description)
 
         # Writer mode insert options (only visible in Writer mode)
@@ -476,22 +456,22 @@ class ChatWidget(QWidget):
         insert_layout.setSpacing(6)
 
         insert_label = QLabel("Insert:")
-        insert_label.setStyleSheet("font-size: 11px; color: #6b7280; font-weight: 500;")
+        insert_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
         insert_layout.addWidget(insert_label)
 
         self.insert_combo = QComboBox()
-        self.insert_combo.setStyleSheet("""
-            QComboBox {
+        self.insert_combo.setStyleSheet(f"""
+            QComboBox {{
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid #d1d5db;
+                border: 1px solid {PALETTE['border_strong']};
                 background-color: white;
                 min-width: 140px;
-            }
-            QComboBox:hover {
-                border-color: #6366f1;
-            }
+            }}
+            QComboBox:hover {{
+                border-color: {PALETTE['primary']};
+            }}
         """)
         self.insert_combo.addItem("At Cursor", WriterInsertMode.INSERT_AT_CURSOR.value)
         self.insert_combo.addItem("Append to Chapter", WriterInsertMode.APPEND_TO_CHAPTER.value)
@@ -506,23 +486,23 @@ class ChatWidget(QWidget):
         # compact.
         output_label = QLabel("Output:")
         output_label.setStyleSheet(
-            "font-size: 11px; color: #6b7280; font-weight: 500; "
+            f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500; "
             "margin-left: 12px;")
         insert_layout.addWidget(output_label)
 
         self.output_combo = QComboBox()
-        self.output_combo.setStyleSheet("""
-            QComboBox {
+        self.output_combo.setStyleSheet(f"""
+            QComboBox {{
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid #d1d5db;
+                border: 1px solid {PALETTE['border_strong']};
                 background-color: white;
                 min-width: 110px;
-            }
-            QComboBox:hover {
-                border-color: #6366f1;
-            }
+            }}
+            QComboBox:hover {{
+                border-color: {PALETTE['primary']};
+            }}
         """)
         self.output_combo.addItem("Full Text",
                                     WriterOutputMode.FULL_TEXT.value)
@@ -553,22 +533,22 @@ class ChatWidget(QWidget):
         char_pov_layout = QHBoxLayout()
         char_pov_layout.setSpacing(6)
         char_pov_label = QLabel("Character:")
-        char_pov_label.setStyleSheet("font-size: 11px; color: #6b7280; font-weight: 500;")
+        char_pov_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
         char_pov_layout.addWidget(char_pov_label)
 
         self.char_pov_combo = QComboBox()
-        self.char_pov_combo.setStyleSheet("""
-            QComboBox {
+        self.char_pov_combo.setStyleSheet(f"""
+            QComboBox {{
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid #d1d5db;
+                border: 1px solid {PALETTE['border_strong']};
                 background-color: white;
                 min-width: 120px;
-            }
-            QComboBox:hover {
-                border-color: #6366f1;
-            }
+            }}
+            QComboBox:hover {{
+                border-color: {PALETTE['primary']};
+            }}
         """)
         self.char_pov_combo.addItem("(From chapter)", "")
         char_pov_layout.addWidget(self.char_pov_combo)
@@ -579,22 +559,22 @@ class ChatWidget(QWidget):
         writing_pov_layout = QHBoxLayout()
         writing_pov_layout.setSpacing(6)
         writing_pov_label = QLabel("Narrative:")
-        writing_pov_label.setStyleSheet("font-size: 11px; color: #6b7280; font-weight: 500;")
+        writing_pov_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
         writing_pov_layout.addWidget(writing_pov_label)
 
         self.writing_pov_combo = QComboBox()
-        self.writing_pov_combo.setStyleSheet("""
-            QComboBox {
+        self.writing_pov_combo.setStyleSheet(f"""
+            QComboBox {{
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid #d1d5db;
+                border: 1px solid {PALETTE['border_strong']};
                 background-color: white;
                 min-width: 140px;
-            }
-            QComboBox:hover {
-                border-color: #6366f1;
-            }
+            }}
+            QComboBox:hover {{
+                border-color: {PALETTE['primary']};
+            }}
         """)
         self.writing_pov_combo.addItem("(From chapter)", "")
         for pov in WritingPOV:
@@ -609,8 +589,8 @@ class ChatWidget(QWidget):
         # Selection indicator (shown when text is selected in Writer mode)
         self.selection_indicator = QLabel("Text selected - will replace selection")
         self.selection_indicator.setStyleSheet(
-            "font-size: 10px; color: #059669; font-weight: 500; "
-            "background-color: #d1fae5; padding: 4px 8px; border-radius: 4px;"
+            f"font-size: 10px; color: {PALETTE['success_ink']}; font-weight: 500; "
+            f"background-color: {PALETTE['success_tint']}; padding: 4px 8px; border-radius: 4px;"
         )
         content_layout.addWidget(self.selection_indicator)
         self.selection_indicator.setVisible(False)
@@ -618,7 +598,7 @@ class ChatWidget(QWidget):
         # Separator line
         separator = QFrame()
         separator.setFrameShape(QFrame.Shape.HLine)
-        separator.setStyleSheet("background-color: #e5e7eb; max-height: 1px;")
+        separator.setStyleSheet(f"background-color: {PALETTE['border']}; max-height: 1px;")
         content_layout.addWidget(separator)
 
         # Chat history with modern styling
@@ -631,15 +611,15 @@ class ChatWidget(QWidget):
         self.chat_history.setOpenExternalLinks(False)
         self.chat_history.anchorClicked.connect(self._on_chat_link_clicked)
         self.chat_history.setPlaceholderText("Start a conversation...")
-        self.chat_history.setStyleSheet("""
-            QTextEdit {
-                background-color: #fafafa;
-                border: 1px solid #e5e7eb;
+        self.chat_history.setStyleSheet(f"""
+            QTextEdit {{
+                background-color: {PALETTE['surface_soft']};
+                border: 1px solid {PALETTE['border']};
                 border-radius: 8px;
                 padding: 12px;
                 font-size: 13px;
                 line-height: 1.5;
-            }
+            }}
         """)
         # The history pane and the input pane are wrapped in a
         # vertical QSplitter — built below — so the user can drag
@@ -660,16 +640,16 @@ class ChatWidget(QWidget):
         self._chat_splitter.setHandleWidth(10)
         self._chat_splitter.setStyleSheet(
             "QSplitter::handle:vertical { "
-            "  background: #d1d5db; "
-            "  border-top: 1px solid #9ca3af; "
-            "  border-bottom: 1px solid #9ca3af; "
+            f"  background: {PALETTE['border_strong']}; "
+            f"  border-top: 1px solid {PALETTE['ink_disabled']}; "
+            f"  border-bottom: 1px solid {PALETTE['ink_disabled']}; "
             "} "
             "QSplitter::handle:vertical:hover { "
-            "  background: #6366f1; "
-            "  border-color: #4f46e5; "
+            f"  background: {PALETTE['primary']}; "
+            f"  border-color: {PALETTE['primary_dark']}; "
             "} "
             "QSplitter::handle:vertical:pressed { "
-            "  background: #4f46e5; "
+            f"  background: {PALETTE['primary_dark']}; "
             "}")
         # The splitter sets the SizeVerCursor on its handle by
         # default, so hovering already shows the resize affordance
@@ -687,17 +667,17 @@ class ChatWidget(QWidget):
         size_row.setSpacing(4)
 
         size_hint = QLabel("Prompt height:")
-        size_hint.setStyleSheet("font-size: 10px; color: #9ca3af;")
+        size_hint.setStyleSheet(f"font-size: 10px; color: {PALETTE['ink_disabled']};")
         size_row.addWidget(size_hint)
 
         size_btn_style = (
             "QPushButton { padding: 1px 8px; font-size: 11px;"
-            "  border: 1px solid #d1d5db; border-radius: 4px;"
-            "  background: white; color: #374151; }"
-            "QPushButton:hover { border-color: #6366f1; "
-            "  color: #6366f1; }"
-            "QPushButton:disabled { color: #d1d5db;"
-            "  border-color: #f3f4f6; }")
+            f"  border: 1px solid {PALETTE['border_strong']}; border-radius: 4px;"
+            f"  background: white; color: {PALETTE['ink']}; }}"
+            f"QPushButton:hover {{ border-color: {PALETTE['primary']}; "
+            f"  color: {PALETTE['primary']}; }}"
+            f"QPushButton:disabled {{ color: {PALETTE['border_strong']};"
+            f"  border-color: {PALETTE['surface_muted']}; }}")
 
         self.input_shrink_btn = QPushButton("−")
         self.input_shrink_btn.setStyleSheet(size_btn_style)
@@ -711,7 +691,7 @@ class ChatWidget(QWidget):
         self.input_size_label = QLabel(
             f"{_INPUT_ROWS_DEFAULT} lines")
         self.input_size_label.setStyleSheet(
-            "font-size: 10px; color: #6b7280; min-width: 50px;")
+            f"font-size: 10px; color: {PALETTE['ink_faint']}; min-width: 50px;")
         self.input_size_label.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
         size_row.addWidget(self.input_size_label)
@@ -777,10 +757,10 @@ class ChatWidget(QWidget):
         self.preview_btn = QPushButton("👁 Preview")
         self.preview_btn.setStyleSheet(
             "QPushButton { padding: 3px 10px; font-size: 11px; "
-            " border: 1px solid #d1d5db; border-radius: 4px; "
-            " background: white; color: #374151; }"
-            "QPushButton:hover { border-color: #6366f1; "
-            " color: #6366f1; }")
+            f" border: 1px solid {PALETTE['border_strong']}; border-radius: 4px; "
+            f" background: white; color: {PALETTE['ink']}; }}"
+            f"QPushButton:hover {{ border-color: {PALETTE['primary']}; "
+            f" color: {PALETTE['primary']}; }}")
         self.preview_btn.setToolTip(
             "Open a popup showing the exact context the AI will "
             "receive when you Send — system prompt, user block, "
@@ -818,72 +798,34 @@ class ChatWidget(QWidget):
 
         # Rating widget (hidden by default, shown after AI responses)
         self.rating_widget = QFrame()
-        self.rating_widget.setStyleSheet("""
-            QFrame {
-                background-color: #f3f4f6;
-                border: 1px solid #e5e7eb;
+        self.rating_widget.setStyleSheet(f"""
+            QFrame {{
+                background-color: {PALETTE['surface_muted']};
+                border: 1px solid {PALETTE['border']};
                 border-radius: 6px;
                 padding: 4px;
-            }
+            }}
         """)
         rating_layout = QHBoxLayout(self.rating_widget)
         rating_layout.setContentsMargins(8, 4, 8, 4)
         rating_layout.setSpacing(6)
 
         rating_label = QLabel("Rate this response:")
-        rating_label.setStyleSheet("color: #6b7280; font-size: 11px;")
+        rating_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         rating_layout.addWidget(rating_label)
 
         self.rating_excellent_btn = QPushButton("⭐ Excellent")
-        self.rating_excellent_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #10b981;
-                color: white;
-                border: none;
-                border-radius: 4px;
-                padding: 4px 10px;
-                font-size: 11px;
-                font-weight: 500;
-            }
-            QPushButton:hover {
-                background-color: #059669;
-            }
-        """)
+        plain(self.rating_excellent_btn, 11, "4px 10px")
         self.rating_excellent_btn.clicked.connect(lambda: self._rate_response(ConversationRating.EXCELLENT))
         rating_layout.addWidget(self.rating_excellent_btn)
 
         self.rating_good_btn = QPushButton("👍 Good")
-        self.rating_good_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #3b82f6;
-                color: white;
-                border: none;
-                border-radius: 4px;
-                padding: 4px 10px;
-                font-size: 11px;
-                font-weight: 500;
-            }
-            QPushButton:hover {
-                background-color: #2563eb;
-            }
-        """)
+        plain(self.rating_good_btn, 11, "4px 10px")
         self.rating_good_btn.clicked.connect(lambda: self._rate_response(ConversationRating.GOOD))
         rating_layout.addWidget(self.rating_good_btn)
 
         self.rating_skip_btn = QPushButton("Skip")
-        self.rating_skip_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #6b7280;
-                color: white;
-                border: none;
-                border-radius: 4px;
-                padding: 4px 10px;
-                font-size: 11px;
-            }
-            QPushButton:hover {
-                background-color: #4b5563;
-            }
-        """)
+        plain(self.rating_skip_btn, 11, "4px 10px")
         self.rating_skip_btn.clicked.connect(self._hide_rating_widget)
         rating_layout.addWidget(self.rating_skip_btn)
 
@@ -898,37 +840,21 @@ class ChatWidget(QWidget):
         button_row.setSpacing(6)
 
         send_button = QPushButton("Send")
-        send_button.setStyleSheet("""
-            QPushButton {
-                background-color: #6366f1;
-                color: white;
-                border: none;
-                border-radius: 8px;
-                padding: 10px 16px;
-                font-weight: 500;
-                font-size: 13px;
-            }
-            QPushButton:hover {
-                background-color: #4f46e5;
-            }
-            QPushButton:pressed {
-                background-color: #4338ca;
-            }
-        """)
+        make_main(send_button, pad="10px 16px", size=13)
         send_button.clicked.connect(self._send_message)
         button_row.addWidget(send_button)
 
         self.mic_button = QPushButton("🎤")
         self.mic_button.setToolTip("Voice input (Ctrl+Shift+V)")
         self.mic_button.setFixedSize(38, 38)
-        self.mic_button.setStyleSheet("""
-            QPushButton {
-                background-color: #f3f4f6;
-                border: 1px solid #e5e7eb;
+        self.mic_button.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {PALETTE['surface_muted']};
+                border: 1px solid {PALETTE['border']};
                 border-radius: 8px;
                 font-size: 16px;
-            }
-            QPushButton:hover { background-color: #e5e7eb; }
+            }}
+            QPushButton:hover {{ background-color: {PALETTE['border']}; }}
         """)
         compact_button(self.mic_button)  # narrow: show its symbol
         button_row.addWidget(self.mic_button)
@@ -1165,13 +1091,13 @@ class ChatWidget(QWidget):
 
         # Different styling for user vs AI
         if is_user:
-            bubble_style = "background-color: #6366f1; color: white; border-radius: 12px 12px 4px 12px; padding: 8px 12px; margin: 4px 0 4px 40px; display: inline-block;"
+            bubble_style = f"background-color: {PALETTE['primary']}; color: white; border-radius: 12px 12px 4px 12px; padding: 8px 12px; margin: 4px 0 4px 40px; display: inline-block;"
             formatted = f'<div style="text-align: right;"><span style="{bubble_style}">{message}</span></div>'
         else:
             # Convert markdown to HTML for AI responses
             html_message = self._markdown_to_html(message)
-            bubble_style = "background-color: white; color: #1a1a1a; border: 1px solid #e5e7eb; border-radius: 12px 12px 12px 4px; padding: 8px 12px; margin: 4px 40px 4px 0; display: inline-block;"
-            formatted = f'<div style="text-align: left;"><span style="{bubble_style}"><strong style="color: #6366f1;">AI:</strong> {html_message}</span></div>'
+            bubble_style = f"background-color: white; color: {PALETTE['ink']}; border: 1px solid {PALETTE['border']}; border-radius: 12px 12px 12px 4px; padding: 8px 12px; margin: 4px 40px 4px 0; display: inline-block;"
+            formatted = f'<div style="text-align: left;"><span style="{bubble_style}"><strong style="color: {PALETTE["primary"]};">AI:</strong> {html_message}</span></div>'
 
             # Check if training is enabled to show rating widget
             settings = self._ai_config.get_settings()
@@ -1205,7 +1131,7 @@ class ChatWidget(QWidget):
                         html_lines.append('</ul>')
                         in_list = False
                     html_lines.append(
-                        '<pre style="background-color: #f3f4f6; padding: 8px; '
+                        f'<pre style="background-color: {PALETTE["surface_muted"]}; padding: 8px; '
                         'border-radius: 4px; font-family: monospace; font-size: 12px; '
                         'white-space: pre-wrap; margin: 4px 0;">')
                     in_code_block = True
@@ -1223,7 +1149,7 @@ class ChatWidget(QWidget):
                     html_lines.append('</ul>')
                     in_list = False
                 html_lines.append(
-                    f'<div style="color: #4f46e5; font-weight: bold; font-size: 12px; '
+                    f'<div style="color: {PALETTE["primary_dark"]}; font-weight: bold; font-size: 12px; '
                     f'margin-top: 10px; margin-bottom: 2px;">{stripped[4:]}</div>')
                 continue
             if stripped.startswith('## '):
@@ -1231,7 +1157,7 @@ class ChatWidget(QWidget):
                     html_lines.append('</ul>')
                     in_list = False
                 html_lines.append(
-                    f'<div style="color: #4f46e5; font-weight: bold; font-size: 13px; '
+                    f'<div style="color: {PALETTE["primary_dark"]}; font-weight: bold; font-size: 13px; '
                     f'margin-top: 12px; margin-bottom: 2px;">{stripped[3:]}</div>')
                 continue
             if stripped.startswith('# '):
@@ -1239,7 +1165,7 @@ class ChatWidget(QWidget):
                     html_lines.append('</ul>')
                     in_list = False
                 html_lines.append(
-                    f'<div style="color: #312e81; font-weight: bold; font-size: 14px; '
+                    f'<div style="color: {PALETTE["primary_ink"]}; font-weight: bold; font-size: 14px; '
                     f'margin-top: 14px; margin-bottom: 4px;">{stripped[2:]}</div>')
                 continue
 
@@ -1290,8 +1216,8 @@ class ChatWidget(QWidget):
         if target is not None:
             self.passage_link_clicked.emit(target[0], target[1])
 
-    _GOTO_LINK_STYLE = ("color:#2563eb; text-decoration:none; font-size:12px; "
-                        "background:#eff6ff; border-radius:3px; padding:0 3px;")
+    _GOTO_LINK_STYLE = (f"color:{PALETTE['info']}; text-decoration:none; font-size:12px; "
+                        f"background:{PALETTE['info_tint']}; border-radius:3px; padding:0 3px;")
 
     def _inline_markdown(self, text: str) -> str:
         """Convert inline markdown (bold, italic, code, go-to-text links) to HTML."""
@@ -1311,7 +1237,7 @@ class ChatWidget(QWidget):
         # Inline code
         text = re.sub(
             r'`([^`]+)`',
-            r'<code style="background-color: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">\1</code>',
+            rf'<code style="background-color: {PALETTE["surface_muted"]}; padding: 1px 4px; border-radius: 3px; font-family: monospace; font-size: 12px;">\1</code>',
             text
         )
         if links:
@@ -1508,14 +1434,14 @@ class ChatWidget(QWidget):
 
             # Show feedback to user
             self.chat_history.append(
-                f'<div style="text-align: center; color: #10b981; font-size: 11px; margin: 4px 0;">'
+                f'<div style="text-align: center; color: {PALETTE["success"]}; font-size: 11px; margin: 4px 0;">'
                 f'✓ Response rated as {rating.value.title()} and saved for training</div>'
             )
 
         except Exception as e:
             print(f"Failed to save conversation: {e}")
             self.chat_history.append(
-                f'<div style="text-align: center; color: #ef4444; font-size: 11px; margin: 4px 0;">'
+                f'<div style="text-align: center; color: {PALETTE["error"]}; font-size: 11px; margin: 4px 0;">'
                 f'Failed to save rating: {str(e)}</div>'
             )
 

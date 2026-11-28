@@ -50,8 +50,13 @@ def test_a_checker_follows_a_change_of_settings():
 def test_readiness_follows_the_setting(tmp_path):
     from src.ai import readiness as rd
     from src.models.project import Chapter, Manuscript, WriterProject
+    from datetime import datetime
     p = WriterProject(name="B", manuscript=Manuscript(title="B"))
     p.project_path = str(tmp_path / "b.writerproj")
+    # A project from before P.5: it keeps American-only spelling until the
+    # setting (or the writer's choice for the book) says otherwise. A new
+    # project reads the book's own spelling (tests/test_p5_worst_checks.py).
+    p.created_at = datetime(2026, 1, 1)
     ch = Chapter(id=str(uuid.uuid4()), number=1, title="One", folder_root=p.manuscript.folder_root)
     ch.content = "The colour of the harbour was grey. She realised the theatre was empty.\n" * 6
     p.manuscript.chapters.append(ch)

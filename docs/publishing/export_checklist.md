@@ -71,3 +71,34 @@ guidelines always override.
 | # | Line | Test |
 |---|---|---|
 | M1 | The route's format comes first: Publisher Ready for agent submission, Kindle for self-publishing | `test_the_route_s_format_comes_first` |
+
+## A compilation, or one novella on its own (piece F.14)
+
+Checked by `tests/test_compilation_export.py`.
+
+| # | Line | Test |
+|---|---|---|
+| C1 | A project from before F.14 exports exactly as before: no box without novellas; with novellas the box starts on the open manuscript, and Export… writes the same file | `test_the_default_export_is_as_before`, `test_the_export_menu_writes_what_it_wrote_before`, `test_a_document_export_of_the_open_manuscript_is_unchanged_with_novellas` |
+| C2 | One novella on its own: its own title, its word on the title page ("A Novella by …", "A Short Story by …", "An Anthology by …"), its own word count, only its chapters | `test_one_novella_on_its_own_with_each_word` |
+| C3 | Compilation, Publisher Ready: one title page ("A Collection by …", the total words), one contents page, then each part's own page (title, "A Novella", about N words) and its chapters, numbered within the part; the running header names the compilation | `test_a_compilation_in_a_changed_order_publisher_ready` |
+| C4 | Compilation, EPUB: one table of contents, each part a section holding its chapters; a page per part | `test_a_compilation_as_an_epub_has_one_table_of_contents` |
+| C5 | Compilation, Word, RTF, plain text, ODT, ODS: the parts in the writer's order, each with its word, one contents list | `test_a_compilation_in_every_document_format` |
+| C6 | No chapter is changed by an export; the project file saves as before | `test_a_compilation_in_a_changed_order_publisher_ready`, `test_an_old_project_round_trips_with_an_export` |
+| C7 | A compilation opens and looks right in Word, Pages and a Kindle previewer | **By hand** |
+
+## The Article: Editorial series and Journalism (Export ▸ Export Article, piece F.12)
+
+For these two kinds Export Article takes Publisher Ready's place (the same
+entry). One part, the whole series, or (with more than one series) another
+series or a compilation, in Markdown, HTML or Word.
+
+| # | What | How it is checked |
+|---|---|---|
+| R1 | The headline is the part's title, once; then the standfirst; then the byline and date | `test_one_part_in_markdown`, `test_one_part_in_html`, `test_one_part_in_word` |
+| R2 | The text's headings are subheads one level under the headline; links (Markdown and bare web addresses), quotations (`>` lines), lists, italics and bold are kept, never asterisks | same tests |
+| R3 | A source with a web address is a link on its words; every source the text uses is listed at the end, in order of use, with only its public details (an off-the-record name withheld; never how to reach it, the notes, or the people and timeline notes) | `test_private_details_never_reach_the_article`, `test_the_export_code_never_reads_the_sources_list_itself` |
+| R4 | The writer's pull quotes after the paragraph that holds them; what is still a [bracketed] prompt is left out | `test_pull_quotes_go_after_their_paragraph_and_prompts_are_left_out` |
+| R5 | No manuscript formatting: no title page, no double spacing, no running header, no page breaks | `test_one_part_in_word` |
+| R6 | A whole series (one byline at the top) and a compilation (each series, then its parts) | `test_a_whole_series_in_each_format`, `test_a_compilation_has_each_series` |
+| R7 | A Novel's Export menu and files are as before (Publisher Ready, the same call) | `test_the_article_takes_publisher_readys_place`, `test_the_main_windows_publisher_ready_writes_the_article`, `test_a_novel_from_before_exports_and_saves_as_before` |
+| R8 | The HTML pastes into a newsletter editor and the Word file opens in Word and Pages and looks right | **By hand** |

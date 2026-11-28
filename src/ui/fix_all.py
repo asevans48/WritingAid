@@ -282,9 +282,11 @@ def offer(editor: Any, error: Any, suggestion: Optional[str] = None) -> int:
     dlg = FixAllDialog(editor, error, suggestion if suggestion in fixes else fixes[0])
     if dlg.exec() != QDialog.DialogCode.Accepted:
         return 0
+    before = editor.toPlainText()
     done = apply(editor, dlg.chosen())
     editor.setFocus()
     from src.ui import check_outcomes_ui; check_outcomes_ui.fixed_everywhere(editor, error, done)  # 4.3
+    from src.ui import final_sweep; final_sweep.fixed_everywhere(editor, error, dlg.suggestion(), before)  # 9.1
     return done
 
 
@@ -336,8 +338,10 @@ def everywhere(editor: Any, suggestion: str, error: Any) -> bool:
     chosen = next((f for f in fixes if f == suggestion), None)
     if chosen is None:            # the card matched the writer's case: map it back
         chosen = next((f for f in fixes if f.lower() == (suggestion or "").lower()), suggestion)
+    before = editor.toPlainText()
     done = apply(editor, places(editor, error, chosen))
     from src.ui import check_outcomes_ui; check_outcomes_ui.fixed_everywhere(editor, error, done)  # 4.3
+    from src.ui import final_sweep; final_sweep.fixed_everywhere(editor, error, chosen, before)  # 9.1
     _tell(editor, f"Fixed {done} place{'s' if done != 1 else ''}. One undo puts them all back.")
     return done > 0
 

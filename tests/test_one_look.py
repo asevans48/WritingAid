@@ -33,7 +33,21 @@ CLEANED = [
     "src/ui/agent_manager_widget.py", "src/ui/draft_editor_window.py", "src/ui/print_manuscript.py",
     "src/ui/video_studio/studio_widget.py", "src/ui/video_studio/conversation_panel.py",
     "src/ui/video_studio/slide_agent_panel.py",
-] + [f"src/ui/worldbuilding/{n}.py" for n in (
+    # Session 3 (27 November 2026): the Training Studio, the Model Hub, the assistant,
+    # the Video Studio's editors (not card_editor_dialog, group_editor_dialog,
+    # slide_canvas or group_timeline_widget: their colours are slide content or the
+    # dark timeline's drawing).
+    "src/ui/training_tool_window.py", "src/ui/training_insights_widgets.py",
+    "src/ui/checkpoint_manifest_dialog.py", "src/ui/model_drift_dialog.py",
+    "src/ui/test_history_widgets.py", "src/ui/model_hub_window.py",
+    "src/ui/model_picker_widget.py", "src/ui/chat_widget.py", "src/ui/revision_dialog.py",
+    "src/ui/fold_log.py",
+] + [f"src/ui/video_studio/{n}.py" for n in (
+    "audio_editor_dialog", "chapter_deck_editor", "chapter_deck_export_dialog",
+    "chapter_prose_window", "chapter_text_picker", "group_preview_window", "hop_manager_dialog",
+    "install_dialog", "microphone_picker", "scene_action_dialog", "scene_canvas", "scene_editor",
+    "slide_editor_dialog", "slide_preview_window", "social_upload_dialog", "studio_side_panel",
+    "video_editor_dialog", "video_record_dialog", "voiceover_editor")] + [f"src/ui/worldbuilding/{n}.py" for n in (
     "_record_dialog", "_system_builder_base", "climate_preset_builder", "culture_builder",
     "economy_builder", "encyclopedia_widget", "enhanced_star_system_builder", "faction_builder",
     "fauna_builder", "filter_sort_widget", "flora_builder", "government_builder",
@@ -80,10 +94,15 @@ def old_project():
     return _v1_project_dir()
 
 
-def test_a_project_from_before_the_piece_shows_and_saves_unchanged(app, old_project):
+def test_a_project_from_before_the_piece_shows_and_saves_unchanged(app, old_project,
+                                                                   monkeypatch):
     """Display only: open an old project on the restyled Write screen, save,
-    reopen; every chapter file is byte-for-byte what it was."""
+    reopen; every chapter file is byte-for-byte what it was. LanguageTool is
+    not started (9.1: this test started a real server), and the editor is
+    closed and deleted before the test ends, not left half-closed."""
     import shutil
+    from src.utils.proofing import LanguageToolEngine
+    monkeypatch.setattr(LanguageToolEngine, "ensure_started", lambda self: False)
     from src.models.project import WriterProject
     from src.ui.manuscript_editor import ManuscriptEditor
     d, path = old_project
@@ -100,7 +119,13 @@ def test_a_project_from_before_the_piece_shows_and_saves_unchanged(app, old_proj
     again = WriterProject.load_project(str(path))
     assert {f: f.read_bytes() for f in files} == before
     assert len(again.manuscript.chapters) == len(p.manuscript.chapters)
+    w.close()
     w.deleteLater()
+    from PyQt6.QtCore import QEvent
+    from src.ui import background
+    background.wait_all(10000)
+    app.processEvents()
+    app.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)   # deleted now, not later
     shutil.rmtree(d)
 
 

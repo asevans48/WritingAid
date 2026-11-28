@@ -42,6 +42,17 @@ def corrections(paragraph: str) -> List[Dict[str, Any]]:
     return list(_entries.get(key(paragraph), ()))
 
 
+def shown(paragraph: str, c: Dict[str, Any]) -> bool:
+    """Whether a stored correction is still shown. Those stored before P.5
+    that only add commas, or punctuation already there, stay in the file
+    but are no longer shown (``proofread.style_only``)."""
+    try:
+        from src.ai.proofread import style_only
+        return not style_only(paragraph, int(c["s"]), int(c["e"]), str(c.get("r") or ""))
+    except Exception:
+        return True
+
+
 def put(paragraph: str, found: List[Dict[str, Any]], model: str = "") -> None:
     """``found``: [{"s", "e", "t", "r", "w"}] (start, end, the words, the
     correction, why), offsets within the paragraph."""
@@ -65,7 +76,7 @@ def issues_for(paragraph: str) -> list:
     for c in found:
         try:
             s, e = int(c["s"]), int(c["e"])
-            if paragraph[s:e] != c["t"]:
+            if paragraph[s:e] != c["t"] or not shown(paragraph, c):
                 continue
             out.append(GrammarIssue(s, e, c["t"], (c.get("w") or "Possible error") + by,
                                     [c["r"]] if c.get("r") else [], RULE_ID, "model"))

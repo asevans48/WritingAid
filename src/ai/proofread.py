@@ -11,7 +11,9 @@ and a correction is kept only if:
 * it doesn't change a name or a word from the project (characters, places,
   the dictionary, allowed words);
 * inside dialogue, it corrects a misspelling or a doubled word and nothing
-  else, so speech quirks and dialect are left to the writer.
+  else, so speech quirks and dialect are left to the writer;
+* it isn't punctuation the text already has beside the words, or only
+  commas added or taken away (optional in fiction; P.5).
 
 Kept corrections go to ``proof_store``; the editor's grammar check reads
 them, so they show as ordinary grammar flags with the model named as the
@@ -106,9 +108,50 @@ def narrow(original: str, corrected: str) -> Optional[Tuple[int, int, str]]:
     return o[a][0], o[b - 1][1], replacement
 
 
+_PUNCT = ",.;:!?…"
+
+
+def already_there(paragraph: str, start: int, end: int, replacement: str) -> bool:
+    """The correction adds punctuation the text already has beside the
+    words ("know" → "know." before a full stop): the model quoted the words
+    without their punctuation, then "corrected" them (P.5)."""
+    core = _plain(paragraph[start:end])
+    rep = _plain(replacement)
+    if rep.startswith(core) and len(rep) > len(core):
+        tail = rep[len(core):]
+        if all(c in _PUNCT for c in tail) and _plain(paragraph[end:]).startswith(tail):
+            return True
+    if rep.endswith(core) and len(rep) > len(core):
+        head = rep[:len(rep) - len(core)].rstrip()
+        if head and all(c in _PUNCT for c in head) \
+                and _plain(paragraph[:start]).rstrip().endswith(head):
+            return True
+    return False
+
+
+def commas_only(paragraph: str, start: int, end: int, replacement: str) -> bool:
+    """The correction only adds or takes away commas (a comma after an
+    introductory phrase, before "and"): optional in fiction, the writer's
+    choice, not a definite error (P.5). Moving a stray space ("word , next")
+    keeps the commas and is not this."""
+    original = paragraph[start:end]
+    if original.count(",") == replacement.count(","):
+        return False
+    strip = lambda t: " ".join(t.replace(",", " ").split())
+    return strip(original) == strip(replacement)
+
+
+def style_only(paragraph: str, start: int, end: int, replacement: str) -> bool:
+    """Not a correction to show: punctuation already there, or commas only."""
+    return (already_there(paragraph, start, end, replacement)
+            or commas_only(paragraph, start, end, replacement))
+
+
 def keep(paragraph: str, start: int, end: int, replacement: str,
          is_known: Callable[[str], bool], protected: Set[str]) -> bool:
     """Whether a narrowed correction may be shown (see the module notes)."""
+    if style_only(paragraph, start, end, replacement):
+        return False
     words = [_word(t) for t in paragraph[start:end].split()]
     words = [w for w in words if w]
     new = [_word(t) for t in replacement.split()]
@@ -224,7 +267,7 @@ def add_findings(result: Any, llm: Any, text: str, ctx: Any, compact: bool = Fal
     for para in text.split("\n"):
         for c in proof_store.corrections(para) if para.strip() else ():
             s, e = pos + c["s"], pos + c["e"]
-            if text[s:e] != c["t"]:
+            if text[s:e] != c["t"] or not proof_store.shown(para, c):
                 continue
             over = [i for i in result.items if i.start < e and s < i.end]
             if over:                                   # a rule already flags these words

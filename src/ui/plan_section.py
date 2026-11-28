@@ -78,7 +78,8 @@ def scene_line(issues: Any, comp: Any, index: int) -> str:
         why = "your choice" if m.source == "yours" else "no planned event shares its words"
         return (f"<br><span style='color:{PALETTE['warning_ink']}'>Not in the plan</span>"
                 f"<span style='color:{PALETTE['ink_faint']}'> ({why})</span>{change}")
-    labels = "; ".join(_e(comp.event(i).label) for i in m.event_ids if comp.event(i))
+    from src.ui.kind_html import mine                     # F.15: the writer's own words
+    labels = "; ".join(mine(_e(comp.event(i).label)) for i in m.event_ids if comp.event(i))
     how = "yours" if m.source == "yours" else "suggested"
     return (f"<br><span style='color:{PALETTE['ink_soft']}'>Plan: {labels}</span>"
             f"<span style='color:{PALETTE['ink_faint']}'> ({how})</span>{change}")
@@ -91,7 +92,8 @@ def after_html(comp: Any) -> str:
     if not comp.missing:
         return (f"<div style='color:{PALETTE['success_ink']}'>Every planned event has a "
                 "scene.</div>")
-    rows = "".join(f"<li>{_e(e.label)}</li>" for e in comp.missing)
+    from src.ui.kind_html import mine                     # F.15: the writer's own words
+    rows = "".join(f"<li>{mine(_e(e.label))}</li>" for e in comp.missing)
     return (f"<div style='color:{PALETTE['warning_ink']}; font-weight:bold'>Planned, not "
             f"found in the draft ({len(comp.missing)}):</div><ul style='margin-top:2px'>"
             f"{rows}</ul><div style='color:{PALETTE['ink_faint']}'>Matched by shared names "

@@ -42,7 +42,7 @@ def _consistency_groups(ctx: CheckContext):
             pass
         names += list(getattr(getattr(project, "dictionary", None), "words", None) or [])
         book = ctx.book
-        chapters = [(ch.id, ch.title or f"Chapter {ch.number}", book.texts.get(ch.id, ""))
+        chapters = [(ch.id, ch.title or f"Chapter {ch.number}", book.prose(ch.id))   # F.15
                     for ch in book.chapters]
         return ConsistencyChecker(chapters, names).run()
     return ctx.book.lazy("consistency", make)

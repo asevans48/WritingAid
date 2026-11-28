@@ -37,7 +37,8 @@ class FlagChatDialog(QDialog):
         self.versions: list = []
         self._chat_worker = None
         self.setWindowTitle("Ask about this")
-        self.resize(640, 560)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 640, 560)
         self._build()
 
     def _build(self):

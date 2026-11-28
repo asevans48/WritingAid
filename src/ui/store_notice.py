@@ -26,11 +26,27 @@ def install(parent: QWidget) -> None:
     bridge = _StoreNotice(parent)
     bridge.notice.connect(lambda message: _show(parent, message))
     _bridge = bridge                       # keep it alive with the window
-    safe_store.set_notifier(bridge.notice.emit)
+    emit = bridge.notice.emit
+    safe_store.set_notifier(emit)
+
+    def gone(*_a) -> None:
+        """The window is closing: stop sending it notices (a notice shown over a
+        deleted window aborts Qt). Later notices wait, as before install."""
+        global _bridge
+        if _bridge is bridge:
+            _bridge = None
+            safe_store.set_notifier(None)
+    parent.destroyed.connect(gone)
 
 
 def _show(parent: QWidget, message: str) -> None:
     try:
+        from PyQt6 import sip
+        from PyQt6.QtWidgets import QApplication
+        if (QApplication.instance() is None   # no app left (shutting down): a box would abort
+                or sip.isdeleted(parent)):   # closed meanwhile: nothing to show it over
+            print(f"[store-notice] {message}")
+            return
         box = QMessageBox(parent)
         box.setIcon(QMessageBox.Icon.Warning)
         box.setWindowTitle("A saved file could not be read")

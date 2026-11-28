@@ -26,6 +26,7 @@ from src.ui.styles import SYSTEM_FONT
 from src.ui import notify  # quiet messages (D.9)
 from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON, compact_button, plain, plain_qss, text_style  # shared parts (U.1, D.8)
 from src.ui.ui_kit import ElidedLabel, grow_with_text  # U.3a
+from src.ui.ui_kit import flow_row, scroll_dialog  # U.3b
 
 
 class AnnotationMarginArea(QWidget):
@@ -365,6 +366,7 @@ class ChapterEditor(QWidget):
         self.checks_menu.addAction("Style issues panel…", self._open_style_panel)
         self.checks_menu.addAction("Check consistency (names, spellings)…",
                                    self.consistency_requested.emit)
+        from src.ui import final_sweep; final_sweep.add_to_checks_menu(self)   # 9.1
         self.checks_btn.setMenu(self.checks_menu)
         toolbar.addWidget(self.checks_btn)
         # Initial state: spelling, grammar, overuse on; style off.
@@ -1247,6 +1249,7 @@ class ChapterEditor(QWidget):
     def _populate_chapter_fields(self):
         # Load plain text content (now with Markdown formatting)
         self.editor.setPlainText(self.chapter.content)
+        from src.ui import source_links_ui; source_links_ui.attach(self)   # F.7: links follow the text
         # Load chapter planning data (separate from content)
         planning_data = {
             'outline': self.chapter.planning.outline or self.chapter.plan,  # Fall back to legacy plan
@@ -1314,8 +1317,9 @@ class ChapterEditor(QWidget):
             self.readability_label.setToolTip("")
             return
         color = PALETTE["success_ink" if r.fk_grade <= 9 else "warning_ink" if r.fk_grade <= 12 else "error_ink"]
+        from src.models.project_kind import say                    # F.1: "Episode: FK grade"
         self.readability_label.setText(
-            f"{scope}: FK grade <b style='color:{color}'>{r.fk_grade:.1f}</b> · "
+            f"{say(self.project, scope)}: FK grade <b style='color:{color}'>{r.fk_grade:.1f}</b> · "
             f"Reading ease <b>{r.reading_ease:.0f}</b> ({r.ease_label})")
         self.readability_label.setToolTip(
             f"Flesch-Kincaid grade level {r.fk_grade:.1f} ({r.grade_label} reading level)\n"
@@ -1340,7 +1344,8 @@ class ChapterEditor(QWidget):
         text = self.editor.toPlainText()
         words = len([w for w in text.split() if w])
         self.chapter.word_count = words
-        self.word_count_label.setText(f"Words: {words}")
+        from src.ui import runtime_ui                       # F.3: minutes (a Novel: as before)
+        self.word_count_label.setText(runtime_ui.words_text(self, words))
         self.word_count_changed.emit(words)
 
     def _change_font_family(self, family: str):
@@ -2430,6 +2435,9 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
     def _edit_annotation(self, annotation: Annotation):
         """Edit an annotation."""
+        from src.ui import source_links_ui                                 # F.7: a link opens its source
+        if source_links_ui.open_link(self, annotation):
+            return
         dialog = AnnotationDialog(
             annotation=annotation,
             line_number=annotation.line_number,
@@ -2530,7 +2538,10 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         cursor.setCharFormat(fmt)
 
         # Highlight annotated lines
+        from src.data import source_links                                  # F.7: drawn on their words instead
         for annotation in self.chapter.annotations:
+            if source_links.is_link(annotation) and source_links.applies(self.project):
+                continue
             cursor = QTextCursor(self.editor.document())
             cursor.movePosition(QTextCursor.MoveOperation.Start)
             cursor.movePosition(QTextCursor.MoveOperation.Down, QTextCursor.MoveMode.MoveAnchor, annotation.line_number - 1)
@@ -2824,6 +2835,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         # that's intentional.
         self.chapter.content = new_content
         self.chapter.word_count = len(new_content.split()) if new_content else 0
+        from src.ui import source_links_ui; source_links_ui.settle(self)   # F.7: links take their words
 
         # Save planning data (separate from content)
         try:
@@ -3260,6 +3272,7 @@ class ManuscriptEditor(QWidget):
         bulk_cut_action.triggered.connect(self._open_bulk_cut_chapters)
 
         from src.ui import manuscript_tree; manuscript_tree.add_move_menu(self, menu)  # D.10: Move to ▸
+        from src.ui.video_studio import chapter_video_ui; chapter_video_ui.add_to_chapter_menu(self, menu)  # F.10: ▶ Add a video…
         menu.exec(self.chapter_list.mapToGlobal(position))
 
     def _get_context_chapter(self):
@@ -4059,7 +4072,8 @@ class ManuscriptEditor(QWidget):
 
         total = sum(chapter.word_count for chapter in self.manuscript.chapters)
         self.manuscript.total_word_count = total
-        self.total_word_count_label.setText(f"Total: {total:,}")   # D.13: beside Words
+        from src.ui import runtime_ui                       # D.13: beside Words; F.3: minutes
+        self.total_word_count_label.setText(runtime_ui.total_text(self, total))
 
     def load_manuscript(self, manuscript: Manuscript):
         """Load manuscript into editor."""
@@ -5260,6 +5274,7 @@ class AdvancedSearchDialog(QDialog):
             cb.setChecked(True)
             self.type_checkboxes[type_id] = cb
             filter_layout.addWidget(cb)
+        flow_row(filter_layout, keep_right=False)  # the types wrap when narrow (U.3b)
 
         layout.addWidget(filter_group)
 
@@ -5305,6 +5320,7 @@ class AdvancedSearchDialog(QDialog):
         button_layout.addWidget(close_btn)
 
         layout.addLayout(button_layout)
+        scroll_dialog(self, 800, 600)          # fits a small screen (U.3b)
 
     def _init_rag(self):
         """Initialize RAG system."""

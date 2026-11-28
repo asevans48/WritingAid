@@ -163,7 +163,10 @@ def on_link(grader, url: str) -> None:
                 issues.show_requested.emit(parsed[0], parsed[1], 0)
             return
         _, action, key = (url.split(":", 2) + ["", ""])[:3]
-        if action == "copy":
+        if action.startswith("claims-"):           # F.8: the claims report's links
+            from src.ui import claims_report_ui
+            claims_report_ui.on_link(grader, action)
+        elif action == "copy":
             _copy(grader, key)
         elif action in ("again", "old"):      # "old": a link from before D.11 runs it again
             ce = _chapter_editor(grader)

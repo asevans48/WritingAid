@@ -22,7 +22,10 @@ A short menu, built from parts; every entry of the old menu is still in it.
 * **Look Up Context ▸** as before.
 * **More ▸:** 📝 Note or scene break ▸ (Add Annotation, View Annotations
   when the line has some, and Scene break here / Remove scene break, 7.4),
-  Heading Style (with a selection) and Text to Speech.
+  Heading Style (with a selection) and Text to Speech; in a Video series
+  or a Podcast also 🎬 Cue or speaker ▸ (F.4).
+* **🔗 Source ▸** (a true story only, F.7): with a highlight, point it at a
+  source or a new one; on linked words, Open or Unlink their source.
 
 Every action calls the same method as before. Order and grouping only.
 """
@@ -75,7 +78,9 @@ def build(ce: Any, position) -> QMenu:
         expand.triggered.connect(on_target(ce._expand_selection))
     if selected:
         _add_thesaurus(ce, menu, selected.strip())
-    if selected or sentence:
+    from src.ui import source_links_ui              # F.7: a true story's 🔗 Source ▸
+    linked = source_links_ui.add_to_menu(ce, menu, position)
+    if selected or sentence or linked is not None:
         menu.addSeparator()
 
     # 3. Editing.
@@ -120,6 +125,8 @@ def build(ce: Any, position) -> QMenu:
         marks.addAction(f"📋 View Annotations ({len(notes)})").triggered.connect(
             lambda _=False, n=line_number: ce._on_margin_clicked(n))
     scene_marks_ui.add_to_menu(ce, marks, position)
+    from src.ui import script_marks_ui              # F.4: a script's cues and speakers
+    script_marks_ui.add_to_menu(ce, more, position)
     if selected:
         heading = more.addMenu("Heading Style")
         for level in ["Normal", "Heading 1", "Heading 2", "Heading 3"]:

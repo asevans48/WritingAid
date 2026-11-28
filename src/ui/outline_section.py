@@ -99,6 +99,7 @@ def html(issues: Any, chapter_report: Any, text: Optional[str]) -> str:
     reading = sr.per_scene(digest, scenes)
     rated = sr.tension(project, chapter_report.chapter_id, text)
     marks = scene_marks_ui._resolved(issues, chapter_report, text)
+    from src.ui import hook_report_ui                                         # F.6: minutes
     rows = []
     for index, s in enumerate(scenes):
         place = SimpleNamespace(chapter_id=chapter_report.chapter_id, text=s.opening,
@@ -106,7 +107,7 @@ def html(issues: Any, chapter_report: Any, text: Optional[str]) -> str:
         rows.append(f"<li style='margin-bottom:3px'><a href='{issues._link('show', place)}'>"
                     f"“{_e(s.opening)}…”</a>"
                     f"{scene_marks_ui.row_html(issues, chapter_report, text, s, marks)}<br><span style='color:{PALETTE['ink_faint']}'>"
-                    f"{_e(ro.describe(s))}</span>"
+                    f"{_e(ro.describe(s))}{_e(hook_report_ui.scene_time(project, text, s))}</span>"
                     f"{_reading_html(reading[index])}{_tension_html(rated, index)}"
                     f"{plan_section.scene_line(issues, comp, index)}</li>")
     note = ("" if len(scenes) > 1 else

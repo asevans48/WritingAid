@@ -6,6 +6,10 @@
     venv/bin/python scripts/measure_misses.py --model --limit 6 --cases 8   # a quick sample
     venv/bin/python scripts/measure_misses.py --model --editor --limit 3 --cases 4
 
+LanguageTool is used when it is installed, as in the app (P.5);
+``--no-languagetool`` leaves it out, for a comparison with the built-in
+rules alone.
+
 With a model on this machine a full run takes hours (about four requests a
 passage and three a story case); it prints its progress, and ``--limit`` and
 ``--cases`` take a sample.
@@ -157,8 +161,9 @@ def score_errors(passages: List[Dict[str, Any]], llm=None) -> Dict[str, Any]:
         for i in clean_live:                   # what they were, to see where false alarms come from
             source = "the model" if "found by the model" in (i.reason or "") else (
                 "a rule the model kept" if i.verdict == "problem" else "a rule")
-            if len(clean_examples) < 12:
-                clean_examples.append(f"“{i.text[:40]}” ({source}: {(i.reason or '')[:60]})")
+            example = f"“{i.text[:40]}” ({source}: {(i.reason or '')[:60]})"
+            if len(clean_examples) < 12 and example not in clean_examples:   # each once
+                clean_examples.append(example)
         clean_words += len(ps["clean"].split())
         if llm is not None:
             print(f"  proofread {n + 1}/{len(passages)} ({time.strftime('%H:%M:%S')})",
@@ -400,12 +405,14 @@ def run(rounds: int = 5, languagetool: bool = False, llm=None,
     sys.path.insert(0, str(ROOT))
     sys.path.insert(0, str(ROOT / "scripts"))
     from src.ai import readiness as rd
-    if not languagetool:
-        rd.Scanner._languagetool_ready = staticmethod(lambda: False)
-    else:
+    from src.utils import spelling_auto
+    spelling_auto.set_for_session("auto")     # what a new project gets (P.5)
+    if languagetool:
         from src.utils.proofing import LanguageToolEngine
-        LanguageToolEngine.get().ensure_started()
-        rd.Scanner._languagetool_ready = staticmethod(lambda: True)
+        languagetool = LanguageToolEngine.get().ensure_started()   # say so if it didn't start
+        if not languagetool:
+            print("LanguageTool did not start; measuring without it.")
+    rd.Scanner._languagetool_ready = staticmethod(lambda: bool(languagetool))
     ngrams = bool(languagetool) and LanguageToolEngine.get().ngrams
     passages = seeded_passages(rounds)
     if limit:
@@ -428,7 +435,10 @@ def main(argv: List[str]) -> int:
     ap = argparse.ArgumentParser(description="Count what the readiness check misses.")
     ap.add_argument("--model", action="store_true", help="also with the configured model")
     ap.add_argument("--rounds", type=int, default=5, help="seeded copies of each passage")
-    ap.add_argument("--languagetool", action="store_true", help="include LanguageTool")
+    ap.add_argument("--languagetool", action="store_true",
+                    help="include LanguageTool (the default when it is installed, as in the app)")
+    ap.add_argument("--no-languagetool", action="store_true",
+                    help="the built-in grammar rules only, even when LanguageTool is installed")
     ap.add_argument("--limit", type=int, help="only this many passages (a sample)")
     ap.add_argument("--cases", type=int, help="only this many story cases (a sample)")
     ap.add_argument("--editor", action="store_true",
@@ -437,9 +447,14 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--no-ngrams", action="store_true",
                     help="LanguageTool without its n-gram data, even when installed (P.6)")
     args = ap.parse_args(argv)
+    # The app uses LanguageTool whenever it is installed (decision 6), so the
+    # measurement does too (P.5: the 27 Nov run left it out because this was
+    # opt-in). Never downloaded here: only an installed copy is used.
+    lt_cache = Path(os.environ.get("LTP_PATH") or Path.home() / ".cache" / "language_tool_python")
+    args.languagetool = (args.languagetool or _languagetool_installed(lt_cache)) \
+        and not args.no_languagetool
     # LanguageTool's program and n-gram data are not the writer's work: keep
     # using the installed copies when HOME moves to a throwaway folder.
-    lt_cache = Path.home() / ".cache" / "language_tool_python"
     if args.languagetool and lt_cache.is_dir():
         os.environ.setdefault("LTP_PATH", str(lt_cache))
     if args.no_ngrams:
@@ -462,6 +477,17 @@ def main(argv: List[str]) -> int:
         print(f"Wrote {OUT_MD.relative_to(ROOT)} and {OUT_JSON.relative_to(ROOT)}")
     sys.stdout.flush()
     return 0
+
+
+def _languagetool_installed(cache: Path) -> bool:
+    """Java, the Python package and a downloaded LanguageTool program."""
+    import shutil
+    try:
+        import language_tool_python  # noqa: F401
+    except Exception:
+        return False
+    return bool(shutil.which("java")) and cache.is_dir() and any(
+        p.is_dir() and p.name.startswith("LanguageTool") for p in cache.iterdir())
 
 
 def _without_ngrams() -> None:

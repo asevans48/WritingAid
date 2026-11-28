@@ -7,6 +7,18 @@ from src.ai.readiness import CheckContext, CheckOutput, Item, NOT_APPLICABLE, St
 TYPICAL_CHAPTER = (2_000, 5_000)        # words; a common guide, not a rule
 
 
+def _length_depends(ctx: CheckContext) -> str:
+    """The genre's figures, and (F.3) the pace and targets for a kind other
+    than Novel ("" for a Novel, so its cache keys are as before)."""
+    from src.data import runtime
+    return genre_baseline.depends(ctx) + runtime.fingerprint(ctx.project)
+
+
+def _book_depends(ctx) -> str:
+    from src.data import runtime
+    return runtime.fingerprint(ctx.project)
+
+
 def _genre(ctx: CheckContext):
     from src.ai.chapter_analysis_agent import resolve_genre_profile
     text = getattr(getattr(ctx.project, "prose_profile", None), "genre", "") or ctx.genre or ""
@@ -66,11 +78,16 @@ def _published_bands(ctx: CheckContext, genre):
 
 
 @check(name="chapter_length", stage="structure", label="Chapter length", counts=False, judge=False,
-       version=2, weight=0, depends=genre_baseline.depends,
+       version=2, weight=0, depends=_length_depends,
        description="The chapter's length beside what is common (in published books of the "
                    "genre, when the app has figures for it). Information only: never a pass "
                    "or a fail.")
 def chapter_length(ctx: CheckContext) -> CheckOutput:
+    from src.data import runtime
+    if runtime.applies(ctx.project):             # F.3: minutes or words beside the target
+        m, message = runtime.chapter_note(ctx.project, ctx.words,
+                                          runtime.timed_words(ctx.project, ctx.text))
+        return CheckOutput(status=Status.INFO, measure=round(m, 1), message=message)
     published = genre_baseline.usable(ctx.genre or "", "chapter_length")
     low, high = ((int(round(published.low, -1)), int(round(published.high, -1))) if published
                  else TYPICAL_CHAPTER)
@@ -89,10 +106,17 @@ def chapter_length(ctx: CheckContext) -> CheckOutput:
 
 
 @check(name="manuscript_length", stage="structure", label="Manuscript length", level="book",
-       counts=False, version=1, weight=0,
+       counts=False, version=1, weight=0, depends=_book_depends,
        description="The manuscript's length beside what is typical for its genre and "
                    "publishing route. Information only.")
 def manuscript_length(ctx: CheckContext) -> CheckOutput:
+    from src.data import runtime
+    if runtime.applies(ctx.project):             # F.3: beside the writer's target
+        texts = ctx.book.texts.values()
+        words = sum(len(t.split()) for t in texts)
+        m, message = runtime.manuscript_note(
+            ctx.project, words, sum(runtime.timed_words(ctx.project, t) for t in texts))
+        return CheckOutput(status=Status.INFO, measure=round(m, 1), message=message)
     from src.data.publishing_goal import publishing_goal
     goal = publishing_goal(ctx.project, ctx.scope)
     return CheckOutput(status=Status.INFO, measure=float(ctx.book.words()),

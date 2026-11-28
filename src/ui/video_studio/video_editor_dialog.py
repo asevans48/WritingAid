@@ -31,7 +31,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.video_studio.models import VoiceoverSegment
-from src.ui.ui_kit import confirm_delete  # D.14
+from src.ui.ui_kit import PALETTE, confirm_delete  # D.14
 from src.video_studio.stitcher import (
     ffmpeg_available, mix_voiceover_segments, mux_audio,
 )
@@ -179,7 +179,7 @@ class VideoEditorDialog(QDialog):
             "keeps its own audio; voiceover takes mix over the top "
             "at the offset you set. Export saves a muxed copy.")
         header.setWordWrap(True)
-        header.setStyleSheet("color: #475569; font-size: 11px;")
+        header.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         outer.addWidget(header)
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
@@ -216,7 +216,7 @@ class VideoEditorDialog(QDialog):
         self._position_label = QLabel("0.00 / "
                                       f"{self._video_duration_seconds:.2f} s")
         self._position_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         controls.addWidget(self._position_label)
         controls.addStretch()
         self._read_prose_btn = QPushButton("📖 Read chapter prose")
@@ -377,7 +377,7 @@ class VideoEditorDialog(QDialog):
         self._status_label = QLabel(
             f"Video duration: {self._video_duration_seconds:.2f} s")
         self._status_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         right_v.addWidget(self._status_label)
         right_v.addStretch()
         right.setWidget(right_inner)

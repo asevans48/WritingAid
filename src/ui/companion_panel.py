@@ -309,8 +309,9 @@ class CompanionPanel(QWidget):
         number = getattr(chapter, "number", "") or ""
         title = getattr(chapter, "title", "") or ""
         words = len(self.chapter_text.split())
-        name = " — ".join(p for p in (f"Chapter {number}" if number else "", title) if p)
-        self.chapter_label.setText(f"📖 {html.escape(name or 'This chapter')}"
+        from src.models.project_kind import say         # F.1: the project's words
+        name = " — ".join(p for p in (say(None, f"Chapter {number}") if number else "", title) if p)
+        self.chapter_label.setText(f"📖 {html.escape(name or say(None, 'This chapter'))}"
                                    f"<span style='color:{PALETTE['ink_faint']};font-weight:normal;"
                                    f"font-size:10px'> · {words:,} words</span>"
                                    + self._stage_html(chapter))
@@ -337,7 +338,7 @@ class CompanionPanel(QWidget):
     def set_left_off(self, brief) -> None:
         items = "".join(f"<li>{html.escape(l)}</li>" for l in brief.lines)
         self.left_off_label.setText(f"<ul style='margin-left:-20px'>{items}</ul>" if items else
-                                    "<i>First time in this chapter — happy writing.</i>")
+                                    _say_kind("<i>First time in this chapter — happy writing.</i>"))
         self.recap_label.setText("")
 
     def set_recap(self, recap: str) -> None:
@@ -1170,3 +1171,9 @@ class CompanionController(QObject):
     def _style_sheet_learned(self, message: str) -> None:
         self.panel.refresh_style_sheet(message)
         self.ce.content_changed.emit()
+
+
+def _say_kind(text: str) -> str:
+    """The open project's words (F.15); a Novel's text is unchanged."""
+    from src.models.project_kind import say
+    return say(None, text)

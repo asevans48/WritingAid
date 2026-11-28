@@ -10,7 +10,9 @@ look (plain buttons)::
 * **Review:** ✓ Checks ▾, 🔊 Read Aloud and 🔍 Analyze ▾ (from the bottom row).
 * **Insert:** 📝 Annotation (click adds, Ctrl+Shift+N; its arrow lists them),
   📋 View annotations, and 🎬 Scene break here / Remove scene break at the
-  text cursor (7.4's marker; the right-click entry is unchanged).
+  text cursor (7.4's marker; the right-click entry is unchanged). In a
+  Video series or a Podcast the 📝 arrow also has 🎬 Cue or speaker ▸
+  (F.4; Ctrl+Shift+K opens it at the cursor).
 * **Draft:** Editing: [manuscript or draft], 📚 Manuscript ▾ (was "Drafts
   ▾") and ⇅ Split View (the top row's), then 📄 Chapter ▾ (was "This
   chapter:" 📄 Draft ▾, the bottom row's). Same menus, same entries.
@@ -434,6 +436,9 @@ def _build(ce: Any) -> Ribbon:
             ce.view_annotations_btn = vbtn
     ce.scene_break_btn = _scene_button(ce, ribbon)
     ribbon.add(INSERT, ce.scene_break_btn, separate=True)
+    from src.ui import script_marks_ui              # F.4: cues and speakers (a script only)
+    script_marks_ui.add_to_insert(ce, annotations_btn.menu() if annotations_btn else None)
+    script_marks_ui.install(ce)
 
     # Draft: this chapter's 📄 Chapter ▾ (was "📄 Draft ▾" after "This
     # chapter:"; D.13b: the name says it). The manuscript's controls join

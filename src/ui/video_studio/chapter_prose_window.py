@@ -32,7 +32,7 @@ from PyQt6.QtWidgets import (
     QMessageBox, QPlainTextEdit, QPushButton, QSpinBox,
     QVBoxLayout, QWidget,
 )
-from src.ui.ui_kit import compact_button  # narrow buttons show their symbol
+from src.ui.ui_kit import PALETTE, compact_button  # narrow buttons show their symbol
 
 
 class ChapterProseWindow(QDialog):
@@ -204,7 +204,7 @@ class ChapterProseWindow(QDialog):
         bottom_row = QHBoxLayout()
         self._status_label = QLabel("")
         self._status_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         bottom_row.addWidget(self._status_label, stretch=1)
         self._save_btn = QPushButton("💾 Save  (Cmd/Ctrl+S)")
         self._save_btn.setToolTip(

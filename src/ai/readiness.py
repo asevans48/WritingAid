@@ -308,9 +308,16 @@ def _load_checks() -> None:
     import src.ai.readiness_checks  # noqa: F401 — registers the checks
 
 
-def checks_for(stage: Optional[str] = None, level: Optional[str] = None) -> List[CheckSpec]:
+def checks_for(stage: Optional[str] = None, level: Optional[str] = None,
+               project: Any = None) -> List[CheckSpec]:
+    """The registered checks, in stage order; with ``project``, those it has
+    switched on (F.2: its kind's starting switches and the writer's own)."""
     _load_checks()
     specs = list(REGISTRY.values())
+    if project is not None:
+        from src.data import kind_checks
+        off = kind_checks.readiness_off(project)
+        specs = [s for s in specs if s.name not in off]
     specs.sort(key=lambda s: (STAGES.index(s.stage) if s.stage in STAGES else len(STAGES)))
     return [s for s in specs if (stage is None or s.stage == stage)
             and (level is None or s.level == level)]
@@ -336,10 +343,11 @@ class Scanner:
             kept = sorted(kept_kinds(project))
         except Exception:
             pass
-        from src.utils import spelling_varieties
+        from src.utils import spelling_auto, spelling_varieties
         self.vocabulary_hash = _hash("\n".join(sorted(words) + ["--"] + sorted(names) + ["--"]
                                                + allowed_words(project) + ["--"] + kept
-                                               + ["--", str(spelling_varieties.current())]))
+                                               + ["--", str(spelling_varieties.current())]
+                                               + [spelling_auto.signature(project)]))
         self.languagetool = self._languagetool_ready() if languagetool is None else languagetool
         from src.utils import proof_store
         proof_store.load(project)        # a model's stored corrections show as grammar flags
@@ -390,6 +398,16 @@ class Book:
                                    for ch in self.chapters))
         self._cache: Dict[str, Any] = {}
 
+    def prose(self, chapter_id: str) -> str:
+        """The text the book-wide scans read (F.15, F.4 (d)): a script's cues,
+        speaker labels and headings blanked, the same length (so offsets
+        still point at the same words), as the per-chapter checks read it.
+        A Novel's text as stored."""
+        def make():
+            from src.data import script_marks
+            return script_marks.mask(self.project, self.texts.get(chapter_id, ""))
+        return self.lazy(("prose", chapter_id), make)
+
     def lazy(self, key, make):
         if key not in self._cache:
             self._cache[key] = make()
@@ -417,6 +435,8 @@ class Book:
 class CheckContext:
     def __init__(self, project, scope, chapter, text, *, is_opening, route, genre,
                  llm=None, scanner: Optional[Scanner] = None, book: Optional[Book] = None):
+        from src.data import script_marks          # F.4: a script's cues are not prose
+        text = script_marks.mask(project, text)
         self.project, self.scope, self.chapter, self.text = project, scope, chapter, text
         self.words = len(text.split())
         self.is_opening, self.route, self.genre, self.llm = is_opening, route, genre, llm
@@ -643,9 +663,18 @@ def _finish(spec: CheckSpec, raw: CheckResult, words: int, dismissed: set,
     return r
 
 
-def _context_fingerprint(route: str, genre: str, is_opening: bool, scanner: Scanner) -> str:
+def _marks_key(project) -> str:
+    """The speakers a script's checks skip (F.4): "" for a Novel."""
+    from src.data import script_marks
+    return script_marks.fingerprint(project)
+
+
+def _context_fingerprint(route: str, genre: str, is_opening: bool, scanner: Scanner,
+                         kind: str = "") -> str:
+    # ``kind``: "" for a Novel (F.2), so a Novel's results keep their keys.
     return _hash("|".join([route, genre, str(is_opening), str(THRESHOLDS_VERSION),
-                           scanner.vocabulary_hash, f"lt={scanner.languagetool}"]))
+                           scanner.vocabulary_hash, f"lt={scanner.languagetool}"]
+                          + ([kind] if kind else [])))
 
 
 def _scope_of(project, chapter) -> Optional[str]:
@@ -687,10 +716,14 @@ def chapter_report(project, chapter, *, scope=_UNSET, text=None, llm=None, use_c
     dismissed = rs.dismissed_keys(project) if _dismissed is None else _dismissed
     if book is None:
         book = Book(project, scope, {chapter.id: text})
+    from src.data import kind_checks                     # F.2: the kind's genre figures
+    genre = kind_checks.genre_for(project, _goal.genre)
     ctx = CheckContext(project, scope, chapter, text, is_opening=is_opening,
-                       route=_goal.route, genre=_goal.genre, llm=llm, scanner=scanner, book=book)
+                       route=_goal.route, genre=genre, llm=llm, scanner=scanner, book=book)
     t_hash = text_hash(text)
-    fingerprint = _context_fingerprint(_goal.route, _goal.genre, is_opening, scanner)
+    fingerprint = _context_fingerprint(_goal.route, genre, is_opening, scanner,
+                                       kind_checks.fingerprint(project)
+                                       + _marks_key(project))          # F.4 ("" for a Novel)
     tier = "scan" if llm is None else f"model:{getattr(llm, 'model', '') or 'model'}"
     stored = rs.stored_chapter(project, scope, chapter.id) if use_cache else {}
     stored_results = stored.get("results") if isinstance(stored.get("results"), dict) else {}
@@ -704,7 +737,7 @@ def chapter_report(project, chapter, *, scope=_UNSET, text=None, llm=None, use_c
     model_failed = False
     to_judge: List[CheckSpec] = []
     keys: Dict[str, Tuple[str, str]] = {}
-    for spec in checks_for(level="chapter"):
+    for spec in checks_for(level="chapter", project=project):
         if checks is not None and spec.name not in checks:
             continue
         base = [t_hash, spec.name, str(spec.version), fingerprint] + (
@@ -784,14 +817,23 @@ def _judge_chapter(project, scope, text, llm, specs, raws, ctx, keys, fresh) -> 
     for spec in specs:
         if raws.get(spec.name) is not None and raws[spec.name].status != Status.COULD_NOT_CHECK:
             by_stage.setdefault(spec.stage, []).append(spec)
-    tier = f"model:{getattr(llm, 'model', '') or 'model'}"
+    from src.ai import voice_llm            # V.6: voice checks to the Voice profiling model
+    batches = voice_llm.batches(by_stage, llm)
     all_ok = True
-    for stage, stage_specs in by_stage.items():
+    for stage, stage_specs, judge in batches:
+        small = compact
+        if judge is not llm:
+            try:
+                from src.ai.chapter_analysis_agent import is_local_llm
+                small = bool(is_local_llm(judge))
+            except Exception:
+                small = False
+        tier = f"model:{getattr(judge, 'model', '') or 'model'}"
         results = [(spec, raws[spec.name]) for spec in stage_specs]
         with_items = [(sp, r) for sp, r in results if any(i.end > i.start for i in r.items)]
         ok = True
         if with_items:
-            ok = rj.judge_stage(llm, stage, with_items, text, context, compact) > 0
+            ok = rj.judge_stage(judge, stage, with_items, text, context, small) > 0
         if ok and stage == "copyedit":      # the model also proofreads (P.4)
             target = next((r for sp, r in results if sp.name == "spelling_grammar"), None)
             try:
@@ -924,9 +966,23 @@ def book_report(project, scope: Optional[str] = None, *, texts: Optional[Dict[st
     report.tier = ("model" if judged and all(judged) else
                    "mixed" if any(judged) else "scan")
     report.readiness, report.cells = _figure(report)
-    _note_genre_change(project, scope, report, goal.genre)
+    from src.data import kind_checks
+    _note_genre_change(project, scope, report, kind_checks.genre_for(project, goal.genre))
+    _note_spelling(project, book, scanner, report)
     _record_history(project, scope, report)
     return report
+
+
+def _note_spelling(project, book, scanner, report: BookReport) -> None:
+    """A book from before P.5 that spells the British way: said once (``spelling_auto``)."""
+    try:
+        from src.utils import spelling_auto
+        spell = getattr(getattr(scanner, "state", None), "spell_checker", None)
+        note = spelling_auto.note_once(project, book.texts.values(), spell)
+        if note:
+            report.info["spelling_note"] = note
+    except Exception as e:
+        print(f"[readiness] spelling note skipped: {e}")
 
 
 def _note_genre_change(project, scope, report: BookReport, genre: str) -> None:
@@ -1112,6 +1168,11 @@ def majors_change(report: BookReport) -> Optional[Tuple[int, str]]:
     return None
 
 
+def _same_measure(a, b) -> bool:
+    from src.data import kind_checks                         # F.2: the kind and checks off
+    return kind_checks.same_measure(a, b)
+
+
 def _today() -> str:
     return time.strftime("%Y-%m-%d")
 
@@ -1128,6 +1189,8 @@ def _record_history(project, scope, report: BookReport) -> None:
                  "verdict": v.level, "majors": v.majors, "polish": v.polish}
         if report.info.get("baseline"):
             entry["baseline"] = report.info["baseline"]     # genre figures used (P.3)
+        from src.data import kind_checks                    # F.2: kind, checks off (Novel: none)
+        entry.update(kind_checks.history_marks(project))
         rs.record_history(project, scope, entry)
     try:
         report.history = rs.history(project, scope)
@@ -1147,7 +1210,8 @@ def change_since_last(report: BookReport) -> Optional[Tuple[float, str]]:
             continue
         same = (earlier.get("figure_version") == today.get("figure_version")
                 and earlier.get("thresholds_version") == today.get("thresholds_version")
-                and earlier.get("baseline", "") == today.get("baseline", ""))
+                and earlier.get("baseline", "") == today.get("baseline", "")
+                and _same_measure(earlier, today))
         if not same:
             return None                         # measured differently: not comparable
         return round(today["readiness"] - earlier["readiness"], 4), earlier["date"]
@@ -1158,12 +1222,13 @@ def _book_checks(project, scope, book: Book, report: BookReport, goal, llm, scan
                  use_cache: bool, dismissed, level: str = "book") -> None:
     """Whole-book checks (or, with ``level="opening"``, the opening pages'
     checks, 1.8): cached on every chapter's text and the plan."""
-    from src.data import readiness_state as rs
-    specs = checks_for(level=level)
+    from src.data import kind_checks, readiness_state as rs
+    specs = checks_for(level=level, project=project)
     if not specs:
         return
+    genre = kind_checks.genre_for(project, goal.genre)     # F.2: the kind's genre figures
     if level == "opening":
-        bctx = OpeningContext(project, scope, book, route=goal.route, genre=goal.genre,
+        bctx = OpeningContext(project, scope, book, route=goal.route, genre=genre,
                               llm=llm, scanner=scanner)
         if not bctx.text.strip():
             return
@@ -1171,11 +1236,12 @@ def _book_checks(project, scope, book: Book, report: BookReport, goal, llm, scan
         target = report.opening_results
     else:
         bctx = BookContext(project, scope, book, report.chapters, route=goal.route,
-                           genre=goal.genre, llm=llm, scanner=scanner)
+                           genre=genre, llm=llm, scanner=scanner)
         target = report.book_results
     tier = "scan" if llm is None else f"model:{getattr(llm, 'model', '') or 'model'}"
-    base = "|".join([book.hash, book.planning_hash(), goal.route, goal.genre,
-                     str(THRESHOLDS_VERSION)])
+    kind = kind_checks.fingerprint(project) + _marks_key(project)  # "" for a Novel: keys as before
+    base = "|".join([book.hash, book.planning_hash(), goal.route, genre,
+                     str(THRESHOLDS_VERSION)] + ([kind] if kind else []))
     stored = (rs.stored_book(project, scope).get("results") or {}) if use_cache else {}
     fresh: Dict[str, Any] = {}
     project_hash = None
@@ -1185,6 +1251,8 @@ def _book_checks(project, scope, book: Book, report: BookReport, goal, llm, scan
             if project_hash is None:
                 project_hash = _project_hash(project, scope, book)
             extra = "|" + project_hash
+        if spec.depends is not None:             # F.3: "" for a Novel (keys as before)
+            extra += spec.depends(bctx) or ""
         key = _hash(f"{base}|{spec.name}|{spec.version}{extra}")
         cached = stored.get(spec.name)
         rerun_with_model = (llm is not None and spec.needs_model and spec.model_ready

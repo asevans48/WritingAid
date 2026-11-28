@@ -118,8 +118,11 @@ def choose_several(parent, project: Any, scope: Optional[str], chosen=(), stage=
 
 def stored_statuses(project: Any, scope: Optional[str], chapter_id: str) -> Dict[str, str]:
     from src.data import readiness_state as rs
+    from src.data import kind_checks
     results = rs.stored_chapter(project, scope, chapter_id).get("results") or {}
-    return {n: r.get("status", "") for n, r in results.items() if isinstance(r, dict)}
+    off = kind_checks.readiness_off(project)                 # F.2: switched off, not shown
+    return {n: r.get("status", "") for n, r in results.items()
+            if isinstance(r, dict) and n not in off}
 
 
 def header_html(project: Any, chapter: Any) -> str:

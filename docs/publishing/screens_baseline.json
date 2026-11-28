@@ -1,5 +1,5 @@
 {
- "_about": "Clutter baseline. Agreed by the writer on 24 Nov 2026 after D.1, D.6, D.7 and D.9, measured at 1440x900, with menu items counted as decision 11 says (a closely related submenu counts as one; different actions count one by one). Rule 13: no piece may raise a count. The first baseline, from piece 0.2 (22 Nov 2026), is kept below under 'baseline_0_2'. Right-click lowered from 9 / 13 to 7 / 11 by D.2b (25 Nov 2026), as decision 16 settled: the three entries of ✨ Improve this ▸ open one Improve window and count as one group; nothing on screen changed. Agreed by the writer on 26 Nov 2026: 5 top-level tabs (D.4, was 10); the Improve window's tabs (D.2b, D.2c: improve, improve_critique, improve_expand, improve_rephrase); the Publishing tab with the submission package open (9.3: publishing_package). Asked for by the writer on 26 Nov 2026: Video Studio shows Save and Load and folds Arrange, Clear and Fit into one \"+\" menu (video_studio: 12 buttons → 10, menu items 0 → 1, one grouped entry). Agreed by the writer on 27 Nov 2026 (D.13, Write's ribbon): Write's inner_tabs 0 → 4 (the ribbon's Home · Review · Insert · Draft), as long as the visible buttons go down; they went from 18 to 11 and the visible menu items from 28 to 0 (Home is shown first; the harness reports every tab's contents beside 'write' as write_ribbon: Home 4 buttons, Review 3 with 21 menu items, Insert 3 with 1, Draft 3 with 6). Nothing was removed: the other tabs hold the rest. Asked for by the writer on 27 Nov 2026 (D.13c, one Feedback tab: \"incorporate our feedback updates from other sections in the Feedback tab\"): the Feedback tab lists what the Companion, the Critique and the Improve window said about the open chapter, under three headings that fold (feedback: sections 0 → 3; buttons 3 → 6, the three headings; each item's Go to and Open in … are links, not buttons). Nothing else rose. Asked for by the writer on 27 Nov 2026 (D.13c follow-up: \"move the blue box to a button next to Draft … we can call the tab Details\"): Write's buttons 11 → 12, the Details entry after Draft; the blue \"Where you left off\" line is gone.",
+ "_about": "Clutter baseline. Agreed by the writer on 24 Nov 2026 after D.1, D.6, D.7 and D.9, measured at 1440x900, with menu items counted as decision 11 says (a closely related submenu counts as one; different actions count one by one). Rule 13: no piece may raise a count. The first baseline, from piece 0.2 (22 Nov 2026), is kept below under 'baseline_0_2'. Right-click lowered from 9 / 13 to 7 / 11 by D.2b (25 Nov 2026), as decision 16 settled: the three entries of ✨ Improve this ▸ open one Improve window and count as one group; nothing on screen changed. Agreed by the writer on 26 Nov 2026: 5 top-level tabs (D.4, was 10); the Improve window's tabs (D.2b, D.2c: improve, improve_critique, improve_expand, improve_rephrase); the Publishing tab with the submission package open (9.3: publishing_package). Asked for by the writer on 26 Nov 2026: Video Studio shows Save and Load and folds Arrange, Clear and Fit into one \"+\" menu (video_studio: 12 buttons → 10, menu items 0 → 1, one grouped entry). Agreed by the writer on 27 Nov 2026 (D.13, Write's ribbon): Write's inner_tabs 0 → 4 (the ribbon's Home · Review · Insert · Draft), as long as the visible buttons go down; they went from 18 to 11 and the visible menu items from 28 to 0 (Home is shown first; the harness reports every tab's contents beside 'write' as write_ribbon: Home 4 buttons, Review 3 with 21 menu items, Insert 3 with 1, Draft 3 with 6). Nothing was removed: the other tabs hold the rest. Asked for by the writer on 27 Nov 2026 (D.13c, one Feedback tab: \"incorporate our feedback updates from other sections in the Feedback tab\"): the Feedback tab lists what the Companion, the Critique and the Improve window said about the open chapter, under three headings that fold (feedback: sections 0 → 3; buttons 3 → 6, the three headings; each item's Go to and Open in … are links, not buttons). Nothing else rose. Asked for by the writer on 27 Nov 2026 (D.13c follow-up: \"move the blue box to a button next to Draft … we can call the tab Details\"): Write's buttons 11 → 12, the Details entry after Draft; the blue \"Where you left off\" line is gone. Added by U.3b's second session (27 Nov 2026), figures as found: the 112 windows the harness now opens on a sample (harness_windows.py: the Video Studio's editors vs_*, the Training Studio's dialogs tt_*, the Model Hub's hub_*, Write's tools w_*, Plot's editors plot_*, World's editors wb_*, base_models, checkpoint_manifest, connection_test, creativeos_settings). Their layout was fixed to fit a small screen; no button, menu entry, section or tab was added or removed. Added by 9.1 (27 Nov 2026, the final sweep): one entry in Write's ✓ Checks ▾ menu (🧹 Final sweep of the book…, after Check consistency), so the ribbon's Review tab reports 22 menu items (was 21; reported beside 'write', not against the baseline). No visible button, section or tab was added; the scorecard's link is a link, and the sweep's screens (final_sweep, final_sweep_end, final_sweep_record) are drawn, not counted. Added by F.1 (27 Nov 2026, the project's kind and its words): nothing for a Novel; ten screens drawn, not counted (kind_write_* and kind_profile_* for Video series, Podcast, Editorial series and Journalism, kind_profile_words, new_project). Each new kind's counts are reported beside the baseline ('kinds'), not against it: Write 12 buttons, 0 menu items, 0 sections, 4 inner tabs and Prose Profile 0, 0, 1, 0 for every kind, the same as a Novel. The Prose Profile's Kind row adds a list, a tick and two links (no button, no section). Added by F.14 (27 Nov 2026, export a compilation or one novella): nothing counted changes (Publishing 4 buttons, 0 menu items, 1 section, 0 tabs, as before). Six screens drawn, not counted: export_choice, export_choice_one, export_choice_all, export_choice_podcast (the Export menu's box, shown only in a project with novellas: 2 buttons, Cancel and Export…, plus Move up and Move down while the compilation is chosen), export_document_novellas (File ▸ Export Chapter / Book with the same choice inside: 2 buttons, 4 with the compilation's Move up and Move down) and publishing_called (each manuscript's route with the word its title page says: a text field, no button). Added by F.2 (27 Nov 2026, checks by kind): nothing counted changes for a Novel (Prose Profile 0 buttons, 0 menu items, 1 section, 0 tabs; Critique 6, 0, 2, 1). The Prose Profile's Checks row is a line and a Change… link that opens tick boxes in place (no button, no section). Nine screens drawn, not counted: checks_profile_* for all five kinds (the Checks list open) and checks_critique_* for Video series, Podcast, Editorial series and Journalism. Each new kind's Critique is reported beside the baseline ('kinds'): 6, 0, 2, 1 for every kind, the same as a Novel. Added by F.10 (27 Nov 2026, a chapter's video in the Studio): nothing counted changes for a Novel (write 12, 0, 0, 4; video_studio 10, 1, 2, 0, as before). The chapter's right-click gains one entry after Move to (▶ Add a video…, or ▶ Video ▸ once the chapter has one: a closely related submenu, one entry); a Studio card's right-click and the empty canvas's each gain one entry; none is counted here. The chapter-deck editor, which had no way in before, is drawn and counted as a window of its own (vs_chapter_deck: 10 buttons, 0 menu items, 3 sections, 0 tabs, as found). Four screens drawn, not counted: video_tree_novel, video_tree_video_series, video_menu_video_series, video_studio_card. Added by F.5 (27 Nov 2026, checks for the ear): nothing counted changes for a Novel or any kind. ✓ Checks ▾ ▸ Style checks gains the five ear checks under a heading at its foot (a grouped submenu, decision 11: still one entry); the Companion's next-fix card gains two links for Video series and Podcast (Read it aloud, Listen and mark), no button. Six screens drawn, not counted: ear_write_podcast, ear_write_novel, ear_card_podcast, ear_card_novel, ear_menu_podcast, ear_menu_novel. Added by F.6 (27 Nov 2026, hook and retention): nothing counted changes for a Novel or any kind (critique 6, 0, 2, 1). The Critique's Reports to run gain a Hook & Retention tick box for Video series and Podcast only (a tick box, not a button; hidden for every other kind); its report is a results tab only after a run, as every report's is. The scene outline gains each scene's minutes for those two kinds (text in an existing line). Four screens drawn, not counted: hook_report_podcast, hook_report_video_series, hook_outline_podcast, hook_outline_novel. Added by F.11 (27 Nov 2026, video and podcast packages): nothing counted changes for a Novel (publishing 4, 0, 1, 0; publishing_package 6, 4, 1, 0, as before). A Video series and a Podcast see their own package in the same place (the list's first entry, 📦 Video package or 📦 Podcast package), in the same view: its document list holds the kind's documents and a For list (one video or episode, or a whole series or season) takes the manuscript list's place; no button, menu entry, section or tab is added. The Export menu's Publisher Ready is relabelled Export Script (Video series) or Export Transcript (Podcast): the same entry. Three screens drawn and counted beside publishing_package, not against the baseline: package_video_series, package_podcast and package_podcast_season, each 6 buttons, 4 menu items, 1 section, 0 tabs (the same as publishing_package). Added by F.7 (27 Nov 2026, the sources list): nothing counted changes for a Novel (attributions 1, 0, 1, 0; write 12, 0, 0, 4; right-click 7 / 11, as before), nor for a Video series or Podcast not ticked “A true story”. For a true story (Journalism, Editorial series, or ticked) Revise ▸ Attributions gains a Sources entry in its Filter by list, and with it a ＋ New source button and a More ▾ menu (Delete source…, Copy the list, Export the list…) under the list: each kind's Attributions is reported beside the baseline ('kinds'), not against it, as found: 3 buttons, 3 menu items, 1 section, 0 tabs for Journalism and Editorial series. Their right-click gains 🔗 Source ▸ with a highlight or on linked words (7 / 13 counted item by item with no sources; one more per source; checklist section 3 asks whether to group it). Eight screens drawn, not counted: sources_attributions_journalism, sources_attributions_editorial_series, sources_attributions_podcast, sources_attributions_video_series, sources_write_journalism, sources_write_novel, sources_menu_journalism, sources_new_box. F.8 (27 Nov 2026, round 34): no count changes for a Novel or for any kind (write 12, 0, 0, 4; critique 6, 0, 2, 1; right-click 7 / 11). For a true story the Write screen marks unsourced claims with a dotted line (a style kind, Unsourced claims, in ✓ Checks ▾ ▸ Style checks under “For a true story:”, hidden and so not counted for any other project; the Style checks submenu counts as one entry, so the grouped count is unchanged and the itemised one gains the heading and the switch for a true story only), the hover card on a claim gains Link a source…, Not a claim and Common knowledge (the card is not a counted screen; the card's usual links fold behind More ▾), and the Critique's Reports to run gains a Claims tick box (a tick box in the existing grid, not a button; hidden for any other project). Six screens drawn, not counted: claims_write_journalism, claims_write_novel, claims_card_journalism, claims_menu_journalism, claims_report_journalism, claims_critique_podcast. F.12 (28 Nov 2026, round 36, the article export): nothing counted changes for a Novel (publishing 4, 0, 1, 0; publishing_package 6, 4, 1, 0, as before). An Editorial series and Journalism see their own 📦 Article package in the same place and view (Standfirst, Byline, Date, Pull quotes; the For list of parts and series), and the Export menu's Publisher Ready is relabelled Export Article (the same entry). Two screens drawn and counted beside publishing_package, not against the baseline: package_journalism and package_editorial_series, each 6 buttons, 4 menu items, 1 section, 0 tabs (the same as publishing_package). Two screens drawn, not counted: export_article and export_article_series (Export Article's box: 2 buttons, Cancel and Export…, plus F.14's Move up and Move down while a compilation is chosen in a project with more than one series). Added by F.15 (28 Nov 2026, round 39, the sweep for the new kinds): nothing counted changes for a Novel. Each new kind's counts, at 1440x900 on the count project, are recorded as found under 'kinds' ('<kind> <screen>', and '<kind> right-click text_no_selection / text_selection'), and the harness now compares each kind against its recorded figure (a screen with none is compared with the Novel's). Every screen is the Novel's figure except three, put to the writer (checklist section 3): Attributions for Journalism and Editorial series (3 buttons, 3 menu items: F.7's sources list, ＋ New source and More ▾), and the chapter text's right-click for Video series and Podcast (20 / 24: F.4's 🎬 Cue or speaker ▸ counted item by item) and for Journalism and Editorial series with a highlight (13: F.7's 🔗 Source ▸ counted item by item). The 87 sweep screens (kinds_<kind>_<screen>) are drawn, not counted.",
  "main_window": {
   "top_level_tabs": 5,
   "sidebar_tabs": 2,
@@ -131,6 +131,684 @@
    "menu_items": 4,
    "sections": 1,
    "inner_tabs": 0
+  },
+  "vs_slide_editor": {
+   "buttons": 26,
+   "menu_items": 0,
+   "sections": 4,
+   "inner_tabs": 3
+  },
+  "vs_group_editor": {
+   "buttons": 22,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "vs_card_editor": {
+   "buttons": 9,
+   "menu_items": 0,
+   "sections": 4,
+   "inner_tabs": 0
+  },
+  "vs_card_canvas": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 4,
+   "inner_tabs": 0
+  },
+  "vs_scene_editor": {
+   "buttons": 29,
+   "menu_items": 0,
+   "sections": 5,
+   "inner_tabs": 0
+  },
+  "vs_ai_scenes": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_scene_action": {
+   "buttons": 15,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "vs_voiceover": {
+   "buttons": 7,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "vs_hops": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "vs_install": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_deck_export": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_chapter_prose": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_text_picker": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_slide_preview": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_audio_editor": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "vs_social_upload": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "vs_video_record": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_video_editor": {
+   "buttons": 14,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "vs_group_preview": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_window": {
+   "buttons": 17,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_trained_models": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_genre_scope": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_prompt_fit": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_variability": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 8,
+   "inner_tabs": 0
+  },
+  "tt_quality": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 3
+  },
+  "tt_scrubber": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "tt_browser": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_filter": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_upload": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_pacing": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_rephrase_pairs": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_modal_confirm": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_modal_credentials": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_add_data": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_fix_data": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_smart_download": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_library": {
+   "buttons": 11,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_add_corpus": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_presets": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_project_import": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 3
+  },
+  "tt_report": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "tt_drift": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "hub_test_history": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "hub_row_edit": {
+   "buttons": 7,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "base_models": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "checkpoint_manifest": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_annotations": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "w_annotation": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_bulk_cut": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_canon_add": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_consistency": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_draft_editor": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_tts_settings": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 5,
+   "inner_tabs": 0
+  },
+  "w_tts_document": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 4,
+   "inner_tabs": 0
+  },
+  "w_speaker": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "w_context": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_quick_ref": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_export_audio": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "w_export_doc": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_export_summary": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "w_find_replace": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_flag_chat": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_goal": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_chapter_range": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_similar": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "w_search": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "w_long_rating": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_revisions": {
+   "buttons": 7,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_world_word": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_checkpoints": {
+   "buttons": 5,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_llm_package": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "w_new_voice_group": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_add_event_arc": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_love_interest": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "w_entity_picker": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "creativeos_settings": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 4
+  },
+  "plot_event": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "plot_act_names": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "plot_event_popup": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "plot_promise": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "plot_tension": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "plot_theme": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "plot_subplot": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_record": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_climate": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "wb_language": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_ritual": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_music": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_art": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_tradition": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_cuisine": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_trade_graph": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_good": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_trade_route": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "wb_economy": {
+   "buttons": 14,
+   "menu_items": 0,
+   "sections": 6,
+   "inner_tabs": 0
+  },
+  "wb_encyclopedia": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_planet": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 3
+  },
+  "wb_faction_graph": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "wb_faction": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 4
+  },
+  "wb_fauna": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "wb_flora": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 6,
+   "inner_tabs": 0
+  },
+  "wb_map_settings": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "wb_shape_tool": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "wb_terrain_tool": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "wb_pen_tool": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "wb_branch": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "wb_myth": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 6,
+   "inner_tabs": 0
+  },
+  "wb_place": {
+   "buttons": 2,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "wb_technology": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 8,
+   "inner_tabs": 0
+  },
+  "wb_history_event": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 4,
+   "inner_tabs": 0
+  },
+  "wb_import_preview": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 4,
+   "inner_tabs": 0
+  },
+  "connection_test": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "vs_chapter_deck": {
+   "buttons": 10,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
   }
  },
  "right_click": {
@@ -244,6 +922,392 @@
   "right_click": {
    "text_no_selection": 12,
    "text_selection": 22
+  }
+ },
+ "kinds": {
+  "video_series write": {
+   "buttons": 12,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 4
+  },
+  "video_series prose_profile": {
+   "buttons": 0,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "video_series critique": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 1
+  },
+  "video_series attributions": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "video_series characters": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "video_series plot": {
+   "buttons": 10,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 6
+  },
+  "video_series world": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "video_series visuals": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "video_series video_studio": {
+   "buttons": 10,
+   "menu_items": 1,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "video_series publishing": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "video_series assistant": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "video_series outline": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "video_series companion": {
+   "buttons": 15,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "video_series planner": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 5
+  },
+  "video_series feedback": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "video_series right-click text_no_selection": {
+   "menu_items": 20
+  },
+  "video_series right-click text_selection": {
+   "menu_items": 24
+  },
+  "podcast write": {
+   "buttons": 12,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 4
+  },
+  "podcast prose_profile": {
+   "buttons": 0,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "podcast critique": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 1
+  },
+  "podcast attributions": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "podcast characters": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "podcast plot": {
+   "buttons": 10,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 6
+  },
+  "podcast world": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "podcast visuals": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "podcast video_studio": {
+   "buttons": 10,
+   "menu_items": 1,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "podcast publishing": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "podcast assistant": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "podcast outline": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "podcast companion": {
+   "buttons": 15,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "podcast planner": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 5
+  },
+  "podcast feedback": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "podcast right-click text_no_selection": {
+   "menu_items": 20
+  },
+  "podcast right-click text_selection": {
+   "menu_items": 24
+  },
+  "editorial_series write": {
+   "buttons": 12,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 4
+  },
+  "editorial_series prose_profile": {
+   "buttons": 0,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "editorial_series critique": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 1
+  },
+  "editorial_series attributions": {
+   "buttons": 3,
+   "menu_items": 3,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "editorial_series characters": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "editorial_series plot": {
+   "buttons": 10,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 6
+  },
+  "editorial_series world": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "editorial_series visuals": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "editorial_series video_studio": {
+   "buttons": 10,
+   "menu_items": 1,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "editorial_series publishing": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "editorial_series assistant": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "editorial_series outline": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "editorial_series companion": {
+   "buttons": 15,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "editorial_series planner": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 5
+  },
+  "editorial_series feedback": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "editorial_series right-click text_no_selection": {
+   "menu_items": 7
+  },
+  "editorial_series right-click text_selection": {
+   "menu_items": 13
+  },
+  "journalism write": {
+   "buttons": 12,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 4
+  },
+  "journalism prose_profile": {
+   "buttons": 0,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "journalism critique": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 1
+  },
+  "journalism attributions": {
+   "buttons": 3,
+   "menu_items": 3,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "journalism characters": {
+   "buttons": 3,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "journalism plot": {
+   "buttons": 10,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 6
+  },
+  "journalism world": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "journalism visuals": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "journalism video_studio": {
+   "buttons": 10,
+   "menu_items": 1,
+   "sections": 2,
+   "inner_tabs": 0
+  },
+  "journalism publishing": {
+   "buttons": 4,
+   "menu_items": 0,
+   "sections": 1,
+   "inner_tabs": 0
+  },
+  "journalism assistant": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "journalism outline": {
+   "buttons": 1,
+   "menu_items": 0,
+   "sections": 0,
+   "inner_tabs": 0
+  },
+  "journalism companion": {
+   "buttons": 15,
+   "menu_items": 0,
+   "sections": 7,
+   "inner_tabs": 0
+  },
+  "journalism planner": {
+   "buttons": 8,
+   "menu_items": 0,
+   "sections": 2,
+   "inner_tabs": 5
+  },
+  "journalism feedback": {
+   "buttons": 6,
+   "menu_items": 0,
+   "sections": 3,
+   "inner_tabs": 0
+  },
+  "journalism right-click text_no_selection": {
+   "menu_items": 7
+  },
+  "journalism right-click text_selection": {
+   "menu_items": 13
   }
  }
 }

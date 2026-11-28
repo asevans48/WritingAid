@@ -96,7 +96,8 @@ class AddEventToArcDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Add event to chapter arc")
         self.setModal(True)
-        self.resize(620, 560)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 620, 560)
         self._chapters = list(chapters)
         self._initial_chapter_id = initial_chapter_id
         self._build_ui(proposed_text, proposed_description)

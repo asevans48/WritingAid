@@ -3221,7 +3221,7 @@ class SettingsDialog(QDialog):
         try:
             from src.config.creativeos_config import (
                 get_creativeos_config, load_trained_models,
-                TASK_MODEL_KEYS, TASK_MODEL_LABELS,
+                TASK_MODEL_KEYS, TASK_MODEL_LABELS, TASK_MODEL_HELP,
             )
             from src.ui.per_task_model_picker import (
                 populate_task_combo, attach_custom_handler,
@@ -3315,7 +3315,8 @@ class SettingsDialog(QDialog):
             combo = QComboBox()
             state = populate_task_combo(combo, cfg.get(key, ""))
             combo.currentIndexChanged.connect(
-                attach_custom_handler(state, self))
+                attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, "")))
+            combo.setToolTip(TASK_MODEL_HELP.get(key, ""))     # V.6
             picker_form.addRow(
                 TASK_MODEL_LABELS.get(key, key) + ":", combo)
             self._per_task_states[key] = state

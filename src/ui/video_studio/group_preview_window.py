@@ -39,6 +39,7 @@ from PyQt6.QtWidgets import (
     QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
     QWidget,
 )
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 class GroupPreviewWindow(QDialog):
@@ -112,7 +113,7 @@ class GroupPreviewWindow(QDialog):
         self._status = QLabel(
             f"Source: {self._video_path.name}")
         self._status.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         controls.addWidget(self._status)
         v.addLayout(controls)
 

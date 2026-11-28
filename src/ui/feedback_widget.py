@@ -128,6 +128,7 @@ class FeedbackWidget(QWidget):
             "The analysis will highlight which feedback points have been addressed "
             "and offer gentle suggestions — your creative vision always comes first."
         )
+        from src.ui.kind_words import app_text; app_text(self.analysis_display)   # F.15
         self.analysis_display.setFont(QFont(SYSTEM_FONT, 10))
         self.analysis_display.setMinimumHeight(60)
         self.analysis_display.setMaximumHeight(200)

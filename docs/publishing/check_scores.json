@@ -1,10 +1,10 @@
 {
- "date": "2026-11-23",
+ "date": "2026-11-27",
  "languagetool": true,
  "model": false,
  "seeded_count": 12,
  "insertion_count": 58,
- "marked_passages": 24,
+ "marked_passages": 50,
  "seeded": {
   "by_mistake": {
    "punctuation": {
@@ -33,7 +33,7 @@
    "grammar": 41
   },
   "flags_wrong": {
-   "spelling": 23,
+   "spelling": 7,
    "grammar": 7
   },
   "missed_examples": {
@@ -50,31 +50,37 @@
    "sticky_sentence": 145,
    "long_sentence": 21,
    "hard_sentence": 12,
-   "spelling": 24,
-   "overuse": 94,
+   "overuse": 100,
    "echo": 23,
    "adverb": 45,
+   "spelling": 8,
    "passive": 10,
    "intensifier": 11,
+   "alliteration": 3,
    "overdescribed": 34,
    "wordy": 5,
    "overused_phrase": 42,
-   "grammar": 7
+   "sensory": 2,
+   "grammar": 7,
+   "pronoun": 1
   },
   "per_1000": {
    "sticky_sentence": 34.4,
    "long_sentence": 5.0,
    "hard_sentence": 2.9,
-   "spelling": 5.7,
-   "overuse": 22.3,
+   "overuse": 23.8,
    "echo": 5.5,
    "adverb": 10.7,
+   "spelling": 1.9,
    "passive": 2.4,
    "intensifier": 2.6,
+   "alliteration": 0.7,
    "overdescribed": 8.1,
    "wordy": 1.2,
    "overused_phrase": 10.0,
-   "grammar": 1.7
+   "sensory": 0.5,
+   "grammar": 1.7,
+   "pronoun": 0.2
   },
   "examples": {
    "sticky_sentence": [
@@ -95,12 +101,6 @@
     "Ruby Gillis, who got a glimpse of it as ",
     "Phillips’s brief reforming energy was ov"
    ],
-   "spelling": [
-    "Agathon",
-    "bloweth",
-    "listeth",
-    "marvellous"
-   ],
    "overuse": [
     "know",
     "know",
@@ -119,6 +119,12 @@
     "happily",
     "softly"
    ],
+   "spelling": [
+    "un",
+    "peu",
+    "sauvage",
+    "acksually"
+   ],
    "passive": [
     "was swept",
     "were beaten",
@@ -130,6 +136,11 @@
     "fairly",
     "rather",
     "simply"
+   ],
+   "alliteration": [
+    "pale with pity, plucked",
+    "Suddenly she stepped swiftly",
+    "never knew the names"
    ],
    "overdescribed": [
     "The boys, who had to wriggle hastily dow",
@@ -149,11 +160,18 @@
     "man had gone",
     "man had gone"
    ],
+   "sensory": [
+    "But it was in giving the law and making ",
+    "I was jealous of Tony’s admiration for C"
+   ],
    "grammar": [
     "last",
     " hopefully",
     "it",
     "evil-doer"
+   ],
+   "pronoun": [
+    "him when he went hunting, to mend his ba"
    ]
   }
  },
@@ -227,6 +245,62 @@
    "on_deliberate": 15,
    "missed": 0,
    "marked_right": 1
+  },
+  "transition": {
+   "right": 1,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "missed": 0,
+   "marked_right": 1
+  },
+  "pronoun": {
+   "right": 2,
+   "wrong": 0,
+   "on_deliberate": 0,
+   "missed": 0,
+   "marked_right": 2
+  },
+  "alliteration": {
+   "right": 1,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "missed": 0,
+   "marked_right": 1
+  },
+  "acronym": {
+   "right": 2,
+   "wrong": 0,
+   "on_deliberate": 0,
+   "missed": 0,
+   "marked_right": 2
+  },
+  "homonym": {
+   "right": 5,
+   "wrong": 0,
+   "on_deliberate": 0,
+   "missed": 2,
+   "marked_right": 7
+  },
+  "sensory": {
+   "right": 1,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "missed": 0,
+   "marked_right": 1
+  },
+  "sentence_structure": {
+   "right": 2,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "missed": 0,
+   "marked_right": 2
+  },
+  "vague": {
+   "right": 6,
+   "wrong": 3,
+   "on_deliberate": 3,
+   "missed": 0,
+   "marked_right": 6
   },
   "overdescribed": {
    "right": 4,
@@ -328,6 +402,7 @@
    }
   }
  },
+ "ngrams": true,
  "rows": [
   {
    "check": "Spelling",
@@ -335,11 +410,11 @@
    "found": 12,
    "missed": 0,
    "right": 15,
-   "wrong": 23,
-   "precision": 0.39473684210526316,
+   "wrong": 7,
+   "precision": 0.6818181818181818,
    "recall": 1.0,
-   "clean_per_1000": 5.7,
-   "verdict": "below 4 in 5; too many on clean prose"
+   "clean_per_1000": 1.9,
+   "verdict": "below 4 in 5"
   },
   {
    "check": "Grammar",
@@ -362,7 +437,7 @@
    "wrong": null,
    "precision": null,
    "recall": null,
-   "clean_per_1000": 22.3,
+   "clean_per_1000": 23.8,
    "verdict": "too many on clean prose"
   },
   {
@@ -519,6 +594,110 @@
    "recall": 1.0,
    "clean_per_1000": 8.1,
    "verdict": "below 4 in 5; too many on clean prose"
+  },
+  {
+   "check": "Few transitions",
+   "set": "marked",
+   "found": 1,
+   "missed": 0,
+   "right": 1,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "clean_per_1000": 0.0,
+   "verdict": "below 4 in 5"
+  },
+  {
+   "check": "Pronouns",
+   "set": "marked",
+   "found": 2,
+   "missed": 0,
+   "right": 2,
+   "wrong": 0,
+   "on_deliberate": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "clean_per_1000": 0.2,
+   "verdict": "meets both targets"
+  },
+  {
+   "check": "Alliteration",
+   "set": "marked",
+   "found": 1,
+   "missed": 0,
+   "right": 1,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "clean_per_1000": 0.7,
+   "verdict": "below 4 in 5"
+  },
+  {
+   "check": "Acronyms",
+   "set": "marked",
+   "found": 2,
+   "missed": 0,
+   "right": 2,
+   "wrong": 0,
+   "on_deliberate": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "clean_per_1000": 0.0,
+   "verdict": "meets both targets"
+  },
+  {
+   "check": "Homonyms",
+   "set": "marked",
+   "found": 5,
+   "missed": 2,
+   "right": 5,
+   "wrong": 0,
+   "on_deliberate": 0,
+   "precision": 1.0,
+   "recall": 0.7142857142857143,
+   "clean_per_1000": 0.0,
+   "verdict": "meets both targets"
+  },
+  {
+   "check": "Sensory detail",
+   "set": "marked",
+   "found": 1,
+   "missed": 0,
+   "right": 1,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "clean_per_1000": 0.5,
+   "verdict": "below 4 in 5"
+  },
+  {
+   "check": "Sentence structure",
+   "set": "marked",
+   "found": 2,
+   "missed": 0,
+   "right": 2,
+   "wrong": 1,
+   "on_deliberate": 1,
+   "precision": 0.6666666666666666,
+   "recall": 1.0,
+   "clean_per_1000": 0.0,
+   "verdict": "below 4 in 5"
+  },
+  {
+   "check": "Vague words",
+   "set": "marked",
+   "found": 6,
+   "missed": 0,
+   "right": 6,
+   "wrong": 3,
+   "on_deliberate": 3,
+   "precision": 0.6666666666666666,
+   "recall": 1.0,
+   "clean_per_1000": 0.0,
+   "verdict": "below 4 in 5"
   }
  ]
 }

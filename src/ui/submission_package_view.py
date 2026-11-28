@@ -15,6 +15,21 @@ More ▾ menu for the rest.
 * Model work runs on a worker thread (``background.run_background``); its
   result is stored for the document it was asked for, even if the writer
   has moved to another one.
+
+**A Video series or a Podcast** (F.11) sees its own package in the same
+place, the same view: "Video package" or "Podcast package", its documents
+in the picker (``media_package``), and a **For** list in place of the
+manuscript list: each whole series or season, then each video or episode.
+The timestamps, cue list, speakers and transcript are read from the script
+(no model) and kept up to date by themselves until the writer changes
+them; the writer's own changes are never refilled without being asked.
+A Novel's package is exactly as it was.
+
+**An Editorial series or Journalism** (F.12) sees its "Article package"
+the same way: the standfirst, byline, date and pull quotes for each part
+and for a whole series (``article_package``); the headline is the part's
+title. The byline and date follow the project and the day until the
+writer changes them.
 """
 
 from __future__ import annotations
@@ -27,6 +42,7 @@ from PyQt6.QtWidgets import (
     QMenu, QPlainTextEdit, QPushButton, QSizePolicy, QToolButton, QVBoxLayout, QWidget,
 )
 
+from src.ai import media_package as mp
 from src.ai import submission_package as sp
 from src.data import submission_store as store
 from src.ui import notify, ui_kit
@@ -48,6 +64,8 @@ def model_draft(kind: str, project: Any, scope: Optional[str], comps: List[str],
     llm = word_suggest.get_llm()
     if llm is None:
         raise RuntimeError("no model is set up")
+    if mp.is_media(kind):                    # F.11: a video's or episode's package
+        return mp.draft(llm, kind, project, scope)
     if agent:
         return sp.draft(llm, kind, project, scope, comps, agent=agent)
     return sp.draft(llm, kind, project, scope, comps)
@@ -80,6 +98,7 @@ class PackageView(QWidget):
         top = QHBoxLayout()
         title = QLabel("Submission package")
         title.setStyleSheet(ui_kit.text_style("ink", 14, bold=True))
+        self.title_label = title             # "Video package" for a Video series (F.11)
         top.addWidget(title)
         self.doc_pick = QComboBox()
         for k in sp.DOCS:
@@ -91,6 +110,17 @@ class PackageView(QWidget):
         self.scope_pick.setToolTip("Which manuscript: each has its own package")
         self.scope_pick.currentIndexChanged.connect(self._scope_changed)
         top.addWidget(self.scope_pick)
+        # F.11: for a Video series or Podcast, which part the package is for:
+        # a whole series or season, or one video or episode. Long titles elide.
+        self.part_pick = QComboBox()
+        self.part_pick.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.part_pick.setMinimumContentsLength(18)
+        self.part_pick.setToolTip("Which part the package is for: one video or episode, or a "
+                                  "whole series or season. Each has its own.")
+        self.part_pick.currentIndexChanged.connect(self._part_changed)
+        self.part_pick.setVisible(False)
+        top.addWidget(self.part_pick)
         # The query letter's agent, from the agent list (9.3 addendum).
         # Long names elide; shown only for the query letter.
         self.to_pick = QComboBox()
@@ -176,6 +206,7 @@ class PackageView(QWidget):
 
     def set_project(self, project: Any) -> None:
         self.flush()
+        same = project is self.project
         self.project = project
         self._loading = True
         self.scope_pick.clear()
@@ -185,12 +216,95 @@ class PackageView(QWidget):
                 self.scope_pick.addItem(name, scope)
         self.scope_pick.setVisible(self.scope_pick.count() > 1)
         self.scope = self.scope_pick.currentData() if self.scope_pick.count() else None
+        self._sync_kind(keep_part=same)      # which documents: the kind's (F.11)
         self._loading = False
         self.show_document(self.kind)
+
+    # ── The kind's package (F.11) ────────────────────────────────────
+
+    _media: Optional[str] = None
+
+    def docs(self) -> tuple:
+        """The documents in the picker: the kind's package, or 9.3's."""
+        return mp.docs(self.project) or sp.DOCS
+
+    def _sync_kind(self, keep_part: bool = True) -> bool:
+        """Show the package of the project's kind: a Video series' or a
+        Podcast's, or the submission package (a Novel, as before). Returns
+        whether anything changed."""
+        media = mp.package_kind(self.project)
+        changed = media != self._media
+        was = self._loading
+        self._loading = True
+        if changed:
+            self._media = media
+            self.doc_pick.clear()
+            for k in self.docs():
+                self.doc_pick.addItem(mp.label(k), k)
+            if self.kind not in self.docs():
+                self.kind = self.docs()[0]
+            self.title_label.setText(mp.name(self.project))
+        if media:
+            wanted = self.scope if keep_part and not changed else None
+            self.part_pick.clear()
+            for scope, text in mp.parts(self.project):
+                self.part_pick.addItem(text, scope)
+                self.part_pick.setItemData(self.part_pick.count() - 1, text,
+                                           Qt.ItemDataRole.ToolTipRole)
+            i = self.part_pick.findData(wanted) if wanted else -1
+            if i < 0:                         # the open manuscript's first video or episode
+                active = store.scope_key(getattr(self.project, "active_subproject_id", None))
+                i = self.part_pick.findData(active)
+                i = i + 1 if 0 <= i < self.part_pick.count() - 1 and \
+                    store.chapter_of(self.part_pick.itemData(i + 1)) else max(i, 0)
+            if self.part_pick.count():
+                self.part_pick.setCurrentIndex(i)
+                self.scope = self.part_pick.currentData()
+        elif changed:
+            self.scope = self.scope_pick.currentData() if self.scope_pick.count() else None
+        self.part_pick.setVisible(bool(media) and self.part_pick.count() > 0)
+        if media:
+            self.scope_pick.setVisible(False)
+        else:
+            self.scope_pick.setVisible(self.scope_pick.count() > 1)
+        self._loading = was
+        return changed
+
+    def _part_changed(self, _i: int) -> None:
+        if self._loading:
+            return
+        self.flush()
+        self.scope = self.part_pick.currentData()
+        self.show_document(self.kind)
+
+    def _refresh_facts(self) -> None:
+        """A timestamps, cue list, speakers or transcript document the app
+        filled in and the writer hasn't changed follows the script: it is
+        brought up to date when shown. One the writer changed is never
+        refilled; the status says when the script has moved on."""
+        if not mp.is_media(self.kind) or not mp.follows(self.kind):
+            return
+        entry = store.document(self.project, self.scope, self.kind)
+        if not (entry.get("text") or "").strip() or entry.get("source") != "template":
+            return
+        fresh = mp.template(self.kind, self.project, self.scope)
+        if fresh.strip() == (entry.get("generated") or "").strip():
+            return
+        if store.is_edited(entry):
+            self._stale = self.kind in mp.FACTS  # an article's byline or date: no warning (F.12)
+            return
+        if self._busy:                       # a draft is on its way: next time
+            return
+        store.put_draft(self.project, self.scope, self.kind, fresh, "template", keep=False)
+        self._load_text()
+
+    _stale = False
 
     def show_document(self, kind: str) -> None:
         """Show one document; an empty one is filled in from the story."""
         self.flush()
+        if kind not in self.docs():
+            kind = self.docs()[0]
         self.kind = kind
         i = self.doc_pick.findData(kind)
         if i >= 0 and self.doc_pick.currentIndex() != i:
@@ -201,7 +315,12 @@ class PackageView(QWidget):
         if kind == "audience":
             self._load_comps()
         self.refresh_agents()
+        self._stale = False
         self._load_text()
+        if self.project is not None:
+            self._refresh_facts()
+            if self._stale:
+                self._show_status(store.document(self.project, self.scope, self.kind))
         self._label_buttons()
         self._fill_if_empty()
 
@@ -225,6 +344,7 @@ class PackageView(QWidget):
         entry = store.document(self.project, self.scope, self.kind) if self.project else {}
         self._loading = True
         self.editor.setPlainText(entry.get("text") or "")
+        self._shown = (self.project, self.scope, self.kind)
         self._loading = False
         self._show_status(entry)
 
@@ -234,10 +354,12 @@ class PackageView(QWidget):
             return
         src = entry.get("source") or ""
         made = SOURCES.get(src, "").format(model=entry.get("model") or "the model")
+        if mp.is_media(self.kind) and src == "template":
+            made = f"filled in from your {mp.made_from(self.project)} and plan"
         bits = []
         if made:
-            bits.append(f"{sp.LABELS[self.kind]} {made}" + (f", {entry['made_at']}"
-                                                            if entry.get("made_at") else ""))
+            bits.append(f"{mp.label(self.kind)} {made}" + (f", {entry['made_at']}"
+                                                           if entry.get("made_at") else ""))
         if store.is_edited(entry) and src != "writer":
             bits.append("edited by you")
         if isinstance(entry.get("fit"), (int, float)):
@@ -245,14 +367,30 @@ class PackageView(QWidget):
         n = len(entry.get("versions") or [])
         if n:
             bits.append(f"{n} earlier version{'s' if n != 1 else ''} kept")
-        text = " · ".join(bits) or sp.LABELS[self.kind]
+        text = " · ".join(bits) or mp.label(self.kind)
         text += f". Kept in {store.where(self.project)}."
+        if mp.is_media(self.kind):            # F.11: the runtime, how times are worked out
+            try:
+                note = mp.notes(self.kind, self.project, self.scope)
+            except Exception as e:
+                print(f"[package] notes: {e}")
+                note = ""
+            if self._stale:
+                note = ("The script has changed since this was filled in: ✍ Fill in from the "
+                        "script brings it up to date (your text is kept in Earlier versions). "
+                        + note).strip()
+            if note:
+                text = f"{note} {text}"
         if extra:
             text = f"{extra} {text}"
         self.status.setText(text)
 
     def _label_buttons(self) -> None:
         with_model = ai_available()
+        if mp.is_media(self.kind):            # F.11
+            self._label_media(with_model)
+            return
+        self.act_template.setText("Fill in from the story (no model)")
         self.draft_btn.setText("✍ Draft in my voice" if with_model else "✍ Fill in from the story")
         self.draft_btn.setToolTip(
             "Ask the model for a draft in your voice, from your plot, characters and story "
@@ -260,8 +398,29 @@ class PackageView(QWidget):
             "Fill in the template from your plot, characters and story memory. Your current "
             "text is kept as an earlier version.")
 
+    def _label_media(self, with_model: bool) -> None:
+        """The button for a video's or episode's document (F.11)."""
+        model = with_model and mp.drafts_with_model(self.kind)
+        src = mp.made_from(self.project)      # "script", or "text" for an article (F.12)
+        self.act_template.setText(f"Fill in from the {src} (no model)")
+        self.draft_btn.setText("✍ Draft in my voice" if model else f"✍ Fill in from the {src}")
+        if model:
+            tip = (f"Ask the model for a draft in your voice, from your {src} and plan. Your "
+                   "current text is kept as an earlier version.")
+        elif mp.drafts_with_model(self.kind) or src == "text":
+            tip = (f"Fill this in from your {src} and plan (no model). Your current text is "
+                   "kept as an earlier version.")
+        else:
+            tip = ("Read this from the script again (no model: it is a fact of the script). "
+                   "Your current text is kept as an earlier version.")
+        self.draft_btn.setToolTip(tip)
+
     def showEvent(self, event):
         try:
+            if self.project is not None:     # the kind or the chapters changed since (F.11)
+                was = self.scope
+                if self._sync_kind() or self.scope != was:
+                    self.show_document(self.kind)
             self._label_buttons()            # a model set up in Settings since
         except Exception as e:               # an exception escaping a Qt event aborts the app
             print(f"[submission] {e}")
@@ -392,6 +551,13 @@ class PackageView(QWidget):
         self._timer.stop()
         if self.project is None or self._loading:
             return
+        # Only into the document the editor holds: after a change of
+        # project, part or document the editor still shows the old one
+        # until it is loaded, and that text must never be stored as the
+        # new one's (it would empty a stored draft; found in F.11).
+        shown = getattr(self, "_shown", None)
+        if shown is None or shown[0] is not self.project or shown[1:] != (self.scope, self.kind):
+            return
         typed = self.editor.toPlainText()
         if typed != store.text(self.project, self.scope, self.kind):
             store.set_text(self.project, self.scope, self.kind, typed)
@@ -399,7 +565,8 @@ class PackageView(QWidget):
     # ── Drafting ─────────────────────────────────────────────────────
 
     def _menu_state(self) -> None:
-        self.act_model.setEnabled(ai_available() and not self._busy)
+        self.act_model.setEnabled(ai_available() and not self._busy and
+                                  (not mp.is_media(self.kind) or mp.drafts_with_model(self.kind)))
         self.act_template.setEnabled(not self._busy)
 
     def draft(self, use_model: Optional[bool] = None) -> None:
@@ -409,6 +576,8 @@ class PackageView(QWidget):
         self.flush()
         if use_model is None:
             use_model = ai_available()
+        if mp.is_media(self.kind) and not mp.drafts_with_model(self.kind):
+            use_model = False                # F.11: read from the script, never drafted
         project, scope, kind, comps = self.project, self.scope, self.kind, self.comps()
         agent = self.addressee() if kind == "query" else {}
         self._set_busy(True, "Drafting with the model…" if use_model else "Filling in…")
@@ -416,6 +585,8 @@ class PackageView(QWidget):
         def work():
             if use_model:
                 return model_draft(kind, project, scope, comps, agent)
+            if mp.is_media(kind):            # F.11
+                return {"text": mp.template(kind, project, scope), "model": "", "fit": None}
             return {"text": sp.template(kind, project, scope, chosen_comps=comps, agent=agent),
                     "model": "", "fit": None}
 
@@ -490,13 +661,13 @@ class PackageView(QWidget):
         if self.project is None:
             return False
         self.flush()
-        kinds = sp.DOCS if everything else (self.kind,)
+        kinds = self.docs() if everything else (self.kind,)
         texts = {k: store.text(self.project, self.scope, k) for k in kinds}
         if not any(t.strip() for t in texts.values()):
             notify.empty(self, "Export", "Nothing to export yet: fill in a document first.")
             return False
         if not path:
-            name = "Submission package" if everything else sp.LABELS[self.kind]
+            name = mp.name(self.project) if everything else mp.label(self.kind)
             filters = ";;".join(sp.EXPORT_FORMATS.values())
             path, chosen = QFileDialog.getSaveFileName(self, f"Export {name.lower()}",
                                                        f"{name}.docx", filters)
@@ -508,7 +679,8 @@ class PackageView(QWidget):
             fmt = "docx"
         if not path.lower().endswith("." + fmt):
             path += "." + fmt
-        ok = sp.export(self.project, self.scope, texts, path, fmt)
+        ok = (mp.export if mp.is_media(self.kind) else sp.export)(
+            self.project, self.scope, texts, path, fmt)
         if ok:
             notify.done(self, "Exported", f"Saved to {path}", path=path)
         else:

@@ -127,10 +127,11 @@ def fold_card_row(card: Any, row: Any) -> None:
     """Behind "More ▾": every link on ``row`` but the ones kept in view.
     Called by ``ErrorCard.show_for`` once the row is built."""
     links: List[QPushButton] = []
+    keep = getattr(card, "keep_on_card", None) or KEEP_ON_CARD    # F.8: a claim's own
     for n in range(row.count()):
         w = row.itemAt(n).widget()
         if isinstance(w, QPushButton) and w.objectName() == "act" \
-                and w.text() not in KEEP_ON_CARD:
+                and w.text() not in keep:
             links.append(w)
     if len(links) < 2:                           # nothing worth folding
         return

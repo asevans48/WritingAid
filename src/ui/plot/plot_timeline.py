@@ -306,6 +306,10 @@ class PlotTimelineWidget(QWidget):
 
     def _render(self) -> None:
         self._clear_layout()
+        from src.ui.plot import timeline_by_date      # F.9: a true story's Timeline, by date
+        self._timeline_extra = None
+        if timeline_by_date.render(self):
+            return
         if not self._events:
             self._render_empty()
             return
@@ -348,6 +352,7 @@ class PlotTimelineWidget(QWidget):
         act_num: int,
         events_in_act: List[PlotEvent],
     ) -> None:
+        from src.ui.plot import timeline_by_date
         # Section header
         header_row = QHBoxLayout()
         header_row.setSpacing(8)
@@ -425,6 +430,9 @@ class PlotTimelineWidget(QWidget):
                 card.move_down_requested.connect(
                     self.move_event_down_requested.emit)
                 card.selected.connect(self._on_card_selected)
+                if getattr(self, "_timeline_extra", None):        # F.9: dates on the cards
+                    timeline_by_date.decorate(card, self._timeline_extra[0], ev,
+                                              self._timeline_extra[1])
                 self._content_layout.addWidget(card)
 
         # Per-act add button

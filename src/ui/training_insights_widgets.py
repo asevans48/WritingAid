@@ -27,25 +27,26 @@ from src.ai.training_insights import (
     DatasetReport, RegularizationPlan, TrainingAssessment, analyze_dataset,
     tasks_label,
 )
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
-TRAIN_COLOR = "#2563eb"
-EVAL_COLOR = "#dc2626"
+TRAIN_COLOR = PALETTE['info']
+EVAL_COLOR = PALETTE['error_ink']
 _STATUS_STYLE = {
-    "insufficient": ("#b91c1c", "🛑 Not enough"),
-    "workable": ("#b45309", "⚠️ Workable"),
-    "good": ("#15803d", "✅ Good"),
-    "strong": ("#15803d", "✅ Strong"),
+    "insufficient": (PALETTE['error_ink'], "🛑 Not enough"),
+    "workable": (PALETTE['warning_ink'], "⚠️ Workable"),
+    "good": (PALETTE['success_ink'], "✅ Good"),
+    "strong": (PALETTE['success_ink'], "✅ Strong"),
 }
 _LEVEL_STYLE = {
-    "critical": ("#b91c1c", "#fef2f2", "🛑"),
-    "warning": ("#b45309", "#fffbeb", "⚠️"),
-    "info": ("#1d4ed8", "#eff6ff", "ℹ️"),
+    "critical": (PALETTE['error_ink'], PALETTE['error_tint'], "🛑"),
+    "warning": (PALETTE['warning_ink'], PALETTE['warning_tint'], "⚠️"),
+    "info": (PALETTE['info_ink'], PALETTE['info_tint'], "ℹ️"),
 }
 _VERDICT_STYLE = {
-    "healthy": ("#15803d", "#f0fdf4", "✅ Healthy run"),
-    "review": ("#b45309", "#fffbeb", "⚠️ Review the alerts"),
-    "problem": ("#b91c1c", "#fef2f2", "🛑 Quality problems detected"),
-    "unknown": ("#374151", "#f3f4f6", "No metrics recorded"),
+    "healthy": (PALETTE['success_ink'], PALETTE['success_tint'], "✅ Healthy run"),
+    "review": (PALETTE['warning_ink'], PALETTE['warning_tint'], "⚠️ Review the alerts"),
+    "problem": (PALETTE['error_ink'], PALETTE['error_tint'], "🛑 Quality problems detected"),
+    "unknown": (PALETTE['ink'], PALETTE['surface_muted'], "No metrics recorded"),
 }
 
 
@@ -91,11 +92,11 @@ class LossChartWidget(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
-        p.fillRect(0, 0, w, h, QColor("#ffffff"))
+        p.fillRect(0, 0, w, h, QColor(PALETTE['surface']))
         left, right, top, bottom = 48, 12, 22, 24
         plot = QRectF(left, top, max(10, w - left - right),
                       max(10, h - top - bottom))
-        p.setPen(QPen(QColor("#e5e7eb")))
+        p.setPen(QPen(QColor(PALETTE['border'])))
         p.drawRect(plot)
         small = QFont(self.font())
         small.setPointSizeF(max(7.0, small.pointSizeF() - 2))
@@ -103,7 +104,7 @@ class LossChartWidget(QWidget):
 
         pts = self._train + self._eval
         if not pts:
-            p.setPen(QColor("#9ca3af"))
+            p.setPen(QColor(PALETTE['ink_disabled']))
             p.drawText(plot, Qt.AlignmentFlag.AlignCenter,
                        "Loss curves appear here once training starts")
             p.end()
@@ -123,13 +124,13 @@ class LossChartWidget(QWidget):
                            plot.bottom() - (val - y0) / (y1 - y0) * plot.height())
 
         # Gridlines + axis labels
-        p.setPen(QColor("#6b7280"))
+        p.setPen(QColor(PALETTE['ink_faint']))
         for i in range(5):
             val = y0 + (y1 - y0) * i / 4
             y = plot.bottom() - plot.height() * i / 4
-            p.setPen(QPen(QColor("#f3f4f6")))
+            p.setPen(QPen(QColor(PALETTE['surface_muted'])))
             p.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y))
-            p.setPen(QColor("#6b7280"))
+            p.setPen(QColor(PALETTE['ink_faint']))
             p.drawText(QRectF(0, y - 8, left - 6, 16),
                        Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
                        f"{val:.2f}")
@@ -148,14 +149,14 @@ class LossChartWidget(QWidget):
             ev = [to_px(s, v) for s, v in self._eval]
             self._polyline(p, ev, QColor(EVAL_COLOR), 2.0)
             p.setPen(QPen(QColor(EVAL_COLOR), 1.5))
-            p.setBrush(QColor("#ffffff"))
+            p.setBrush(QColor(PALETTE['surface']))
             for pt in ev:
                 p.drawEllipse(pt, 3, 3)
             bs, bv = min(self._eval, key=lambda sv: sv[1])
             bp = to_px(bs, bv)
             p.setBrush(QColor(EVAL_COLOR))
             p.drawEllipse(bp, 4.5, 4.5)
-            dash = QPen(QColor("#9ca3af"), 1, Qt.PenStyle.DashLine)
+            dash = QPen(QColor(PALETTE['ink_disabled']), 1, Qt.PenStyle.DashLine)
             p.setPen(dash)
             p.drawLine(QPointF(bp.x(), plot.top()), QPointF(bp.x(), plot.bottom()))
             p.setPen(QColor(EVAL_COLOR))
@@ -206,12 +207,12 @@ def _ema(points: Sequence[Tuple[int, float]], alpha: float = 0.15):
 def readiness_html(report: DatasetReport,
                    plan: Optional[RegularizationPlan] = None) -> str:
     """Rich-text summary of dataset size, quality and task coverage."""
-    color, verdict = _STATUS_STYLE.get(report.readiness, ("#374151", ""))
+    color, verdict = _STATUS_STYLE.get(report.readiness, (PALETTE['ink'], ""))
     q = report.quality_score
-    q_color = "#15803d" if q >= 0.8 else "#b45309" if q >= 0.6 else "#b91c1c"
+    q_color = PALETTE['success_ink'] if q >= 0.8 else PALETTE['warning_ink'] if q >= 0.6 else PALETTE['error_ink']
     rows = []
     for c in report.coverage:
-        c_color, c_label = _STATUS_STYLE.get(c.status, ("#374151", c.status))
+        c_color, c_label = _STATUS_STYLE.get(c.status, (PALETTE['ink'], c.status))
         est = " (est.)" if c.estimated else ""
         need = (f"needs ~{c.shortfall:,} more effective"
                 if c.shortfall else "meets recommendation")
@@ -221,7 +222,7 @@ def readiness_html(report: DatasetReport,
             f"<td align='right'>{c.effective:,.0f}</td>"
             f"<td align='right'>{c.minimum:,} / {c.recommended:,} / {c.strong:,}</td>"
             f"<td style='color:{c_color}'>{c_label}</td>"
-            f"<td style='color:#6b7280'>{need}</td></tr>")
+            f"<td style='color:{PALETTE['ink_faint']}'>{need}</td></tr>")
     combo = ""
     if len(report.coverage) > 1:
         combo = (f"<br>Combined target for {html.escape(tasks_label(report.tasks))}: "
@@ -237,7 +238,7 @@ def readiness_html(report: DatasetReport,
                      + "</ul>")
     copyedit_note = ""
     if "copyedit" in report.tasks:
-        copyedit_note = ("<p style='color:#6b7280;font-size:11px'>Copyediting "
+        copyedit_note = (f"<p style='color:{PALETTE['ink_faint']};font-size:11px'>Copyediting "
                          "examples are rewrite pairs (rephrase / agent / "
                          "writing-chat) whose output keeps ≥75% of the input's "
                          "wording.</p>")
@@ -249,12 +250,12 @@ def readiness_html(report: DatasetReport,
         f"<b style='color:{q_color}'>{q:.2f}</b>, ~{report.eval_rows:,} held out "
         f"for validation.{combo}</p>"
         "<table cellspacing='0' cellpadding='3' style='margin-top:6px'>"
-        "<tr style='color:#6b7280'><td>Task</td><td align='right'>Rows</td>"
+        f"<tr style='color:{PALETTE['ink_faint']}'><td>Task</td><td align='right'>Rows</td>"
         "<td align='right'>Effective</td>"
         "<td align='right'>Min / Rec / Strong</td><td>Status</td><td></td></tr>"
         + "".join(rows) + "</table>"
         + copyedit_note + notes + plan_html
-        + "<p style='color:#9ca3af;font-size:10px;margin-top:4px'>Effective = "
+        + f"<p style='color:{PALETTE['ink_disabled']};font-size:10px;margin-top:4px'>Effective = "
           "unique rows × quality (ratings, empty/identical/too-short/truncated "
           "outputs). Targets are rules of thumb for LoRA fine-tunes of 1-8B "
           "instruction models.</p>")
@@ -290,12 +291,12 @@ class ReadinessWorker(QThread):
 
 def alerts_html(assessment: TrainingAssessment) -> str:
     if not assessment.alerts:
-        return "<p style='color:#15803d'>No quality issues detected.</p>"
+        return f"<p style='color:{PALETTE['success_ink']}'>No quality issues detected.</p>"
     order = {"critical": 0, "warning": 1, "info": 2}
     parts = []
     for al in sorted(assessment.alerts, key=lambda a: order.get(a.level, 3)):
-        fg, bg, icon = _LEVEL_STYLE.get(al.level, ("#374151", "#f9fafb", "•"))
-        fix = (f"<br><span style='color:#374151'><i>What to do:</i> "
+        fg, bg, icon = _LEVEL_STYLE.get(al.level, (PALETTE['ink'], PALETTE['surface_soft'], "•"))
+        fix = (f"<br><span style='color:{PALETTE['ink']}'><i>What to do:</i> "
                f"{html.escape(al.suggestion)}</span>" if al.suggestion else "")
         parts.append(
             f"<table width='100%' cellpadding='6' style='background:{bg};"
@@ -321,7 +322,7 @@ def preference_summary_html(p: Dict[str, Any]) -> str:
             else f"preference epoch {p['best_epoch']}")
     return (f"<b>Preference stage ({method}, RL from your feedback)</b>: "
             f"{p.get('n_train', 0)} train / {p.get('n_eval', 0)} held-out "
-            f"examples; kept {kept}.{acc}<br><span style='color:#6b7280'>"
+            f"examples; kept {kept}.{acc}<br><span style='color:{PALETTE['ink_faint']}'>"
             f"{html.escape(p.get('reason', ''))}</span>")
 
 
@@ -341,7 +342,8 @@ class TrainingReportDialog(QDialog):
                  parent=None):
         super().__init__(parent)
         self.setWindowTitle(title)
-        self.resize(760, 760)
+        from src.ui.ui_kit import fit_to_screen    # opens within the screen (U.3b)
+        fit_to_screen(self, 760, 760)
         outer = QVBoxLayout(self)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -361,7 +363,7 @@ class TrainingReportDialog(QDialog):
         n_crit = sum(a.level == "critical" for a in assessment.alerts)
         n_warn = sum(a.level == "warning" for a in assessment.alerts)
         banner = QLabel(f"<b style='font-size:14px;color:{fg}'>{label}</b>"
-                        f"<span style='color:#6b7280'> — {n_crit} critical, "
+                        f"<span style='color:{PALETTE['ink_faint']}'> — {n_crit} critical, "
                         f"{n_warn} warning(s)</span>")
         banner.setStyleSheet(f"background:{bg}; padding:8px; border-radius:6px;")
         lay.addWidget(banner)
@@ -390,7 +392,7 @@ class TrainingReportDialog(QDialog):
                                             else ""), ""),
         ]
         for i, (name, value, tip) in enumerate(metrics):
-            n = QLabel(f"<span style='color:#6b7280'>{name}</span>")
+            n = QLabel(f"<span style='color:{PALETTE['ink_faint']}'>{name}</span>")
             v = QLabel(f"<b>{html.escape(value)}</b>")
             n.setToolTip(tip)
             v.setToolTip(tip)
@@ -419,7 +421,7 @@ class TrainingReportDialog(QDialog):
             ds.setWordWrap(True)
             lay.addWidget(ds)
         if settings:
-            st = QLabel("<b>Settings used</b><br><span style='color:#374151'>"
+            st = QLabel(f"<b>Settings used</b><br><span style='color:{PALETTE['ink']}'>"
                         + ", ".join(f"{html.escape(str(k))}={html.escape(str(v))}"
                                     for k, v in settings.items()) + "</span>")
             st.setWordWrap(True)
@@ -437,7 +439,7 @@ def _dataset_summary_html(d: Dict[str, Any]) -> str:
     tasks = ", ".join(
         f"{c.get('task')}: {c.get('rows', 0):,} rows (~{c.get('effective', 0):,.0f} "
         f"effective, {c.get('status')})" for c in cov)
-    return (f"<b>Dataset</b><br><span style='color:#374151'>"
+    return (f"<b>Dataset</b><br><span style='color:{PALETTE['ink']}'>"
             f"{d.get('n_rows', 0):,} rows, {d.get('n_unique', 0):,} unique, "
             f"quality {d.get('quality_score', 0):.2f}, ~{d.get('eval_rows', 0):,} "
             f"held out. {html.escape(tasks)}</span>")

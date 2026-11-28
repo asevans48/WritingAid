@@ -50,6 +50,8 @@ class AnalysisKind(Enum):
     CHARACTER_CHECK = "character_check"
     PLOT_PLAN = "plot_plan"
     HINTS = "hints"
+    HOOK = "hook_retention"          # F.6: Video series and Podcast only (``hook_report``)
+    CLAIMS = "claims"                # F.8: a true story only (``claims_report``)
 
     @property
     def kept_apart(self) -> bool:
@@ -63,6 +65,8 @@ LABELS: Dict[AnalysisKind, str] = {
     AnalysisKind.CHARACTER_CHECK: "Character check",
     AnalysisKind.PLOT_PLAN: "Plot vs plan",
     AnalysisKind.HINTS: "Writing hints",
+    AnalysisKind.HOOK: "Hook and retention",
+    AnalysisKind.CLAIMS: "Claims",
 }
 
 # Analyze ▾ entry → (label, reports to run: the familiar result first).
@@ -389,3 +393,6 @@ def link_quotes(narrative: str, chapter: Any, text: str) -> str:
 for _cls in (PromisesAnalyzer, ProseFitAnalyzer, CharacterCheckAnalyzer, PlotPlanAnalyzer,
              HintsAnalyzer):
     _ANALYZER_REGISTRY.setdefault(_cls.report_type, _cls)
+
+from src.ai import hook_report as _hook_report  # noqa: E402,F401  (F.6 registers its report)
+from src.ai import claims_report as _claims_report  # noqa: E402,F401  (F.8 registers its report)

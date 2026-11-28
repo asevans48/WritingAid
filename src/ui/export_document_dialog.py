@@ -5,7 +5,11 @@ When the project has scene markers (7.4), one tick, "Mark scene breaks",
 puts the standard centred "#" at each marked scene in the exported copy
 only. Unticked by default: the export is the text exactly as written.
 Given the project (D.13b), the tick starts as the writer last left it for
-that project, and is remembered when the export goes ahead."""
+that project, and is remembered when the export goes ahead.
+
+In a project with novellas (F.14), the whole-book choice also asks which
+manuscript: the open one (as before), another on its own, or the whole
+project as a compilation (``export_choice.ExportChoice``)."""
 
 from __future__ import annotations
 
@@ -46,6 +50,15 @@ class ExportDocumentDialog(QDialog):
                 "Open a chapter in the editor to export just that one.")
             self._book_radio.setChecked(True)
         form.addRow("Scope", self._book_radio)
+        # F.14: with novellas, which manuscript (or all of them) is the book.
+        self.choice_widget = None
+        from src.ui.export_choice import ExportChoice, has_novellas
+        if project is not None and has_novellas(project):
+            self.choice_widget = ExportChoice(project, self, show_call=False)
+            self.choice_widget.setContentsMargins(20, 0, 0, 0)
+            form.addRow("", self.choice_widget)
+            self.choice_widget.setEnabled(self._book_radio.isChecked())
+            self._book_radio.toggled.connect(self.choice_widget.setEnabled)
         form.addRow("", self._chapter_radio)
 
         self._format = QComboBox()
@@ -72,8 +85,22 @@ class ExportDocumentDialog(QDialog):
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         v.addWidget(buttons)
+        if self.choice_widget is not None:              # taller: scrolls on a small screen
+            self.choice_widget.comp.setVisible(True)    # sized for the compilation
+            want = self.sizeHint()
+            self.choice_widget._update()
+            from src.ui.ui_kit import scroll_dialog
+            scroll_dialog(self, max(460, want.width()), want.height() + 30)
 
     def accept(self) -> None:
+        if self.picked_widget() is not None:            # F.14
+            if self.choice_widget.empty():
+                from src.ui.export_choice import _say
+                self.choice_widget.hint.setText(_say(self._project, (
+                    "No chapters to export. Choose another manuscript, or tick one with "
+                    "chapters.")))
+                return
+            self.choice_widget.remember()
         if self._has_marks and self._project is not None:   # D.13b: remembered
             try:
                 from src.data import scene_marks as marks_store
@@ -81,6 +108,16 @@ class ExportDocumentDialog(QDialog):
             except Exception as e:                  # never block the export
                 print(f"[export] scene-break tick not remembered: {e}")
         super().accept()
+
+    def picked_widget(self):
+        return self.choice_widget if self.choice_widget is not None \
+            and self._book_radio.isChecked() else None
+
+    def picked(self):
+        """F.14: what the whole-book export writes (an ``export_choice.Choice``),
+        or None without novellas or for the current chapter."""
+        w = self.picked_widget()
+        return w.choice() if w is not None else None
 
     def scope(self) -> str:
         return "chapter" if self._chapter_radio.isChecked() else "book"

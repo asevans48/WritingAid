@@ -78,12 +78,17 @@ SHARED_LLM_DEFAULTS: Dict[str, Any] = {
     #   * worldbuilding — generate world elements (locations, factions, lore)
     #   * character    — character profiles, backstories, voice
     #   * critique     — critique / analysis reports (Critique tab)
+    #   * voice        — voice profiling (V.6): naming voice groups, the
+    #                    Critique's voice reading and voice checks, and the
+    #                    model-made voice profiles. Empty = today's models
+    #                    (Rephrase for names, the Critique's for the rest).
     #   * general      — fallback for chat / lookup
     "model_for_rephrase": "",
     "model_for_plot": "",
     "model_for_worldbuilding": "",
     "model_for_character": "",
     "model_for_critique": "",
+    "model_for_voice": "",
     "model_for_general": "",
 
     # Multi-model memory management. Both the writing tool's per-task
@@ -133,6 +138,7 @@ TASK_MODEL_KEYS: List[str] = [
     "model_for_worldbuilding",
     "model_for_character",
     "model_for_critique",
+    "model_for_voice",
     "model_for_general",
 ]
 
@@ -142,7 +148,17 @@ TASK_MODEL_LABELS: Dict[str, str] = {
     "model_for_worldbuilding": "Worldbuilding",
     "model_for_character": "Character generation",
     "model_for_critique": "Critique & analysis",
+    "model_for_voice": "Voice profiling",
     "model_for_general": "General chat / lookup",
+}
+
+# A line of help for a task's row in Settings (its tooltip), where the
+# label alone does not say what the task covers.
+TASK_MODEL_HELP: Dict[str, str] = {
+    "model_for_voice": ("Naming your voice groups, the Critique's reading of your voice and "
+                        "its voice checks, and the voice profiles. (default) keeps today's "
+                        "models: the Writing & rephrasing model for names and profiles, the "
+                        "Critique & analysis model for the rest."),
 }
 
 
@@ -173,14 +189,27 @@ TRAINED_MODELS_DIR = CREATIVEOS_DIR / "trained_models"
 #                                 gemini), with optional explicit model id;
 #                                 omit the model to use the default the
 #                                 user configured in AI Settings
+#   - ``"server:<address>|<model>"``
+#                                → a task's own OpenAI-compatible server
+#                                 (V.6): its address and model name (the
+#                                 model may be empty: the server's
+#                                 default). Its optional key is kept
+#                                 beside the other keys, by address
+#                                 (``task_server.key_for``), never in the
+#                                 spec. An older app reads this as an
+#                                 unknown trained-model name, misses, and
+#                                 falls through to its next tier.
 #
 # All consumers should use ``parse_task_model_spec`` rather than
 # substring-matching the raw string.
 
 # Valid kinds. Kept here so settings UI and resolver agree on the set.
 TASK_MODEL_KINDS = (
-    "trained", "hf", "mlx", "local", "cloud",
+    "trained", "hf", "mlx", "local", "cloud", "server",
 )
+
+# Between a task server's address and its model name in a spec (V.6).
+TASK_SERVER_SEP = "|"
 
 # Cloud providers we know how to construct LLMClient for.
 TASK_CLOUD_PROVIDERS = ("claude", "chatgpt", "openai", "gemini", "server")
@@ -195,6 +224,7 @@ def parse_task_model_spec(spec: str) -> Dict[str, Any]:
       - mlx:     ``{"kind": "mlx", "model_id": str}``
       - local:   ``{"kind": "local", "model_id": str}``  (auto-detect mlx/hf)
       - cloud:   ``{"kind": "cloud", "provider": str, "model": str|None}``
+      - server:  ``{"kind": "server", "url": str, "model": str}``  (V.6)
       - empty:   ``{"kind": ""}``  (caller should fall back to default)
 
     Unknown / malformed specs are treated as legacy bare trained-model
@@ -217,6 +247,12 @@ def parse_task_model_spec(spec: str) -> Dict[str, Any]:
             "provider": provider.strip().lower(),
             "model": (model.strip() if model else None) or None,
         }
+    # A task's own server (V.6): the address holds colons, so it is split
+    # on the separator, not on ":".
+    if s.startswith("server:"):
+        rest = s[len("server:"):]
+        url, _sep, model = rest.partition(TASK_SERVER_SEP)
+        return {"kind": "server", "url": url.strip(), "model": model.strip()}
     # Other prefixes: single colon split.
     if ":" in s:
         kind, value = s.split(":", 1)
@@ -250,6 +286,10 @@ def format_task_model_spec(kind: str, **fields) -> str:
         if model:
             return f"cloud:{provider}:{model}"
         return f"cloud:{provider}"
+    if kind == "server":
+        url = (fields.get("url") or "").strip()
+        model = (fields.get("model") or "").strip()
+        return f"server:{url}{TASK_SERVER_SEP}{model}" if url else ""
     return ""
 
 
@@ -659,6 +699,10 @@ class CreativeOSConfig:
                 return spec, None
             if kind == "cloud":
                 if spec.get("provider") not in TASK_CLOUD_PROVIDERS:
+                    return None, None
+                return spec, None
+            if kind == "server":
+                if not spec.get("url"):
                     return None, None
                 return spec, None
             return None, None

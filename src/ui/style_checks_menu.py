@@ -74,7 +74,21 @@ def install(chapter_editor: Any) -> QMenu:
     sub.addSeparator()
     chapter_editor._style_summary_action = head
     actions: Dict[str, QAction] = {}
+    from src.utils.ear_checks import EAR_KINDS
+    from src.ui import claims_ui
+    claims_head = None
     for kind, (label, _colour, _sentence) in KINDS.items():
+        if kind == EAR_KINDS[0]:                  # F.5: the checks for the ear, together
+            sub.addSeparator()
+            ear_head = QAction("For the ear (scripts read aloud):", sub)
+            ear_head.setEnabled(False)
+            sub.addAction(ear_head)
+        if kind == "claim":                       # F.8: a true story only
+            sep = sub.addSeparator()
+            claims_head = QAction(claims_ui.HEADING, sub)
+            claims_head.setEnabled(False)
+            claims_head._claims_separator = sep
+            sub.addAction(claims_head)
         act = QAction(label, sub)
         act.setCheckable(True)
         act.setToolTip("Untick to stop highlighting (and listing) this check.")
@@ -82,9 +96,12 @@ def install(chapter_editor: Any) -> QMenu:
         sub.addAction(act)
         actions[kind] = act
     chapter_editor._style_check_actions = actions
+    chapter_editor._claims_heading = claims_head
 
     def refresh() -> None:
         from src.ui import check_outcomes_ui                    # 4.3: how often it's taken
+        from src.utils import ear_checks
+        from src.ui import claims_ui
         found = counts(chapter_editor.editor)
         on = chapter_editor.editor.writing_highlighter._style_kinds
         project = getattr(chapter_editor, "project", None)
@@ -96,8 +113,11 @@ def install(chapter_editor: Any) -> QMenu:
             act.setText(f"{KINDS[kind][0]}  ({n})" + (check_outcomes_ui.TONED_MARK
                         if check_outcomes_ui.menu_toned(project, kind) else ""))
             act.setToolTip("Untick to stop highlighting (and listing) this check.\n"
-                           + check_outcomes_ui.menu_tip(project, kind))
+                           + check_outcomes_ui.menu_tip(project, kind)
+                           + ear_checks.why(kind, project)             # F.5
+                           + claims_ui.menu_tip(kind))                 # F.8
             act.blockSignals(False)
+        claims_ui.show_in_menu(chapter_editor, actions, claims_head)   # F.8: true story only
     sub.aboutToShow.connect(refresh)
     before = next((a for a in menu.actions() if a.text() == "Style issues panel…"), None)
     if before is not None:
@@ -114,6 +134,8 @@ def _set(chapter_editor: Any, kind: str, on: bool) -> None:
     kinds = set(hl._style_kinds)
     (kinds.add if on else kinds.discard)(kind)
     hl.set_style_kinds(kinds)
+    from src.ui import claims_ui
+    claims_ui.switched(chapter_editor, kind)          # F.8: drawn with Style off too
     _remember(chapter_editor)
 
 
@@ -146,3 +168,20 @@ def _remember(chapter_editor: Any) -> None:
     check_switches.remember(project,
                             set(chapter_editor.editor.writing_highlighter._style_kinds),
                             {k: a.isChecked() for k, a in switches.items()})
+
+
+def reapply(chapter_editor: Any) -> None:
+    """The project's style kinds again, after its kind changed (F.2): the
+    starting ticks follow the kind, and moved stored ticks are shown."""
+    project = getattr(chapter_editor, "project", None)
+    if project is None:
+        return
+    from src.data import check_switches
+    kinds, _on = check_switches.resolve(project)
+    hl = chapter_editor.editor.writing_highlighter
+    if set(hl._style_kinds) != kinds:
+        claims = ("claim" in kinds) != ("claim" in hl._style_kinds)
+        hl.set_style_kinds(kinds)
+        if claims:
+            from src.ui import claims_ui
+            claims_ui.switched(chapter_editor, "claim")   # F.8: drawn with Style off too

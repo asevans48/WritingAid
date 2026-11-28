@@ -1,0 +1,426 @@
+{
+ "about": "Hand-marked nonfiction passages for the timeline check (piece F.9): does the telling contradict the timeline's dates and order? Original text written for the benchmark in the manner of local news, columns and a true-story podcast; no real article is copied and none comes from the writer's projects. Each passage has a kind and, in 'events', the project's dated timeline events (title and date as the writer would type them). Each mark names the kind 'timeline', a snippet, and whether a flag there would be RIGHT (flag: true: the sentence gives a timeline event a different date, or states an order the dates contradict) or WRONG (flag: false: it agrees, or the date belongs to something else). The passages are fully marked: a flag that matches no mark counts as wrong. Scored by scripts/score_timeline.py. The marks are a draft by the session that built F.9, for the writer to review. The eight passages whose ids start 'held-' were written after the check's rules were settled and were not used to change them.",
+ "status": "draft — to be reviewed by the writer",
+ "passages": [
+  {
+   "id": "dam-year-wrong",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "When the dam failed in 1963, the water reached the church steps within the hour.\nThe valley has not been farmed since.",
+   "marks": [
+    {"kind": "timeline", "text": "dam failed in 1963", "flag": true, "why": "The timeline dates the failure 4 March 1962."}
+   ]
+  },
+  {
+   "id": "dam-full-date",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The dam failed on March 4, 1962, a Sunday.\nBy noon the lower road was gone.",
+   "marks": [
+    {"kind": "timeline", "text": "dam failed on March 4, 1962", "flag": false, "why": "The same date as the timeline."}
+   ]
+  },
+  {
+   "id": "dam-year-only",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "In 1962 the dam failed, and with it the town's last mill.",
+   "marks": [
+    {"kind": "timeline", "text": "In 1962 the dam failed", "flag": false, "why": "A year that agrees with the full date."}
+   ]
+  },
+  {
+   "id": "dam-built",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The dam, built in 1931, failed after three days of rain.\nIts engineers had warned of cracks since 1958.",
+   "marks": [
+    {"kind": "timeline", "text": "built in 1931", "flag": false, "why": "When it was built, not when it failed."}
+   ]
+  },
+  {
+   "id": "vote-day-wrong",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "The council voted to sell the reservoir on May 13, 2025, after a two-hour debate.",
+   "marks": [
+    {"kind": "timeline", "text": "voted to sell the reservoir on May 13, 2025", "flag": true, "why": "The timeline has the vote on 3 May 2025."}
+   ]
+  },
+  {
+   "id": "vote-month-wrong",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "In June 2025 the council voted to sell the reservoir.",
+   "marks": [
+    {"kind": "timeline", "text": "In June 2025 the council voted", "flag": true, "why": "The vote was in May."}
+   ]
+  },
+  {
+   "id": "vote-order-wrong",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "Two weeks after the audit came out, the council voted to sell the reservoir.\nFew in the room had read it.",
+   "marks": [
+    {"kind": "timeline", "text": "audit came out, the council voted", "flag": true, "why": "The vote came first (3 May), the audit after (1 June)."}
+   ]
+  },
+  {
+   "id": "vote-order-right",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "The council voted to sell the reservoir a month before the audit came out.",
+   "marks": [
+    {"kind": "timeline", "text": "voted to sell the reservoir a month before the audit", "flag": false, "why": "The order the timeline has."}
+   ]
+  },
+  {
+   "id": "vote-lead-before",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "Before the council voted to sell the reservoir, the audit came out and nobody read it.",
+   "marks": [
+    {"kind": "timeline", "text": "council voted to sell the reservoir, the audit came out", "flag": true, "why": "Says the audit came first; the timeline has the vote first."}
+   ]
+  },
+  {
+   "id": "mill-same-year",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The mill closes", "date": "1974"},
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The mill closed in 1974, the same year the school lost its roof.\nThe roof was fixed in 1979.",
+   "marks": [
+    {"kind": "timeline", "text": "The roof was fixed in 1979", "flag": false, "why": "No timeline event in the sentence."}
+   ]
+  },
+  {
+   "id": "mill-decade-wrong",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The mill closes", "date": "1974"},
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The mill closed in the 1980s, long after the trains stopped.",
+   "marks": [
+    {"kind": "timeline", "text": "mill closed in the 1980s", "flag": true, "why": "The timeline has 1974."}
+   ]
+  },
+  {
+   "id": "mill-by-decade",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The mill closes", "date": "1974"},
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "By the late 1970s the mill had closed.",
+   "marks": [
+    {"kind": "timeline", "text": "the late 1970s the mill had closed", "flag": false, "why": "Agrees (and 'by' bounds it)."}
+   ]
+  },
+  {
+   "id": "arrest-year-wrong",
+   "kind": "podcast",
+   "events": [
+    {"title": "Marcus is arrested", "date": "2019-08-12"}
+   ],
+   "text": "HOST: Marcus was arrested in August 2018, two days after his birthday.\n[MUSIC: low strings]\nHOST: The charges came later.",
+   "marks": [
+    {"kind": "timeline", "text": "arrested in August 2018", "flag": true, "why": "The timeline has 12 August 2019."}
+   ]
+  },
+  {
+   "id": "arrest-right",
+   "kind": "podcast",
+   "events": [
+    {"title": "Marcus is arrested", "date": "2019-08-12"}
+   ],
+   "text": "HOST: They arrested Marcus on 12 August 2019.\nHOST: His mother heard it on the radio.",
+   "marks": [
+    {"kind": "timeline", "text": "arrested Marcus on 12 August 2019", "flag": false, "why": "The timeline's date."}
+   ]
+  },
+  {
+   "id": "bridge-right",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The bridge opens", "date": "1932"}
+   ],
+   "text": "When the bridge opened in 1932, my grandfather walked across it twice.",
+   "marks": [
+    {"kind": "timeline", "text": "bridge opened in 1932", "flag": false, "why": "Agrees."}
+   ]
+  },
+  {
+   "id": "bridge-wrong",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The bridge opens", "date": "1932"}
+   ],
+   "text": "The bridge opened in 1923 and was paid off in 1950.",
+   "marks": [
+    {"kind": "timeline", "text": "bridge opened in 1923", "flag": true, "why": "The timeline has 1932: two digits swapped."}
+   ]
+  },
+  {
+   "id": "quoted-memory",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "“The dam went in 1961,” said one farmer, who was nine at the time.",
+   "marks": [
+    {"kind": "timeline", "text": "The dam went in 1961", "flag": true, "why": "A remembered date that disagrees with the timeline: worth checking or saying so."}
+   ]
+  },
+  {
+   "id": "county-founded",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The county was founded in 1851.\nIts first courthouse burned in 1890.",
+   "marks": [
+    {"kind": "timeline", "text": "founded in 1851", "flag": false, "why": "No timeline event."}
+   ]
+  },
+  {
+   "id": "two-events-right",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The mill closes", "date": "1974"},
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The mill closed in 1974, twelve years after the dam failed in 1962.",
+   "marks": [
+    {"kind": "timeline", "text": "mill closed in 1974, twelve years after the dam failed in 1962", "flag": false, "why": "Both dates and the order agree."}
+   ]
+  },
+  {
+   "id": "two-events-order-wrong",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The mill closes", "date": "1974"},
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "The mill closed before the dam failed.",
+   "marks": [
+    {"kind": "timeline", "text": "mill closed before the dam failed", "flag": true, "why": "The dam failed in 1962, the mill closed in 1974."}
+   ]
+  },
+  {
+   "id": "sale-not-named",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "The vote on the reservoir sale, first proposed in 2019, finally came in May 2025.",
+   "marks": [
+    {"kind": "timeline", "text": "first proposed in 2019", "flag": false, "why": "When it was proposed."}
+   ]
+  },
+  {
+   "id": "governor-after",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "Three days after the dam failed, on March 7, 1962, the governor came.",
+   "marks": [
+    {"kind": "timeline", "text": "on March 7, 1962", "flag": false, "why": "The governor's visit, three days after the failure: right."}
+   ]
+  },
+  {
+   "id": "audit-published",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "The audit, published on 1 June 2025, found the reservoir had lost money for six years.",
+   "marks": [
+    {"kind": "timeline", "text": "published on 1 June 2025", "flag": false, "why": "Agrees (and the title's verb is not used)."}
+   ]
+  },
+  {
+   "id": "audit-month-only",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "The audit came out in July.",
+   "marks": [
+    {"kind": "timeline", "text": "audit came out in July", "flag": true, "why": "The timeline has 1 June 2025; a month alone is not read."}
+   ]
+  },
+  {
+   "id": "rain-no-event",
+   "kind": "journalism",
+   "events": [
+    {"title": "The dam fails", "date": "1962-03-04"}
+   ],
+   "text": "On March 4, 1962, it rained for the third day.\nPeople stacked sandbags along the lane.",
+   "marks": [
+    {"kind": "timeline", "text": "On March 4, 1962, it rained", "flag": false, "why": "No event named."}
+   ]
+  },
+  {
+   "id": "vote-recount",
+   "kind": "journalism",
+   "events": [
+    {"title": "Council votes to sell the reservoir", "date": "2025-05-03"},
+    {"title": "The audit comes out", "date": "2025-06-01"}
+   ],
+   "text": "The council's vote to sell the reservoir, on 3 May 2025, was 5–2.",
+   "marks": [
+    {"kind": "timeline", "text": "on 3 May 2025", "flag": false, "why": "The timeline's date."}
+   ]
+  },
+  {
+   "id": "arrest-season",
+   "kind": "podcast",
+   "events": [
+    {"title": "Marcus is arrested", "date": "2019-08-12"}
+   ],
+   "text": "HOST: Marcus was arrested in the summer of 2019, the week the river flooded.",
+   "marks": [
+    {"kind": "timeline", "text": "arrested in the summer of 2019", "flag": false, "why": "Agrees."}
+   ]
+  },
+  {
+   "id": "bridge-closed",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "The bridge opens", "date": "1932"},
+    {"title": "The bridge closes", "date": "1988"}
+   ],
+   "text": "The bridge closed in 1988, fifty-six years after it opened.\nThe bridge opened after it closed for repairs in 1931, people say.",
+   "marks": [
+    {"kind": "timeline", "text": "bridge closed in 1988", "flag": false, "why": "Agrees."},
+    {"kind": "timeline", "text": "bridge opened after it closed", "flag": false, "why": "Not the timeline's closing: a repair closure; the check cannot know."}
+   ]
+  },
+  {
+   "id": "held-fire-year",
+   "kind": "journalism",
+   "events": [
+    {"title": "The cannery fire", "date": "2003-10-17"},
+    {"title": "The cannery reopens", "date": "2005-04"}
+   ],
+   "text": "The cannery fire of 2004 killed no one, but it ended the night shift.",
+   "marks": [
+    {"kind": "timeline", "text": "cannery fire of 2004", "flag": true, "why": "The timeline has 17 October 2003."}
+   ]
+  },
+  {
+   "id": "held-fire-right",
+   "kind": "journalism",
+   "events": [
+    {"title": "The cannery fire", "date": "2003-10-17"},
+    {"title": "The cannery reopens", "date": "2005-04"}
+   ],
+   "text": "On the night of October 17, 2003, the cannery fire spread to the dock.",
+   "marks": [
+    {"kind": "timeline", "text": "October 17, 2003, the cannery fire", "flag": false, "why": "Agrees."}
+   ]
+  },
+  {
+   "id": "held-reopen-before",
+   "kind": "journalism",
+   "events": [
+    {"title": "The cannery fire", "date": "2003-10-17"},
+    {"title": "The cannery reopens", "date": "2005-04"}
+   ],
+   "text": "The cannery reopened in April 2005, eighteen months after the fire.",
+   "marks": [
+    {"kind": "timeline", "text": "cannery reopened in April 2005", "flag": false, "why": "Agrees."}
+   ]
+  },
+  {
+   "id": "held-reopen-order",
+   "kind": "journalism",
+   "events": [
+    {"title": "The cannery fire", "date": "2003-10-17"},
+    {"title": "The cannery reopens", "date": "2005-04"}
+   ],
+   "text": "The cannery reopened before the fire was even investigated, workers say.",
+   "marks": [
+    {"kind": "timeline", "text": "cannery reopened before the fire", "flag": true, "why": "The reopening came after the fire."}
+   ]
+  },
+  {
+   "id": "held-strike-day",
+   "kind": "podcast",
+   "events": [
+    {"title": "Nurses strike", "date": "2021-02-08"},
+    {"title": "Hospital board resigns", "date": "2021-03-15"}
+   ],
+   "text": "HOST: The nurses went on strike on February 18, 2021.\nHOST: It was snowing.",
+   "marks": [
+    {"kind": "timeline", "text": "strike on February 18, 2021", "flag": true, "why": "The timeline has 8 February."}
+   ]
+  },
+  {
+   "id": "held-strike-board",
+   "kind": "podcast",
+   "events": [
+    {"title": "Nurses strike", "date": "2021-02-08"},
+    {"title": "Hospital board resigns", "date": "2021-03-15"}
+   ],
+   "text": "HOST: A month after the nurses' strike began, the hospital board resigned.\nGUEST: Nobody expected that.",
+   "marks": [
+    {"kind": "timeline", "text": "nurses' strike began, the hospital board resigned", "flag": false, "why": "The order agrees."}
+   ]
+  },
+  {
+   "id": "held-board-wrong",
+   "kind": "podcast",
+   "events": [
+    {"title": "Nurses strike", "date": "2021-02-08"},
+    {"title": "Hospital board resigns", "date": "2021-03-15"}
+   ],
+   "text": "HOST: The hospital board resigned in January 2021, and the nurses struck weeks later.",
+   "marks": [
+    {"kind": "timeline", "text": "hospital board resigned in January 2021", "flag": true, "why": "The timeline has 15 March 2021."}
+   ]
+  },
+  {
+   "id": "held-clean",
+   "kind": "editorial_series",
+   "events": [
+    {"title": "Nurses strike", "date": "2021-02-08"},
+    {"title": "Hospital board resigns", "date": "2021-03-15"}
+   ],
+   "text": "I trained as a nurse in 1998, at the hospital on the hill.\nThe board then met on Thursdays, in a room with no windows.",
+   "marks": [
+    {"kind": "timeline", "text": "trained as a nurse in 1998", "flag": false, "why": "No timeline event."}
+   ]
+  }
+ ]
+}

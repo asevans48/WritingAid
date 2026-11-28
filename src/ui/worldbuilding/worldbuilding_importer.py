@@ -334,6 +334,8 @@ class ImportPreviewDialog(QDialog):
         self.setWindowTitle("Import Worldbuilding Data")
         self.resize(600, 500)
         self._init_ui()
+        from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
+        scroll_dialog(self, 600, 640)
         self._load_file()
 
     def _init_ui(self):

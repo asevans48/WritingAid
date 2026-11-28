@@ -17,9 +17,22 @@ from docx.shared import Pt, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from ebooklib import epub
 
+from src.export.compilation import is_part, parts_of
 from src.models.project import Chapter, Manuscript
 from src.utils.markdown_editor import (MarkdownStyle, get_line_style, inline_runs,
                                        is_scene_break, strip_markdown)
+
+
+def _say(text: str) -> str:
+    """The open project's words (F.1): "Chapter" for a Novel, as before."""
+    from src.models.project_kind import say
+    return say(None, text)
+
+
+def _byline(call: str, author: str = "") -> str:
+    """ "A Novella by …" on a compilation's title and part pages (F.14)."""
+    from src.data.export_choices import byline
+    return byline(call, author)
 
 
 def _add_runs(paragraph, text: str) -> None:
@@ -145,16 +158,31 @@ class ManuscriptExporter:
         style = doc.styles['Normal']
         style.font.name = 'Times New Roman'
         style.font.size = Pt(12)
+        parts = parts_of(self.manuscript)          # F.14: a compilation
         if title_page:
             title = doc.add_heading(self.manuscript.title, 0)
             title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            if self.manuscript.author:
+            if parts:
+                doc.add_paragraph(_byline(self.manuscript.call, self.manuscript.author)
+                                  ).alignment = WD_ALIGN_PARAGRAPH.CENTER
+            elif self.manuscript.author:
                 author = doc.add_paragraph(
                     f"by {self.manuscript.author}")
                 author.alignment = WD_ALIGN_PARAGRAPH.CENTER
             doc.add_page_break()
+            if parts:
+                doc.add_paragraph().add_run("Contents").bold = True
+                for part in parts:
+                    doc.add_paragraph(part.title)
+                doc.add_page_break()
         for i, chapter in enumerate(chapters):
-            doc.add_heading(chapter.title or f"Chapter {i + 1}", 1)
+            if is_part(chapter):
+                doc.add_heading(chapter.title, 1).alignment = WD_ALIGN_PARAGRAPH.CENTER
+                doc.add_paragraph(_byline(chapter.call)).alignment = WD_ALIGN_PARAGRAPH.CENTER
+                if i < len(chapters) - 1:
+                    doc.add_page_break()
+                continue
+            doc.add_heading(chapter.title or _say(f"Chapter {i + 1}"), 2 if parts else 1)
             for para in _paragraphs(chapter.content):
                 style, text = get_line_style(para)
                 if self._centred(para):
@@ -173,14 +201,22 @@ class ManuscriptExporter:
         title_page: bool,
     ) -> bool:
         lines: List[str] = []
+        parts = parts_of(self.manuscript)          # F.14: a compilation
         if title_page:
             lines.append(self.manuscript.title or "Untitled")
-            if self.manuscript.author:
+            if parts:
+                lines.append(_byline(self.manuscript.call, self.manuscript.author))
+            elif self.manuscript.author:
                 lines.append(f"by {self.manuscript.author}")
             lines.append("")
             lines.append("")
+            if parts:
+                lines += ["Contents", ""] + [p.title for p in parts] + ["", ""]
         for i, chapter in enumerate(chapters):
-            lines.append(chapter.title or f"Chapter {i + 1}")
+            if is_part(chapter):
+                lines += [chapter.title.upper(), _byline(chapter.call), "", ""]
+                continue
+            lines.append(chapter.title or _say(f"Chapter {i + 1}"))
             lines.append("")
             for para in _paragraphs(chapter.content):
                 lines.append(strip_markdown(para))
@@ -213,18 +249,29 @@ class ManuscriptExporter:
             r"{\fonttbl{\f0\froman Times New Roman;}}",
             r"\f0\fs24",
         ]
+        compiled = parts_of(self.manuscript)       # F.14: a compilation
         if title_page:
             parts.append(
                 r"\qc\b\fs36 " + esc(self.manuscript.title or "")
                 + r"\b0\fs24\par")
-            if self.manuscript.author:
+            if compiled:
+                parts.append(r"\qc " + esc(_byline(self.manuscript.call,
+                                                    self.manuscript.author)) + r"\par")
+            elif self.manuscript.author:
                 parts.append(
                     r"\qc by " + esc(self.manuscript.author) + r"\par")
             parts.append(r"\ql\par")
+            if compiled:
+                parts.append(r"\page\b Contents\b0\par")
+                parts += [esc(p.title) + r"\par" for p in compiled]
         for i, chapter in enumerate(chapters):
+            if is_part(chapter):
+                parts.append(r"\page\qc\b\fs36 " + esc(chapter.title) + r"\b0\fs24\par"
+                             + r"\qc " + esc(_byline(chapter.call)) + r"\par\ql\page")
+                continue
             parts.append(
                 r"\b\fs30 "
-                + esc(chapter.title or f"Chapter {i + 1}")
+                + esc(chapter.title or _say(f"Chapter {i + 1}"))
                 + r"\b0\fs24\par")
             for para in _paragraphs(chapter.content):
                 style, text = get_line_style(para)
@@ -252,20 +299,32 @@ class ManuscriptExporter:
         title_page: bool,
     ) -> bool:
         body: List[str] = []
+        parts = parts_of(self.manuscript)          # F.14: a compilation
         if title_page:
             body.append(
                 '<text:h text:outline-level="1">'
                 + _xml_escape(self.manuscript.title or "")
                 + '</text:h>')
-            if self.manuscript.author:
+            if parts:
+                body.append('<text:p>' + _xml_escape(
+                    _byline(self.manuscript.call, self.manuscript.author)) + '</text:p>')
+            elif self.manuscript.author:
                 body.append(
                     '<text:p>by '
                     + _xml_escape(self.manuscript.author)
                     + '</text:p>')
+            if parts:
+                body.append('<text:p>Contents</text:p>')
+                body += ['<text:p>' + _xml_escape(p.title) + '</text:p>' for p in parts]
         for i, chapter in enumerate(chapters):
+            if is_part(chapter):
+                body.append('<text:h text:outline-level="1">' + _xml_escape(chapter.title)
+                            + '</text:h><text:p>' + _xml_escape(_byline(chapter.call))
+                            + '</text:p>')
+                continue
             body.append(
-                '<text:h text:outline-level="1">'
-                + _xml_escape(chapter.title or f"Chapter {i + 1}")
+                f'<text:h text:outline-level="{2 if parts else 1}">'
+                + _xml_escape(chapter.title or _say(f"Chapter {i + 1}"))
                 + '</text:h>')
             for para in _paragraphs(chapter.content):
                 if self._centred(para):
@@ -310,14 +369,18 @@ class ManuscriptExporter:
             return ('<table:table-row>' + "".join(cells)
                     + '</table:table-row>')
 
-        rows = [row([cell("Chapter"), cell("Words"),
+        rows = [row([cell(_say("Chapter")), cell("Words"),
                      cell("Content")])]
         for i, ch in enumerate(chapters):
+            if is_part(ch):                      # F.14: where a manuscript starts
+                rows.append(row([cell(ch.title), cell(str(ch.words), numeric=True),
+                                 cell(_byline(ch.call))]))
+                continue
             text = "\n\n".join(strip_markdown(p) for p in _paragraphs(ch.content))
             words = str(len((ch.content or "").split()) - sum(   # 7.4: a "#" is not a word
                 1 for p in _paragraphs(ch.content) if self._centred(p)))
             rows.append(row([
-                cell(ch.title or f"Chapter {i + 1}"),
+                cell(ch.title or _say(f"Chapter {i + 1}")),
                 cell(words, numeric=True),
                 cell(text)]))
         content = (
@@ -403,34 +466,53 @@ class ManuscriptExporter:
             book.add_item(style)
 
             epub_chapters = []
-            for i, chapter in enumerate(self.manuscript.chapters, 1):
-                heading = (chapter.title or "").strip() or f"Chapter {i}"
+            parts = parts_of(self.manuscript)       # F.14: a compilation
+            spine_items, toc, i = [], [], 0
+            for chapter in self.manuscript.chapters:
+                if is_part(chapter):
+                    page = epub.EpubHtml(title=chapter.title, lang='en',
+                                         file_name=f'part_{len(toc) + 1:03d}.xhtml')
+                    page.add_item(style)
+                    page.content = (f'<h1>{html.escape(chapter.title, quote=False)}</h1>'
+                                    f'<p class="break">'
+                                    f'{html.escape(_byline(chapter.call), quote=False)}</p>')
+                    book.add_item(page)
+                    spine_items.append(page)
+                    toc.append((page, []))
+                    continue
+                i += 1
+                heading = (chapter.title or "").strip() or _say(f"Chapter {i}")
                 c = epub.EpubHtml(title=heading, file_name=f'chapter_{i:03d}.xhtml', lang='en')
                 c.add_item(style)
-                parts = [f'<h1>{html.escape(heading, quote=False)}</h1>']
+                body = [f'<h1>{html.escape(heading, quote=False)}</h1>']
                 first = True
                 for para in _paragraphs(chapter.content or ""):
                     if is_scene_break(para):
-                        parts.append('<p class="break">* * *</p>')
+                        body.append('<p class="break">* * *</p>')
                         first = True
                         continue
                     kind, text = get_line_style(para)
                     if kind != MarkdownStyle.NORMAL:
                         if text.strip().lower() != heading.lower():
-                            parts.append(f'<h2>{html.escape(text.strip(), quote=False)}</h2>')
+                            body.append(f'<h2>{html.escape(text.strip(), quote=False)}</h2>')
                         first = True
                         continue
                     cls = ' class="first"' if first else ''
-                    parts.append(f'<p{cls}>{_html_runs(para)}</p>')
+                    body.append(f'<p{cls}>{_html_runs(para)}</p>')
                     first = False
-                c.content = "".join(parts)
+                c.content = "".join(body)
                 book.add_item(c)
                 epub_chapters.append(c)
+                spine_items.append(c)
+                if toc:
+                    toc[-1][1].append(c)
 
-            book.toc = tuple(epub_chapters)
+            # One table of contents: a compilation's lists each part's chapters.
+            book.toc = tuple((epub.Section(pg.title, href=pg.file_name), tuple(chs)) if chs
+                             else pg for pg, chs in toc) if parts else tuple(epub_chapters)
             book.add_item(epub.EpubNcx())
             book.add_item(epub.EpubNav())
-            book.spine = ['nav'] + epub_chapters
+            book.spine = ['nav'] + (spine_items if parts else epub_chapters)
             epub.write_epub(output_path, book)
             return True
 
@@ -530,14 +612,14 @@ class ManuscriptExporter:
             doc.add_paragraph()
             summary = doc.add_paragraph()
             summary.add_run("Outline Summary").bold = True
-            doc.add_paragraph(f"Total Chapters: {len(self.manuscript.chapters)}")
+            doc.add_paragraph(_say(f"Total Chapters: {len(self.manuscript.chapters)}"))
 
             # Count chapters with plans (check both legacy and new planning)
             chapters_with_plans = sum(
                 1 for ch in self.manuscript.chapters
                 if (ch.planning.outline and ch.planning.outline.strip()) or (ch.plan and ch.plan.strip())
             )
-            doc.add_paragraph(f"Chapters with Plans: {chapters_with_plans}")
+            doc.add_paragraph(_say(f"Chapters with Plans: {chapters_with_plans}"))
 
             # Count total todos
             total_todos = sum(len(ch.planning.todos) for ch in self.manuscript.chapters)
@@ -551,7 +633,7 @@ class ManuscriptExporter:
             doc.add_page_break()
 
             # Table of Contents style overview
-            toc_heading = doc.add_heading("Chapter Overview", 1)
+            toc_heading = doc.add_heading(_say("Chapter Overview"), 1)
 
             for i, chapter in enumerate(self.manuscript.chapters, 1):
                 # Check both planning.outline and legacy plan field
@@ -559,16 +641,16 @@ class ManuscriptExporter:
                 has_plan = "✓" if (outline and outline.strip()) else "○"
                 word_count = chapter.word_count or 0
                 status = f"({word_count} words)" if word_count > 0 else "(not started)"
-                doc.add_paragraph(f"{has_plan} Chapter {i}: {chapter.title} {status}")
+                doc.add_paragraph(f"{has_plan} " + _say(f"Chapter {i}: ") + f"{chapter.title} {status}")
 
             doc.add_page_break()
 
             # Detailed chapter plans
-            doc.add_heading("Detailed Chapter Plans", 1)
+            doc.add_heading(_say("Detailed Chapter Plans"), 1)
 
             for chapter in self.manuscript.chapters:
                 # Chapter heading
-                chapter_heading = doc.add_heading(f"Chapter {chapter.number}: {chapter.title}", 2)
+                chapter_heading = doc.add_heading(_say(f"Chapter {chapter.number}: ") + chapter.title, 2)
 
                 # Chapter metadata
                 meta = doc.add_paragraph()
@@ -591,7 +673,7 @@ class ManuscriptExporter:
                 outline = chapter.planning.outline or chapter.plan
                 doc.add_paragraph()
                 plan_label = doc.add_paragraph()
-                plan_label.add_run("Chapter Outline:").bold = True
+                plan_label.add_run(_say("Chapter Outline:")).bold = True
 
                 if outline and outline.strip():
                     # Split plan into paragraphs for better formatting
@@ -650,8 +732,9 @@ class ManuscriptExporter:
 
     def get_manuscript_statistics(self) -> dict:
         """Get manuscript statistics for submission purposes."""
-        total_words = sum(chapter.word_count for chapter in self.manuscript.chapters)
-        total_chapters = len(self.manuscript.chapters)
+        chapters = [c for c in self.manuscript.chapters if not is_part(c)]   # F.14
+        total_words = sum(chapter.word_count for chapter in chapters)
+        total_chapters = len(chapters)
 
         # Estimate pages (250 words per page is standard)
         estimated_pages = total_words / 250

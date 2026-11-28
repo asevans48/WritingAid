@@ -26,7 +26,8 @@ class ConsistencyDialog(QDialog):
                  has_novellas: bool = False, ignored: Optional[set] = None, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Consistency check")
-        self.resize(820, 560)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 820, 560)
         self.setModal(False)
         self.chapters_provider = chapters_provider
         self.canon_names = canon_names

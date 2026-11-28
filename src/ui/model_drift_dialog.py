@@ -22,18 +22,19 @@ from src.ai.model_drift import (
     DataFingerprint, DriftReport, append_drift_log, compare_fingerprints,
     compute_fingerprint, load_drift_log,
 )
+from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON  # one look (D.8)
 
 _LEVEL = {
-    "low": ("#15803d", "● low"),
-    "moderate": ("#b45309", "● moderate"),
-    "high": ("#b91c1c", "● high"),
-    "info": ("#6b7280", "info"),
+    "low": (PALETTE['success_ink'], "● low"),
+    "moderate": (PALETTE['warning_ink'], "● moderate"),
+    "high": (PALETTE['error_ink'], "● high"),
+    "info": (PALETTE['ink_faint'], "info"),
 }
 _REC = {
-    "none": ("#15803d", "#f0fdf4", "✅ No retraining needed"),
-    "monitor": ("#1d4ed8", "#eff6ff", "👀 Monitor"),
-    "continue": ("#b45309", "#fffbeb", "▶ Continue training recommended"),
-    "retrain": ("#b91c1c", "#fef2f2", "🔁 Retrain recommended"),
+    "none": (PALETTE['success_ink'], PALETTE['success_tint'], "✅ No retraining needed"),
+    "monitor": (PALETTE['info_ink'], PALETTE['info_tint'], "👀 Monitor"),
+    "continue": (PALETTE['warning_ink'], PALETTE['warning_tint'], "▶ Continue training recommended"),
+    "retrain": (PALETTE['error_ink'], PALETTE['error_tint'], "🔁 Retrain recommended"),
 }
 
 
@@ -81,12 +82,12 @@ def drift_report_html(r: DriftReport) -> str:
     reasons = "".join(f"<li>{html.escape(x)}</li>" for x in r.reasons)
     rows = []
     for s in r.signals:
-        c, lvl = _LEVEL.get(s.level, ("#374151", s.level))
+        c, lvl = _LEVEL.get(s.level, (PALETTE['ink'], s.level))
         rows.append(
             f"<tr><td><b>{html.escape(s.name)}</b></td>"
             f"<td>{html.escape(s.value)}</td>"
             f"<td style='color:{c}'>{lvl}</td>"
-            f"<td style='color:#6b7280'>{html.escape(s.explanation)}</td></tr>")
+            f"<td style='color:{PALETTE['ink_faint']}'>{html.escape(s.explanation)}</td></tr>")
     recipe = ""
     if r.recipe_changes:
         recipe = ("<p><b>Recipe changes since training</b></p><ul>"
@@ -95,13 +96,13 @@ def drift_report_html(r: DriftReport) -> str:
     return (
         f"<table width='100%' cellpadding='8' style='background:{bg}'><tr><td>"
         f"<b style='font-size:14px;color:{fg}'>{label}</b> "
-        f"<span style='color:#6b7280'>(drift score {r.drift_score:.2f})</span><br>"
+        f"<span style='color:{PALETTE['ink_faint']}'>(drift score {r.drift_score:.2f})</span><br>"
         f"{html.escape(r.headline)}<ul style='margin:4px 0 0 -20px'>{reasons}</ul>"
         f"</td></tr></table>"
         f"<p>Trained on <b>{r.baseline_unique:,}</b> unique examples"
         + (f" on {html.escape(r.trained_at[:10])}" if r.trained_at else "")
         + f"; the chosen mix now has <b>{r.current_unique:,}</b>.</p>"
-        "<table cellpadding='3'><tr style='color:#6b7280'><td>Signal</td>"
+        f"<table cellpadding='3'><tr style='color:{PALETTE['ink_faint']}'><td>Signal</td>"
         "<td>Value</td><td>Drift</td><td></td></tr>" + "".join(rows) + "</table>"
         + recipe)
 
@@ -117,7 +118,7 @@ def drift_history_html(history: List[Dict[str, Any]]) -> str:
         f"<td align='right'>{'×%.2f' % h['performance_ratio'] if h.get('performance_ratio') else '—'}</td></tr>"
         for h in history[-6:])
     return ("<p><b>Previous checks</b></p><table cellpadding='3'>"
-            "<tr style='color:#6b7280'><td>When</td><td>Result</td><td>Score</td>"
+            f"<tr style='color:{PALETTE['ink_faint']}'><td>When</td><td>Result</td><td>Score</td>"
             "<td>Unseen</td><td>Loss ratio</td></tr>" + rows + "</table>")
 
 
@@ -133,7 +134,8 @@ class ModelDriftDialog(QDialog):
                  parent=None):
         super().__init__(parent)
         self.setWindowTitle(f"Model drift — {model_name}")
-        self.resize(820, 720)
+        from src.ui.ui_kit import fit_to_screen    # opens within the screen (U.3b)
+        fit_to_screen(self, 820, 720)
         self.model_name, self.model_dir = model_name, Path(model_dir)
         self.base_model, self.baseline = base_model, baseline
         self.current_jsonl, self.baseline_loss = current_jsonl, baseline_loss
@@ -196,7 +198,7 @@ class ModelDriftDialog(QDialog):
         self._fp_worker.finished_ok.connect(self._on_current_fingerprint)
         self._fp_worker.failed.connect(
             lambda m: self.body_label.setText(
-                f"<span style='color:#b91c1c'>Drift check failed: "
+                f"<span style='color:{PALETTE['error_ink']}'>Drift check failed: "
                 f"{html.escape(m)}</span>"))
         self._fp_worker.start()
 
@@ -216,8 +218,7 @@ class ModelDriftDialog(QDialog):
         self.body_label.setText(drift_report_html(self.report))
         for b in (self.continue_btn, self.retrain_btn):
             b.setEnabled(True)
-        primary = ("QPushButton { background-color: #10b981; color: white; "
-                   "padding: 5px 12px; border-radius: 5px; font-weight: bold; }")
+        primary = PRIMARY_BUTTON + "QPushButton { padding: 5px 12px; }"  # the recommended one
         self.continue_btn.setStyleSheet(
             primary if self.report.recommendation == "continue" else "")
         self.retrain_btn.setStyleSheet(
@@ -234,7 +235,7 @@ class ModelDriftDialog(QDialog):
 
     def _run_performance(self) -> None:
         self.perf_btn.setEnabled(False)
-        self.perf_label.setText("<span style='color:#6b7280'>Loading the model "
+        self.perf_label.setText(f"<span style='color:{PALETTE['ink_faint']}'>Loading the model "
                                 "and scoring unseen examples…</span>")
         self._perf_worker = PerformanceWorker(
             model_dir=self.model_dir, base_model=self.base_model,
@@ -242,7 +243,7 @@ class ModelDriftDialog(QDialog):
             baseline_loss=self.baseline_loss, parent=self)
         self._perf_worker.log.connect(
             lambda m: self.perf_label.setText(
-                f"<span style='color:#6b7280'>{html.escape(m)}</span>"))
+                f"<span style='color:{PALETTE['ink_faint']}'>{html.escape(m)}</span>"))
         self._perf_worker.finished_ok.connect(self._on_performance)
         self._perf_worker.failed.connect(self._on_performance_failed)
         self._perf_worker.start()
@@ -266,8 +267,8 @@ class ModelDriftDialog(QDialog):
     def _on_performance_failed(self, msg: str) -> None:
         self.perf_btn.setEnabled(True)
         self.perf_label.setText(
-            f"<span style='color:#b91c1c'>Performance check unavailable: "
-            f"{html.escape(msg)}</span><br><span style='color:#6b7280'>The data "
+            f"<span style='color:{PALETTE['error_ink']}'>Performance check unavailable: "
+            f"{html.escape(msg)}</span><br><span style='color:{PALETTE['ink_faint']}'>The data "
             f"drift result above doesn't depend on it.</span>")
 
     def _continue(self) -> None:

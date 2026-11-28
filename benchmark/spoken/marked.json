@@ -1,0 +1,138 @@
+{
+  "about": "Hand-marked spoken-script passages for the checks for the ear (piece F.5). Original text written for the benchmark, as a Podcast's or a Video series' scripts are written: speaker labels (HOST:, NARRATOR:, GUEST:, WALT:), cues ([MUSIC: ...], [B-ROLL: ...]) and section headings. Each mark names an ear check (breath, hard_to_say, say_aloud, misheard, lost_thread), a snippet of the passage, and whether a flag there would be RIGHT (flag: true, a line an editor of scripts would want changed for the ear) or WRONG (flag: false, a deliberate choice: a character's voice, a spoken list, a pun, a figure whose context makes it clear). The passages are fully marked for the five ear checks: a flag of an ear check that matches no mark of that kind counts as wrong. Cues, speaker labels and headings are blanked before the checks read the text, as the editor does for these kinds (script_marks.mask). Scored by scripts/score_ear_checks.py. The marks are a draft by the session that built F.5, for the writer to review.",
+  "status": "draft — to be reviewed by the writer",
+  "speakers": ["Walt Hensley", "Mara Quinn"],
+  "passages": [
+    {"id": "breath-long-narration",
+     "text": "NARRATOR: Nobody saw it except Walt, who had been fishing off the end of the pier since the cannery closed, and who watched the lights go out one by one before the truck rolled past him.\nWALT: I told them twice. Nobody wrote it down.",
+     "marks": [
+       {"kind": "breath", "text": "Nobody saw it except Walt", "flag": true, "why": "35 words in one sentence; no narrator can say it in one breath."},
+       {"kind": "lost_thread", "text": "past him", "flag": false, "why": "The whole sentence is about Walt; nobody else is named."}
+     ]},
+    {"id": "breath-front-loaded",
+     "text": "HOST: When the vote came, after midnight, with half the room gone home, the contract passed.\n[MUSIC: low drone fades in]\nHOST: Here is what that contract says.",
+     "marks": [
+       {"kind": "breath", "text": "When the vote came", "flag": true, "why": "Three clauses before the point; say 'The contract passed' first."}
+     ]},
+    {"id": "breath-because-chain",
+     "text": "HOST: Because the council had already signed the lease, and because nobody at the meeting had read the small print, and because the vote came after midnight, the contract went through.",
+     "marks": [
+       {"kind": "breath", "text": "Because the council had already signed", "flag": true, "why": "31 words, and the point comes last."}
+     ]},
+    {"id": "breath-short-clean",
+     "text": "HOST: Welcome back. Last week we left Walt on the pier.\nHOST: This week, the phone call.\n[SOUND: a phone rings, twice]\nGUEST: I picked up on the third ring. Nobody spoke. Then a man said my name.",
+     "marks": []},
+    {"id": "breath-spoken-list",
+     "text": "WALT: We had the boats, the nets, the ice, the trucks, the buyers in Boston, the cousins in Gloucester and the bank on our side, and we lost every one of them in a single winter.",
+     "marks": [
+       {"kind": "breath", "text": "We had the boats", "flag": false, "why": "A spoken list: every comma is a breath, and the build is the point."}
+     ]},
+    {"id": "hard-twister",
+     "text": "NARRATOR: The six slick ships slipped out at dawn, and the harbor went quiet.",
+     "marks": [
+       {"kind": "hard_to_say", "text": "six slick ships slipped", "flag": true, "why": "s / sl / sh in a row: a tongue-twister."}
+     ]},
+    {"id": "hard-clusters",
+     "text": "HOST: She asked strangers on the next street whether they had seen the truck.",
+     "marks": [
+       {"kind": "hard_to_say", "text": "asked strangers", "flag": true, "why": "'skt str' at speed."},
+       {"kind": "hard_to_say", "text": "next street", "flag": false, "why": "Common, and said as one sound ('nexstreet')."}
+     ]},
+    {"id": "hard-same-sound",
+     "text": "NARRATOR: Big brown boats bobbed by the breakwater all morning.",
+     "marks": [
+       {"kind": "hard_to_say", "text": "Big brown boats bobbed", "flag": true, "why": "Five b's; the reader will stumble."}
+     ]},
+    {"id": "hard-deliberate",
+     "text": "GUEST: My grandmother made us say it before supper: she sells sea shells by the sea shore. Fast, three times.",
+     "marks": [
+       {"kind": "hard_to_say", "text": "she sells sea shells", "flag": false, "why": "The tongue-twister is the point of the line."}
+     ]},
+    {"id": "hard-clean",
+     "text": "HOST: The ferry runs twice a day in summer. In winter it runs once, if the weather holds, and most people drive the long way round.",
+     "marks": []},
+    {"id": "say-figures",
+     "text": "HOST: The contract was worth $40m, up 15% on the year before, and it was signed on 11/27/2026.",
+     "marks": [
+       {"kind": "say_aloud", "text": "$40m", "flag": true, "why": "Said 'forty million dollars': the symbol goes last."},
+       {"kind": "say_aloud", "text": "15%", "flag": true, "why": "Write the word the reader says."},
+       {"kind": "say_aloud", "text": "11/27/2026", "flag": true, "why": "A date in figures; the reader has to translate it."}
+     ]},
+    {"id": "say-abbreviations",
+     "text": "NARRATOR: The town had what a resort needs, e.g. a pier, a boardwalk, two hotels etc., and 1,250,000 visitors a year.",
+     "marks": [
+       {"kind": "say_aloud", "text": "e.g.", "flag": true, "why": "Nobody says 'e g' aloud."},
+       {"kind": "say_aloud", "text": "etc.", "flag": true, "why": "Say 'and so on', or cut it."},
+       {"kind": "say_aloud", "text": "1,250,000", "flag": true, "why": "Say 'one and a quarter million'."}
+     ]},
+    {"id": "say-units",
+     "text": "HOST: The storm hit at 90 mph. The water rose 6 ft in an hour, and the harbor master & his crew pulled three boats out.",
+     "marks": [
+       {"kind": "say_aloud", "text": "90 mph", "flag": true, "why": "Say 'miles an hour'."},
+       {"kind": "say_aloud", "text": "6 ft", "flag": true, "why": "Say 'feet'."},
+       {"kind": "say_aloud", "text": "&", "flag": true, "why": "Write 'and'."}
+     ]},
+    {"id": "say-fine",
+     "text": "HOST: Everything we found is at coldcase.fm/walt.\nGUEST: It was 1998. Room 214, St. Mary's Hospital, the night shift.",
+     "marks": [
+       {"kind": "say_aloud", "text": "St. Mary's", "flag": false, "why": "Every reader says 'Saint Mary's' without thinking."}
+     ]},
+    {"id": "say-range-fraction",
+     "text": "NARRATOR: Between 1990-95 the catch fell by 1/2, and the cannery let forty people go.",
+     "marks": [
+       {"kind": "say_aloud", "text": "1990-95", "flag": true, "why": "Say 'from 1990 to 1995'."},
+       {"kind": "say_aloud", "text": "1/2", "flag": true, "why": "Say 'half'."},
+       {"kind": "misheard", "text": "forty people", "flag": true, "why": "Forty or fourteen people is the story here; say it so it lands."}
+     ]},
+    {"id": "misheard-cant",
+     "text": "WALT: You can't sell the pier.\nHOST: He was right. The town can't sell it, not without a vote.",
+     "marks": [
+       {"kind": "misheard", "text": "You can't sell", "flag": false, "why": "Walt's voice; 'cannot' would be stilted in his mouth."},
+       {"kind": "misheard", "text": "town can't sell", "flag": true, "why": "The host's line carries the fact; 'cannot' keeps the no."}
+     ]},
+    {"id": "misheard-numbers",
+     "text": "HOST: Fifteen percent of the town voted. Fifty years ago, it would have been everyone.\nGUEST: I was fourteen years old the first time I saw the pier.",
+     "marks": [
+       {"kind": "misheard", "text": "Fifteen percent", "flag": true, "why": "The key figure, next to another -ty number."},
+       {"kind": "misheard", "text": "Fifty years", "flag": true, "why": "Heard as fifteen it changes the history."},
+       {"kind": "misheard", "text": "fourteen years old", "flag": false, "why": "A child's memory; the context makes the age clear."}
+     ]},
+    {"id": "misheard-sound-alikes",
+     "text": "NARRATOR: The doctor's patients had run out. So had her patience.\nHOST: The senator's aide said nothing.\nHOST: The school principal resigned on Friday.",
+     "marks": [
+       {"kind": "misheard", "text": "patients had run out", "flag": true, "why": "Aloud it is 'patience ... patience': the pun is lost."},
+       {"kind": "misheard", "text": "senator's aide", "flag": true, "why": "Heard as the senator's aid (money)."},
+       {"kind": "misheard", "text": "school principal", "flag": false, "why": "'School' says which."}
+     ]},
+    {"id": "thread-far-pronoun",
+     "text": "NARRATOR: Walt Hensley ran the bait shop for thirty years. The pier was rebuilt twice, the second time after the storm tore the decking loose and sent the railings into the harbor, and the council sold the lease to a developer from out of state. He never forgave them.",
+     "marks": [
+       {"kind": "lost_thread", "text": "He never forgave", "flag": true, "why": "Walt or the developer? The name is 40 words back."},
+       {"kind": "breath", "text": "The pier was rebuilt twice", "flag": true, "why": "36 words."},
+       {"kind": "misheard", "text": "thirty years", "flag": false, "why": "A round span; thirteen or thirty, the point (a long time) lands."}
+     ]},
+    {"id": "thread-asides",
+     "text": "HOST: The report (which nobody on the council had actually read) was filed on time.\nGUEST: The mayor — and I say this as her friend of twenty years — never opened it.",
+     "marks": [
+       {"kind": "lost_thread", "text": "(which nobody on the council had actually read)", "flag": true, "why": "A listener can't hear brackets."},
+       {"kind": "lost_thread", "text": "— and I say this as her friend of twenty years —", "flag": true, "why": "The aside splits the sentence; the listener loses 'the mayor'."}
+     ]},
+    {"id": "thread-fine",
+     "text": "HOST: The vote passed (yes, really) at two in the morning.\nNARRATOR: Mara opened the box. She found the letters first, then the photographs, then the key.",
+     "marks": []},
+    {"id": "cues-not-checked",
+     "text": "## Cold open\n[B-ROLL: the pier at night, rain on the boards, the bait shop's sign swinging, a truck passing slowly with its lights off, gulls on the rail]\n[NOTE: 50% of this is placeholder, e.g. the drone shot]\nHOST: It was raining the night the lights went out.\nMARA: I remember the sound more than anything.",
+     "marks": []},
+    {"id": "clean-episode-open",
+     "text": "## Segment one\nHOST: This is Cold Case, and I'm your host. Tonight, a town and its pier.\n[MUSIC: theme up, then under]\nHOST: For a hundred years the pier was the town. Boats came in at dawn. Trucks left by noon. Everybody worked there, or knew somebody who did.\nHOST: Then the cannery closed. And one night in March, the lights on the pier went out and did not come back on.\nWALT: I was the only one there. I saw the truck.",
+     "marks": []},
+    {"id": "clean-interview",
+     "text": "HOST: What did you do next?\nGUEST: I called the police. They said they'd send someone in the morning.\nHOST: Did they?\nGUEST: Nobody came. Not that morning, not that week. So I wrote it all down, the time, the truck, the plate. I still have the notebook.\n[SOUND: pages turning]\nGUEST: Here. Read it yourself.",
+     "marks": []},
+    {"id": "clean-video-explainer",
+     "text": "## How a lease works\nNARRATOR: A lease is a promise. The town keeps the land. The tenant pays to use it.\n[VISUAL: a map of the harbor, the pier outlined]\nNARRATOR: This lease ran for forty years. That's longer than most people in the town had been alive.\nNARRATOR: And it was signed in one night, by five people, with nobody watching.",
+     "marks": [
+       {"kind": "misheard", "text": "forty years", "flag": true, "why": "The figure the whole video turns on; 'four decades' cannot be misheard."}
+     ]}
+  ]
+}

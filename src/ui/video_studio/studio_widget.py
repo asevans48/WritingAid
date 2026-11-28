@@ -50,6 +50,7 @@ from src.ui.video_studio.scene_editor import (
     AISceneGenerationDialog, SceneEditorDialog,
 )
 from src.ui import notify  # D.9: messages that need no click
+from src.models.project_kind import say as _pk_say  # F.15: the kind's words
 from src.ui.ui_kit import PALETTE, main_button, text_style  # one look (D.8)
 from src.ui.ui_kit import ElidedLabel, FlowLayout, fold_into_menu, scrollable, short_label  # U.3b
 
@@ -131,7 +132,7 @@ class VideoStudioWidget(QWidget):
         self._chapter_combo.blockSignals(True)
         try:
             self._chapter_combo.clear()
-            self._chapter_combo.addItem("All chapters", "")
+            self._chapter_combo.addItem(_pk_say(None, "All chapters"), "")  # F.15
             ms = (getattr(self._project, "manuscript", None)
                   if self._project is not None else None)
             for ch in (getattr(ms, "chapters", []) or []):
@@ -271,7 +272,7 @@ class VideoStudioWidget(QWidget):
         # is wired in — at __init__ time there's nothing to
         # show. ``addItem`` here just gives the combo a default
         # row so it isn't visibly empty before a project loads.
-        self._chapter_combo.addItem("All chapters", "")
+        self._chapter_combo.addItem(_pk_say(None, "All chapters"), "")      # F.15
         self._chapter_combo.currentIndexChanged.connect(
             self._on_chapter_filter_changed)
         toolbar_row1.addWidget(self._chapter_combo)
@@ -567,6 +568,7 @@ class VideoStudioWidget(QWidget):
             "• Placeholder clips are 0 bytes; install a real backend "
             "to render actual video.")
         tips.setWordWrap(True)
+        from src.ui.kind_words import app_text; app_text(tips)          # F.15: the kind's words
         tips.setStyleSheet(f"color: {PALETTE['ink_soft']};")
         tips_layout.addWidget(tips)
         side_layout.addWidget(tips_box)
@@ -578,6 +580,7 @@ class VideoStudioWidget(QWidget):
         splitter.setSizes([900, 320])
         root.addWidget(splitter, stretch=1)
         from src.ui.video_studio import studio_side_panel; studio_side_panel.install(self)  # 26 Nov: dropped by default, on right-click
+        from src.ui.video_studio import chapter_video_ui; chapter_video_ui.install(self)  # F.10: a chapter's video
 
     @staticmethod
     def _vline() -> QFrame:

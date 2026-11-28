@@ -126,8 +126,11 @@ def _main_window(parent: Any) -> Optional[QMainWindow]:
     try:
         if parent is not None:
             own = parent.window()
-            if isinstance(own, QDialog) or (
-                    isinstance(own, QMainWindow) and own.findChild(QStatusBar) is None):
+            # Asked of Qt (inherits), not isinstance: a dialog Qt made
+            # itself (QMessageBox's own functions) can come back as an older
+            # wrapper of another type (as write_ribbon._placed_widget).
+            if own.inherits("QDialog") or (
+                    own.inherits("QMainWindow") and own.findChild(QStatusBar) is None):
                 return None
             seen.append(own)
     except Exception:
@@ -140,7 +143,7 @@ def _main_window(parent: Any) -> Optional[QMainWindow]:
         seen.extend(w for w in app.topLevelWidgets() if hasattr(w, "manuscript_editor"))
         seen.extend(app.topLevelWidgets())
     for w in seen:
-        if isinstance(w, QMainWindow) and w.findChild(QStatusBar) is not None:
+        if w.inherits("QMainWindow") and w.findChild(QStatusBar) is not None:
             return w
     return None
 

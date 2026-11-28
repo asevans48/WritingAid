@@ -157,7 +157,8 @@ class FactionRelationshipGraphDialog(QDialog):
         """Initialize dialog."""
         super().__init__(parent)
         self.setWindowTitle("Faction Relationships")
-        self.resize(800, 600)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 800, 600)
         self._init_ui(factions)
 
     def _init_ui(self, factions: List[Faction]):
@@ -210,7 +211,8 @@ class FactionEditor(QDialog):
     def _init_ui(self):
         """Initialize UI."""
         self.setWindowTitle("Faction Editor")
-        self.resize(750, 600)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 750, 600)
 
         layout = QVBoxLayout(self)
 

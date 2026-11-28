@@ -467,7 +467,8 @@ def examples_prompt(passage: str, project_path: str = "", *, chosen: int = 2,
     closest to its voice first (``voice_examples.choose``); ``before`` and
     ``after`` help measure that voice, ``character_name`` names the
     narrator. ``note`` (a dict), when given, gets ``"from"``: where the
-    examples came from, in plain words for the writer."""
+    examples came from, in plain words for the writer. A voice profile the
+    model wrote for the group (V.6) goes first, one short line."""
     try:
         from src.ai.voice_examples import choose
         picked = choose(passage, project_path, chosen=chosen, rejected=rejected,
@@ -487,11 +488,24 @@ def examples_prompt(passage: str, project_path: str = "", *, chosen: int = 2,
                  "(learn their taste; don't reuse the content):"]
     else:
         lines = ["REWRITES THIS AUTHOR RATED (learn their taste; don't reuse the content):"]
+    words = _voice_in_words(picked.group_id)          # V.6: the model-made voice profile
+    if words:
+        lines.insert(0, f"THIS VOICE IN WORDS (keep to it): {words}")
     for r in good:
         lines.append(f"• Original: \"{r['source_text']}\"\n  They chose: \"{r['output_text']}\"")
     for r in bad:
         lines.append(f"• Original: \"{r['source_text']}\"\n  They rejected: \"{r['output_text']}\"")
     return "\n".join(lines)
+
+
+def _voice_in_words(group_id) -> str:
+    """The voice profile of the passage's group (else the writer's own),
+    short; "" when none has been written (the prompt is then as before)."""
+    try:
+        from src.ai import voice_profiles
+        return voice_profiles.short_for(group_id)
+    except Exception:
+        return ""
 
 
 def log_rated_rewrite(source: str, output: str, rating: str, *, accepted: bool,

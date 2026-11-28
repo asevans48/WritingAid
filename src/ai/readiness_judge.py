@@ -30,10 +30,18 @@ MAX_ITEMS = 40               # per stage per chapter (cloud models)
 MAX_ITEMS_COMPACT = 20       # on-device models
 LAZY_SHARE = 0.9             # a model that clears nearly everything isn't trusted
 SURE_RULES = frozenset({"REPEATED_WORD", "SPACE_BEFORE_PUNCT", "SPACE_AFTER_PUNCT",
-                        "SPACE_AFTER_PERIOD", "DOUBLE_SPACE", "LOWERCASE_I"})
+                        "SPACE_AFTER_PERIOD", "DOUBLE_SPACE", "LOWERCASE_I",
+                        # LanguageTool's names for the same (P.5's model rerun, 27 Nov:
+                        # the model cleared a right "space before a comma")
+                        "COMMA_PARENTHESIS_WHITESPACE", "ENGLISH_WORD_REPEAT_RULE",
+                        "WHITESPACE_RULE", "I_LOWERCASE"})
 
 
-NARRATION_SURE_RULES = frozenset({"AGREEMENT"})    # "you was": dialect only in speech
+NARRATION_SURE_RULES = frozenset({"AGREEMENT",     # "you was": dialect only in speech
+                                  # LanguageTool's agreement rules ("I is", "she walk"):
+                                  # the model cleared a right one in narration (27 Nov)
+                                  "PERS_PRONOUN_AGREEMENT", "HE_VERB_AGR",
+                                  "NON3PRS_VERB"})
 
 
 def in_dialogue(text: str, start: int) -> bool:

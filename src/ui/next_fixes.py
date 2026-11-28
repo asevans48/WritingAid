@@ -37,7 +37,7 @@ from PyQt6.QtGui import QKeySequence, QShortcut
 from PyQt6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
                              QWidget)
 
-from src.ui import check_outcomes_ui
+from src.ui import check_outcomes_ui, final_sweep
 from src.ui.ui_kit import PALETTE, primary_button
 
 KEYS = {"accept": "Ctrl+Shift+Return", "skip": "Ctrl+Shift+]", "back": "Ctrl+Shift+[",
@@ -88,6 +88,8 @@ class NextFixCard(QWidget):
     only_requested = pyqtSignal()                   # only this check's findings (D.6)
     three_requested = pyqtSignal()                  # the model's three that matter most (D.6)
     outcome_requested = pyqtSignal(str)             # "bring-back:<check>" | "switch-off:…" (4.3)
+    sweep_requested = pyqtSignal(str)               # "sweep-next" and the like (9.1)
+    ear_requested = pyqtSignal(str)                 # "ear-read" | "ear-listen" (F.5)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -102,6 +104,8 @@ class NextFixCard(QWidget):
                  "only": self.only_requested, "three": self.three_requested}
         self.status.linkActivated.connect(
             lambda h: self.outcome_requested.emit(h) if h.startswith(("bring-back:", "switch-off:"))
+            else self.sweep_requested.emit(h) if h.startswith("sweep-")          # 9.1
+            else self.ear_requested.emit(h) if h.startswith(("ear-", "claim-"))  # F.5, F.15
             else links.get(h, self.find_requested).emit())
         v.addWidget(self.status)
         self.find_btn = primary_button("🎯 Find the next fixes")
@@ -190,6 +194,7 @@ class NextFixCard(QWidget):
 
     def show_empty(self, text: str, loaded: bool = True, links: str = "") -> None:
         self.fix = None
+        text, links = _say(text), _say(links)             # F.1: the project's words
         self.status.setText(html.escape(text) + links + (
             " <a href='find'>Check again</a>" if loaded else ""))
         self.find_btn.setVisible(not loaded)
@@ -198,12 +203,13 @@ class NextFixCard(QWidget):
 
     def show_busy(self, text: str = "Checking this chapter…") -> None:
         self.show_empty(text, loaded=True)
-        self.status.setText(html.escape(text))
+        self.status.setText(html.escape(_say(text)))
 
     def show_fix(self, fix: Any, position: int, total: int, scope_line: str,
                  note: str = "", links: str = "") -> None:
         self.fix = fix
         self.find_btn.setVisible(False)
+        scope_line, links = _say(scope_line), _say(links)    # F.1
         self.status.setText(f"<b>{position} of {total}</b> · {html.escape(scope_line)}"
                             + (f" · {html.escape(note)}" if note else "") + links
                             + " · <a href='find'>Check again</a>")
@@ -313,6 +319,11 @@ class Queue:
         self.card.only_requested.connect(self.only_this_check)
         self.card.three_requested.connect(lambda: self.cc.find_three_fixes())
         self.card.outcome_requested.connect(lambda h: check_outcomes_ui.on_link(self, h))
+        self.card.sweep_requested.connect(lambda h: final_sweep.on_link(self, h))    # 9.1
+        from src.ui import ear_review                                           # F.5
+        from src.ui import claims_ui                                            # F.15: Link a source…
+        self.card.ear_requested.connect(lambda h: claims_ui.on_card_link(self, h)
+                                        if h.startswith("claim-") else ear_review.on_link(self, h))
         self.extra: List[Any] = []          # the editor's style flags no check reports (D.3)
         self.given = ""                     # a list sent to the card: its name (D.6)
 
@@ -330,6 +341,8 @@ class Queue:
         self.given = ""
         self.card.show_empty("Find what to fix next in this chapter, most important first.",
                              loaded=False, links=self._three_link())
+        from src.ui import ear_review; ear_review.offer(self)                  # F.5: listen first
+        final_sweep.chapter_loaded(self)                                        # 9.1
 
     def _three_link(self) -> str:
         """The model's three that matter most (Today's three fixes, D.6):
@@ -440,6 +453,7 @@ class Queue:
 
     def set_report(self, report: Any, stage: str) -> None:
         from src.ai import fix_queue
+        stage = final_sweep.stage(self, stage)                                  # 9.1: copyedit
         self.report, self.stage = report, stage
         if self.given:                  # a list sent to the card stays until Check again
             return
@@ -479,6 +493,8 @@ class Queue:
         from src.ai import chapter_stages as cst
         if self.given:
             return self.given
+        if final_sweep.scope_line(self):                                        # 9.1
+            return final_sweep.scope_line(self)
         if self.stage:
             return f"{cst.label(self.stage)} fixes (the chapter's stage)"
         return "every stage (no stage set)"
@@ -520,6 +536,8 @@ class Queue:
         from src.ai import chapter_stages as cst
         if self.given:
             self.card.show_empty(f"{self.given}: nothing left here.", links=self._three_link())
+        elif final_sweep.show_empty(self):                                      # 9.1
+            pass
         elif self.stage:
             nxt = cst.next_stage(self.stage)
             self.card.show_empty(f"Nothing left to fix at {cst.label(self.stage)}."
@@ -536,12 +554,15 @@ class Queue:
         mixed = any(e.check != entry.check for e in self.entries)
         only = (f" · <a href='only'>Only {html.escape(entry.label)}</a>" if mixed else "")
         return (only + ("" if self.given else self._three_link())
-                + check_outcomes_ui.card_link(self, entry))                     # 4.3
+                + check_outcomes_ui.card_link(self, entry)                      # 4.3
+                + claims_ui_link(self, entry)                                   # F.15
+                + ("" if self.given else final_sweep.card_links(self, entry)))  # 9.1
 
     def _count(self) -> None:
         section = self.cc.panel.sections.get("fixes")
         if section is not None:
             section.set_count(len(self.entries))
+        final_sweep.counted(self)                                               # 9.1
 
     def _rewrites(self, entry: Any, fix: Any) -> None:
         """With a model, rewrites in the writer's voice for the card shown
@@ -578,6 +599,7 @@ class Queue:
     # ── Acting ───────────────────────────────────────────────────
 
     def accept(self, fix: Any, replacement: str) -> None:
+        before = self.cc.ce.editor.toPlainText()                                # 9.1: the record
         problem = self.cc.apply_fix(fix, replacement)
         if problem is not None:
             if problem:
@@ -588,6 +610,7 @@ class Queue:
         if done is None and 0 <= self.index < len(self.entries):
             done = self.entries[self.index]
         check_outcomes_ui.accepted(self, done)                                  # 4.3
+        final_sweep.accepted(self, done, before)                                # 9.1
         from src.ui import heard_notes; heard_notes.entry_done(self, done)      # 6.2
         if done is not None:
             at = self.entries.index(done)
@@ -724,3 +747,18 @@ class Queue:
         if self.entries:
             self.index = (self.index - 1) % len(self.entries)
             self.show()
+
+
+def _say(text: str) -> str:
+    """The open project's words (F.1); a Novel's text is unchanged."""
+    from src.models.project_kind import say
+    return say(None, text)
+
+
+def claims_ui_link(queue: Any, entry: Any) -> str:
+    """F.15: " · Link a source…" for an unsourced claim ("" otherwise)."""
+    try:
+        from src.ui import claims_ui
+        return claims_ui.card_link(queue, entry)
+    except Exception:
+        return ""

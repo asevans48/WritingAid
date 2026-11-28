@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
     QScrollArea, QSizePolicy, QTextEdit, QVBoxLayout, QWidget,
 )
-from src.ui.ui_kit import PALETTE, make_main, plain  # one look (D.8)
+from src.ui.ui_kit import PALETTE, plain  # one look (D.8)
 
 
 class _ConversationWorker(QThread):
@@ -137,7 +137,7 @@ class CreativeConversationPanel(QFrame):
         header.addStretch()
 
         clear_btn = QPushButton("Clear")
-        clear_btn.setFixedWidth(50)
+        clear_btn.setMinimumWidth(50)   # at least; the label sets the rest (U.3b)
         clear_btn.setStyleSheet("font-size: 10px;")
         clear_btn.clicked.connect(self.clear_history)
         header.addWidget(clear_btn)
@@ -176,13 +176,13 @@ class CreativeConversationPanel(QFrame):
         send_row.addStretch()
 
         self._send_btn = QPushButton("Send")
-        self._send_btn.setFixedWidth(60)
-        make_main(self._send_btn, pad="4px 10px", size=11, bold=True)
+        self._send_btn.setMinimumWidth(60)
+        plain(self._send_btn, 11, "4px 10px", bold=True)  # the editor's Save is its coloured one (D.8)
         self._send_btn.clicked.connect(self._on_send)
         send_row.addWidget(self._send_btn)
 
         self._apply_btn = QPushButton("Apply Last")
-        self._apply_btn.setFixedWidth(72)
+        self._apply_btn.setMinimumWidth(72)
         self._apply_btn.setToolTip(
             "Apply the AI's last suggestion to the prompt field")
         plain(self._apply_btn, pad="4px 10px", bold=True)

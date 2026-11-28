@@ -31,7 +31,19 @@ Layout (``format_version`` 1)::
          "query": {…, "to": {"id": "…", "name": "…", "agency": "…",
                              "email": "…", "represents": "…"}},   # 9.3 addendum
          "blurb": {…}, "audience": {…},
-         "comps": {"chosen": ["Dracula — Bram Stoker"], "own": "…"}}}}
+         "comps": {"chosen": ["Dracula — Bram Stoker"], "own": "…"}}},
+     "chapters": {"<chapter id>": {"video_titles": {…}, …}}}       # F.11
+
+**Per chapter (F.11).** A Video series' or Podcast's package is kept for
+each video or episode as well as for each manuscript (series, season). A
+chapter's documents go under the top-level ``"chapters"`` key, by chapter
+id alone (so they stay with the chapter when it moves; an id clash copies
+them, ``copy_chapters``). The functions below take that part as the scope
+``"chapter:<id>"`` (``chapter_scope``); every other scope is a manuscript's,
+as before. A manuscript's video or podcast documents sit beside its
+synopsis under their own names (``video_titles``, ``podcast_summary`` …),
+so a kind change hides them and keeps them. An older app keeps the key
+(it keeps keys it doesn't know) and never reads it.
 
 No Qt.
 """
@@ -49,6 +61,8 @@ FORMAT_VERSION = 1
 KIND = "submission"            # <project>.submission.json
 MAIN = "main"
 DOCS = ("synopsis", "query", "blurb", "audience")
+CHAPTERS = "chapters"          # F.11: per video or episode
+CHAPTER_PREFIX = "chapter:"
 _lock = threading.RLock()
 
 
@@ -68,6 +82,38 @@ def where(project: Any) -> str:
 
 def scope_key(scope: Optional[str]) -> str:
     return scope or MAIN
+
+
+def chapter_scope(chapter_id: str) -> str:
+    """The scope that stands for one chapter's documents (F.11)."""
+    return CHAPTER_PREFIX + (chapter_id or "")
+
+
+def chapter_of(scope: Optional[str]) -> Optional[str]:
+    """The chapter id in a chapter's scope; None for a manuscript's."""
+    if isinstance(scope, str) and scope.startswith(CHAPTER_PREFIX):
+        return scope[len(CHAPTER_PREFIX):] or None
+    return None
+
+
+def _where_in(data: Dict[str, Any], scope: Optional[str]) -> tuple:
+    """(the map that holds this part, its key): ``manuscripts`` for a
+    manuscript, ``chapters`` for a chapter (F.11)."""
+    cid = chapter_of(scope)
+    if cid is None:
+        return data["manuscripts"], scope_key(scope)
+    if not isinstance(data.get(CHAPTERS), dict):
+        data[CHAPTERS] = {}
+    return data[CHAPTERS], cid
+
+
+def _part_of(data: Dict[str, Any], scope: Optional[str]) -> Dict[str, Any]:
+    """The part's entry, read only (empty when there is none)."""
+    cid = chapter_of(scope)
+    holder = data["manuscripts"] if cid is None else data.get(CHAPTERS)
+    m = holder.get(cid if cid is not None else scope_key(scope)) \
+        if isinstance(holder, dict) else None
+    return m if isinstance(m, dict) else {}
 
 
 def now() -> str:
@@ -103,9 +149,10 @@ def update(project: Any, change: Callable[[Dict[str, Any]], Any]) -> bool:
 
 
 def _manuscript(data: Dict[str, Any], scope: Optional[str]) -> Dict[str, Any]:
-    m = data["manuscripts"].setdefault(scope_key(scope), {})
+    holder, key = _where_in(data, scope)
+    m = holder.setdefault(key, {})
     if not isinstance(m, dict):
-        m = data["manuscripts"][scope_key(scope)] = {}
+        m = holder[key] = {}
     return m
 
 
@@ -123,7 +170,7 @@ def _doc(data: Dict[str, Any], scope: Optional[str], kind: str) -> Dict[str, Any
 
 def document(project: Any, scope: Optional[str], kind: str) -> Dict[str, Any]:
     """One document's entry (a copy; empty text when there is none)."""
-    m = load(project)["manuscripts"].get(scope_key(scope), {})
+    m = _part_of(load(project), scope)
     d = m.get(kind) if isinstance(m, dict) else None
     d = dict(d) if isinstance(d, dict) else {}
     d.setdefault("text", "")
@@ -143,7 +190,7 @@ def is_edited(entry: Dict[str, Any]) -> bool:
 
 
 def comps(project: Any, scope: Optional[str]) -> Dict[str, Any]:
-    m = load(project)["manuscripts"].get(scope_key(scope), {})
+    m = _part_of(load(project), scope)
     c = m.get("comps") if isinstance(m, dict) else None
     c = dict(c) if isinstance(c, dict) else {}
     chosen = c.get("chosen")
@@ -171,16 +218,18 @@ def _keep(d: Dict[str, Any], new_text: str) -> bool:
 
 def put_draft(project: Any, scope: Optional[str], kind: str, new_text: str,
               source: str, model: str = "", fit: Optional[float] = None,
-              to: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
+              to: Optional[Dict[str, str]] = None, keep: bool = True) -> Dict[str, Any]:
     """A new draft from the template or the model. The text it replaces is
     kept as an earlier version. ``to``: the agent a query letter is
-    addressed to (9.3 addendum; left as it was when None). Returns
-    {"saved": bool, "kept": bool}."""
+    addressed to (9.3 addendum; left as it was when None). ``keep=False``
+    (F.11): the app's own reading of the script brought up to date, for a
+    text the writer never touched; the writer's text is always kept.
+    Returns {"saved": bool, "kept": bool}."""
     out = {"saved": False, "kept": False}
 
     def change(data):
         d = _doc(data, scope, kind)
-        out["kept"] = _keep(d, new_text)
+        out["kept"] = _keep(d, new_text) if (keep or is_edited(d)) else False
         d.update(text=new_text, generated=new_text, source=source, model=model,
                  made_at=now(), fit=fit)
         if to is not None:
@@ -251,4 +300,23 @@ def set_comps(project: Any, scope: Optional[str], chosen: List[str], own: str) -
         c = m.get("comps") if isinstance(m.get("comps"), dict) else {}
         c.update(chosen=list(chosen), own=own or "")
         m["comps"] = c
+    return update(project, change)
+
+
+def copy_chapters(project: Any, renamed: List[tuple]) -> Optional[bool]:
+    """After a chapter move gave chapters new ids (an id clash, D.10): copy
+    each one's documents to its new id (F.11), never over an entry already
+    there. None when there was nothing to copy; else whether it saved."""
+    data = load(project)
+    held = data.get(CHAPTERS)
+    if is_read_only(data) or not isinstance(held, dict) or \
+            not any(old in held and new not in held for old, new in renamed):
+        return None
+
+    def change(d):
+        h = d.setdefault(CHAPTERS, {})
+        for old, new in renamed:
+            if old in h and new not in h:
+                import copy as _copy
+                h[new] = _copy.deepcopy(h[old])
     return update(project, change)

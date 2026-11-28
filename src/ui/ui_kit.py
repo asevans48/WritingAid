@@ -17,7 +17,9 @@ and new ones are cheaper to build:
   importable there), ``card``, ``status_chip``, ``section_header``,
   ``primary_button`` and ``empty_state``.
 * **One look (D.8):** ``plain`` / ``plain_qss`` for every other button,
-  ``PRIMARY_BUTTON`` for an existing main button, ``text_style`` for a
+  ``PRIMARY_BUTTON`` / ``make_main`` for an existing main button,
+  ``make_remove`` for one that removes (stays red), ``TINTS`` for soft
+  badges, ``text_style`` for a
   label's colour and size, and the spacing ``GAP``, ``PANEL_MARGIN`` and
   ``DIALOG_MARGIN``.
 * **Before a delete (D.14):** ``confirm_delete`` asks one plain question
@@ -95,6 +97,20 @@ CHART_COLOURS: Dict[str, str] = {
 ARC_COLOURS: Dict[str, str] = {
     "exposition": COLORS["info"], "rising": CHART_COLOURS["light_green"], "climax": COLORS["error"],
     "falling": CHART_COLOURS["orange"], "resolution": COLORS["violet"],
+}
+
+
+# Soft badges and cards that tell kinds apart (the Training Studio's task
+# and fix categories): per hue a (background, border, text) triple.
+TINTS: Dict[str, tuple] = {
+    "red": (COLORS["error_tint"], COLORS["error_border"], COLORS["error_ink"]),
+    "yellow": (COLORS["warning_tint"], COLORS["warning_border"], COLORS["warning_ink"]),
+    "blue": ("#eff6ff", "#bfdbfe", "#1e40af"),
+    "pink": ("#fdf2f8", "#fbcfe8", "#9d174d"),
+    "green": ("#f0fdf4", "#bbf7d0", "#14532d"),
+    "orange": ("#fff7ed", "#fed7aa", "#9a3412"),
+    "violet": ("#f5f3ff", "#ddd6fe", "#5b21b6"),
+    "indigo": (COLORS["primary_tint"], COLORS["primary_border"], COLORS["primary_ink"]),
 }
 
 
@@ -241,12 +257,14 @@ def _is_button_row(item) -> bool:
     from PyQt6.QtWidgets import (
         QAbstractButton, QAbstractSpinBox, QBoxLayout, QComboBox, QDialogButtonBox,
     )
-    if isinstance(item.widget(), QDialogButtonBox):
+    if isinstance(item.widget(), (QDialogButtonBox, QPushButton)):   # or one Close button
         return True
     small = (QAbstractButton, QDialogButtonBox, QLabel, QComboBox, QAbstractSpinBox)
 
     def row(lay) -> Optional[bool]:            # None: not a row; else: holds a button
-        if not isinstance(lay, QBoxLayout) or lay.direction() not in (
+        if isinstance(lay, FlowLayout):         # a wrapping row (flow_row) is a row too
+            pass
+        elif not isinstance(lay, QBoxLayout) or lay.direction() not in (
                 QBoxLayout.Direction.LeftToRight, QBoxLayout.Direction.RightToLeft):
             return None
         found = False
@@ -456,6 +474,21 @@ def make_main(btn, pad: str = "8px 16px", size: Optional[int] = None, bold: bool
     return btn
 
 
+REMOVE_BUTTON = (
+    f"QPushButton {{ background: {COLORS['error_ink']}; color: white; font-weight: bold;"
+    " border: none; border-radius: 5px; padding: 6px 14px; }"
+    f"QPushButton:hover {{ background: {COLORS['error']}; }}"
+    f"QPushButton:disabled {{ background: {COLORS['error_border']}; }}")
+
+
+def make_remove(btn, pad: str = "6px 14px", size: Optional[int] = None, bold: bool = False):
+    """Keep a button that removes or stops something red (a delete, a drop,
+    cancelling a paid run), sized as ``make_main`` sizes a main one."""
+    extra = (f" font-size: {size}px;" if size else "") + ("" if bold else " font-weight: 500;")
+    btn.setStyleSheet(REMOVE_BUTTON + f"QPushButton {{ padding: {pad};{extra} }}")
+    return btn
+
+
 def main_button(text: str, parent: Optional[QWidget] = None, **kw) -> QPushButton:
     """``QPushButton(text)`` coloured as the screen's main action, the same
     size as a plain one (``make_main``)."""
@@ -516,6 +549,14 @@ def plain(btn, size: int = 11, pad: str = "3px 8px", bold: bool = False):
     selector = "QToolButton" if isinstance(btn, QToolButton) else "QPushButton"
     btn.setStyleSheet(plain_qss(selector, size, pad, bold))
     return btn
+
+
+def stay_plain(btn):
+    """A button that looks like every other plain one even when Enter would
+    press it (in a dialog the first button gets the coloured look of
+    the default), for a screen whose coloured button is another. What Enter
+    does is unchanged."""
+    return plain(btn, 13, "8px 16px")
 
 
 def relayout(widget: QWidget) -> None:
@@ -1074,6 +1115,93 @@ def fold_into_menu(text: str, buttons, tip: str = "", parent: Optional[QWidget] 
         btn.setFixedHeight(h)
         btn.setMinimumWidth(h)
     return btn
+
+
+# ── Built windows that are too wide (U.3b, second session) ──────────────
+
+def _plain_words(label: QLabel) -> str:
+    text = label.text() or ""
+    if label.textFormat() == Qt.TextFormat.PlainText or not Qt.mightBeRichText(text):
+        return text
+    from PyQt6.QtGui import QTextDocument
+    doc = QTextDocument()
+    doc.setHtml(text)
+    return doc.toPlainText()
+
+
+def wrap_details(root: QWidget, min_chars: int = 48) -> int:
+    """Call after a window is built: every label in it holding a sentence
+    or more (``min_chars`` letters and up) that is drawn on one line wraps
+    instead, so a hint or a description no longer sets the window's least
+    width (the writer's rule: details wrap). Titles (``ElidedLabel``),
+    labels in a ``FlowLayout`` row and pictures are left alone. Returns
+    how many labels now wrap."""
+    in_rows = set()
+    for lay in root.findChildren(FlowLayout):
+        for i in range(lay.count()):
+            if lay.itemAt(i).widget() is not None:
+                in_rows.add(id(lay.itemAt(i).widget()))
+    n = 0
+    for label in root.findChildren(QLabel):
+        if label.wordWrap() or isinstance(label, ElidedLabel) or id(label) in in_rows \
+                or (label.pixmap() is not None and not label.pixmap().isNull()):
+            continue
+        words = _plain_words(label)
+        if len(words.strip()) >= min_chars and "\t" not in words:
+            label.setWordWrap(True)
+            n += 1
+    return n
+
+
+def flow_row(row, keep_right: bool = True) -> "FlowLayout":
+    """Call after a row of buttons (a ``QHBoxLayout``) is built: what comes
+    before its last stretch wraps onto more lines when the window is too
+    narrow for it (a ``FlowLayout``, so buttons given ``short_label`` take
+    their short words first), and what comes after the stretch (Close, OK)
+    stays at the right of the first line, as before (``keep_right=False``:
+    everything wraps, for a row whose stretch only follows its title). At
+    full width the row looks as it did, but for that. Returns the
+    wrapping part."""
+    from PyQt6.QtWidgets import QSizePolicy as _P
+    items = []
+    while row.count():
+        items.append(row.takeAt(0))
+    last = max((i for i, it in enumerate(items) if it.spacerItem() is not None
+                and it.spacerItem().sizePolicy().horizontalPolicy()
+                in (_P.Policy.Expanding, _P.Policy.MinimumExpanding)),
+               default=len(items)) if keep_right else len(items)
+    flow = FlowLayout(spacing=row.spacing() if row.spacing() >= 0 else GAP)
+
+    def put(item, into_flow: bool):
+        if item.widget() is not None:
+            (flow if into_flow else row).addWidget(item.widget())
+        elif item.layout() is not None:
+            lay = item.layout()
+            if into_flow:
+                lay.setParent(None)
+                holder = QWidget()
+                holder.setLayout(lay)
+                lay.setContentsMargins(0, 0, 0, 0)
+                flow.addWidget(holder)
+            else:
+                lay.setParent(None)
+                row.addLayout(lay)
+        elif into_flow and item.spacerItem() is not None:
+            if item.spacerItem().sizeHint().width() > 0:      # a stretch: nothing
+                flow.addSpacing(item.spacerItem().sizeHint().width())
+        elif not into_flow:
+            row.addItem(item)
+
+    for item in items[:last]:
+        put(item, True)
+    row.addLayout(flow, 1)
+    for item in items[last + 1:]:
+        put(item, False)
+    row.invalidate()
+    host = row.parentWidget()
+    if host is not None and host.layout() is not None:
+        host.layout().invalidate()                 # its least width is the new one now
+    return flow
 
 
 # ── Before a delete that can't be undone (D.14) ─────────────────────────

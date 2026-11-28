@@ -28,6 +28,8 @@ from PyQt6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
+from src.models.project_kind import say as _say_kind
+from src.ui.kind_words import app_text  # F.15: long labels in the kind's words
 from src.ui.ui_kit import (
     PALETTE, STAGE_COLOURS, CollapsibleSection, FlowLayout, empty_state, plain, primary_button,
     relayout, size_class, stack_when_narrow,
@@ -108,6 +110,7 @@ class ScorecardWidget(QWidget):
         # button, shown when a model is set up and the book isn't fully judged.
         self.model_link = QLabel("<a href='model'>Check the book with the model…</a>")
         self.model_link.setTextFormat(Qt.TextFormat.RichText)
+        app_text(self.model_link)                  # F.15: the kind's words
         self.model_link.setWordWrap(True)          # U.3a: wraps in a narrow window
         self.model_link.setToolTip("Have the model judge every flag, chapter by chapter, in the "
                                    "background. You'll see an estimate first.")
@@ -116,8 +119,9 @@ class ScorecardWidget(QWidget):
         top.addWidget(self.model_link)
         self.check_btn = plain(primary_button("Check readiness"), size=13, pad="6px 14px", bold=True)
         self.check_btn.setDefault(False)          # Run Critique is the main one (writer, D.8)
-        self.check_btn.setToolTip("Check every chapter of this manuscript. Chapters you "
-                                  "haven't changed since the last check are not checked again.")
+        self.check_btn.setToolTip(_say("Check every chapter of this manuscript. Chapters you "
+                                       "haven't changed since the last check are not checked "
+                                       "again."))
         self.check_btn.clicked.connect(self._on_check_clicked)
         top.addWidget(self.check_btn)
         outer.addLayout(top)
@@ -147,7 +151,7 @@ class ScorecardWidget(QWidget):
         self.figure_caption.setWordWrap(True)
         self.figure_caption.setStyleSheet(f"font-weight: bold; color: {PALETTE['ink_soft']};")
         words.addWidget(self.figure_caption)
-        honest = QLabel(HONEST_LINE)
+        honest = app_text(QLabel(HONEST_LINE))     # F.15: the kind's words
         honest.setWordWrap(True)
         honest.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         words.addWidget(honest)
@@ -215,6 +219,7 @@ class ScorecardWidget(QWidget):
         self.legend = QWidget()
         self.legend.setLayout(legend)
         outer.addWidget(self.legend)
+        from src.ui import series_columns; series_columns.install(self)        # F.13
 
         from src.ui.readiness_issues import ChapterIssues
         self.issues = ChapterIssues()
@@ -337,14 +342,17 @@ class ScorecardWidget(QWidget):
     def _on_check_clicked(self) -> None:
         if self._model_run and self._task is not None:
             self._task.stop()                         # Stop: finished chapters are kept
-            self.status_label.setText("Stopped. Chapters already judged are kept.")
+            self.status_label.setText(_say("Stopped. Chapters already judged are kept."))
             self._end_model_run()
             return
         self.refresh(force=False)
 
     def _on_note_link(self, href: str) -> None:
+        from src.ui import spelling_note
         if href == "model":
             self.start_model_check()
+        elif spelling_note.on_link(self, href):                       # P.5
+            pass
 
     def start_model_check(self) -> None:
         """Estimate, ask, then judge the book with the model (2.3)."""
@@ -490,9 +498,9 @@ class ScorecardWidget(QWidget):
         elif done < total and not slow:
             left = " · working out the time left…"
         shown = min(done + 1, total) if done < total else total
-        self.progress_bar.setFormat(f"Chapter {shown} of {total}{left}")
+        self.progress_bar.setFormat(_say(f"Chapter {shown} of {total}{left}"))
         self.progress_label.setText(f"Judging “{title}”…" if title and done < total
-                                    else "Finishing the whole-book checks…")
+                                    else _say("Finishing the whole-book checks…"))
 
     def _done(self, report, error: str) -> None:
         self._task = None
@@ -529,16 +537,17 @@ class ScorecardWidget(QWidget):
         self.note_label.setText("")
         self.empty.setText(text)
         self.empty.setVisible(True)
+        self.series_next.setVisible(False)                                    # F.13
 
     def _render(self, report) -> None:
         if report is None:
             if self.project is not None:
-                self._show_empty("Click “Check readiness” to check this manuscript.")
+                self._show_empty(_say("Click “Check readiness” to check this manuscript."))
             return
         if not report.chapters:
-            name = report.name or "This manuscript"
-            self._show_empty(f"{name} has no chapters yet. Write a chapter, then check "
-                             "readiness here.")
+            name = report.name or _say("This manuscript")
+            self._show_empty(f"{name}" + _say(" has no chapters yet. Write a chapter, then "
+                                               "check readiness here."))
             return
         self.report = report
         self.empty.setVisible(False)
@@ -563,7 +572,7 @@ class ScorecardWidget(QWidget):
         v = verdict(report)
         colour = PALETTE[self.VERDICT_COLOURS.get(v.level, "ink")]
         self.figure_label.setText(f"<span style='color:{colour}'>●</span> {v.title}")
-        self.figure_caption.setText(v.detail)
+        self.figure_caption.setText(_say(v.detail))               # the kind's words (F.15)
         pct = f"{round(report.readiness * 100)}%" if report.cells else "—"
         self.figure_label.setToolTip(
             "Major issues come first: spelling and grammar left, character disconnects, "
@@ -624,6 +633,9 @@ class ScorecardWidget(QWidget):
             names = [f"{rd.REGISTRY[n].label} ({why})" if n in rd.REGISTRY else n
                      for n, why in left.items()]
             bits.append("Not counted yet: " + "; ".join(names) + ".")
+        from src.ui import kind_checks_ui                              # F.2: checks off
+        if kind_checks_ui.off_note(self.project):
+            bits.append(kind_checks_ui.off_note(self.project))
         if not report.cells:
             bits.append("Nothing counts toward the verdict yet.")
         if not report.complete:
@@ -635,7 +647,9 @@ class ScorecardWidget(QWidget):
         from src.ui import scorecard_model_run as smr
         self.model_link.setVisible(self.llm_factory is not None and smr.ai_available()
                                    and report.tier != "model" and not self._model_run)
-        return _html.escape(" ".join(bits))
+        from src.ui import spelling_note                               # P.5, said once
+        sp = spelling_note.note_html((report.info or {}).get("spelling_note"))
+        return _say(_html.escape(" ".join(bits))) + (" " + sp if sp else "")   # F.15
 
     def _collapsed(self, stage: str) -> bool:
         """Stages are open on a wide window and closed on a narrow one; a
@@ -688,9 +702,11 @@ class ScorecardWidget(QWidget):
         for c, col in enumerate(columns):
             if col[0] == "check":
                 spec = col[1]
-                item = QTableWidgetItem(f"{rd.STAGE_LABELS.get(spec.stage, spec.stage)}\n{spec.label}")
+                from src.data.runtime import header_unit  # F.15: "Episode length (min)"
+                shown = _say(spec.label) + header_unit(self.project, spec.name)
+                item = QTableWidgetItem(f"{rd.STAGE_LABELS.get(spec.stage, spec.stage)}\n{shown}")
                 item.setData(Qt.ItemDataRole.UserRole,
-                             (rd.STAGE_LABELS.get(spec.stage, spec.stage), spec.label))
+                             (rd.STAGE_LABELS.get(spec.stage, spec.stage), shown))
                 tip = [spec.description]
                 if spec.threshold is not None:
                     tip.append(spec.threshold.describe())
@@ -711,17 +727,19 @@ class ScorecardWidget(QWidget):
         self._rows = [ch for ch, _cells in g.rows]
         for r, (ch, cells) in enumerate(g.rows):
             name = f"{ch.number}. {ch.title}" if ch.number else ch.title
+            if ch.chapter_id == rd.BOOK_ROW:     # "Whole manuscript" is the app's name (F.1)
+                name = _say(name)
             head = QTableWidgetItem(chapter_stage_ui.row_name(name, ch))   # with its stage (3.1)
             if ch.chapter_id == rd.BOOK_ROW:
                 font = head.font()
                 font.setItalic(True)
                 head.setFont(font)
-                head.setToolTip(f"Checks of the whole manuscript ({ch.words:,} words). Click "
-                                "to see what they found, chapter by chapter.")
+                head.setToolTip(_say(f"Checks of the whole manuscript ({ch.words:,} words). "
+                                     "Click to see what they found, chapter by chapter."))
             else:
                 head.setToolTip(f"{name}\n{ch.words:,} words"
-                                + (" · the opening chapter" if ch.is_opening else "")
-                                + "\nDouble-click for this chapter's detailed critique.")
+                                + _say((" · the opening chapter" if ch.is_opening else "")
+                                       + "\nDouble-click for this chapter's detailed critique."))
             self.table.setVerticalHeaderItem(r, head)
             by_name = {spec.name: res for spec, res in zip(g.columns, cells)}
             for c, col in enumerate(columns):
@@ -732,6 +750,7 @@ class ScorecardWidget(QWidget):
                 else:
                     item = self._stage_cell(col[1], [(s, by_name.get(s.name)) for s in col[2]])
                 self.table.setItem(r, c, item)
+        from src.ui import series_columns; series_columns.add_columns(self)    # F.13
         self._fit_columns()
         self._fit_height()
 
@@ -785,7 +804,7 @@ class ScorecardWidget(QWidget):
             item = QTableWidgetItem(f"{result.measure:,.0f}" if result.measure is not None else "·")
             item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             item.setForeground(QColor(PALETTE["ink_soft"]))
-            item.setToolTip(f"{spec.label}: information, not counted.\n{result.message}".strip())
+            item.setToolTip(_say(f"{spec.label}: information, not counted.\n{result.message}".strip()))
             return item
         text = "?" if result.status == Status.COULD_NOT_CHECK else str(result.count)
         if result.status == Status.NEEDS_MODEL and not result.found:
@@ -872,6 +891,9 @@ class ScorecardWidget(QWidget):
         return rows[row] if 0 <= row < len(rows) else None
 
     def _on_cell(self, row: int, col: int) -> None:
+        from src.ui import series_columns                                     # F.13
+        if series_columns.on_click(self, row, col):
+            return
         checks = self._column_checks[col] if 0 <= col < len(self._column_checks) else None
         self._select_row(row, checks)
 
@@ -893,8 +915,8 @@ class ScorecardWidget(QWidget):
         row = self._row_of(self._selected)
         self._mark_row(row)
         if row < 0:
-            self.issues.show_message("Click a chapter to see what the checks found in it, "
-                                     "or a cell to see one check.")
+            self.issues.show_message(_say("Click a chapter to see what the checks found in it, "
+                                          "or a cell to see one check."))
             return
         if self.table.item(row, 0) is not None:
             self.table.scrollToItem(self.table.item(row, 0))
@@ -903,6 +925,7 @@ class ScorecardWidget(QWidget):
                   for ch in self.report.chapters}
         if self._selected == BOOK_ROW:
             self._load_style_sheet()
+            self.issues.sweep_where = (self.project, self.report.scope)     # 9.1
             from src.ai import editor_pass, editorial_letter
             self.issues.letter = editorial_letter.stored(self.project, self.report.scope)
             self.issues.editor_plan = editor_pass.plan(self.report, self.issues.letter)
@@ -1063,8 +1086,8 @@ class ScorecardWidget(QWidget):
             ledger.restore(cid, quote)
         self._load_style_sheet()
         self.issues.show_style_sheet()
-        self.status_label.setText("Style sheet changed. Chapters read against that fact will "
-                                  "be read again by the next check with the model.")
+        self.status_label.setText(_say("Style sheet changed. Chapters read against that fact "
+                                       "will be read again by the next check with the model."))
 
     def _mark_row(self, row: int) -> None:
         """The chosen chapter's name in bold on a tint; the others plain."""
@@ -1094,6 +1117,9 @@ class ScorecardWidget(QWidget):
     def _fix_cell(self, row: int, col: int) -> None:
         """Double-click: open the chapter with this cell's findings in the
         Companion, the first selected in the text."""
+        from src.ui import series_columns                                     # F.13
+        if series_columns.is_series(self, col):
+            return
         ch = self._row_report(row)
         checks = self._column_checks[col] if 0 <= col < len(self._column_checks) else []
         if ch is None or not checks or not self.issues.request_companion(ch, checks):
@@ -1176,7 +1202,8 @@ def install_scorecard(grader, layout, setup_groups) -> ScorecardWidget:
             if open_setup:
                 setup.set_open(True, quiet=False)
                 grader.critique_btn.setFocus()
-                grader.status_label.setText("Chapter chosen: pick the reports, then Run Critique.")
+                grader.status_label.setText(_say("Chapter chosen: pick the reports, then Run "
+                                                 "Critique."))
                 grader.status_label.setVisible(True)
         except Exception as e:                   # never break the tab
             print(f"[scorecard] could not set the chapter: {e}")
@@ -1194,3 +1221,8 @@ def _remember_setup(is_open: bool) -> None:
         _settings().setValue(SETUP_KEY, "true" if is_open else "false")
     except Exception:
         pass
+
+
+def _say(text: str) -> str:
+    """The open project's words (F.1); a Novel's text is unchanged."""
+    return _say_kind(None, text)

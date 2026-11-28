@@ -49,10 +49,13 @@ class Entry:
 # The Style tab's kinds that no readiness check reports (D.3): the queue's
 # line stage takes them from the editor's live style flags. The P.2a kinds
 # (transitions, pronouns, alliteration, acronyms) and the P.2b kinds (homonyms,
-# sensory detail, sentence structure, vague words) join only when ticked.
+# sensory detail, sentence structure, vague words) join only when ticked, as
+# do F.5's checks for the ear.
 STYLE_ONLY_KINDS = ("repeated_start", "long_sentence", "hard_sentence",
                     "transition", "pronoun", "alliteration", "acronym",
-                    "homonym", "sensory", "sentence_structure", "vague")
+                    "homonym", "sensory", "sentence_structure", "vague",
+                    "breath", "hard_to_say", "say_aloud", "misheard", "lost_thread",
+                    "claim")
 STYLE_WEIGHT = 10
 
 

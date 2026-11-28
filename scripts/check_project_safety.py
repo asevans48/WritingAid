@@ -13,8 +13,17 @@ manuscript's first chapter with its side panels and every main screen,
 saves from the window, and checks the copy is unchanged
 (scripts/check_project_screens.py). Add --no-screens to leave this out.
 
+The files kept beside the project (``<project>.kind.json``,
+``.sources.json``, ``.submission.json``, ``.final_sweep.json``,
+``.improve_notes.json``, ``.readiness.json``) are read, loaded as the app
+loads them, and must come through open and save unchanged; the
+``<project>_video_studio`` folder is listed (never read) and must be left
+as it was. A project of any kind (Novel, Video series, Podcast, Editorial
+series, Journalism) is checked the same way.
+
 Only names, counts and checksums are printed — never the writing itself,
-and nothing is sent to a model.
+a source's private details or a person's fields — and nothing is sent to a
+model.
 
 To watch the app's own stores (settings, ratings, trained-model lists) across
 a change, record them before and compare after:
@@ -158,6 +167,10 @@ def check(project_file: Path, screens: bool = False) -> bool:
 
     print(f"Project: {project_file.name}")
     original_before = snapshot(src_dir)
+    studio_before = video_studio_listing(project_file)
+    if studio_before:
+        print(f"  the Video Studio folder: {len(studio_before)} file(s), listed (media are "
+              "never read or copied)")
     print(f"  {len(original_before)} text and data files in the original (media not counted)")
 
     with tempfile.TemporaryDirectory(prefix="project_safety_") as tmp:
@@ -234,6 +247,15 @@ def check(project_file: Path, screens: bool = False) -> bool:
             except Exception as e:
                 problems.append(f"{label} did not load: {e}")
 
+        # 6b. Phase F's side files (kind.json, sources.json, …): each reads,
+        #     loads in the app as stored, and open and save left it as it was.
+        #     Only names, keys and counts are printed: never a source's
+        #     private details (F.7) or a person's fields (F.9).
+        side_lines, side_problems = check_side_files(again, at_copy, snapshot(work), work)
+        for line in side_lines:
+            print(f"  {line}")
+        problems += side_problems
+
         # 7. The main screens open on the copy, and the window saves it
         #    unchanged (in its own process, with a scratch home folder).
         if screens:
@@ -249,7 +271,7 @@ def check(project_file: Path, screens: bool = False) -> bool:
                          + " | ".join(line.strip() for line in out.splitlines()[:6]))
 
     # 8. The original was not touched.
-    if snapshot(src_dir) != original_before:
+    if snapshot(src_dir) != original_before or video_studio_listing(project_file) != studio_before:
         problems.append("THE ORIGINAL PROJECT CHANGED DURING THE CHECK")
     else:
         print("  original untouched")
@@ -261,6 +283,112 @@ def check(project_file: Path, screens: bool = False) -> bool:
     print("  RESULT: " + ("safe — opens, saves and reopens with nothing lost"
                           if not problems else f"{len(problems)} problem(s)"))
     return not problems
+
+
+# The files beside a project that phase F and the pieces before it added
+# (named the R.7 way: "<project>.<kind>.json"), with the app's own loader and
+# what may be said about each one. A file that is not there is fine.
+SIDE_FILES = (
+    ("kind", "kind.json (kind, pace, targets, series, people, events, videos)"),
+    ("sources", "sources.json (the sources list, F.7)"),
+    ("submission", "submission.json (packages, standfirst, byline, date)"),
+    ("final_sweep", "final_sweep.json (the final sweep's record, 9.1)"),
+    ("improve_notes", "improve_notes.json (the Improve window's notes)"),
+    ("readiness", "readiness.json (the scorecard's results)"),
+)
+
+
+def _side_loader(name: str):
+    if name == "kind":
+        from src.data import runtime
+        return runtime.load
+    if name == "sources":
+        from src.data import sources_store
+        return sources_store.load
+    if name == "submission":
+        from src.data import submission_store
+        return submission_store.load
+    if name == "final_sweep":
+        from src.data import sweep_record
+        return sweep_record.load
+    if name == "improve_notes":
+        from src.data import improve_notes
+        return improve_notes.load
+    from src.data import readiness_state
+    return readiness_state.load
+
+
+def _side_summary(name: str, data: Dict[str, Any]) -> str:
+    """Keys and counts only: no value a writer typed is printed."""
+    if name == "sources":
+        items = data.get("sources") if isinstance(data.get("sources"), list) else []
+        return f"{len(items)} source(s)"
+    if name == "kind":
+        parts = []
+        for key in sorted(k for k in data if k != "format_version"):
+            v = data[key]
+            parts.append(f"{key} ({len(v)})" if isinstance(v, (dict, list)) else key)
+        return ", ".join(parts) or "empty"
+    keys = sorted(k for k in data if k != "format_version")
+    return f"{len(keys)} top-level part(s)"
+
+
+def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
+                     after_save: Dict[str, Tuple[int, str]], work: Path) -> Tuple[List[str], List[str]]:
+    """(lines to print, problems) for the side files of ``project`` (on the
+    copy). Read-only apart from the copy itself."""
+    from src.data.state_files import own_path
+    lines, problems = [], []
+    for name, about in SIDE_FILES:
+        path = own_path(project, name, name)
+        rel = str(path.relative_to(work)) if path.is_relative_to(work) else path.name
+        if not path.exists():
+            continue
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as e:
+            problems.append(f"{about.split(' ')[0]} cannot be read ({type(e).__name__}): "
+                            "the app would set it aside and start it again")
+            continue
+        if not isinstance(raw, dict):
+            problems.append(f"{about.split(' ')[0]} is not a JSON object")
+            continue
+        try:
+            newer = int(raw.get("format_version", 1)) > 1
+        except (TypeError, ValueError):
+            newer = True
+        try:
+            loaded = _side_loader(name)(project)
+        except Exception as e:
+            problems.append(f"{about.split(' ')[0]} did not load in the app: {type(e).__name__}")
+            continue
+        kept = all(loaded.get(k) == v for k, v in raw.items() if k != "format_version") \
+            if isinstance(loaded, dict) else False
+        if not kept:
+            problems.append(f"{about.split(' ')[0]} loads with parts missing or changed")
+        if rel in at_copy and after_save.get(rel) != at_copy[rel]:
+            problems.append(f"{about.split(' ')[0]} changed when the project was opened and saved")
+        lines.append(f"{about.split(' ')[0]}: {_side_summary(name, raw)}"
+                     + ("; from a newer app (read, never written)" if newer else ""))
+    from src.models import project_kind as pk
+    kind = pk.stored_kind(project)
+    if kind:
+        lines.insert(0, f"kind: {pk.label(kind) if kind in pk.KINDS else kind + ' (from a newer app)'}"
+                     + (", a true story" if pk.true_story(project) else ""))
+    return lines, problems
+
+
+def video_studio_listing(project_file: Path) -> Dict[str, Tuple[int, int]]:
+    """The ``<project>_video_studio`` folder as names, sizes and times (its
+    files are media and are never read or copied)."""
+    folder = project_file.parent / f"{project_file.stem}_video_studio"
+    out: Dict[str, Tuple[int, int]] = {}
+    if folder.is_dir():
+        for p in folder.rglob("*"):
+            if p.is_file():
+                st = p.stat()
+                out[str(p.relative_to(folder))] = (st.st_size, st.st_mtime_ns)
+    return out
 
 
 def _load_companion(project):

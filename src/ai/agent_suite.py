@@ -282,6 +282,10 @@ class AgentSuite:
             # rebuilds.
             cache_key = (f"cloud:{spec.get('provider', '')}"
                          f":{spec.get('model') or ''}")
+        elif kind == "server":
+            # A task's own server (V.6): no weights, like a cloud client.
+            cache_key = (f"server:{spec.get('url', '')}"
+                         f"|{spec.get('model') or ''}")
         else:
             return self.primary_llm
         if not cache_key:
@@ -299,7 +303,7 @@ class AgentSuite:
                 # — treat them as still-good since they don't hold
                 # weights in RAM anyway.
                 still_loaded = True
-            if still_loaded or kind == "cloud":
+            if still_loaded or kind in ("cloud", "server"):
                 # Mark this entry as most-recently-used so it survives
                 # the next eviction round.
                 self._task_local_llms.move_to_end(cache_key)

@@ -30,12 +30,13 @@ from PyQt6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QPushButton, QTextEdit, QVBoxLayout, QWidget,
 )
+from src.ui.ui_kit import PALETTE  # one look (D.8)
 
 
 # A single light-yellow highlight format the editor reuses for both
 # the AI's initial guess and any subsequent re-highlight requests.
-_HIGHLIGHT_BG = QColor("#fef08a")
-_HIGHLIGHT_TEXT = QColor("#1f2937")
+_HIGHLIGHT_BG = QColor(PALETTE['warning_border'])
+_HIGHLIGHT_TEXT = QColor(PALETTE['ink'])
 
 
 class ChapterTextPickerDialog(QDialog):
@@ -73,8 +74,10 @@ class ChapterTextPickerDialog(QDialog):
         self._ai_highlight_text = ""
         self.setWindowTitle("Pull narration text from chapter")
         self.setModal(True)
-        self.resize(840, 660)
         self._build_ui()
+        from src.ui.ui_kit import fit_to_screen, wrap_details   # U.3b: opens within
+        wrap_details(self)                                        # the screen, hints wrap
+        fit_to_screen(self, 840, 660)
         self._load_initial_chapter()
 
     # ------------------------------------------------------------------
@@ -140,7 +143,7 @@ class ChapterTextPickerDialog(QDialog):
 
         # Word-count + selection-length banner
         self._status_label = QLabel("")
-        self._status_label.setStyleSheet("color: #4b5563;")
+        self._status_label.setStyleSheet(f"color: {PALETTE['ink_soft']};")
         self._status_label.setWordWrap(True)
         layout.addWidget(self._status_label)
 

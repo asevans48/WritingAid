@@ -182,7 +182,8 @@ class LLMClient:
         model: Optional[str] = None,
         hf_config: Optional[HuggingFaceConfig] = None,
         conversation_store: Optional['ConversationStore'] = None,
-        enable_conversation_logging: bool = False
+        enable_conversation_logging: bool = False,
+        server_url: Optional[str] = None,
     ):
         """Initialize LLM client with specified provider.
 
@@ -193,6 +194,9 @@ class LLMClient:
             hf_config: Configuration for Hugging Face models
             conversation_store: Store for saving rated conversations
             enable_conversation_logging: Whether to log conversations for rating
+            server_url: For ``SERVER``, a task's own server (V.6): its address
+                is used instead of the app-wide one, and only ``api_key`` is
+                sent to it (the app-wide server's key never is).
         """
         self.provider = provider
         self.api_key = api_key
@@ -230,13 +234,19 @@ class LLMClient:
             self.client = genai.Client(api_key=api_key)
         elif provider == LLMProvider.SERVER:
             from src.ai import model_server
-            conf = model_server.settings()
-            self.server_url = model_server.normalize_url(conf["url"])
-            if not self.server_url:
-                raise ValueError("No model server address is set (Settings › Model "
-                                 "Configuration › Model server).")
-            if not api_key or api_key == model_server.NO_KEY:
-                self.api_key = conf["api_key"] or model_server.NO_KEY
+            if server_url is not None:               # a task's own server (V.6)
+                self.server_url = model_server.normalize_url(server_url)
+                if not self.server_url:
+                    raise ValueError("The task's server has no address.")
+                self.api_key = api_key or model_server.NO_KEY
+            else:
+                conf = model_server.settings()
+                self.server_url = model_server.normalize_url(conf["url"])
+                if not self.server_url:
+                    raise ValueError("No model server address is set (Settings › Model "
+                                     "Configuration › Model server).")
+                if not api_key or api_key == model_server.NO_KEY:
+                    self.api_key = conf["api_key"] or model_server.NO_KEY
         elif provider == LLMProvider.HUGGINGFACE:
             self._init_huggingface_api()
         elif provider == LLMProvider.HUGGINGFACE_LOCAL:

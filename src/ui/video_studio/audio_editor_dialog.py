@@ -30,6 +30,7 @@ from src.video_studio.audio_edit import (
     AudioEditResult, edit_audio, ffmpeg_available,
 )
 from src.video_studio.tts.base import probe_audio_duration_seconds
+from src.ui.ui_kit import PALETTE, flow_row, scroll_dialog, short_label
 
 
 class AudioEditorDialog(QDialog):
@@ -76,6 +77,8 @@ class AudioEditorDialog(QDialog):
         self._player_audio = QAudioOutput(self)
         self._player.setAudioOutput(self._player_audio)
         self._build_ui()
+        # A short screen scrolls the edits; Close stays below (U.3b).
+        scroll_dialog(self, target_w, target_h)
 
     # ------------------------------------------------------------------
     # UI
@@ -85,7 +88,7 @@ class AudioEditorDialog(QDialog):
         outer.setContentsMargins(10, 10, 10, 10)
         info = QLabel(
             f"<b>{self._source_path.name}</b><br>"
-            f"<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             f"{self._source_path}<br>"
             f"Duration: {self._duration_seconds:.2f} s</span>")
         info.setWordWrap(True)
@@ -113,9 +116,11 @@ class AudioEditorDialog(QDialog):
         transport.addWidget(self._preview_trim_btn)
         transport.addStretch()
         outer.addLayout(transport)
+        short_label(self._preview_trim_btn, "🎧 Preview trim")
+        flow_row(transport)
         self._status_label = QLabel("Ready.")
         self._status_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px;")
+            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         outer.addWidget(self._status_label)
 
         # Edits.
@@ -156,6 +161,7 @@ class AudioEditorDialog(QDialog):
             self._on_snap_out_to_position)
         trim_row.addWidget(self._set_out_to_now_btn)
         wrap = QWidget(); wrap.setLayout(trim_row)
+        flow_row(trim_row, keep_right=False)   # wraps when narrow (U.3b)
         form.addRow("Trim", wrap)
 
         # Denoise.

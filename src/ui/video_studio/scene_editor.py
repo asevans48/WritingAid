@@ -26,7 +26,7 @@ from PyQt6.QtWidgets import (
 
 from src.video_studio.models import Scene, VideoClip
 from src.video_studio.pending_removals import PendingRemovals
-from src.ui.ui_kit import confirm_delete
+from src.ui.ui_kit import PALETTE, confirm_delete, flow_row, short_label, wrap_details
 from src.ui.video_studio.conversation_panel import CreativeConversationPanel
 
 
@@ -144,6 +144,7 @@ class SceneEditorDialog(QDialog):
         self._actions_dirty: bool = False
         self._build_ui()
         self._load_scene_into_form()
+        wrap_details(self)          # hints wrap instead of widening the form (U.3b)
 
     def set_image_generator(
         self,
@@ -413,6 +414,7 @@ class SceneEditorDialog(QDialog):
         actions_btn_row.addStretch()
         actions_btn_row.addWidget(self._ai_extract_actions_btn)
         actions_layout.addLayout(actions_btn_row)
+        flow_row(actions_btn_row)      # wraps in a narrow window (U.3b)
         # Slideshow-only button to bulk-generate images for every
         # action in one go. Hidden in video mode.
         self._generate_slide_deck_btn = QPushButton(
@@ -500,6 +502,7 @@ class SceneEditorDialog(QDialog):
         narration_btn_row.addWidget(self._clear_narration_btn)
         narration_btn_row.addStretch()
         narration_layout.addLayout(narration_btn_row)
+        flow_row(narration_btn_row, keep_right=False)
 
         # Status (file, duration) + mismatch picker
         narration_status_row = QHBoxLayout()
@@ -576,6 +579,10 @@ class SceneEditorDialog(QDialog):
             self._on_upload_scene_clicked)
         gen_row1.addWidget(self._upload_scene_btn)
         gen_layout.addLayout(gen_row1)
+        short_label(self._gen_video_btn, "🎬 Video clip")
+        short_label(self._gen_image_btn, "🖼 Image still")
+        short_label(self._upload_scene_btn, "📤 Upload")
+        flow_row(gen_row1, keep_right=False)
         gen_row2 = QHBoxLayout()
         # Preview / copy the assembled prompt — what the backend
         # will actually see (style block + scene prompt + action
@@ -621,6 +628,11 @@ class SceneEditorDialog(QDialog):
         gen_row2.addWidget(self._stitch_deck_btn)
         gen_row2.addWidget(self._open_folder_btn)
         gen_layout.addLayout(gen_row2)
+        short_label(self._copy_prompt_btn, "📋 Copy prompt")
+        short_label(self._preview_refined_btn, "✨ Refined prompt")
+        short_label(self._stitch_deck_btn, "📑 Stitch deck")
+        short_label(self._open_folder_btn, "📁 Folder")
+        flow_row(gen_row2, keep_right=False)
         # Voiceover editor — record / import audio takes,
         # arrange them on a per-second timeline, trim + fade +
         # gain. Always available since voiceover doesn't need a
@@ -1749,11 +1761,13 @@ class AISceneGenerationDialog(QDialog):
     def _build_ui(self, default_count: int,
                   default_duration: float) -> None:
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(
+        intro = QLabel(
             "Pick a chapter to storyboard. The AI director uses the "
             "chapter prose, the chapter's planning notes, and the "
             "project's graph-aware RAG context to produce a scene "
-            "sequence."))
+            "sequence.")
+        intro.setWordWrap(True)        # a detail: it wraps (U.3b)
+        layout.addWidget(intro)
         form = QFormLayout()
         self._chapter_combo = QComboBox()
         for ch in self._chapters:
@@ -1805,7 +1819,7 @@ class AISceneGenerationDialog(QDialog):
         self._planned_hint = QLabel("")
         self._planned_hint.setWordWrap(True)
         self._planned_hint.setStyleSheet(
-            "color: #2563eb; padding: 4px 0;")
+            f"color: {PALETTE['info']}; padding: 4px 0;")
         layout.addWidget(self._planned_hint)
 
         buttons = QDialogButtonBox(

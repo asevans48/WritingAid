@@ -13,6 +13,9 @@ class ProseProfileWidget(QWidget):
     """Widget for editing the project's target prose profile."""
 
     content_changed = pyqtSignal()
+    kind_changed = pyqtSignal()          # the project's kind, true-story tick or a word (F.1)
+    checks_changed = pyqtSignal()        # a check switched on or off in the Checks row (F.2)
+    length_changed = pyqtSignal()        # the pace or a target in the Length row (F.3)
 
     def __init__(self):
         super().__init__()
@@ -44,6 +47,7 @@ class ProseProfileWidget(QWidget):
             "(Analyze ▸ Prose) reads it against all of them."
         )
         desc.setWordWrap(True)
+        from src.ui.kind_words import app_text; app_text(desc)          # F.15: the kind's words
         desc.setStyleSheet("padding: 0 10px 10px 10px; color: #666;")
         layout.addWidget(desc)
 
@@ -51,6 +55,25 @@ class ProseProfileWidget(QWidget):
         fields_group = QGroupBox("Project Targets")
         fields_layout = QVBoxLayout()
         fields_layout.setSpacing(10)
+
+        # F.1: what this work is (Kind, A true story, Words), at the top.
+        from src.ui.project_kind_row import KindRow
+        self.kind_row = KindRow()
+        self.kind_row.changed.connect(self.kind_changed.emit)
+        self.kind_row.changed.connect(self.content_changed.emit)
+        fields_layout.addWidget(self.kind_row)
+        # F.2: which checks the project runs (the kind sets the starting switches).
+        from src.ui.kind_checks_row import ChecksRow
+        self.checks_row = ChecksRow()
+        self.kind_row.changed.connect(self.checks_row._fill)
+        self.checks_row.changed.connect(self.checks_changed.emit)
+        fields_layout.addWidget(self.checks_row)
+        # F.3: pace and length targets (every kind but Novel; hidden for a Novel).
+        from src.ui.length_row import LengthRow
+        self.length_row = LengthRow()
+        self.kind_row.changed.connect(self.length_row._fill)
+        self.length_row.changed.connect(self.length_changed.emit)
+        fields_layout.addWidget(self.length_row)
 
         self.tone_edit = self._add_field(
             fields_layout, "Tone",
@@ -97,6 +120,12 @@ class ProseProfileWidget(QWidget):
         edit.textChanged.connect(self.content_changed.emit)
         parent_layout.addWidget(edit)
         return edit
+
+    def set_project(self, project):
+        """The project whose kind and words the Kind row shows (F.1)."""
+        self.kind_row.set_project(project)
+        self.checks_row.set_project(project)                  # F.2
+        self.length_row.set_project(project)                  # F.3
 
     def load_data(self, profile: ProseProfile):
         """Load prose profile data into the widget."""

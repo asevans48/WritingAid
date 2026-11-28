@@ -16,6 +16,9 @@ The chosen model can be ANY kind, not just a trained one — see
     * mlx     (local MLX model, Apple Silicon)
     * local   (auto-detect mlx/hf based on the model id)
     * cloud   (Claude / ChatGPT / OpenAI / Gemini)
+    * server  (the task's own OpenAI-compatible server, V.6: see
+               ``task_server``; when it doesn't answer, the task's default
+               chain stands in and the writer is told once)
 
 Returns ``None`` when no per-task preference is set (or the chosen
 model can't be constructed) so the caller's existing fallback path
@@ -118,12 +121,33 @@ def _build_cloud_llm(provider_name: str,
         return None
 
 
-def build_task_llm_override(task: str) -> Optional["LLMClient"]:
+def _default_chain(task: str):
+    """What ``task`` uses with its own setting empty: the General task's
+    model (unless that is the task itself), else the default model. A
+    task server that doesn't answer falls back to this (V.6)."""
+    def build():
+        if task != "general":
+            try:
+                from src.config.creativeos_config import get_creativeos_config
+                if (get_creativeos_config().get("model_for_general", "") or "").strip():
+                    llm = build_task_llm_override("general")
+                    if llm is not None:
+                        return llm
+            except Exception:
+                pass
+        return build_default_llm()
+    return build
+
+
+def build_task_llm_override(task: str, fallback=None) -> Optional["LLMClient"]:
     """Return an ``LLMClient`` for the user-chosen task model, or ``None``.
 
     ``task`` should be one of: ``rephrase``, ``plot``, ``worldbuilding``,
-    ``character``, ``general``. Unknown tasks return ``None``.
-    Resolves any spec kind — trained, local HF/MLX, or cloud.
+    ``character``, ``critique``, ``voice``, ``general``. Unknown tasks
+    return ``None``. Resolves any spec kind — trained, local HF/MLX,
+    cloud, or the task's own server. ``fallback`` (optional, a function
+    returning a model) is what a task server hands over to when it
+    doesn't answer; by default the task's default chain.
     """
     try:
         from src.config.creativeos_config import get_creativeos_config
@@ -153,14 +177,19 @@ def build_task_llm_override(task: str) -> Optional["LLMClient"]:
     if kind == "cloud":
         return _build_cloud_llm(spec.get("provider", ""),
                                   model_override=spec.get("model"))
+    if kind == "server":
+        from src.ai import task_server
+        return task_server.build(spec, task, fallback or _default_chain(task))
     return None
 
 
-def build_llm_from_spec(spec_str: str) -> Optional["LLMClient"]:
+def build_llm_from_spec(spec_str: str, fallback=None) -> Optional["LLMClient"]:
     """Build an ``LLMClient`` straight from a model spec string
     (``trained:<name>``, ``mlx:<id>``, ``hf:<id>``, ``local:<id>``,
-    ``cloud:<provider>[:<model>]``). ``None`` for an empty or
-    unresolvable spec."""
+    ``cloud:<provider>[:<model>]``, ``server:<address>|<model>``). ``None``
+    for an empty or unresolvable spec. ``fallback``: what a server spec
+    hands over to when the server doesn't answer (default: the default
+    model)."""
     try:
         from src.config.creativeos_config import (
             parse_task_model_spec, load_trained_models,
@@ -179,6 +208,9 @@ def build_llm_from_spec(spec_str: str) -> Optional["LLMClient"]:
     if kind == "cloud":
         return _build_cloud_llm(spec.get("provider", ""),
                                 model_override=spec.get("model"))
+    if kind == "server":
+        from src.ai import task_server
+        return task_server.build(spec, "", fallback or build_default_llm)
     return None
 
 
@@ -191,14 +223,17 @@ def build_critique_llm(spec_override: str = "") -> Optional["LLMClient"]:
     task → ``None`` (caller uses the global default model).
     """
     if spec_override:
-        llm = build_llm_from_spec(spec_override)
+        llm = (build_llm_from_spec(spec_override, fallback=lambda: build_critique_llm(""))
+               if _is_server(spec_override) else build_llm_from_spec(spec_override))
         if llm is not None:
             return llm
     try:
         from src.config.creativeos_config import get_creativeos_config
         cfg = get_creativeos_config()
         if (cfg.get("model_for_critique", "") or "").strip():
-            llm = build_llm_from_spec(cfg.get("model_for_critique", ""))
+            spec = cfg.get("model_for_critique", "")
+            llm = (build_llm_from_spec(spec, fallback=_critique_rest)
+                   if _is_server(spec) else build_llm_from_spec(spec))
             if llm is not None:
                 return llm
         if (cfg.get("model_for_plot", "") or "").strip():
@@ -206,6 +241,25 @@ def build_critique_llm(spec_override: str = "") -> Optional["LLMClient"]:
     except Exception as e:
         print(f"[task_llm] critique model resolution failed: {e}")
     return None
+
+
+def _is_server(spec: str) -> bool:
+    return (spec or "").strip().startswith("server:")
+
+
+def _critique_rest():
+    """The critique's chain after its own setting (a critique server that
+    doesn't answer hands over to this): the plot task model, else the
+    default model."""
+    try:
+        from src.config.creativeos_config import get_creativeos_config
+        if (get_creativeos_config().get("model_for_plot", "") or "").strip():
+            llm = build_task_llm_override("plot")
+            if llm is not None:
+                return llm
+    except Exception:
+        pass
+    return build_default_llm()
 
 
 def build_default_llm() -> Optional["LLMClient"]:

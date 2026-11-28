@@ -938,7 +938,8 @@ class DraftEditorWindow(QMainWindow):
                  parent=None):
         super().__init__(parent)
         self.setWindowTitle("Draft Editor")
-        self.resize(900, 650)
+        from src.ui.ui_kit import fit_to_screen    # opens within the screen (U.3b)
+        fit_to_screen(self, 900, 650)
         self.panel = DraftEditorPanel(project, initial_draft_id, self)
         self.panel.draft_saved.connect(self.draft_saved.emit)
         self.panel.ask_ai_requested.connect(self.ask_ai_requested.emit)

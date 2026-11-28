@@ -99,6 +99,8 @@ class PlotEventEditor(QDialog):
 
         basic_group.setLayout(basic_layout)
         scroll_layout.addWidget(basic_group)
+        from src.ui.plot import timeline_fields      # F.9: a true story's date, chapters, sources
+        self.timeline_fields = timeline_fields.build(self, scroll_layout)
 
         # Intensity slider
         intensity_group = QGroupBox("Intensity")
@@ -282,6 +284,9 @@ class PlotEventEditor(QDialog):
         ]
 
         self.event.notes = self.notes_edit.toPlainText().strip()
+
+        if getattr(self, "timeline_fields", None) is not None:   # F.9
+            self.timeline_fields.save(self.event.id)
 
         self.accept()
 

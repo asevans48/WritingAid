@@ -38,7 +38,8 @@ class FloraEditor(QDialog):
     def _init_ui(self):
         """Initialize UI."""
         self.setWindowTitle("Flora Species Editor")
-        self.resize(750, 600)
+        from src.ui.ui_kit import fit_to_screen  # opens within the screen (U.3b)
+        fit_to_screen(self, 750, 600)
 
         main_layout = QVBoxLayout(self)
 

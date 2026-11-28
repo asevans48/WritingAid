@@ -29,6 +29,9 @@ from PyQt6.QtWidgets import (
 )
 
 
+SERVER_SENTINEL = "__server__"     # "A server…": opens the server box (V.6)
+
+
 def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
     """Return ``(label, spec, is_separator)`` for every picker item.
 
@@ -39,7 +42,8 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
       3. Local pretrained models (MLX + HuggingFace, both built-in
          catalog and any HF ids the user has pinned)
       4. Cloud providers
-      5. Custom… (paste any model id / spec)
+      5. A server… (the task's own server, V.6)
+      6. Custom… (paste any model id / spec)
 
     Separator items have ``spec=None`` and ``is_separator=True`` so
     the caller can flag them as non-selectable in the combo.
@@ -118,6 +122,9 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
             False,
         ))
 
+    items.append(("── Your own server ──", None, True))
+    items.append(("  A server…  (its address and model name)", SERVER_SENTINEL, False))
+
     items.append(("── Other ──", None, True))
     items.append(("  Custom… (paste any model id or spec)",
                   "__custom__", False))
@@ -158,6 +165,9 @@ def custom_label_for_spec(spec: str) -> str:
         return f"(custom: trained '{parsed.get('name', '')}')"
     if kind in ("hf", "mlx", "local"):
         return f"(custom: {kind} '{parsed.get('model_id', '')}')"
+    if kind == "server":
+        from src.ai import task_server
+        return f"Server: {task_server.describe(parsed)}"
     if kind == "cloud":
         tail = parsed.get("model") or "(default model)"
         return (f"(custom: cloud {parsed.get('provider', '')} "
@@ -222,7 +232,7 @@ def read_task_combo_spec(state: Dict) -> str:
     """
     combo: QComboBox = state["combo"]
     data = combo.itemData(combo.currentIndex())
-    if data == "__custom__" or data is None:
+    if data in ("__custom__", SERVER_SENTINEL) or data is None:
         return state.get("custom_spec") or ""
     return data or ""
 
@@ -253,7 +263,8 @@ def open_custom_spec_dialog(state: Dict, parent: QWidget) -> None:
         "  • hf:<id>       →  HuggingFace transformer\n"
         "  • trained:<n>   →  Training Studio name\n"
         "  • cloud:<prov>  →  cloud (claude / chatgpt / gemini / server)\n"
-        "  • cloud:<prov>:<model>   →  cloud + explicit model",
+        "  • cloud:<prov>:<model>   →  cloud + explicit model\n"
+        "  • server:<address>|<model>  →  this task's own server",
         text=state.get("custom_spec") or state.get("saved_spec") or "")
 
     combo: QComboBox = state["combo"]
@@ -294,13 +305,43 @@ def open_custom_spec_dialog(state: Dict, parent: QWidget) -> None:
     combo.blockSignals(False)
 
 
-def attach_custom_handler(state: Dict, parent: QWidget) -> Callable[[int], None]:
+def open_server_dialog(state: Dict, parent: QWidget, task_label: str = "",
+                       ask: Optional[Callable[[str, str, QWidget], Optional[str]]] = None
+                       ) -> None:
+    """"A server…": ask for the task's own server (V.6); on OK the row
+    shows it, on Cancel the row goes back to what it showed. ``ask``
+    replaces the box in tests."""
+    from src.config.creativeos_config import parse_task_model_spec
+    combo: QComboBox = state["combo"]
+    previous = state.get("custom_spec") or state.get("saved_spec") or ""
+    start = previous if parse_task_model_spec(previous).get("kind") == "server" else ""
+    if ask is None:
+        from src.ui.task_server_dialog import ask_for_server as ask
+    spec = ask(task_label, start, parent)
+    if not spec:
+        idx = find_combo_idx_for_spec(combo, previous)
+        combo.blockSignals(True)
+        combo.setCurrentIndex(idx if idx >= 0 else 0)
+        combo.blockSignals(False)
+        return
+    state["custom_spec"] = spec
+    idx = find_combo_idx_for_spec(combo, spec)
+    if idx < 0:
+        combo.insertItem(1, custom_label_for_spec(spec), spec)
+        idx = 1
+    combo.blockSignals(True)
+    combo.setCurrentIndex(idx)
+    combo.blockSignals(False)
+
+
+def attach_custom_handler(state: Dict, parent: QWidget,
+                          task_label: str = "") -> Callable[[int], None]:
     """Build + return a slot wired to the combo's currentIndexChanged.
 
     When the user picks the Custom… sentinel, opens the spec dialog;
-    otherwise no-op (the spec lives directly on the combo's data).
-    The caller wires the returned callable to
-    ``combo.currentIndexChanged.connect(...)``.
+    "A server…" opens the server box (V.6); otherwise no-op (the spec
+    lives directly on the combo's data). The caller wires the returned
+    callable to ``combo.currentIndexChanged.connect(...)``.
     """
     combo: QComboBox = state["combo"]
 
@@ -308,5 +349,10 @@ def attach_custom_handler(state: Dict, parent: QWidget) -> Callable[[int], None]
         data = combo.itemData(i)
         if data == "__custom__":
             open_custom_spec_dialog(state, parent)
+        elif data == SERVER_SENTINEL:
+            try:
+                open_server_dialog(state, parent, task_label)
+            except Exception as e:            # never out of a slot
+                print(f"[per_task_picker] server box failed: {e}")
 
     return _on_changed

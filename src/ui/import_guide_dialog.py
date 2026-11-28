@@ -173,6 +173,9 @@ class ImportGuideDialog(QDialog):
         tabs.addTab(self._create_json_export_tab(), "JSON Export")
 
         layout.addWidget(tabs)
+        from src.ui.kind_words import app_text                # F.15: its help in the kind's words
+        for lab in self.findChildren(QLabel):
+            app_text(lab)
 
         # Bottom button row
         button_layout = QHBoxLayout()

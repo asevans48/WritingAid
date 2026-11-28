@@ -144,6 +144,7 @@ class JSONImportDialog(QDialog):
             "Chapters and annotations are NEVER affected."
         )
         rebuild_note.setWordWrap(True)
+        from src.ui.kind_words import app_text; app_text(rebuild_note)  # F.15: the kind's words
         rebuild_note.setStyleSheet("color: #666; font-weight: normal; font-size: 11px;")
         rebuild_layout.addWidget(rebuild_note)
 

@@ -41,7 +41,8 @@ from src.data import model_test_store as store
 from src.data.model_test_store import (
     TestResult, ModelStats, CategoryStats, DEFAULT_CATEGORIES,
 )
-from src.ui.ui_kit import compact_button  # narrow buttons show their symbol
+from src.ui.ui_kit import PALETTE, compact_button, plain  # narrow buttons show their symbol; D.8
+from src.ui.ui_kit import scroll_dialog, wrap_details  # U.3b: fit a small screen
 
 
 # ── Star rating widget ─────────────────────────────────────
@@ -69,7 +70,7 @@ class _StarRating(QWidget):
             btn.setStyleSheet(
                 "QPushButton { font-size: 18px; "
                 "background: transparent; border: none; }"
-                "QPushButton:hover { color: #f59e0b; }")
+                f"QPushButton:hover {{ color: {PALETTE['warning']}; }}")
             compact_button(btn)  # narrow: show its symbol
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.clicked.connect(
@@ -99,15 +100,15 @@ class _StarRating(QWidget):
             if i <= self._value:
                 btn.setText("★")
                 btn.setStyleSheet(
-                    "QPushButton { font-size: 18px; color: #f59e0b; "
+                    f"QPushButton {{ font-size: 18px; color: {PALETTE['warning']}; "
                     "background: transparent; border: none; padding: 0px; min-width: 28px; }"  # U.3b
-                    "QPushButton:hover { color: #d97706; }")
+                    f"QPushButton:hover {{ color: {PALETTE['warning']}; }}")
             else:
                 btn.setText("☆")
                 btn.setStyleSheet(
-                    "QPushButton { font-size: 18px; color: #d1d5db; "
+                    f"QPushButton {{ font-size: 18px; color: {PALETTE['border_strong']}; "
                     "background: transparent; border: none; padding: 0px; min-width: 28px; }"  # U.3b
-                    "QPushButton:hover { color: #f59e0b; }")
+                    f"QPushButton:hover {{ color: {PALETTE['warning']}; }}")
 
 
 # ── Rating panel (post-test) ──────────────────────────────
@@ -140,8 +141,8 @@ class TestRatingPanel(QWidget):
 
         frame = QFrame()
         frame.setStyleSheet(
-            "QFrame { background: #f9fafb; "
-            "border: 1px solid #e5e7eb; border-radius: 6px; }")
+            f"QFrame {{ background: {PALETTE['surface_soft']}; "
+            f"border: 1px solid {PALETTE['border']}; border-radius: 6px; }}")
         body = QVBoxLayout(frame)
         body.setContentsMargins(12, 10, 12, 10)
         body.setSpacing(6)
@@ -183,10 +184,7 @@ class TestRatingPanel(QWidget):
         actions.addWidget(self._discard_btn)
 
         self._save_btn = QPushButton("💾 Save test")
-        self._save_btn.setStyleSheet(
-            "QPushButton { background-color: #16a34a; color: white; "
-            "padding: 4px 12px; border-radius: 4px; font-weight: bold; }"
-            "QPushButton:hover { background-color: #15803d; }")
+        plain(self._save_btn, 13, "4px 12px", bold=True)  # the host's Done / Run is coloured
         self._save_btn.clicked.connect(self._on_save)
         actions.addWidget(self._save_btn)
         body.addLayout(actions)
@@ -291,6 +289,7 @@ class TestHistoryDialog(QDialog):
         self.setWindowTitle(f"Test history — {model_name}")
         self.setMinimumSize(920, 620)
         self._build_ui()
+        scroll_dialog(self, 920, 620)          # a short screen scrolls (U.3b)
         self._refresh()
 
     def _build_ui(self):
@@ -355,12 +354,12 @@ class TestHistoryDialog(QDialog):
             f"<b>Overall</b>: {s.n_tests} tests · "
             f"{s.n_rated} rated · "
             f"<b>{s.mean_rating:.2f}/5</b> mean rating  "
-            f"<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
             f"(distribution: "
             f"{', '.join(f'{n}★×{s.rating_distribution.get(n, 0)}' for n in (5,4,3,2,1) if s.rating_distribution.get(n, 0))}"
             f")</span>")
         overall.setStyleSheet(
-            "background: #ecfdf5; border-left: 3px solid #10b981; "
+            f"background: {PALETTE['success_tint']}; border-left: 3px solid {PALETTE['success']}; "
             "padding: 6px 10px; border-radius: 3px;")
         overall.setWordWrap(True)
         self._stats_layout.addWidget(overall)
@@ -428,7 +427,7 @@ class TestHistoryDialog(QDialog):
             del_btn.setFixedSize(24, 24)
             del_btn.setToolTip("Delete this test record")
             del_btn.setStyleSheet(
-                "QPushButton { color: #b91c1c; }")
+                f"QPushButton {{ color: {PALETTE['error_ink']}; }}")
             compact_button(del_btn)  # narrow: show its symbol
             del_btn.clicked.connect(
                 lambda _checked=False, rid=r.id: self._on_delete(rid))
@@ -472,6 +471,7 @@ class _RowEditDialog(QDialog):
         self.setWindowTitle("Edit test record")
         self.setMinimumWidth(520)
         self._build_ui()
+        wrap_details(self)                     # the prompt wraps, as the response does (U.3b)
 
     def _build_ui(self):
         layout = QVBoxLayout(self)
