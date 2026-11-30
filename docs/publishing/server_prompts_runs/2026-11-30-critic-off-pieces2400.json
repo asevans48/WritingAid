@@ -1,0 +1,193 @@
+{
+ "date": "2026-11-30 08:11",
+ "model": "critic (thinking off, standard)",
+ "size": "standard",
+ "thinking": "off",
+ "args": {
+  "model": null,
+  "box": "critic",
+  "online": null,
+  "box_url": "http://10.0.0.50:4000/v1",
+  "thinking": "off",
+  "size": "standard",
+  "parts": "pieces",
+  "tests": "pov,cold,wants,tone,senses,facts,hook,engage,setups,knows",
+  "sample": 6,
+  "limit": 12,
+  "cases": 6,
+  "editor": false,
+  "long_words": 3800,
+  "piece_words": 2400,
+  "label": "critic-off-pieces2400",
+  "no_wait": false
+ },
+ "pieces": {
+  "by_kind": {
+   "punctuation": {
+    "caught": 11,
+    "missed": 1,
+    "examples": [
+     "missing apostrophe"
+    ]
+   },
+   "agreement": {
+    "caught": 7,
+    "missed": 3,
+    "examples": [
+     "I am \u2192 I is",
+     "they were \u2192 they was",
+     "you were \u2192 you was"
+    ]
+   },
+   "harder_confusion": {
+    "caught": 7,
+    "missed": 5,
+    "examples": [
+     "were \u2192 where",
+     "of \u2192 off",
+     "of \u2192 off",
+     "passed \u2192 past",
+     "of \u2192 off"
+    ]
+   },
+   "repeated_word": {
+    "caught": 12,
+    "missed": 0,
+    "examples": []
+   },
+   "spelling": {
+    "caught": 12,
+    "missed": 0,
+    "examples": []
+   },
+   "missing_word": {
+    "caught": 4,
+    "missed": 8,
+    "examples": [
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cwas\u201d dropped"
+    ]
+   },
+   "confused_word": {
+    "caught": 6,
+    "missed": 6,
+    "examples": [
+     "where \u2192 were",
+     "to \u2192 too",
+     "there \u2192 their",
+     "it is \u2192 its",
+     "to \u2192 too"
+    ]
+   }
+  },
+  "caught": 59,
+  "missed": 23,
+  "wrong_per_1000": 0.95,
+  "clean_per_1000": 2.38,
+  "clean_examples": [
+   "\u201cwaist deep\u201d (the model: missing hyphen (found by the model))",
+   "\u201crice lilies\u201d (the model: missing hyphen (found by the model))",
+   "\u201cgone\u201d (the model: wrong word (found by the model))",
+   "\u201cout\u201d (the model: wrong word (found by the model))",
+   "\u201cvictoria\u201d (the model: missing capital (found by the model))",
+   "\u201cworking-slippers\u201d (the model: wrong word (found by the model))",
+   "\u201cjeweled\u201d (the model: inconsistent spelling (British context) (found by the model))",
+   "\u201chalf conciliation\u201d (the model: missing hyphen (found by the model))",
+   "\u201cspruce-tree\u201d (the model: unnecessary hyphen (found by the model))",
+   "\u201chis\u201d (the model: wrong pronoun (found by the model))"
+  ],
+  "_requests": {
+   "requests": 6,
+   "seconds": 81.4,
+   "mean_s": 13.6,
+   "longest_s": 29.03,
+   "completion_tokens": 1886,
+   "mean_completion": 314,
+   "write_tps": 29.3,
+   "read_tps": 324.7,
+   "thought": 0,
+   "cut_off": 1,
+   "errors": 0
+  },
+  "words": 4213,
+  "piece_words": 2400
+ },
+ "seconds": 82.1,
+ "requests": [
+  {
+   "part": "pieces",
+   "seconds": 11.92,
+   "max_tokens": 712,
+   "thinking_off": true,
+   "prompt_tokens": 1553,
+   "completion_tokens": 342,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.286673678863977,
+   "read_tps": 45.68922191255083
+  },
+  {
+   "part": "pieces",
+   "seconds": 29.03,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 3365,
+   "completion_tokens": 700,
+   "reasoning_chars": 0,
+   "finish": "length",
+   "write_tps": 29.138747418209018,
+   "read_tps": 458.7782831930969
+  },
+  {
+   "part": "pieces",
+   "seconds": 23.3,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 2561,
+   "completion_tokens": 527,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.222884607606662,
+   "read_tps": 485.7690057844382
+  },
+  {
+   "part": "pieces",
+   "seconds": 2.12,
+   "max_tokens": 160,
+   "thinking_off": true,
+   "prompt_tokens": 401,
+   "completion_tokens": 58,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.617605536102044,
+   "read_tps": 46.302191251200966
+  },
+  {
+   "part": "pieces",
+   "seconds": 12.43,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 3118,
+   "completion_tokens": 243,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.193170728176597,
+   "read_tps": 473.0273876901199
+  },
+  {
+   "part": "pieces",
+   "seconds": 2.56,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 858,
+   "completion_tokens": 16,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.32866681656874,
+   "read_tps": 438.7795963227714
+  }
+ ]
+}

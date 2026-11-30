@@ -303,3 +303,19 @@ asked prompt 20 on each passage with the earlier setups a chapter digest would h
 - Cydonia 24B: run 2026-11-29, 137 s for 8 passages, the compact prompt (an on-device model: up to 3 setups); 0 payoff(s) with a number not in the list. harbour: PAYOFF 2, not marked paid; manor: setup 2 paid here, not found; orchard: PAYOFF 1, not marked paid; court: setup 1 paid here, not found; court: setup 2 paid here, not found; library: PAYOFF 2, not marked paid; marrow: setup 2 paid here, not found.
 - Scan: scored 2026-11-29. harbour: The kettle named only, marked scenery; manor: a candle named only, marked scenery; manor: the music named only, marked scenery; manor: a chair named only, marked scenery; station: Lindau named returns, marked scenery; station: her novel named only, marked setup; station: Ulm named only, marked scenery; orchard: The estate agent named only, marked scenery; court: Bible named only, marked scenery; ship: Bristol named returns, marked scenery; ship: the water barrels named only, marked scenery; library: Leeds named only, marked scenery; library: Councillor Dunmore named returns, marked scenery; marrow: a torch named only, marked scenery; marrow: A wheelbarrow named only, marked scenery; court: calder marked, not named rightly; harbour: letter marked, not named rightly; manor: piano marked, not named rightly; manor: thimble marked, not named rightly; orchard: pen marked, not named rightly; ship: compass marked, not named rightly; station: novel marked, not named rightly.
 
+## From an earlier reading (L.5)
+
+Gemma 4's compact prompts given a larger model's reading of the chapter (the box's outline and facts, made by `scripts/measure_read_once.py --read`) or not, on the same samples (`measure_read_once.py --score`). The block stays for a test only where it scores at least as well (`character_prompts.EARLIER_FOR`).
+
+| Who knows what | Knows right | Doesn't know right | Too soon found |
+|---|---|---|---|
+| Without the block | 14 of 25 (56%) | 8 of 21 (38%) | 0 of 6 |
+| With it | 11 of 25 (44%) | 6 of 21 (29%) | 0 of 6 |
+
+| Check against the facts | Found | False notes |
+|---|---|---|
+| Without the block | 20 of 20 | 8 (5 on clean passages) |
+| With it | 17 of 20 | 4 (3 on clean passages) |
+
+- mlx:mlx-community/gemma-4-26b-a4b-it-4bit, run 2026-11-30 09:21 (readings from 2026-11-30-read-once-readings.json). The samples are short (one scene each), so the block only repeats what the prompt already holds; it never stands in for a cut part here.
+

@@ -474,49 +474,14 @@ class WorldWordDialog(QDialog):
         self.llm_client = None
         try:
             from src.config.ai_config import get_ai_config
-            from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
 
             config = get_ai_config()
             if config.is_ai_disabled():
                 return
 
-            settings = config.get_settings()
-            prefer_local = settings.get("prefer_local_model", False)
-            enable_local = settings.get("enable_local_models", False)
-            local_model_id = settings.get("local_model_id", "")
-
-            if prefer_local and enable_local and local_model_id:
-                is_mlx_model = "mlx" in local_model_id.lower()
-                hf_config = HuggingFaceConfig(
-                    model_id=local_model_id, use_local=True,
-                    device=settings.get("local_model_device", "auto"),
-                    quantization=settings.get("local_model_quantization", "none")
-                        if settings.get("local_model_quantization") != "none" else None,
-                    trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                )
-                provider = LLMProvider.MLX_LOCAL if is_mlx_model else LLMProvider.HUGGINGFACE_LOCAL
-                self.llm_client = LLMClient(provider=provider, hf_config=hf_config)
-            else:
-                provider_name = settings.get("default_llm", "claude").lower()
-                api_key = config.get_api_key(provider_name)
-                if api_key:
-                    from src.ai.provider_names import provider_for_name
-                    provider_enum = provider_for_name(provider_name)
-                    self.llm_client = LLMClient(
-                        provider=provider_enum, api_key=api_key,
-                        model=config.get_model(provider_name)
-                    )
-                elif enable_local and local_model_id:
-                    is_mlx_model = "mlx" in local_model_id.lower()
-                    hf_config = HuggingFaceConfig(
-                        model_id=local_model_id, use_local=True,
-                        device=settings.get("local_model_device", "auto"),
-                        quantization=settings.get("local_model_quantization", "none")
-                            if settings.get("local_model_quantization") != "none" else None,
-                        trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                    )
-                    provider = LLMProvider.MLX_LOCAL if is_mlx_model else LLMProvider.HUGGINGFACE_LOCAL
-                    self.llm_client = LLMClient(provider=provider, hf_config=hf_config)
+            # The Worldbuilding model, else today's default (L.1)
+            from src.ai import task_model, default_models
+            self.llm_client = task_model.for_task("worldbuilding", default_models.world_word)
         except Exception as e:
             print(f"World word dialog: LLM init failed: {e}")
 

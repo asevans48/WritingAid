@@ -259,9 +259,11 @@ class ExportSummaryDialog(QDialog):
             from src.config.ai_config import get_ai_config
             cfg = get_ai_config()
             st = cfg.get_settings()
+            from src.ai import task_model
             configured = (not cfg.is_ai_disabled()) and bool(
                 cfg.get_api_key(st.get("default_llm", "claude"))
-                or (st.get("enable_local_models") and st.get("local_model_id")))
+                or (st.get("enable_local_models") and st.get("local_model_id"))
+                or task_model.is_set("general"))           # L.1
             if configured:
                 self.ai_status_label.setText("✅ Configured")
                 self.ai_status_label.setStyleSheet("color: #059669;")
@@ -318,8 +320,9 @@ class ExportSummaryDialog(QDialog):
         # Set up LLM client if using AI
         if method == SummarizationMethod.AI_CLOUD:
             try:
-                from src.ai.task_llm import build_default_llm, no_model_message
-                llm = build_default_llm()
+                from src.ai.task_llm import no_model_message
+                from src.ai import task_model
+                llm = task_model.for_task("general")      # L.1: General, else the default
                 if llm is None:
                     QMessageBox.warning(self, "No AI model", no_model_message())
                     return

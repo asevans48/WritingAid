@@ -433,16 +433,6 @@ def reload_default_cache_from_settings() -> None:
         _DEFAULT_CACHE = None
 
 
-def reset_default_cache() -> None:
-    """Drop and rebuild the default cache. Used by tests; also
-    callable from the Hub's "Unload All" action."""
-    global _DEFAULT_CACHE
-    with _DEFAULT_LOCK:
-        if _DEFAULT_CACHE is not None:
-            _DEFAULT_CACHE.clear()
-        _DEFAULT_CACHE = None
-
-
 # ── Continuation helpers ─────────────────────────────────
 #
 # Models routinely run out of ``max_new_tokens`` mid-sentence — the

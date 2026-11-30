@@ -961,12 +961,6 @@ class _CorpusDashboardWidget(QWidget):
             return
         self._render_stats(stats)
 
-    def set_db_path(self, db_path: Path):
-        """The user can switch DBs in some flows; surface that
-        without rebuilding the widget."""
-        self.db_path = db_path
-        self.refresh()
-
     # ── Renderers ─────────────────────────────────────────
 
     def _clear_grid(self):
@@ -4725,38 +4719,6 @@ class TrainingToolWindow(QMainWindow):
             self.corpus_filter_btn.setStyleSheet(
                 f"QPushButton {{ background-color: {PALETTE['warning_tint']}; }}")
 
-    @staticmethod
-    def _ingest_corpus_text(db: RephraseDatabase, text: str,
-                            title: str = "",
-                            voice: str = "",
-                            genre: str = "") -> int:
-        """Split text into passages and store them as corpus pairs.
-
-        Each paragraph becomes one (opener, rest) example where the
-        opener is one or more leading sentences (long enough to give
-        the model real context) and the rest is the continuation.
-        Splitting is delegated to the same helper the downloader uses
-        so manual uploads and downloaded corpora produce the same
-        shape of training pair.
-        """
-        import re
-        from src.data.corpus_downloader import _split_paragraph_for_training
-        paragraphs = [p.strip() for p in re.split(r'\n\s*\n+', text)
-                      if p.strip()]
-        n = 0
-        for para in paragraphs:
-            if len(para) > 2500:
-                continue
-            if para.lstrip()[:1] in '#-*•':
-                continue
-            opener, rest = _split_paragraph_for_training(para)
-            if opener is None:
-                continue
-            db.log_corpus_pair(prompt=opener, completion=rest, title=title,
-                               voice=voice, genre=genre)
-            n += 1
-        return n
-
     def _export_dataset(self):
         fmt = self.format_combo.currentData()
         min_rating = self.min_rating_combo.currentData()
@@ -6166,11 +6128,6 @@ class TrainingToolWindow(QMainWindow):
                 "to skip the corpus check.")
             return False
         return True
-
-    # Keep the old name as an alias so older call sites still work
-    # if anything outside this file ever referenced it.
-    def _verify_genre_corpora_or_offer_download(self) -> bool:
-        return self._verify_relevant_corpora_or_offer_download()
 
     def _free_memory_for_training_or_abort(self) -> bool:
         """Detect any local LLM weights still in RAM and ask to unload.
@@ -7806,7 +7763,6 @@ class TrainingToolWindow(QMainWindow):
         Sort within each group by created_at descending so the freshest
         model surfaces first per category.
         """
-        from PyQt6.QtGui import QStandardItem
         self.test_model_combo.clear()
         models = load_trained_models()
         if not models:
@@ -10087,18 +10043,6 @@ class _ProjectImportDialog(QDialog):
             except Exception:
                 pass
         return ""
-
-    def _select_all_chapters(self) -> None:
-        for i in range(self.chapter_list.count()):
-            item = self.chapter_list.item(i)
-            if item.flags() & Qt.ItemFlag.ItemIsUserCheckable:
-                item.setCheckState(Qt.CheckState.Checked)
-
-    def _select_no_chapters(self) -> None:
-        for i in range(self.chapter_list.count()):
-            item = self.chapter_list.item(i)
-            if item.flags() & Qt.ItemFlag.ItemIsUserCheckable:
-                item.setCheckState(Qt.CheckState.Unchecked)
 
     # ── Characters ──
 

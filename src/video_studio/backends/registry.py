@@ -83,11 +83,6 @@ def default_backend() -> VideoBackend:
     return _BACKENDS[0]
 
 
-# ---- Image backend helpers (parallel API) ----
-def all_image_backends() -> List[ImageBackend]:
-    return list(_IMAGE_BACKENDS)
-
-
 def available_image_backends() -> List[ImageBackend]:
     return [b for b in _IMAGE_BACKENDS if b.is_installed()]
 

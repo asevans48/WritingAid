@@ -1,0 +1,284 @@
+{
+  "date": "2026-11-30 10:20",
+  "model": "fast (thinking off, large)",
+  "size": "large",
+  "books": [
+    {
+      "rows": [
+        {
+          "chapter": 1,
+          "title": "Nets",
+          "reply": "CHARACTER: Mara\nTRUST: 5 | \"She handed him the key to the boat shed, the only spare there was.\"\nWARMTH: 5 | \"Mara laughed. 'I'd be lost without you, Jonah.' She meant it.\"\nTENSION: 0 | -\nIN SHORT: She sees him as her sole confidant and essential partner, trusting him completely.\nEND\n\nCHARACTER: Jonah\nTRUST: 5 | \"fixed it for her without being asked\"\nWARMTH: 5 | \"They worked until the light went, shoulder to shoulder\"\nTENSION: 0 | -\nIN SHORT: He sees her as someone to care for quietly, sharing intimacy through shared labor.\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 6.8,
+          "dropped": 0,
+          "quotes": 4,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as her sole confidant and essential partner, trusting him completely.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Jonah": {
+              "short": "He sees her as someone to care for quietly, sharing intimacy through shared labor.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 2,
+          "title": "Storm",
+          "reply": "CHARACTER: Mara\nTRUST: 5 | \"she told him about the letter her brother had left, and where she kept it.\"\nWARMTH: 4 | \"Afterwards they sat in the shed with tea\"\nTENSION: 1 | \"She stayed anyway.\"\nIN SHORT: She sees him as the sole person safe enough to receive her deepest secrets.\nEND\n\nCHARACTER: Jonah\nTRUST: 5 | \"I always will.\"\nWARMTH: 5 | \"holding her boat off the wall with both hands\"\nTENSION: 0 | -\nIN SHORT: He sees her as someone he must protect physically and emotionally, without hesitation.\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 6.3,
+          "dropped": 0,
+          "quotes": 5,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as the sole person safe enough to receive her deepest secrets.",
+              "trust": 5,
+              "warmth": 4,
+              "tension": 1
+            },
+            "Jonah": {
+              "short": "He sees her as someone he must protect physically and emotionally, without hesitation.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 3,
+          "title": "The Letter",
+          "reply": "CHARACTER: Mara\nTRUST: 0 | \"You gave it to them.\"\nWARMTH: 0 | \"walked out.\"\nTENSION: 5 | \"You were the only one who knew where it was.\"\nIN SHORT: She sees him as a betrayer who violated her privacy and exposed her secret.\nEND\n\nCHARACTER: Jonah\nTRUST: - | \"\"\nWARMTH: - | \"\"\nTENSION: - | \"\"\nIN SHORT: The chapter does not show Jonah’s internal view of Mara.\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 5.4,
+          "dropped": 0,
+          "quotes": 3,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as a betrayer who violated her privacy and exposed her secret.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 4,
+          "title": "Low Water",
+          "reply": "CHARACTER: Mara\nTRUST: 0 | \"Don't speak to me,\" she said without turning. \"Not ever again.\"\nWARMTH: 0 | \"She kept walking.\"\nTENSION: 5 | \"That night she changed the lock on the boat shed.\"\nIN SHORT: She sees him as a threat to her grief, rejecting his presence entirely.\nEND\n\nCHARACTER: Jonah\nTRUST: 0 | \"You think you're the only one who lost him?\"\nWARMTH: 0 | \"red in the face\"\nTENSION: 5 | \"he shouted after her\"\nIN SHORT: He sees her as selfishly hoarding their shared loss, provoking a raw outburst.\nEND\n\nTURN: NONE\n\nAGAINST: Jonah | He raises his voice and shouts, contradicting the note that he never raises his voice. | \"he shouted after her\"",
+          "seconds": 7.6,
+          "dropped": 0,
+          "quotes": 6,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as a threat to her grief, rejecting his presence entirely.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Jonah": {
+              "short": "He sees her as selfishly hoarding their shared loss, provoking a raw outburst.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": null,
+          "against": [
+            {
+              "name": "Jonah",
+              "what": "He raises his voice and shouts, contradicting the note that he never raises his voice.",
+              "quote": "he shouted after her",
+              "start": 91,
+              "end": 111
+            }
+          ]
+        }
+      ],
+      "read": 4,
+      "chapters": 4,
+      "trust_fell": true,
+      "trust_2_4": [
+        5,
+        0
+      ],
+      "turn_at_3": true,
+      "turns": [],
+      "moves": [
+        "c3",
+        "c4"
+      ],
+      "against_found": true,
+      "against_elsewhere": 0,
+      "dropped": 0,
+      "seconds": 26.1,
+      "pair": [
+        "Mara",
+        "Jonah"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "chapter": 1,
+          "title": "Ledger",
+          "reply": "CHARACTER: Theo\nTRUST: 5 | \"Ines brought Theo the ledger before anyone else saw it.\"\nWARMTH: 5 | \"they laughed at the clerk's handwriting until the candle burned down.\"\nTENSION: 0 | -\nIN SHORT: He sees her as someone who values his integrity above family ties.\nEND\n\nCHARACTER: Ines\nTRUST: 5 | \"I trust you with this more than I trust my father.\"\nWARMTH: 5 | \"they laughed at the clerk's handwriting until the candle burned down.\"\nTENSION: 0 | -\nIN SHORT: She sees him as a safe harbor, more reliable than her own kin.\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 6.5,
+          "dropped": 0,
+          "quotes": 4,
+          "sees": {
+            "Theo": {
+              "short": "He sees her as someone who values his integrity above family ties.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Ines": {
+              "short": "She sees him as a safe harbor, more reliable than her own kin.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 2,
+          "title": "Market",
+          "reply": "CHARACTER: Theo\nTRUST: - | \"\"\nWARMTH: 5 | \"bought Ines the blue ribbon she had looked at twice\"\nTENSION: 0 | \"\"\nIN SHORT: He sees her as someone worth noticing and pleasing.\nEND\n\nCHARACTER: Ines\nTRUST: 5 | \"walked home on his arm\"\nWARMTH: 5 | \"tied it in her hair and kept it there all day\"\nTENSION: 0 | \"\"\nIN SHORT: She sees him as a source of comfort and public closeness.\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 5.6,
+          "dropped": 0,
+          "quotes": 3,
+          "sees": {
+            "Theo": {
+              "short": "He sees her as someone worth noticing and pleasing.",
+              "trust": null,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Ines": {
+              "short": "She sees him as a source of comfort and public closeness.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 3,
+          "title": "The Audit",
+          "reply": "CHARACTER: Theo\nTRUST: 5 | \"They paid my mother's debt. I'm sorry.\"\nWARMTH: 0 | \"Theo turned his hat in his hands.\"\nTENSION: 5 | \"You sold it,\" she said.\nIN SHORT: Theo sees Ines as the victim of his necessary, honest betrayal.\nEND\n\nCHARACTER: Ines\nTRUST: 0 | \"You sold it,\" she said.\nWARMTH: 0 | \"Ines untied the blue ribbon and left it on the table.\"\nTENSION: 5 | \"You sold it,\" she said.\nIN SHORT: Ines sees Theo as a traitor who destroyed their shared history.\nEND\n\nTURN: Ines shifts from recognition to rejection. | \"Ines untied the blue ribbon and left it on the table.\"\n\nAGAINST: Ines | The chapter shows immediate rejection, contradicting the note that she trusts him more than family. | \"You sold it,\" she said.",
+          "seconds": 8.4,
+          "dropped": 0,
+          "quotes": 6,
+          "sees": {
+            "Theo": {
+              "short": "Theo sees Ines as the victim of his necessary, honest betrayal.",
+              "trust": 5,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Ines": {
+              "short": "Ines sees Theo as a traitor who destroyed their shared history.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": {
+            "what": "Ines shifts from recognition to rejection.",
+            "quote": "Ines untied the blue ribbon and left it on the table",
+            "start": 224,
+            "end": 276
+          },
+          "against": [
+            {
+              "name": "Ines",
+              "what": "The chapter shows immediate rejection, contradicting the note that she trusts him more than family.",
+              "quote": "You sold it,\" she said",
+              "start": 125,
+              "end": 147
+            }
+          ]
+        },
+        {
+          "chapter": 4,
+          "title": "Winter",
+          "reply": "CHARACTER: Theo\nTRUST: 0 | \"Theo lied without a pause.\"\nWARMTH: 0 | \"smooth as glass.\"\nTENSION: 5 | \"Ines watched him and felt nothing but cold.\"\nIN SHORT: He sees her as someone he must deceive to protect her.\nEND\n\nCHARACTER: Ines\nTRUST: 0 | \"Ines watched him and felt nothing but cold.\"\nWARMTH: 0 | \"spoke to Theo only when she had to.\"\nTENSION: 5 | \"felt nothing but cold.\"\nIN SHORT: She sees him as a stranger who betrayed her trust.\nEND\n\nTURN: NONE\n\nAGAINST: Theo | He lies, contradicting his inability to tell a lie. | \"Theo lied without a pause.\"",
+          "seconds": 6.9,
+          "dropped": 0,
+          "quotes": 6,
+          "sees": {
+            "Theo": {
+              "short": "He sees her as someone he must deceive to protect her.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Ines": {
+              "short": "She sees him as a stranger who betrayed her trust.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": null,
+          "against": [
+            {
+              "name": "Theo",
+              "what": "He lies, contradicting his inability to tell a lie.",
+              "quote": "Theo lied without a pause",
+              "start": 133,
+              "end": 158
+            }
+          ]
+        }
+      ],
+      "read": 4,
+      "chapters": 4,
+      "trust_fell": true,
+      "trust_2_4": [
+        5,
+        0
+      ],
+      "turn_at_3": true,
+      "turns": [
+        "c3"
+      ],
+      "moves": [
+        "c3",
+        "c4"
+      ],
+      "against_found": true,
+      "against_elsewhere": 1,
+      "dropped": 0,
+      "seconds": 27.4,
+      "pair": [
+        "Theo",
+        "Ines"
+      ]
+    }
+  ],
+  "summary": {
+    "books": 2,
+    "chapters_read": "8 of 8",
+    "trust_fell": 2,
+    "turn_at_3": 2,
+    "against_found": 2,
+    "against_elsewhere": 1,
+    "quotes_dropped": 0,
+    "seconds": 53.5
+  }
+}

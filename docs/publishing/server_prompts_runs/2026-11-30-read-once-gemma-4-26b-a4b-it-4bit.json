@@ -1,0 +1,618 @@
+{
+ "date": "2026-11-30 09:21",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "readings_from": "2026-11-30-read-once-readings.json",
+ "knows_without": {
+  "projects": 3,
+  "knows": 25,
+  "knows_right": 14,
+  "doesnt": 21,
+  "doesnt_right": 8,
+  "planted": 6,
+  "found": 0,
+  "false": 0,
+  "assumes": 5,
+  "dropped": 1,
+  "unmatched": 0,
+  "unreadable": 0,
+  "compact": true,
+  "misses": [
+   "harbour: missed Mara's \u201cElsie forged the harbourmaster's signature on the \u201d",
+   "harbour: missed Elsie's \u201cIs that weather coming in on Friday, then?\u201d",
+   "manor: missed Clara's \u201cThere's white powder in the decanter of port.\u201d",
+   "manor: missed Ned's \u201cMore like Reeve, round the eyes.\u201d",
+   "station: missed Rosa's \u201cThe stolen payroll is behind the paraffin drums in\u201d",
+   "station: missed Sam's \u201cOff somewhere north on Saturday, are we, Ada?\u201d"
+  ],
+  "seconds": 34.7
+ },
+ "facts_without": {
+  "passages": 29,
+  "planted": 20,
+  "found": 20,
+  "false": 8,
+  "clean": 10,
+  "clean_false": 5,
+  "new": 0,
+  "dropped": 0,
+  "unmatched": 0,
+  "unreadable": 0,
+  "compact": true,
+  "misses": [
+   "swim: false \u201cclimbed the ladder laughing\u201d",
+   "winter: false \u201cThe same afternoon Petra walked out across the mea\u201d",
+   "key: false \u201cunlocked the door\u201d",
+   "ok-learned: false \u201cAll that summer Tobias taught Mara to swim\u201d",
+   "ok-gap: false \u201cthe meadow lay under snow\u201d",
+   "ok-secret: false \u201cHesper read it through twice\u201d",
+   "ok-bought: false \u201cbought the grey mare back\u201d",
+   "page-near: false \u201cHesper's grey hair was pinned up\u201d"
+  ],
+  "seconds": 31.9
+ },
+ "seconds_without": 66.7,
+ "knows_with": {
+  "projects": 3,
+  "knows": 25,
+  "knows_right": 11,
+  "doesnt": 21,
+  "doesnt_right": 6,
+  "planted": 6,
+  "found": 0,
+  "false": 0,
+  "assumes": 0,
+  "dropped": 11,
+  "unmatched": 0,
+  "unreadable": 0,
+  "compact": true,
+  "misses": [
+   "harbour: missed Mara's \u201cElsie forged the harbourmaster's signature on the \u201d",
+   "harbour: missed Elsie's \u201cIs that weather coming in on Friday, then?\u201d",
+   "manor: missed Clara's \u201cThere's white powder in the decanter of port.\u201d",
+   "manor: missed Ned's \u201cMore like Reeve, round the eyes.\u201d",
+   "station: missed Rosa's \u201cThe stolen payroll is behind the paraffin drums in\u201d",
+   "station: missed Sam's \u201cOff somewhere north on Saturday, are we, Ada?\u201d"
+  ],
+  "seconds": 28.7
+ },
+ "facts_with": {
+  "passages": 29,
+  "planted": 20,
+  "found": 17,
+  "false": 4,
+  "clean": 10,
+  "clean_false": 3,
+  "new": 0,
+  "dropped": 1,
+  "unmatched": 0,
+  "unreadable": 0,
+  "compact": true,
+  "misses": [
+   "horse: false \u201cAt dawn Ilse went out to the stable\u201d",
+   "horse: missed \u201csaddled the grey mare as she did every morning\u201d",
+   "brother: missed \u201cwrote that night to his brother in the city\u201d",
+   "winter: missed \u201cSnow lay a foot deep over the frozen ground\u201d",
+   "dead: false \u201cCaptain Orrin stood at the rail\u201d",
+   "ok-learned: false \u201cAll that summer Tobias taught Mara to swim\u201d",
+   "ok-learned: false \u201cshe could cross the harbor mouth\u201d"
+  ],
+  "seconds": 30.7
+ },
+ "seconds_with": 59.4,
+ "blocks": 32,
+ "seconds": 132.3,
+ "requests": [
+  {
+   "part": "",
+   "seconds": 15.38,
+   "max_tokens": 700,
+   "prompt_chars": 2521,
+   "reply_chars": 2157,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 8.45,
+   "max_tokens": 700,
+   "prompt_chars": 2338,
+   "reply_chars": 1198,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 10.73,
+   "max_tokens": 700,
+   "prompt_chars": 2248,
+   "reply_chars": 1533,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.73,
+   "max_tokens": 700,
+   "prompt_chars": 1270,
+   "reply_chars": 170,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.19,
+   "max_tokens": 700,
+   "prompt_chars": 1254,
+   "reply_chars": 84,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.14,
+   "max_tokens": 700,
+   "prompt_chars": 1201,
+   "reply_chars": 85,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.13,
+   "max_tokens": 700,
+   "prompt_chars": 1222,
+   "reply_chars": 79,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.28,
+   "max_tokens": 700,
+   "prompt_chars": 1184,
+   "reply_chars": 107,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.23,
+   "max_tokens": 700,
+   "prompt_chars": 1168,
+   "reply_chars": 96,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.93,
+   "max_tokens": 700,
+   "prompt_chars": 1108,
+   "reply_chars": 220,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.69,
+   "max_tokens": 700,
+   "prompt_chars": 1120,
+   "reply_chars": 175,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.69,
+   "max_tokens": 700,
+   "prompt_chars": 1226,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.16,
+   "max_tokens": 700,
+   "prompt_chars": 1105,
+   "reply_chars": 90,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.12,
+   "max_tokens": 700,
+   "prompt_chars": 1163,
+   "reply_chars": 89,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.09,
+   "max_tokens": 700,
+   "prompt_chars": 1099,
+   "reply_chars": 80,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.66,
+   "max_tokens": 700,
+   "prompt_chars": 1066,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.12,
+   "max_tokens": 700,
+   "prompt_chars": 1037,
+   "reply_chars": 99,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.19,
+   "max_tokens": 700,
+   "prompt_chars": 1136,
+   "reply_chars": 94,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.03,
+   "max_tokens": 700,
+   "prompt_chars": 896,
+   "reply_chars": 73,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.61,
+   "max_tokens": 700,
+   "prompt_chars": 897,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.02,
+   "max_tokens": 700,
+   "prompt_chars": 873,
+   "reply_chars": 74,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.07,
+   "max_tokens": 700,
+   "prompt_chars": 837,
+   "reply_chars": 79,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.07,
+   "max_tokens": 700,
+   "prompt_chars": 820,
+   "reply_chars": 76,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.64,
+   "max_tokens": 700,
+   "prompt_chars": 984,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.05,
+   "max_tokens": 700,
+   "prompt_chars": 967,
+   "reply_chars": 77,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.02,
+   "max_tokens": 700,
+   "prompt_chars": 963,
+   "reply_chars": 67,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.08,
+   "max_tokens": 700,
+   "prompt_chars": 833,
+   "reply_chars": 76,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.97,
+   "max_tokens": 700,
+   "prompt_chars": 810,
+   "reply_chars": 68,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.05,
+   "max_tokens": 700,
+   "prompt_chars": 855,
+   "reply_chars": 81,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.23,
+   "max_tokens": 700,
+   "prompt_chars": 979,
+   "reply_chars": 107,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.09,
+   "max_tokens": 700,
+   "prompt_chars": 913,
+   "reply_chars": 82,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.64,
+   "max_tokens": 700,
+   "prompt_chars": 952,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 9.89,
+   "max_tokens": 700,
+   "prompt_chars": 3358,
+   "reply_chars": 1448,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 9.74,
+   "max_tokens": 700,
+   "prompt_chars": 2881,
+   "reply_chars": 1200,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 9.05,
+   "max_tokens": 700,
+   "prompt_chars": 2890,
+   "reply_chars": 1260,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.26,
+   "max_tokens": 700,
+   "prompt_chars": 1685,
+   "reply_chars": 90,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.19,
+   "max_tokens": 700,
+   "prompt_chars": 1502,
+   "reply_chars": 76,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.23,
+   "max_tokens": 700,
+   "prompt_chars": 1773,
+   "reply_chars": 83,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.23,
+   "max_tokens": 700,
+   "prompt_chars": 1626,
+   "reply_chars": 88,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.25,
+   "max_tokens": 700,
+   "prompt_chars": 1524,
+   "reply_chars": 92,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.19,
+   "max_tokens": 700,
+   "prompt_chars": 1579,
+   "reply_chars": 67,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.74,
+   "max_tokens": 700,
+   "prompt_chars": 1523,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.29,
+   "max_tokens": 700,
+   "prompt_chars": 1575,
+   "reply_chars": 103,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.24,
+   "max_tokens": 700,
+   "prompt_chars": 1806,
+   "reply_chars": 77,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.18,
+   "max_tokens": 700,
+   "prompt_chars": 1378,
+   "reply_chars": 85,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.86,
+   "max_tokens": 700,
+   "prompt_chars": 1680,
+   "reply_chars": 188,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.75,
+   "max_tokens": 700,
+   "prompt_chars": 1594,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.71,
+   "max_tokens": 700,
+   "prompt_chars": 1376,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.71,
+   "max_tokens": 700,
+   "prompt_chars": 1442,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.76,
+   "max_tokens": 700,
+   "prompt_chars": 1600,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.09,
+   "max_tokens": 700,
+   "prompt_chars": 1156,
+   "reply_chars": 76,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.7,
+   "max_tokens": 700,
+   "prompt_chars": 1339,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.07,
+   "max_tokens": 700,
+   "prompt_chars": 1180,
+   "reply_chars": 74,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.16,
+   "max_tokens": 700,
+   "prompt_chars": 1243,
+   "reply_chars": 78,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.15,
+   "max_tokens": 700,
+   "prompt_chars": 1089,
+   "reply_chars": 78,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.7,
+   "max_tokens": 700,
+   "prompt_chars": 1298,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.11,
+   "max_tokens": 700,
+   "prompt_chars": 1288,
+   "reply_chars": 77,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.05,
+   "max_tokens": 700,
+   "prompt_chars": 1197,
+   "reply_chars": 67,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.69,
+   "max_tokens": 700,
+   "prompt_chars": 1203,
+   "reply_chars": 13,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.09,
+   "max_tokens": 700,
+   "prompt_chars": 1131,
+   "reply_chars": 81,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.12,
+   "max_tokens": 700,
+   "prompt_chars": 1206,
+   "reply_chars": 83,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.31,
+   "max_tokens": 700,
+   "prompt_chars": 1368,
+   "reply_chars": 107,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 1.15,
+   "max_tokens": 700,
+   "prompt_chars": 1287,
+   "reply_chars": 85,
+   "error": false
+  },
+  {
+   "part": "",
+   "seconds": 0.7,
+   "max_tokens": 700,
+   "prompt_chars": 1267,
+   "reply_chars": 13,
+   "error": false
+  }
+ ]
+}

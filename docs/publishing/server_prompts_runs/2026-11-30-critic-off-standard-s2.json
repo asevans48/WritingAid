@@ -1,0 +1,1033 @@
+{
+ "date": "2026-11-30 06:52",
+ "model": "critic (thinking off, standard)",
+ "size": "standard",
+ "thinking": "off",
+ "args": {
+  "model": null,
+  "box": "critic",
+  "online": null,
+  "box_url": "http://10.0.0.50:4000/v1",
+  "thinking": "off",
+  "size": "standard",
+  "parts": "tests,misses",
+  "tests": "pov,cold,wants,tone,senses,facts,hook,engage,setups,knows",
+  "sample": 2,
+  "limit": 3,
+  "cases": 4,
+  "editor": false,
+  "long_words": 3800,
+  "piece_words": 0,
+  "label": "critic-off-standard-s2",
+  "no_wait": false
+ },
+ "tests": {
+  "pov": {
+   "passages": 2,
+   "planted": 2,
+   "found": 1,
+   "false": 0,
+   "paras": 11,
+   "paras_right": 5,
+   "all_knowing": 0,
+   "all_knowing_said": 0,
+   "all_knowing_wrongly": 1,
+   "dropped": 0,
+   "unreadable": 0,
+   "seconds": 7.6,
+   "by_person": {
+    "third": {
+     "passages": 2,
+     "planted": 2,
+     "found": 1,
+     "false": 0
+    }
+   },
+   "compact": false,
+   "_requests": {
+    "requests": 2,
+    "seconds": 7.6,
+    "mean_s": 3.8,
+    "longest_s": 3.93,
+    "completion_tokens": 164,
+    "mean_completion": 82,
+    "write_tps": 29.6,
+    "read_tps": 332.4,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "cold": {
+   "passages": 2,
+   "planted": 2,
+   "found": 1,
+   "false": 1,
+   "unclear": 2,
+   "where_unsure": 0,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": false,
+   "by_kind": {
+    "name": {
+     "planted": 1,
+     "found": 0
+    },
+    "pronoun": {
+     "planted": 1,
+     "found": 1
+    }
+   },
+   "seconds": 11.8,
+   "_requests": {
+    "requests": 2,
+    "seconds": 11.8,
+    "mean_s": 5.9,
+    "longest_s": 6.71,
+    "completion_tokens": 287,
+    "mean_completion": 144,
+    "write_tps": 29.7,
+    "read_tps": 341.6,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "wants": {
+   "passages": 2,
+   "speakers": 4,
+   "read": 4,
+   "right": 3,
+   "quotes": 6,
+   "dropped": 0,
+   "unknown": 0,
+   "plain_marked": 0,
+   "plain_said": 0,
+   "plain_false": 0,
+   "turns": 2,
+   "unreadable": 0,
+   "compact": false,
+   "seconds": 14.5,
+   "_requests": {
+    "requests": 2,
+    "seconds": 14.4,
+    "mean_s": 7.2,
+    "longest_s": 7.3,
+    "completion_tokens": 354,
+    "mean_completion": 177,
+    "write_tps": 29.6,
+    "read_tps": 375.6,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "tone": {
+   "passages": 2,
+   "right": 2,
+   "exact": 2,
+   "turns": 0,
+   "turns_found": 0,
+   "turns_false": 0,
+   "set_by": 6,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": false,
+   "misses": [],
+   "seconds": 8.8,
+   "_requests": {
+    "requests": 2,
+    "seconds": 8.8,
+    "mean_s": 4.4,
+    "longest_s": 5.03,
+    "completion_tokens": 197,
+    "mean_completion": 98,
+    "write_tps": 29.6,
+    "read_tps": 350.9,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "senses": {
+   "passages": 2,
+   "counted": 15,
+   "right": 15,
+   "figures": 0,
+   "figures_out": 0,
+   "real": 15,
+   "real_kept": 15,
+   "unsent": 0,
+   "unreadable": 0,
+   "compact": false,
+   "misses": [],
+   "seconds": 3.8,
+   "_requests": {
+    "requests": 2,
+    "seconds": 3.8,
+    "mean_s": 1.9,
+    "longest_s": 2.11,
+    "completion_tokens": 65,
+    "mean_completion": 32,
+    "write_tps": 29.9,
+    "read_tps": 266.7,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "facts": {
+   "passages": 2,
+   "planted": 1,
+   "found": 1,
+   "false": 1,
+   "clean": 1,
+   "clean_false": 1,
+   "new": 3,
+   "dropped": 0,
+   "unmatched": 0,
+   "unreadable": 0,
+   "compact": false,
+   "misses": [
+    "ok-bought: false \u201cbought the grey mare back\u201d"
+   ],
+   "seconds": 9.0,
+   "_requests": {
+    "requests": 2,
+    "seconds": 8.9,
+    "mean_s": 4.5,
+    "longest_s": 5.21,
+    "completion_tokens": 201,
+    "mean_completion": 100,
+    "write_tps": 29.6,
+    "read_tps": 348.3,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "hook": {
+   "openings": 2,
+   "hook_right": 2,
+   "hooked": 2,
+   "unhooked": 0,
+   "low_right": 0,
+   "low": 0,
+   "pulls": [
+    [
+     "ferry-late",
+     4
+    ],
+    [
+     "the-gun",
+     5
+    ]
+   ],
+   "quotes": 4,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": false,
+   "seconds": 6.8,
+   "misses": [],
+   "_requests": {
+    "requests": 2,
+    "seconds": 6.8,
+    "mean_s": 3.4,
+    "longest_s": 3.62,
+    "completion_tokens": 145,
+    "mean_completion": 72,
+    "write_tps": 29.7,
+    "read_tps": 295.0,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "engage": {
+   "passages": 2,
+   "paragraphs": 6,
+   "marked_read": 6,
+   "drifts": 1,
+   "drift_right": 1,
+   "helds": 5,
+   "held_right": 5,
+   "lost": 3,
+   "lost_right": 3,
+   "pulls": [
+    [
+     "e01",
+     5
+    ],
+    [
+     "e09",
+     5
+    ]
+   ],
+   "quotes": 5,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": false,
+   "seconds": 10.0,
+   "misses": [],
+   "_requests": {
+    "requests": 2,
+    "seconds": 10.0,
+    "mean_s": 5.0,
+    "longest_s": 6.9,
+    "completion_tokens": 230,
+    "mean_completion": 115,
+    "write_tps": 29.7,
+    "read_tps": 346.6,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "setups": {
+   "manuscripts": 2,
+   "paid": 3,
+   "paid_right": 3,
+   "paid_false": 0,
+   "setups": 5,
+   "setups_right": 3,
+   "here": 3,
+   "here_found": 3,
+   "quotes": 8,
+   "dropped": 0,
+   "bad_number": 0,
+   "unreadable": 0,
+   "compact": false,
+   "seconds": 9.6,
+   "misses": [],
+   "_requests": {
+    "requests": 2,
+    "seconds": 9.6,
+    "mean_s": 4.8,
+    "longest_s": 5.04,
+    "completion_tokens": 214,
+    "mean_completion": 107,
+    "write_tps": 29.6,
+    "read_tps": 362.8,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "knows": {
+   "projects": 3,
+   "knows": 25,
+   "knows_right": 21,
+   "doesnt": 21,
+   "doesnt_right": 9,
+   "planted": 6,
+   "found": 2,
+   "false": 0,
+   "assumes": 12,
+   "dropped": 0,
+   "unmatched": 0,
+   "unreadable": 0,
+   "compact": false,
+   "misses": [
+    "harbour: missed Mara's \u201cElsie forged the harbourmaster's signature on the \u201d",
+    "manor: missed Clara's \u201cThere's white powder in the decanter of port.\u201d",
+    "manor: missed Ned's \u201cMore like Reeve, round the eyes.\u201d",
+    "station: missed Sam's \u201cOff somewhere north on Saturday, are we, Ada?\u201d"
+   ],
+   "seconds": 76.4,
+   "_requests": {
+    "requests": 3,
+    "seconds": 76.4,
+    "mean_s": 25.5,
+    "longest_s": 25.69,
+    "completion_tokens": 2093,
+    "mean_completion": 698,
+    "write_tps": 29.5,
+    "read_tps": 386.1,
+    "thought": 0,
+    "cut_off": 2,
+    "errors": 0
+   }
+  }
+ },
+ "misses": {
+  "passages": 3,
+  "rules": {
+   "by_kind": {
+    "punctuation": {
+     "caught": 2,
+     "missed": 1,
+     "examples": [
+      "missing apostrophe"
+     ]
+    },
+    "agreement": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "harder_confusion": {
+     "caught": 0,
+     "missed": 3,
+     "examples": [
+      "his \u2192 he's",
+      "of \u2192 off",
+      "from \u2192 form"
+     ]
+    },
+    "repeated_word": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "spelling": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "missing_word": {
+     "caught": 0,
+     "missed": 3,
+     "examples": [
+      "\u201cthe\u201d dropped",
+      "\u201cthe\u201d dropped",
+      "\u201cto\u201d dropped"
+     ]
+    },
+    "confused_word": {
+     "caught": 0,
+     "missed": 3,
+     "examples": [
+      "where \u2192 were",
+      "there \u2192 their",
+      "to \u2192 too"
+     ]
+    }
+   },
+   "caught": 11,
+   "missed": 10,
+   "wrong_per_1000": 0.99,
+   "clean_per_1000": 0.99,
+   "clean_examples": [
+    "\u201cOldring\u201d (a rule: Possible misspelling.)"
+   ]
+  },
+  "errors": {
+   "by_kind": {
+    "punctuation": {
+     "caught": 2,
+     "missed": 1,
+     "examples": [
+      "missing apostrophe"
+     ]
+    },
+    "agreement": {
+     "caught": 1,
+     "missed": 2,
+     "examples": [
+      "I am \u2192 I is",
+      "you were \u2192 you was"
+     ]
+    },
+    "harder_confusion": {
+     "caught": 2,
+     "missed": 1,
+     "examples": [
+      "of \u2192 off"
+     ]
+    },
+    "repeated_word": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "spelling": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "missing_word": {
+     "caught": 1,
+     "missed": 2,
+     "examples": [
+      "\u201cthe\u201d dropped",
+      "\u201cthe\u201d dropped"
+     ]
+    },
+    "confused_word": {
+     "caught": 0,
+     "missed": 3,
+     "examples": [
+      "where \u2192 were",
+      "there \u2192 their",
+      "to \u2192 too"
+     ]
+    }
+   },
+   "caught": 12,
+   "missed": 9,
+   "wrong_per_1000": 0.0,
+   "clean_per_1000": 0.0,
+   "clean_examples": [],
+   "_requests": {
+    "requests": 10,
+    "seconds": 25.2,
+    "mean_s": 2.5,
+    "longest_s": 6.1,
+    "completion_tokens": 437,
+    "mean_completion": 44,
+    "write_tps": 28.4,
+    "read_tps": 315.5,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "story": {
+   "caught": 2,
+   "missed": 1,
+   "missed_cases": [
+    "letter (ability contradicted)"
+   ],
+   "controls": 1,
+   "false_findings": 2,
+   "false_cases": [
+    "ok-learned: \u201cAll that summer Tobias taught Mara to swim\u201d"
+   ],
+   "other_findings": 1,
+   "could_not_read": 0,
+   "facts": 35,
+   "_requests": {
+    "requests": 12,
+    "seconds": 57.9,
+    "mean_s": 4.8,
+    "longest_s": 10.03,
+    "completion_tokens": 1106,
+    "mean_completion": 92,
+    "write_tps": 28.3,
+    "read_tps": 393.0,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  }
+ },
+ "seconds": 242.2,
+ "requests": [
+  {
+   "part": "tests:pov",
+   "seconds": 3.68,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 356,
+   "completion_tokens": 73,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.57863994948626,
+   "read_tps": 317.03455142282615
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 3.93,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 342,
+   "completion_tokens": 91,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.642560129109814,
+   "read_tps": 347.8528326205402
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 6.71,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 378,
+   "completion_tokens": 162,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.633785312980628,
+   "read_tps": 329.7698415883391
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 5.05,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 340,
+   "completion_tokens": 125,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.763362069379358,
+   "read_tps": 353.40170691793077
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 7.3,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 420,
+   "completion_tokens": 175,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.347355297298826,
+   "read_tps": 349.24359657708015
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 7.06,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 440,
+   "completion_tokens": 179,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.88724951168768,
+   "read_tps": 401.8908601502885
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 3.78,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 380,
+   "completion_tokens": 76,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.389693622240554,
+   "read_tps": 331.89801996628614
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 5.03,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 382,
+   "completion_tokens": 121,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.82867898226536,
+   "read_tps": 369.82704421898694
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 2.11,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 236,
+   "completion_tokens": 34,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.241657488035287,
+   "read_tps": 259.68424156796465
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 1.68,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 218,
+   "completion_tokens": 31,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 30.64964998099722,
+   "read_tps": 273.6622371569676
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 5.21,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 391,
+   "completion_tokens": 117,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.68007438440711,
+   "read_tps": 338.1843909307769
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 3.74,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 354,
+   "completion_tokens": 84,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.50026550238952,
+   "read_tps": 358.4893403555541
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 3.62,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 291,
+   "completion_tokens": 75,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.74387708222212,
+   "read_tps": 291.2898333842173
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 3.16,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 254,
+   "completion_tokens": 70,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.722264819348933,
+   "read_tps": 298.7130686967555
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 6.9,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 478,
+   "completion_tokens": 165,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.731500978510834,
+   "read_tps": 367.70814742788923
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 3.12,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 312,
+   "completion_tokens": 65,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.6953581051392,
+   "read_tps": 325.5348524959783
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 5.04,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 443,
+   "completion_tokens": 109,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.705682697099956,
+   "read_tps": 343.4364107716543
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 4.6,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 429,
+   "completion_tokens": 105,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.452778699750446,
+   "read_tps": 382.09162600611126
+  },
+  {
+   "part": "tests:knows",
+   "seconds": 25.69,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 741,
+   "completion_tokens": 700,
+   "reasoning_chars": 0,
+   "finish": "length",
+   "write_tps": 29.541686722119103,
+   "read_tps": 380.45420378790675
+  },
+  {
+   "part": "tests:knows",
+   "seconds": 25.5,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 699,
+   "completion_tokens": 700,
+   "reasoning_chars": 0,
+   "finish": "length",
+   "write_tps": 29.53089726103674,
+   "read_tps": 394.9509954602067
+  },
+  {
+   "part": "tests:knows",
+   "seconds": 25.18,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 666,
+   "completion_tokens": 693,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.488121996962892,
+   "read_tps": 382.8653971634178
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 2.08,
+   "max_tokens": 88,
+   "thinking_off": true,
+   "prompt_tokens": 240,
+   "completion_tokens": 29,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.127768958536617,
+   "read_tps": 250.63153926404138
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 6.1,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 716,
+   "completion_tokens": 123,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.43774628475132,
+   "read_tps": 382.1403810836242
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.46,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 380,
+   "completion_tokens": 19,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.421812350949914,
+   "read_tps": 277.9931366583371
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.32,
+   "max_tokens": 64,
+   "thinking_off": true,
+   "prompt_tokens": 190,
+   "completion_tokens": 16,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.00282487514284,
+   "read_tps": 217.98294202141764
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 3.1,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 660,
+   "completion_tokens": 57,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.443930344073358,
+   "read_tps": 408.067675362648
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.98,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 479,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.469620965571245,
+   "read_tps": 349.9323338730736
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 2.41,
+   "max_tokens": 112,
+   "thinking_off": true,
+   "prompt_tokens": 267,
+   "completion_tokens": 47,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.697517868544583,
+   "read_tps": 292.94570091771146
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 5.63,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 679,
+   "completion_tokens": 129,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.525422657578677,
+   "read_tps": 426.43999170267074
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.18,
+   "max_tokens": 64,
+   "thinking_off": true,
+   "prompt_tokens": 182,
+   "completion_tokens": 13,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.586382374405808,
+   "read_tps": 195.58293026692417
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.92,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 475,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.157506945283245,
+   "read_tps": 353.4036628040717
+  },
+  {
+   "part": "misses:story",
+   "seconds": 5.62,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 615,
+   "completion_tokens": 113,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.957722164595218,
+   "read_tps": 349.8016937227375
+  },
+  {
+   "part": "misses:story",
+   "seconds": 6.59,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 706,
+   "completion_tokens": 135,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.662135000788037,
+   "read_tps": 357.96824121989084
+  },
+  {
+   "part": "misses:story",
+   "seconds": 8.75,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 804,
+   "completion_tokens": 203,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.629095067298387,
+   "read_tps": 418.40126495515227
+  },
+  {
+   "part": "misses:story",
+   "seconds": 4.81,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 596,
+   "completion_tokens": 101,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.485347993448357,
+   "read_tps": 406.36941893773496
+  },
+  {
+   "part": "misses:story",
+   "seconds": 4.81,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 687,
+   "completion_tokens": 92,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.504215698512308,
+   "read_tps": 386.89491597651715
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.98,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 799,
+   "completion_tokens": 35,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.7331970270301,
+   "read_tps": 416.15357145493084
+  },
+  {
+   "part": "misses:story",
+   "seconds": 4.99,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 598,
+   "completion_tokens": 107,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.614058967178963,
+   "read_tps": 405.8057685442557
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.84,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 689,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.54650335059771,
+   "read_tps": 382.4077694455578
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.74,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 687,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.273612156224967,
+   "read_tps": 384.62396040045485
+  },
+  {
+   "part": "misses:story",
+   "seconds": 3.97,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 591,
+   "completion_tokens": 75,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.335487773840832,
+   "read_tps": 410.865635198272
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.73,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 682,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.531449318025707,
+   "read_tps": 382.93835562788837
+  },
+  {
+   "part": "misses:story",
+   "seconds": 10.03,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 808,
+   "completion_tokens": 239,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.467440397458816,
+   "read_tps": 414.34597553906855
+  }
+ ]
+}

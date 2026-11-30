@@ -364,22 +364,6 @@ def _stream(url: str, dest: Path, *,
 
 # ── Convenience: load + analyze in one call ──────────────────
 
-def load_and_summarize(meta_csv_path: Path,
-                       *, use_canonical: bool = True) -> Dict[str, Any]:
-    """One-shot: parse CONLIT_META.csv and compute the full stats dict.
-
-    Returns ``{"books": [...], "by_genre": {...}, "n_books_total": N,
-    "n_genres_with_stats": M}``.
-    """
-    books = load_conlit_metadata(meta_csv_path)
-    by_genre = compute_genre_stats(books, use_canonical=use_canonical)
-    return {
-        "books": books,
-        "by_genre": by_genre,
-        "n_books_total": len(books),
-        "n_genres_with_stats": len(by_genre),
-    }
-
 
 # ── On-disk cache of computed stats ────────────────────────────
 # CONLIT_META.csv is ~850KB and parses fast, but recomputing the
@@ -391,12 +375,6 @@ def load_and_summarize(meta_csv_path: Path,
 _CONLIT_CACHE_FILE = Path.home() / ".creativeos" / "conlit_stats.json"
 _CONLIT_PATH_HINT_FILE = Path.home() / ".creativeos" / "conlit_path.txt"
 _DEFAULT_LOCAL_CONLIT_DIR = Path.home() / ".creativeos" / "conlit"
-
-
-def set_conlit_path(meta_csv_path: Path) -> None:
-    """Persist the path to CONLIT_META.csv so the lazy loader finds it."""
-    _CONLIT_PATH_HINT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    _CONLIT_PATH_HINT_FILE.write_text(str(meta_csv_path))
 
 
 def get_configured_conlit_path() -> Optional[Path]:

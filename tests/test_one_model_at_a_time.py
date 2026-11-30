@@ -184,7 +184,8 @@ def test_a_server_never_takes_the_lock(lockdir, monkeypatch):
     def no(*a, **k):
         raise AssertionError("a server model took the on-device lock")
     monkeypatch.setattr(dl, "acquire", no)
-    monkeypatch.setattr(model_server, "chat", lambda *a, **k: "from the server")
+    monkeypatch.setattr(model_server, "chat_data",            # L.2: the whole reply
+                        lambda *a, **k: {"choices": [{"message": {"content": "from the server"}}]})
     client = task_server.TaskServerClient("http://127.0.0.1:9/v1", "big")
     assert client.generate_text("hello") == "from the server"
     assert not dl.held()

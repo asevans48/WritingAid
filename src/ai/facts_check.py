@@ -491,12 +491,13 @@ def chosen(facts: Sequence[Dict[str, Any]], passage_text: str, names: Sequence[s
 
 
 def ask(llm: Any, passage: cp.Passage, facts: Sequence[Dict[str, Any]], names: Sequence[str],
-        compact: bool) -> Dict[str, Any]:
+        compact: bool, earlier: str = "") -> Dict[str, Any]:
     """Prompt 16 on a passage, given its facts (the app's and the scorer's):
     the parsed answer, each AGAINST's fact as an index into ``facts``.
     Raises ``cp.Unreadable``."""
     keep = chosen(facts, passage.text, names, compact)
-    system, user = pf.facts_prompt([facts[i] for i in keep], passage.numbered(), compact)
+    system, user = pf.facts_prompt([facts[i] for i in keep], passage.numbered(), compact,
+                                   earlier=earlier if compact else "")
     got = pf.parse_facts(ct._ask(llm, FACTS, system, user), passage, len(keep), compact)
     for a in got["against"]:
         a["fi"] = keep[a["fn"]]
@@ -511,7 +512,9 @@ def read(llm: Any, project: Any, passage: cp.Passage, chapter: Any, text: str,
     people = ct.characters(project)
     chars = cp.named_in(passage.text, people)
     facts = earlier_facts(project, chapter, text) + page_facts(chars)
-    return ask(llm, passage, facts, [c.name for c in people], compact)
+    block = cp.earlier_reading(project, chapter, text or passage.text, FACTS) if compact \
+        else ""                                   # L.5
+    return ask(llm, passage, facts, [c.name for c in people], compact, earlier=block)
 
 
 def model_facts(llm: Any, project: Any, passage: cp.Passage, chapter: Any = None,

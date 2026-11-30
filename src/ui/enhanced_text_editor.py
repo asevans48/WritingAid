@@ -9,7 +9,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import pyqtSignal, Qt, QTimer, QPoint, QEvent, QThread
 from PyQt6.QtGui import (
     QAction, QTextCursor, QTextCharFormat, QColor, QFont,
-    QTextBlockFormat, QSyntaxHighlighter, QTextDocument,
+    QSyntaxHighlighter, QTextDocument,
     QTextBlockUserData, QMouseEvent
 )
 from typing import Any, Optional, Callable, Iterable, List, Set, Dict, Tuple
@@ -24,7 +24,7 @@ import re
 
 # Markdown utilities
 from src.utils.markdown_editor import (
-    MarkdownStyle, STYLE_NAMES, STYLE_TO_NAME, get_line_style,
+    MarkdownStyle, STYLE_NAMES, get_line_style,
     apply_heading_to_line, strip_markdown
 )
 from src.data import script_marks              # F.4: what a script says aloud
@@ -1128,12 +1128,6 @@ class ErrorCard(QWidget):
 
     # ── actions ────────────────────────────────────────────────────
 
-    def _span_text(self) -> str:
-        cur = QTextCursor(self.editor.document())
-        cur.setPosition(self.span[0])
-        cur.setPosition(self.span[1], QTextCursor.MoveMode.KeepAnchor)
-        return cur.selectedText()
-
     def _apply(self, suggestion: str, error=None, span=None, target=None) -> None:
         error = error or self.error
         if error is None:
@@ -1587,14 +1581,6 @@ class EnhancedTextEditor(QTextEdit):
         if self.writing_highlighter.get_overuse_mode() != CheckMode.OFF:
             self.writing_highlighter.rehighlight()
 
-    def _has_realtime_checks(self) -> bool:
-        """Check if any writing check is in realtime mode."""
-        return (
-            self.writing_highlighter.get_spell_mode() == CheckMode.REALTIME or
-            self.writing_highlighter.get_grammar_mode() == CheckMode.REALTIME or
-            self.writing_highlighter.get_overuse_mode() == CheckMode.REALTIME
-        )
-
     def do_initial_check(self):
         """Perform initial check when content is loaded."""
         current_text = self.toPlainText()
@@ -1677,36 +1663,6 @@ class EnhancedTextEditor(QTextEdit):
         if getattr(self, "_error_card", None) is not None:
             self._error_card.schedule_hide()
         from src.ui import claims_ui; return claims_ui.source_tip(self, global_pos, viewport_pos)  # F.8
-
-    def _legacy_error_tooltip(self, global_pos: QPoint, viewport_pos: QPoint) -> bool:
-        """Old read-only tooltip (kept for reference / fallback)."""
-        error, block = self._error_at_viewport_pos(viewport_pos)
-        if error:
-            # Color-coded error type indicator
-            color_map = {
-                ErrorType.SPELLING: "#ff0000",  # Red
-                ErrorType.GRAMMAR: "#00b400",   # Green
-                ErrorType.OVERUSE: "#0078ff",   # Blue
-                ErrorType.OVERUSED_PHRASE: "#9400d3",  # Purple
-            }
-            type_names = {
-                ErrorType.SPELLING: "Spelling",
-                ErrorType.GRAMMAR: "Grammar",
-                ErrorType.OVERUSE: "Overused Word",
-                ErrorType.OVERUSED_PHRASE: "Repeated Phrase",
-            }
-            color = color_map.get(error.error_type, "#000000")
-            type_name = type_names.get(error.error_type, "Error")
-
-            tooltip_text = f"<span style='color:{color}'><b>{type_name}:</b></span> {error.word}<br>{error.reason}"
-            if error.suggestions:
-                tooltip_text += f"<br><br><b>Suggestions:</b> {', '.join(error.suggestions[:5])}"
-            tooltip_text += "<br><br><i>Right-click for options</i>"
-            QToolTip.showText(global_pos, tooltip_text, self)
-            return True
-        else:
-            QToolTip.hideText()
-        return False
 
     def keyPressEvent(self, event):
         card = getattr(self, "_error_card", None)
@@ -1803,36 +1759,6 @@ class EnhancedTextEditor(QTextEdit):
 
         return super().event(event)
 
-    def set_spell_check_enabled(self, enabled: bool):
-        """Enable or disable spell checking (backward compatibility)."""
-        mode = CheckMode.ON_DEMAND if enabled else CheckMode.OFF
-        self.set_spell_mode(mode)
-        self.spell_check_toggled.emit(enabled)
-
-    def set_grammar_check_enabled(self, enabled: bool):
-        """Enable or disable grammar checking (backward compatibility)."""
-        mode = CheckMode.ON_DEMAND if enabled else CheckMode.OFF
-        self.set_grammar_mode(mode)
-        self.grammar_check_toggled.emit(enabled)
-
-    def set_overuse_check_enabled(self, enabled: bool):
-        """Enable or disable overuse detection (backward compatibility)."""
-        mode = CheckMode.ON_DEMAND if enabled else CheckMode.OFF
-        self.set_overuse_mode(mode)
-        self.overuse_check_toggled.emit(enabled)
-
-    def is_spell_check_enabled(self) -> bool:
-        """Check if spell checking is enabled (not OFF)."""
-        return self.get_spell_mode() != CheckMode.OFF
-
-    def is_grammar_check_enabled(self) -> bool:
-        """Check if grammar checking is enabled (not OFF)."""
-        return self.get_grammar_mode() != CheckMode.OFF
-
-    def is_overuse_check_enabled(self) -> bool:
-        """Check if overuse detection is enabled (not OFF)."""
-        return self.get_overuse_mode() != CheckMode.OFF
-
     def apply_heading(self, level: str):
         """Apply heading style to current block using Markdown prefixes.
 
@@ -1858,16 +1784,6 @@ class EnhancedTextEditor(QTextEdit):
 
         # Move cursor to end of the new line
         self.setTextCursor(cursor)
-
-    def get_current_heading(self) -> str:
-        """Get the heading level of the current block by detecting Markdown prefix."""
-        cursor = self.textCursor()
-        block = cursor.block()
-        line_text = block.text()
-
-        # Detect heading from Markdown prefix
-        md_style, _ = get_line_style(line_text)
-        return STYLE_TO_NAME.get(md_style, "Normal")
 
     def get_block_heading_level(self, block) -> HeadingLevel:
         """Get the heading level of a specific block by detecting Markdown prefix."""
@@ -2748,68 +2664,6 @@ class EnhancedTextEditor(QTextEdit):
         """Stop TTS playback."""
         if self._tts_service:
             self._tts_service.stop()
-
-    def get_tts_voices(self) -> List:
-        """Get available TTS voices."""
-        if self._tts_service:
-            return self._tts_service.get_voices()
-        return []
-
-    def set_tts_voice(self, voice_id: str):
-        """Set the TTS voice."""
-        if self._tts_service:
-            self._tts_service.set_voice(voice_id)
-
-    def set_tts_rate(self, rate: int):
-        """Set TTS speech rate."""
-        if self._tts_service:
-            self._tts_service.set_rate(rate)
-
-    def set_tts_volume(self, volume: float):
-        """Set TTS volume (0.0 to 1.0)."""
-        if self._tts_service:
-            self._tts_service.set_volume(volume)
-
-    def set_tts_engine(self, engine_name: str):
-        """Set TTS engine by name."""
-        if self._tts_service:
-            try:
-                engine_map = {
-                    "system": TTSEngine.SYSTEM,
-                    "edge": TTSEngine.EDGE,
-                    "vibevoice": TTSEngine.VIBEVOICE,
-                    "chatterbox": TTSEngine.CHATTERBOX,
-                    "kokoro": TTSEngine.KOKORO,
-                }
-                engine = engine_map.get(engine_name, TTSEngine.SYSTEM)
-                self._tts_service.set_engine(engine)
-            except ValueError as e:
-                QMessageBox.warning(self, "Engine Not Available", str(e))
-
-    def save_speech_to_file(self, output_path: str, text: str = None) -> bool:
-        """Save speech to an audio file.
-
-        Args:
-            output_path: Path to save the audio file
-            text: Text to convert. If None, uses selected text or entire document.
-
-        Returns:
-            True if successful
-        """
-        if not self.is_tts_available():
-            return False
-
-        if text is None:
-            cursor = self.textCursor()
-            if cursor.hasSelection():
-                text = cursor.selectedText().replace('\u2029', '\n')
-            else:
-                text = self.toPlainText()
-
-        if not text.strip():
-            return False
-
-        return self._tts_service.speak_to_file(text, output_path)
 
     def show_tts_settings_dialog(self):
         """Show TTS settings dialog."""

@@ -108,15 +108,6 @@ def lifetime_total() -> float:
                      for r in _load_all()), 4)
 
 
-def lifetime_total_completed_only() -> float:
-    """Sum across done + cancelled + failed runs (excludes "running"
-    so an in-flight run doesn't get double-counted alongside the
-    live tally the UI shows separately)."""
-    return round(sum(r.estimated_cost_usd
-                     for r in _load_all()
-                     if r.status != "running"), 4)
-
-
 # ── Run lifecycle ─────────────────────────────────────────────
 
 

@@ -188,17 +188,6 @@ class CredentialManager:
             print(f"Failed to delete credential '{key}': {e}")
             return False
 
-    def has_credential(self, key: str) -> bool:
-        """Check if a credential exists.
-
-        Args:
-            key: Credential identifier
-
-        Returns:
-            True if credential exists, False otherwise
-        """
-        return self.get_credential(key) is not None
-
     # Convenience methods for specific credentials
 
     def store_huggingface_token(self, token: str) -> bool:
@@ -208,27 +197,6 @@ class CredentialManager:
     def get_huggingface_token(self) -> Optional[str]:
         """Get Hugging Face API token."""
         return self.get_credential(self.HUGGINGFACE_TOKEN)
-
-    def store_api_key(self, provider: str, api_key: str) -> bool:
-        """Store API key for a provider.
-
-        Args:
-            provider: Provider name (claude, openai, gemini)
-            api_key: The API key
-
-        Returns:
-            True if stored successfully
-        """
-        key_map = {
-            "claude": self.CLAUDE_API_KEY,
-            "openai": self.OPENAI_API_KEY,
-            "chatgpt": self.OPENAI_API_KEY,
-            "gemini": self.GEMINI_API_KEY,
-        }
-        key = key_map.get(provider.lower())
-        if key:
-            return self.store_credential(key, api_key)
-        return False
 
     def get_api_key(self, provider: str) -> Optional[str]:
         """Get API key for a provider.

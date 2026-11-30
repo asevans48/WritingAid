@@ -47,48 +47,6 @@ def can_use_mlx():
         return False
 
 
-def get_mlx_info():
-    """Get MLX availability information."""
-    info = {
-        "platform": platform.system(),
-        "machine": platform.machine(),
-        "is_apple_silicon": is_apple_silicon(),
-        "mlx_available": False,
-        "mlx_version": None,
-    }
-
-    if can_use_mlx():
-        try:
-            info["mlx_available"] = True
-            # MLX doesn't have __version__, just confirm it's importable
-            info["mlx_version"] = "installed"
-        except (ImportError, AttributeError):
-            pass
-
-    return info
-
-
-def print_mlx_info():
-    """Print MLX information for debugging."""
-    info = get_mlx_info()
-
-    print("=" * 60)
-    print("MLX (Apple ML Framework) Information")
-    print("=" * 60)
-    print(f"Platform: {info['platform']}")
-    print(f"Machine: {info['machine']}")
-    print(f"Apple Silicon: {info['is_apple_silicon']}")
-    print(f"MLX Available: {info['mlx_available']}")
-
-    if info['mlx_available']:
-        print(f"MLX Version: {info['mlx_version']}")
-        print("\n✓ MLX is available - using optimized Apple Silicon inference")
-    else:
-        print("\n✗ MLX not available - falling back to PyTorch")
-
-    print("=" * 60)
-
-
 # ── torchvision guard ───────────────────────────────────────────────
 
 _torchvision_checked = False

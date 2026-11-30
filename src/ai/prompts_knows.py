@@ -51,11 +51,13 @@ def fact_line(fact: Dict[str, Any]) -> str:
 
 
 def knows_prompt(cards_text: str, facts: Sequence[Dict[str, Any]], notes: Sequence[str],
-                 scenes: Sequence[str], compact: bool = False) -> Tuple[str, str]:
+                 scenes: Sequence[str], compact: bool = False,
+                 earlier: str = "") -> Tuple[str, str]:
     """(system, user) for prompt 13. ``facts``: the facts already chosen and
     in reading order, each with ``text``, ``label`` and ``there``;
     ``notes``: the writer's story-memory lines; ``scenes``: each scene's
-    text, in order (cut to 600 words each in the compact form)."""
+    text, in order (cut to 600 words each in the compact form); ``earlier``
+    (L.5): ``character_prompts.earlier_reading``'s block, or ""."""
     each = EACH_COMPACT if compact else EACH_FULL
     parts = ["THE CHARACTERS (from the writer's notes):", cards_text, "",
              "WHAT HAS BEEN ESTABLISHED SO FAR (with the chapter, and who was there):"]
@@ -66,6 +68,8 @@ def knows_prompt(cards_text: str, facts: Sequence[Dict[str, Any]], notes: Sequen
     for n, body in enumerate(scenes, 1):
         body = cp._cut_words(body, SCENE_WORDS) if compact else " ".join((body or "").split())
         parts.append(f"[scene {n}] {body}")
+    if earlier:                                   # L.5: a larger model's reading, compact only
+        parts += ["", earlier]
     parts += ["", "For each character above who appears in the chapter, one block exactly like "
               "this, and nothing else:", "",
               "CHARACTER: <name exactly as listed>",

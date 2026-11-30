@@ -81,16 +81,6 @@ class ModelEntry:
     tags: List[str] = field(default_factory=list)
     metadata: Dict[str, Any] = field(default_factory=dict)
 
-    @property
-    def loadable_path(self) -> str:
-        """Where to load this model from.
-
-        For trained adapters: the on-disk directory. For pretrained
-        models: the HF id (Transformers/PEFT loaders accept that
-        directly and pull from the local HF cache or download).
-        """
-        return self.path or self.base_model or self.id
-
 
 # ── Source readers ─────────────────────────────────────────
 

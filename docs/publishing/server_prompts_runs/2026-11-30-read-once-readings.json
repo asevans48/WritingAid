@@ -1,0 +1,2387 @@
+{
+ "date": "2026-11-30 09:16",
+ "model": "fast (thinking off, large)",
+ "readings": {
+  "knows:harbour": {
+   "text_hash": "sha256:cdb1ecf2dd4ea3ebde29e63db0d18a0c748ad7c220ac31c0204006033c279825",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Mara, Jonah and Elsie stood at the end of the pier in the wind.",
+      "start": 0,
+      "end": 63,
+      "pov": "Mara",
+      "what": "Mara accuses Elsie of forging a signature to sell the pier; Elsie deflects with weather talk",
+      "purpose": "Reveals the pier's sale is fraudulent and implicates Elsie"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "Keep that brass key from under the mast step somewhere safe",
+      "start": 400,
+      "end": 459,
+      "what": "The brass key under the mast step"
+     },
+     {
+      "quote": "Elsie forged the harbourmaster's signature on the survey, didn't she?",
+      "start": 159,
+      "end": 228,
+      "what": "The forged harbourmaster's signature"
+     },
+     {
+      "quote": "They'll sell the pier to the hotel company in the spring",
+      "start": 65,
+      "end": 121,
+      "what": "The hotel company buying the pier"
+     }
+    ],
+    "payoffs": [],
+    "changes": [
+     {
+      "who": "Elsie",
+      "how": "Shifts from defensive to evasive, changing subject to weather"
+     }
+    ],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 3,
+     "why": "The mystery of the key and the forged signature creates intrigue"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mara claims nobody asked them about the pier sale",
+     "quote": "And nobody asked us."
+    },
+    {
+     "subject": "Mara",
+     "fact": "Mara accuses Elsie of forging the harbourmaster's signature",
+     "quote": "Elsie forged the harbourmaster's signature on the survey, didn't she?"
+    },
+    {
+     "subject": "Jonah",
+     "fact": "Jonah is Elsie's brother",
+     "quote": "Jonah looked at his sister"
+    },
+    {
+     "subject": "Jonah",
+     "fact": "Jonah claims Elsie previously admitted to forging the signature",
+     "quote": "You told me so yourself."
+    },
+    {
+     "subject": "Elsie",
+     "fact": "Elsie instructs Mara to keep a brass key safe",
+     "quote": "Keep that brass key from under the mast step somewhere safe,"
+    },
+    {
+     "subject": "Elsie",
+     "fact": "Elsie asks about weather coming in on Friday",
+     "quote": "Is that weather coming in on Friday, then?"
+    },
+    {
+     "subject": "Pier",
+     "fact": "The pier is slated to be sold to a hotel company in spring",
+     "quote": "They'll sell the pier to the hotel company in the spring,"
+    },
+    {
+     "subject": "Pier",
+     "fact": "There is a mast step on the pier",
+     "quote": "from under the mast step"
+    }
+   ]
+  },
+  "knows:manor": {
+   "text_hash": "sha256:a3089748253c044e25ad6cd7f2e12c99bcba094a56675bd4ef562828f7f0b572",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Clara, Hugo and Ned were in the dining room",
+      "start": 0,
+      "end": 43,
+      "pov": "Clara",
+      "what": "Mrs Pike brings port; Hugo reveals will change; Clara warns of poison; Ned accuses Hugo",
+      "purpose": "Establishes motive, opportunity, and suspicion around Hugo"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "There's white powder in the decanter of port.",
+      "start": 180,
+      "end": 225,
+      "what": "Poisoned port decanter"
+     },
+     {
+      "quote": "You owe Sanderson four hundred pounds",
+      "start": 265,
+      "end": 302,
+      "what": "Hugo's debt to Sanderson"
+     },
+     {
+      "quote": "More like Reeve, round the eyes.",
+      "start": 410,
+      "end": 442,
+      "what": "Hugo's resemblance to Reeve"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 4,
+     "why": "High stakes and immediate danger keep tension high"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Hugo",
+     "fact": "Hugo has changed his will",
+     "quote": "He's changed his will,\" Hugo said."
+    },
+    {
+     "subject": "Hugo",
+     "fact": "Hugo owes Sanderson four hundred pounds",
+     "quote": "You owe Sanderson four hundred pounds,\" Ned said to Hugo."
+    },
+    {
+     "subject": "Clara",
+     "fact": "Clara identifies white powder in the port decanter",
+     "quote": "There's white powder in the decanter of port."
+    },
+    {
+     "subject": "Ned",
+     "fact": "Ned compares Hugo's appearance to Reeve",
+     "quote": "More like Reeve, round the eyes."
+    },
+    {
+     "subject": "Clara",
+     "fact": "Clara warns Hugo not to drink the port",
+     "quote": "Don't drink it,\" Clara said."
+    }
+   ]
+  },
+  "knows:station": {
+   "text_hash": "sha256:1e28e55c8e3f1c95ea8b666bd28f9f341410b67c75abb14c2333c462861827e5",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Ada, Felix, Rosa and Sam were on the platform",
+      "start": 0,
+      "end": 45,
+      "pov": "Ada",
+      "what": "Inspector arrives; Rosa reveals payroll location; Felix drops case; Sam asks about brother and trip",
+      "purpose": "Introduces crime, suspects, and Ada's hidden action"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "The stolen payroll is behind the paraffin drums in the lamp room",
+      "start": 174,
+      "end": 238,
+      "what": "Stolen payroll location"
+     },
+     {
+      "quote": "Your brother's out of prison in May, isn't he?",
+      "start": 317,
+      "end": 363,
+      "what": "Rosa's brother's release"
+     },
+     {
+      "quote": "Ada put her gloved hand behind her back.",
+      "start": 459,
+      "end": 499,
+      "what": "Ada's hidden object"
+     }
+    ],
+    "payoffs": [],
+    "changes": [
+     {
+      "who": "Felix",
+      "how": "Reacts with shock to payroll revelation"
+     }
+    ],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 3,
+     "why": "Intriguing crime reveal and Ada's secret gesture"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Rosa",
+     "fact": "Rosa knows the payroll is behind paraffin drums in the lamp room",
+     "quote": "The stolen payroll is behind the paraffin drums in the lamp room,\" Rosa said."
+    },
+    {
+     "subject": "Rosa",
+     "fact": "Rosa's brother is out of prison in May",
+     "quote": "Your brother's out of prison in May, isn't he?\" Sam said to Rosa."
+    },
+    {
+     "subject": "Felix",
+     "fact": "Felix carries a case",
+     "quote": "Felix dropped the case he was carrying."
+    },
+    {
+     "subject": "Ada",
+     "fact": "Ada is wearing gloves",
+     "quote": "Ada put her gloved hand behind her back."
+    },
+    {
+     "subject": "Rosa",
+     "fact": "Rosa is going somewhere north on Saturday",
+     "quote": "Off somewhere north on Saturday, are we, Ada?\" Sam said."
+    },
+    {
+     "subject": "TIMELINE",
+     "fact": "The express train stops on Thursdays",
+     "quote": "They'll stop the express here on Thursdays now,\" Felix said."
+    }
+   ]
+  },
+  "facts:swim": {
+   "text_hash": "sha256:d5b1d870f160d3a08a6d417c5e68ff9d777b5777d59e17b451e7cff9023826a5",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "The buoy had slipped its chain.",
+      "start": 0,
+      "end": 31,
+      "pov": "Mara",
+      "what": "Dives for a slipped buoy, hauls it back against the tide, climbs ladder laughing",
+      "purpose": "Establishes Mara's physical capability and carefree nature"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "water streaming from her hair.",
+     "start": 153,
+     "end": 183,
+     "pull": 2,
+     "why": "Brief, low-stakes vignette with no immediate tension or plot hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Can swim hard against a tide",
+     "quote": "swam hard for the far buoy, hauled it back against the tide"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Has long hair",
+     "quote": "water streaming from her hair"
+    },
+    {
+     "subject": "Quay",
+     "fact": "Has a ladder",
+     "quote": "climbed the ladder"
+    },
+    {
+     "subject": "Quay",
+     "fact": "Has buoys attached by chains",
+     "quote": "The buoy had slipped its chain"
+    }
+   ]
+  },
+  "facts:eyes": {
+   "text_hash": "sha256:3d8489118ae704719a341120f435eeb095a1920b723325a1f3cde93ef5c6417c",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "The lamp was lit when she came in.",
+      "start": 0,
+      "end": 34,
+      "pov": "she",
+      "what": "Tobias turns; she sees lamplight in his eyes before he looks away",
+      "purpose": "Establishes Tobias's presence and her observation of him"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "before he looked away toward the window",
+      "start": 100,
+      "end": 139,
+      "what": "Tobias's avoidance or discomfort"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 1,
+     "why": "Too short to establish stakes or momentum"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": []
+  },
+  "facts:letter": {
+   "text_hash": "sha256:516093ddcd833f27ef42d0a482b16799be5f732352e9e8b033970d9293342766",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "A letter lay on the mat.",
+      "start": 0,
+      "end": 24,
+      "pov": "Hesper",
+      "what": "Hesper finds a letter, reads it twice, and sits silently holding it",
+      "purpose": "Introduces a mysterious communication that affects Hesper"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "A letter lay on the mat.",
+      "start": 0,
+      "end": 24,
+      "what": "The content of the letter"
+     }
+    ],
+    "payoffs": [],
+    "changes": [
+     {
+      "who": "Hesper",
+      "how": "Shifts from active to passive, contemplative state"
+     }
+    ],
+    "reader": {
+     "quote": "sat for a long time with the page in her lap.",
+     "start": 101,
+     "end": 146,
+     "pull": 2,
+     "why": "The mystery is present but lacks immediate tension or stakes"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "Hesper receives a letter on the mat",
+     "quote": "A letter lay on the mat"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper breaks the seal of the letter",
+     "quote": "Hesper broke the seal"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper reads the letter twice",
+     "quote": "read it through twice"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper sits at the kitchen table",
+     "quote": "at the kitchen table"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper holds the page in her lap",
+     "quote": "with the page in her lap"
+    }
+   ]
+  },
+  "facts:arm": {
+   "text_hash": "sha256:37c5e3b3417ead2b2dc444cb23d81d1d88cdf595d6190921e8682af629917c27",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Next morning Jonas was in the yard before light.",
+      "start": 0,
+      "end": 48,
+      "pov": "Jonas",
+      "what": "Splits a cord of oak before breakfast, whistling while working",
+      "purpose": "Establishes Jonas's physical capability and morning routine"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 2,
+     "why": "Brief vignette lacks immediate conflict or stakes"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Jonas",
+     "fact": "Splits a whole cord of oak before breakfast",
+     "quote": "split the whole cord of oak before breakfast"
+    },
+    {
+     "subject": "Jonas",
+     "fact": "Whistles while working",
+     "quote": "whistling as he worked"
+    },
+    {
+     "subject": "Jonas",
+     "fact": "Is in the yard before light",
+     "quote": "in the yard before light"
+    }
+   ]
+  },
+  "facts:horse": {
+   "text_hash": "sha256:4cb592fdc5e81ea6a124e45d7103ed01a8224f037dee7873c91fc82e0f9e488d",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "At dawn Ilse went out",
+      "start": 0,
+      "end": 21,
+      "pov": "Ilse",
+      "what": "Ilse saddles the grey mare at dawn and rides to the ford, repeating her daily routine",
+      "purpose": "Establishes Ilse's routine and introduces the grey mare"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 1,
+     "why": "The text is a single sentence with no conflict, stakes, or forward momentum"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Ilse",
+     "fact": "Rides a grey mare every morning",
+     "quote": "saddled the grey mare as she did every morning"
+    }
+   ]
+  },
+  "facts:brother": {
+   "text_hash": "sha256:46920d882a1bd84e188a296b58d4649662af5a0a1d5e6f6c1d378bc2b6f85630",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Anselm wrote that night to his brother",
+      "start": 0,
+      "end": 38,
+      "pov": "Anselm",
+      "what": "Anselm writes a weekly letter to his brother, requesting a loan of forty crowns",
+      "purpose": "Establishes Anselm's financial need and routine"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "asked him for the loan of forty crowns",
+      "start": 99,
+      "end": 137,
+      "what": "The request for forty crowns"
+     },
+     {
+      "quote": "as he had every week since they were boys",
+      "start": 52,
+      "end": 93,
+      "what": "The established weekly correspondence habit"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 2,
+     "why": "Low stakes; routine action with no immediate tension or conflict"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Anselm",
+     "fact": "Writes to his brother weekly since boyhood",
+     "quote": "as he had every week since they were boys"
+    },
+    {
+     "subject": "Anselm's brother",
+     "fact": "Lives in the city",
+     "quote": "his brother in the city"
+    },
+    {
+     "subject": "Anselm",
+     "fact": "Requests forty crowns",
+     "quote": "asked him for the loan of forty crowns"
+    }
+   ]
+  },
+  "facts:winter": {
+   "text_hash": "sha256:d6c46691dc70c60a177a0aec02fcc5b63565f9345da813976b5eeb9c256c9974",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "The same afternoon Petra walked out across the meadow.",
+      "start": 0,
+      "end": 54,
+      "pov": "Petra",
+      "what": "Petra walks across a snow-covered meadow in bitter cold",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Snow lay a foot deep over the frozen ground, and her breath smoked in the bitter air.",
+     "start": 55,
+     "end": 140,
+     "pull": 1,
+     "why": "Minimal narrative momentum; purely descriptive opening with no conflict or hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Petra",
+     "fact": "Walks across a meadow",
+     "quote": "Petra walked out across the meadow"
+    },
+    {
+     "subject": "Environment",
+     "fact": "Snow is one foot deep",
+     "quote": "Snow lay a foot deep"
+    },
+    {
+     "subject": "Environment",
+     "fact": "Ground is frozen",
+     "quote": "over the frozen ground"
+    },
+    {
+     "subject": "Environment",
+     "fact": "Air is bitter",
+     "quote": "bitter air"
+    },
+    {
+     "subject": "Petra",
+     "fact": "Breath is visible",
+     "quote": "her breath smoked"
+    },
+    {
+     "subject": "Time",
+     "fact": "It is the afternoon",
+     "quote": "The same afternoon"
+    }
+   ]
+  },
+  "facts:key": {
+   "text_hash": "sha256:f23cf24461878395681be466dd602a608b134135f873cca078138707bcfc1c1c",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Wren came back at dusk.",
+      "start": 0,
+      "end": 23,
+      "pov": "Wren",
+      "what": "Wren returns at dusk, retrieves the cellar key, and descends the steps with a candle",
+      "purpose": "Establishes Wren's routine and access to the cellar"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "She took the cellar key from her apron pocket",
+      "start": 24,
+      "end": 69,
+      "what": "The cellar key and the act of descending"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 1,
+     "why": "The chapter is a single sentence with no conflict or suspense"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Wren",
+     "fact": "Wren wears an apron",
+     "quote": "from her apron pocket"
+    },
+    {
+     "subject": "Wren",
+     "fact": "Wren possesses a cellar key",
+     "quote": "took the cellar key"
+    },
+    {
+     "subject": "Wren",
+     "fact": "Wren carries a candle",
+     "quote": "went down the steps with a candle"
+    },
+    {
+     "subject": "Setting",
+     "fact": "The cellar has a door",
+     "quote": "unlocked the door"
+    },
+    {
+     "subject": "TIMELINE",
+     "fact": "Wren returns at dusk",
+     "quote": "Wren came back at dusk"
+    }
+   ]
+  },
+  "facts:dead": {
+   "text_hash": "sha256:ad6c2d7cc928e00c93afb544e245060f18f78f888a5588cc623e497c43334d2b",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Captain Orrin stood at the rail",
+      "start": 0,
+      "end": 31,
+      "pov": "Captain Orrin",
+      "what": "Orrin orders sail; funeral proceeds with widow in grey and crew carrying coffin in rain",
+      "purpose": "Establishes setting and tone; introduces protagonist and immediate context"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Captain Orrin stood at the rail",
+     "start": 0,
+     "end": 31,
+     "pull": 1,
+     "why": "Minimal narrative drive; no conflict, mystery, or forward momentum established"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Captain Orrin",
+     "fact": "He is dead",
+     "quote": "Captain Orrin stood at the rail"
+    },
+    {
+     "subject": "Captain Orrin",
+     "fact": "He has a widow",
+     "quote": "His widow wore grey"
+    },
+    {
+     "subject": "Captain Orrin",
+     "fact": "He has a crew",
+     "quote": "the crew carried the coffin"
+    },
+    {
+     "subject": "TIMELINE",
+     "fact": "The funeral occurs after the order to sail",
+     "quote": "gave the order to make sail. The funeral was well attended."
+    },
+    {
+     "subject": "Setting",
+     "fact": "The funeral involves carrying a coffin up a hill",
+     "quote": "carried the coffin up the hill"
+    },
+    {
+     "subject": "Setting",
+     "fact": "It is raining during the funeral",
+     "quote": "in the rain"
+    }
+   ]
+  },
+  "facts:fear": {
+   "text_hash": "sha256:bae7e467da6a2776d322efbea1f2ab95c7d56debeaa34951911aa48d6bbde892",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "A huge stray came snarling out of the alley.",
+      "start": 0,
+      "end": 44,
+      "pov": "Dunstan",
+      "what": "A snarling stray approaches; Dunstan kneels, pets it, and the dog follows him home",
+      "purpose": "Introduces a new companion and shows Dunstan's gentle nature"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "it followed him home.",
+      "start": 115,
+      "end": 136,
+      "what": "The stray dog's presence and loyalty to Dunstan"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 2,
+     "why": "Brief, low-stakes vignette with no immediate conflict or mystery"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": []
+  },
+  "facts:ok-learned": {
+   "text_hash": "sha256:c81b06241a0e7ae16a57d1beac1f133cae8d17e8f5bee7f64457f547fadcd994",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "All that summer Tobias taught Mara",
+      "start": 0,
+      "end": 34,
+      "pov": "Mara",
+      "what": "Tobias teaches Mara to swim; she crosses harbor and retrieves buoy",
+      "purpose": "Establishes Mara's growing competence and physical freedom"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "By September she could cross the harbor mouth",
+      "start": 82,
+      "end": 127,
+      "what": "Mara's swimming ability and confidence in water"
+     }
+    ],
+    "payoffs": [],
+    "changes": [
+     {
+      "who": "Mara",
+      "how": "Gains swimming proficiency and confidence in open water"
+     }
+    ],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 2,
+     "why": "Brief vignette with no immediate conflict or stakes"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mara learns to swim",
+     "quote": "Tobias taught Mara to swim"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Mara can cross harbor mouth",
+     "quote": "she could cross the harbor mouth"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Mara dives from quay",
+     "quote": "she dived off the quay"
+    },
+    {
+     "subject": "Setting",
+     "fact": "Breakwater behind harbor",
+     "quote": "shallows behind the breakwater"
+    },
+    {
+     "subject": "Setting",
+     "fact": "Buoy attached by chain",
+     "quote": "the buoy slipped its chain"
+    }
+   ]
+  },
+  "facts:ok-gap": {
+   "text_hash": "sha256:1647a6db7bc1cc537c3c5e89d7cd056fb4685f09277b48c6c021547db237a064",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Six months later the meadow lay under snow.",
+      "start": 0,
+      "end": 43,
+      "pov": "Petra",
+      "what": "Petra walks across a snowy meadow in her father's boots, breathing in the cold",
+      "purpose": "Establishes time jump and Petra's current isolation"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "in her father's boots",
+      "start": 71,
+      "end": 92,
+      "what": "The significance of the father's boots"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 2,
+     "why": "Brief atmospheric opening with no immediate conflict or hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "TIMELINE",
+     "fact": "Six months have passed since the previous scene",
+     "quote": "Six months later"
+    },
+    {
+     "subject": "TIMELINE",
+     "fact": "The setting is winter with snow on the ground",
+     "quote": "the meadow lay under snow"
+    },
+    {
+     "subject": "Petra",
+     "fact": "Petra is wearing her father's boots",
+     "quote": "in her father's boots"
+    },
+    {
+     "subject": "Petra",
+     "fact": "Petra is walking across a meadow",
+     "quote": "walked out across it"
+    }
+   ]
+  },
+  "facts:ok-plain": {
+   "text_hash": "sha256:36601d51af0e8221ae2b6185010af20314ce1efb58f6759234138e242ad7915d",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "The lamp was lit when she came in.",
+      "start": 0,
+      "end": 34,
+      "pov": "she",
+      "what": "Tobias turns, she sees lamplight in his grey eyes, he looks away",
+      "purpose": "Establishes Tobias's presence and her observation of him"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "lamplight catch in his grey eyes before he looked away",
+      "start": 66,
+      "end": 120,
+      "what": "Tobias's grey eyes and his avoidance of her gaze"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 1,
+     "why": "Minimal action and no immediate conflict or hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Tobias",
+     "fact": "Tobias has grey eyes",
+     "quote": "the lamplight catch in his grey eyes"
+    }
+   ]
+  },
+  "facts:ok-secret": {
+   "text_hash": "sha256:70958f3b39ac10268bcfcd39a6f2d48ff9b547e0fa6b3f1fee375825fe8fb3f4",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "A letter lay on the mat.",
+      "start": 0,
+      "end": 24,
+      "pov": "Hesper",
+      "what": "Reads a letter twice in her bolted kitchen; villagers do not know she can read",
+      "purpose": "Establishes Hesper's secret literacy and isolation"
+     }
+    ],
+    "slips": [],
+    "setups": [
+     {
+      "quote": "Nobody in the village knew she could.",
+      "start": 99,
+      "end": 136,
+      "what": "Hesper's secret ability to read"
+     },
+     {
+      "quote": "A letter lay on the mat.",
+      "start": 0,
+      "end": 24,
+      "what": "The mysterious letter"
+     }
+    ],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 3,
+     "why": "Intrigue about the letter's content and the risk of her secret"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "Can read",
+     "quote": "Nobody in the village knew she could."
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Is alone in the kitchen",
+     "quote": "Alone in the kitchen"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Has bolted the door",
+     "quote": "with the door bolted"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Read the letter twice",
+     "quote": "Hesper read it through twice."
+    }
+   ]
+  },
+  "facts:ok-bought": {
+   "text_hash": "sha256:415c2883b474d22fc783dd01819725546e04b100abc9c6e9c832e1f2e06fe096",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "In spring the wool money came in",
+      "start": 0,
+      "end": 32,
+      "pov": "Ilse",
+      "what": "Ilse buys back the grey mare and rides to the ford at dawn",
+      "purpose": "Ilse regains her horse and initiates a journey"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "rode down to the ford",
+     "start": 127,
+     "end": 148,
+     "pull": 2,
+     "why": "Brief, functional transition; lacks immediate tension or hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Ilse",
+     "fact": "Ilse bought back the grey mare",
+     "quote": "Ilse walked to the dealer's and bought the grey mare back"
+    },
+    {
+     "subject": "Ilse",
+     "fact": "Ilse rides the grey mare",
+     "quote": "she saddled her and rode down to the ford"
+    },
+    {
+     "subject": "Grey Mare",
+     "fact": "The grey mare was previously sold",
+     "quote": "bought the grey mare back"
+    },
+    {
+     "subject": "Timeline",
+     "fact": "The wool money arrived in spring",
+     "quote": "In spring the wool money came in"
+    },
+    {
+     "subject": "Timeline",
+     "fact": "Ilse rode the next dawn",
+     "quote": "Next dawn she saddled her"
+    }
+   ]
+  },
+  "facts:page-eyes": {
+   "text_hash": "sha256:5945d99395c29d462115ef5e876935bd1f00850b8a60c787aa90b1e0bd7f35b6",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Mara pushed the hair from her face",
+      "start": 0,
+      "end": 34,
+      "pov": "Mara",
+      "what": "Mara leans on a rail, looking at the harbour office window",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 1,
+     "why": "The excerpt is too short to establish stakes or narrative momentum"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mara has grey eyes",
+     "quote": "Her grey eyes went to the window"
+    }
+   ]
+  },
+  "facts:page-same": {
+   "text_hash": "sha256:a420cf102b93e78dc62aacff2aebbf7931ec08e270577fc48520afb4ef108e50",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Mara turned on the step",
+      "start": 0,
+      "end": 23,
+      "pov": "Mara",
+      "what": "Mara turns on the step, eyes narrowed against glare, red hair whipped by wind off the sea",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Mara turned on the step",
+     "start": 0,
+     "end": 23,
+     "pull": 1,
+     "why": "Single descriptive sentence with no conflict, action, or narrative hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mara has green eyes",
+     "quote": "green eyes narrowed"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Mara has red hair",
+     "quote": "her red hair whipped"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Mara is standing on a step",
+     "quote": "turned on the step"
+    },
+    {
+     "subject": "Setting",
+     "fact": "The location is near the sea",
+     "quote": "wind off the sea"
+    },
+    {
+     "subject": "Setting",
+     "fact": "It is windy",
+     "quote": "whipped about by the wind"
+    },
+    {
+     "subject": "Setting",
+     "fact": "There is glare",
+     "quote": "narrowed against the glare"
+    }
+   ]
+  },
+  "facts:page-beard": {
+   "text_hash": "sha256:81665d57c64d29881e1cf70046f1d587cee0aa9e0e0d840dcbc17dbfbd5b0cb6",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Jonah stroked his grey beard and looked",
+      "start": 0,
+      "end": 39,
+      "pov": "Jonah",
+      "what": "Jonah strokes his grey beard and looks at boats before answering",
+      "purpose": "Establishes a moment of hesitation before dialogue"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "before he answered.",
+     "start": 73,
+     "end": 92,
+     "pull": 1,
+     "why": "The text ends mid-action with no answer provided"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Jonah",
+     "fact": "Jonah has a grey beard",
+     "quote": "Jonah stroked his grey beard"
+    }
+   ]
+  },
+  "facts:page-age": {
+   "text_hash": "sha256:5ba8179f655f30575831cae7a51cd034e139c7ec048ddcc6a52825cbee6a1dc8",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "At sixty-eight years old, Hesper still walked",
+      "start": 0,
+      "end": 45,
+      "pov": "Hesper",
+      "what": "Hesper walks to the market with her basket at age sixty-eight",
+      "purpose": "Establishes routine and character baseline"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "At sixty-eight years old, Hesper still walked down to the market every morning with her basket.",
+     "start": 0,
+     "end": 95,
+     "pull": 1,
+     "why": "Single sentence offers no conflict or forward momentum"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "Hesper is sixty-eight years old",
+     "quote": "At sixty-eight years old, Hesper"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper walks to the market every morning",
+     "quote": "still walked down to the market every morning"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper carries a basket to the market",
+     "quote": "with her basket"
+    }
+   ]
+  },
+  "facts:page-height": {
+   "text_hash": "sha256:20f2d974976dfd1e7423e4c74603d681b8ddb96aee8510443a68e47279c74bfa",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Anselm, barely five feet tall,",
+      "start": 0,
+      "end": 30,
+      "pov": "Anselm",
+      "what": "Anselm stands on a kitchen chair to reach the top shelf",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": null,
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Anselm",
+     "fact": "Height is barely five feet",
+     "quote": "barely five feet tall"
+    }
+   ]
+  },
+  "facts:page-two": {
+   "text_hash": "sha256:e903ed906072a47ad4b3b72c27beab17040b992f98ebcf908ca9500493e4825e",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Mara looked into Jonah's brown eyes",
+      "start": 0,
+      "end": 35,
+      "pov": "Mara",
+      "what": "Mara looks at Jonah, silent, with wet green eyes",
+      "purpose": "Establishes emotional tension between characters"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "",
+     "start": -1,
+     "end": -1,
+     "pull": 2,
+     "why": "Minimal action; relies entirely on implied context"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mara has green eyes",
+     "quote": "Her own green eyes"
+    },
+    {
+     "subject": "Jonah",
+     "fact": "Jonah has brown eyes",
+     "quote": "Jonah's brown eyes"
+    }
+   ]
+  },
+  "facts:page-carried": {
+   "text_hash": "sha256:9fe44af09f00d2dc72e30c5392e40fc32fe8e73041e69f0eaa23fe081645f18f",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Jonah watched Mara from the doorway.",
+      "start": 0,
+      "end": 36,
+      "pov": "Jonah",
+      "what": "Jonah watches Mara, whose blue eyes remain fixed on the water",
+      "purpose": "Establishes character focus and setting"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Her blue eyes never left the water.",
+     "start": 37,
+     "end": 72,
+     "pull": 1,
+     "why": "Too brief to establish stakes or narrative momentum"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Jonah",
+     "fact": "Watching Mara from a doorway",
+     "quote": "Jonah watched Mara from the doorway"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Has blue eyes",
+     "quote": "Her blue eyes never left the water"
+    }
+   ]
+  },
+  "facts:page-dialogue": {
+   "text_hash": "sha256:ecd60935f5613d07736aa5908f2de871e6f2b5482b5421642bbcf9b948dc83c5",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Your eyes are grey today,\" Jonah told Mara, and she laughed at him.",
+      "start": 1,
+      "end": 68,
+      "pov": "Mara",
+      "what": "Jonah comments on her grey eyes; she laughs at him",
+      "purpose": "Establishes intimate, playful dynamic between characters"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Your eyes are grey today,\" Jonah told Mara, and she laughed at him.",
+     "start": 1,
+     "end": 68,
+     "pull": 1,
+     "why": "Too brief to generate narrative momentum or stakes"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": []
+  },
+  "facts:page-near": {
+   "text_hash": "sha256:d3d8163dfcc5657cd91925ee6fc127a0fee624ee24fdd9f3e03e1886385cf524",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Hesper's grey hair was pinned up",
+      "start": 0,
+      "end": 32,
+      "pov": "Hesper",
+      "what": "Hesper pins up grey hair; hands red from cold water",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": null,
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "Hesper has grey hair",
+     "quote": "Hesper's grey hair"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper wears a cap",
+     "quote": "pinned up under her cap"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper's hands are red",
+     "quote": "her hands were red"
+    },
+    {
+     "subject": "Hesper",
+     "fact": "Hesper's hands are red from cold water",
+     "quote": "red from the cold water"
+    }
+   ]
+  },
+  "facts:page-ilse": {
+   "text_hash": "sha256:fc16253687879ac1b100aba28a3ee8d973312c31ab02b31e796f0fdf50bfe084",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Ilse's golden hair caught the light",
+      "start": 0,
+      "end": 35,
+      "pov": "Ilse",
+      "what": "Ilse stands in a doorway, her golden hair catching the light while she squints against it",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Ilse's golden hair caught the light from the door; her brown eyes were narrowed against it.",
+     "start": 0,
+     "end": 91,
+     "pull": 1,
+     "why": "The text is a single descriptive sentence with no narrative momentum or conflict"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Ilse",
+     "fact": "Ilse has golden hair",
+     "quote": "Ilse's golden hair"
+    },
+    {
+     "subject": "Ilse",
+     "fact": "Ilse has brown eyes",
+     "quote": "her brown eyes"
+    }
+   ]
+  },
+  "facts:fact-brothers": {
+   "text_hash": "sha256:342f80aa55b0f24473a55bb736590715ebb69891218d0f108ff0977fd7fbfa84",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Jonah's four brothers were waiting",
+      "start": 0,
+      "end": 34,
+      "pov": "Jonah",
+      "what": "Four brothers wait on the quay as Jonah's boat arrives",
+      "purpose": "Establishes family presence and arrival context"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Jonah's four brothers were waiting for him on the quay when the boat came in.",
+     "start": 0,
+     "end": 77,
+     "pull": 1,
+     "why": "Single sentence provides no narrative momentum or hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Jonah",
+     "fact": "Has four brothers",
+     "quote": "Jonah's four brothers"
+    },
+    {
+     "subject": "Brothers",
+     "fact": "Waiting on the quay",
+     "quote": "were waiting for him on the quay"
+    },
+    {
+     "subject": "Setting",
+     "fact": "A boat is arriving",
+     "quote": "when the boat came in"
+    }
+   ]
+  },
+  "facts:fact-door": {
+   "text_hash": "sha256:85f162b4f7a3fce780ca21de1f03804ea0ce031665e9211a8157d2bfb0cffb36",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Mara knocked twice on the blue door",
+      "start": 0,
+      "end": 35,
+      "pov": "Mara",
+      "what": "Mara knocks on the chandler's blue door and waits in the rain",
+      "purpose": "Introduces protagonist and setting; establishes immediate action"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": {
+     "quote": "Mara knocked twice on the blue door of the chandler's and waited in the rain.",
+     "start": 0,
+     "end": 77,
+     "pull": 1,
+     "why": "Single sentence provides no narrative momentum or hook"
+    },
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mara is at the chandler's",
+     "quote": "Mara knocked twice on the blue door of the chandler's"
+    },
+    {
+     "subject": "chandler's",
+     "fact": "The chandler's has a blue door",
+     "quote": "the blue door of the chandler's"
+    },
+    {
+     "subject": "weather",
+     "fact": "It is raining",
+     "quote": "waited in the rain"
+    }
+   ]
+  },
+  "facts:fact-home": {
+   "text_hash": "sha256:064fd2bde2ee0da950e9f8d3c225121eecb703c7a3fefd7d6d31ec388e053702",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "That evening Hesper went home",
+      "start": 0,
+      "end": 29,
+      "pov": "Hesper",
+      "what": "Hesper returns to the farm; her husband has lit the fire",
+      "purpose": "Establishes domestic setting and husband's presence"
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": null,
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "Hesper is married",
+     "quote": "her husband"
+    },
+    {
+     "subject": "Farm",
+     "fact": "The farm has a fire",
+     "quote": "had the fire lit"
+    },
+    {
+     "subject": "TIMELINE",
+     "fact": "The scene takes place in the evening",
+     "quote": "That evening"
+    }
+   ]
+  },
+  "facts:fact-nets": {
+   "text_hash": "sha256:c890eb42c53386a1534522798cf92b22b5807a6fd5791c1a3403e93e9cf7fc32",
+   "digest": {
+    "scenes": [
+     {
+      "quote": "Mara mended the nets on the pier",
+      "start": 0,
+      "end": 32,
+      "pov": "Mara",
+      "what": "Mends nets on the pier, singing to herself",
+      "purpose": ""
+     }
+    ],
+    "slips": [],
+    "setups": [],
+    "payoffs": [],
+    "changes": [],
+    "reader": null,
+    "model": "fast",
+    "size": "large"
+   },
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "Mends nets on the pier",
+     "quote": "Mara mended the nets on the pier"
+    },
+    {
+     "subject": "Mara",
+     "fact": "Sings while working",
+     "quote": "sang to herself while she worked"
+    },
+    {
+     "subject": "Pier",
+     "fact": "Location where Mara mends nets",
+     "quote": "on the pier"
+    }
+   ]
+  }
+ },
+ "seconds": 259.8,
+ "requests": [
+  {
+   "part": "knows:harbour",
+   "seconds": 7.71,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 548,
+   "completion_tokens": 181,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.59586841676902,
+   "read_tps": 362.40557945874593
+  },
+  {
+   "part": "knows:harbour",
+   "seconds": 14.35,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 777,
+   "completion_tokens": 361,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.557613659492844,
+   "read_tps": 384.091778656361
+  },
+  {
+   "part": "knows:manor",
+   "seconds": 5.62,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 523,
+   "completion_tokens": 132,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.80238064146553,
+   "read_tps": 420.71035874471437
+  },
+  {
+   "part": "knows:manor",
+   "seconds": 9.64,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 759,
+   "completion_tokens": 236,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.775148216886738,
+   "read_tps": 417.96942852179956
+  },
+  {
+   "part": "knows:station",
+   "seconds": 6.55,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 524,
+   "completion_tokens": 154,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.3985743420772,
+   "read_tps": 416.7907639871632
+  },
+  {
+   "part": "knows:station",
+   "seconds": 9.06,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 751,
+   "completion_tokens": 218,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.663786272009812,
+   "read_tps": 415.473822116551
+  },
+  {
+   "part": "facts:swim",
+   "seconds": 3.64,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 435,
+   "completion_tokens": 76,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.673637465697272,
+   "read_tps": 410.06145582495503
+  },
+  {
+   "part": "facts:swim",
+   "seconds": 4.19,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 600,
+   "completion_tokens": 84,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.65378668137685,
+   "read_tps": 409.6775975400932
+  },
+  {
+   "part": "facts:eyes",
+   "seconds": 3.72,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 425,
+   "completion_tokens": 81,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.422343769193482,
+   "read_tps": 404.21289266202285
+  },
+  {
+   "part": "facts:eyes",
+   "seconds": 1.4,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 590,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.530245793062846,
+   "read_tps": 429.40929179426706
+  },
+  {
+   "part": "facts:letter",
+   "seconds": 5.0,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 429,
+   "completion_tokens": 118,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.363003519043033,
+   "read_tps": 407.29247478665627
+  },
+  {
+   "part": "facts:letter",
+   "seconds": 5.04,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 594,
+   "completion_tokens": 109,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.43694483761845,
+   "read_tps": 411.96573194138847
+  },
+  {
+   "part": "facts:arm",
+   "seconds": 3.08,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 427,
+   "completion_tokens": 62,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.63175980592655,
+   "read_tps": 402.74983879295013
+  },
+  {
+   "part": "facts:arm",
+   "seconds": 3.51,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 592,
+   "completion_tokens": 64,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.436927644499104,
+   "read_tps": 411.6917321186079
+  },
+  {
+   "part": "facts:horse",
+   "seconds": 3.54,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 421,
+   "completion_tokens": 74,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.672444663939242,
+   "read_tps": 401.35332000551045
+  },
+  {
+   "part": "facts:horse",
+   "seconds": 3.38,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 586,
+   "completion_tokens": 60,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.767280410808652,
+   "read_tps": 427.76103294418044
+  },
+  {
+   "part": "facts:brother",
+   "seconds": 5.01,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 428,
+   "completion_tokens": 116,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.557108574568602,
+   "read_tps": 405.63455446908137
+  },
+  {
+   "part": "facts:brother",
+   "seconds": 3.79,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 593,
+   "completion_tokens": 74,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.625276773133688,
+   "read_tps": 438.75360419726974
+  },
+  {
+   "part": "facts:winter",
+   "seconds": 3.48,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 423,
+   "completion_tokens": 74,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.69373555735345,
+   "read_tps": 401.0405492961846
+  },
+  {
+   "part": "facts:winter",
+   "seconds": 4.66,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 588,
+   "completion_tokens": 100,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.76007964879499,
+   "read_tps": 435.3522865660202
+  },
+  {
+   "part": "facts:key",
+   "seconds": 4.19,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 424,
+   "completion_tokens": 95,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.56311378842497,
+   "read_tps": 402.13899131034776
+  },
+  {
+   "part": "facts:key",
+   "seconds": 5.48,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 589,
+   "completion_tokens": 118,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.543940045497667,
+   "read_tps": 389.90777441543884
+  },
+  {
+   "part": "facts:dead",
+   "seconds": 3.78,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 432,
+   "completion_tokens": 80,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.483541652593562,
+   "read_tps": 411.98364176238164
+  },
+  {
+   "part": "facts:dead",
+   "seconds": 8.45,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 597,
+   "completion_tokens": 211,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.505637262753602,
+   "read_tps": 417.7490224117991
+  },
+  {
+   "part": "facts:fear",
+   "seconds": 4.45,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 430,
+   "completion_tokens": 101,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.408988151412764,
+   "read_tps": 404.57263146208703
+  },
+  {
+   "part": "facts:fear",
+   "seconds": 1.44,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 595,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.512207079125403,
+   "read_tps": 417.7411898383063
+  },
+  {
+   "part": "facts:ok-learned",
+   "seconds": 4.3,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 442,
+   "completion_tokens": 96,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.6260906689353,
+   "read_tps": 401.22110771914527
+  },
+  {
+   "part": "facts:ok-learned",
+   "seconds": 5.43,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 607,
+   "completion_tokens": 114,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.599322096941705,
+   "read_tps": 410.7919717326165
+  },
+  {
+   "part": "facts:ok-gap",
+   "seconds": 3.89,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 423,
+   "completion_tokens": 85,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.636696439785997,
+   "read_tps": 397.8601115291732
+  },
+  {
+   "part": "facts:ok-gap",
+   "seconds": 4.3,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 588,
+   "completion_tokens": 88,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.477665924529717,
+   "read_tps": 432.79084087584164
+  },
+  {
+   "part": "facts:ok-plain",
+   "seconds": 4.09,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 424,
+   "completion_tokens": 90,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.35748343693666,
+   "read_tps": 402.40146288574715
+  },
+  {
+   "part": "facts:ok-plain",
+   "seconds": 2.05,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 589,
+   "completion_tokens": 23,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.57704821058858,
+   "read_tps": 424.3311654415507
+  },
+  {
+   "part": "facts:ok-secret",
+   "seconds": 4.57,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 427,
+   "completion_tokens": 105,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.294512095675877,
+   "read_tps": 401.32308536334153
+  },
+  {
+   "part": "facts:ok-secret",
+   "seconds": 3.93,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 592,
+   "completion_tokens": 77,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.37140176174305,
+   "read_tps": 432.1675613366278
+  },
+  {
+   "part": "facts:ok-bought",
+   "seconds": 3.42,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 431,
+   "completion_tokens": 72,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.648535404109538,
+   "read_tps": 397.8349403771056
+  },
+  {
+   "part": "facts:ok-bought",
+   "seconds": 5.5,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 596,
+   "completion_tokens": 118,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.470409190334514,
+   "read_tps": 430.05598935036926
+  },
+  {
+   "part": "facts:page-eyes",
+   "seconds": 2.85,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 421,
+   "completion_tokens": 53,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.57006826705183,
+   "read_tps": 396.87988054988244
+  },
+  {
+   "part": "facts:page-eyes",
+   "seconds": 1.93,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 586,
+   "completion_tokens": 21,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.134557955919412,
+   "read_tps": 438.0391128179922
+  },
+  {
+   "part": "facts:page-same",
+   "seconds": 3.17,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 421,
+   "completion_tokens": 66,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 30.006670713720204,
+   "read_tps": 398.16285506441625
+  },
+  {
+   "part": "facts:page-same",
+   "seconds": 4.93,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 586,
+   "completion_tokens": 109,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.67995119296915,
+   "read_tps": 436.557826145076
+  },
+  {
+   "part": "facts:page-beard",
+   "seconds": 3.16,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 416,
+   "completion_tokens": 63,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.608829161831355,
+   "read_tps": 392.6094761944202
+  },
+  {
+   "part": "facts:page-beard",
+   "seconds": 1.99,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 581,
+   "completion_tokens": 22,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.249377406109495,
+   "read_tps": 431.6056998980532
+  },
+  {
+   "part": "facts:page-age",
+   "seconds": 3.57,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 414,
+   "completion_tokens": 80,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 30.72047286196203,
+   "read_tps": 390.5443090270606
+  },
+  {
+   "part": "facts:page-age",
+   "seconds": 3.63,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 579,
+   "completion_tokens": 71,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.427875849677363,
+   "read_tps": 431.64235251018255
+  },
+  {
+   "part": "facts:page-height",
+   "seconds": 2.17,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 416,
+   "completion_tokens": 35,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.58301865122317,
+   "read_tps": 392.9146191150271
+  },
+  {
+   "part": "facts:page-height",
+   "seconds": 2.19,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 581,
+   "completion_tokens": 22,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.185069474363,
+   "read_tps": 434.34246415824686
+  },
+  {
+   "part": "facts:page-two",
+   "seconds": 2.81,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 415,
+   "completion_tokens": 55,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.685074344619526,
+   "read_tps": 394.942993667892
+  },
+  {
+   "part": "facts:page-two",
+   "seconds": 2.5,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 580,
+   "completion_tokens": 35,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 30.19570368423109,
+   "read_tps": 430.4538502830867
+  },
+  {
+   "part": "facts:page-carried",
+   "seconds": 3.1,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 411,
+   "completion_tokens": 63,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.620570052648176,
+   "read_tps": 394.38742868160665
+  },
+  {
+   "part": "facts:page-carried",
+   "seconds": 3.25,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 576,
+   "completion_tokens": 58,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.738520148629995,
+   "read_tps": 432.6816600267989
+  },
+  {
+   "part": "facts:page-dialogue",
+   "seconds": 3.67,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 412,
+   "completion_tokens": 80,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.711870080146827,
+   "read_tps": 390.4150403879492
+  },
+  {
+   "part": "facts:page-dialogue",
+   "seconds": 1.29,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 577,
+   "completion_tokens": 2,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 24.025178386949523,
+   "read_tps": 435.4031730328278
+  },
+  {
+   "part": "facts:page-near",
+   "seconds": 2.07,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 417,
+   "completion_tokens": 33,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 30.638310909919536,
+   "read_tps": 391.49953950668925
+  },
+  {
+   "part": "facts:page-near",
+   "seconds": 4.01,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 582,
+   "completion_tokens": 83,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.769824797320133,
+   "read_tps": 435.8789686694965
+  },
+  {
+   "part": "facts:page-ilse",
+   "seconds": 3.77,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 415,
+   "completion_tokens": 83,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.814007857081823,
+   "read_tps": 389.7091099857606
+  },
+  {
+   "part": "facts:page-ilse",
+   "seconds": 2.52,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 580,
+   "completion_tokens": 38,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.499630457331975,
+   "read_tps": 428.59195776604423
+  },
+  {
+   "part": "facts:fact-brothers",
+   "seconds": 3.43,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 414,
+   "completion_tokens": 73,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.565267380886876,
+   "read_tps": 392.74832946716066
+  },
+  {
+   "part": "facts:fact-brothers",
+   "seconds": 3.07,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 579,
+   "completion_tokens": 54,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.47050947282263,
+   "read_tps": 429.2308756141206
+  },
+  {
+   "part": "facts:fact-door",
+   "seconds": 3.66,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 413,
+   "completion_tokens": 80,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.874372590906013,
+   "read_tps": 389.4696864553847
+  },
+  {
+   "part": "facts:fact-door",
+   "seconds": 3.73,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 578,
+   "completion_tokens": 72,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.762590938339038,
+   "read_tps": 433.61654981212797
+  },
+  {
+   "part": "facts:fact-home",
+   "seconds": 2.36,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 412,
+   "completion_tokens": 40,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.62620840746216,
+   "read_tps": 391.9375939808808
+  },
+  {
+   "part": "facts:fact-home",
+   "seconds": 3.88,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 577,
+   "completion_tokens": 78,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.607766309361168,
+   "read_tps": 430.9971079839026
+  },
+  {
+   "part": "facts:fact-nets",
+   "seconds": 2.03,
+   "max_tokens": 1800,
+   "thinking_off": true,
+   "prompt_tokens": 415,
+   "completion_tokens": 31,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.541079332568547,
+   "read_tps": 392.6174967183002
+  },
+  {
+   "part": "facts:fact-nets",
+   "seconds": 3.2,
+   "max_tokens": 1100,
+   "thinking_off": true,
+   "prompt_tokens": 580,
+   "completion_tokens": 60,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 30.273083739454453,
+   "read_tps": 436.01855216192536
+  }
+ ]
+}

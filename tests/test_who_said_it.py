@@ -480,8 +480,11 @@ def test_the_card_fits_a_narrow_panel(app, tmp_path):
         tests_tab.run(ed, ct.WHO)
         app.processEvents()
         panel = ed.companion.panel
-        label = panel.tests_label
-        assert label.wordWrap() and label.width() <= panel.width()
+        from src.ui import test_result_card                     # D.15: the cards, not one label
+        assert test_result_card.cards_of(panel)
+        for card in test_result_card.cards_of(panel):
+            assert card.width() <= panel.width()
+            assert all(r.words.wordWrap() for r in card.rows)
     finally:
         ed.close()
 

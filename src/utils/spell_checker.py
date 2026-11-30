@@ -489,16 +489,6 @@ class SpellChecker:
 
         return False
 
-    def check_word_simple(self, word: str) -> bool:
-        """Simple check returning just True/False."""
-        is_correct, _ = self.check_word(word)
-        return is_correct
-
-    def get_reason(self, word: str) -> str:
-        """Get the reason why a word is flagged."""
-        _, reason = self.check_word(word)
-        return reason
-
     def suggest(self, word: str) -> List[str]:
         """Spelling suggestions, most likely first, in the word's case.
         Includes close project words (character / place names)."""

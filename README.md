@@ -41,7 +41,7 @@ Create and manage every aspect of your fictional world:
 - **No AI Required**: The checking and revision tools all work without a model; a model, when set up, improves their judgement
 
 #### AI Agents
-- **General AI Assistant**: Conversational AI that can create worldbuilding elements, answer questions, and provide feedback
+- **Chat** (the General Assistant): Conversational AI that can create worldbuilding elements, answer questions, and provide feedback. Open it with the toolbar's Chat (Ctrl+B)
 - **Chapter Analysis**: Deep analysis of pacing, character development, and consistency
 - **Writing Assistant**: Helps write prose in your style with scene-by-scene guidance
 - **Image Generator**: Generate character portraits and scene visualizations

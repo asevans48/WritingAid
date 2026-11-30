@@ -16,7 +16,8 @@ rewriting a passage does belong in the improve window. tone is separate
 from emotion. tone is more about a passage and emotion is about
 character emotional state." So: **Tone** (C.8), **Who knows what**
 (C.9, the chapter's assumptions included) and **Relationships across
-the book** (C.10, on the server, not built yet).
+the book** (C.10, on the server; built 30 Nov on a character's page,
+🤝 How they see ▸).
 
 **The writer's second answer (28 Nov),** to seven more that were
 offered and four that were left out because the book check has them:
@@ -483,6 +484,10 @@ be built.
 every tier, and its heading names who made it: **Scan**, **You** (T8),
 or the model's short name. The writer learns one card, and can compare
 a scan and a model on the same words.
+*Built in D.15 (29 Nov): each result is a framed card in the
+Companion's Tests view, the name in its head and a chip saying who made
+it; a scan's "A scan: a model reads this better." and its figure fold
+under "why ▸" at the card's foot.*
 
 **T5. A scan only says what it can know.** It names the words that
 suggested its answer. It gives no strength, no motive, no "out of
@@ -554,7 +559,7 @@ nonsense (each the plain result with its sentence).
 | 👁 **Pacing and tension** | Measures: sentence and paragraph length through the passage, the share of dialogue, set beside the chapter's and the manuscript's own averages (and the genre's where set, P.3). No tension without a model: the line says "a model reads this" (T5) | prompt 18, or the tension curve's stored reading |
 | 👁 **Reader engagement** | Scan: where a reader may drift: long paragraphs with no dialogue or action, sentences that look back (the opening scan's), description the Overly descriptive scan nominates | prompt 19, beside the book check's pull |
 | 👁 **Setups and payoffs** | Scan over the open manuscript: a named thing given weight here and never mentioned again ("only here: the brass key"), and one that returns here ("first in chapter 2"); for a series, G.18's promise phrases | prompt 20, with the earlier setups the book check recorded |
-| Relationships across the book (C.10, server) | Where the two appear together, how often they speak to and about each other, and each chapter's C.9 Assumes lines about the other where they were read | on the server (8.3's prompt) |
+| Relationships across the book (C.10, server) | Where the two appear together, how often they speak to and about each other, and each chapter's C.9 Assumes lines about the other where they were read | on the server (prompt 14, built 30 Nov: a job, one request a shared chapter; any model, offered with a rough time) |
 | 🎤 Interview | "Needs a model", with the character's notes | prompt 5 |
 
 ## Measuring C.4 to C.7

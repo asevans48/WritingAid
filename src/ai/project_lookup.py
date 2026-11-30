@@ -809,11 +809,6 @@ PROTOCOL:
 - The lookup tags themselves are stripped before display, so they don't leak into the chat or the manuscript."""
 
 
-def has_lookup_calls(response: str) -> bool:
-    """Cheap check — does this response contain any lookup tag?"""
-    return any(rx.search(response) for rx in _LOOKUP_RX.values())
-
-
 def run_with_lookups(
     llm: 'LLMClient',
     prompt: str,

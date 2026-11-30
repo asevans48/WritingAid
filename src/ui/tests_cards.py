@@ -1,4 +1,5 @@
-"""The Tests tab's results, in the Details side panel (piece C.1).
+"""The Tests tab's results, in the Companion side panel (piece C.1; D.15 draws each as
+a card, ``test_result_card``, under the Companion's Tests view).
 
 Results show under a heading **Tests** above the Companion's other
 sections (Details opens it, D.13c), newest first, each saying what it read
@@ -93,6 +94,7 @@ def install(panel: Any, layout: Any) -> Optional[CollapsibleSection]:
         panel._tests_said = {}                   # (card id, note) → "right" / "wrong" / "kept"…
         panel._tests_status = ""
         panel._tests_ce = None
+        from src.ui import test_result_card; test_result_card.install(panel, section)   # D.15
         return section
     except Exception as e:
         print(f"[tests] no heading in the Companion: {e}")
@@ -132,11 +134,24 @@ def chapter_loaded(ce: Any) -> None:
         chapter = getattr(ce, "chapter", None)
         kept = ct.stored(getattr(ce, "project", None), getattr(chapter, "id", ""))
         panel._tests = [_with_id(dict(r)) for r in kept
-                        if r.get("kind") not in ct.NOT_CARDS]      # C.3: the Critique's arcs
+                        if r.get("kind") not in ct.NOT_CARDS      # C.3: the Critique's arcs
+                        and not r.get("book")]     # L.5: shown when its test is pressed
         panel._tests_status = ""
+        from src.ui import test_result_card; test_result_card._SHOWN["also"].clear()  # L.4: folded
         draw(panel)
     except Exception as e:
         print(f"[tests] {e}")
+
+
+def top(panel: Any) -> List[Dict[str, Any]]:
+    """The results drawn as cards: readings of the same words by two models
+    share one (L.4, ``second_reading.group``)."""
+    try:
+        from src.ai import second_reading
+        return second_reading.group(panel._tests)
+    except Exception as e:
+        print(f"[tests] {e}")
+        return list(panel._tests)
 
 
 def add(ce: Any, res: Dict[str, Any], show: bool = True) -> Dict[str, Any]:
@@ -185,6 +200,7 @@ def reveal(ce: Any) -> None:
         return
     try:
         ce._show_right_panel(panel)
+        from src.ui import companion_views; companion_views.show_tests(panel)   # D.15
         section = panel.tests_section
         if not section.is_open():
             section.set_open(True)
@@ -201,12 +217,13 @@ def draw(panel: Any) -> None:
     label = getattr(panel, "tests_label", None)
     if section is None or label is None or not _alive(label):
         return
-    cards = list(panel._tests)
+    cards = top(panel)                           # L.4: a second reading shares its card
     run = panel._tests_running
     status = panel._tests_status
     if not cards and run is None and not status:
         label.setText("")
         section.hide()
+        from src.ui import test_result_card; test_result_card.draw(panel, "")   # D.15
         return
     ce = _ce(panel)
     text = ce.editor.toPlainText() if ce is not None else ""
@@ -220,9 +237,10 @@ def draw(panel: Any) -> None:
     if len(cards) > SHOWN:
         parts.append(_faint(f"{len(cards) - SHOWN} older result"
                             f"{'s' if len(cards) - SHOWN != 1 else ''} not shown."))
-    label.setText("".join(parts))
+    label.setText("".join(parts))          # D.15: every card's words, kept (hidden) for what reads them
     section.set_count(len(cards) or None)
     section.show()
+    from src.ui import test_result_card; test_result_card.draw(panel, text)    # D.15: the cards
     try:
         from src.ui.ui_kit import relayout
         relayout(label)
@@ -240,7 +258,9 @@ def _running_html(run: Dict[str, Any]) -> str:
                                "(one model at a time). This starts when it ends.")
     return (f"<p style='margin:0 0 8px 0'><b>{_e(ct.TITLES.get(run.get('kind'), ''))}</b> · "
             f"reading {_e(read)} with {_e(run.get('short') or run.get('model') or 'the model')}"
-            f"… {_small_link('cancel', 'Cancel')}{wait}</p>")
+            f"… {_small_link('cancel', 'Cancel')}{wait}"
+            + ("<br>" + _faint(_e(f"A second reading, to show beside {run['beside']}'s."))
+               if run.get("beside") else "") + "</p>")
 
 
 QUOTE_MARKS = '"“”„«»'
@@ -282,17 +302,59 @@ def card_html(panel: Any, res: Dict[str, Any], text: str = "") -> str:
     head = ct.heading(res).split(" · ")
     top = " · ".join([f"<b>{_e(head[0])}</b>"] + [_e(h) for h in head[1:-1]]
                      + [f"<b>{_e(head[-1])}</b>"] if len(head) > 1 else [f"<b>{_e(head[0])}</b>"])
+    pre, body, post = card_lines(panel, res, text)
     out = [f"<div style='margin:0 0 10px 0'>{top} {_faint(_e(res.get('date', '')))}"]
+    out += ["<br>" + line for line in pre + body + post]
+    for other in res.get("_also") or []:          # L.4: the other readings, each headed
+        from src.ui import second_reading_ui as sru
+        p2, b2, a2 = card_lines(panel, other, text)
+        detail = sru.also_detail(other)
+        out.append(f"<br><i>{_e(sru.also_words(other))}</i>"
+                   + (" " + _faint(_e(detail)) if detail else ""))
+        out += ["<br>" + line for line in p2 + b2 + a2]
+    out.append("</div>")
+    return "".join(out)
+
+
+def card_lines(panel: Any, res: Dict[str, Any], text: str = ""):
+    """(before, body, after): a card's lines under its heading. The body is
+    the result module's own lines; D.15's frame (``test_result_card``)
+    draws each as a row."""
+    pre: List[str] = []
     if res.get("notice"):
-        out.append(f"<br><i>{_e(res['notice'])}</i> "
+        pre.append(f"<i>{_e(res['notice'])}</i> "
                    + _small_link(f"retry:{res['_id']}", "Try again") + " · "
                    + _small_link(f"change:{res['_id']}", "Change…"))
-    if text and not ct.is_current(res, text):
-        out.append("<br>" + _faint("The text has changed since this was read."))
+    if res.get("book") or res.get("_earlier"):     # L.5: "From an earlier reading · …"
+        from src.ai import read_for_tests
+        pre.append(_faint(_e(read_for_tests.headed(res))))
+    if text and not ct.is_current(res, text):      # L.5: never shown as current
+        pre.append(_faint("From before your changes. The text has changed since this was "
+                          "read.") + " " + _small_link(f"retry:{res['_id']}", "Read again"))
     if res.get("empty"):
-        out.append(f"<br>{_e(res['empty'])}")
+        pre.append(_e(res['empty']))
+    body = _body_lines(panel, res, text)
+    if res.get("_marks"):                         # L.4: differs · two models say
+        from src.ui import second_reading_ui
+        body = second_reading_ui.mark_lines(res, body)
+    post: List[str] = []
+    if res.get("dropped"):
+        n = res["dropped"]
+        post.append(_faint(f"{n} dropped: quote not in the text"))
+    said = panel._tests_said.get((res["_id"], "status"))
+    if said:
+        post.append(_faint(_e(said)))
+    if res.get("by") == ct.MODEL and not res.get("_under"):
+        from src.ui import second_reading_ui      # L.4: Ask another model ▾
+        another = second_reading_ui.link(res)
+        if another:
+            post.append(another)
+    return pre, body, post
+
+
+def _body_lines(panel: Any, res: Dict[str, Any], text: str = "") -> List[str]:
     kind, by = res.get("kind"), res.get("by")
-    body = []
+    body: List[str] = []
     if by == ct.NEEDS:
         body += _needs_lines(res)
     elif kind == ct.EMOTION and by == ct.SCAN:
@@ -349,16 +411,7 @@ def card_html(panel: Any, res: Dict[str, Any], text: str = "") -> str:
     elif kind == ct.SETUPS:                      # C.18
         from src.ui import setups_card
         body += setups_card.lines(panel, res, text)
-    for line in body:
-        out.append("<br>" + line)
-    if res.get("dropped"):
-        n = res["dropped"]
-        out.append("<br>" + _faint(f"{n} dropped: quote not in the text"))
-    said = panel._tests_said.get((res["_id"], "status"))
-    if said:
-        out.append("<br>" + _faint(_e(said)))
-    out.append("</div>")
-    return "".join(out)
+    return body
 
 
 def _needs_lines(res: Dict[str, Any]) -> List[str]:
@@ -548,6 +601,9 @@ def _on_link(panel: Any, href: str) -> None:
     elif what == "retry" and ce is not None:
         from src.ui import tests_tab
         tests_tab.retry(ce, res)
+    elif what == "another":                      # L.4: Ask another model ▾
+        from src.ui import second_reading_ui
+        second_reading_ui.offer(panel, res)
     elif what == "change" and ce is not None:
         from src.ui import tests_tab
         tests_tab.open_change(ce)
@@ -655,6 +711,13 @@ def score(panel: Any, res: Dict[str, Any], note: str, right: bool,
     if not ct.answer(project, res, right, intended=intended, note=note):
         return False
     panel._tests_said[key] = "meant" if intended else ("right" if right else "wrong")
+    # L.4: a note two models made counts once for each, under each name
+    for other, other_note in (res.get("_twins") or {}).get(note, []):
+        okey = (other.get("_id"), other_note)
+        if panel._tests_said.get(okey) in ("right", "wrong", "meant"):
+            continue
+        if ct.answer(project, other, right, intended=intended, note=other_note):
+            panel._tests_said[okey] = panel._tests_said[key]
     draw(panel)
     return True
 

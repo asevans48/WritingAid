@@ -438,9 +438,15 @@ def test_a_models_reading_is_drawn_kept_and_scored_once(app, tmp_path, monkeypat
         ed.close()
 
 
-def test_the_scans_notes_count_under_scan_and_copy_for_a_reader(app, tmp_path):
+def test_the_scans_notes_count_under_scan_and_copy_for_a_reader(app, tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QApplication
     from src.data import check_outcomes as co
+    from src.ui import analysis_menu
+    # This editor has no main window. An earlier test's main window waiting
+    # to be deleted (deleteLater) is still a top-level window, and the link
+    # would find it among them (8.1b: seen when the new test file changed
+    # which tests share a worker; L.2 saw the same in test_hook_opening).
+    monkeypatch.setattr(analysis_menu, "main_window_of", lambda w: None)
     from src.ui import tests_cards, tests_tab
     p = _project(tmp_path)
     ed = _editor(app, p)

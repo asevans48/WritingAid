@@ -16,15 +16,28 @@ test has been run):
   Cancel, and a failed model's plain result with Try again · Change…;
 * ``tests_true_story``: Write ▸ Tests in a Journalism project: the
   character tests hidden, and why.
+* ``tests_results_many`` (D.15): six results as cards, one of them a test
+  under way and one "needs a model": the newest open, the next two folded
+  to a line, three behind Earlier (3) ▸.
+* ``companion_results`` (D.19): the Companion's Results view with Review's
+  cards (a stand-in model's Writing hints, open, with Go to and Open in the
+  Critique ▸; the style issues, folded) above two tests.
+* ``second_reading_novel`` (L.4): one Emotion card read by two stand-in models,
+  the larger first, the other under Also read by, its differs and two models
+  say, and Ask another model ▾. Drawn, not counted.
+* ``read_once_novel`` (L.5): no model; Tone shows the stand-in box's stored
+  reading of the scene ("From an earlier reading · critic, …") above the
+  scan, and Hook and opening's stored reading "from before your changes"
+  with Read again. Drawn, not counted.
 
 ``write_tests`` (Write with the Tests tab shown) is one of the harness's
 ``RIBBON_SCREENS``.
 
-Added by C.2 (drawn, not counted: the AI Assistant is counted as
+Added by C.2 (drawn, not counted: Chat is counted as
 "assistant" in its General mode, and the interview's panel shows only in
 the Interview mode):
 
-* ``interview_novel``: Write ▸ Tests beside the AI Assistant in Interview
+* ``interview_novel``: Write ▸ Tests beside Chat in Interview
   mode with Mara, as she is at the end of chapter 2: a stand-in model's
   answers (no model is run), one marked "this goes against", one saved to
   her page, an out-of-character answer, and one under way with Cancel;
@@ -209,10 +222,24 @@ SCREENS: Dict[str, Tuple[str, str]] = {
                                   "model's results, a run under way, a failed model (C.1)"),
     "tests_true_story": ("page", "Write ▸ Tests in a Journalism project: the character tests "
                                  "hidden, and why (C.1)"),
-    "interview_novel": ("page", "The AI Assistant in Interview mode beside Write ▸ Tests: a "
+    "tests_results_many": ("page", "Write ▸ Tests with the Companion on Tests: six results as "
+                                   "cards, one running and one needing a model; the newest "
+                                   "open, two folded, three behind Earlier (D.15)"),
+    "second_reading_novel": ("page", "Write ▸ Tests with the Companion on Results: Emotion "
+                                     "read by two stand-in models on one card, the larger "
+                                     "first, the other under Also read by, differs and two "
+                                     "models say, and Ask another model ▾ (L.4)"),
+    "read_once_novel": ("page", "Write ▸ Tests with no model: Tone shows the server's "
+                                "stored reading of the scene, headed From an earlier "
+                                "reading, above the scan; Hook and opening's reading from "
+                                "before your changes, with Read again (L.5)"),
+    "companion_results": ("page", "Write with the Companion on Results: Review's cards (a "
+                                  "stand-in model's Writing hints, the style issues) above two "
+                                  "tests (D.19)"),
+    "interview_novel": ("page", "Chat in Interview mode beside Write ▸ Tests: a "
                                 "stand-in model's answers, a fact check, Save to their page "
                                 "(C.2)"),
-    "interview_no_model": ("page", "The AI Assistant in Interview mode with no model: the plain "
+    "interview_no_model": ("page", "Chat in Interview mode with no model: the plain "
                                    "line, the character's notes and lines (C.2)"),
     "who_said_it_novel": ("page", "Write ▸ Tests with Details open on Tests: Who said it? by a "
                                   "stand-in model, your score and the scan's (C.4)"),
@@ -1395,7 +1422,7 @@ def _select_all(ed: Any) -> None:
 
 
 def _interview(h: Any, name: str):
-    """C.2: Write ▸ Tests and the AI Assistant side by side, in Interview."""
+    """C.2: Write ▸ Tests and Chat side by side, in Interview."""
     from PyQt6.QtWidgets import QApplication, QSplitter
     from src.ai import character_interview as ci
     from src.ai import character_tests as ct
@@ -1463,6 +1490,149 @@ def _interview(h: Any, name: str):
     return split, chat
 
 
+HINTS_REPLY = """## What is working
+The opening image, “She pressed them flat against the rail”, holds the scene still.
+
+## Hints
+- “I must ask you, most earnestly, to leave me be” sounds formal for Mara here.
+- Let Jonah's “I only meant to help” land before he steps back.
+- One more sense at the rail: the cold, the smell of the water.
+- The boat could be named once.
+- Mara's shaking hands could return at the end.
+- Keep the quiet last line."""
+
+
+def _results(h: Any, name: str):
+    """D.19: Review's cards in the Companion's Results view, above two tests
+    (no model is run: the Writing hints card is drawn from a stand-in reply,
+    as it lands when the Critique's report comes back)."""
+    from types import SimpleNamespace
+    from PyQt6.QtWidgets import QApplication
+    from src.ai import character_tests as ct
+    from src.ai.analysis_reports import AnalysisKind, ITEMS
+    from src.ai.chapter_analysis_agent import ReportSection
+    from src.ui import review_cards, tests_tab
+    app = QApplication.instance()
+    p = _novel()
+    chapter = p.manuscript.chapters[1]
+    ed = _editor(h, p, chapter)
+    ed.editor.setPlainText(PIER + "It was very, very cold. The rope was coiled by Jonah, and "
+                                  "the rope was dropped by Mara in the end.\n")
+    _select_all(ed)
+    ct.set_session(None)
+    for kind in (ct.PERSONALITY, ct.EMOTION):
+        tests_tab.run(ed, kind)
+    review_cards.style_issues(ed)
+    section = ReportSection(report_type=AnalysisKind.HINTS, chapter_title=chapter.title,
+                            narrative=HINTS_REPLY, summary="What is working")
+    report = SimpleNamespace(chapters=[SimpleNamespace(sections=[section])], has_llm=True,
+                             stopped=False)
+    label, kinds = ITEMS["hints"]
+    run = review_cards._new(review_cards.ANALYZE, ed, key="hints", title=label,
+                            read=f"“{chapter.title}”", kinds=list(kinds),
+                            chip="Cydonia 24B")
+    panel = ed.companion.panel
+    review_cards.add(panel, review_cards.from_report(None, report, None, run, ed))
+    review_cards.reveal(ed)
+    h._settle(app)
+    return ed, ed
+
+
+SECOND_FIRST = ("CHARACTER: Mara\nFELT: fear | 4\nALSO: anger\nSHOWN BY: \"hands would not "
+                "stop shaking\" [1]\nHELD BACK: grief | \"watched the black water\"\n"
+                "TOLD OR SHOWN: SHOWN\nEND\nCHARACTER: Jonah\nFELT: tenderness | 2\n"
+                "SHOWN BY: \"I only meant to help\" [3]\nTOLD OR SHOWN: SHOWN\nEND")
+SECOND_OTHER = ("CHARACTER: Mara\nFELT: anger | 2\nSHOWN BY: \"hands would not stop "
+                "shaking\" [1]\nTOLD OR SHOWN: SHOWN\nEND\nCHARACTER: Jonah\nFELT: "
+                "tenderness | 2\nSHOWN BY: \"I only meant to help\" [3]\nTOLD OR SHOWN: "
+                "SHOWN\nEND")
+
+
+def _second(h: Any, name: str):
+    """L.4: one test on the same words read by two models (no model is run:
+    both readings are drawn as they would land), with a task server set up so
+    Ask another model ▾ shows."""
+    from PyQt6.QtWidgets import QApplication
+    from src.ai import character_prompts as cp
+    from src.ai import character_tests as ct
+    from src.ai import second_reading as sr
+    from src.ui import test_result_card, tests_cards, tests_tab
+    app = QApplication.instance()
+    p = _novel()
+    ed = _editor(h, p, p.manuscript.chapters[1])
+    _select_all(ed)
+    passage = tests_tab.passage_of(ed)
+    chapter = p.manuscript.chapters[1]
+
+    def reading(reply, model, **more):
+        got = cp.parse_emotion(reply, passage, ["Mara", "Jonah"])
+        return ct.result(ct.EMOTION, ct.MODEL, passage, chapter, model=model,
+                         items=[ct._shift(dict(c), passage.start) for c in got["characters"]],
+                         **more)
+    servers = ct.task_servers
+    ct.task_servers = lambda: [("fast on 127.0.0.1:4000", "server:http://127.0.0.1:4000|fast")]
+    sr.forget()
+    try:
+        first = reading(SECOND_FIRST, "mlx-community/gemma-3-12b-it-4bit", compact=True)
+        tests_cards.add(ed, first, show=False)
+        other = reading(SECOND_OTHER, "critic", second=True, size="large")
+        test_result_card._SHOWN["also"].add(sr.group_key(other))
+        tests_cards.add(ed, other, show=False)
+        tests_cards.reveal(ed)
+        h._settle(app)
+    finally:
+        ct.task_servers = servers
+        sr.forget()
+    return ed, ed
+
+
+def _read_once(h: Any, name: str):
+    """L.5: with no model, the server's stored readings (made by the book's
+    read for the Tests tab; no model is run: a stand-in answers as the box
+    would) are shown above the plain result; one whose words changed says so."""
+    from PyQt6.QtGui import QTextCursor
+    from PyQt6.QtWidgets import QApplication
+    from src.ai import character_tests as ct
+    from src.ai import read_for_tests as rft
+    from src.ui import tests_cards, tests_tab
+    app = QApplication.instance()
+    p = _novel()
+    chapter = p.manuscript.chapters[1]
+    chapter.content = TONE_PIER
+    p.save_project(p.project_path)
+
+    class _Box:                                       # a stand-in for the box's critic
+        model = "critic"
+
+        def generate_text(self, prompt, system_prompt="", **kw):
+            if kw.get("task_type") == "character_tone":
+                return TONE_REPLY
+            if kw.get("task_type") == "character_hook":
+                first = TONE_PIER.split(".")[0].split()[:6]
+                return (f"HOOK: \"{' '.join(first)}\" [1] | IMAGE\nPROMISES: a quiet "
+                        "story by the sea\nPULL: 3\nWAITING: NONE\nENDING: NONE\n")
+            return "nothing"
+    got = rft.read_chapter(_Box(), p, chapter, chapter.content)
+    rft.keep(p, chapter.id, "critic", got, chapter.content, "large")
+    ed = _editor(h, p, chapter)
+    real_choice = ct.choice
+    ct.choice = lambda: None
+    try:
+        hook = next((r for r in rft.book_readings(p, chapter.id) if r["kind"] == ct.HOOK),
+                    None)
+        if hook is not None:                          # as if its words had changed since
+            tests_cards.add(ed, dict(hook, fingerprint="changed", _earlier=True), show=False)
+        c = QTextCursor(ed.editor.document())
+        c.setPosition(20)
+        ed.editor.setTextCursor(c)
+        tests_tab.run(ed, ct.TONE)
+    finally:
+        ct.choice = real_choice
+    tests_cards.reveal(ed)
+    h._settle(app)
+    return ed, ed
+
+
 def build(h: Any, name: str):
     """(window, focus) for one screen; ``h`` is the harness module."""
     from PyQt6.QtWidgets import QApplication
@@ -1472,6 +1642,12 @@ def build(h: Any, name: str):
     app = QApplication.instance()
     if name.startswith("interview_"):
         return _interview(h, name)
+    if name == "companion_results":                  # D.19
+        return _results(h, name)
+    if name == "second_reading_novel":               # L.4
+        return _second(h, name)
+    if name == "read_once_novel":                    # L.5
+        return _read_once(h, name)
     if name.startswith("who_knows_"):                # C.9 (before C.4's "who_")
         return _knows(h, name)
     if name.startswith("who_"):
@@ -1513,13 +1689,17 @@ def build(h: Any, name: str):
     p = _novel()
     ed = _editor(h, p, p.manuscript.chapters[1])
     _select_all(ed)
-    if name == "tests_results_novel":
+    if name in ("tests_results_novel", "tests_results_many"):
         ct.set_session(None)
         for kind in (ct.VOICE, ct.PERSONALITY, ct.EMOTION):
             tests_tab.run(ed, kind)
         tests_tab.run(ed, ct.TEST, character=p.characters[0], emotion="fear")
         h._settle(app)
-        return ed, ed
+        if name == "tests_results_novel":
+            return ed, ed
+    # tests_results_many (D.15) goes on: the stand-in's three below make six
+    # results (the failed model's plain card takes the scan's place), one
+    # running and one "needs a model": the newest open, two folded, Earlier (3).
     # tests_model_novel: a stand-in's results, drawn as they would land (no model is run)
     passage = tests_tab.passage_of(ed)
     chapter = p.manuscript.chapters[1]

@@ -73,18 +73,6 @@ class ProjectSummarizer:
         current_hash = self.compute_source_hash(project)
         return project.ai_summary.needs_update(current_hash)
 
-    async def generate_summary_async(self, project) -> dict:
-        """Generate condensed summaries of project data (async version).
-
-        Args:
-            project: WriterProject instance
-
-        Returns:
-            Dictionary with summary fields
-        """
-        # For now, delegate to sync version
-        return self.generate_summary(project)
-
     def generate_summary(self, project) -> dict:
         """Generate condensed summaries of project data.
 

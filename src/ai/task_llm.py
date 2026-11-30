@@ -114,11 +114,22 @@ def _build_cloud_llm(provider_name: str,
         return None
     model = model_override or cfg.get_model(name)
     try:
-        return LLMClient(provider=provider, api_key=api_key,
-                          model=model)
+        llm = LLMClient(provider=provider, api_key=api_key,
+                         model=model)
     except Exception as e:
         print(f"[task_llm] Could not build cloud LLM '{name}': {e}")
         return None
+    return kept_home(llm)
+
+
+def kept_home(llm):
+    """L.6: for a project kept on the writer's own machines, an online model
+    is never used: the model at home is, and the writer is told (else None,
+    the plain result). Any other model, or an unticked project, unchanged."""
+    from src.ai import own_machines
+    if llm is not None and own_machines.is_online(llm) and own_machines.kept():
+        return own_machines.instead(own_machines.name_of(llm))
+    return llm
 
 
 def _default_chain(task: str):
@@ -179,17 +190,21 @@ def build_task_llm_override(task: str, fallback=None) -> Optional["LLMClient"]:
                                   model_override=spec.get("model"))
     if kind == "server":
         from src.ai import task_server
-        return task_server.build(spec, task, fallback or _default_chain(task))
+        # The notice names the task whose setting holds the server (L.1):
+        # General's server, reached through an empty task, is General's.
+        holder = "general" if (res or {}).get("source") == "general" else task
+        return task_server.build(spec, holder, fallback or _default_chain(holder))
     return None
 
 
-def build_llm_from_spec(spec_str: str, fallback=None) -> Optional["LLMClient"]:
+def build_llm_from_spec(spec_str: str, fallback=None, task: str = "") -> Optional["LLMClient"]:
     """Build an ``LLMClient`` straight from a model spec string
     (``trained:<name>``, ``mlx:<id>``, ``hf:<id>``, ``local:<id>``,
     ``cloud:<provider>[:<model>]``, ``server:<address>|<model>``). ``None``
     for an empty or unresolvable spec. ``fallback``: what a server spec
     hands over to when the server doesn't answer (default: the default
-    model)."""
+    model). ``task``: the task whose setting holds the spec, named in the
+    notice when a server doesn't answer (L.1)."""
     try:
         from src.config.creativeos_config import (
             parse_task_model_spec, load_trained_models,
@@ -210,7 +225,7 @@ def build_llm_from_spec(spec_str: str, fallback=None) -> Optional["LLMClient"]:
                                 model_override=spec.get("model"))
     if kind == "server":
         from src.ai import task_server
-        return task_server.build(spec, "", fallback or build_default_llm)
+        return task_server.build(spec, task, fallback or build_default_llm)
     return None
 
 
@@ -223,7 +238,8 @@ def build_critique_llm(spec_override: str = "") -> Optional["LLMClient"]:
     task → ``None`` (caller uses the global default model).
     """
     if spec_override:
-        llm = (build_llm_from_spec(spec_override, fallback=lambda: build_critique_llm(""))
+        llm = (build_llm_from_spec(spec_override, fallback=lambda: build_critique_llm(""),
+                                   task="critique")
                if _is_server(spec_override) else build_llm_from_spec(spec_override))
         if llm is not None:
             return llm
@@ -232,7 +248,7 @@ def build_critique_llm(spec_override: str = "") -> Optional["LLMClient"]:
         cfg = get_creativeos_config()
         if (cfg.get("model_for_critique", "") or "").strip():
             spec = cfg.get("model_for_critique", "")
-            llm = (build_llm_from_spec(spec, fallback=_critique_rest)
+            llm = (build_llm_from_spec(spec, fallback=_critique_rest, task="critique")
                    if _is_server(spec) else build_llm_from_spec(spec))
             if llm is not None:
                 return llm

@@ -1,4 +1,5 @@
-"""**Details** beside the ribbon's tab names (pieces D.13c and its follow-up).
+"""**Companion** beside the ribbon's tab names (pieces D.13c and its follow-up;
+called Details until D.15).
 
 The writer's answer (27 Nov), after the "Where you left off" line had moved
 onto the ribbon: "Move the blue box to a button next to Draft in the bar
@@ -27,8 +28,11 @@ from typing import Any, Optional
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QSizePolicy, QToolButton
 
-DETAILS = "Details"
-TIP = ("Details: show or hide the side panel (Companion, Feedback, Planner), "
+DETAILS = "Details"              # the blue line's own button (shown only without a ribbon)
+# D.15 (the writer, 29 Nov: one name): the ribbon's button says Companion, as
+# the panel's tab does. Its place, object name and what it opens are as before.
+COMPANION = "Companion"
+TIP = ("Companion: show or hide the side panel (Companion, Feedback, Planner), "
        "opening on Where you left off.")
 
 
@@ -75,7 +79,7 @@ def _install(ce: Any) -> Optional[QToolButton]:
 
     btn = QToolButton(ribbon.strip)
     btn.setObjectName("writeRibbonDetails")
-    btn.setText(DETAILS)
+    btn.setText(COMPANION)
     btn.setCheckable(True)
     btn.setAutoRaise(True)
     btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -83,7 +87,7 @@ def _install(ce: Any) -> Optional[QToolButton]:
     btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
     btn.setStyleSheet(_style())
     btn.setToolTip(TIP)
-    btn.setAccessibleName(DETAILS)
+    btn.setAccessibleName(COMPANION)
     btn.setAccessibleDescription(TIP.split(": ", 1)[1])
 
     def clicked(_=False):

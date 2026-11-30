@@ -9,6 +9,9 @@
 * **A true story** is a tick, shown for the kinds where it is a choice
   (Novel, Video series, Podcast); Editorial series and Journalism always
   are (F.0 §9, question 2).
+* **Keep this project on my own machines** (L.6), a tick: no text of this
+  project goes to an online model (``own_machines``); stored in the
+  project's own side file only when ticked.
 * **Words** shows the words in use. **Change…** (a link) opens the list in
   place: each word's singular and plural, saved as typed, and **Reset**.
 
@@ -93,6 +96,13 @@ class KindRow(QWidget):
         self.own_line.setStyleSheet("color: #666;")
         self.own_line.setVisible(False)
         lay.addWidget(self.own_line)
+        # L.6: never to an online model, whatever a task is set to (a side
+        # file, <project>.private.json, written only when ticked).
+        from src.ai import own_machines
+        self.home_box = QCheckBox(own_machines.TICK)
+        self.home_box.setToolTip(own_machines.TICK + ". " + own_machines.TIP)
+        self.home_box.toggled.connect(self._home_toggled)
+        lay.addWidget(self.home_box)
 
         words_head = self.words_head = QLabel("Words")
         words_head.setStyleSheet(bold)
@@ -165,6 +175,9 @@ class KindRow(QWidget):
         self.true_box.setVisible(pk.offers_true_story(kind))
         self.true_box.setChecked(bool(p is not None and pk.true_story(p)))
         self.true_box.setEnabled(p is not None)
+        from src.ai import own_machines
+        self.home_box.setChecked(bool(p is not None and own_machines.kept(p)))
+        self.home_box.setEnabled(p is not None)
         text = pk.about(kind)
         stored = pk.stored_kind(p) if p is not None else None
         if stored and stored not in pk.KINDS:        # from a newer app: kept as it is
@@ -260,6 +273,17 @@ class KindRow(QWidget):
             return
         pk.set_true_story(self.project, on)
         self.changed.emit()
+
+    def _home_toggled(self, on: bool) -> None:
+        if self._filling or self.project is None:
+            return
+        from src.ai import own_machines
+        if not own_machines.set_kept(self.project, on):
+            self._filling = True
+            try:
+                self.home_box.setChecked(own_machines.kept(self.project))
+            finally:
+                self._filling = False
 
     def _word_typed(self, key: str, which: str = "one") -> None:
         if self._filling or self.project is None:

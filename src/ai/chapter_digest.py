@@ -32,6 +32,7 @@ KEY = "digest"
 VERSION = 1
 MAX_WORDS = 3500
 MAX_WORDS_COMPACT = 1500
+REPLY_LARGE = 1800           # 8.3: tokens for a large model's outline of a whole chapter
 
 SYSTEM = ("You are a developmental editor making a reverse outline of a novel, one chapter "
           "at a time. You record what the text does; you do not praise, judge the writer or "
@@ -63,9 +64,10 @@ ASK = (
 _LINE = re.compile(r"^\W*(SCENE|SLIP|SETUP|PAYOFF|CHANGE|READER)\W*\|(.+)$", re.I | re.M)
 
 
-def build_prompt(chapter: Any, text: str, compact: bool = False) -> str:
+def build_prompt(chapter: Any, text: str, compact: bool = False,
+                 cap: Optional[int] = None) -> str:
     words = text.split()
-    cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
+    cap = cap or (MAX_WORDS_COMPACT if compact else MAX_WORDS)
     excerpt = " ".join(words[:cap]) if len(words) > cap else text
     title = getattr(chapter, "title", "") or "this chapter"
     return f"CHAPTER ({title}):\n{excerpt}\n\n{ASK}"
@@ -125,8 +127,17 @@ def parse(reply: str, text: str) -> Dict[str, Any]:
 
 def read_chapter(llm: Any, chapter: Any, text: str, compact: bool = False) -> Dict[str, Any]:
     """The chapter's digest. Raises when the model fails or gives no scene."""
-    reply = llm.generate_text(build_prompt(chapter, text, compact), SYSTEM,
-                              max_tokens=900, temperature=0.2) or ""
+    from src.ai import context_budget          # L.7: fewer words only when they don't fit
+    from src.ai.model_profile import chapter_words   # 8.3: the whole chapter when large
+    start = chapter_words(llm, compact, MAX_WORDS_COMPACT, MAX_WORDS)
+    # 8.3: a whole chapter has more scenes to list; 900 tokens cut off 3 of 6
+    # outlines of a 4,000-word chapter on the box, so a large model gets more.
+    reply_tokens = REPLY_LARGE if start > MAX_WORDS else 900
+    prompt, cap = context_budget.shrink_size(
+        llm, lambda n: build_prompt(chapter, text, compact, cap=n), SYSTEM, start, reply_tokens,
+        least=150,
+        actual=len(text.split()))
+    reply = llm.generate_text(prompt, SYSTEM, max_tokens=reply_tokens, temperature=0.2) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     try:
@@ -138,6 +149,14 @@ def read_chapter(llm: Any, chapter: Any, text: str, compact: bool = False) -> Di
     if not found["scenes"]:
         raise RuntimeError("the model's outline couldn't be read")
     found["model"] = str(getattr(llm, "model", "") or "")
+    try:                                          # L.5: which reading a small model is given
+        from src.ai import model_profile
+        found["size"] = model_profile.size(llm)
+    except Exception:
+        pass
+    total = len(text.split())
+    if cap < min(start, total):
+        found["read"] = f"read the first {cap:,} of {total:,} words"
     return found
 
 

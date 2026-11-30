@@ -149,21 +149,6 @@ class StrengthenElementWorker(QThread):
         }
         return fields_map.get(self.element_type, ["description", "notes"])
 
-    def _get_primary_field(self) -> str:
-        """Get the primary text field for RAG enrichment."""
-        primary_map = {
-            "character": "backstory",
-            "faction": "description",
-            "place": "description",
-            "culture": "description",
-            "technology": "description",
-            "myth": "description",
-            "magic_system": "description",
-            "flora": "description",
-            "fauna": "description",
-        }
-        return primary_map.get(self.element_type, "description")
-
     def _get_chapter_texts(self) -> dict:
         # All manuscripts (main + novellas): worldbuilding and characters
         # are shared across the universe, so analysis reads every book.

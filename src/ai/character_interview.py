@@ -194,18 +194,26 @@ def ask(llm: Any, project: Any, character: Any, scope: Optional[str], point: str
     m = material(project, character, scope, point, compact)
     ooc = cp.is_ooc(question)
     p = cp.PROMPTS["interview"]
-    reply = llm.generate_text(prompt=cp.ooc_question(question) if ooc else question,
-                              system_prompt=system_for(m, ooc), max_tokens=p.max_tokens,
+    asked = cp.ooc_question(question) if ooc else question
+    from src.ai import chat_fit                 # L.7: shortened only when it does not fit
+    system, history = chat_fit.fit_history(llm, asked, system_for(m, ooc), history_for(turns, ooc),
+                                           p.max_tokens, "interview")
+    reply = llm.generate_text(prompt=asked,
+                              system_prompt=system, max_tokens=p.max_tokens,
                               temperature=p.temperature, task_type="character_interview",
-                              conversation_history=history_for(turns, ooc))
+                              conversation_history=history)
     reply = reply if isinstance(reply, str) else str(reply or "")
     if reply.startswith(FAILED):
         raise RuntimeError(reply[len(FAILED):].strip() or "no answer")
     answer = cp.parse_interview(reply, character.name)
     model = ct.model_name(llm)
-    return {"question": question, "answer": answer, "ooc": ooc, "model": model,
-            "short": ct.short_name(model), "date": _now(), "compact": compact,
-            "against": [] if ooc else check(project, character, scope, point, answer)}
+    out = {"question": question, "answer": answer, "ooc": ooc, "model": model,
+           "short": ct.short_name(model), "date": _now(), "compact": compact,
+           "against": [] if ooc else check(project, character, scope, point, answer)}
+    fitted = chat_fit.take_lines("interview")
+    if fitted:                                  # L.7: only when the request was shortened
+        out["fitted"] = " ".join(fitted)
+    return out
 
 
 def check(project: Any, character: Any, scope: Optional[str], point: str,

@@ -49,6 +49,7 @@ class CompanionPanel(QWidget):
     note_dismissed = pyqtSignal(object)         # companion.Note
     note_fix_requested = pyqtSignal(object)     # companion.Note → Suggestions
     reader_pass_requested = pyqtSignal()
+    reader_again_requested = pyqtSignal()       # P.7: Read again (a kept reading was shown)
     overdescribed_requested = pyqtSignal()      # check this chapter (with the model if any)
     expand_requested = pyqtSignal(object)       # overdescription.Flag → Expand dialog
     ask_requested = pyqtSignal(object)          # companion.Note
@@ -261,6 +262,7 @@ class CompanionPanel(QWidget):
         layout.addStretch()
         self._apply_collapsed()
         self._update_note_buttons()
+        from src.ui import companion_views; companion_views.install(self, outer, layout)   # D.15: three views
 
     # ── Sections ─────────────────────────────────────────────────────
 
@@ -288,14 +290,16 @@ class CompanionPanel(QWidget):
                 section.header.setChecked(is_open)       # saves, like a click
 
     def open_section(self, key: str) -> None:
+        from src.ui import companion_views; companion_views.show_for(self, key)   # D.15: its view
         section = self.sections.get(key)
         if section is not None and not section.is_open():
             section.header.setChecked(True)
 
     def show_left_off(self) -> None:
-        """Details (D.13c): "Where you left off" open and in view, at the
+        """Companion (Details until D.15; D.13c): "Where you left off" open and in view, at the
         top. Opened for now, not remembered: the writer's own open or
         closed choice for the section is kept as it was."""
+        from src.ui import companion_views; companion_views.show_for(self, "left_off")   # D.15
         section = self.sections.get("left_off")
         if section is not None and not section.is_open():
             section.set_open(True)
@@ -377,6 +381,7 @@ class CompanionPanel(QWidget):
         self.ask_btn.setEnabled(note is not None)
         self.dismiss_btn.setEnabled(note is not None)
         self.act_btn.setVisible(note is not None and bool(note.action))
+        from src.ui import companion_views; companion_views.fit_notes(self)   # D.15: no empty box
 
     def _go_to_note(self):
         note = self._current_note()
@@ -411,10 +416,12 @@ class CompanionPanel(QWidget):
     def set_reader_busy(self, busy: bool) -> None:
         self.reader_btn.setEnabled(not busy)
         if busy:
+            from src.ui import companion_views; companion_views.fit_reader(self, True)   # D.15
             self.reader_view.setHtml("<i>Reading…</i>")
 
     def set_reader_report(self, report, error: str = "") -> None:
         self.reader_btn.setEnabled(True)
+        from src.ui import companion_views; companion_views.fit_reader(self, True)   # D.15
         from datetime import datetime
         self.reader_report = report
         self.reader_time = datetime.now().isoformat(timespec="seconds") if report else ""
@@ -430,6 +437,12 @@ class CompanionPanel(QWidget):
             return f"<a href='{href}'>“{html.escape(q)}”</a> — {html.escape(note)}"
 
         parts = []
+        if getattr(report, "source", ""):           # P.7: a kept reading, and whose
+            parts.append(f"<p style='color:{PALETTE['ink_faint']}'>{html.escape(report.source)}"
+                         " · <a href='again:'>Read again</a></p>")
+        if getattr(report, "hooks", None):
+            parts.append("<b>Where a reader is hooked</b><ul>"
+                         + "".join(f"<li>{quote(q, w)}</li>" for q, w in report.hooks) + "</ul>")
         if report.dips:
             parts.append("<b>Where attention dips</b><ul>"
                          + "".join(f"<li>{quote(q, w)}</li>" for q, w in report.dips) + "</ul>")
@@ -448,6 +461,8 @@ class CompanionPanel(QWidget):
         s = url.toString()
         if s.startswith("jump:"):
             self.jump_requested.emit(QUrl.fromPercentEncoding(s[5:].encode()))
+        elif s.startswith("again:"):
+            self.reader_again_requested.emit()
 
     # ── Story memory ─────────────────────────────────────────────────
 
@@ -735,6 +750,7 @@ class CompanionController(QObject):
         self.panel.note_action.connect(self._on_note_action)
         self.panel.note_dismissed.connect(self._on_note_dismissed)
         self.panel.reader_pass_requested.connect(self.run_reader_pass)
+        self.panel.reader_again_requested.connect(lambda: self.run_reader_pass(again=True))
         self.panel.ask_requested.connect(self.ask_about_note)
         self.panel.note_fix_requested.connect(self.suggest_note_fix)
         self.panel.overdescribed_requested.connect(self.check_overdescribed)
@@ -785,6 +801,7 @@ class CompanionController(QObject):
         from src.ui import heard_notes; heard_notes.chapter_loaded(self)   # marks (6.2)
         self._quick_overdescribed(text)
         from src.ui import tests_cards; tests_cards.chapter_loaded(self.ce)   # C.1: kept readings
+        from src.ui import review_cards; review_cards.chapter_loaded(self.ce)   # D.19: Review's cards
         if self.project is None or self.chapter is None:
             return
         before = cs.mark_opened(self.project, self.chapter.id)
@@ -830,7 +847,7 @@ class CompanionController(QObject):
             print(f"[habit] {e}")
 
     def open_panel(self) -> None:
-        """Details: show the Companion tab, or hide the panel if it's showing.
+        """Companion (Details until D.15): show the Companion tab, or hide the panel if it's showing.
         D.13c: the whole panel, on "Where you left off", open and in view
         (a closed section showed as its one header row)."""
         if self.ce.side_panel_open() and self.ce.right_panel.currentWidget() is self.panel:
@@ -971,6 +988,7 @@ class CompanionController(QObject):
                 if e.get("id") == event_id:
                     e["completed"] = True
             self.ce.planner_widget.set_planning_data(data)
+            from src.ui import planner_outline; planner_outline.push(self.ce.planner_widget)   # D.17
         except Exception as e:
             print(f"[companion] could not update the planner: {e}")
         self.ce.content_changed.emit()
@@ -987,8 +1005,12 @@ class CompanionController(QObject):
 
     # ── reader's eye ─────────────────────────────────────────────────
 
-    def run_reader_pass(self) -> None:
-        from src.ai import companion
+    def run_reader_pass(self, again: bool = False) -> None:
+        """Reader's eye. P.7: a reading kept for the chapter's words as they
+        are now (by the book's job or an earlier press) is shown, not asked
+        again (rule L5), in every tier; Read again asks. A new reading is
+        kept for the scorecard and the letter."""
+        from src.ai import companion, reader_eye
         if self.chapter is None:
             return
         text = self.ce.editor.toPlainText()
@@ -996,11 +1018,18 @@ class CompanionController(QObject):
         self.panel.set_reader_busy(True)
 
         def work():
+            kept = None if project is None else reader_eye.current(project, chapter.id, text)
+            if kept is not None and not again:
+                return reader_eye.to_report(kept, earlier=True)
             llm = self._llm()
             if llm is None:
+                if kept is not None:
+                    return reader_eye.to_report(kept, earlier=True)
                 return companion.reader_pass_quick(project, chapter, text)
-            from src.ai.chapter_analysis_agent import is_local_llm
-            return companion.reader_pass(llm, project, chapter, text, compact=is_local_llm(llm))
+            entry = reader_eye.read_chapter(llm, project, chapter, text)
+            if project is not None:
+                reader_eye.keep(project, chapter.id, entry)
+            return reader_eye.to_report(entry)
 
         run_background(work, lambda report, error: self.panel.set_reader_report(
             report, error or "Couldn't read the chapter."))

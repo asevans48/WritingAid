@@ -293,8 +293,9 @@ CHAT_MODE_INFO = {
 class ChatWidget(QWidget):
     """Chat interface for AI assistance.
 
-    Lives inside a collapsible sidebar container in MainWindow —
-    the chat itself no longer owns a collapse state.
+    Lives in the side panel (``chat_side``, D.18): Write's fourth tab,
+    or the panel with Chat alone beside the other screens. The chat
+    itself owns no collapse state.
     """
 
     message_sent = pyqtSignal(str, str, str)  # message, mode, insert_mode
@@ -363,7 +364,7 @@ class ChatWidget(QWidget):
         header_layout.setContentsMargins(10, 6, 10, 6)
         header_layout.setSpacing(8)
 
-        title_label = QLabel("✨ AI Assistant")
+        title_label = QLabel("💬 Chat")   # D.16
         title_label.setStyleSheet(f"QLabel {{ background-color: transparent; color: {PALETTE['ink']}; font-size: 13px; font-weight: 600; padding: 2px; }}")
         header_layout.addWidget(title_label)
         header_layout.addStretch()
@@ -879,11 +880,6 @@ class ChatWidget(QWidget):
         that state in the new layout.
         """
         return False
-
-    def set_collapsed(self, collapsed: bool):
-        """Set the collapsed state."""
-        if collapsed != self._collapsed:
-            self._toggle_collapse()
 
     def _on_mode_changed(self, index: int):
         """Handle mode selection change."""
@@ -1531,11 +1527,6 @@ class ChatWidget(QWidget):
             genre=genre,
             project_path=self._project_name or "",
         )
-
-    def clear_conversation(self):
-        """Clear the current conversation tracking (start fresh)."""
-        self._current_conversation = []
-        self.rating_widget.setVisible(False)
 
     def _clear_conversation(self):
         """Handle Clear button click — wipe display and notify MainWindow."""

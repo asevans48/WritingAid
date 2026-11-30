@@ -1,0 +1,221 @@
+{
+ "date": "2026-11-30 08:10",
+ "model": "critic (thinking off, standard)",
+ "size": "standard",
+ "thinking": "off",
+ "args": {
+  "model": null,
+  "box": "critic",
+  "online": null,
+  "box_url": "http://10.0.0.50:4000/v1",
+  "thinking": "off",
+  "size": "standard",
+  "parts": "pieces",
+  "tests": "pov,cold,wants,tone,senses,facts,hook,engage,setups,knows",
+  "sample": 6,
+  "limit": 12,
+  "cases": 6,
+  "editor": false,
+  "long_words": 3800,
+  "piece_words": 1200,
+  "label": "critic-off-pieces1200",
+  "no_wait": false
+ },
+ "pieces": {
+  "by_kind": {
+   "punctuation": {
+    "caught": 11,
+    "missed": 1,
+    "examples": [
+     "missing apostrophe"
+    ]
+   },
+   "agreement": {
+    "caught": 7,
+    "missed": 3,
+    "examples": [
+     "I am \u2192 I is",
+     "they were \u2192 they was",
+     "you were \u2192 you was"
+    ]
+   },
+   "harder_confusion": {
+    "caught": 8,
+    "missed": 4,
+    "examples": [
+     "were \u2192 where",
+     "of \u2192 off",
+     "passed \u2192 past",
+     "of \u2192 off"
+    ]
+   },
+   "repeated_word": {
+    "caught": 12,
+    "missed": 0,
+    "examples": []
+   },
+   "spelling": {
+    "caught": 12,
+    "missed": 0,
+    "examples": []
+   },
+   "missing_word": {
+    "caught": 5,
+    "missed": 7,
+    "examples": [
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cwas\u201d dropped"
+    ]
+   },
+   "confused_word": {
+    "caught": 6,
+    "missed": 6,
+    "examples": [
+     "where \u2192 were",
+     "to \u2192 too",
+     "there \u2192 their",
+     "it is \u2192 its",
+     "to \u2192 too"
+    ]
+   }
+  },
+  "caught": 61,
+  "missed": 21,
+  "wrong_per_1000": 0.47,
+  "clean_per_1000": 0.71,
+  "clean_examples": [
+   "\u201cwaist deep\u201d (the model: missing hyphen (found by the model))",
+   "\u201cgone\u201d (the model: wrong word (found by the model))",
+   "\u201chis\u201d (the model: wrong pronoun (found by the model))"
+  ],
+  "_requests": {
+   "requests": 9,
+   "seconds": 99.8,
+   "mean_s": 11.1,
+   "longest_s": 18.2,
+   "completion_tokens": 2100,
+   "mean_completion": 233,
+   "write_tps": 29.5,
+   "read_tps": 440.9,
+   "thought": 0,
+   "cut_off": 0,
+   "errors": 0
+  },
+  "words": 4213,
+  "piece_words": 1200
+ },
+ "seconds": 100.6,
+ "requests": [
+  {
+   "part": "pieces",
+   "seconds": 15.21,
+   "max_tokens": 712,
+   "thinking_off": true,
+   "prompt_tokens": 1553,
+   "completion_tokens": 337,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.363973707707686,
+   "read_tps": 439.9990593709742
+  },
+  {
+   "part": "pieces",
+   "seconds": 18.2,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 1719,
+   "completion_tokens": 417,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.299957113596427,
+   "read_tps": 446.2995690444127
+  },
+  {
+   "part": "pieces",
+   "seconds": 14.74,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 1755,
+   "completion_tokens": 322,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.349247635236946,
+   "read_tps": 463.5016051537285
+  },
+  {
+   "part": "pieces",
+   "seconds": 14.98,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 1649,
+   "completion_tokens": 334,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.705431838924124,
+   "read_tps": 446.15145336253164
+  },
+  {
+   "part": "pieces",
+   "seconds": 13.1,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 1275,
+   "completion_tokens": 303,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.515353016816032,
+   "read_tps": 451.00704312368714
+  },
+  {
+   "part": "pieces",
+   "seconds": 3.4,
+   "max_tokens": 160,
+   "thinking_off": true,
+   "prompt_tokens": 401,
+   "completion_tokens": 71,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.84496818100035,
+   "read_tps": 370.38826352319757
+  },
+  {
+   "part": "pieces",
+   "seconds": 13.11,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 1728,
+   "completion_tokens": 275,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.64640280935372,
+   "read_tps": 458.60643743744583
+  },
+  {
+   "part": "pieces",
+   "seconds": 4.5,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 1626,
+   "completion_tokens": 25,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.21552659160711,
+   "read_tps": 451.2996124833101
+  },
+  {
+   "part": "pieces",
+   "seconds": 2.56,
+   "max_tokens": 700,
+   "thinking_off": true,
+   "prompt_tokens": 858,
+   "completion_tokens": 16,
+   "reasoning_chars": 0,
+   "finish": "stop",
+   "write_tps": 29.3060331353548,
+   "read_tps": 441.22734024518104
+  }
+ ]
+}

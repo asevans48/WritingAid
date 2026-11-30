@@ -399,10 +399,6 @@ class SemanticSearchEngine:
 
         return results[:top_k]
 
-    def get_document_count(self) -> int:
-        """Get total number of indexed documents."""
-        return len(self.tfidf_index.documents)
-
     def get_stats(self) -> Dict[str, Any]:
         """Get index statistics."""
         type_counts: Dict[str, int] = {}

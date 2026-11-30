@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -186,15 +186,3 @@ def _true_story(p: Any) -> None:
                   source=shaw["id"], say_as="WALT OH-ber")
     pt.set_event(p, "e1", date="2026-11-18", chapters=["c1"])
     pt.set_event(p, "e2", date="2026-11-24", chapters=["c3"])
-
-
-def side_files(p: Any) -> Dict[str, Path]:
-    """The sample's side files that exist: name → path."""
-    from src.data.state_files import own_path
-    out = {}
-    for name in ("kind", "sources", "submission", "final_sweep", "improve_notes", "readers",
-                 "readiness"):
-        path = own_path(p, name, name)
-        if path.exists():
-            out[name] = path
-    return out

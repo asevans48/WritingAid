@@ -28,7 +28,6 @@ genre selection when no tones are picked.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from difflib import get_close_matches
 from typing import Dict, List, Set
 
 
@@ -237,34 +236,6 @@ def all_alias_pairs() -> List[tuple]:
         for alias in info.get("aliases", []):
             out.append((alias, key))
     return out
-
-
-def match_tones(text: str, fuzzy_cutoff: float = 0.78) -> List[str]:
-    """Return canonical tone keys whose aliases appear in ``text``.
-
-    Same two-pass strategy as ``genres.match_genres``: substring match
-    for multi-word aliases, then fuzzy single-word match for typos.
-    """
-    if not text:
-        return []
-    text_lower = text.lower()
-    matched: Set[str] = set()
-
-    for alias, key in all_alias_pairs():
-        if alias in text_lower:
-            matched.add(key)
-
-    single_word_aliases = [a for a, _ in all_alias_pairs() if " " not in a]
-    alias_to_key = {a: k for a, k in all_alias_pairs() if " " not in a}
-    for word in _tokenize(text_lower):
-        if len(word) < 4:
-            continue
-        close = get_close_matches(
-            word, single_word_aliases, n=1, cutoff=fuzzy_cutoff)
-        if close:
-            matched.add(alias_to_key[close[0]])
-
-    return sorted(matched)
 
 
 def _tokenize(text: str) -> List[str]:

@@ -68,10 +68,6 @@ def strip_edit_calls(response: str) -> str:
     return _EDIT_TAG_RX.sub("", response).strip()
 
 
-def has_edit_calls(response: str) -> bool:
-    return bool(_EDIT_TAG_RX.search(response))
-
-
 def resolve_index(
     raw_index: Any,
     n_records: int,

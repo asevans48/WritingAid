@@ -363,9 +363,11 @@ class ChapterEditor(QWidget):
                                       "important issues (spelling and grammar first).")
         self._focus_action.toggled.connect(self._set_focus)
         self.checks_menu.addSeparator()
-        self.checks_menu.addAction("Style issues panel…", self._open_style_panel)
-        self.checks_menu.addAction("Check consistency (names, spellings)…",
-                                   self.consistency_requested.emit)
+        from src.ui import review_cards                                    # D.19: as cards
+        self.checks_menu.addAction("Style issues panel…", lambda *_: review_cards.style_issues(
+            self)).setToolTip(review_cards.STYLE_TIP)
+        self.checks_menu.addAction("Check consistency (names, spellings)…", lambda *_: review_cards
+                                   .consistency(self)).setToolTip(review_cards.CONSISTENCY_TIP)
         from src.ui import final_sweep; final_sweep.add_to_checks_menu(self)   # 9.1
         self.checks_btn.setMenu(self.checks_menu)
         toolbar.addWidget(self.checks_btn)
@@ -552,11 +554,13 @@ class ChapterEditor(QWidget):
                  "Check plot adherence and pacing against the story plan"),
                 ("Writing hints", "hints", "Get AI writing hints")):
             # D.5: each runs as a report in the Critique (analysis_menu)
-            act = analyze.addAction(label, lambda _=False, key=slot: __import__(
-                "src.ui.analysis_menu", fromlist=["x"]).run(self, key))
-            act.setToolTip(tip + " (shown in the Critique, where it is rated and kept)")
+            act = analyze.addAction(label, lambda _=False, key=slot: __import__(   # D.19: a card
+                "src.ui.review_cards", fromlist=["x"]).analyze(self, key))
+            act.setToolTip(tip + __import__("src.ui.review_cards", fromlist=["x"]).ANALYZE_TIP)
         analyze.addSeparator()
-        analyze.addAction("Check consistency (names, spellings)…", self.consistency_requested.emit)
+        analyze.addAction("Check consistency (names, spellings)…", lambda *_: __import__(
+            "src.ui.review_cards", fromlist=["x"]).consistency(self)).setToolTip(
+            __import__("src.ui.review_cards", fromlist=["x"]).CONSISTENCY_TIP)
 
         # Drafts, import / export, formatting
         self.draft_btn, draft = menu_button("📄 Draft ▾", "Drafts, Word import / export, formatting")
@@ -574,7 +578,7 @@ class ChapterEditor(QWidget):
         self.toggle_planner_btn = QPushButton("◧ Panel")
         self.toggle_planner_btn.setCheckable(True)
         self.toggle_planner_btn.setToolTip(
-            "Show/hide the side panel — Planner, Style issues, Feedback and Companion tabs")
+            "Show/hide the side panel — Planner, Feedback, Companion and Chat (Ctrl+\\)")
         plain(self.toggle_planner_btn, 11, "3px 10px", bold=True)
         self.toggle_planner_btn.clicked.connect(self._toggle_side_panel)
         bottom_toolbar.addWidget(self.toggle_planner_btn)
@@ -641,6 +645,7 @@ class ChapterEditor(QWidget):
         from src.ui.companion_panel import CompanionController
         self.companion = CompanionController(self)
         from src.ui import feedback_sources; feedback_sources.install(self)   # D.13c: one Feedback tab
+        from src.ui import chat_side; chat_side.add_tab(self)   # D.18: Planner · Feedback · Companion · Chat
 
         self.main_splitter.addWidget(self.right_panel)
 
@@ -696,13 +701,6 @@ class ChapterEditor(QWidget):
             self._hide_right_panel()
         else:
             self._show_right_panel()
-
-    def _toggle_planner(self):
-        """Show the Planner tab (or hide the panel if it's showing)."""
-        if self.side_panel_open() and self.right_panel.currentWidget() is self.planner_widget:
-            self._hide_right_panel()
-        else:
-            self._show_right_panel(self.planner_widget)
 
     def _toggle_feedback(self):
         """Show the Feedback tab (or hide the panel if it's showing)."""
@@ -912,25 +910,10 @@ class ChapterEditor(QWidget):
 
         # Try to initialize cloud LLM if configured
         try:
-            from src.config.ai_config import get_ai_config
-            from src.ai.llm_client import LLMClient, LLMProvider
-
-            config = get_ai_config()
-            settings = config.get_settings()
-            provider = settings.get("default_llm", "claude")
-
-            api_key = config.get_api_key(provider)
-
-            if api_key:
-                from src.ai.provider_names import provider_for_name
-                provider_enum = provider_for_name(provider.lower())
-
-                self._llm_client = LLMClient(
-                    provider=provider_enum,
-                    api_key=api_key,
-                    model=config.get_model(provider)
-                )
-                print(f"Initialized cloud LLM: {provider}")
+            from src.ai import default_models        # the Plot model is asked per request (L.1)
+            self._llm_client = default_models.cloud_only()
+            if self._llm_client is not None:
+                print(f"Initialized cloud LLM: {self._llm_client.provider.value}")
             else:
                 print("No cloud LLM API key configured - will use local models only")
                 self._llm_client = None
@@ -964,15 +947,15 @@ class ChapterEditor(QWidget):
         print(f"# CHAPTER PLANNER REQUEST")
         print(f"{'#'*70}")
         print(f"📝 Request from: {'User dropdown' if model_name == 'Local SLM' else 'Settings preference' if use_local_for_planning else 'Auto (no cloud API)'}")
-        print(f"🎯 Will use: {'LOCAL MODEL' if will_use_local else f'CLOUD LLM ({self._llm_client._provider.value if self._llm_client else 'Unknown'})'}")
+        print(f"🎯 Will use: {'LOCAL MODEL' if will_use_local else f'CLOUD LLM ({self._llm_client.provider.value if self._llm_client else 'Unknown'})'}")
         print(f"{'#'*70}\n")
 
         # If the user has picked a per-task plot model in CreativeOS
         # settings, that wins over both the dropdown and the cloud
         # default — chapter planning IS plot work.
         try:
-            from src.ai.task_llm import build_task_llm_override
-            plot_override = build_task_llm_override("plot")
+            from src.ai import task_model
+            plot_override = task_model.chosen("plot")             # L.1
         except Exception:
             plot_override = None
         if plot_override is not None:
@@ -1004,8 +987,8 @@ class ChapterEditor(QWidget):
             return self._handle_local_model_request(prompt)
 
         try:
-            print(f"☁️  Using cloud LLM: {self._llm_client._provider.value}")
-            response = self._llm_client.generate(prompt)
+            print(f"☁️  Using cloud LLM: {self._llm_client.provider.value}")
+            response = self._llm_client.generate_text(prompt)   # L.1: was .generate, which never existed
             print(f"✓ Cloud LLM response received ({len(response)} chars)\n")
             return response
         except Exception as e:
@@ -1285,6 +1268,7 @@ class ChapterEditor(QWidget):
             'timeline_position': self.chapter.planning.timeline_position,
         }
         self.planner_widget.set_planning_data(planning_data)
+        from src.ui import planner_outline; planner_outline.load(self)   # D.17: its beat cards
 
         # Load feedback data
         feedback_entries = []
@@ -2840,6 +2824,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         from src.ui import source_links_ui; source_links_ui.settle(self)   # F.7: links take their words
 
         # Save planning data (separate from content)
+        from src.ui import planner_outline; planner_outline.flush(self.planner_widget)   # D.17
         try:
             planning_data = self.planner_widget.get_planning_data()
         except RuntimeError:
@@ -4056,6 +4041,8 @@ class ManuscriptEditor(QWidget):
 
     def _clear_editor(self):
         """Clear the editor area."""
+        from src.ui import planner_outline; planner_outline.flush_layout(self.editor_layout)   # D.17
+        from src.ui import chat_side; chat_side.rescue(self)   # D.18: the chat leaves before its tab goes
         while self.editor_layout.count():
             item = self.editor_layout.takeAt(0)
             if item.widget():
@@ -4888,22 +4875,9 @@ class ManuscriptEditor(QWidget):
             if hasattr(chat, 'input_field'):
                 chat.input_field.setText(prompt)
                 chat.input_field.setFocus()
-            if hasattr(chat, 'show'):
-                chat.show()
+            from src.ui import chat_side; chat_side.show_chat(host)   # D.18: the side panel at Chat
         except Exception as e:
             print(f"[Drafts] Could not route prompt to chat: {e}")
-
-    def get_memory_stats(self) -> dict:
-        """Get memory manager statistics for debugging/monitoring."""
-        return self.memory_manager.get_cache_stats()
-
-    def get_chapter_summary(self, chapter_id: str):
-        """Get summary for a specific chapter (key points, characters, etc.)."""
-        return self.memory_manager.get_summary(chapter_id)
-
-    def get_all_key_points(self, max_points: int = 20):
-        """Get the most important key points across all chapters."""
-        return self.memory_manager.get_key_points_for_context(max_points)
 
     def get_current_chapter_info(self) -> tuple:
         """Get current chapter content and title.

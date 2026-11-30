@@ -1,6 +1,8 @@
-"""Per-chapter outline panel for the AI Assistant sidebar.
+"""Per-chapter outline panel: the beats of Write ▸ Planner ▸ Events.
 
-Lives inside the right-hand sidebar's Chapter Outline tab. Edits
+Since D.17 it lives in the Planner's Events tab (``planner_outline``
+puts it there and keeps the Planner's events in step with it); until
+then it was the AI sidebar's Chapter Outline tab. Edits
 sync back to ``chapter.planning.outline`` so the outline travels
 with the project — the chapter writer mirrors it into
 ``chapter.plan`` + ``chapters/chapter_NNN/plan.md`` so the outline
@@ -29,9 +31,10 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 import re
 
-from PyQt6.QtCore import QTimer, Qt, pyqtSignal
-from PyQt6.QtGui import QMouseEvent, QFocusEvent
+from PyQt6.QtCore import QMimeData, QTimer, Qt, pyqtSignal
+from PyQt6.QtGui import QDrag, QMouseEvent, QFocusEvent
 from PyQt6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QFrame,
     QHBoxLayout,
@@ -117,6 +120,9 @@ class _ClickToEditTextEdit(QTextEdit):
             self.setTextCursor(cursor)
 
 
+# What a dragged beat card carries (its index), D.17.
+BEAT_MIME = "application/x-writingaid-beat"
+
 # Beat heading: optional task-list marker + title.
 #   ## Beat 1: arrival
 #   ## [ ] Beat 1: arrival
@@ -169,9 +175,11 @@ def _serialize_beats(preamble: str, beats: List[_Beat]) -> str:
     for b in beats:
         marker = "[x]" if b.checked else "[ ]"
         parts.append(f"## {marker} {b.title}")
-        # Trim trailing blank lines on each body so adjacent beat
-        # headings don't accumulate extra spacing on every save.
-        body = "\n".join(b.body_lines).rstrip("\n")
+        # Trim blank lines around each body so adjacent beat headings
+        # don't accumulate extra spacing on every save (D.17: the
+        # leading ones too; the parser keeps the blank line after a
+        # heading, so every rewrite added one more).
+        body = "\n".join(b.body_lines).strip("\n")
         if body:
             parts.append(body)
     text = "\n\n".join(p for p in parts if p)
@@ -198,6 +206,7 @@ class _BeatCard(QFrame):
     remove_requested = pyqtSignal(int)           # (idx)
     ai_help_requested = pyqtSignal(int)          # (idx)
     selected = pyqtSignal(int)                   # (idx) — user clicked card
+    drop_requested = pyqtSignal(int, int)        # (from idx, onto idx) — dragged (D.17)
 
     def __init__(self, index: int, beat: _Beat,
                  total: int = 1,
@@ -214,6 +223,8 @@ class _BeatCard(QFrame):
         self._expanded = expanded
         self._is_selected = False
         self._suppress_title_signal = False
+        self._press_pos = None
+        self.setAcceptDrops(True)
         self.setObjectName("beatCard")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self._apply_card_style()
@@ -230,8 +241,28 @@ class _BeatCard(QFrame):
         # card's QVBoxLayout — and macOS treats every transient
         # top-level as a new desktop window, which triggers a
         # Spaces switch when the writer is in fullscreen.
+        # Drag handle and the beat's number (D.17: as the Planner's
+        # event rows had). Dragging the card moves the beat.
+        self.drag_handle = QLabel("⋮", self)
+        self.drag_handle.setToolTip("Drag to reorder")
+        self.drag_handle.setCursor(Qt.CursorShape.OpenHandCursor)
+        self.drag_handle.setStyleSheet("color: #9ca3af; font-size: 11px;")
+        top.addWidget(self.drag_handle, 0, Qt.AlignmentFlag.AlignTop)
+        self.number_label = QLabel(f"{index + 1}.", self)
+        self.number_label.setStyleSheet(
+            "color: #4f46e5; font-size: 11px; font-weight: 600;")
+        top.addWidget(self.number_label, 0, Qt.AlignmentFlag.AlignTop)
+
         self.checkbox = QCheckBox(self)
         self.checkbox.setChecked(beat.checked)
+        # A box that shows when not ticked too (D.17; as the Planner's to-dos).
+        from src.ui.ui_kit import ARC_COLOURS, PALETTE
+        self.checkbox.setStyleSheet(
+            "QCheckBox::indicator { width: 14px; height: 14px; border-radius: 3px; }"
+            f" QCheckBox::indicator:unchecked {{ border: 2px solid {PALETTE['ink_disabled']};"
+            f" background-color: {PALETTE['surface']}; }}"
+            f" QCheckBox::indicator:checked {{ border: 2px solid {ARC_COLOURS['rising']};"
+            f" background-color: {ARC_COLOURS['rising']}; }}")
         self.checkbox.setToolTip(
             "Mark this beat done. The check shows in the saved "
             "markdown as [x].")
@@ -277,6 +308,7 @@ class _BeatCard(QFrame):
         display_title = self._strip_beat_prefix(
             beat.title or "")
         self.title_input = _ClickToEditLineEdit(display_title, self)
+        self.title_input.setCursorPosition(0)   # a narrow card shows the start (D.17)
         self.title_input.setPlaceholderText(
             f"Beat {index + 1} title…")
         # No tooltip on the title — the placeholder + double-click
@@ -486,8 +518,50 @@ class _BeatCard(QFrame):
         the active focus before doing their work.
         """
         if event.button() == Qt.MouseButton.LeftButton:
+            self._press_pos = event.position().toPoint()
             self.selected.emit(self._index)
         super().mousePressEvent(event)
+
+    # ── dragging a card onto another moves the beat (D.17) ─────────
+
+    def mouseMoveEvent(self, event):
+        start = self._press_pos
+        if (start is None
+                or not event.buttons() & Qt.MouseButton.LeftButton
+                or (event.position().toPoint() - start).manhattanLength()
+                < QApplication.startDragDistance()):
+            super().mouseMoveEvent(event)
+            return
+        self._press_pos = None
+        mime = QMimeData()
+        mime.setData(BEAT_MIME, str(self._index).encode())
+        drag = QDrag(self)
+        drag.setMimeData(mime)
+        drag.exec(Qt.DropAction.MoveAction)
+
+    def mouseReleaseEvent(self, event):
+        self._press_pos = None
+        super().mouseReleaseEvent(event)
+
+    def dragEnterEvent(self, event):
+        if event.mimeData().hasFormat(BEAT_MIME):
+            event.acceptProposedAction()
+
+    def dragMoveEvent(self, event):
+        if event.mimeData().hasFormat(BEAT_MIME):
+            event.acceptProposedAction()
+
+    def dropEvent(self, event):
+        mime = event.mimeData()
+        if not mime.hasFormat(BEAT_MIME):
+            return
+        try:
+            source = int(bytes(mime.data(BEAT_MIME)).decode())
+        except ValueError:
+            return
+        event.acceptProposedAction()
+        if source != self._index:
+            self.drop_requested.emit(source, self._index)
 
     def _apply_title_style(self) -> None:
         # Style the QLineEdit so it reads like inline editable text
@@ -530,9 +604,6 @@ class _BeatCard(QFrame):
             "Hide beat details" if self._expanded
             else "Show beat details")
 
-    def is_expanded(self) -> bool:
-        return self._expanded
-
 
 class OutlinePanel(QWidget):
     """Beat-by-beat outline checklist bound to a chapter."""
@@ -550,7 +621,7 @@ class OutlinePanel(QWidget):
         "here instead of being inserted into the chapter prose.")
     _PLACEHOLDER_EMPTY = (
         "No outline yet for this chapter.\n\n"
-        "Switch the AI Assistant to Writer mode + Output: Outline, "
+        "Switch Chat to Writer mode + Output: Outline, "
         "and ask for an outline — beats will render as a checklist "
         "here.")
 
@@ -576,6 +647,14 @@ class OutlinePanel(QWidget):
         # re-renders so the highlight reattaches after edits / sync
         # rebuilds, as long as the same beat index still exists.
         self._selected_index: Optional[int] = None
+        # D.17: what the host (the Planner's Events tab) adds. Each
+        # card is passed to ``card_extras(card, index, beat)`` once it
+        # is made; ``confirm_remove(index, beat)`` asks before a beat
+        # goes (False keeps it); the host can hide "+ Add Beat" when
+        # it has its own + Add.
+        self.card_extras = None
+        self.confirm_remove = None
+        self.show_add_button = True
 
         self._init_ui()
 
@@ -597,7 +676,7 @@ class OutlinePanel(QWidget):
         header_layout.setContentsMargins(10, 4, 10, 4)
         header_layout.setSpacing(8)
 
-        title_label = QLabel("📋  Chapter Outline")
+        title_label = self.title_label = QLabel("📋  Chapter Outline")
         title_label.setStyleSheet(
             "QLabel { background-color: transparent; color: white; "
             " font-size: 12px; font-weight: 600; padding: 2px; }")
@@ -757,14 +836,6 @@ class OutlinePanel(QWidget):
     def current_chapter_title(self) -> Optional[str]:
         return self._current_chapter_title
 
-    def is_checklist_mode(self) -> bool:
-        return self._checklist_mode
-
-    def set_checklist_mode(self, checklist: bool) -> None:
-        if checklist == self._checklist_mode:
-            return
-        self._toggle_mode()
-
     # Public for tests — exposes the parsed beat list of the
     # currently-rendered checklist (read-only snapshot).
     def beats(self) -> List[Tuple[bool, str]]:
@@ -825,8 +896,11 @@ class OutlinePanel(QWidget):
             insert_at = 0
 
         if not self._beats:
-            empty = QLabel(
-                self._PLACEHOLDER_EMPTY, self._checklist_container)
+            from src.models import project_kind
+            from src.ui import kind_words
+            empty = kind_words.app_text(QLabel(
+                project_kind.say(None, self._PLACEHOLDER_EMPTY),
+                self._checklist_container))
             empty.setWordWrap(True)
             empty.setStyleSheet(
                 "QLabel { color: #9ca3af; font-size: 12px; "
@@ -847,16 +921,25 @@ class OutlinePanel(QWidget):
                 card.ai_help_requested.connect(
                     self._on_beat_ai_help_requested)
                 card.selected.connect(self._on_beat_selected)
+                card.drop_requested.connect(self._on_beat_drop_requested)
                 # Restore selection highlight if this beat was the
                 # selected one before the re-render.
                 if (self._selected_index is not None
                         and i == self._selected_index):
                     card.set_selected(True)
                 layout.insertWidget(insert_at + i, card)
+                if self.card_extras is not None:
+                    try:
+                        self.card_extras(card, i, beat)
+                    except Exception as e:     # never lose the list
+                        print(f"[outline] card extras: {e}")
             insert_at += total
 
         # "+ Add Beat" button at the bottom — always visible so the
-        # user can grow the outline without diving into source mode.
+        # user can grow the outline without diving into source mode
+        # (in the Planner its + Add does this, D.17).
+        if not self.show_add_button:
+            return
         add_btn = QPushButton("+ Add Beat", self._checklist_container)
         add_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         add_btn.setStyleSheet(
@@ -962,12 +1045,63 @@ class OutlinePanel(QWidget):
         """Remove the beat + renumber + re-render."""
         if not (0 <= index < len(self._beats)):
             return
+        ask = self.confirm_remove
+        if ask is not None and not ask(index, self._beats[index]):
+            return
         del self._beats[index]
         self._renumber_beat_titles()
         self._source = _serialize_beats(
             self._preamble, self._beats)
         self._render_checklist()
         self._emit_outline_changed()
+
+    def _on_beat_drop_requested(self, source: int, target: int) -> None:
+        """A card was dragged onto another: after the drag has ended
+        (the cards are rebuilt), move the beat to the target's place."""
+        from PyQt6 import sip
+
+        def later():
+            if not sip.isdeleted(self):
+                self.move_beat(source, target)
+        QTimer.singleShot(0, later)
+
+    def move_beat(self, source: int, target: int) -> bool:
+        """Move beat ``source`` to position ``target`` (D.17: drag)."""
+        beats = self._beats
+        if not (0 <= source < len(beats) and 0 <= target < len(beats)) \
+                or source == target:
+            return False
+        beat = beats.pop(source)
+        beats.insert(target, beat)
+        if self._selected_index == source:
+            self._selected_index = target
+        self._renumber_beat_titles()
+        self._source = _serialize_beats(self._preamble, self._beats)
+        self._render_checklist()
+        self._emit_outline_changed()
+        return True
+
+    def add_beat(self) -> None:
+        """Append an empty beat (the + Add Beat button; the Planner's
+        + Add since D.17)."""
+        self._on_beat_add_requested()
+
+    def select_beat(self, index: int) -> None:
+        """Select beat ``index`` and scroll its card into view."""
+        self._on_beat_selected(index)
+        for card in self.cards():
+            if card._index == index:
+                self._checklist_scroll.ensureWidgetVisible(card)
+
+    def cards(self) -> List["_BeatCard"]:
+        """The beat cards shown, in order."""
+        layout = self._checklist_layout
+        out = []
+        for i in range(layout.count()):
+            w = layout.itemAt(i).widget()
+            if isinstance(w, _BeatCard):
+                out.append(w)
+        return out
 
     def _on_beat_add_requested(self) -> None:
         """Append a new empty beat at the end + re-render."""
@@ -1010,19 +1144,6 @@ class OutlinePanel(QWidget):
     def selected_beat_index(self) -> Optional[int]:
         """Return the currently-selected beat index (None if none)."""
         return self._selected_index
-
-    def selected_beat(self) -> Optional[_Beat]:
-        """Return the currently-selected beat dataclass (None if none)."""
-        if (self._selected_index is None
-                or not (0 <= self._selected_index < len(self._beats))):
-            return None
-        return self._beats[self._selected_index]
-
-    def beat_at(self, index: int) -> Optional[_Beat]:
-        """Public accessor for a beat by index."""
-        if not (0 <= index < len(self._beats)):
-            return None
-        return self._beats[index]
 
     def all_beats(self) -> List[_Beat]:
         """Public accessor for the parsed beat list (read-only snapshot)."""

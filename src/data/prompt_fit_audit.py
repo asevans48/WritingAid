@@ -392,26 +392,6 @@ def delete_rows_by_id(db: RephraseDatabase,
     return deleted
 
 
-def collect_member_ids(db: RephraseDatabase,
-                        cluster: ClusterCandidate) -> List[int]:
-    """Re-walk the bucket and return *all* row ids in the given cluster.
-
-    The audit produces samples for the UI preview, but the apply
-    step needs the full membership. Rather than carry every member
-    id in the candidate (potentially thousands per cluster), we
-    re-cluster the bucket on demand. Slightly more work at apply
-    time, but the dialog is interactive — users review for tens of
-    seconds before clicking Apply, so a re-cluster is fine.
-
-    For now we return only the sampled ids — the v1 dialog drops
-    *previewed* rows only, not full clusters, so what you see is
-    exactly what gets dropped. This is the safest semantic for a
-    first cut; full-cluster drop can be added once the heuristic
-    is well-tuned and users trust the audit.
-    """
-    return list(cluster.sample_row_ids)
-
-
 # ── Helpers ───────────────────────────────────────────────────
 
 

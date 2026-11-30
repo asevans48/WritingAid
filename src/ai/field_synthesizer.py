@@ -73,35 +73,14 @@ def _generate_with_cached_mlx(prompt: str, system_prompt: str,
         return ""
 
 
-def get_llm_client():
-    """Get an LLM client using the app's configured model.
-
-    For cloud providers, creates a lightweight client.
-    For local MLX, returns None — callers should use _generate_with_cached_mlx instead.
-    """
+def get_llm_client(task: str = "worldbuilding"):
+    """The task's model (Worldbuilding, or Character generation for a
+    character's profile; L.1), else the app's default as before: a cloud
+    client, or None with the local model preferred (callers then use
+    ``_generate_with_cached_mlx``, which doesn't re-initialise Metal)."""
     try:
-        from src.config.ai_config import get_ai_config
-        from src.ai.llm_client import LLMClient, LLMProvider
-
-        config = get_ai_config()
-        settings = config.get_settings()
-
-        # For local models, DON'T create a new LLMClient — it re-initializes Metal.
-        # The synthesize functions will use _generate_with_cached_mlx directly.
-        prefer_local = settings.get("prefer_local_model", False)
-        enable_local = settings.get("enable_local_models", False)
-        if prefer_local and enable_local:
-            return None  # Signal to use cached MLX
-
-        provider_name = settings.get("default_llm", "claude").lower()
-        api_key = config.get_api_key(provider_name)
-        if api_key:
-            from src.ai.provider_names import provider_for_name
-            provider_enum = provider_for_name(provider_name)
-            return LLMClient(
-                provider=provider_enum, api_key=api_key,
-                model=config.get_model(provider_name)
-            )
+        from src.ai import task_model, default_models
+        return task_model.for_task(task, default_models.field_synth)
     except Exception as e:
         logger.debug(f"Could not create LLM client: {e}")
     return None
@@ -133,7 +112,7 @@ def synthesize_character_profile(
         return {}
 
     if llm_client is None:
-        llm_client = get_llm_client()
+        llm_client = get_llm_client("character")
 
     existing = existing_fields or {}
 

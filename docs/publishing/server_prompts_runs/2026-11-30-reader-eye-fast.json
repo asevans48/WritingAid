@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-30 09:47",
+  "model": "fast (thinking off, large)",
+  "size": "large",
+  "rows": [
+    {
+      "title": "The Second Bell",
+      "seconds": 12.0,
+      "hooks": 3,
+      "dips": 2,
+      "beats": 1,
+      "quotes": 6,
+      "placed": 6,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The chapter leaves me with a lingering sense of dread and curiosity, driven by the eerie contrast between the mundane setting and the impossible, personal nature of the intrusion.",
+      "hook_why": [
+        "This immediately establishes a violation of rules and creates instant tension about why the bell is ringing.",
+        "This connects the physical evidence directly to a specific, impossible person, raising the stakes significantly.",
+        "The final line delivers a sharp, chilling punch that recontextualizes the entire scene."
+      ],
+      "dip_why": [
+        "This inventory list feels slightly static and slows the momentum of the chase, though it serves to emphasize normalcy later.",
+        "The explicit statement that nothing is unusual feels a bit tell-heavy; the reader can infer this from the previous list."
+      ]
+    },
+    {
+      "title": "Ledger",
+      "seconds": 11.2,
+      "hooks": 3,
+      "dips": 2,
+      "beats": 2,
+      "quotes": 7,
+      "placed": 6,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The chapter opens with a gripping mystery but loses some tension in the middle due to excessive descriptive listing, before recovering with a strong, eerie closing line.",
+      "hook_why": [
+        "The immediate, impossible discrepancy creates instant tension and curiosity.",
+        "This introduces a psychological or supernatural threat that feels personal and invasive.",
+        "The temporal paradox and implication of future knowledge or fate is chilling and compelling."
+      ],
+      "dip_why": [
+        "The list of static objects halts the narrative momentum right after a high-stakes discovery.",
+        "This explicit reassurance feels defensive and slows the pacing unnecessarily."
+      ]
+    },
+    {
+      "title": "Low Water",
+      "seconds": 12.2,
+      "hooks": 2,
+      "dips": 2,
+      "beats": 2,
+      "quotes": 6,
+      "placed": 6,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The chapter opens with striking atmospheric dread but loses momentum in the middle due to excessive descriptive inventory, only recovering its tension in the final, unsettling revelation.",
+      "hook_why": [
+        "This establishes immediate, high-stakes surrealism; the refusal of nature to obey physics creates instant tension.",
+        "The personification makes the stillness feel heavy and mournful, grounding the supernatural element in tangible emotion."
+      ],
+      "dip_why": [
+        "The list of items feels like inventory rather than narrative; my eyes skidded over the specific tools because they lacked immediate narrative weight.",
+        "This sentence explicitly tells me not to pay attention to the details just listed, deflating the tension built by the previous paragraph."
+      ]
+    },
+    {
+      "title": "The Interview",
+      "seconds": 10.8,
+      "hooks": 3,
+      "dips": 2,
+      "beats": 2,
+      "quotes": 7,
+      "placed": 7,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The chapter delivers a sharp, chilling punch by contrasting the aggressively mundane setting with an impossible, time-bending violation of trust.",
+      "hook_why": [
+        "The immediate impossibility of the situation creates instant intrigue.",
+        "The shift from a standard interview to a personal, impossible connection hits hard.",
+        "The final line recontextualizes the entire scene into something supernatural or ominous."
+      ],
+      "dip_why": [
+        "The list of mundane furniture feels static and slows the tension building in the dialogue.",
+        "Telling me the room is normal feels redundant after the specific inventory list."
+      ]
+    }
+  ],
+  "summary": {
+    "chapters": 4,
+    "read": 4,
+    "hook_on_planted": 4,
+    "dip_in_dull": 4,
+    "dips_elsewhere": 0,
+    "quotes_placed": "25 of 26",
+    "seconds": 46.2
+  }
+}

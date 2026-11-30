@@ -364,6 +364,15 @@ def test_analyze_menu_entries_run_in_the_critique(qapp, no_real_model, monkeypat
     hints = next(a for a in menu.actions() if a.text() == "Writing hints")
     hints.trigger()
     qapp.processEvents()
+    # D.19: the report is in the Critique as before; the writer stays on
+    # Write, with its card in the Companion. Shift held: the Critique, as before.
+    assert mw.tab_widget.currentWidget() is not mw.grader_widget
+    assert "Writing hints" in _tabs(mw.grader_widget)
+    from src.ui import review_cards
+    assert [r["title"] for r in ce.companion.panel._review] == ["Writing hints"]
+    monkeypatch.setattr(review_cards, "shift_held", lambda: True)
+    hints.trigger()
+    qapp.processEvents()
     assert mw.tab_widget.currentWidget() is mw.grader_widget
     assert "Writing hints" in _tabs(mw.grader_widget)
     ce._request_ai_hints()                       # the old method name: the same report

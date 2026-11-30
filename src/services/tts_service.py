@@ -335,10 +335,6 @@ class TTSService:
         self._vibevoice_path = path
         self._vibevoice_available = self._check_vibevoice()
 
-    def get_vibevoice_path(self) -> Optional[str]:
-        """Get the VibeVoice installation path."""
-        return self._vibevoice_path
-
     def _init_pyttsx3(self):
         """Initialize pyttsx3 engine (lazy initialization)."""
         if self._pyttsx3_engine is not None:
@@ -1843,85 +1839,6 @@ class TTSService:
         # Call end callback to ensure UI is updated
         if self._on_end:
             self._on_end()
-
-    def speak_to_file(self, text: str, output_path: str) -> bool:
-        """Save speech to an audio file.
-
-        Args:
-            text: Text to convert to speech
-            output_path: Path to save the audio file
-
-        Returns:
-            True if successful
-        """
-        try:
-            if self._current_engine == TTSEngine.VIBEVOICE:
-                import subprocess
-                import sys
-
-                vibevoice_path = self._vibevoice_path or str(Path.home() / "VibeVoice")
-
-                # Create a temporary text file for input
-                with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False, encoding='utf-8') as txt_file:
-                    txt_file.write(text)
-                    text_path = txt_file.name
-
-                script_path = Path(vibevoice_path) / "demo" / "inference_from_file.py"
-
-                model_map = {
-                    "0.5B": "VibeVoice-0.5B",
-                    "1.5B": "VibeVoice-1.5B",
-                    "7B": "VibeVoice-7B"
-                }
-                model_name = model_map.get(self._vibevoice_model, "VibeVoice-1.5B")
-
-                cmd = [
-                    sys.executable,
-                    str(script_path),
-                    "--model_path", f"vibevoice/{model_name}",
-                    "--txt_path", text_path,
-                    "--speaker_names", self._vibevoice_voice.capitalize(),
-                    "--output_path", output_path,
-                ]
-
-                result = subprocess.run(
-                    cmd,
-                    cwd=vibevoice_path,
-                    capture_output=True,
-                    text=True,
-                    timeout=300  # 5 minute timeout for saving
-                )
-
-                try:
-                    os.unlink(text_path)
-                except:
-                    pass
-
-                return result.returncode == 0
-
-            elif self._current_engine == TTSEngine.EDGE:
-                import edge_tts
-
-                async def save():
-                    communicate = edge_tts.Communicate(text, self._edge_voice)
-                    await communicate.save(output_path)
-
-                asyncio.run(save())
-                return True
-
-            elif self._current_engine == TTSEngine.SYSTEM:
-                self._init_pyttsx3()
-                if self._pyttsx3_engine:
-                    self._pyttsx3_engine.save_to_file(text, output_path)
-                    self._pyttsx3_engine.runAndWait()
-                    return True
-
-        except Exception as e:
-            print(f"Error saving speech to file: {e}")
-            if self._on_error:
-                self._on_error(str(e))
-
-        return False
 
 
 # Global instance

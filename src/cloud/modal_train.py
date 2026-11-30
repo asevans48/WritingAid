@@ -483,17 +483,6 @@ def _persist_handle(handle: JobHandle) -> None:
     p.write_text(json.dumps(existing, indent=2))
 
 
-def list_persisted_jobs() -> List[Dict[str, Any]]:
-    p = (Path.home() / ".creativeos" / "modal_jobs.json")
-    if not p.exists():
-        return []
-    try:
-        d = json.loads(p.read_text())
-        return d if isinstance(d, list) else []
-    except Exception:
-        return []
-
-
 # ── Modal app + training function ─────────────────────────
 #
 # Defined at module scope so the Modal CLI ("modal deploy …") can

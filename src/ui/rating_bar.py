@@ -13,7 +13,7 @@ exposes a ``persist`` helper that handles the common case).
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Dict, Optional
 
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import (
@@ -106,9 +106,6 @@ class RatingBar(QWidget):
 
     # ── Public API ────────────────────────────────────────────────
 
-    def selected_rating(self) -> str:
-        return self._selected_rating
-
     def is_save_enabled(self) -> bool:
         return self.save_check.isChecked()
 
@@ -193,24 +190,6 @@ class RatingBar(QWidget):
             return bool(is_collection_enabled())
         except Exception:
             return False
-
-
-def attach_rating_bar(
-    parent_layout,
-    label: str = "Rate this:",
-    on_rate: Optional[Callable[[str], None]] = None,
-    compact: bool = False,
-) -> RatingBar:
-    """Helper: build a RatingBar, add it to ``parent_layout``, and return it.
-
-    Pass ``on_rate`` as a shortcut when you don't want to wire the
-    ``rated`` signal manually — the callback gets the rating value.
-    """
-    bar = RatingBar(label=label, compact=compact)
-    if on_rate is not None:
-        bar.rated.connect(on_rate)
-    parent_layout.addWidget(bar)
-    return bar
 
 
 # ── Long-form rating dialog ──────────────────────────────────────────

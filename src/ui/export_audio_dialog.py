@@ -211,8 +211,6 @@ def _split_into_sentences(text: str) -> List[str]:
 
     return sentences
 
-    return parts
-
 
 def _split_at_words(text: str, max_chars: int) -> List[str]:
     """Last-resort split: break at word boundaries. Loses zero words."""

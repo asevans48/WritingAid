@@ -226,57 +226,6 @@ class AIConfig:
         """
         return self.settings.get("disable_all_ai", False)
 
-    def is_feature_enabled(self, feature: str) -> bool:
-        """Check if a specific AI feature is enabled.
-
-        Args:
-            feature: Feature name (chat, character_gen, plot_suggestions, etc.)
-
-        Returns:
-            True if feature is enabled, False otherwise
-        """
-        # If all AI is disabled, no features are enabled
-        if self.is_ai_disabled():
-            return False
-        key = f"enable_{feature}"
-        return self.settings.get(key, True)
-
-    def has_valid_api_key(self, provider: str = None) -> bool:
-        """Check if valid API key exists.
-
-        Args:
-            provider: Optional provider name. If None, checks default provider.
-
-        Returns:
-            True if API key exists and is not empty
-        """
-        if provider is None:
-            provider = self.settings.get("default_llm", "claude")
-
-        api_key = self.get_api_key(provider)
-        return bool(api_key and len(api_key) > 10)
-
-    def get_generation_params(self) -> Dict[str, Any]:
-        """Get generation parameters for AI requests.
-
-        Returns:
-            Dictionary with temperature, max_tokens, top_p
-        """
-        return {
-            "temperature": self.settings.get("temperature", 0.7),
-            "max_tokens": self.settings.get("max_tokens", 2000),
-            "top_p": self.settings.get("top_p", 0.95)
-        }
-
-    def reset_to_defaults(self) -> bool:
-        """Reset all settings to defaults.
-
-        Returns:
-            True if reset successful
-        """
-        self.settings = self.DEFAULT_SETTINGS.copy()
-        return self.save_settings(self.settings)
-
     def get_last_project_path(self) -> str:
         """Get the path of the last opened project.
 
@@ -314,84 +263,7 @@ class AIConfig:
             "max_tokens": self.settings.get("local_model_max_tokens", 1024),
         }
 
-    def set_local_model(self, model_id: str, trust_remote_code: bool = False) -> bool:
-        """Set the local model to use.
-
-        Args:
-            model_id: Hugging Face model ID
-            trust_remote_code: Whether model requires trust_remote_code
-
-        Returns:
-            True if saved successfully
-        """
-        self.settings["local_model_id"] = model_id
-        self.settings["local_model_trust_remote_code"] = trust_remote_code
-        return self.save_settings(self.settings)
-
-    def get_local_model_id(self) -> str:
-        """Get the configured local model ID.
-
-        Returns:
-            Model ID string or empty if not set
-        """
-        return self.settings.get("local_model_id", "")
-
-    def should_prefer_local_model(self) -> bool:
-        """Check if local model should be preferred over cloud.
-
-        Returns:
-            True if local model is preferred
-        """
-        return self.settings.get("prefer_local_model", False)
-
-    def set_prefer_local_model(self, prefer: bool) -> bool:
-        """Set whether to prefer local model.
-
-        Args:
-            prefer: True to prefer local model
-
-        Returns:
-            True if saved successfully
-        """
-        self.settings["prefer_local_model"] = prefer
-        return self.save_settings(self.settings)
-
     # Critique Model Methods
-
-    def get_critique_model_settings(self) -> Dict[str, Any]:
-        """Get critique-specific model configuration.
-
-        Returns:
-            Dictionary with critique model settings
-        """
-        return {
-            "source": self.settings.get("critique_model_source", "default"),
-            "local_model_id": self.settings.get("critique_local_model_id", ""),
-            "cloud_provider": self.settings.get("critique_cloud_provider", "claude"),
-            "temperature": self.settings.get("critique_temperature", 0.3),
-            "max_tokens": self.settings.get("critique_max_tokens", 2000),
-        }
-
-    def set_critique_model_settings(self, settings: Dict[str, Any]) -> bool:
-        """Set critique-specific model configuration.
-
-        Args:
-            settings: Dictionary with source, local_model_id, cloud_provider, temperature, max_tokens
-
-        Returns:
-            True if saved successfully
-        """
-        if "source" in settings:
-            self.settings["critique_model_source"] = settings["source"]
-        if "local_model_id" in settings:
-            self.settings["critique_local_model_id"] = settings["local_model_id"]
-        if "cloud_provider" in settings:
-            self.settings["critique_cloud_provider"] = settings["cloud_provider"]
-        if "temperature" in settings:
-            self.settings["critique_temperature"] = settings["temperature"]
-        if "max_tokens" in settings:
-            self.settings["critique_max_tokens"] = settings["max_tokens"]
-        return self.save_settings(self.settings)
 
 
 # Global instance

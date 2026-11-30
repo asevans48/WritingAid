@@ -145,7 +145,8 @@ MODEL_NOTES = {"hook": "The model's hook reading", "kept": "The model's kept-pro
                "opening": "The model's hook-and-opening notes",         # C.15
                "pace": "The model's tension notes",                     # C.16
                "engage": "The model's engagement notes",                  # C.17
-               "setups": "The model's setup notes"}                       # C.18
+               "setups": "The model's setup notes",                       # C.18
+               "relation": "The model's notes against your notes on two characters"}  # C.10
 # G.12's notes made without a model, scored from the writer's answers.
 ACROSS = {"across:pair": "Adapted parts that differ", "across:spoiler": "The spoiler guard"}
 

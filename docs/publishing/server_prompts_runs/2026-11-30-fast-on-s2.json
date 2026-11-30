@@ -1,0 +1,315 @@
+{
+ "date": "2026-11-30 08:15",
+ "model": "fast (thinking on, standard)",
+ "size": "standard",
+ "thinking": "on",
+ "args": {
+  "model": null,
+  "box": "fast",
+  "online": null,
+  "box_url": "http://10.0.0.50:4000/v1",
+  "thinking": "on",
+  "size": "standard",
+  "parts": "tests",
+  "tests": "pov,cold,tone,facts,engage",
+  "sample": 2,
+  "limit": 6,
+  "cases": 6,
+  "editor": false,
+  "long_words": 3800,
+  "piece_words": 0,
+  "label": "fast-on-s2",
+  "no_wait": false
+ },
+ "tests": {
+  "pov": {
+   "passages": 2,
+   "planted": 2,
+   "found": 1,
+   "false": 0,
+   "paras": 11,
+   "paras_right": 3,
+   "all_knowing": 0,
+   "all_knowing_said": 0,
+   "all_knowing_wrongly": 0,
+   "dropped": 0,
+   "unreadable": 1,
+   "seconds": 140.4,
+   "by_person": {
+    "third": {
+     "passages": 2,
+     "planted": 2,
+     "found": 1,
+     "false": 0
+    }
+   },
+   "compact": false,
+   "_requests": {
+    "requests": 2,
+    "seconds": 140.4,
+    "mean_s": 70.2,
+    "longest_s": 94.68,
+    "completion_tokens": 4055,
+    "mean_completion": 2028,
+    "write_tps": 29.4,
+    "read_tps": 322.9,
+    "thought": 2,
+    "cut_off": 1,
+    "errors": 0
+   }
+  },
+  "cold": {
+   "passages": 2,
+   "planted": 2,
+   "found": 0,
+   "false": 2,
+   "unclear": 2,
+   "where_unsure": 0,
+   "dropped": 0,
+   "unreadable": 1,
+   "compact": false,
+   "by_kind": {
+    "name": {
+     "planted": 1,
+     "found": 0
+    },
+    "pronoun": {
+     "planted": 1,
+     "found": 0
+    }
+   },
+   "seconds": 182.2,
+   "_requests": {
+    "requests": 2,
+    "seconds": 182.2,
+    "mean_s": 91.1,
+    "longest_s": 94.62,
+    "completion_tokens": 5280,
+    "mean_completion": 2640,
+    "write_tps": 29.4,
+    "read_tps": 337.7,
+    "thought": 2,
+    "cut_off": 1,
+    "errors": 0
+   }
+  },
+  "tone": {
+   "passages": 2,
+   "right": 2,
+   "exact": 2,
+   "turns": 0,
+   "turns_found": 0,
+   "turns_false": 0,
+   "set_by": 6,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": false,
+   "misses": [],
+   "seconds": 120.5,
+   "_requests": {
+    "requests": 2,
+    "seconds": 120.5,
+    "mean_s": 60.3,
+    "longest_s": 72.39,
+    "completion_tokens": 3482,
+    "mean_completion": 1741,
+    "write_tps": 29.5,
+    "read_tps": 345.4,
+    "thought": 2,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "facts": {
+   "passages": 2,
+   "planted": 1,
+   "found": 0,
+   "false": 0,
+   "clean": 1,
+   "clean_false": 0,
+   "new": 3,
+   "dropped": 0,
+   "unmatched": 0,
+   "unreadable": 1,
+   "compact": false,
+   "misses": [],
+   "seconds": 134.0,
+   "_requests": {
+    "requests": 2,
+    "seconds": 133.9,
+    "mean_s": 67.0,
+    "longest_s": 94.59,
+    "completion_tokens": 3880,
+    "mean_completion": 1940,
+    "write_tps": 29.5,
+    "read_tps": 338.9,
+    "thought": 2,
+    "cut_off": 1,
+    "errors": 0
+   }
+  },
+  "engage": {
+   "passages": 2,
+   "paragraphs": 6,
+   "marked_read": 6,
+   "drifts": 1,
+   "drift_right": 1,
+   "helds": 5,
+   "held_right": 5,
+   "lost": 1,
+   "lost_right": 1,
+   "pulls": [
+    [
+     "e01",
+     4
+    ],
+    [
+     "e09",
+     5
+    ]
+   ],
+   "quotes": 3,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": false,
+   "seconds": 67.4,
+   "misses": [],
+   "_requests": {
+    "requests": 2,
+    "seconds": 67.4,
+    "mean_s": 33.7,
+    "longest_s": 38.89,
+    "completion_tokens": 1917,
+    "mean_completion": 958,
+    "write_tps": 29.5,
+    "read_tps": 338.9,
+    "thought": 2,
+    "cut_off": 0,
+    "errors": 0
+   }
+  }
+ },
+ "seconds": 644.5,
+ "requests": [
+  {
+   "part": "tests:pov",
+   "seconds": 45.71,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 392,
+   "completion_tokens": 1307,
+   "reasoning_chars": 5112,
+   "finish": "stop",
+   "write_tps": 29.438783627329705,
+   "read_tps": 311.74449675531235
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 94.68,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 378,
+   "completion_tokens": 2748,
+   "reasoning_chars": 11328,
+   "finish": "length",
+   "write_tps": 29.324607531440986,
+   "read_tps": 333.98202161795996
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 87.53,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 414,
+   "completion_tokens": 2532,
+   "reasoning_chars": 8314,
+   "finish": "stop",
+   "write_tps": 29.383778853802752,
+   "read_tps": 324.61040870332255
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 94.62,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 376,
+   "completion_tokens": 2748,
+   "reasoning_chars": 10330,
+   "finish": "length",
+   "write_tps": 29.345960478864544,
+   "read_tps": 350.7493729585771
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 48.13,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 416,
+   "completion_tokens": 1380,
+   "reasoning_chars": 4815,
+   "finish": "stop",
+   "write_tps": 29.526073546301756,
+   "read_tps": 326.68805845203264
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 72.39,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 418,
+   "completion_tokens": 2102,
+   "reasoning_chars": 7297,
+   "finish": "stop",
+   "write_tps": 29.434449760577863,
+   "read_tps": 364.145844851666
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 94.59,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 427,
+   "completion_tokens": 2748,
+   "reasoning_chars": 10806,
+   "finish": "length",
+   "write_tps": 29.47277845043139,
+   "read_tps": 326.6556353452108
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 39.31,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 390,
+   "completion_tokens": 1132,
+   "reasoning_chars": 3947,
+   "finish": "stop",
+   "write_tps": 29.47633992052647,
+   "read_tps": 351.1610856572051
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 38.89,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 514,
+   "completion_tokens": 1100,
+   "reasoning_chars": 3738,
+   "finish": "stop",
+   "write_tps": 29.519144682917112,
+   "read_tps": 346.57230550146454
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 28.48,
+   "max_tokens": 2748,
+   "thinking_off": false,
+   "prompt_tokens": 348,
+   "completion_tokens": 817,
+   "reasoning_chars": 2864,
+   "finish": "stop",
+   "write_tps": 29.550916246800416,
+   "read_tps": 331.2462653607336
+  }
+ ]
+}

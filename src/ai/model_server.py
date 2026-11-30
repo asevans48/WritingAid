@@ -13,6 +13,7 @@ reply can be read however the server shapes it.
 
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import urllib.error
@@ -29,7 +30,20 @@ _THINK_RX = re.compile(r"<think>.*?</think>\s*", re.S | re.I)
 
 
 class ServerError(RuntimeError):
-    pass
+    """Why a server did not answer. ``kind`` (L.2) says what sort of
+    failure it was, so the app can tell a server that is off from one that
+    is busy or wants a key: "key" (401/403), "missing" (404), "bad" (400,
+    422: the server calls the question wrong), "busy" (429, 502, 503, 504),
+    "http" (another status), "unreachable" (nothing answers at the
+    address), "dropped" (the connection broke mid-reply), "timeout",
+    "unreadable" (not JSON). ``code`` is the HTTP status, or 0. The
+    message never holds a key."""
+
+    def __init__(self, message: str = "", kind: str = "", code: int = 0, body: str = ""):
+        super().__init__(message)
+        self.kind = kind
+        self.code = code
+        self.body = body
 
 
 def normalize_url(url: str) -> str:
@@ -48,9 +62,9 @@ def normalize_url(url: str) -> str:
 
 
 def _request(url: str, api_key: str = "", payload: Optional[Dict[str, Any]] = None,
-             timeout: float = DEFAULT_TIMEOUT) -> Dict[str, Any]:
+             timeout: float = DEFAULT_TIMEOUT, method: str = "") -> Dict[str, Any]:
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, method="POST" if data else "GET")
+    req = urllib.request.Request(url, data=data, method=method or ("POST" if data else "GET"))
     req.add_header("Content-Type", "application/json")
     if api_key and api_key != NO_KEY:
         req.add_header("Authorization", f"Bearer {api_key}")
@@ -64,18 +78,44 @@ def _request(url: str, api_key: str = "", payload: Optional[Dict[str, Any]] = No
         except Exception:
             pass
         if e.code in (401, 403):
-            raise ServerError("The server refused the API key.") from e
+            raise ServerError("The server refused the API key.", "key", e.code, body) from e
         if e.code == 404:
-            raise ServerError(f"Nothing at {url} — check the address (it usually ends "
-                              f"in /v1).") from e
-        raise ServerError(f"Server error {e.code}: {body or e.reason}") from e
+            raise ServerError(f"Nothing at {_shown(url)} — check the address (it usually ends "
+                              f"in /v1).", "missing", 404, body) from e
+        kind = ("bad" if e.code in (400, 422) else
+                "busy" if e.code in (429, 502, 503, 504) else "http")
+        raise ServerError(f"Server error {e.code}: {body or e.reason}", kind, e.code,
+                          body) from e
     except urllib.error.URLError as e:
-        raise ServerError(f"Couldn't reach the server at {url}: {e.reason}") from e
+        if isinstance(e.reason, TimeoutError):
+            # urllib wraps only the connecting (and sending) in URLError: a
+            # time-out here means nothing at the address took the connection
+            # (a machine that is off, or a port that drops it), which is
+            # "off", not a slow answer. The try against the box (30 Nov)
+            # found it read as a 2,025-second time-out, asked three times.
+            raise ServerError(f"Couldn't reach the server at {_shown(url)}: nothing "
+                              "answered.", "unreachable") from e
+        if isinstance(e.reason, (ConnectionResetError, ConnectionAbortedError,
+                                 BrokenPipeError)):
+            raise ServerError(f"The connection to the server broke: {e.reason}",
+                              "dropped") from e
+        raise ServerError(f"Couldn't reach the server at {_shown(url)}: {e.reason}",
+                          "unreachable") from e
     except TimeoutError as e:
-        raise ServerError(f"The server didn't answer within {int(timeout)} seconds.") from e
-    except json.JSONDecodeError as e:
+        raise ServerError(f"The server didn't answer within {int(timeout)} seconds.",
+                          "timeout") from e
+    except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError,
+            http.client.HTTPException) as e:
+        raise ServerError(f"The connection to the server broke: {type(e).__name__}",
+                          "dropped") from e
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
         raise ServerError("The server's reply wasn't JSON — is this an OpenAI-compatible "
-                          "endpoint?") from e
+                          "endpoint?", "unreadable") from e
+
+
+def _shown(url: str) -> str:
+    """The address without its query (a /tasks question travels in it)."""
+    return (url or "").split("?", 1)[0]
 
 
 def list_models(url: str, api_key: str = "", timeout: float = 10) -> List[str]:
@@ -95,7 +135,7 @@ def reply_text(data: Dict[str, Any]) -> str:
     (``reasoning_content`` or ``<think>`` blocks) is left out."""
     choices = data.get("choices") or []
     if not choices:
-        raise ServerError("The server's reply had no answer in it.")
+        raise ServerError("The server's reply had no answer in it.", "unreadable")
     first = choices[0] or {}
     msg = first.get("message") or {}
     text = msg.get("content")
@@ -115,6 +155,53 @@ def chat(url: str, model: str, messages: List[Dict[str, str]], *, api_key: str =
         payload["model"] = model
     return reply_text(_request(normalize_url(url) + "/chat/completions", api_key, payload,
                                timeout=timeout))
+
+
+def chat_data(url: str, model: str, messages: List[Dict[str, str]], *, api_key: str = "",
+              max_tokens: int = 2048, temperature: float = 0.7,
+              timeout: float = DEFAULT_TIMEOUT,
+              extra: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """The whole chat-completions reply (L.2: its usage, reasoning and why it
+    stopped). The request is :func:`chat`'s, byte for byte, plus ``extra``."""
+    payload: Dict[str, Any] = {"messages": messages, "max_tokens": max_tokens,
+                               "temperature": temperature, "stream": False}
+    if model:
+        payload["model"] = model
+    if extra:
+        payload.update(extra)
+    return _request(normalize_url(url) + "/chat/completions", api_key, payload,
+                    timeout=timeout)
+
+
+def reasoning_of(data: Dict[str, Any]) -> str:
+    """The model's thinking in a reply (``reasoning_content`` or a
+    ``<think>`` block), "" when it did not think. Never shown as an answer."""
+    try:
+        first = (data.get("choices") or [{}])[0] or {}
+        msg = first.get("message") or {}
+        got = msg.get("reasoning_content") or msg.get("reasoning") or ""
+        if not got:
+            text = msg.get("content") or first.get("text") or ""
+            if isinstance(text, str):
+                m = re.search(r"<think>(.*?)(</think>|$)", text, re.S | re.I)
+                got = m.group(1).strip() if m else ""
+        return str(got or "")
+    except Exception:
+        return ""
+
+
+def finish_reason(data: Dict[str, Any]) -> str:
+    try:
+        return str(((data.get("choices") or [{}])[0] or {}).get("finish_reason") or "")
+    except Exception:
+        return ""
+
+
+def root_of(url: str) -> str:
+    """``http://10.0.0.50:8000/v1`` → ``http://10.0.0.50:8000``: where a
+    server's own routes (``/tasks``, ``/openapi.json``, ``/props``) are."""
+    url = normalize_url(url)
+    return re.sub(r"/v\d+$", "", url)
 
 
 def test_connection(url: str, api_key: str = "", model: str = "") -> Tuple[bool, str, List[str]]:

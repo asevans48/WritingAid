@@ -210,11 +210,19 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
         except Exception:
             pass
         from src.ai.editorial_standards import with_standards
-        prompt = build_prompt(chapter_digest.outline(digests, 9000 if compact else 24000),
-                              findings(report), titles, getattr(goal, "route", ""),
-                              getattr(goal, "genre", ""))
-        reply = llm.generate_text(prompt, with_standards(SYSTEM, compact),
-                                  max_tokens=1100, temperature=0.3) or ""
+        from src.ai import context_budget
+        system = with_standards(SYSTEM, compact)
+        start = 9000 if compact else 24000
+        whole = chapter_digest.outline(digests, 10 ** 9)
+
+        def build(chars: int) -> str:
+            return build_prompt(chapter_digest.outline(digests, chars), findings(report), titles,
+                                getattr(goal, "route", ""), getattr(goal, "genre", ""))
+        # L.7: the outline's 9,000 or 24,000 characters, fewer only when the
+        # letter's request would not fit the model's known context.
+        prompt, sent_chars = context_budget.shrink_size(llm, build, system, start, 1100,
+                                                          actual=len(whole))
+        reply = llm.generate_text(prompt, system, max_tokens=1100, temperature=0.3) or ""
         if reply.startswith("Error generating text:"):
             raise RuntimeError(reply.split(":", 1)[1].strip())
         try:
@@ -230,6 +238,17 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
                       note="" if outlined == len(book.chapters) else
                       f"Written from {outlined} of {len(book.chapters)} chapters: the others "
                       "haven't been outlined since they changed.")
+        if sent_chars < min(start, len(whole)):              # L.7: said when shortened
+            letter["note"] = " ".join(x for x in (
+                letter["note"], f"The model was sent the first {sent_chars:,} of "
+                f"{len(whole):,} characters of the outline, to fit it.") if x)
+    try:                                          # P.7: how a reader may feel, per chapter
+        from src.ai import reader_eye
+        section = reader_eye.letter_section(project, book)
+        if section:
+            letter["reader"] = section
+    except Exception as e:
+        print(f"[letter] reader's eye left out: {e}")
     letter["book_hash"] = book.hash
     if save:
         try:
@@ -296,7 +315,39 @@ def to_html(letter: Dict[str, Any], titles: Dict[str, str],
             f"<br><span style='color:{soft}'>Where:</span> {where(i['chapters'])}"
             f"<br><span style='color:{soft}'>Effect on a reader:</span> {e(i['effect'])}"
             f"<br><span style='color:{soft}'>An option:</span> {e(i['option'])}</div>")
+    parts.append(reader_html(letter.get("reader") or [], titles, link, palette))     # P.7
     parts.append("<p style='margin-top:12px'><b>What this letter couldn't judge</b></p>")
     for c in list(letter.get("cannot") or []) + list(ALWAYS_CANNOT):
         parts.append(f"<div style='margin-left:12px; color:{soft}'>{e(c)}</div>")
+    return "".join(parts)
+
+
+def reader_html(section: List[Dict[str, Any]], titles: Dict[str, str],
+                link: Callable[[str], str], palette: Dict[str, str]) -> str:
+    """P.7: the letter's section from the kept Reader's eye readings: how
+    each chapter leaves a reader, where they are hooked (▲) and where they
+    may stop (▼). "" when no chapter has a reading."""
+    if not section:
+        return ""
+    e = html.escape
+    faint, soft = palette["ink_faint"], palette["ink_soft"]
+    models = sorted({str(r.get("model", "")) for r in section if r.get("model")})
+    parts = ["<p style='margin-top:12px'><b>How a reader may feel, chapter by chapter</b></p>",
+             f"<div style='margin-left:12px; color:{faint}'>From the Reader's eye kept for "
+             f"{len(section)} chapter{'s' if len(section) != 1 else ''}"
+             + (f" ({e(', '.join(models))})" if models else "")
+             + ": one model reader's view, not a prediction of where real readers "
+             "stop.</div>"]
+    for r in section:
+        cid = str(r.get("chapter", ""))
+        bits = [f"<a href='{link(cid)}'>{e(titles.get(cid, cid))}</a>"
+                f" <span style='color:{faint}'>▲{int(r.get('hooks', 0))} "
+                f"▼{int(r.get('dips', 0))}</span>"]
+        if r.get("effect"):
+            bits.append(e(str(r["effect"])))
+        if r.get("hook"):
+            bits.append(f"<span style='color:{soft}'>Hooked:</span> {e(str(r['hook']))}")
+        if r.get("dip"):
+            bits.append(f"<span style='color:{soft}'>May stop:</span> {e(str(r['dip']))}")
+        parts.append("<div style='margin:6px 0 0 12px'>" + "<br>".join(bits) + "</div>")
     return "".join(parts)

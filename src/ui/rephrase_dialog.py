@@ -822,19 +822,17 @@ class RephraseDialog(QDialog):
             except Exception as e:
                 print(f"[rephrase] task model lookup failed: {e}")
 
-            # Get API key
-            api_key = config.get_api_key(provider)
+            # L.1: the Writing & rephrasing model of any other kind, else
+            # the default cloud model as before (no key: the local model).
+            from src.ai import task_model, default_models
+            llm = task_model.chosen("rephrase", default_models.cloud_only, trained=False)
+            if llm is not None:
+                self.cloud_radio.setText(f"{task_model.short(llm)} (your Writing model)")
+                self.cloud_radio.setToolTip("Settings ▸ 🎯 Per-Task Models ▸ Writing & rephrasing")
+            else:
+                llm = default_models.cloud_only()
 
-            if api_key:
-                from src.ai.provider_names import provider_for_name
-                provider_enum = provider_for_name(provider.lower())
-
-                llm = LLMClient(
-                    provider=provider_enum,
-                    api_key=api_key,
-                    model=config.get_model(provider)
-                )
-
+            if llm is not None:
                 self.agent = RephrasingAgent(
                     llm_client=llm,
                     project=self.project,
@@ -1806,37 +1804,9 @@ class RephraseDialog(QDialog):
             if hasattr(self.agent, 'llm_client') and self.agent.llm_client:
                 llm = self.agent.llm_client
             elif hasattr(self.agent, '_init_cloud_llm'):
-                # Try to get any available LLM
-                from src.config.ai_config import get_ai_config
-                from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-                config = get_ai_config()
-                settings = config.get_settings()
-
-                prefer_local = settings.get("prefer_local_model", False)
-                enable_local = settings.get("enable_local_models", False)
-                local_model_id = settings.get("local_model_id", "")
-
-                if prefer_local and enable_local and local_model_id:
-                    is_mlx = "mlx" in local_model_id.lower()
-                    hf_config = HuggingFaceConfig(
-                        model_id=local_model_id, use_local=True,
-                        device=settings.get("local_model_device", "auto"),
-                        quantization=settings.get("local_model_quantization", "none")
-                            if settings.get("local_model_quantization") != "none" else None,
-                        trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                    )
-                    provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
-                    llm = LLMClient(provider=provider, hf_config=hf_config)
-                else:
-                    provider_name = settings.get("default_llm", "claude").lower()
-                    api_key = config.get_api_key(provider_name)
-                    if api_key:
-                        from src.ai.provider_names import provider_for_name
-                        provider_enum = provider_for_name(provider_name)
-                        llm = LLMClient(
-                            provider=provider_enum, api_key=api_key,
-                            model=config.get_model(provider_name)
-                        )
+                # The Writing & rephrasing model, else today's default (L.1)
+                from src.ai import task_model, default_models
+                llm = task_model.for_task("rephrase", default_models.standard)
 
             if not llm:
                 return ""
@@ -2098,40 +2068,11 @@ class RephraseDialog(QDialog):
         return results
 
     def _get_or_build_llm(self):
-        """Build an LLM client from settings — used by the
-        multi-speaker detector when the agent doesn't already
-        have one cached."""
-        from src.config.ai_config import get_ai_config
-        from src.ai.llm_client import (
-            LLMClient, LLMProvider, HuggingFaceConfig)
-        cfg = get_ai_config()
-        s = cfg.get_settings()
-        if (s.get("prefer_local_model", False)
-                and s.get("enable_local_models", False)
-                and s.get("local_model_id")):
-            mid = s["local_model_id"]
-            is_mlx = "mlx" in mid.lower()
-            hf = HuggingFaceConfig(
-                model_id=mid, use_local=True,
-                device=s.get("local_model_device", "auto"),
-                quantization=(
-                    s.get("local_model_quantization")
-                    if s.get("local_model_quantization") not in (
-                        "none", None) else None),
-                trust_remote_code=s.get(
-                    "local_model_trust_remote_code", False))
-            provider = (LLMProvider.MLX_LOCAL if is_mlx
-                        else LLMProvider.HUGGINGFACE_LOCAL)
-            return LLMClient(provider=provider, hf_config=hf)
-        provider_name = s.get("default_llm", "claude").lower()
-        api_key = cfg.get_api_key(provider_name)
-        if not api_key:
-            return None
-        from src.ai.provider_names import provider_for_name
-        provider_enum = provider_for_name(provider_name)
-        return LLMClient(
-            provider=provider_enum, api_key=api_key,
-            model=cfg.get_model(provider_name))
+        """The model for the multi-speaker detector when the agent doesn't
+        already have one: the Writing & rephrasing model, else today's
+        default (L.1)."""
+        from src.ai import task_model, default_models
+        return task_model.for_task("rephrase", default_models.rephrase_speakers)
 
     def _build_pov_character_context(
             self, speaker_context: str = "") -> str:

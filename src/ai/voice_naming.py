@@ -251,11 +251,21 @@ def _is_local(llm) -> bool:
         return False
 
 
+def _on_device(llm) -> bool:
+    """The on-device lock is for a model holding weights here (L.3), not
+    for a small model on a server."""
+    try:
+        from src.ai.model_profile import on_device
+        return on_device(llm)
+    except Exception:
+        return False
+
+
 def ask(llm, prompt: str, max_tokens: int = 80, wait: float = BUSY_WAIT) -> str:
     """One short call. An on-device model is used only while no other
     feature is generating with it (waits up to ``wait`` seconds, then
     raises :class:`Busy`)."""
-    if not _is_local(llm):
+    if not _on_device(llm):
         return llm.generate_text(prompt, SYSTEM, max_tokens=max_tokens, temperature=0.3)
     from src.ai.mlx_utils import MLX_GENERATE_LOCK
     deadline = time.monotonic() + max(0.0, wait)
@@ -617,10 +627,12 @@ def start_naming(db=None, on_done: Optional[Callable[[Dict[str, Any]], None]] = 
         nonlocal db
         try:
             db = vgs._db(db)
-            got = name_groups(db, llm)
-            if got.get("named"):
-                print(f"[voice naming] named {len(got['named'])} group(s)")
-            got["profiles"] = _profiles_after(db, llm, got)     # V.6
+            from src.ai import task_server
+            with task_server.background():   # L.2: the writer's questions go first
+                got = name_groups(db, llm)
+                if got.get("named"):
+                    print(f"[voice naming] named {len(got['named'])} group(s)")
+                got["profiles"] = _profiles_after(db, llm, got)     # V.6
             if on_done is not None and (got.get("named") or got.get("asked")
                                         or got["profiles"].get("made")
                                         or got["profiles"].get("stale")):

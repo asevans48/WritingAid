@@ -1007,21 +1007,74 @@ server. Build in this order, one piece per session; tick here and in the
 each is built and tested with a fake one, as V.6 was. They wait for the
 writer's answer to "L.1 to L.6" in checklist section 3.
 
-25. [ ] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any
+25. [x] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any
     model (M): the ten features that ignore their task's model follow
-    it; Use this server for…; a task for the book's long reads.
-26. [ ] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as
+    it; Use this server for…; a task for the book's long reads. Built 30
+    Nov (round 86), for review.
+26. [x] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as
     a connection (S–M; needs L.1): Test says what the box can do; time
-    limits by the size of the question; one request at a time.
-27. [ ] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by
-    the model, not the place (M; needs L.2).
-27a. [ ] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every
+    limits by the size of the question; one request at a time. Built 30
+    Nov (round 87), for review; checked once against the box (Test: 30
+    tokens a second written, 421 read; thinking on and off; a /tasks round
+    trip).
+27. [x] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by
+    the model, not the place (M; needs L.2). Built 30 Nov (round 88), for
+    review; the box was not called (nothing here needs it).
+27a. [x] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every
     request fits its model (M; needs L.2 and L.3; asked for 29 Nov:
-    "appropriately manage context (same for the local models)").
-28. [ ] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (S–M;
-    needs L.1): Ask another model ▾ on a Tests-tab card.
-29. [ ] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before
-    anything goes online (S; needs L.1).
+    "appropriately manage context (same for the local models)"). Built 30
+    Nov (round 89), for review; checked once against the box (an invented
+    28-turn chat to `fast` with a Context of 6,000: one summary, one answer).
+28. [x] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (S–M;
+    needs L.1): Ask another model ▾ on a Tests-tab card. Built 30 Nov
+    (round 90), for review; checked once against the box (an invented
+    passage, Emotion by `fast` then `critic`: "two models say").
+29. [x] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before
+    anything goes online (S; needs L.1). Built 30 Nov (round 91), for
+    review; the box was not called (nothing here needs it).
+
+**The Companion** (asked for 29 Nov; decision 24, settled the same
+day). **Build this next, before the L pieces** (the writer's answer).
+
+30. [x] [D.15](pieces/138-D.15-the-companion-tests-apart-from-details.md)
+    The Companion: tests apart from the chapter's details (M; no model
+    needed; can be built before the L pieces). Built 29 Nov (round 80),
+    for review.
+31. [x] [D.16](pieces/139-D.16-the-ai-sidebar-is-called-chat.md) The AI
+    sidebar is called Chat (S). Built 29 Nov (round 81), for review.
+32. [x] [D.17](pieces/140-D.17-the-chapter-outline-lives-in-the-planner.md)
+    The chapter outline lives in the Planner (M; needs D.16). Built 29 Nov
+    (round 82), for review.
+33. [x] [D.18](pieces/141-D.18-chat-joins-the-side-panel.md) Chat joins
+    the side panel, and the separate sidebar goes (M–L; needs D.15, D.16,
+    D.17). Built 29 Nov (round 83), for review.
+34. [x] [D.19](pieces/142-D.19-reviews-results-in-the-companion.md)
+    Review's results in the Companion (M; needs D.15). Built 30 Nov
+    (round 84), for review.
+35. [x] [D.20](pieces/143-D.20-the-companion-beside-chat-on-every-screen.md)
+    The whole side panel (Planner · Feedback · Companion · Chat) on every
+    screen (M; needs D.18 and D.19; asked for 30 Nov: "open the companion
+    with the chat window from outside the write module", meaning the whole
+    side panel). Before the L pieces. Built 30 Nov (round 85), for review.
+
+Items 30 to 35 come before the L pieces (25 to 29): they need no model
+and no server (decisions 24 and 25).
+
+**Then the server, this round** (the writer, 29 Nov: "lets ensure we build
+the server components this round"; L.1 to L.6 answered "take the
+recommendations"). After D.19: L.1, L.2, L.3, L.7, L.4, L.6 (built and
+tested with a stand-in server), then with the box on: 8.1b, 8.3, L.5,
+P.7, C.10 and V.6's try. The box's routes, models (`critic`, `coder`,
+`fast`) and thinking switch are in the L.2 brief; its key is in
+`~/.writingaid_box_auth` (CLAUDE.md says how to send it).
+
+29a. [x] [S.2](pieces/144-S.2-before-the-box-pieces.md) Before the box pieces: three fixes (S–M; no model): an empty answer after thinking is asked again with thinking off; tests can never load a real model; no LanguageTool server outlives its test process. Before 8.1b. Built 30 Nov (round 92), for review.
+29b. [x] [8.1b](pieces/64-8.1b-job-queue-build.md) Job queue: build (M; the first of the box pieces): the book check as a job that keeps going while you write, pauses and resumes, carries on after a restart, waits for a server that went away, and shows one status-bar line. Built 30 Nov (round 93), for review; checked once against the box (an invented three-chapter book on `fast`: quit after chapter 1, a fresh process carried on by itself and finished, chapter 1 not judged again).
+29c. [x] [8.3](pieces/66-8.3-server-prompts.md) Server prompts, measured (M; with the box on): Gemma 4 and the box's three roles, thinking off and on, on the benchmark samples (`docs/publishing/server_prompts.md`). Thinking off is better for short answers and long reads alike; the box beside Gemma 4 is as good or better on every test but two single samples. Large prompts where measured: the story read, the chapter digest and tension by scene read the whole chapter (up to 12,000 words, through L.7's fit). The online model is not measured (section 3). Built 30 Nov (round 94), for review.
+29d. [x] [L.5](pieces/135-L.5-read-once-used-by-all.md) Read once, used by all (M; with the box on): one more tick in the book check's box reads each chapter for the Tests tab as a job; every tier shows the stored reading (the box off, no model); a smaller model's reading sits beside the larger. The "From an earlier reading" block for compact prompts measured worse on the short samples and is off (section 3). Built 30 Nov (round 95), for review; measured once on the box (`fast`, 64 requests, 260 s) and on Gemma 4.
+29e. [x] [P.7](pieces/37-P.7-reader-s-eye-for-the-whole-book.md) Reader's eye for the whole book (M; with the box on): one more tick in the book check's box reads each chapter with the Companion's Reader's eye as a job (where a reader is hooked, where they may stop, how the chapter leaves them); the scorecard gets a row of marks, **Hooks and drop-offs** (▲2 ▼1; information, never counted), and the editorial letter a section, "How a reader may feel, chapter by chapter", from the kept readings in every tier; the Companion shows a kept reading instead of asking again (Read again asks). Main manuscript and novellas. Built 30 Nov (round 96), for review; measured once on the box (`fast`, 4 invented chapters, 46 s) and on Gemma 4: a hook on the planted hook and a drop-off in the planted dull stretch 4 of 4 on both.
+29f. [x] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (M; with the box on): on a character's page, 🤝 How they see ▸ another character who shares a chapter; what the text shows in every tier (the chapters they share, the lines naming the other, the kept Who knows what lines about the other); Read how they see each other runs a job, one request a shared chapter (prompt 14), kept per pair and chapter; the card shows how each sees the other chapter by chapter, where it turns and notes against your notes. Built 30 Nov (round 97), for review; measured once on the box (`fast`, two invented four-chapter books, 53 s: the planted turn 2 of 2, the planted contradiction of the notes 2 of 2) and on Gemma 4.
+29g. [x] The try of [V.6](pieces/57b-V.6-voice-profiling-model.md) and [L.1](pieces/131-L.1-any-task-on-any-model.md) to [L.3](pieces/133-L.3-prompt-size-by-the-model.md) against the box (with the box on; no new screen). Tried 30 Nov (round 98), for review: the three voice jobs on Voice profiling = the box's `fast` (names, profiles, the Critique's voice reading, "Dialogue fits the speaker" in its own request), the writer's question placed between background ones, at most one request in flight, the on-device lock never waited on; tasks through `task_model` to both box addresses; Test on both; a `/tasks` number fetched by a fresh process with no second send; Prompt size on the box's names. Three small fixes: a connection that never opens is "off" (asked once, 13.5 s, not three times and 77 s); a stand-in that is another server is named with its address; the `/tasks` address takes every name its machine lists (it refused `critic` after a Test with `fast`). The box cleared a planted dialogue misfit: section 3. Dates and figures in each brief's Outcome ("Tried against the box").
 
 **Pieces that add to a model's work** (G.12, G.14, G.16, G.18, G.7, G.11)
 are built and tested with a fake model; the writer tries them in the app
@@ -1094,7 +1147,7 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [x] [P.4](pieces/34-P.4-deeper-proofreading-with-a-model.md) Deeper proofreading with a model (M)
 - [x] [P.6](pieces/35-P.6-languagetool-in-full-with-its-larger-data-as-a-d.md) LanguageTool in full, with its larger data as a download (S)
 - [x] [P.8](pieces/36-P.8-character-analysis.md) Character analysis (M)
-- [ ] [P.7](pieces/37-P.7-reader-s-eye-for-the-whole-book.md) Reader's eye for the whole book (M, best after 8.1)
+- [x] [P.7](pieces/37-P.7-reader-s-eye-for-the-whole-book.md) Reader's eye for the whole book (M, best after 8.1) — built 30 Nov, round 96, for review: one more tick in the book check's box ("And read it with a reader's eye") reads each chapter as a job; Hooks and drop-offs row (information) and a letter section from the kept readings; the Companion reuses them
 - ~~[P.1](pieces/38-P.1-side-by-side-comparison.md) Side-by-side comparison~~ Dropped 24 Nov 2026 (decision 6: the writer said it can go)
 
 **Ratings grouped by voice (after 0.3; in order)**
@@ -1103,7 +1156,7 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [x] [V.3](pieces/41-V.3-a-model-names-and-refines-the-groups.md) A model names and refines the groups (S)
 - [x] [V.4](pieces/42-V.4-suggestions-learn-from-the-same-voice.md) Suggestions learn from the same voice (M)
 - [x] [V.5](pieces/43-V.5-manage-ratings-by-voice.md) Manage ratings by voice (M)
-- [x] [V.6](pieces/57b-V.6-voice-profiling-model.md) Voice profiling's own model: a Voice profiling task in Settings, any task on its own server, model-made voice profiles (M) — built 28 Nov, for review (untried with a real server)
+- [x] [V.6](pieces/57b-V.6-voice-profiling-model.md) Voice profiling's own model: a Voice profiling task in Settings, any task on its own server, model-made voice profiles (M) — built 28 Nov, for review; tried against the box 30 Nov (round 98): the three voice jobs on `fast`, see its Outcome
 
 **The writing habit (added 24 Nov 2026, open decision 2)**
 - [x] [H.1](pieces/67-H.1-the-writing-habit.md) The writing habit: daily and weekly goals, a shared streak, a gentle nudge to move on (M; brief reviewed with the writer, no model needed) — built, for review; nothing changes until you set a goal, apart from one "Set a daily goal…" link
@@ -1156,9 +1209,9 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 
 **When the server is connected**
 - [x] [8.1a](pieces/63-8.1a-job-queue-design.md) Job queue: design (S, design, no code) — written and reviewed 26 Nov; the eight questions answered as recommended (decision 17). 8.1b can start once the server is connected
-- [ ] [8.1b](pieces/64-8.1b-job-queue-build.md) Job queue: build (M)
+- [x] [8.1b](pieces/64-8.1b-job-queue-build.md) Job queue: build (M) — built 30 Nov (round 93), for review: `job_store`, `book_check_job`, `job_queue`; the job file `<project>.jobs.json`; Pause / Resume / Cancel on the scorecard; a status-bar line; checked once on the box
 - [x] [8.2](pieces/65-8.2-editorial-letter.md) Editorial letter (M) — built; not yet tried with a real model
-- [ ] [8.3](pieces/66-8.3-server-prompts.md) Server prompts (M)
+- [x] [8.3](pieces/66-8.3-server-prompts.md) Server prompts (M) — built 30 Nov (round 94), for review: measured on the benchmark samples (`server_prompts.md`; runs in `server_prompts_runs/`, `scripts/measure_server_prompts.py`): the box has 49,152 tokens of context and writes about 29 tokens a second; thinking off is better for every question measured; the box with the standard prompt as good as or better than Gemma 4; large prompts (`model_profile.is_large`, `chapter_words`, `WHOLE_CHAPTER`) for the story read (contradictions past 3,500 words: 0 of 4 → 4 of 4), the chapter digest (last scene reached: 0 of 6 → 5 of 6; 1,800 tokens to answer) and tension by scene; proofreading pieces and the Tests tab left standard (measured); no threshold moved; the online model not measured (section 3)
 
 **Phase F. Other formats** (after 9.1; added 26 Nov; decision 18; complete 28 Nov, round 39)
 - [x] [F.0](pieces/70-F.0-project-kinds-design.md) Project kinds: design (S, design, no code) — written and reviewed 26 Nov; the seven questions answered as recommended (decision 18). F.1 can start after 9.1
@@ -1215,16 +1268,25 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [x] [C.7](pieces/119-C.7-wants-and-subtext.md) Wants and subtext (S; a model adds to it) — built 29 Nov (round 67), for review
 - [x] [C.8](pieces/120-C.8-tone.md) Tone (S; a model adds to it) — built 29 Nov (round 68), for review
 - [x] [C.9](pieces/121-C.9-who-knows-what.md) Who knows what, and what they assume (M; a model adds to it) — built 29 Nov (round 69), for review: 🎬 Scene ▾ ▸ Who knows what below a line "this chapter", on the whole chapter (and on a character's page); the facts up to this chapter with who was there; per character May know, Told, Wasn't there, your notes and the scan's Speaks of it; prompt 13 in its own module (`src/ai/prompts_knows.py`, registered into the one registry: the pattern for C.11 to C.18); ＋ Note who knows… into story memory; C.2's interview narrowed; no count rises
-- [ ] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (M) — asked for 28 Nov; **needs the remote server**: after 8.1b and 8.3, not built yet
+- [x] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (M) — built 30 Nov (round 97), for review: a character's page in Story ▸ Characters gains 🤝 How they see ▸ (each other character who shares a chapter); the card shows, in every tier, the chapters both appear in, the lines where each names the other and the kept Who knows what lines where one assumes something about the other; Read how they see each other runs a job (a new kind on 8.1b's runner, one request a shared chapter, prompt 14 in its own module: only that chapter, the two cards and its C.9 lines) on the Book check & long reads model, offered with a rough time on a local or online model (online asks first); kept per pair, per chapter, per model in C.1's Tests key, kind "relation"; the card joins them into how each sees the other (trust, warmth, tension, with quotes and Go to), where it turns, and notes against your notes (Right · Not right); hidden in a true story; measured once on the box (`fast`, 8 invented chapters, 53 s) and on Gemma 4; no count rises
 
 **The server and larger models** (asked for 29 Nov; decision 23, open; [larger_models.md](larger_models.md))
-- [ ] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any model (M) — no real server needed
-- [ ] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as a connection (S–M) — no real server needed
-- [ ] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by the model, not the place (M) — no real server needed; the buildable half of 8.3
-- [ ] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (S–M) — no real server needed
-- [ ] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every request fits its model (M) — no real server needed; the same for a model on this computer
-- [ ] [L.5](pieces/135-L.5-read-once-used-by-all.md) Read once, used by all (M) — **needs the remote server**: after 8.1b, not built yet
-- [ ] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before anything goes online (S) — no server needed
+- [x] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any model (M) — built 30 Nov (round 86), for review: the ten features that ignored their task's model unless it was a trained one (the Assistant's chat by its mode, long-form writing and insert here, the project summary and chat shortening, the Rephrase window's agent and speaker detection, Personality and Strengthen profile, Worldbuilding's Strengthen and field suggestions, the world-word window, the planner, Export ▸ summary, Video Studio's text work) follow it, any kind, through `src/ai/task_model.py`; with every row on (default) each builds exactly today's model (`src/ai/default_models.py`, moved unchanged); a new row Book check & long reads (`model_for_book`, after Critique & analysis; (default) the Critique's model, then the default model) for the book check, its proofreading and the letter; A server… ▸ Also use for: (a tick per task, Every task, one question naming what it replaces); Settings and the box clear kept models (`task_model.forget`); the notice names the task whose setting holds the server; a stand-in's Tests card says "standing in for the server"; the planner's cloud path fixed (it called methods that never existed); a guard test fails when a feature builds its own `LLMClient`; no count rises
+- [x] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as a connection (S–M) — built 30 Nov (round 87), for review: the box's own `/tasks` route beside completions (`src/ai/box_route.py`: `find` from `/openapi.json`, `send` gives the task number, `fetch` the answer or "not yet"; short questions only, as the box takes them in the address; a model name checked against the box's list first; a task past its time limit failed), completions first; A server… ▸ Test finds the route, lists the models and says how fast the chosen one writes and reads, its context size or "not reported", and whether it thinks and can be told not to; **Models on this server** with each model's setup (thinking, prompt size, time limit, tries, waits, longer each try, speed) and **One question at a time**, kept in `task_server_profiles` only after a Test or a change (`src/ai/server_profiles.py`); one question at a time per server, the writer's ahead of background work, a wait over 5 s in the status bar with Cancel (`src/ui/server_notice.py`); the time limit from the question's size and the measured speeds (never under 2 min, not held to 15); tries and waits in one place (`task_server.ask_with_tries`); a refused key opens the box once and is not "down"; thinking off for short questions; carry on if cut off; an empty answer after thinking asked once more; a reply that can't be read goes to the stand-in. Checked once on the writer's box. A model with no setup is asked byte for byte as before; nothing in a project changes; no count rises
+- [x] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by the model, not the place (M) — built 30 Nov (round 88), for review: `src/ai/model_profile.py`, `size(llm)` compact · standard · large from the writer's Prompt size in the A server… box, then `compact_prompts`, then (for a server the writer has set up: Test pressed or its models set up) a context under 16,000 tokens and the billions in the name (under 40 compact, 100 and over large), then where it runs as before; `is_local_llm` answers `size == "compact"`, so all its callers (43 files) follow with no change, and large is standard until 8.3 writes large prompts; the on-device lock asks `on_device` (never a server); the box's Prompt size says what Automatic found ("Automatic: large, from 120b"; for a role name, "Automatic: standard" and "The name gives no size. Choose Large for a large model."); the book check's estimate says what will happen with its model (pieces of 350 words for a compact one, 1,200 otherwise; on this computer, your server or online); an online model's name is not read and a server never set up is sized as before, so with no setup changed every prompt is byte for byte what it was (32 features run end to end with a fake under the old and the new; every deciding function checked); nothing new stored; no count rises
+- [x] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (S–M) — built 30 Nov (round 90), for review: a model's Tests card ends with the link Ask another model ▾ when a second model is set up (as in Settings, the downloaded ones, each task's server, the online models with a key, without the one that made it); the same test on the same words with that model, at its own prompt size and context, the Tests tab's model unchanged, never a stand-in; the two readings on one card, the larger first (L.3's size, then the newer), the other under Also read by ‹model› ▾ (open the first time, folded when reopened); a line ends "· differs: critic says anger 2/5", "· differs: ‹model› did not note this" or "· two models say" (a reading that read less is not said to differ by what it did not read); Right · Not right on a shared note counts once for each model under its own name; a failed second model leaves the first card with one sentence; an on-device second model lets the first go (M.1) and the card says so; both stored as C.1 stores a reading, the second with `"second"` and `"size"` (`src/ai/second_reading.py`, `src/ui/second_reading_ui.py`); also fixed: a card that read less showed L.7's note in its chip; checked once on the box; no count rises
+- [x] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every request fits its model (M) — built 30 Nov (round 89), for review: `src/ai/context_budget.py` counts every request against its model's known context (the writer's figure in the A server… box's new Context field, else what Test found, lowered after a server's "too long"; a model on this computer's own `config.json`, never loading it; a short table for online models) with an estimate that errs high (never under the real count of Gemma 4's, Mistral's or Qwen's tokenizer on fourteen test texts, about 1.3 times on prose); a last guard in both clients shortens the earlier turns, then the reply, else does not send and says so plainly; a server's "too long" gets one shrunk request more, not a try, and its context is lowered; the chats (`src/ai/chat_fit.py`) summarise their oldest turns with their own model once, only when the request does not fit, and say so once; Plot's chat now keeps every turn on screen; a Tests-tab passage too long keeps its opening and close and the card says "read the first … and last … of … words"; proofreading, the letter's outline, the digest and tension shrink only when they would not fit; a request that fits is sent byte for byte as before (32 features and the five above, with a fake of ample room); a model whose context is not known is sent as before; no count rises
+- [x] [S.2](pieces/144-S.2-before-the-box-pieces.md) Before the box pieces: three fixes (S–M) — built 30 Nov (round 92), for review: an empty answer after thinking is asked once more with thinking off at the same allowance (not doubled), said only if that fails too; where Test saw the model think and thinking stays on, the allowance includes L.7's 2,048 for it; a model Test saw think whose "Thinking can be turned off" is clear is never asked with it off (read as Always on: section 3); Always off never thinks; with no setup the first request is byte for byte as before (`task_server.thinking_off_for`, `thinking_always_on`, `thinking_room`); `tests/run_guards.py`: under pytest every loader of model weights (MLX, transformers, diffusers, peft, the trained-model loader) raises and a test that reached one fails even if the error was caught; each LanguageTool server a test process starts is watched and stopped when that process ends, however it ends (0.4 s after a kill, checked with the real server), and swept at the end of the run by recorded id and start time, never one whose parent is `main.py`; checked once on the box (`fast`, 120 tokens all spent thinking, answered on the second ask with thinking off, 5.7 s); the two flaky tests and the worker abort not reproduced (what was tried in the Outcome); nothing stored; no screen changed
+- [x] [L.5](pieces/135-L.5-read-once-used-by-all.md) Read once, used by all (M) — built 30 Nov (round 95), for review: "Check the book with the model…" has one more tick, And read it for the Tests tab, which queues a second job, Read for the Tests tab (`job_store.KIND_TESTS`, `src/ai/read_for_tests.py`), on the Book check & long reads model: Who knows what, Hook and opening, and each scene's Tone, Pacing and Setups, asked as the Tests tab asks them; a chapter read as it is now is skipped, a changed one read again alone; it pauses, waits for the box and carries on like the book check; kept in C.1's store with `"book"`, `"size"` and `"chapter_hash"`, never replacing another model's or the writer's readings; with no model or the box off, a test shows the stored reading first ("From an earlier reading · critic, 30 Nov"), one whose words changed "From before your changes" with Read again; a smaller model's reading shares the larger one's card, the larger first; the "From an earlier reading" block for compact prompts is built and measured (box 260 s for 32 samples; Gemma 4 with it: Who knows what 11 of 25 against 14, facts found 17 of 20 against 20) and so off (`character_prompts.EARLIER_FOR` empty; section 3); no count rises
+- [x] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before anything goes online (S) — built 30 Nov (round 91), for review: `src/ai/own_machines.py` says what is online (Claude, ChatGPT, Gemini, Hugging Face's servers, a server at any address but this computer or a private one: 10.x, 172.16 to 31.x, 192.168.x, `.local`, a bare host name); a server's stand-in is never an online model (the writer's answer (d)): the model at home or the plain result, said ("Claude (online) was not asked in its place"); **Keep this project on my own machines**, a tick under the Kind in Prose Profile ▸ Project Targets, stored only when ticked in `<project>.private.json`: every online model and outside server is passed over for the model at home (General's when at home, else AI Settings' local model; built on its first request), said once ("Claude is set for this task; this project stays on your machines, so Gemma 12B is used"), else the plain result; a last guard in `LLMClient.generate_text` and the server client catches a client built any other way; the Tests tab's Model line and Ask another model ▾ follow it; the book check's box on an online model adds "This sends all 31 chapters (about 92,000 words) to Claude, in about 217 requests."; the editorial letter on an online model asks once; unticked, every chosen model as before; the safety check lists the side file; no count rises
+
+**The Companion** (asked for 29 Nov; decision 24, settled)
+- [x] [D.15](pieces/138-D.15-the-companion-tests-apart-from-details.md) The Companion: tests apart from the chapter's details (M) — built 29 Nov (round 80), for review: the Companion's row of three views under its title line, This chapter · Whole book · Tests (4) (inner tabs 0 → 3, agreed; Tests greyed until a test is run; a run shows Tests; open_section and Open in the Companion go to the view that holds the section); each result a framed card (name and sign, a chip saying Scan, You or the model, ✕, what was read and when, a row per finding with Go to · Right · Not right at its end, a scan's "why ▸" foot holding its sentence and figure word for word); the newest open, two folded to a line, the rest behind Earlier ▸; Notes as you write and Reader's eye without an empty box or greyed buttons; the ribbon's Details reads Companion; nothing stored; sections 7, buttons 11 (15 with a note), write 12
+- [x] [D.16](pieces/139-D.16-the-ai-sidebar-is-called-chat.md) The AI sidebar is called Chat (S) — built 29 Nov (round 81), for review: the toolbar's ✨ AI reads ✨ Chat ("Show or hide Chat (Ctrl+B)"), the folded strip ◀ A I + O reads ◀ C h a t ("Show Chat (Ctrl+\\)"), the tab and its title 💬 Chat; every sentence on screen that named the AI Assistant says Chat (the Interview's tips, a beat's ✨, Ask AI in the draft window, the empty outline, the outline-complete reply); words only: object names, settings, shortcuts and the harness's screen names unchanged; no count changed; the Planner's own 🤖 AI Assistant panel kept its name, and Ctrl+\\ was found never bound (both in section 3)
+- [x] [D.17](pieces/140-D.17-the-chapter-outline-lives-in-the-planner.md) The chapter outline lives in the Planner (M) — built 29 Nov (round 82), for review: the sidebar's 📋 Chapter Outline tab went; its beats are Write ▸ Planner ▸ Events, shown once as cards (tick, edit title and text in place, ↑ ↓ and drag, × asked first, ✨ into Chat, select, 📝 Source), each with its event's arc stage and place; the Planner's rows stay hidden as its record and follow the cards (`src/ui/planner_outline.py`); the main window's `outline_panel` is the open chapter's cards, so the chat's outline and writer modes work as before; the chat's "outline tab" opens Planner ▸ Events; the Planner's conversation is 🤖 Ask about the plan ▶; nothing stored changed; Planner 8 / 0 / 2 / 5 unchanged, `outline` retired (questions in section 3)
+- [x] [D.18](pieces/141-D.18-chat-joins-the-side-panel.md) Chat joins the side panel, and the separate sidebar goes (M–L) — built 29 Nov (round 83), for review: Write's side panel is Planner · Feedback · Companion · Chat; on every other screen (and on Write with no chapter open) the same panel shows Chat alone at the window's right edge; one chat, moved between them, never rebuilt, so its conversation, mode, typing and scroll stay; a reply while Chat is out of sight marks the tab "Chat •"; Ctrl+B and ✨ Chat show the panel at Chat or hide it, Ctrl+\\ (now bound) shows and hides the panel as ◧ Panel does, and every "open in Chat" (✨ on a beat, Ask About This, 🎤 Interview…, Ask AI in the draft window, a voice command, the Prose Profile's ask) opens the panel at Chat (`src/ui/chat_side.py`); the separate sidebar (its container, tab and folded strip) is gone; nothing stored (the old sidebar's width was never saved); the chat's focused-beat reply now reaches the Planner's row, so a save keeps it (it used to be undone); side panel tabs 3 → 4 (agreed), assistant 8 unchanged (questions in section 3)
+- [x] [D.19](pieces/142-D.19-reviews-results-in-the-companion.md) Review's results in the Companion (M) — built 30 Nov (round 84), for review: the Companion's third view is called Results and holds Review's cards above the Tests cards; 🔍 Analyze ▾'s six reports still run and are kept and rated in the Critique, but you stay on Write with a card under way (Cancel is the Critique's Stop), then the report's first five findings with Go to, Right · Not right where the Critique has them (one count), "and N more ▸" and Open in the Critique ▸; a failure or a cancel leaves one sentence and Try again; no model: the scan's result or "needs a model" with Change…; a kept report current for the chapter comes back folded; Style issues panel… and Check consistency… show their first five findings as a card with Open the full list ▸ (the Next fixes stepper, the Consistency check box); Shift held on any of these entries does what it did before; Critique this chapter (all reports) unchanged (`src/ui/review_cards.py`); nothing stored; no count changed (Review 3 buttons, 22 menu items; questions in section 3)
+- [x] [D.20](pieces/143-D.20-the-companion-beside-chat-on-every-screen.md) The whole side panel on every screen (M) — built 30 Nov (round 85), for review: beside Plot, Characters, World, Revise and the rest (and with Write in its own window) the side panel reads Planner · Feedback · Companion · Chat, on the tab last used; it is the open chapter's own panel, moved into the box at the window's right edge and back, never copied (one Planner, one Feedback, one Companion, one chat), so a Planner edit there is the chapter's and survives save and reopen, and Feedback's and the Companion's Dismiss, Right · Not right and Keep write the stores they always wrote; a line above the tabs names the chapter last open in Write in the kind's words with Change ▾ (the chapters; opens one without leaving the screen); with no chapter open, Planner and Feedback say "Open a chapter here, or in Write" and the Companion shows Whole book from the project; Go to, Read it aloud, Accept, Insert and Fix all open Write on that chapter first (or as Fix all's change lands) and act through the editor's one path, Ctrl+Z taking them back (`src/ui/panel_away.py`); another screen in its own window says where the panel is; the box is 340 px at its narrowest so the Planner no longer scrolls sideways; nothing stored; the panel away from Write 1 tab → 4 (asked for), no other count changed (questions in section 3)
 - [x] [C.11](pieces/123-C.11-senses.md) Senses (S; a model adds a little) — built 29 Nov (round 71), for review: 🎬 Scene ▾ ▸ Senses (📄 Passage ▾ in a true story) on the highlight or the scene at the cursor; P.2b's word lists in the narration: a bar per sense, never used here, the paragraphs' strip, the words with Go to; Compare with the whole manuscript when asked, kept in memory only; prompt 21 in its own module takes figures of speech out of the counts; information, not a note; nothing stored in any tier; no count rises
 - [x] [C.12](pieces/124-C.12-whose-narration.md) Whose narration? (S; a model adds to it; needs C.4) — built 29 Nov (round 73), for review: 🗣 Voice ▾ ▸ Whose narration? (greyed with what it needs until two narrators have planned chapters) on the highlight or the scene at the cursor and eight passages spread through the narrators' chapters, the dialogue and the names removed; the scan by the measured telling from each narrator's other chapters (20 of 48 on published novels, chance 17); C.4's card, figure, Try it yourself and Keep the score; prompt 15 in its own module; a model's reading kept, a scan's only on Keep the score; no count rises
 - [x] [C.13](pieces/125-C.13-say-it-aloud.md) Say it aloud (S; no model) — built 29 Nov (round 70), for review: 🗣 Voice ▾ ▸ Say it aloud (🗣 Say it aloud in a true story) on the highlight or the scene at the cursor; F.5's five checks for the ear, ticked or not, on a Novel's spoken lines (☐ Read the narration too, for an audiobook) or a script as heard; each line that trips with Go to and its time aloud, the longest without a breath, per speaker; Right · Not right in the ear check's own counts; no model, nothing stored; no count rises
@@ -1700,3 +1762,63 @@ New baselines wait for the writer's agreement.
       and piece L.7.
 
     (L.1 to L.7; 8.1b, 8.3, P.7 and C.10 follow the same rules)
+24. ~~**The Companion's clutter.**~~ Settled 29 November 2026 ("i'll take
+    the recommendations"). Asked for 29 November 2026 (the writer:
+    "the companion sidebar (not the planner or feedback), is pretty
+    cluttered. Tests and details run together and are not well
+    delineated. Lets plan to fix this"). Proposed; the questions are in
+    checklist section 3, "D.15".
+    - **Found on the screen:** every test result is one block of text in
+      a single label, with nothing between results but a blank line; the
+      Tests heading sits on top of the chapter's own sections; each
+      result repeats its own explanation; empty sections keep a large
+      empty box and greyed buttons.
+    - **Planned:** each result a framed card (name, who made it, what
+      was read, the findings as rows with their actions, one folded line
+      of explanation); older results fold; empty sections give their
+      room back; Tests set apart from the chapter's details, by a row of
+      three views (recommended; raises inner tabs 0 to 3) or by a
+      "TESTS" line below Whole book (no count changes). Nothing removed,
+      nothing new stored.
+
+    - **Settled as recommended:** the Companion shows one of three
+      views, This chapter · Whole book · Tests (its inner tabs 0 → 3,
+      agreed; no button or section added); the newest result open, two
+      folded, the rest behind Earlier ▸; a ✕ on each card, a stored
+      reading staying stored; the ribbon's Details button renamed
+      Companion; built before the L pieces.
+
+    (D.15)
+25. **One side panel: Chat joins it, and Review's results show in the
+    Companion.** Asked for 29 November 2026 (the writer: "for things like
+    tests and the items in the review tab of the write module, lets make
+    those element appear in the companion sidebar. Also, lets change the
+    reference to the AI sidebar in the top to Chat and the label of the
+    sidebars expand button from AI + O to Chat. Finally, have the chat
+    roll into the companion sidebar with its elements. Once that is done,
+    we can remove the separate sidebar ... The chapter outline tab in the
+    AI + O sidebar can be removed and rolled into planner as they do the
+    same thing"). The Critique stays as the deep dive ("I think critique
+    is great for a deep dive").
+    - **Four pieces, in this order:** D.16 the names (AI → Chat); D.17
+      the chapter outline into the Planner's Events tab, and the
+      sidebar's outline tab removed once nothing it does is lost; D.18
+      Chat as the fourth tab of the side panel (Planner · Feedback ·
+      Companion · Chat), then the separate sidebar removed; D.19 the
+      Review tab's results as cards in the Companion.
+    - **One thing the request did not say, and the plan adds:** the side
+      panel exists only on Write, and the chat is used beside every
+      screen. So on Plot, Characters, World and the rest the same panel
+      shows Chat alone; otherwise the chat would be lost there. Put to
+      the writer in section 3.
+    - **Agreed by the request:** the side panel's tabs 3 → 4. Every
+      older way in (Ctrl+B, Ctrl+\\, the toolbar's button, links that
+      opened the chat or the outline) stays as a shortcut to the new
+      place.
+    - *30 Nov, the writer: "we need to make sure we can open the companion
+      with the chat window from outside the write module", meaning the
+      whole side panel.* So beside every screen the panel is the whole
+      panel, Planner · Feedback · Companion · Chat, not Chat alone (D.20,
+      built round 85).
+
+    (D.16 to D.20)

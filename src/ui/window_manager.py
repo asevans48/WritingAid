@@ -24,10 +24,6 @@ class WindowManager:
         if window not in self._windows:
             self._windows.append(window)
 
-    def get_main_window(self) -> Optional[QMainWindow]:
-        """Get the main application window."""
-        return self._main_window
-
     def register_window(self, window: QMainWindow):
         """Register a new secondary window."""
         if window not in self._windows:
@@ -45,10 +41,6 @@ class WindowManager:
     def get_secondary_windows(self) -> List[QMainWindow]:
         """Get all secondary windows (excluding main window)."""
         return [w for w in self._windows if w != self._main_window]
-
-    def is_multi_window_mode(self) -> bool:
-        """Check if multi-window mode is enabled."""
-        return self._multi_window_mode
 
     def set_multi_window_mode(self, enabled: bool):
         """Set multi-window mode."""

@@ -868,12 +868,79 @@ in the full form.
 
 ## 14. Relationships across the book (C.10, on the server)
 
-Not written yet, by rule 9: prompts for the remote server are written
-when it arrives (piece 8.3). C.10's brief says what the prompt must ask
-for: per chapter where both appear, how each sees the other (trust,
-warmth, tension), the quote that shows it, and the chapter's
-assumptions from prompt 13; then, across the chapters, the turning
-points and where it goes against the writer's notes.
+On a **pair of characters**, one request for each chapter where both
+appear (P.8's presence). The prompt holds only that chapter, the two
+cards (never a secret) and that chapter's Assumes lines from prompt 13
+where a current reading is kept. Nothing from another chapter is sent:
+the turning points across the book are found by joining the chapters'
+readings, so a changed chapter is read again alone.
+
+System:
+
+> You are a careful fiction editor reading how two characters see each
+> other in one chapter. You use only the chapter in front of you and the
+> writer's notes. You quote the chapter exactly. You say plainly when the
+> chapter does not show something.
+
+User:
+
+```
+THE TWO CHARACTERS (from the writer's notes):
+{cards: the two, as everywhere}
+
+WHAT EACH ASSUMES ABOUT THE OTHER IN THIS CHAPTER (from an earlier reading):
+- {name} assumes, about {other}: {belief} ({true | false: the reader knows otherwise | not settled yet})
+(or "(not read)")
+
+THE CHAPTER ({chapter word} {n}: “{title}”):
+{the chapter: whole for a large model, up to 12,000 words, fitted through
+L.7; else the paragraphs that name either of them, with one on each side,
+cut to 40,000 characters, or 14,000 compact}
+
+For {A} and for {B}, one block exactly like this, saying how they see the
+other one in this chapter, and nothing else:
+
+CHARACTER: <name exactly as listed>
+TRUST: <0 to 5, or - if the chapter doesn't show it> | "<exact words from the chapter that show it>"
+WARMTH: <0 to 5, or -> | "<exact words>"
+TENSION: <0 to 5, or -> | "<exact words>"
+IN SHORT: <how they see the other here, under 20 words>          (full only)
+END
+
+Then one line on whether how they see each other changes within this
+chapter, or TURN: NONE if it stays as it was:
+TURN: <what changes, under 20 words> | "<exact words where it changes>"
+
+Then, up to 3 lines (2 compact), where one of them acts against what the
+writer's notes above say about them (not a change the story itself has
+caused), or AGAINST: NONE:
+AGAINST: <name> | <what goes against the notes, under 20 words> | "<exact words>"
+```
+
+Compact: 0 to 3 (scaled ×5/3), no IN SHORT, and the line "0 means none
+at all and 3 means very strong." 600 tokens for the answer, 0.2.
+
+*As built (C.10, 30 Nov, round 97).* In its own module,
+`src/ai/prompts_relation.py` (`relation_prompt`, `parse_relation`,
+`RELATION_SYSTEM`), registered as `PROMPTS["relation"]` (number 14)
+through `PROMPT_MODULES`; the material is gathered by `src/ai/relations.py`.
+Reading the answer: a score of "-", "none" or "not shown" is kept as not
+shown; a quote field of "-" is no quote (not dropped); a measure whose
+quote is not in the chapter keeps its score without it and is counted as
+dropped; a TURN or AGAINST whose quote is not in the chapter goes with it;
+a block for a name that is not one of the two is ignored; no score for
+either raises "the model's answer couldn't be read". **Turning points**
+on the card are the model's TURN lines and any measure that moves by two
+or more from the last chapter that showed it (`relations.TURN_STEP`).
+Measured on invented chapters (`scripts/measure_relations.py`; the runs in
+`server_prompts_runs/2026-11-30-relations-*.json`): the box's `fast`
+(thinking off, Large) read 8 of 8, found the betrayal as a turn in 2 of 2
+books, the betrayed character's trust falling in 2 of 2, and the planted
+contradiction of the notes in 2 of 2 (one more note elsewhere, on the
+betrayal itself), no quote dropped, 53 s; Gemma 4 (compact) 8 of 8, the
+turn 2 of 2, trust falling 0 of 2 (it marked trust "not shown" in the last
+chapter, once 5 at the betrayal), the contradiction 2 of 2 (1 elsewhere),
+1 quote dropped, 26 s.
 
 ## Prompts 15 to 21: the tests added for C.11 to C.18
 

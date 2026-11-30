@@ -16,6 +16,7 @@ from src.ui.styles import SYSTEM_FONT
 from src.ui.ui_kit import ARC_COLOURS, PALETTE, PRIMARY_BUTTON, compact_button, plain_qss, text_style  # shared parts (U.1, D.8)
 from src.ui import notify  # D.9: messages that need no click
 from src.ui import planner_deletes  # D.14: a question before each delete
+from src.ui import planner_outline  # D.17: the chapter outline's beats are the Events list
 
 
 # Tags the chapter-planner AI emits when it wants to propose a new
@@ -353,7 +354,7 @@ class StoryEventWidget(QWidget):
         ai_btn.setMinimumWidth(24)
         ai_btn.setMaximumWidth(28)
         ai_btn.setToolTip(
-            "Ask the AI Assistant to help with this beat "
+            "Ask Chat to help with this beat "
             "(opens outline mode focused on this beat).")
         ai_btn.setStyleSheet("QPushButton { font-size: 12px; padding: 2px; border: none; background: transparent; }"
                              f" QPushButton:hover {{ background-color: {PALETTE['violet_tint']}; border-radius: 3px; }}")
@@ -788,7 +789,7 @@ class ChapterPlannerWidget(QWidget):
 
         add_event_btn = self.add_event_btn = QPushButton("+ Add")
         add_event_btn.setStyleSheet(plain_qss(pad="2px 6px"))
-        add_event_btn.clicked.connect(lambda: self._add_event_item())
+        add_event_btn.clicked.connect(lambda: planner_outline.add_clicked(self))   # D.17: a beat
         events_header.addWidget(add_event_btn)
 
         events_list_layout.addLayout(events_header)
@@ -808,6 +809,7 @@ class ChapterPlannerWidget(QWidget):
         events_list_layout.addWidget(events_scroll)
 
         events_layout.addWidget(events_list_group)
+        planner_outline.install(self, events_header, events_list_layout, events_scroll)   # D.17
 
         # Quick actions for events - compact buttons for small screens
         events_actions = QHBoxLayout()
@@ -1189,7 +1191,7 @@ class ChapterPlannerWidget(QWidget):
         ai_header = QHBoxLayout()
         ai_header.setSpacing(4)
 
-        self.ai_toggle_btn = QPushButton("🤖 AI Assistant ▶")
+        self.ai_toggle_btn = QPushButton("🤖 Ask about the plan ▶")   # D.17: not the sidebar's Chat
         self.ai_toggle_btn.setStyleSheet(plain_qss(pad="4px 8px", bold=True) + "QPushButton { text-align: left; }")
         self.ai_toggle_btn.clicked.connect(self._toggle_ai_panel)
         from src.ui import planner_main_button; planner_main_button.install(self)   # the one coloured button (D.8)
@@ -1208,6 +1210,7 @@ class ChapterPlannerWidget(QWidget):
         self.clear_chat_btn.clicked.connect(
             self._clear_ai_conversation)
         ai_header.addWidget(self.clear_chat_btn)
+        planner_outline.fold_clear(self)   # D.17: shown with the conversation it clears
         ai_panel_layout.addLayout(ai_header)
 
         # Collapsible content container
@@ -1711,13 +1714,14 @@ class ChapterPlannerWidget(QWidget):
         return copy.deepcopy(self._subplot_data)
 
     def _toggle_ai_panel(self):
-        """Toggle the AI Assistant panel expand/collapse."""
+        """Toggle the Planner's own conversation (Ask about the plan)."""
         self._ai_expanded = not self._ai_expanded
         self.ai_content.setVisible(self._ai_expanded)
         if self._ai_expanded:
-            self.ai_toggle_btn.setText("🤖 AI Assistant ▼")
+            self.ai_toggle_btn.setText("🤖 Ask about the plan ▼")
         else:
-            self.ai_toggle_btn.setText("🤖 AI Assistant ▶")
+            self.ai_toggle_btn.setText("🤖 Ask about the plan ▶")
+        planner_outline.fold_clear(self)   # D.17
 
     def _update_arc_widget(self):
         """Update the arc visualization with current events."""
@@ -1770,6 +1774,7 @@ class ChapterPlannerWidget(QWidget):
             event_id=new_id,
             order=len(self._event_widgets),
         )
+        planner_outline.push(self)   # D.17: a beat card too
         return new_id
 
     def _add_event_item(self, text: str = "", description: str = "", completed: bool = False,
@@ -1969,6 +1974,8 @@ class ChapterPlannerWidget(QWidget):
 
     def _on_arc_event_clicked(self, event_id: str):
         """Handle click on event in arc widget."""
+        if planner_outline.arc_clicked(self, event_id):   # D.17: its beat card
+            return
         # Focus the corresponding event widget
         for widget in self._event_widgets:
             if widget.event_id == event_id:
@@ -1998,6 +2005,7 @@ class ChapterPlannerWidget(QWidget):
                 event_id=event.get('id'),
                 order=i
             )
+        planner_outline.push(self)   # D.17: the beat cards in the new order
 
     def _add_todo_item(self, text: str = "", completed: bool = False, priority: str = "normal", item_id: str = None):
         """Add a new todo item."""
@@ -2257,11 +2265,6 @@ class ChapterPlannerWidget(QWidget):
                     lines.append(f"    {desc_line}")
 
         return '\n'.join(lines)
-
-    # Legacy methods for backward compatibility
-    def set_plan(self, plan: str):
-        """Set just the outline (legacy method)."""
-        self._parse_outline_to_events(plan)
 
     def get_plan(self) -> str:
         """Get just the outline (legacy method)."""
@@ -3238,6 +3241,8 @@ Respond conversationally otherwise — quotes from the project, references to sp
                 cleaned)
             if cleaned:
                 self._append_to_chat("assistant", cleaned)
+            from src.ai import chat_fit
+            for line in chat_fit.take_lines("planner"): self._append_to_chat("system", line)   # L.7
             self._ai_history.append({
                 "role": "assistant",
                 "content": cleaned or reply_text,
@@ -3329,58 +3334,13 @@ Respond conversationally otherwise — quotes from the project, references to sp
     _COMPACT_MAX_CHARS = 12000
 
     def _maybe_compact_ai_history(self):
-        """Trim ``_ai_history`` if it's grown past the budget.
-
-        Heuristic compaction — questions kept verbatim (capped),
-        AI replies squeezed to first ~200 + last ~100 chars so
-        framing + conclusion both survive. Free + instant; the
-        recent-window stays intact for full nuance.
-        """
-        n = len(self._ai_history)
-        total_chars = sum(
-            len(t.get('content') or '')
-            for t in self._ai_history)
-        if (n <= self._COMPACT_TRIGGER_TURNS
-                and total_chars <= self._COMPACT_MAX_CHARS):
-            return
-        cutoff = max(0, n - self._COMPACT_KEEP_RECENT_TURNS)
-        if cutoff <= 0:
-            return
-        old_turns = self._ai_history[:cutoff]
-        self._ai_history = self._ai_history[cutoff:]
-        summary_lines = []
-        for turn in old_turns:
-            role = turn.get('role', '?')
-            content = (turn.get('content') or '').strip()
-            if not content:
-                continue
-            if role == 'user':
-                summary_lines.append(
-                    f"Q: {content[:240]}"
-                    + ("…" if len(content) > 240 else ""))
-            else:
-                if len(content) <= 320:
-                    body = content
-                else:
-                    body = (f"{content[:200].rstrip()} "
-                            f"… {content[-100:].lstrip()}")
-                summary_lines.append(f"A: {body}")
-        if summary_lines:
-            new_chunk = "\n".join(summary_lines)
-            if self._ai_history_summary:
-                self._ai_history_summary = (
-                    f"{self._ai_history_summary}\n{new_chunk}")
-            else:
-                self._ai_history_summary = new_chunk
-            # Cap cumulative summary so it doesn't grow unbounded.
-            if len(self._ai_history_summary) > 4000:
-                self._ai_history_summary = (
-                    "…[older context trimmed]…\n"
-                    + self._ai_history_summary[-4000:])
-            print(f"[ChapterPlanner] compacted "
-                  f"{len(old_turns)} older turns into a "
-                  f"{len(new_chunk)}-char summary "
-                  f"({len(self._ai_history)} turns retained)")
+        """Trim ``_ai_history`` past the budget: the shared fold (L.7)."""
+        from src.ai import chat_fit
+        cut, self._ai_history_summary = chat_fit.fold(
+            self._ai_history, self._ai_history_summary,
+            keep_recent=self._COMPACT_KEEP_RECENT_TURNS,
+            trigger_turns=self._COMPACT_TRIGGER_TURNS, max_chars=self._COMPACT_MAX_CHARS)
+        self._ai_history = self._ai_history[cut:]
 
     def _add_event_suggestion_card(self, suggestion: dict):
         """Render an Add / Skip card for one <suggest_event>.
@@ -3510,6 +3470,7 @@ Respond conversationally otherwise — quotes from the project, references to sp
                     stage=stage,
                     arc_position=arc,
                 )
+                planner_outline.push(self)   # D.17: a beat card too
                 _replace_with_banner(
                     f"✓ <b>Added</b> — "
                     f"{self._html_escape(text)}",
@@ -3846,8 +3807,10 @@ Provide specific, constructive feedback."""
                             "RECENT CONVERSATION TURNS:\n"
                             + "\n\n".join(turn_lines))
 
-                # Build full prompt with context
-                full_context = "\n\n".join(context_parts)
+                # Build full prompt with context (L.7: shortened only when
+                # it does not fit the Plot model's known context)
+                from src.ai import chat_fit, context_budget
+                full_context = chat_fit.fit_parts(context_parts, prompt, context_budget.task_model_room("plot"), 4000, "planner")
 
                 if full_context:
                     # Estimate token count (rough: 1 token ≈ 4 chars)
@@ -3911,10 +3874,6 @@ Provide specific, constructive feedback."""
             cb(result)
         else:
             print(f"[ChapterPlanner] ERROR: No callback stored!")
-
-    def clear_chat(self):
-        """Clear the chat history."""
-        self.chat_history.clear()
 
     def _extract_response_only(self, full_response: str, full_prompt: str, user_prompt: str) -> str:
         """Extract only the AI's response, removing any echoed prompt/context.

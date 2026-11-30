@@ -113,27 +113,6 @@ class CritiqueMetadataStore:
         }
         self._save()
 
-    def delete_context(self, project_path: str, chapter_title: str):
-        """Delete saved context for a chapter."""
-        key = self._get_key(project_path, chapter_title)
-        if key in self._metadata:
-            del self._metadata[key]
-            self._save()
-
-    def get_all_for_project(self, project_path: str) -> Dict[str, Dict[str, Any]]:
-        """Get all saved contexts for a project.
-
-        Returns:
-            Dictionary mapping chapter titles to their contexts
-        """
-        result = {}
-        for key, data in self._metadata.items():
-            if data.get("project_path") == project_path:
-                chapter_title = data.get("chapter_title", "Unknown")
-                if chapter_title != "__PROJECT_GLOBAL__":
-                    result[chapter_title] = data.get("context", {})
-        return result
-
     def get_project_context(self, project_path: str) -> Optional[Dict[str, Any]]:
         """Get saved project-wide critique context.
 
@@ -153,10 +132,6 @@ class CritiqueMetadataStore:
             context: Dictionary with style, tone, voice, etc.
         """
         self.save_context(project_path, "__PROJECT_GLOBAL__", context)
-
-    def delete_project_context(self, project_path: str):
-        """Delete saved project-wide context."""
-        self.delete_context(project_path, "__PROJECT_GLOBAL__")
 
     # === Critique Results Storage ===
 
@@ -273,20 +248,6 @@ class CritiqueMetadataStore:
         # Sort by ID (which is timestamp-based) descending
         result.sort(key=lambda x: x["id"], reverse=True)
         return result
-
-    def delete_critique(
-        self,
-        project_path: str,
-        chapter_title: str,
-        critique_id: str
-    ):
-        """Delete a specific critique."""
-        key = self._get_critique_key(project_path, chapter_title)
-        entry = self._metadata.get(key)
-
-        if entry and "critiques" in entry and critique_id in entry["critiques"]:
-            del entry["critiques"][critique_id]
-            self._save()
 
 
 # Global instance

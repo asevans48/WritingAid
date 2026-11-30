@@ -226,6 +226,23 @@ def _chunks(paragraphs: List[str], cap: int) -> List[List[str]]:
     return out
 
 
+def piece_words(llm: Any, compact: bool = False, names: Optional[List[str]] = None) -> int:
+    """Words in a piece: 350 or 1,200 as before, fewer only when that would
+    not fit the model's known context (L.7), never under 50."""
+    cap = CHUNK_WORDS_COMPACT if compact else CHUNK_WORDS
+    if llm is None:
+        return cap
+    try:
+        from src.ai import context_budget as cb
+        if not cb.context_of(llm)[2]:
+            return cap
+        left = cb.room(llm, 700) - cb.count_messages(llm, build_prompt("", names or []), SYSTEM)
+        fits = left // 2                          # two tokens a word: errs short
+        return cap if fits >= cap else max(50, fits)
+    except Exception:
+        return cap
+
+
 def requests_needed(text: str, compact: bool = False) -> int:
     todo = [p for p in dict.fromkeys(text.split("\n")) if p.strip() and not proof_store.has(p)]
     return len(_chunks(todo, CHUNK_WORDS_COMPACT if compact else CHUNK_WORDS))
@@ -242,7 +259,7 @@ def proofread_text(llm: Any, text: str, *, compact: bool = False,
     model = str(getattr(llm, "model", "") or "")
     made, done = 0, []
     try:
-        for chunk in _chunks(todo, CHUNK_WORDS_COMPACT if compact else CHUNK_WORDS):
+        for chunk in _chunks(todo, piece_words(llm, compact, names)):
             if stop is not None and stop():
                 break
             reply = llm.generate_text(build_prompt("\n\n".join(chunk), names or []), SYSTEM,

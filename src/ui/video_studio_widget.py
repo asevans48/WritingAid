@@ -959,23 +959,6 @@ class VideoStudioWidget(QWidget):
             f"{len(scenes)} scene{'s' if len(scenes) != 1 else ''}"
         )
 
-    def _reorder_after_drop(self, dragged_id: str, target_id: str):
-        """Move *dragged_id* scene to the position of *target_id*."""
-        if not self._current_vp or dragged_id == target_id:
-            return
-        scenes = self._current_vp.scenes
-        dragged = next((s for s in scenes if s.id == dragged_id), None)
-        target = next((s for s in scenes if s.id == target_id), None)
-        if not dragged or not target:
-            return
-        scenes.remove(dragged)
-        insert_idx = scenes.index(target)
-        scenes.insert(insert_idx, dragged)
-        for idx, s in enumerate(scenes):
-            s.order = idx
-        self._rebuild_grid()
-        self.content_changed.emit()
-
     # ------------------------------------------------------------------
     # Slot: card interactions
     # ------------------------------------------------------------------

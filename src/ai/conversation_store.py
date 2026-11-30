@@ -225,50 +225,6 @@ class ConversationStore:
         self._save_conversations()
         return conversation.id
 
-    def rate_conversation(
-        self,
-        conversation_id: str,
-        rating: ConversationRating,
-        notes: str = "",
-        positive_aspects: List[str] = None,
-        negative_aspects: List[str] = None
-    ) -> bool:
-        """Rate an existing conversation.
-
-        Args:
-            conversation_id: ID of conversation to rate
-            rating: The rating to assign
-            notes: Optional notes explaining the rating
-            positive_aspects: List of positive aspects
-            negative_aspects: List of negative aspects
-
-        Returns:
-            True if successful, False if conversation not found
-        """
-        if conversation_id not in self._conversations:
-            return False
-
-        conv = self._conversations[conversation_id]
-        conv.rating = rating
-        conv.rating_notes = notes
-        conv.rated_at = datetime.now()
-
-        if positive_aspects:
-            conv.positive_aspects = positive_aspects
-        if negative_aspects:
-            conv.negative_aspects = negative_aspects
-
-        self._save_conversations()
-        return True
-
-    def get_conversation(self, conversation_id: str) -> Optional[RatedConversation]:
-        """Get a conversation by ID."""
-        return self._conversations.get(conversation_id)
-
-    def get_all_conversations(self) -> List[RatedConversation]:
-        """Get all stored conversations."""
-        return list(self._conversations.values())
-
     def get_high_quality_conversations(
         self,
         min_rating: ConversationRating = ConversationRating.GOOD
@@ -294,14 +250,6 @@ class ConversationStore:
             conv for conv in self._conversations.values()
             if rating_order.index(conv.rating) >= min_index
         ]
-
-    def delete_conversation(self, conversation_id: str) -> bool:
-        """Delete a conversation from the store."""
-        if conversation_id in self._conversations:
-            del self._conversations[conversation_id]
-            self._save_conversations()
-            return True
-        return False
 
     def export_for_training(
         self,

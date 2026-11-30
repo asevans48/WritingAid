@@ -298,19 +298,6 @@ class ChapterMemoryManager:
 
         return self._summaries.get(chapter_id)
 
-    def get_all_summaries(self) -> List[ChapterSummary]:
-        """Get summaries for all chapters."""
-        if not self.project:
-            return []
-
-        summaries = []
-        for chapter in self.project.manuscript.chapters:
-            summary = self.get_summary(chapter.id)
-            if summary:
-                summaries.append(summary)
-
-        return summaries
-
     def get_key_points_for_context(self, max_points: int = 20) -> List[KeyPoint]:
         """Get most important key points across all chapters for context.
 
@@ -562,21 +549,3 @@ class ChapterMemoryManager:
                     break
 
         return events[:5]  # Limit to 5 events per chapter
-
-    def get_cache_stats(self) -> dict:
-        """Get cache statistics."""
-        return self.cache.stats
-
-    def export_summaries(self) -> dict:
-        """Export all summaries for serialization."""
-        return {
-            chapter_id: summary.to_dict()
-            for chapter_id, summary in self._summaries.items()
-        }
-
-    def import_summaries(self, data: dict) -> None:
-        """Import summaries from serialized data."""
-        self._summaries = {
-            chapter_id: ChapterSummary.from_dict(summary_data)
-            for chapter_id, summary_data in data.items()
-        }

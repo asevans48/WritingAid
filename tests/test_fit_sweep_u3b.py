@@ -181,9 +181,11 @@ def test_an_elided_label_can_show_its_text_and_its_own_tip(app):
 def test_the_companions_note_buttons_shorten_in_a_narrow_panel(app):
     from src.ui.companion_panel import CompanionPanel
     from src.ui.ui_kit import full_text
+    from src.ai.companion import Note
     panel = CompanionPanel()
     panel.resize(1000, 700)
     panel.show()
+    panel.set_notes([Note("beat", "A note", 0, "words")])   # D.15: the buttons show with a note
     panel.act_btn.setVisible(True)                 # as for a note with a beat
     _settle(app)
     assert panel.fix_note_btn.text() == "💡 Suggest fix"

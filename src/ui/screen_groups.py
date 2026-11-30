@@ -384,6 +384,7 @@ class Groups:
         unit.window = window
         unit.slot.layout().removeWidget(unit.content)
         window.layout().addWidget(unit.content)
+        from src.ui import panel_away; panel_away.window_note(window, unit)   # D.20: where the panel is
         unit.content.show()
         unit.slot.note.setVisible(True)
         self._place(window, unit)
@@ -396,6 +397,7 @@ class Groups:
         if showing in holds and write is not None and write.content not in holds:
             self.show(write.content)               # Write, beside it
         self._status(f"“{unit.name}” is in its own window. Close it to bring it back.")
+        _chat_follows(self.mw)
 
     def bring_back(self, unit: Unit, from_close: bool = False) -> None:
         window, unit.window = unit.window, None
@@ -422,6 +424,7 @@ class Groups:
                 self._shown = current.content
         else:
             self.show(unit.content)
+        _chat_follows(self.mw)
 
     def bring_all_back(self) -> None:
         for unit in self.all_units():
@@ -496,6 +499,16 @@ class Groups:
 
 
 # ── Call lines (rule 14) ─────────────────────────────────────────────
+
+def _chat_follows(main_window: Any) -> None:
+    """D.18: Write out in its own window leaves the chat with the main
+    window (Chat alone); back, Chat is Write's fourth tab again."""
+    try:
+        from src.ui import chat_side
+        chat_side.place(main_window)
+    except Exception as e:
+        print(f"[screen groups] chat: {e}")
+
 
 def install(main_window: Any) -> Optional[Groups]:
     """Called once the main window has added its ten tabs."""

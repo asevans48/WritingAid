@@ -1097,15 +1097,6 @@ class ModelPickerWidget(QGroupBox):
 
     # ── public helpers ──
 
-    def selected_model_id(self) -> str:
-        """Return the model id currently highlighted, or empty string."""
-        row = self.model_list.currentRow()
-        if row < 0:
-            return ""
-        item = self.model_list.item(row)
-        model: LocalModelInfo = item.data(Qt.ItemDataRole.UserRole)
-        return model.model_id
-
     def select_model_by_id(self, model_id: str) -> bool:
         """Highlight the row whose model id matches. Returns True on hit."""
         if not model_id:

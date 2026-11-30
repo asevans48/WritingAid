@@ -66,8 +66,10 @@ SCREENS = {
     "critique": ("page", "Critique tab"),
     "video_studio": ("page", "Video Studio tab"),
     "publishing": ("page", "Publishing tab"),
-    "assistant": ("page", "Sidebar: AI Assistant"),
-    "outline": ("page", "Sidebar: Chapter Outline"),
+    "assistant": ("page", "Side panel beside every screen but Write, no chapter open, at Chat "
+                          "(D.16; the separate sidebar went in D.18; D.20: Planner · Feedback · "
+                          "Companion · Chat under the line naming the chapter with Change ▾)"),
+    "outline": ("retired", "Sidebar: Chapter Outline (retired in D.17)"),
     "companion_goal": ("panel", "Companion with writing goals set and a sample record (H.1)"),
     "habit": ("dialog", "Your writing record: the 12-week window, with a sample record (H.1)"),
     "main_tabs": ("tabs", "Main window's top-level tabs: the five groups, Story open (D.4)"),
@@ -153,6 +155,11 @@ LEFT_OFF_SCREENS = {"write_left_off": "Home", "write_left_off_review": "Review",
 for _name, _tab in LEFT_OFF_SCREENS.items():
     SCREENS[_name] = ("page", f"Write with “Where you left off” on the ribbon, its {_tab} "
                               "tab shown (D.13c)")
+SCREENS["planner_beats"] = ("panel", "Write side panel: Planner ▸ Events with a sample outline "
+                                     "of four beats, one done and one selected (D.17)")
+SCREENS["chat_panel"] = ("panel", "Write side panel: Chat, its fourth tab (Planner · Feedback · "
+                                 "Companion · Chat), with a sample conversation (D.18). Drawn, "
+                                 "not counted: Chat's buttons are counted as assistant")
 SCREENS["feedback_sources"] = ("panel", "Write side panel: Feedback with sample items from the "
                                         "Companion, the Critique and the Improve window (D.13c)")
 # Added by U.3b's second session: windows that open on something (a deck,
@@ -426,7 +433,7 @@ for _name, _k in SERIES_SCREENS.items():
         + " (F.13)")
 SWEEP_SCREENS = ("write_tree", "write_tiled", "critique_window", "fix_all", "hover_card",
                  "chapter_stages", "settings", *TILED_SCREENS, *DIALOG_SCREENS,
-                 *RIBBON_SCREENS, *LEFT_OFF_SCREENS, "feedback_sources",
+                 *RIBBON_SCREENS, *LEFT_OFF_SCREENS, "feedback_sources", "planner_beats", "chat_panel",
                  *FINAL_SWEEP_SCREENS, *KIND_SCREENS, *EXPORT_SCREENS, *CHECK_SCREENS,
                  *RUNTIME_SCREENS, *CUE_SCREENS, *VIDEO_SCREENS, *EAR_SCREENS,
                  *SOURCE_SCREENS, *CLAIM_SCREENS, *PEOPLE_SCREENS, *SERIES_SCREENS)
@@ -490,6 +497,16 @@ V6_SCREENS = {"voice_profiles": ("dialog", "Training Studio ▸ Browse rows…, 
 # the system's), before the keys have moved. Drawn, not counted.
 V6_SCREENS["settings_keys"] = ("dialog", "Settings on API Keys: where the keys are kept, "
                                          "with “Keep them in the file as well” (K.1)")
+# Added by L.2: the box asked for a key ("The server at … wants a key", the
+# cursor in Key). Drawn, not counted; task_server_box now shows Models on
+# this server with a model's setup (a sample answer, no network).
+V6_SCREENS["task_server_key"] = ("dialog", "The “A server…” box opened because the server "
+                                           "wants a key (L.2)")
+# Added by L.3: the box scrolled to a model's Prompt size, a role name
+# ("critic") on Automatic: "Automatic: standard" and the line saying to
+# choose Large. Drawn, not counted (the box is not a counted screen).
+V6_SCREENS["task_server_size"] = ("dialog", "The “A server…” box at a model's Prompt size: "
+                                            "Automatic says what it found (L.3)")
 SCREENS.update(V6_SCREENS)
 VOICE_SCREENS = VOICE_SCREENS + tuple(V6_SCREENS)
 # Added by F.15: every main screen for a sample of each new kind, with the
@@ -587,7 +604,10 @@ SCREENS.update(callbacks_screens.SCREENS)
 # hook_opening_novel, hook_opening_podcast, hook_opening_journalism; C.16:
 # pacing_tension_novel, pacing_tension_podcast, pacing_tension_journalism; C.17:
 # reader_engagement_novel, reader_engagement_podcast, reader_engagement_journalism;
-# C.18: setups_payoffs_novel, setups_payoffs_podcast, setups_payoffs_journalism).
+# C.18: setups_payoffs_novel, setups_payoffs_podcast, setups_payoffs_journalism;
+# D.19: companion_results, the Companion's Results with Review's cards; L.4:
+# second_reading_novel, one test read by two models on one card; L.5:
+# read_once_novel, the box's stored readings shown with no model).
 import harness_tests_tab as tests_tab_screens  # noqa: E402
 
 SCREENS.update(tests_tab_screens.SCREENS)
@@ -596,6 +616,35 @@ SCREENS.update(tests_tab_screens.SCREENS)
 import harness_emotion as emotion_screens  # noqa: E402
 
 SCREENS.update(emotion_screens.SCREENS)
+# Added by D.20: the whole side panel beside every screen, as away from Write
+# (``harness_panel_away``: panel_away_planner, panel_away_companion,
+# panel_away_chat, and each for every other kind). Drawn, not counted.
+import harness_panel_away as panel_away_screens  # noqa: E402
+
+SCREENS.update(panel_away_screens.SCREENS)
+# Added by L.6: the book check's box and the editorial letter's box on an
+# online model, saying what they send (``harness_online``: book_check_online,
+# letter_online). Drawn, not counted.
+import harness_online as online_screens  # noqa: E402
+
+SCREENS.update(online_screens.SCREENS)
+# Added by 8.1b: the book check as a job, running and waiting for the model
+# server, with the status-bar line (``harness_jobs``: book_check_job,
+# book_check_waiting). Drawn, not counted.
+import harness_jobs as job_screens  # noqa: E402
+
+SCREENS.update(job_screens.SCREENS)
+# Added by P.7: the reader's eye across the book, from kept readings
+# (``harness_reader_eye``: reader_eye_scorecard, reader_eye_letter,
+# reader_eye_companion). Drawn, not counted.
+import harness_reader_eye as reader_eye_screens  # noqa: E402
+
+SCREENS.update(reader_eye_screens.SCREENS)
+# Added by C.10: how two characters see each other, on a character's page
+# (``harness_relations``: relation_card, relation_plain). Drawn, not counted.
+import harness_relations as relation_screens  # noqa: E402
+
+SCREENS.update(relation_screens.SCREENS)
 # The side panel's tabs, by the widget each is (D.6 retired the Style tab,
 # so numbers would shift; the widgets do not).
 PANELS = {"planner": lambda ed: ed.planner_widget,
@@ -607,7 +656,10 @@ RETIRED = {"style": "D.6: its list is the Companion's next-fix card (✓ Checks 
            "main_tabs_ten": "D.11: the ten tabs and Settings ▸ Main tabs went; every screen is "
                             "in the five groups (main_tabs)",
            "suggestions": "D.12: the old Suggestions window was deleted (no way in since D.11); "
-                          "the Improve window's 💡 Suggestions tab is drawn as improve"}
+                          "the Improve window's 💡 Suggestions tab is drawn as improve",
+           "outline": "D.17: the sidebar's Chapter Outline tab went; its beats are Write ▸ "
+                      "Planner ▸ Events (drawn as planner, and planner_beats with a sample "
+                      "outline)"}
 
 # How menu items are counted (decision 11, 24 Nov 2026). A menu whose items
 # are one closely related group counts as ONE entry: a list of words, one
@@ -1048,6 +1100,16 @@ def _build(name: str, project):
         return tests_tab_screens.build(sys.modules[__name__], name)
     if name in emotion_screens.SCREENS:          # C.3
         return emotion_screens.build(sys.modules[__name__], name)
+    if name in panel_away_screens.SCREENS:       # D.20
+        return panel_away_screens.build(sys.modules[__name__], name)
+    if name in online_screens.SCREENS:           # L.6
+        return online_screens.build(sys.modules[__name__], name)
+    if name in job_screens.SCREENS:              # 8.1b
+        return job_screens.build(sys.modules[__name__], name)
+    if name in reader_eye_screens.SCREENS:       # P.7
+        return reader_eye_screens.build(sys.modules[__name__], name)
+    if name in relation_screens.SCREENS:         # C.10
+        return relation_screens.build(sys.modules[__name__], name)
     kind = SCREENS[name][0]
     if name in IMPROVE_SCREENS:
         return _improve(project, IMPROVE_SCREENS[name])
@@ -1292,7 +1354,8 @@ def _voice_screen(name: str, project):
     a suggestion waiting (V.5). Ratings and groups in a folder of their own.
     V.6's screens: the same with voice profiles, Settings' task models and
     the server box (``_v6_screen``)."""
-    if name in ("settings_task_models", "task_server_box", "settings_keys"):
+    if name in ("settings_task_models", "task_server_box", "settings_keys", "task_server_key",
+                "task_server_size"):
         return _v6_screen(name)
     import random
     from src.data import rephrase_database as rd
@@ -1368,8 +1431,36 @@ def _v6_screen(name: str):
     if name == "task_server_box":
         from src.ui.task_server_dialog import TaskServerDialog
         dlg = TaskServerDialog("Voice profiling", spec)
-        dlg.show_result({"ok": True, "message": "Connected. Models: qwen3.5-122b, gemma-4-26b",
-                         "models": ["qwen3.5-122b", "gemma-4-26b"]})
+        setup = {"thinking_off": True, "thinks": True, "write_tps": 30.0, "read_tps": 420.0}
+        dlg.show_result({"ok": True, "message": (
+            "Connected to 192.168.1.50:8080. Models: qwen3.5-122b, gemma-4-26b. "
+            "“qwen3.5-122b” answered (“Blue.”) in 1.4 s. It writes about 22 words a second "
+            "and reads about 315. Context size: not reported. It thinks before answering; "
+            "thinking can be turned off for short questions."),
+            "models": ["qwen3.5-122b", "gemma-4-26b"],
+            "profile": {"route": "completions", "listed": ["qwen3.5-122b", "gemma-4-26b"],
+                        "one_at_a_time": True, "models": {"qwen3.5-122b": setup}}})
+        dlg.show()
+        return dlg, dlg
+    if name == "task_server_size":                # L.3: Automatic says what it found
+        from PyQt6.QtWidgets import QScrollArea
+        from src.ui.task_server_dialog import TaskServerDialog
+        dlg = TaskServerDialog("Book check & long reads",
+                               "server:http://10.0.0.50:4000/v1|critic")
+        dlg.show_result({"ok": True, "message": (
+            "Connected to 10.0.0.50:4000. Models: critic, coder, fast. “critic” answered "
+            "(“Blue”) in 1.8 s. Context size: not reported."),
+            "models": ["critic", "coder", "fast"],
+            "profile": {"route": "completions", "listed": ["critic", "coder", "fast"],
+                        "one_at_a_time": True, "models": {"critic": {"thinking_off": True}}}})
+        dlg.show()
+        area = dlg.findChild(QScrollArea)
+        if area is not None:
+            area.ensureWidgetVisible(dlg.size_hint, 0, 120)
+        return dlg, dlg
+    if name == "task_server_key":                 # L.2: opened because the server wants a key
+        from src.ui.task_server_dialog import TaskServerDialog
+        dlg = TaskServerDialog("Voice profiling", spec, wants_key="http://192.168.1.50:8080/v1")
         dlg.show()
         return dlg, dlg
     page = "Per-Task Models"
@@ -1412,6 +1503,51 @@ def _tree_project():
 
 LEFT_OFF_LINE = ("Where you left off — last time added 412 words · next: Slip past the "
                  "patrol boat in the harbour fog · 2 to-dos")
+
+
+def _planner_beats_screen(project):
+    """Planner ▸ Events with four beats (D.17): the outline's beat cards
+    with their stage and place on the arc, one done, one selected. Drawn on
+    a copy of the first chapter; nothing is written."""
+    from src.models.project import StoryEvent
+    from src.ui.manuscript_editor import ChapterEditor
+    chapter = project.manuscript.chapters[0].model_copy(deep=True)
+    chapter.planning.outline = (
+        "## [x] Beat 1: Arrival at the pier\n\nMara counts the boats; the Gull is gone.\n\n"
+        "## [ ] Beat 2: Tobin's warning\n\nThe tide won't wait.\n\n"
+        "## [ ] Beat 3: Into the black water\n\n"
+        "## [ ] Beat 4: The letter\n")
+    chapter.planning.events = [
+        StoryEvent(id="b1", text="Arrival at the pier", completed=True, stage="exposition",
+                   arc_position=10),
+        StoryEvent(id="b2", text="Tobin's warning", stage="rising", arc_position=35),
+        StoryEvent(id="b3", text="Into the black water", stage="climax", arc_position=55),
+        StoryEvent(id="b4", text="The letter", stage="resolution", arc_position=90)]
+    ed = ChapterEditor(chapter, project=project)
+    _show_full(ed)
+    planner = ed.planner_widget
+    ed._show_right_panel(planner)
+    planner.outline_panel.select_beat(1)
+    return ed, planner
+
+
+def _sample_chat():
+    from src.ui.chat_widget import ChatWidget
+    chat = ChatWidget()
+    chat.add_message("You", "Where does the Gull go at night?")
+    chat.add_message("Assistant", "Past the breakwater, where Tobin can't see it from the pier.")
+    return chat
+
+
+def _chat_panel_screen(project):
+    """Write's side panel at its fourth tab, Chat (D.18), on a sample
+    conversation. Nothing is written."""
+    from src.ui.manuscript_editor import ChapterEditor
+    ed = ChapterEditor(project.manuscript.chapters[0], project=project)
+    _show_full(ed)
+    ed.chat_page.take(_sample_chat())
+    ed._show_right_panel(ed.chat_page)
+    return ed, ed.chat_page
 
 
 def _feedback_sources_screen(project):
@@ -1558,6 +1694,10 @@ def _sweep_screen(name: str, project):
         return w, w
     if name == "feedback_sources":
         return _feedback_sources_screen(project)
+    if name == "planner_beats":
+        return _planner_beats_screen(project)
+    if name == "chat_panel":
+        return _chat_panel_screen(project)
     if name in FINAL_SWEEP_SCREENS:
         return _final_sweep_screen(name)
     if name in RIBBON_SCREENS:
@@ -2467,9 +2607,17 @@ def _page(name: str, project):
         "critique": ("src.ui.grader_widget", "GraderWidget", None),
         "video_studio": ("src.ui.video_studio.studio_widget", "VideoStudioWidget", None),
         "publishing": ("src.ui.agent_manager_widget", "AgentManagerWidget", "agent_contacts"),
-        "assistant": ("src.ui.chat_widget", "ChatWidget", None),
-        "outline": ("src.ui.outline_panel", "OutlinePanel", None),
     }
+    if name == "assistant":                       # D.18: the side panel with Chat alone
+        from src.ui import chat_side, panel_away
+        holder = chat_side.Holder()               # D.20: its four tabs, at Chat
+        box = panel_away.Box(holder)              # under the line naming the chapter
+        box.name.setText(panel_away._say(panel_away.NONE_OPEN, project))
+        from src.ui.chat_widget import ChatWidget
+        chat = ChatWidget()                       # empty, as the screen always was
+        holder.page.take(chat)
+        box.counted = chat                        # its buttons, as the sidebar's were counted
+        return box
     module, cls, data = simple[name]
     w = getattr(__import__(module, fromlist=[cls]), cls)()
     if hasattr(w, "set_project"):
@@ -2610,26 +2758,55 @@ def _tree(menu, indent: str = "") -> List[str]:
     return lines
 
 
-def count_widget(top) -> Dict[str, int]:
-    """Visible buttons, items behind menu buttons, sections and inner tabs."""
+def _shown_parts(top) -> Dict[str, Dict[int, Any]]:
+    """What ``top`` shows now, by kind, each widget once (by its address)."""
+    from PyQt6 import sip
     from PyQt6.QtWidgets import QGroupBox, QPushButton, QTabBar, QTabWidget, QToolBox, QToolButton
     from src.ui.ui_kit import CollapsibleSection
 
     def vis(w):
         return w.isVisibleTo(top)
-    buttons = [b for b in top.findChildren((QPushButton, QToolButton))
-               if vis(b) and (b.text().strip() or not b.icon().isNull())]
+
+    def by_address(ws):
+        return {sip.unwrapinstance(w): w for w in ws}
+    return {
+        "buttons": by_address(b for b in top.findChildren((QPushButton, QToolButton))
+                              if vis(b) and (b.text().strip() or not b.icon().isNull())),
+        "sections": by_address([s for s in top.findChildren(CollapsibleSection) if vis(s)]
+                               + [g for g in top.findChildren(QGroupBox) if vis(g)]),
+        "toolboxes": by_address(t for t in top.findChildren(QToolBox) if vis(t)),
+        "tab_widgets": by_address(t for t in top.findChildren(QTabWidget) if vis(t)),
+        "tab_bars": by_address(b for b in top.findChildren(QTabBar)
+                               if vis(b) and not isinstance(b.parent(), QTabWidget)),
+    }
+
+
+def count_widget(top) -> Dict[str, int]:
+    """Visible buttons, items behind menu buttons, sections and inner tabs.
+
+    D.15: a screen that shows one of several views at a time (the
+    Companion's This chapter · Whole book · Tests, ``top.views``) is counted
+    across its views: everything any view shows, each once, as when it was
+    one scroll. Its row of views counts as its inner tabs."""
+    from PyQt6.QtWidgets import QToolButton
+    counted = getattr(top, "counted", None)       # D.18: the Chat-alone panel counts its chat
+    if counted is not None:
+        top = counted
+    views = getattr(top, "views", None)
+    each = getattr(views, "each_shown", None)
+    parts: Dict[str, Dict[int, Any]] = {}
+    for _view in (each() if callable(each) else [None]):
+        for kind, found in _shown_parts(top).items():
+            parts.setdefault(kind, {}).update(found)
+    buttons = list(parts.get("buttons", {}).values())
     with_menu = [b for b in buttons if isinstance(b, QToolButton) and b.menu() is not None]
     menu_items = sum(_button_menu_items(b) for b in with_menu)
     itemised = sum(_button_menu_items(b, itemised=True) for b in with_menu)
-    sections = ([s for s in top.findChildren(CollapsibleSection) if vis(s)]
-                + [g for g in top.findChildren(QGroupBox) if vis(g)])
-    toolbox = sum(t.count() for t in top.findChildren(QToolBox) if vis(t))
-    tabs = sum(t.count() for t in top.findChildren(QTabWidget) if vis(t))
-    tabs += sum(b.count() for b in top.findChildren(QTabBar)
-                if vis(b) and not isinstance(b.parent(), QTabWidget))
+    toolbox = sum(t.count() for t in parts.get("toolboxes", {}).values())
+    tabs = sum(t.count() for t in parts.get("tab_widgets", {}).values())
+    tabs += sum(b.count() for b in parts.get("tab_bars", {}).values())
     return {"buttons": len(buttons), "menu_items": menu_items,
-            "sections": len(sections) + toolbox, "inner_tabs": tabs,
+            "sections": len(parts.get("sections", {})) + toolbox, "inner_tabs": tabs,
             "menu_items_itemised": itemised}
 
 
@@ -2700,6 +2877,9 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
                 or name in variants.SCREENS or name in series_tools.SCREENS \
                 or name in readers.SCREENS or name in callbacks_screens.SCREENS \
                 or name in tests_tab_screens.SCREENS or name in emotion_screens.SCREENS \
+                or name in panel_away_screens.SCREENS or name in online_screens.SCREENS \
+                or name in job_screens.SCREENS or name in reader_eye_screens.SCREENS \
+                or name in relation_screens.SCREENS \
                 or name in HOOK_SCREENS:                # G.19: F.6's, drawn, not counted
             continue                                    # not in the 0.2 baseline
         if name in TAB_SCREENS:

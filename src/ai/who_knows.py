@@ -535,8 +535,9 @@ def sent(project: Any, chapter: Any, text: str, characters: Sequence[Any],
     notes = notes_naming(project, names, chapter)[:pk13.NOTES_COMPACT if compact
                                                    else pk13.NOTES_FULL]
     spans = spans if spans is not None else scenes(project, chapter, text)
+    earlier = cp.earlier_reading(project, chapter, text, KNOWS) if compact else ""   # L.5
     system, user = pk13.knows_prompt(cp.cards(carded, compact), [facts[i] for i in keep], notes,
-                                     [text[a:b] for a, b in spans], compact)
+                                     [text[a:b] for a, b in spans], compact, earlier=earlier)
     return {"system": system, "user": user, "names": names, "keep": keep, "notes": notes,
             "spans": spans}
 

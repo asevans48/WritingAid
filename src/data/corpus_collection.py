@@ -129,34 +129,6 @@ def parse_source_key(key: str) -> Dict[str, str]:
     return {"kind": kind, "value": value}
 
 
-def source_clause_for_key(key: str) -> Optional[str]:
-    """Return the SQL substring to LIKE-match this key in ``notes``.
-
-    The ``notes`` column carries the ingest-time markers that identify
-    each source:
-
-      * ``corpus_id=<id>`` for catalog ingests
-      * ``project_source=<name>`` for project imports
-      * ``corpus_title=<title>`` for plain uploads (no corpus_id)
-
-    A ``LIKE '%marker%'`` against ``notes`` is the cheap, index-free
-    way to fetch all rows belonging to one source. Returns ``None``
-    if the key shape is unrecognized.
-    """
-    parsed = parse_source_key(key)
-    if not parsed:
-        return None
-    kind = parsed["kind"]
-    value = parsed["value"]
-    if kind == "catalog":
-        return f"corpus_id={value}"
-    if kind == "project":
-        return f"project_source={value}"
-    if kind == "upload":
-        return f"corpus_title={value}"
-    return None
-
-
 # ── Store (file-backed) ────────────────────────────────────────
 
 class CorpusStore:
@@ -233,12 +205,3 @@ class CorpusStore:
 
 
 _DEFAULT_STORE: Optional[CorpusStore] = None
-
-
-def get_default_store() -> CorpusStore:
-    """Process-wide default store. UI code uses this; tests pass a
-    custom store path to ``CorpusStore(root=...)``."""
-    global _DEFAULT_STORE
-    if _DEFAULT_STORE is None:
-        _DEFAULT_STORE = CorpusStore()
-    return _DEFAULT_STORE

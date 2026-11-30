@@ -277,10 +277,6 @@ class _LocalModelCache:
             return self._model is not None and self._model_id == model_id
         return self._model is not None
 
-    def get_loaded_model_id(self) -> Optional[str]:
-        """Get the ID of the currently loaded model."""
-        return self._model_id
-
     def unload(self):
         """Explicitly unload the model."""
         self._unload_model()
@@ -2973,96 +2969,6 @@ For each option, briefly explain what makes it different from the original."""
         except Exception:
             return text
 
-    def _rephrase_with_nltk_only(
-        self,
-        text: str,
-        styles: List[RephraseStyle],
-        tone_value: str
-    ) -> List[RephraseOption]:
-        """Fallback rephrasing using only NLTK when nlpaug is not available."""
-        options = []
-
-        # Get WordNet from cache
-        wordnet = _nlp_cache.get_wordnet()
-        if wordnet is None:
-            # Even NLTK not available - return original with message
-            for style in styles:
-                options.append(RephraseOption(
-                    text=text,
-                    style=style.value,
-                    tone=tone_value,
-                    explanation="Install nltk for basic rephrasing: pip install nltk"
-                ))
-            return options
-
-        try:
-            def get_synonyms(word):
-                """Get synonyms for a word from WordNet."""
-                synonyms = set()
-                for syn in wordnet.synsets(word):
-                    for lemma in syn.lemmas():
-                        if lemma.name() != word and '_' not in lemma.name():
-                            synonyms.add(lemma.name())
-                return list(synonyms)
-
-            words = text.split()
-
-            for style in styles:
-                if style == RephraseStyle.CONCISE:
-                    rephrased = self._make_concise(text)
-                    explanation = "Removed filler words"
-                elif style == RephraseStyle.ACTIVE_VOICE:
-                    rephrased = self._try_active_voice(text)
-                    explanation = "Attempted active voice conversion"
-                else:
-                    # Replace some words with synonyms
-                    new_words = []
-                    changes = 0
-                    for word in words:
-                        clean_word = word.strip('.,!?;:\'"')
-                        if len(clean_word) > 4 and changes < 3:  # Only replace longer words
-                            syns = get_synonyms(clean_word.lower())
-                            if syns:
-                                # Preserve capitalization and punctuation
-                                replacement = syns[0]
-                                if clean_word[0].isupper():
-                                    replacement = replacement.capitalize()
-                                # Restore punctuation
-                                if word != clean_word:
-                                    for char in word:
-                                        if char in '.,!?;:\'"':
-                                            if word.startswith(char):
-                                                replacement = char + replacement
-                                            else:
-                                                replacement = replacement + char
-                                new_words.append(replacement)
-                                changes += 1
-                                continue
-                        new_words.append(word)
-
-                    rephrased = ' '.join(new_words)
-                    explanation = f"Replaced {changes} words with synonyms"
-
-                options.append(RephraseOption(
-                    text=rephrased,
-                    style=style.value,
-                    tone=tone_value,
-                    explanation=explanation
-                ))
-
-        except Exception:
-            # Error during processing - return original with message
-            for style in styles:
-                if not any(opt.style == style.value for opt in options):
-                    options.append(RephraseOption(
-                        text=text,
-                        style=style.value,
-                        tone=tone_value,
-                        explanation="Processing error - original text preserved"
-                    ))
-
-        return options
-
     def rephrase(
         self,
         text: str,
@@ -3896,41 +3802,3 @@ Format your response as:
                     break
 
         return options
-
-    def quick_rephrase(self, text: str, style: RephraseStyle, tone: RephraseTone = RephraseTone.NEUTRAL) -> str:
-        """Quickly rephrase text in a single style with optional tone.
-
-        Args:
-            text: Text to rephrase
-            style: Style to use
-            tone: Tone to apply (default: neutral)
-
-        Returns:
-            Rephrased text
-        """
-        instruction = self._build_style_tone_instruction(style, tone)
-        prompt = f"""Rephrase the following text to be {instruction}:
-
-"{text}"
-
-Provide only the rephrased text, nothing else."""
-
-        if self.use_local_model:
-            response = self._generate_local(prompt, max_tokens=300)
-        else:
-            if not self.llm:
-                raise ValueError("No LLM client configured.")
-
-            response = self.llm.generate_text(
-                prompt,
-                "You are a helpful writing assistant. Provide only the rephrased text.",
-                max_tokens=300,
-                temperature=0.7
-            )
-
-        # Clean up response
-        response = response.strip()
-        if response.startswith('"') and response.endswith('"'):
-            response = response[1:-1]
-
-        return response

@@ -52,21 +52,26 @@ def main_window_of(widget) -> Optional[Any]:
 
 # ── Running ────────────────────────────────────────────────────────────
 
-def run(chapter_editor, key: str) -> bool:
+def run(chapter_editor, key: str, stay: bool = False, on_done=None, on_progress=None) -> bool:
     """The Analyze ▾ entry ``key``: run its reports in the Critique. Returns
-    False (and says where to run it) when there is no Critique to run in."""
+    False (and says where to run it) when there is no Critique to run in.
+    ``stay`` (D.19): the writer stays on Write while it runs (its card is in
+    the Companion, ``review_cards``); ``on_done(report, error)`` and
+    ``on_progress(message)`` are the Critique's own hooks."""
     try:
         mw = main_window_of(chapter_editor)
         grader = getattr(mw, "grader_widget", None)
         if grader is None:
             return _no_critique(chapter_editor, key)
-        return run_in(grader, chapter_editor, key, mw)
+        return run_in(grader, chapter_editor, key, mw, stay=stay, on_done=on_done,
+                      on_progress=on_progress)
     except Exception as e:                        # never let an exception escape a slot
         print(f"[analysis] could not run {key}: {e}")
         return False
 
 
-def run_in(grader, chapter_editor, key: str, main_window=None) -> bool:
+def run_in(grader, chapter_editor, key: str, main_window=None, stay: bool = False,
+           on_done=None, on_progress=None) -> bool:
     from src.ai.analysis_reports import ITEMS, RUN_KIND_PREFIX
     label, kinds = ITEMS[key]
     text = chapter_editor.editor.toPlainText()
@@ -86,14 +91,15 @@ def run_in(grader, chapter_editor, key: str, main_window=None) -> bool:
     except Exception as e:
         print(f"[analysis] could not sync the chapter: {e}")
     grader.set_current_chapter(text, chapter.title)
-    if main_window is not None:
+    if main_window is not None and not stay:
         from src.ui import screen_groups
         screen_groups.show(main_window, grader)         # D.4: raises its window when out
     grader.scope_single_radio.setChecked(True)
     chapters = [{"title": chapter.title or f"Chapter {chapter.number}", "text": text,
                  "index": _index_of(chapter_editor), "scope": grader._active_scope(),
                  "id": getattr(chapter, "id", "") or ""}]
-    grader._start_critique(chapters, list(kinds), run_kind=RUN_KIND_PREFIX + key)
+    grader._start_critique(chapters, list(kinds), run_kind=RUN_KIND_PREFIX + key,
+                           on_done=on_done, on_progress=on_progress)
     show = lambda *_: _safe(_show_result, grader, kinds[0])
     worker = grader._worker
     if worker is not None and worker.isRunning():

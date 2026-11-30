@@ -449,7 +449,11 @@ def test_six_buttons_fit_at_1024_by_600_and_at_150_percent_and_the_card_wraps(ap
         tests_tab.run(ed, ct.POV)
         app.processEvents()
         panel = ed.companion.panel
-        assert panel.tests_label.wordWrap() and panel.tests_label.width() <= panel.width()
+        from src.ui import test_result_card                     # D.15: the cards, not one label
+        assert test_result_card.cards_of(panel)
+        for card in test_result_card.cards_of(panel):
+            assert card.width() <= panel.width()
+            assert all(r.words.wordWrap() for r in card.rows)
     finally:
         ed.close()
 

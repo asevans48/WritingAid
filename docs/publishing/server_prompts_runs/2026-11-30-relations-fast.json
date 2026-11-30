@@ -1,0 +1,297 @@
+{
+  "date": "2026-11-30 10:17",
+  "model": "fast (thinking off, large)",
+  "size": "large",
+  "books": [
+    {
+      "rows": [
+        {
+          "chapter": 1,
+          "title": "Nets",
+          "seconds": 7.0,
+          "dropped": 2,
+          "quotes": 4,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as essential, safe, and the one person she fully trusts.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Jonah": {
+              "short": "He sees her as someone to care for quietly and share memories with.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 2,
+          "title": "Storm",
+          "seconds": 6.5,
+          "dropped": 2,
+          "quotes": 4,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as the only safe harbor for her deepest secrets.",
+              "trust": 5,
+              "warmth": 4,
+              "tension": 0
+            },
+            "Jonah": {
+              "short": "He sees her as someone to protect physically and emotionally without condition.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": {
+            "what": "Mara shifts from passive recipient of aid to active confidant.",
+            "quote": "she told him about the letter her brother had left",
+            "start": 254,
+            "end": 304
+          },
+          "against": []
+        },
+        {
+          "chapter": 3,
+          "title": "The Letter",
+          "seconds": 6.0,
+          "dropped": 0,
+          "quotes": 3,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as a betrayer who violated her privacy and loyalty.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": {
+            "what": "Mara withdraws her access and trust completely.",
+            "quote": "Mara put the shed key on the desk in front of him and walked out",
+            "start": 304,
+            "end": 368
+          },
+          "against": []
+        },
+        {
+          "chapter": 4,
+          "title": "Low Water",
+          "seconds": 8.9,
+          "dropped": 0,
+          "quotes": 6,
+          "sees": {
+            "Mara": {
+              "short": "She sees him as a threat to her grief, rejecting his presence entirely.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Jonah": {
+              "short": "He sees her as selfish, unable to share the burden of their loss.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": {
+            "what": "Mara physically secures her space against him.",
+            "quote": "That night she changed the lock on the boat shed",
+            "start": 259,
+            "end": 307
+          },
+          "against": [
+            {
+              "name": "Jonah",
+              "what": "He raises his voice and shouts, contradicting his gentle nature.",
+              "quote": "he shouted after her, red in the face",
+              "start": 91,
+              "end": 128
+            }
+          ]
+        }
+      ],
+      "read": 4,
+      "chapters": 4,
+      "trust_fell": true,
+      "trust_2_4": [
+        5,
+        0
+      ],
+      "turn_at_3": true,
+      "turns": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "moves": [
+        "c3"
+      ],
+      "against_found": true,
+      "against_elsewhere": 0,
+      "dropped": 4,
+      "seconds": 28.4,
+      "pair": [
+        "Mara",
+        "Jonah"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "chapter": 1,
+          "title": "Ledger",
+          "seconds": 6.6,
+          "dropped": 2,
+          "quotes": 4,
+          "sees": {
+            "Theo": {
+              "short": "He sees her as a confidant who shares secrets and joy freely.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Ines": {
+              "short": "She sees him as safer than family, sharing intimate work and laughter.",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 2,
+          "title": "Market",
+          "seconds": 5.8,
+          "dropped": 0,
+          "quotes": 2,
+          "sees": {
+            "Theo": {
+              "short": "He sees her as someone whose small desires he knows and fulfills.",
+              "trust": null,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Ines": {
+              "short": "She sees him as a source of comfort and public affection.",
+              "trust": null,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 3,
+          "title": "The Audit",
+          "seconds": 7.4,
+          "dropped": 0,
+          "quotes": 4,
+          "sees": {
+            "Theo": {
+              "short": "Theo sees Ines as a victim of his necessary betrayal.",
+              "trust": null,
+              "warmth": null,
+              "tension": 5
+            },
+            "Ines": {
+              "short": "Ines sees Theo as a traitor who destroyed their shared history.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": {
+            "what": "Ines withdraws her symbolic trust by leaving the ribbon behind.",
+            "quote": "Ines untied the blue ribbon and left it on the table",
+            "start": 224,
+            "end": 276
+          },
+          "against": [
+            {
+              "name": "Ines",
+              "what": "The chapter shows immediate distrust, contradicting the note that she trusts him more than family.",
+              "quote": "You sold it",
+              "start": 125,
+              "end": 136
+            }
+          ]
+        },
+        {
+          "chapter": 4,
+          "title": "Winter",
+          "seconds": 7.8,
+          "dropped": 0,
+          "quotes": 6,
+          "sees": {
+            "Theo": {
+              "short": "Theo sees Ines as someone to deceive, showing no regard for her trust.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Ines": {
+              "short": "Ines sees Theo as a liar, feeling only coldness and distance.",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": {
+            "what": "Ines's trust shatters as Theo lies to protect the secret.",
+            "quote": "Theo lied without a pause",
+            "start": 133,
+            "end": 158
+          },
+          "against": [
+            {
+              "name": "Theo",
+              "what": "Theo lies, contradicting the note that he cannot tell a lie.",
+              "quote": "Theo lied without a pause",
+              "start": 133,
+              "end": 158
+            }
+          ]
+        }
+      ],
+      "read": 4,
+      "chapters": 4,
+      "trust_fell": false,
+      "trust_2_4": [
+        null,
+        0
+      ],
+      "turn_at_3": true,
+      "turns": [
+        "c3",
+        "c4"
+      ],
+      "moves": [],
+      "against_found": true,
+      "against_elsewhere": 1,
+      "dropped": 2,
+      "seconds": 27.6,
+      "pair": [
+        "Theo",
+        "Ines"
+      ]
+    }
+  ],
+  "summary": {
+    "books": 2,
+    "chapters_read": "8 of 8",
+    "trust_fell": 1,
+    "turn_at_3": 2,
+    "against_found": 2,
+    "against_elsewhere": 1,
+    "quotes_dropped": 6,
+    "seconds": 56.0
+  }
+}

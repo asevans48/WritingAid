@@ -1,0 +1,284 @@
+{
+  "date": "2026-11-30 10:21",
+  "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+  "size": "compact",
+  "books": [
+    {
+      "rows": [
+        {
+          "chapter": 1,
+          "title": "Nets",
+          "reply": "CHARACTER: Mara\nTRUST: 3 | \"I'd be lost without you, Jonah.\"\nWARMTH: 3 | \"Mara laughed.\"\nTENSION: 0 | -\nEND\n\nCHARACTER: Jonah\nTRUST: 3 | \"fixed it for her without being asked.\"\nWARMTH: 3 | \"beside her.\"\nTENSION: 0 | -\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 3.8,
+          "dropped": 0,
+          "quotes": 4,
+          "sees": {
+            "Mara": {
+              "short": "",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            },
+            "Jonah": {
+              "short": "",
+              "trust": 5,
+              "warmth": 5,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 2,
+          "title": "Storm",
+          "reply": "CHARACTER: Mara\nTRUST: 1 | \"She stayed anyway.\"\nWARMTH: 1 | \"she told him about the letter her brother had left, and where she kept it.\"\nTENSION: 0 | -\nEND\n\nCHARACTER: Jonah\nTRUST: 2 | \"I always will.\"\nWARMTH: 2 | \"he said. 'Go home, I've got it,'\"\nTENSION: 0 | -\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 2.9,
+          "dropped": 1,
+          "quotes": 3,
+          "sees": {
+            "Mara": {
+              "short": "",
+              "trust": 2,
+              "warmth": 2,
+              "tension": 0
+            },
+            "Jonah": {
+              "short": "",
+              "trust": 3,
+              "warmth": 3,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 3,
+          "title": "The Letter",
+          "reply": "CHARACTER: Mara\nTRUST: - | -\nWARMTH: 0 | -\nTENSION: 3 | \"You gave it to them,\" she said. \"You were the only one who knew where it was.\"\nEND\n\nCHARACTER: Jonah\nTRUST: - | -\nWARMTH: 0 | -\nTENSION: 2 | \"Jonah would not look at her.\"\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 2.7,
+          "dropped": 0,
+          "quotes": 2,
+          "sees": {
+            "Mara": {
+              "short": "",
+              "trust": null,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Jonah": {
+              "short": "",
+              "trust": null,
+              "warmth": 0,
+              "tension": 3
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 4,
+          "title": "Low Water",
+          "reply": "CHARACTER: Mara\nTRUST: - | -\nWARMTH: 0 | \"Don't speak to me,\" she said without turning.\nTENSION: 3 | \"You think you're the only one who lost him?\"\nEND\n\nCHARACTER: Jonah\nTRUST: - | -\nWARMTH: 0 | \"You think you're the only one who lost him?\"\nTENSION: 3 | \"...he shouted after her, red in the face...\"\nEND\n\nTURN: NONE\n\nAGAINST: Jonah | He raises his voice and is red in the face, contrary to being gentle. | \"he shouted after her, red in the face\"",
+          "seconds": 3.6,
+          "dropped": 0,
+          "quotes": 4,
+          "sees": {
+            "Mara": {
+              "short": "",
+              "trust": null,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Jonah": {
+              "short": "",
+              "trust": null,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": null,
+          "against": [
+            {
+              "name": "Jonah",
+              "what": "He raises his voice and is red in the face, contrary to being gentle.",
+              "quote": "he shouted after her, red in the face",
+              "start": 91,
+              "end": 128
+            }
+          ]
+        }
+      ],
+      "read": 4,
+      "chapters": 4,
+      "trust_fell": false,
+      "trust_2_4": [
+        2,
+        null
+      ],
+      "turn_at_3": true,
+      "turns": [],
+      "moves": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "against_found": true,
+      "against_elsewhere": 0,
+      "dropped": 1,
+      "seconds": 13.0,
+      "pair": [
+        "Mara",
+        "Jonah"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "chapter": 1,
+          "title": "Ledger",
+          "reply": "CHARACTER: Ines\nTRUST: 3 | \"I trust you with this more than I trust my father\"\nWARMTH: 2 | \"they laughed at the clerk's handwriting until the candle burned down\"\nTENSION: 0 | \nEND\n\nCHARACTER: Theo\nTRUST: 3 | \"Ines brought Theo the ledger before anyone else saw it.\"\nWARMTH: 2 | \"they laughed at the clerk's handwriting until the candle burned down\"\nTENSION: 0 | \nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 3.2,
+          "dropped": 0,
+          "quotes": 4,
+          "sees": {
+            "Ines": {
+              "short": "",
+              "trust": 5,
+              "warmth": 3,
+              "tension": 0
+            },
+            "Theo": {
+              "short": "",
+              "trust": 5,
+              "warmth": 3,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 2,
+          "title": "Market",
+          "reply": "CHARACTER: Theo\nTRUST: - | \"-\"\nWARMTH: 2 | \"For the girl who keeps the books\"\nTENSION: 0 | \"-\"\nEND\n\nCHARACTER: Ines\nTRUST: 2 | \"She tied it in her hair and kept it there all day\"\nWARMTH: 2 | \"walked home on his arm\"\nTENSION: 0 | \"-\"\nEND\n\nTURN: NONE\n\nAGAINST: NONE",
+          "seconds": 2.7,
+          "dropped": 0,
+          "quotes": 3,
+          "sees": {
+            "Theo": {
+              "short": "",
+              "trust": null,
+              "warmth": 3,
+              "tension": 0
+            },
+            "Ines": {
+              "short": "",
+              "trust": 3,
+              "warmth": 3,
+              "tension": 0
+            }
+          },
+          "turn": null,
+          "against": []
+        },
+        {
+          "chapter": 3,
+          "title": "The Audit",
+          "reply": "CHARACTER: Theo\nTRUST: 0 | \"-\"\nWARMTH: 0 | \"-\"\nTENSION: 3 | \"I'm sorry.\"\nEND\n\nCHARACTER: Ines\nTRUST: 3 | \"Ines knew the copy at once: Theo's careful hand, every figure.\"\nWARMTH: 0 | \"-\"\nTENSION: 3 | \"You sold it,\" she said.\nEND\n\nTURN: NONE\n\nAGAINST: Theo | He lied about the ledger to pay a debt. | \"They paid my mother's debt.\"",
+          "seconds": 3.2,
+          "dropped": 0,
+          "quotes": 3,
+          "sees": {
+            "Theo": {
+              "short": "",
+              "trust": 0,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Ines": {
+              "short": "",
+              "trust": 5,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": null,
+          "against": [
+            {
+              "name": "Theo",
+              "what": "He lied about the ledger to pay a debt.",
+              "quote": "They paid my mother's debt",
+              "start": 184,
+              "end": 210
+            }
+          ]
+        },
+        {
+          "chapter": 4,
+          "title": "Winter",
+          "reply": "CHARACTER: Theo\nTRUST: - | \"-\"\nWARMTH: 0 | \"-\"\nTENSION: 3 | \"Theo lied without a pause. 'I've never seen it before,' he said, smooth as glass.\"\nEND\n\nCHARACTER: Ines\nTRUST: - | \"-\"\nWARMTH: 0 | \"-\"\nTENSION: 3 | \"Ines watched him and felt nothing but cold.\"\nEND\n\nTURN: NONE\n\nAGAINST: Theo | He lies to the inspector, contradicting his note that he cannot tell a lie. | \"Theo lied without a pause. 'I've never seen it before,' he said, smooth as glass.\"",
+          "seconds": 3.6,
+          "dropped": 0,
+          "quotes": 2,
+          "sees": {
+            "Theo": {
+              "short": "",
+              "trust": null,
+              "warmth": 0,
+              "tension": 5
+            },
+            "Ines": {
+              "short": "",
+              "trust": null,
+              "warmth": 0,
+              "tension": 5
+            }
+          },
+          "turn": null,
+          "against": [
+            {
+              "name": "Theo",
+              "what": "He lies to the inspector, contradicting his note that he cannot tell a lie.",
+              "quote": "Theo lied without a pause. \"I've never seen it before,\" he said, smooth as glass",
+              "start": 133,
+              "end": 213
+            }
+          ]
+        }
+      ],
+      "read": 4,
+      "chapters": 4,
+      "trust_fell": false,
+      "trust_2_4": [
+        3,
+        null
+      ],
+      "turn_at_3": true,
+      "turns": [],
+      "moves": [
+        "c2",
+        "c3"
+      ],
+      "against_found": true,
+      "against_elsewhere": 1,
+      "dropped": 0,
+      "seconds": 12.7,
+      "pair": [
+        "Theo",
+        "Ines"
+      ]
+    }
+  ],
+  "summary": {
+    "books": 2,
+    "chapters_read": "8 of 8",
+    "trust_fell": 0,
+    "turn_at_3": 2,
+    "against_found": 2,
+    "against_elsewhere": 1,
+    "quotes_dropped": 1,
+    "seconds": 25.7
+  }
+}

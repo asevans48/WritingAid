@@ -675,23 +675,17 @@ def _ask_plot_ai(question: str, history: list, ctx: dict) -> str:
     # 3. Build from settings as last resort
     if llm is None:
         try:
-            from src.config.ai_config import get_ai_config
-            from src.ai.llm_client import LLMClient, LLMProvider
-            cfg = get_ai_config()
-            settings = cfg.get_settings()
-            provider_name = settings.get("default_llm", "claude")
-            api_key = cfg.get_api_key(provider_name)
-            if not api_key:
+            from src.ai import default_models
+            llm = default_models.cloud_only()
+            if llm is None:
                 return ("⚠️ No AI is configured. Add an API key in "
                         "Settings → AI, or pick a plot-task trained "
                         "model in Settings → CreativeOS.")
-            from src.ai.provider_names import provider_for_name
-            provider = provider_for_name(provider_name.lower())
-            llm = LLMClient(provider=provider, api_key=api_key,
-                            model=cfg.get_model(provider_name))
         except Exception as e:
             return f"Couldn't initialise an AI client: {e}"
 
+    from src.ai import chat_fit       # L.7: shortened only when it does not fit
+    _sys, history = chat_fit.fit_history(llm, full_prompt, _PLOT_AI_SYSTEM, history, 1500, "plot")
     return llm.generate_text(
         full_prompt,
         _PLOT_AI_SYSTEM,
@@ -915,6 +909,7 @@ class PlotManagerWidget(QWidget):
         # the ``history_summary`` field so the model can still refer
         # back to early discussion without re-sending every turn.
         self._ai_history_summary: str = ""
+        self._ai_sent_from = 0      # L.7: turns before this are in the summary (still shown)
         # Transient transcript widgets — Thinking… / error notes that
         # live below the rendered turns until the next refresh.
         self._ai_transient_widgets: List[QWidget] = []
@@ -1784,7 +1779,7 @@ class PlotManagerWidget(QWidget):
             user_block = f"(could not assemble preview: {e})"
         # Inject any history summary captured by compaction so the
         # preview reflects what the worker would actually send.
-        history = list(getattr(self, '_ai_history', []) or [])
+        history = list(getattr(self, '_ai_history', []) or [])[getattr(self, '_ai_sent_from', 0):]
         # Pull the RAG breakdown out of the context dict for its
         # own dialog tab.
         from src.ui.context_preview_dialog import (
@@ -1812,6 +1807,7 @@ class PlotManagerWidget(QWidget):
         """Reset the transcript + history."""
         self._ai_history = []
         self._ai_history_summary = ""
+        self._ai_sent_from = 0
         self._ai_render_history()
 
     # ── Training-data capture ────────────────────────────────
@@ -1879,73 +1875,16 @@ class PlotManagerWidget(QWidget):
     _COMPACT_MAX_CHARS = 16000      # also trigger by raw char count
 
     def _maybe_compact_history(self):
-        """Trim ``_ai_history`` if it's grown past the budget.
-
-        Strategy: when the trimmed-out chunk exists, summarise it
-        cheaply (questions verbatim, AI replies headline-only) and
-        prepend to ``_ai_history_summary``. This keeps the recent
-        window of ``_COMPACT_KEEP_RECENT_TURNS`` turns intact while
-        the older context is collapsed into a short readable block.
-        """
-        n = len(self._ai_history)
-        total_chars = sum(
-            len(t.get('content') or '') for t in self._ai_history)
-        if (n <= self._COMPACT_TRIGGER_TURNS
-                and total_chars <= self._COMPACT_MAX_CHARS):
-            return
-        # Pop turns from the front in pairs (user → assistant) until
-        # we're inside the recent-window cap.
-        cutoff = max(0, n - self._COMPACT_KEEP_RECENT_TURNS)
-        if cutoff <= 0:
-            return
-        old_turns = self._ai_history[:cutoff]
-        self._ai_history = self._ai_history[cutoff:]
-
-        # Build a cheap textual summary. Heuristic, not LLM-based —
-        # we want compaction to be free and instant. The model still
-        # sees recent turns verbatim, so loss of nuance in the older
-        # window is acceptable.
-        summary_lines = []
-        for turn in old_turns:
-            role = turn.get('role', '?')
-            content = (turn.get('content') or '').strip()
-            if not content:
-                continue
-            if role == 'user':
-                # Questions are short and load-bearing; keep verbatim
-                # (capped) so the model can still reason about what
-                # the author originally asked.
-                summary_lines.append(
-                    f"Q: {content[:240]}"
-                    + ("…" if len(content) > 240 else ""))
-            else:
-                # Replies get squeezed to first ~200 + last ~100 so
-                # both the answer's framing and its conclusion
-                # survive.
-                if len(content) <= 320:
-                    body = content
-                else:
-                    body = (f"{content[:200].rstrip()} "
-                            f"… {content[-100:].lstrip()}")
-                summary_lines.append(f"A: {body}")
-        if summary_lines:
-            new_chunk = "\n".join(summary_lines)
-            if self._ai_history_summary:
-                self._ai_history_summary = (
-                    f"{self._ai_history_summary}\n{new_chunk}")
-            else:
-                self._ai_history_summary = new_chunk
-            # Cap the cumulative summary so it doesn't grow
-            # unbounded across many compactions; keep the tail (most
-            # recent older context) since it's most likely to be
-            # referenced.
-            if len(self._ai_history_summary) > 4000:
-                self._ai_history_summary = (
-                    "…[older context trimmed]…\n"
-                    + self._ai_history_summary[-4000:])
-            print(f"[plot-ai] compacted {len(old_turns)} older turns "
-                  f"({len(new_chunk)} chars summary, "
-                  f"{len(self._ai_history)} turns retained)")
+        """Fold the earliest turns into ``_ai_history_summary`` past the
+        budget: the shared fold (L.7). Every turn stays in ``_ai_history``,
+        on screen; the model is sent ``_ai_history[_ai_sent_from:]``."""
+        from src.ai import chat_fit
+        start = getattr(self, '_ai_sent_from', 0)
+        cut, self._ai_history_summary = chat_fit.fold(
+            self._ai_history[start:], self._ai_history_summary,
+            keep_recent=self._COMPACT_KEEP_RECENT_TURNS,
+            trigger_turns=self._COMPACT_TRIGGER_TURNS, max_chars=self._COMPACT_MAX_CHARS)
+        self._ai_sent_from = start + cut
 
     def _on_ai_ask(self):
         """Send the input box to the plot AI."""
@@ -2080,7 +2019,7 @@ class PlotManagerWidget(QWidget):
                     accumulated or "(empty response)")
 
         self._ai_worker = _Worker(
-            question, list(self._ai_history),
+            question, list(self._ai_history[getattr(self, '_ai_sent_from', 0):]),
             self._ai_context_provider,
             history_summary)
         self._ai_worker.done.connect(
@@ -2121,6 +2060,8 @@ class PlotManagerWidget(QWidget):
         # Drop the "Thinking…" transient + render fresh.
         self._ai_transient_widgets = []
         self._ai_render_history()
+        from src.ai import chat_fit
+        for line in chat_fit.take_lines("plot"): self._ai_append_transient(line)   # L.7
         self._ai_busy = False
         self._ai_ask_btn.setEnabled(True)
 

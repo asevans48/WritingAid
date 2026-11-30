@@ -86,7 +86,7 @@ def test_every_main_screen_of_each_kind_fits_1024_by_600_with_no_novel_word_left
     h = _harness()
     import harness_kind_sweep as sweep
     names = list(sweep.SCREENS)
-    assert len(names) == 4 * 21 + 3                  # 21 screens per kind, 3 tall windows
+    assert len(names) == 4 * 20 + 3                  # 20 screens per kind (D.17 retired outline), 3 tall windows
     report = h.run(names, tmp_path, sizes=[(1024, 600, 1.0)])["1024x600"]
     assert "_error" not in report, report.get("_error")
     for name in names:

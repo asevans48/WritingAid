@@ -382,22 +382,6 @@ class VariabilityReport:
     lang_breakdown: Dict[str, int] = field(default_factory=dict)
     langdetect_available: bool = True
 
-    @property
-    def total_drops_max(self) -> int:
-        """Upper bound if every category is approved.
-
-        Categories overlap (a row can be exact-dup AND repetitive),
-        so this double-counts. The UI surfaces it as an "up to"
-        number; ``collect_ids_to_drop`` resolves to disjoint sets
-        at apply time.
-        """
-        return (self.exact_drops + self.opener_drops
-                + self.source_dominance_drops
-                + self.repetitive_drops
-                + self.low_diversity_drops
-                + self.near_dup_drops
-                + self.non_target_lang_drops)
-
 
 def audit_variability(db,
                       *,

@@ -21,7 +21,7 @@ parsed by :func:`src.config.creativeos_config.parse_task_model_spec`.
 
 from __future__ import annotations
 
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
@@ -175,6 +175,24 @@ def custom_label_for_spec(spec: str) -> str:
     return f"(custom: '{spec}')"
 
 
+def _server_tip(combo: QComboBox, idx: int, spec: str) -> None:
+    """A server's entry says when it last answered (L.2): "Server: fast on
+    10.0.0.50:4000 · last answered 28 Nov, 21:40" (or "has not answered
+    yet") in its tooltip; its words in the list are unchanged."""
+    try:
+        from src.config.creativeos_config import parse_task_model_spec
+        parsed = parse_task_model_spec(spec)
+        if parsed.get("kind") != "server" or not parsed.get("url"):
+            return
+        from src.ai import server_profiles
+        from PyQt6.QtCore import Qt
+        combo.setItemData(idx, f"{combo.itemText(idx)} · "
+                               f"{server_profiles.last_answered(parsed['url'])}",
+                          Qt.ItemDataRole.ToolTipRole)
+    except Exception as e:
+        print(f"[per_task_picker] {type(e).__name__}")
+
+
 def populate_task_combo(combo: QComboBox, current_spec: str) -> Dict:
     """Fill ``combo`` with all picker options + pre-select ``current_spec``.
 
@@ -219,6 +237,7 @@ def populate_task_combo(combo: QComboBox, current_spec: str) -> Dict:
         combo.setCurrentIndex(idx)
     elif saved:
         combo.insertItem(1, custom_label_for_spec(saved), saved)
+        _server_tip(combo, 1, saved)
         combo.setCurrentIndex(1)
     return state
 
@@ -299,6 +318,7 @@ def open_custom_spec_dialog(state: Dict, parent: QWidget) -> None:
     idx = find_combo_idx_for_spec(combo, spec)
     if idx < 0:
         combo.insertItem(1, custom_label_for_spec(spec), spec)
+        _server_tip(combo, 1, spec)
         idx = 1
     combo.blockSignals(True)
     combo.setCurrentIndex(idx)
@@ -306,36 +326,86 @@ def open_custom_spec_dialog(state: Dict, parent: QWidget) -> None:
 
 
 def open_server_dialog(state: Dict, parent: QWidget, task_label: str = "",
-                       ask: Optional[Callable[[str, str, QWidget], Optional[str]]] = None
-                       ) -> None:
+                       ask: Optional[Callable[..., Any]] = None,
+                       rows: Optional[Dict[str, Dict]] = None) -> None:
     """"A server…": ask for the task's own server (V.6); on OK the row
     shows it, on Cancel the row goes back to what it showed. ``ask``
-    replaces the box in tests."""
+    replaces the box in tests (it gives the spec, or ``(spec, other
+    tasks)``).
+
+    **Also use for** (L.1): each other task ticked in the box gets the same
+    server. In Settings (``rows``: every task's row by setting) its row
+    shows it and is saved with Settings, as this row is; elsewhere (the
+    Critique tab's picker) it is written to the settings at once."""
     from src.config.creativeos_config import parse_task_model_spec
     combo: QComboBox = state["combo"]
     previous = state.get("custom_spec") or state.get("saved_spec") or ""
     start = previous if parse_task_model_spec(previous).get("kind") == "server" else ""
     if ask is None:
-        from src.ui.task_server_dialog import ask_for_server as ask
-    spec = ask(task_label, start, parent)
+        from src.ui.task_server_dialog import ask_for_server_and_tasks
+
+        def ask(label, spec, par):
+            return ask_for_server_and_tasks(label, spec, par, current=_current_specs(rows))
+    got = ask(task_label, start, parent)
+    spec, others = (got if isinstance(got, tuple) else (got, []))
     if not spec:
         idx = find_combo_idx_for_spec(combo, previous)
         combo.blockSignals(True)
         combo.setCurrentIndex(idx if idx >= 0 else 0)
         combo.blockSignals(False)
         return
+    _show_spec(state, spec)
+    use_for(others or [], spec, rows)
+
+
+def _show_spec(state: Dict, spec: str) -> None:
+    """Put ``spec`` in a row (inserted as "Server: …" when not listed)."""
+    combo: QComboBox = state["combo"]
     state["custom_spec"] = spec
     idx = find_combo_idx_for_spec(combo, spec)
     if idx < 0:
         combo.insertItem(1, custom_label_for_spec(spec), spec)
+        _server_tip(combo, 1, spec)
         idx = 1
     combo.blockSignals(True)
     combo.setCurrentIndex(idx)
     combo.blockSignals(False)
 
 
+def _current_specs(rows: Optional[Dict[str, Dict]]) -> Dict[str, str]:
+    """Every task's present spec: what its Settings row shows, else the
+    settings file."""
+    out: Dict[str, str] = {}
+    try:
+        from src.config.creativeos_config import TASK_MODEL_KEYS, get_creativeos_config
+        cfg = get_creativeos_config()
+        for key in TASK_MODEL_KEYS:
+            out[key] = (read_task_combo_spec(rows[key]) if rows and key in rows
+                        else (cfg.get(key, "") or ""))
+    except Exception as e:
+        print(f"[per_task_picker] present models unknown: {e}")
+    return out
+
+
+def use_for(keys: List[str], spec: str, rows: Optional[Dict[str, Dict]] = None) -> None:
+    """The same server for each task in ``keys``: in its Settings row when
+    there is one, else straight into the settings (one save)."""
+    write: Dict[str, str] = {}
+    for key in keys:
+        if rows and key in rows:
+            _show_spec(rows[key], spec)
+        else:
+            write[key] = spec
+    if write:
+        from src.config.creativeos_config import get_creativeos_config
+        get_creativeos_config().update(**write)
+        from src.ai import task_model
+        task_model.forget()
+
+
 def attach_custom_handler(state: Dict, parent: QWidget,
-                          task_label: str = "") -> Callable[[int], None]:
+                          task_label: str = "",
+                          rows: Optional[Dict[str, Dict]] = None) -> Callable[[int], None]:
     """Build + return a slot wired to the combo's currentIndexChanged.
 
     When the user picks the Custom… sentinel, opens the spec dialog;
@@ -351,7 +421,7 @@ def attach_custom_handler(state: Dict, parent: QWidget,
             open_custom_spec_dialog(state, parent)
         elif data == SERVER_SENTINEL:
             try:
-                open_server_dialog(state, parent, task_label)
+                open_server_dialog(state, parent, task_label, rows=rows)
             except Exception as e:            # never out of a slot
                 print(f"[per_task_picker] server box failed: {e}")
 

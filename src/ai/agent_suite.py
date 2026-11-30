@@ -4,14 +4,13 @@ This module coordinates all AI agents and provides a unified conversational
 interface for worldbuilding, character development, and writing assistance.
 """
 
-from typing import Optional, Dict, List, Any, TYPE_CHECKING
+from typing import Optional, Dict, List, TYPE_CHECKING
 from enum import Enum
 from dataclasses import dataclass
-from pathlib import Path
 
 from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
 from src.ai.worldbuilding_agent import WorldbuildingAgent
-from src.ai.chapter_analysis_agent import ChapterAnalysisAgent, ChapterAnalysis
+from src.ai.chapter_analysis_agent import ChapterAnalysisAgent
 from src.ai.enhanced_rag import EnhancedRAGSystem
 from src.ai.semantic_search import SearchMethod
 from src.ai.mlx_utils import can_use_mlx
@@ -199,40 +198,6 @@ class AgentSuite:
         except Exception:
             pass
 
-    def _build_task_local_llm(self, model_path: str) -> Optional[LLMClient]:
-        """Build an LLMClient pointing at a per-task trained model.
-
-        We treat trained-model paths the same as any other local model id
-        — the existing local provider stack handles them, and if the
-        path is a LoRA-adapter directory the underlying loader picks the
-        adapter up via PEFT. Falls back to None if construction fails so
-        callers can degrade to ``primary_llm``.
-        """
-        if not model_path:
-            return None
-        try:
-            local_settings = self.ai_config.get_local_model_settings()
-            quantization = local_settings.get("quantization", "none")
-            if quantization == "none":
-                quantization = None
-            trust = local_settings.get("trust_remote_code", True)
-
-            hf_config = HuggingFaceConfig(
-                model_id=model_path,
-                use_local=True,
-                device="auto",
-                quantization=quantization,
-                trust_remote_code=trust,
-            )
-            is_mlx = "mlx" in model_path.lower()
-            provider = (LLMProvider.MLX_LOCAL if (is_mlx and can_use_mlx())
-                        else LLMProvider.HUGGINGFACE_LOCAL)
-            return LLMClient(provider=provider, hf_config=hf_config)
-        except Exception as e:
-            print(f"[AgentSuite] Could not load task model "
-                  f"'{model_path}': {e}")
-            return None
-
     def get_llm_for_task(self, task: str) -> 'LLMClient':
         """Return the LLMClient that should handle the given task.
 
@@ -353,26 +318,6 @@ class AgentSuite:
         self._task_local_llms.move_to_end(cache_key)
         return client
 
-    def loaded_task_models(self) -> list:
-        """Snapshot of currently-loaded per-task models. UI use.
-
-        Returns a list of dicts ``{path, basename, loaded}`` ordered
-        oldest → newest (LRU order). The bool ``loaded`` is True for
-        entries with active LLMClient weights, False for cached
-        miss-markers (failed builds we didn't retry). Each entry's
-        ``basename`` is the trailing path segment so the UI can show
-        a short label without exposing the full disk path.
-        """
-        from pathlib import Path as _P
-        snap: list = []
-        for path, client in self._task_local_llms.items():
-            snap.append({
-                "path": path,
-                "basename": _P(path).name if path else "(unknown)",
-                "loaded": client is not None,
-            })
-        return snap
-
     def _init_local_llm(self):
         """Initialize local LLM for cost savings.
 
@@ -433,11 +378,6 @@ class AgentSuite:
             print(f"Failed to initialize RAG system: {e}")
             self._rag_initialized = False
 
-    def refresh_rag_index(self):
-        """Refresh the RAG index when project data changes."""
-        if self._rag_system:
-            self._rag_system.rebuild_index()
-
     @property
     def rag_system(self) -> Optional[EnhancedRAGSystem]:
         """Get RAG system (initialized on demand)."""
@@ -455,16 +395,6 @@ class AgentSuite:
                 project=self.project
             )
         return self._worldbuilding_agent
-
-    @property
-    def chapter_agent(self) -> ChapterAnalysisAgent:
-        """Get chapter analysis agent (lazy loaded)."""
-        if not self._chapter_agent:
-            self._chapter_agent = ChapterAnalysisAgent(
-                primary_llm=self.primary_llm,
-                local_llm=self.local_llm
-            )
-        return self._chapter_agent
 
     def suggest_paragraph_improvement(self,
                                        paragraph: str,
@@ -912,67 +842,6 @@ If suggesting todos, format them as a bulleted list that the author can add to t
             context_parts.append(f"Subplots:\n" + "\n".join(subplot_summary))
 
         return "\n\n".join(context_parts)
-
-    def get_chapter_planning_context(self, chapter) -> str:
-        """Get full context for chapter planning AI assistance.
-
-        Args:
-            chapter: Chapter object with planning data
-
-        Returns:
-            Formatted context string for AI
-        """
-        if not chapter:
-            return ""
-
-        context_parts = []
-
-        # Chapter info
-        context_parts.append(f"**Chapter {chapter.number}: {chapter.title}**")
-
-        if chapter.word_count:
-            context_parts.append(f"Current word count: {chapter.word_count}")
-
-        # Planning data
-        planning = chapter.planning
-
-        if planning.outline:
-            context_parts.append(f"\n**Outline:**\n{planning.outline}")
-
-        if planning.description:
-            context_parts.append(f"\n**Description:**\n{planning.description}")
-
-        if planning.todos:
-            todos_text = self._format_todos([
-                {'text': t.text, 'completed': t.completed, 'priority': t.priority}
-                for t in planning.todos
-            ])
-            context_parts.append(f"\n**Writing Tasks:**\n{todos_text}")
-
-        notes_text = planning.notes_as_text
-        if notes_text:
-            context_parts.append(f"\n**Notes:**\n{notes_text}")
-
-        subplots_text = planning.subplots_as_text if hasattr(planning, 'subplots_as_text') else ""
-        if subplots_text:
-            context_parts.append(f"\n**Subplot Notes:**\n{subplots_text}")
-
-        if planning.scene_list:
-            context_parts.append(f"\n**Scenes:**\n" + "\n".join(f"- {s}" for s in planning.scene_list))
-
-        if planning.characters_featured:
-            context_parts.append(f"\n**Characters Featured:** {', '.join(planning.characters_featured)}")
-
-        if planning.locations:
-            context_parts.append(f"\n**Locations:** {', '.join(planning.locations)}")
-
-        if planning.pov_character:
-            context_parts.append(f"\n**POV Character:** {planning.pov_character}")
-
-        if planning.timeline_position:
-            context_parts.append(f"\n**Timeline Position:** {planning.timeline_position}")
-
-        return "\n".join(context_parts)
 
     def _handle_recommendations(self, message: str) -> str:
         """Handle recommendation requests."""
@@ -1680,221 +1549,3 @@ Would you like me to explain more about speaker configuration or dialogue detect
             return [p.name for p in getattr(self.project.worldbuilding, 'places', [])]
 
         return []
-
-    def analyze_chapter_full(
-        self,
-        chapter_text: str,
-        chapter_title: str,
-        detailed: bool = True,
-        chapter=None
-    ) -> ChapterAnalysis:
-        """Analyze chapter and return structured analysis.
-
-        Args:
-            chapter_text: Full chapter text
-            chapter_title: Chapter title
-            detailed: If True, provides detailed line-item analysis
-            chapter: Optional Chapter object for planning context
-
-        Returns:
-            ChapterAnalysis object
-        """
-        context_parts = []
-        chapter_synopsis = ""
-
-        if self.project:
-            sp = self.project.story_planning
-
-            # Story arc context
-            if sp.main_plot:
-                context_parts.append(f"Main Plot: {sp.main_plot[:400]}")
-            if sp.themes:
-                context_parts.append(f"Themes: {', '.join(sp.themes[:6])}")
-            if sp.freytag_pyramid:
-                fp = sp.freytag_pyramid
-                stages = []
-                if fp.exposition:
-                    stages.append(f"Exposition: {fp.exposition[:150]}")
-                if fp.rising_action:
-                    stages.append(f"Rising Action: {fp.rising_action[:150]}")
-                if fp.climax:
-                    stages.append(f"Climax: {fp.climax[:150]}")
-                if stages:
-                    context_parts.append("Story Arc:\n" + "\n".join(stages))
-            if sp.subplots:
-                names = [s.title for s in sp.subplots[:5]]
-                context_parts.append(f"Subplots: {', '.join(names)}")
-            if hasattr(sp, 'promises') and sp.promises:
-                promise_lines = [
-                    f"- {p.title}: {p.description[:100]}" for p in sp.promises[:5]
-                ]
-                context_parts.append("Story Promises:\n" + "\n".join(promise_lines))
-
-            # Characters
-            if self.project.characters:
-                char_lines = []
-                for c in self.project.characters[:12]:
-                    line = f"- {c.name} ({c.character_type})"
-                    if c.personality:
-                        line += f": {c.personality[:120]}"
-                    char_lines.append(line)
-                context_parts.append("Characters:\n" + "\n".join(char_lines))
-
-            # Chapter planning context
-            if chapter and hasattr(chapter, 'planning'):
-                planning = chapter.planning
-                chapter_ctx = []
-                if planning.description:
-                    chapter_synopsis = planning.description
-                    chapter_ctx.append(f"Chapter Goal: {planning.description[:300]}")
-                elif planning.outline:
-                    chapter_synopsis = planning.outline[:400]
-                    chapter_ctx.append(f"Outline: {planning.outline[:300]}")
-                if planning.pov_character:
-                    chapter_ctx.append(f"POV Character: {planning.pov_character}")
-                if planning.characters_featured:
-                    chapter_ctx.append(f"Featured: {', '.join(planning.characters_featured)}")
-                if getattr(planning, 'tone', ''):
-                    chapter_ctx.append(f"Tone: {planning.tone}")
-                if getattr(planning, 'voice', ''):
-                    chapter_ctx.append(f"Voice: {planning.voice}")
-                if planning.todos:
-                    incomplete = [t for t in planning.todos if not t.completed]
-                    if incomplete:
-                        chapter_ctx.append(
-                            "Remaining tasks: " + ", ".join(t.text for t in incomplete[:5])
-                        )
-                if chapter_ctx:
-                    context_parts.append("Chapter Plan:\n" + "\n".join(chapter_ctx))
-
-            # Heuristic synopsis if planning had none
-            if not chapter_synopsis and chapter_text:
-                paras = [p.strip() for p in chapter_text.split('\n\n') if p.strip()]
-                if paras:
-                    chapter_synopsis = paras[0][:300]
-                    if len(paras) > 1:
-                        chapter_synopsis += f" …{paras[-1][:200]}"
-
-            # Chapter position in manuscript
-            if self.project.manuscript and self.project.manuscript.chapters:
-                all_chs = self.project.manuscript.chapters
-                total = len(all_chs)
-                if chapter:
-                    for i, ch in enumerate(all_chs):
-                        if ch.id == chapter.id:
-                            context_parts.append(
-                                f"Chapter {i + 1} of {total} in the manuscript"
-                            )
-                            if i > 0:
-                                context_parts.append(
-                                    f"Previous chapter: \"{all_chs[i - 1].title}\""
-                                )
-                            if i < total - 1:
-                                context_parts.append(
-                                    f"Next chapter: \"{all_chs[i + 1].title}\""
-                                )
-                            break
-
-        manuscript_context = "\n\n".join(context_parts)
-
-        analysis = self.chapter_agent.analyze_chapter(
-            chapter_text=chapter_text,
-            chapter_title=chapter_title,
-            manuscript_context=manuscript_context,
-            detailed=detailed,
-            chapter_synopsis=chapter_synopsis
-        )
-
-        self.session_cost += analysis.estimated_cost
-
-        return analysis
-
-    def get_cost_summary(self) -> Dict[str, Any]:
-        """Get cost summary for current session.
-
-        Returns:
-            Dict with cost breakdown
-        """
-        wb_stats = {}
-        if self._worldbuilding_agent:
-            wb_stats = self._worldbuilding_agent.get_usage_stats()
-
-        chapter_cost = 0.0
-        if self._chapter_agent:
-            chapter_cost = self._chapter_agent.get_total_cost()
-
-        return {
-            "session_total": round(self.session_cost, 4),
-            "worldbuilding_agent": wb_stats,
-            "chapter_agent_cost": chapter_cost,
-            "local_model_enabled": self.config.use_local_model,
-            "primary_provider": self.config.primary_provider
-        }
-
-    def reset_session(self):
-        """Reset session state and conversation."""
-        self.conversation_history.clear()
-        self.session_cost = 0.0
-        self.current_mode = AgentMode.GENERAL_CHAT
-
-        if self._worldbuilding_agent:
-            self._worldbuilding_agent.reset_usage_stats()
-        if self._chapter_agent:
-            self._chapter_agent.reset_cost()
-
-    def export_conversation(self, file_path: Path) -> bool:
-        """Export conversation history to file.
-
-        Args:
-            file_path: Path to export to
-
-        Returns:
-            True if successful
-        """
-        try:
-            import json
-            from datetime import datetime
-
-            data = {
-                "exported_at": datetime.now().isoformat(),
-                "project": self.project.name if self.project else None,
-                "conversation": self.conversation_history,
-                "cost_summary": self.get_cost_summary()
-            }
-
-            with open(file_path, 'w', encoding='utf-8') as f:
-                json.dump(data, f, indent=2)
-
-            return True
-        except Exception as e:
-            print(f"Error exporting conversation: {e}")
-            return False
-
-
-def create_agent_suite(
-    project: Optional['WriterProject'] = None,
-    use_local_model: bool = False,
-    local_model_id: Optional[str] = None
-) -> AgentSuite:
-    """Factory function to create configured agent suite with platform-aware defaults.
-
-    Args:
-        project: Optional WriterProject
-        use_local_model: Whether to use local model for cost savings
-        local_model_id: HuggingFace model ID for local model (auto-detects platform default if None)
-
-    Returns:
-        Configured AgentSuite
-    """
-    # Use platform-specific default if no model specified
-    if local_model_id is None:
-        local_model_id = get_default_local_model()
-
-    config = AgentConfig(
-        use_local_model=use_local_model,
-        local_model_id=local_model_id,
-        enable_conversation_logging=True,
-        cost_tracking=True
-    )
-
-    return AgentSuite(project=project, config=config)

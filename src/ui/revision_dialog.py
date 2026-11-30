@@ -591,11 +591,3 @@ class RevisionDialog(QDialog):
             self, "A saved copy",
             "This saved copy is shown to compare with; it is not a draft. To go back to it, "
             "use Revert to Saved Copy on the chapter's right-click.")
-
-    @property
-    def was_restored(self) -> bool:
-        return self._restored
-
-    @property
-    def edit_alongside_revision(self):
-        return self._edit_alongside_rev

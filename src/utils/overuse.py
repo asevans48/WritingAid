@@ -599,20 +599,6 @@ class OveruseDetector:
             and count >= self.phrase_threshold
         }
 
-    def is_phrase_overused(self, phrase: str) -> Tuple[bool, int]:
-        """Check if a phrase is overused based on cached counts.
-
-        Returns:
-            Tuple of (is_overused, count)
-        """
-        phrase_lower = phrase.lower()
-
-        if phrase_lower in self.IGNORE_PHRASES or phrase_lower in self._ignored_phrases:
-            return False, 0
-
-        count = self._cached_phrase_counts.get(phrase_lower, 0)
-        return count >= self.phrase_threshold, count
-
     def get_overused_phrases_in_range(self, text: str, start: int, end: int) -> List[Tuple[str, int, int, int]]:
         """Get all overused phrases that overlap with a given text range.
 
@@ -644,32 +630,6 @@ class OveruseDetector:
         return [(phrase, s, e, self._cached_phrase_counts.get(phrase, 0))
                 for s, e, _rank, phrase in hits]
 
-    def get_phrase_at_position(self, text: str, position: int) -> Optional[Tuple[str, int, int, int]]:
-        """Get overused phrase at a specific position, if any.
-
-        Args:
-            text: Full document text
-            position: Character position to check
-
-        Returns:
-            Tuple of (phrase, start, end, count) or None
-        """
-        # Ensure cache is current
-        if self._cached_text_hash != hash(text):
-            self.update_cache(text)
-
-        # Check all overused phrases for one that contains this position
-        # Prefer longer phrases over shorter ones
-        best_match = None
-        for phrase, positions in self._cached_phrase_positions.items():
-            count = self._cached_phrase_counts.get(phrase, 0)
-            for pos_start, pos_end in positions:
-                if pos_start <= position < pos_end:
-                    if best_match is None or len(phrase) > len(best_match[0]):
-                        best_match = (phrase, pos_start, pos_end, count)
-
-        return best_match
-
     def ignore_phrase(self, phrase: str):
         """Add phrase to ignored list."""
         self._ignored_phrases.add(phrase.lower())
@@ -678,7 +638,3 @@ class OveruseDetector:
         if phrase_lower in self._cached_phrase_positions:
             del self._cached_phrase_positions[phrase_lower]
             self._phrase_index = None
-
-    def is_phrase_ignored(self, phrase: str) -> bool:
-        """Check if phrase is in ignored list."""
-        return phrase.lower() in self._ignored_phrases

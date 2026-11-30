@@ -560,11 +560,35 @@ class LLMClient:
         Returns:
             Generated text response
         """
+        # L.6: an online model never gets a project kept on the writer's own
+        # machines; the model at home answers, or nothing is sent.
+        from src.ai import own_machines
+        home = own_machines.before_sending(self)
+        if home is not None:
+            if isinstance(home, str):
+                return home
+            return home.generate_text(prompt, system_prompt, max_tokens=max_tokens,
+                                      temperature=temperature, task_type=task_type,
+                                      conversation_history=conversation_history,
+                                      continue_if_truncated=continue_if_truncated,
+                                      max_continuations=max_continuations)
+
         # Track messages for conversation logging
         if self.enable_conversation_logging:
             if system_prompt and not self._current_messages:
                 self._current_messages.append({"role": "system", "content": system_prompt})
             self._current_messages.append({"role": "user", "content": prompt})
+
+        # L.7: the last guard. A request too long for the model's known
+        # context is shortened (its earlier turns, then the reply) or not
+        # sent; one that fits goes exactly as before.
+        from src.ai import context_budget
+        fitted = context_budget.guard(self, prompt, system_prompt, conversation_history,
+                                      max_tokens)
+        if fitted.refused:
+            return f"Error generating text: {fitted.refused}"
+        if fitted.changed:
+            conversation_history, max_tokens = fitted.history, fitted.max_tokens
 
         history = list(conversation_history or [])
 
@@ -791,55 +815,6 @@ class LLMClient:
             response = getattr(response, 'text', '') or str(response)
 
         return response.strip()
-
-    def save_current_conversation(
-        self,
-        task_type: str = "general",
-        project_name: Optional[str] = None,
-        project_genre: Optional[str] = None,
-        tags: Optional[List[str]] = None
-    ) -> Optional[str]:
-        """Save the current conversation to the store for later rating.
-
-        Args:
-            task_type: Type of task (character_dev, worldbuilding, etc.)
-            project_name: Name of the project
-            project_genre: Genre of the project
-            tags: Additional tags
-
-        Returns:
-            Conversation ID if saved, None otherwise
-        """
-        if not self.conversation_store or not self._current_messages:
-            return None
-
-        from src.ai.conversation_store import (
-            ConversationMetadata, create_conversation_from_messages
-        )
-
-        metadata = ConversationMetadata(
-            project_name=project_name,
-            project_genre=project_genre,
-            task_type=task_type,
-            provider=self.provider.value,
-            model_name=self.model,
-            tags=tags or []
-        )
-
-        conversation = create_conversation_from_messages(
-            self._current_messages,
-            metadata
-        )
-
-        return self.conversation_store.add_conversation(conversation)
-
-    def clear_conversation_history(self) -> None:
-        """Clear current conversation history."""
-        self._current_messages.clear()
-
-    def get_current_conversation(self) -> List[Dict[str, str]]:
-        """Get current conversation messages."""
-        return self._current_messages.copy()
 
     def _generate_claude(
         self,

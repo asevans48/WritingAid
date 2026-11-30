@@ -1578,8 +1578,3 @@ Related Characters: {', '.join(chars) if chars else 'All'}
     def get_stats(self) -> Dict[str, Any]:
         """Get index statistics."""
         return self.search_engine.get_stats()
-
-    def get_all_source_types(self) -> List[str]:
-        """Get all available source types in the index."""
-        stats = self.get_stats()
-        return list(stats.get("documents_by_type", {}).keys())

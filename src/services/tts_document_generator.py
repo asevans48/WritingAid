@@ -307,14 +307,6 @@ class TTSDocumentGenerator:
 
         return chunks if chunks else [text]
 
-    def get_speaker_names(self) -> List[str]:
-        """Get list of configured speaker names for command line."""
-        return [s.name for s in self.config.speakers]
-
-    def get_speaker_voices(self) -> List[str]:
-        """Get list of speaker voice IDs."""
-        return [s.voice_id for s in self.config.speakers]
-
 
 def create_default_config(num_speakers: int = 2) -> TTSDocumentConfig:
     """Create a default TTS configuration.

@@ -15,10 +15,13 @@ needs before it starts; the plan's own files hold the detail.
 3. Finish as the brief's *When you finish* says, then stop. Do not start
    the next piece.
 
-**Not to be built yet:** the five pieces that need the remote server
-(8.1b the job queue, P.7 the reader's eye, 8.3 server prompts, C.10
-relationships across the book, L.5 read once, used by all), and any try against the writer's own
-model server.
+**The server is in this round** (29 Nov). The writer's box is on at
+`10.0.0.50` (or `acemagic-ai.local`): port 8000 `/tasks`, no key; port
+4000 a LiteLLM proxy (`/v1/chat/completions`, `/v1/models`), with the key
+in `~/.writingaid_box_auth`. A session may send small requests and
+benchmark runs to the box, **one request at a time**, never alongside the
+tests, and never anything from the writer's projects. Tests use a stand-in
+server.
 
 ## Never
 
@@ -35,6 +38,11 @@ model server.
   writer allows local-model measurement runs without asking (28 Nov), one
   at a time; since M.1 a run waits for the on-device model's lock, so the
   app need not be closed. Tests use fake models.
+- **Never read, print, copy or search `~/.writingaid_box_auth`** (the
+  writer's server key, outside the project, mode 600). To call the box,
+  send it on stdin, never on a command line: `{ printf 'Authorization:
+  Bearer '; tr -d '\r\n' < ~/.writingaid_box_auth; printf '\n'; } | curl
+  -H @- …`. The box's routes and models are in the L.2 brief.
 - **Never build a full `SettingsDialog` in a test.**
 - **Never remove a feature** (rule 11). An older way in stays as a
   shortcut.
@@ -45,7 +53,10 @@ model server.
 
 - **Full suite** (once at the end; only the piece's own tests while
   working):
-  `HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen venv/bin/python -m pytest -q -p no:cacheprovider`
+  `HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen venv/bin/python -m pytest -q -p no:cacheprovider -n 4`
+  (parallel on 4 workers since 30 Nov: about 4 minutes instead of 12. If a
+  test fails only in parallel, it shares state between processes: run it
+  alone, then fix the sharing. Drop `-n 4` to run serially.)
   The total is on the Tests line near the top of
   [checklist.md](docs/publishing/checklist.md) (2,727 before phase G). A
   test that fails once and passes alone is still a finding: say so and
@@ -109,6 +120,10 @@ The README has all fifteen. These are the ones to keep in mind:
 - **Waiting on a background run:** never loop on `pgrep -f "<text>"` when
   the loop's own command holds that text: it matches itself and never
   ends. Wait on the task's notification or a PID.
+- **Settings in tests:** on macOS a `QSettings("WritingAid", …)` would
+  write the writer's real `~/Library/Preferences` whatever HOME says;
+  `tests/conftest.py` sends every QSettings to a scratch folder per test
+  process. Never bypass it (no `CFPreferences`, no explicit native path).
 - **LanguageTool** starts a Java server: stop it when the test or script
   ends.
 

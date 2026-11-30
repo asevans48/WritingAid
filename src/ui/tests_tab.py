@@ -54,7 +54,7 @@ the plain result appears at once; with one, the test runs in the background
 a script holds it (M.1; the wait is not counted in the time limit). A model
 that fails, does not answer within 3 minutes (1 for a line) or answers
 nonsense gives the plain result with one sentence why (T3). Results go to
-the Details side panel (``tests_cards``). Nothing here changes the text.
+the Companion side panel (``tests_cards``). Nothing here changes the text.
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ from PyQt6.QtWidgets import QInputDialog, QLabel, QMenu, QSizePolicy, QToolButto
 
 from src.ai import character_prompts as cp
 from src.ai import character_tests as ct
-from src.ui import tests_cards
+from src.ui import read_once_ui, tests_cards
 from src.ui.ui_kit import ElidedLabel, plain, text_style
 
 TAB = "Tests"
@@ -117,7 +117,7 @@ SCENE_KINDS = (ct.WHO, ct.POV, ct.COLD, ct.TONE, ct.KNOWS,    # C.9 reads the wh
 TIPS = {
     "emotion": ("Emotion", "What each character feels in the highlighted words (or the "
                 "paragraph at the cursor), and whether it is shown or told. The result opens "
-                "in Details; your text is not changed."),
+                "in the Companion; your text is not changed."),
     "personality": ("Personality", "What the highlighted words (or the paragraph at the "
                     "cursor) show of each character, beside your notes on them."),
     "voice": ("Voice", "Lines out of voice: the lines here that don't sound like their speaker. "
@@ -155,7 +155,7 @@ TIPS = {
                "they would skim. Setups and payoffs: what it sets up, what it pays off, and "
                "whether the rest comes back to it. Your text is not changed."),
     "interview": ("Interview", "Talk with a character as they are at a chosen point in the "
-                  "story, in the AI Assistant. The answers are the model's guess, not the "
+                  "story, in Chat. The answers are the model's guess, not the "
                   "story."),
     "change": ("Change", "Choose the model for these tests, for this session: the models "
                "already downloaded and the task servers."),
@@ -374,8 +374,11 @@ class _Row:
             if chosen is None:
                 self.model.setText("Model: none")
                 self.model.short_text = "No model"     # G.19: at 150%, not "Model: n…"
+                from src.ai import own_machines            # L.6: a kept project says why
+                note = own_machines.none_note()
                 self.model.setToolTip("Model: none is set up, so each test gives what the app "
-                                      "can show without one. Change… to choose one.")
+                                      "can show without one. Change… to choose one."
+                                      + (f" {note}" if note else ""))
             else:
                 self.model.setText(f"Model: {chosen.short or chosen.name}")
                 self.model.short_text = ""
@@ -383,6 +386,11 @@ class _Row:
                          "Character": "your Character task model (Settings)",
                          "General": "your General task model (Settings)",
                          "default": "your default model (Settings)"}.get(chosen.source, "")
+                if chosen.source == "home":                # L.6: the online model passed over
+                    from src.ai import own_machines
+                    where = own_machines.kept_words(getattr(chosen, "instead_of", "")
+                                                    or "An online model",
+                                                    chosen.short or chosen.name).rstrip(".")
                 self.model.setToolTip(f"Model: {chosen.name}" + (f", {where}." if where else "."))
             self.model.setAccessibleName(self.model.text())
         except Exception as e:                     # never break the ribbon
@@ -491,7 +499,7 @@ class _Row:
             from src.ui import interview_chat
             for c in people:
                 act = menu.addAction(c.name)
-                act.setToolTip(f"Interview {c.name} in the AI Assistant.")
+                act.setToolTip(f"Interview {c.name} in Chat.")
                 act.triggered.connect(lambda _=False, ch=c: interview_chat.open_for(
                     self.ce(), ch))
         except Exception as e:
@@ -962,6 +970,7 @@ def _run(ce: Any, kind: str, character: Any, emotion: str, situation: str):
     if chosen is None:
         res = _plain(project, chapter, request)
         tests_cards.add(ce, res)
+        read_once_ui.with_plain(ce, request)        # L.5: a stored reading, above it
         return res
     if _from_book_check(ce, request):
         return None
@@ -1032,6 +1041,9 @@ def _start(ce: Any, row: Any, chosen: ct.Choice, request: Dict[str, Any]) -> Non
             "waiting": False}
     limit = ct.LINE_LIMIT_S if kind == ct.TEST else ct.READING_LIMIT_S
     state = {"elapsed": 0, "over": False}
+    second = request.get("second")                  # L.4: Ask another model ▾
+    if second:
+        card.update(beside=second.get("beside", ""), on_device=second.get("on_device", False))
 
     def work(task):
         llm = ct.build_llm(chosen)
@@ -1039,6 +1051,17 @@ def _start(ce: Any, row: Any, chosen: ct.Choice, request: Dict[str, Any]) -> Non
             raise _Unbuilt()
         if task.stopping:
             return None
+        from src.ai import task_model
+        if second:
+            from src.ai import second_reading
+            second_reading.plain_errors(llm)
+            got = ask(task, llm)
+            if isinstance(got, dict):
+                got.update(second_reading.extras(llm))
+            return task_model.say_stood_in(llm, got)
+        return task_model.say_stood_in(llm, ask(task, llm))      # L4: a stand-in says so
+
+    def ask(task, llm):
         if kind == ct.TEST:
             return ct.model_test(llm, project, request["character"], chapter,
                                  request.get("emotion", ""), request.get("situation", ""))
@@ -1055,13 +1078,22 @@ def _start(ce: Any, row: Any, chosen: ct.Choice, request: Dict[str, Any]) -> Non
         if not tests_cards._alive(ce) or getattr(ce.chapter, "id", None) != \
                 getattr(chapter, "id", None):
             return                                  # rule 15: not the chapter it was made for
+        if second:                                  # L.4: the first card stays as it was
+            from src.ui import second_reading_ui
+            second_reading_ui.landed(ce, chosen, request, res, error,
+                                     unbuilt=error == _Unbuilt.MESSAGE)
+            return
         if error or res is None:
             unbuilt = error == _Unbuilt.MESSAGE
             res = _plain(project, chapter, request,
                          notice=ct.why_failed(chosen.name, _Error(error), unbuilt=unbuilt))
-        else:
-            res["_request"] = request
-            ct.store(project, res)
+            tests_cards.add(ce, res)
+            read_once_ui.with_plain(ce, request)    # L.5: a stored reading, above it
+            return
+        res["_request"] = request
+        res["_spec"] = chosen.spec                    # L.4: not offered again beside it
+        ct.store(project, res)
+        read_once_ui.beside(ce, res)                  # L.5: another model's, on one card
         tests_cards.add(ce, res)
 
     def tick():
@@ -1082,9 +1114,15 @@ def _start(ce: Any, row: Any, chosen: ct.Choice, request: Dict[str, Any]) -> Non
                 if task is not None:
                     task.stop()
                 _finish(ce, row)
+                if second:                          # L.4: one sentence on the first card
+                    from src.ui import second_reading_ui
+                    second_reading_ui.failed(ce, request, second_reading_ui.why(
+                        chosen.name, timed_out=True))
+                    return
                 res = _plain(project, chapter, request,
                              notice=ct.why_failed(chosen.name, timed_out=True))
                 tests_cards.add(ce, res)
+                read_once_ui.with_plain(ce, request)   # L.5
         except Exception as e:
             print(f"[tests] {e}")
 
@@ -1150,7 +1188,7 @@ def cancel(ce: Any) -> None:
 
 def retry(ce: Any, res: Dict[str, Any]) -> None:
     """A card's Try again: the same test of the same words."""
-    request = res.get("_request")
+    request = res.get("_request") or read_once_ui.request_for(ce, res)   # L.5: Read again
     if not request:
         tests_cards.say(ce, "Highlight the words again and press the test's button.")
         return
@@ -1173,6 +1211,7 @@ def _rerun(ce: Any, request: Dict[str, Any]) -> None:
     chosen = ct.choice() if ct.uses_model(request.get("kind"), ce.project) else None
     if chosen is None:
         tests_cards.add(ce, _plain(ce.project, ce.chapter, request))
+        read_once_ui.with_plain(ce, request)        # L.5
         return
     if _from_book_check(ce, request):
         return

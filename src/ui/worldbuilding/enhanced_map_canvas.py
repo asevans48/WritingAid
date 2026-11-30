@@ -428,12 +428,6 @@ class EnhancedMapCanvas(QGraphicsView):
                 self.scene.removeItem(self.sphere_border)
                 self.sphere_border = None
 
-    def set_associated_planet(self, planet: Optional[Planet]):
-        """Set the planet this map is associated with."""
-        self.associated_planet = planet
-        if planet and self.current_map:
-            self.refresh_overlays()
-
     def load_map(self, world_map: WorldMap, planet: Optional[Planet] = None):
         """Load a map onto the canvas."""
         self.current_map = world_map
@@ -1100,22 +1094,6 @@ class EnhancedMapCanvas(QGraphicsView):
             adjusted.append(QPointF(adj_x, adj_y))
 
         return adjusted
-
-    def _apply_spherical_clipping(self, item: QGraphicsItem):
-        """Apply spherical clipping to an item for better appearance in sphere mode.
-
-        Args:
-            item: Graphics item to clip
-        """
-        if not self.current_map:
-            return
-
-        # Create elliptical clip path
-        width = self.current_map.width
-        height = self.current_map.height
-
-        clip_path = QPainterPath()
-        clip_path.addEllipse(0, 0, width, height)
 
         # This would need to be applied to the item
         # In practice, items outside the ellipse will be clipped by the view

@@ -179,14 +179,6 @@ def price_for(gpu: str) -> float:
     return float(get_pricing().get(gpu, 0.0))
 
 
-def default_prices() -> Dict[str, float]:
-    """Read-only view of the module-baked defaults. UI uses this when
-    rendering an "edit prices" form so it can show defaults next to
-    user values, and the reset button can fall back without touching
-    the disk path."""
-    return dict(_DEFAULT_PRICING_USD_PER_HOUR)
-
-
 # ── Web refresh ───────────────────────────────────────────────
 
 

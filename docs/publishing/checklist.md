@@ -1297,35 +1297,370 @@ H.1, D.4, D.5, P.2b, 4.3 and the chapter's prose profile is **committed**
   exports either side of a second boundary differ in that one line. The
   test now compares the files with that line left out (the app is
   unchanged); 27 of 27 pass, three runs in a row.
+- **Round 80** (29 November): **D.15, the Companion: tests apart from the
+  chapter's details** (your request of 29 Nov; README decision 24). A row
+  of three views under the Companion's title line, **This chapter ·
+  Whole book · Tests (4)**: one group at a time; Tests is greyed until a
+  test is run, and a run shows it. Each test result is a framed card:
+  its name, a chip saying Scan, You or the model, ✕, what was read and
+  when, one row per finding with Go to · Right · Not right at its end, and
+  for a scan one faint line, "A scan; a model reads this better · why ▸",
+  that opens the sentence and figure. The newest card is open, two are
+  folded to a line, the rest are behind Earlier ▸. Notes as you write and
+  Reader's eye no longer keep an empty box or greyed buttons. The ribbon's
+  Details reads **Companion**. Nothing is stored. Counts: the Companion's
+  inner tabs 0 → 3 (agreed), sections 7, buttons 11 (15 with a note, as
+  before); Write 12. The harness: 40 images of 10 screens (one new,
+  tests_results_many, drawn, not counted), "RESULT: no problems".
+- **Round 81** (29 November): **D.16, the AI sidebar is called Chat**
+  (your request of 29 Nov; README decision 25). Words only: the
+  toolbar's ✨ AI reads **✨ Chat** (tooltip "Show or hide Chat
+  (Ctrl+B)"); the folded strip at the right edge reads **◀ C h a t**,
+  one letter a line as before ("Show Chat (Ctrl+\\)"); the tab and the
+  title inside it read **💬 Chat**; and every sentence on screen that
+  named the AI Assistant says Chat (Interview's tips, a beat's ✨, Ask
+  AI in the draft window, the empty Chapter Outline, the chat's reply
+  when an outline is complete). The Mode list (General Assistant,
+  Interview…) and "Assistant" beside a reply stay. Nothing stored,
+  no object name, setting or shortcut changed; no count changed. The
+  harness: 36 images of 9 screens, "RESULT: no problems".
+- **Round 82** (29 November): **D.17, the chapter outline lives in the
+  Planner** (your request of 29 Nov; README decision 25). The sidebar's
+  📋 Chapter Outline tab is gone; its beats are **Write ▸ Planner ▸
+  Events**, shown once, as cards: tick, edit the title and the text in
+  place, ↑ ↓ or drag to move, × to remove (now asked first), ✨ to ask
+  Chat about that beat, click to select, and 📝 Source for the
+  outline's markdown; each card also has the event's arc stage and its
+  place on the arc, as the Planner's rows had. AI Generate, From Text,
+  Auto-Order and Clear Plot Arc are where they were. Where the chat
+  used to switch to the outline tab, Write's side panel opens at
+  Planner ▸ Events. The Planner's own conversation is now called
+  **🤖 Ask about the plan ▶** (section 3's D.16 (b), as recommended),
+  and its 🗑 Clear shows only when that conversation is open. Nothing
+  stored changed; a plan opens without being written. Counts: Planner
+  8 / 0 / 2 / 5 as before, for a Novel and each kind; `outline`
+  retired. The harness: 40 images of 10 screens (one new,
+  planner_beats, drawn, not counted), "RESULT: no problems".
+- **Round 83** (29 November): **D.18, Chat joins the side panel, and
+  the separate sidebar goes** (your request of 29 Nov; README decision
+  25; section 3's D.16 to D.19 (a)). On Write the side panel's tabs read
+  **Planner · Feedback · Companion · Chat**; on every other screen (and
+  on Write with no chapter open) the same panel stands at the right edge
+  with **Chat alone**, open as the sidebar was, with Hide ✕. It is one
+  chat, moved, never rebuilt: the conversation, the mode, what you typed
+  and where you scrolled stay as you change screen or chapter. A reply
+  while Chat is out of sight marks the tab **Chat •**. Ctrl+B and ✨ Chat
+  show the panel at Chat or hide it; **Ctrl+\\ now works** (shows and
+  hides the side panel, as ◧ Panel); ✨ on a beat, Ask About This, 🎤
+  Interview…, Ask AI in the draft window and a spoken command all open
+  the panel at Chat. The separate sidebar (its ▶ Hide bar, its tab and
+  the folded ◀ C h a t strip) is gone. Where the panel is narrow, Chat's
+  head says **📌 Keep** and **+ Event** (full words in the tooltip). Also
+  a fix: the chat's reply for one beat (✨, then the model's beat) used to
+  be undone by the next save; it is now kept. Nothing stored changed.
+  Counts: the side panel's tabs 3 → 4 (agreed), Chat 8 buttons as
+  before, nothing else changed. The harness: 100 images of 25 screens
+  (one new, chat_panel, drawn, not counted), "RESULT: no problems".
+- **Round 84** (30 November): **D.19, Review's results in the
+  Companion** (your request of 29 Nov; README decision 25; section 3's
+  D.16 to D.19 (b) to (d), as recommended). The Companion's third view
+  is called **Results**: Review's cards first, then the Tests cards. 🔍
+  Analyze ▾'s six single reports still run and are kept and rated in
+  the Critique, but you stay on Write: a card shows the report under way
+  (Cancel is the Critique's Stop), then its first five findings with Go
+  to, Right · Not right where the Critique has them (one count, shared
+  with the Critique), "and N more ▸" and **Open in the Critique ▸**. No
+  model: the scan's result with Change…; a failure or a cancel: one
+  sentence and Try again. A report kept for the chapter comes back,
+  folded, while its text is unchanged. **Style issues panel…** and
+  **Check consistency…** show their first five findings as a card, with
+  **Open the full list ▸** (the Next fixes stepper, the Consistency check
+  box). **Shift** held on any of these entries does what it did before;
+  **Critique this chapter (all reports)** is unchanged. Nothing stored
+  changed. Counts: none changed (Review 3 buttons, 22 menu items). The
+  harness: 36 images of 9 screens (one new, companion_results, drawn, not
+  counted), "RESULT: no problems".
+- **Round 84b** (30 November): **parallel tests, and tests kept out of your
+  preferences.** With `pytest-xdist` (you installed it in `venv`), the full
+  suite runs on 4 workers: 3,859 passed in 4 min 4 s (12 min 39 s run one
+  at a time). The first parallel run found that tests had been writing
+  your real macOS app preferences (`~/Library/Preferences/com.writingaid.ChatWidget`,
+  `.Timeline`, `.WindowGeometry`: the chat divider, the timeline view and
+  window places; a QSettings plist ignores HOME). Window layout only: no
+  project, setting in `~/.creativeos` or key. `tests/conftest.py` now gives
+  each test process its own scratch folder for these; the app is
+  unchanged; a full run left your preference files untouched (checked).
+  Move a window or the chat divider back once if it opens out of place.
+  CLAUDE.md's suite command now has `-n 4`.
+- **Round 85** (30 November): **D.20, the whole side panel on every
+  screen** (your request of 30 Nov: "open the companion with the chat
+  window from outside the write module", meaning the whole panel).
+  Beside Plot, Characters, World, Revise and the rest, the side panel
+  reads **Planner · Feedback · Companion · Chat**, on the tab last used.
+  It is the open chapter's own panel, moved beside the screen and back
+  (never a second copy), so a Planner edit there is that chapter's and is
+  saved with it, and Dismiss, Right · Not right and Keep work in place.
+  A line above the tabs names the chapter last open in Write ("Chapter 2
+  · The Pier") with **Change ▾** to pick another without going to Write.
+  With no chapter open yet, Planner and Feedback say "Open a chapter
+  here, or in Write" and the Companion shows Whole book. Go to, Read it
+  aloud, Accept, Insert and Fix all take you to Write on that chapter and
+  act there; Ctrl+Z takes them back. Nothing stored changed. Counts: the
+  panel away from Write 1 tab → 4 (asked for), nothing else changed; the
+  panel is 340 px at its narrowest there (Chat alone was 300) so the
+  Planner does not scroll sideways. The harness: 104 images of 26
+  screens (fifteen new, panel_away_*, drawn, not counted), "RESULT: no
+  problems".
+- **Round 86** (30 November): **L.1, any task on any model** (your
+  request of 29 Nov: the server "can be used for any task we tell it to be
+  used for"). The ten features that followed their task's model only when
+  it was a trained one now follow it whatever it is (a server of its own,
+  an online model, a model on this computer): the Assistant's chat (by its
+  mode), long-form writing and insert here, the project summary and chat
+  shortening, the Rephrase window's agent and speaker detection, a
+  character's Personality and Strengthen profile, Worldbuilding's
+  Strengthen, field suggestions and the world-word window, the planner and
+  Feedback, Export ▸ summary, and Video Studio's text work. With every row
+  on (default) each uses exactly the model it used before; **with General
+  chat / lookup set, the Assistant now uses it** (that is the fix). A new
+  row, **Book check & long reads**, after Critique & analysis (your answer
+  (a)): (default) is the Critique's model, and with none the default model
+  (your answer (b)). **A server… ▸ Also use for:** a tick per task and
+  Every task, with one question naming the models it replaces. Saving
+  Settings or the box is picked up without a restart. The planner's cloud
+  path, which failed every time a cloud key was set, works. Nothing in a
+  project changes; nothing new is stored but `model_for_book`. No count
+  rises. The harness: 1,912 images of 482 screens, "RESULT: no problems".
+- **Round 87** (30 November): **L.2, the server as a connection** (your
+  words of 29 Nov: completions first, both routes, each model's own
+  setup, drop a task only on success, failure or its time limit). The app
+  now speaks your box's own `/tasks` route as well as completions
+  (completions first; `/tasks` for short questions, since it takes the
+  question in the address). **A server… ▸ Test** says which route the
+  address speaks, lists the models and says how fast the chosen one writes
+  and reads, its context size (or "not reported"), and whether it thinks
+  first and can be told not to. **Models on this server** holds each
+  model's setup (thinking, prompt size, time limit, tries, waits, longer
+  each try, speed) and **One question at a time** (ticked). One question at
+  a time goes to a server, yours ahead of background work, with Cancel in
+  the status bar after 5 seconds; the time limit follows the question's
+  size and the measured speed; a time-out, a dropped connection or a busy
+  server is asked again (3 tries, 5 s then 30 s); a refused key opens the
+  box once ("The server at 10.0.0.50 wants a key") and is not treated as
+  off; short questions go with thinking off. **Checked once on your box**
+  (tiny prompts): critic writes 30 tokens a second and reads 421; thinking
+  off "Blue" in 0.2 s, on in 1.3 s; a `/tasks` round trip "OK" in 2.1 s.
+  New in the settings file, only after a Test: `task_server_profiles`.
+  Nothing in a project changes. No count rises. The harness: 1,916 images of 483 screens (one
+  more, task_server_key, drawn, not counted), "RESULT: no problems".
+- **Round 88** (30 November): **L.3, prompt size by the model, not the
+  place** (your request of 29 Nov; README decision 23). A model's prompt
+  size (compact, standard or large) now comes from the model: your choice
+  in **A server… ▸ Models on this server ▸ Prompt size**, then, for a
+  server you have tested, its context (under 16,000 tokens: compact) and
+  the size in its name (under 40B compact, 100B and over large), then, as
+  before, where it runs. The Prompt size list says what Automatic found
+  ("Automatic: large, from 120b"); for your `critic` it reads "Automatic:
+  standard" with "The name gives no size. Choose Large for a large model."
+  **Large asks for nothing new yet** (8.3 writes the large prompts), so
+  today only a small model on a server you have tested (or set to Compact)
+  is sent anything different: the compact prompts. **With no setup changed,
+  every prompt is the text it was** (32 features compared byte for byte
+  with a fake). The book check's estimate now says what will happen with
+  its model ("pieces of 350 words" or "of 1,200", "on your server").
+  Nothing new is stored; nothing in a project changes; no count rises.
+  The harness: 1,920 images of 484 screens (one more, task_server_size, drawn, not counted), "RESULT: no problems".
+- **Round 89** (30 November): **L.7, every request fits its model** (your
+  words of 29 Nov: "please make sure the requests that will be sent
+  appropriately manage context (same for the local models)"). Every request
+  is now counted against its model's context before it is sent: the figure
+  you type in **A server… ▸ a model ▸ Context** (new), else what Test found;
+  for a model on this computer, what its own files declare (Gemma 4 26B:
+  262,144 tokens); for an online model, a short table. The count errs high
+  (measured against Gemma 4's, Mistral's and Qwen's own tokenizers: never
+  under, about a third over on prose). Too long: the chat's oldest turns are
+  summarised by its own model (a faint line says so, once), the reply is
+  held to what is left, and last the words asked about are read by their
+  opening and close, **said on the card** ("read the first 1,500 and last
+  500 of 6,100 words"); a request that still would not fit is not sent and
+  you are told why in a plain sentence. A server that says "too long" gets
+  one shorter request, and its Context is corrected. **Plot's chat now
+  keeps every message on screen** (its shortening used to take the oldest
+  off). **A request that fits is sent exactly as before** (37 features
+  compared byte for byte with a fake), and **a model whose context is not
+  known is sent as before**: on your box nothing changes until you type its
+  Context (section 3). Nothing in a project changes; no count rises.
+  The harness: 1,920 images of 484 screens, "RESULT: no problems" (the A
+  server… box shows Context; no screen added). Checked once on your box: an
+  invented 28-turn chat to `fast` with a Context of 6,000 went as one
+  summary and one answer, and the answer still knew the names.
+- **Round 90** (30 November): **L.4, a second reading.** A model's card in
+  the Companion's Results view ends with the link **Ask another model ▾**
+  when a second model is set up (as in Settings, a downloaded model, a
+  task's server, an online model with a key; not the one that made it).
+  It runs the same test on the same words with that model, at its own
+  prompt size; the Tests tab's model is not changed. The two readings share
+  one card, the larger model's first, the other under **Also read by
+  ‹model› ▾**; a line ends "· differs: critic says anger 2/5" or "· two
+  models say". **Right · Not right** on a note both made counts once for
+  each model, under its own name. A second model that fails leaves the
+  first card as it was, with one sentence. Both readings are kept (the
+  second with two small keys, `second` and `size`); nothing in a project
+  changes; no count rises. Also fixed: a card that had read only part of
+  the words (L.7) showed that note in its chip, and the model's name below.
+  The harness: one screen added, drawn, not counted (second_reading_novel),
+  "RESULT: no problems". Checked once on your box: an invented passage,
+  Emotion by `fast` then by `critic`: both lines "two models say"; with
+  thinking left on, `fast` spent its answer thinking (section 3).
+- **Round 91** (30 November): **L.6, before anything goes online.** A
+  server's stand-in is never an online model any more (your answer (d)):
+  when the box does not answer, a model on this computer stands in, or you
+  get the plain result and the status bar says "Claude (online) was not
+  asked in its place". **Keep this project on my own machines**, a new tick
+  under the Kind in Prose Profile ▸ Project Targets: for that project no
+  online model and no server outside your home network is ever asked,
+  whatever a task is set to; General's model (when it is at home) or your
+  local model is used instead, and the status bar says so once ("Claude is
+  set for this task; this project stays on your machines, so Gemma 12B is
+  used"), else the plain result. It is kept in `<project>.private.json`,
+  written only when ticked. The Tests tab's Model: line and Ask another
+  model ▾ follow it. On an online model, Check the book with the model…
+  says "This sends all 31 chapters (about 92,000 words) to Claude, in about
+  217 requests." and the editorial letter asks once first. Unticked, every
+  model you chose is asked as before. No count rises; two boxes drawn, not
+  counted. Nothing was sent online and the box was not called.
+- **Round 92** (30 November): **S.2, before the box pieces: three
+  fixes.** On your box, a reading whose allowance all went on thinking (an
+  empty answer) is now asked once more with thinking off, at the same
+  allowance, and you see nothing unless that fails too; where Test saw a
+  model think and thinking stays on, the request asks for 2,048 more tokens
+  for the thinking. A model you have not set up is asked exactly as before
+  first. Checked once on the box: `fast`, a 120-token reading spent
+  thinking, answered on the second ask in 1.6 s ("Mara: grief 5 / Jonah:
+  concern 4"). For the tests: no test can load a real model any more (it
+  fails), and a LanguageTool server a test starts is stopped when that test
+  process ends, however it ends (checked with the real server: gone 0.4 s
+  after its process was killed), never one your app started. Nothing
+  stored; no screen changed. The two older LanguageTool servers from L.6's
+  runs (68799, 69480) are still running and yours to stop.
+- **Round 93** (30 November): **8.1b, the job queue.** "Check the book with
+  the model…" is now a job that belongs to the app: it keeps going while you
+  write, the button beside it reads **Pause** / **Resume** with a **Cancel**
+  link while paused, and one line at the right of the status bar says how it
+  stands on every screen ("📖 Book check · 3 of 12"). Quit part way and it
+  carries on by itself two minutes after you next open the project; if the
+  box stops answering it waits (trying every 5 minutes, for up to 12 hours)
+  instead of reading on with another model; a refused key pauses it. It
+  writes only the readiness file (as before) and a small
+  `‹project›.jobs.json`; a chapter's result is kept only if the project is
+  still open and the chapter's words are the ones read. Checked on the box
+  with an invented three-chapter book on `fast`: quit after chapter 1 (the
+  request in hand, 34 s, finished; nothing more sent); a fresh process
+  carried on by itself and finished in 184 s, chapter 1 not judged again. No
+  count rises; two screens drawn, not counted.
+- **Round 94** (30 November): **8.3, server prompts, measured.** Gemma 4
+  and the box (`critic`, `coder`, `fast`, thinking off and on) on the
+  benchmark samples; the comparison is `docs/publishing/server_prompts.md`.
+  The box has a context of 49,152 tokens and writes about 29 tokens a
+  second. **Thinking off is better** for short answers and long reads
+  alike: with it on, 9 of 21 readings came back unreadable and every long
+  read spent its allowance thinking, at ten to twenty times the time. The
+  box with the standard prompt did as well as or better than Gemma 4 on
+  every test but two single samples (Cold read 5 of 6 against 2, Who knows
+  what 21 of 25 against 13). A model set to **Large** now reads the whole
+  chapter (up to 12,000 words) in the story read, the chapter's outline and
+  tension by scene: on chapters whose contradiction came after 3,800 words
+  it caught 4 of 4 (0 of 4 before), and the outline reached the last scene
+  5 times in 6 (0 before). Nothing else changes for any other model; no
+  screen changes. The online model is not measured yet (section 3).
+- **Round 95** (30 November): **L.5, read once, used by all.** "Check the
+  book with the model…" has one more tick, **And read it for the Tests
+  tab**: after the check, the same model reads each chapter for the Tests
+  tab (Who knows what, Hook and opening, and each scene's Tone, Pacing and
+  tension, Setups and payoffs) as a job like the book check, skipping
+  chapters it already read as they are. With no model, or the box off, a
+  test then shows the stored reading first ("From an earlier reading ·
+  critic, 30 Nov") above the plain result; one whose words changed says
+  "From before your changes" with Read again. Gemma 4's reading of words the
+  box read shares the box's card, the box's first; both are kept. The
+  "From an earlier reading" block for Gemma's compact prompts was built and
+  measured (box: 64 requests, 260 s; Gemma 4: worse with it on the short
+  samples) and is **off** (section 3). No count rises; one screen drawn.
+- **Round 96** (30 November): **P.7, reader's eye for the whole book.**
+  "Check the book with the model…" has a third tick, **And read it with a
+  reader's eye**: after the check, the same model reads each chapter as a
+  first reader (the Companion's Reader's eye, one request a chapter) as a
+  job like the book check: where a reader is hooked, where they may put the
+  book down, and how the chapter leaves them. The Critique's scorecard has
+  a new row, **Hooks and drop-offs** (▲2 ▼1 in each chapter's cell;
+  information, never counted), and the editorial letter a section, "How a
+  reader may feel, chapter by chapter", both drawn from the kept readings,
+  with or without a model; the Companion's Reader's eye shows a kept
+  reading ("From an earlier reading · critic, 30 Nov · Read again") instead
+  of asking again, and now lists where a reader is hooked first. Works for
+  the main manuscript and each novella. Measured once on the box (`fast`,
+  46 s) and on Gemma 4 on four invented chapters: both put a hook on the
+  planted hook and a drop-off in the planted dull stretch in 4 of 4. No
+  count rises; three screens drawn.
+- **Round 97** (30 November): **C.10, relationships across the book.** A
+  character's page in Story ▸ Characters has **🤝 How they see ▸** after
+  Who knows what: choose another character who shares a chapter, and a
+  card under the button shows, with no model, the chapters both appear in,
+  the lines where each names the other and the kept Who knows what lines
+  where one assumes something about the other. **Read how they see each
+  other** reads each shared chapter as a job (one request a chapter, on the
+  Book check & long reads model; a local or online model is offered with a
+  rough time, online asking first); the card then shows how each sees the
+  other chapter by chapter (trust, warmth, tension, each with its words and
+  Go to), where it turns, and the model's notes against your notes with
+  Right · Not right. Kept per pair and chapter in the readiness file; a
+  changed chapter is read again alone. Hidden in a true story. Measured
+  once on the box (`fast`, 53 s) and on Gemma 4 on two invented books: the
+  planted turn 2 of 2 on both, the planted contradiction of the notes 2 of
+  2 on both. No count rises; two screens drawn.
+- **Round 98** (30 November): **the try of V.6 and L.1 to L.3 against the
+  box.** Nothing new on screen. The voice jobs ran on Voice profiling = the
+  box's `fast`: a voice group named, the profiles written (3 requests, 13 s),
+  the Critique's voice reading (14.8 s) and "Dialogue fits the speaker" in
+  its own request; your question went between the background ones, never
+  two requests at once, and the on-device model's lock was never waited on.
+  Test on both box addresses; a `/tasks` number kept by one process was
+  fetched by a fresh one with nothing sent twice. Three small fixes: a
+  server whose port takes no connection is now "off" after one try (13.5 s;
+  it was three tries and 77 s, "didn't answer within 2025 seconds"); a
+  stand-in that is another server is named with its address; the `/tasks`
+  address takes every model the box lists (it refused `critic` after a Test
+  with `fast`). One finding for you: the box cleared a planted line where
+  one character spoke exactly like another (section 3).
 
-Tests: 3,734 after round 79 (K.1 added 21: `tests/test_keys_in_keychain.py`; no existing test changed; checked 29 Nov, 9 min 8 s. A first run had one failure, `tests/test_harden_saving.py::test_interrupted_creativeos_settings_write_leaves_old_settings`: the test builds the settings object without its constructor, and the new save read a field only the constructor sets. Fixed in `creativeos_config.save`; the test is unchanged. The second run had 3,733 pass and one failure, `tests/test_compilation_export.py::test_the_export_menu_writes_what_it_wrote_before[kindle]`, which passes alone (3 runs out of 3). This is an older timing flake, not K.1: ebooklib stamps the EPUB's `dcterms:modified` to the second, so two exports either side of a second boundary differ by one digit (content.opf). Not changed here; the test could pass a fixed `mtime`). Before it: 3,713 pass after round 78 (G.19 added 26: `tests/test_phase_g_sweep.py`; three tests of the Tests row's fit at 1024 × 600 and 150% (`tests/test_tests_tab.py`, `tests/test_whose_head.py`, `tests/test_hook_opening.py`) now expect 🎤 Interview ▾ folded into 🎭 Character ▾ and one line; two lines of `tests/test_talk_time.py` expect "Host"; two of `tests/test_setups_payoffs.py` expect 20 of 26; one of `tests/test_kind_sweep.py` expects the hybrid's recorded counts; checked 29 Nov, 9 min 32 s; a first run had 5 failures in `tests/test_project_kind.py`, passing alone: the words filter was held from an application pytest had dropped (the new test file was the first to install it), fixed in `kind_words.install_filter`; the second run passed in full). Before it: 3,687 pass after round 77 (C.18 added 29: `tests/test_setups_payoffs.py`; one line each of `tests/test_hook_opening.py`, `tests/test_pacing_tension.py` and `tests/test_reader_engagement.py` now expects Setups and payoffs after Reader engagement in 👁 Reader ▾; checked 29 Nov, 8 min 49 s, first run, no failures). Before it: 3,658 pass after round 76 (C.17 added 27: `tests/test_reader_engagement.py`; one line each of `tests/test_hook_opening.py` and `tests/test_pacing_tension.py` now expects Reader engagement after Pacing and tension in 👁 Reader ▾; checked 29 Nov, 8 min 39 s, first run, no failures). Before it: 3,631 pass after round 75 (C.16 added 27: `tests/test_pacing_tension.py`; one line of `tests/test_hook_opening.py` now expects Pacing and tension after Hook and opening in 👁 Reader ▾; checked 29 Nov, 8 min 32 s, first run, no failures). Before it: 3,604 pass after round 74 (C.15 added 29: `tests/test_hook_opening.py`; Cold read moved into 👁 Reader ▾, so one line each of `tests/test_cold_read.py`, `tests/test_whose_head.py`, `tests/test_tone.py`, `tests/test_wants_subtext.py`, `tests/test_who_knows.py` and `tests/test_check_facts.py` (🎬 Scene ▾'s list; and `test_who_knows.py`'s separator index) and of `tests/test_cold_read.py`, `tests/test_tone.py` and `tests/test_senses.py` (📄 Passage ▾'s list), and `tests/test_whose_head.py`'s order line (👁 Reader ▾ between Scene ▾ and Interview ▾); checked 29 Nov, 8 min 25 s, first run, no failures). Before it: 3,575 pass after round 73 (C.12 added 34: `tests/test_whose_narration.py`; one line of `tests/test_tests_tab.py` now expects Whose narration? before Say it aloud in 🗣 Voice ▾; checked 29 Nov, 8 min 9 s, first run, no failures). Before it: 3,541 pass after round 72 (C.14 added 29: `tests/test_check_facts.py`; one line each of `tests/test_tone.py`, `tests/test_cold_read.py`, `tests/test_wants_subtext.py`, `tests/test_whose_head.py` and `tests/test_who_knows.py` now expects Check against the facts at the end of 🎬 Scene ▾; checked 29 Nov, 7 min 52 s, first run on the final code, no failures; an earlier run was stopped part way, with nothing failed, when a last change was made). Before it: 3,512 pass after round 71 (C.11 added 28: `tests/test_senses.py`; one line each of `tests/test_tone.py`, `tests/test_cold_read.py`, `tests/test_wants_subtext.py`, `tests/test_whose_head.py` and `tests/test_who_knows.py` now expects Senses after Tone; checked 29 Nov, 7 min 40 s, first run, no failures). Before it: 3,484 pass after round 70 (C.13 added 21: `tests/test_say_aloud.py`; one line of `tests/test_tests_tab.py` now expects Say it aloud at the end of 🗣 Voice ▾; checked 29 Nov, 7 min 37 s, first run, no failures). Before it: 3,463 pass after round 69 (C.9 added 29: `tests/test_who_knows.py`; one line each of `tests/test_tone.py`, `tests/test_cold_read.py`, `tests/test_wants_subtext.py` and `tests/test_whose_head.py` now expects "this chapter" and Who knows what at the end of 🎬 Scene ▾; checked 29 Nov, 7 min 32 s, twice, no failures: the second run after the parser learnt Cydonia's "[scene 1]"). Before it: 3,434 pass after round 68 (C.8 added 26: `tests/test_tone.py`; one line each of `tests/test_cold_read.py`, `tests/test_wants_subtext.py` and `tests/test_whose_head.py` now expects Tone first in 🎬 Scene ▾ (and 📄 Passage ▾); checked 29 Nov, 7 min 16 s, twice, no failures: the second run after a small change to how an unreadable plan is compared). Before it: 3,408 pass after round 67 (C.7 added 25: `tests/test_wants_subtext.py`; one line each of `tests/test_cold_read.py` and `tests/test_whose_head.py` now expects Wants and subtext in 🎬 Scene ▾; checked 29 Nov, 7 min 6 s, first run, no failures). Before it: 3,383 pass after round 66 (C.6 added 25: `tests/test_cold_read.py`; one line of `tests/test_whose_head.py` now expects Cold read in 🎬 Scene ▾; checked 29 Nov, 7 min 4 s, first run, no failures). Before it: 3,358 pass after round 65 (C.5 added 25: `tests/test_whose_head.py`; one test of `tests/test_tests_tab.py`, the fit at 1024 × 600 and 150%, now accepts 🎭 Character ▾ in place of Emotion and Personality when they fold; checked 29 Nov, 7 min 1 s, first run, no failures). Before it: 3,333 pass after round 64 (C.4 added 30: `tests/test_who_said_it.py`; one line of `tests/test_tests_tab.py` now expects Who said it? in 🗣 Voice ▾; checked 28 Nov, 6 min 41 s, first run, no failures). Before it: 3,303 pass after round 63 (C.3 added 34: `tests/test_emotion_critique_suggestions.py`; no existing test changed; checked 28 Nov, 6 min 37 s, first run, no failures). Before it: 3,269 pass after round 62 (C.2 added 29: `tests/test_character_interview.py`; one line of `tests/test_tests_tab.py` now expects 🎤 Interview ▾ enabled; checked 28 Nov, 6 min 30 s, first run, no failures). Before it: 3,240 pass after round 61 (C.1 added 37: `tests/test_tests_tab.py`; two tests in `tests/test_write_ribbon.py` now expect the fifth tab; checked 28 Nov, 6 min 28 s, first run, no failures). Before it: 3,203 pass after round 60 (G.18 added 22: `tests/test_callbacks.py`; checked 28 Nov, 6 min 10 s, first run, no failures). Before it: 3,181 pass after round 59 (G.17 added 25: `tests/test_readers_comments.py`; checked 28 Nov, 6 min 7 s, first run, no failures). Before it: 3,156 pass after round 58 (G.16 added 26: `tests/test_series_tools.py`; checked 28 Nov, 5 min 59 s; a first run had one failure, S.1's test expecting ▶ Add a video… right after Kind ▸ on a manuscript's right-click, where Order in the series… had been put; the entry moved after it, the test unchanged; the second run passed in full). Before it: 3,130 pass after round 57 (G.11 added 20: `tests/test_title_variants.py`; two existing tests' lists of the Article package's documents now start with Headline; checked 28 Nov, 5 min 52 s, first run, no failures). Before it: 3,110 pass after round 56 (G.10 added 31: `tests/test_right_of_reply.py`; G.9's and G.7's private-marker tests now plant requests for comment too; checked 28 Nov, 5 min 51 s, first run, no failures). Before it: 3,079 pass after round 55 (G.9 added 28: `tests/test_quote_ledger.py`; checked 28 Nov, 5 min 51 s, first run, no failures). Before it: 3,051 pass after round 54 (G.8 added 30: `tests/test_transcript_import.py`; checked 28 Nov, 5 min 50 s; a first run had one failure, `tests/test_next_fixes.py`'s count of Style checks' switches, which counted the new hidden entry; it is now tickable only when shown, the test unchanged; the second run passed in full). Before it: 3,021 pass after round 53 (G.7 added 18: `tests/test_guest_sheet.py`; checked 28 Nov, 5 min 42 s, first run, no failures). Before it: 3,003 pass after round 52 (G.5 added 20: `tests/test_pacing_map.py`; checked 28 Nov, 5 min 42 s, first run, no failures). Before it: 2,983 pass after round 51 (G.4 added 18: `tests/test_prompter_captions.py`; checked 28 Nov, 5 min 42 s; a first run had one failure, `tests/test_companion.py::test_session_state_round_trip`, an older timing flake: the test fails whenever the clock passes a whole second between its two `mark_opened` calls (the session key holds the second), reproduced with a fake clock; not changed here; the second run passed in full). Before it: 2,965 pass after round 50 (G.6 added 27: `tests/test_talk_time.py`; checked 28 Nov, 5 min 44 s, first run, no failures). Before it: 2,938 pass after round 49 (G.3 added 17: `tests/test_script_columns.py`; checked 28 Nov, 5 min 44 s, first run, no failures). Before it: 2,921 pass after round 48 (G.14 added 19: `tests/test_adaptation.py`; checked 28 Nov, 5 min 36 s; a first run found one failure, `test_sources_list`'s guard that model code never reads the sources list: G.14's source-link carrying moved out of `src/ai`, then the second run passed in full). Before it: 2,902 pass after round 47 (G.12 added 18: `tests/test_one_canon.py`; checked 28 Nov, 5 min 43 s, first run, no failures). Before it: 2,884 pass after round 46 (G.13 added 16: `tests/test_voice_per_format.py`; checked 28 Nov, 5 min 46 s, first run, no failures). Before it: 2,868 pass after round 45 (G.15 added 18: `tests/test_release_calendar.py`; checked 28 Nov, 5 min 35 s, first run, no failures). Before it: 2,850 pass after round 44 (G.2 added 17: `tests/test_adapted_from.py`; checked 28 Nov, 5 min 21 s, first run, no failures). Before it: 2,833 pass after round 43b (the fix for M.2's crash added 1; checked twice in a row 28 Nov, 5 min 18 s; no fatal error). Before it: 2,832 pass after round 43 (M.2 added 17: `tests/test_checks_scored_from_answers.py`; checked 28 Nov, 5 min 28 s; a first run stopped with a fatal error part way, not seen in the two runs since; the second found a double count in the final sweep's Fix all, fixed). Before it: 2,815 pass after round 42 (M.1 added 19: `tests/test_one_model_at_a_time.py`; checked 28 Nov, 5 min 18 s, first run). Before it: 2,796 after round 41 (S.1 added 43: `tests/test_small_changes_s1.py`; the crash fix before it, in `tests/test_store_notice.py`; checked 28 Nov, 5 min 17 s; a first full run found one older test expecting Journalism's reports without Lede & Kicker, fixed). Before it: 2,752 after round 40, 2,727 after round 39.
+Tests: 4,440 after round 98 (the try against the box added 7: `tests/test_box_try.py`; no existing test changed; checked 30 Nov on 4 workers, 4 min 25 s, first run, no failures; no screen code changed, so no harness run). Before it: 4,433 after round 97 (C.10 added 34: `tests/test_relations.py`; one existing file changed by one line: `tests/test_prompt_size_by_model.py` (its list of files asking `is_local_llm` gains `src/ai/relations.py`); checked 30 Nov on 4 workers, 5 min 58 s; the first run had one failure, `tests/test_setups_payoffs.py::test_prompt_20_is_in_the_one_registry_from_its_own_module`, which expects C.18's module last in `PROMPT_MODULES`: C.10's module now goes before it, that test unchanged, and the second run passed in full). Before it: 4,399 after round 96 (P.7 added 30: `tests/test_reader_eye.py`; two existing files changed, one line each place: `tests/test_checks_by_kind.py` (the Checks row has one more check: "33 of 33 on", "32 of 33 on") and `tests/test_prompt_size_by_model.py` (its list of files asking `is_local_llm`: `src/ai/reader_eye.py` in place of `src/ui/companion_panel.py`); checked 30 Nov on 4 workers, 4 min 17 s; the first run had exactly those three failures, the second passed in full). Before it: 4,369 after round 95 (L.5 added 22: `tests/test_read_once.py`; no existing test changed; checked 30 Nov on 4 workers, 4 min 4 s, first run, no failures). Before it: 4,347 after round 94 (8.3 added 21: `tests/test_server_prompts.py`; no existing test changed; checked 30 Nov on 4 workers, 4 min 2 s, first run, no failures). Before it: 4,326 after round 93 (8.1b added 25: `tests/test_job_queue.py`; one test of `tests/test_reader_engagement.py` now says its editor has no main window, as an earlier test's main window waiting to be deleted was found among the top-level windows once the new file changed which tests share a worker (L.2's `test_hook_opening` failure was the same); checked 30 Nov on 4 workers, 4 min 13 s, no failures (and the run before it, before one last small change); on the way: a worker crash where the new file dropped its QApplication when it ran first on a worker (it now holds it), and once `tests/test_companion.py::test_model_judges_the_notes`, passing alone and in the next three runs, not 8.1b; see 8.1b's *Outcome*). Before it: 4,301 after round 92 (S.2 added 25: `tests/test_before_the_box.py`; one test of `tests/test_server_as_connection.py` now expects the second ask after an empty answer with thinking off at the same allowance, not doubled (the agreed change); `tests/conftest.py` now refuses every real model loader and watches LanguageTool servers (`tests/run_guards.py`, new); checked 30 Nov on 4 workers, 4 min 5 s, first run, no failures. The two tests L.6 saw fail now and then, and L.4's worker abort, were not reproduced in 6 group runs: see S.2's *Outcome*). Before it: 4,276 after round 91 (L.6 added 65: `tests/test_before_online.py`; `tests/test_any_task_on_any_model.py`'s silent-server tests (eleven with the parametrised ones) changed for the agreed change of behaviour, section 3 (d): they give this computer a local model, which now stands in where the online default did; checked 30 Nov on 4 workers, 4 min 12 s, first run, no failures. While working, an 18-file group on 4 workers had `tests/test_voice_profiling_model.py::test_the_notice_goes_to_the_status_bar_and_stops_when_the_window_closes` fail twice in four runs and `tests/test_manuscript_kinds.py::test_kind_menu_sets_the_kind_and_undo_puts_it_back` once; both pass alone and in the full run; not explained (see L.6's *Outcome*)). Before it: 4,211 after round 90 (L.4 added 24: `tests/test_second_reading.py`; no existing test changed; checked 30 Nov on 4 workers, 4 min 8 s, first run, no failures. While working, a group of 26 related files on 4 workers had a worker abort twice in five runs, inside `ChapterEditor.__init__` in `tests/test_review_cards.py` and `tests/test_panel_every_screen.py` with a LanguageTool server starting on another thread, also without the new file: older, not L.4; not seen in the full run). Before it: 4,187 after round 89 (L.7 added 78: `tests/test_every_request_fits.py`; no existing test changed; checked 30 Nov on 4 workers, 4 min 9 s, first run, no failures). Before it: 4,109 after round 88 (L.3 added 102: `tests/test_prompt_size_by_model.py`; no existing test changed; checked 30 Nov on 4 workers, 3 min 52 s, first run, no failures). Before it: 4,007 after round 87 (L.2 added 49: `tests/test_server_as_connection.py`; one line of `tests/test_one_model_at_a_time.py` now gives its stand-in server's answer through `model_server.chat_data`, which the server client asks instead of `chat`; checked 30 Nov on 4 workers, 4 min 4 s: 4,006 passed and 1 failed, `tests/test_hook_opening.py::test_the_scans_notes_are_counted_under_scan_and_the_link_says_where`, which passes alone and with its neighbours on 4 workers (3 runs of 3). Not L.2: its link looks for any main window among the application's top-level windows (`analysis_menu.main_window_of`), so when an earlier test on the same worker has left a main window alive the sentence it checks differs; the new file changed which tests share a worker. Not changed here). Before it: 3,958 after round 86 (L.1 added 76: `tests/test_any_task_on_any_model.py`; no existing test changed; checked 30 Nov on 4 workers, 3 min 58 s, first run, no failures). Before it: 3,882 after round 85 (D.20 added 23: `tests/test_panel_every_screen.py`; nine tests of `tests/test_chat_side_panel.py` changed for the agreed change of behaviour: beside the other screens the panel is now the chapter's whole panel on the tab last used, not Chat alone, so they look at the box and the chapter's own panel, and with no chapter open the box's own tabs are the four. Checked 30 Nov on 4 workers, 4 min 4 s, first run, no failures). Before it: 3,859 after round 84 (D.19 added 35: `tests/test_review_cards.py`; three existing tests files changed for the agreed change of behaviour: `tests/test_analysis_reports.py` (Writing hints from the menu now leaves Write showing with its card; Shift held goes to the Critique, as the test had it), `tests/test_retire_trial_screens.py` (Style issues panel… shows the card; D.6's stepper is checked with Shift held) and `tests/test_companion_views.py` (three lines: the view is called Results); and `tests/conftest.py` makes Python's collector wait while a test sets the app's style sheet. Checked 30 Nov, 12 min 27 s, 3,859 passed; then once more on the final code (a weak reference added while the first run was going): 3,859 passed again, 12 min 39 s. While working, the piece's tests with the ten files around them stopped with a segmentation fault in 9 runs of 16, always where the next file built a main window (`QApplication::setStyle`; a crash report of 28 Nov has the same place): Python's collector, running during Qt's walk over every widget, freed a widget an earlier test had left in a reference cycle. With the collector waiting during that call the group passed 6 runs of 6). Before it: 3,824 after round 83 (D.18 added 30: `tests/test_chat_side_panel.py`; four existing tests files changed: `tests/test_chat_names.py` (the folded strip and the sidebar's tab went: its tab, Ctrl+B and no-old-words tests use the new panel, and the strip's fit test measures the panel's Chat tab and Hide ✕), `tests/test_outline_in_planner.py` (two lines: four tabs; ✨ ends at Chat), `tests/test_left_off_feedback.py` (four tabs keep 4 px padding; the tab-name rule is looked for in `chat_side`) and `tests/test_next_fixes.py` (one line: four tabs, not three); checked 29 Nov, 12 min 10 s. A first run had one failure, that line of `tests/test_next_fixes.py`, which counted three side-panel tabs; it now expects the four and the second run passed in full). Before it: 3,794 after round 82 (D.17 added 28: `tests/test_outline_in_planner.py`; two existing tests changed: `tests/test_chat_names.py` no longer excepts the Planner's "🤖 AI Assistant ▶" (now "🤖 Ask about the plan ▶"), and one line of `tests/test_kind_sweep.py` expects 20 screens per kind (the outline screen retired); checked 29 Nov, 11 min 31 s, first run, no failures). Before it: 3,766 after round 81 (D.16 added 12: `tests/test_chat_names.py`; no existing test changed, none read these words; checked 29 Nov, 9 min 59 s. A first run stopped with a segmentation fault in the new test, which looked for Ctrl+B by walking `findChildren(QAction)`: after a few hundred earlier tests one of the window's actions came back as a stale wrapper (the PyQt trap in CLAUDE.md; it never happens with the file alone, and no single earlier file causes it). The test now walks the menu bar's and toolbars' actions; the 300 tests up to it passed, then the second full run passed in full). Before it: 3,754 after round 80 (D.15 added 20: `tests/test_companion_views.py`; five existing tests changed: `tests/test_left_off_feedback.py` expects the ribbon's button to say Companion, `tests/test_fit_sweep_u3b.py` gives the panel a note before its buttons are measured, and the narrow-panel checks of `tests/test_who_said_it.py`, `tests/test_whose_narration.py` and `tests/test_whose_head.py` look at the cards instead of C.1's label, now hidden; checked 29 Nov, 9 min 59 s. A first run had 3 failures, those three checks, which read the hidden label's width (640 px, never laid out); they now check the cards (widget lookup only) and the second run passed in full). Before it: 3,734 after round 79 (K.1 added 21: `tests/test_keys_in_keychain.py`; no existing test changed; checked 29 Nov, 9 min 8 s. A first run had one failure, `tests/test_harden_saving.py::test_interrupted_creativeos_settings_write_leaves_old_settings`: the test builds the settings object without its constructor, and the new save read a field only the constructor sets. Fixed in `creativeos_config.save`; the test is unchanged. The second run had 3,733 pass and one failure, `tests/test_compilation_export.py::test_the_export_menu_writes_what_it_wrote_before[kindle]`, which passes alone (3 runs out of 3). This is an older timing flake, not K.1: ebooklib stamps the EPUB's `dcterms:modified` to the second, so two exports either side of a second boundary differ by one digit (content.opf). Not changed here; the test could pass a fixed `mtime`). Before it: 3,713 pass after round 78 (G.19 added 26: `tests/test_phase_g_sweep.py`; three tests of the Tests row's fit at 1024 × 600 and 150% (`tests/test_tests_tab.py`, `tests/test_whose_head.py`, `tests/test_hook_opening.py`) now expect 🎤 Interview ▾ folded into 🎭 Character ▾ and one line; two lines of `tests/test_talk_time.py` expect "Host"; two of `tests/test_setups_payoffs.py` expect 20 of 26; one of `tests/test_kind_sweep.py` expects the hybrid's recorded counts; checked 29 Nov, 9 min 32 s; a first run had 5 failures in `tests/test_project_kind.py`, passing alone: the words filter was held from an application pytest had dropped (the new test file was the first to install it), fixed in `kind_words.install_filter`; the second run passed in full). Before it: 3,687 pass after round 77 (C.18 added 29: `tests/test_setups_payoffs.py`; one line each of `tests/test_hook_opening.py`, `tests/test_pacing_tension.py` and `tests/test_reader_engagement.py` now expects Setups and payoffs after Reader engagement in 👁 Reader ▾; checked 29 Nov, 8 min 49 s, first run, no failures). Before it: 3,658 pass after round 76 (C.17 added 27: `tests/test_reader_engagement.py`; one line each of `tests/test_hook_opening.py` and `tests/test_pacing_tension.py` now expects Reader engagement after Pacing and tension in 👁 Reader ▾; checked 29 Nov, 8 min 39 s, first run, no failures). Before it: 3,631 pass after round 75 (C.16 added 27: `tests/test_pacing_tension.py`; one line of `tests/test_hook_opening.py` now expects Pacing and tension after Hook and opening in 👁 Reader ▾; checked 29 Nov, 8 min 32 s, first run, no failures). Before it: 3,604 pass after round 74 (C.15 added 29: `tests/test_hook_opening.py`; Cold read moved into 👁 Reader ▾, so one line each of `tests/test_cold_read.py`, `tests/test_whose_head.py`, `tests/test_tone.py`, `tests/test_wants_subtext.py`, `tests/test_who_knows.py` and `tests/test_check_facts.py` (🎬 Scene ▾'s list; and `test_who_knows.py`'s separator index) and of `tests/test_cold_read.py`, `tests/test_tone.py` and `tests/test_senses.py` (📄 Passage ▾'s list), and `tests/test_whose_head.py`'s order line (👁 Reader ▾ between Scene ▾ and Interview ▾); checked 29 Nov, 8 min 25 s, first run, no failures). Before it: 3,575 pass after round 73 (C.12 added 34: `tests/test_whose_narration.py`; one line of `tests/test_tests_tab.py` now expects Whose narration? before Say it aloud in 🗣 Voice ▾; checked 29 Nov, 8 min 9 s, first run, no failures). Before it: 3,541 pass after round 72 (C.14 added 29: `tests/test_check_facts.py`; one line each of `tests/test_tone.py`, `tests/test_cold_read.py`, `tests/test_wants_subtext.py`, `tests/test_whose_head.py` and `tests/test_who_knows.py` now expects Check against the facts at the end of 🎬 Scene ▾; checked 29 Nov, 7 min 52 s, first run on the final code, no failures; an earlier run was stopped part way, with nothing failed, when a last change was made). Before it: 3,512 pass after round 71 (C.11 added 28: `tests/test_senses.py`; one line each of `tests/test_tone.py`, `tests/test_cold_read.py`, `tests/test_wants_subtext.py`, `tests/test_whose_head.py` and `tests/test_who_knows.py` now expects Senses after Tone; checked 29 Nov, 7 min 40 s, first run, no failures). Before it: 3,484 pass after round 70 (C.13 added 21: `tests/test_say_aloud.py`; one line of `tests/test_tests_tab.py` now expects Say it aloud at the end of 🗣 Voice ▾; checked 29 Nov, 7 min 37 s, first run, no failures). Before it: 3,463 pass after round 69 (C.9 added 29: `tests/test_who_knows.py`; one line each of `tests/test_tone.py`, `tests/test_cold_read.py`, `tests/test_wants_subtext.py` and `tests/test_whose_head.py` now expects "this chapter" and Who knows what at the end of 🎬 Scene ▾; checked 29 Nov, 7 min 32 s, twice, no failures: the second run after the parser learnt Cydonia's "[scene 1]"). Before it: 3,434 pass after round 68 (C.8 added 26: `tests/test_tone.py`; one line each of `tests/test_cold_read.py`, `tests/test_wants_subtext.py` and `tests/test_whose_head.py` now expects Tone first in 🎬 Scene ▾ (and 📄 Passage ▾); checked 29 Nov, 7 min 16 s, twice, no failures: the second run after a small change to how an unreadable plan is compared). Before it: 3,408 pass after round 67 (C.7 added 25: `tests/test_wants_subtext.py`; one line each of `tests/test_cold_read.py` and `tests/test_whose_head.py` now expects Wants and subtext in 🎬 Scene ▾; checked 29 Nov, 7 min 6 s, first run, no failures). Before it: 3,383 pass after round 66 (C.6 added 25: `tests/test_cold_read.py`; one line of `tests/test_whose_head.py` now expects Cold read in 🎬 Scene ▾; checked 29 Nov, 7 min 4 s, first run, no failures). Before it: 3,358 pass after round 65 (C.5 added 25: `tests/test_whose_head.py`; one test of `tests/test_tests_tab.py`, the fit at 1024 × 600 and 150%, now accepts 🎭 Character ▾ in place of Emotion and Personality when they fold; checked 29 Nov, 7 min 1 s, first run, no failures). Before it: 3,333 pass after round 64 (C.4 added 30: `tests/test_who_said_it.py`; one line of `tests/test_tests_tab.py` now expects Who said it? in 🗣 Voice ▾; checked 28 Nov, 6 min 41 s, first run, no failures). Before it: 3,303 pass after round 63 (C.3 added 34: `tests/test_emotion_critique_suggestions.py`; no existing test changed; checked 28 Nov, 6 min 37 s, first run, no failures). Before it: 3,269 pass after round 62 (C.2 added 29: `tests/test_character_interview.py`; one line of `tests/test_tests_tab.py` now expects 🎤 Interview ▾ enabled; checked 28 Nov, 6 min 30 s, first run, no failures). Before it: 3,240 pass after round 61 (C.1 added 37: `tests/test_tests_tab.py`; two tests in `tests/test_write_ribbon.py` now expect the fifth tab; checked 28 Nov, 6 min 28 s, first run, no failures). Before it: 3,203 pass after round 60 (G.18 added 22: `tests/test_callbacks.py`; checked 28 Nov, 6 min 10 s, first run, no failures). Before it: 3,181 pass after round 59 (G.17 added 25: `tests/test_readers_comments.py`; checked 28 Nov, 6 min 7 s, first run, no failures). Before it: 3,156 pass after round 58 (G.16 added 26: `tests/test_series_tools.py`; checked 28 Nov, 5 min 59 s; a first run had one failure, S.1's test expecting ▶ Add a video… right after Kind ▸ on a manuscript's right-click, where Order in the series… had been put; the entry moved after it, the test unchanged; the second run passed in full). Before it: 3,130 pass after round 57 (G.11 added 20: `tests/test_title_variants.py`; two existing tests' lists of the Article package's documents now start with Headline; checked 28 Nov, 5 min 52 s, first run, no failures). Before it: 3,110 pass after round 56 (G.10 added 31: `tests/test_right_of_reply.py`; G.9's and G.7's private-marker tests now plant requests for comment too; checked 28 Nov, 5 min 51 s, first run, no failures). Before it: 3,079 pass after round 55 (G.9 added 28: `tests/test_quote_ledger.py`; checked 28 Nov, 5 min 51 s, first run, no failures). Before it: 3,051 pass after round 54 (G.8 added 30: `tests/test_transcript_import.py`; checked 28 Nov, 5 min 50 s; a first run had one failure, `tests/test_next_fixes.py`'s count of Style checks' switches, which counted the new hidden entry; it is now tickable only when shown, the test unchanged; the second run passed in full). Before it: 3,021 pass after round 53 (G.7 added 18: `tests/test_guest_sheet.py`; checked 28 Nov, 5 min 42 s, first run, no failures). Before it: 3,003 pass after round 52 (G.5 added 20: `tests/test_pacing_map.py`; checked 28 Nov, 5 min 42 s, first run, no failures). Before it: 2,983 pass after round 51 (G.4 added 18: `tests/test_prompter_captions.py`; checked 28 Nov, 5 min 42 s; a first run had one failure, `tests/test_companion.py::test_session_state_round_trip`, an older timing flake: the test fails whenever the clock passes a whole second between its two `mark_opened` calls (the session key holds the second), reproduced with a fake clock; not changed here; the second run passed in full). Before it: 2,965 pass after round 50 (G.6 added 27: `tests/test_talk_time.py`; checked 28 Nov, 5 min 44 s, first run, no failures). Before it: 2,938 pass after round 49 (G.3 added 17: `tests/test_script_columns.py`; checked 28 Nov, 5 min 44 s, first run, no failures). Before it: 2,921 pass after round 48 (G.14 added 19: `tests/test_adaptation.py`; checked 28 Nov, 5 min 36 s; a first run found one failure, `test_sources_list`'s guard that model code never reads the sources list: G.14's source-link carrying moved out of `src/ai`, then the second run passed in full). Before it: 2,902 pass after round 47 (G.12 added 18: `tests/test_one_canon.py`; checked 28 Nov, 5 min 43 s, first run, no failures). Before it: 2,884 pass after round 46 (G.13 added 16: `tests/test_voice_per_format.py`; checked 28 Nov, 5 min 46 s, first run, no failures). Before it: 2,868 pass after round 45 (G.15 added 18: `tests/test_release_calendar.py`; checked 28 Nov, 5 min 35 s, first run, no failures). Before it: 2,850 pass after round 44 (G.2 added 17: `tests/test_adapted_from.py`; checked 28 Nov, 5 min 21 s, first run, no failures). Before it: 2,833 pass after round 43b (the fix for M.2's crash added 1; checked twice in a row 28 Nov, 5 min 18 s; no fatal error). Before it: 2,832 pass after round 43 (M.2 added 17: `tests/test_checks_scored_from_answers.py`; checked 28 Nov, 5 min 28 s; a first run stopped with a fatal error part way, not seen in the two runs since; the second found a double count in the final sweep's Fix all, fixed). Before it: 2,815 pass after round 42 (M.1 added 19: `tests/test_one_model_at_a_time.py`; checked 28 Nov, 5 min 18 s, first run). Before it: 2,796 after round 41 (S.1 added 43: `tests/test_small_changes_s1.py`; the crash fix before it, in `tests/test_store_notice.py`; checked 28 Nov, 5 min 17 s; a first full run found one older test expecting Journalism's reports without Lede & Kicker, fixed). Before it: 2,752 after round 40, 2,727 after round 39.
 
 - **Tried 27 November:** you tried U.3b, D.11, 7.4, the tension follow-ups
   with your chosen model and V.4's addendum: all pass (noted under each in
   section 1; the boxes are yours to tick).
 
-What is waiting for you (updated 29 November, after round 79):
+What is waiting for you (updated 30 November, after round 93):
 
 - **The build that needs no server is complete.** Steps 1 to 24 of the
   README's [What is left to build](README.md#what-is-left-to-build-no-server-needed)
-  are built, the last being K.1 (keys in the keychain, round 79). The six
-  L pieces listed after it (L.1, L.2, L.3, L.7, L.4, L.6) are built with
-  a fake server too, but wait for your answer to "L.1 to L.6" in
-  section 3; nothing is started until you answer.
-- **What remains to build needs the remote server:** **8.1b** (the job
-  queue), **P.7** (the reader's eye for the whole book), **8.3** (server
-  prompts), **C.10** (relationships across the book) and L.5 (read once,
-  used by all), and **V.6's try** with the real Qwen server (V.6's
+  are built, the last being K.1 (keys in the keychain, round 79). Of the
+  six L pieces listed after it (L.1, L.2, L.3, L.7, L.4, L.6), built with
+  a fake server, **all six are built (rounds 86 to 91)**, and S.2 (three
+  fixes before the box pieces, round 92).
+- **What remains to build needs the remote server:** 8.1b is built (round
+  93); **P.7** (the reader's eye for the whole book), **8.3** (server
+  prompts), **C.10** (relationships across the book) (8.3, L.5, P.7 and
+  C.10 are built: rounds 94 to 97), and **V.6's try** with the real Qwen server (V.6's
   Outcome, "What to try with the real Qwen server").
 - **Still yours:** **try** what is built (section 1; the newest groups are
-  F.1 to F.15's, V.6's, phase G's, the character tests', G.19's and
-  K.1's), **answer** section 3's open questions (the newest: G.19's,
-  "L.1 to L.6" and K.1's), the **model tries
+  F.1 to F.15's, V.6's, phase G's, the character tests', G.19's,
+  K.1's, D.15's, D.16's, D.17's, D.18's, D.19's, D.20's, L.1's, L.2's, L.3's, L.7's and L.4's), **answer** section 3's open questions (the newest: G.19's,
+  K.1's, D.15's, D.16's, D.17's, D.18's, D.19's, D.20's, L.1's, L.2's, L.3's, L.7's and L.4's), the **model tries
   in the app** (8.2, 9.3's model tier, V.3's names, F.11's and F.12's
   Draft in my voice, F.8's Claims report, V.6's server), and **commit**
-  rounds 1 to 40 and on, to round 79 (the commit lines at the end of
-  section 1). Then, **when the server is connected**: 8.1b, P.7, 8.3,
-  C.10 and L.5, and V.6's try.
+  rounds 1 to 40 and on, to round 95 (the commit lines at the end of
+  section 1). Then, with the box on: 8.3, L.5, P.7, C.10, and V.6's try
+  (8.1b's group in section 1 is new).
 
 - **Decide (section 3).** Every question asked so far is answered,
   recorded in italics under each item (the latest: D.12, D.13, D.13b,
@@ -4626,6 +4961,568 @@ later" in an earlier episode)
       **Keep them in the file as well** and Save: the keys are back in the
       files (and still in the keychain).
 
+**Round 80: the Companion, tests apart from the chapter's details (D.15)**
+- [ ] Open a chapter and the side panel's **Companion** (the ribbon's
+      button now says **Companion**, where it said Details): under the
+      chapter's name, a row **This chapter · Whole book · Tests**. This
+      chapter shows Where you left off down to Reader's eye; Whole book
+      shows Story memory and Your style sheet. **Tests** is greyed; hover
+      it: "Run a test from Write ▸ Tests".
+- [ ] With no notes yet, Notes as you write is one faint line, with no
+      empty box and no greyed buttons. Finish a paragraph that makes a
+      note: the list and Go to · 💡 Suggest fix · 💬 Ask · Dismiss appear.
+      Reader's eye shows its button and one line of what it gives; press
+      it: the result box appears.
+- [ ] Highlight a passage and run Write ▸ Tests ▸ 🎭 Emotion: the
+      Companion switches to **Tests (1)**. The card: **▾ 🎭 Emotion**, a
+      chip **Scan** (or your model's name), ✕, then "3 paragraphs from
+      “…” · 20:31". Each character is a row with **Go to · Right · Not
+      right** at its right end, in the normal size. At the foot: "A
+      scan; a model reads this better · why ▸"; click **why ▸**: the
+      sentence and the figure.
+- [ ] Press Go to, Right and Not right on a row: they do what they did
+      (Go to selects the words; Right is counted once and the row says
+      "you said right").
+- [ ] Run four more tests: the newest card is open, the next two show
+      their name and one line ("Mara: fear · Jonah: calm"), the rest are
+      behind **Earlier (2) ▸**. Click a folded card's name: it opens.
+- [ ] **✕** on a card: it goes. Open another chapter and come back: a
+      model's kept reading is back.
+- [ ] Choose **Whole book**, then open another chapter: the Companion is
+      still on Whole book. Type in the chapter: the view does not change.
+      Press the ribbon's **Companion** twice (closed, then open): it opens
+      on This chapter at Where you left off.
+- [ ] Feedback ▸ a note from the Companion ▸ **Open in the Companion**
+      while the Companion is on Whole book: it goes to This chapter and
+      the note.
+- [ ] Narrow the side panel as far as it goes (or work at 1024 × 600):
+      a card's actions go under the row's words; nothing is cut or
+      scrolls sideways.
+
+**Round 81: the AI sidebar is called Chat (D.16)**
+- [ ] Look at the toolbar at the top: **✨ Chat** where it said ✨ AI,
+      between Export and Settings. Hover it: "Show or hide Chat
+      (Ctrl+B)". Click it, then press Ctrl+B: the sidebar folds and opens
+      as before.
+- [ ] Fold the sidebar (▶ Hide): the strip at the right edge reads
+      **◀ C h a t** down the strip, all four letters, where it said
+      A I + O. Hover it: "Show Chat (Ctrl+\\)". Click it: the sidebar
+      opens.
+- [ ] The sidebar's tab says **💬 Chat** and the title inside it
+      **💬 Chat**. The Mode list still says General Assistant,
+      Interview…; a reply is still headed Assistant.
+- [ ] Write ▸ Tests ▸ hover 🎤 Interview ▾ and a character in it: "…
+      in Chat". A character's page ▸ hover 🎤 Interview…: "talk with
+      this character in Chat". A beat's ✨ in the Planner: "Ask Chat to
+      help with this beat".
+- [ ] At 1024 × 600 (or at 150%), fold the sidebar: nothing of "Chat"
+      is cut, and the strip is as narrow as before.
+
+**Round 82: the chapter outline lives in the Planner (D.17)**
+- [ ] The sidebar (✨ Chat) has one tab, 💬 Chat: the 📋 Chapter Outline
+      tab is gone.
+- [ ] Open a chapter that has an outline, then Write ▸ Planner ▸
+      Events: its beats are there once, as cards, each with ⋮ and its
+      number, a tick, the title, ↑ ↓ × ✨, the arc stage and a slider,
+      and the beat's text under it. The Chapter Arc above shows the
+      same beats.
+- [ ] Tick a beat; double-click its title and rename it; double-click
+      its text and change it. Open another chapter and come back: all
+      three kept, and the beat kept its arc stage.
+- [ ] Move a beat with ↑ / ↓, then drag a card onto another: the cards
+      and the arc follow. Change a card's stage: its dot moves on the
+      arc.
+- [ ] × on a beat with a title asks "Delete beat?"; Cancel keeps it.
+- [ ] **+ Add** adds a card with its title ready to type. **📝 Source**
+      shows the outline as markdown; **☑ Checklist** goes back.
+- [ ] ✨ on a beat: the beat is highlighted and Chat opens with a
+      prompt about that beat (as the outline tab's ✨ did).
+- [ ] In Chat, Writer mode + Output: Outline, ask for an outline: the
+      beats land in Planner ▸ Events, which opens by itself (it used to
+      switch to the outline tab).
+- [ ] A chapter you planned before, with an event added in the Planner
+      that the outline did not have: it shows as a card after the
+      others. Close without editing: the project file is not written
+      for it.
+- [ ] The Planner's conversation reads **🤖 Ask about the plan ▶**; its
+      🗑 Clear shows when it is open.
+- [ ] At 1024 × 600 (or at 150%): the Events tab scrolls, a long beat
+      title shows its start, nothing is cut sideways.
+
+**Round 83: Chat joins the side panel (D.18)**
+- [ ] Open a chapter on Write and press ✨ Chat (or Ctrl+B): the side
+      panel opens at its fourth tab, **Chat**, beside Planner, Feedback
+      and Companion. Everything Chat had is there: Mode, Clear, 📌
+      Remember (📌 Keep when narrow), 👁 Preview, the prompt's height,
+      Send and 🎤.
+- [ ] Ask Chat something; while it answers, click **Companion**. The
+      reply lands, and the tab reads **Chat •** until you look at it.
+- [ ] Go to Story ▸ Plot, Characters, World, and Revise: the same panel
+      is at the right with **Chat alone**, the same conversation, scrolled
+      where you left it. **Hide ✕** hides it; ✨ Chat brings it back.
+- [ ] Back on Write: the side panel is as you left it there (open or
+      shut, on the tab you last had).
+- [ ] With Chat showing on Write, open another chapter: Chat stays
+      showing, same conversation.
+- [ ] **Ctrl+\\** shows and hides the side panel (as ◧ Panel does);
+      **Ctrl+B** / ✨ Chat shows it at Chat, or hides it when Chat is
+      showing.
+- [ ] ✨ on a beat (Planner ▸ Events), Ask About This in the Critique,
+      🎤 Interview… on a character's page, and 💬 Ask AI about this… in
+      the draft window: each opens the panel at Chat.
+- [ ] ✨ on a beat, answer the chat's questions until it writes the
+      beat: the card's text changes. Save, close and reopen the project:
+      the Planner's event text is the chat's (it used to go back).
+- [ ] There is no separate sidebar any more: no ◀ C h a t strip at the
+      right edge, no second panel beside Write's.
+- [ ] Right-click the Write tab ▸ Open in Its Own Window: Chat stays in
+      the main window (Chat alone); Write's Chat tab says where it is.
+      Close the window: Chat is Write's fourth tab again.
+- [ ] At 1024 × 600 (or at 150%): the four tab names are whole; Chat's
+      head fits on one line.
+
+**Round 84: Review's results in the Companion (D.19)**
+- [ ] Open a chapter on Write, Review ▸ 🔍 Analyze ▾ ▸ **Writing hints**
+      (or any of the six single reports). You stay on Write: the side
+      panel opens on Companion ▸ **Results** with a card "🔍 Writing hints"
+      saying it is running in the Critique, with **Cancel**.
+- [ ] When it finishes, the card shows the report's first five findings;
+      **Go to** on one selects the quoted words; **and N more ▸** and
+      **Open in the Critique ▸** show the Critique on the report's tab,
+      where it is rated and kept as before.
+- [ ] Where the Critique shows **Right · Not right** on a line, the card
+      does too; answer on the card, then look in the Critique: it says
+      "you said right" there, and answering again there counts nothing.
+- [ ] Hold **Shift** while choosing an Analyze ▾ report: you go to the
+      Critique, as before. **Critique this chapter (all reports)** opens
+      the Critique as before.
+- [ ] With no model set up: the card says so in one line with
+      **Change…** (the Critique's Analysis model list), then the scan's
+      findings; never an empty card.
+- [ ] Press **Cancel** on a running card: one sentence, "Stopped before
+      it finished…", with **Try again**.
+- [ ] Run a report, open another chapter and come back: the report's
+      card is there, folded. Type a word and reopen: it is not (the text
+      changed since).
+- [ ] ✓ Checks ▾ ▸ **Style issues panel…**: a card with the first five
+      style issues, each with Go to; **Open the full list ▸** steps
+      through every one in Next fixes, as the entry did (Shift on the
+      entry does the same).
+- [ ] ✓ Checks ▾ (or 🔍 Analyze ▾) ▸ **Check consistency…**: a card
+      with the first five issues, in the box's order; **Open the full
+      list ▸** opens the Consistency check box with Change all and Ignore
+      (Shift on the entry does the same).
+- [ ] The Companion's third view now reads **Results (n)**, counting the
+      tests and Review's cards together; ✕ on a card takes it off.
+- [ ] At 1024 × 600 (or at 150%): the cards' Go to links stay at the
+      rows' ends or go under them; nothing is cut.
+
+**Round 85: the whole side panel on every screen (D.20)**
+- [ ] Open a chapter on Write, then go to Story ▸ Characters (and Plot,
+      World, Revise): the side panel at the right reads **Planner ·
+      Feedback · Companion · Chat**, on the tab you last used, under a
+      line naming the chapter ("Chapter 2 · The Pier").
+- [ ] Beside Characters, add an event in Planner, tick one, move one,
+      change the description. Go back to Write: the Planner shows them.
+      Save, close and reopen the project: they are kept.
+- [ ] **Change ▾** on that line: the chapters, the current one ticked.
+      Pick another: the panel shows that chapter's Planner, Feedback and
+      Companion, on the same tab, and you stay beside Characters. Write
+      shows that chapter when you go back.
+- [ ] Beside Characters, on the Companion: **Right · Not right** or
+      **Keep** on a test's card, or **Dismiss** on a note or in
+      Feedback: it is done in place, as on Write.
+- [ ] Beside Characters: **Go to** on a note or a card, **Accept** on a
+      next fix, **Insert a callback**, **Read it aloud**: you are taken to
+      Write on that chapter and it is done there; Ctrl+Z takes a change
+      back.
+- [ ] **Ctrl+B** / ✨ Chat opens the panel at Chat (again: hides it);
+      **Ctrl+\\** and **Hide ✕** hide and show it, beside any screen; it
+      stays as you left it as you move between screens. Write's own panel
+      opens or stays shut as you left it on Write.
+- [ ] Open a project and go to Characters before opening any chapter:
+      the line says "No chapter open", Planner and Feedback say "Open a
+      chapter here, or in Write", and the Companion shows **Whole book**
+      (story memory, your style sheet).
+- [ ] Put Write in its own window: the panel stays in the main window,
+      and Write's window says so beside the text. Put Story in its own
+      window: a faint line at its foot says where the panel is.
+- [ ] At 1024 × 600 (or at 150%): the four tab names are whole, Change ▾
+      is whole, a long chapter name ends in "…", and the Planner does not
+      scroll sideways.
+
+**Round 86: any task on any model (L.1)**
+- [ ] With every row of Settings ▸ 🎯 Per-Task Models on (default): the
+      Assistant's chat, long-form writing, Rephrase, Personality,
+      Strengthen, the world-word window, the planner and Export ▸ summary
+      answer with the same model as before.
+- [ ] Set **General chat / lookup** to another model (an online one, or
+      your box with A server…) and Save: the Assistant's chat in its
+      general mode answers with it (the console says which), without a
+      restart. Set **Plot / outline generation**: the chat's chapter and
+      plot modes, the Planner's AI and Feedback use it.
+- [ ] Set **Writing & rephrasing**: Rephrase's first choice reads
+      "‹model› (your Writing model)" and uses it; long-form writing and
+      insert here in the Assistant use it; word suggestions use the new
+      one after Save, without a restart.
+- [ ] Set **Character generation**: Assess personality and Strengthen on
+      a character's page use it. Set **Worldbuilding**: Strengthen on a
+      world element and the world-word window use it.
+- [ ] With a cloud key set and no Plot model, ask the chapter planner's
+      AI something: it answers (before, it failed every time).
+- [ ] A new row, **Book check & long reads**, after Critique & analysis
+      (its tooltip says what it covers). On (default): the book check, its
+      proofreading and the editorial letter use the Critique model, as
+      before. Set it to another model: those three use it, and the Improve
+      window's critique keeps the Critique model.
+- [ ] With no Critique or Plot model set but a default model: Check
+      readiness ▸ judge with the model uses the default model (before, it
+      had none).
+- [ ] In any row, **A server…**: below Test, **Also use for:** a tick per
+      task in two columns, the row's own task ticked and greyed, and
+      **Every task**. Tick two tasks, one of which has a model now, and
+      OK: one question names it ("… uses Cydonia 24B now. Use the server
+      instead?"). **No** leaves the box open and nothing changes; **Yes**:
+      both rows now read "Server: …". Cancel on Settings keeps nothing.
+- [ ] With the server off: the status bar says once that "the “General
+      chat / lookup” server" (the task whose row holds it) didn't answer,
+      and which model stood in; a Tests tab card made meanwhile heads
+      "‹model›, standing in for the server".
+- [ ] At 1024 × 600 (or at 150%): the A server… box's ticks stay in two
+      columns and OK is reachable.
+
+**Round 87: the server as a connection (L.2)**
+- [ ] Settings ▸ 🎯 Per-Task Models ▸ any row ▸ **A server…**: Address
+      `10.0.0.50:4000`, Key empty, **Test**: "This server wants a key. Type
+      it in Key, then Test again.", the cursor in Key.
+- [ ] With the key, **Test** (about 10 s): "Connected to 10.0.0.50:4000.
+      Models: critic, coder, fast. “critic” answered … It writes about 23
+      words a second and reads about 316. Context size: not reported. It
+      thinks before answering; thinking can be turned off for short
+      questions." **Models on this server** lists the three, critic chosen,
+      with its setup below: Thinking can be turned off ticked, Time limit
+      Automatic, Tries 3, Wait 5 s then 30 s, Speed "about 23 words a second
+      written, 316 read".
+- [ ] Change critic's **Tries** to 2 and **OK**, then open the box again:
+      it shows 2. **Remove** on a model asks first. **＋ Add a model** adds
+      the name in Model name.
+- [ ] Give a task `10.0.0.50:4000` with critic and use it (the Critique,
+      or the Assistant's chat with General chat / lookup set): it answers;
+      a short one (a voice group's name, word suggestions) comes back in
+      well under a second (thinking off).
+- [ ] Address `10.0.0.50:8000`, **Test**: "Connected to 10.0.0.50:8000
+      (its own /tasks route; long questions go by completions) … This
+      server takes one prompt at a time … It takes the question in the
+      address, so long questions go by the completions route." A short
+      question from a task on it answers; a long one (a chapter's Critique)
+      goes to port 4000 by itself once both addresses have been tested.
+- [ ] Ask two things of the box at once (a Critique, then the Assistant's
+      chat): the second waits; after 5 s the status bar says "The server is
+      answering another question. This will start when it ends." with
+      **Cancel**. Cancel: the second does not run and nothing more is sent.
+- [ ] Give a wrong key in the box and use the task: the A server… box
+      opens once, headed "The server at 10.0.0.50 wants a key"; the status
+      bar says which model stood in. Type the right key and OK: the next
+      question goes to the box.
+- [ ] Turn the box off: as before, said once, the stand-in used, nothing
+      hangs; a Tests card made meanwhile heads "‹model›, standing in for the
+      server". Hover the task's "Server: …" entry in its list: "· last
+      answered 30 Nov, 21:40".
+- [ ] At 1024 × 600 (or 150%): the A server… box scrolls, OK and Cancel
+      stay below.
+
+**Round 88: prompt size by the model (L.3)**
+- [ ] Settings ▸ 🎯 Per-Task Models ▸ a row on `10.0.0.50:4000` ▸ **A
+      server…** ▸ Models on this server ▸ **critic**: Prompt size reads
+      "Automatic: standard", with "The name gives no size. Choose Large for
+      a large model." under it. Choose **Large**: the line goes. OK, open
+      the box again: Large is kept.
+- [ ] **＋ Add a model** named `gemma-4-e4b` (or any name with a size):
+      Prompt size reads "Automatic: compact, from e4b"; one with `120b` in
+      its name, "Automatic: large, from 120b".
+- [ ] With critic on **Large**, use the Critique and a Tests-tab reading on
+      the box: they look and read as before (large asks for nothing new
+      until 8.3).
+- [ ] Set critic to **Compact** and run a Tests-tab reading: the card is
+      the same card, from the shorter prompt Gemma 4 gets; set it back.
+- [ ] The Critique ▸ **Check the book with the model…** with Book check &
+      long reads on the box: the estimate says "… on your server: it
+      proofreads in pieces of 1,200 words" (critic on Automatic or Large),
+      or "it gets the short prompts, so it proofreads in pieces of 350
+      words" (on Compact). With Gemma 4 for the Critique: "… on this
+      computer: it gets the short prompts …".
+- [ ] Nothing else changes for a model on this computer or online: the
+      Improve window, the Companion and the Tests tab with Gemma 4 read as
+      before.
+
+**Round 89: every request fits its model (L.7)**
+- [ ] Settings ▸ 🎯 Per-Task Models ▸ a row on `10.0.0.50:4000` ▸ **A
+      server…** ▸ Models on this server ▸ **critic**: under Prompt size a
+      **Context** box reads "Not reported". Type the context the box's
+      llama.cpp runs with (its `-c` / `n_ctx`; section 3 (a)), OK, open the
+      box again: the figure is kept.
+- [ ] With a Context typed, use the Assistant's chat on the box for a long
+      conversation (twenty questions or more, long answers): the chat shows
+      every message; at some point one faint line says "Earlier messages are
+      summarised for the model.", once, and the answers still know what was
+      said early on.
+- [ ] Plot ▸ the AI tab: ask more than twelve questions. **Every earlier
+      message stays on screen** (before this round the oldest vanished); the
+      answers read as before.
+- [ ] To see the shortening on purpose: set critic's Context to a small
+      figure (4096), select a long scene and run a Tests-tab reading (📄
+      Passage ▾ ▸ Tone, say) on the box: the card's heading ends "· read the
+      first … and last … of … words", and the findings point only into the
+      opening and the close. Set the Context back.
+- [ ] With the Context still small, select a whole long chapter and ask the
+      Assistant about it: the answer comes with "The model was given part of
+      the chapter: it read the first … and last … of … words." A question far
+      too long for the model is not sent: the chat says "This request is too
+      long for critic: … Ask about less of the text, or give the task a model
+      with more room in Settings ▸ Per-Task Models."
+- [ ] Gemma 4 on this computer and an online model: everything reads and
+      answers as before (their context is large: nothing is shortened).
+
+**Round 90: a second reading (L.4)**
+- [ ] Write ▸ Tests: run 🎭 Emotion on a passage with your Tests model
+      (Cydonia or Gemma 4). With a task's server set up (or an online key),
+      the card ends with **Ask another model ▾**. Click it: the list holds
+      the other models (as in Settings, Downloaded, Task servers, Online),
+      not the one that made the card.
+- [ ] Choose the box's `critic`: the running card says "A second reading,
+      to show beside ‹model›'s."; then one card holds both readings, the
+      larger first (critic, if its Prompt size is Large or Standard), the
+      other under **Also read by ‹model› ▾**. The ribbon's Model: line has
+      not changed.
+- [ ] Lines where they disagree end "· differs: … says …"; lines both made
+      end "· two models say". Press **Right** on a "two models say" line:
+      both lines say "you said right" (Prose Profile ▸ Checks ▸ Change… ▸
+      Also scored shows one answer for each model).
+- [ ] Open another chapter and come back: the card shows the larger
+      model's reading first and **Also read by ‹model› ▸** folded; click it
+      to open.
+- [ ] With the box off, ask it: the first card stays as it was, with one
+      sentence at its foot ("… so there is no second reading.").
+- [ ] With only one model set up (no server, no online key, nothing
+      downloaded besides it): no Ask another model ▾. With no model: the
+      scan, as before.
+
+**Round 91: before anything goes online (L.6)**
+- [ ] Revise ▸ Prose Profile ▸ Project Targets: under the Kind and its
+      line, **Keep this project on my own machines** (unticked). Hover it:
+      the tooltip says no online model is asked for this project. Nothing
+      new is beside the project file until you tick it.
+- [ ] With your box off and a task (say General chat / lookup) on the box,
+      ask the chat something. With a local model set up (Settings ▸ Local
+      Models), it answers and the status bar says it stood in. Without one
+      (only an online key): no answer, and the status bar says "… Claude
+      (online) was not asked in its place: a stand-in is never an online
+      model …".
+- [ ] Set a task to Claude (Settings ▸ Per-Task Models), tick **Keep this
+      project on my own machines**, and use that task: the status bar says
+      "Claude is set for this task; this project stays on your machines, so
+      ‹your local model› is used." and the answer comes from it. A file
+      `‹project›.private.json` is now beside the project file. Untick: the
+      file goes, and the task asks Claude again.
+- [ ] Ticked, with no local model and no box: the task gives what it shows
+      without a model, and the status bar says nothing was sent.
+- [ ] Ticked, Write ▸ Tests: the Model: line names your local model; hover
+      it for why. Ask another model ▾ lists no "(online)" entries.
+- [ ] Unticked, with Book check & long reads (or the Critique) on Claude:
+      Revise ▸ Critique ▸ Check the book with the model… shows a paragraph
+      "This sends all ‹n› chapters (about ‹words› words) to Claude, in about
+      ‹n› requests." With the box chosen instead: no such paragraph.
+- [ ] Unticked, on Claude: Write the editorial letter: a box says what it
+      sends ("an outline of the book's ‹n› chapters … in one request") with
+      Write it · Cancel. Cancel writes nothing. On the box: no box.
+- [ ] Open another project: the tick is that project's own (unticked unless
+      you ticked it there).
+
+**Round 92: before the box pieces (S.2)**
+- [ ] With a task on the box and `fast` not set up (or set up with
+      "Thinking can be turned off"), run a Tests-tab reading (🎭 Emotion)
+      on a passage: you get a reading, with nothing said about thinking,
+      even when the model would have spent its allowance thinking.
+- [ ] In Settings ▸ Per-Task Models ▸ A server…, choose `critic`, clear
+      "Thinking can be turned off" (Test must have seen it think) and run
+      the reading: it is never asked with thinking off; if it answers
+      nothing, the status bar says so and another model or the plain
+      result stands in.
+- [ ] With Always off ticked for a model, readings come back as before
+      (no thinking).
+- [ ] After a test run of your own (or a crashed one), `ps aux | grep
+      languagetool` shows no server whose parent is gone; one your app
+      started is still there while the app is open.
+
+**Round 93: the book check as a job (8.1b)**
+- [ ] Revise ▸ Critique ▸ **Check the book with the model…** ▸ Start: the
+      button beside it reads **Pause**, the progress row fills as before,
+      and the right of the status bar says "📖 Book check · 3 of 12" on
+      every screen. Go to Write and keep writing: it carries on.
+- [ ] Press **Pause**: it stops after the request in hand; the row says
+      "Paused at chapter … · You paused it." with **Resume** and a
+      **Cancel** link; the status bar says "⏸ Book check paused · …". Close
+      the app and open it again: it stays paused. **Resume** carries on from
+      the next chapter not yet judged (judged chapters are not asked again).
+- [ ] Start a check and quit the app part way (no question is asked). Open
+      the project again: the status bar says "📖 Book check carries on in 2
+      minutes · …", and two minutes later it carries on by itself.
+- [ ] With a check running on the box, switch the box off (or pull its
+      network): the job stops sending, the row says "⚠ The model server
+      stopped answering at chapter … (“…”). … chapters are kept. Trying again
+      every 5 minutes; Resume tries now." and the status bar notice says the
+      same once (Help ▸ Recent messages keeps it). Nothing else answers in
+      the box's place. Switch the box on: within 5 minutes "The model server
+      is back; carrying on at chapter …" and it finishes.
+- [ ] Give the box's address a wrong key: the job pauses with "The server
+      wants a key" and is not tried again until you press Resume.
+- [ ] When it finishes: "Book check done: … chapters judged." once, and
+      "✓ Book check done · see the scorecard" in the status bar until you
+      click it (it opens the Critique).
+- [ ] Edit a chapter while the check is judging it: that chapter is still
+      to judge afterwards (Check the book with the model… counts it).
+- [ ] Open another project while a check runs: it pauses ("You opened
+      another project"); open the first project again and it carries on.
+- [ ] A file `‹project›.jobs.json` is beside the project only once you have
+      started a check; nothing else of yours changes. Run the safety check
+      before and after (it lists the jobs file by state only).
+- [ ] While a check runs on this computer's model, ask for a Rephrase: it
+      goes ahead of the check's next request.
+- [ ] With **Also judge changed chapters in the background** ticked: a
+      quiet job starts only when chapters changed and none is unfinished;
+      its "done" message is not shown.
+
+**Round 94: server prompts, measured (8.3)**
+- [ ] Read `docs/publishing/server_prompts.md`: the box beside Gemma 4,
+      thinking off against on, and the large prompts with their figures.
+- [ ] In Settings ▸ Per-Task Models ▸ A server…, choose `critic` and set
+      Prompt size to **Large**; tick **Always off** (the measurements'
+      advice, section 3). Do the same for `fast` and `coder` if you use them.
+- [ ] With the Critique's model on `critic` (Large), run **Check the book
+      with the model…** on a project with a long chapter (over 3,500
+      words): a contradiction or jump near its end can now be found, and the
+      chapter's outline (the Critique's outline view) covers its last scene.
+      Nothing on screen changes; each chapter takes a little longer (about
+      12 s for the story read and 30 s for the outline of a 5,000-word
+      chapter on the box).
+- [ ] With the same model set back to Standard (or on Gemma), the same
+      check reads the first 3,500 words, as before.
+- [ ] Optional: in the A server… box, type **49152** in Context for each
+      role (the figure the box gave); the app also learns it by itself the
+      first time a request is too long.
+
+**Round 95: read once, used by all (L.5)**
+- [ ] On a project you are happy for the box to read, with the Critique's
+      model on `critic` (Large, thinking Always off): **Check the book with
+      the model…** shows a second tick, **And read it for the Tests tab**.
+      Tick it and Start. The status bar says "📖 Book check · …", then
+      "📖 Read for the Tests tab · 1 of 12"; the scorecard's row says "Read
+      for the Tests tab · Chapter 1 of 12" with Pause. About 2 + 3 per scene
+      requests a chapter (5 to 15 s each on the box).
+- [ ] Pause and Resume it; quit part way and open the project again: it
+      carries on by itself two minutes later, like the book check.
+- [ ] When it is done, turn the box off (or choose no model in Tests ▸
+      Change…). Write ▸ Tests: put the cursor in a scene and press **🎬 Scene
+      ▾ ▸ Tone**: the card says "From an earlier reading · critic, 30 Nov"
+      above the scan. The same for Who knows what, Hook and opening, Pacing
+      and tension, Setups and payoffs.
+- [ ] Change a sentence in that scene and press Tone again: the stored card
+      says "From before your changes…" with **Read again**.
+- [ ] With Gemma 4 as the Tests model, press Tone on a scene the box read:
+      one card, the box's reading first, Gemma's under "Also read by".
+- [ ] Run the check again with the tick on and nothing changed: "Read for
+      the Tests tab: 0 chapters read; 12 unchanged since the last read." Edit
+      one chapter: only that one is read again.
+- [ ] Unticked, the check runs as before and nothing new is written.
+
+**Round 96: reader's eye for the whole book (P.7)**
+- [ ] On a project you are happy for the box to read, with the Critique's
+      model on `critic` (Large, thinking Always off): **Check the book with
+      the model…** shows a third tick, **And read it with a reader's eye**.
+      Tick it and Start. After the check (and the Tests tab's read, if that
+      is ticked) the status bar says "📖 Reader's eye · 1 of 12" and the
+      scorecard's row "Reader's eye · Chapter 1 of 12" with Pause. One
+      request a chapter (about 10 to 20 s each on the box).
+- [ ] When it is done, the Critique's scorecard has a column **Hooks and
+      drop-offs** (Structure): "▲2 ▼1" in each chapter. Hover a cell: how
+      the chapter leaves a reader, and whose reading it is. Click it: each
+      hook and drop-off, with the words; a click goes to them. The readiness
+      figure and the verdict are the same as before (it is information).
+- [ ] Does each drop-off land where you would expect a reader to drift, and
+      each hook where you meant one? (Say in section 3 if most do not.)
+- [ ] Open the **editorial letter** (write it again if it was written
+      before): after the issues, "How a reader may feel, chapter by chapter",
+      one line a chapter with its marks, how it leaves a reader, "Hooked:"
+      and "May stop:". A chapter's name opens its row.
+- [ ] Write ▸ Companion ▸ Reader's eye on a chapter the job read: it shows
+      "From an earlier reading · critic, 30 Nov · Read again" at once, with
+      "Where a reader is hooked" first; nothing is sent. **Read again** asks
+      your Companion model and shows its reading; the box's stays kept.
+- [ ] Turn the box off (or choose no model): the cell, the letter's section
+      and the Companion's kept reading are all still shown. Change a
+      sentence in a chapter: its cell says "–" (needs a model) until it is
+      read again; the next run with the tick reads only that chapter.
+- [ ] A novella: pick it in the scorecard and run the check with the tick:
+      its chapters get their marks, and its letter its own section.
+- [ ] Unticked, the check runs as before and nothing is read with a
+      reader's eye. Revise ▸ Prose Profile ▸ Checks lists "Hooks and
+      drop-offs" (33 checks for a Novel now), so it can be switched off.
+
+**Round 97: relationships across the book (C.10)**
+- [ ] Story ▸ Characters, open a main character's page: after 🔎 Who knows
+      what ▸ there is **🤝 How they see ▸**. Its menu lists the others who
+      share a chapter with them, most shared first ("Jonah · 6 chapters
+      together").
+- [ ] Choose one with the box off (or no model): the card under the button
+      shows "Together in 6 chapters (1, 3–5, 9)", a row a chapter with the
+      lines where each names the other (Go to on the quote), and any Who
+      knows what line where one assumes something about the other. Nothing
+      is written by looking.
+- [ ] With the Book check & long reads model on the box (`critic`, Large,
+      thinking Always off), on a project you are happy for the box to read:
+      press **Read how they see each other**. The status bar says "📖 How
+      they see each other · 1 of 6", and the card "Reading… chapter 1 of 6",
+      then about how long is left. One request a chapter (about 5 to 10 s
+      each on the box). You can keep writing.
+- [ ] When it is done: **How Mara sees Jonah** and **How Jonah sees Mara**
+      (trust, warmth, tension a chapter, each with its words and Go to),
+      **Where it turns**, and any **Against your notes** with Right · Not
+      right. Do the turns fall where you meant them? (Say in section 3 if
+      most do not.)
+- [ ] Change a sentence in one shared chapter and press the link again:
+      only that chapter is read.
+- [ ] With a model on this computer as the Book check model: the link says
+      "What the text shows; the reading needs the server or another model."
+      and gives a rough time ("6 chapters, about 8 minutes on Cydonia 24B").
+      With an online model, pressing it first shows a box saying what is
+      sent; Cancel sends nothing.
+- [ ] A Journalism project, or one ticked a true story: the button is not
+      there.
+
+**Round 98: the try against the box (V.6, L.1 to L.3)**
+- [ ] Settings ▸ 🎯 Per-Task Models ▸ **Voice profiling** ▸ A server… ▸
+      `10.0.0.50:4000`, your key, **Test**: "“fast” answered (“Blue”) in
+      about 2 s. It writes about 22 words a second and reads about 331…".
+      Choose `fast` (or `critic`), OK, Save. Leave Writing & rephrasing on
+      Gemma 4.
+- [ ] Training Studio ▸ 🔎 Browse rows… ▸ rated rewrites, by voice: unnamed
+      groups are named by the box within a minute; right-click ▸ **Write the
+      voice profiles with the model**: each group gets a 📝 row (hover: "Written
+      by fast"). Do the four lines sound like your voice?
+- [ ] Critique a chapter of a project you are happy for the box to read:
+      the Voice section's reading comes from `fast`, and "Dialogue fits the
+      speaker" is judged by it (the server's log shows the requests). Are the
+      flags it clears really fine? (Section 3, round 98.)
+- [ ] While the profiles are being written, ask the Chat something on the
+      box: it answers between them, without waiting for them all.
+- [ ] Set Voice profiling's address to a port nothing answers on (e.g.
+      `10.0.0.50:4999`) and ask for the profiles: in about 15 s the status bar
+      says once that it couldn't reach the server and which model stood in
+      (with its address when it is another server); nothing hangs. Put the
+      address back.
+- [ ] A task on the `/tasks` address (`10.0.0.50:8000`) with `critic`, after
+      a Test there with `fast`: it is asked, not refused.
+
 **Other formats (planned; nothing built)**
 - [ ] Read README decision 18 and the list of phase F pieces (section 5,
       group H). Is anything missing or wrong for the videos, podcasts and
@@ -5629,6 +6526,203 @@ chapter's prose profile (d0d347e, 58226e9).
       `tests/conftest.py`; `docs/publishing/screens_baseline.json` (its
       note), `docs/publishing/larger_models.md`; the K.1 brief, the *What
       has changed* of L.1 and L.2, this file and the README).
+- [ ] Commit round 80: D.15 (the Companion, tests apart from the
+      chapter's details: `src/ui/test_result_card.py`,
+      `src/ui/companion_views.py`, `tests/test_companion_views.py` (new);
+      `src/ui/tests_cards.py` (`card_lines`, call lines), call lines in
+      `src/ui/companion_panel.py` and `src/ui/feedback_sources.py`;
+      `src/ui/left_off_ribbon.py`, `src/ui/tests_tab.py`,
+      `src/ui/book_order_ui.py` (Companion for Details);
+      `scripts/screen_harness.py`, `scripts/harness_tests_tab.py`;
+      `tests/test_left_off_feedback.py`, `tests/test_fit_sweep_u3b.py`,
+      `tests/test_who_said_it.py`, `tests/test_whose_narration.py`,
+      `tests/test_whose_head.py`;
+      `docs/publishing/screens_baseline.json`, `docs/publishing/tests_tab.md`;
+      the D.15 brief, the *What has changed* of L.4, D.18 and D.19, this
+      file and the README).
+- [ ] Commit round 81: D.16 (the AI sidebar is called Chat: words in
+      `src/ui/main_window.py` (call lines only), `src/ui/chat_widget.py`,
+      `src/ui/interview_chat.py`, `src/ui/tests_tab.py`,
+      `src/ui/chapter_planner_widget.py`, `src/ui/draft_editor_window.py`,
+      `src/ui/outline_panel.py`; `tests/test_chat_names.py` (new);
+      the screens' descriptions in `scripts/screen_harness.py` and
+      `scripts/harness_tests_tab.py`; `README.md`,
+      `docs/AI_AGENTS_GUIDE.md`; the D.16 brief, the *What has changed*
+      of D.17 and D.18, this file and the README).
+- [ ] Commit round 82: D.17 (the chapter outline lives in the Planner:
+      `src/ui/planner_outline.py` (new), `src/ui/outline_panel.py`,
+      `src/ui/chapter_planner_widget.py`, `src/ui/main_window.py` and
+      `src/ui/manuscript_editor.py` (call lines only),
+      `src/ui/companion_panel.py`, `src/ui/planner_main_button.py`;
+      `tests/test_outline_in_planner.py` (new), `tests/test_chat_names.py`,
+      `tests/test_kind_sweep.py`; `scripts/screen_harness.py`,
+      `scripts/harness_kind_sweep.py`,
+      `docs/publishing/screens_baseline.json`; the D.17 brief, the *What
+      has changed* of D.18 and D.19, this file and the README).
+- [ ] Commit round 83: D.18 (Chat joins the side panel, and the separate
+      sidebar goes: `src/ui/chat_side.py` (new), `src/ui/main_window.py`
+      and `src/ui/manuscript_editor.py` (call lines and removals only),
+      `src/ui/screen_groups.py`, `src/ui/planner_outline.py`,
+      `src/ui/interview_chat.py`, `src/ui/prose_profile_chapter.py`,
+      `src/ui/draft_editor_window.py`, `src/ui/chat_widget.py`;
+      `tests/test_chat_side_panel.py` (new), `tests/test_chat_names.py`,
+      `tests/test_outline_in_planner.py`, `tests/test_left_off_feedback.py`,
+      `tests/test_next_fixes.py`; `scripts/screen_harness.py`,
+      `docs/publishing/screens_baseline.json`;
+      the D.18 brief, the *What has changed* of D.19, this file and the
+      README).
+- [ ] Commit round 84: D.19 (Review's results in the Companion:
+      `src/ui/review_cards.py` (new), `src/ui/analysis_menu.py`,
+      `src/ui/companion_views.py`, `src/ui/companion_panel.py`,
+      `src/ui/manuscript_editor.py` (call lines only);
+      `tests/test_review_cards.py` (new), `tests/test_analysis_reports.py`,
+      `tests/test_retire_trial_screens.py`, `tests/test_companion_views.py`,
+      `tests/conftest.py`;
+      `scripts/harness_tests_tab.py`, `scripts/screen_harness.py`,
+      `docs/publishing/screens_baseline.json`; the D.19 brief, the *What
+      has changed* of L.2, L.4 and L.7, this file and the README).
+- [ ] Commit round 85: D.20 (the whole side panel on every screen:
+      `src/ui/panel_away.py` (new), `src/ui/chat_side.py`,
+      `src/ui/screen_groups.py` (one call line);
+      `tests/test_panel_every_screen.py` (new),
+      `tests/test_chat_side_panel.py`; `scripts/harness_panel_away.py`
+      (new), `scripts/screen_harness.py`,
+      `docs/publishing/screens_baseline.json`; the D.20 brief, the *What
+      has changed* of L.4, this file and the README).
+- [ ] Commit round 86: L.1 (any task on any model:
+      `src/ai/task_model.py` (new), `src/ai/default_models.py` (new),
+      `src/ai/task_llm.py`, `src/config/creativeos_config.py`,
+      `src/ui/task_server_dialog.py`, `src/ui/per_task_model_picker.py`,
+      `src/ui/scorecard_widget.py`, `src/ui/tests_tab.py`,
+      `src/ui/rephrase_dialog.py`, `src/ui/characters_widget.py`,
+      `src/ui/world_word_dialog.py`, `src/ai/field_synthesizer.py`,
+      `src/ui/export_summary_dialog.py`, `src/ui/plot/plot_manager.py`,
+      `src/ui/creativeos_settings_dialog.py`; call lines only in
+      `src/ui/main_window.py`, `src/ui/manuscript_editor.py` and
+      `src/ui/settings_dialog.py`; `tests/test_any_task_on_any_model.py`
+      (new); the L.1 brief, the *What has changed* of L.2, L.3, L.4, L.6
+      and L.7, this file and the README).
+- [ ] Commit round 87: L.2 (the server as a connection:
+      `src/ai/box_route.py` (new), `src/ai/server_profiles.py` (new),
+      `src/ui/server_notice.py` (new), `src/ai/task_server.py`,
+      `src/ai/model_server.py`, `src/ai/task_model.py`,
+      `src/ai/voice_naming.py`, `src/ui/task_server_dialog.py`,
+      `src/ui/model_notice.py`, `src/ui/per_task_model_picker.py`,
+      `scripts/screen_harness.py`; `tests/test_server_as_connection.py`
+      (new), `tests/test_one_model_at_a_time.py` (one line); the L.2 brief,
+      the *What has changed* of L.3, L.4, L.6, L.7, 8.1b and 8.3, this file
+      and the README).
+- [ ] Commit round 88: L.3 (prompt size by the model:
+      `src/ai/model_profile.py` (new), `src/ai/chapter_analysis_agent.py`
+      (call lines), `src/ai/voice_naming.py`, `src/ai/submission_package.py`,
+      `src/ui/task_server_dialog.py`, `src/ui/scorecard_model_run.py`,
+      `src/ui/scorecard_widget.py`, `scripts/screen_harness.py`,
+      `docs/publishing/screens_baseline.json` (its notes only);
+      `tests/test_prompt_size_by_model.py` (new); the L.3 brief, the *What
+      has changed* of 8.3, L.4 and L.7, this file and the README).
+- [ ] Commit round 89: L.7 (every request fits its model:
+      `src/ai/context_budget.py` and `src/ai/chat_fit.py` (new),
+      `src/ai/llm_client.py`, `src/ai/task_server.py`,
+      `src/ai/server_profiles.py`, `src/ai/character_tests.py`,
+      `src/ai/character_interview.py`, `src/ai/proofread.py`,
+      `src/ai/editorial_letter.py`, `src/ai/chapter_digest.py`,
+      `src/ai/scene_tension.py`, `src/ui/task_server_dialog.py`,
+      `src/ui/interview_chat.py`; call lines in `src/ui/main_window.py`,
+      `src/ui/chapter_planner_widget.py` and `src/ui/plot/plot_manager.py`;
+      `tests/test_every_request_fits.py` (new); the L.7 brief, the *What has
+      changed* of L.4, L.6, L.5, 8.1b, 8.3, P.7 and C.10, this file and the
+      README).
+- [ ] Commit round 90: L.4 (a second reading: `src/ai/second_reading.py`
+      and `src/ui/second_reading_ui.py` (new), `src/ai/character_tests.py`,
+      `src/ui/tests_tab.py`, `src/ui/tests_cards.py`,
+      `src/ui/test_result_card.py`, `scripts/check_project_safety.py`,
+      `scripts/harness_tests_tab.py`, `scripts/screen_harness.py`,
+      `docs/publishing/screens_baseline.json` (its notes only);
+      `tests/test_second_reading.py` (new); the L.4 brief, the *What has
+      changed* of L.6, L.5 and 8.3, this file and the README).
+- [ ] Commit round 91: L.6 (before anything goes online:
+      `src/ai/own_machines.py` and `scripts/harness_online.py` (new),
+      `src/ai/llm_client.py`, `src/ai/task_server.py`, `src/ai/task_llm.py`,
+      `src/ai/default_models.py`, `src/ai/character_tests.py`,
+      `src/ai/second_reading.py`, `src/ai/model_profile.py`,
+      `src/ai/readiness.py`, `src/ui/project_kind_row.py`,
+      `src/ui/kind_words.py`, `src/ui/tests_tab.py`,
+      `src/ui/scorecard_model_run.py`, `src/ui/scorecard_widget.py`,
+      `scripts/check_project_safety.py`, `scripts/screen_harness.py`,
+      `docs/publishing/screens_baseline.json` (its notes only);
+      `tests/test_before_online.py` (new), `tests/test_any_task_on_any_model.py`
+      (the silent-server tests); the L.6 brief, the *What has changed* of
+      8.1b, 8.3, L.5, P.7 and C.10, this file and the README).
+- [ ] Commit round 92: S.2 (before the box pieces: `src/ai/task_server.py`,
+      `src/ai/context_budget.py`; `tests/run_guards.py` and
+      `tests/test_before_the_box.py` (new), `tests/conftest.py`,
+      `tests/test_server_as_connection.py` (one test); the S.2 brief, the
+      *What has changed* of 8.1b, 8.3, L.5, P.7 and C.10, this file and the
+      README).
+- [ ] Commit round 93: 8.1b (the job queue: `src/data/job_store.py`,
+      `src/ai/book_check_job.py`, `src/ui/job_queue.py`,
+      `scripts/harness_jobs.py` and `tests/test_job_queue.py` (new);
+      `tests/test_reader_engagement.py` (one test);
+      `src/ai/readiness.py` (`land`), `src/ai/own_machines.py`
+      (`for_project`), `src/ai/task_server.py` (`for_job`, `last_failure`,
+      `tasks_held`), `src/ai/box_route.py` (`number`, `elapsed`),
+      `src/ui/scorecard_widget.py`, `src/ui/main_window.py` (two call lines),
+      `scripts/screen_harness.py`, `scripts/check_project_safety.py`,
+      `tests/conftest.py`, `docs/publishing/screens_baseline.json`; the 8.1b
+      brief, the *What has changed* of 8.3, L.5, P.7 and C.10, this file and
+      the README).
+- [ ] Commit round 94: 8.3 (server prompts, measured:
+      `src/ai/model_profile.py` (`is_large`, `chapter_words`,
+      `WHOLE_CHAPTER`), `src/ai/story_read.py`, `src/ai/chapter_digest.py`,
+      `src/ai/scene_tension.py`; `scripts/measure_server_prompts.py`,
+      `tests/test_server_prompts.py`, `docs/publishing/server_prompts.md` and
+      `docs/publishing/server_prompts_runs/` (new); the 8.3 brief, the *What
+      has changed* of L.5, P.7 and C.10, this file and the README).
+- [ ] Commit round 95: L.5 (read once, used by all:
+      `src/ai/read_for_tests.py`, `src/ui/read_once_ui.py`,
+      `scripts/measure_read_once.py`, `tests/test_read_once.py` (new);
+      `src/data/job_store.py`, `src/ui/job_queue.py`,
+      `src/ui/scorecard_model_run.py`, `src/ui/scorecard_widget.py`,
+      `src/ai/character_tests.py`, `src/ai/character_prompts.py`,
+      `src/ai/chapter_digest.py`, `src/ai/who_knows.py`,
+      `src/ai/facts_check.py`, `src/ai/prompts_knows.py`,
+      `src/ai/prompts_facts.py`, `src/ui/tests_tab.py`,
+      `src/ui/tests_cards.py`, `scripts/check_project_safety.py`,
+      `scripts/harness_tests_tab.py`, `scripts/screen_harness.py`,
+      `scripts/score_character_tests.py`;
+      `docs/publishing/character_tests_scores.md`, the two
+      `server_prompts_runs/2026-11-30-read-once-*.json`; the L.5 brief, the
+      *What has changed* of P.7 and C.10, this file and the README).
+- [ ] Commit round 96: P.7 (reader's eye for the whole book:
+      `src/ai/reader_eye.py`, `src/ai/readiness_checks/reader.py`,
+      `scripts/harness_reader_eye.py`, `scripts/measure_reader_eye.py`,
+      `tests/test_reader_eye.py` (new); `src/ai/companion.py`,
+      `src/ai/readiness_checks/__init__.py`, `src/ai/readiness.py`,
+      `src/ai/editorial_letter.py`, `src/data/job_store.py`,
+      `src/ui/job_queue.py`, `src/ui/scorecard_model_run.py`,
+      `src/ui/scorecard_widget.py`, `src/ui/companion_panel.py`,
+      `src/ui/feedback_sources.py`, `scripts/screen_harness.py`,
+      `scripts/check_project_safety.py`; `tests/test_checks_by_kind.py` and
+      `tests/test_prompt_size_by_model.py` (one line each, see the Tests
+      line); the two `server_prompts_runs/2026-11-30-reader-eye-*.json`; the
+      P.7 brief, the *What has changed* of C.10, this file and the README).
+- [ ] Commit round 97: C.10 (relationships across the book:
+      `src/ai/relations.py`, `src/ai/prompts_relation.py`,
+      `src/ui/relation_page.py`, `scripts/harness_relations.py`,
+      `scripts/measure_relations.py`, `tests/test_relations.py` (new);
+      `src/ai/character_prompts.py`, `src/ai/character_tests.py`,
+      `src/data/answer_scores.py`, `src/data/job_store.py`,
+      `src/ui/job_queue.py`, `src/ui/characters_widget.py`,
+      `scripts/screen_harness.py`, `scripts/check_project_safety.py`;
+      `tests/test_prompt_size_by_model.py` (one line, see the Tests line);
+      the four `server_prompts_runs/2026-11-30-relations-*.json`;
+      `character_prompts.md` (prompt 14), `tests_tab.md`; the C.10 brief,
+      this file and the README).
+- [ ] Commit round 98: the try against the box (`src/ai/model_server.py`
+      (`_request`: a connection that never opens is "unreachable"),
+      `src/ai/task_server.py` (`known_names`; the stand-in named with its
+      address), `tests/test_box_try.py` (new); the Outcomes of V.6, L.1, L.2
+      and L.3, this file and the README).
 - [ ] For anything you reject, untick it in the README tracker and write why
       under the piece's *Review notes*.
 
@@ -8141,7 +9235,19 @@ Write each answer in the README under *Decisions*, or tell the session.
       (h) **The model's name on the box**, as `/v1/models` lists it, and
       the address: nothing to send me; they go in Settings ▸ Per-Task
       Models ▸ A server… when the box is on.
-
+      *Answered 29 Nov (later): "take the recommendations", and "lets
+      ensure we build the server components this round": (a) yes, a Book
+      check & long reads task; (b) yes, the book check falls back to the
+      default model; (c) one request at a time to the server; (d) no
+      online stand-in without asking (a local model or the plain result;
+      L.6 adds Keep this project on my own machines); (e) no wake-on-LAN
+      yet; (f) yes, one online model on the benchmark samples when 8.3
+      measures (8.3 asks which); (g)/(l) the order L.1, L.2, L.3, L.7,
+      L.4, L.6, then with the box on 8.1b, 8.3, L.5, P.7, C.10 and V.6's
+      try; (h) nothing to send; (i) the model setup inside the A server…
+      box; (j) both completions and /tasks, completions first; (k) read
+      in pieces and joined where the test can be joined, else the
+      opening and the close, said on the card.*
 - [ ] **K.1, keys in the keychain: four things (29 Nov, round 79).**
       (a) **The copies beside the settings files hold your keys in plain
       text** (`config.before-keychain-….json`, `ai_config.before-keychain-….json`;
@@ -8163,6 +9269,513 @@ Write each answer in the README under *Decisions*, or tell the session.
       back and forth. (d) **The launcher's own Settings window** does not
       start the move (the app's Settings does); after the move it saves a
       key to the keychain like Settings does. Recommended: as built.
+
+- [ ] **D.15: the Companion, tests apart from the chapter's details (29
+      Nov).** *Asked for 29 Nov: "the companion sidebar (not the planner
+      or feedback), is pretty cluttered. Tests and details run together
+      and are not well delineated. Lets plan to fix this".* The plan is
+      [the D.15 brief](pieces/138-D.15-the-companion-tests-apart-from-details.md)
+      (README decision 24); nothing is built. **What is wrong today:**
+      every test result is one block of text with only a blank line
+      between results; the Tests heading sits on top of Where you left
+      off and the rest; each result repeats its own explanation; Notes
+      as you write and Reader's eye keep a large empty box when they
+      have nothing. **Planned whatever you answer:** each result a
+      framed card (the test's name, a chip saying Scan, You or the
+      model, what was read and when, each finding on its own row with
+      Go to · Right · Not right at its end, one folded line of
+      explanation); older results fold to one line; empty sections give
+      their room back. (a) **How Tests is set apart.** Either a small
+      row of three views at the top of the Companion, **This chapter ·
+      Whole book · Tests (4)**, so only one group shows at a time and a
+      test run shows Tests; or one scroll as today with a "TESTS" line
+      and the cards below Whole book. The first raises the Companion's
+      inner tabs from 0 to 3 (no button or section is added); the second
+      changes no count. Recommended: the three views, since the scroll
+      is already eight sections long. (b) **How many results stay
+      open:** the newest open, the next two folded to a line, the rest
+      behind "Earlier ▸". Recommended: yes. (c) **Dismiss on a card
+      (✕)** takes it off the list; a stored reading stays stored.
+      Recommended: yes. (d) **One name.** The ribbon's button says
+      Details and the panel's tab says Companion, for the same place.
+      Call both Companion, both Details, or leave them? Recommended:
+      both **Companion** (the Feedback tab and the cards already say
+      "Open in the Companion"); it is a change of two words and waits
+      for your answer. (e) **When to build:** before the L pieces, since
+      it needs no model and you see it every day. Recommended: yes.
+      *Answered 29 Nov: "i'll take the recommendations". So: (a) the
+      three views, This chapter · Whole book · Tests (inner tabs 0 → 3,
+      agreed); (b) the newest open, two folded, the rest behind Earlier
+      ▸; (c) the ✕ on a card; (d) both called Companion (the ribbon's
+      Details button is renamed); (e) built next, before the L pieces.
+      All five are in the brief as settled.*
+
+- [ ] **D.16 to D.19: one side panel, with Chat in it (29 Nov).** *Asked
+      for 29 Nov: "for things like tests and the items in the review tab
+      of the write module, lets make those element appear in the
+      companion sidebar. Also, lets change the reference to the AI
+      sidebar in the top to Chat and the label of the sidebars expand
+      button from AI + O to Chat. Finally, have the chat roll into the
+      companion sidebar with its elements. Once that is done, we can
+      remove the separate sidebar ... The chapter outline tab in the AI +
+      O sidebar can be removed and rolled into planner as they do the
+      same thing".* Four pieces are written (README decision 25); nothing
+      is built. **D.16** the names: the toolbar's AI, the folded strip's
+      "A I + O", the tab and its title all say Chat. **D.17** the chapter
+      outline's beats (tick, edit, move, remove, ✨ help) go into
+      Planner ▸ Events, then the sidebar's outline tab goes. **D.18**
+      Chat becomes the fourth tab, Planner · Feedback · Companion · Chat,
+      then the separate sidebar goes; Ctrl+B and the toolbar's Chat open
+      it. **D.19** what the Review tab finds shows as cards in the
+      Companion. (a) **Chat beside the other screens.** The side panel
+      exists only on Write today, and the chat is used beside Plot,
+      Characters, World and Revise (and 🎤 Interview… opens it from a
+      character's page). So that nothing is lost, the plan shows the same
+      panel on those screens with **Chat alone**. Recommended: yes. The
+      other way is the chat on Write only, which removes it elsewhere.
+      (b) **Analyze's six single reports** (Promises, Prose, Characters,
+      Worldbuilding, Plot & pacing, Writing hints) take you to the
+      Critique today. Planned: they still run and are kept in the
+      Critique, but you stay on Write with the report's card in the
+      Companion and "Open in the Critique ▸" on it; **Critique this
+      chapter (all reports)** still opens the Critique. Recommended: yes.
+      (c) **Style issues panel… and Check consistency…** show their first
+      findings as a card, with the full panel or box one click from the
+      card (and still from the menu with Shift held). Recommended: yes.
+      (d) **The Companion's third view** (D.15's "Tests") will hold
+      Review's cards too: call it **Results**? Recommended: yes. (e)
+      **Order:** D.15, D.16, D.17, D.18, D.19, all before the L pieces.
+      Recommended: yes.
+      *Answered 29 Nov: "take the recommendations": (a) yes, the same
+      panel with Chat alone beside Plot, Characters, World and Revise;
+      (b) yes, the six single reports keep you on Write with a card and
+      Open in the Critique ▸; (c) yes, Style issues and Check
+      consistency as a card first; (d) yes, the third view is called
+      Results; (e) D.15, D.16, D.17, D.18, D.19, before the L pieces.*
+- [ ] **D.15, as built (29 Nov, round 80).** (a) **The blue line's own
+      button.** When the ribbon cannot be built (it never fails in the
+      tests), the old "Where you left off" line above the text comes back
+      with its button **Details / Hide details**. The ribbon's button says
+      Companion; this one was left as it was, since the brief named only
+      the ribbon's. Call it **Companion / Hide Companion** too?
+      Recommended: yes, in a small follow-up (two tests name it). (b) **A
+      model's card has no foot line.** A scan's card ends with "A scan; a
+      model reads this better · why ▸"; a model's card ends with its last
+      finding. A foot such as "Cydonia 24B's reading: a note until you
+      have scored it" would say what kind of result it is. Recommended:
+      leave it as built (one line fewer on every model card; the chip
+      already names the model). (c) **Companion opens This chapter.** The
+      ribbon's Companion opens the panel at Where you left off, as Details
+      did, even when you last chose Whole book or Tests; your choice is
+      kept for the chapters you open next. Recommended: as built.
+      *Answered 29 Nov: "i'll take the recommendations returned by D15":
+      (a) rename the fallback line's button Companion / Hide Companion
+      in a small follow-up; (b) leave model cards without a foot line;
+      (c) Companion opens This chapter, as built.*
+- [ ] **D.16, as built (29 Nov, round 81).** (a) **Ctrl+\\ does
+      nothing, and never has.** The folded strip's tooltip says "Show Chat
+      (Ctrl+\\)" and ▶ Hide's says "Collapse the sidebar (Ctrl+\\)", as
+      they did before, but no shortcut in the app uses that key; Ctrl+B
+      (View ▸ Toggle Chat) is the one that folds and opens the sidebar.
+      D.16 changes names only, so it was left. Recommended: D.18 binds
+      Ctrl+\\ to show and hide the side panel, as its brief plans, and
+      until then the tooltips stay as they are (a change of one key each
+      if you would rather they said Ctrl+B now). (b) **The Planner's own
+      🤖 AI Assistant ▶.** The Planner has its own folding conversation
+      about the chapter's plan (its main button when AI is set up). It is
+      not the sidebar, so it kept its name. Call it **🤖 Ask about the
+      plan ▶**, or **Chat** too? Recommended: leave it until D.17, which
+      moves the outline into the Planner and can name it with the rest
+      (two Chats on one screen would confuse).
+      *Answered 29 Nov: "take the recommendations": (a) D.18 binds
+      Ctrl+\\; (b) the Planner's own panel renamed in D.17 (done: "🤖 Ask
+      about the plan ▶").*
+- [ ] **D.17, as built (29 Nov, round 82).** (a) **The Planner's
+      conversation is now "🤖 Ask about the plan ▶"** (D.16 (b) above,
+      built as recommended). Keep it? Recommended: yes. (b) **🗑 Clear
+      (that conversation's) shows only while it is open**, so that the
+      Events tab's new 📝 Source adds no button (the Planner stays at 8).
+      Recommended: as built. (c) **A beat's text is its event's text
+      too.** Editing a card's text now also sets the event's short text
+      (`description`, which the Planner's assistant and the consistency
+      check read); before, the outline tab's edits left it as it was.
+      Recommended: as built. (d) **× now asks first** ("Delete beat?"),
+      as the Planner's 🗑 did; the outline tab removed without asking.
+      Recommended: as built. (e) **Where the chat lands an outline**
+      it now opens Write at Planner ▸ Events (it used to switch the
+      sidebar to the outline tab, which hid Chat; from Plot or
+      Characters it now takes you to Write). Recommended: as built; say
+      if you would rather it stayed on your screen with a line in the
+      status bar.
+- [ ] **D.18, as built (29 Nov, round 83).** (a) **Write opens without
+      Chat showing.** Before, the sidebar was open beside every screen
+      at start, Write included. Now on Write the chat is the side
+      panel's fourth tab, and the panel opens shut as it always did, so
+      Chat is one Ctrl+B away there (beside the other screens it is
+      open, as before). Recommended: as built; the other way opens
+      Write's panel at Chat every time a project opens. (b) **The
+      conversation is short at 1024 × 600 in Write's panel** (about 75
+      px until you drag its divider; about 105 px beside the other
+      screens, as in the sidebar), because the panel starts below the
+      group tabs. Recommended: a small follow-up that gives the
+      conversation the room when the window is short (folding the mode's
+      two description lines), since this piece was not to redesign the
+      chat. (c) **Ctrl+B on Write hides the whole side panel** when Chat
+      is showing (the brief's words); Ctrl+\\ and ◧ Panel do the same.
+      Recommended: as built. (d) **The tab says "Chat"**, plain like its
+      three neighbours (the sidebar's said "💬 Chat"; the chat's own
+      title still does). Recommended: as built. (e) **Narrow words in
+      Chat's head:** 📌 Remember → 📌 Keep and + Arc event → + Event when
+      the panel is at its narrowest. Recommended: as built; say if you
+      would rather other words.
+      *Answered 29 Nov: "take the recommendations": (a) keep "🤖 Ask
+      about the plan"; (b) to (e) as built.*
+- [ ] **D.19, as built (30 Nov, round 84).** (a) **Style issues panel…
+      was already in the Companion.** Since D.6 it opened Next fixes,
+      stepping through every style issue (the brief thought it opened a
+      panel of its own). As you answered (c), it now shows a card with the
+      first five in Results, the stepper one click away (Open the full
+      list ▸, or Shift on the entry). Keep the card first? Recommended:
+      yes, as built (the same as Check consistency…); the other way puts
+      the entry back to the stepper alone. (b) **Review's cards sit above
+      the Tests cards** in Results, not mixed by time, so a test run after
+      a report shows under the report's card. Recommended: as built (each
+      group keeps its own folding); say if you would rather have one list,
+      newest first. (c) **A kept report's card** (an Analyze report from an
+      earlier session, shown folded when the chapter opens) has only what
+      the Critique's history keeps: its major and minor findings, the time
+      and whether a model made it (the chip says "A model", not its name),
+      and it counts as current while the chapter has the same number of
+      words. Recommended: as built; a fuller card would need the history
+      to keep more, a change to a stored file and its own piece. (d)
+      **Right · Not right** shows on a card only where the Critique has it
+      (M.2's lines); the 👍 / 👎 training ratings stay in the Critique.
+      Recommended: as built.
+- [ ] **D.20, as built (30 Nov, round 85).** (a) **A change to the text
+      that lands while you are beside another screen shows Write.** Go
+      to, Accept, Insert and Read it aloud take you to Write first, as the
+      brief asks; the same guard also catches a Chat reply in Writer mode
+      or long-form drafting that writes into the chapter while you are
+      beside Characters (before, the hidden chapter changed out of
+      sight). Recommended: as built (text never changes where you cannot
+      see it); the other way limits it to the panel's own buttons. (b)
+      **One "tab last used".** The panel is one panel, so a tab chosen
+      beside Characters is the one Write's panel shows next, and the
+      other way round. Recommended: as built (the brief's words). (c)
+      **Change ▾ lists the manuscript open in Write**, not its novellas;
+      a novella's chapter is opened from Write's list (then Change ▾ lists
+      that novella). Recommended: as built; a submenu per novella in a
+      small follow-up if you want it. (d) **The chapter picked with Change
+      ▾ is opened in Write too** (one panel, one chapter: Write shows it
+      when you go back). Recommended: as built. (e) **The panel beside the
+      screens is 340 px at its narrowest** (Chat alone was 300), so the
+      Planner never scrolls sideways; at 1024 × 600 Plot, Characters,
+      World and Revise get 680 px (they need 477). Recommended: as built.
+      (f) **With no chapter open, the Companion is a Companion with no
+      chapter**, on Whole book (This chapter and Results greyed), the
+      only one until a chapter opens. Recommended: as built.
+- [ ] **L.1, as built (30 Nov, round 86).** (a) **"AI turned off" and a
+      task's model.** With AI turned off in Settings, the places that
+      checked it first (the Assistant, long-form writing, insert here,
+      Video Studio, the world-word window, Personality) still give no
+      model even when their task has one; the Critique, the book check,
+      the Tests tab and the rest never checked it and still use their
+      task's model. Should "off" stop every model, whatever the task?
+      Recommended: yes, in a small follow-up (one check in
+      `task_model.for_task`), since "off" should mean off. (b) **A
+      server's stand-in is, for now, what each feature used before**,
+      which can be your online default; your answer (d) (never online
+      without asking) is built in L.6. Recommended: as planned. (c) **The
+      Rephrase window's two choices.** With a Writing model set, the first
+      choice ("Cloud LLM") now names it and uses it; **Local SLM** still
+      uses AI Settings' local model. Recommended: as built; say if you
+      would rather the first choice keep its old words. (d) **Also use for
+      from the Critique tab's own picker** writes the ticked tasks to the
+      settings at once (that picker saves at once); in Settings they are
+      saved with Save. Recommended: as built. (e) **The project's search
+      index** still builds its embedding client from your default cloud
+      provider: it is not a writing task. Recommended: leave it.
+- [ ] **L.2, as built (30 Nov, round 87).** (a) **Can `/tasks` take a JSON
+      body?** Today it takes the question in the address, so the app sends
+      it only short questions (up to about 7,000 characters) and sends
+      longer ones by completions. If the box took `{"prompt", "model",
+      "system", "max_tokens"}` as JSON (FastAPI: a request body), the app
+      would use it by itself (it reads `/openapi.json`), and the overnight
+      job (8.1b) could leave whole chapters on the box with the app closed.
+      Recommended: add the JSON body on the box before 8.1b; until then,
+      Book check & long reads on port 4000. (b) **A way to drop a task.**
+      A task still running at its time limit (an unknown model name stays
+      "running" for ever) is treated as failed but keeps running on the
+      box: it has no route to drop one. Recommended: a `DELETE
+      /tasks/{job_id}` on the box; the app uses it when `/openapi.json`
+      lists it. (c) **The context size.** LiteLLM reports none, so Test
+      says "not reported" and L.3's Automatic cannot use it. Recommended:
+      type the context size into LiteLLM's model settings
+      (`max_input_tokens`; the app reads `/model/info`), or tell me the
+      figure and L.3 offers a field for it. (d) **"Last answered"** is in
+      the tooltip of a task's "Server: …" entry and in the box, not in the
+      row's own words (they would widen Settings' rows). Recommended: as
+      built. (e) **Test asks the chosen model only** (four short requests);
+      the other names keep the starting values until you choose one and
+      Test. Recommended: as built; fast and coder are quick to test.
+- [ ] **L.3, as built (30 Nov, round 88).** (a) **`critic` on Large.** Your
+      box names its models by role and reports no context, so Automatic
+      finds nothing and says "Automatic: standard". Large asks for nothing
+      new until 8.3, so setting it now changes nothing today and is ready
+      for 8.3. Recommended: set critic to Large in the A server… box; set
+      fast to Compact only if it is a small model (which model is fast?).
+      (b) **An online model's name is not read.** A small model reached
+      online (a Llama 8B through Hugging Face, say) still gets the standard
+      prompts, because reading its name would change what an existing setup
+      sends with nothing changed by you (rule 11). Recommended: read it too,
+      in a small follow-up, so a small online model gets the compact prompts
+      as a small one on your server does; say no to keep online models as
+      they are. (c) **A server you have never tested** is sized as before
+      (standard) even when its name says small: the name and context are
+      read once you press Test or set its models up, the same line L.2 drew
+      for every setting. Recommended: as built. (d) **The context field**
+      (L.2's (c)): not added; Prompt size is the simpler choice for the
+      prompt's size, and the figure matters for L.7's budget. Recommended:
+      add it with L.7 if LiteLLM's `max_input_tokens` is not set. (e) **The
+      estimate's time** still uses rough seconds per request (15 to 45 on
+      this computer or a server, 3 to 8 online); your box's measured speed
+      (30 tokens a second written, 421 read) could give a truer figure.
+      Recommended: yes, in a small follow-up. (f) **The thresholds**: under
+      40B compact, 100B and over large, a context under 16,000 tokens
+      compact. Recommended: as built until 8.3 measures.
+- [ ] **L.7, as built (30 Nov, round 89).** (a) **The Context for your
+      box.** LiteLLM reports none, so on your box nothing is fitted yet (a
+      guess never shortens or refuses a request). Recommended: type the
+      context llama.cpp was started with (`-c` / `n_ctx`, per model) into
+      A server… ▸ each model ▸ Context, or set `max_input_tokens` in
+      LiteLLM's model settings and press Test; tell me the figures if you
+      would like them checked. (b) **A model whose context is not known**
+      (a model trained in the Training Studio, a Hugging Face model online,
+      your box until (a)) is sent as before. The app could use a careful
+      figure by prompt size (8,192 compact, 16,384 standard, 32,768 large)
+      and shorten on it. Recommended: no until 8.3 measures; a guess would
+      change requests that work today. (c) **The chats' fixed sizes** (the
+      Assistant's 12 turns, the planner's 12,000 and Plot's 16,000
+      characters) are kept, and a chat is shortened further only when it
+      does not fit. Retiring them would let a large model keep more of a
+      long chat word for word, but changes what a long chat sends today.
+      Recommended: yes, in a small follow-up after you have tried this
+      round. (d) **The part that does not change first** in every prompt
+      (instructions, cards and facts before the passage, so llama.cpp reads
+      less the second time): not done, since it changes the text of every
+      prompt. Recommended: in 8.3, measured on the box. (e) **The
+      Critique's reports and the other fixed cuts** rely on the last guard:
+      too long, their earlier turns and reply are shortened, else the plain
+      sentence. Recommended: as built; give a report its own way to shrink
+      if you see the sentence with a small model. (f) **"What was sent ▸"**
+      is a line (in the chats, under an interview answer, in the card's
+      heading, in the letter's note), not a new fold-out on cards.
+      Recommended: as built (no new control).
+- [ ] **L.4, as built (30 Nov, round 90).** (a) **Thinking on a reading.**
+      Checked on your box with no setup, `fast` spent the Emotion reading's
+      700 tokens thinking (asked twice) and gave no answer; with Always off
+      it answered in 5.5 s. L.2 turns thinking off only for questions of 400
+      tokens or fewer. Recommended: tick **Always off (long reads too)** for
+      `fast` in A server… (and for `critic` if you see the same); 8.3 can
+      measure whether thinking helps a reading. (b) **Readings made before
+      this round with Change…** (one test, the same words, two models) now
+      share one card too. Recommended: as built (it is what "both are kept,
+      the larger shown first" says). (c) **A second reading never has a
+      stand-in**: if the server does not answer, you get one sentence, not a
+      reading by another model. Recommended: as built (you chose that
+      model). (d) **Ask another model ▾ on Review's cards** (an Analyze ▾
+      report) is not built (the brief). Recommended: not until you ask; the
+      Critique's own picker already runs a report again with another model.
+- [ ] **L.6, as built (30 Nov, round 91).** (a) **Where the tick lives.**
+      There is no Project ▸ Properties; the tick is where the project's
+      kind is set (Revise ▸ Prose Profile ▸ Project Targets, under the
+      Kind), which adds no count. Recommended: as built; say if it should
+      also be offered in the New project box. (b) **The model at home** for
+      a kept project is General chat / lookup's model when that is on this
+      computer or your box, else AI Settings' local model (when local models
+      are on). A task's own box (Critique on `critic`, say) is not borrowed
+      for other tasks. Recommended: as built; set General to the box if you
+      want the box to answer for a kept project. (c) **No online stand-in,
+      ticked or not** (your answer (d)): with only an online key and the box
+      off, a task on the box now gives the plain result instead of Claude's
+      answer. Recommended: as built. (d) **A server outside your home
+      network** (a rented machine at a public address) counts as online:
+      passed over for a kept project, listed "(online)" in Ask another
+      model ▾. Recommended: as built; if you use one you trust, say so and
+      the A server… box can get a "this server is mine" tick. (e) **The
+      letter asks every time** it is written on an online model (the book
+      check's own box already asked before each run). Recommended: as
+      built. (f) **Background judging** ("Also judge changed chapters in
+      the background") on an online model says its size once, in that box;
+      the later quiet runs ask nothing. Recommended: as built; untick it if
+      you would rather be asked each time. (g) **"AI turned off"** (L.1's
+      (a)) is unchanged here. (h) **A background run still going when you
+      open another project** reads the tick of the project open at the
+      moment it sends. Recommended: 8.1b carries each job's own project's
+      tick (noted in its brief).
+- [ ] **S.2, as built (30 Nov, round 92).** (a) **"Always on" for
+      thinking.** The A server… box has two ticks ("Thinking can be turned
+      off", "Always off"), no Always on. S.2 reads Always on as: Test saw
+      the model think, and "Thinking can be turned off" is clear; such a
+      model is never asked again with thinking off after an empty answer.
+      Recommended: as built (no new control); say if you want a third
+      choice, Thinking: Automatic · Always on · Always off, in place of the
+      two ticks. (b) **The two flaky tests and the worker abort** were not
+      reproduced (6 group runs and the full suite passed). The likely
+      causes are written in S.2's *Outcome*: the Companion's notice keeps
+      the newest window's sender, and Python's collector may free an old
+      widget on the grammar worker's thread while LanguageTool starts.
+      Recommended: leave them until they show again; the next time one
+      fails, its worker's earlier tests are the place to look. (c) **The
+      two old LanguageTool servers** (68799 and 69480, started 04:18 and
+      04:21, parent gone) could not be stopped from a session. Recommended:
+      stop them yourself (`kill 68799 69480`); new ones are stopped by S.2.
+
+- [ ] **8.1b, as built (30 Nov, round 93).** (a) **The request in hand at
+      Pause, quit or a project switch.** Pause lets it finish and keeps its
+      chapter (design §9); quitting lets it finish too if the app is still
+      running, else that chapter is judged again next time; after a project
+      switch its result is dropped (rule 15: the project is no longer the
+      open one). Recommended: as built. (b) **A chapter edited while the job
+      reads it** is dropped and left to judge; the job does not go round
+      again for it (the next check, or the background option, does).
+      Recommended: as built; say if a finished job should take one more
+      pass over chapters changed meanwhile. (c) **The overnight job on
+      `/tasks`.** The box still takes the question in the address, so a
+      chapter-sized question goes by completions (port 4000), and that
+      request is lost if the app quits mid-request (the chapter is asked
+      again next time); short questions on port 8000 keep their task number
+      in the job file and are fetched after a restart. Recommended: as L.2's
+      (a): a JSON body on `/tasks`; then point Book check & long reads at
+      port 8000 if you want the box to work on with the app closed. (d)
+      **"Waits its turn"** is a sixth state (`queued`) beside 8.1a's five.
+      Recommended: as built. (e) **A model busy in another program** (M.1)
+      during a job makes it wait and retry like a server that went away;
+      Cancel on the wait pauses it ("You cancelled the wait for the
+      model"). Recommended: as built. (f) **The Critique's "Stop"** still
+      reads Stop when no job runner is there (only inside tests and the
+      harness); in the app it is Pause / Resume. Recommended: as built.
+
+- [ ] **8.3, as built (30 Nov, round 94).** (a) **Thinking on the box.**
+      Measured: thinking off is better for short answers and long reads
+      alike (with it on, 9 of 21 readings were unreadable or cut off, every
+      long read spent its allowance thinking, and each took 30 to 140 s in
+      place of 2 to 30). The app's default leaves thinking on for any
+      question over 400 tokens (L.2), which is where it does the most harm.
+      Recommended: tick **Always off** for `critic`, `fast` and `coder` in
+      the A server… box (your setting; the app's default is not changed, by
+      rule 11). Say if the default itself should become "off for all" for
+      a model Test sees thinking. (b) **Prompt size Large for `critic`**:
+      the large prompts now exist (the whole chapter in the story read, the
+      outline and tension). Recommended: set it (it was recommended in
+      L.3's question, and is what the measurements used). (c) **Which
+      online model, and how its key is given, for the third measurement**
+      ("L.1 to L.6" (f) said yes to one). Not measured: the session may not
+      touch the keychain. Recommended: Claude Sonnet (the strongest reader
+      the app already names), its key in a file of your own read from
+      standard input by `scripts/measure_server_prompts.py --online
+      claude:<model> … --key-stdin < <file>` (the command is in
+      `server_prompts.md` §4; about 250 requests), run by you or by the next session once you say
+      which. (d) **`critic`, `coder` and `fast` look like one model**: the
+      same speed and nearly the same answers. Recommended: if they are, use
+      one name everywhere (`critic`); if `fast` is meant to be a smaller,
+      quicker model, it is not answering faster today. (e) **More false
+      notes on long chapters**: on the long samples the story read raised
+      19 findings on two clean books, the same with 3,500 words or the whole
+      chapter (Gemma 4: 9). Recommended: as built; your Right · Not right
+      will show whether the box's notes on your chapters hold up (M.2 keeps
+      them notes until scored at 4 in 5). (f) **Box time** was about 2 h 35
+      min, over the 2 hours, because thinking-on requests were so slow.
+      Recommended: nothing; noted.
+
+- [ ] **L.5, as built (30 Nov, round 95).** (a) **The "From an earlier
+      reading" block is off.** Gemma 4 given the box's outline and facts of
+      the chapter did worse on the samples (Who knows what: 11 of 25 known
+      facts right, against 14 without; Check against the facts: 17 of 20
+      found, against 20, though false notes fell from 8 to 4). The samples
+      are one short scene each, so the block only repeated what Gemma
+      already had; it is meant for long chapters whose scenes the compact
+      prompt cuts to 600 words. Recommended: leave it off; measure it once
+      on long chapters (a sample set of chapters over 3,000 words would be
+      needed: say if one should be written), and turn it on only where it
+      scores at least as well. (b) **The book's readings are shown when a
+      test is pressed, not as cards when a chapter opens** (12 to 20 a
+      chapter would bury your own). Recommended: as built; say if you want
+      a "Readings from the book (14)" line instead. (c) **The tick is
+      remembered** once ticked, so the next check reads for the Tests tab
+      too. Recommended: as built. (d) **Which model's reading is "current"
+      for skipping** is per model: running the read on `fast` after `critic`
+      reads every chapter again (both kept). Recommended: as built.
+
+- [ ] **P.7, as built (30 Nov, round 96).** (a) **The reader's eye is a
+      tick of its own, not part of the book check.** Inside the check it
+      would add a request a chapter to every check and to the background
+      option's quiet runs without asking. Recommended: as built; say if one
+      Start should always read it. (b) **Reader's pull stays on the
+      chapter's outline.** The old build notes said the new reading could
+      become its source; it would then need a second request for the same
+      figure, and the two could disagree. Recommended: as built (Reader's
+      pull from the outline, the places from the reader's eye). (c) **The
+      box's estimate does not count the reader's requests** (one a chapter;
+      the tick's tooltip says so), and the online line ("This sends all 31
+      chapters… in about 217 requests") counts the check's only.
+      Recommended: add them to both when ticked, in a small later change;
+      say if you want it. (d) **The measurement is small**: four invented
+      chapters of about 200 words with planted hooks and a planted dull
+      stretch, 4 of 4 on the box and on Gemma 4. It shows the reading lands
+      on the right places, not how often a real quiet stretch is found.
+      Recommended: try it on a project (section 1) and use Right · Not right
+      on the Companion's notes; the row stays information (decision 3) until
+      something scores it. (e) **The Companion now shows a kept reading
+      first** in place of asking again; Read again asks. Recommended: as
+      built (rule L5).
+
+- [ ] **C.10, as built (30 Nov, round 97).** (a) **No reading across
+      the book as a whole.** Each shared chapter is read on its own (that
+      chapter, the two cards and its Who knows what lines, nothing else);
+      the turns are found by joining those readings (the model's own "what
+      changes" and any measure that moves by two or more). A last request
+      with every chapter's reading could name the arc in its own words, but
+      it would be asked again whenever any chapter changes, and C.3's kept
+      emotional arcs are not sent either (the brief's test: only the
+      chapter, the cards and its C.9 lines). Recommended: as built; say if
+      you want a one-paragraph summary of the arc as a later small change.
+      (b) **A model on this computer or online is offered**, with the
+      number of chapters and a rough time (online asks first, and a project
+      kept on your machines never reaches it). The brief recommended
+      leaving it off until the server arrived; the server is here, and the
+      choice is yours each time. Recommended: as built; say if it should
+      be the server only. (c) **"Against your notes" read a betrayal as
+      going against a note** once on each model in the measurement (she
+      "trusts him more than her family", then leaves him when he betrays
+      her). The prompt asks for actions against the notes "not a change the
+      story itself has caused". Recommended: as built; they are the model's
+      notes with Right · Not right, so your answers score it (M.2).
+      (d) **The measurement is small**: two invented four-chapter books with
+      a planted betrayal and a planted contradiction; the box found both in
+      2 of 2, Gemma 4 the turn 2 of 2 and the contradiction 2 of 2 but not
+      the fall in trust (it marked trust "not shown"). Recommended: try it
+      on a pair you know well (section 1).
+- [ ] **The try against the box (30 Nov, round 98).** (a) **"Dialogue fits
+      the speaker" cannot judge without the voices.** The scan flagged the
+      planted line (Tom speaking exactly like Margaret) and one false one;
+      the box cleared both ("Pedantic phrasing suits Tom"), because the
+      judging prompt shows only the flagged line, not how each speaker
+      usually talks. Recommended: a small piece that adds two or three of
+      each speaker's usual lines to that check's judging request, measured
+      on Gemma 4 and the box before it is switched on; until then the scan's
+      flags on this check are best read with the model's clearing as a note.
+      (b) **The box's context is not known until a request is refused.**
+      LiteLLM reports none, so the app assumes 16,384 tokens for `fast`
+      (32,768 when set to Large) until the box refuses a request and names
+      49,152 (8.3). Recommended: type 49,152 in each box model's **Context**
+      field in the A server… box (no code change). (c) **A voice job with
+      nothing to stand in** (the box off, Writing & rephrasing on Gemma 4
+      not in memory) writes nothing in the background and says "No other
+      model is set up to stand in", though Gemma 4 is set up (it is only not
+      loaded, on purpose). Recommended: leave the behaviour; the words could
+      say "Gemma 4 is not loaded, so nothing was written" in a later small
+      change.
 
 ## 4. For every piece from here on
 
@@ -8235,7 +9848,7 @@ The routine from the README, as a checklist:
 - [x] [V.4](pieces/42-V.4-suggestions-learn-from-the-same-voice.md) Suggestions learn from the same voice — built, for review (the real gate needs a model)
 - [x] [V.5](pieces/43-V.5-manage-ratings-by-voice.md) Manage ratings by voice — built, for review (Training Studio ▸ Browse rows ▸ "rated rewrites, by voice")
 - [x] [V.3](pieces/41-V.3-a-model-names-and-refines-the-groups.md) A model names and refines the groups — built, for review (untried with a real model)
-- [x] [V.6](pieces/57b-V.6-voice-profiling-model.md) Voice profiling's own model (any task on its own server) — built 28 Nov, round 38, for review (section 1, "Voice profiling's own model (V.6)"; untried with a real server)
+- [x] [V.6](pieces/57b-V.6-voice-profiling-model.md) Voice profiling's own model (any task on its own server) — built 28 Nov, round 38, for review (section 1, "Voice profiling's own model (V.6)"); tried against the box 30 Nov (round 98)
 
 **D2. The writing habit** (no model needed)
 - [x] [H.1](pieces/67-H.1-the-writing-habit.md) Daily and weekly goals, a streak shared across projects (cutting and revising count), a nudge to move on that you can turn off — built, for review
@@ -8250,9 +9863,9 @@ The routine from the README, as a checklist:
 
 **F. When the server is connected**
 - [x] [8.1a](pieces/63-8.1a-job-queue-design.md) Job queue: design — written and reviewed 26 Nov; the eight questions answered as recommended (README decision 17). 8.1b can start once the server is connected.
-- [ ] [8.1b](pieces/64-8.1b-job-queue-build.md) Job queue: build
-- [ ] [P.7](pieces/37-P.7-reader-s-eye-for-the-whole-book.md) Reader's eye for the whole book
-- [ ] [8.3](pieces/66-8.3-server-prompts.md) Server prompts
+- [x] [8.1b](pieces/64-8.1b-job-queue-build.md) Job queue: build — built 30 Nov (round 93), for review; checked once on the box
+- [x] [P.7](pieces/37-P.7-reader-s-eye-for-the-whole-book.md) Reader's eye for the whole book — built 30 Nov (round 96), for review; measured once on the box and Gemma 4 (invented chapters)
+- [x] [8.3](pieces/66-8.3-server-prompts.md) Server prompts — built 30 Nov (round 94), for review; measured on the box and Gemma 4 (`server_prompts.md`); the online model waits for section 3
 
 **G. Optional and loose ends**
 - ~~[P.1](pieces/38-P.1-side-by-side-comparison.md) Side-by-side comparison~~ dropped (decision 6, 24 Nov)
@@ -8312,7 +9925,7 @@ Build order, with S.1, M.1 and M.2 placed among them: the README's [What is left
 - [x] [C.7](pieces/119-C.7-wants-and-subtext.md) Wants and subtext — built 29 Nov (round 67), for review: 🎬 Scene ▾ ▸ Wants and subtext on the highlight or the exchange at the cursor; without a model the speakers' goals and what the text shows (unanswered questions, changes of subject, lines that trail off); prompt 11, one line per speaker beside their goal, the turn, the "no subtext" note; hidden in a true story; Cydonia 24B (compact) want right 21 of 30; no count rises
 - [x] [C.8](pieces/120-C.8-tone.md) Tone — built 29 Nov (round 68), for review: 🎬 Scene ▾ ▸ Tone (first) on the highlight or the scene at the cursor, for every kind (a true story's 📄 Passage ▾); the scan (tone words in the narration and the rhythm; 22 of 25 passages written for it) or, below the bar, the plan and the rhythm; prompt 12 blind to the plan, the strip of where it turns; your plan's Tone beside it as a note; the characters' Emotion beside it as information; Cydonia 24B (compact) tone right 23 of 25, turns said too often (16 of 20 with none); no count rises
 - [x] [C.9](pieces/121-C.9-who-knows-what.md) Who knows what, and what they assume — built 29 Nov (round 69), for review: 🎬 Scene ▾ ▸ Who knows what below a line "this chapter", on the whole chapter; per character May know, Told, Wasn't there (with who was there), your notes, and the scan's Speaks of it (3 of 6 planted lines, none false); prompt 13 in its own module, registered in the one registry; Knows · Doesn't know · Assumes, Too soon, the reader's irony; ＋ Note who knows… into story memory; on a character's page too; C.2's interview narrowed to what they were there for or told; no count rises
-- [ ] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (asked for 28 Nov; needs the remote server: after 8.1b and 8.3)
+- [x] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book — built 30 Nov (round 97), for review: 🤝 How they see ▸ on a character's page; what the text shows in every tier; a job reads each shared chapter (prompt 14) and keeps it per pair; how each sees the other, where it turns, notes against your notes; measured once on the box and Gemma 4 (invented chapters); no count rises
 
 **Eight more tests** (asked for 28 Nov; README decision 22; each needs C.1; before G.19)
 - [x] [C.11](pieces/123-C.11-senses.md) Senses — built 29 Nov (round 71), for review: 🎬 Scene ▾ ▸ Senses (📄 Passage ▾ in a true story) on the highlight or the scene at the cursor; in the narration, a bar per sense (sentences that use it, of how many), never used here, the paragraphs' strip, the words with Go to; Compare with the whole manuscript, when asked, in memory only; with a model, prompt 21 takes figures of speech out of the counts; information, no note; nothing stored in any tier; no count rises
@@ -8324,14 +9937,26 @@ Build order, with S.1, M.1 and M.2 placed among them: the README's [What is left
 - [x] [C.17](pieces/129-C.17-reader-engagement.md) Reader engagement, on a passage — built 29 Nov (round 76), for review: 👁 Reader ▾ ▸ Reader engagement on the highlight or the scene at the cursor; where a reader may drift (the Opening pages' and the Overly descriptive scans, each shown at two in five; 4 of 9 marked drifts found) and what the text shows; prompt 19 in its own module (held, drifted, skimmed; Best; Lost me; Pull); the book check's pull beside when current; one reader's view on every card; Copy for a reader; Open Reader's pull; nothing toward readiness; no count rises
 - [x] [C.18](pieces/130-C.18-setups-and-payoffs.md) Setups and payoffs, on a passage — built 29 Nov (round 77), for review: 👁 Reader ▾ ▸ Setups and payoffs on the highlight or the scene at the cursor; the scan of names and things followed through the other chapters (Returns here 12 of 15, Comes back later 7 of 7 shown; Only here 3 of 15, not shown); the book check's outline of these words shown with no call when current; prompt 20 in its own module (Sets up, Pays off) with the earlier setups the book check has not seen paid off; the app looks ahead (returns in chapter N, or a question with Meant); G.18's promises in a series; Open Setups never paid off; nothing toward readiness; no count rises
 
-**The server and larger models** (asked for 29 Nov; README decision 23; [larger_models.md](larger_models.md); waiting for your answer to "L.1 to L.6" in section 3)
-- [ ] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any model (no real server needed)
-- [ ] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as a connection (no real server needed)
-- [ ] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by the model, not the place (no real server needed)
-- [ ] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every request fits its model (no real server needed; asked for 29 Nov)
-- [ ] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (no real server needed)
-- [ ] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before anything goes online (no server needed)
-- [ ] [L.5](pieces/135-L.5-read-once-used-by-all.md) Read once, used by all (needs the remote server: after 8.1b)
+**The server and larger models** (asked for 29 Nov; README decision 23; [larger_models.md](larger_models.md); "L.1 to L.6" answered 29 Nov: the recommendations)
+- [x] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any model (no real server needed) — built 30 Nov (round 86), for review
+- [x] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as a connection (no real server needed) — built 30 Nov (round 87), for review; checked once on the box
+- [x] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by the model, not the place (no real server needed) — built 30 Nov (round 88), for review
+- [x] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every request fits its model (no real server needed; asked for 29 Nov) — built 30 Nov (round 89), for review
+- [x] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (no real server needed) — built 30 Nov (round 90), for review; checked once on the box
+- [x] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before anything goes online (no server needed) — built 30 Nov (round 91), for review
+- [x] [L.5](pieces/135-L.5-read-once-used-by-all.md) Read once, used by all — built 30 Nov (round 95), for review; measured once on the box and Gemma 4; the prompt block is off (section 3)
+- [x] The try of [V.6](pieces/57b-V.6-voice-profiling-model.md) and [L.1](pieces/131-L.1-any-task-on-any-model.md) to [L.3](pieces/133-L.3-prompt-size-by-the-model.md) against the box — tried 30 Nov (round 98), for review: the voice jobs, tasks through `task_model`, Test, a `/tasks` number across a restart and Prompt size on the real box; three small fixes (see each brief's "Tried against the box")
+
+**The Companion** (asked for 29 Nov; README decision 24, settled 29 Nov; the next piece to build)
+- [x] [D.15](pieces/138-D.15-the-companion-tests-apart-from-details.md) The Companion: tests apart from the chapter's details (no model needed; built 29 Nov, round 80)
+- [x] [D.16](pieces/139-D.16-the-ai-sidebar-is-called-chat.md) The AI sidebar is called Chat (asked for 29 Nov; decision 25; built 29 Nov, round 81)
+- [x] [D.17](pieces/140-D.17-the-chapter-outline-lives-in-the-planner.md) The chapter outline lives in the Planner (asked for 29 Nov; decision 25; built 29 Nov, round 82)
+- [x] [D.18](pieces/141-D.18-chat-joins-the-side-panel.md) Chat joins the side panel, and the separate sidebar goes (asked for 29 Nov; decision 25; built 29 Nov, round 83)
+- [x] [D.19](pieces/142-D.19-reviews-results-in-the-companion.md) Review's results in the Companion (asked for 29 Nov; decision 25; built 30 Nov, round 84)
+
+- [x] [D.20](pieces/143-D.20-the-companion-beside-chat-on-every-screen.md) The whole side panel (Planner · Feedback · Companion · Chat) on every screen (asked for 30 Nov; after D.19, before the L pieces; built 30 Nov, round 85)
+
+- [x] [S.2](pieces/144-S.2-before-the-box-pieces.md) Before the box pieces: three fixes (written 30 Nov from L.4 and L.6's findings) — built 30 Nov (round 92), for review; checked once on the box
 
 ## 6. Finished when
 

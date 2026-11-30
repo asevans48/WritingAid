@@ -2,7 +2,8 @@
 
 The plan comes first: without AI, "+ Add" (a chapter event) is the main
 button. With AI set up, the conversation is the centrepiece, so
-"🤖 AI Assistant" is the main button instead. Checked each time the
+"🤖 Ask about the plan" (the Planner's own conversation, named so in
+D.17) is the main button instead. Checked each time the
 Planner is shown, so turning AI on or off in Settings is followed.
 Colour only: both buttons keep their size, text and behaviour.
 """

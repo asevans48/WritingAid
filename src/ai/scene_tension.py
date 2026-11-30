@@ -67,10 +67,10 @@ def ask(scenes: int) -> str:
 
 
 def build_prompt(chapter: Any, text: str, spans: Sequence[Tuple[int, int]],
-                 compact: bool = False) -> str:
+                 compact: bool = False, cap: Optional[int] = None) -> str:
     """The chapter with its scenes numbered; a long chapter is cut evenly,
     so every scene keeps its start."""
-    cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
+    cap = cap or (MAX_WORDS_COMPACT if compact else MAX_WORDS)
     total = sum(len(text[s:e].split()) for s, e in spans) or 1
     parts = []
     for n, (s, e) in enumerate(spans, 1):
@@ -151,8 +151,14 @@ def rate_chapter(llm: Any, chapter: Any, text: str, compact: bool = False,
     spans = split_scenes(text, marks)
     if not spans:
         raise RuntimeError("the chapter is empty")
-    reply = llm.generate_text(build_prompt(chapter, text, spans, compact), SYSTEM,
-                              max_tokens=120 + 40 * len(spans), temperature=temperature) or ""
+    from src.ai import context_budget          # L.7: fewer words only when they don't fit
+    from src.ai.model_profile import chapter_words   # 8.3: the whole chapter when large
+    allow = 120 + 40 * len(spans)
+    prompt, _cap = context_budget.shrink_size(
+        llm, lambda n: build_prompt(chapter, text, spans, compact, cap=n), SYSTEM,
+        chapter_words(llm, compact, MAX_WORDS_COMPACT, MAX_WORDS), allow, least=40 * len(spans),
+        actual=sum(len(text[s:e].split()) for s, e in spans))
+    reply = llm.generate_text(prompt, SYSTEM, max_tokens=allow, temperature=temperature) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     try:

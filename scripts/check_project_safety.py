@@ -15,7 +15,8 @@ saves from the window, and checks the copy is unchanged
 
 The files kept beside the project (``<project>.kind.json``,
 ``.sources.json``, ``.submission.json``, ``.final_sweep.json``,
-``.improve_notes.json``, ``.readers.json``, ``.readiness.json``) are read, loaded as the app
+``.improve_notes.json``, ``.readers.json``, ``.readiness.json``, ``.private.json``,
+``.jobs.json``) are read, loaded as the app
 loads them, and must come through open and save unchanged; the
 ``<project>_video_studio`` folder is listed (never read) and must be left
 as it was. A project of any kind (Novel, Video series, Podcast, Editorial
@@ -298,6 +299,9 @@ SIDE_FILES = (
     ("improve_notes", "improve_notes.json (the Improve window's notes)"),
     ("readers", "readers.json (readers' comments, G.17)"),
     ("readiness", "readiness.json (the scorecard's results)"),
+    ("private", "private.json (Keep this project on my own machines, L.6)"),
+    ("jobs", "jobs.json (the book check's jobs, L.5's read for the Tests tab, P.7's "
+             "reader's eye and C.10's relationship reads: how each stands, 8.1b)"),
 )
 
 
@@ -320,6 +324,12 @@ def _side_loader(name: str):
     if name == "readers":
         from src.data import reader_notes
         return reader_notes.load
+    if name == "private":
+        from src.ai import own_machines
+        return own_machines.load
+    if name == "jobs":
+        from src.data import job_store
+        return job_store.load
     from src.data import readiness_state
     return readiness_state.load
 
@@ -337,6 +347,20 @@ def _side_summary(name: str, data: Dict[str, Any]) -> str:
         return ", ".join(parts) or "empty"
     if name == "readers":                                    # G.17: counts only, no names
         return _readers_summary(data)
+    if name == "private":                                    # L.6: the tick only
+        others = len([k for k in data if k not in ("own_machines", "format_version")])
+        return (("kept on your own machines: no online model is asked"
+                 if data.get("own_machines") is True else "not kept on your own machines")
+                + (f"; {others} other part(s) kept unread" if others else ""))
+    if name == "jobs":                                       # 8.1b: states only
+        jobs = [j for j in (data.get("jobs") or []) if isinstance(j, dict)]
+        states: Dict[str, int] = {}
+        for j in jobs:
+            states[str(j.get("state") or "?")] = states.get(str(j.get("state") or "?"), 0) + 1
+        kinds = sorted({str(j.get("kind") or "book_check") for j in jobs})   # L.5: two kinds
+        return f"{len(jobs)} job(s)" + (": " + ", ".join(f"{n} {s}" for s, n in
+                                                         sorted(states.items())) if jobs else "") \
+            + (f" ({', '.join(kinds)})" if len(kinds) > 1 else "")
     keys = sorted(k for k in data if k != "format_version")
     line = f"{len(keys)} top-level part(s)"
     if name == "readiness" and isinstance(data.get("outcomes"), dict):
@@ -569,10 +593,41 @@ def _tests_line(project) -> str:
     n = len(readings)
     line = (f"Tests tab: {n} reading{'s' if n != 1 else ''} kept for {len(part)} chapter(s) "
             f"({', '.join(kinds)}; {len(models)} model(s))")
+    second = len([r for r in readings if r.get("second")])   # L.4: Ask another model ▾
+    if second:
+        line += f"; {second} second reading{'s' if second != 1 else ''}"
+    book = len([r for r in readings if r.get("book")])       # L.5: read for the Tests tab
+    if book:
+        line += f"; {book} read for the Tests tab by the book's job"
+    pairs = [r for r in readings if r.get("kind") == "relation"]   # C.10: how they see each other
+    if pairs:
+        n_pairs = len({tuple(sorted(r.get("pair") or [])) for r in pairs})
+        line += (f"; {len(pairs)} relationship reading{'s' if len(pairs) != 1 else ''} "
+                 f"({n_pairs} pair{'s' if n_pairs != 1 else ''})")
     if scores:
         line += (f"; {len(scores)} score{'s' if len(scores) != 1 else ''} kept "
                  f"({', '.join(sorted({str(r.get('kind', '')) for r in scores}))})")
     return line
+
+
+def _reader_line(project) -> str:
+    """P.7: the Reader's eye readings kept per chapter (any model)."""
+    try:
+        from src.data import readiness_state as rs
+        part = rs.load(project).get("reader")
+    except Exception:
+        return ""
+    if not isinstance(part, dict):
+        return ""
+    rows = [r for per in part.values() if isinstance(per, dict)
+            for v in per.values() if isinstance(v, list) for r in v if isinstance(r, dict)]
+    if not rows:
+        return ""
+    chapters = sum(1 for per in part.values() if isinstance(per, dict)
+                   for v in per.values() if isinstance(v, list) and v)
+    models = {str(r.get("model", "")) for r in rows}
+    return (f"Reader's eye: {len(rows)} reading{'s' if len(rows) != 1 else ''} kept for "
+            f"{chapters} chapter(s) in {len(part)} manuscript(s) ({len(models)} model(s))")
 
 
 def _interviews_line(project) -> str:
@@ -712,6 +767,9 @@ def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
     if line:
         lines.append(line)
     line = _interviews_line(project)                         # C.2: the kept interviews
+    if line:
+        lines.append(line)
+    line = _reader_line(project)                             # P.7: the Reader's eye readings
     if line:
         lines.append(line)
     line = _emotion_line(project)                            # C.3: the Emotion report's tick

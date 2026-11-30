@@ -106,8 +106,10 @@ def test_details_sits_after_draft_and_the_blue_line_is_gone(app, tmp_path):
     editor_lay = ce.main_splitter.widget(0).layout()
     assert editor_lay.indexOf(banner) < 0                # the line above the text is gone
     btn = ribbon.details_btn
-    assert btn.text() == "Details" and btn.toolTip().startswith("Details")
-    assert btn.accessibleName() == "Details" and btn.accessibleDescription()
+    # D.15 (the writer, 29 Nov): the button is called Companion, as the panel's tab is
+    assert btn.text() == "Companion" and btn.toolTip().startswith("Companion")
+    assert btn.accessibleName() == "Companion" and btn.accessibleDescription()
+    assert btn.objectName() == "writeRibbonDetails"        # found by its old name still
     bar = ribbon.bar
     for tab in wr.TABS:
         ribbon.show_tab(tab, remember=False)
@@ -209,7 +211,9 @@ def test_side_panel_tab_names_are_measured_as_drawn_and_whole(app, tmp_path):
         assert bar.elideMode() == Qt.TextElideMode.ElideRight
         assert not bar.usesScrollButtons()
         for i in range(bar.count()):
-            assert _fits(bar, i), (size, bar.tabText(i), bar.tabRect(i).width())
+            # D.18: four tabs (Chat joined) keep 4 px each side, not 10, so
+            # every name stays whole at 1024 × 600 (chat_side.TAB_PAD).
+            assert _fits(bar, i, pad=8), (size, bar.tabText(i), bar.tabRect(i).width())
         _done(app, w)
 
 
@@ -250,7 +254,9 @@ def test_the_other_tab_bars_with_the_same_sheet_and_the_ribbon(app):
     ribbon.close()
     import inspect
     from src.ui import main_window
-    assert "tab_names.whole(self.sidebar_tabs, 11)" in inspect.getsource(main_window)
+    from src.ui import chat_side                       # D.18: the sidebar went; its panel
+    assert main_window is not None
+    assert "tab_names.whole(self, 11)" in inspect.getsource(chat_side)
 
 
 # ── 2. One Feedback tab ────────────────────────────────────────────────

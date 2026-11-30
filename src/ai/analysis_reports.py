@@ -111,12 +111,6 @@ def is_kept_apart(report_type: Any) -> bool:
     return bool(getattr(report_type, "kept_apart", False))
 
 
-def item_of(run_kind: str) -> str:
-    """The Analyze ▾ entry a run was started from ("" for other runs)."""
-    run_kind = run_kind or ""
-    return run_kind[len(RUN_KIND_PREFIX):] if run_kind.startswith(RUN_KIND_PREFIX) else ""
-
-
 def item_for_kind(kind: Any) -> str:
     """The Analyze ▾ entry whose main report this is ("" if none)."""
     return next((key for key, (_l, kinds) in ITEMS.items() if kinds and kinds[0] == kind), "")

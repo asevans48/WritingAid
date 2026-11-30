@@ -84,15 +84,6 @@ class KnowledgeStore:
         """)
         conn.commit()
 
-    def add_article(self, article: KnowledgeArticle):
-        """Add a single article to the store."""
-        conn = self._get_conn()
-        conn.execute(
-            "INSERT INTO articles (title, content, source, category, url) VALUES (?, ?, ?, ?, ?)",
-            (article.title, article.content, article.source, article.category, article.url)
-        )
-        conn.commit()
-
     def add_articles_batch(self, articles: List[KnowledgeArticle], batch_size: int = 500):
         """Add articles in batches for performance."""
         conn = self._get_conn()

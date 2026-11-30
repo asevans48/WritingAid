@@ -1,0 +1,273 @@
+{
+ "date": "2026-11-30 07:44",
+ "model": "critic (thinking on, large)",
+ "size": "large",
+ "thinking": "on",
+ "args": {
+  "model": null,
+  "box": "critic",
+  "online": null,
+  "box_url": "http://10.0.0.50:4000/v1",
+  "thinking": "on",
+  "size": "large",
+  "parts": "long",
+  "tests": "pov,cold,wants,tone,senses,facts,hook,engage,setups,knows",
+  "sample": 6,
+  "limit": 6,
+  "cases": 4,
+  "editor": false,
+  "long_words": 3800,
+  "piece_words": 0,
+  "label": "critic-on-large",
+  "no_wait": false
+ },
+ "long": {
+  "words_before": 3804,
+  "story": {
+   "caught": 0,
+   "missed": 3,
+   "missed_cases": [
+    "swim (skill contradicted two chapters later)",
+    "eyes (appearance changed)",
+    "letter (ability contradicted)"
+   ],
+   "controls": 1,
+   "false_findings": 0,
+   "false_cases": [],
+   "other_findings": 0,
+   "could_not_read": 4,
+   "facts": 36,
+   "_requests": {
+    "requests": 12,
+    "seconds": 956.4,
+    "mean_s": 79.7,
+    "longest_s": 120.82,
+    "completion_tokens": 26433,
+    "mean_completion": 2203,
+    "write_tps": 29.3,
+    "read_tps": 218.5,
+    "thought": 12,
+    "cut_off": 6,
+    "errors": 0
+   }
+  },
+  "digest": {
+   "read": 0,
+   "reached_last_scene": 0,
+   "notes": [
+    "swim: The model spent its allowance thinking and gave no answer.",
+    "eyes: The model spent its allowance thinking and gave no answer.",
+    "letter: The model spent its allowance thinking and gave no answer.",
+    "ok-learned: The model spent its allowance thinking and gave no answer."
+   ],
+   "_requests": {
+    "requests": 4,
+    "seconds": 545.6,
+    "mean_s": 136.4,
+    "longest_s": 144.07,
+    "completion_tokens": 15392,
+    "mean_completion": 3848,
+    "write_tps": 29.1,
+    "read_tps": 419.2,
+    "thought": 4,
+    "cut_off": 4,
+    "errors": 0
+   }
+  }
+ },
+ "seconds": 1502.4,
+ "requests": [
+  {
+   "part": "long:story",
+   "seconds": 35.83,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 651,
+   "completion_tokens": 1052,
+   "reasoning_chars": 3351,
+   "finish": "stop",
+   "write_tps": 29.526969796550752,
+   "read_tps": 44.1418276923756
+  },
+  {
+   "part": "long:story",
+   "seconds": 107.61,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 742,
+   "completion_tokens": 3148,
+   "reasoning_chars": 12974,
+   "finish": "length",
+   "write_tps": 29.31916100803133,
+   "read_tps": 44.386249140016425
+  },
+  {
+   "part": "long:story",
+   "seconds": 120.62,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 5808,
+   "completion_tokens": 3148,
+   "reasoning_chars": 12380,
+   "finish": "length",
+   "write_tps": 29.112266260509696,
+   "read_tps": 471.7245479509465
+  },
+  {
+   "part": "long:story",
+   "seconds": 34.09,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 632,
+   "completion_tokens": 998,
+   "reasoning_chars": 3400,
+   "finish": "stop",
+   "write_tps": 29.569855000938706,
+   "read_tps": 44.86367052120369
+  },
+  {
+   "part": "long:story",
+   "seconds": 49.35,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 723,
+   "completion_tokens": 1447,
+   "reasoning_chars": 5119,
+   "finish": "stop",
+   "write_tps": 29.46643019618692,
+   "read_tps": 44.73922623508226
+  },
+  {
+   "part": "long:story",
+   "seconds": 120.3,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 5803,
+   "completion_tokens": 3148,
+   "reasoning_chars": 13106,
+   "finish": "length",
+   "write_tps": 29.041169655393993,
+   "read_tps": 482.8030533756185
+  },
+  {
+   "part": "long:story",
+   "seconds": 32.45,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 634,
+   "completion_tokens": 914,
+   "reasoning_chars": 2859,
+   "finish": "stop",
+   "write_tps": 29.470322755553294,
+   "read_tps": 402.77412579015925
+  },
+  {
+   "part": "long:story",
+   "seconds": 107.72,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 725,
+   "completion_tokens": 3148,
+   "reasoning_chars": 12584,
+   "finish": "length",
+   "write_tps": 29.295520917788547,
+   "read_tps": 44.70822295990791
+  },
+  {
+   "part": "long:story",
+   "seconds": 120.53,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 5809,
+   "completion_tokens": 3148,
+   "reasoning_chars": 13721,
+   "finish": "length",
+   "write_tps": 29.047087987893818,
+   "read_tps": 477.1487165075892
+  },
+  {
+   "part": "long:story",
+   "seconds": 29.85,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 627,
+   "completion_tokens": 871,
+   "reasoning_chars": 2879,
+   "finish": "stop",
+   "write_tps": 29.45001986353064,
+   "read_tps": 44.831489638321955
+  },
+  {
+   "part": "long:story",
+   "seconds": 77.24,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 718,
+   "completion_tokens": 2263,
+   "reasoning_chars": 8237,
+   "finish": "stop",
+   "write_tps": 29.368242748079172,
+   "read_tps": 44.36311207231187
+  },
+  {
+   "part": "long:story",
+   "seconds": 120.82,
+   "max_tokens": 3148,
+   "thinking_off": false,
+   "prompt_tokens": 5838,
+   "completion_tokens": 3148,
+   "reasoning_chars": 13971,
+   "finish": "length",
+   "write_tps": 28.97570016022816,
+   "read_tps": 476.0503265062647
+  },
+  {
+   "part": "long:digest",
+   "seconds": 144.07,
+   "max_tokens": 3848,
+   "thinking_off": false,
+   "prompt_tokens": 5391,
+   "completion_tokens": 3848,
+   "reasoning_chars": 15872,
+   "finish": "length",
+   "write_tps": 29.05112347536257,
+   "read_tps": 474.0994484933294
+  },
+  {
+   "part": "long:digest",
+   "seconds": 134.04,
+   "max_tokens": 3848,
+   "thinking_off": false,
+   "prompt_tokens": 5382,
+   "completion_tokens": 3848,
+   "reasoning_chars": 16493,
+   "finish": "length",
+   "write_tps": 29.014341124361458,
+   "read_tps": 398.0032326968684
+  },
+  {
+   "part": "long:digest",
+   "seconds": 133.63,
+   "max_tokens": 3848,
+   "thinking_off": false,
+   "prompt_tokens": 5386,
+   "completion_tokens": 3848,
+   "reasoning_chars": 15446,
+   "finish": "length",
+   "write_tps": 29.09372934766837,
+   "read_tps": 402.6024981839555
+  },
+  {
+   "part": "long:digest",
+   "seconds": 133.84,
+   "max_tokens": 3848,
+   "thinking_off": false,
+   "prompt_tokens": 5396,
+   "completion_tokens": 3848,
+   "reasoning_chars": 15290,
+   "finish": "length",
+   "write_tps": 29.05501892975645,
+   "read_tps": 402.18957873536465
+  }
+ ]
+}

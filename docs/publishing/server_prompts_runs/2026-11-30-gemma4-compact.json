@@ -1,0 +1,2618 @@
+{
+ "date": "2026-11-30 08:41",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "size": "compact",
+ "thinking": "auto",
+ "args": {
+  "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+  "box": null,
+  "online": null,
+  "box_url": "http://10.0.0.50:4000/v1",
+  "thinking": "auto",
+  "size": "standard",
+  "parts": "tests,misses,long",
+  "tests": "pov,cold,wants,tone,senses,facts,hook,engage,setups,knows",
+  "sample": 6,
+  "limit": 6,
+  "cases": 6,
+  "editor": true,
+  "long_words": 3800,
+  "piece_words": 0,
+  "label": "gemma4-compact",
+  "no_wait": false
+ },
+ "tests": {
+  "pov": {
+   "passages": 6,
+   "planted": 5,
+   "found": 3,
+   "false": 0,
+   "paras": 31,
+   "paras_right": 15,
+   "all_knowing": 0,
+   "all_knowing_said": 0,
+   "all_knowing_wrongly": 0,
+   "dropped": 0,
+   "unreadable": 0,
+   "seconds": 13.1,
+   "by_person": {
+    "third": {
+     "passages": 4,
+     "planted": 5,
+     "found": 3,
+     "false": 0
+    },
+    "first": {
+     "passages": 2,
+     "planted": 0,
+     "found": 0,
+     "false": 0
+    }
+   },
+   "compact": true,
+   "_requests": {
+    "requests": 6,
+    "seconds": 13.1,
+    "mean_s": 2.2,
+    "longest_s": 3.26,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "cold": {
+   "passages": 6,
+   "planted": 6,
+   "found": 2,
+   "false": 0,
+   "unclear": 0,
+   "where_unsure": 2,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": true,
+   "by_kind": {
+    "name": {
+     "planted": 2,
+     "found": 0
+    },
+    "pronoun": {
+     "planted": 2,
+     "found": 0
+    },
+    "opening": {
+     "planted": 2,
+     "found": 2
+    }
+   },
+   "seconds": 12.4,
+   "_requests": {
+    "requests": 6,
+    "seconds": 12.4,
+    "mean_s": 2.1,
+    "longest_s": 2.43,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "wants": {
+   "passages": 6,
+   "speakers": 12,
+   "read": 12,
+   "right": 9,
+   "quotes": 0,
+   "dropped": 0,
+   "unknown": 0,
+   "plain_marked": 0,
+   "plain_said": 0,
+   "plain_false": 0,
+   "turns": 0,
+   "unreadable": 0,
+   "compact": true,
+   "seconds": 20.0,
+   "_requests": {
+    "requests": 6,
+    "seconds": 19.9,
+    "mean_s": 3.3,
+    "longest_s": 3.48,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "tone": {
+   "passages": 6,
+   "right": 6,
+   "exact": 6,
+   "turns": 1,
+   "turns_found": 1,
+   "turns_false": 3,
+   "set_by": 6,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": true,
+   "misses": [],
+   "seconds": 13.9,
+   "_requests": {
+    "requests": 6,
+    "seconds": 13.9,
+    "mean_s": 2.3,
+    "longest_s": 3.94,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "senses": {
+   "passages": 6,
+   "counted": 27,
+   "right": 24,
+   "figures": 13,
+   "figures_out": 10,
+   "real": 28,
+   "real_kept": 24,
+   "unsent": 0,
+   "unreadable": 0,
+   "compact": true,
+   "misses": [
+    "argument: deafening as sound (figure)",
+    "article: heard as sound (none)",
+    "article: taste as taste (figure)"
+   ],
+   "seconds": 7.8,
+   "_requests": {
+    "requests": 6,
+    "seconds": 7.8,
+    "mean_s": 1.3,
+    "longest_s": 1.64,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "facts": {
+   "passages": 6,
+   "planted": 5,
+   "found": 5,
+   "false": 2,
+   "clean": 1,
+   "clean_false": 1,
+   "new": 0,
+   "dropped": 0,
+   "unmatched": 0,
+   "unreadable": 0,
+   "compact": true,
+   "misses": [
+    "swim: false \u201cclimbed the ladder laughing\u201d",
+    "ok-bought: false \u201cbought the grey mare back\u201d"
+   ],
+   "seconds": 7.4,
+   "_requests": {
+    "requests": 6,
+    "seconds": 7.4,
+    "mean_s": 1.2,
+    "longest_s": 1.73,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "hook": {
+   "openings": 6,
+   "hook_right": 6,
+   "hooked": 5,
+   "unhooked": 1,
+   "low_right": 1,
+   "low": 1,
+   "pulls": [
+    [
+     "ferry-late",
+     4
+    ],
+    [
+     "kitchen-morning",
+     1
+    ],
+    [
+     "grandfather-war",
+     4
+    ],
+    [
+     "the-gun",
+     5
+    ],
+    [
+     "storm-boat",
+     3
+    ],
+    [
+     "council-vote",
+     3
+    ]
+   ],
+   "quotes": 10,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": true,
+   "seconds": 9.0,
+   "misses": [],
+   "_requests": {
+    "requests": 6,
+    "seconds": 9.0,
+    "mean_s": 1.5,
+    "longest_s": 1.75,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "engage": {
+   "passages": 6,
+   "paragraphs": 19,
+   "marked_read": 19,
+   "drifts": 2,
+   "drift_right": 0,
+   "helds": 17,
+   "held_right": 15,
+   "lost": 1,
+   "lost_right": 1,
+   "pulls": [
+    [
+     "e01",
+     4
+    ],
+    [
+     "e03",
+     4
+    ],
+    [
+     "e06",
+     5
+    ],
+    [
+     "e09",
+     5
+    ],
+    [
+     "e11",
+     4
+    ],
+    [
+     "e14",
+     3
+    ]
+   ],
+   "quotes": 7,
+   "dropped": 0,
+   "unreadable": 0,
+   "compact": true,
+   "seconds": 13.4,
+   "misses": [
+    "e01 paragraph 1: held, marked drift",
+    "e01 paragraph 2: drifted, marked held",
+    "e11 paragraph 2: held, marked drift",
+    "e14 paragraph 2: skimmed, marked held"
+   ],
+   "_requests": {
+    "requests": 6,
+    "seconds": 13.3,
+    "mean_s": 2.2,
+    "longest_s": 3.0,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "setups": {
+   "manuscripts": 6,
+   "paid": 9,
+   "paid_right": 7,
+   "paid_false": 1,
+   "setups": 10,
+   "setups_right": 4,
+   "here": 9,
+   "here_found": 2,
+   "quotes": 18,
+   "dropped": 0,
+   "bad_number": 0,
+   "unreadable": 0,
+   "compact": true,
+   "seconds": 14.6,
+   "misses": [
+    "manor: setup 1 paid here, not found",
+    "station: setup 3 paid here, not found",
+    "library: PAYOFF 2, not marked paid"
+   ],
+   "_requests": {
+    "requests": 6,
+    "seconds": 14.6,
+    "mean_s": 2.4,
+    "longest_s": 3.56,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "knows": {
+   "projects": 3,
+   "knows": 25,
+   "knows_right": 13,
+   "doesnt": 21,
+   "doesnt_right": 7,
+   "planted": 6,
+   "found": 0,
+   "false": 0,
+   "assumes": 5,
+   "dropped": 1,
+   "unmatched": 0,
+   "unreadable": 0,
+   "compact": true,
+   "misses": [
+    "harbour: missed Mara's \u201cElsie forged the harbourmaster's signature on the \u201d",
+    "harbour: missed Elsie's \u201cIs that weather coming in on Friday, then?\u201d",
+    "manor: missed Clara's \u201cThere's white powder in the decanter of port.\u201d",
+    "manor: missed Ned's \u201cMore like Reeve, round the eyes.\u201d",
+    "station: missed Rosa's \u201cThe stolen payroll is behind the paraffin drums in\u201d",
+    "station: missed Sam's \u201cOff somewhere north on Saturday, are we, Ada?\u201d"
+   ],
+   "seconds": 33.3,
+   "_requests": {
+    "requests": 3,
+    "seconds": 33.3,
+    "mean_s": 11.1,
+    "longest_s": 14.25,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  }
+ },
+ "misses": {
+  "passages": 6,
+  "rules": {
+   "by_kind": {
+    "punctuation": {
+     "caught": 5,
+     "missed": 1,
+     "examples": [
+      "missing apostrophe"
+     ]
+    },
+    "agreement": {
+     "caught": 6,
+     "missed": 0,
+     "examples": []
+    },
+    "harder_confusion": {
+     "caught": 0,
+     "missed": 6,
+     "examples": [
+      "his \u2192 he's",
+      "his \u2192 he's",
+      "of \u2192 off",
+      "passed \u2192 past",
+      "from \u2192 form"
+     ]
+    },
+    "repeated_word": {
+     "caught": 6,
+     "missed": 0,
+     "examples": []
+    },
+    "spelling": {
+     "caught": 6,
+     "missed": 0,
+     "examples": []
+    },
+    "missing_word": {
+     "caught": 0,
+     "missed": 6,
+     "examples": [
+      "\u201cthe\u201d dropped",
+      "\u201cthe\u201d dropped",
+      "\u201cthe\u201d dropped",
+      "\u201cwas\u201d dropped",
+      "\u201cto\u201d dropped"
+     ]
+    },
+    "confused_word": {
+     "caught": 0,
+     "missed": 6,
+     "examples": [
+      "where \u2192 were",
+      "to \u2192 too",
+      "there \u2192 their",
+      "it is \u2192 its",
+      "to \u2192 too"
+     ]
+    }
+   },
+   "caught": 23,
+   "missed": 19,
+   "wrong_per_1000": 0.98,
+   "clean_per_1000": 0.98,
+   "clean_examples": [
+    "\u201cforevalued\u201d (a rule: Possible misspelling.)",
+    "\u201cOldring\u201d (a rule: Possible misspelling.)"
+   ]
+  },
+  "errors": {
+   "by_kind": {
+    "punctuation": {
+     "caught": 4,
+     "missed": 2,
+     "examples": [
+      "missing apostrophe",
+      "no capital after a full stop"
+     ]
+    },
+    "agreement": {
+     "caught": 4,
+     "missed": 2,
+     "examples": [
+      "I am \u2192 I is",
+      "you were \u2192 you was"
+     ]
+    },
+    "harder_confusion": {
+     "caught": 4,
+     "missed": 2,
+     "examples": [
+      "of \u2192 off",
+      "passed \u2192 past"
+     ]
+    },
+    "repeated_word": {
+     "caught": 6,
+     "missed": 0,
+     "examples": []
+    },
+    "spelling": {
+     "caught": 6,
+     "missed": 0,
+     "examples": []
+    },
+    "missing_word": {
+     "caught": 3,
+     "missed": 3,
+     "examples": [
+      "\u201cthe\u201d dropped",
+      "\u201cthe\u201d dropped",
+      "\u201cwas\u201d dropped"
+     ]
+    },
+    "confused_word": {
+     "caught": 1,
+     "missed": 5,
+     "examples": [
+      "where \u2192 were",
+      "there \u2192 their",
+      "it is \u2192 its",
+      "to \u2192 too",
+      "they are \u2192 there are"
+     ]
+    }
+   },
+   "caught": 28,
+   "missed": 14,
+   "wrong_per_1000": 1.48,
+   "clean_per_1000": 1.97,
+   "clean_examples": [
+    "\u201cforevalued\u201d (a rule the model kept: Possible misspelling.)",
+    "\u201cwere\u201d (a rule the model kept: subject\u2013verb agreement (found by mlx-community/gemma-4-26b-a)",
+    "\u201cgone\u201d (the model: wrong word (found by the model))",
+    "\u201cOldring\u201d (a rule the model kept: Possible misspelling.)"
+   ],
+   "_requests": {
+    "requests": 21,
+    "seconds": 34.0,
+    "mean_s": 1.6,
+    "longest_s": 4.12,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "story": {
+   "caught": 4,
+   "missed": 0,
+   "missed_cases": [],
+   "controls": 2,
+   "false_findings": 5,
+   "false_cases": [
+    "ok-learned: \u201cBy September she could cross the harbor mouth, and when the \u201d",
+    "ok-gap: \u201cCarts came down from the hill farms with cabbages and late a\u201d"
+   ],
+   "other_findings": 2,
+   "could_not_read": 0,
+   "facts": 28,
+   "_requests": {
+    "requests": 18,
+    "seconds": 49.9,
+    "mean_s": 2.8,
+    "longest_s": 5.01,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "editor": {
+   "caught": 3,
+   "missed": 1,
+   "missed_cases": [
+    "head-hop (the bailiff's private thoughts inside Ilse's scene)"
+   ],
+   "in_letter": 3,
+   "flawed": 4,
+   "control_findings": 3,
+   "control_cases": [
+    "ok-paid: 3"
+   ],
+   "letters_unreadable": 0,
+   "_requests": {
+    "requests": 130,
+    "seconds": 239.7,
+    "mean_s": 1.8,
+    "longest_s": 6.69,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  }
+ },
+ "long": {
+  "words_before": 3804,
+  "story": {
+   "caught": 0,
+   "missed": 4,
+   "missed_cases": [
+    "swim (skill contradicted two chapters later)",
+    "eyes (appearance changed)",
+    "letter (ability contradicted)",
+    "arm (injury forgotten the next day)"
+   ],
+   "controls": 2,
+   "false_findings": 9,
+   "false_cases": [
+    "ok-learned: \u201cThe girls who were on the ground, started first\u201d",
+    "ok-gap: \u201cCarts came down from the hill farms with cabbages and late a\u201d"
+   ],
+   "other_findings": 8,
+   "could_not_read": 0,
+   "facts": 59,
+   "_requests": {
+    "requests": 18,
+    "seconds": 92.8,
+    "mean_s": 5.2,
+    "longest_s": 11.94,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  },
+  "digest": {
+   "read": 5,
+   "reached_last_scene": 0,
+   "notes": [
+    "swim: the outline stops before the last scene",
+    "eyes: the outline stops before the last scene",
+    "letter: the outline stops before the last scene",
+    "arm: the outline stops before the last scene",
+    "ok-learned: the outline stops before the last scene",
+    "ok-gap: the model's outline couldn't be read"
+   ],
+   "_requests": {
+    "requests": 6,
+    "seconds": 89.8,
+    "mean_s": 15.0,
+    "longest_s": 19.65,
+    "thought": 0,
+    "cut_off": 0,
+    "errors": 0
+   }
+  }
+ },
+ "seconds": 652.5,
+ "requests": [
+  {
+   "part": "tests:pov",
+   "seconds": 3.26,
+   "max_tokens": 700,
+   "prompt_chars": 1253,
+   "reply_chars": 190,
+   "error": false
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 2.45,
+   "max_tokens": 700,
+   "prompt_chars": 1276,
+   "reply_chars": 238,
+   "error": false
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 2.69,
+   "max_tokens": 700,
+   "prompt_chars": 1306,
+   "reply_chars": 280,
+   "error": false
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 1.92,
+   "max_tokens": 700,
+   "prompt_chars": 1173,
+   "reply_chars": 179,
+   "error": false
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 1.2,
+   "max_tokens": 700,
+   "prompt_chars": 1076,
+   "reply_chars": 71,
+   "error": false
+  },
+  {
+   "part": "tests:pov",
+   "seconds": 1.6,
+   "max_tokens": 700,
+   "prompt_chars": 1094,
+   "reply_chars": 106,
+   "error": false
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 2.43,
+   "max_tokens": 700,
+   "prompt_chars": 1118,
+   "reply_chars": 317,
+   "error": false
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 2.19,
+   "max_tokens": 700,
+   "prompt_chars": 1057,
+   "reply_chars": 311,
+   "error": false
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 2.15,
+   "max_tokens": 700,
+   "prompt_chars": 1067,
+   "reply_chars": 295,
+   "error": false
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 1.84,
+   "max_tokens": 700,
+   "prompt_chars": 989,
+   "reply_chars": 234,
+   "error": false
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 1.73,
+   "max_tokens": 700,
+   "prompt_chars": 951,
+   "reply_chars": 201,
+   "error": false
+  },
+  {
+   "part": "tests:cold",
+   "seconds": 2.04,
+   "max_tokens": 700,
+   "prompt_chars": 916,
+   "reply_chars": 279,
+   "error": false
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 3.14,
+   "max_tokens": 700,
+   "prompt_chars": 1201,
+   "reply_chars": 400,
+   "error": false
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 3.19,
+   "max_tokens": 700,
+   "prompt_chars": 1156,
+   "reply_chars": 396,
+   "error": false
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 3.48,
+   "max_tokens": 700,
+   "prompt_chars": 1209,
+   "reply_chars": 505,
+   "error": false
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 3.48,
+   "max_tokens": 700,
+   "prompt_chars": 1233,
+   "reply_chars": 493,
+   "error": false
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 3.25,
+   "max_tokens": 700,
+   "prompt_chars": 1219,
+   "reply_chars": 382,
+   "error": false
+  },
+  {
+   "part": "tests:wants",
+   "seconds": 3.33,
+   "max_tokens": 700,
+   "prompt_chars": 1219,
+   "reply_chars": 427,
+   "error": false
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 1.76,
+   "max_tokens": 700,
+   "prompt_chars": 1250,
+   "reply_chars": 180,
+   "error": false
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 2.41,
+   "max_tokens": 700,
+   "prompt_chars": 1311,
+   "reply_chars": 309,
+   "error": false
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 1.35,
+   "max_tokens": 700,
+   "prompt_chars": 1282,
+   "reply_chars": 105,
+   "error": false
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 3.94,
+   "max_tokens": 700,
+   "prompt_chars": 1286,
+   "reply_chars": 532,
+   "error": false
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 2.23,
+   "max_tokens": 700,
+   "prompt_chars": 1356,
+   "reply_chars": 299,
+   "error": false
+  },
+  {
+   "part": "tests:tone",
+   "seconds": 2.26,
+   "max_tokens": 700,
+   "prompt_chars": 1294,
+   "reply_chars": 273,
+   "error": false
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 1.51,
+   "max_tokens": 700,
+   "prompt_chars": 765,
+   "reply_chars": 95,
+   "error": false
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 1.2,
+   "max_tokens": 700,
+   "prompt_chars": 603,
+   "reply_chars": 75,
+   "error": false
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 1.64,
+   "max_tokens": 700,
+   "prompt_chars": 820,
+   "reply_chars": 107,
+   "error": false
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 1.11,
+   "max_tokens": 700,
+   "prompt_chars": 745,
+   "reply_chars": 70,
+   "error": false
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 1.34,
+   "max_tokens": 700,
+   "prompt_chars": 773,
+   "reply_chars": 90,
+   "error": false
+  },
+  {
+   "part": "tests:senses",
+   "seconds": 0.96,
+   "max_tokens": 700,
+   "prompt_chars": 523,
+   "reply_chars": 49,
+   "error": false
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 1.73,
+   "max_tokens": 700,
+   "prompt_chars": 1270,
+   "reply_chars": 170,
+   "error": false
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 1.27,
+   "max_tokens": 700,
+   "prompt_chars": 1184,
+   "reply_chars": 107,
+   "error": false
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 1.16,
+   "max_tokens": 700,
+   "prompt_chars": 1105,
+   "reply_chars": 90,
+   "error": false
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 1.18,
+   "max_tokens": 700,
+   "prompt_chars": 1136,
+   "reply_chars": 94,
+   "error": false
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 1.07,
+   "max_tokens": 700,
+   "prompt_chars": 820,
+   "reply_chars": 76,
+   "error": false
+  },
+  {
+   "part": "tests:facts",
+   "seconds": 0.97,
+   "max_tokens": 700,
+   "prompt_chars": 810,
+   "reply_chars": 68,
+   "error": false
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 1.65,
+   "max_tokens": 700,
+   "prompt_chars": 930,
+   "reply_chars": 181,
+   "error": false
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 0.85,
+   "max_tokens": 700,
+   "prompt_chars": 1015,
+   "reply_chars": 32,
+   "error": false
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 1.75,
+   "max_tokens": 700,
+   "prompt_chars": 1023,
+   "reply_chars": 186,
+   "error": false
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 1.59,
+   "max_tokens": 700,
+   "prompt_chars": 780,
+   "reply_chars": 177,
+   "error": false
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 1.62,
+   "max_tokens": 700,
+   "prompt_chars": 799,
+   "reply_chars": 183,
+   "error": false
+  },
+  {
+   "part": "tests:hook",
+   "seconds": 1.54,
+   "max_tokens": 700,
+   "prompt_chars": 1000,
+   "reply_chars": 175,
+   "error": false
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 3.0,
+   "max_tokens": 700,
+   "prompt_chars": 1744,
+   "reply_chars": 362,
+   "error": false
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 2.13,
+   "max_tokens": 700,
+   "prompt_chars": 928,
+   "reply_chars": 195,
+   "error": false
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 2.39,
+   "max_tokens": 700,
+   "prompt_chars": 1549,
+   "reply_chars": 236,
+   "error": false
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 2.07,
+   "max_tokens": 700,
+   "prompt_chars": 1050,
+   "reply_chars": 196,
+   "error": false
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 2.02,
+   "max_tokens": 700,
+   "prompt_chars": 1261,
+   "reply_chars": 196,
+   "error": false
+  },
+  {
+   "part": "tests:engage",
+   "seconds": 1.74,
+   "max_tokens": 700,
+   "prompt_chars": 931,
+   "reply_chars": 151,
+   "error": false
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 3.53,
+   "max_tokens": 700,
+   "prompt_chars": 1622,
+   "reply_chars": 482,
+   "error": false
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 3.56,
+   "max_tokens": 700,
+   "prompt_chars": 1638,
+   "reply_chars": 512,
+   "error": false
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 1.53,
+   "max_tokens": 700,
+   "prompt_chars": 1616,
+   "reply_chars": 132,
+   "error": false
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 2.11,
+   "max_tokens": 700,
+   "prompt_chars": 1547,
+   "reply_chars": 228,
+   "error": false
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 1.11,
+   "max_tokens": 700,
+   "prompt_chars": 1521,
+   "reply_chars": 65,
+   "error": false
+  },
+  {
+   "part": "tests:setups",
+   "seconds": 2.74,
+   "max_tokens": 700,
+   "prompt_chars": 1528,
+   "reply_chars": 356,
+   "error": false
+  },
+  {
+   "part": "tests:knows",
+   "seconds": 14.25,
+   "max_tokens": 700,
+   "prompt_chars": 2521,
+   "reply_chars": 2157,
+   "error": false
+  },
+  {
+   "part": "tests:knows",
+   "seconds": 9.09,
+   "max_tokens": 700,
+   "prompt_chars": 2338,
+   "reply_chars": 1294,
+   "error": false
+  },
+  {
+   "part": "tests:knows",
+   "seconds": 9.93,
+   "max_tokens": 700,
+   "prompt_chars": 2248,
+   "reply_chars": 1427,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.01,
+   "max_tokens": 88,
+   "prompt_chars": 809,
+   "reply_chars": 121,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 3.24,
+   "max_tokens": 700,
+   "prompt_chars": 2829,
+   "reply_chars": 361,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.63,
+   "max_tokens": 700,
+   "prompt_chars": 1470,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.67,
+   "max_tokens": 112,
+   "prompt_chars": 1134,
+   "reply_chars": 202,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 4.12,
+   "max_tokens": 700,
+   "prompt_chars": 2741,
+   "reply_chars": 498,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.2,
+   "max_tokens": 88,
+   "prompt_chars": 850,
+   "reply_chars": 121,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.99,
+   "max_tokens": 700,
+   "prompt_chars": 2191,
+   "reply_chars": 44,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.04,
+   "max_tokens": 64,
+   "prompt_chars": 695,
+   "reply_chars": 90,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 2.5,
+   "max_tokens": 700,
+   "prompt_chars": 2760,
+   "reply_chars": 273,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.71,
+   "max_tokens": 700,
+   "prompt_chars": 2042,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.18,
+   "max_tokens": 88,
+   "prompt_chars": 746,
+   "reply_chars": 141,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 2.62,
+   "max_tokens": 700,
+   "prompt_chars": 2674,
+   "reply_chars": 268,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.25,
+   "max_tokens": 700,
+   "prompt_chars": 1212,
+   "reply_chars": 122,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.65,
+   "max_tokens": 700,
+   "prompt_chars": 1673,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 1.34,
+   "max_tokens": 112,
+   "prompt_chars": 872,
+   "reply_chars": 151,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 3.6,
+   "max_tokens": 700,
+   "prompt_chars": 2750,
+   "reply_chars": 418,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.9,
+   "max_tokens": 64,
+   "prompt_chars": 654,
+   "reply_chars": 72,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.71,
+   "max_tokens": 700,
+   "prompt_chars": 1924,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.77,
+   "max_tokens": 64,
+   "prompt_chars": 667,
+   "reply_chars": 54,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 3.18,
+   "max_tokens": 700,
+   "prompt_chars": 2793,
+   "reply_chars": 384,
+   "error": false
+  },
+  {
+   "part": "misses:proofread",
+   "seconds": 0.69,
+   "max_tokens": 700,
+   "prompt_chars": 1896,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.74,
+   "max_tokens": 1100,
+   "prompt_chars": 2489,
+   "reply_chars": 339,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.91,
+   "max_tokens": 1100,
+   "prompt_chars": 2891,
+   "reply_chars": 210,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 4.65,
+   "max_tokens": 1100,
+   "prompt_chars": 3309,
+   "reply_chars": 676,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.8,
+   "max_tokens": 1100,
+   "prompt_chars": 2415,
+   "reply_chars": 368,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 3.61,
+   "max_tokens": 1100,
+   "prompt_chars": 2817,
+   "reply_chars": 543,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.81,
+   "max_tokens": 1100,
+   "prompt_chars": 3220,
+   "reply_chars": 152,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.11,
+   "max_tokens": 1100,
+   "prompt_chars": 2423,
+   "reply_chars": 226,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.1,
+   "max_tokens": 1100,
+   "prompt_chars": 2825,
+   "reply_chars": 264,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.69,
+   "max_tokens": 1100,
+   "prompt_chars": 3153,
+   "reply_chars": 310,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.61,
+   "max_tokens": 1100,
+   "prompt_chars": 2433,
+   "reply_chars": 340,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.94,
+   "max_tokens": 1100,
+   "prompt_chars": 3068,
+   "reply_chars": 220,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 4.42,
+   "max_tokens": 1100,
+   "prompt_chars": 3295,
+   "reply_chars": 675,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.09,
+   "max_tokens": 1100,
+   "prompt_chars": 2391,
+   "reply_chars": 222,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.9,
+   "max_tokens": 1100,
+   "prompt_chars": 2793,
+   "reply_chars": 208,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 5.01,
+   "max_tokens": 1100,
+   "prompt_chars": 3211,
+   "reply_chars": 816,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 1.79,
+   "max_tokens": 1100,
+   "prompt_chars": 2374,
+   "reply_chars": 177,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 3.19,
+   "max_tokens": 1100,
+   "prompt_chars": 2776,
+   "reply_chars": 430,
+   "error": false
+  },
+  {
+   "part": "misses:story",
+   "seconds": 2.55,
+   "max_tokens": 1100,
+   "prompt_chars": 2795,
+   "reply_chars": 326,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.09,
+   "max_tokens": 900,
+   "prompt_chars": 1657,
+   "reply_chars": 449,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 160,
+   "prompt_chars": 1151,
+   "reply_chars": 87,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.99,
+   "max_tokens": 1100,
+   "prompt_chars": 2491,
+   "reply_chars": 369,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.13,
+   "max_tokens": 88,
+   "prompt_chars": 863,
+   "reply_chars": 131,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.07,
+   "max_tokens": 64,
+   "prompt_chars": 685,
+   "reply_chars": 123,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1161,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.98,
+   "max_tokens": 900,
+   "prompt_chars": 1621,
+   "reply_chars": 437,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.99,
+   "max_tokens": 160,
+   "prompt_chars": 1115,
+   "reply_chars": 78,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.4,
+   "max_tokens": 1100,
+   "prompt_chars": 3139,
+   "reply_chars": 236,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.43,
+   "max_tokens": 112,
+   "prompt_chars": 985,
+   "reply_chars": 180,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.75,
+   "max_tokens": 64,
+   "prompt_chars": 642,
+   "reply_chars": 61,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1125,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.74,
+   "max_tokens": 900,
+   "prompt_chars": 1614,
+   "reply_chars": 418,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.97,
+   "max_tokens": 160,
+   "prompt_chars": 1108,
+   "reply_chars": 68,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.94,
+   "max_tokens": 1100,
+   "prompt_chars": 2676,
+   "reply_chars": 364,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.12,
+   "max_tokens": 88,
+   "prompt_chars": 926,
+   "reply_chars": 127,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1118,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.3,
+   "max_tokens": 900,
+   "prompt_chars": 1628,
+   "reply_chars": 483,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.98,
+   "max_tokens": 160,
+   "prompt_chars": 1122,
+   "reply_chars": 70,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.76,
+   "max_tokens": 1100,
+   "prompt_chars": 3352,
+   "reply_chars": 305,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.47,
+   "max_tokens": 112,
+   "prompt_chars": 1090,
+   "reply_chars": 206,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 64,
+   "prompt_chars": 664,
+   "reply_chars": 117,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1132,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.95,
+   "max_tokens": 500,
+   "prompt_chars": 1711,
+   "reply_chars": 45,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.66,
+   "max_tokens": 160,
+   "prompt_chars": 1199,
+   "reply_chars": 208,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 6.51,
+   "max_tokens": 1100,
+   "prompt_chars": 3375,
+   "reply_chars": 1144,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.21,
+   "max_tokens": 900,
+   "prompt_chars": 1657,
+   "reply_chars": 471,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.02,
+   "max_tokens": 160,
+   "prompt_chars": 1151,
+   "reply_chars": 71,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.03,
+   "max_tokens": 1100,
+   "prompt_chars": 2491,
+   "reply_chars": 378,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.13,
+   "max_tokens": 88,
+   "prompt_chars": 863,
+   "reply_chars": 131,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.14,
+   "max_tokens": 64,
+   "prompt_chars": 685,
+   "reply_chars": 119,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1161,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.02,
+   "max_tokens": 900,
+   "prompt_chars": 1621,
+   "reply_chars": 436,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.99,
+   "max_tokens": 160,
+   "prompt_chars": 1115,
+   "reply_chars": 78,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.79,
+   "max_tokens": 1100,
+   "prompt_chars": 3148,
+   "reply_chars": 300,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.45,
+   "max_tokens": 112,
+   "prompt_chars": 985,
+   "reply_chars": 182,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.75,
+   "max_tokens": 64,
+   "prompt_chars": 642,
+   "reply_chars": 61,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1125,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.5,
+   "max_tokens": 900,
+   "prompt_chars": 1622,
+   "reply_chars": 332,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.93,
+   "max_tokens": 160,
+   "prompt_chars": 1116,
+   "reply_chars": 67,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.43,
+   "max_tokens": 1100,
+   "prompt_chars": 3268,
+   "reply_chars": 396,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.05,
+   "max_tokens": 88,
+   "prompt_chars": 868,
+   "reply_chars": 116,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1126,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.81,
+   "max_tokens": 900,
+   "prompt_chars": 1687,
+   "reply_chars": 561,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.01,
+   "max_tokens": 160,
+   "prompt_chars": 1181,
+   "reply_chars": 87,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.44,
+   "max_tokens": 1100,
+   "prompt_chars": 3573,
+   "reply_chars": 411,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.41,
+   "max_tokens": 112,
+   "prompt_chars": 1079,
+   "reply_chars": 169,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 64,
+   "prompt_chars": 696,
+   "reply_chars": 121,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1191,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.69,
+   "max_tokens": 500,
+   "prompt_chars": 1540,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.02,
+   "max_tokens": 160,
+   "prompt_chars": 1266,
+   "reply_chars": 294,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 4.16,
+   "max_tokens": 1100,
+   "prompt_chars": 3002,
+   "reply_chars": 712,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.42,
+   "max_tokens": 900,
+   "prompt_chars": 1657,
+   "reply_chars": 515,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.98,
+   "max_tokens": 160,
+   "prompt_chars": 1151,
+   "reply_chars": 67,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.03,
+   "max_tokens": 1100,
+   "prompt_chars": 2491,
+   "reply_chars": 378,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.13,
+   "max_tokens": 88,
+   "prompt_chars": 863,
+   "reply_chars": 125,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.93,
+   "max_tokens": 64,
+   "prompt_chars": 685,
+   "reply_chars": 84,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1161,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.32,
+   "max_tokens": 900,
+   "prompt_chars": 1723,
+   "reply_chars": 468,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.97,
+   "max_tokens": 160,
+   "prompt_chars": 1217,
+   "reply_chars": 82,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.3,
+   "max_tokens": 1100,
+   "prompt_chars": 3250,
+   "reply_chars": 422,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.11,
+   "max_tokens": 88,
+   "prompt_chars": 1117,
+   "reply_chars": 142,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.04,
+   "max_tokens": 88,
+   "prompt_chars": 766,
+   "reply_chars": 125,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1227,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.8,
+   "max_tokens": 900,
+   "prompt_chars": 1614,
+   "reply_chars": 448,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.95,
+   "max_tokens": 160,
+   "prompt_chars": 1108,
+   "reply_chars": 73,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.07,
+   "max_tokens": 1100,
+   "prompt_chars": 2778,
+   "reply_chars": 407,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.12,
+   "max_tokens": 88,
+   "prompt_chars": 926,
+   "reply_chars": 127,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1118,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.94,
+   "max_tokens": 900,
+   "prompt_chars": 1687,
+   "reply_chars": 574,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 160,
+   "prompt_chars": 1181,
+   "reply_chars": 84,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.99,
+   "max_tokens": 1100,
+   "prompt_chars": 3735,
+   "reply_chars": 335,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.53,
+   "max_tokens": 112,
+   "prompt_chars": 1079,
+   "reply_chars": 202,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 64,
+   "prompt_chars": 696,
+   "reply_chars": 118,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1191,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.0,
+   "max_tokens": 500,
+   "prompt_chars": 1724,
+   "reply_chars": 39,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.15,
+   "max_tokens": 160,
+   "prompt_chars": 1360,
+   "reply_chars": 326,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 5.5,
+   "max_tokens": 1100,
+   "prompt_chars": 3598,
+   "reply_chars": 939,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.21,
+   "max_tokens": 900,
+   "prompt_chars": 1657,
+   "reply_chars": 471,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.97,
+   "max_tokens": 160,
+   "prompt_chars": 1151,
+   "reply_chars": 64,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.99,
+   "max_tokens": 1100,
+   "prompt_chars": 2491,
+   "reply_chars": 369,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.14,
+   "max_tokens": 88,
+   "prompt_chars": 863,
+   "reply_chars": 131,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.08,
+   "max_tokens": 64,
+   "prompt_chars": 685,
+   "reply_chars": 123,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1161,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.0,
+   "max_tokens": 900,
+   "prompt_chars": 1621,
+   "reply_chars": 428,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.96,
+   "max_tokens": 160,
+   "prompt_chars": 1115,
+   "reply_chars": 75,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.4,
+   "max_tokens": 1100,
+   "prompt_chars": 3139,
+   "reply_chars": 236,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.37,
+   "max_tokens": 112,
+   "prompt_chars": 985,
+   "reply_chars": 173,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.75,
+   "max_tokens": 64,
+   "prompt_chars": 642,
+   "reply_chars": 61,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1125,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.52,
+   "max_tokens": 900,
+   "prompt_chars": 1622,
+   "reply_chars": 341,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.95,
+   "max_tokens": 160,
+   "prompt_chars": 1116,
+   "reply_chars": 75,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.7,
+   "max_tokens": 1100,
+   "prompt_chars": 3161,
+   "reply_chars": 483,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.07,
+   "max_tokens": 88,
+   "prompt_chars": 868,
+   "reply_chars": 127,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1126,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 4.0,
+   "max_tokens": 900,
+   "prompt_chars": 1687,
+   "reply_chars": 600,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 160,
+   "prompt_chars": 1181,
+   "reply_chars": 84,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 4.9,
+   "max_tokens": 1100,
+   "prompt_chars": 3522,
+   "reply_chars": 683,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.4,
+   "max_tokens": 112,
+   "prompt_chars": 1079,
+   "reply_chars": 186,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 64,
+   "prompt_chars": 696,
+   "reply_chars": 122,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1191,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.69,
+   "max_tokens": 500,
+   "prompt_chars": 1539,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.02,
+   "max_tokens": 160,
+   "prompt_chars": 1266,
+   "reply_chars": 299,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 6.32,
+   "max_tokens": 1100,
+   "prompt_chars": 3476,
+   "reply_chars": 1107,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.12,
+   "max_tokens": 900,
+   "prompt_chars": 1657,
+   "reply_chars": 456,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.97,
+   "max_tokens": 160,
+   "prompt_chars": 1151,
+   "reply_chars": 64,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.98,
+   "max_tokens": 1100,
+   "prompt_chars": 2491,
+   "reply_chars": 369,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.13,
+   "max_tokens": 88,
+   "prompt_chars": 863,
+   "reply_chars": 131,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.09,
+   "max_tokens": 64,
+   "prompt_chars": 685,
+   "reply_chars": 133,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1161,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.97,
+   "max_tokens": 900,
+   "prompt_chars": 1621,
+   "reply_chars": 425,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.96,
+   "max_tokens": 160,
+   "prompt_chars": 1115,
+   "reply_chars": 77,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.39,
+   "max_tokens": 1100,
+   "prompt_chars": 3139,
+   "reply_chars": 236,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.47,
+   "max_tokens": 112,
+   "prompt_chars": 985,
+   "reply_chars": 182,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.75,
+   "max_tokens": 64,
+   "prompt_chars": 642,
+   "reply_chars": 61,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1125,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 2.75,
+   "max_tokens": 900,
+   "prompt_chars": 1614,
+   "reply_chars": 429,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.96,
+   "max_tokens": 160,
+   "prompt_chars": 1108,
+   "reply_chars": 68,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.0,
+   "max_tokens": 1100,
+   "prompt_chars": 2676,
+   "reply_chars": 393,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.12,
+   "max_tokens": 88,
+   "prompt_chars": 926,
+   "reply_chars": 127,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.57,
+   "max_tokens": 700,
+   "prompt_chars": 1118,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.91,
+   "max_tokens": 900,
+   "prompt_chars": 1687,
+   "reply_chars": 565,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 160,
+   "prompt_chars": 1181,
+   "reply_chars": 80,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 3.51,
+   "max_tokens": 1100,
+   "prompt_chars": 3414,
+   "reply_chars": 430,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.42,
+   "max_tokens": 112,
+   "prompt_chars": 1079,
+   "reply_chars": 181,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.03,
+   "max_tokens": 64,
+   "prompt_chars": 696,
+   "reply_chars": 121,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.58,
+   "max_tokens": 700,
+   "prompt_chars": 1191,
+   "reply_chars": 4,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 0.91,
+   "max_tokens": 500,
+   "prompt_chars": 1752,
+   "reply_chars": 47,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 1.96,
+   "max_tokens": 160,
+   "prompt_chars": 1258,
+   "reply_chars": 283,
+   "error": false
+  },
+  {
+   "part": "misses:editor",
+   "seconds": 6.69,
+   "max_tokens": 1100,
+   "prompt_chars": 3594,
+   "reply_chars": 1181,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.74,
+   "max_tokens": 1100,
+   "prompt_chars": 2489,
+   "reply_chars": 339,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 1.92,
+   "max_tokens": 1100,
+   "prompt_chars": 2891,
+   "reply_chars": 210,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 11.94,
+   "max_tokens": 1100,
+   "prompt_chars": 11396,
+   "reply_chars": 1709,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.36,
+   "max_tokens": 1100,
+   "prompt_chars": 2415,
+   "reply_chars": 290,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 3.56,
+   "max_tokens": 1100,
+   "prompt_chars": 2817,
+   "reply_chars": 521,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 10.64,
+   "max_tokens": 1100,
+   "prompt_chars": 11347,
+   "reply_chars": 1422,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.09,
+   "max_tokens": 1100,
+   "prompt_chars": 2423,
+   "reply_chars": 226,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 3.58,
+   "max_tokens": 1100,
+   "prompt_chars": 2825,
+   "reply_chars": 520,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 11.31,
+   "max_tokens": 1100,
+   "prompt_chars": 11277,
+   "reply_chars": 1509,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.61,
+   "max_tokens": 1100,
+   "prompt_chars": 2433,
+   "reply_chars": 342,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.84,
+   "max_tokens": 1100,
+   "prompt_chars": 3068,
+   "reply_chars": 384,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 10.43,
+   "max_tokens": 1100,
+   "prompt_chars": 11424,
+   "reply_chars": 1368,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.09,
+   "max_tokens": 1100,
+   "prompt_chars": 2391,
+   "reply_chars": 222,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 1.95,
+   "max_tokens": 1100,
+   "prompt_chars": 2793,
+   "reply_chars": 222,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 6.93,
+   "max_tokens": 1100,
+   "prompt_chars": 11273,
+   "reply_chars": 812,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 2.33,
+   "max_tokens": 1100,
+   "prompt_chars": 2374,
+   "reply_chars": 283,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 4.63,
+   "max_tokens": 1100,
+   "prompt_chars": 2776,
+   "reply_chars": 701,
+   "error": false
+  },
+  {
+   "part": "long:story",
+   "seconds": 8.87,
+   "max_tokens": 1100,
+   "prompt_chars": 10934,
+   "reply_chars": 1112,
+   "error": false
+  },
+  {
+   "part": "long:digest",
+   "seconds": 16.66,
+   "max_tokens": 900,
+   "prompt_chars": 20484,
+   "reply_chars": 2147,
+   "error": false
+  },
+  {
+   "part": "long:digest",
+   "seconds": 8.43,
+   "max_tokens": 900,
+   "prompt_chars": 20484,
+   "reply_chars": 702,
+   "error": false
+  },
+  {
+   "part": "long:digest",
+   "seconds": 18.78,
+   "max_tokens": 900,
+   "prompt_chars": 20484,
+   "reply_chars": 2535,
+   "error": false
+  },
+  {
+   "part": "long:digest",
+   "seconds": 8.24,
+   "max_tokens": 900,
+   "prompt_chars": 20484,
+   "reply_chars": 670,
+   "error": false
+  },
+  {
+   "part": "long:digest",
+   "seconds": 19.65,
+   "max_tokens": 900,
+   "prompt_chars": 20484,
+   "reply_chars": 2693,
+   "error": false
+  },
+  {
+   "part": "long:digest",
+   "seconds": 18.02,
+   "max_tokens": 900,
+   "prompt_chars": 20484,
+   "reply_chars": 2411,
+   "error": false
+  }
+ ]
+}

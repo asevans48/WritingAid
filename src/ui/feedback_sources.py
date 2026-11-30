@@ -168,6 +168,9 @@ def companion_items(ce: Any) -> List[Item]:
              for n in list(getattr(panel, "notes", None) or [])]
     report, when = getattr(panel, "reader_report", None), getattr(panel, "reader_time", "")
     if report is not None:
+        for q, w in getattr(report, "hooks", None) or []:          # P.7
+            items.append(Item(COMPANION, "Reader's eye: where a reader is hooked", w or q,
+                              passage=q or "", when=when, ref=("reader", None)))
         for q, w in getattr(report, "dips", None) or []:
             items.append(Item(COMPANION, "Reader's eye: where attention dips", w or q,
                               passage=q or "", when=when, ref=("reader", None)))
@@ -492,6 +495,8 @@ def open_source(ce: Any, item: Item) -> str:
     if item.source == COMPANION:
         panel = ce.companion.panel
         ce._show_right_panel(panel)
+        from src.ui import companion_views                 # D.15: the view that holds it
+        companion_views.show_for(panel, "reader" if kind == "reader" else "notes")
         section = panel.sections.get("reader" if kind == "reader" else "notes")
         if section is not None:
             section.set_open(True)               # for now; the writer's own choice is kept

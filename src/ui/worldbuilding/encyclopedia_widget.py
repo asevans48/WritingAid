@@ -387,10 +387,6 @@ class EncyclopediaWidget(QWidget):
         true/false value here used to make the World fail to save."""
         return [_to_stored(e) for e in self._custom_entries]
 
-    def get_all_entries_for_rag(self) -> List[dict]:
-        """Get all entries (base + custom) for RAG indexing."""
-        return list(self._all_entries)
-
 
 def _to_stored(entry: Dict) -> Dict[str, str]:
     out: Dict[str, str] = {}

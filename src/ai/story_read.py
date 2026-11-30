@@ -129,13 +129,15 @@ EARLIER_BOOKS = ("FACTS FROM THE EARLIER BOOKS OF THE SERIES (each fact says whi
 
 def sections(project: Any, chapter: Any, text: str, book: Any = None,
              compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None,
-             other: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+             other: Optional[List[Dict[str, Any]]] = None,
+             cap: Optional[int] = None) -> List[tuple]:
     """The prompt's parts as (where it comes from, text). ``ledger`` is the
     style sheet's facts from earlier chapters (``story_ledger.shown``);
     ``other`` (G.12) the facts of the project's other manuscripts
-    (``canon_across.facts_for``), only in a hybrid project."""
+    (``canon_across.facts_for``), only in a hybrid project. ``cap`` (8.3):
+    the words of the chapter given, for a large model; else as before."""
     words = text.split()
-    cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
+    cap = cap or (MAX_WORDS_COMPACT if compact else MAX_WORDS)
     excerpt = " ".join(words[:cap]) if len(words) > cap else text
     parts: List[tuple] = []
     profiles = _profiles(project, text, 3 if compact else 6)
@@ -312,6 +314,14 @@ def as_query(kind: str, finding: Dict[str, Any]) -> str:
             "Which is intended?")
 
 
+def _large(llm: Any) -> bool:
+    try:
+        from src.ai.model_profile import is_large
+        return is_large(llm)
+    except Exception:
+        return False
+
+
 def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = None,
                  compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None,
                  other: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
@@ -319,7 +329,19 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = No
     (``"facts"``). Raises when the model fails or its answer can't be read
     (the caller reports "could not check"). A finding against one of
     ``other``'s facts (G.12) carries it as ``"other"``."""
-    parts = sections(project, chapter, text, book, compact, ledger, other)
+    cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
+    if not compact and _large(llm):
+        # 8.3: a large model reads the whole chapter (up to WHOLE_CHAPTER
+        # words), fewer only when that would not fit its known context (L.7).
+        from src.ai import context_budget
+        from src.ai.model_profile import WHOLE_CHAPTER
+        _prompt, cap = context_budget.shrink_size(
+            llm, lambda n: "\n\n".join(t for _, t in sections(
+                project, chapter, text, book, compact, ledger, other, cap=n)),
+            SYSTEM, WHOLE_CHAPTER, 1100, least=MAX_WORDS_COMPACT, actual=len(text.split()))
+        parts = sections(project, chapter, text, book, compact, ledger, other, cap=cap)
+    else:
+        parts = sections(project, chapter, text, book, compact, ledger, other)
     prompt = "\n\n".join(t for _, t in parts)
     reply = llm.generate_text(prompt, SYSTEM, max_tokens=1100, temperature=0.2) or ""
     if reply.startswith("Error generating text:"):
@@ -341,7 +363,6 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = No
     if (not total and not found["_dropped"] and not found["facts"]
             and "NONE" not in reply.upper()):
         raise RuntimeError("the model's answer couldn't be read")
-    cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
     found["_read_words"] = min(len(text.split()), cap)
     found["_total_words"] = len(text.split())
     return found

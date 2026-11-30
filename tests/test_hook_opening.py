@@ -471,9 +471,12 @@ def test_a_models_reading_is_drawn_kept_and_scored_once(app, tmp_path, monkeypat
         ed.close()
 
 
-def test_the_scans_notes_are_counted_under_scan_and_the_link_says_where(app, tmp_path):
+def test_the_scans_notes_are_counted_under_scan_and_the_link_says_where(app, tmp_path, monkeypatch):
     from src.data import check_outcomes as co
-    from src.ui import hook_card, tests_cards, tests_tab
+    from src.ui import analysis_menu, hook_card, tests_cards, tests_tab
+    # No main window here: another test's window left alive on the same
+    # worker must not change the sentence (flaked in parallel, 30 Nov).
+    monkeypatch.setattr(analysis_menu, "main_window_of", lambda w: None)
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:

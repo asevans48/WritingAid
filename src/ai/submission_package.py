@@ -484,7 +484,8 @@ def generate(llm: Any, prompt: str, max_tokens: int, system: str = "") -> str:
     def call():
         return llm.generate_text(prompt, system or SYSTEM, max_tokens=max_tokens,
                                  temperature=0.5) or ""
-    if _is_local(llm):
+    from src.ai.model_profile import on_device
+    if on_device(llm):                    # holds weights here (L.3), not "compact"
         from src.ai.mlx_utils import MLX_GENERATE_LOCK
         with MLX_GENERATE_LOCK:
             reply = call()

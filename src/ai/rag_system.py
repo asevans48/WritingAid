@@ -578,21 +578,3 @@ Story Relevance: {place.story_relevance}
                 """.strip()
 
         return None
-
-    def get_place_list(self) -> List[str]:
-        """Get list of all place names for quick reference lookups."""
-        return [p.name for p in self.project.worldbuilding.places]
-
-    def get_places_by_faction(self, faction_name: str) -> List[str]:
-        """Get all places controlled by a specific faction."""
-        return [
-            p.name for p in self.project.worldbuilding.places
-            if p.controlling_faction and p.controlling_faction.lower() == faction_name.lower()
-        ]
-
-    def get_places_on_planet(self, planet_name: str) -> List[str]:
-        """Get all places on a specific planet."""
-        return [
-            p.name for p in self.project.worldbuilding.places
-            if p.planet and p.planet.lower() == planet_name.lower()
-        ]

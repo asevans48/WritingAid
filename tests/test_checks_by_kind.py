@@ -103,7 +103,7 @@ def test_a_novel_from_before_opens_shows_and_saves_unchanged(app, tmp_path, monk
         w = ProseProfileWidget()
         w.set_project(p)
         w.checks_row.toggle()
-        assert w.checks_row.summary_label.text() == "32 of 32 on, as a Novel starts"
+        assert w.checks_row.summary_label.text() == "33 of 33 on, as a Novel starts"   # P.7: +1 row
         assert all(b.isChecked() for b in w.checks_row.boxes.values())
         assert kind_checks_ui.off_note(p) == ""
         from src.data import check_switches
@@ -269,7 +269,7 @@ def test_changing_kind_does_not_flip_a_switch_set_by_hand(app, tmp_path):
     assert kind_checks.readiness_off(p) == {"cliches", "pacing"}
     w.kind_row.undo()                                   # Undo moves them back too
     assert pk.kind_of(p) == "novel" and kind_checks.readiness_off(p) == {"cliches"}
-    assert w.checks_row.summary_label.text() == "31 of 32 on, set by you"
+    assert w.checks_row.summary_label.text() == "32 of 33 on, set by you"   # P.7: +1 row
     w.close()
 
 

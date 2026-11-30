@@ -694,7 +694,7 @@ class DraftEditorPanel(QWidget):
 
             ask_ai_act = menu.addAction("💬 Ask AI about this…")
             ask_ai_act.setToolTip(
-                "Send this selection to the AI assistant, with the current "
+                "Send this selection to Chat, with the current "
                 "draft/chapter as context")
             ask_ai_act.triggered.connect(
                 lambda: self._ask_ai_about(selected_text))
@@ -806,8 +806,7 @@ class DraftEditorPanel(QWidget):
                     if hasattr(chat, 'input_field'):
                         chat.input_field.setText(prompt)
                         chat.input_field.setFocus()
-                    if hasattr(chat, 'show'):
-                        chat.show()
+                    from src.ui import chat_side; chat_side.show_chat(w)   # D.18
                     return
                 except Exception:
                     break

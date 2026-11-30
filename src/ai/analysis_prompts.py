@@ -250,60 +250,6 @@ def world_context(project: Any) -> str:
     return "\n\n".join(parts)
 
 
-def world_prompt(project: Any, chapter: Any, text: str) -> Optional[str]:
-    """None when the project has no worldbuilding."""
-    sample, sample_note = chapter_sample(text) or ("", "(0 words)")
-    world = world_context(project)
-    if not world:
-        return None
-
-    # Include chapter planning locations if set
-    planning_locs = ""
-    planning = getattr(chapter, "planning", None)
-    if planning and planning.locations:
-        planning_locs = f"\n\nLOCATIONS EXPECTED IN THIS CHAPTER:\n- " + "\n- ".join(
-            planning.locations)
-
-    return f"""Analyze the following chapter for WORLDBUILDING CONSISTENCY against the established world elements below.
-
-CRITICAL SCOPE RULE: ONLY analyze world elements that are actually referenced, described, or relevant to what happens in this chapter. The worldbuilding data is reference material — do NOT discuss places, factions, technologies, or elements that never appear in this chapter. Every observation MUST cite specific text from the chapter as evidence.
-
-ESTABLISHED WORLDBUILDING (reference only — use these to check consistency for elements that appear):
-{world}
-{planning_locs}
-
-CHAPTER TEXT {sample_note}:
----
-{sample}
----
-
-Provide your analysis in these sections:
-
-## World Elements Present
-List ONLY the places, factions, technologies, cultures, creatures, and world-specific elements that are actually mentioned or described in this chapter. Note whether each has a defined profile in the worldbuilding data. Do NOT list worldbuilding elements that are absent from this chapter.
-
-## Geographic & Setting Consistency
-For locations that appear IN THIS CHAPTER, check that descriptions match the established profiles — climate, atmosphere, features, size, population. Flag any contradictions. Skip if no established locations appear.
-
-## Faction & Political Consistency
-For factions referenced IN THIS CHAPTER, check that behaviors, alliances, enemies, and power dynamics match the established worldbuilding. Skip if no factions appear.
-
-## Technology & Magic Consistency
-For technologies or magical systems used IN THIS CHAPTER, verify consistency with established rules and tech level. Flag anachronisms. Skip if none appear.
-
-## Cultural Consistency
-For cultural elements referenced IN THIS CHAPTER, check alignment with established cultures. Skip if none appear.
-
-## Historical Accuracy
-For historical references made IN THIS CHAPTER, check against established events and dates. Skip if none appear.
-
-## Undeveloped World Elements
-Note any NEW world elements introduced in this chapter that don't have profiles in the worldbuilding data. Suggest which ones should be formally added.
-
-## Advice
-Provide 2-3 specific, actionable suggestions for improving worldbuilding in THIS chapter. Focus on what's actually written — consider immersion, sensory details, and showing the world through character interaction rather than exposition."""
-
-
 # ── Plot & pacing ──────────────────────────────────────────────────────
 
 def plot_context(project: Any) -> str:

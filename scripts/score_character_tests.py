@@ -380,7 +380,42 @@ def write(scan: Dict[str, Any], model_name: str = "", model_rows: Optional[Dict]
         md += _engage_md(stored["engage"])
     if "setups" in stored:
         md += _setups_md(stored["setups"])
+    md += read_once_md()                            # L.5: kept across a rewrite
     SCORES_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
+
+
+def read_once_md() -> List[str]:
+    """L.5: the small model with and without a larger model's reading
+    ("From an earlier reading"), from ``measure_read_once.py``'s latest run."""
+    runs = sorted((ROOT / "docs" / "publishing" / "server_prompts_runs").glob(
+        "*-read-once-gemma*.json"))
+    if not runs:
+        return []
+    r = json.loads(runs[-1].read_text(encoding="utf-8"))
+
+    def k(row):
+        return (f"{_share(row['knows_right'], row['knows'])} | "
+                f"{_share(row['doesnt_right'], row['doesnt'])} | {row['found']} of "
+                f"{row['planted']}")
+
+    def f(row):
+        return (f"{row['found']} of {row['planted']} | {row['false']} "
+                f"({row['clean_false']} on clean passages)")
+    kw, kb, fw, fb = (r["knows_without"], r["knows_with"], r["facts_without"], r["facts_with"])
+    return ["## From an earlier reading (L.5)", "",
+            "Gemma 4's compact prompts given a larger model's reading of the chapter (the box's "
+            "outline and facts, made by `scripts/measure_read_once.py --read`) or not, on the "
+            "same samples (`measure_read_once.py --score`). The block stays for a test only "
+            "where it scores at least as well (`character_prompts.EARLIER_FOR`).", "",
+            "| Who knows what | Knows right | Doesn't know right | Too soon found |",
+            "|---|---|---|---|",
+            f"| Without the block | {k(kw)} |", f"| With it | {k(kb)} |", "",
+            "| Check against the facts | Found | False notes |", "|---|---|---|",
+            f"| Without the block | {f(fw)} |", f"| With it | {f(fb)} |", "",
+            f"- {r.get('model', '')}, run {r.get('date', '')} (readings from "
+            f"{r.get('readings_from', '')}). The samples are short (one scene each), so the "
+            "block only repeats what the prompt already holds; it never stands in for a cut "
+            "part here.", ""]
 
 
 def _who_md(who: Dict[str, Any]) -> List[str]:

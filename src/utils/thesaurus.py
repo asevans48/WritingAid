@@ -945,11 +945,6 @@ class Thesaurus:
         result = self.lookup(word)
         return result.antonyms[:max_results]
 
-    def has_synonyms(self, word: str) -> bool:
-        """Check if synonyms exist for a word."""
-        result = self.lookup(word)
-        return len(result.synonyms) > 0
-
     def clear_cache(self):
         """Clear the lookup cache."""
         self._cache.clear()

@@ -733,9 +733,6 @@ class CardEditorDialog(QDialog):
     def duration_seconds(self) -> float:
         return float(self._duration.value())
 
-    def transition_kind(self) -> str:
-        return self._transition.currentData() or "cut"
-
     def transition_seconds(self) -> float:
         return float(self._trans_secs.value())
 

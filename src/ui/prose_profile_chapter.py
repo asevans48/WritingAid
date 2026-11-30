@@ -213,15 +213,7 @@ def send_to_chat(main_window, snapshot) -> bool:
 
 def _show_chat(main_window, chat) -> None:
     """Open the side panel on the AI chat (as the other "ask the chat" entries do)."""
-    try:
-        main_window.sidebar_container.expand()
-    except Exception:
-        pass
-    tabs = getattr(main_window, "sidebar_tabs", None)
-    if tabs is not None:
-        idx = tabs.indexOf(chat)
-        if idx >= 0:
-            tabs.setCurrentIndex(idx)
+    from src.ui import chat_side; chat_side.show_chat(main_window)   # D.18
 
 
 class _Watch(QObject):

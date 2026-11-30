@@ -3317,10 +3317,11 @@ class SettingsDialog(QDialog):
             combo = QComboBox()
             state = populate_task_combo(combo, cfg.get(key, ""))
             combo.currentIndexChanged.connect(
-                attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, "")))
+                attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, ""),
+                                      rows=self._per_task_states))   # L.1: Also use for
             combo.setToolTip(TASK_MODEL_HELP.get(key, ""))     # V.6
-            picker_form.addRow(
-                TASK_MODEL_LABELS.get(key, key) + ":", combo)
+            picker_form.addRow(         # "&" doubled shows as written (as G.19 did)
+                TASK_MODEL_LABELS.get(key, key).replace("&", "&&") + ":", combo)
             self._per_task_states[key] = state
         outer.addWidget(picker_box)
 
@@ -3435,8 +3436,10 @@ class SettingsDialog(QDialog):
             # Replace the state in place so the save path sees the
             # refreshed combo + saved_spec.
             state.update(new_state)
-            combo.currentIndexChanged.connect(
-                attach_custom_handler(state, self))
+            from src.config.creativeos_config import TASK_MODEL_LABELS
+            combo.currentIndexChanged.connect(       # L.1: the label and rows kept
+                attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, ""),
+                                      rows=self._per_task_states))
 
     def _save_per_task_models(self):
         """Persist per-task picks + memory controls to creativeos_config.
@@ -3466,6 +3469,8 @@ class SettingsDialog(QDialog):
         updates["max_loaded_models"] = new_max
         updates["model_cache_ram_pct"] = new_pct
         cfg.update(**updates)
+        from src.ai import task_model
+        task_model.forget()                 # L.1: a changed model is used without a restart
         if new_max != old_max or new_pct != old_pct:
             try:
                 from src.ai.model_cache import (

@@ -831,12 +831,6 @@ class PlanetBuilderWidget(QWidget):
             self.current_editor.content_changed.connect(self.content_changed.emit)
             self.editor_scroll.setWidget(self.current_editor)
 
-    def get_planets(self):
-        """Get all planets."""
-        if hasattr(self, 'current_editor') and self.current_editor:
-            self.current_editor.save_to_model()
-        return self.planets
-
     def _import_planets(self):
         """Import planets from JSON file."""
         from src.ui.worldbuilding.worldbuilding_importer import show_import_dialog

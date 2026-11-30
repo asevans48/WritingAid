@@ -50,12 +50,14 @@ def fact_line(n: int, fact: Dict[str, Any]) -> str:
 
 
 def facts_prompt(facts: Sequence[Dict[str, Any]], numbered: str,
-                 compact: bool = False) -> Tuple[str, str]:
+                 compact: bool = False, earlier: str = "") -> Tuple[str, str]:
     """(system, user) for prompt 16. ``facts``: already chosen, in the order
     they are numbered; ``numbered``: the passage, paragraphs numbered."""
     parts = ["THE FACTS SO FAR (numbered; from the chapters before this passage and the "
              "character sheets):"]
     parts += [fact_line(n, f) for n, f in enumerate(facts, 1)] or ["(nothing recorded)"]
+    if earlier:                                   # L.5: a larger model's reading, compact only
+        parts += ["", earlier]
     parts += ["", "THE PASSAGE (paragraphs numbered):", numbered, "",
               "For each place where the passage goes against a fact, one line:",
               "AGAINST: <fact number> | \"<exact words from the passage, under 15 words>\" "

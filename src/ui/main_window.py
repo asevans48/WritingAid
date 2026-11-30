@@ -2440,6 +2440,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             # 'general'. If the chosen model has been deleted or the
             # user never picked one, the resolver falls back through
             # general → global automatically.
+            _task, _ts = "general", {}
             try:
                 from src.config.creativeos_config import get_creativeos_config
                 if self.mode == "writer":
@@ -2461,47 +2462,17 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             except Exception as e:
                 print(f"[chat] task model lookup failed: {e}")
 
-            # Check if local models are preferred and configured
-            prefer_local = settings.get("prefer_local_model", False)
-            enable_local = settings.get("enable_local_models", False)
-            local_model_id = settings.get("local_model_id", "")
-
-            if prefer_local and enable_local and local_model_id:
-                # Use local model - detect if it's an MLX model
-                is_mlx_model = "mlx" in local_model_id.lower()
-
-                hf_config = HuggingFaceConfig(
-                    model_id=local_model_id,
-                    use_local=True,
-                    device=settings.get("local_model_device", "auto"),
-                    quantization=settings.get("local_model_quantization", "none") if settings.get("local_model_quantization") != "none" else None,
-                    trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                )
-
-                # Use MLX provider for MLX models, HuggingFace for others
-                provider = LLMProvider.MLX_LOCAL if is_mlx_model else LLMProvider.HUGGINGFACE_LOCAL
-                llm = LLMClient(
-                    provider=provider,
-                    hf_config=hf_config
-                )
-            else:
-                # Use cloud provider
+            # L.1: the task's model of any kind (a trained one comes through
+            # ``settings`` above, as before); else today's default.
+            from src.ai import task_model, default_models
+            llm = None if _ts.get("__trained_model_name") else task_model.chosen(
+                _task, lambda: default_models.chat(settings, ai_config))
+            if llm is None:
+                llm = default_models.chat(settings, ai_config)
+            if llm is None:
                 default_provider = settings.get("default_llm", "claude")
-                api_key = ai_config.get_api_key(default_provider)
-
-                if not api_key:
-                    self.error.emit(f"No API key configured for {default_provider}. Please add your API key in Settings > AI Settings, or enable local models.")
-                    return
-
-                # Map provider name to enum
-                from src.ai.provider_names import provider_for_name
-                provider = provider_for_name(default_provider)
-
-                llm = LLMClient(
-                    provider=provider,
-                    api_key=api_key,
-                    model=ai_config.get_model(default_provider)
-                )
+                self.error.emit(f"No API key configured for {default_provider}. Please add your API key in Settings > AI Settings, or enable local models.")
+                return
 
             # Build system prompt based on mode
             system_prompt = self.SYSTEM_PROMPTS.get(self.mode, self.SYSTEM_PROMPTS["general"])
@@ -2637,6 +2608,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     f"{system_prompt}\n\n{'='*60}\n{ACTIONS_PROMPT_BLOCK}")
 
             history = self.context.get('conversation_history') or []
+            from src.ai import chat_fit; system_prompt, history = chat_fit.fit_history(llm, self.message, system_prompt, history, effective_max_tokens, "assistant")   # L.7
             if uses_lookups:
                 response, _lookup_log = run_with_lookups(
                     llm=llm,
@@ -2710,38 +2682,9 @@ class LongFormWriterWorker(QThread):
         self.preplanned = preplanned
 
     def _build_llm(self):
-        """Build the LLM client following the same logic as ChatWorker."""
-        from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-        ai_config = get_ai_config()
-        if ai_config.is_ai_disabled():
-            return None
-        settings = ai_config.get_settings()
-        prefer_local = settings.get("prefer_local_model", False)
-        enable_local = settings.get("enable_local_models", False)
-        local_model_id = settings.get("local_model_id", "")
-        if prefer_local and enable_local and local_model_id:
-            is_mlx_model = "mlx" in local_model_id.lower()
-            hf_config = HuggingFaceConfig(
-                model_id=local_model_id,
-                use_local=True,
-                device=settings.get("local_model_device", "auto"),
-                quantization=settings.get(
-                    "local_model_quantization", "none")
-                if settings.get("local_model_quantization") != "none"
-                else None,
-                trust_remote_code=settings.get(
-                    "local_model_trust_remote_code", False),
-            )
-            provider = (LLMProvider.MLX_LOCAL if is_mlx_model
-                        else LLMProvider.HUGGINGFACE_LOCAL)
-            return LLMClient(provider=provider, hf_config=hf_config)
-        default_provider = settings.get("default_llm", "claude")
-        api_key = ai_config.get_api_key(default_provider)
-        if not api_key:
-            return None
-        from src.ai.provider_names import provider_for_name
-        return LLMClient(
-            provider=provider_for_name(default_provider))
+        """The Writing & rephrasing model, else today's default (L.1)."""
+        from src.ai import task_model, default_models
+        return task_model.for_task("rephrase", default_models.bare, unless_off=True)
 
     def run(self):
         try:
@@ -2825,39 +2768,9 @@ class _InsertionEditWorker(QThread):
         self.system_prompt = system_prompt
 
     def _build_llm(self):
-        """Mirror the LLM-selection logic ChatWorker uses."""
-        from src.ai.llm_client import (
-            LLMClient, LLMProvider, HuggingFaceConfig)
-        ai_config = get_ai_config()
-        if ai_config.is_ai_disabled():
-            return None
-        settings = ai_config.get_settings()
-        prefer_local = settings.get("prefer_local_model", False)
-        enable_local = settings.get("enable_local_models", False)
-        local_model_id = settings.get("local_model_id", "")
-        if prefer_local and enable_local and local_model_id:
-            is_mlx_model = "mlx" in local_model_id.lower()
-            hf_config = HuggingFaceConfig(
-                model_id=local_model_id,
-                use_local=True,
-                device=settings.get("local_model_device", "auto"),
-                quantization=settings.get(
-                    "local_model_quantization", "none")
-                if settings.get("local_model_quantization") != "none"
-                else None,
-                trust_remote_code=settings.get(
-                    "local_model_trust_remote_code", False),
-            )
-            provider = (LLMProvider.MLX_LOCAL if is_mlx_model
-                        else LLMProvider.HUGGINGFACE_LOCAL)
-            return LLMClient(provider=provider, hf_config=hf_config)
-        default_provider = settings.get("default_llm", "claude")
-        api_key = ai_config.get_api_key(default_provider)
-        if not api_key:
-            return None
-        from src.ai.provider_names import provider_for_name
-        return LLMClient(
-            provider=provider_for_name(default_provider))
+        """The Writing & rephrasing model, else today's default (L.1)."""
+        from src.ai import task_model, default_models
+        return task_model.for_task("rephrase", default_models.bare, unless_off=True)
 
     def run(self):
         try:
@@ -2879,117 +2792,8 @@ class _InsertionEditWorker(QThread):
             self.error.emit(f"Edit failed: {e}")
 
 
-class _SidebarContainer(QWidget):
-    """Collapsible host for the right-hand AI Assistant + Outline tabs.
-
-    The chat widget no longer collapses on its own; this container
-    owns the expand/collapse state for the whole sidebar. Collapsed
-    state shows a thin vertical strip with a single expand button
-    so the user can always reclaim the sidebar without hunting for a
-    menu item.
-    """
-
-    EXPANDED_MIN_W = 320
-    EXPANDED_MAX_W = 460
-    COLLAPSED_W = 36
-
-    def __init__(self, content: QWidget) -> None:
-        super().__init__()
-        self.setObjectName("sidebarContainer")
-        self._collapsed = False
-
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(0)
-
-        # Collapsed-state vertical button. Hidden until the user
-        # collapses; clicking it expands the sidebar back.
-        self.collapsed_btn = QPushButton("◀\nA\nI\n+\nO")
-        self.collapsed_btn.setToolTip(
-            "Show AI Assistant + Outline (Ctrl+\\)")
-        self.collapsed_btn.setStyleSheet(
-            "QPushButton { background-color: #4f46e5; color: white; "
-            " border: none; border-radius: 6px; font-size: 11px; "
-            " font-weight: bold; padding: 8px 4px; min-height: 90px; "
-            " text-align: center; } "
-            "QPushButton:hover { background-color: #4338ca; }")
-        self.collapsed_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.collapsed_btn.clicked.connect(self._expand)
-        self.collapsed_btn.setVisible(False)
-        layout.addWidget(
-            self.collapsed_btn, 0, Qt.AlignmentFlag.AlignTop)
-
-        # Expanded content — header bar with collapse toggle, then
-        # the wrapped tab widget below.
-        self._expanded = QWidget()
-        ex_layout = QVBoxLayout(self._expanded)
-        ex_layout.setContentsMargins(4, 4, 4, 4)
-        ex_layout.setSpacing(4)
-
-        header = QFrame()
-        header.setStyleSheet(
-            "QFrame { background-color: #4f46e5; border-radius: 6px; }")
-        h_layout = QHBoxLayout(header)
-        h_layout.setContentsMargins(10, 4, 10, 4)
-        h_layout.setSpacing(8)
-
-        self._collapse_btn = QPushButton("▶  Hide")
-        self._collapse_btn.setToolTip(
-            "Collapse the sidebar (Ctrl+\\)")
-        self._collapse_btn.setCursor(
-            Qt.CursorShape.PointingHandCursor)
-        self._collapse_btn.setStyleSheet(
-            "QPushButton { background-color: transparent; "
-            " color: white; border: none; font-size: 12px; "
-            " font-weight: 600; padding: 2px; } "
-            "QPushButton:hover { color: #e0e7ff; }")
-        self._collapse_btn.clicked.connect(self._collapse)
-        h_layout.addStretch()
-        h_layout.addWidget(self._collapse_btn)
-
-        ex_layout.addWidget(header)
-        ex_layout.addWidget(content, stretch=1)
-
-        layout.addWidget(self._expanded, stretch=1)
-
-        self.setMinimumWidth(self.EXPANDED_MIN_W)
-        self.setMaximumWidth(self.EXPANDED_MAX_W)
-
-    # ── public API ────────────────────────────────────────────────
-
-    def is_collapsed(self) -> bool:
-        return self._collapsed
-
-    def expand(self) -> None:
-        if self._collapsed:
-            self._expand()
-
-    def collapse(self) -> None:
-        if not self._collapsed:
-            self._collapse()
-
-    def toggle(self) -> None:
-        if self._collapsed:
-            self._expand()
-        else:
-            self._collapse()
-
-    # ── internals ─────────────────────────────────────────────────
-
-    def _collapse(self) -> None:
-        self._collapsed = True
-        self._expanded.setVisible(False)
-        self.collapsed_btn.setVisible(True)
-        self.setMinimumWidth(self.COLLAPSED_W)
-        self.setMaximumWidth(self.COLLAPSED_W + 6)
-
-    def _expand(self) -> None:
-        self._collapsed = False
-        self._expanded.setVisible(True)
-        self.collapsed_btn.setVisible(False)
-        self.setMinimumWidth(self.EXPANDED_MIN_W)
-        self.setMaximumWidth(self.EXPANDED_MAX_W)
-
+# D.18: the separate chat sidebar (its container, its tabs and its folded
+# strip) went; Chat is the side panel's fourth tab (src/ui/chat_side.py).
 
 class MainWindow(QMainWindow):
     """Main application window with all features."""
@@ -3292,55 +3096,20 @@ class MainWindow(QMainWindow):
         screen_groups.install(self)   # ten tabs → five groups; one way to detach (D.4)
         from src.ui import critique_window; critique_window.install(self)   # Critique beside Write
 
-        # Sidebar — chat assistant + chapter outline as stacked
-        # tabs sharing the same right-hand slot. The outline used to
-        # live inside the chat splitter; lifting it to a peer tab
-        # gives it room to breathe and lets the user switch between
-        # talking to the AI and editing the outline without losing
-        # either's vertical real estate.
-        from src.ui.outline_panel import OutlinePanel
+        # The chat, and the outline its modes use (the Planner's cards, D.17).
+        from src.ui import planner_outline
         self.chat_widget = ChatWidget()
-        self.outline_panel = OutlinePanel()
+        self.outline_panel = planner_outline.SharedOutline(self)   # D.17: the Planner's beat cards
         # Expose the panel through chat_widget too so existing call
         # sites (`self.chat_widget.outline_panel`) keep working
         # without a sweep — the panel is now hosted in a sibling
         # tab, but the reference is shared.
         self.chat_widget.outline_panel = self.outline_panel
 
-        self.sidebar_tabs = QTabWidget()
-        self.sidebar_tabs.setDocumentMode(True)
-        self.sidebar_tabs.setStyleSheet(
-            "QTabWidget::pane { border: 1px solid #e5e7eb; "
-            "  border-radius: 6px; background: white; } "
-            "QTabBar::tab { padding: 6px 12px; "
-            "  font-size: 11px; font-weight: 500; "
-            "  color: #4b5563; background: #f3f4f6; "
-            "  border: 1px solid #e5e7eb; "
-            "  border-bottom: none; "
-            "  border-top-left-radius: 6px; "
-            "  border-top-right-radius: 6px; "
-            "  margin-right: 2px; } "
-            "QTabBar::tab:selected { background: white; "
-            "  color: #4f46e5; } "
-            "QTabBar::tab:hover:!selected { color: #4f46e5; }")
-        from src.ui import tab_names; tab_names.whole(self.sidebar_tabs, 11)   # D.13c: whole tab names
-        self.sidebar_tabs.addTab(self.chat_widget, "💬 AI Assistant")
-        self.sidebar_tabs.addTab(self.outline_panel, "📋 Chapter Outline")
-
-        # Sidebar container — owns the collapse/expand state for the
-        # whole AI assistant + outline area as a single unit. When
-        # collapsed it shrinks to a thin vertical strip with a single
-        # expand button; when expanded it shows the tab strip + the
-        # active tab content.
-        self.sidebar_container = _SidebarContainer(self.sidebar_tabs)
-
-        # Add to splitter
+        # D.18: no separate sidebar. Chat is the side panel's fourth tab on
+        # Write and the same panel, Chat alone, beside every other screen.
         self.main_splitter.addWidget(self.tab_widget)
-        self.main_splitter.addWidget(self.sidebar_container)
-
-        # Set initial splitter sizes (3:1 ratio)
-        self.main_splitter.setStretchFactor(0, 3)
-        self.main_splitter.setStretchFactor(1, 1)
+        from src.ui import chat_side; chat_side.install(self)
 
         main_layout.addWidget(self.main_splitter)
 
@@ -3655,8 +3424,8 @@ class MainWindow(QMainWindow):
         toolbar.addSeparator()
 
         # AI toggle
-        ai_action = QAction(f"{get_icon('ai')} AI", self)
-        ai_action.setToolTip("Toggle AI Assistant (Ctrl+B)")
+        ai_action = QAction(f"{get_icon('ai')} Chat", self)   # D.16
+        ai_action.setToolTip("Show or hide Chat (Ctrl+B)")
         ai_action.triggered.connect(self._toggle_chat)
         toolbar.addAction(ai_action)
 
@@ -3773,6 +3542,7 @@ class MainWindow(QMainWindow):
         from src.ui import kind_checks_ui; kind_checks_ui.install(self)  # F.2: checks by kind
         from src.ui import runtime_ui; runtime_ui.install(self)          # F.3: minutes and targets
         from src.ui import manuscript_kind_ui; manuscript_kind_ui.install(self)  # G.1: a kind per manuscript
+        from src.ui import job_queue; job_queue.install(self)          # 8.1b: long reads as jobs
         from src.ui import people_timeline_ui; people_timeline_ui.install(self)  # F.9: People, Timeline
         self.agent_manager.content_changed.connect(self._on_content_changed)   # pen name (9.2)
 
@@ -4245,22 +4015,10 @@ class MainWindow(QMainWindow):
             panel.load_chapter(None, None, None)
             return
         chapter = ce.chapter
-        outline_text = ""
         title = getattr(chapter, 'title', '') or ''
-        if (hasattr(chapter, 'planning')
-                and chapter.planning is not None):
-            outline_text = (
-                getattr(chapter.planning, 'outline', '') or '')
-            # No text outline yet — but the chapter may already have
-            # a structured beat list in planning.events. Render those
-            # as outline markdown so the panel shows them and the
-            # writer treats the chapter as outlined.
-            if not outline_text.strip():
-                events = getattr(chapter.planning, 'events', None)
-                if events:
-                    outline_text = self._events_to_outline_markdown(
-                        events)
-        panel.load_chapter(chapter.id, title, outline_text)
+        # The outline, or its events as beats (and any event it lacks), D.17.
+        from src.ui import planner_outline
+        panel.load_chapter(chapter.id, title, planner_outline.outline_for(chapter))
 
     def _log_beat_state(self,
                         mode: str,
@@ -4552,7 +4310,7 @@ class MainWindow(QMainWindow):
                         "Assistant",
                         f"**All {len(s['staging'])} beats drafted "
                         f"and in staging.** How should I apply "
-                        f"them to the Outline tab?\n\n"
+                        f"them to Planner ▸ Events?\n\n"
                         f"• Reply **\"append\"** to add the staged "
                         f"beats to the end of the existing outline.\n"
                         f"• Reply **\"replace\"** to replace the "
@@ -4984,12 +4742,7 @@ class MainWindow(QMainWindow):
         # Always set (not append) — _merge_outline_with_existing_panel
         # already includes the existing content for append mode.
         panel.set_outline_text(body)
-        # Switch sidebar to outline tab so the user sees the result.
-        tabs = getattr(self, "sidebar_tabs", None)
-        if tabs is not None:
-            idx = tabs.indexOf(panel)
-            if idx >= 0:
-                tabs.setCurrentIndex(idx)
+        from src.ui import planner_outline; planner_outline.show_events(self)   # D.17: was the outline tab
         self.chat_widget.add_message(
             "Assistant",
             f"**Outline panel {verb} {len(s['staging'])} staged "
@@ -5401,39 +5154,6 @@ class MainWindow(QMainWindow):
         self._log_beat_state(
             "outline", chapter_id, "model_audit_ignored")
         return
-        # Original logic kept below (unreachable) for reference.
-        """Surface the model's outline-mode audit + await user."""
-        audit = parsed.get("audit") or []
-        first_pending = parsed.get("first_pending_beat")
-        try:
-            first_pending = int(first_pending) if first_pending else None
-        except Exception:
-            first_pending = None
-        if not isinstance(audit, list):
-            audit = []
-        ob_state = self._outline_beat_state.get(chapter_id) or {}
-        ob_state["audit"] = audit
-        ob_state["audit_status"] = "pending_user"
-        if first_pending is not None:
-            ob_state["current_beat_number"] = first_pending
-        self._outline_beat_state[chapter_id] = ob_state
-        self._log_beat_state(
-            "outline", chapter_id, "audit_landed")
-
-        msg = self._render_audit_chat_message(
-            audit, first_pending, "Outline")
-        self.chat_widget.add_message("Assistant", msg)
-
-        pending_msg = getattr(
-            self, "_pending_chat_message", "") or ""
-        if pending_msg:
-            self._chat_history.append(
-                {"role": "user", "content": pending_msg})
-            self._chat_history.append(
-                {"role": "assistant",
-                 "content": "(Outline audit — awaiting confirmation.)"})
-            self._compact_chat_history()
-        self._pending_chat_message = ""
 
     def _handle_writer_json_audit(self,
                                    chapter_id: str,
@@ -5449,39 +5169,6 @@ class MainWindow(QMainWindow):
         self._log_beat_state(
             "writer", chapter_id, "model_audit_ignored")
         return
-        # Original logic kept below (unreachable) for reference.
-        """Surface the model's writer-mode audit + await user."""
-        audit = parsed.get("audit") or []
-        first_pending = parsed.get("first_pending_beat")
-        try:
-            first_pending = int(first_pending) if first_pending else None
-        except Exception:
-            first_pending = None
-        if not isinstance(audit, list):
-            audit = []
-        beat_state = self._writer_beat_state.get(chapter_id) or {}
-        beat_state["audit"] = audit
-        beat_state["audit_status"] = "pending_user"
-        if first_pending is not None:
-            beat_state["current_beat_number"] = first_pending
-        self._writer_beat_state[chapter_id] = beat_state
-        self._log_beat_state(
-            "writer", chapter_id, "audit_landed")
-
-        msg = self._render_audit_chat_message(
-            audit, first_pending, "Writer")
-        self.chat_widget.add_message("Assistant", msg)
-
-        pending_msg = getattr(
-            self, "_pending_chat_message", "") or ""
-        if pending_msg:
-            self._chat_history.append(
-                {"role": "user", "content": pending_msg})
-            self._chat_history.append(
-                {"role": "assistant",
-                 "content": "(Writer audit — awaiting confirmation.)"})
-            self._compact_chat_history()
-        self._pending_chat_message = ""
 
     @staticmethod
     def _looks_like_audit_correction(text: str) -> Optional[dict]:
@@ -6180,18 +5867,9 @@ class MainWindow(QMainWindow):
         # clobber manual edits) — but in the focused-beat flow the
         # user explicitly asked the AI to develop this beat, so the
         # description should reflect the new body.
-        try:
-            chapter = self._find_chapter_by_id(chapter_id)
-            if (chapter is not None
-                    and getattr(chapter, "planning", None)
-                    is not None):
-                events = chapter.planning.events or []
-                if 0 <= beat_index < len(events):
-                    new_desc = (new_body_md or "").split(
-                        "\n\n", 1)[0][:500]
-                    events[beat_index].description = new_desc
-        except Exception:
-            pass
+        from src.ui import planner_outline   # D.18 fix: through the Planner's row, so a save keeps it
+        planner_outline.beat_text_to_event(self, chapter_id, beat_index, beat_title,
+                                           (new_body_md or "").split("\n\n", 1)[0][:500])
         # Re-select the beat so the highlight stays anchored on the
         # one we just updated (the re-render inside update_beat_body
         # rebuilds the cards and selection survives via the panel's
@@ -6397,161 +6075,6 @@ class MainWindow(QMainWindow):
         self._handle_chat_message(
             "proceed", "writer", insert_mode)
 
-    def _handle_outline_json_beat(self,
-                                   chapter_id: str,
-                                   parsed: dict) -> None:
-        """Render a JSON ``phase=beat`` reply into the outline panel.
-
-        Serializes the ``beat`` dict to outline-panel markdown,
-        appends it to the panel, advances the per-beat state, and
-        surfaces a "Beat N added" confirmation. Honours
-        ``outline_complete: true`` to close the loop.
-        """
-        beat = parsed.get("beat") or {}
-        thinking = (parsed.get("thinking") or "").strip()
-        outline_complete = bool(parsed.get("outline_complete"))
-        if not isinstance(beat, dict) or not beat:
-            self.chat_widget.add_message(
-                "Assistant",
-                "(Model emitted phase=\"beat\" but no beat object — "
-                "try resending.)")
-            self._pending_chat_message = ""
-            return
-        ob_state = self._outline_beat_state.get(chapter_id) or {}
-        # Engine-controlled beat number — prefer the audit-derived
-        # current_beat_number over a naive beats_done+1, and ALWAYS
-        # override whatever the model returned. This is what stops
-        # the model from looping back to Beat 1 after the audit
-        # established Beat 4 as the start.
-        next_no = ob_state.get(
-            "current_beat_number",
-            ob_state.get("beats_done", 0) + 1)
-        model_no = beat.get("number")
-        try:
-            model_no_int = int(model_no) if model_no else None
-        except Exception:
-            model_no_int = None
-        if (model_no_int is not None
-                and model_no_int != next_no):
-            self.chat_widget.add_message(
-                "Assistant",
-                f"(Model returned beat number {model_no_int} but "
-                f"engine asked for Beat {next_no} — using "
-                f"engine's number to keep the queue ordered.)")
-        # Engine-controlled title + stage — pull from the audit
-        # entry for this beat number so the panel heading always
-        # matches the planned event, regardless of what the model
-        # decided to call it. (Otherwise the model can return Beat
-        # 1's title when the engine asked for Beat 4's number.)
-        forced_title = ""
-        forced_stage = ""
-        for entry in (ob_state.get("audit") or []):
-            if entry.get("beat_number") == next_no:
-                forced_title = (entry.get("title") or "").strip()
-                forced_stage = (entry.get("stage") or "").strip()
-                break
-        if forced_title:
-            model_title = (beat.get("title") or "").strip()
-            if (model_title
-                    and model_title.lower()
-                        != forced_title.lower()):
-                self.chat_widget.add_message(
-                    "Assistant",
-                    f"(Model returned title \"{model_title[:60]}\" "
-                    f"but engine planned title is "
-                    f"\"{forced_title}\" — using engine's title.)")
-        beat_md = self._outline_beat_json_to_markdown(
-            beat,
-            fallback_number=next_no,
-            force_number=True,
-            force_title=forced_title,
-            force_stage=forced_stage)
-        if not beat_md.strip():
-            self.chat_widget.add_message(
-                "Assistant",
-                "(Model emitted phase=\"beat\" but the beat object "
-                "had no usable content — try resending.)")
-            self._pending_chat_message = ""
-            return
-
-        panel = getattr(self.chat_widget, "outline_panel", None)
-        if panel is None:
-            return
-        if panel.current_chapter_id() != chapter_id:
-            ce = self.manuscript_editor.current_chapter_editor
-            title = getattr(ce.chapter, "title", "") or ""
-            panel.load_chapter(
-                chapter_id, title, panel.get_outline_text())
-
-        outline_action = getattr(
-            self, "_pending_outline_action", "populate")
-        if outline_action == "replace":
-            panel.set_outline_text(beat_md)
-        else:
-            panel.append_outline_text(beat_md)
-
-        # Switch sidebar to Outline tab so the user sees the new card.
-        tabs = getattr(self, "sidebar_tabs", None)
-        if tabs is not None:
-            idx = tabs.indexOf(panel)
-            if idx >= 0:
-                tabs.setCurrentIndex(idx)
-
-        # Update outline beat state. ``beats_done`` tracks how many
-        # beats are in the panel; ``current_beat_number`` tracks
-        # which beat the model should produce NEXT — incremented
-        # after each beat lands so the engine stays one step ahead.
-        beat_no = next_no
-        ob_state["beats_done"] = max(
-            ob_state.get("beats_done", 0), beat_no)
-        ob_state["current_beat_number"] = beat_no + 1
-        ob_state["rounds_for_beat"] = 0
-        ob_state["force_write"] = False
-        if outline_complete or beat_no >= self._OUTLINE_MAX_BEATS:
-            ob_state["complete"] = True
-        self._outline_beat_state[chapter_id] = ob_state
-        # Clear ready flag so the next beat gets its own Phase-1.
-        self._writer_ready_chapters.discard(chapter_id)
-        self._log_beat_state(
-            "outline", chapter_id,
-            f"beat_{beat_no}_landed_advance_to_{beat_no + 1}")
-
-        # Build the chat confirmation.
-        lines = []
-        if thinking:
-            lines.append(f"_{thinking}_")
-            lines.append("")
-        if outline_complete:
-            lines.append(
-                f"**Outline complete** — {beat_no} beats in the "
-                f"Outline tab. Switch the AI Assistant back to "
-                f"Full Text and ask me to write the chapter; I'll "
-                f"do it beat by beat using this outline.")
-        else:
-            beat_title = (beat.get("title") or "").strip() or "(untitled)"
-            lines.append(
-                f"**Beat {beat_no} added** — \"{beat_title}\". Send "
-                f"a follow-up to refine, or send the next message "
-                f"to continue with Beat {beat_no + 1}.")
-        self.chat_widget.add_message(
-            "Assistant", "\n".join(lines))
-
-        # Chat-history bookkeeping.
-        pending_msg = getattr(
-            self, "_pending_chat_message", "") or ""
-        if pending_msg:
-            marker = (
-                "(Outline complete.)" if outline_complete
-                else f"(Beat {beat_no} added to outline.)")
-            self._chat_history.append(
-                {"role": "user", "content": pending_msg})
-            self._chat_history.append(
-                {"role": "assistant", "content": marker})
-            self._compact_chat_history()
-        self._pending_outline_action = (
-            "populate" if outline_action != "edit" else "edit")
-        self._pending_chat_message = ""
-
     @staticmethod
     def _normalize_outline_response(text: str,
                                      next_beat_number: int = 1) -> tuple:
@@ -6660,22 +6183,8 @@ class MainWindow(QMainWindow):
         events become ``[x]``, others ``[ ]`` so the checklist
         reflects the existing completion state.
         """
-        lines = []
-        for i, ev in enumerate(events, 1):
-            text = (getattr(ev, 'text', '') or '').strip()
-            if not text:
-                text = f"Beat {i}"
-            stage = (getattr(ev, 'stage', '') or '').strip()
-            heading = f"## [{'x' if getattr(ev, 'completed', False) else ' '}] Beat {i}: {text}"
-            if stage:
-                heading += f" — {stage}"
-            lines.append(heading)
-            desc = (getattr(ev, 'description', '') or '').strip()
-            if desc:
-                lines.append("")
-                lines.append(desc)
-            lines.append("")
-        return "\n".join(lines).rstrip() + "\n"
+        from src.ui import planner_outline
+        return planner_outline.events_markdown(events)   # D.17: one copy
 
     def _handle_panel_beat_ai_help(
             self,
@@ -6868,16 +6377,7 @@ class MainWindow(QMainWindow):
                 }
         except Exception:
             pass
-        # Ensure the sidebar is visible + on the AI Assistant tab.
-        if hasattr(self, "sidebar_container"):
-            try:
-                self.sidebar_container.expand()
-            except Exception:
-                pass
-        if hasattr(self, "sidebar_tabs"):
-            idx = self.sidebar_tabs.indexOf(self.chat_widget)
-            if idx >= 0:
-                self.sidebar_tabs.setCurrentIndex(idx)
+        from src.ui import chat_side; chat_side.show_chat(self)   # D.18: the side panel at Chat
         # Switch the chat to writer mode + outline output. BOTH are
         # required for the focused-beat flow to work end-to-end:
         #
@@ -7387,47 +6887,9 @@ class MainWindow(QMainWindow):
         Returns None if AI is disabled or no provider is configured —
         callers degrade gracefully and surface a one-time message.
         """
-        try:
-            from src.ai.llm_client import (
-                LLMClient, LLMProvider, HuggingFaceConfig)
-            ai_config = get_ai_config()
-            if ai_config.is_ai_disabled():
-                return None
-            settings = ai_config.get_settings()
-            prefer_local = settings.get("prefer_local_model", False)
-            enable_local = settings.get("enable_local_models", False)
-            local_model_id = settings.get("local_model_id", "")
-            if prefer_local and enable_local and local_model_id:
-                is_mlx = "mlx" in local_model_id.lower()
-                hf_config = HuggingFaceConfig(
-                    model_id=local_model_id,
-                    use_local=True,
-                    device=settings.get(
-                        "local_model_device", "auto"),
-                    quantization=(
-                        settings.get(
-                            "local_model_quantization", "none")
-                        if settings.get(
-                            "local_model_quantization") != "none"
-                        else None),
-                    trust_remote_code=settings.get(
-                        "local_model_trust_remote_code", False),
-                )
-                provider = (LLMProvider.MLX_LOCAL if is_mlx
-                            else LLMProvider.HUGGINGFACE_LOCAL)
-                return LLMClient(
-                    provider=provider, hf_config=hf_config)
-            default_provider = settings.get(
-                "default_llm", "claude").lower()
-            api_key = ai_config.get_api_key(default_provider)
-            if not api_key:
-                return None
-            from src.ai.provider_names import provider_for_name
-            return LLMClient(
-                provider=provider_for_name(default_provider),
-                api_key=api_key,
-                model=ai_config.get_model(default_provider),
-            )
+        try:                    # the General model, else today's default (L.1)
+            from src.ai import task_model, default_models
+            return task_model.for_task("general", default_models.video, unless_off=True)
         except Exception as e:
             print(f"[video_studio] LLM client build failed: {e}")
             return None
@@ -7447,18 +6909,9 @@ class MainWindow(QMainWindow):
                 # Try to create an LLM client for embedding support (optional)
                 llm_client = None
                 try:
-                    from src.ai.llm_client import LLMClient, LLMProvider
-                    ai_config = get_ai_config()
-                    default_provider = self.settings.get("default_llm", "claude")
-                    api_key = ai_config.get_api_key(default_provider)
-
-                    if api_key:
-                        from src.ai.provider_names import provider_for_name
-                        provider = provider_for_name(default_provider)
-                        llm_client = LLMClient(
-                            provider=provider, api_key=api_key,
-                            model=ai_config.get_model(default_provider)
-                        )
+                    from src.ai import default_models
+                    llm_client = default_models.embeddings(
+                        self.settings.get("default_llm", "claude"))
                 except Exception:
                     pass  # RAG will work with TF-IDF only
 
@@ -7501,37 +6954,11 @@ class MainWindow(QMainWindow):
             # Set up the AI handler if not already done
             if not summarizer._ai_handler:
                 def _handler(prompt: str) -> str:
-                    # Use the same LLM as the chat
-                    from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-                    ai_config = get_ai_config()
-                    settings = ai_config.get_settings()
-
-                    prefer_local = settings.get("prefer_local_model", False)
-                    enable_local = settings.get("enable_local_models", False)
-                    local_model_id = settings.get("local_model_id", "")
-
-                    if prefer_local and enable_local and local_model_id:
-                        is_mlx = "mlx" in local_model_id.lower()
-                        hf_config = HuggingFaceConfig(
-                            model_id=local_model_id, use_local=True,
-                            device=settings.get("local_model_device", "auto"),
-                            quantization=settings.get("local_model_quantization", "none")
-                                if settings.get("local_model_quantization") != "none" else None,
-                            trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                        )
-                        provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
-                        client = LLMClient(provider=provider, hf_config=hf_config)
-                    else:
-                        provider_name = settings.get("default_llm", "claude").lower()
-                        api_key = ai_config.get_api_key(provider_name)
-                        if not api_key:
-                            return ""
-                        from src.ai.provider_names import provider_for_name
-                        provider_enum = provider_for_name(provider_name)
-                        client = LLMClient(
-                            provider=provider_enum, api_key=api_key,
-                            model=ai_config.get_model(provider_name)
-                        )
+                    # The General model, else today's default (L.1)
+                    from src.ai import task_model, default_models
+                    client = task_model.for_task("general", default_models.standard)
+                    if client is None:
+                        return ""
 
                     return client.generate_text(
                         prompt=prompt,
@@ -7929,21 +7356,12 @@ class MainWindow(QMainWindow):
         # Update editor selection tracking when manuscript tab is active
         if current_widget is self.manuscript_editor:  # Write
             self._setup_editor_selection_tracking()
+        from src.ui import chat_side; chat_side.place(self)   # D.18: Chat in Write's panel, or alone
 
     def _toggle_chat(self):
-        """Toggle the right-hand sidebar (AI Assistant + Outline)."""
-        # New layout: the sidebar container owns the collapse state
-        # for the whole AI Assistant + Outline area, so toggling the
-        # menu action (Ctrl+B) collapses/expands it as a unit. Falls
-        # back to the older show/hide behaviour if the container
-        # isn't around (defensive — should always exist post-init).
-        if hasattr(self, "sidebar_container"):
-            self.sidebar_container.toggle()
-        else:
-            if self.chat_widget.isVisible():
-                self.chat_widget.hide()
-            else:
-                self.chat_widget.show()
+        """Ctrl+B and the toolbar's ✨ Chat: the side panel at Chat, or hidden
+        when Chat is showing (D.18)."""
+        from src.ui import chat_side; chat_side.toggle_chat(self)
 
     def _toggle_voice_input(self):
         """Toggle speech-to-text input."""
@@ -8003,8 +7421,7 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage("Voice: no active chapter to write to", 3000)
         else:
             # Send to chat
-            if not self.chat_widget.isVisible():
-                self.chat_widget.show()
+            from src.ui import chat_side; chat_side.show_chat(self)   # D.18
             self.chat_widget.input_field.setText(stripped)
             self.chat_widget._send_message()
 
@@ -8205,39 +7622,11 @@ class MainWindow(QMainWindow):
 
         conversation_block = "\n".join(turns_text)
 
-        try:
-            from src.config.ai_config import get_ai_config
-            from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-
-            ai_config = get_ai_config()
-            settings = ai_config.get_settings()
-
-            prefer_local = settings.get("prefer_local_model", False)
-            enable_local = settings.get("enable_local_models", False)
-            local_model_id = settings.get("local_model_id", "")
-
-            if prefer_local and enable_local and local_model_id:
-                is_mlx = "mlx" in local_model_id.lower()
-                hf_config = HuggingFaceConfig(
-                    model_id=local_model_id, use_local=True,
-                    device=settings.get("local_model_device", "auto"),
-                    quantization=settings.get("local_model_quantization", "none")
-                        if settings.get("local_model_quantization") != "none" else None,
-                    trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                )
-                provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
-                client = LLMClient(provider=provider, hf_config=hf_config)
-            else:
-                provider_name = settings.get("default_llm", "claude").lower()
-                api_key = ai_config.get_api_key(provider_name)
-                if not api_key:
-                    return ""
-                from src.ai.provider_names import provider_for_name
-                provider_enum = provider_for_name(provider_name)
-                client = LLMClient(
-                    provider=provider_enum, api_key=api_key,
-                    model=ai_config.get_model(provider_name)
-                )
+        try:                    # the General model, else today's default (L.1)
+            from src.ai import task_model, default_models
+            client = task_model.for_task("general", default_models.standard)
+            if client is None:
+                return ""
 
             summary = client.generate_text(
                 prompt=(
@@ -10419,6 +9808,7 @@ class MainWindow(QMainWindow):
                 elapsed_ms=elapsed
             )
 
+        from src.ai import chat_fit; chat_fit.show_lines("assistant", getattr(self.chat_widget, "chat_history", None))   # L.7
         # Check if this was a writer mode request
         if getattr(self, '_pending_mode', '') == 'writer' and hasattr(self, '_pending_insert_mode'):
             self._handle_writer_response(response)
@@ -10608,26 +9998,6 @@ class MainWindow(QMainWindow):
         # editor itself.
         if len(bucket) > self._MAX_INSERTIONS_PER_CHAPTER:
             del bucket[:len(bucket) - self._MAX_INSERTIONS_PER_CHAPTER]
-
-    def _shift_insertions(
-        self,
-        chapter_id: str,
-        from_pos: int,
-        delta: int,
-    ):
-        """Adjust insertion ranges after the editor's text shifts.
-
-        Called when an insertion is replaced with new prose of a
-        different length, OR when the user manually edits text before
-        an existing recorded insertion. ``delta`` is the signed
-        change in length (new_len - old_len).
-        """
-        if not chapter_id or not delta:
-            return
-        for rec in self._writer_insertions.get(chapter_id, []):
-            if rec["start"] >= from_pos:
-                rec["start"] += delta
-                rec["end"] += delta
 
     def _get_recent_insertions(
         self,
@@ -10873,11 +10243,6 @@ class MainWindow(QMainWindow):
             state["in_progress"] = False
             return None
         return beats[state["current_idx"]]
-
-    def _reset_beat_state(self, chapter_id: str):
-        """Wipe per-beat state for a chapter (e.g. user starts over)."""
-        self._writer_beat_state.pop(chapter_id, None)
-        self._writer_ready_chapters.discard(chapter_id)
 
     @staticmethod
     def _looks_like_proceed_signal(text: str) -> bool:
@@ -11301,13 +10666,8 @@ class MainWindow(QMainWindow):
                     beats_added = len(
                         _collect_beat_titles(outline_text))
 
-            # Switch the sidebar to the Outline tab so the user sees
-            # the new content right away.
-            tabs = getattr(self, "sidebar_tabs", None)
-            if tabs is not None:
-                idx = tabs.indexOf(panel)
-                if idx >= 0:
-                    tabs.setCurrentIndex(idx)
+            # Show the outline (Planner ▸ Events; was the outline tab, D.17).
+            from src.ui import planner_outline; planner_outline.show_events(self)
 
             # Update per-chapter outline state. Reset the round
             # counter for the NEXT beat, bump beats_done, and mark
@@ -11332,19 +10692,19 @@ class MainWindow(QMainWindow):
             if outline_complete_signaled:
                 confirm = (
                     f"Outline complete — {beats_done_now} beats in "
-                    f"the Outline tab. Switch the AI Assistant back "
+                    f"Planner ▸ Events. Switch Chat back "
                     f"to Full Text and ask me to write the chapter; "
                     f"I'll do it beat by beat using this outline.")
             elif outline_action == "populate":
                 confirm = (
-                    f"Beat {beats_done_now} added to the Outline tab. "
+                    f"Beat {beats_done_now} added to Planner ▸ Events. "
                     f"Send a follow-up to refine, or send the next "
                     f"message to continue with Beat "
                     f"{beats_done_now + 1}.")
             else:
                 confirm = (
                     f"Done — {verb.lower()} the chapter outline in "
-                    f"the Outline tab "
+                    f"Planner ▸ Events "
                     f"({len(outline_text.split()):,} words).")
             if summary:
                 confirm += "\n\n" + summary
@@ -15055,16 +14415,7 @@ class MainWindow(QMainWindow):
     def _ask_about_critique_suggestion(self, suggestion_type: str, original_text: str,
                                         suggestion: str, explanation: str):
         """Handle 'Ask About This' from critique — send to Chapter Focus chat."""
-        # Make sure the AI Assistant tab is visible. The sidebar
-        # owns the collapsed state now; expand it if it's hidden,
-        # then switch to the chat tab so the question lands where
-        # the user can see the response.
-        if hasattr(self, "sidebar_container"):
-            self.sidebar_container.expand()
-        if hasattr(self, "sidebar_tabs"):
-            idx = self.sidebar_tabs.indexOf(self.chat_widget)
-            if idx >= 0:
-                self.sidebar_tabs.setCurrentIndex(idx)
+        from src.ui import chat_side; chat_side.show_chat(self)   # D.18: the side panel at Chat
 
         # Switch to Chapter Focus mode
         self.chat_widget.set_mode("chapter_focus")
@@ -15146,4 +14497,5 @@ class MainWindow(QMainWindow):
                 self.tray_icon.hide()
             # Close all secondary windows
             self.window_manager.close_all_secondary_windows()
+            from src.ui import job_queue; job_queue.closing(self)   # 8.1b: a job carries on next time
             event.accept()

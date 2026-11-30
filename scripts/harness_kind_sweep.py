@@ -30,7 +30,7 @@ import kind_samples  # noqa: E402
 
 KINDS = kind_samples.NEW_KINDS
 PAGES = ("write", "plot", "characters", "world", "attributions", "visuals", "prose_profile",
-         "critique", "video_studio", "publishing", "assistant", "outline")
+         "critique", "video_studio", "publishing", "assistant")   # D.17: outline retired
 PANELS = ("companion", "planner", "feedback")
 WINDOWS = ("improve", "improve_critique")          # the Improve window, with a sample reply
 TILED = ("write_tiled", "critique_tiled", "publishing_tiled", "prose_profile_tiled")
@@ -44,7 +44,9 @@ for _s in DIALOGS:
 
 # Counted for each kind on the count project, beside F.1's write,
 # prose_profile, critique, attributions, characters and plot (rule 13).
-MORE_COUNTED = ("world", "visuals", "video_studio", "publishing", "assistant", "outline")
+MORE_COUNTED = ("world", "visuals", "video_studio", "publishing", "assistant")
+# D.17 retired "outline" (the sidebar's Chapter Outline tab): its beats are
+# the Planner's Events tab, counted for each kind as "planner".
 COUNT_KEYS = ("buttons", "menu_items", "sections", "inner_tabs")
 
 WORDS = re.compile(r"\b(chapters?|novellas?|manuscripts?|books?)\b", re.IGNORECASE)

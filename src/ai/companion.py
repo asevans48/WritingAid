@@ -325,6 +325,10 @@ class ReaderReport:
     beats: List[Tuple[str, str]] = field(default_factory=list)     # (quote, how it lands)
     overall: str = ""
     quick: bool = False                                            # no model used
+    # P.7: where a reader is pulled in, and the line that heads a stored
+    # reading ("From an earlier reading · critic, 30 Nov"; "" for a new one).
+    hooks: List[Tuple[str, str]] = field(default_factory=list)     # (quote, what pulls)
+    source: str = ""
 
 
 READER_SYSTEM = ("You are an attentive first reader of a novel in progress — not an editor. "
@@ -336,6 +340,8 @@ def reader_prompt(text: str, title: str = "", memory: str = "") -> str:
     return ((f"{memory}\n\n" if memory else "")
             + f"CHAPTER{f' — {title}' if title else ''}:\n{text.strip()}\n\n"
             "Read it as a reader would and answer in exactly these sections:\n\n"
+            "HOOKS:\n- \"<quote 4-12 words where you were pulled in and needed to read on>\" "
+            "— <what pulled you>\n\n"
             "DIPS:\n- \"<quote 4-12 words where your attention drifted>\" — <why>\n\n"
             "QUESTIONS:\n- <a question you're asking as the chapter ends>\n\n"
             "BEATS:\n- \"<quote 4-12 words from an emotional moment>\" — <what you felt, and "
@@ -348,7 +354,7 @@ def parse_reader(reply: str) -> ReaderReport:
     from src.ai.output_sanitizer import strip_meta_tokens
     text = strip_meta_tokens(reply or "")
     report = ReaderReport()
-    heads = list(re.finditer(r"^\s*(?:#+\s*)?\**\s*(DIPS|QUESTIONS|BEATS|OVERALL)\s*\**\s*:?\s*\**\s*$",
+    heads = list(re.finditer(r"^\s*(?:#+\s*)?\**\s*(HOOKS|DIPS|QUESTIONS|BEATS|OVERALL)\s*\**\s*:?\s*\**\s*$",
                              text, re.I | re.M))
     for k, h in enumerate(heads):
         body = text[h.end():heads[k + 1].start() if k + 1 < len(heads) else len(text)]
@@ -360,7 +366,9 @@ def parse_reader(reply: str) -> ReaderReport:
             m = re.match(r"^[\"“](.+?)[\"”]\s*[—:\-–]+\s*(.+)$", item)
             return (m.group(1).strip(), m.group(2).strip()) if m else ("", item)
 
-        if name == "DIPS":
+        if name == "HOOKS":                       # P.7
+            report.hooks = [quoted(i) for i in items][:4]
+        elif name == "DIPS":
             report.dips = [quoted(i) for i in items][:4]
         elif name == "QUESTIONS":
             report.questions = items[:4]
@@ -381,6 +389,7 @@ def reader_pass(llm: Any, project: Any, chapter: Any, text: str, compact: bool =
     report = parse_reader(reply)
     # Quotes the model invented can't be jumped to; keep the note, drop the quote.
     report.dips = [(q if q and q.lower() in text.lower() else "", w) for q, w in report.dips]
+    report.hooks = [(q if q and q.lower() in text.lower() else "", w) for q, w in report.hooks]
     report.beats = [(q if q and q.lower() in text.lower() else "", w) for q, w in report.beats]
     return report
 

@@ -35,7 +35,7 @@ All agents have access to your full project context (characters, worldbuilding, 
 
 **Purpose**: Create worldbuilding elements, answer questions, and manage your project through natural conversation.
 
-**Access**: Main AI chat tab (default mode)
+**Access**: Chat (the toolbar's Chat, Ctrl+B), General Assistant mode (the default)
 
 ### What It Can Do
 
@@ -218,7 +218,7 @@ chapters have stages of their own.
 
 **Purpose**: Deep analysis of a specific chapter for pacing, consistency, character development, and prose quality.
 
-**Access**: AI chat → Switch to "Chapter Focus" mode
+**Access**: Chat → Switch to "Chapter Focus" mode
 
 ### What It Can Do
 
@@ -329,7 +329,7 @@ chapters have stages of their own.
 
 **Purpose**: Generate actual prose for your chapters based on your outline, world, and style.
 
-**Access**: AI chat → Switch to "Writer" mode
+**Access**: Chat → Switch to "Writer" mode
 
 ### What It Can Do
 
@@ -586,7 +586,7 @@ Consistency Checks:
 **Access**:
 - Read button (🔊) in chapter toolbar
 - Right-click → Text to Speech
-- AI chat → ask TTS-related questions
+- Chat → ask TTS-related questions
 
 ### Features
 

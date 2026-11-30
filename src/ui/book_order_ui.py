@@ -39,7 +39,7 @@ def _books(project: Any, scope: Any = None, plural: bool = True) -> str:
 def tip(project: Any) -> str:
     books = _books(project)
     return (f"Order in the series: put the {books} in reading order. A later one is then "
-            f"read against the earlier {books} (Continuity), the side panel's Details shows "
+            f"read against the earlier {books} (Continuity), the Companion shows "
             f"what it carries over, and its package can recap them (Previously).")
 
 
@@ -89,7 +89,7 @@ class BookOrderBox(QDialog):
         lay = QVBoxLayout(self)
         about = QLabel(f"Put the {books} in reading order and tick the ones in the series. "
                        f"Each later one is read against the earlier {books}' facts "
-                       f"(Continuity), Details shows what it carries over, and its package "
+                       f"(Continuity), the Companion shows what it carries over, and its package "
                        f"can recap them (Previously).")
         about.setWordWrap(True)
         about.setStyleSheet(f"color: {PALETTE['ink_soft']};")

@@ -91,10 +91,6 @@ def emotion_of(word: str) -> str:
     return OTHER + (word or "").strip()[:30]
 
 
-def same_emotion(a: str, b: str) -> bool:
-    return bool(a) and bool(b) and emotion_of(a) == emotion_of(b)
-
-
 # ── Settings, sizes and the registry of prompts ────────────────────────
 
 READING_TEMPERATURE, VOICE_TEMPERATURE = 0.2, 0.8
@@ -2791,10 +2787,42 @@ def tone_scan_figure() -> str:
     return said if tone_scan_meets() else said + "; not shown (below two in five)"
 
 
+# ── From an earlier reading (L.5) ──────────────────────────────────────
+
+#: The compact prompts given a larger model's reading of the chapter in
+#: place of what they cut (prompt keys). Kept only where measured at least
+#: as good on the benchmark with Gemma 4 (``character_tests_scores.md``,
+#: 30 Nov: Who knows what 14 → 11 of 25 known facts with it, Check against
+#: the facts 20 → 17 of 20 found; so none for now). Built for "knows" and
+#: "facts" (``MEASURED``); add a key here to turn it on.
+MEASURED = frozenset({"knows", "facts"})
+EARLIER_FOR: frozenset = frozenset()
+EARLIER_HEAD = "FROM AN EARLIER READING"
+
+
+def earlier_reading(project: Any, chapter: Any, text: str, key: str = "") -> str:
+    """L.5: the block a compact prompt is given in place of the part of the
+    chapter it cuts: the chapter's outline and the facts it establishes, as
+    a larger model found them reading the whole chapter, headed "From an
+    earlier reading". Only when that reading is current for ``text``, was
+    made by a model larger than compact, and read the whole chapter (L.7);
+    "" otherwise, and for a ``key`` (the prompt) not in :data:`EARLIER_FOR`. Nothing
+    private: it is made from the chapter's own words."""
+    if key not in EARLIER_FOR:
+        return ""
+    try:
+        from src.ai import read_for_tests
+        return read_for_tests.earlier_block(project, chapter, text)
+    except Exception as e:
+        print(f"[tests] no earlier reading: {e}")
+        return ""
+
+
 # C.9 on (rule 14): a prompt in its own module registers into ``PROMPTS``.
 PROMPT_MODULES = ("prompts_knows", "prompts_senses", "prompts_facts",   # C.9, C.11, C.14
                   "prompts_narration", "prompts_hook",                  # C.12, C.15
                   "prompts_pace", "prompts_engage",                     # C.16, C.17
+                  "prompts_relation",                                   # C.10
                   "prompts_setups")                                     # C.18
 for _name in PROMPT_MODULES:
     __import__(f"src.ai.{_name}")

@@ -421,7 +421,8 @@ class CreativeOSSettingsDialog(QDialog):
         state = populate_task_combo(combo, self.config.get(key, ""))
         from src.config.creativeos_config import TASK_MODEL_HELP, TASK_MODEL_LABELS
         combo.currentIndexChanged.connect(
-            attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, "")))
+            attach_custom_handler(state, self, TASK_MODEL_LABELS.get(key, ""),
+                                  rows=self.task_rows))    # L.1: Also use for
         combo.setToolTip(TASK_MODEL_HELP.get(key, ""))    # V.6
         return row, state
 
@@ -463,6 +464,8 @@ class CreativeOSSettingsDialog(QDialog):
         updates["max_loaded_models"] = new_max
         updates["model_cache_ram_pct"] = new_pct
         self.config.update(**updates)
+        from src.ai import task_model
+        task_model.forget()             # L.1: a changed model is used without a restart
         # If the memory caps changed, rebuild the global cache so the
         # new bounds take effect immediately. AgentSuite's task cache
         # re-reads its cap on the next task call so it doesn't need a

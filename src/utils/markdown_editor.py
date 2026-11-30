@@ -109,19 +109,6 @@ def toggle_inline_style(text: str, style: MarkdownStyle) -> str:
     return text
 
 
-def is_text_bold(text: str) -> bool:
-    """Check if text is bold (surrounded by **)."""
-    return text.startswith("**") and text.endswith("**") and len(text) > 4
-
-
-def is_text_italic(text: str) -> bool:
-    """Check if text is italic (surrounded by * or _)."""
-    if text.startswith("**"):
-        return False  # Bold, not italic
-    return (text.startswith("*") and text.endswith("*") and len(text) > 2) or \
-           (text.startswith("_") and text.endswith("_") and len(text) > 2)
-
-
 # **bold**, *italic*, ***bold italic*** and _italic_, as the editor stores
 # them. One pattern, shared by the editor's Word export and the manuscript
 # exporter (piece 9.2).

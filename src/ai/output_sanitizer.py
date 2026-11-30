@@ -28,7 +28,6 @@ warn the user instead of silently inserting garbage.
 from __future__ import annotations
 
 import re
-from typing import Tuple
 
 
 # ── Patterns ─────────────────────────────────────────────────────────
@@ -232,15 +231,3 @@ def is_degenerate_output(text: str, threshold: float = 0.40) -> bool:
     rate but well below the "model emitted only tokens" failure mode.
     """
     return degeneration_score(text) >= threshold
-
-
-def sanitize_and_check(text: str) -> Tuple[str, bool]:
-    """Convenience: strip tokens AND report degeneration of the original.
-
-    Returns ``(cleaned_text, was_degenerate)``. The caller uses the
-    cleaned text either way — when degenerate, it should ALSO surface
-    a clear warning to the user instead of silently inserting it.
-    """
-    was_degenerate = is_degenerate_output(text)
-    cleaned = strip_meta_tokens(text)
-    return cleaned, was_degenerate

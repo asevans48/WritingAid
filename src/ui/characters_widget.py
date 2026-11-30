@@ -570,6 +570,7 @@ class CharacterWidget(QWidget):
         layout.addWidget(self.strengthen_char_btn)
         from src.ui import interview_chat; interview_chat.attach_page(self, layout)   # C.2
         from src.ui import knows_page; knows_page.attach_page(self, layout)   # C.9
+        from src.ui import relation_page; relation_page.attach_page(self, layout)   # C.10
 
         # Set content widget to scroll area and add to main layout
         scroll_area.setWidget(content_widget)
@@ -1100,23 +1101,10 @@ class CharacterWidget(QWidget):
                 QMessageBox.warning(self, "AI Disabled", "AI is disabled in settings.")
                 return
 
-            settings = config.get_settings()
-            provider = settings.get("default_llm", "claude")
-            api_key = config.get_api_key(provider)
-
-            if api_key:
-                from src.ai.provider_names import provider_for_name
-                provider_enum = provider_for_name(provider)
-                llm_client = LLMClient(
-                    provider=provider_enum, api_key=api_key,
-                    model=settings.get(f"{provider}_model", None)
-                )
-            elif can_use_mlx():
-                local_model = settings.get(
-                    "local_model_id", "mlx-community/Qwen2.5-7B-Instruct-4bit"
-                )
-                llm_client = LLMClient(provider=LLMProvider.MLX_LOCAL, model=local_model)
-            else:
+            # The Character generation model, else today's default (L.1)
+            from src.ai import task_model, default_models
+            llm_client = task_model.for_task("character", default_models.personality)
+            if llm_client is None:
                 QMessageBox.warning(self, "No AI", "No AI provider configured.")
                 return
         except Exception as e:
@@ -1886,37 +1874,9 @@ class _SingleCharacterWorker(QThread):
             # --- LLM synthesis (same pattern as ChatWorker) ---
             self._ai_report = []
             try:
-                from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-                from src.config.ai_config import get_ai_config
-
-                ai_config = get_ai_config()
-                settings = ai_config.get_settings()
-                prefer_local = settings.get("prefer_local_model", False)
-                enable_local = settings.get("enable_local_models", False)
-                local_model_id = settings.get("local_model_id", "")
-
-                llm = None
-                if prefer_local and enable_local and local_model_id:
-                    is_mlx = "mlx" in local_model_id.lower()
-                    hf_config = HuggingFaceConfig(
-                        model_id=local_model_id, use_local=True,
-                        device=settings.get("local_model_device", "auto"),
-                        quantization=settings.get("local_model_quantization", "none")
-                            if settings.get("local_model_quantization") != "none" else None,
-                        trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                    )
-                    provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
-                    llm = LLMClient(provider=provider, hf_config=hf_config)
-                else:
-                    provider_name = settings.get("default_llm", "claude").lower()
-                    api_key = ai_config.get_api_key(provider_name)
-                    if api_key:
-                        from src.ai.provider_names import provider_for_name
-                        provider_enum = provider_for_name(provider_name)
-                        llm = LLMClient(
-                            provider=provider_enum, api_key=api_key,
-                            model=ai_config.get_model(provider_name)
-                        )
+                # The Character generation model, else today's default (L.1)
+                from src.ai import task_model, default_models
+                llm = task_model.for_task("character", default_models.standard)
 
                 if llm:
                     from src.ai.field_synthesizer import synthesize_character_profile

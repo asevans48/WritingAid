@@ -85,12 +85,17 @@ SHARED_LLM_DEFAULTS: Dict[str, Any] = {
     #   * general      — fallback for chat / lookup
     #   * adaptation   — Start an adaptation's first drafts (G.14). Empty =
     #                    the Writing & rephrasing model, as before.
+    #   * book         — Book check & long reads (L.1): the book check with
+    #                    a model, proofreading inside it, the editorial
+    #                    letter. Empty = the Critique & analysis model (and,
+    #                    with none, the default model).
     "model_for_rephrase": "",
     "model_for_adaptation": "",
     "model_for_plot": "",
     "model_for_worldbuilding": "",
     "model_for_character": "",
     "model_for_critique": "",
+    "model_for_book": "",
     "model_for_voice": "",
     "model_for_general": "",
 
@@ -142,6 +147,7 @@ TASK_MODEL_KEYS: List[str] = [
     "model_for_worldbuilding",
     "model_for_character",
     "model_for_critique",
+    "model_for_book",
     "model_for_voice",
     "model_for_general",
 ]
@@ -153,6 +159,7 @@ TASK_MODEL_LABELS: Dict[str, str] = {
     "model_for_worldbuilding": "Worldbuilding",
     "model_for_character": "Character generation",
     "model_for_critique": "Critique & analysis",
+    "model_for_book": "Book check & long reads",
     "model_for_voice": "Voice profiling",
     "model_for_general": "General chat / lookup",
 }
@@ -163,6 +170,10 @@ TASK_MODEL_HELP: Dict[str, str] = {
     "model_for_adaptation": ("Start an adaptation's first drafts (the manuscript tree's "
                              "right-click ▸ Adapt into ▸ … ▸ Draft it). (default) uses the "
                              "Writing & rephrasing model."),
+    "model_for_book": ("The book check with a model, the proofreading inside it, and the "
+                       "editorial letter: the long reads of the whole book. (default) uses "
+                       "the Critique & analysis model (and, with none set, your default "
+                       "model)."),
     "model_for_voice": ("Naming your voice groups, the Critique's reading of your voice and "
                         "its voice checks, and the voice profiles. (default) keeps today's "
                         "models: the Writing & rephrasing model for names and profiles, the "
@@ -397,14 +408,6 @@ def save_trained_models(models: List[Dict[str, Any]]) -> bool:
     except Exception as e:
         print(f"[CreativeOS] Could not save trained models registry: {e}")
         return False
-
-
-def find_trained_model(name: str) -> Optional[Dict[str, Any]]:
-    """Look up a trained-model registry entry by name."""
-    for m in load_trained_models():
-        if m.get("name") == name:
-            return m
-    return None
 
 
 def delete_trained_model(name: str, *, remove_files: bool = True) -> bool:
@@ -752,20 +755,6 @@ class CreativeOSConfig:
                 "local_model_id", ""),
         }
 
-    def task_local_model_id(self, task: str) -> str:
-        """Return the local model id (or trained-model path) to use for ``task``.
-
-        This is the single string the rest of the app needs to override
-        the global ``local_model_id`` for one task. Returns the trained
-        model's path if any (after the resolution chain in
-        ``resolve_task_model``) — otherwise the global ``local_model_id``.
-        """
-        res = self.resolve_task_model(task)
-        trained = res.get("trained_model")
-        if trained and trained.get("path"):
-            return trained["path"]
-        return res.get("fallback_local_model_id", "") or ""
-
     def excluded_base_models(self) -> List[str]:
         """Return the HF ids the user has hidden from the training picker."""
         v = self.settings.get("excluded_base_models", [])
@@ -779,10 +768,6 @@ class CreativeOSConfig:
         """
         clean = sorted({str(i).strip() for i in ids if str(i).strip()})
         self.set("excluded_base_models", clean)
-
-    def is_base_model_excluded(self, model_id: str) -> bool:
-        """Convenience check used by pickers and the Model Builder Agent."""
-        return model_id in self.excluded_base_models()
 
     def task_settings(self, task: str) -> Dict[str, Any]:
         """Return shared LLM settings overridden for one task.

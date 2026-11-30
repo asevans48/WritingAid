@@ -63,6 +63,7 @@ HOOK = "hook"                  # C.15: Hook and opening (``hook_opening``; 👁 
 PACE = "pace"                  # C.16: Pacing and tension (``passage_pace``; 👁 Reader ▾)
 ENGAGE = "engage"              # C.17: Reader engagement (``reader_engagement``; 👁 Reader ▾)
 SETUPS = "setups"              # C.18: Setups and payoffs (``setups_payoffs``; 👁 Reader ▾)
+RELATION = "relation"          # C.10: how two characters see each other (``relations``; a character's page)
 TITLES = {EMOTION: "Emotion", PERSONALITY: "Personality", VOICE: "Lines out of voice",
           TEST: "Test an emotion", INTERVIEW: "Interview", ARC: "Emotion arc",
           WHO: "Who said it?", POV: "Whose head?", COLD: "Cold read",
@@ -70,7 +71,7 @@ TITLES = {EMOTION: "Emotion", PERSONALITY: "Personality", VOICE: "Lines out of v
           ALOUD: "Say it aloud", SENSES: "Senses", FACTS: "Check against the facts",
           NARRATION: "Whose narration?", HOOK: "Hook and opening",
           PACE: "Pacing and tension", ENGAGE: "Reader engagement",
-          SETUPS: "Setups and payoffs"}
+          SETUPS: "Setups and payoffs", RELATION: "How they see each other"}
 # Tests that read the page, not a person: offered in a true story too
 # (tests_tab.md, *Kinds*: 📄 Passage ▾; C.8's Tone reads the passage's mood).
 PASSAGE_KINDS = frozenset({COLD, TONE, ALOUD, SENSES, HOOK, PACE, ENGAGE, SETUPS})
@@ -80,7 +81,7 @@ NO_MODEL = frozenset({ALOUD})
 # Tests whose results are never kept, a model's included (C.11: Senses).
 NOT_STORED = frozenset({SENSES})
 # Kinds kept with a chapter's readings that are not the Tests tab's own cards.
-NOT_CARDS = frozenset({ARC})
+NOT_CARDS = frozenset({ARC, RELATION})   # C.10: drawn on the character's page
 # Tests whose scan's or writer's score is kept on Keep the score (C.4, C.12).
 KEEP_SCORE = frozenset({WHO, NARRATION})
 SCAN, YOU, MODEL, NEEDS = "scan", "you", "model", "needs"
@@ -173,7 +174,13 @@ def _cloud_model(provider: str) -> str:
 
 def _settings_choice() -> Optional[Choice]:
     """What ``task_llm.build_task_llm_override("character")`` and its
-    fallbacks would build, by name only."""
+    fallbacks would build, by name only; for a project kept on the writer's
+    own machines, never an online model (L.6)."""
+    from src.ai import own_machines
+    return own_machines.keep_choice(_settings_choice_as_set())
+
+
+def _settings_choice_as_set() -> Optional[Choice]:
     try:
         from src.config.creativeos_config import get_creativeos_config
         cfg = get_creativeos_config()
@@ -208,7 +215,8 @@ def choice() -> Optional[Choice]:
     if spec:
         name = _spec_name(spec)
         if name:
-            return Choice(name, spec, "session")
+            from src.ai import own_machines
+            return own_machines.keep_choice(Choice(name, spec, "session"))
     return _settings_choice()
 
 
@@ -218,8 +226,14 @@ def build_llm(chosen: Optional[Choice]) -> Any:
     from src.ai import task_llm
     if chosen is None:
         return None
+    if chosen.source == "second" and chosen.spec:    # L.4: that model, never a stand-in
+        return task_llm.build_llm_from_spec(chosen.spec, fallback=lambda: None,
+                                            task="character")
     if chosen.source == "session" and chosen.spec:
         return task_llm.build_llm_from_spec(chosen.spec)
+    if chosen.source == "home":                       # L.6: the model at home, for a kept project
+        from src.ai import own_machines
+        return own_machines.home_model()
     return (task_llm.build_task_llm_override("character")
             or task_llm._default_chain("character")())
 
@@ -395,6 +409,11 @@ def result(kind: str, by: str, passage: Optional[cp.Passage], chapter: Any = Non
            "at_cursor": bool(passage.at_cursor) if passage else False,
            "date": _now(), "items": items if items is not None else [],
            "dropped": 0, "not_read": [], "notice": ""}
+    if by == MODEL:                                  # L.7: how the words were read
+        from src.ai import context_budget
+        read = context_budget.take_note().get("read")
+        if read:
+            out["read"] = read
     out.update(more)
     return out
 
@@ -420,6 +439,8 @@ def heading(res: Dict[str, Any]) -> str:
         bits.append(res.get("short") or res.get("model") or "the model")
     else:
         bits.append(NEEDS_MODEL.capitalize())
+    if res.get("read"):                              # L.7: "read the first 1,500 and last…"
+        bits.append(res["read"])
     return " · ".join(bits)
 
 
@@ -591,6 +612,11 @@ def plain_for(kind: str, project: Any, passage: Optional[cp.Passage], chapter: A
 
 def _ask(llm: Any, kind: str, system: str, user: str) -> str:
     p = cp.PROMPTS[kind]
+    from src.ai import context_budget as cb      # L.7: a passage too long for the model
+    cb.take_note()
+    user, read = cb.fit_numbered(llm, system, user, p.max_tokens)
+    if read:
+        cb.note_read(read)
     reply = llm.generate_text(prompt=user, system_prompt=system, max_tokens=p.max_tokens,
                               temperature=p.temperature, task_type=f"character_{kind}")
     return reply if isinstance(reply, str) else str(reply or "")
@@ -862,10 +888,13 @@ def store(project: Any, res: Dict[str, Any], kept: bool = False) -> bool:
             if not isinstance(part, dict):
                 part = data[KEY] = {}
             old = part.get(cid) if isinstance(part.get(cid), list) else []
-            old = [r for r in old if isinstance(r, dict)
+            old = [r for r in old if isinstance(r, dict)]
+            books = [r for r in old if r.get("book")     # L.5: the book's readings stay
+                     or r.get("kind") == RELATION]         # C.10: so do a pair's
+            old = [r for r in old if not r.get("book") and r.get("kind") != RELATION
                    and not (r.get("kind") == keep["kind"] and r.get("model") == keep["model"]
                             and r.get("by", MODEL) == keep.get("by", MODEL))]
-            part[cid] = ([keep] + old)[:MAX_PER_CHAPTER]
+            part[cid] = ([keep] + old)[:MAX_PER_CHAPTER] + books
         return bool(rs.update(project, change))
     except Exception as e:
         print(f"[tests] not kept: {e}")
@@ -937,7 +966,8 @@ NOTES = {EMOTION: "emotion", PERSONALITY: "personality", VOICE: "voice", TEST: "
          HOOK: "opening",          # C.15: not F.6's "hook" (the Hook report's own notes)
          PACE: "pace",             # C.16
          ENGAGE: "engage",         # C.17
-         SETUPS: "setups"}         # C.18
+         SETUPS: "setups",         # C.18
+         RELATION: "relation"}     # C.10
 
 
 def check_for(res: Dict[str, Any], note: str = "") -> str:

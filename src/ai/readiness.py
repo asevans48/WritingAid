@@ -909,10 +909,13 @@ def _figure(report: BookReport) -> Tuple[float, int]:
 @_pk.in_manuscript(lambda project, scope=None, *_a, **_k: scope)       # G.1
 def book_report(project, scope: Optional[str] = None, *, texts: Optional[Dict[str, str]] = None,
                 llm=None, use_cache: bool = True, progress=None, stop=None,
-                scanner: Optional[Scanner] = None, partial=None) -> BookReport:
+                scanner: Optional[Scanner] = None, partial=None, land=None) -> BookReport:
     """Every chapter of one manuscript, and its readiness figure. ``texts``
     maps chapter id → live text for open chapters. ``progress(done, total,
-    title)`` and ``stop()`` serve a background run."""
+    title)`` and ``stop()`` serve a background run. ``land(chapter_id,
+    fields)`` (8.1b, a job): asked before a chapter's results are stored;
+    False drops them (the project or the words read are no longer current,
+    rule 15), and the chapter stays to be judged."""
     from src.data import readiness_state as rs
     from src.data.publishing_goal import publishing_goal
     goal = publishing_goal(project, scope)
@@ -949,7 +952,8 @@ def book_report(project, scope: Optional[str] = None, *, texts: Optional[Dict[st
                                 use_cache=use_cache, scanner=scanner, _goal=goal,
                                 _dismissed=dismissed, book=book, save=False)
             if cr.pending:
-                pending[ch.id] = cr.pending
+                if land is None or land(ch.id, cr.pending):
+                    pending[ch.id] = cr.pending
                 cr.pending = {}
             report.chapters.append(cr)
             # Written every couple of seconds, or after every chapter when a model
@@ -1042,12 +1046,26 @@ def model_work(project, scope: Optional[str] = None,
                texts: Optional[Dict[str, str]] = None) -> Tuple[int, int]:
     """(chapters a model would judge, chapters in the manuscript): those
     whose text changed, or that no model has judged yet (for the estimate)."""
+    todo, total = _model_todo(project, scope, texts)
+    return len(todo), total
+
+
+@_pk.in_manuscript(lambda project, scope=None, *_a, **_k: scope)       # G.1
+def model_work_words(project, scope: Optional[str] = None,
+                     texts: Optional[Dict[str, str]] = None) -> int:
+    """The words of the chapters a model would judge (L.6: what a whole-book
+    run on an online model sends, said first)."""
+    todo, _total = _model_todo(project, scope, texts)
+    return sum(len(t.split()) for t in todo)
+
+
+def _model_todo(project, scope, texts) -> Tuple[List[str], int]:
     from src.data import readiness_state as rs
     book = Book(project, scope, texts)
     from src.ai import chapter_digest, story_ledger
     ledger = story_ledger.for_book(book)
     digests = chapter_digest.for_book(book)
-    todo = 0
+    todo: List[str] = []
     for ch in book.chapters:
         text = book.texts.get(ch.id, "")
         if not text.strip():
@@ -1056,7 +1074,7 @@ def model_work(project, scope: Optional[str] = None,
         if (stored.get("text_hash") != text_hash(text) or not stored.get("judged")
                 or not ledger.is_current(ch, text, text_hash(text))
                 or digests.get(ch, text) is None):
-            todo += 1         # changed, never judged, not outlined, or earlier facts changed
+            todo.append(text)  # changed, never judged, not outlined, or earlier facts changed
     return todo, len(book.chapters)
 
 
@@ -1434,6 +1452,8 @@ def fix_candidates_for(report, stage: Optional[str] = None) -> List[Dict[str, An
         for name, r in ch.results.items():
             spec = REGISTRY.get(name)
             if spec is None or (stage is not None and spec.stage != stage):
+                continue
+            if r.status == Status.INFO:            # P.7: information is not a fix
                 continue
             for i in r.items:
                 if i.dismissed or i.verdict == "cleared":

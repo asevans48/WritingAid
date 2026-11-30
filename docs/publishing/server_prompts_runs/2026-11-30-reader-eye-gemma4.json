@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-30 09:48",
+  "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+  "size": "compact",
+  "rows": [
+    {
+      "title": "The Second Bell",
+      "seconds": 6.8,
+      "hooks": 2,
+      "dips": 2,
+      "beats": 1,
+      "quotes": 5,
+      "placed": 5,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The transition from a mundane inventory of a shed to a supernatural physical sensation made the ending feel haunting and effective.",
+      "hook_why": [
+        "It sets an immediate, eerie mystery about the timing and the source.",
+        "This creates a sudden, physical tension that contrasts with the death mentioned next."
+      ],
+      "dip_why": [
+        "The inventory list feels a bit too much like a grocery list and slowed my momentum.",
+        "This sentence feels like it's explaining the setting too much rather than letting me feel it."
+      ]
+    },
+    {
+      "title": "Ledger",
+      "seconds": 6.4,
+      "hooks": 2,
+      "dips": 2,
+      "beats": 1,
+      "quotes": 5,
+      "placed": 5,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The transition from a quiet, dusty inventory to a high-stakes temporal mystery is jarring in a way that makes me want to know what happens when the clock strikes own.",
+      "hook_why": [
+        "This is the central hook; it shifts the story from a mundane audit to something unsettling and impossible.",
+        "This creates immediate tension regarding the identity of the recipient."
+      ],
+      "dip_why": [
+        "The inventory list feels a bit heavy for such a short opening; I found myself skimming the list of objects to get back to the mystery.",
+        "This sentence feels a bit redundant after the previous paragraph described the contents so specifically."
+      ]
+    },
+    {
+      "title": "Low Water",
+      "seconds": 5.6,
+      "hooks": 2,
+      "dips": 2,
+      "beats": 1,
+      "quotes": 5,
+      "placed": 5,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "The chapter left me feeling a sense of quiet, eerie displacement, as if the world has shifted onto a different axis.",
+      "hook_why": [
+        "This is a heavy, impossible premise that immediately sets a high-stakes tone.",
+        "This imagery is evocative and gives the setting a living, breathing quality."
+      ],
+      "dip_why": [
+        "The list of objects in the shed felt a bit like a catalog, slowing the momentum of the mystery.",
+        "This sentence felt a bit redundant after the previous descriptions."
+      ]
+    },
+    {
+      "title": "The Interview",
+      "seconds": 5.6,
+      "hooks": 2,
+      "dips": 2,
+      "beats": 1,
+      "quotes": 5,
+      "placed": 5,
+      "hook_on_planted": true,
+      "dip_in_dull": true,
+      "dip_outside_dull": 0,
+      "overall": "It felt like a brief, unsettling glimpse into a trap that has already been set.",
+      "hook_why": [
+        "The specific, slightly eerie timing and the implication of a pre-arranged fate.",
+        "The realization that the candidate is holding a piece of the future."
+      ],
+      "dip_why": [
+        "The inventory list of office supplies felt a bit dry and slowed the momentum.",
+        "This felt like a repetitive way to say the setting was static."
+      ]
+    }
+  ],
+  "summary": {
+    "chapters": 4,
+    "read": 4,
+    "hook_on_planted": 4,
+    "dip_in_dull": 4,
+    "dips_elsewhere": 0,
+    "quotes_placed": "20 of 20",
+    "seconds": 24.4
+  }
+}

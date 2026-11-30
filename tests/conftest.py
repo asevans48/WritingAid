@@ -2,9 +2,55 @@
 
 import os
 import pwd
+import tempfile
 from pathlib import Path
 
 import pytest
+
+
+def _keep_qsettings_out_of_the_writers_preferences() -> None:
+    """On macOS a ``QSettings("WritingAid", "…")`` is a plist in the real
+    ``~/Library/Preferences`` whatever HOME says, so tests were changing the
+    writer's own window and chat layout (found 30 Nov, when four parallel
+    workers fought over one file). Every test process gets its own scratch
+    folder of INI files instead; the app itself is unchanged."""
+    from PyQt6 import QtCore
+
+    real = QtCore.QSettings
+    if getattr(real, "_writingaid_scratch", False):
+        return
+    folder = tempfile.mkdtemp(prefix="writingaid-qsettings-")
+    real.setPath(real.Format.IniFormat, real.Scope.UserScope, folder)
+    real.setPath(real.Format.IniFormat, real.Scope.SystemScope, folder)
+    real.setDefaultFormat(real.Format.IniFormat)
+    Format, Scope = real.Format, real.Scope
+
+    class ScratchSettings(real):
+        _writingaid_scratch = True
+
+        def __init__(self, *args, **kwargs):
+            if (len(args) >= 1 and isinstance(args[0], str)
+                    and not (len(args) >= 2 and isinstance(args[1], Format))):
+                # (organization, application=…, parent=…)
+                org = args[0]
+                app = args[1] if len(args) >= 2 and isinstance(args[1], str) \
+                    else kwargs.pop("application", "")
+                rest = [a for a in args[2:] if not isinstance(a, str)] if len(args) > 2 else []
+                if len(args) == 2 and not isinstance(args[1], str):
+                    rest = [args[1]]
+                super().__init__(Format.IniFormat, Scope.UserScope, org, app, *rest, **kwargs)
+            elif len(args) >= 1 and isinstance(args[0], Scope):
+                # (scope, organization, application=…, parent=…)
+                super().__init__(Format.IniFormat, *args, **kwargs)
+            elif len(args) >= 1 and isinstance(args[0], Format) and args[0] == Format.NativeFormat:
+                super().__init__(Format.IniFormat, *args[1:], **kwargs)
+            else:
+                super().__init__(*args, **kwargs)   # a file name, or the default (INI)
+
+    QtCore.QSettings = ScratchSettings
+
+
+_keep_qsettings_out_of_the_writers_preferences()
 
 
 def _share_dictionary_data() -> None:
@@ -61,6 +107,96 @@ def _own_model_lock_folder() -> None:
 
 
 _own_model_lock_folder()
+
+
+def _no_collection_while_restyling() -> None:
+    """D.19 found: the app's style sheet is set again by every main window a
+    test builds (``MainWindow.__init__``) and by fixtures that put the old
+    one back. Qt then walks every widget it has, from a list made before the
+    walk; Python code runs during the walk (widgets made in Python see the
+    style change), and if Python's collector runs then, it can free a
+    widget an earlier test left in a reference cycle, which is still on
+    Qt's list: Qt reads freed memory and the run stops with a segmentation
+    fault in ``QApplication::setStyle`` (seen 28 Nov and in D.19's runs, at
+    random, more often the longer the run). The app sets its style sheet
+    once, at start, so this is the tests' churn of windows: the collector
+    waits while the style sheet is set (with it waiting, a group of eleven
+    test files that had crashed in 9 runs of 16 passed 3 runs of 3)."""
+    try:
+        import gc
+        from PyQt6.QtWidgets import QApplication
+    except Exception:
+        return
+    original = QApplication.setStyleSheet
+    if getattr(original, "_waits_for_collector", False):
+        return
+
+    def set_style_sheet(self, sheet):
+        was = gc.isenabled()
+        gc.disable()
+        try:
+            return original(self, sheet)
+        finally:
+            if was:
+                gc.enable()
+    set_style_sheet._waits_for_collector = True
+    QApplication.setStyleSheet = set_style_sheet
+
+
+_no_collection_while_restyling()
+
+
+def _run_guards() -> None:
+    """S.2: no test loads a real model, and no LanguageTool server outlives
+    the test process that started it (``tests/run_guards.py``)."""
+    from tests import run_guards
+    run_guards.install_model_guard()
+    run_guards.install_languagetool_guard()
+    if not os.environ.get(run_guards.RUN_FILE_ENV):
+        # The first process of the run (the controller under -n 4) names a
+        # file every worker adds its servers to; it sweeps them at the end.
+        fd, path = tempfile.mkstemp(prefix="writingaid-lt-servers-", suffix=".txt")
+        os.close(fd)
+        os.environ[run_guards.RUN_FILE_ENV] = path
+        run_guards.owns_run_file = path
+
+
+_run_guards()
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """S.2: stop the LanguageTool servers this run started that are still
+    running (by their recorded ids and start times; never the writer's)."""
+    from tests import run_guards
+    run_guards.sweep(list(run_guards.recorded))
+    path = getattr(run_guards, "owns_run_file", "")
+    if path:
+        run_guards.sweep(run_guards.read_run_file(path))
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    run_guards.finish_watchers()
+
+
+@pytest.fixture(autouse=True)
+def _no_real_model(request):
+    """S.2: a test that reaches a real model loader fails, even when the
+    code under test caught the guard's error. A test proving the guard asks
+    for ``refused_model_loads``."""
+    from tests import run_guards
+    run_guards.take_attempts()
+    yield
+    got = run_guards.take_attempts()
+    if got and "refused_model_loads" not in request.fixturenames:
+        pytest.fail("\n".join(got), pytrace=False)
+
+
+@pytest.fixture
+def refused_model_loads():
+    """The real model loads the guard refused during this test."""
+    from tests import run_guards
+    return run_guards.attempts
 
 
 @pytest.fixture(autouse=True)
@@ -218,6 +354,24 @@ def _isolated_readiness_file(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _isolated_job_file(tmp_path, monkeypatch):
+    """The job file (8.1b) sits beside a saved project, which tests keep in
+    temporary folders; an unsaved one's goes to a temporary folder. The
+    crash log goes there too, and no test keeps the Mac awake for real."""
+    import src.data.job_store as js
+    original = js.path
+
+    def path(project):
+        if getattr(project, "project_path", ""):
+            return original(project)
+        return tmp_path / "jobs" / "unsaved.json"
+    monkeypatch.setattr(js, "path", path)
+    import src.ai.book_check_job as bcj
+    monkeypatch.setattr(bcj, "crash_log_path", lambda: tmp_path / "crash.log")
+    monkeypatch.setattr(bcj, "AWAKE_COMMAND", None)
+
+
+@pytest.fixture(autouse=True)
 def _isolated_genre_baseline(tmp_path, monkeypatch):
     """The genre baseline (P.3) is read from the home folder; tests start
     with none, in a temporary folder, so checks keep their fixed figures."""
@@ -309,3 +463,4 @@ def _no_keychain_stand_in_left():
     cm = sys.modules.get("src.config.credential_manager")
     if cm is not None:
         cm.use_keychain(None)
+

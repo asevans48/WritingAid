@@ -90,12 +90,17 @@ def test_each_old_tab_number_opens_the_tab_it_meant(app, old, name):
 
 # ── The old menu entry is a shortcut to the new home ─────────────────
 
-def test_style_issues_panel_opens_every_style_issue_on_the_card_with_a_note_once(app):
-    from src.ui import retired_screens, ui_kit
+def test_style_issues_panel_opens_every_style_issue_on_the_card_with_a_note_once(app, monkeypatch):
+    from src.ui import retired_screens, review_cards, ui_kit
     settings = ui_kit._settings()
     settings.setValue("geometry/SomeWindow", "kept")          # saved before the piece
     settings.sync()
     ed = _editor(app)
+    # D.19: the entry shows the first style issues as a card in the Companion's
+    # Results; Shift held (or the card's Open the full list) opens them as before.
+    _menu_action(ed, "Style issues panel…").trigger()
+    assert [r["source"] for r in ed.companion.panel._review] == ["style"]
+    monkeypatch.setattr(review_cards, "shift_held", lambda: True)
     _menu_action(ed, "Style issues panel…").trigger()
     queue, card = ed.companion.queue, ed.companion.panel.queue
     assert ed.right_panel.currentWidget() is ed.companion.panel

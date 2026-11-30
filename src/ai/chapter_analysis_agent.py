@@ -214,216 +214,6 @@ Be specific and constructive. Explain why each issue hurts publishability."""
         self.local_llm = local_llm
         self.total_cost = 0.0
 
-    def analyze_chapter(
-        self,
-        chapter_text: str,
-        chapter_title: str,
-        manuscript_context: str = "",
-        detailed: bool = True,
-        critique_context: Optional[CritiqueContext] = None,
-        focus_areas: Optional[List[SuggestionType]] = None,
-        chapter_synopsis: str = "",
-        llm_override: Optional['LLMClient'] = None,
-    ) -> ChapterAnalysis:
-        """Analyze entire chapter.
-
-        Args:
-            chapter_text: Full chapter text
-            chapter_title: Chapter title
-            manuscript_context: Context from manuscript
-            detailed: If True, provides detailed line-item analysis
-            critique_context: Optional author-provided context for targeted critique
-            focus_areas: Optional list of specific suggestion types to focus on
-
-        Returns:
-            Complete ChapterAnalysis
-        """
-        # Split into paragraphs
-        paragraphs = [p.strip() for p in chapter_text.split('\n\n') if p.strip()]
-
-        if not detailed:
-            return self._quick_chapter_review(
-                chapter_text, chapter_title, paragraphs,
-                critique_context, llm_override=llm_override)
-
-        # Detailed analysis
-        word_count = len(chapter_text.split())
-
-        # Build focus areas text if provided
-        focus_text = ""
-        if focus_areas:
-            areas = [area.value.replace('_', ' ').title() for area in focus_areas]
-            focus_text = f"\n\nFOCUS AREAS (prioritize these):\n{', '.join(areas)}"
-
-        # Build system prompt with context if provided
-        if critique_context:
-            system_prompt = self.ENHANCED_ANALYSIS_PROMPT.format(
-                style_context=critique_context.style or "Not specified",
-                tone_context=critique_context.tone or "Not specified",
-                voice_context=critique_context.voice or "Not specified",
-                plot_context=critique_context.plot_goals or "Not specified",
-                character_context=critique_context.characters or "Not specified",
-                worldbuilding_context=critique_context.worldbuilding or "Not specified",
-                additional_instructions=critique_context.additional_instructions or "None"
-            )
-        else:
-            system_prompt = self.ANALYSIS_PROMPT
-
-        synopsis_line = f"Chapter Synopsis: {chapter_synopsis}\n" if chapter_synopsis else ""
-        prompt = f"""
-Chapter: {chapter_title}
-Word Count: {word_count}
-{synopsis_line}Manuscript Context:
-{manuscript_context[:600]}
-{focus_text}
-
-Chapter Text (first 3000 words):
-{' '.join(chapter_text.split()[:3000])}
-
-Provide comprehensive editing feedback organised by SECTION (scenes or logical paragraph groups).
-Work through the chapter systematically — do not stop after 2-3 points.
-
-1. OVERALL ASSESSMENT (2-3 sentences on the chapter as a whole)
-
-2. SECTION-BY-SECTION BREAKDOWN
-For each identifiable scene or section:
-- Label it (e.g. "Opening scene", "Scene 2 — the confrontation", "Closing beat")
-- Strengths of this section
-- Specific issues with a brief quoted passage and a concrete suggestion
-
-3. PACING NOTES
-Brief comments on overall chapter pacing and scene transitions.
-
-4. CHARACTER CONSISTENCY
-Any concerns about character voices, motivations, or behaviour across the chapter.
-
-5. TOP LINE-ITEM SUGGESTIONS (5-7 specific edits)
-For each suggestion, provide:
-- Paragraph # (estimate)
-- Quote: "[relevant text]"
-- Type: [issue type]
-- Suggestion: [what to improve]
-- Example: [one possible revision of the quoted text]
-- Why: [explanation]
-- Priority: [high/medium/low]
-
-Keep feedback constructive and actionable.
-"""
-
-        llm = llm_override if llm_override is not None else self.primary_llm
-        response = llm.generate_text(
-            prompt,
-            system_prompt,
-            max_tokens=1500,
-            temperature=0.5
-        )
-
-        # Estimate cost
-        prompt_tokens = len(prompt.split()) * 1.3
-        completion_tokens = len(response.split()) * 1.3
-        cost = self._estimate_cost(int(prompt_tokens), int(completion_tokens))
-
-        # Parse response
-        analysis = self._parse_chapter_analysis(response, paragraphs)
-        analysis.estimated_cost = cost
-
-        return analysis
-
-    def _quick_chapter_review(
-        self,
-        chapter_text: str,
-        chapter_title: str,
-        paragraphs: List[str],
-        critique_context: Optional[CritiqueContext] = None,
-        llm_override: Optional['LLMClient'] = None,
-    ) -> ChapterAnalysis:
-        """Quick review of chapter for cost savings."""
-        # Build context note if provided
-        context_note = ""
-        if critique_context:
-            context_parts = []
-            if critique_context.style:
-                context_parts.append(f"Style: {critique_context.style}")
-            if critique_context.tone:
-                context_parts.append(f"Tone: {critique_context.tone}")
-            if critique_context.voice:
-                context_parts.append(f"Voice: {critique_context.voice}")
-            if context_parts:
-                context_note = f"\n\nAuthor's Intent:\n{', '.join(context_parts)}\n"
-
-        prompt = f"""
-Chapter: {chapter_title}
-{context_note}
-First 500 words:
-{' '.join(chapter_text.split()[:500])}
-
-Last 200 words:
-{' '.join(chapter_text.split()[-200:])}
-
-Provide brief feedback:
-1. Overall impression (2 sentences)
-2. Top 3 strengths
-3. Top 3 areas to improve
-4. 3 specific suggestions with paragraph references
-
-Be concise.
-"""
-
-        if llm_override is not None:
-            llm = llm_override
-        else:
-            llm = self.local_llm if self.local_llm else self.primary_llm
-
-        # Use enhanced prompt if context provided
-        system_prompt = self.QUICK_ENHANCED_PROMPT if critique_context else self.QUICK_REVIEW_PROMPT
-
-        response = llm.generate_text(
-            prompt,
-            system_prompt,
-            max_tokens=400,
-            temperature=0.4
-        )
-
-        # Parse simplified response
-        lines = response.split('\n')
-        overall = ""
-        strengths = []
-        improvements = []
-        suggestions = []
-
-        current_section = None
-        for line in lines:
-            line = line.strip()
-            if '1. overall' in line.lower() or 'impression' in line.lower():
-                current_section = 'overall'
-            elif 'strength' in line.lower():
-                current_section = 'strengths'
-            elif 'improve' in line.lower():
-                current_section = 'improvements'
-            elif 'suggestion' in line.lower():
-                current_section = 'suggestions'
-            elif line:
-                if current_section == 'overall':
-                    overall += line + " "
-                elif current_section == 'strengths' and (line.startswith('-') or line[0].isdigit()):
-                    strengths.append(line.lstrip('- 123456789.'))
-                elif current_section == 'improvements' and (line.startswith('-') or line[0].isdigit()):
-                    improvements.append(line.lstrip('- 123456789.'))
-                elif current_section == 'suggestions':
-                    suggestions.append(line)
-
-        cost = self._estimate_cost(len(prompt.split()) * 1.3, len(response.split()) * 1.3)
-
-        return ChapterAnalysis(
-            overall_assessment=overall.strip(),
-            strengths=strengths[:3],
-            areas_for_improvement=improvements[:3],
-            line_item_suggestions=[],
-            pacing_notes="Quick review - detailed analysis available",
-            character_consistency_notes="Quick review - detailed analysis available",
-            estimated_cost=cost
-        )
-
     def _create_suggestion(
         self,
         data: Dict[str, str],
@@ -462,99 +252,6 @@ Be concise.
             example_fix=data.get("example", "")
         )
 
-    def _parse_chapter_analysis(
-        self,
-        response: str,
-        paragraphs: List[str]
-    ) -> ChapterAnalysis:
-        """Parse full chapter analysis response."""
-        sections = {
-            "overall": "",
-            "strengths": [],
-            "improvements": [],
-            "pacing": "",
-            "character": "",
-            "suggestions": []
-        }
-
-        lines = response.split('\n')
-        current_section = None
-
-        for line in lines:
-            line = line.strip()
-            line_lower = line.lower()
-
-            if 'overall assessment' in line_lower:
-                current_section = 'overall'
-            elif 'strength' in line_lower:
-                current_section = 'strengths'
-            elif 'improvement' in line_lower or 'areas for' in line_lower:
-                current_section = 'improvements'
-            elif 'pacing' in line_lower:
-                current_section = 'pacing'
-            elif 'character' in line_lower or 'consistency' in line_lower:
-                current_section = 'character'
-            elif 'line-item' in line_lower or 'suggestion' in line_lower:
-                current_section = 'suggestions'
-            elif line:
-                if current_section == 'overall':
-                    sections["overall"] += line + " "
-                elif current_section in ['strengths', 'improvements']:
-                    if line.startswith('-') or line[0].isdigit():
-                        sections[current_section].append(line.lstrip('- 123456789.'))
-                elif current_section == 'pacing':
-                    sections["pacing"] += line + " "
-                elif current_section == 'character':
-                    sections["character"] += line + " "
-                elif current_section == 'suggestions':
-                    sections["suggestions"].append(line)
-
-        # Parse suggestions from text
-        line_items = []
-        current_item = {}
-
-        import re as parse_re
-        for line in sections["suggestions"]:
-            if 'Paragraph' in line or 'Para' in line:
-                if current_item:
-                    line_items.append(current_item)
-                # Extract paragraph number from line like "Paragraph 3:" or "Para # 2"
-                para_match = parse_re.search(r'(?:Paragraph|Para)\s*#?\s*(\d+)', line, parse_re.IGNORECASE)
-                para_num = int(para_match.group(1)) if para_match else 1
-                current_item = {"paragraph": para_num}
-            elif 'Quote:' in line:
-                current_item["quote"] = line.split('Quote:')[1].strip(' "')
-            elif 'Type:' in line:
-                current_item["type"] = line.split('Type:')[1].strip()
-            elif 'Suggestion:' in line:
-                current_item["suggestion"] = line.split('Suggestion:')[1].strip()
-            elif 'Example:' in line:
-                current_item["example"] = line.split('Example:')[1].strip(' "')
-            elif 'Why:' in line:
-                current_item["why"] = line.split('Why:')[1].strip()
-            elif 'Priority:' in line:
-                current_item["priority"] = line.split('Priority:')[1].strip().lower()
-
-        if current_item:
-            line_items.append(current_item)
-
-        # Convert to LineItemSuggestion objects
-        parsed_suggestions = []
-        for item in line_items:
-            parsed_suggestions.append(
-                self._create_suggestion(item, item.get("paragraph", 1), paragraphs)
-            )
-
-        return ChapterAnalysis(
-            overall_assessment=sections["overall"].strip(),
-            strengths=sections["strengths"][:5],
-            areas_for_improvement=sections["improvements"][:5],
-            line_item_suggestions=parsed_suggestions,
-            pacing_notes=sections["pacing"].strip(),
-            character_consistency_notes=sections["character"].strip(),
-            estimated_cost=0.0  # Set by caller
-        )
-
     def _estimate_cost(self, prompt_tokens: float, completion_tokens: float) -> float:
         """Estimate cost of API call."""
         # Using Claude Sonnet 3.5 as reference
@@ -562,14 +259,6 @@ Be concise.
         cost += (completion_tokens / 1000) * 0.015
         self.total_cost += cost
         return cost
-
-    def get_total_cost(self) -> float:
-        """Get total cost so far."""
-        return round(self.total_cost, 4)
-
-    def reset_cost(self):
-        """Reset cost tracking."""
-        self.total_cost = 0.0
 
 
 @dataclass
@@ -1215,19 +904,14 @@ _LOCAL_PROVIDERS = {"mlx_local", "huggingface_local"}
 
 
 def is_local_llm(llm: Any) -> bool:
-    """True for on-device models (MLX, local Hugging Face).
-
-    These are typically small (Gemma, Llama 3B/8B, Phi, Qwen) with tight
-    context windows and weaker format-following, so the critique gives
-    them shorter, focused prompts. A client can force either behaviour
-    with a ``compact_prompts`` attribute.
-    """
-    forced = getattr(llm, "compact_prompts", None)
-    if isinstance(forced, bool):
-        return forced
-    provider = getattr(llm, "provider", None)
-    value = getattr(provider, "value", provider)
-    return isinstance(value, str) and value.lower() in _LOCAL_PROVIDERS
+    """True when the model gets the compact prompts (L.3: from the model,
+    not the place; ``model_profile.size``). As before for every model on
+    this computer, online, or on a server not set up; a server the writer
+    set up follows its Prompt size. A client can force either behaviour with
+    a ``compact_prompts`` attribute. "Holds weights here" is
+    ``model_profile.on_device``."""
+    from src.ai.model_profile import is_compact
+    return is_compact(llm)
 
 
 class _BaseAnalyzer:

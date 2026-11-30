@@ -826,10 +826,6 @@ class Chapter(BaseModel):
         backups.sort(key=lambda x: x[0], reverse=True)
         return backups
 
-    def has_working_backup(self, project_dir: Path) -> bool:
-        """Check whether any working backups exist for this chapter."""
-        return len(self._list_backups(project_dir)) > 0
-
     def get_backup_timestamps(self, project_dir: Path) -> list:
         """Get timestamps of available backups, newest first.
 
@@ -1075,25 +1071,6 @@ class Chapter(BaseModel):
         self.word_count = source.word_count
         self.updated_at = datetime.now()
         return new_rev
-
-    def get_revision_ancestry(self, revision_number: int) -> List[int]:
-        """Return the chain of revision numbers from root → target revision.
-
-        Walks the parent pointers backwards so callers can render a lineage.
-        Stops if a cycle or missing parent is detected.
-        """
-        chain: List[int] = []
-        seen = set()
-        current = revision_number
-        by_num = {r.revision_number: r for r in self.revisions}
-        while current is not None and current not in seen:
-            seen.add(current)
-            chain.append(current)
-            rev = by_num.get(current)
-            if rev is None:
-                break
-            current = rev.parent_revision_number
-        return list(reversed(chain))
 
     def mark_root_revision(self):
         """Flag the earliest revision as `is_original=True` if not already."""

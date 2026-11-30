@@ -57,7 +57,7 @@ COPY = "Copy"
 PAGE_BUTTON = "🎤 Interview…"
 LINK = "iv:"
 
-PAGE_TIP = ("Interview: talk with this character in the AI Assistant, as they are at a point "
+PAGE_TIP = ("Interview: talk with this character in Chat, as they are at a point "
             "you choose. The answers are the model's guess, not the story; Save to their page "
             "puts one in their notes.")
 
@@ -340,16 +340,7 @@ def open_for(widget: Any, character: Any, scope: Any = "active") -> Optional[Any
         chat = getattr(host, "chat_widget", None)
         if chat is None:
             return None
-        if hasattr(host, "sidebar_container"):
-            try:
-                host.sidebar_container.expand()
-            except Exception:
-                pass
-        tabs = getattr(host, "sidebar_tabs", None)
-        if tabs is not None:
-            i = tabs.indexOf(chat)
-            if i >= 0:
-                tabs.setCurrentIndex(i)
+        from src.ui import chat_side; chat_side.show_chat(host)   # D.18: the side panel at Chat
         project = getattr(host, "current_project", None) or getattr(widget, "project", None) \
             or getattr(widget, "_project", None)
         start(chat, project, character, scope)
@@ -866,6 +857,8 @@ def html(chat: Any) -> str:
             head = (f'<b style="color:{PALETTE["primary"]};">{name}</b> '
                     f'<span style="color:{soft};">({who}\'s guess)</span>')
         body = head + _paras(t.get("answer", ""))
+        if t.get("fitted"):                          # L.7: what the model was sent
+            body += f'<div style="color:{soft};">{escape(t["fitted"])}</div>'
         for hit in t.get("against") or []:
             body += (f'<div style="color:{warn}; margin-top:2px;">⚠ '
                      f'{escape(cp.against_line(hit))}</div>')

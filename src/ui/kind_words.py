@@ -241,6 +241,11 @@ def refresh(main_window: Any) -> None:
     """A project opened: it is the current one; show its words."""
     project = getattr(main_window, "current_project", None)
     pk.set_current(project)
+    try:                                     # L.6: models kept for the last project's tick
+        from src.ai import own_machines
+        own_machines.opened(project)
+    except Exception as e:
+        print(f"[own machines] {e}")
     if not pk.unchanged(project):
         _STATE["active"] = True
     if not active():

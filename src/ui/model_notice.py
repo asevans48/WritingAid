@@ -38,6 +38,8 @@ def install(parent: QWidget) -> None:
             _bridge = None
             task_server.set_notifier(None)
     parent.destroyed.connect(gone)
+    from src.ui import server_notice           # L.2: waits with Cancel; a server's key
+    server_notice.install(parent)
 
 
 def _show(parent: QWidget, message: str) -> None:

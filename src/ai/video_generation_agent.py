@@ -404,21 +404,6 @@ class VideoGenerationAgent:
             "version of diffusers with export_to_video support."
         )
 
-    def unload_pipeline(self):
-        """Free the video pipeline from VRAM."""
-        if self._pipeline is not None:
-            del self._pipeline
-            self._pipeline = None
-            self._pipeline_model_id = None
-            gc.collect()
-            try:
-                import torch
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
-            except Exception:
-                pass
-            logger.info("Video pipeline unloaded")
-
 
 # ── Singleton accessor ────────────────────────────────────────────────────
 _video_generation_agent: Optional[VideoGenerationAgent] = None

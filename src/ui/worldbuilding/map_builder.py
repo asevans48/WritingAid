@@ -284,15 +284,6 @@ class MapCanvas(QGraphicsView):
 
         super().mousePressEvent(event)
 
-    def execute_command(self, command: MapUndoCommand):
-        """Execute a command and add to undo stack."""
-        command.redo()
-        self.undo_stack.append(command)
-        if len(self.undo_stack) > self.max_undo:
-            self.undo_stack.pop(0)
-        self.redo_stack.clear()
-        self.content_changed.emit()
-
     def undo(self):
         """Undo last command."""
         if self.undo_stack:

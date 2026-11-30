@@ -82,6 +82,10 @@ class ScorecardWidget(QWidget):
         self._column_checks: List[List[str]] = []  # check names under each column
         self._followed: Optional[str] = None       # the chapter last followed from Write
         self.llm_factory = None                    # () → the analysis model, or None (2.3)
+        self.model_size = None                     # () → (prompt size, where), unbuilt (L.3)
+        self.model_where = None                    # () → (where, name), unbuilt (L.6)
+        self.llm_maker = None                      # () → a builder of the model, made on the GUI thread (8.1b)
+        self.jobs = None                           # the app's job runner (8.1b; job_queue), or None
         self._model_run = False
         from PyQt6.QtCore import QTimer
         self._bg_timer = QTimer(self)              # judge changed chapters while writing (2.3)
@@ -136,7 +140,16 @@ class ScorecardWidget(QWidget):
         prow.addWidget(self.progress_bar, 2)
         self.progress_label = QLabel("")
         self.progress_label.setStyleSheet(f"color: {PALETTE['ink_soft']};")
+        self.progress_label.setWordWrap(True)      # a paused job's reason wraps (8.1b)
         prow.addWidget(self.progress_label, 3)
+        # 8.1b: Cancel ends a paused or waiting job (every chapter judged is kept).
+        self.job_cancel = QLabel("<a href='cancel'>Cancel</a>")
+        self.job_cancel.setTextFormat(Qt.TextFormat.RichText)
+        self.job_cancel.setToolTip("Cancel: end this book check. Every chapter judged so far is "
+                                   "kept; starting the check again carries on from there.")
+        self.job_cancel.linkActivated.connect(lambda _h: self.jobs and self.jobs.cancel())
+        self.job_cancel.setVisible(False)
+        prow.addWidget(self.job_cancel)
         self.progress_row.setVisible(False)
         outer.addWidget(self.progress_row)
 
@@ -282,6 +295,8 @@ class ScorecardWidget(QWidget):
     def _on_manuscript(self, _i: int) -> None:
         report = self._reports.get(self._scope_key())
         self._render(report)
+        if self.jobs is not None:
+            self.show_job()
         if report is None and self.project is not None:
             self.refresh()
 
@@ -329,6 +344,19 @@ class ScorecardWidget(QWidget):
 
     # ── Checking ─────────────────────────────────────────────────
 
+    def live_inputs(self):
+        """({chapter id: live text}, the editor's flag settings or None), read
+        on the GUI thread for a check in the background."""
+        from src.utils.editor_flags import FlagState
+        texts, hl = self._live()
+        base = None
+        if hl is not None:
+            try:
+                base = FlagState.from_highlighter(hl)     # ignored words, LanguageTool results
+            except Exception as e:
+                print(f"[scorecard] editor settings unavailable: {e}")
+        return texts, base
+
     def _live(self):
         """({chapter id: live text}, the open editor's highlighter or None),
         read on the GUI thread."""
@@ -340,6 +368,13 @@ class ScorecardWidget(QWidget):
             return {}, None
 
     def _on_check_clicked(self) -> None:
+        job = self._job()
+        if job is not None and job.get("state") in ("running", "queued"):
+            self.jobs.pause()                         # 8.1b: Pause keeps every chapter judged
+            return
+        if job is not None and job.get("state") in ("paused", "waiting"):
+            self.jobs.resume()
+            return
         if self._model_run and self._task is not None:
             self._task.stop()                         # Stop: finished chapters are kept
             self.status_label.setText(_say("Stopped. Chapters already judged are kept."))
@@ -362,11 +397,165 @@ class ScorecardWidget(QWidget):
             return
         texts, _hl = self._live()
         todo, total = rd.model_work(self.project, self.scope(), texts)
-        start, keep = smr.confirm(self, todo, total)
+        if self.model_size is None:
+            start, keep = smr.confirm(self, todo, total)
+        else:                                      # L.3: the words follow the model's size
+            try:
+                sized = self.model_size()
+            except Exception:
+                sized = (None, "")
+            line = ""
+            if self.model_where is not None:       # L.6: what an online model is sent
+                try:
+                    line, sized = smr.send_line(self.project, self.scope(), texts, todo, total,
+                                                sized, self.model_where())
+                except Exception as e:
+                    print(f"[book check] {e}")
+            start, keep = (smr.confirm(self, todo, total, sized, line) if line
+                           else smr.confirm(self, todo, total, sized))
         smr.set_background(keep)
         self._sync_background()
+        if start and self.jobs is not None and self._start_job():
+            from src.data import job_store
+            if smr.tests_on():                     # L.5: then read it for the Tests tab
+                self.jobs.start(self.scope(), model=self._model_name(),
+                                kind=job_store.KIND_TESTS)
+            if smr.reader_on():                    # P.7: then with a reader's eye
+                self.jobs.start(self.scope(), model=self._model_name(),
+                                kind=job_store.KIND_READER)
+            return                                 # 8.1b: a job, kept across a restart
         if start:
             self.refresh(judge=True)
+
+    # ── The job (8.1b) ───────────────────────────────────────────
+
+    def _job(self):
+        """This manuscript's job (unfinished, or finished and not looked
+        at), or None (also with no runner)."""
+        if self.jobs is None or self.project is None:
+            return None
+        try:
+            return self.jobs.job_for(self.scope())
+        except Exception:
+            return None
+
+    def _model_name(self) -> str:
+        if self.model_where is not None:
+            try:
+                return self.model_where()[1] or ""
+            except Exception:
+                return ""
+        return ""
+
+    def _start_job(self, quiet: bool = False) -> bool:
+        name = self._model_name()
+        if self._task is not None and self._model_run:
+            self._task.stop()                      # a 2.3 run in hand gives way to the job
+            self._task = None
+            self._end_model_run()
+        return bool(self.jobs.start(self.scope(), quiet=quiet, model=name))
+
+    def show_job(self) -> None:
+        """Show the runner's state for this manuscript in the existing row:
+        the button reads Pause or Resume, the row the progress or the
+        reason, Cancel while paused or waiting."""
+        try:
+            from PyQt6 import sip
+            if sip.isdeleted(self):
+                return
+        except Exception:
+            pass
+        job = self._job()
+        state = (job or {}).get("state")
+        if job is None or state not in ("running", "queued", "paused", "waiting"):
+            self.job_cancel.setVisible(False)
+            if not self._model_run:
+                self.progress_row.setVisible(False)
+                self.check_btn.setText("Check readiness")
+                self.check_btn.setEnabled(True)
+            return
+        runner = self.jobs
+        done, total = runner.figures(job)
+        running = job.get("id") == runner.running_id()
+        self.progress_row.setVisible(True)
+        self.model_link.setVisible(False)
+        self.check_btn.setEnabled(True)
+        self.progress_bar.setRange(0, max(total, 1))
+        self.progress_bar.setValue(min(done, total))
+        at = f"{min(done + 1, total) if total else done + 1} of {total}"
+        from src.data import job_store
+        from src.ui.job_queue import KINDS        # L.5, P.7: a kind's name leads
+        lead = ("" if job.get("kind", job_store.KIND_BOOK) == job_store.KIND_BOOK
+                else f"{KINDS.get(job.get('kind'), '')} · ")
+        if running:
+            self.check_btn.setText("Pause")
+            self.check_btn.setToolTip("Pause: stop after the request in hand. Every chapter "
+                                      "judged is kept; Resume carries on from the next.")
+            self.job_cancel.setVisible(False)
+            if self.progress_bar.format().startswith("Starting") or not done:
+                self.progress_bar.setFormat(_say(f"{lead}Chapter {at}"))
+            note = runner.model_note(job["id"])
+            if note:
+                self.status_label.setText(note)
+            return
+        if state in ("queued", "running"):
+            self.check_btn.setText("Pause")
+            self.job_cancel.setVisible(False)
+            self.progress_bar.setFormat(_say(f"{lead}Chapter {at}"))
+            if runner.soon():
+                self.progress_label.setText("Carries on by itself in a moment, once the "
+                                            "project has opened.")
+            else:
+                self.progress_label.setText(_say(f"Waits for the {self._job_name()} check."))
+            return
+        self.check_btn.setText("Resume")
+        self.check_btn.setToolTip("Resume: carry on from the next chapter not yet judged.")
+        self.job_cancel.setVisible(True)
+        self.progress_bar.setFormat(_say(f"Paused at chapter {at}") if state == "paused"
+                                    else _say(f"Waiting at chapter {at}"))
+        why = job.get("why") or ""
+        err = job.get("error") or ""
+        if state == "waiting":
+            from src.ui import job_queue
+            text = (f"⚠ {why}" + (f" (“{err}”)" if err else "") + f". {done} chapters are "
+                    f"kept. Trying again every {job_queue.RETRY_MS // 60000} minutes; "
+                    "Resume tries now.")
+        else:
+            text = why + (f" (“{err}”)" if err and why != err else "") + "."
+        self.progress_label.setText(_say(text.replace("..", ".")))
+
+    def _job_name(self) -> str:
+        jobs = [j for j in (self.jobs.jobs() if self.jobs else [])
+                if j.get("id") == self.jobs.running_id()]
+        try:
+            return self.project.scope_label(jobs[0].get("scope")) if jobs else "other"
+        except Exception:
+            return "other"
+
+    def job_finished(self, report) -> None:
+        """A job ended by itself: show its report, then look again (cached,
+        quick) so every chapter is shown against its words as they are now."""
+        try:
+            from PyQt6 import sip
+            if sip.isdeleted(self):
+                return
+        except Exception:
+            pass
+        if report is not None and not getattr(report, "no_model", False):
+            self._reports[(report.scope or "main")] = report
+            if (report.scope or "main") == self._scope_key():
+                self.status_label.setText("Judged by the model." if report.tier == "model"
+                                          else "")
+                from src.ui import scorecard_model_run as smr
+                try:
+                    smr.show_corrections_in_editor(self)
+                except Exception as e:
+                    print(f"[scorecard] {e}")
+        elif report is not None:
+            self.status_label.setText("No model is set up (or AI is off), so this was a scan.")
+        self.show_job()
+        if self.project is not None and self._task is None:
+            self.refresh()
 
     def _sync_background(self) -> None:
         from src.ui import scorecard_model_run as smr
@@ -382,8 +571,12 @@ class ScorecardWidget(QWidget):
         if (self.project is None or self._task is not None or self.llm_factory is None
                 or not smr.background_on() or not smr.ai_available()):
             return
+        if self.jobs is not None and self.jobs.has_open():
+            return                                 # the open job judges those chapters (8.1b)
         texts, _hl = self._live()
         if rd.model_work(self.project, self.scope(), texts)[0]:
+            if self.jobs is not None and self._start_job(quiet=True):
+                return
             self.refresh(judge=True, quiet=True)
 
     def _end_model_run(self) -> None:
@@ -392,24 +585,25 @@ class ScorecardWidget(QWidget):
         self.model_link.setVisible(False)          # the next render decides
         self.check_btn.setText("Check readiness")
         self.check_btn.setEnabled(True)
+        if self.jobs is not None:
+            self.show_job()                        # 8.1b: a job's state stays shown
 
     def refresh(self, force: bool = False, judge: bool = False, quiet: bool = False) -> None:
         """Check the chosen manuscript in the background (cached chapters
         are not checked again). ``judge``: with the model (2.3)."""
         if self.project is None:
             return
+        if not judge and self.jobs is not None and self.jobs.is_running(self.scope()):
+            # 8.1b: the job is checking this manuscript; its results fill the
+            # grid as they come. A second check alongside could store a scan
+            # over a chapter the job has just judged.
+            self.show_job()
+            return
         if self._task is not None:
             self._task.stop()
         from src.ui.background import run_background
-        from src.utils.editor_flags import FlagState
         project, scope = self.project, self.scope()
-        texts, hl = self._live()
-        base = None
-        if hl is not None:
-            try:
-                base = FlagState.from_highlighter(hl)     # ignored words, LanguageTool results
-            except Exception as e:
-                print(f"[scorecard] editor settings unavailable: {e}")
+        texts, base = self.live_inputs()
         self._stale = False
         factory = self.llm_factory if judge else None
         self._model_run = bool(judge)
@@ -475,7 +669,10 @@ class ScorecardWidget(QWidget):
         """A chapter finished: show the grid so far, keeping the writer's place.
         (Progress updates come through here too.)"""
         if isinstance(report, tuple) and report and report[0] == "progress":
-            self._show_progress(*report[1:])
+            if (self.jobs is not None and not self._model_run
+                    and not self.jobs.is_running(self.scope())):
+                return                             # 8.1b: another manuscript's job
+            self._show_progress(*report[1:7])
             return
         if report is not None and (report.scope or "main") == self._scope_key():
             self._render(report)
@@ -651,8 +848,11 @@ class ScorecardWidget(QWidget):
                         "version of the app, or couldn't be written.")
         import html as _html
         from src.ui import scorecard_model_run as smr
+        job = self._job()
         self.model_link.setVisible(self.llm_factory is not None and smr.ai_available()
-                                   and report.tier != "model" and not self._model_run)
+                                   and report.tier != "model" and not self._model_run
+                                   and not (job and job.get("state") in ("running", "queued",
+                                                                         "paused", "waiting")))
         from src.ui import spelling_note                               # P.5, said once
         sp = spelling_note.note_html((report.info or {}).get("spelling_note"))
         return _say(_html.escape(" ".join(bits))) + (" " + sp if sp else "")   # F.15
@@ -805,6 +1005,14 @@ class ScorecardWidget(QWidget):
         if result is None:
             item = QTableWidgetItem("")
             item.setToolTip("Not checked")
+            return item
+        if result.status == Status.INFO and getattr(spec, "display", "") == "marks":   # P.7
+            from src.ai import reader_eye
+            item = QTableWidgetItem(reader_eye.marks(*reader_eye.counts(result)))
+            item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            item.setForeground(QColor(PALETTE["ink_soft"]))
+            item.setToolTip(_say(f"{spec.label}: ▲ hooked · ▼ may stop. Information, not "
+                                 f"counted.\n{result.message}".strip()))
             return item
         if result.status == Status.INFO:            # information: its figure, no colour
             item = QTableWidgetItem(f"{result.measure:,.0f}" if result.measure is not None else "·")
@@ -1040,6 +1248,8 @@ class ScorecardWidget(QWidget):
             return
         project, scope, report = self.project, self.report.scope, self.report
         factory = self.llm_factory if smr.ai_available() else None
+        if factory is not None and self.model_where is not None and not self._letter_asked():
+            return                                 # L.6: not sent online
 
         def work(task):
             llm = factory() if factory is not None else None
@@ -1058,6 +1268,24 @@ class ScorecardWidget(QWidget):
         self.status_label.setText("Writing the editorial letter…")
         self._letter_task = run_background(work, done, on_progress=self.status_label.setText,
                                            owner=self, label="editorial letter")
+
+    def _letter_asked(self) -> bool:
+        """L.6: on an online model the letter says what it sends and asks
+        once (not for a project kept on the writer's own machines, which
+        never sends it online). True to go ahead."""
+        from src.ai import own_machines as om
+        from src.ui import scorecard_model_run as smr
+        try:
+            where, name = self.model_where()
+        except Exception:
+            return True
+        if where != om.ONLINE or om.kept(self.project):
+            return True
+        try:
+            chapters = len(self._titles())
+        except Exception:
+            chapters = 0
+        return smr.confirm_letter(self, smr.letter_line(self.project, name, chapters))
 
     def _load_style_sheet(self):
         """The book's style sheet, shown from the Whole manuscript row."""
@@ -1176,10 +1404,26 @@ def install_scorecard(grader, layout, setup_groups) -> ScorecardWidget:
     setup.toggled.connect(lambda _k, collapsed: _remember_setup(not collapsed))
     scorecard = ScorecardWidget()
 
-    def critique_model():                         # the Critique's own analysis model
-        from src.ai.task_llm import build_critique_llm
-        return build_critique_llm(grader._analysis_model_spec())
+    def critique_model():       # Book check & long reads, else the Critique's model (L.1)
+        from src.ai.task_model import book_llm
+        return book_llm(grader._analysis_model_spec())
     scorecard.llm_factory = critique_model
+
+    def critique_maker():       # 8.1b: the Critique's choice read here, the model built on the job's thread
+        from src.ai.task_model import book_llm
+        spec = grader._analysis_model_spec()
+        return lambda: book_llm(spec)
+    scorecard.llm_maker = critique_maker
+
+    def model_size():           # the estimate's words follow the model's prompt size (L.3)
+        from src.ai.model_profile import book_size
+        return book_size(grader._analysis_model_spec())
+    scorecard.model_size = model_size
+
+    def model_where():          # L.6: online or at home, and its name, unbuilt
+        from src.ai.own_machines import book_model
+        return book_model(grader._analysis_model_spec())
+    scorecard.model_where = model_where
     scorecard._sync_background()
     layout.insertWidget(first, scorecard)
     layout.insertWidget(first + 1, setup)
