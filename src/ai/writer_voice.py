@@ -33,6 +33,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
+from src.models.project_kind import ACTIVE as _OPEN
+
 _SENT_SPLIT = re.compile(r'(?<=[.!?…])["”’\')\]]*\s+(?=["“‘\'(\[]?[A-Z])')
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’]*")
 _QUOTE_RE = re.compile(r'"[^"\n]*"|“[^”\n]*”')
@@ -118,6 +120,12 @@ class WriterVoice:
     ai_style: str = ""
     ai_habits: List[str] = field(default_factory=list)
     ai_model: str = ""
+    # G.13: which of the writer's voices this is, in a project whose
+    # manuscripts are of more than one kind ("spoken voice"), and a line
+    # when it fell back to another; empty (as before) otherwise.
+    voice_name: str = ""
+    voice_note: str = ""
+    voice_from: List[Optional[str]] = field(default_factory=list)
 
     @property
     def has_ai_reading(self) -> bool:
@@ -157,6 +165,10 @@ class WriterVoice:
             return ""
         lines = ["AUTHOR'S VOICE — the rewrite must read as if this author wrote it. "
                  "Match these measured habits of their prose (narration, not dialog):"]
+        if self.voice_name:                    # G.13: one of several voices
+            lines.append(f"(This is the author's {self.voice_name}"
+                         + (": how they speak in their scripts, not how they write prose)."
+                            if self.voice_name.startswith("spoken") else ".)"))
         if self.has_measurements:
             low, high = self.sentence_range()
             lines.append(
@@ -323,8 +335,20 @@ def manuscript_sample(project, chapter=None, chapter_text: str = "",
 
 
 def project_voice(project, chapter=None, chapter_text: str = "",
-                  selection: str = "") -> "WriterVoice":
-    """Measure the author's voice, with the Prose Profile's stated targets."""
+                  selection: str = "", scope=_OPEN) -> "WriterVoice":
+    """Measure the author's voice, with the Prose Profile's stated targets.
+
+    ``scope``: the manuscript the action works on when no ``chapter`` says
+    (``None`` the main one); the one open in Write when left out. G.13: in a
+    project whose manuscripts are of more than one kind, or with a speaker
+    chosen, the voice of that manuscript's kind (``format_voice``);
+    otherwise exactly as before."""
+    try:
+        from src.ai import format_voice
+        if format_voice.applies(project):
+            return format_voice.voice_for(project, chapter, chapter_text, selection, scope)
+    except Exception as e:
+        print(f"[voice] the voice for this kind was not read: {e}")
     targets = {}
     pp = getattr(project, "prose_profile", None) if project is not None else None
     if pp is not None:

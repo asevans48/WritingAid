@@ -99,7 +99,9 @@ def test_every_main_screen_of_each_kind_fits_1024_by_600_with_no_novel_word_left
 def test_each_kinds_counts_stay_at_their_recorded_figures_and_a_novel_is_unchanged(tmp_path):
     h = _harness()
     baseline = json.loads(h.BASELINE.read_text())
-    assert set(k.split(" ", 1)[0] for k in baseline["kinds"]) == set(NEW)
+    # G.19: the hybrid sample is recorded too, each manuscript open in turn.
+    hybrid = {"hybrid_novel", "hybrid_podcast", "hybrid_video_series"}
+    assert set(k.split(" ", 1)[0] for k in baseline["kinds"]) == set(NEW) | hybrid
     report = h.run(["write"], tmp_path, sizes=[h.COUNT_AT])[h._tag(*h.COUNT_AT)]
     counts = report["counts"]
     assert h.compare_counts(counts, baseline) == []
@@ -112,6 +114,8 @@ def test_each_kinds_counts_stay_at_their_recorded_figures_and_a_novel_is_unchang
                        "critique", "video_studio", "publishing", "companion", "planner",
                        "feedback"):
             assert f"{kind} {screen}" in counts["kinds"], (kind, screen)
+    for kind in hybrid:
+        assert f"{kind} write" in counts["kinds"] and f"{kind} companion" in counts["kinds"]
 
 
 def test_a_count_above_a_kinds_figure_is_reported():
@@ -374,7 +378,7 @@ def test_link_a_source_on_the_next_fix_card_for_a_claim_only(app, tmp_path):
 
 def test_the_reports_state_how_often_the_model_was_right():
     from src.ai import claims_report, hook_report
-    assert "7 of its 26 picks" in claims_report.MODEL_SCORE_LINE and "27%" in \
+    assert "7 of its 27 picks" in claims_report.MODEL_SCORE_LINE and "26%" in \
         claims_report.MODEL_SCORE_LINE
     assert not hook_report.model_meets("hook") and hook_report.model_meets("kept")
     line = hook_report.model_score_line()

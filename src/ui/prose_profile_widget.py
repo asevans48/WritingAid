@@ -74,6 +74,11 @@ class ProseProfileWidget(QWidget):
         self.kind_row.changed.connect(self.length_row._fill)
         self.length_row.changed.connect(self.length_changed.emit)
         fields_layout.addWidget(self.length_row)
+        # G.13: which of the writer's voices (only where there is a choice).
+        from src.ui.voice_row import VoiceRow
+        self.voice_row = VoiceRow()
+        self.kind_row.changed.connect(self.voice_row._fill)
+        fields_layout.addWidget(self.voice_row)
 
         self.tone_edit = self._add_field(
             fields_layout, "Tone",
@@ -126,6 +131,7 @@ class ProseProfileWidget(QWidget):
         self.kind_row.set_project(project)
         self.checks_row.set_project(project)                  # F.2
         self.length_row.set_project(project)                  # F.3
+        self.voice_row.set_project(project)                   # G.13
 
     def load_data(self, profile: ProseProfile):
         """Load prose profile data into the widget."""

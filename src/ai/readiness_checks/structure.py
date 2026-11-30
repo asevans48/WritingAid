@@ -86,7 +86,9 @@ def chapter_length(ctx: CheckContext) -> CheckOutput:
     from src.data import runtime
     if runtime.applies(ctx.project):             # F.3: minutes or words beside the target
         m, message = runtime.chapter_note(ctx.project, ctx.words,
-                                          runtime.timed_words(ctx.project, ctx.text))
+                                          runtime.timed_words(ctx.project, ctx.text),
+                                          runtime.break_seconds(ctx.project,
+                                                                getattr(ctx, "raw", "")))
         return CheckOutput(status=Status.INFO, measure=round(m, 1), message=message)
     published = genre_baseline.usable(ctx.genre or "", "chapter_length")
     low, high = ((int(round(published.low, -1)), int(round(published.high, -1))) if published
@@ -115,7 +117,8 @@ def manuscript_length(ctx: CheckContext) -> CheckOutput:
         texts = ctx.book.texts.values()
         words = sum(len(t.split()) for t in texts)
         m, message = runtime.manuscript_note(
-            ctx.project, words, sum(runtime.timed_words(ctx.project, t) for t in texts))
+            ctx.project, words, sum(runtime.timed_words(ctx.project, t) for t in texts),
+            sum(runtime.break_seconds(ctx.project, t) for t in texts))
         return CheckOutput(status=Status.INFO, measure=round(m, 1), message=message)
     from src.data.publishing_goal import publishing_goal
     goal = publishing_goal(ctx.project, ctx.scope)

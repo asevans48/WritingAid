@@ -1,0 +1,497 @@
+{
+ "about": "Hand-marked nonfiction passages for the quote finder (piece G.9). Original text written for the benchmark in the manner of local news, features, columns and a true-story podcast; no real article is copied and none comes from the writer's projects. Each passage has a kind (journalism, editorial_series, podcast) and, in 'quotes', every quotation in it: a snippet of the quoted words ('text') and who the text says said it ('speaker': the name as the text gives it, the description when the text names no one ('a council spokesperson'), or '' when the text does not say). A pronoun ('she said') is marked with the person it points back to. 'not_quotes' are words in quotation marks that are not a quotation (a title, a scare quote, a word discussed, a sign's few words): a quote found there is wrong. The passages are fully marked: a quote found that matches no mark counts as wrong. 'people' are the project's People (F.9). Scored by scripts/score_claims.py (its Quotes section). The marks are a draft by the session that built G.9, written before the finder, for the writer to review. The eight passages named 'held-' were written after the finder's first run and its one change, and were not used to change anything.",
+ "status": "draft — to be reviewed by the writer",
+ "passages": [
+  {
+   "id": "said-after-name",
+   "kind": "journalism",
+   "people": [
+    "Ana Ruiz"
+   ],
+   "text": "The council voted on Tuesday to sell the reservoir.\n“We had no choice, none at all,” said Mayor Ana Ruiz.\nShe left by the side door.",
+   "quotes": [
+    {
+     "text": "We had no choice",
+     "speaker": "Ana Ruiz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "name-said-after",
+   "kind": "journalism",
+   "people": [
+    "Dana Shaw"
+   ],
+   "text": "Councillor Dana Shaw was not convinced.\n“Nobody has seen the audit, not one of us,” Shaw said.\n“I asked for it in March,” she added.",
+   "quotes": [
+    {
+     "text": "Nobody has seen the audit",
+     "speaker": "Dana Shaw"
+    },
+    {
+     "text": "I asked for it in March",
+     "speaker": "Dana Shaw"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "said-before",
+   "kind": "journalism",
+   "people": [
+    "Paul Vance"
+   ],
+   "text": "In a statement on Friday, Paul Vance said: “I have done nothing wrong and I will prove it.”\nHis lawyer did not return calls.",
+   "quotes": [
+    {
+     "text": "I have done nothing wrong",
+     "speaker": "Paul Vance"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "split-quote",
+   "kind": "journalism",
+   "people": [
+    "Ana Ruiz"
+   ],
+   "text": "“The water is safe to drink,” Ruiz said, “and it has always been safe to drink.”\nThe state's tests say otherwise.",
+   "quotes": [
+    {
+     "text": "The water is safe to drink",
+     "speaker": "Ana Ruiz"
+    },
+    {
+     "text": "it has always been safe",
+     "speaker": "Ana Ruiz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "spokesperson",
+   "kind": "journalism",
+   "people": [],
+   "text": "The company would not comment on the figures.\n“We are reviewing the report and will respond in due course,” a company spokesperson said.",
+   "quotes": [
+    {
+     "text": "We are reviewing the report",
+     "speaker": "a company spokesperson"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "according-to",
+   "kind": "journalism",
+   "people": [
+    "Maria Ortiz"
+   ],
+   "text": "The minutes were changed after the meeting, according to Maria Ortiz, the clerk, who said they were “rewritten by someone in the mayor's office.”",
+   "quotes": [
+    {
+     "text": "rewritten by someone in the mayor's office",
+     "speaker": "Maria Ortiz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "straight-quotes",
+   "kind": "editorial_series",
+   "people": [
+    "Tom Hale"
+   ],
+   "text": "\"I fished that river for forty years,\" said Tom Hale, 71. \"Now I won't let my grandson near it.\"",
+   "quotes": [
+    {
+     "text": "I fished that river for forty years",
+     "speaker": "Tom Hale"
+    },
+    {
+     "text": "Now I won't let my grandson near it",
+     "speaker": "Tom Hale"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "scare-quotes-and-title",
+   "kind": "editorial_series",
+   "people": [],
+   "text": "The so-called “efficiency review” cost more than it saved.\nI first read about it in “The Valley Ledger” last spring.\nThe word “temporary” has done a lot of work in this town.",
+   "quotes": [],
+   "not_quotes": [
+    "efficiency review",
+    "The Valley Ledger",
+    "temporary"
+   ]
+  },
+  {
+   "id": "block-quote",
+   "kind": "journalism",
+   "people": [
+    "Ana Ruiz"
+   ],
+   "text": "In her letter to residents, Ruiz wrote:\n> The council has acted in good faith at every stage.\n> We will publish every document once the sale is complete.\nThe letter did not mention the audit.",
+   "quotes": [
+    {
+     "text": "The council has acted in good faith",
+     "speaker": "Ana Ruiz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "block-quote-dash",
+   "kind": "editorial_series",
+   "people": [],
+   "text": "A note was taped to the pump house door:\n> Closed until further notice. Do not drink from the outside tap.\n> — Valley Water Board\nNobody knew who had put it there.",
+   "quotes": [
+    {
+     "text": "Closed until further notice",
+     "speaker": "Valley Water Board"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "continuing-paragraphs",
+   "kind": "journalism",
+   "people": [
+    "Walt Hensley"
+   ],
+   "text": "Walt Hensley worked the night gate for eleven years.\n“I told them twice that the valve was sticking. Once in writing.\n“Nobody wrote it down. They moved me to days the week after,” Hensley said.",
+   "quotes": [
+    {
+     "text": "I told them twice",
+     "speaker": "Walt Hensley"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "pronoun-back",
+   "kind": "journalism",
+   "people": [
+    "June Park"
+   ],
+   "text": "June Park runs the food bank on Mill Street.\nShe has seen the queue double since spring.\n“Some of these families were donors two years ago,” she said.",
+   "quotes": [
+    {
+     "text": "Some of these families were donors",
+     "speaker": "June Park"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "short-attributed",
+   "kind": "journalism",
+   "people": [
+    "Ana Ruiz"
+   ],
+   "text": "Asked whether she would resign, the mayor paused.\n“No,” Ruiz said.",
+   "quotes": [
+    {
+     "text": "No",
+     "speaker": "Ana Ruiz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "told-reporters",
+   "kind": "journalism",
+   "people": [
+    "Lee Grant"
+   ],
+   "text": "“There is no evidence of a leak,” Chief Lee Grant told reporters outside the station on Monday.",
+   "quotes": [
+    {
+     "text": "There is no evidence of a leak",
+     "speaker": "Lee Grant"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "no-attribution",
+   "kind": "editorial_series",
+   "people": [],
+   "text": "Everyone in the valley has heard the line by now: “The water is fine, just let it run a minute.”\nIt is not fine.",
+   "quotes": [
+    {
+     "text": "The water is fine, just let it run",
+     "speaker": ""
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "single-curly",
+   "kind": "editorial_series",
+   "people": [
+    "Rosa Lind"
+   ],
+   "text": "‘We were told it was a temporary closure,’ said Rosa Lind, whose bakery shut in May.\nIt’s been six months.",
+   "quotes": [
+    {
+     "text": "We were told it was a temporary closure",
+     "speaker": "Rosa Lind"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "podcast-script",
+   "kind": "podcast",
+   "people": [
+    "Walt Hensley"
+   ],
+   "text": "## Cold open\n[MUSIC: low drone]\nHOST: When I asked Walt about that night, he didn't hesitate.\nWALT: I told them twice. Nobody wrote it down.\nHOST: The water board's statement was short: “We have no record of any report from the night staff.”\n[NOTE: \"check this against the logbook\"]",
+   "quotes": [
+    {
+     "text": "We have no record of any report",
+     "speaker": "The water board"
+    }
+   ],
+   "not_quotes": [
+    "check this against the logbook"
+   ]
+  },
+  {
+   "id": "podcast-label-quote",
+   "kind": "podcast",
+   "people": [
+    "Maria Ortiz"
+   ],
+   "text": "HOST: Maria Ortiz kept the call log for the county.\nHOST: She read me the entry for that night: “Caller reports noise at the dam, three a.m., no action.”",
+   "quotes": [
+    {
+     "text": "Caller reports noise at the dam",
+     "speaker": "Maria Ortiz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "inch-marks-and-nicknames",
+   "kind": "journalism",
+   "people": [
+    "James Cole"
+   ],
+   "text": "The pipe was cut to 6' 2\" lengths at the yard.\nJames “Jimmy” Cole, the foreman, signed every order.",
+   "quotes": [],
+   "not_quotes": [
+    "Jimmy"
+   ]
+  },
+  {
+   "id": "two-speakers",
+   "kind": "journalism",
+   "people": [
+    "Ana Ruiz",
+    "Dana Shaw"
+   ],
+   "text": "“The sale protects the town's finances for a generation,” Ruiz said.\n“It hands our water to a company that answers to no one here,” Shaw said in reply.",
+   "quotes": [
+    {
+     "text": "The sale protects the town's finances",
+     "speaker": "Ana Ruiz"
+    },
+    {
+     "text": "It hands our water to a company",
+     "speaker": "Dana Shaw"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "recalled",
+   "kind": "editorial_series",
+   "people": [
+    "Helen Moss"
+   ],
+   "text": "Helen Moss remembers the first notice. “It came on yellow paper, and it said boil your water for three days,” she recalled. “It was three weeks.”",
+   "quotes": [
+    {
+     "text": "It came on yellow paper",
+     "speaker": "Helen Moss"
+    },
+    {
+     "text": "It was three weeks",
+     "speaker": "Helen Moss"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "document-quoted",
+   "kind": "journalism",
+   "people": [],
+   "text": "The audit itself is blunt. It describes the reservoir's accounts as “incomplete, inconsistent and in places impossible to follow.”",
+   "quotes": [
+    {
+     "text": "incomplete, inconsistent and in places impossible",
+     "speaker": "The audit"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "sign-and-headline",
+   "kind": "editorial_series",
+   "people": [],
+   "text": "A sign on the fence still says “Keep Out”.\nThe paper's headline that week was “Reservoir Sale Approved”, and nobody wrote in.",
+   "quotes": [],
+   "not_quotes": [
+    "Keep Out",
+    "Reservoir Sale Approved"
+   ]
+  },
+  {
+   "id": "column-own-voice",
+   "kind": "editorial_series",
+   "people": [
+    "Sam Ortega"
+   ],
+   "text": "I called the water board three times last week. On the third call a man who would not give his name told me, “You're not the first to ask, and you won't be the last.”\nI asked Sam Ortega, who chairs the board, what that meant. “It means people are worried,” Ortega said. “So are we.”",
+   "quotes": [
+    {
+     "text": "You're not the first to ask",
+     "speaker": "a man who would not give his name"
+    },
+    {
+     "text": "It means people are worried",
+     "speaker": "Sam Ortega"
+    },
+    {
+     "text": "So are we",
+     "speaker": "Sam Ortega"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-statement",
+   "kind": "journalism",
+   "people": [
+    "Carla Diaz"
+   ],
+   "text": "The district released a two-line statement on Thursday.\n“The superintendent has full confidence in the audit process,” it read.\nCarla Diaz, who leads the parents' group, called that “not an answer to a single question we asked.”",
+   "quotes": [
+    {
+     "text": "The superintendent has full confidence",
+     "speaker": "The district"
+    },
+    {
+     "text": "not an answer to a single question",
+     "speaker": "Carla Diaz"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-said-name-comma",
+   "kind": "journalism",
+   "people": [
+    "Owen Pratt"
+   ],
+   "text": "“We found the same numbers in three different ledgers,” said Owen Pratt, a retired accountant who volunteered to read the files.",
+   "quotes": [
+    {
+     "text": "We found the same numbers",
+     "speaker": "Owen Pratt"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-nickname-and-title",
+   "kind": "editorial_series",
+   "people": [],
+   "text": "The plant everyone calls “the Kettle” closed in 1998.\nIts last manager wrote a memoir, “Steam and Silence”, that sold forty copies.",
+   "quotes": [],
+   "not_quotes": [
+    "the Kettle",
+    "Steam and Silence"
+   ]
+  },
+  {
+   "id": "held-two-paragraph-quote",
+   "kind": "journalism",
+   "people": [
+    "Nina Holt"
+   ],
+   "text": "Nina Holt was the first to complain.\n“The smell came first, then the colour. We called the county every day for a week.\n“After that we just stopped calling,” Holt said.",
+   "quotes": [
+    {
+     "text": "The smell came first",
+     "speaker": "Nina Holt"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-asked",
+   "kind": "podcast",
+   "people": [
+    "Walt Hensley"
+   ],
+   "text": "HOST: I asked the board's chair, Sam Ortega, whether anyone had read Walt's report.\nHOST: “I can't speak to what happened before my time,” Ortega told me.",
+   "quotes": [
+    {
+     "text": "I can't speak to what happened",
+     "speaker": "Sam Ortega"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-straight-split",
+   "kind": "editorial_series",
+   "people": [
+    "Ray Dunn"
+   ],
+   "text": "\"People think the river belongs to them,\" Ray Dunn said, \"and in a way it does.\"",
+   "quotes": [
+    {
+     "text": "People think the river belongs to them",
+     "speaker": "Ray Dunn"
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-no-speaker",
+   "kind": "journalism",
+   "people": [],
+   "text": "On the wall of the pump house someone had painted: “Who checks the checkers?”\nIt was still there in October.",
+   "quotes": [
+    {
+     "text": "Who checks the checkers",
+     "speaker": ""
+    }
+   ],
+   "not_quotes": []
+  },
+  {
+   "id": "held-block-intro",
+   "kind": "journalism",
+   "people": [
+    "Paul Vance"
+   ],
+   "text": "Vance's resignation letter, seen by this newspaper, is short:\n> I leave with my conscience clear and my records in order.\nThe records have not been found.",
+   "quotes": [
+    {
+     "text": "I leave with my conscience clear",
+     "speaker": "Paul Vance"
+    }
+   ],
+   "not_quotes": []
+  }
+ ]
+}

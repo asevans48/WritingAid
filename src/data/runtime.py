@@ -22,6 +22,9 @@ or Host, Co-host, Guest, Narrator) are left out. A bracket followed by
 ``(`` is a link and stays. F.4 builds the speakers and cues themselves;
 this module only leaves them out of the count. The word count beside the
 minutes is the ordinary one, as before. Reading time counts every word.
+A break given a length (G.6: ``[AD BREAK 60s]``) is shown beside the
+minutes ("about 24 min + 2 min of breaks", ``break_part``); the spoken
+minutes themselves are unchanged.
 
 **The file** (F.0 §4): ``<project>.kind.json`` beside the project file
 (``project_kind.kind_path``), written only through ``safe_store`` and only
@@ -348,11 +351,13 @@ def fmt_target(project: Any, t: Optional[Target], *, unit_word: bool = True) -> 
     return f"up to {_num(high)}{tail}"
 
 
-def measure(project: Any, words: int, timed_count: Optional[int] = None) -> float:
-    """The length in the project's unit: minutes (from the spoken words) or
-    words."""
+def measure(project: Any, words: int, timed_count: Optional[int] = None,
+            pause: int = 0) -> float:
+    """The length in the project's unit: minutes (from the spoken words, and
+    ``pause``: the timed breaks' seconds, G.19) or words."""
     if unit(project) == MINUTES:
-        return minutes(project, words if timed_count is None else timed_count)
+        return minutes(project, words if timed_count is None else timed_count) + \
+            max(0, pause) / 60.0
     return float(words)
 
 
@@ -382,6 +387,25 @@ def time_part(project: Any, words: int, timed_count: Optional[int] = None) -> st
     return m if timed(project) else f"{m} to read"
 
 
+def break_seconds(project: Any, text: Optional[str]) -> int:
+    """G.6: the lengths of the script's breaks (``[AD BREAK 60s]``), in
+    seconds; 0 for a kind not timed in minutes, or breaks with no length."""
+    if not text or not timed(project):
+        return 0
+    return _sm.break_seconds(project, text)
+
+
+def break_part(project: Any, text: Optional[str]) -> str:
+    """G.6: " + 2 min of breaks" after the minutes, when a break in
+    ``text`` has a length; "" otherwise (every script from before)."""
+    return pause_part(break_seconds(project, text))
+
+
+def pause_part(seconds: int) -> str:
+    """" + 2 min of breaks" for ``seconds`` of timed breaks; "" for none."""
+    return f" + {_sm.fmt_length(seconds)} of breaks" if seconds and seconds > 0 else ""
+
+
 # ── Lines the screens show ─────────────────────────────────────────────
 
 def words_label(project: Any, words: int, text: Optional[str] = None) -> str:
@@ -390,7 +414,8 @@ def words_label(project: Any, words: int, text: Optional[str] = None) -> str:
     if not applies(project):
         return f"Words: {words}"
     parts = [f"Words: {words}", time_part(project, words,
-                                          timed_words(project, text) if text is not None else None)]
+                                          timed_words(project, text) if text is not None else None)
+             + break_part(project, text)]
     t = target(project, CHAPTER)
     if t:
         parts.append(f"target {fmt_target(project, t)}")
@@ -458,26 +483,32 @@ def _unset_hint(project: Any) -> str:
     return "No target set (Revise ▸ Prose Profile ▸ Length)."
 
 
-def chapter_note(project: Any, words: int, timed_count: int) -> Tuple[float, str]:
+def chapter_note(project: Any, words: int, timed_count: int,
+                 pause: int = 0) -> Tuple[float, str]:
     """(measure, message) for the Chapter length check of a kind other
-    than Novel: the length beside the writer's target, no novel figure."""
-    m = measure(project, words, timed_count)
+    than Novel: the length beside the writer's target, no novel figure.
+    ``pause``: the timed breaks' seconds (G.19: counted, as Write's bar and
+    the package count them)."""
+    pause = pause if timed(project) else 0
+    m = measure(project, words, timed_count, pause)
     t = target(project, CHAPTER)
     head = (f"{_words(shown_words(project, words, timed_count))}, "
-            f"{time_part(project, words, timed_count)} ({_how(project)})")
+            f"{time_part(project, words, timed_count)}{pause_part(pause)} ({_how(project)})")
     if t:
         return m, (f"{head}: {beside(project, m, t)} of {fmt_target(project, t)} for each "
                    f"{pk.word(project, 'chapter')}. Information only.")
     return m, f"{head}. {_unset_hint(project)}"
 
 
-def manuscript_note(project: Any, words: int, timed_count: int) -> Tuple[float, str]:
+def manuscript_note(project: Any, words: int, timed_count: int,
+                    pause: int = 0) -> Tuple[float, str]:
     """(measure, message) for the Manuscript length check and the
-    Publishing tab of a kind other than Novel."""
-    m = measure(project, words, timed_count)
+    Publishing tab of a kind other than Novel (``pause``: as chapter_note's)."""
+    pause = pause if timed(project) else 0
+    m = measure(project, words, timed_count, pause)
     t = target(project, MANUSCRIPT)
     head = (f"{_words(shown_words(project, words, timed_count))}, "
-            f"{time_part(project, words, timed_count)} ({_how(project)})")
+            f"{time_part(project, words, timed_count)}{pause_part(pause)} ({_how(project)})")
     if t:
         return m, (f"{head}: {beside(project, m, t)} of {fmt_target(project, t)} for each "
                    f"{pk.word(project, 'manuscript')}. Information only.")
@@ -500,7 +531,8 @@ def length_note(project: Any, scope: Optional[str], goal: Any = None) -> str:
     except Exception:
         chapters = []
     words, tw = chapter_timed_words(project, chapters)
-    return manuscript_note(project, words, tw)[1]
+    pause = sum(break_seconds(project, getattr(c, "content", "") or "") for c in chapters)
+    return manuscript_note(project, words, tw, pause)[1]
 
 
 def summary(project: Any) -> str:
@@ -520,13 +552,18 @@ def summary(project: Any) -> str:
 
 def project_line(project: Any) -> str:
     """The whole project: "This show: 4 episodes, 5,210 words, about 35 min
-    (Night Shift about 30 min · The Fall under 1 min)"."""
+    (Night Shift about 30 min · The Fall under 1 min)". In a project whose
+    manuscripts have kinds of their own (G.1), the manuscripts of the open
+    one's kind."""
     if not applies(project):
         return ""
     rows = []
     n = words = tw = 0
+    kind, mixed = pk.kind_of(project), pk.mixed(project)
     try:
         for scope, ms in project.iter_manuscripts():
+            if mixed and pk.kind_of(project, scope) != kind:
+                continue
             w, t = chapter_timed_words(project, ms.chapters)
             n += len(ms.chapters)
             words += w
@@ -553,7 +590,8 @@ def chapter_part(project: Any, chapters: Iterable[Any], chapter_id: str) -> str:
     if ch is None:
         return ""
     words, tw = chapter_timed_words(project, [ch])
-    return f"\n{_words(shown_words(project, words, tw))}, {time_part(project, words, tw)}"
+    return (f"\n{_words(shown_words(project, words, tw))}, {time_part(project, words, tw)}"
+            f"{break_part(project, getattr(ch, 'content', '') or '')}")
 
 
 def tree_words(project: Any, chapters: Iterable[Any], words: int) -> int:

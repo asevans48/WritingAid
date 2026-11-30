@@ -194,6 +194,22 @@ MLX_MODELS: List[LocalModelInfo] = [
         best_for="Long-form fiction, character voice, dialogue",
         requires_trust_remote_code=False,
     ),
+    # Skyfall 31B v4.2 — TheDrummer's creative fine-tune of Mistral's
+    # Magistral Small 2509 (a reasoning model: its thinking blocks are
+    # stripped before an answer is read, character_prompts.strip_thinking).
+    # Added by C.1 for character voice and the Tests tab. A 4-bit MLX
+    # conversion by an individual (not mlx-community), checked on Hugging
+    # Face's API on 28 Nov 2026: ~18 GB on disk, 32 GB+ memory.
+    LocalModelInfo(
+        model_id="darthcrawl/skyfall-31b-v4.2-mlx-4bit",
+        display_name="Skyfall 31B v4.2 - MLX [Creative]",
+        size_gb=18.0,
+        description="Drummer's creative tune of Magistral Small 2509 — "
+                    "character voice and long-form fiction",
+        ram_required="32GB+",
+        best_for="Character voice, dialogue, long-form fiction",
+        requires_trust_remote_code=False,
+    ),
     # Qwen 3.6 35B-A3B — newer Qwen MoE; 35B total params with
     # only ~3B active per token, so wall-clock generation speed is
     # closer to a 7B model while quality tracks the full weight

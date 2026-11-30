@@ -1,0 +1,121 @@
+{
+ "about": "Hand-marked scripts for the pacing map (piece G.5). Original text written for the benchmark: six videos and four podcast episodes, written as a Video series' or a Podcast's scripts are (speaker labels, cues, headings, a timed break). Each is marked by hand for the stretches an editor of scripts would want changed because nothing new happens for too long: on screen for a video (a visual cue: Visual, B-roll, On-screen text, Graphic), in the ear for a podcast (a change of voice, a music or sound cue). 'still' lists a snippet inside each such stretch ([] when there is none); 'held' notes a long stretch that is fine on purpose (a held shot, a story told in one voice), for the reader only. A finding of the map is right when its stretch holds a 'still' snippet, wrong otherwise. Timed at 150 words a minute with the kinds' limits to start (a video 45 seconds, a podcast 3 minutes). Scored by scripts/score_hook_checks.py (score_pacing). The marks are a draft by the session that built G.5, for the writer to review.",
+ "status": "draft — to be reviewed by the writer",
+ "speakers": [
+  "Mara Quinn",
+  "Walt Hensley",
+  "Dennis Carr",
+  "Ruth"
+ ],
+ "pace": 150,
+ "scripts": [
+  {
+   "id": "harbour-wall",
+   "kind": "video_series",
+   "text": "## Cold open\n[B-ROLL: the harbour at dawn, gulls over the water]\nNARRATOR: Every town has a place where the old stories collect. In Kilbride it is the harbour wall.\n[VISUAL: the wall, close, lichen and iron rings]\nNARRATOR: The rings were set into the stone in 1840, one for each boat that paid the harbour dues. There were sixty of them once. Forty-one are left.\n[B-ROLL: a child running along the top of the wall]\nNARRATOR: The dues were collected by the harbour master, a post that passed from father to son in the Rennie family for three generations. The first Rennie kept the accounts in a leather book that is now in the county archive. He wrote down every boat, its owner, its catch and what it paid, in a hand so small that the archivist reads it with a glass. The second Rennie kept the same book in the same way, and so did the third, until the dues were stopped in 1911. In those seventy years the book records four hundred and twelve boats, nine wrecks, two strikes and one year, 1847, when no dues were paid at all because there were no fish. The town council argued for a decade about whether the dues should be paid back to the families who had paid them. In the end nothing was paid back, and the book was closed.\n[TEXT: Harbour dues, 1840 to 1911]\nNARRATOR: The last entry is a single line in the third Rennie's hand. It says only: the rings are the town's now.\n[GFX: map of the old harbour, the rings marked]\nNARRATOR: Next time we follow one of those rings to the family that still owns it.\n",
+   "marks": {
+    "still": [
+     "the accounts in a leather book"
+    ],
+    "why": "Seventy years of the harbour book told over the child on the wall: about a minute with no new picture; an editor would cut to the book, the archive or the rings."
+   }
+  },
+  {
+   "id": "small-engines",
+   "kind": "video_series",
+   "text": "## The job\n[VISUAL: the mower on the bench, cover off]\nHOST: Today we are cleaning a carburettor. It takes about twenty minutes and one screwdriver.\n[VISUAL: close on the float bowl]\nHOST: First, take off the float bowl. There is one bolt at the bottom. Keep a rag under it, because there will be fuel.\n[VISUAL: the bowl coming off, fuel on the rag]\nHOST: Before we go any further, a word about safety, because this is the part people skip. Petrol vapour is heavier than air, so it pools on the floor of a shed and stays there long after you have stopped smelling it. Do this outside or with the door wide open. Keep anything that sparks well away, and that includes the light on a cheap drill and the switch on an old fridge. Wear gloves, because petrol takes the oil out of your skin and you will feel it for days. Keep a lid on the can between pours. If you spill some on the bench, wipe it at once and put the rag outside to dry, not in the bin, because a bin full of oily rags can warm itself up enough to catch. None of this is hard, and all of it matters.\n[VISUAL: the main jet, held up to the light]\nHOST: Now the jet. Hold it up to the light. If you cannot see through the hole, it is blocked.\n[TEXT: Use a soft wire, never a drill bit]\nHOST: That is the carburettor done. Put the bowl back on and it should start first pull.\n",
+   "marks": {
+    "still": [
+     "Petrol vapour is heavier than air"
+    ],
+    "why": "The safety talk is a minute on the same shot of the bowl; it wants a cut to the open door, the gloves, the can."
+   }
+  },
+  {
+   "id": "ruth",
+   "kind": "video_series",
+   "text": "## Ruth\n[VISUAL: Ruth at her kitchen table. Hold on her, one shot, no cutaways]\nRUTH: I have not told anyone this. Not my husband, not the police, not my sister, who asked me every Christmas for twenty years. I saw the truck. I was walking the dog on the coast road and it came past me with no lights on, and I knew the man driving it, because he used to deliver our coal. I stood in the hedge and let it pass and I told myself it was nothing. The next morning they said a man was missing and I said nothing. The morning after that they said the lights had been cut and I said nothing. Every year I meant to say something and every year it was harder, because then I would have to say why I had waited. So I am saying it now, to you, at my own table, because I am seventy-eight and I would like to be done with it. That is all of it. That is everything I know.\n[B-ROLL: the coast road at night]\nNARRATOR: Ruth's statement was passed to the police the following week.\n",
+   "marks": {
+    "still": [],
+    "held": [
+     "I saw the truck"
+    ],
+    "why": "Held on Ruth on purpose (the cue says so): the confession is the picture. Not a problem."
+   }
+  },
+  {
+   "id": "desk-update",
+   "kind": "video_series",
+   "text": "HOST: Hello again, and welcome to the update. A lot has happened since last week, so let's get straight into it. First, the council has published the plans for the new bridge, and they are not what anyone expected. The bridge will be a footbridge only, with no lane for bikes, and it will open two years later than promised. The reason given is the cost of steel, which has gone up by a third since the plans were first drawn. Second, the swimming baths will close for the whole summer while the roof is replaced. The council says the roof is safe for now but will not last another winter. Third, and this is the one I have had the most messages about, the market is moving. From September the Saturday market will be on the car park behind the library, not on the high street. The traders I spoke to are not happy about it, and I will have more on that next week, with some of them telling you why in their own words. That is the update. Thanks for watching, and I will see you next week.\n",
+   "marks": {
+    "still": [
+     "the council has published the plans"
+    ],
+    "why": "Two minutes of a presenter at a desk with nothing marked: three stories that each want a picture or a caption."
+   }
+  },
+  {
+   "id": "bread",
+   "kind": "video_series",
+   "text": "## The dough\n[VISUAL: flour, water, salt and yeast on the counter]\nHOST: Four things. That is all bread is.\n[VISUAL: the scale, five hundred grams]\nHOST: Five hundred grams of strong flour, three hundred and fifty of water, ten of salt and a spoon of yeast.\n[B-ROLL: hands mixing, slow]\nHOST: Mix it until there is no dry flour left. It will look rough. That is fine.\n[TEXT: Rest 30 minutes]\nHOST: Now leave it alone for half an hour. This is where the flour drinks the water.\n[VISUAL: the dough, smoother, being folded]\nHOST: Fold it over itself, turn the bowl, and fold again. Four folds, every half hour, for two hours.\n[GFX: a timeline of the folds]\nHOST: Then into a tin, and into the fridge overnight.\n[VISUAL: the loaf coming out of the oven]\nHOST: Two hundred and thirty degrees, forty minutes, and you have bread. Thanks for watching.\n",
+   "marks": {
+    "still": [],
+    "why": "A new shot every few seconds."
+   }
+  },
+  {
+   "id": "mill-town",
+   "kind": "video_series",
+   "text": "## The mill\n[B-ROLL: the mill chimney from the river]\nNARRATOR: For a hundred years the mill was the town. Half the families in Hebden Cross worked in it, and the other half sold them bread and beer.\n[VISUAL: a photograph of the workers, 1912]\nNARRATOR: The mill made cotton thread, and it made it on machines that ran day and night, in three shifts, six days a week. The noise in the spinning room was so loud that the women who worked there learned to read lips, and many of them could still do it at ninety. The work began at six in the morning with a bell that could be heard on the moor.\n[MUSIC: strings swell]\nNARRATOR: Children started at twelve, as half-timers, mornings in the mill and afternoons in school, until the law changed in 1918. The pay was by the piece, so a good spinner could earn more than her husband, and many did. When the mill closed in 1959 the town lost more than its work. It lost the bell, the shifts, and the way the whole street walked to work together in the dark.\n[AD BREAK 30s]\n[B-ROLL: the empty spinning room today]\nNARRATOR: Today the spinning room is empty. The machines were sold for scrap, and the floor still has the marks where they stood, in rows, like graves. A trust has bought the building and wants to open it as a museum, but the roof needs fixing first, and the trust needs four million pounds it does not have. The people who worked here are nearly all gone now, and their children remember the mill only as the place their mothers went.\n[TEXT: The Hebden Cross Mill Trust]\nNARRATOR: Next week: the last woman who can still read lips.\n",
+   "marks": {
+    "still": [
+     "Children started at twelve, as half-timers"
+    ],
+    "why": "About a minute on one photograph (the music swells, the picture does not change); the second stretch, after the break, is under the limit."
+   }
+  },
+  {
+   "id": "night-log",
+   "kind": "podcast",
+   "text": "[MUSIC: theme, then under]\nHOST: Welcome back to Night Shift. Tonight, the log.\n[MUSIC: theme out]\nHOST: The night log at the harbour office is a ledger, green cloth over board, with a line for every hour from six in the evening to six in the morning. I have it here on the desk in front of me, and I am going to read you what it says for the night of the ninth, hour by hour, because the order of things matters. At six, the duty officer signs in. His name is Peter Lowe, and he has done the night shift for eleven years. At seven, he writes that the weather is fair, the wind is from the west, and two boats are still out. At eight, he writes that the lifeboat crew have gone home and that the café has shut. At nine, he writes that one of the two boats has come in, the Kestrel, with a light catch. At ten, he writes that Walt Hensley is on the end of the pier, as usual, with two lines out. At eleven, he writes that the second boat, the Mary Ellen, has come in and tied up at the inner wall. At midnight, he writes nothing at all. That is the first gap. Peter has never missed an hour before, not in eleven years; I went back through the older ledgers in the office, page by page, and every hour of every night is there, even the night his daughter was born, when he wrote that he had telephoned the hospital twice and was told to wait. On the ninth, the hour is simply blank, a clean line between eleven and one, with nothing crossed out and nothing rubbed away. At one, he writes that the street lights on Harbour Road are out and that he has telephoned the council. At two, he writes that the council has not called back. At three, he writes that a truck has gone along the harbour road towards the town, with no lights. At four, he writes that the lights are still out. At five, he writes that the lights have come back on, all at once, at ten to five. At six, he signs out. That is the whole of the night as the log has it. Now, Peter Lowe has told the police, and he told me, that he made every entry on the hour, as he always did. But look at the ink. The entries from six to eleven are in blue. The entry at one is in black, and so is every entry after it, and the hand is different, smaller and more careful, as if the man writing it was taking his time. Peter says he changed pens because the blue ran out. Maybe it did. But the black entries also do something the blue ones never do. They give exact times. Ten to five. A quarter past three. The blue entries just say the hour. Somebody sat down with that ledger after the night was over and filled in the hours he had missed, and he wanted them to look precise. That is what I want to find out next: who held the black pen, and when.\n[MUSIC: theme up and out]\n",
+   "marks": {
+    "still": [
+     "At ten, he writes that Walt Hensley"
+    ],
+    "why": "Over three minutes of the host reading the log, one voice and no sound: a sting or the log read in another voice would break it."
+   }
+  },
+  {
+   "id": "the-keeper",
+   "kind": "podcast",
+   "text": "[MUSIC: a single piano note]\nNARRATOR: This is the story my grandmother told me about the lighthouse keeper on Inish Mor, and I am going to tell it the way she told it, all the way through, because that is the only way it works. The keeper was a man called Tomás, and he had kept the light for thirty years without missing a single night. Every evening he climbed the hundred and twelve steps, trimmed the wick, wound the clock that turned the lens, and sat down in the lamp room with his pipe to watch the sea. Every morning he climbed down again, wrote the night in his book, and slept until noon. He had a wife on the mainland whom he saw one week in four, and a dog, and nothing else that he wanted. One winter night, in a storm that took the roofs off half the houses on the island, the clock stopped. Tomás heard it stop. The lens hung still, and the light, instead of sweeping the sea, shone in one direction only, straight out towards the rocks they call the Brothers. He knew that every ship out there was counting the seconds between the flashes to know where it was, and that a light that does not flash is a light that lies. So he did the only thing he could. He took hold of the great brass frame of the lens with both hands, and he turned it himself. He turned it all night, in the dark, in the noise of the storm, counting out loud so that he would keep the time. Ten seconds for a full turn. Ten seconds. Ten seconds. His hands bled and he wrapped them in his shirt. His arms went dead and he leaned his whole body against the frame and walked it round like a donkey at a well. He did not stop until it was light. In the morning a ship came into the harbour, a cargo boat out of Galway, and its captain climbed the hundred and twelve steps to shake the keeper's hand, because he had been off the Brothers at midnight, blind, and the light had kept time all night, exactly, as if nothing at all were wrong. Tomás never told him. The captain stood in the lamp room and looked at the clock, which was ticking again by then, because Tomás had mended it at first light with a hairpin his wife had left in the drawer, and the captain said that he had never seen a light keep better time in all his years at sea. Tomás said that it was a good clock. The captain went back down the steps, and his ship sailed on the evening tide. He wrote in his book that the clock had stopped at eleven and been mended at seven, and he went down the steps, and he slept until noon. My grandmother said that was the whole point of the story. Not that he turned the light. That he never told anyone he had.\n[MUSIC: the piano note again, held]\n",
+   "marks": {
+    "still": [],
+    "held": [
+     "He took hold of the great brass frame"
+    ],
+    "why": "A story told in one voice from start to end, as the form of the show: the narrator says so. Not a problem."
+   }
+  },
+  {
+   "id": "roundup",
+   "kind": "podcast",
+   "text": "Good morning and welcome to the Valley Roundup, your weekly news from the six villages. Here is what has been happening. In Ashby, the parish council has voted to buy the old chapel on Mill Lane and turn it into a library. The vote was seven to two, and the council hopes to open the library next spring if the money from the county comes through. The two councillors who voted against said they were not against a library but thought the chapel roof would cost more to fix than the building is worth. A survey is due in March. In Langley, the primary school has been told it will lose one of its four teachers from September, because the number of children has fallen below eighty for the first time in forty years. Parents have started a petition, and more than three hundred people have signed it so far. The head teacher said she understood the decision but was worried that the youngest classes would now be mixed with the older ones. In Thornton, the bus to the market town has been cut from six a day to four, starting next month. The bus company says too few people use the early and late buses, and that the change will save the route from being cut altogether. Several listeners have written to say that the early bus is the only way they can get to work, and that four buses a day is no use to anyone with a job that starts before nine. The county councillor for the area says she will raise it at the next meeting. In Redford, the annual show is back after two years away, on the third Saturday of August, with the dog show, the vegetable tent and, for the first time, a tractor pull. The organisers are looking for volunteers to help set up the field on the Friday. In Hollins Cross, the road through the village will be closed for three weeks in April while the gas main is replaced, with a diversion through Redford. In Ashby again, a late one: the village shop will stay open after all. The owners had planned to retire at Easter, but a group of twelve families have offered to buy it together and run it as a community shop, with volunteers behind the counter two days a week. They need to raise sixty thousand pounds by the end of June, and they say they are already a third of the way there. And in Stanmoor, the pub has a new landlord, who says the quiz night will stay on Thursdays and the darts team is welcome as always. That is the roundup for this week. If you have news from your village, write to us, and we will read it out next week. Thanks for listening.\n",
+   "marks": {
+    "still": [
+     "the primary school has been told"
+    ],
+    "why": "Six villages' news read straight through with no sting between items and no label: an editor would put a sound between the items."
+   }
+  },
+  {
+   "id": "panel",
+   "kind": "podcast",
+   "text": "## The panel\n[MUSIC: sting]\nHOST: Three of us around the table this week. Dennis, you first. What did you make of the vote?\nDENNIS: I think it was the right result for the wrong reason. They bought the chapel because it was cheap, not because anyone had a plan for it.\nHOST: Mara?\nMARA: I don't agree. There was a plan. It was in the minutes in October. Nobody read it.\nDENNIS: Nobody reads the minutes, Mara. That is the problem with the minutes.\n[SOUND: laughter]\nHOST: Fair. Let's move on to the school, because that is the one people have written in about.\nMARA: Three hundred signatures in a week, in a village of nine hundred. That is a third of the place.\nDENNIS: And it won't change anything, because the number is the number. Fewer children, fewer teachers.\nHOST: So what would change it?\nMARA: Housing. Young families can't afford to live there. Build twenty houses they can afford and the school fills up.\n[MUSIC: sting]\nHOST: We'll come back to housing after the break.\n[AD BREAK 60s]\nHOST: Welcome back. Housing, then. Dennis, twenty houses. Would the village have them?\nDENNIS: The village would fight them for ten years and then love them. That is how it always goes.\nHOST: That is where we will leave it. Thanks to both of you, and thanks for listening.\n[MUSIC: theme out]\n",
+   "marks": {
+    "still": [],
+    "why": "Voices change every few lines; music and a break."
+   }
+  }
+ ]
+}

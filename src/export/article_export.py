@@ -8,13 +8,18 @@ Publisher Ready's place, so no menu grows; ``script_export.FOR_KIND``).
 
 What it writes:
 
-* the **headline** (the part's title), the **standfirst**, and the
+* the **headline** (the part's title, or the one marked to use in the
+  package's Headline, G.11), the **standfirst** (the one marked), and the
   **byline and date** (``article_package``: the Article package's documents,
   with what is still a [bracketed] prompt left out);
 * the text with its **headings** (subheads one level under the headline),
   **links** (Markdown ``[words](address)`` and bare web addresses),
   **quotations** (``>`` lines) and lists kept, and its italics and bold;
 * the writer's **pull quotes**, each after the paragraph that holds it;
+* a published part's **corrections** (G.10), at the end of the part under
+  "Corrections", newest first, only when it has any
+  (``src/data/corrections.py``; nothing is added for a part with none, so
+  its export is as before);
 * the **sources**: a source with a web address is a link on the words it is
   attached to, and every source the text uses is listed at the end
   ("Sources"), with only what may leave the computer;
@@ -53,7 +58,8 @@ _LEVEL = {MarkdownStyle.TITLE: 1, MarkdownStyle.HEADING_1: 1, MarkdownStyle.HEAD
 @dataclass
 class Block:
     """One piece of the article: "h" (a heading, ``level``), "standfirst",
-    "byline", "p", "quote", "pull", "li" (``ordered``), "break", "source"."""
+    "byline", "p", "quote", "pull", "li" (``ordered``), "break", "source",
+    "correction" (G.10)."""
     kind: str
     text: str = ""
     level: int = 0
@@ -248,7 +254,20 @@ def _part(project: Any, ch: Any, number: int, level: int, sources, used, above: 
     text = with_source_links(mp.chapter_text(project, ch), ch, sources, used)
     blocks = body(text, title, level)
     blocks = place_pull_quotes(blocks, ap.pull_quotes(project, scope))
-    return _header(project, scope, title, level, above) + blocks
+    head = ap.headline(project, scope, title)          # G.11: the headline marked to use
+    return _header(project, scope, head, level, above) + blocks + _corrections(project, ch,
+                                                                               level)
+
+
+def _corrections(project: Any, ch: Any, level: int) -> List[Block]:
+    """G.10: the part's corrections, newest first, under "Corrections" ([]
+    when it has none)."""
+    from src.data import corrections
+    items = corrections.for_part(project, getattr(ch, "id", ""))
+    if not items:
+        return []
+    return [Block("h", corrections.LABEL, level + 1)] + [
+        Block("correction", corrections.line(c)) for c in items]
 
 
 def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: Any = None,
@@ -264,7 +283,9 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
     if chapter is not None:
         number = next((i for i, c in enumerate(chapters, 1) if c.id == chapter.id), 1)
         from src.ai import media_package as mp
-        art = Article(mp.chapter_title(project, chapter, number), parts=1)
+        from src.data import submission_store as store
+        art = Article(ap.headline(project, store.chapter_scope(chapter.id),
+                                  mp.chapter_title(project, chapter, number)), parts=1)
         art.blocks = _part(project, chapter, number, 1, sources, used, "")
     elif parts_of(manuscript):
         art = Article(getattr(manuscript, "title", "") or "Untitled")
@@ -273,7 +294,8 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
         n = 0
         for item in chapters:
             if is_part(item):
-                art.blocks += _header(project, item.scope, item.title, 2, top)
+                art.blocks += _header(project, item.scope,
+                                      ap.headline(project, item.scope, item.title), 2, top)
                 n = 0
                 continue
             n += 1
@@ -282,7 +304,8 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
     else:
         title = (getattr(manuscript, "title", "") or "").strip() or \
             getattr(project, "name", "") or "Untitled"
-        art = Article(title)
+        art = Article(ap.headline(project, scope, title))
+        title = art.title
         art.blocks = _header(project, scope, title, 1)
         top = _byline_line(project, scope)
         for n, ch in enumerate(chapters, 1):
@@ -369,6 +392,8 @@ def to_html(art: Article) -> str:
             lines.append(f"<blockquote><p>{t}</p></blockquote>")
         elif b.kind == "pull":
             lines.append(f'<aside class="pull-quote"><p>{t}</p></aside>')
+        elif b.kind == "correction":                   # G.10
+            lines.append(f'<p class="correction">{t}</p>')
         elif b.kind == "break":
             lines.append("<hr>")
         elif want:

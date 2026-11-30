@@ -54,7 +54,7 @@ from src.video_studio.models import (
 )
 from src.video_studio.tts.base import probe_audio_duration_seconds
 from src.ui.ui_kit import (  # narrow buttons show their symbol; rows wrap (U.3b)
-    PALETTE, compact_button, flow_row, short_label, wrap_details)  # PALETTE: one look (D.8)
+    PALETTE, compact_button, flow_row, short_label, stay_plain, wrap_details)  # PALETTE: one look (D.8)
 
 
 class _ClipDragList(QListWidget):
@@ -560,7 +560,7 @@ class GroupEditorDialog(QDialog):
             audio_outer.addWidget(warn)
         ab = QHBoxLayout()
         audio_outer.addLayout(ab)
-        self._record_btn = QPushButton("🎤 Record")
+        self._record_btn = stay_plain(QPushButton("🎤 Record"))  # S.1: Enter's, drawn plain
         self._record_btn.setCheckable(True)
         self._record_btn.setToolTip(
             "Record the narration / bed for the whole group.\n"

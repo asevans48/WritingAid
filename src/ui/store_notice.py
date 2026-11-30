@@ -60,3 +60,16 @@ def _show(parent: QWidget, message: str) -> None:
             bar().showMessage(message, 15000)
     except Exception as e:                 # an exception escaping a slot aborts PyQt6
         print(f"[store-notice] {e}")
+
+
+def focus_if_alive(widget) -> None:
+    """Give ``widget`` the focus unless Qt has deleted it meanwhile (a
+    focus call queued by ``open_chapter`` can land after a manuscript
+    switch has rebuilt the editor; found by G.1's harness)."""
+    from PyQt6 import sip
+    from PyQt6.QtCore import Qt
+    try:
+        if widget is not None and not sip.isdeleted(widget):
+            widget.setFocus(Qt.FocusReason.OtherFocusReason)
+    except RuntimeError:
+        pass

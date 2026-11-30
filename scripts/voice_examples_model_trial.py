@@ -23,7 +23,8 @@ against the voice measured around the passage (as the comparison did).
 
 The model is the ``local_model_id`` in ``~/.writer_platform/ai_config.json``
 (read only), loaded inside this process through the app's local-model code.
-Run it with the app closed and nothing else using the model.
+One model at a time (M.1): if the app or another script is using the
+on-device model, this waits for it, saying once who has it.
 """
 
 from __future__ import annotations

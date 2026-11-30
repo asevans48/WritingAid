@@ -58,7 +58,7 @@ class Version:
     """One version of the passage, from whichever tab made it."""
     text: str
     source: str                      # the tab that made it: "suggestions", "expand", …
-    kind: str = "suggestion"         # "suggestion", "revised", "expanded"
+    kind: str = "suggestion"         # "suggestion", "revised", "expanded", "show" (C.3)
     why: str = ""
     notes: List[str] = field(default_factory=list)
     voice_fit: Optional[float] = None
@@ -479,7 +479,8 @@ class ImproveWindow(QDialog):
         elif v.source == "rephrase":
             name = f"Rephrase · {v.angle or 'option'}"
         else:
-            name = f"Suggestion {i}" + (" · revised" if v.kind == "revised" else "")
+            name = f"Suggestion {i}" + (" · revised" if v.kind == "revised" else
+                                        " · show the feeling" if v.kind == "show" else "")
         return f"{name}{fit}{flag}{edited}\n{_short(v.current)}"
 
     def _fill(self, select: int = 0) -> None:

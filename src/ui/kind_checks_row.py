@@ -86,6 +86,7 @@ class ChecksRow(QWidget):
         plain.addWidget(note)
         from src.ai import readiness as rd
         self.boxes: Dict[str, QCheckBox] = {}
+        self.figures: Dict[str, QLabel] = {}
         stage = None
         for spec in rd.checks_for():
             if spec.stage != stage:
@@ -99,6 +100,15 @@ class ChecksRow(QWidget):
             box.toggled.connect(lambda on, n=spec.name: self._toggled(n, on))
             plain.addWidget(box)
             self.boxes[spec.name] = box
+            self.figures[spec.name] = self._figure(plain)        # M.2: its figure
+        self.others_head = QLabel("Also scored from your answers")      # M.2
+        from src.ui.ui_kit import PALETTE
+        self.others_head.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-weight: bold; "
+                                       "padding-top: 4px;")
+        self.others_head.setProperty("kind_words_skip", True)
+        plain.addWidget(self.others_head)
+        self.others = self._figure(plain)
+        self.others.setTextFormat(Qt.TextFormat.RichText)
         self.reset_link = _link("Reset", "reset")
         self.reset_link.setToolTip("Every check back to how this kind starts.")
         self.reset_link.linkActivated.connect(lambda _h: self.reset())
@@ -106,6 +116,19 @@ class ChecksRow(QWidget):
         self.panel.setVisible(False)
         lay.addWidget(self.panel)
         self._fill()
+
+    @staticmethod
+    def _figure(lay: QVBoxLayout) -> QLabel:
+        """A small line under a tick box: how often the check was right
+        (M.2); hidden until it has an answer."""
+        from src.ui.ui_kit import PALETTE
+        lab = QLabel("")
+        lab.setWordWrap(True)
+        lab.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-left: 22px;")
+        lab.setProperty("kind_words_skip", True)
+        lab.setVisible(False)
+        lay.addWidget(lab)
+        return lab
 
     def set_project(self, project: Any) -> None:
         self.project = project
@@ -120,6 +143,8 @@ class ChecksRow(QWidget):
             if p is None:
                 self.summary_label.setText("")
                 self.panel.setVisible(False)
+                from src.ui import answer_scores_ui
+                answer_scores_ui.fill_figures(self)
                 return
             self.summary_label.setText(summary(p))
             off = kind_checks.readiness_off(p)
@@ -132,6 +157,8 @@ class ChecksRow(QWidget):
                     tip = (tip + "\n\n" if tip else "") + f"{kind} starts with this off."
                 box.setToolTip(tip)
                 box.setChecked(name not in off)
+            from src.ui import answer_scores_ui
+            answer_scores_ui.fill_figures(self)                      # M.2
         finally:
             self._filling = False
 

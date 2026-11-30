@@ -30,6 +30,12 @@ the same way: the standfirst, byline, date and pull quotes for each part
 and for a whole series (``article_package``); the headline is the part's
 title. The byline and date follow the project and the day until the
 writer changes them.
+
+**G.11** adds, under the text box of a part's Headline, Standfirst, Title
+options, Thumbnail text or Episode title, the variants with ✓ on the one
+to use, each one's length and whether the piece delivers it, and, for a
+part over its target length, Where to cut (``title_variants_ui``). An
+article's Headline is the first document in its list.
 """
 
 from __future__ import annotations
@@ -107,6 +113,11 @@ class PackageView(QWidget):
         self.doc_pick.currentIndexChanged.connect(self._doc_changed)
         top.addWidget(self.doc_pick)
         self.scope_pick = QComboBox()
+        # G.19: a long novella name elides, as the part picker's titles do,
+        # so the page never scrolls sideways at 1024 × 600 (rule 12).
+        self.scope_pick.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.scope_pick.setMinimumContentsLength(16)
         self.scope_pick.setToolTip("Which manuscript: each has its own package")
         self.scope_pick.currentIndexChanged.connect(self._scope_changed)
         top.addWidget(self.scope_pick)
@@ -196,9 +207,15 @@ class PackageView(QWidget):
         self.versions_menu.aboutToShow.connect(self._fill_versions)
         self.menu.aboutToShow.connect(self._menu_state)
         self.more_btn.setMenu(self.menu)
+        from src.ui import guest_sheet_ui      # G.7: the guest sheet in the box's place
+        self.guest_part = guest_sheet_ui.attach(self, outer)
+        outer.removeWidget(self.guest_part)
+        outer.insertWidget(outer.indexOf(self.editor) + 1, self.guest_part, 1)
         row.addWidget(self.more_btn)
         row.addStretch(1)
         outer.addLayout(row)
+        from src.ui import title_variants_ui   # G.11: variants, lengths, where to cut
+        self.variants_part = title_variants_ui.attach(self, outer)
         self.comps_box.setVisible(False)
         self._loading = False
 
@@ -214,6 +231,8 @@ class PackageView(QWidget):
             from src.data import publishing_goal as pg
             for scope, name, _ms in pg.manuscripts(project):
                 self.scope_pick.addItem(name, scope)
+                self.scope_pick.setItemData(self.scope_pick.count() - 1, name,
+                                            Qt.ItemDataRole.ToolTipRole)
         self.scope_pick.setVisible(self.scope_pick.count() > 1)
         self.scope = self.scope_pick.currentData() if self.scope_pick.count() else None
         self._sync_kind(keep_part=same)      # which documents: the kind's (F.11)
@@ -226,7 +245,11 @@ class PackageView(QWidget):
 
     def docs(self) -> tuple:
         """The documents in the picker: the kind's package, or 9.3's."""
-        return mp.docs(self.project) or sp.DOCS
+        from src.ui import corrections_ui      # G.10: a published article's Corrections
+        from src.ui import title_variants_ui   # G.11: an article's Headline first
+        from src.ui import series_recap_ui     # G.16: Previously, for a later book
+        return series_recap_ui.docs(self, title_variants_ui.docs(
+            self, corrections_ui.docs(self, mp.docs(self.project) or sp.DOCS)))
 
     def _sync_kind(self, keep_part: bool = True) -> bool:
         """Show the package of the project's kind: a Video series' or a
@@ -303,6 +326,9 @@ class PackageView(QWidget):
     def show_document(self, kind: str) -> None:
         """Show one document; an empty one is filled in from the story."""
         self.flush()
+        from src.ui import corrections_ui, series_recap_ui
+        corrections_ui.sync_picker(self)        # G.10
+        series_recap_ui.sync_picker(self)       # G.16
         if kind not in self.docs():
             kind = self.docs()[0]
         self.kind = kind
@@ -314,6 +340,8 @@ class PackageView(QWidget):
         self.comps_box.setVisible(kind == "audience")
         if kind == "audience":
             self._load_comps()
+        from src.ui import guest_sheet_ui
+        guest_sheet_ui.show_for(self)           # G.7
         self.refresh_agents()
         self._stale = False
         self._load_text()
@@ -345,8 +373,12 @@ class PackageView(QWidget):
         self._loading = True
         self.editor.setPlainText(entry.get("text") or "")
         self._shown = (self.project, self.scope, self.kind)
+        from src.ui import guest_sheet_ui
+        guest_sheet_ui.loaded(self)             # G.7
         self._loading = False
         self._show_status(entry)
+        from src.ui import title_variants_ui
+        title_variants_ui.refresh(self)         # G.11
 
     def _show_status(self, entry: dict, extra: str = "") -> None:
         if self.project is None:
@@ -356,6 +388,9 @@ class PackageView(QWidget):
         made = SOURCES.get(src, "").format(model=entry.get("model") or "the model")
         if mp.is_media(self.kind) and src == "template":
             made = f"filled in from your {mp.made_from(self.project)} and plan"
+        elif self.kind == "previously" and src == "template":     # G.16
+            from src.ui import series_recap_ui
+            made = series_recap_ui.made_from(self)
         bits = []
         if made:
             bits.append(f"{mp.label(self.kind)} {made}" + (f", {entry['made_at']}"
@@ -387,6 +422,9 @@ class PackageView(QWidget):
 
     def _label_buttons(self) -> None:
         with_model = ai_available()
+        from src.ui import guest_sheet_ui
+        if not guest_sheet_ui.is_shown(self):
+            guest_sheet_ui.unlabel(self)       # G.7's words back on the model's entry
         if mp.is_media(self.kind):            # F.11
             self._label_media(with_model)
             return
@@ -400,6 +438,12 @@ class PackageView(QWidget):
 
     def _label_media(self, with_model: bool) -> None:
         """The button for a video's or episode's document (F.11)."""
+        from src.ui import corrections_ui, guest_sheet_ui
+        if guest_sheet_ui.is_shown(self):     # G.7
+            guest_sheet_ui.label_buttons(self, with_model)
+            return
+        if corrections_ui.label_buttons(self):    # G.10
+            return
         model = with_model and mp.drafts_with_model(self.kind)
         src = mp.made_from(self.project)      # "script", or "text" for an article (F.12)
         self.act_template.setText(f"Fill in from the {src} (no model)")
@@ -548,6 +592,8 @@ class PackageView(QWidget):
 
     def flush(self) -> None:
         """Store the writer's text now, if it changed."""
+        from src.ui import guest_sheet_ui
+        guest_sheet_ui.before_flush(self)       # G.7: the sheet's last change first
         self._timer.stop()
         if self.project is None or self._loading:
             return
@@ -574,6 +620,9 @@ class PackageView(QWidget):
         if self.project is None or self._busy:
             return
         self.flush()
+        from src.ui import corrections_ui
+        if corrections_ui.add(self):            # G.10: one more correction at the end
+            return
         if use_model is None:
             use_model = ai_available()
         if mp.is_media(self.kind) and not mp.drafts_with_model(self.kind):
@@ -620,9 +669,13 @@ class PackageView(QWidget):
                 self._show_status(store.document(self.project, self.scope, self.kind))
             return
         self._load_text()
+        voice = result.get("voice") or ""             # G.13: which voice drafted it
         if got["kept"]:
             self._show_status(store.document(project, scope, kind),
-                              "New draft. Your earlier text is kept: More ▾ › Earlier versions.")
+                              "New draft. Your earlier text is kept: More ▾ › Earlier versions."
+                              + (f" {voice}" if voice else ""))
+        elif voice:
+            self._show_status(store.document(project, scope, kind), voice)
 
     def _set_busy(self, busy: bool, message: str = "") -> None:
         self._busy = busy
@@ -661,26 +714,35 @@ class PackageView(QWidget):
         if self.project is None:
             return False
         self.flush()
-        kinds = self.docs() if everything else (self.kind,)
+        kinds = tuple(k for k in self.docs() if k not in mp.NOT_PUBLISHED) if everything \
+            else (self.kind,)                 # G.7: the guest sheet is for the recording
         texts = {k: store.text(self.project, self.scope, k) for k in kinds}
         if not any(t.strip() for t in texts.values()):
             notify.empty(self, "Export", "Nothing to export yet: fill in a document first.")
             return False
         if not path:
             name = mp.name(self.project) if everything else mp.label(self.kind)
-            filters = ";;".join(sp.EXPORT_FORMATS.values())
+            formats = dict(sp.EXPORT_FORMATS, **({"md": "Markdown (*.md)"}
+                                                 if self.kind in mp.NOT_PUBLISHED else {}))
+            filters = ";;".join(formats.values())
             path, chosen = QFileDialog.getSaveFileName(self, f"Export {name.lower()}",
                                                        f"{name}.docx", filters)
             if not path:
                 return False
-            fmt = next((k for k, v in sp.EXPORT_FORMATS.items() if v == chosen), "")
+            fmt = next((k for k, v in formats.items() if v == chosen), "")
         fmt = fmt or (path.rsplit(".", 1)[-1].lower() if "." in path else "docx")
-        if fmt not in sp.EXPORT_FORMATS:
+        markdown = fmt == "md" and self.kind in mp.NOT_PUBLISHED and not everything   # G.7
+        if fmt not in sp.EXPORT_FORMATS and not markdown:
             fmt = "docx"
         if not path.lower().endswith("." + fmt):
             path += "." + fmt
-        ok = (mp.export if mp.is_media(self.kind) else sp.export)(
-            self.project, self.scope, texts, path, fmt)
+        if markdown:
+            from src.export import guest_sheet_export
+            ok = guest_sheet_export.markdown(self.project, self.scope, texts[self.kind], path)
+        else:
+            media = mp.is_media(self.kind) or (self.kind == "previously" and self._media)
+            ok = (mp.export if media else sp.export)(           # G.16: Previously in either
+                self.project, self.scope, texts, path, fmt)
         if ok:
             notify.done(self, "Exported", f"Saved to {path}", path=path)
         else:

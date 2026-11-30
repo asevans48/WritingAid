@@ -1,5 +1,5 @@
 {
- "date": "2026-11-27",
+ "date": "2026-11-28",
  "languagetool": true,
  "model": false,
  "seeded_count": 12,
@@ -33,8 +33,8 @@
    "grammar": 41
   },
   "flags_wrong": {
-   "spelling": 7,
-   "grammar": 7
+   "spelling": 4,
+   "grammar": 4
   },
   "missed_examples": {
    "confused_word": [
@@ -53,16 +53,16 @@
    "overuse": 100,
    "echo": 23,
    "adverb": 45,
-   "spelling": 8,
    "passive": 10,
    "intensifier": 11,
+   "spelling": 5,
    "alliteration": 3,
    "overdescribed": 34,
    "wordy": 5,
    "overused_phrase": 42,
    "sensory": 2,
-   "grammar": 7,
-   "pronoun": 1
+   "pronoun": 1,
+   "grammar": 4
   },
   "per_1000": {
    "sticky_sentence": 34.4,
@@ -71,16 +71,16 @@
    "overuse": 23.8,
    "echo": 5.5,
    "adverb": 10.7,
-   "spelling": 1.9,
    "passive": 2.4,
    "intensifier": 2.6,
+   "spelling": 1.2,
    "alliteration": 0.7,
    "overdescribed": 8.1,
    "wordy": 1.2,
    "overused_phrase": 10.0,
    "sensory": 0.5,
-   "grammar": 1.7,
-   "pronoun": 0.2
+   "pronoun": 0.2,
+   "grammar": 1.0
   },
   "examples": {
    "sticky_sentence": [
@@ -119,12 +119,6 @@
     "happily",
     "softly"
    ],
-   "spelling": [
-    "un",
-    "peu",
-    "sauvage",
-    "acksually"
-   ],
    "passive": [
     "was swept",
     "were beaten",
@@ -136,6 +130,12 @@
     "fairly",
     "rather",
     "simply"
+   ],
+   "spelling": [
+    "acksually",
+    "forevalued",
+    "unmollified",
+    "Oldring"
    ],
    "alliteration": [
     "pale with pity, plucked",
@@ -164,14 +164,14 @@
     "But it was in giving the law and making ",
     "I was jealous of Tony’s admiration for C"
    ],
-   "grammar": [
-    "last",
-    " hopefully",
-    "it",
-    "evil-doer"
-   ],
    "pronoun": [
     "him when he went hunting, to mend his ba"
+   ],
+   "grammar": [
+    "it",
+    "evil-doer",
+    ".",
+    "so as to"
    ]
   }
  },
@@ -410,10 +410,10 @@
    "found": 12,
    "missed": 0,
    "right": 15,
-   "wrong": 7,
-   "precision": 0.6818181818181818,
+   "wrong": 4,
+   "precision": 0.7894736842105263,
    "recall": 1.0,
-   "clean_per_1000": 1.9,
+   "clean_per_1000": 1.2,
    "verdict": "below 4 in 5"
   },
   {
@@ -422,10 +422,10 @@
    "found": 43,
    "missed": 3,
    "right": 41,
-   "wrong": 7,
-   "precision": 0.8541666666666666,
+   "wrong": 4,
+   "precision": 0.9111111111111111,
    "recall": 0.9347826086956522,
-   "clean_per_1000": 1.7,
+   "clean_per_1000": 1.0,
    "verdict": "meets both targets"
   },
   {

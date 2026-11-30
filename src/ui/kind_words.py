@@ -191,8 +191,18 @@ class _Filter(QObject):
 
 def install_filter() -> None:
     app = QApplication.instance()
-    if app is None or _STATE["filter"] is not None:
+    if app is None:
         return
+    old = _STATE["filter"]
+    if old is not None:
+        # G.19: a filter left from an application that has gone (tests make a
+        # new QApplication per file) is installed again on this one.
+        try:
+            from PyQt6 import sip
+            if not sip.isdeleted(old) and old.parent() is app:
+                return
+        except Exception:
+            return
     _STATE["filter"] = _Filter(app)
     app.installEventFilter(_STATE["filter"])
 

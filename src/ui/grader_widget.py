@@ -406,8 +406,9 @@ class CritiqueWorker(QThread):
             orchestrator.manuscript_override = self.manuscript_override
             if self.chapters:
                 from src.ai.writer_voice import project_voice
-                orchestrator.writer_voice = project_voice(
-                    self.project, None, "\n\n".join(c.get("text", "") for c in self.chapters))
+                orchestrator.writer_voice = project_voice(          # G.13: the scope's voice
+                    self.project, None, "\n\n".join(c.get("text", "") for c in self.chapters),
+                    **({"scope": self.chapters[0]["scope"] or None} if "scope" in self.chapters[0] else {}))
                 if llm is not None and "scope" in self.chapters[0]:   # AI reading of the voice
                     from src.ai.voice_profile import ensure
                     from src.ai.voice_llm import for_critique   # V.6: Voice profiling model
@@ -753,6 +754,7 @@ class GraderWidget(QWidget):
         reports_outer.addLayout(reports_grid)
         from src.ui import hook_report_ui; hook_report_ui.add_box(self, reports_grid)  # F.6
         from src.ui import claims_report_ui; claims_report_ui.add_box(self, reports_grid)  # F.8
+        from src.ui import emotion_report_ui; emotion_report_ui.add_box(self, reports_grid)  # C.3
 
         # Select-all / clear shortcuts
         select_row = QHBoxLayout()
@@ -2119,6 +2121,7 @@ class GraderWidget(QWidget):
         """Render one ReportSection as a chapter-block HTML."""
         uid = getattr(self, "_section_uid_of", {}).get(id(section), "")
         from src.data.critique_training import section_lists, iter_parts
+        from src.ui import answer_scores_ui
         list_keys = list(section_lists(section).keys())
 
         def li(list_name: str, idx: int, text: str) -> str:
@@ -2127,6 +2130,7 @@ class GraderWidget(QWidget):
                 links = self._item_links(uid, list_keys.index(list_name), idx, text)
             from src.ui.canon_add_dialog import canon_link   # "＋ Add to World…"
             links += canon_link(self, list_name, text)
+            links += answer_scores_ui.links(self, section, text)    # M.2: Right · Not right
             ok = " class='ok'" if list_name == "strengths" else ""   # strengths in green
             return f"<li{ok}>{self._escape_html(text)}{links}</li>"
 
@@ -2145,8 +2149,8 @@ class GraderWidget(QWidget):
         if section.narrative:
             parts.append(
                 f"<h4>Narrative</h4>"
-                f"<div class='narrative'>"
-                f"{self._render_markdown(section.narrative)}</div>")
+                f"<div class='narrative'>"       # G.5: a pacing map's strip drawn in place
+                f"{__import__('src.ui.emotion_report_ui', fromlist=['x']).draw(__import__('src.ui.pacing_map_ui', fromlist=['x']).draw(self._render_markdown(section.narrative)))}</div>")  # C.3: the arcs
         report_parts = iter_parts(section) if uid else []
         if len(report_parts) > 1:
             parts.append("<h4>Rate individual parts</h4><table class='metric-table'>")
@@ -2214,7 +2218,8 @@ class GraderWidget(QWidget):
                           and "below" not in f.lower())
                     cls = " class='ok'" if ok else ""
                     parts.append(
-                        f"<li{cls}>{self._escape_html(f)}</li>")
+                        f"<li{cls}>{self._escape_html(f)}"
+                        f"{answer_scores_ui.links(self, section, f)}</li>")     # M.2
                 parts.append("</ul>")
         if section.suggestions:
             parts.append("<h4>Suggested actions</h4><ul class='suggestions'>")
@@ -2839,6 +2844,9 @@ class GraderWidget(QWidget):
 
         elif url_str.startswith(("analysis:", "wa-goto:")):   # D.5: an analysis's links
             __import__("src.ui.analysis_menu", fromlist=["x"]).on_link(self, url_str)
+
+        elif url_str.startswith("score:"):             # M.2: Right · Not right
+            __import__("src.ui.answer_scores_ui", fromlist=["x"]).on_critique_link(self, url_str)
 
         elif url_str.startswith("addcanon:"):          # add a found element or character
             __import__("src.ui.canon_add_dialog", fromlist=["x"]).open_from_link(self, url_str)

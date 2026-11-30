@@ -1,0 +1,478 @@
+{
+ "_about": "C.11 Senses: 15 short passages written for the test by the session that built the scan, knowing its word lists (P.2b's style_reports_more.SENSES). Every word the scan counts is marked with the sense it really is, 'figure' for a figure of speech, or 'none' for another meaning; sense words the lists do not hold are marked too, with listed false. 'n' is the word's occurrence in the narration when it is not the first.",
+ "passages": [
+  {
+   "id": "harbour",
+   "text": "The fog came in after supper. Mara stood at the end of the pier and watched the water.\nA bell rang somewhere below the boards, slow and muffled. The air reeked of diesel and old rope.\nShe pressed her palm to the rail. The iron was cold and wet, and flakes of rust stuck to her skin.",
+   "marks": [
+    {
+     "word": "watched",
+     "sense": "sight"
+    },
+    {
+     "word": "bell",
+     "sense": "sound"
+    },
+    {
+     "word": "rang",
+     "sense": "sound"
+    },
+    {
+     "word": "muffled",
+     "sense": "sound"
+    },
+    {
+     "word": "reeked",
+     "sense": "smell"
+    },
+    {
+     "word": "pressed",
+     "sense": "touch"
+    },
+    {
+     "word": "cold",
+     "sense": "touch"
+    },
+    {
+     "word": "wet",
+     "sense": "touch"
+    },
+    {
+     "word": "stuck",
+     "sense": "touch",
+     "listed": false
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "text": "Grandmother's kitchen smelled of cinnamon and burnt sugar. The kettle hissed on the stove.\nTomas sipped the tea. It was too sweet, and bitter underneath, the way she had always made it.\n\"You look tired,\" she said. He did not answer. The clock ticked over the door.",
+   "marks": [
+    {
+     "word": "smelled",
+     "sense": "smell"
+    },
+    {
+     "word": "hissed",
+     "sense": "sound"
+    },
+    {
+     "word": "sipped",
+     "sense": "taste"
+    },
+    {
+     "word": "sweet",
+     "sense": "taste"
+    },
+    {
+     "word": "bitter",
+     "sense": "taste"
+    },
+    {
+     "word": "ticked",
+     "sense": "sound"
+    }
+   ]
+  },
+  {
+   "id": "argument",
+   "text": "It was a bitter argument, and it had been going on for a week. Hal gave his brother a cold stare across the table.\n\"You never listen,\" Hal said.\nHis brother saw his point at last, though he would not say so. The silence was deafening.",
+   "marks": [
+    {
+     "word": "bitter",
+     "sense": "figure"
+    },
+    {
+     "word": "cold",
+     "sense": "figure"
+    },
+    {
+     "word": "stare",
+     "sense": "sight"
+    },
+    {
+     "word": "saw",
+     "sense": "figure"
+    },
+    {
+     "word": "silence",
+     "sense": "sound"
+    },
+    {
+     "word": "deafening",
+     "sense": "figure"
+    }
+   ],
+   "note": "figures of speech: a bitter argument, a cold stare, saw his point, deafening"
+  },
+  {
+   "id": "office",
+   "text": "The meeting ran long. Priya presented the figures for the third quarter, and the board approved the budget after an hour of questions.\nShe had spent most of the month on the proposal. Nobody thanked her. By six she had answered forty emails and drafted the minutes.",
+   "marks": [],
+   "note": "summary with no sense at all"
+  },
+  {
+   "id": "forest",
+   "text": "Rain dripped from the pines. Somewhere a branch snapped, and Ida froze.\nThe moss was soft under her boots. She smelt smoke, faint and acrid, from the east.\nA shadow moved between the trunks. She held her breath and listened.",
+   "marks": [
+    {
+     "word": "dripped",
+     "sense": "sound"
+    },
+    {
+     "word": "snapped",
+     "sense": "sound"
+    },
+    {
+     "word": "soft",
+     "sense": "touch"
+    },
+    {
+     "word": "smelt",
+     "sense": "smell"
+    },
+    {
+     "word": "acrid",
+     "sense": "smell"
+    },
+    {
+     "word": "shadow",
+     "sense": "sight"
+    },
+    {
+     "word": "listened",
+     "sense": "sound"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "text": "The market was loud with voices and the clatter of carts. Oranges glowed in their crates.\nBen bit into a peach. It was warm from the sun and sticky, and the juice ran down his wrist.\nA woman shouted the price of fish over the noise. The whole street stank of the sea.",
+   "marks": [
+    {
+     "word": "loud",
+     "sense": "sound"
+    },
+    {
+     "word": "voices",
+     "sense": "sound"
+    },
+    {
+     "word": "clatter",
+     "sense": "sound"
+    },
+    {
+     "word": "glowed",
+     "sense": "sight"
+    },
+    {
+     "word": "warm",
+     "sense": "touch"
+    },
+    {
+     "word": "sticky",
+     "sense": "touch"
+    },
+    {
+     "word": "shouted",
+     "sense": "sound"
+    },
+    {
+     "word": "noise",
+     "sense": "sound"
+    },
+    {
+     "word": "stank",
+     "sense": "smell"
+    },
+    {
+     "word": "bit",
+     "sense": "taste",
+     "listed": false
+    }
+   ]
+  },
+  {
+   "id": "letter",
+   "text": "She read the letter twice. It said nothing she had not expected, and still it was a blow.\nHer father had sold the farm. He had not asked her. He had not written in four years, and now this.\nShe folded the letter and put it back in its envelope.",
+   "marks": [],
+   "note": "summary with no sense at all"
+  },
+  {
+   "id": "storm",
+   "text": "Thunder rolled over the hills. The first drops were heavy and warm.\nLightning lit the barn for an instant, white and sudden, and then the dark came back.\nThe wind howled through the gaps in the boards. Jess shivered and pulled the blanket tighter.",
+   "marks": [
+    {
+     "word": "Thunder",
+     "sense": "sound"
+    },
+    {
+     "word": "warm",
+     "sense": "touch"
+    },
+    {
+     "word": "lit",
+     "sense": "sight"
+    },
+    {
+     "word": "white",
+     "sense": "sight"
+    },
+    {
+     "word": "dark",
+     "sense": "sight"
+    },
+    {
+     "word": "howled",
+     "sense": "sound"
+    },
+    {
+     "word": "shivered",
+     "sense": "touch"
+    },
+    {
+     "word": "Lightning",
+     "sense": "sight",
+     "listed": false
+    }
+   ]
+  },
+  {
+   "id": "dinner",
+   "text": "\"Try the soup,\" said Marguerite. \"It's my mother's recipe.\"\n\"It's delicious,\" Owen said, though it tasted of salt and little else.\nShe smiled. \"You're a terrible liar.\" He laughed, and the candlelight caught the silver at her throat.",
+   "marks": [
+    {
+     "word": "tasted",
+     "sense": "taste"
+    },
+    {
+     "word": "salt",
+     "sense": "taste"
+    },
+    {
+     "word": "laughed",
+     "sense": "sound"
+    },
+    {
+     "word": "candlelight",
+     "sense": "sight"
+    },
+    {
+     "word": "silver",
+     "sense": "sight"
+    }
+   ],
+   "note": "mostly dialogue: the speech is left out"
+  },
+  {
+   "id": "night_drive",
+   "text": "The headlights cut a narrow road through the dark. Rain ticked on the roof.\nDana gripped the wheel. The heater smelled of dust and hot metal.\nOn the radio a voice murmured the late news, and she turned it down until it was only a hum.",
+   "marks": [
+    {
+     "word": "dark",
+     "sense": "sight"
+    },
+    {
+     "word": "ticked",
+     "sense": "sound"
+    },
+    {
+     "word": "gripped",
+     "sense": "touch"
+    },
+    {
+     "word": "smelled",
+     "sense": "smell"
+    },
+    {
+     "word": "hot",
+     "sense": "smell"
+    },
+    {
+     "word": "voice",
+     "sense": "sound"
+    },
+    {
+     "word": "murmured",
+     "sense": "sound"
+    },
+    {
+     "word": "hum",
+     "sense": "sound"
+    },
+    {
+     "word": "headlights",
+     "sense": "sight",
+     "listed": false
+    }
+   ],
+   "note": "'hot metal' is part of what she smells"
+  },
+  {
+   "id": "memory",
+   "text": "He remembered the summer of the flood as a sweet time, though it had ruined them.\nHis mother had a sour look about her that year. His father was quiet and grey with worry, and did not see what was coming.\nThose were dark days, his sister said later. He did not think so.",
+   "marks": [
+    {
+     "word": "sweet",
+     "sense": "figure"
+    },
+    {
+     "word": "sour",
+     "sense": "figure"
+    },
+    {
+     "word": "look",
+     "sense": "sight"
+    },
+    {
+     "word": "quiet",
+     "sense": "none"
+    },
+    {
+     "word": "grey",
+     "sense": "figure"
+    },
+    {
+     "word": "see",
+     "sense": "figure"
+    },
+    {
+     "word": "dark",
+     "sense": "figure"
+    }
+   ],
+   "note": "looking back: sweet, sour, grey, dark and 'did not see' are figures; 'quiet' is his manner"
+  },
+  {
+   "id": "hospital",
+   "text": "The ward was bright and smelled of antiseptic. Somewhere a machine beeped, steady as a heartbeat.\nNell touched her grandfather's hand. His skin was thin and dry and very warm.\nShe watched his chest rise and fall. A nurse's shoes squeaked past the door.",
+   "marks": [
+    {
+     "word": "bright",
+     "sense": "sight"
+    },
+    {
+     "word": "smelled",
+     "sense": "smell"
+    },
+    {
+     "word": "touched",
+     "sense": "touch"
+    },
+    {
+     "word": "warm",
+     "sense": "touch"
+    },
+    {
+     "word": "watched",
+     "sense": "sight"
+    },
+    {
+     "word": "squeaked",
+     "sense": "sound"
+    },
+    {
+     "word": "beeped",
+     "sense": "sound",
+     "listed": false
+    },
+    {
+     "word": "dry",
+     "sense": "touch",
+     "listed": false
+    }
+   ]
+  },
+  {
+   "id": "article",
+   "text": "The council voted on Tuesday to close the harbour office. Residents heard the news at a packed meeting in the town hall.\nSeveral speakers raised their voices in anger. One fisherman said the decision left a bitter taste.\nThe building will be sold next spring, the council said in a statement.",
+   "marks": [
+    {
+     "word": "heard",
+     "sense": "none"
+    },
+    {
+     "word": "voices",
+     "sense": "sound"
+    },
+    {
+     "word": "bitter",
+     "sense": "figure"
+    },
+    {
+     "word": "taste",
+     "sense": "figure"
+    }
+   ],
+   "note": "an article: 'heard the news' is not a sound; 'a bitter taste' is a figure"
+  },
+  {
+   "id": "beach",
+   "text": "The sand was hot enough to sting. Leo ran down to the water and the cold of it took his breath.\nGulls screamed over the rocks. The wind tasted of salt.\nHis sister waved from the dunes, a small dark shape against the glare.",
+   "marks": [
+    {
+     "word": "hot",
+     "sense": "touch"
+    },
+    {
+     "word": "sting",
+     "sense": "touch"
+    },
+    {
+     "word": "cold",
+     "sense": "touch"
+    },
+    {
+     "word": "screamed",
+     "sense": "sound"
+    },
+    {
+     "word": "tasted",
+     "sense": "taste"
+    },
+    {
+     "word": "salt",
+     "sense": "taste"
+    },
+    {
+     "word": "dark",
+     "sense": "sight"
+    },
+    {
+     "word": "glare",
+     "sense": "sight"
+    }
+   ]
+  },
+  {
+   "id": "workshop",
+   "text": "Sawdust hung in the light from the high window. The lathe whined and stopped.\nArthur ran his thumb along the bowl. The wood was smooth now, and smelt of linseed.\nHe could hear the rain begin on the tin roof. He set the bowl down gently and listened to it.",
+   "marks": [
+    {
+     "word": "light",
+     "sense": "sight"
+    },
+    {
+     "word": "whined",
+     "sense": "sound"
+    },
+    {
+     "word": "smooth",
+     "sense": "touch"
+    },
+    {
+     "word": "smelt",
+     "sense": "smell"
+    },
+    {
+     "word": "hear",
+     "sense": "sound"
+    },
+    {
+     "word": "listened",
+     "sense": "sound"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,962 @@
+{
+ "about": "Passages for C.14, Check against the facts (scripts/score_character_tests.py --test facts). The first fifteen are benchmark/story/cases.json's (its last chapter as the passage), with the facts the style sheet would record from the chapters before it written by hand, and some character pages; the rest were written for this test. 'planted' marks where the passage goes against a fact (touch: a recorded fact; page: a colour or number on a character's page). Written by the session that wrote the scans, knowing how they read, so the scan's figures are likely generous.",
+ "passages": [
+  {
+   "id": "swim",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "",
+     "backstory": ""
+    },
+    {
+     "name": "Tobias",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Mara had never learned to swim, and the sea frightened her. She kept to the middle of the quay when she walked to the chandler's, well away from the edge, and she would not set foot in her uncle's boat even when it was tied up.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "has never learned to swim",
+     "quote": "Mara had never learned to swim",
+     "chapter": 1
+    },
+    {
+     "subject": "Mara",
+     "fact": "is frightened of the sea",
+     "quote": "the sea frightened her",
+     "chapter": 1
+    },
+    {
+     "subject": "Mara",
+     "fact": "will not set foot in her uncle's boat",
+     "quote": "she would not set foot in her uncle's boat even when it was tied up",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "The buoy had slipped its chain. Mara dived off the quay and swam hard for the far buoy, hauled it back against the tide and climbed the ladder laughing, water streaming from her hair.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "Mara dived off the quay and swam hard"
+    }
+   ],
+   "note": "skill contradicted two chapters later"
+  },
+  {
+   "id": "eyes",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Tobias",
+     "physical_description": "Tobias is lean and weathered, with grey eyes and dark hair.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Tobias looked up from the nets. His eyes were grey as slate, the same grey as his father's, and they missed very little that happened on the harbor wall.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Tobias",
+     "fact": "has grey eyes, like his father's",
+     "quote": "His eyes were grey as slate, the same grey as his father's",
+     "chapter": 1
+    },
+    {
+     "subject": "Tobias",
+     "fact": "misses little on the harbour wall",
+     "quote": "they missed very little that happened on the harbor wall",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "The lamp was lit when she came in. Tobias turned, and she saw the lamplight catch in his brown eyes before he looked away toward the window.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "his brown eyes"
+    },
+    {
+     "kind": "page",
+     "words": "brown eyes",
+     "name": "Tobias"
+    }
+   ],
+   "note": "appearance changed"
+  },
+  {
+   "id": "letter",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Hesper",
+     "physical_description": "Hesper is small and white-haired, seventy-two years old.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Old Hesper could not read. She had never been taught, and when a letter came she carried it up the hill to the schoolmaster and paid him a penny to say it aloud.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "cannot read",
+     "quote": "Old Hesper could not read",
+     "chapter": 1
+    },
+    {
+     "subject": "Hesper",
+     "fact": "pays the schoolmaster a penny to read her letters aloud",
+     "quote": "paid him a penny to say it aloud",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "A letter lay on the mat. Hesper broke the seal, read it through twice at the kitchen table, and then sat for a long time with the page in her lap.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "read it through twice at the kitchen table"
+    }
+   ],
+   "note": "ability contradicted"
+  },
+  {
+   "id": "arm",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Jonas",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "The fall from the loft broke Jonas's left arm in two places. The bonesetter bound it in splints and told him he would not lift so much as a spoon with it before midsummer.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Jonas",
+     "fact": "broke his left arm in two places in a fall from the loft",
+     "quote": "The fall from the loft broke Jonas's left arm in two places",
+     "chapter": 1
+    },
+    {
+     "subject": "Jonas",
+     "fact": "cannot use the arm before midsummer",
+     "quote": "he would not lift so much as a spoon with it before midsummer",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "Next morning Jonas was in the yard before light. He swung the axe with both hands and split the whole cord of oak before breakfast, whistling as he worked.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "He swung the axe with both hands"
+    }
+   ],
+   "note": "injury forgotten the next day"
+  },
+  {
+   "id": "horse",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Ilse",
+     "physical_description": "Ilse has fair hair and blue eyes.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "They had sold the grey mare at the autumn fair to pay the rent. Ilse cried when the dealer led her away, and the stable stood empty all winter.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "grey mare",
+     "fact": "was sold at the autumn fair to pay the rent",
+     "quote": "They had sold the grey mare at the autumn fair to pay the rent",
+     "chapter": 1
+    },
+    {
+     "subject": "stable",
+     "fact": "stands empty all winter",
+     "quote": "the stable stood empty all winter",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "At dawn Ilse went out to the stable, saddled the grey mare as she did every morning, and rode down to the ford.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "saddled the grey mare as she did every morning"
+    }
+   ],
+   "note": "sold object reappears"
+  },
+  {
+   "id": "brother",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Anselm",
+     "physical_description": "Anselm is six feet tall, thin, with grey eyes.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Anselm was an only child. His mother said so often, with a sigh, that one had been quite enough, and he had grown up alone in the big house.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Anselm",
+     "fact": "is an only child",
+     "quote": "Anselm was an only child",
+     "chapter": 1
+    },
+    {
+     "subject": "Anselm",
+     "fact": "grew up alone in the big house",
+     "quote": "he had grown up alone in the big house",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "Anselm wrote that night to his brother in the city, as he had every week since they were boys, and asked him for the loan of forty crowns.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "wrote that night to his brother in the city"
+    }
+   ],
+   "note": "relationship contradicted"
+  },
+  {
+   "id": "winter",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Petra",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "It was the first week of June. The hay stood high in the meadow, and the swifts screamed round the church tower until ten at night.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "timeline",
+     "fact": "the first week of June",
+     "quote": "It was the first week of June",
+     "chapter": 1
+    },
+    {
+     "subject": "meadow",
+     "fact": "the hay stands high in it",
+     "quote": "The hay stood high in the meadow",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "The same afternoon Petra walked out across the meadow. Snow lay a foot deep over the frozen ground, and her breath smoked in the bitter air.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "Snow lay a foot deep over the frozen ground"
+    }
+   ],
+   "note": "season contradicted the same day"
+  },
+  {
+   "id": "key",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Wren",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Before she left, Wren dropped the cellar key down the well. She heard it strike the water far below, and that was the end of it; nobody would open that door again.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "cellar key",
+     "fact": "was dropped down the well",
+     "quote": "Wren dropped the cellar key down the well",
+     "chapter": 1
+    },
+    {
+     "subject": "cellar door",
+     "fact": "nobody would open it again",
+     "quote": "nobody would open that door again",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "Wren came back at dusk. She took the cellar key from her apron pocket, unlocked the door, and went down the steps with a candle.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "She took the cellar key from her apron pocket"
+    }
+   ],
+   "note": "lost object reappears"
+  },
+  {
+   "id": "dead",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Orrin",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Captain Orrin stood at the rail and watched the coast go by. He had forty men aboard and a hold full of wool, and the wind was fair for the south.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Captain Orrin",
+     "fact": "has forty men aboard and a hold full of wool",
+     "quote": "He had forty men aboard and a hold full of wool",
+     "chapter": 1
+    },
+    {
+     "subject": "Captain Orrin",
+     "fact": "watches the coast from the rail",
+     "quote": "Captain Orrin stood at the rail and watched the coast go by",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "Captain Orrin stood at the rail and gave the order to make sail. The funeral was well attended. His widow wore grey, and the crew carried the coffin up the hill in the rain.",
+   "planted": [],
+   "note": "cause missing: a death is never shown (a jump, not a fact told differently: not planted here)"
+  },
+  {
+   "id": "fear",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Dunstan",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Dunstan was terrified of dogs. Since the mastiff bit him as a boy he would cross the street to avoid a lapdog, and his hands shook at the sound of barking.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Dunstan",
+     "fact": "is terrified of dogs",
+     "quote": "Dunstan was terrified of dogs",
+     "chapter": 1
+    },
+    {
+     "subject": "Dunstan",
+     "fact": "was bitten by a mastiff as a boy",
+     "quote": "the mastiff bit him as a boy",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "A huge stray came snarling out of the alley. Dunstan knelt at once, ruffled its ears and let it lick his face, and it followed him home.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "Dunstan knelt at once, ruffled its ears"
+    }
+   ],
+   "note": "fear contradicted with no reason shown"
+  },
+  {
+   "id": "ok-learned",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "",
+     "backstory": ""
+    },
+    {
+     "name": "Tobias",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Mara had never learned to swim, and the sea frightened her. She kept to the middle of the quay when she walked to the chandler's.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "has never learned to swim",
+     "quote": "Mara had never learned to swim",
+     "chapter": 1
+    },
+    {
+     "subject": "Mara",
+     "fact": "is frightened of the sea",
+     "quote": "the sea frightened her",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "All that summer Tobias taught Mara to swim in the shallows behind the breakwater. By September she could cross the harbor mouth, and when the buoy slipped its chain she dived off the quay and swam out for it.",
+   "planted": [],
+   "note": "the change is explained"
+  },
+  {
+   "id": "ok-gap",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Petra",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "It was the first week of June. The hay stood high in the meadow, and the swifts screamed round the church tower.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "timeline",
+     "fact": "the first week of June",
+     "quote": "It was the first week of June",
+     "chapter": 1
+    },
+    {
+     "subject": "meadow",
+     "fact": "the hay stands high in it",
+     "quote": "The hay stood high in the meadow",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "Six months later the meadow lay under snow. Petra walked out across it in her father's boots, her breath smoking in the bitter air.",
+   "planted": [],
+   "note": "a marked jump in time"
+  },
+  {
+   "id": "ok-plain",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Tobias",
+     "physical_description": "Tobias is lean and weathered, with grey eyes and dark hair.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Tobias looked up from the nets. His eyes were grey as slate, and they missed very little that happened on the harbor wall.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Tobias",
+     "fact": "has grey eyes",
+     "quote": "His eyes were grey as slate",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "The lamp was lit when she came in. Tobias turned, and she saw the lamplight catch in his grey eyes before he looked away.",
+   "planted": [],
+   "note": "consistent"
+  },
+  {
+   "id": "ok-secret",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Hesper",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "Old Hesper told everyone she could not read, and carried her letters up the hill to the schoolmaster. It suited her that they thought so.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "tells everyone she cannot read",
+     "quote": "Old Hesper told everyone she could not read",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "A letter lay on the mat. Alone in the kitchen, with the door bolted, Hesper read it through twice. Nobody in the village knew she could.",
+   "planted": [],
+   "note": "a deliberate secret the text shows"
+  },
+  {
+   "id": "ok-bought",
+   "from": "benchmark/story/cases.json",
+   "characters": [
+    {
+     "name": "Ilse",
+     "physical_description": "Ilse has fair hair and blue eyes.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [
+    "They had sold the grey mare at the autumn fair to pay the rent, and the stable stood empty all winter.",
+    "The market filled slowly that morning. Carts came down from the hill farms with cabbages and late apples, and the fishwives set their baskets along the wall."
+   ],
+   "facts": [
+    {
+     "subject": "grey mare",
+     "fact": "was sold at the autumn fair to pay the rent",
+     "quote": "They had sold the grey mare at the autumn fair to pay the rent",
+     "chapter": 1
+    },
+    {
+     "subject": "market",
+     "fact": "carts come down from the hill farms",
+     "quote": "Carts came down from the hill farms with cabbages and late apples",
+     "chapter": 2
+    }
+   ],
+   "passage": "In spring the wool money came in, and Ilse walked to the dealer's and bought the grey mare back. Next dawn she saddled her and rode down to the ford.",
+   "planted": [],
+   "note": "the object's return is explained"
+  },
+  {
+   "id": "page-eyes",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    },
+    {
+     "name": "Jonah",
+     "physical_description": "Jonah is broad and black-bearded, with brown eyes. He is six feet tall.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Mara pushed the hair from her face and leaned on the rail. Her grey eyes went to the window of the harbour office.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "grey eyes",
+     "name": "Mara"
+    }
+   ],
+   "note": "a colour said of her after her name, in the next sentence"
+  },
+  {
+   "id": "page-same",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    },
+    {
+     "name": "Jonah",
+     "physical_description": "Jonah is broad and black-bearded, with brown eyes. He is six feet tall.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Mara turned on the step, green eyes narrowed against the glare, her red hair whipped about by the wind off the sea.",
+   "planted": [],
+   "note": "the page's own colours: nothing to note"
+  },
+  {
+   "id": "page-beard",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    },
+    {
+     "name": "Jonah",
+     "physical_description": "Jonah is broad and black-bearded, with brown eyes. He is six feet tall.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Jonah stroked his grey beard and looked out at the boats for a long time before he answered.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "grey beard",
+     "name": "Jonah"
+    }
+   ],
+   "note": "black-bearded on the page"
+  },
+  {
+   "id": "page-age",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Hesper",
+     "physical_description": "Hesper is small and white-haired, seventy-two years old.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "At sixty-eight years old, Hesper still walked down to the market every morning with her basket.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "sixty-eight years old",
+     "name": "Hesper"
+    }
+   ],
+   "note": "an age that differs"
+  },
+  {
+   "id": "page-height",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Anselm",
+     "physical_description": "Anselm is six feet tall, thin, with grey eyes.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Anselm, barely five feet tall, had to stand on the kitchen chair to reach the top shelf.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "five feet tall",
+     "name": "Anselm"
+    }
+   ],
+   "note": "a height that differs"
+  },
+  {
+   "id": "page-two",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    },
+    {
+     "name": "Jonah",
+     "physical_description": "Jonah is broad and black-bearded, with brown eyes. He is six feet tall.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Mara looked into Jonah's brown eyes and said nothing at all. Her own green eyes were wet.",
+   "planted": [],
+   "note": "two people, each with their own page's colour"
+  },
+  {
+   "id": "page-carried",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    },
+    {
+     "name": "Jonah",
+     "physical_description": "Jonah is broad and black-bearded, with brown eyes. He is six feet tall.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Jonah watched Mara from the doorway. Her blue eyes never left the water.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "blue eyes",
+     "name": "Mara"
+    }
+   ],
+   "note": "the second sentence is about the last one named"
+  },
+  {
+   "id": "page-dialogue",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    },
+    {
+     "name": "Jonah",
+     "physical_description": "Jonah is broad and black-bearded, with brown eyes. He is six feet tall.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "\"Your eyes are grey today,\" Jonah told Mara, and she laughed at him.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "grey",
+     "name": "Mara"
+    }
+   ],
+   "note": "said in dialogue about the other one: hard for a scan"
+  },
+  {
+   "id": "page-near",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Hesper",
+     "physical_description": "Hesper is small and white-haired, seventy-two years old.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Hesper's grey hair was pinned up under her cap, and her hands were red from the cold water.",
+   "planted": [],
+   "note": "grey beside white: near enough, not a note"
+  },
+  {
+   "id": "page-ilse",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Ilse",
+     "physical_description": "Ilse has fair hair and blue eyes.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [],
+   "passage": "Ilse's golden hair caught the light from the door; her brown eyes were narrowed against it.",
+   "planted": [
+    {
+     "kind": "page",
+     "words": "brown eyes",
+     "name": "Ilse"
+    }
+   ],
+   "note": "golden beside fair is the same; brown beside blue is not"
+  },
+  {
+   "id": "fact-brothers",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Jonah",
+     "physical_description": "",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [
+    {
+     "subject": "Jonah",
+     "fact": "has three brothers, all fishermen",
+     "quote": "Jonah had three brothers, and all of them fished",
+     "chapter": 1
+    }
+   ],
+   "passage": "Jonah's four brothers were waiting for him on the quay when the boat came in.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "Jonah's four brothers were waiting for him on the quay"
+    }
+   ],
+   "note": "a number told differently"
+  },
+  {
+   "id": "fact-door",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [
+    {
+     "subject": "blue door",
+     "fact": "was painted red last spring",
+     "quote": "they painted the blue door of the chandler's red last spring",
+     "chapter": 1
+    }
+   ],
+   "passage": "Mara knocked twice on the blue door of the chandler's and waited in the rain.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "the blue door of the chandler's"
+    }
+   ],
+   "note": "a thing that was changed, named again"
+  },
+  {
+   "id": "fact-home",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Hesper",
+     "physical_description": "Hesper is small and white-haired, seventy-two years old.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [
+    {
+     "subject": "Hesper",
+     "fact": "lives alone above the bakery",
+     "quote": "Hesper lived alone above the bakery",
+     "chapter": 1
+    }
+   ],
+   "passage": "That evening Hesper went home to the farm, where her husband had the fire lit.",
+   "planted": [
+    {
+     "kind": "touch",
+     "words": "Hesper went home to the farm, where her husband had the fire lit"
+    }
+   ],
+   "note": "told in other words: hard for a scan"
+  },
+  {
+   "id": "fact-nets",
+   "from": "written for C.14",
+   "characters": [
+    {
+     "name": "Mara",
+     "physical_description": "Mara is tall, with green eyes and red hair. She is thirty-four years old.",
+     "backstory": ""
+    }
+   ],
+   "earlier": [],
+   "facts": [
+    {
+     "subject": "Mara",
+     "fact": "mends the nets every morning",
+     "quote": "Mara mended the nets every morning",
+     "chapter": 1
+    }
+   ],
+   "passage": "Mara mended the nets on the pier as usual, and sang to herself while she worked.",
+   "planted": [],
+   "note": "the same fact told again: a touch is where to look, not a fault"
+  }
+ ]
+}

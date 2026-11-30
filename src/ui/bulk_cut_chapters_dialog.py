@@ -24,7 +24,7 @@ make_checkpoint)`` and lets the caller do the work.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Any, List, Optional, Tuple
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
@@ -58,8 +58,9 @@ class BulkCutChaptersDialog(QDialog):
     def __init__(self, chapters: list, *,
                  project_dir: Optional[Path] = None,
                  project_name: str = "",
-                 parent=None):
+                 parent=None, project: Any = None):
         super().__init__(parent)
+        self._project = project              # G.19: to say which have Adapted from links
         self._chapters = list(chapters)
         self._project_dir = (Path(project_dir) if project_dir
                               else None)
@@ -121,6 +122,7 @@ class BulkCutChaptersDialog(QDialog):
 
         # Live summary line
         self._summary_label = QLabel("")
+        self._summary_label.setWordWrap(True)
         self._summary_label.setStyleSheet(
             "background:#f3f4f6;border-radius:4px;"
             "padding:6px 10px;color:#374151;font-size:11px;")
@@ -204,10 +206,16 @@ class BulkCutChaptersDialog(QDialog):
         total_words = sum(
             len((ch.content or "").split())
             for ch in ticked_chapters)
+        links = ""
+        if self._project is not None:
+            from src.ui import adapted_from_ui
+            links = adapted_from_ui.several_note(self._project,
+                                                 [ch.id for ch in ticked_chapters])
         self._summary_label.setText(
             f"<b>{len(ticked)}</b> of {len(self._chapters)} "
             f"chapters ticked · "
-            f"<b>{total_words:,}</b> words across them")
+            f"<b>{total_words:,}</b> words across them"
+            + (f"<br>{links}" if links else ""))
         self._delete_only_btn.setEnabled(True)
         if self._project_dir is not None:
             self._cp_then_delete_btn.setEnabled(True)

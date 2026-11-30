@@ -2263,6 +2263,17 @@ class RephraseDialog(QDialog):
         """Measure (once) the author's voice from their manuscript."""
         if self._writer_voice is None:
             try:
+                from src.ai import format_voice          # G.13: the voice of this kind
+                if format_voice.applies(self.project):
+                    from src.ai.writer_voice import project_voice
+                    self._writer_voice = project_voice(
+                        self.project, self.chapter, self.chapter_content or
+                        f"{self.surrounding_before}\n{self.original_text}\n{self.surrounding_after}",
+                        selection=self.original_text)
+                    return self._writer_voice
+            except Exception as e:
+                print(f"[voice] the voice for this kind was not read: {e}")
+            try:
                 from src.ai.writer_voice import analyze_writer_voice, WriterVoice
                 targets = {}
                 pp = getattr(self.project, 'prose_profile', None) if self.project else None

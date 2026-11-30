@@ -1,11 +1,108 @@
-"""Secure credential storage using system keyring (Windows Credential Manager)."""
+"""Secure credential storage using system keyring (Windows Credential Manager).
+
+K.1: every use of the system keychain goes through :func:`_keyring`, which
+refuses the real keychain while tests run (pytest loaded) or when HOME is
+not the account's own home folder (the harness and the tests run with a
+scratch HOME), unless a stand-in was handed over with :func:`use_keychain`
+(``MemoryKeychain`` below). The refusal makes every lookup "not found" and
+every store fail, so the settings file is used as before.
+"""
+
+import os
+import sys
+from typing import Dict, Optional, Tuple
 
 import keyring
-from typing import Optional
 
 
 # Service name for the application in the credential store
 SERVICE_NAME = "WriterPlatform"
+
+
+class MemoryKeychain:
+    """A keychain in memory, with keyring's three calls: for tests and the
+    harness. Never touches the system's keychain."""
+
+    priority = 1
+
+    def __init__(self):
+        self.items: Dict[Tuple[str, str], str] = {}
+
+    def get_password(self, service: str, key: str) -> Optional[str]:
+        return self.items.get((service, key))
+
+    def set_password(self, service: str, key: str, value: str) -> None:
+        self.items[(service, key)] = value
+
+    def delete_password(self, service: str, key: str) -> None:
+        if (service, key) not in self.items:
+            raise keyring.errors.PasswordDeleteError("not found")
+        del self.items[(service, key)]
+
+
+_stand_in = None          # a MemoryKeychain (or alike) handed over by a test
+
+
+def use_keychain(stand_in) -> None:
+    """Use ``stand_in`` instead of the system keychain (None: the system's
+    again, where allowed)."""
+    global _stand_in
+    _stand_in = stand_in
+
+
+def real_keychain_refused() -> bool:
+    """True when the real keychain must not be touched: under pytest, with
+    a scratch HOME, or with WRITINGAID_NO_KEYCHAIN set."""
+    if "pytest" in sys.modules or os.environ.get("PYTEST_CURRENT_TEST"):
+        return True
+    if os.environ.get("WRITINGAID_NO_KEYCHAIN"):
+        return True
+    try:
+        import pwd
+        from pathlib import Path
+        if Path.home().resolve() != Path(pwd.getpwuid(os.getuid()).pw_dir).resolve():
+            return True
+    except Exception:
+        pass                 # no pwd (Windows): HOME is not how tests are kept apart there
+    return False
+
+
+class _Refused:
+    """What the keychain looks like when the real one is refused."""
+
+    priority = 0
+
+    def get_password(self, service, key):
+        return None
+
+    def set_password(self, service, key, value):
+        raise RuntimeError("the system keychain is not used here")
+
+    def delete_password(self, service, key):
+        raise keyring.errors.PasswordDeleteError("not found")
+
+
+def _keyring():
+    """The stand-in, the refusal, or the keyring module."""
+    if _stand_in is not None:
+        return _stand_in
+    if real_keychain_refused():
+        return _Refused()
+    return keyring
+
+
+def keychain_available() -> bool:
+    """Whether a keychain that can hold keys is here (a stand-in counts).
+    Some Linux desktops have none: keyring's fail or null backend."""
+    if _stand_in is not None:
+        return True
+    if real_keychain_refused():
+        return False
+    try:
+        backend = keyring.get_keyring()
+        return float(getattr(backend, "priority", 0) or 0) > 0
+    except Exception:
+        return False
 
 
 class CredentialManager:
@@ -51,7 +148,7 @@ class CredentialManager:
             return self.delete_credential(key)
 
         try:
-            keyring.set_password(self.service_name, key, value)
+            _keyring().set_password(self.service_name, key, value)
             return True
         except Exception as e:
             print(f"Failed to store credential '{key}': {e}")
@@ -67,7 +164,7 @@ class CredentialManager:
             Credential value or None if not found
         """
         try:
-            return keyring.get_password(self.service_name, key)
+            return _keyring().get_password(self.service_name, key)
         except Exception as e:
             print(f"Failed to retrieve credential '{key}': {e}")
             return None
@@ -82,7 +179,7 @@ class CredentialManager:
             True if deleted (or didn't exist), False on error
         """
         try:
-            keyring.delete_password(self.service_name, key)
+            _keyring().delete_password(self.service_name, key)
             return True
         except keyring.errors.PasswordDeleteError:
             # Credential doesn't exist, that's fine

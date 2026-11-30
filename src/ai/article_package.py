@@ -10,19 +10,28 @@ documents for the two kinds; the view is the same). Stored in
 ``"chapters"`` (``submission_store.chapter_scope``), a series' beside its
 other documents.
 
-* **Headline:** the part's own title (F.0 §3, answered): it is not stored
-  here; renaming the part changes it.
+* **Headline:** the part's own title (F.0 §3, answered) until the writer
+  writes variants of it (G.11): the **Headline** document, one variant a
+  line, the one marked to use is what the export prints; the part's title
+  is unchanged unless the writer says "Use as the title". While the writer
+  hasn't changed it, it follows the title. Not one of ``DOCS`` (the view
+  puts it first: ``title_variants_ui.docs``).
 * **Standfirst** (a sentence or two under the headline): filled in from
   the part's summary (its plan), else a prompt (never the text's own first
   lines, which would be printed twice). With a model it
   can be drafted "in my voice" (one call, the app's configured model, as
-  F.11's are).
+  F.11's are). G.11: several standfirsts, one a paragraph, once the
+  writer asks for another; the one marked to use is exported.
 * **Byline:** "By " and the name the work goes out under (the pen name,
   else the writer's name, as Publisher Ready's). Follows the name until the
   writer changes it.
 * **Date:** the day of the export until the writer sets one.
 * **Pull quotes:** one per line, copied by the writer from the text; each
   is shown after the paragraph that holds it. Never drafted.
+* **Corrections** (G.10): only for a part whose status is Published (or
+  that has some already): date, what was wrong, what it says now
+  (``src/data/corrections.py``). Not one of ``DOCS``: the package view
+  adds it for such a part. Never drafted; the app never changes the text.
 
 What is still a [bracketed] prompt is left out of an export. Nothing here
 reads the sources list (the export is handed only what may leave the
@@ -39,11 +48,14 @@ KINDS = ("editorial_series", "journalism")
 STANDFIRST, BYLINE, DATE, PULL = ("article_standfirst", "article_byline", "article_date",
                                   "article_pull_quotes")
 DOCS = (STANDFIRST, BYLINE, DATE, PULL)
-LABELS = {STANDFIRST: "Standfirst", BYLINE: "Byline", DATE: "Date", PULL: "Pull quotes"}
+CORRECTIONS = "article_corrections"            # G.10: a published part's only
+HEADLINE = "article_headline"                  # G.11: headline variants (not in DOCS)
+LABELS = {STANDFIRST: "Standfirst", BYLINE: "Byline", DATE: "Date", PULL: "Pull quotes",
+          CORRECTIONS: "Corrections", HEADLINE: "Headline"}
 # Never drafted by a model; the byline and the date follow the project (and
-# the calendar) while the writer hasn't changed them.
-NOT_DRAFTED = frozenset({BYLINE, DATE, PULL})
-FOLLOWS = frozenset({BYLINE, DATE})
+# the calendar) while the writer hasn't changed them; the headline the title.
+NOT_DRAFTED = frozenset({BYLINE, DATE, PULL, CORRECTIONS, HEADLINE})
+FOLLOWS = frozenset({BYLINE, DATE, HEADLINE})
 NAME = "Article package"
 ABOUT = ("Standfirst, byline, date and pull quotes for each part and for a series; the "
          "headline is the part's title")
@@ -99,7 +111,24 @@ def pull_doc(p: Any) -> str:
     return PULL_PROMPT
 
 
-TEMPLATES = {STANDFIRST: standfirst, BYLINE: byline_doc, DATE: date_doc, PULL: pull_doc}
+def corrections_doc(p: Any) -> str:
+    """G.10: one correction to fill in, dated today."""
+    from src.data import corrections
+    return corrections.template(today())
+
+
+def headline_doc(p: Any) -> str:
+    """G.11: the part's title as the first variant, and a prompt for more."""
+    mp = _mp()
+    title = p.title if p.title and p.title != "[Title]" else ""
+    lines = [f"1. {title}"] if title else []
+    lines.append(f"{len(lines) + 1}. [Another headline, one a line: what the reader will learn, "
+                 f"under 60 characters. ✓ Use this marks the one the export prints]")
+    return "\n".join(lines)
+
+
+TEMPLATES = {STANDFIRST: standfirst, BYLINE: byline_doc, DATE: date_doc, PULL: pull_doc,
+             CORRECTIONS: corrections_doc, HEADLINE: headline_doc}
 
 
 def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
@@ -108,8 +137,17 @@ def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
     mp = _mp()
     p = mp.part(project, scope)
     what = mp._what(p)
-    head = (f"Headline: “{p.title}” (its title: rename the {what} to change it)"
-            if p.title and p.title != "[Title]" else f"Headline: the title of the {what}")
+    own = p.title if p.title and p.title != "[Title]" else ""
+    chosen = headline(project, scope, own)
+    if doc == HEADLINE:                               # G.11
+        return (f"Headline: “{chosen or '…'}” is the one the export prints (✓); one headline a "
+                f"line. The {what}'s title stays “{own or '…'}” unless you choose Use as the "
+                "title.")
+    if chosen and chosen != own:
+        head = f"Headline: “{chosen}” (chosen under Headline)"
+    else:
+        head = (f"Headline: “{p.title}” (its title: rename the {what} to change it)"
+                if own else f"Headline: the title of the {what}")
     bits = [head]
     if doc == DATE:
         bits.append("until you change it, the article is dated the day you export it")
@@ -120,6 +158,11 @@ def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
                     "found in the text goes between paragraphs")
     elif doc == STANDFIRST:
         bits.append("shown under the headline")
+    elif doc == CORRECTIONS:                          # G.10
+        return (f"{head}. One correction per paragraph: the date, then “What was wrong:” and "
+                "“What it says now:”. Export ▸ Export Article prints them at the end, newest "
+                "first, under Corrections. The app never changes the text itself: correct it "
+                "in Write.")
     bits.append("what is still in [brackets] is left out of Export ▸ Export Article")
     return "; ".join(bits) + "."
 
@@ -143,16 +186,36 @@ def value(project: Any, scope: Optional[str], doc: str) -> str:
     as stored; a byline or date the writer hasn't changed as it is today;
     nothing stored, the template. Prompts left out. Reading writes nothing."""
     from src.data import submission_store as store
+    from src.data import title_variants as tv
     entry = store.document(project, scope, doc)
     text = entry.get("text") if isinstance(entry.get("text"), str) else ""
     mine = text.strip() and (store.is_edited(entry) or entry.get("source") in ("writer", "model"))
     if not mine:
         text = TEMPLATES[doc](_mp().part(project, scope)) if (doc in FOLLOWS or not text.strip()) \
             else text
+    if tv.is_variant_doc(doc):                        # G.11: the one marked to use
+        text = tv.chosen(doc, text, entry if mine or doc == STANDFIRST else None)
     text = strip_prompts(text)
     if doc == BYLINE and text.lower().rstrip(":") == "by":   # no name yet: no byline
         return ""
     return text
+
+
+def headline(project: Any, scope: Optional[str], title: str = "") -> str:
+    """G.11: the headline the export prints: the variant marked to use in
+    the Headline document once the writer has written one, else ``title``
+    (the part's title, as before)."""
+    try:
+        from src.data import submission_store as store
+        entry = store.document(project, scope, HEADLINE)
+        text = entry.get("text") if isinstance(entry.get("text"), str) else ""
+        if not (text.strip() and (store.is_edited(entry) or
+                                  entry.get("source") in ("writer", "model"))):
+            return title
+        return value(project, scope, HEADLINE) or title
+    except Exception as e:
+        print(f"[article] headline: {e}")
+        return title
 
 
 def pull_quotes(project: Any, scope: Optional[str]) -> list:
@@ -220,7 +283,7 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
     voice, memory, fit_voice = "", "", None
     try:
         from src.ai.writer_voice import project_voice
-        fit_voice = project_voice(project)
+        fit_voice = project_voice(project, scope=p.ms_scope)    # G.13: this manuscript's voice
         voice = fit_voice.to_prompt()
     except Exception as e:
         print(f"[article] voice: {e}")
@@ -240,4 +303,6 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
             fit = fit_voice.fit_score(reply)
         except Exception:
             fit = None
-    return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit}
+    from src.ai.format_voice import result_note                  # G.13: which voice
+    return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit,
+            **result_note(fit_voice)}

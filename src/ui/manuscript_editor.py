@@ -442,6 +442,7 @@ class ChapterEditor(QWidget):
         # Main editor - use enhanced editor
         self.editor = EnhancedTextEditor()
         self.editor.setPlaceholderText("Start writing your chapter...")
+        from src.ui.kind_words import app_text; app_text(self.editor)  # G.19: the kind's word
         self.editor.textChanged.connect(self._on_text_changed)
         self.editor.add_to_dictionary_callback = self._save_word_to_project_dictionary
         # Readability is recomputed after a short pause (whole chapter, or
@@ -1250,6 +1251,7 @@ class ChapterEditor(QWidget):
         # Load plain text content (now with Markdown formatting)
         self.editor.setPlainText(self.chapter.content)
         from src.ui import source_links_ui; source_links_ui.attach(self)   # F.7: links follow the text
+        from src.ui import transcript_ui; transcript_ui.attach(self)   # G.8: a transcript's ear checks
         # Load chapter planning data (separate from content)
         planning_data = {
             'outline': self.chapter.planning.outline or self.chapter.plan,  # Fall back to legacy plan
@@ -3581,11 +3583,12 @@ class ManuscriptEditor(QWidget):
                 f"and all {rev_count} revision(s) from disk."
             )
 
+        from src.ui import adapted_from_ui; links_note = adapted_from_ui.delete_note(self.project, chapter_id)  # G.2
         reply = QMessageBox.warning(
             self,
             "Delete Chapter",
             f"Are you sure you want to delete Chapter {chapter.number}: '{chapter.title}'?"
-            f"{folder_info}\n\nThis action cannot be undone.",
+            f"{folder_info}\n\nThis action cannot be undone.{links_note}",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )
@@ -3604,6 +3607,7 @@ class ManuscriptEditor(QWidget):
 
             # Remove from cache
             self.memory_manager.cache.remove(chapter_id)
+            from src.ui import adapted_from_ui; adapted_from_ui.forget_deleted(self.project, chapter_id)  # G.2: its links go
 
             self.manuscript.chapters = [
                 c for c in self.manuscript.chapters if c.id != chapter_id
@@ -3687,7 +3691,7 @@ class ManuscriptEditor(QWidget):
             self.manuscript.chapters,
             project_dir=project_dir,
             project_name=project_name,
-            parent=self)
+            parent=self, project=getattr(self, "project", None))
         if dlg.exec() != QDialog.DialogCode.Accepted:
             return
         ids = dlg.selected_chapter_ids()
@@ -3757,6 +3761,7 @@ class ManuscriptEditor(QWidget):
                 self.memory_manager.cache.remove(chapter.id)
             except Exception:
                 pass
+            from src.ui import adapted_from_ui; adapted_from_ui.forget_deleted(getattr(self, "project", None), chapter.id)  # G.19: as Delete
 
         # Drop from the in-memory list in one pass.
         self.manuscript.chapters = [
@@ -4034,10 +4039,8 @@ class ManuscriptEditor(QWidget):
             editor_widget = getattr(
                 self.current_chapter_editor, "editor", None)
             if editor_widget is not None:
-                QTimer.singleShot(
-                    0,
-                    lambda w=editor_widget: w.setFocus(
-                        Qt.FocusReason.OtherFocusReason))
+                from src.ui.store_notice import focus_if_alive  # deleted by then: skip
+                QTimer.singleShot(0, lambda w=editor_widget: focus_if_alive(w))
 
             # Preload adjacent chapters in background for faster navigation
             self.memory_manager.preload_adjacent(chapter_id, count=1)
@@ -4254,10 +4257,11 @@ class ManuscriptEditor(QWidget):
             QMessageBox.warning(self, "No Project",
                                 "Please create or load a project first.")
             return
-        named = self._ask_novella_name_and_description("New Novella")
+        named = self._ask_novella_name_and_description("New Novella", offer_kind=True)
         if named is None:
             return
         name, description = named
+        from src.ui import manuscript_kind_ui            # G.1: the kind chosen beside the name
 
         # First novella in a project that already has chapters: offer to
         # turn the existing manuscript into this novella.
@@ -4290,6 +4294,7 @@ class ManuscriptEditor(QWidget):
             clicked = box.clickedButton()
             if clicked is move_btn:
                 self._create_novella_from_main(name, description)
+                manuscript_kind_ui.after_new(self, name)
                 return
             if clicked is not keep_btn:
                 return  # cancelled — nothing created
@@ -4298,24 +4303,29 @@ class ManuscriptEditor(QWidget):
         self._flush_current_chapter()
         self._sync_active_draft_out()
         sp = self.project.create_subproject(name, description)
+        manuscript_kind_ui.after_new(self, sp.name)
         # Persist the new subproject before switching to it.
         self.subprojects_changed.emit()
         self._refresh_subproject_tabs()
         self.switch_subproject(sp.id)
 
     def _ask_novella_name_and_description(self, title: str,
-                                          default: Optional[str] = None):
-        """Ask for a unique novella name + optional description.
+                                          default: Optional[str] = None,
+                                          offer_kind: bool = False):
+        """Ask for a unique novella name + optional description (and, with
+        ``offer_kind``, its kind beside the name: G.1).
         Returns ``(name, description)`` or None if cancelled."""
         existing = {sp.name.lower() for sp in self.project.subprojects}
         existing.add((self.project.get_main_manuscript().title or "").lower())
         name = default or self.project.next_subproject_name()
         while True:
-            name, ok = QInputDialog.getText(
-                self, title,
-                "Name the novella. It gets its own chapters; worldbuilding,\n"
-                "characters and plot planning are shared with the project.",
-                text=name)
+            label = ("Name the novella. It gets its own chapters; worldbuilding,\n"
+                     "characters and plot planning are shared with the project.")
+            if offer_kind:
+                from src.ui import manuscript_kind_ui
+                name, ok = manuscript_kind_ui.ask_name(self, title, label, name)
+            else:
+                name, ok = QInputDialog.getText(self, title, label, text=name)
             if not ok or not name.strip():
                 return None
             name = name.strip()
@@ -4442,6 +4452,7 @@ class ManuscriptEditor(QWidget):
             return
         n_ch = len(sp.manuscript.chapters)
         n_drafts = len(self.project.drafts_for_scope(sp_id))
+        from src.ui import adapted_from_ui; dropped = [c.id for c in sp.manuscript.chapters]  # G.19
         from PyQt6.QtWidgets import QDialogButtonBox
         dlg = QDialog(self)
         dlg.setWindowTitle("Drop Novella")
@@ -4452,7 +4463,8 @@ class ManuscriptEditor(QWidget):
             f"the project. Shared worldbuilding, characters and plot planning "
             f"are not affected.<br><br>By default its files are moved to "
             f"<code>subprojects/_deleted/</code> in the project folder so they "
-            f"can be recovered by hand."))
+            f"can be recovered by hand."
+            + adapted_from_ui.html_note(self.project, [c.id for c in sp.manuscript.chapters])))
         erase_cb = QCheckBox("Erase its files permanently (cannot be undone)")
         v.addWidget(erase_cb)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
@@ -4475,6 +4487,7 @@ class ManuscriptEditor(QWidget):
             QMessageBox.critical(self, "Drop Failed",
                                  f"Could not remove the novella's files:\n{e}")
             return
+        for cid in dropped: adapted_from_ui.forget_deleted(self.project, cid)  # G.19: as Delete
         self._last_chapter_by_scope.pop(sp_id, None)
         self._refresh_subproject_tabs()
         self._refresh_draft_selector()

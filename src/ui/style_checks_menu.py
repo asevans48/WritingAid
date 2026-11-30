@@ -97,6 +97,7 @@ def install(chapter_editor: Any) -> QMenu:
         actions[kind] = act
     chapter_editor._style_check_actions = actions
     chapter_editor._claims_heading = claims_head
+    from src.ui import transcript_ui; transcript_ui.add_to_style_menu(chapter_editor, sub, actions)  # G.8
 
     def refresh() -> None:
         from src.ui import check_outcomes_ui                    # 4.3: how often it's taken

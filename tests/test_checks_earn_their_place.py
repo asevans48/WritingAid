@@ -45,7 +45,9 @@ def test_counts_survive_a_restart_and_stay_in_their_own_project(tmp_path):
     assert co.record(p, "style:transition", co.NOT_A_PROBLEM)
     _fresh()                                                     # as after a restart
     raw = json.loads(rs.readiness_path(p).read_text())
-    assert raw["outcomes"]["filler"] == {"accepted": 3, "skipped": 1}
+    # M.2 adds the date of the last answer beside the counts (counts only).
+    assert {k: v for k, v in raw["outcomes"]["filler"].items() if k != "last"} == \
+        {"accepted": 3, "skipped": 1}
     o = co.outcome(p, "filler")
     assert (o.accepted, o.skipped, o.rejected) == (3, 1, 0)
     assert "3 of 3" in o.rate_line() and "1 skipped" in o.rate_line()

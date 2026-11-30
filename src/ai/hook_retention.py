@@ -116,6 +116,9 @@ FLAG_LABELS = {
     "no_forward": "Nothing at the end points to the next one",
     "no_way_in": "No way in for someone new",
     "no_close": "No clear close",
+    # G.5: the pacing map's finding (not one of the scan's ``FLAGS``: the map
+    # makes it, ``src/data/pacing_map.py``), scored the same way.
+    "still": "A stretch over the limit with nothing new (the pacing map)",
 }
 # Measured with ``scripts/score_hook_checks.py`` on ``benchmark/spoken/hooks.json``
 # (27 Nov 2026, 15 scripts): (flags right, flags made, marked problems found,
@@ -128,6 +131,10 @@ SCORES = {
     "no_forward": (2, 3, 2, 2),
     "no_way_in": (2, 2, 2, 2),
     "no_close": (2, 4, 2, 2),
+    # G.5: the pacing map, scored by ``score_hook_checks.score_pacing`` on
+    # ``benchmark/spoken/pacing.json`` (28 Nov 2026, 10 scripts: videos 4 of 5,
+    # podcast episodes 2 of 3).
+    "still": (6, 8, 6, 6),
 }
 
 
@@ -227,6 +234,37 @@ def secs(project: Any, words: int) -> int:
     return int(round(max(0, words) * 60.0 / (pace(project) or 150)))
 
 
+def timed_breaks(project: Any, raw: str) -> List[tuple]:
+    """Each timed break in a script: (spoken words before it, its length in
+    seconds), counted as the pacing map counts them (G.5), so F.6's times
+    and the map's agree on a script with timed breaks (G.19). [] for a
+    kind that draws no cues, and for breaks with no length."""
+    try:
+        from src.data import script_marks as sm
+        if not raw or not sm.applies(project):
+            return []
+        text = raw.replace("\r\n", "\n")
+        out, words, last = [], 0, 0
+        for m in sm.marks(project, text):
+            if m.what == sm.HEADING:
+                continue
+            words += sm.spoken_words(project, text[last:m.start])
+            last = m.start
+            if m.kind in sm.BREAK_KINDS and m.length:
+                out.append((words, int(m.length)))
+        return out
+    except Exception:
+        return []
+
+
+def clock(project: Any, breaks: Sequence[tuple], words: int, before: bool = False) -> int:
+    """The time at a place ``words`` spoken words in: the words at the pace
+    and the timed breaks before it (``before``: only those strictly before,
+    for the end of a stretch)."""
+    return secs(project, words) + sum(n for w, n in breaks
+                                      if (w < words if before else w <= words))
+
+
 def sentences(spoken: str) -> List[Sentence]:
     out: List[Sentence] = []
     words = 0
@@ -246,10 +284,11 @@ def _quote(s: Sentence) -> str:
     return q if len(q) <= 160 else q[:159].rstrip() + "…"
 
 
-def _first(sents: Sequence[Sentence], pattern, project, what: str = "") -> Optional[Hit]:
+def _first(sents: Sequence[Sentence], pattern, project, what: str = "",
+           breaks: Sequence[tuple] = ()) -> Optional[Hit]:
     for s in sents:
         if pattern.search(s.text):
-            return Hit(secs(project, s.words_before), _quote(s), what)
+            return Hit(clock(project, breaks, s.words_before), _quote(s), what)
     return None
 
 
@@ -262,6 +301,14 @@ def _beat(s: Sentence) -> str:
     if TURN.search(s.text):
         return "turn"
     return ""
+
+
+def beat_of(text: str) -> str:
+    """What one sentence is as an opening's hook: "question", "reveal",
+    "turn", "promise" (a payoff promised) or "": the rule the opening's 30
+    seconds are read with, for any passage (C.15's Hook and opening)."""
+    s = Sentence(0, len(text or ""), text or "", 0, len((text or "").split()))
+    return _beat(s) or ("promise" if PAYOFF.search(s.text) else "")
 
 
 def _content_words(text: str) -> List[str]:
@@ -294,7 +341,8 @@ def _window(sents: Sequence[Sentence], words: int, from_end: bool = False) -> Li
     return keep or [sents[0]]
 
 
-def scene_times(project: Any, raw: str, chapter_id: str = "") -> List[SceneTime]:
+def scene_times(project: Any, raw: str, chapter_id: str = "",
+                breaks: Optional[Sequence[tuple]] = None) -> List[SceneTime]:
     """Each scene's start and end in seconds (7.1's scenes, with the scene
     markers), and its stored tension rating where there is one (7.2)."""
     from src.ai.reverse_outline import split_scenes
@@ -312,10 +360,11 @@ def scene_times(project: Any, raw: str, chapter_id: str = "") -> List[SceneTime]
             values = []
     spoken_words = (script_marks.spoken_words if script_marks.applies(project)
                     else (lambda _p, t: len((t or "").split())))
+    breaks = timed_breaks(project, raw) if breaks is None else breaks
     out = []
     for n, (s, e) in enumerate(spans, 1):
-        start = secs(project, spoken_words(project, raw[:s]))
-        end = secs(project, spoken_words(project, raw[:e]))
+        start = clock(project, breaks, spoken_words(project, raw[:s]))
+        end = clock(project, breaks, spoken_words(project, raw[:e]), before=True)
         out.append(SceneTime(n, start, end, values[n - 1] if n - 1 < len(values) else None))
     return out
 
@@ -329,7 +378,8 @@ def analyze(project: Any, raw: str, *, chapter_id: str = "", has_previous: bool 
     if not sents:
         return res
     total = sents[-1].words_before + sents[-1].words
-    res.seconds = secs(project, total)
+    breaks = timed_breaks(project, raw)          # G.19: the map's times (G.5)
+    res.seconds = secs(project, total) + sum(n for _w, n in breaks)
     opening_words = max(1, pace(project) * OPENING_SECONDS // 60)
     res.opening_words = opening_words
     opening = _window(sents, opening_words)
@@ -340,9 +390,9 @@ def analyze(project: Any, raw: str, *, chapter_id: str = "", has_previous: bool 
     for s in opening:
         beat = _beat(s) or ("promise" if PAYOFF.search(s.text) else "")
         if beat:
-            res.hook = Hit(secs(project, s.words_before), _quote(s), beat)
+            res.hook = Hit(clock(project, breaks, s.words_before), _quote(s), beat)
             break
-    res.promise = _first(opening, PROMISE, project, "promise")
+    res.promise = _first(opening, PROMISE, project, "promise", breaks)
     if res.hook is None:
         res.flags.append("no_hook")
     if res.promise is None:
@@ -367,11 +417,12 @@ def analyze(project: Any, raw: str, *, chapter_id: str = "", has_previous: bool 
             continue
         w0 = sents[a].words_before
         w1 = sents[b].words_before if b < len(sents) else total
-        if secs(project, w1 - w0) > FLAT_SECONDS:
-            res.flat.append(Stretch(secs(project, w0), secs(project, w1), _quote(sents[a]),
+        if secs(project, w1 - w0) > FLAT_SECONDS:       # the spoken stretch decides
+            res.flat.append(Stretch(clock(project, breaks, w0),
+                                    clock(project, breaks, w1, before=True), _quote(sents[a]),
                                     first_word=w0, last_word=w1))
     try:
-        res.scenes = scene_times(project, raw, chapter_id)
+        res.scenes = scene_times(project, raw, chapter_id, breaks)
     except Exception as e:                       # pragma: no cover — defensive
         print(f"[hook] scenes: {e}")
         res.scenes = []
@@ -389,21 +440,23 @@ def analyze(project: Any, raw: str, *, chapter_id: str = "", has_previous: bool 
         res.flags.append("flat")
 
     # Between parts.
-    res.forward = _first(ending, FORWARD, project, "forward")
+    res.forward = _first(ending, FORWARD, project, "forward", breaks)
     if res.forward is None:
         last = ending[-1]
         if QUESTION.search(last.text):
-            res.forward = Hit(secs(project, last.words_before), _quote(last), "question")
+            res.forward = Hit(clock(project, breaks, last.words_before), _quote(last),
+                              "question")
     if has_next and res.forward is None:
         res.flags.append("no_forward")
     if has_previous:
-        res.way_in = _first(opening, WAY_IN, project, "recap")
+        res.way_in = _first(opening, WAY_IN, project, "recap", breaks)
         if res.way_in is None:
             res.flags.append("no_way_in")
 
     # The ending.
-    res.close = _first(ending, CLOSE, project, "close")
-    res.cta = _first(ending, CTA, project, "cta") or _first(sents[-6:], CTA, project, "cta")
+    res.close = _first(ending, CLOSE, project, "close", breaks)
+    res.cta = (_first(ending, CTA, project, "cta", breaks)
+               or _first(sents[-6:], CTA, project, "cta", breaks))
     if res.close is None and res.forward is None:
         res.flags.append("no_close")
     return res

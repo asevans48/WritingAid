@@ -37,6 +37,9 @@ SYSTEM = ("You are a developmental editor making a reverse outline of a novel, o
           "at a time. You record what the text does; you do not praise, judge the writer or "
           "rewrite. You copy quoted words exactly from the chapter.")
 
+# The Reader's pull scale (C.15's Hook and opening asks it of a passage too).
+PULL_SCALE = "1 a reader may stop here, 3 fine, 5 can't stop"
+
 ASK = (
     "Outline this chapter in the lines below, in this order. Copy quoted words exactly.\n"
     "One SCENE line per scene (a new scene starts at a break, or a change of time or place):\n"
@@ -53,8 +56,7 @@ ASK = (
     "For a character who is different at the chapter's end (a belief, a goal, a "
     "relationship, what they know):\n"
     "CHANGE | character | how they differ, under 15 words\n"
-    "Exactly one, for how strongly the chapter pulls a reader on (1 a reader may stop here, "
-    "3 fine, 5 can't stop):\n"
+    f"Exactly one, for how strongly the chapter pulls a reader on ({PULL_SCALE}):\n"
     "READER | 1 to 5 | why, under 20 words | \"the words where a reader might put the book "
     "down\" or NONE")
 

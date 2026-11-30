@@ -63,6 +63,21 @@ def _first_happening(text: str):
     return None, None, ""
 
 
+def first_happening(text: str):
+    """(offset, sentence span, why) of the first line of dialogue or the first
+    action in ``text``, or (None, None, ""): the scan behind *Words before
+    something happens*, for any passage (C.15's Hook and opening)."""
+    return _first_happening(text)
+
+
+def looking_back(text: str):
+    """[(start, end, sentence)] of the sentences of three words or more in
+    ``text`` that look back (had been, years ago, used to): the scan behind
+    *Backstory up front*, for any passage (C.15)."""
+    return [(s, e, t) for s, e, t in _sentences(text)
+            if len(t.split()) >= 3 and _LOOKING_BACK.search(t)]
+
+
 def _item(ctx, start: int, end: int, text: str, reason: str, kind: str) -> Item:
     cid, local = ctx.locate(start)
     return Item(start=local, end=local + (end - start), text=" ".join(text.split())[:200],

@@ -4,11 +4,12 @@ video or an episode, as a novel is submitted with a synopsis and a query.
 For a **Video series** (per video, and for a whole series):
 
     Title options · Description · Tags · Timestamps · Thumbnail text ·
-    Pinned comment · Cue list
+    Pinned comment · Cue list · Shot list (G.3)
 
 For a **Podcast** (per episode, and for a whole season):
 
-    Episode title · Summary · Show notes · Speakers · Transcript
+    Episode title · Summary · Show notes · Speakers · Transcript ·
+    Sound sheet (G.3)
 
 Built on the submission package (9.3) and kept in the same drafts file
 (``submission_store``: a manuscript's documents beside its synopsis, a
@@ -52,9 +53,10 @@ KINDS = (VIDEO, PODCAST) + ap.KINDS          # F.12: the article's package too
 
 DOCS = {
     VIDEO: ("video_titles", "video_description", "video_tags", "video_timestamps",
-            "video_thumbnail", "video_pinned", "video_cues"),
+            "video_thumbnail", "video_pinned", "video_guests",              # G.7
+            "video_cues", "video_shots"),
     PODCAST: ("podcast_title", "podcast_summary", "podcast_notes", "podcast_speakers",
-              "podcast_transcript"),
+              "podcast_guests", "podcast_transcript", "podcast_sounds"),    # G.7
     **{k: ap.DOCS for k in ap.KINDS},                                       # F.12
 }
 LABELS = {
@@ -64,18 +66,20 @@ LABELS = {
     "podcast_title": "Episode title", "podcast_summary": "Summary",
     "podcast_notes": "Show notes", "podcast_speakers": "Speakers",
     "podcast_transcript": "Transcript",
+    "video_shots": "Shot list", "podcast_sounds": "Sound sheet",              # G.3
+    "video_guests": "Guest sheet", "podcast_guests": "Guest sheet",          # G.7
     **ap.LABELS,                                                            # F.12
 }
 # Read from the script, never drafted by a model; brought up to date by
 # themselves while the writer hasn't changed them.
 FACTS = frozenset({"video_timestamps", "video_cues", "podcast_speakers",
-                   "podcast_transcript"})
+                   "podcast_transcript", "video_shots", "podcast_sounds"})
 NAMES = {VIDEO: "Video package", PODCAST: "Podcast package",
          **{k: ap.NAME for k in ap.KINDS}}                                  # F.12
 ABOUT = {VIDEO: "Title options, description, tags, timestamps, thumbnail text, pinned "
-                "comment and the cue list, for each video and for a series",
-         PODCAST: "Episode title, summary, show notes with timestamps, the speakers and the "
-                  "transcript, for each episode and for a season",
+                "comment, the cue list and the shot list, for each video and for a series",
+         PODCAST: "Episode title, summary, show notes with timestamps, the speakers, the "
+                  "transcript and the sound sheet, for each episode and for a season",
          **{k: ap.ABOUT for k in ap.KINDS}}                                 # F.12
 TITLE_CHARS = 60            # what a phone shows of a video title
 TAG_CHARS = 500             # YouTube's limit for all tags together
@@ -112,6 +116,8 @@ def label(doc: str) -> str:
     if doc in LABELS:
         return LABELS[doc]
     from src.ai import submission_package as sp
+    if doc == "previously":                     # G.16
+        return "Previously"
     return sp.LABELS.get(doc, doc)
 
 
@@ -237,14 +243,16 @@ def sections(project: Any, text: str) -> List[Tuple[int, str]]:
     if not heads or runtime.spoken_words(project, text[:heads[0].start]) > 0:
         out.append((0, ""))
     for h in heads:
-        out.append((runtime.seconds(project, runtime.spoken_words(project, text[:h.start])),
-                    h.body))
+        # G.6: a break's length before the heading moves it on (none: as before)
+        out.append((sm.seconds_at(project, text, h.start), h.body))
     return out
 
 
 def seconds_of(project: Any, text: str) -> int:
-    from src.data import runtime
-    return runtime.seconds(project, runtime.spoken_words(project, text))
+    """How long one script runs: its spoken words at the pace, and (G.6)
+    its breaks' lengths."""
+    from src.data import script_marks as sm
+    return sm.seconds_at(project, text)
 
 
 def fmt(seconds: int) -> str:
@@ -340,8 +348,7 @@ def speakers(p: Part) -> List[Dict[str, Any]]:
                             or (_s(c.name).split() or [""])[0].lower() == key), None)
                 found[key] = {"label": m.name, "name": _s(who.name) if who else m.name.title(),
                               "lines": 0,
-                              "first": at + runtime.seconds(
-                                  p.project, runtime.spoken_words(p.project, text[:m.start])),
+                              "first": at + sm.seconds_at(p.project, text, m.start),
                               "about": _first_sentences(getattr(who, "personality", "") or
                                                         getattr(who, "backstory", ""), 1)
                               if who else "",
@@ -387,10 +394,14 @@ def runtime_line(p: Part) -> str:
     from src.data import runtime
     words = len(p.text.split())
     timed = runtime.timed_words(p.project, p.text)
+    pause = sum(runtime.break_seconds(p.project, t) for _n, _c, t in p.items)
     head = runtime.time_part(p.project, words, timed)
+    if pause:                                    # G.6: "about 24 min + 2 min of breaks"
+        from src.data import script_marks as sm
+        head += f" + {sm.fmt_length(pause)} of breaks"
     t = runtime.target(p.project, runtime.MANUSCRIPT if p.whole else runtime.CHAPTER)
     if t:
-        m = runtime.measure(p.project, words, timed)
+        m = runtime.measure(p.project, words, timed) + pause / 60.0
         head += (f" (target {runtime.fmt_target(p.project, t)}: "
                  f"{runtime.beside(p.project, m, t)})")
     return head
@@ -473,8 +484,23 @@ def description(p: Part) -> str:
     if stamps:
         paras.append(("Chapters" if not p.whole else _w(p.project, "chapter", True))
                      + "\n" + stamps)
+    paras += _mentioned(p)                                     # G.18
     paras.append("[Links: where to find more, sources and credits.]")
     return "\n\n".join(paras)
+
+
+def _mentioned(p: Part) -> List[str]:
+    """G.18: "Mentioned", the earlier parts this one mentions, with their
+    links (F.13), for one video or episode ([] for a whole series)."""
+    if p.whole or p.chapter is None:
+        return []
+    try:
+        from src.ai import callbacks
+        block = callbacks.mentioned_block(p.project, p.ms_scope, p.chapter, p.text)
+    except Exception as e:
+        print(f"[package] mentioned: {e}")
+        return []
+    return [block] if block else []
 
 
 def tags(p: Part) -> str:
@@ -575,6 +601,21 @@ def cues(p: Part) -> str:
     return "\n\n".join(blocks)
 
 
+def shots(p: Part) -> str:
+    """G.3: the shot list (video) or the sound sheet (podcast): the cues
+    grouped by kind, as a checklist with times; for a whole series or
+    season, each one's in turn."""
+    from src.data import script_columns as sc
+    blocks = []
+    for n, ch, text in p.items:
+        title = chapter_title(p.project, ch, n)
+        blocks.append(sc.shot_list_text(p.project, text, f"{n}. {title}" if p.whole else title))
+    if not blocks:
+        return (f"[No {_w(p.project, 'chapter', True)} yet: the list is made from the "
+                "script's cues.]")
+    return "\n\n\n".join(blocks)
+
+
 def episode_title(p: Part) -> str:
     return titles(p)
 
@@ -596,30 +637,49 @@ def summary(p: Part) -> str:
     return " ".join(body) if not p.whole else "\n\n".join(body)
 
 
-def _speaker_lines(p: Part) -> List[str]:
+def _talk(p: Part) -> List[Any]:
+    """G.6: each speaker's talk time over the part (one episode, or each
+    episode of the season)."""
+    from src.data import talk_time as tt
+    return tt.talk(p.project, [t for _n, _c, t in p.items])
+
+
+def _speaker_lines(p: Part, talk: bool = False) -> List[str]:
+    """One line for each speaker; with ``talk`` (the Speakers document,
+    G.6) their talk time and share too, and the lines no one is labelled
+    for. The show notes, which are published, have no talk time."""
     out = []
+    times = {t.label: t for t in _talk(p)} if talk else {}
     for s in speakers(p):
         line = f"- {s['name']}"
         if s["name"].lower() != s["label"].lower():
             line += f" ({s['label']})"
         line += f": {s['lines']} line{'s' if s['lines'] != 1 else ''}, first heard at " \
                 f"{fmt(s['first'])}"
+        said = times.get(s["label"].upper())
+        if said is not None:
+            line += f", speaks for {said.time} ({said.percent}% of the talk)"
         if s["about"]:
             line += f". {s['about']}"
         elif s["label"].lower() in ("host", "co-host", "guest", "narrator"):
             line += f". [The {s['label'].lower()}'s name, and a line about them]"
         out.append(line)
+    if talk and out and times.get("") is not None:
+        rest = times[""]
+        out.append(f"- Not labelled: {rest.time} ({rest.percent}% of the talk)")
     return out
 
 
 def speakers_doc(p: Part) -> str:
-    lines = _speaker_lines(p)
+    lines = _speaker_lines(p, talk=True)
     head = f"Speakers in {p.title}" if p.title else "Speakers"
     if not lines:
         return (f"{head}\n\n[No speaker labels in the script yet. Start a line with a name "
                 "and a colon (HOST: …), or use right-click ▸ More ▸ 🎬 Cue or speaker.]")
-    return head + "\n\n" + "\n".join(lines) + _say_as_lines(p) + \
-        "\n\n[For a guest: their role, and where listeners can find them.]"
+    from src.data import talk_time as tt
+    note = tt.share_note(p.project, _talk(p), f"in this {_what(p)}")
+    return head + "\n\n" + "\n".join(lines) + (f"\n\n{note}" if note else "") + \
+        _say_as_lines(p) + "\n\n[For a guest: their role, and where listeners can find them.]"
 
 
 def _say_as_lines(p: Part) -> str:
@@ -634,16 +694,31 @@ def _say_as_lines(p: Part) -> str:
     return "\n\nHow to say the names:\n" + "\n".join(f"- {n}: {how}" for n, how in names)
 
 
+def _with_breaks(p: Part, stamps: List[Tuple[int, str]]) -> List[Tuple[int, str]]:
+    """G.6: one episode's timestamps with its breaks among them, each at
+    its time ("14:10 Ad break (1 min 30 s)"); a whole season's as they are."""
+    if p.whole:
+        return stamps
+    from src.data import script_marks as sm
+    found = [(c.seconds, c.label + (f": {c.what}" if c.what else "")
+              + (f" ({sm.fmt_length(c.length)})" if c.length else ""))
+             for c in sm.breaks(p.project, p.text)]
+    if not found:
+        return stamps
+    return sorted(stamps + found, key=lambda x: x[0])
+
+
 def show_notes(p: Part) -> str:
     paras = [summary(p) if not p.whole else
              (_opening(p) or f"[What this {_what(p)} is about, in two or three sentences.]")]
-    stamps = _stamp_lines(computed_timestamps(p))   # corrected by hand in the notes themselves
+    stamps = _stamp_lines(_with_breaks(p, computed_timestamps(p)))   # corrected by hand there
     if stamps:
         paras.append(("In this episode" if not p.whole else
                       f"The {_w(p.project, 'chapter', True)}") + "\n" + stamps)
     sp_lines = _speaker_lines(p)
     if sp_lines:
         paras.append("Speakers\n" + "\n".join(sp_lines))
+    paras += _mentioned(p)                                     # G.18
     paras.append("[Links and sources mentioned, and credits: music, editing, artwork.]")
     return "\n\n".join(paras)
 
@@ -662,6 +737,19 @@ def transcript(p: Part) -> str:
     return "\n\n\n".join(blocks)
 
 
+def guest_sheet(p: Part) -> str:
+    """G.7: the guest sheet, filled in from the guests' pages and the plan:
+    the guests already on the sheet, else the people who speak in it."""
+    from src.data import guest_sheet as gs
+    names = gs.parse(store.text(p.project, p.scope, gs.DOCS.get(p.kind, ""))).names() \
+        if p.project is not None and p.scope else []
+    return gs.template(p.project, p.scope, names or None)
+
+
+# For the recording, not for publishing: left out of "the whole package" (G.7).
+NOT_PUBLISHED = frozenset({"video_guests", "podcast_guests"})
+
+
 TEMPLATES = {
     "video_titles": titles, "video_description": description, "video_tags": tags,
     "video_timestamps": _timestamps_doc,
@@ -669,6 +757,8 @@ TEMPLATES = {
     "podcast_title": episode_title, "podcast_summary": summary,
     "podcast_notes": show_notes, "podcast_speakers": speakers_doc,
     "podcast_transcript": transcript,
+    "video_shots": shots, "podcast_sounds": shots,                          # G.3
+    "video_guests": guest_sheet, "podcast_guests": guest_sheet,             # G.7
     **ap.TEMPLATES,                                                         # F.12
 }
 
@@ -687,6 +777,9 @@ def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
     p = part(project, scope)
     from src.data import runtime
     bits = [f"{p.title or _what(p).capitalize()}: {runtime_line(p)}"]
+    if doc in NOT_PUBLISHED:                  # G.7
+        from src.data import guest_sheet as gs
+        bits.append(gs.notes(project, scope))
     if doc in ("video_timestamps", "video_description", "podcast_notes"):
         made = "the video is made" if p.kind == VIDEO else "it is recorded"
         bits.append(f"times worked out from the script at {runtime.pace(project)} words a "
@@ -823,13 +916,18 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
         return ap.draft(llm, doc, project, scope)
     if not drafts_with_model(doc):
         raise RuntimeError(f"the {label(doc).lower()} is read from the script, not drafted")
+    if doc in NOT_PUBLISHED:                  # G.7: questions for the guest sheet
+        from src.ai import guest_questions
+        entry = store.document(project, scope, doc)
+        return guest_questions.draft(llm, project, scope, entry.get("text") or "",
+                                     entry.get("generated") or "")
     from src.ai import submission_package as sp
     p = part(project, scope)
     filled = TEMPLATES[doc](p)
     voice, memory, fit_voice = "", "", None
     try:
         from src.ai.writer_voice import project_voice
-        fit_voice = project_voice(project)
+        fit_voice = project_voice(project, scope=p.ms_scope)    # G.13: this manuscript's voice
         voice = fit_voice.to_prompt()
     except Exception as e:
         print(f"[package] voice: {e}")
@@ -848,8 +946,8 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
         stamps = timestamps(p)
         tail = ([("Chapters" if not p.whole else _w(project, "chapter", True)) + "\n" + stamps]
                 if stamps else [])
-        reply = "\n\n".join([reply] + tail + ["[Links: where to find more, sources and "
-                                              "credits.]"])
+        reply = "\n\n".join([reply] + tail + _mentioned(p)
+                              + ["[Links: where to find more, sources and credits.]"])
     elif doc == "podcast_notes":
         stamps = _stamp_lines(computed_timestamps(p))
         extra = []
@@ -859,8 +957,9 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
         sp_lines = _speaker_lines(p)
         if sp_lines:
             extra.append("Speakers\n" + "\n".join(sp_lines))
-        reply = "\n\n".join([reply] + extra + ["[Links and sources mentioned, and credits: "
-                                               "music, editing, artwork.]"])
+        reply = "\n\n".join([reply] + extra + _mentioned(p)
+                              + ["[Links and sources mentioned, and credits: music, editing, "
+                                 "artwork.]"])
     elif doc == "video_tags":
         reply = ", ".join(t.strip(" .#") for t in re.split(r"[,\n]", reply) if t.strip(" .#"))
         if len(reply) > TAG_CHARS:
@@ -872,7 +971,9 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
             fit = fit_voice.fit_score(reply)
         except Exception:
             fit = None
-    return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit}
+    from src.ai.format_voice import result_note                  # G.13: which voice
+    return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit,
+            **result_note(fit_voice)}
 
 
 # ── Export ───────────────────────────────────────────────────────────────
@@ -886,11 +987,11 @@ def export(project: Any, scope: Optional[str], texts: Dict[str, str], path: str,
     from src.export.manuscript_exporter import ManuscriptExporter
     from src.models.project import Chapter, Manuscript
     p = part(project, scope)
-    order = DOCS.get(p.kind, ())
+    order = DOCS.get(p.kind, ()) + ("previously",)          # G.16: a whole season's recap
     kinds = [k for k in order if (texts.get(k) or "").strip()]
     if not kinds:
         return False
-    chapters = [Chapter(id=k, number=i + 1, title=LABELS[k], content=texts[k])
+    chapters = [Chapter(id=k, number=i + 1, title=label(k), content=texts[k])
                 for i, k in enumerate(kinds)]
     byline = sp.facts(project, p.ms_scope)["byline"]
     title = p.title if p.whole else (f"{p.show}: {p.title}" if p.show else p.title)

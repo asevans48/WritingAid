@@ -116,11 +116,24 @@ def _profiles(project: Any, text: str, limit: int) -> str:
         return ""
 
 
+OTHER_FORMATS = ("FACTS FROM THE PROJECT'S OTHER FORMATS (the same story told in another form: a "
+                 "novel, a script, an article; each fact says which part it came from). "
+                 "Told in other words or another order is not a contradiction; if this "
+                 "chapter states a fact differently from one of these, quote its words:")
+# G.16: a later book of a series, read against the earlier books' facts.
+EARLIER_BOOKS = ("FACTS FROM THE EARLIER BOOKS OF THE SERIES (each fact says which part it came "
+                 "from). Things can change between books when the text shows why; if this "
+                 "chapter states one of these differently with no reason given, quote its "
+                 "words:")
+
+
 def sections(project: Any, chapter: Any, text: str, book: Any = None,
-             compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None
-             ) -> List[tuple]:
+             compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None,
+             other: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
     """The prompt's parts as (where it comes from, text). ``ledger`` is the
-    style sheet's facts from earlier chapters (``story_ledger.shown``)."""
+    style sheet's facts from earlier chapters (``story_ledger.shown``);
+    ``other`` (G.12) the facts of the project's other manuscripts
+    (``canon_across.facts_for``), only in a hybrid project."""
     words = text.split()
     cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
     excerpt = " ".join(words[:cap]) if len(words) > cap else text
@@ -141,6 +154,10 @@ def sections(project: Any, chapter: Any, text: str, book: Any = None,
         parts.append(("ledger", "STYLE SHEET (facts established in earlier chapters; if this "
                       "chapter contradicts one, quote its words):\n"
                       + "\n".join("- " + line(f) for f in ledger)))
+    if other:
+        from src.ai.story_ledger import line
+        head = EARLIER_BOOKS if all(f.get("earlier") for f in other) else OTHER_FORMATS
+        parts.append(("other", head + "\n" + "\n".join("- " + line(f) for f in other)))
     ending = _previous_ending(book, chapter) if book is not None else ""
     if ending:
         parts.append((PREVIOUS, "HOW THE PREVIOUS CHAPTER ENDED:\n…" + ending))
@@ -161,8 +178,10 @@ def sections(project: Any, chapter: Any, text: str, book: Any = None,
 
 
 def build_prompt(project: Any, chapter: Any, text: str, book: Any = None,
-                 compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None) -> str:
-    return "\n\n".join(t for _, t in sections(project, chapter, text, book, compact, ledger))
+                 compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None,
+                 other: Optional[List[Dict[str, Any]]] = None) -> str:
+    return "\n\n".join(t for _, t in sections(project, chapter, text, book, compact, ledger,
+                                                other))
 
 
 def _norm(s: str) -> str:
@@ -258,12 +277,24 @@ def parse_facts(reply: str, text: str) -> List[Dict[str, Any]]:
     return out
 
 
-def _where(earlier: str, parts: List[tuple], ledger: Optional[List[Dict[str, Any]]]) -> str:
+def _fact_of(earlier: str, facts: Optional[List[Dict[str, Any]]]) -> Optional[Dict[str, Any]]:
+    want = _norm(earlier)
+    for f in facts or []:
+        if want and want in _norm(f"{f['subject']}: {f['fact']} — {f['quote']}"):
+            return f
+    return None
+
+
+def _where(earlier: str, parts: List[tuple], ledger: Optional[List[Dict[str, Any]]],
+           other: Optional[List[Dict[str, Any]]] = None) -> str:
     """Where the contradicted words come from, for the query."""
     want = _norm(earlier)
-    for f in ledger or []:
-        if want and want in _norm(f"{f['subject']}: {f['fact']} — {f['quote']}"):
-            return f"In “{f.get('chapter', 'an earlier chapter')}”"
+    f = _fact_of(earlier, ledger)
+    if f is not None:
+        return f"In “{f.get('chapter', 'an earlier chapter')}”"
+    f = _fact_of(earlier, other)
+    if f is not None:                        # G.12: named by its title and manuscript
+        return f"In {f.get('chapter', '')}".rstrip()
     for label in (HERE, PREVIOUS, RECORDS):
         if any(src == label and want in _norm(t) for src, t in parts):
             return label
@@ -282,12 +313,13 @@ def as_query(kind: str, finding: Dict[str, Any]) -> str:
 
 
 def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = None,
-                 compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None
-                 ) -> Dict[str, Any]:
+                 compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None,
+                 other: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """The model's findings for one chapter, and the facts it establishes
     (``"facts"``). Raises when the model fails or its answer can't be read
-    (the caller reports "could not check")."""
-    parts = sections(project, chapter, text, book, compact, ledger)
+    (the caller reports "could not check"). A finding against one of
+    ``other``'s facts (G.12) carries it as ``"other"``."""
+    parts = sections(project, chapter, text, book, compact, ledger, other)
     prompt = "\n\n".join(t for _, t in parts)
     reply = llm.generate_text(prompt, SYSTEM, max_tokens=1100, temperature=0.2) or ""
     if reply.startswith("Error generating text:"):
@@ -300,7 +332,11 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = No
     found = parse(reply, text, context=prompt)
     for kind in ("character", "continuity"):
         for f in found[kind]:
-            f["where"] = _where(f["earlier"], parts, ledger)
+            f["where"] = _where(f["earlier"], parts, ledger, other)
+            if other and _fact_of(f["earlier"], ledger) is None:
+                fact = _fact_of(f["earlier"], other)
+                if fact is not None:
+                    f["other"] = fact
     total = sum(len(found[k]) for k in KINDS)
     if (not total and not found["_dropped"] and not found["facts"]
             and "NONE" not in reply.upper()):

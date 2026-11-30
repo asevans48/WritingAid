@@ -86,8 +86,15 @@ class KindRow(QWidget):
         self.notice.linkActivated.connect(lambda _h: self.undo())
         self.notice.setVisible(False)
         lay.addWidget(self.notice)
+        # G.1: the open manuscript has a kind of its own (its words are below).
+        self.own_line = QLabel()
+        self.own_line.setWordWrap(True)
+        self.own_line.setProperty("kind_words_skip", True)
+        self.own_line.setStyleSheet("color: #666;")
+        self.own_line.setVisible(False)
+        lay.addWidget(self.own_line)
 
-        words_head = QLabel("Words")
+        words_head = self.words_head = QLabel("Words")
         words_head.setStyleSheet(bold)
         lay.addWidget(words_head)
         wrow = QHBoxLayout()
@@ -144,31 +151,60 @@ class KindRow(QWidget):
     def _fill(self) -> None:
         self._filling = True
         try:
-            p = self.project
-            kind = pk.kind_of(p) if p is not None else pk.NOVEL
-            self.kind_combo.setCurrentIndex(max(0, self.kind_combo.findData(kind)))
-            self.kind_combo.setEnabled(p is not None)
-            self.true_box.setVisible(pk.offers_true_story(kind))
-            self.true_box.setChecked(bool(p is not None and pk.true_story(p)))
-            self.true_box.setEnabled(p is not None)
-            text = pk.about(kind)
-            stored = pk.stored_kind(p) if p is not None else None
-            if stored and stored not in pk.KINDS:        # from a newer app: kept as it is
-                text += f" (This project was given the kind “{stored}” by a newer version; " \
-                        "it is shown as a Novel here and kept.)"
-            self.about.setText(text)
-            self.words_label.setText(pk.words_line(p) if p is not None
-                                     else pk.words_line(None))
-            self.change_link.setVisible(p is not None)
-            for key, (one, many) in self.edits.items():
-                w1, w2 = pk.words_for(p, key) if p is not None else pk.default_words(kind, key)
-                d1, d2 = pk.default_words(kind, key)
-                one.setText(w1)
-                many.setText(w2)
-                one.setPlaceholderText(d1)
-                many.setPlaceholderText(d2)
+            with pk.as_manuscript(self.project, pk.PROJECT):   # G.1: the row is the project's
+                self._fill_project()
+            self._fill_words()                   # the open manuscript's words
         finally:
             self._filling = False
+
+    def _fill_project(self) -> None:
+        p = self.project
+        kind = pk.kind_of(p) if p is not None else pk.NOVEL
+        self.kind_combo.setCurrentIndex(max(0, self.kind_combo.findData(kind)))
+        self.kind_combo.setEnabled(p is not None)
+        self.true_box.setVisible(pk.offers_true_story(kind))
+        self.true_box.setChecked(bool(p is not None and pk.true_story(p)))
+        self.true_box.setEnabled(p is not None)
+        text = pk.about(kind)
+        stored = pk.stored_kind(p) if p is not None else None
+        if stored and stored not in pk.KINDS:        # from a newer app: kept as it is
+            text += f" (This project was given the kind “{stored}” by a newer version; " \
+                    "it is shown as a Novel here and kept.)"
+        self.about.setText(text)
+
+    def _fill_words(self) -> None:
+        p = self.project
+        kind = pk.kind_of(p) if p is not None else pk.NOVEL
+        apart = pk.apart(p)
+        self.own_line.setText(self.own_text(p) if apart else "")
+        self.own_line.setVisible(bool(apart))
+        self.words_head.setText(f"Words ({pk.label(apart)})" if apart else "Words")
+        self.words_label.setText(pk.words_line(p) if p is not None
+                                 else pk.words_line(None))
+        self.change_link.setVisible(p is not None)
+        for key, (one, many) in self.edits.items():
+            w1, w2 = pk.words_for(p, key) if p is not None else pk.default_words(kind, key)
+            d1, d2 = pk.default_words(kind, key)
+            one.setText(w1)
+            many.setText(w2)
+            one.setPlaceholderText(d1)
+            many.setPlaceholderText(d2)
+
+    @staticmethod
+    def own_text(p: Any) -> str:
+        """The line under the Kind when the open manuscript has a kind of its own."""
+        scope = pk.open_manuscript(p)
+        try:
+            name = p.scope_label(scope)
+        except Exception:
+            name = ""
+        label = pk.label(pk.kind_of(p))
+        art = "" if label == "Journalism" else ("an " if label[0] in "AEIOU" else "a ")
+        text = (f"“{name}”, open in Write, is {art}{label}: a kind of its own. The Kind above "
+                "is the project's, for every manuscript without one. Right-click it in the "
+                "manuscript tree ▸ Kind to change it. The words below are its kind's.")
+        with pk.as_manuscript(p, pk.PROJECT):    # in the project's words
+            return pk.say(p, text)
 
     def toggle_words(self) -> None:
         self.words_panel.setVisible(not self.words_panel.isVisible())
@@ -179,13 +215,14 @@ class KindRow(QWidget):
         if self._filling or self.project is None:
             return
         new = self.kind_combo.currentData()
-        old = pk.kind_of(self.project)
+        old = pk.kind_of(self.project, pk.PROJECT)
         if new == old:
             return
         self.set_kind(new, undo_to=old)
 
     def set_kind(self, kind: str, undo_to: Optional[str] = None) -> None:
-        self._move_checks(pk.kind_of(self.project), kind)
+        """The project's kind (G.1: a manuscript with its own keeps it)."""
+        self._move_checks(pk.kind_of(self.project, pk.PROJECT), kind)
         pk.set_kind(self.project, kind)
         self._fill()
         if undo_to is not None:
@@ -202,7 +239,7 @@ class KindRow(QWidget):
             return
         kind, _ = self._undo
         self._undo = None
-        self._move_checks(pk.kind_of(self.project), kind)
+        self._move_checks(pk.kind_of(self.project, pk.PROJECT), kind)
         pk.set_kind(self.project, kind)
         self.notice.setVisible(False)
         self._fill()
@@ -213,7 +250,8 @@ class KindRow(QWidget):
         the ones the writer set stay (F.0 §5)."""
         try:
             from src.data import kind_checks
-            kind_checks.kind_moved(self.project, old, new)
+            with pk.as_manuscript(self.project, pk.PROJECT):   # G.1: the project's switches
+                kind_checks.kind_moved(self.project, old, new)
         except Exception as e:                      # a switch never blocks a kind change
             print(f"[kind] check switches not moved: {e}")
 

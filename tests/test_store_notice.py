@@ -47,3 +47,12 @@ def test_no_box_over_a_deleted_window_or_without_an_app(app, monkeypatch, capsys
     monkeypatch.setattr(QApplication, "instance", staticmethod(lambda: None))
     store_notice._show(w, "y.json was set aside")
     assert "y.json was set aside" in capsys.readouterr().out
+
+
+def test_a_queued_focus_on_a_deleted_editor_is_skipped(app):
+    from PyQt6 import sip
+    from PyQt6.QtWidgets import QTextEdit
+    w = QTextEdit()
+    sip.delete(w)
+    store_notice.focus_if_alive(w)        # no RuntimeError
+    store_notice.focus_if_alive(None)

@@ -34,6 +34,8 @@ def follow_reports(grader: Any) -> None:
     hook_report_ui.follow(grader)                  # F.6: Hook & Retention, these kinds only
     from src.ui import claims_report_ui
     claims_report_ui.follow(grader)                # F.8: Claims, a true story only
+    from src.ui import emotion_report_ui
+    emotion_report_ui.follow(grader)               # C.3: Emotion, unticked to start
     try:
         boxes = getattr(grader, "report_checkboxes", None) or {}
         old = getattr(grader, TICKS_FOR, pk.NOVEL)

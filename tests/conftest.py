@@ -52,6 +52,32 @@ def _share_languagetool_program() -> None:
 _share_languagetool_program()
 
 
+def _own_model_lock_folder() -> None:
+    """M.1: the on-device model lock lives in the tests' own temporary folder,
+    never at the real path the app and the scripts share, so a test can
+    never block (or be blocked by) a real model run."""
+    import tempfile
+    os.environ["WRITINGAID_MODEL_LOCK_DIR"] = tempfile.mkdtemp(prefix="model-lock-")
+
+
+_own_model_lock_folder()
+
+
+@pytest.fixture(autouse=True)
+def _model_lock_let_go():
+    """A test that loaded a fake on-device model leaves no lock held, no
+    watcher running and no app role behind."""
+    yield
+    import sys
+    lock = sys.modules.get("src.ai.device_lock")
+    if lock is not None:
+        lock.release()
+        lock.set_notifier(None)
+        lock.set_role("script", "")
+        lock.configure(no_wait=False)
+        lock._cancelled_at = -1e9
+
+
 def _drop_deleted_tasks() -> None:
     """Forget background tasks whose Qt object is gone."""
     try:
@@ -271,3 +297,15 @@ def _no_project_kind_left_over(tmp_path, monkeypatch):
         kind_words._STATE["active"] = False
     except Exception:
         pass
+
+
+@pytest.fixture(autouse=True)
+def _no_keychain_stand_in_left():
+    """K.1: a test that handed the keychain code a stand-in
+    (``credential_manager.use_keychain``) leaves none behind. Without one
+    the real keychain is refused under pytest."""
+    yield
+    import sys
+    cm = sys.modules.get("src.config.credential_manager")
+    if cm is not None:
+        cm.use_keychain(None)

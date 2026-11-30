@@ -18,6 +18,8 @@ novella and they are not looked at. What is its own:
   gave them;
 * in its folder ``subprojects/<id>/``: any file but its ``subproject.json``
   (and its chapters' own folders, said as "chapters");
+* a kind of its own (G.1, ``kind.json``), unless it was given that kind
+  when it was made (＋ New novella…'s list);
 * in the files beside the project, under its id, **only what the writer
   made** (the writer's answer, 27 Nov: "count only what you wrote"): the
   publishing route chosen for it and the scene markers placed in it (the
@@ -111,6 +113,9 @@ def holds(project: Any, sp_id: str, project_dir: Optional[Path] = None,
                 _add(out, f"a changed {f}")
     elif (getattr(sp, "description", "") or "").strip():
         _add(out, "a description")
+    from src.models import project_kind as pk    # G.1: a kind given since it was made
+    if pk.own_kind(project, sp_id) != (made or {}).get("own_kind"):
+        _add(out, "a kind of its own")
     if project_dir:
         folder = Path(project_dir) / "subprojects" / sp_id
         own = [Path(project_dir) / c.folder_path for c in sp.manuscript.chapters

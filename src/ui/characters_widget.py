@@ -568,6 +568,8 @@ class CharacterWidget(QWidget):
         )
         self.strengthen_char_btn.clicked.connect(self._strengthen_this_character)
         layout.addWidget(self.strengthen_char_btn)
+        from src.ui import interview_chat; interview_chat.attach_page(self, layout)   # C.2
+        from src.ui import knows_page; knows_page.attach_page(self, layout)   # C.9
 
         # Set content widget to scroll area and add to main layout
         scroll_area.setWidget(content_widget)

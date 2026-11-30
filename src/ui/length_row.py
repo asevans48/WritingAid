@@ -15,6 +15,11 @@ tab), never a pass or fail. Stored in ``<project>.kind.json``
 (``src/data/runtime.py``); nothing is written until the writer changes
 something.
 
+G.5: for a Video series or a Podcast the panel also has the **pacing map**'s
+limit (``pacing_map_ui.LimitRow``): a stretch longer than it with nothing
+new is listed in the Hook & Retention report. Stored only when changed
+(``"pacing_limit"`` in ``kind.json``, per kind); Reset puts it back.
+
 No button is added (links and number boxes, like the Kind and Checks rows).
 """
 
@@ -119,10 +124,13 @@ class LengthRow(QWidget):
             grid.addWidget(high, r, 3)
             grid.addWidget(unit, r, 4)
             self.rows[what] = (name, low, high, unit)
+        from src.ui.pacing_map_ui import LimitRow          # G.5: the pacing map's limit
+        self.limit_row = LimitRow(grid, 3, _plain)
         grid.setColumnStretch(5, 1)
         plain.addLayout(grid)
         self.reset_link = _link("Reset", "reset")
-        self.reset_link.setToolTip("Back to 150 words a minute and no targets.")
+        self.reset_link.setToolTip("Back to 150 words a minute and no targets (and, for a "
+                                   "script, the pacing map's limit the kind starts with).")
         self.reset_link.linkActivated.connect(lambda _h: self.reset())
         plain.addWidget(self.reset_link)
         self.panel.setVisible(False)
@@ -153,6 +161,7 @@ class LengthRow(QWidget):
             self.pace_label.setVisible(timed)
             self.pace_box.setVisible(timed)
             self.pace_box.setValue(runtime.pace(p) if timed else runtime.DEFAULT_PACE)
+            self.limit_row.fill(p)
             unit = "min" if timed else "words"
             step = 1 if timed else 100
             for what, (name, low, high, unit_label) in self.rows.items():
@@ -209,6 +218,8 @@ class LengthRow(QWidget):
             return
         try:
             runtime.reset(self.project)
+            from src.data import pacing_map
+            pacing_map.set_limit(self.project, None)    # G.5: the kind's own limit
         except Exception as e:
             print(f"[length row] could not reset: {e}")
         self._fill()

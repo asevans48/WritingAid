@@ -1,9 +1,9 @@
 """Write's ribbon (pieces D.13 and D.13b).
 
-Four tabs over one row of controls, like Word's tab names, in D.8's one
+Five tabs over one row of controls, like Word's tab names, in D.8's one
 look (plain buttons)::
 
-    ◂ Chapters   Home · Review · Insert · Draft
+    ◂ Chapters   Home · Review · Insert · Draft · Tests
     [Arial] [12] │ B I U │ [Normal] │ ✨ Improve
 
 * **Home:** font, size, B I U, heading style and ✨ Improve (Ctrl+R).
@@ -16,6 +16,9 @@ look (plain buttons)::
 * **Draft:** Editing: [manuscript or draft], 📚 Manuscript ▾ (was "Drafts
   ▾") and ⇅ Split View (the top row's), then 📄 Chapter ▾ (was "This
   chapter:" 📄 Draft ▾, the bottom row's). Same menus, same entries.
+* **Tests** (C.1, asked for by the writer on 28 Nov 2026): 🎭 Emotion,
+  🧠 Personality, 🗣 Voice ▾, 🎤 Interview ▾ and the Model line
+  (``tests_tab``); results in the Details side panel (``tests_cards``).
 
 **D.13b, the polish.** The tab names are the app's body size with room
 around them; the chosen one is bold and underlined, a hover tints the
@@ -65,7 +68,7 @@ from PyQt6.QtWidgets import (
 from src.ui import ui_kit
 from src.ui.ui_kit import PALETTE, FlowLayout, plain, short_label
 
-HOME, REVIEW, INSERT, DRAFT = TABS = ("Home", "Review", "Insert", "Draft")
+HOME, REVIEW, INSERT, DRAFT, TESTS = TABS = ("Home", "Review", "Insert", "Draft", "Tests")
 TAB_KEY = "write/ribbon_tab"
 
 # The words for the writer (decision 18: one place, so F.1 can change them).
@@ -115,6 +118,8 @@ TAB_TIPS = {
     REVIEW: "Review: writing checks, Read Aloud and Analyze.",
     INSERT: "Insert: annotations and scene breaks.",
     DRAFT: f"Draft: the {MANUSCRIPT}'s drafts, Split View, and this {CHAPTER}'s drafts.",
+    TESTS: "Tests: what the characters feel, their personality and their voice, read from "
+           "the highlighted words (C.1).",
 }
 
 # Where each toolbar widget goes; anything not named stays on Home.
@@ -244,8 +249,8 @@ class Ribbon(QWidget):
         self.bar.setStyleSheet(tab_style())
         self.bar.setFocusPolicy(Qt.FocusPolicy.StrongFocus)   # Tab reaches it; arrows switch
         self.bar.setAccessibleName("Write ribbon tabs")
-        self.bar.setAccessibleDescription("Home, Review, Insert and Draft; the arrow keys "
-                                          "switch between them.")
+        self.bar.setAccessibleDescription("Home, Review, Insert, Draft and Tests; the arrow "
+                                          "keys switch between them.")
         for n, name in enumerate(TABS):
             self.bar.setTabToolTip(n, TAB_TIPS[name])
         self.bar.setUsesScrollButtons(False)     # every name whole, never behind arrows
@@ -451,6 +456,10 @@ def _build(ce: Any) -> Ribbon:
     plain(ce.draft_btn, 12, "3px 9px")
     describe(ce.draft_btn, "chapter")
     ribbon.rows[DRAFT].addWidget(ce.draft_btn)
+
+    # Tests (C.1, the writer's request of 28 Nov): Emotion, Personality,
+    # Voice ▾, Interview ▾ and the Model line.
+    from src.ui import tests_tab; tests_tab.install(ce, ribbon)
 
     # Every control: hover text, a name for screen readers, a focus ring.
     describe(ce.font_combo, "font")

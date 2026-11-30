@@ -232,8 +232,10 @@ class CreativeOSSettingsDialog(QDialog):
         for key in TASK_MODEL_KEYS:
             row_widget, row_state = self._build_task_row(
                 key, trained_for_tasks, source_kinds)
+            # G.19: a form row's label takes "&" as a shortcut marker ("Writing
+            # _rephrasing"): doubled, it shows as written.
             task_form.addRow(
-                TASK_MODEL_LABELS.get(key, key) + ":", row_widget)
+                TASK_MODEL_LABELS.get(key, key).replace("&", "&&") + ":", row_widget)
             self.task_rows[key] = row_state
 
         # Memory & multi-model controls — sit on the same tab as

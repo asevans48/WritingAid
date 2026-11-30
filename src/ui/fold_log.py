@@ -7,6 +7,11 @@ it. It starts folded only when the screen is short; once the writer opens
 or closes it, that choice is remembered (in the same settings file as the
 window positions). The heading is a label, not another button, and the
 log itself, its contents and its size are unchanged.
+
+S.1 (28 Nov 2026): when a download starts, a folded log opens by itself
+(``download_started``), without changing the remembered choice; if the
+writer folds it while the download runs, it stays folded (the progress
+bars still show).
 """
 
 from __future__ import annotations
@@ -34,6 +39,13 @@ class FoldHeading(QLabel):
 
     def show_open(self, is_open: bool) -> None:
         self.setText(f"{'▾' if is_open else '▸'}  {self.title}")
+
+    def download_started(self) -> None:
+        """A download began: open the log for it (not remembered). Called
+        once a download, so a fold the writer makes during it holds."""
+        show = getattr(self, "_show", None)
+        if show is not None and not getattr(self, "is_open", True):
+            show(True)
 
     def mousePressEvent(self, event):         # noqa: N802 (Qt name)
         if event.button() == Qt.MouseButton.LeftButton:
@@ -87,6 +99,7 @@ def fold_log(box: QWidget, title: str = "Download log",
         except Exception:
             pass
 
+    heading._show = show
     heading.clicked.connect(toggle)
     show(is_open)
     return heading

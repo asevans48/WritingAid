@@ -141,7 +141,8 @@ def _measure(project: Any, text: str, chapter_title: str, scope: Optional[str]) 
     from src.data.publishing_goal import genre_of
 
     from src.data import script_marks                # F.4: a script's cues are not prose
-    text = script_marks.mask(project, text or "")
+    raw = text or ""                                 # G.19: the breaks' lengths count
+    text = script_marks.mask(project, raw)
     words = len(text.split())
     genre_key, genre_name = genre_of(project)
     from src.data import kind_checks                 # F.2: no novels' figures for a script
@@ -213,7 +214,7 @@ def _measure(project: Any, text: str, chapter_title: str, scope: Optional[str]) 
     # Length
     from src.data import runtime
     if runtime.applies(project):                     # F.3: beside the writer's target
-        snap.rows.append(_kind_length(project, text, words))
+        snap.rows.append(_kind_length(project, text, words, runtime.break_seconds(project, raw)))
         return snap
     from src.ai.readiness_checks.structure import TYPICAL_CHAPTER
     r, src = published("chapter_length")
@@ -253,15 +254,15 @@ def _runtime_key(project: Any) -> str:
     return runtime.fingerprint(project) + script_marks.fingerprint(project)
 
 
-def _kind_length(project: Any, text: str, words: int) -> "Row":
+def _kind_length(project: Any, text: str, words: int, pause: int = 0) -> "Row":
     """F.3: the length in the kind's unit beside the writer's target (no
-    novel figure)."""
+    novel figure); ``pause``: the timed breaks' seconds (G.19)."""
     from src.data import runtime
     timed_count = runtime.timed_words(project, text)
-    m = runtime.measure(project, words, timed_count)
+    m = runtime.measure(project, words, timed_count, pause)
     t = runtime.target(project, runtime.CHAPTER)
     value = (f"{runtime.shown_words(project, words, timed_count):,} words, "
-             f"{runtime.time_part(project, words, timed_count)}")
+             f"{runtime.time_part(project, words, timed_count)}{runtime.pause_part(pause)}")
     if not t:
         return Row("Length", value, "", "", "no target set (Length, above)")
     low, high = t

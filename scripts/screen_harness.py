@@ -140,7 +140,8 @@ for _name, (_m, _c, _what) in DIALOG_SCREENS.items():
 # Added by D.13: Write with each of its ribbon's other tabs shown (Home is
 # "write"). Drawn here; what each tab holds is counted with "write" and
 # reported beside it (``write_ribbon``), not against the baseline.
-RIBBON_SCREENS = {"write_review": "Review", "write_insert": "Insert", "write_draft": "Draft"}
+RIBBON_SCREENS = {"write_review": "Review", "write_insert": "Insert", "write_draft": "Draft",
+                  "write_tests": "Tests"}                                   # C.1: the fifth tab
 for _name, _tab in RIBBON_SCREENS.items():
     SCREENS[_name] = ("page", f"Write with the ribbon's {_tab} tab shown (D.13)")
 # Added by D.13c: Write with "Where you left off" on the ribbon's row (a
@@ -485,6 +486,10 @@ V6_SCREENS = {"voice_profiles": ("dialog", "Training Studio ▸ Browse rows…, 
                                                  "on its own server (V.6)"),
               "task_server_box": ("dialog", "A task's “A server…” box after Test, a sample "
                                             "answer, no network (V.6)")}
+# Added by K.1: Settings on API Keys with a keychain (one in memory, never
+# the system's), before the keys have moved. Drawn, not counted.
+V6_SCREENS["settings_keys"] = ("dialog", "Settings on API Keys: where the keys are kept, "
+                                         "with “Keep them in the file as well” (K.1)")
 SCREENS.update(V6_SCREENS)
 VOICE_SCREENS = VOICE_SCREENS + tuple(V6_SCREENS)
 # Added by F.15: every main screen for a sample of each new kind, with the
@@ -493,6 +498,104 @@ import harness_kind_sweep as kind_sweep  # noqa: E402
 
 for _name in kind_sweep.SCREENS:
     SCREENS[_name] = ("page", kind_sweep.describe(_name))
+# Added by G.1: a hybrid project (a podcast season and a video series in a
+# Novel project; ``harness_hybrid``). Drawn, not counted.
+import harness_hybrid as hybrid  # noqa: E402
+
+SCREENS.update(hybrid.SCREENS)
+# Added by M.2: checks scored from your answers (``harness_scored``). Drawn,
+# not counted.
+import harness_scored as scored  # noqa: E402
+
+SCREENS.update(scored.SCREENS)
+# Added by G.2: Adapted from in the hybrid sample (``harness_adapted``).
+# Drawn, not counted.
+import harness_adapted as adapted  # noqa: E402
+
+SCREENS.update(adapted.SCREENS)
+# Added by G.15: the release calendar on the hybrid sample's series page
+# (``harness_calendar``). Drawn, not counted.
+import harness_calendar as release_cal  # noqa: E402
+
+SCREENS.update(release_cal.SCREENS)
+# Added by G.12: one canon across formats and the spoiler guard, in the
+# Critique's list for the hybrid sample (``harness_canon``). Drawn, not counted.
+import harness_canon as canon  # noqa: E402
+
+SCREENS.update(canon.SCREENS)
+# Added by G.14: Start an adaptation on the hybrid sample (``harness_adaptation``).
+# Drawn, not counted.
+import harness_adaptation as adaptation  # noqa: E402
+
+SCREENS.update(adaptation.SCREENS)
+# Added by G.3: the two-column script and the shot list (``harness_script_columns``).
+# Drawn, not counted.
+import harness_script_columns as script_columns  # noqa: E402
+
+SCREENS.update(script_columns.SCREENS)
+# Added by G.6: talk time and breaks (``harness_talk_time``). Drawn, not counted.
+import harness_talk_time as talk_time  # noqa: E402
+
+SCREENS.update(talk_time.SCREENS)
+# Added by G.5: the pacing map in the Hook and retention report
+# (``harness_pacing_map``). Drawn, not counted.
+import harness_pacing_map as pacing_map  # noqa: E402
+
+SCREENS.update(pacing_map.SCREENS)
+# Added by G.7: the guest sheet in the Podcast and Video packages
+# (``harness_guest_sheet``). Drawn, not counted.
+import harness_guest_sheet as guest_sheet  # noqa: E402
+
+SCREENS.update(guest_sheet.SCREENS)
+# Added by G.8: bring in a transcript (``harness_transcript``). Drawn, not counted.
+import harness_transcript as transcript  # noqa: E402
+
+SCREENS.update(transcript.SCREENS)
+# Added by G.9: the quote ledger, the Claims report's Quotes view
+# (``harness_quotes``). Drawn, not counted.
+import harness_quotes as quotes  # noqa: E402
+
+SCREENS.update(quotes.SCREENS)
+# Added by G.10: right of reply and corrections (``harness_reply``). Drawn,
+# not counted.
+import harness_reply as reply  # noqa: E402
+
+SCREENS.update(reply.SCREENS)
+# Added by G.11: title variants and fit to length (``harness_variants``).
+# Drawn, not counted.
+import harness_variants as variants  # noqa: E402
+
+SCREENS.update(variants.SCREENS)
+# Added by G.16: the series tools (``harness_series``). Drawn, not counted.
+import harness_series as series_tools  # noqa: E402
+
+SCREENS.update(series_tools.SCREENS)
+# Added by G.17: readers' comments (``harness_readers``). Drawn, not counted.
+import harness_readers as readers  # noqa: E402
+
+SCREENS.update(readers.SCREENS)
+# Added by G.18: callbacks, Said before (``harness_callbacks``). Drawn, not
+# counted.
+import harness_callbacks as callbacks_screens  # noqa: E402
+
+SCREENS.update(callbacks_screens.SCREENS)
+# Added by C.1: the Tests tab's results in Details (``harness_tests_tab``).
+# Drawn, not counted (C.2 to C.13's screens there too; C.9: who_knows_novel,
+# who_knows_no_facts; C.13: say_aloud_novel, say_aloud_podcast,
+# say_aloud_journalism; C.11: senses_novel, senses_journalism; C.14: facts_novel,
+# facts_book_check; C.12: whose_narration_novel, whose_narration_try; C.15:
+# hook_opening_novel, hook_opening_podcast, hook_opening_journalism; C.16:
+# pacing_tension_novel, pacing_tension_podcast, pacing_tension_journalism; C.17:
+# reader_engagement_novel, reader_engagement_podcast, reader_engagement_journalism;
+# C.18: setups_payoffs_novel, setups_payoffs_podcast, setups_payoffs_journalism).
+import harness_tests_tab as tests_tab_screens  # noqa: E402
+
+SCREENS.update(tests_tab_screens.SCREENS)
+# Added by C.3: emotion in the Critique and in Suggestions
+# (``harness_emotion``). Drawn, not counted.
+import harness_emotion as emotion_screens  # noqa: E402
+
+SCREENS.update(emotion_screens.SCREENS)
 # The side panel's tabs, by the widget each is (D.6 retired the Style tab,
 # so numbers would shift; the widgets do not).
 PANELS = {"planner": lambda ed: ed.planner_widget,
@@ -530,6 +633,8 @@ GROUPED_MENUS = (
     "📝",                       # Write toolbar: annotations (add, view all)
     "✨ Improve this",          # right-click: Rephrase, Suggestions, Overly descriptive? (decision 16)
     "+",                        # Video Studio: the board's Arrange, Clear, Fit (the writer, 26 Nov)
+    "🎬 Cue or speaker",        # right-click → More, a script: the cues, the speaker, the list (S.1)
+    "🔗 Source",                # right-click, a true story: link, open, the sources (S.1)
 )
 
 SAMPLE_TEXT = (
@@ -653,6 +758,15 @@ def summarise(results: Dict[str, Any], baseline: Dict[str, Any]) -> Tuple[List[s
                 lines.append(f"{tag} {name}: {problem}")
     counts = next((r.get("counts") for r in results.values() if r.get("counts")), None)
     if counts:
+        for name, error in (counts.get("count_errors") or {}).items():   # G.19
+            ok = False
+            lines.append(f"{name}: could not be counted: {error}")
+        asked = set(counts.get("asked") or [])
+        for name in baseline.get("screens", {}):                          # G.19
+            if name in asked and name not in counts.get("screens", {}) \
+                    and name not in (counts.get("count_errors") or {}):
+                ok = False
+                lines.append(f"{name}: in the baseline but not counted")
         rises = compare_counts(counts, baseline)
         if rises:
             ok = False
@@ -896,6 +1010,44 @@ def _build(name: str, project):
         return _series_screen(name)
     if name in kind_sweep.SCREENS:
         return kind_sweep.build(sys.modules[__name__], name)
+    if name in hybrid.SCREENS:                   # G.1
+        return hybrid.build(sys.modules[__name__], name)
+    if name in scored.SCREENS:                   # M.2
+        return scored.build(sys.modules[__name__], name)
+    if name in adapted.SCREENS:                  # G.2
+        return adapted.build(sys.modules[__name__], name)
+    if name in release_cal.SCREENS:              # G.15
+        return release_cal.build(sys.modules[__name__], name)
+    if name in canon.SCREENS:                    # G.12
+        return canon.build(sys.modules[__name__], name)
+    if name in adaptation.SCREENS:               # G.14
+        return adaptation.build(sys.modules[__name__], name)
+    if name in script_columns.SCREENS:           # G.3
+        return script_columns.build(sys.modules[__name__], name)
+    if name in talk_time.SCREENS:                # G.6
+        return talk_time.build(sys.modules[__name__], name)
+    if name in pacing_map.SCREENS:               # G.5
+        return pacing_map.build(sys.modules[__name__], name)
+    if name in guest_sheet.SCREENS:              # G.7
+        return guest_sheet.build(sys.modules[__name__], name)
+    if name in transcript.SCREENS:               # G.8
+        return transcript.build(sys.modules[__name__], name)
+    if name in quotes.SCREENS:                   # G.9
+        return quotes.build(sys.modules[__name__], name)
+    if name in reply.SCREENS:                    # G.10
+        return reply.build(sys.modules[__name__], name)
+    if name in variants.SCREENS:                 # G.11
+        return variants.build(sys.modules[__name__], name)
+    if name in series_tools.SCREENS:             # G.16
+        return series_tools.build(sys.modules[__name__], name)
+    if name in readers.SCREENS:                  # G.17
+        return readers.build(sys.modules[__name__], name)
+    if name in callbacks_screens.SCREENS:        # G.18
+        return callbacks_screens.build(sys.modules[__name__], name)
+    if name in tests_tab_screens.SCREENS:        # C.1
+        return tests_tab_screens.build(sys.modules[__name__], name)
+    if name in emotion_screens.SCREENS:          # C.3
+        return emotion_screens.build(sys.modules[__name__], name)
     kind = SCREENS[name][0]
     if name in IMPROVE_SCREENS:
         return _improve(project, IMPROVE_SCREENS[name])
@@ -1140,7 +1292,7 @@ def _voice_screen(name: str, project):
     a suggestion waiting (V.5). Ratings and groups in a folder of their own.
     V.6's screens: the same with voice profiles, Settings' task models and
     the server box (``_v6_screen``)."""
-    if name in ("settings_task_models", "task_server_box"):
+    if name in ("settings_task_models", "task_server_box", "settings_keys"):
         return _v6_screen(name)
     import random
     from src.data import rephrase_database as rd
@@ -1220,10 +1372,18 @@ def _v6_screen(name: str):
                          "models": ["qwen3.5-122b", "gemma-4-26b"]})
         dlg.show()
         return dlg, dlg
+    page = "Per-Task Models"
+    if name == "settings_keys":                  # K.1: a keychain in memory only
+        from src.config import credential_manager
+        credential_manager.use_keychain(credential_manager.MemoryKeychain())
+        page = "API Keys"
     dlg = _settings_dialog()
     for i in range(dlg._category_list.count()):
-        if "Per-Task Models" in dlg._category_list.item(i).text():
+        if page in dlg._category_list.item(i).text():
             dlg._category_list.setCurrentRow(i)
+    if name == "settings_keys":
+        from src.config import credential_manager
+        credential_manager.use_keychain(None)
     return dlg, dlg
 
 
@@ -2112,6 +2272,58 @@ def _kind_counts(app) -> Dict[str, Any]:
                 out[f"{kind} {screen}"] = {"error": str(e)[:200]}
         out.update(kind_sweep.counts(sys.modules[__name__], app, kind, p))   # F.15
     _kind_off()
+    out.update(_hybrid_counts(app))                                     # G.19
+    _kind_off()
+    return out
+
+
+HYBRID_COUNTED = ("write", "prose_profile", "critique", "attributions", "characters", "plot")
+
+
+def _hybrid_counts(app) -> Dict[str, Any]:
+    """G.19: the hybrid sample's counts (a Novel with a podcast season and a
+    video series), with each manuscript open in turn: "hybrid_novel write",
+    "hybrid_podcast write", "hybrid_video_series write" and so on, the side
+    panels and the chapter text's right-click too. Compared with what is
+    recorded under ``"kinds"``, else with a Novel's."""
+    from src.models import project_kind as pk
+    from src.ui import kind_words
+    out: Dict[str, Any] = {}
+    try:
+        p = hybrid._sample()
+    except Exception as e:
+        return {"hybrid_novel write": {"error": f"no hybrid sample: {e}"[:200]}}
+    # Counted as the Novel's were (the 0.2 count project has no characters or
+    # plot events, whose own pages would add their editors' buttons).
+    p.characters = []
+    p.story_planning.freytag_pyramid.events = []
+    scopes = [None] + [sp.id for sp in p.subprojects]
+    for scope in scopes:
+        tag = "hybrid_" + pk.kind_of(p, scope)
+        try:
+            p.activate_subproject(scope)
+        except Exception as e:
+            out[f"{tag} write"] = {"error": str(e)[:200]}
+            continue
+        pk.set_current(p)
+        kind_words.install_filter()
+        for screen in HYBRID_COUNTED + tuple(kind_sweep.MORE_COUNTED):
+            try:
+                w = _page(screen, p)
+                _show_full(w)
+                kind_words.relabel(w)
+                _settle(app)
+                c = count_widget(w)
+                out[f"{tag} {screen}"] = {k: c[k] for k in
+                                          ("buttons", "menu_items", "sections", "inner_tabs")}
+                w.close()
+            except Exception as e:
+                out[f"{tag} {screen}"] = {"error": str(e)[:200]}
+        out.update(kind_sweep.counts(sys.modules[__name__], app, tag, p))
+    try:
+        p.activate_subproject(None)
+    except Exception:
+        pass
     return out
 
 
@@ -2478,7 +2690,17 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
             continue
         if name == "suggestions" or name in HABIT_SCREENS or name in ANALYSIS_SCREENS \
                 or name in CHARACTER_SCREENS or name in VOICE_SCREENS or name in SWEEP_SCREENS \
-                or name in kind_sweep.SCREENS:
+                or name in kind_sweep.SCREENS or name in hybrid.SCREENS \
+                or name in scored.SCREENS or name in adapted.SCREENS \
+                or name in release_cal.SCREENS or name in canon.SCREENS \
+                or name in adaptation.SCREENS or name in script_columns.SCREENS \
+                or name in talk_time.SCREENS or name in transcript.SCREENS \
+                or name in pacing_map.SCREENS or name in guest_sheet.SCREENS \
+                or name in quotes.SCREENS or name in reply.SCREENS \
+                or name in variants.SCREENS or name in series_tools.SCREENS \
+                or name in readers.SCREENS or name in callbacks_screens.SCREENS \
+                or name in tests_tab_screens.SCREENS or name in emotion_screens.SCREENS \
+                or name in HOOK_SCREENS:                # G.19: F.6's, drawn, not counted
             continue                                    # not in the 0.2 baseline
         if name in TAB_SCREENS:
             if name == "main_tabs":                     # the baseline's top_level_tabs
@@ -2513,6 +2735,10 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
         except Exception as e:
             out["screens"][name] = {"error": str(e)[:200]}
         _settle(app, 2)
+    # G.19: a screen that could not be counted is reported, never dropped
+    # in silence (it used to leave the counts with nothing said).
+    out["count_errors"] = {k: v["error"] for k, v in out["screens"].items() if "error" in v}
+    out["asked"] = list(names)
     out["screens"] = {k: v for k, v in out["screens"].items() if "error" not in v}
     if "write" in names:                                # F.1: each kind, beside the baseline
         out["kinds"] = _kind_counts(app)

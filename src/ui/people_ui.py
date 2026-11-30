@@ -16,7 +16,9 @@ real person needs, in one group under Basic Information:
 The fiction-only parts, **Story Arc Engine** (want, need, lie, ghost, arc
 type) and **Backstory** (invented history), are hidden, not deleted: their
 contents stay on the character, and come back when the tick or the kind
-does. One line under the group says so.
+does. One line under the group says so. S.1 (the writer's answer to F.9
+(b)): the picture's AI **Generate** (and the type it generates) is hidden
+too, as a made-up picture of a real person; **Upload** stays.
 
 Stored in ``<project>.kind.json`` by character id (``people_timeline``),
 never on ``Character``; a source is kept as its id only, so its private
@@ -41,8 +43,8 @@ from src.models import project_kind as pk
 
 FICTION_ONLY = ("Story Arc Engine", "Backstory")       # group titles start with these
 GROUP_TITLE = "Real person"
-HIDDEN_NOTE = ("Arc and backstory are for invented characters: hidden for a real person, "
-               "and kept.")
+HIDDEN_NOTE = ("Arc, backstory and a generated picture are for invented characters: "
+               "hidden for a real person, and kept. Upload a real picture instead.")
 NEW_SOURCE = "new"
 _ORIGINAL = "people_ui_original"
 
@@ -148,6 +150,9 @@ class PersonPart(QGroupBox):
             self.say_edit.editingFinished.connect(self.save)
             form.addRow("Say it as:", self.say_edit)
 
+        from src.ui import asked_for_comment_ui          # G.10: right of reply
+        self.asked = asked_for_comment_ui.attach(self, form)
+
         note = QLabel(HIDDEN_NOTE)
         note.setWordWrap(True)
         from src.ui.ui_kit import PALETTE
@@ -197,9 +202,25 @@ class PersonPart(QGroupBox):
     def save(self) -> bool:
         try:
             self._timer.stop()
+            self.asked.save()                        # G.10: its last change first
             return pt.set_person(self.project, self.cid, **self.values())
         except RuntimeError:                       # the page was closed meanwhile
             return False
+
+
+def hide_generate(char_widget: Any) -> None:
+    """The picture's AI Generate and its Type row, hidden (not removed) for
+    a real person (S.1); Upload stays."""
+    btn = getattr(char_widget, "generate_btn", None)
+    if btn is not None:
+        btn.setVisible(False)
+    combo = getattr(char_widget, "image_type_combo", None)
+    if combo is not None:
+        combo.setVisible(False)
+        box = combo.parentWidget()
+        for lab in (box.findChildren(QLabel) if box is not None else []):
+            if lab.text() == "Type:":
+                lab.setVisible(False)
 
 
 def attach(char_widget: Any) -> Optional[PersonPart]:
@@ -217,6 +238,7 @@ def attach(char_widget: Any) -> Optional[PersonPart]:
         layout.insertWidget(layout.indexOf(info) + 1, part)
         for g in _fiction_groups(char_widget):
             g.setVisible(False)
+        hide_generate(char_widget)
         keep = char_widget.save_to_model
 
         def save_to_model(_keep=keep, _part=part):

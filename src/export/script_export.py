@@ -35,6 +35,32 @@ TIPS = {SCRIPT: "The scripts as written, with speakers, cues and section heading
                  "of Publisher Ready"}
 FORMATS = {"docx": "Word (*.docx)", "txt": "Plain text (*.txt)", "rtf": "Rich Text (*.rtf)",
            "odt": "OpenDocument (*.odt)"}
+# G.3: the save box's tick for the Script ("also the shot list"): a second
+# Word entry, so no new box is opened before the save box.
+WITH_SHOTS = "Word, also the shot list (*.docx)"
+
+
+def save_types(what: str) -> list:
+    """(label, format, also the shot list) for the save box, Word first;
+    then (G.4) the teleprompter and the captions (``prompter_export``)."""
+    from src.export import prompter_export as pe
+    out = [(FORMATS["docx"], "docx", False)]
+    if what == SCRIPT:
+        out.append((WITH_SHOTS, "docx", True))
+    out += [(v, k, False) for k, v in FORMATS.items() if k != "docx"]
+    out += [(label, k, False) for k, (label, _ext) in pe.FORMATS.items()]
+    return out
+
+
+def extension(fmt: str) -> str:
+    """The file's extension for a format of ``save_types``."""
+    from src.export import prompter_export as pe
+    return pe.extension(fmt) if fmt in pe.FORMATS else fmt
+
+
+def known(fmt: str) -> bool:
+    from src.export import prompter_export as pe
+    return fmt in FORMATS or fmt in pe.FORMATS
 
 
 def entry(project: Any) -> Optional[str]:
@@ -67,13 +93,50 @@ def chapters_for(project: Any, manuscript: Any, what: str) -> List[Any]:
     return out
 
 
-def export(project: Any, manuscript: Any, path: str, fmt: str, what: str) -> bool:
+def shot_list_chapter(project: Any, manuscript: Any, chapters: List[Any]) -> Optional[Any]:
+    """G.3: the shot list of every script in ``chapters``, as one more
+    section at the end of the export (a copy; nothing is stored)."""
+    from src.data import script_columns as sc
+    from src.export.compilation import is_part
+    blocks = []
+    n = 0
+    for ch in chapters:
+        if is_part(ch):
+            continue
+        n += 1
+        title = (getattr(ch, "title", "") or "").strip() or str(n)
+        blocks.append(sc.shot_list_text(project, getattr(ch, "content", "") or "", title))
+    if not blocks:
+        return None
+    last = next(c for c in reversed(chapters) if not is_part(c))
+    body = "\n\n".join(b.replace("\n", "\n\n") for b in blocks)
+    return last.model_copy(update={"id": f"{last.id}-shot-list", "title": sc.shot_name(project),
+                                   "content": body})
+
+
+def _prompter(fmt: str) -> bool:
+    from src.export import prompter_export as pe
+    return fmt in pe.FORMATS
+
+
+def export(project: Any, manuscript: Any, path: str, fmt: str, what: str,
+           shots: bool = False) -> bool:
     """Write the Script or the Transcript of ``manuscript`` (a manuscript
-    or a F.14 ``Compilation``) to ``path`` in ``fmt``."""
+    or a F.14 ``Compilation``) to ``path`` in ``fmt``; with ``shots`` (the
+    Script only, G.3) the shot list follows the scripts. A format of
+    ``prompter_export`` (G.4) writes the teleprompter or the captions."""
     if what not in (SCRIPT, TRANSCRIPT):         # the Article has its own (article_export)
         return False
     from src.export.manuscript_exporter import ManuscriptExporter
-    chapters = chapters_for(project, manuscript, what)
+    chapters = chapters_for(project, manuscript, SCRIPT if _prompter(fmt) else what)
     if not chapters:
         return False
+    if _prompter(fmt):                           # G.4: the teleprompter, the captions
+        from src.export import prompter_export as pe
+        return pe.export(project, chapters, path, fmt,
+                         title=getattr(manuscript, "title", "") or "")
+    if shots and what == SCRIPT:
+        extra = shot_list_chapter(project, manuscript, chapters)
+        if extra is not None:
+            chapters = chapters + [extra]
     return ManuscriptExporter(manuscript).export_document(path, fmt, chapters, title_page=True)

@@ -39,7 +39,7 @@ from PyQt6.QtWidgets import (
     QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
     QWidget,
 )
-from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.ui_kit import PALETTE, stay_plain  # one look (D.8)
 
 
 class GroupPreviewWindow(QDialog):
@@ -98,7 +98,7 @@ class GroupPreviewWindow(QDialog):
         v.setContentsMargins(8, 8, 8, 8)
         v.addWidget(self._video_widget, stretch=1)
         controls = QHBoxLayout()
-        self._play_btn = QPushButton("⏸ Pause")
+        self._play_btn = stay_plain(QPushButton("⏸ Pause"))  # S.1: Enter's, drawn plain
         self._play_btn.clicked.connect(self._on_play_pause)
         controls.addWidget(self._play_btn)
         restart_btn = QPushButton("⟲ Restart")

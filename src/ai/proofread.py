@@ -50,10 +50,11 @@ def build_prompt(chunk: str, names: List[str]) -> str:
     return (
         "Proofread the text below. List only definite errors: a misspelling, a wrong word "
         "(their/there, then/than, its/it's, could of), a missing or doubled word, "
-        "subject–verb agreement, a tense slip, a missing apostrophe, wrong punctuation or "
+        "subject–verb agreement, a missing apostrophe, wrong punctuation or "
         "a missing capital.\n"
         "Leave alone: style, word choice, sentence fragments, dialect and speech quirks "
         "inside quotation marks, names and invented words, British or older spellings, "
+        "the tense the text is told or spoken in, a colon where a full stop could go, "
         "and anything that could be the author's choice.\n\n" + known +
         "One line per error. Copy the wrong words exactly as they stand (2 to 6 words, "
         "with a neighbouring word so the place is clear), then the same words corrected:\n"
@@ -141,10 +142,27 @@ def commas_only(paragraph: str, start: int, end: int, replacement: str) -> bool:
     return strip(original) == strip(replacement)
 
 
+def colon_to_stop(paragraph: str, start: int, end: int, replacement: str) -> bool:
+    """The correction only turns a colon into a full stop (or back), with the
+    capital that follows: the writer's choice, not an error (G.19, the
+    writer's answer to P.5 after the rerun: the model's false alarms on clean
+    prose were these and tense slips)."""
+    original = paragraph[start:end]
+    if original.count(":") == replacement.count(":"):
+        return False
+    same = lambda t: " ".join(t.replace(":", ".").lower().split())
+    return same(original) == same(replacement)
+
+
+TENSE_RX = re.compile(r"\btense\b", re.I)
+
+
 def style_only(paragraph: str, start: int, end: int, replacement: str) -> bool:
-    """Not a correction to show: punctuation already there, or commas only."""
+    """Not a correction to show: punctuation already there, commas only, or
+    a colon made a full stop (G.19)."""
     return (already_there(paragraph, start, end, replacement)
-            or commas_only(paragraph, start, end, replacement))
+            or commas_only(paragraph, start, end, replacement)
+            or colon_to_stop(paragraph, start, end, replacement))
 
 
 def keep(paragraph: str, start: int, end: int, replacement: str,
@@ -174,6 +192,8 @@ def parse(reply: str, paragraphs: List[str], is_known: Callable[[str], bool],
     out: Dict[int, List[Dict[str, Any]]] = {}
     for m in _LINE.finditer(reply or ""):
         original, corrected, why = m.group(1).strip(), m.group(2).strip(), (m.group(3) or "")
+        if TENSE_RX.search(why):
+            continue                                  # G.19: tense is not asked for (P.5)
         for n, para in enumerate(paragraphs):
             at = para.find(original)
             if at < 0:

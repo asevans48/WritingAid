@@ -17,9 +17,14 @@ always shown, even with no novellas::
 * **Right-click a manuscript:** every entry of its old tab's menu
   (critique, project critique, continuity across novellas, rename, turn
   main into a novella, description, move main chapters, drop novella, new
-  novella).
+  novella), **Kind ▸** (G.1, ``manuscript_kind_ui``), **▶ Add a video…**
+  (S.1, ``chapter_video_ui``) and **Order in the series…** (G.16,
+  ``book_order_ui``). Each manuscript's
+  rows, hovers and menu are in its own kind's words.
 * **Right-click a chapter:** the chapter menu as it was, plus **Move to ▸**
-  (each other manuscript, and "＋ A new novella…") and **▶ Add a video…**
+  (each other manuscript, and "＋ A new novella…"), **Adapted from ▸** in a
+  hybrid project (G.2, ``adapted_from_ui``), **Adapt into ▸** (G.14,
+  ``adaptation_ui``) and **▶ Add a video…**
   (F.10, ``video_studio/chapter_video_ui.py``). A chapter with a video shows
   ▶ in the second column.
 * **Drag and drop:** a chapter dragged within its manuscript is reordered
@@ -102,6 +107,12 @@ RENAME = "Rename…"
 CHAPTER_WORD = "chapter"                 # decision 18: a Novel's word (F.1: shown through _say)
 
 
+def _own_words(project: Any, scope: Optional[str]):
+    """Inside, the words and minutes are manuscript ``scope``'s (G.1)."""
+    from src.models import project_kind as pk
+    return pk.as_manuscript(project, scope)
+
+
 def _say(text: str, project: Any = None) -> str:
     """The text with the project's words (F.1); a Novel's is unchanged."""
     from src.models.project_kind import say
@@ -149,6 +160,9 @@ def add_move_menu(manuscript_editor: Any, menu: QMenu) -> None:
         if tree is not None:
             tree.fill_move_menu(menu)
             tree.rename_in_place(menu)
+            from src.ui import adapted_from_ui; adapted_from_ui.add_to_chapter_menu(tree, menu)  # G.2
+            from src.ui import adaptation_ui; adaptation_ui.add_to_chapter_menu(tree, menu)  # G.14
+            from src.ui import transcript_ui; transcript_ui.add_to_chapter_menu(tree, menu)  # G.8
     except Exception as e:                       # the menu still opens
         print(f"[manuscript tree] no Move to: {e}")
 
@@ -476,60 +490,66 @@ class ManuscriptTree(QTreeWidget):
             current = None
             open_id = me._current_chapter_id
             videos = _video_marks(project)       # F.10: ▶ on a chapter with a video
+            from src.ui import adapted_from_ui       # G.2: Adapted from / as, and the note
+            adapted = adapted_from_ui.tree_notes(project)
             for scope, ms in manuscripts:
-                is_active = scope == active
-                if scope is None:
-                    name = f"📖 {getattr(ms, 'title', '') or _say('Main Manuscript', project)}"
-                    sp = None
-                else:
-                    sp = project.get_subproject(scope)
-                    name = f"📘 {sp.name if sp else scope}"
-                rows = (self._list_rows() if is_active
-                        else [(c.id, f"{c.number}. {c.title}") for c in ms.chapters])
-                top = QTreeWidgetItem([name, str(len(rows))])
-                top.setData(0, KIND, MS)
-                top.setData(0, SCOPE, scope or "")
-                top.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
-                             | Qt.ItemFlag.ItemIsDropEnabled)
-                top.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-                words = sum(getattr(c, "word_count", 0) or 0 for c in ms.chapters)
-                from src.data import runtime                 # F.4: spoken words, for a script
-                words = runtime.tree_words(project, ms.chapters, words)
-                tip = _say(f"{'Main manuscript' if scope is None else (sp.kind.capitalize() if sp else 'Novella')}"
-                           f" — {len(ms.chapters)} chapter(s), {words:,} words", project)
-                from src.data import runtime                 # F.3: ", about 1 h 3 min" ("" for a Novel)
-                tip += runtime.tree_part(project, ms.chapters)
-                if sp is not None and sp.description:
-                    tip += f"\n\n{sp.description}"
-                tip += _say("\n\nClick to open · right-click for more", project)
-                for col in (0, 1):
-                    top.setToolTip(col, tip)
-                f = top.font(0)
-                f.setBold(True)
-                top.setFont(0, f)
-                for cid, text in rows:
-                    n_videos = videos.get(cid, 0)
-                    child = QTreeWidgetItem([text, "▶" if n_videos else ""])
-                    child.setData(0, KIND, CH)
-                    child.setData(0, SCOPE, scope or "")
-                    child.setData(0, CHAPTER, cid)
-                    child.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
-                                   | Qt.ItemFlag.ItemIsDragEnabled | Qt.ItemFlag.ItemIsEditable)
-                    child.setToolTip(0, f"{text}{runtime.chapter_part(project, ms.chapters, cid)}"
-                                        "\n\nClick to open · double-click or F2 to "
-                                        "rename · drag to move · right-click for more")
-                    if n_videos:
-                        tip_v = (f"▶ {n_videos} video{'s' if n_videos != 1 else ''} in the "
-                                 "Studio · right-click ▸ ▶ Video to open")
-                        child.setToolTip(0, child.toolTip(0) + "\n" + tip_v)
-                        child.setToolTip(1, tip_v)
-                    top.addChild(child)
-                    if is_active and cid == open_id:
-                        current = child
-                self.addTopLevelItem(top)
-                top.setExpanded(is_active or scope in self._expanded)
-                if is_active and current is None:
-                    current = top
+                with _own_words(project, scope):   # G.1: each manuscript's own kind
+                    is_active = scope == active
+                    if scope is None:
+                        name = f"📖 {getattr(ms, 'title', '') or _say('Main Manuscript', project)}"
+                        sp = None
+                    else:
+                        sp = project.get_subproject(scope)
+                        name = f"📘 {sp.name if sp else scope}"
+                    rows = (self._list_rows() if is_active
+                            else [(c.id, f"{c.number}. {c.title}") for c in ms.chapters])
+                    top = QTreeWidgetItem([name, str(len(rows))])
+                    top.setData(0, KIND, MS)
+                    top.setData(0, SCOPE, scope or "")
+                    top.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
+                                 | Qt.ItemFlag.ItemIsDropEnabled)
+                    top.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                    words = sum(getattr(c, "word_count", 0) or 0 for c in ms.chapters)
+                    from src.data import runtime                 # F.4: spoken words, for a script
+                    words = runtime.tree_words(project, ms.chapters, words)
+                    tip = _say(f"{'Main manuscript' if scope is None else (sp.kind.capitalize() if sp else 'Novella')}"
+                               f" — {len(ms.chapters)} chapter(s), {words:,} words", project)
+                    from src.data import runtime                 # F.3: ", about 1 h 3 min" ("" for a Novel)
+                    tip += runtime.tree_part(project, ms.chapters)
+                    from src.ui import manuscript_kind_ui     # G.1: "Podcast: its own kind"
+                    tip += manuscript_kind_ui.row_note(project, scope)
+                    if sp is not None and sp.description:
+                        tip += f"\n\n{sp.description}"
+                    tip += _say("\n\nClick to open · right-click for more", project)
+                    for col in (0, 1):
+                        top.setToolTip(col, tip)
+                    f = top.font(0)
+                    f.setBold(True)
+                    top.setFont(0, f)
+                    for cid, text in rows:
+                        n_videos = videos.get(cid, 0)
+                        child = QTreeWidgetItem([text, "▶" if n_videos else ""])
+                        child.setData(0, KIND, CH)
+                        child.setData(0, SCOPE, scope or "")
+                        child.setData(0, CHAPTER, cid)
+                        child.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
+                                       | Qt.ItemFlag.ItemIsDragEnabled | Qt.ItemFlag.ItemIsEditable)
+                        child.setToolTip(0, f"{text}{runtime.chapter_part(project, ms.chapters, cid)}"
+                                            "\n\nClick to open · double-click or F2 to "
+                                            "rename · drag to move · right-click for more"
+                                            + adapted.get(cid, ""))
+                        if n_videos:
+                            tip_v = (f"▶ {n_videos} video{'s' if n_videos != 1 else ''} in the "
+                                     "Studio · right-click ▸ ▶ Video to open")
+                            child.setToolTip(0, child.toolTip(0) + "\n" + tip_v)
+                            child.setToolTip(1, tip_v)
+                        top.addChild(child)
+                        if is_active and cid == open_id:
+                            current = child
+                    self.addTopLevelItem(top)
+                    top.setExpanded(is_active or scope in self._expanded)
+                    if is_active and current is None:
+                        current = top
             if project is not None and hasattr(project, "create_subproject"):
                 new = QTreeWidgetItem([_say(NEW_NOVELLA, project), ""])
                 new.setData(0, KIND, NEW)
@@ -682,7 +702,17 @@ class ManuscriptTree(QTreeWidget):
 
     def manuscript_menu(self, scope: Optional[str]):
         """Every entry of the manuscript tab's old right-click menu
-        (retired with the tab row in D.11), calling the same methods."""
+        (retired with the tab row in D.11), calling the same methods, in
+        that manuscript's own words (G.1), and Kind ▸."""
+        with _own_words(self.me.project, scope):
+            menu, actions = self._manuscript_menu(scope)
+        from src.models import project_kind as pk
+        if pk.mixed(self.me.project):            # its words already: not relabelled as it opens
+            for a in actions:
+                a.setData("own words")
+        return menu, actions
+
+    def _manuscript_menu(self, scope: Optional[str]):
         me, project = self.me, self.me.project
         menu = QMenu(self)
         actions: Dict[Any, Any] = {}
@@ -703,6 +733,11 @@ class ManuscriptTree(QTreeWidget):
         menu.addSeparator()
         a = menu.addAction("Rename…")
         actions[a] = lambda: me._rename_subproject(scope)
+        from src.ui import manuscript_kind_ui            # G.1: Kind ▸ (its own, or the project's)
+        manuscript_kind_ui.add_kind_menu(self, menu, scope)
+        from src.ui.video_studio import chapter_video_ui   # S.1: ▶ Add a video… / ▶ Video ▸
+        chapter_video_ui.add_to_manuscript_menu(self, menu, scope)
+        from src.ui import book_order_ui; book_order_ui.add_to_manuscript_menu(self, menu, scope, actions)  # G.16
         if scope is None and project.get_main_manuscript().chapters:
             a = menu.addAction(_say("Turn main manuscript into a novella…", project))
             actions[a] = me._turn_main_into_novella
@@ -723,6 +758,7 @@ class ManuscriptTree(QTreeWidget):
             a = menu.addAction(_say(self.undo_menu_text(), project))
             actions[a] = self.undo_last
         menu.addSeparator()
+        from src.ui import transcript_ui; transcript_ui.add_to_manuscript_menu(self, menu, scope, actions)  # G.8
         a = menu.addAction(_say(NEW_NOVELLA, project))
         actions[a] = me._create_subproject
         return menu, actions

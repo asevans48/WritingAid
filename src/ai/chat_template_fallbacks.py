@@ -79,9 +79,9 @@ def _detect_family(model_id: str) -> str:
     if not model_id:
         return ""
     lower = model_id.lower()
-    # Cydonia is a Mistral fine-tune; explicitly handle it ahead of
+    # Cydonia and Skyfall (C.1) are Mistral fine-tunes; handle them ahead of
     # generic substrings so we don't mistake it for anything else.
-    if "cydonia" in lower or "mistral" in lower or "mixtral" in lower:
+    if "cydonia" in lower or "skyfall" in lower or "mistral" in lower or "mixtral" in lower:
         return "mistral"
     if "qwen" in lower:
         return "qwen"

@@ -1,0 +1,409 @@
+{
+ "about": "Cross-format cases (G.12), written for the benchmark on 28 November 2026 by the session that wrote the checks. 'pair': a novel's chapter and an episode adapted from it (Adapted from), the episode telling one fact differently ('expect': the words in the episode) or retelling the same facts ('expect': null). 'kind' says what differs: a number, date, season, time of day or name (the check without a model reads these) or a fact (only a model can). 'spoiler': a novel whose last chapter reveals a fact and a season whose second episode states it; 'dates' are the parts' publish dates; 'expect' the episode's words that give it away, or null.",
+ "cases": [
+  {
+   "id": "ships",
+   "type": "pair",
+   "kind": "number",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Three ships sailed out of Greywater at dawn. Mara watched them from the end of the pier until the last sail was gone."
+   ],
+   "episode": [
+    "HOST: Four ships sailed out of Greywater at dawn, and Mara watched them from the end of the pier."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "Four ships",
+   "note": "how many ships"
+  },
+  {
+   "id": "crew",
+   "type": "pair",
+   "kind": "number",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The Heron carried twelve men and a boy. Captain Vell counted them aboard himself before she cast off."
+   ],
+   "episode": [
+    "HOST: The Heron carried nine men and a boy. Captain Vell counted them aboard before she cast off."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "nine men",
+   "note": "how many crew"
+  },
+  {
+   "id": "year",
+   "type": "pair",
+   "kind": "date",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The lighthouse was lit for the last time in 1962. After that the keeper's cottage stood empty on the point."
+   ],
+   "episode": [
+    "HOST: The lighthouse was lit for the last time in 1958, and the keeper's cottage stood empty after that."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "1958",
+   "note": "the year the light went out"
+  },
+  {
+   "id": "month",
+   "type": "pair",
+   "kind": "date",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The flood came in November and took the lower street with it. Mara's mother lost the shop that winter."
+   ],
+   "episode": [
+    "HOST: The flood came in March and took the lower street with it, and Mara's mother lost the shop."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "March",
+   "note": "the month of the flood"
+  },
+  {
+   "id": "season",
+   "type": "pair",
+   "kind": "season",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "They buried the old captain in the spring, when the gorse was out on the cliff path above the harbour."
+   ],
+   "episode": [
+    "HOST: They buried the old captain in the autumn, up on the cliff path above the harbour."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "autumn",
+   "note": "the season of the funeral"
+  },
+  {
+   "id": "dawn",
+   "type": "pair",
+   "kind": "time of day",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The storm broke at dusk. By the time the lamps were lit, the harbour wall had already gone under."
+   ],
+   "episode": [
+    "HOST: The storm broke at dawn. The harbour wall had already gone under when the lamps were lit."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "dawn",
+   "note": "the time the storm broke"
+  },
+  {
+   "id": "weekday",
+   "type": "pair",
+   "kind": "date",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The auction was on a Tuesday. Half the town came to watch the Heron sold for less than her nets were worth."
+   ],
+   "episode": [
+    "HOST: The auction was on a Friday, and half the town came to watch the Heron sold for less than her nets."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "Friday",
+   "note": "the day of the auction"
+  },
+  {
+   "id": "vell",
+   "type": "pair",
+   "kind": "name",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Captain Vell kept the logbook in a tin box under his bunk. Nobody else aboard knew where Vell kept the key."
+   ],
+   "episode": [
+    "HOST: Captain Velk kept the logbook in a tin box under his bunk, and nobody else aboard knew where the key was."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "Velk",
+   "note": "the captain's name spelt differently"
+  },
+  {
+   "id": "greywater",
+   "type": "pair",
+   "kind": "name",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The road into Greywater ran along the cliff, and in winter the carts went the long way round by the mill."
+   ],
+   "episode": [
+    "HOST: The road into Graywater ran along the cliff, and in winter the carts went round by the mill."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "Graywater",
+   "note": "the town's name spelt differently"
+  },
+  {
+   "id": "eyes",
+   "type": "pair",
+   "kind": "fact",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Mara had her father's eyes, grey as the sea in February, and she hated anyone saying so."
+   ],
+   "episode": [
+    "HOST: Mara had her father's eyes, a deep brown, and she hated anyone saying so."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "a deep brown",
+   "note": "the colour of her eyes (only a model can read it)"
+  },
+  {
+   "id": "arm",
+   "type": "pair",
+   "kind": "fact",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Tobias broke his left arm on the ladder that night and wore it in a sling until the herring came."
+   ],
+   "episode": [
+    "HOST: Tobias broke his leg on the ladder that night, and he was on crutches until the herring came."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": "Tobias broke his leg",
+   "note": "which bone he broke (only a model can read it)"
+  },
+  {
+   "id": "same",
+   "type": "pair",
+   "kind": null,
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Three ships sailed out of Greywater at dawn. Mara watched them from the end of the pier until the last sail was gone."
+   ],
+   "episode": [
+    "HOST: Three ships sailed out of Greywater at dawn. Mara watched them from the end of the pier until the last sail was gone."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": null,
+   "note": "the same words"
+  },
+  {
+   "id": "other-words",
+   "type": "pair",
+   "kind": null,
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The flood came in November and took the lower street with it. Mara's mother lost the shop that winter."
+   ],
+   "episode": [
+    "HOST: It was November when the water came. The lower street went under, and with it Mara's mother's shop."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": null,
+   "note": "the same facts in other words"
+  },
+  {
+   "id": "reordered",
+   "type": "pair",
+   "kind": null,
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The storm broke at dusk. By the time the lamps were lit, the harbour wall had already gone under."
+   ],
+   "episode": [
+    "HOST: When the lamps were lit the harbour wall was already under water. The storm had broken at dusk."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": null,
+   "note": "the same facts in another order"
+  },
+  {
+   "id": "condensed",
+   "type": "pair",
+   "kind": null,
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "The Heron carried twelve men and a boy. Captain Vell counted them aboard himself before she cast off, and the tide turned an hour later."
+   ],
+   "episode": [
+    "HOST: Twelve men and a boy, counted aboard by Captain Vell himself."
+   ],
+   "adapted": [
+    [
+     0,
+     1
+    ]
+   ],
+   "expect": null,
+   "note": "shorter, the same facts"
+  },
+  {
+   "id": "daughter",
+   "type": "spoiler",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Mara walked the cliff path alone and thought about the auction.",
+    "Tobias told her the truth on the steps of the chapel. Mara was the captain's daughter, and had been all along."
+   ],
+   "episode": [
+    "HOST: Welcome back to The Fall. Tonight, the harbour and the auction.",
+    "HOST: Mara, the captain's daughter, walked down to the harbour that night."
+   ],
+   "dates": {
+    "novel": [
+     "2026-01-01",
+     "2026-02-01",
+     "2026-03-03"
+    ],
+    "episode": [
+     "2026-01-05",
+     "2026-01-12"
+    ]
+   },
+   "expect": "Mara, the captain's daughter, walked down to the harbour that night.",
+   "note": "the reveal, out two months early"
+  },
+  {
+   "id": "daughter-plain",
+   "type": "spoiler",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Mara walked the cliff path alone and thought about the auction.",
+    "Tobias told her the truth on the steps of the chapel. Mara was the captain's daughter, and had been all along."
+   ],
+   "episode": [
+    "HOST: Welcome back to The Fall. Tonight, the harbour and the auction.",
+    "HOST: Everyone in Greywater would learn that Mara was the captain's daughter."
+   ],
+   "dates": {
+    "novel": [
+     "2026-01-01",
+     "2026-02-01",
+     "2026-03-03"
+    ],
+    "episode": [
+     "2026-01-05",
+     "2026-02-20"
+    ]
+   },
+   "expect": "Everyone in Greywater would learn that Mara was the captain's daughter.",
+   "note": "the reveal, out two weeks early"
+  },
+  {
+   "id": "after",
+   "type": "spoiler",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Mara walked the cliff path alone and thought about the auction.",
+    "Tobias told her the truth on the steps of the chapel. Mara was the captain's daughter, and had been all along."
+   ],
+   "episode": [
+    "HOST: Welcome back to The Fall. Tonight, the harbour and the auction.",
+    "HOST: Mara, the captain's daughter, walked down to the harbour that night."
+   ],
+   "dates": {
+    "novel": [
+     "2026-01-01",
+     "2026-02-01",
+     "2026-03-03"
+    ],
+    "episode": [
+     "2026-03-05",
+     "2026-03-12"
+    ]
+   },
+   "expect": null,
+   "note": "the episode comes out after the reveal: not a spoiler"
+  },
+  {
+   "id": "no-mention",
+   "type": "spoiler",
+   "novel": [
+    "The harbour at Greywater was quiet that week. Tobias mended nets by the wall and talked to nobody, and the gulls fought over what the boats brought in.",
+    "Mara walked the cliff path alone and thought about the auction.",
+    "Tobias told her the truth on the steps of the chapel. Mara was the captain's daughter, and had been all along."
+   ],
+   "episode": [
+    "HOST: Welcome back to The Fall. Tonight, the harbour and the auction.",
+    "HOST: Mara walked down to the harbour that night and said nothing to anyone."
+   ],
+   "dates": {
+    "novel": [
+     "2026-01-01",
+     "2026-02-01",
+     "2026-03-03"
+    ],
+    "episode": [
+     "2026-01-05",
+     "2026-01-12"
+    ]
+   },
+   "expect": null,
+   "note": "the episode does not tell it"
+  }
+ ]
+}

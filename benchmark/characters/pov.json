@@ -1,0 +1,724 @@
+{
+ "about": "Short passages written for C.5's Whose head? (28 Nov 2026, by the build session, before anything was scored; the session knew the scan's rule, so the scan's figure is likely generous). Each paragraph is marked with whose head the narration is in (NARRATOR for an all-knowing narrator); 'pov' is the point of view as the writer planned it ('' when not set); 'slips' are the planted ones, with the words. Third person close (13, 11 slips in 10), first person (4, 2 slips), all-knowing (3). Read by scripts/score_character_tests.py --test pov.",
+ "passages": [
+  {
+   "id": "pier-1",
+   "person": "third",
+   "pov": "Mara",
+   "characters": [
+    "Mara",
+    "Jonah"
+   ],
+   "paragraphs": [
+    {
+     "text": "Mara stood at the end of the pier and watched the water go black. Her hands would not stop shaking.",
+     "head": "Mara"
+    },
+    {
+     "text": "Jonah came up behind her with the lantern. \"You'll freeze out here,\" he said.",
+     "head": "Mara"
+    },
+    {
+     "text": "She did not turn. She thought of the boat, of the rope she had left loose, and said nothing.",
+     "head": "Mara"
+    },
+    {
+     "text": "Jonah wondered whether she had seen the letter he had hidden in the tackle box.",
+     "head": "Jonah"
+    },
+    {
+     "text": "\"Come inside,\" he said again, softer now.",
+     "head": "Mara"
+    }
+   ],
+   "slips": [
+    {
+     "para": 4,
+     "who": "Jonah",
+     "quote": "Jonah wondered whether she had seen the letter"
+    }
+   ]
+  },
+  {
+   "id": "kitchen-1",
+   "person": "third",
+   "pov": "Elena",
+   "characters": [
+    "Elena",
+    "Tom"
+   ],
+   "paragraphs": [
+    {
+     "text": "Elena counted the plates twice before she let herself sit down.",
+     "head": "Elena"
+    },
+    {
+     "text": "Tom was already at the table, turning his fork over and over. \"Your mother called,\" he said.",
+     "head": "Elena"
+    },
+    {
+     "text": "She felt the old knot tighten under her ribs. \"And?\"",
+     "head": "Elena"
+    },
+    {
+     "text": "\"And nothing. She wants us for Christmas.\"",
+     "head": "Elena"
+    },
+    {
+     "text": "Tom's stomach turned at the thought of another week in that cold house, but he kept his face still.",
+     "head": "Tom"
+    }
+   ],
+   "slips": [
+    {
+     "para": 5,
+     "who": "Tom",
+     "quote": "Tom's stomach turned at the thought of another week in that cold house"
+    }
+   ]
+  },
+  {
+   "id": "station-1",
+   "person": "third",
+   "pov": "Priya",
+   "characters": [
+    "Priya",
+    "Dev"
+   ],
+   "paragraphs": [
+    {
+     "text": "The last train had gone. Priya read the board again as if it might change its mind.",
+     "head": "Priya"
+    },
+    {
+     "text": "Dev sat on the bench with his collar up, watching her.",
+     "head": "Priya"
+    },
+    {
+     "text": "\"We could walk,\" she said.",
+     "head": "Priya"
+    },
+    {
+     "text": "\"It's eleven miles.\"",
+     "head": "Priya"
+    },
+    {
+     "text": "Privately, Dev thought she had planned this, that she had wanted to miss it all along.",
+     "head": "Dev"
+    },
+    {
+     "text": "She sat down beside him. The wind came along the platform and she leaned into his shoulder without meaning to.",
+     "head": "Priya"
+    }
+   ],
+   "slips": [
+    {
+     "para": 5,
+     "who": "Dev",
+     "quote": "Dev thought she had planned this"
+    }
+   ]
+  },
+  {
+   "id": "orchard-1",
+   "person": "third",
+   "pov": "Wren",
+   "characters": [
+    "Wren",
+    "Hollis"
+   ],
+   "paragraphs": [
+    {
+     "text": "Wren found Hollis in the orchard, among the windfalls, a basket at his feet.",
+     "head": "Wren"
+    },
+    {
+     "text": "\"They're all bruised,\" he said, holding one up.",
+     "head": "Wren"
+    },
+    {
+     "text": "She could see he was tired; his shoulders had that slope she knew from winter.",
+     "head": "Wren"
+    },
+    {
+     "text": "\"Leave them for the wasps,\" she said.",
+     "head": "Wren"
+    },
+    {
+     "text": "Hollis remembered the summer her father planted these trees, the two of them hauling water up from the stream in buckets.",
+     "head": "Hollis"
+    },
+    {
+     "text": "He set the basket down. \"No. I'll make cider.\"",
+     "head": "Wren"
+    }
+   ],
+   "slips": [
+    {
+     "para": 5,
+     "who": "Hollis",
+     "quote": "Hollis remembered the summer her father planted these trees"
+    }
+   ]
+  },
+  {
+   "id": "office-1",
+   "person": "third",
+   "pov": "Ada",
+   "characters": [
+    "Ada",
+    "Marcus"
+   ],
+   "paragraphs": [
+    {
+     "text": "The meeting had gone on an hour too long. Ada watched the clock over the door.",
+     "head": "Ada"
+    },
+    {
+     "text": "Marcus was talking about margins again, his voice flat and steady.",
+     "head": "Ada"
+    },
+    {
+     "text": "She could tell Marcus felt the room slipping away from him; he had started to repeat himself.",
+     "head": "Ada"
+    },
+    {
+     "text": "\"Let's take five,\" she said, and stood before anyone could argue.",
+     "head": "Ada"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "market-1",
+   "person": "third",
+   "pov": "Kofi",
+   "characters": [
+    "Kofi",
+    "Sade"
+   ],
+   "paragraphs": [
+    {
+     "text": "Kofi had the stall up by six, the awning snapping in the wind.",
+     "head": "Kofi"
+    },
+    {
+     "text": "Sade arrived late with the coffee and no apology.",
+     "head": "Kofi"
+    },
+    {
+     "text": "\"Busy?\" she asked.",
+     "head": "Kofi"
+    },
+    {
+     "text": "\"Not yet.\" He took the cup. It was too sweet, the way she always made it.",
+     "head": "Kofi"
+    },
+    {
+     "text": "She had lain awake half the night rehearsing how to tell him she was leaving for Accra, and now the words would not come.",
+     "head": "Sade"
+    },
+    {
+     "text": "Kofi began to set out the oranges, one pyramid at a time.",
+     "head": "Kofi"
+    }
+   ],
+   "slips": [
+    {
+     "para": 5,
+     "who": "Sade",
+     "quote": "She had lain awake half the night rehearsing how to tell him she was leaving for Accra"
+    }
+   ]
+  },
+  {
+   "id": "forge-1",
+   "person": "third",
+   "pov": "Nell",
+   "characters": [
+    "Nell",
+    "Garrick"
+   ],
+   "paragraphs": [
+    {
+     "text": "The forge was cold when Nell came down. Garrick had not lit it.",
+     "head": "Nell"
+    },
+    {
+     "text": "She found him at the bench, sharpening nothing, the whetstone going round and round.",
+     "head": "Nell"
+    },
+    {
+     "text": "\"You'll wear it to a nail,\" she said.",
+     "head": "Nell"
+    },
+    {
+     "text": "Garrick knew she would leave with the spring caravan, and that he would not ask her to stay.",
+     "head": "Garrick"
+    },
+    {
+     "text": "Nell took the bellows down from the hook and began, herself, to bring the fire up.",
+     "head": "Nell"
+    },
+    {
+     "text": "Garrick feared the quiet that would come after more than he feared the road.",
+     "head": "Garrick"
+    }
+   ],
+   "slips": [
+    {
+     "para": 4,
+     "who": "Garrick",
+     "quote": "Garrick knew she would leave with the spring caravan"
+    },
+    {
+     "para": 6,
+     "who": "Garrick",
+     "quote": "Garrick feared the quiet that would come after"
+    }
+   ]
+  },
+  {
+   "id": "hospital-1",
+   "person": "third",
+   "pov": "Ines",
+   "characters": [
+    "Ines",
+    "Rafael"
+   ],
+   "paragraphs": [
+    {
+     "text": "The corridor smelled of bleach and old flowers. Ines walked it twice before she went in.",
+     "head": "Ines"
+    },
+    {
+     "text": "Rafael was sitting up, which surprised her. He had the newspaper open at the crossword.",
+     "head": "Ines"
+    },
+    {
+     "text": "\"Seven letters, to forgive,\" he said without looking up.",
+     "head": "Ines"
+    },
+    {
+     "text": "She sat in the chair by the window. \"Absolve.\"",
+     "head": "Ines"
+    },
+    {
+     "text": "He had not expected her to come, and the relief of it made his eyes sting; he bent closer to the paper so she would not see.",
+     "head": "Rafael"
+    },
+    {
+     "text": "\"It fits,\" he said.",
+     "head": "Ines"
+    }
+   ],
+   "slips": [
+    {
+     "para": 5,
+     "who": "Rafael",
+     "quote": "He had not expected her to come, and the relief of it made his eyes sting"
+    }
+   ]
+  },
+  {
+   "id": "boat-1",
+   "person": "third",
+   "pov": "June",
+   "characters": [
+    "June",
+    "Harlan"
+   ],
+   "paragraphs": [
+    {
+     "text": "June held the tiller while Harlan worked the sheet, and the boat heeled over hard.",
+     "head": "June"
+    },
+    {
+     "text": "\"Ease off!\" she shouted.",
+     "head": "June"
+    },
+    {
+     "text": "He did, too late. Water came over the side and filled her boots.",
+     "head": "June"
+    },
+    {
+     "text": "Harlan suspected she had steered into the gust on purpose, to prove a point to him.",
+     "head": "Harlan"
+    },
+    {
+     "text": "June laughed, and bailed with her cupped hands, and did not care.",
+     "head": "June"
+    }
+   ],
+   "slips": [
+    {
+     "para": 4,
+     "who": "Harlan",
+     "quote": "Harlan suspected she had steered into the gust on purpose"
+    }
+   ]
+  },
+  {
+   "id": "attic-1",
+   "person": "third",
+   "pov": "Bea",
+   "characters": [
+    "Bea",
+    "Otto"
+   ],
+   "paragraphs": [
+    {
+     "text": "The attic was full of her grandmother's things, and Bea had promised to be ruthless.",
+     "head": "Bea"
+    },
+    {
+     "text": "Otto held up a hatbox. \"Keep or go?\"",
+     "head": "Bea"
+    },
+    {
+     "text": "\"Go.\"",
+     "head": "Bea"
+    },
+    {
+     "text": "He opened it anyway. Inside was a photograph of a young woman on a bicycle, laughing.",
+     "head": "Bea"
+    },
+    {
+     "text": "Otto's heart gave a strange lurch; he was sure he had seen that face before, in his own mother's album.",
+     "head": "Otto"
+    },
+    {
+     "text": "Bea took the picture from him and turned it over. On the back, in pencil: 1953.",
+     "head": "Bea"
+    }
+   ],
+   "slips": [
+    {
+     "para": 5,
+     "who": "Otto",
+     "quote": "Otto's heart gave a strange lurch"
+    }
+   ]
+  },
+  {
+   "id": "slipway-1",
+   "person": "third",
+   "pov": "Jonah",
+   "characters": [
+    "Jonah",
+    "Mara"
+   ],
+   "paragraphs": [
+    {
+     "text": "Jonah mended nets on the slipway while the tide came in around his boots.",
+     "head": "Jonah"
+    },
+    {
+     "text": "Mara came down the steps with two mugs. She handed him one without a word.",
+     "head": "Jonah"
+    },
+    {
+     "text": "He thought she looked thinner. He did not say so.",
+     "head": "Jonah"
+    },
+    {
+     "text": "Mara wished she could tell him about the money, but the words stuck.",
+     "head": "Mara"
+    },
+    {
+     "text": "\"Good catch?\" she asked.",
+     "head": "Jonah"
+    },
+    {
+     "text": "\"Good enough.\"",
+     "head": "Jonah"
+    }
+   ],
+   "slips": [
+    {
+     "para": 4,
+     "who": "Mara",
+     "quote": "Mara wished she could tell him about the money"
+    }
+   ]
+  },
+  {
+   "id": "garden-1",
+   "person": "third",
+   "pov": "Tom",
+   "characters": [
+    "Tom",
+    "Elena"
+   ],
+   "paragraphs": [
+    {
+     "text": "Tom dug the bed over twice, the way his father had taught him.",
+     "head": "Tom"
+    },
+    {
+     "text": "Elena watched from the kitchen window. When he looked up she raised a hand.",
+     "head": "Tom"
+    },
+    {
+     "text": "He could see Elena hoped he would come in; she had the kettle in her hand already.",
+     "head": "Tom"
+    },
+    {
+     "text": "He drove the spade in once more and left it standing.",
+     "head": "Tom"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "lighthouse-1",
+   "person": "third",
+   "pov": "Hollis",
+   "characters": [
+    "Hollis",
+    "Wren"
+   ],
+   "paragraphs": [
+    {
+     "text": "The lamp needed trimming. Hollis climbed the stairs slowly, counting them as he always did.",
+     "head": "Hollis"
+    },
+    {
+     "text": "At the top he found Wren already there, the glass polished, the wick cut square.",
+     "head": "Hollis"
+    },
+    {
+     "text": "\"Couldn't sleep,\" she said.",
+     "head": "Hollis"
+    },
+    {
+     "text": "He sat on the iron step and felt every one of his years in his knees.",
+     "head": "Hollis"
+    },
+    {
+     "text": "Below them the sea went on with its business.",
+     "head": "Hollis"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "first-1",
+   "person": "first",
+   "pov": "Mara",
+   "characters": [
+    "Mara",
+    "Jonah"
+   ],
+   "paragraphs": [
+    {
+     "text": "I left the boat on the shingle and walked up to the house.",
+     "head": "Mara"
+    },
+    {
+     "text": "Jonah was at the door. He looked at my hands, then at my face.",
+     "head": "Mara"
+    },
+    {
+     "text": "\"You're bleeding,\" he said.",
+     "head": "Mara"
+    },
+    {
+     "text": "I told him it was nothing, a hook, and pushed past him into the warm.",
+     "head": "Mara"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "first-2",
+   "person": "first",
+   "pov": "Priya",
+   "characters": [
+    "Priya",
+    "Dev"
+   ],
+   "paragraphs": [
+    {
+     "text": "I had never liked the station at night. The lights buzzed and the benches were wet.",
+     "head": "Priya"
+    },
+    {
+     "text": "Dev came in from the rain, shaking his umbrella.",
+     "head": "Priya"
+    },
+    {
+     "text": "Dev wondered if I had been crying, and decided not to ask.",
+     "head": "Dev"
+    },
+    {
+     "text": "\"Train's late,\" I said.",
+     "head": "Priya"
+    },
+    {
+     "text": "\"It always is.\"",
+     "head": "Priya"
+    }
+   ],
+   "slips": [
+    {
+     "para": 3,
+     "who": "Dev",
+     "quote": "Dev wondered if I had been crying"
+    }
+   ]
+  },
+  {
+   "id": "first-3",
+   "person": "first",
+   "pov": "Nell",
+   "characters": [
+    "Nell",
+    "Garrick"
+   ],
+   "paragraphs": [
+    {
+     "text": "I kept the forge going through the night because Garrick could not.",
+     "head": "Nell"
+    },
+    {
+     "text": "He sat by the door and watched me work.",
+     "head": "Nell"
+    },
+    {
+     "text": "Inside, he was certain the guild would take the shop from us by the summer, and he hated himself for not telling me.",
+     "head": "Garrick"
+    },
+    {
+     "text": "I hammered the last nail and held it up for him to see.",
+     "head": "Nell"
+    }
+   ],
+   "slips": [
+    {
+     "para": 3,
+     "who": "Garrick",
+     "quote": "he was certain the guild would take the shop from us by the summer"
+    }
+   ]
+  },
+  {
+   "id": "first-4",
+   "person": "first",
+   "pov": "Ines",
+   "characters": [
+    "Ines",
+    "Rafael"
+   ],
+   "paragraphs": [
+    {
+     "text": "My brother's room was exactly as he had left it. I stood in the doorway a long time.",
+     "head": "Ines"
+    },
+    {
+     "text": "Rafael came up the stairs behind me. \"You don't have to do this today.\"",
+     "head": "Ines"
+    },
+    {
+     "text": "I knew I did. If I waited, I would never do it at all.",
+     "head": "Ines"
+    },
+    {
+     "text": "\"Hand me a box,\" I said.",
+     "head": "Ines"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "allknowing-1",
+   "person": "omniscient",
+   "pov": "",
+   "characters": [
+    "Kofi",
+    "Sade",
+    "Ama"
+   ],
+   "paragraphs": [
+    {
+     "text": "The market woke the way it always had, long before the town did.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Kofi, setting out his oranges, thought of nothing but the weather.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Across the square, Sade counted her money and knew it would not be enough.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "And old Ama, who had sold fish in that corner for forty years, watched them both and understood more than either of them would have liked.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "None of them noticed the man in the grey coat until much later.",
+     "head": "NARRATOR"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "allknowing-2",
+   "person": "omniscient",
+   "pov": "",
+   "characters": [
+    "Bea",
+    "Otto",
+    "Mrs. Hale"
+   ],
+   "paragraphs": [
+    {
+     "text": "It was the kind of village where everyone knew everyone's business, and most of it was wrong.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Bea believed the new vicar was a widower. He was not.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Otto believed Bea was in love with the vicar. She was not, though she would be by spring.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Mrs. Hale, at the post office, believed nothing she had not read on a postcard, and so she was the best informed of all.",
+     "head": "NARRATOR"
+    }
+   ],
+   "slips": []
+  },
+  {
+   "id": "allknowing-3",
+   "person": "omniscient",
+   "pov": "",
+   "characters": [
+    "June",
+    "Harlan"
+   ],
+   "paragraphs": [
+    {
+     "text": "The storm came in from the west at four o'clock, as the forecast had said it would, though nobody on the island had listened.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "June, at the harbour, felt it first as a change in the light and hurried to double the lines.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Harlan, up at the farm, felt it as an ache in his old wound and went on mending the fence.",
+     "head": "NARRATOR"
+    },
+    {
+     "text": "Neither would remember, later, what they had been thinking when the lights went out.",
+     "head": "NARRATOR"
+    }
+   ],
+   "slips": []
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-28",
+ "cross": {
+  "rules": {
+   "planted": 11,
+   "readable": 9,
+   "found": 8,
+   "flags": 8,
+   "right": 8,
+   "controls": 4,
+   "control_flags": 0,
+   "missed": [
+    "weekday (the day of the auction)"
+   ],
+   "wrong": [],
+   "words": 74,
+   "clean_per_1000": 0.0
+  },
+  "scores_in_code": {
+   "right": 8,
+   "flags": 8,
+   "readable": 9,
+   "found": 8,
+   "control_flags": 0
+  },
+  "model": {
+   "planted": 11,
+   "caught": 8,
+   "controls": 4,
+   "control_notes": 0,
+   "other_notes": 6,
+   "missed": [
+    "month (the month of the flood)",
+    "vell (the captain's name spelt differently)",
+    "greywater (the town's name spelt differently)"
+   ],
+   "wrong": [],
+   "could_not_read": 0
+  },
+  "spoiler": {
+   "planted": 2,
+   "caught": 0,
+   "controls": 2,
+   "control_notes": 0,
+   "missed": [
+    "daughter (the reveal, out two months early)",
+    "daughter-plain (the reveal, out two weeks early)"
+   ],
+   "wrong": [],
+   "facts": 25
+  }
+ },
+ "model_name": "mlx-community/Cydonia-24B-v3.1-4bit"
+}

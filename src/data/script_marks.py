@@ -6,8 +6,14 @@ for a podcast, more than one voice. Both are plain text in the chapter
 import, and an older app shows them as ordinary lines:
 
 * **A cue** (not spoken): ``[KIND: text]`` on its own line or inside one,
-  KIND one of VISUAL, B-ROLL, MUSIC, SOUND, AD BREAK, NOTE (any case):
-  ``[B-ROLL: the pier at night, rain]``, ``[AD BREAK]``. A bracket followed
+  KIND one of VISUAL, B-ROLL, MUSIC, SOUND, AD BREAK, NOTE, and (G.3) TEXT
+  (on-screen text) and GFX (a graphic), and (G.6) BREAK (any case):
+  ``[B-ROLL: the pier at night, rain]``, ``[AD BREAK]``. **A break**
+  (``AD BREAK`` or ``BREAK``) may take a length (G.6): after the word,
+  ``[AD BREAK 60s]``, or as an item of its text, ``[AD BREAK: sponsor,
+  1:30]``, ``[BREAK: 30 s]``. The length counts beside the spoken minutes
+  ("24 min + 2 min of breaks") and moves every later time on by as much; a
+  break with no length counts nothing, as before. A bracket followed
   by ``(`` is a Markdown link, not a cue; a bracket whose first word is not
   a KIND word is left alone.
 * **A speaker:** a paragraph that starts with a speaker's name and a colon:
@@ -39,21 +45,46 @@ from typing import Any, Iterable, List, Optional, Sequence, Tuple
 
 from src.models import project_kind as pk
 
-CUE_KINDS = ("VISUAL", "B-ROLL", "MUSIC", "SOUND", "AD BREAK", "NOTE")
+CUE_KINDS = ("VISUAL", "B-ROLL", "MUSIC", "SOUND", "AD BREAK", "NOTE", "TEXT", "GFX", "BREAK")
+# G.6: the cues that can take a length (time out of the talk).
+BREAK_KINDS = ("AD BREAK", "BREAK")
+# G.3: on-screen text and a graphic are for a video only; the menu for a
+# podcast does not offer them (a podcast's script that has one still reads
+# it as a cue).
+VIDEO_ONLY = ("TEXT", "GFX")
+# The order the cue menu offers them in.
+MENU_ORDER = ("VISUAL", "B-ROLL", "TEXT", "GFX", "MUSIC", "SOUND", "AD BREAK", "NOTE", "BREAK")
 # The words the writer sees for each kind of cue (the marking stays as above).
 CUE_WORDS = {"VISUAL": "Visual", "B-ROLL": "B-roll", "MUSIC": "Music", "SOUND": "Sound",
-             "AD BREAK": "Ad break", "NOTE": "Note"}
-CUE_HINTS = {"VISUAL": "what is on screen (a graphic, a caption, a shot)",
+             "AD BREAK": "Ad break", "NOTE": "Note", "TEXT": "On-screen text",
+             "GFX": "Graphic", "BREAK": "Break"}
+CUE_HINTS = {"TEXT": "words shown on screen (a name, a date, a figure)",
+             "GFX": "a graphic, a chart or a map made for the video",
+             "VISUAL": "what is on screen (a graphic, a caption, a shot)",
              "B-ROLL": "footage shown over the voice",
              "MUSIC": "music in, out or under",
              "SOUND": "a sound effect",
              "AD BREAK": "where an ad or a sponsor message goes",
-             "NOTE": "a note to yourself or the crew"}
+             "NOTE": "a note to yourself or the crew",
+             "BREAK": "a break in the show (an interval, a pause for music); give it a "
+                      "length to count it: [BREAK: interval, 30s]"}
 SPEAKER_WORDS = ("Host", "Co-host", "Guest", "Narrator")
 
-_KIND_ALT = "|".join(re.escape(k).replace(r"\ ", r"\s+") for k in CUE_KINDS)
-CUE_RE = re.compile(r"\[\s*(?P<kind>" + _KIND_ALT + r")\s*(?::(?P<body>[^\]\n]*))?\](?!\()",
-                    re.IGNORECASE)
+def _alt(kinds) -> str:
+    return "|".join(re.escape(k).replace(r"\ ", r"\s+") for k in kinds)
+
+
+# A break's length (G.6): "60s", "90 seconds", "1:30", "2 min", "1 min 30 s".
+LENGTH = (r"(?:\d{1,3}:[0-5]\d"
+          r"|\d+(?:[.,]\d+)?[ \t]*(?:minutes?|mins?|m)(?:[ \t]*\d+[ \t]*(?:seconds?|secs?|s))?"
+          r"|\d+[ \t]*(?:seconds?|secs?|s))(?![A-Za-z0-9])")
+LENGTH_RE = re.compile(r"^\s*" + LENGTH + r"\s*$", re.IGNORECASE)
+_KIND_ALT = _alt(CUE_KINDS)
+# ``kind`` is every cue's word but a break's, which is ``brk`` (with its
+# length after it in ``len``); ``cue_kind(match)`` reads either.
+CUE_RE = re.compile(r"\[\s*(?:(?P<kind>" + _alt(k for k in CUE_KINDS if k not in BREAK_KINDS)
+                    + r")|(?P<brk>" + _alt(BREAK_KINDS) + r")(?:[ \t]+(?P<len>" + LENGTH
+                    + r"))?)\s*(?::(?P<body>[^\]\n]*))?\](?!\()", re.IGNORECASE)
 HEADING_RE = re.compile(r"^[ \t]{0,3}#{1,6}[ \t]+\S.*$", re.MULTILINE)
 
 CUE, SPEAKER, HEADING = "cue", "speaker", "heading"
@@ -70,6 +101,7 @@ class Mark:
     kind: str = ""        # a cue's KIND, as in CUE_KINDS ("B-ROLL", "AD BREAK")
     body: str = ""        # a cue's text, or a heading's words
     name: str = ""        # a speaker's name as written
+    length: int = 0       # G.6: a break's length in seconds (0: none given)
 
 
 @dataclass(frozen=True)
@@ -81,6 +113,16 @@ class Cue:
     line: int             # 1-based line (paragraph) number
     seconds: int          # spoken time before it, at the project's pace
     section: str = ""     # the heading it falls under ("" before the first)
+    length: int = 0       # G.6: a break's length in seconds (0: none given)
+
+    @property
+    def is_break(self) -> bool:
+        return self.kind in BREAK_KINDS
+
+    @property
+    def what(self) -> str:
+        """The cue's words without a break's length ("sponsor")."""
+        return break_words(self.body) if self.length else self.body
 
     @property
     def label(self) -> str:
@@ -103,6 +145,16 @@ def applies(project: Any) -> bool:
     """Speakers and cues are drawn, skipped and listed for this project.
     False for a Novel (and with no project)."""
     return project is not None and draws(pk.kind_of(project))
+
+
+def menu_kinds(project: Any) -> Tuple[str, ...]:
+    """The cues the menu offers, in order: every kind for a Video series;
+    a Podcast's leaves out on-screen text and graphics (G.3); () for a
+    kind that draws no cues."""
+    if not applies(project):
+        return ()
+    video = pk.kind_of(project) == "video_series"
+    return tuple(k for k in MENU_ORDER if video or k not in VIDEO_ONLY)
 
 
 # ── Speakers ───────────────────────────────────────────────────────────
@@ -190,6 +242,94 @@ def cue_text(kind: str, body: str = "") -> str:
     return f"[{kind}: {body}]" if body else f"[{kind}]"
 
 
+def cue_kind(m: "re.Match") -> str:
+    """The canonical KIND of a ``CUE_RE`` match ("B-ROLL", "AD BREAK")."""
+    return canonical_kind(m.group("kind") or m.group("brk") or "")
+
+
+# ── A break's length (G.6) ─────────────────────────────────────────────
+
+def parse_length(text: str) -> int:
+    """Seconds in a length as written ("60s", "1:30", "2 min", "1 min 30 s"),
+    0 when ``text`` is not one."""
+    text = (text or "").strip().lower().replace(",", ".")
+    if not LENGTH_RE.match(text):
+        return 0
+    if ":" in text:
+        m, s = text.split(":", 1)
+        return int(m) * 60 + int(s)
+    total = 0.0
+    mm = re.match(r"(\d+(?:\.\d+)?)\s*(?:minutes?|mins?|m)(?![a-z])", text)
+    if mm:
+        total += float(mm.group(1)) * 60
+        text = text[mm.end():]
+    ss = re.search(r"(\d+)\s*(?:seconds?|secs?|s)\b", text)
+    if ss:
+        total += int(ss.group(1))
+    return int(round(total))
+
+
+def _items(body: str) -> List[str]:
+    return [x.strip() for x in re.split(r"[,;]", body or "")]
+
+
+def break_length(kind: str, body: str = "", after: str = "") -> int:
+    """A break's length in seconds: the length after its word (``after``),
+    else the first item of its text that is a length; 0 for any other cue."""
+    if canonical_kind(kind) not in BREAK_KINDS:
+        return 0
+    n = parse_length(after) if after else 0
+    if n:
+        return n
+    for item in _items(body):
+        n = parse_length(item)
+        if n:
+            return n
+    return 0
+
+
+def break_words(body: str) -> str:
+    """A break's text without its length ("sponsor, 1:30" → "sponsor")."""
+    kept = [x for x in _items(body) if x and not parse_length(x)]
+    return ", ".join(kept)
+
+
+def fmt_length(seconds: int) -> str:
+    """"45 s", "1 min", "1 min 30 s", "1 h 5 min"."""
+    seconds = max(0, int(seconds))
+    if seconds < 60:
+        return f"{seconds} s"
+    m, s = divmod(seconds, 60)
+    if m >= 60:
+        h, m = divmod(m, 60)
+        return f"{h} h" + (f" {m} min" if m else "")
+    return f"{m} min" + (f" {s} s" if s else "")
+
+
+def breaks(project: Any, text: str) -> List["Cue"]:
+    """Every break in ``text`` (``[AD BREAK]``, ``[BREAK: …]``), with its
+    time and length; [] for a kind that draws no cues (a Novel)."""
+    return [c for c in cue_list(project, text) if c.is_break]
+
+
+def break_seconds(project: Any, text: str) -> int:
+    """The breaks' lengths added up (0 for a Novel, or breaks with none)."""
+    if not text or not applies(project):
+        return 0
+    return sum(break_length(cue_kind(m), m.group("body") or "", m.group("len") or "")
+               for m in CUE_RE.finditer(text))
+
+
+def seconds_at(project: Any, text: str, end: Optional[int] = None) -> int:
+    """The time at offset ``end`` (the whole text when None): the spoken
+    words before it at the project's pace (F.3), and the lengths of the
+    breaks before it (G.6; nothing when no break has one)."""
+    from src.data import runtime
+    before = (text or "") if end is None else (text or "")[:end]
+    return runtime.seconds(project, spoken_words(project, before)) + \
+        break_seconds(project, before)
+
+
 # ── The marks in a text ────────────────────────────────────────────────
 
 def marks(project: Any, text: str) -> List[Mark]:
@@ -198,8 +338,9 @@ def marks(project: Any, text: str) -> List[Mark]:
     text = text or ""
     out: List[Mark] = []
     for m in CUE_RE.finditer(text):
-        out.append(Mark(CUE, m.start(), m.end(), canonical_kind(m.group("kind")),
-                        (m.group("body") or "").strip()))
+        kind, body = cue_kind(m), (m.group("body") or "").strip()
+        out.append(Mark(CUE, m.start(), m.end(), kind, body,
+                        length=break_length(kind, body, m.group("len") or "")))
     for m in speaker_re(project).finditer(text):
         if not any(c.start <= m.start(2) < c.end for c in out):
             out.append(Mark(SPEAKER, m.start(2), m.end(), name=m.group(2)))
@@ -275,13 +416,19 @@ def aloud(project: Any, text: str) -> str:
     """What Read Aloud, Listen and mark and the audio export speak (F.15):
     ``for_speech``, with each real person's name said the way the writer
     wrote under "Say it as" (F.9). The script itself is never changed."""
-    out = for_speech(project, text)
-    pairs = say_as(project)
-    if not out or not pairs:
-        return out
+    return said_as(project, for_speech(project, text))
+
+
+def said_as(project: Any, text: str, pairs: Optional[List[Tuple[str, str]]] = None) -> str:
+    """``text`` with each real person's name as written under "Say it as"
+    (F.9; ``pairs`` from ``say_as`` when already read): ``aloud``'s second
+    step, and G.4's teleprompter. Unchanged when no one has one."""
+    pairs = say_as(project) if pairs is None else pairs
+    if not text or not pairs:
+        return text
     pattern = re.compile(r"\b(" + "|".join(re.escape(n) for n, _ in pairs) + r")\b")
     said = dict(pairs)
-    return pattern.sub(lambda m: said.get(m.group(1), m.group(1)), out)
+    return pattern.sub(lambda m: said.get(m.group(1), m.group(1)), text)
 
 
 def transcript_text(project: Any, text: str) -> str:
@@ -357,6 +504,7 @@ def cue_list(project: Any, text: str) -> List[Cue]:
     section = ""
     words = 0
     last = 0
+    paused = 0                     # G.6: the lengths of the breaks so far
     for k in marks(project, text):
         if k.what == HEADING:
             section = k.body
@@ -366,7 +514,8 @@ def cue_list(project: Any, text: str) -> List[Cue]:
         words += spoken_words(project, text[last:k.start])
         last = k.start
         out.append(Cue(k.kind, k.body, k.start, text.count("\n", 0, k.start) + 1,
-                       runtime.seconds(project, words), section))
+                       runtime.seconds(project, words) + paused, section, k.length))
+        paused += k.length
     return out
 
 
@@ -384,7 +533,11 @@ def cue_list_text(project: Any, text: str, title: str = "") -> str:
     width = max(len(c.label) for c in cues)
     rows = []
     for c in cues:
-        row = f"{c.time:>7}  {c.label:<{width}}  {c.body}".rstrip()
+        body = c.body
+        if c.length:                           # G.6: a break's length
+            body = (f"{c.what} ({fmt_length(c.length)})" if c.what
+                    else f"({fmt_length(c.length)})")
+        row = f"{c.time:>7}  {c.label:<{width}}  {body}".rstrip()
         if c.section:
             row += f"  ({c.section})"
         rows.append(row)
@@ -429,7 +582,10 @@ def change_note(project: Any, old_kind: str, new_kind: str) -> str:
 
 __all__: Sequence[str] = (
     "CUE_KINDS", "CUE_WORDS", "SPEAKER_WORDS", "CUE_RE", "HEADING_RE", "Mark", "Cue",
+    "VIDEO_ONLY", "MENU_ORDER", "menu_kinds",
     "draws", "applies", "speaker_names", "speaker_re", "choices", "speaker_of",
     "with_speaker", "cue_text", "marks", "mask", "spoken_text", "spoken_words",
     "for_speech", "drop_inside", "fmt_time", "cue_list", "cue_list_text", "fingerprint",
-    "has_marks", "change_note")
+    "has_marks", "change_note", "BREAK_KINDS", "LENGTH_RE", "cue_kind", "parse_length",
+    "break_length", "break_words", "fmt_length", "breaks", "break_seconds", "seconds_at",
+    "said_as")

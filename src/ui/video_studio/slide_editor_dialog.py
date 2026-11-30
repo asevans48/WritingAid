@@ -41,7 +41,7 @@ from src.video_studio.slide_deck import (
     stitch_slide_deck_to_mp4, suggest_timings_from_script,
 )
 from src.video_studio.tts.base import probe_audio_duration_seconds
-from src.ui.ui_kit import PALETTE, fit_to_screen, flow_row, short_label, wrap_details
+from src.ui.ui_kit import PALETTE, fit_to_screen, flow_row, short_label, stay_plain, wrap_details
 
 
 def _concat_mp4_segments(
@@ -575,7 +575,7 @@ class SlideEditorDialog(QDialog):
             self._on_slide_double_click)
         left_v.addWidget(self._slide_list, stretch=1)
         slide_btns = QHBoxLayout()
-        self._move_up_btn = QPushButton("↑")
+        self._move_up_btn = stay_plain(QPushButton("↑"))  # S.1: Enter's, drawn plain
         self._move_up_btn.clicked.connect(
             lambda: self._move_slide(-1))
         self._move_down_btn = QPushButton("↓")

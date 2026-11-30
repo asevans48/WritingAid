@@ -1,0 +1,131 @@
+{
+ "id": "harbour",
+ "about": "Four chapters on a harbour. Mara learns of the sale on the page (chapter 3); Elsie is told of the key in the writer's notes; two lines speak too soon: Mara of Elsie's forgery (said closely), Elsie of the storm (in other words).",
+ "characters": [
+  {
+   "name": "Mara",
+   "type": "protagonist",
+   "notes": "a harbour pilot, guarded"
+  },
+  {
+   "name": "Jonah",
+   "type": "major",
+   "notes": "her brother, a boatbuilder"
+  },
+  {
+   "name": "Elsie",
+   "type": "major",
+   "notes": "the harbour clerk"
+  },
+  {
+   "name": "Tobin",
+   "type": "minor",
+   "notes": "a fisherman who drinks"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Low Tide",
+   "text": "Mara walked the length of the pier with Jonah while the boats came in.\n\"The Gull is taking water again,\" Mara said. \"Through the hull, low on the port side.\"\nJonah promised to caulk her before the weather turned.\n***\nIn the harbour office Elsie closed the ledger and looked at Tobin.\n\"The board will sell the pier to the hotel company in the spring,\" Elsie said. \"Keep it to yourself.\"\nTobin said nothing and went to find a drink.\n"
+  },
+  {
+   "title": "The Chandlery",
+   "text": "Jonah found Elsie at the back of the chandlery, counting rope.\n\"I forged the harbourmaster's signature on the survey,\" Elsie said. \"There. Now you know.\"\nJonah put down the coil and did not answer for a long time.\n***\nAlone on the Gull, Mara knelt in the bilge water. Under the mast step she found the brass key, green with salt, and put it in her pocket.\n"
+  },
+  {
+   "title": "Fog",
+   "text": "Tobin caught up with Mara by the fish market.\n\"They're selling the pier to the hotel company in the spring,\" Tobin said. \"Elsie told me.\"\nMara stared at him. Everyone knew Tobin had lost his father's boat at cards, and no one trusted what he said after dark.\n***\nJonah and Tobin sat on the harbour wall watching the glass fall.\n\"The storm will reach the harbour on Friday night,\" Jonah said. \"The Gull won't take it.\"\nTobin spat into the water.\n"
+  },
+  {
+   "title": "The Pier",
+   "text": "Mara, Jonah and Elsie stood at the end of the pier in the wind.\n\"They'll sell the pier to the hotel company in the spring,\" Mara said. \"And nobody asked us.\"\n\"Elsie forged the harbourmaster's signature on the survey, didn't she?\" Mara said. \"That's how they did it.\"\nElsie went white. Jonah looked at his sister and then at the water.\n\"You forged it,\" Jonah said quietly. \"You told me so yourself.\"\n\"Keep that brass key from under the mast step somewhere safe,\" Elsie said to Mara.\n\"Is that weather coming in on Friday, then?\" Elsie asked. \"I'd want the boats tied up.\"\nNobody answered her.\n"
+  }
+ ],
+ "facts": [
+  {
+   "chapter": 1,
+   "subject": "the Gull",
+   "fact": "is taking water through her hull",
+   "quote": "The Gull is taking water again"
+  },
+  {
+   "chapter": 1,
+   "subject": "pier",
+   "fact": "will be sold to the hotel company in the spring",
+   "quote": "The board will sell the pier to the hotel company in the spring"
+  },
+  {
+   "chapter": 2,
+   "subject": "Elsie",
+   "fact": "forged the harbourmaster's signature on the survey",
+   "quote": "I forged the harbourmaster's signature on the survey"
+  },
+  {
+   "chapter": 2,
+   "subject": "brass key",
+   "fact": "was under the mast step of the Gull",
+   "quote": "Under the mast step she found the brass key"
+  },
+  {
+   "chapter": 3,
+   "subject": "Tobin",
+   "fact": "lost his father's boat at cards",
+   "quote": "Tobin had lost his father's boat at cards"
+  },
+  {
+   "chapter": 3,
+   "subject": "storm",
+   "fact": "will reach the harbour on Friday night",
+   "quote": "The storm will reach the harbour on Friday night"
+  }
+ ],
+ "notes": [
+  "Elsie was told about the brass key by Mara, off the page"
+ ],
+ "marks": {
+  "Mara": {
+   "knows": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "doesnt": [
+    2,
+    5
+   ]
+  },
+  "Jonah": {
+   "knows": [
+    0,
+    2,
+    5
+   ],
+   "doesnt": [
+    1,
+    3
+   ]
+  },
+  "Elsie": {
+   "knows": [
+    1,
+    2,
+    3
+   ],
+   "doesnt": [
+    0,
+    5
+   ]
+  }
+ },
+ "too_soon": [
+  {
+   "speaker": "Mara",
+   "quote": "Elsie forged the harbourmaster's signature on the survey, didn't she?"
+  },
+  {
+   "speaker": "Elsie",
+   "quote": "Is that weather coming in on Friday, then?"
+  }
+ ]
+}

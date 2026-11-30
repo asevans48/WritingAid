@@ -164,8 +164,12 @@ def test_the_export_menu_writes_what_it_wrote_before(app, tmp_path, monkeypatch,
         else:
             a, b = zipfile.ZipFile(out), zipfile.ZipFile(before)
             assert sorted(a.namelist()) == sorted(b.namelist())
+            # ebooklib stamps dcterms:modified to the second, so two exports
+            # either side of a second differ there only (flaked once, 29 Nov).
+            import re as _re
+            stamp = _re.compile(rb'<meta property="dcterms:modified">[^<]*</meta>')
             for name in a.namelist():
-                assert a.read(name) == b.read(name), name
+                assert stamp.sub(b"", a.read(name)) == stamp.sub(b"", b.read(name)), name
         assert _readiness(p) is None                   # the defaults store nothing
 
 

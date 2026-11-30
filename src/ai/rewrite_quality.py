@@ -348,12 +348,15 @@ def check_rewrite(original: str, candidate: str, *, voice: Any = None,
                   known_names: Iterable[str] = (), before: str = "", after: str = "",
                   focus: str = "", notes: str = "",
                   avoid: Optional[Iterable[str]] = None,
-                  allowed_reorders: Optional[set] = None) -> RewriteCheck:
+                  allowed_reorders: Optional[set] = None,
+                  emotion: Optional[Iterable[dict]] = None) -> RewriteCheck:
     """Problems with ``candidate`` as a replacement for ``original``.
 
     ``notes`` is the story-bible text the model was given (new concrete
     facts are fine if they come from it); ``avoid`` the writer's banned
-    phrases (default: from settings).
+    phrases (default: from settings). ``emotion`` (C.3): the passage's
+    emotion reading, when one exists; a rewrite whose words read as another
+    feeling gets a note, never a block (``emotion_changes``).
     """
     check = RewriteCheck()
     if not (candidate or "").strip():
@@ -426,7 +429,35 @@ def check_rewrite(original: str, candidate: str, *, voice: Any = None,
         check.voice_fit = voice.fit_score(candidate)
         if check.voice_fit is not None and check.voice_fit < 0.55:
             check.minor.append(f"is a weak match for your voice ({check.voice_fit:.0%})")
+    if emotion:
+        try:
+            check.minor += emotion_changes(original, candidate, list(emotion))
+        except Exception as e:
+            print(f"[rewrite-check] emotion check failed: {e}")
     return check
+
+
+def emotion_changes(original: str, candidate: str, reading: List[dict]) -> List[str]:
+    """C.3: "changes Mara's fear to calm" for each character whose feeling,
+    by C.1's scan (no model call), reads differently in the rewrite: the
+    scan finds another feeling in it, which is neither the reading's (nor
+    its second) nor what the scan found in the original."""
+    from src.ai import character_prompts as cp
+    names = [r["name"] for r in reading if r.get("name") and r.get("emotion")]
+    if not names:
+        return []
+    was = {r.name: r.emotion for r in cp.scan_emotion(original, names)}
+    now = {r.name: r.emotion for r in cp.scan_emotion(candidate, names)}
+    out = []
+    for r in reading:
+        name, felt = r.get("name"), r.get("emotion")
+        got = now.get(name, "")
+        if not name or not felt or not got or got in (felt, r.get("also"), was.get(name, "")):
+            continue
+        note = f"changes {name}'s {felt} to {got}"
+        if note not in out:
+            out.append(note)
+    return out
 
 
 def _short(text: str, n: int = 70) -> str:

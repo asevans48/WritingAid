@@ -40,6 +40,8 @@ counts as one:
 | Novellas ▾, Drafts ▾ | Write header |
 | 📝 | Write toolbar (add an annotation, view all) |
 | ✨ Improve this | right-click (Rephrase, Suggestions, Overly descriptive?: one Improve window, D.2b and D.2c) |
+| 🎬 Cue or speaker | right-click → More, a Video series or Podcast (the cues, the speaker, the cue list; S.1) |
+| 🔗 Source | right-click, a true story (link the words, open the source, the sources; S.1) |
 
 Not grouped, so each item counts: ✓ Checks ▾ itself, 🔍 Analyze ▾,
 📄 Draft ▾, More. To regroup, change the list, not the code.

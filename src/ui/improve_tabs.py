@@ -169,12 +169,23 @@ class SuggestionsTab:
         count = len(result.suggestions)
         self.final_status = ("" if count >= 3 else
                              f"The model gave {count} suggestion(s) — Regenerate for more.")
+        from src.ai.character_prompts import SHOW_FEELING   # C.3: the new kind
+        from src.ai.format_voice import note          # G.13: which voice, when there are several
+        which = html.escape(note(self.voice))
+        if which:
+            self.final_status = f"{self.final_status} {which}".strip()
+        kept = {"kept": "They keep what the characters feel (the Tests tab's reading).",
+                "read": "They keep what the characters feel (read first, one more call)."}.get(
+            getattr(self._worker, "emotion_from", "") or "", "")
+        if kept:                                       # C.3: said, as the brief asks
+            self.final_status = f"{self.final_status} {kept}".strip()
         self.win.set_status(self.key, self.final_status)
         if self.critique is not None:
             self.critique.show(result)
         self.win.replace_versions(self.key, [
             Version(s.text, self.key, kind="revised" if s.angle.startswith("revised")
-                    else "suggestion", why=s.why, notes=list(s.notes), voice_fit=s.voice_fit,
+                    else "show" if s.angle == SHOW_FEELING else "suggestion", why=s.why,
+                    notes=list(s.notes), voice_fit=s.voice_fit,
                     angle=s.angle) for s in result.suggestions])
         # A fresh critique starts a fresh conversation.
         self.turns = []

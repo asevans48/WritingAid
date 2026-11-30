@@ -1,4 +1,12 @@
-"""Draft management dialog with side-by-side comparison and file-based storage."""
+"""Draft management dialog with side-by-side comparison and file-based storage.
+
+**A saved copy to compare with (G.2).** Opened with ``saved_copy=(name,
+text)`` (Adapted from's **Show what changed**), the list and the Compare
+against list also hold that copy, chosen first: it is shown with what
+changed since marked (struck through: gone; green: added), beside the
+current draft. It is not a draft: the buttons that change drafts say so
+and do nothing with it.
+"""
 
 from datetime import datetime
 from pathlib import Path
@@ -40,6 +48,9 @@ def _age_label(timestamp) -> str:
     return f"{years}y ago"
 
 
+SAVED_COPY = "saved_copy"         # the identifier of a saved copy shown to compare (G.2)
+
+
 class RevisionDialog(QDialog):
     """Dialog for managing chapter drafts with side-by-side comparison."""
 
@@ -48,8 +59,9 @@ class RevisionDialog(QDialog):
 
     def __init__(self, chapter: Chapter, project_dir: Path,
                  current_content: str = "", current_html: str = "",
-                 parent=None):
+                 parent=None, saved_copy=None):
         super().__init__(parent)
+        self._saved_copy = saved_copy           # (name, text) to compare with (G.2)
         self.chapter = chapter
         self.project_dir = project_dir
         self.current_content = current_content
@@ -68,7 +80,7 @@ class RevisionDialog(QDialog):
         self._populate_compare_combo()
 
         if self.revision_list.count() > 0:
-            self.revision_list.setCurrentRow(0)
+            self.revision_list.setCurrentRow(1 if self._saved_copy else 0)
 
     def _init_ui(self):
         layout = QVBoxLayout(self)
@@ -248,6 +260,13 @@ class RevisionDialog(QDialog):
         current_item = QListWidgetItem(f"Current Draft (latest)\n{wc} words")
         current_item.setData(Qt.ItemDataRole.UserRole, "current")
         self.revision_list.addItem(current_item)
+        if self._saved_copy:                    # G.2: the copy to compare with
+            name, text = self._saved_copy
+            item = QListWidgetItem(f"{name}\n{self._word_count(text)} words · not a draft")
+            item.setData(Qt.ItemDataRole.UserRole, SAVED_COPY)
+            item.setToolTip("A saved copy of the chapter, shown to compare with. "
+                            "What changed since is marked.")
+            self.revision_list.addItem(item)
 
         # Saved drafts (newest first)
         for rev in reversed(self.chapter.revisions):
@@ -259,6 +278,8 @@ class RevisionDialog(QDialog):
     def _populate_compare_combo(self):
         self.compare_combo.clear()
         self.compare_combo.addItem("Current Draft (latest)", "current")
+        if self._saved_copy:                    # G.2
+            self.compare_combo.addItem(self._saved_copy[0], SAVED_COPY)
 
         for rev in reversed(self.chapter.revisions):
             self.compare_combo.addItem(
@@ -270,6 +291,8 @@ class RevisionDialog(QDialog):
         """Get (plain_text, html_content) for a draft identifier."""
         if identifier == "current":
             return self.current_content, self.current_html
+        if identifier == SAVED_COPY:
+            return (self._saved_copy[1] if self._saved_copy else ""), ""
 
         for rev in self.chapter.revisions:
             if rev.revision_number == identifier:
@@ -290,6 +313,8 @@ class RevisionDialog(QDialog):
         """Build a pane title with age info."""
         if identifier == "current":
             return "Current Draft (latest)"
+        if identifier == SAVED_COPY and self._saved_copy:
+            return self._saved_copy[0]
         for rev in self.chapter.revisions:
             if rev.revision_number == identifier:
                 age = _age_label(rev.timestamp)
@@ -309,7 +334,12 @@ class RevisionDialog(QDialog):
 
         self.left_pane_label.setText(self._pane_title(identifier))
 
-        if html:
+        if identifier == SAVED_COPY:            # G.2: what changed since, marked
+            from src.ai.rewrite_quality import diff_html
+            self.left_pane_label.setText(self._pane_title(identifier)
+                                         + " · what changed since is marked")
+            self.left_pane.setHtml(diff_html(content, self.current_content))
+        elif html:
             self.left_pane.setHtml(html)
         else:
             self.left_pane.setPlainText(content)
@@ -380,6 +410,9 @@ class RevisionDialog(QDialog):
 
         item = self.revision_list.item(row)
         identifier = item.data(Qt.ItemDataRole.UserRole)
+        if identifier == SAVED_COPY:                # G.2: shown to compare, not a draft
+            self._not_a_draft()
+            return
 
         if identifier == "current":
             QMessageBox.information(
@@ -399,6 +432,9 @@ class RevisionDialog(QDialog):
 
         item = self.revision_list.item(row)
         identifier = item.data(Qt.ItemDataRole.UserRole)
+        if identifier == SAVED_COPY:                # G.2: shown to compare, not a draft
+            self._not_a_draft()
+            return
 
         if identifier == "current":
             QMessageBox.information(self, "Already Active",
@@ -447,6 +483,9 @@ class RevisionDialog(QDialog):
             return
         item = self.revision_list.item(row)
         identifier = item.data(Qt.ItemDataRole.UserRole)
+        if identifier == SAVED_COPY:                # G.2: shown to compare, not a draft
+            self._not_a_draft()
+            return
 
         if identifier == "current":
             QMessageBox.information(
@@ -510,6 +549,9 @@ class RevisionDialog(QDialog):
 
         item = self.revision_list.item(row)
         identifier = item.data(Qt.ItemDataRole.UserRole)
+        if identifier == SAVED_COPY:                # G.2: shown to compare, not a draft
+            self._not_a_draft()
+            return
 
         if identifier == "current":
             QMessageBox.warning(self, "Cannot Delete",
@@ -543,6 +585,12 @@ class RevisionDialog(QDialog):
 
         self._populate_revision_list()
         self._populate_compare_combo()
+
+    def _not_a_draft(self) -> None:
+        QMessageBox.information(
+            self, "A saved copy",
+            "This saved copy is shown to compare with; it is not a draft. To go back to it, "
+            "use Revert to Saved Copy on the chapter's right-click.")
 
     @property
     def was_restored(self) -> bool:

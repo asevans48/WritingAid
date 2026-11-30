@@ -29,6 +29,26 @@ switched off: switching off is only ever offered, and the writer confirms it.
 the check is judged again on the answers after that. The counts themselves
 are never cleared.
 
+**M.2 (28 Nov 2026): per kind of manuscript, per model.** The counts
+above are a Novel's (a store from before reads exactly as it did). A
+script's (Video series, Podcast) and an article's (Editorial series,
+Journalism) are kept beside them, in the same entry, only once one is
+answered, with the date of the last answer::
+
+    "filler": {"accepted": 12, ..., "last": "2026-11-28",
+               "kinds": {"script": {"accepted": 3, "not_a_problem": 1,
+                                    "last": "2026-11-28"}}}
+
+The kind is the flag's manuscript's (``project_kind.kind_of``, G.1). A
+model's note is counted under a check named for the note and the model
+(``model:hook|<model name>``), a report's measure under ``hook:<flag>``;
+for those, accepted is "right" and not a problem "not right". A check on
+trial (``answer_scores``) keeps ``"trial"`` in its kind's entry. Counts
+only: no text. An older app keeps every key it does not know (it changes
+the entry in place). A Novel's toning is as 4.3 built it (under two in
+five accepted); a script's and an article's at under four in five
+(decision 3), with the figure stated.
+
 Works whether or not training-data collection is on. No Qt.
 """
 
@@ -42,6 +62,15 @@ ACCEPTED, SKIPPED = "accepted", "skipped"
 NOT_A_PROBLEM, INTENDED = "not_a_problem", "intended"
 COUNTS = (ACCEPTED, SKIPPED, NOT_A_PROBLEM, INTENDED)
 RESTORED = "restored"
+LAST, KINDS, TRIAL = "last", "kinds", "trial"        # M.2
+
+NOVEL, SCRIPT, ARTICLE = "novel", "script", "article"
+FAMILY = {"video_series": SCRIPT, "podcast": SCRIPT,
+          "editorial_series": ARTICLE, "journalism": ARTICLE}
+FOUR_IN_FIVE = 0.8          # decision 3: the quality target
+# Checks counted here that are not readiness checks or style kinds (M.2):
+# never toned down; a report decides from their figure.
+SCORED_ONLY = ("model:", "hook:", "across:")     # across: G.12's notes
 
 MIN_ANSWERS = 20            # no check is judged on fewer answers than this
 TONE_BELOW = 0.4            # accepted share under this: "mostly rejected"
@@ -102,6 +131,32 @@ def check_for_error(error: Any) -> str:
     return check_for_key(intentional.flag_key(error))
 
 
+def family(kind: Optional[str]) -> str:
+    """The kind a check is scored for: a Novel, a script or an article."""
+    if kind in (NOVEL, SCRIPT, ARTICLE):
+        return kind
+    return FAMILY.get(kind or "", NOVEL)
+
+
+_OPEN = object()          # "the open manuscript" (None means the main one, as in G.1)
+
+
+def kind_now(project: Any, manuscript: Any = _OPEN) -> str:
+    """The scored kind of the open manuscript, or of ``manuscript`` (G.1's
+    meaning: None is the main manuscript, an id a novella)."""
+    try:
+        from src.models import project_kind as pk
+        return family(pk.kind_of(project) if manuscript is _OPEN
+                      else pk.kind_of(project, manuscript))
+    except Exception:
+        return NOVEL
+
+
+def _today() -> str:
+    import time
+    return time.strftime("%Y-%m-%d")
+
+
 # ── Reading (cached on the file's stamp) ─────────────────────────────
 
 _cache: Dict[str, Tuple[Any, Dict[str, Dict[str, Any]]]] = {}
@@ -118,6 +173,14 @@ def _clean(entry: Any) -> Dict[str, Any]:
     r = entry.get(RESTORED)
     if isinstance(r, dict):
         out[RESTORED] = {k: _int(r.get(k)) for k in ("accepted", "rejected")}
+    if isinstance(entry.get(LAST), str):
+        out[LAST] = entry[LAST][:10]
+    if isinstance(entry.get(TRIAL), dict):
+        out[TRIAL] = dict(entry[TRIAL])
+    by = entry.get(KINDS)
+    if isinstance(by, dict):
+        out[KINDS] = {str(k): _clean(v) for k, v in by.items()
+                      if k in (SCRIPT, ARTICLE) and isinstance(v, dict)}
     return out
 
 
@@ -144,7 +207,8 @@ def counts(project: Any) -> Dict[str, Dict[str, Any]]:
         if hit is not None and hit[0] == stamp:
             return hit[1]
         raw = rs.load(project).get(KEY)
-        data = ({str(k): _clean(v) for k, v in raw.items()} if isinstance(raw, dict) else {})
+        data = ({str(k): _clean(v) for k, v in raw.items() if is_check(str(k))}
+                if isinstance(raw, dict) else {})
         if len(_cache) > 50:
             _cache.clear()
         _cache[str(path)] = (stamp, data)
@@ -162,6 +226,16 @@ class Outcome:
     intended: int = 0
     since_accepted: int = 0      # since it was last brought back
     since_rejected: int = 0
+    kind: str = NOVEL            # M.2: which kind's counts these are
+    last: str = ""               # the date of the last answer
+
+    @property
+    def right(self) -> int:
+        return self.accepted
+
+    @property
+    def share(self) -> float:
+        return self.accepted / self.answers if self.answers else 0.0
 
     @property
     def rejected(self) -> int:
@@ -172,9 +246,15 @@ class Outcome:
         return self.accepted + self.rejected
 
     @property
+    def below(self) -> float:
+        """The share under which it is toned down: 4.3's for a Novel (your
+        answer to 4.3), four in five for a script or an article (M.2)."""
+        return TONE_BELOW if self.kind == NOVEL else FOUR_IN_FIVE
+
+    @property
     def toned_down(self) -> bool:
         judged = self.since_accepted + self.since_rejected
-        return judged >= MIN_ANSWERS and self.since_accepted < TONE_BELOW * judged
+        return judged >= MIN_ANSWERS and self.since_accepted < self.below * judged
 
     def rate_line(self) -> str:
         """For a tooltip: how often its fixes are taken here."""
@@ -193,67 +273,141 @@ class Outcome:
     def toned_line(self) -> str:
         """Why it is toned down."""
         judged = self.since_accepted + self.since_rejected
+        if self.kind != NOVEL:                       # M.2: with the figure
+            return (f"Toned down here: right {self.since_accepted} of its last "
+                    f"{judged} fixes, below four in five. It's lower in the next-fix list "
+                    "and fainter here; it still runs.")
         return (f"Toned down for this book: you turned down {self.since_rejected} of its "
                 f"last {judged} fixes. It's lower in the next-fix list and fainter here; "
                 "it still runs.")
 
 
-def outcome(project: Any, check: str) -> Outcome:
-    entry = counts(project).get(check) or _clean({})
+def _entry_for_kind(entry: Dict[str, Any], kind: str) -> Dict[str, Any]:
+    if kind == NOVEL:
+        return entry
+    return (entry.get(KINDS) or {}).get(kind) or _clean({})
+
+
+def outcome(project: Any, check: str, kind: Optional[str] = None) -> Outcome:
+    """A check's counts for one kind (the open manuscript's by default)."""
+    kind = kind_now(project) if kind is None else family(kind)
+    entry = _entry_for_kind(counts(project).get(check) or _clean({}), kind)
     o = Outcome(check, *(entry[k] for k in COUNTS))
+    o.kind, o.last = kind, entry.get(LAST, "")
     r = entry.get(RESTORED) or {"accepted": 0, "rejected": 0}
     o.since_accepted = max(0, o.accepted - r["accepted"])
     o.since_rejected = max(0, o.rejected - r["rejected"])
     return o
 
 
-def toned_down(project: Any) -> Set[str]:
-    """The checks toned down in this project."""
-    return {c for c in counts(project) if outcome(project, c).toned_down}
+def trial_of(project: Any, check: str, kind: Optional[str] = None) -> Dict[str, Any]:
+    """A check's trial (M.2) for one kind: {} when it has none."""
+    kind = kind_now(project) if kind is None else family(kind)
+    entry = _entry_for_kind(counts(project).get(check) or _clean({}), kind)
+    return dict(entry.get(TRIAL) or {})
+
+
+def toned_down(project: Any, kind: Optional[str] = None) -> Set[str]:
+    """The checks toned down in this project (for the open manuscript's
+    kind by default)."""
+    kind = kind_now(project) if kind is None else family(kind)
+    return {c for c in counts(project) if not c.startswith(SCORED_ONLY)
+            and outcome(project, c, kind).toned_down}
 
 
 # ── Writing ──────────────────────────────────────────────────────────
 
-def _entry(data: Dict[str, Any], check: str) -> Dict[str, Any]:
+def _entry(data: Dict[str, Any], check: str, kind: str = NOVEL) -> Optional[Dict[str, Any]]:
+    """The entry to change: a Novel's is the check's own (as 4.3 kept it);
+    another kind's is under ``"kinds"``. None when a key there is in a
+    shape this version does not know (never written over)."""
     table = data.get(KEY)
     if not isinstance(table, dict):
         table = data[KEY] = {}
     entry = table.get(check)
     if not isinstance(entry, dict):
         entry = table[check] = {}
-    return entry
+    if kind == NOVEL:
+        return entry
+    by = entry.setdefault(KINDS, {})
+    if not isinstance(by, dict):
+        return None
+    sub = by.setdefault(kind, {})
+    return sub if isinstance(sub, dict) else None
 
 
-def count_into(data: Dict[str, Any], check: str, what: str, n: int = 1) -> None:
+def count_into(data: Dict[str, Any], check: str, what: str, n: int = 1,
+               kind: Optional[str] = None) -> None:
     """Add to a count inside a readiness file being changed (for
-    ``intentional.store``, so the dismissal and its count are one save)."""
-    if not check or what not in COUNTS or not n:
+    ``intentional.store``, so the dismissal and its count are one save).
+    ``kind``: the scored kind (M.2; a Novel's when not given)."""
+    if not is_check(check) or what not in COUNTS or not n:
         return
-    entry = _entry(data, check)
+    entry = _entry(data, check, family(kind))
+    if entry is None:
+        return
     entry[what] = max(0, _int(entry.get(what)) + n)
+    if n > 0:
+        entry[LAST] = _today()
 
 
-def record(project: Any, check: str, what: str, n: int = 1) -> bool:
+def is_check(check: str) -> bool:
+    """A real check's key. A list sent to the next-fix card names its
+    entries after where they came from, not a check: "scorecard" (the
+    scorecard's findings), "given:N" (the model's three) and "reader" (a
+    reader's suggestion, G.17); answers to those are not counted (G.19).
+    What was counted under them before stays stored, unread."""
+    check = str(check or "")
+    return bool(check) and check not in ("reader", "scorecard") \
+        and not check.startswith("given:")
+
+
+def record(project: Any, check: str, what: str, n: int = 1,
+           kind: Optional[str] = None) -> bool:
     """Count ``n`` answers of kind ``what`` for ``check`` (negative to take
-    back a misclick that was undone). Never raises."""
-    if project is None or not check or what not in COUNTS or not n:
+    back a misclick that was undone), for the open manuscript's kind unless
+    ``kind`` is given. Never raises."""
+    if project is None or not is_check(check) or what not in COUNTS or not n:
         return False
+    kind = kind_now(project) if kind is None else family(kind)
     try:
         from src.data import readiness_state as rs
-        return bool(rs.update(project, lambda data: count_into(data, check, what, n)))
+        return bool(rs.update(project, lambda data: count_into(data, check, what, n, kind)))
     except Exception as e:                       # noqa: BLE001
         print(f"[check_outcomes] could not count: {e}")
         return False
 
 
-def bring_back(project: Any, check: str) -> bool:
+def set_trial(project: Any, check: str, trial: Dict[str, Any],
+              kind: Optional[str] = None) -> bool:
+    """Store a check's trial for one kind (M.2; only when the writer acts)."""
+    if project is None or not check:
+        return False
+    kind = kind_now(project) if kind is None else family(kind)
+
+    def change(data):
+        entry = _entry(data, check, kind)
+        if entry is not None:
+            entry[TRIAL] = dict(trial)
+    try:
+        from src.data import readiness_state as rs
+        return bool(rs.update(project, change))
+    except Exception as e:                       # noqa: BLE001
+        print(f"[check_outcomes] could not store the trial: {e}")
+        return False
+
+
+def bring_back(project: Any, check: str, kind: Optional[str] = None) -> bool:
     """Clear the toning (not the counts): judge it again from now on."""
     if project is None or not check:
         return False
-    o = outcome(project, check)
+    kind = kind_now(project) if kind is None else family(kind)
+    o = outcome(project, check, kind)
 
     def change(data):
-        _entry(data, check)[RESTORED] = {"accepted": o.accepted, "rejected": o.rejected}
+        entry = _entry(data, check, kind)
+        if entry is not None:
+            entry[RESTORED] = {"accepted": o.accepted, "rejected": o.rejected}
     try:
         from src.data import readiness_state as rs
         return bool(rs.update(project, change))

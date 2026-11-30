@@ -85,8 +85,18 @@ def voice_sample(project: Any, scope: Optional[str] = None,
     per_chapter = max(150, words // picks)
     parts: List[str] = []
     total = 0
+    try:                                     # G.13: a script's voice is what is said
+        from src.ai.format_voice import reading_text
+    except Exception:
+        reading_text = None
     for ch in chosen:
-        paras = [p.strip() for p in re.split(r"\n\s*\n|\n", ch.content or "")
+        content = ch.content or ""
+        if reading_text is not None:
+            try:
+                content = reading_text(project, scope, content)
+            except Exception:
+                pass
+        paras = [p.strip() for p in re.split(r"\n\s*\n|\n", content)
                  if p.strip() and not _QUOTE_RE.search(p) and '"' not in p
                  and len(_words(p)) >= 12]
         if not paras:
@@ -279,9 +289,20 @@ def scope_of_chapter(project: Any, chapter: Any) -> Optional[str]:
 
 
 def note_on_section(voice: Any, section: Any) -> None:
-    """Show the reading at the top of the Critique's Voice section."""
-    if voice is None or not getattr(voice, "has_ai_reading", False):
+    """Show the reading at the top of the Critique's Voice section (and,
+    G.13, which of the writer's voices it is, in a project with several)."""
+    which = ""
+    try:
+        from src.ai.format_voice import note
+        which = note(voice)
+    except Exception:
+        pass
+    has_reading = voice is not None and getattr(voice, "has_ai_reading", False)
+    if not has_reading and not which:
         return
-    reading = " ".join(x for x in (voice.ai_voice, voice.ai_style) if x)
-    section.summary = (f"Your voice, as the model reads it: {reading}\n\n"
+    head = ""
+    if has_reading:
+        reading = " ".join(x for x in (voice.ai_voice, voice.ai_style) if x)
+        head = f"Your voice, as the model reads it: {reading}\n\n"
+    section.summary = (head + (f"{which}\n\n" if which else "")
                        + (section.summary or "")).strip()

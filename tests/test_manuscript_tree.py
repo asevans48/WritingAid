@@ -244,7 +244,13 @@ def test_a_manuscript_rows_menu_has_every_entry_of_its_old_tab_menu(app, tmp_pat
     w = _editor(app, p)
     scope = None if which == "main" else p.subprojects[0].id
     menu, actions = w.manuscript_tree.manuscript_menu(scope)
-    assert _labels(menu) == OLD_TAB_MENU[which] and len(actions) == len(OLD_TAB_MENU[which])
+    # G.1 adds Kind ▸ after Rename… (its own submenu, not one of the old entries).
+    labels = _labels(menu)
+    assert labels[labels.index("Rename…") + 1] == "Kind"
+    # S.1 (the writer agreed, 28 Nov): every old entry is there, in order, with
+    # new ones (▶ Add a video…) allowed between them; was "exactly the old entries".
+    old = [entry for entry in labels if entry in OLD_TAB_MENU[which]]
+    assert old == OLD_TAB_MENU[which] and len(actions) == len(OLD_TAB_MENU[which])
     assert not hasattr(w, "_show_subproject_tab_menu")
 
 

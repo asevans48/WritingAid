@@ -165,7 +165,9 @@ def test_journalism_starts_its_critique_reports_and_style_kinds_off(app, tmp_pat
     try:
         g.set_project(p)
         off = {rt.value for rt, cb in g.report_checkboxes.items() if not cb.isChecked()}
-        assert off == {"pacing", "tension", "plot", "dialog", "canon", "worldbuilding"}
+        # S.1: Lede & Kicker (the Hook report's key) is offered to an article, unticked.
+        assert off == {"pacing", "tension", "plot", "dialog", "canon", "worldbuilding",
+                       "hook_retention"}
         from src.ui import kind_checks_ui
         assert {rt.value for rt in kind_checks_ui.chat_reports(g)} == \
             {rt.value for rt in g.report_checkboxes} - off

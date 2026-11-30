@@ -143,7 +143,8 @@ class LLMContextExporter:
         md.append("\n---\n")
         md.append("# Characters\n")
         md.extend(LLMContextExporter._export_characters(
-            _val(project, "characters", []) or []))
+            _val(project, "characters", []) or [],
+            real=LLMContextExporter._real_people(project)))
 
         md.append("\n---\n")
         md.append("# Chapters\n")
@@ -1258,7 +1259,16 @@ class LLMContextExporter:
     # ── Characters ────────────────────────────────────────────
 
     @staticmethod
-    def _export_characters(characters) -> list:
+    def _real_people(project) -> bool:
+        """A true story's people: their secret is never exported (G.19)."""
+        try:
+            from src.models import project_kind as pk
+            return pk.real_people(project)
+        except Exception:
+            return True
+
+    @staticmethod
+    def _export_characters(characters, real: bool = False) -> list:
         if not characters:
             return ["*(no characters defined)*\n"]
         content: list = []
@@ -1292,6 +1302,8 @@ class LLMContextExporter:
                 ("motivations", "Motivations"),
                 ("fears", "Fears"),
             ]:
+                if real and key == "secret":
+                    continue
                 v = (_val(c, key, "") or "").strip()
                 if v:
                     content.append(f"\n**{label}**: {v}")

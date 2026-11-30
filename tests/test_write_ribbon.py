@@ -93,7 +93,9 @@ def test_every_control_is_on_its_tab_and_nothing_is_lost(app, tmp_path):
     w = _editor(app, p)
     ce = w.current_chapter_editor
     r = ce.write_ribbon
-    assert [r.bar.tabText(i) for i in range(r.bar.count())] == ["Home", "Review", "Insert", "Draft"]
+    # C.1 (the writer's request, 28 Nov): a fifth tab, Tests, after Draft.
+    assert [r.bar.tabText(i) for i in range(r.bar.count())] == ["Home", "Review", "Insert", "Draft",
+                                                                "Tests"]
     assert r.current() == wr.HOME                       # Home is shown first
     home = [b.text() for b in r.stack.widget(0).findChildren(QToolButton)
             if b.isVisibleTo(r) and b.text()]
@@ -439,7 +441,7 @@ def test_the_harness_counts_the_shown_tab_and_reports_the_others(tmp_path):
     assert "error" not in report["screens"]["write_review"], report["screens"]["write_review"]
     counts = report["counts"]
     write = counts["screens"]["write"]
-    assert write["buttons"] == 12 and write["inner_tabs"] == 4   # 12: Details (27 Nov) and write["menu_items"] == 0
+    assert write["buttons"] == 12 and write["inner_tabs"] == 5   # 12: Details (27 Nov); 5: Tests (C.1, 28 Nov) and write["menu_items"] == 0
     tabs = counts["write_ribbon"]
     assert list(tabs) == list(wr.TABS)
     assert "🔍 Analyze ▾" in tabs["Review"]["shown"] and "⇅ Split View" in tabs["Draft"]["shown"]

@@ -7,7 +7,9 @@ which keeps working as before, ``cloud:server``). The task's setting holds
 ``server:<address>|<model>`` (``creativeos_config.parse_task_model_spec``);
 the optional key is kept the way the cloud keys are kept, in the settings
 file (``~/.creativeos/config.json``), under ``task_server_keys`` by
-address, never inside the spec. An older app ignores that key.
+address, never inside the spec. An older app ignores that key. Since K.1
+the key itself is in the system keychain once Settings has moved the keys
+(``config.key_store``; the file keeps the address with an empty value).
 
 **When the server does not answer** the request goes to the task's
 default chain instead (what the task would use with its own setting

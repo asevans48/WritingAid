@@ -44,6 +44,33 @@ class ErrorType(Enum):
     STYLE = "style"
 
 
+FOREIGN_RUN = 3     # this many unknown words in a row are a foreign phrase (S.1)
+
+
+def without_foreign_phrases(text: str, spelling: List["WritingError"]) -> List["WritingError"]:
+    """Three or more unknown words in a row, with only spaces between them
+    ("un peu sauvage"), are a phrase in another language, not three
+    misspellings (S.1, the writer's answer to P.5 (e)): none of them is
+    flagged. Fewer in a row are flagged as before."""
+    if len(spelling) < FOREIGN_RUN:
+        return spelling
+    keep: List[WritingError] = []
+    run: List[WritingError] = []
+
+    def close() -> None:
+        if len(run) < FOREIGN_RUN:
+            keep.extend(run)
+        run.clear()
+
+    for err in spelling:
+        if run and not (0 <= run[-1].end <= err.start <= len(text)
+                        and not text[run[-1].end:err.start].strip()):
+            close()
+        run.append(err)
+    close()
+    return keep
+
+
 @dataclass
 class WritingError:
     """Represents a writing error with details."""
@@ -136,7 +163,7 @@ class FlagRules:
         from src.utils import ear_flags                    # F.5: checks for the ear
         from src.utils import claim_flags                  # F.8: a true story's claims
         kinds, claims = claim_flags.split(self, self._style_kinds)
-        kinds, ear = ear_flags.split(kinds)
+        kinds, ear = ear_flags.split(kinds, self)     # G.8: off for a transcript
         key = (text, frozenset(kinds), sig)
         issues = self._style_cache.get(key)
         if issues is None:
@@ -283,6 +310,7 @@ class FlagRules:
 
         # Spelling
         if self._should_check(self._spell_mode):
+            first_spelling = len(errors)
             typing_end = (self._typing[1] if self._typing and self._typing[0] == block_number
                           else -1)
             from src.utils.proofing import SPELL_TOKEN_RX, normalize_apostrophes
@@ -311,6 +339,7 @@ class FlagRules:
                         reason=reason,
                         suggestions=None,   # computed on demand (get_error_at)
                     ))
+            errors[first_spelling:] = without_foreign_phrases(text, errors[first_spelling:])
 
         # Grammar: built-in rules (live) + cached LanguageTool results.
         if self._should_check(self._grammar_mode) and self.grammar_checker:

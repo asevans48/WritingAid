@@ -38,7 +38,7 @@ from typing import Any, List, Optional
 from PyQt6.QtCore import Qt, QUrl
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import (
-    QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox,
+    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox,
     QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
     QLineEdit, QListWidget, QListWidgetItem, QMessageBox,
     QPushButton, QScrollArea, QSplitter, QVBoxLayout, QWidget,
@@ -313,6 +313,15 @@ class ChapterDeckEditorDialog(QDialog):
             self._export_pptx_btn,
             QDialogButtonBox.ButtonRole.AcceptRole)
         buttons.rejected.connect(self.accept)
+        # S.1: the MP4 keeps each video's own sound, lowered under the
+        # voice-over; unticked gives the pictures-only file of before.
+        self.keep_sound_box = QCheckBox("Keep each video's own sound")
+        self.keep_sound_box.setChecked(True)
+        self.keep_sound_box.setToolTip(
+            "Keep each video's own sound: in the MP4 it plays under the "
+            "voice-over, lowered (as it is when there is no voice-over). "
+            "Untick for the pictures only.")
+        outer.addWidget(self.keep_sound_box)
         outer.addWidget(buttons)
 
         # Initial load of master fields.

@@ -383,13 +383,25 @@ def arc_checkpoint(character: Any, chapter_number: int) -> Tuple[Optional[Any], 
     return (before[-1] if before else None, after[0] if after else None)
 
 
+def _profile_fields(project: Any = None) -> Tuple[Tuple[str, str], ...]:
+    """The profile's fields; a real person's secret is left out (G.19)."""
+    try:
+        from src.models import project_kind as pk
+        real = pk.real_people(project)
+    except Exception:
+        real = True
+    if not real:
+        return CHARACTER_PROFILE_FIELDS
+    return tuple(f for f in CHARACTER_PROFILE_FIELDS if f[0] != "secret")
+
+
 def format_character_profile(character: Any, chapter_number: int = 0,
-                             max_field: int = 260) -> str:
+                             max_field: int = 260, project: Any = None) -> str:
     lines = [f"### {character.name} ({getattr(character, 'character_type', '') or 'character'})"]
     traits = getattr(character, "personality_traits", None) or []
     if traits:
         lines.append(f"Key traits: {', '.join(traits)}")
-    for attr, label in CHARACTER_PROFILE_FIELDS:
+    for attr, label in _profile_fields(project):
         v = (getattr(character, attr, "") or "").strip()
         if v:
             lines.append(f"{label}: {v[:max_field]}")

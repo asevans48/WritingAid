@@ -19,6 +19,10 @@ app's own stores:
 * every kind but a Novel: a published part with a link and a date (the
   series page).
 
+``build_hybrid(folder)`` (G.1) saves a Novel project whose novellas have
+kinds of their own: the novel, "The Fall" as a podcast season and "Night
+Shift: the series" as a video series, sharing one world and characters.
+
 ``LONG_WORD`` (20 letters) is a renamed word, set on the Journalism sample's
 novella word, so the screens are swept with a long word too.
 
@@ -59,6 +63,7 @@ ARTICLE = ("The council voted 5–2 on Tuesday to sell the reservoir to a privat
 NOVEL = ("The rain kept on. Mara Venn walked to the end of the pier and waited for the "
          "lights to go out.\n\n\"You came,\" Walt said.\n")
 TITLES = ("Cold Case", "Episode 12: The Night the Harbour Lanterns Burned Down", "Ash Road")
+HYBRID_NOVEL_TITLE = "Chapter 12: The Night the Harbour Lanterns Burned Down"
 
 
 def text_for(kind: str) -> str:
@@ -96,6 +101,29 @@ def build(kind: str, folder: Path, name: str = "Night Shift") -> Any:
     p.save_project(p.project_path)
     _side_files(p, kind, folder)
     p.save_project(p.project_path)
+    return p
+
+
+HYBRID = (("The Fall", "podcast"), ("Night Shift: the series", "video_series"))
+
+
+def build_hybrid(folder: Path, name: str = "Night Shift") -> Any:
+    """A saved Novel project with a podcast season and a video series (G.1)."""
+    from src.models import project_kind as pk
+    from src.models.project import Chapter
+    p = build("novel", folder, name)
+    # G.19: the novel's long title in a novel's words ("Episode 12: …" read as
+    # a podcast's part to G.12 and G.15); as long, so the fit is still tried.
+    p.manuscript.chapters[1].title = HYBRID_NOVEL_TITLE
+    sp = p.subprojects[0]
+    sp.manuscript.chapters = [Chapter(id=f"f{i}", number=i, title=t, content=SCRIPT)
+                              for i, t in enumerate(("Low Tide", "The Call Log"), 1)]
+    video = p.create_subproject(HYBRID[1][0])
+    video.manuscript.chapters = [Chapter(id="v1", number=1, title="Trailer", content=SCRIPT)]
+    p._normalize_manuscript_roots()
+    p.save_project(p.project_path)
+    pk.set_manuscript_kind(p, sp.id, HYBRID[0][1])
+    pk.set_manuscript_kind(p, video.id, HYBRID[1][1])
     return p
 
 
@@ -164,7 +192,8 @@ def side_files(p: Any) -> Dict[str, Path]:
     """The sample's side files that exist: name → path."""
     from src.data.state_files import own_path
     out = {}
-    for name in ("kind", "sources", "submission", "final_sweep", "improve_notes", "readiness"):
+    for name in ("kind", "sources", "submission", "final_sweep", "improve_notes", "readers",
+                 "readiness"):
         path = own_path(p, name, name)
         if path.exists():
             out[name] = path

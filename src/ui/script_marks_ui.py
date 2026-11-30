@@ -11,14 +11,19 @@ For a **Video series** or a **Podcast** (``script_marks.applies``):
   cursor with **Ctrl+Shift+K**, and on the Insert tab in the 📝
   Annotation button's arrow. The menu has:
 
-  - a cue at the cursor (Visual, B-roll, Music, Sound, Ad break, Note); with
-    a few words highlighted on one line, they become the cue's text;
+  - a cue at the cursor (Visual, B-roll, Music, Sound, Ad break, Note; a
+    Video series also On-screen text and Graphic, G.3); with a few words
+    highlighted on one line, they become the cue's text;
   - **Speaker ▸** for the paragraph at the cursor: Narrator, Host, Co-host,
     Guest and each character (People or Characters, so nothing is entered
     twice); **No speaker** takes the label off;
   - **Cue list (N) ▸**: each cue with its time and section (click goes to
     it), and **Copy cue list** (plain lines for the crew, the Studio or a
-    spreadsheet).
+    spreadsheet);
+  - **Who speaks…** (a Podcast, or a Video series with two or more
+    speakers, G.6): each speaker's minutes and share (``talk_time_ui``);
+  - **Two columns…** (a Video series, G.3): said beside shown
+    (``script_columns_ui``).
 
   Every change is an ordinary edit at the cursor, so it is undone with
   Ctrl+Z and saved the normal way (rule 15).
@@ -222,7 +227,7 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
     wraps = bool(selected.strip()) and not any(c in selected for c in " \n[]")
     head = menu.addAction("Make the highlight a cue:" if wraps else "A cue at the cursor:")
     head.setEnabled(False)
-    for kind in sm.CUE_KINDS:
+    for kind in sm.menu_kinds(project):
         act = menu.addAction(f"  {sm.CUE_WORDS[kind]}")
         act.setToolTip(f"{sm.cue_text(kind, 'what' if kind != 'AD BREAK' else '')}: "
                        f"{sm.CUE_HINTS[kind]}. Not read aloud, not counted, not checked.")
@@ -245,6 +250,8 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
         speakers.addAction(NO_SPEAKER).triggered.connect(
             lambda _=False, c=QTextCursor(cur): _safe(set_speaker, ce, None, c))
 
+    from src.ui import talk_time_ui                   # G.6: who speaks, for how long
+    talk_time_ui.add_to_menu(ce, menu)
     cues = sm.cue_list(project, ce.editor.toPlainText())
     listed = menu.addMenu(f"Cue list ({len(cues)})")
     listed.setToolTipsVisible(True)
@@ -261,6 +268,8 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
     copy.setToolTip("Put the list (time, kind, what, section) on the clipboard, to paste "
                     "anywhere.")
     copy.triggered.connect(lambda _=False: _safe(copy_list, ce))
+    from src.ui import script_columns_ui              # G.3: said beside shown
+    script_columns_ui.add_to_menu(ce, menu)
     return menu
 
 

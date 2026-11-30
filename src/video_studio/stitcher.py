@@ -359,6 +359,114 @@ def stitch_with_transitions(
                 pass
 
 
+# ---------------------------------------------------------------------
+# Each video's own sound (S.1) — the deck editor's MP4 keeps it, lowered
+# under the voice-over. ``stitch_with_transitions`` keeps only pictures.
+# ---------------------------------------------------------------------
+UNDER_VOICE = 0.3          # the videos' own sound under a voice-over (about -10 dB)
+
+
+def has_audio_stream(path: Path) -> bool:
+    """Whether ``path`` has a sound track (ffprobe; False without it or for
+    a still image)."""
+    p = Path(path)
+    if _looks_like_image(p) or not shutil.which("ffprobe"):
+        return False
+    try:
+        proc = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+             "stream=index", "-of", "csv=p=0", str(p)],
+            capture_output=True, text=True, timeout=30)
+        return proc.returncode == 0 and bool((proc.stdout or "").strip())
+    except Exception:
+        return False
+
+
+def own_sound_filter(sounding: List[bool], clip_durations: List[float],
+                     transitions: List[Tuple[str, float]], level: float = 1.0,
+                     voice_input: Optional[int] = None) -> Tuple[str, str]:
+    """The ``filter_complex`` for the clips' own sound, laid out as
+    ``stitch_with_transitions`` lays out the pictures: each clip's sound
+    (silence for a clip with none) cut or padded to its length, joined
+    with a cut or crossfaded over a transition's seconds, at ``level``;
+    mixed with input ``voice_input`` (the voice-over) when given. Returns
+    (the graph, the output label). Only the clips with sound are inputs,
+    in order, numbered from 0; the voice-over comes after them."""
+    parts: List[str] = []
+    n_in = 0
+    for i, (has, dur) in enumerate(zip(sounding, clip_durations)):
+        d = max(1.0, float(dur))
+        if has:
+            parts.append(f"[{n_in}:a]aformat=sample_rates=44100:channel_layouts=stereo,"
+                         f"atrim=0:{d:.3f},apad=whole_dur={d:.3f},asetpts=PTS-STARTPTS[a{i}]")
+            n_in += 1
+        else:
+            parts.append(f"aevalsrc=0:s=44100:c=stereo:d={d:.3f}[a{i}]")
+    last = "a0"
+    for i in range(1, len(sounding)):
+        kind, secs = transitions[i] if i < len(transitions) else ("cut", 0.0)
+        kind = (kind or "cut").lower()
+        secs = max(0.0, float(secs or 0.0))
+        new = f"s{i}"
+        if kind == "cut" or secs <= 0:
+            parts.append(f"[{last}][a{i}]concat=n=2:v=0:a=1[{new}]")
+        else:
+            parts.append(f"[{last}][a{i}]acrossfade=d={secs:.3f}[{new}]")
+        last = new
+    parts.append(f"[{last}]volume={level:.3f}[own]")
+    out = "own"
+    if voice_input is not None:
+        parts.append(f"[{voice_input}:a]aformat=sample_rates=44100:channel_layouts=stereo[vo]")
+        parts.append("[vo][own]amix=inputs=2:duration=longest:normalize=0[mix]")
+        out = "mix"
+    return ";".join(parts), out
+
+
+def own_sound_track(
+    clip_paths: List[Path],
+    clip_durations: List[float],
+    transitions: List[Tuple[str, float]],
+    output_path: Path,
+    level: float = 1.0,
+    voice_path: Optional[Path] = None,
+    has_audio=None,
+) -> "MuxResult":
+    """A WAV of the clips' own sound in deck order (see ``own_sound_filter``),
+    mixed under ``voice_path`` when given. ``success`` is False with no
+    error when no clip has sound (nothing to keep)."""
+    has_audio = has_audio or has_audio_stream
+    sounding = [bool(has_audio(Path(p))) for p in clip_paths]
+    if not any(sounding):
+        return MuxResult(success=False, output_path=output_path, error="")
+    if not ffmpeg_available():
+        return MuxResult(success=False, output_path=output_path,
+                         error="ffmpeg not found on PATH.")
+    inputs: List[str] = []
+    for p, has in zip(clip_paths, sounding):
+        if has:
+            inputs.extend(["-i", str(Path(p).resolve())])
+    voice = None
+    if voice_path is not None:
+        voice = sum(sounding)
+        inputs.extend(["-i", str(Path(voice_path).resolve())])
+    graph, out = own_sound_filter(sounding, clip_durations, transitions, level, voice)
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", graph, "-map", f"[{out}]",
+           "-ac", "2", "-ar", "44100", str(output_path)]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        if proc.returncode != 0:
+            return MuxResult(success=False, output_path=output_path,
+                             error="ffmpeg could not keep the videos' own sound. stderr "
+                                   "(last 400 chars):\n" + (proc.stderr or "")[-400:])
+        return MuxResult(success=True, output_path=output_path)
+    except subprocess.TimeoutExpired:
+        return MuxResult(success=False, output_path=output_path,
+                         error="ffmpeg timed out after 10 minutes.")
+    except Exception as e:
+        return MuxResult(success=False, output_path=output_path,
+                         error=f"ffmpeg raised: {e}")
+
+
 def mix_voiceover_segments(
     segments: List[Any],
     scene_visual_duration: float,

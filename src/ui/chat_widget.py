@@ -187,6 +187,7 @@ class ChatMode(Enum):
     PLOT = "plot"
     WRITER = "writer"
     WORLDBUILDING = "worldbuilding"
+    INTERVIEW = "interview"          # C.2: talk with a character (src/ui/interview_chat.py)
 
 
 class WriterInsertMode(Enum):
@@ -278,6 +279,13 @@ CHAT_MODE_INFO = {
             "places, cultures, myths, religions, technologies, "
             "flora/fauna, historical events) with the project's "
             "existing world for consistency."
+    },
+    ChatMode.INTERVIEW: {
+        "name": "Interview",
+        "subtitle": "Talk with a character",
+        "placeholder": "Ask them anything (start with OOC: to ask the model why)…",
+        "description": "Answers are the model's guess at how they would speak. They are not "
+                       "the story."
     }
 }
 
@@ -896,6 +904,8 @@ class ChatWidget(QWidget):
 
         # Clear chat history when switching modes
         self.chat_history.clear()
+        from src.ui import interview_chat   # C.2: its panel, shown in Interview only
+        interview_chat.mode_changed(self, self._current_mode == ChatMode.INTERVIEW)
 
         # Emit mode changed signal
         self.mode_changed.emit(mode_value)
@@ -965,6 +975,11 @@ class ChatWidget(QWidget):
     def _send_message(self):
         """Send user message."""
         message = self.input_field.text().strip()
+        if message and self._current_mode == ChatMode.INTERVIEW:   # C.2
+            from src.ui import interview_chat
+            self.input_field.clear()
+            interview_chat.send(self, message)
+            return
         if message:
             self.add_message("You", message)
             self.input_field.clear()
@@ -982,6 +997,10 @@ class ChatWidget(QWidget):
         won't fire without a real question).
         """
         message = self.input_field.text().strip()
+        if self._current_mode == ChatMode.INTERVIEW:                # C.2: its own prompt
+            from src.ui import interview_chat
+            interview_chat.preview(self, message)
+            return
         self.preview_requested.emit(
             message, self._current_mode.value)
 
@@ -1211,6 +1230,9 @@ class ChatWidget(QWidget):
         return '\n'.join(html_lines)
 
     def _on_chat_link_clicked(self, url) -> None:
+        from src.ui import interview_chat              # C.2: Save to their page, Copy, …
+        if interview_chat.on_link(self, url.toString()):
+            return
         from src.ai.text_links import parse_link
         target = parse_link(url.toString())
         if target is not None:

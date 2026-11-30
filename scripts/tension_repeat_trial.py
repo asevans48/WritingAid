@@ -16,7 +16,8 @@ that is not under the scratch folder given by ``--out``'s parent.
         [--digest] [--save] [--max-chapters N]
 
 The model is the app's default (``task_llm.build_default_llm``), or with
-``--critique`` the Critique's (``build_critique_llm``), loaded in this process. Run it with the app closed and nothing else using the model.
+``--critique`` the Critique's (``build_critique_llm``), loaded in this process. One model at a time (M.1): if the app or another
+script is using the on-device model, this waits for it, saying once who has it.
 """
 
 from __future__ import annotations

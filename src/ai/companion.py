@@ -14,11 +14,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-_QUOTE_RX = re.compile(r'"[^"\n]*"|“[^”\n]*”')
+# The point-of-view scan's pieces live in ``pov_scan`` (C.5 moved them there,
+# so Write ▸ Tests ▸ Whose head? calls the same rule); the old names stay.
+from src.ai.pov_scan import QUOTE_RX as _QUOTE_RX, THOUGHT_VERBS as _THOUGHT_VERBS  # noqa: E402
 _COLORS = set("""black brown blue green grey gray hazel amber gold golden silver white red auburn
 blond blonde fair dark pale violet copper chestnut""".split())
-_THOUGHT_VERBS = ("thought|wondered|felt|knew|realized|realised|hoped|feared|wished|decided|"
-                  "remembered|suspected|worried|believed|longed|regretted")
 
 
 def _words(text: str) -> set:
@@ -133,33 +133,17 @@ class Note:
         return f"{self.kind}:{digest}"
 
 
-def _narration(text: str) -> str:
-    return _QUOTE_RX.sub(" ", text or "")
-
-
-def _name_rx(name: str) -> str:
-    parts = [p for p in (name or "").split() if len(p) > 2]
-    return "|".join(re.escape(p) for p in parts) or re.escape(name)
+from src.ai.pov_scan import narration as _narration, name_rx as _name_rx  # noqa: E402
 
 
 def _pov_notes(project, chapter, para: str, index: int) -> List[Note]:
+    """The Companion's "Head-hop?" note: ``pov_scan.hops`` on one paragraph
+    (first person: not this check)."""
+    from src.ai import pov_scan
     pov = (getattr(getattr(chapter, "planning", None), "pov_character", "") or "").strip()
-    if not pov:
-        return []
-    narration = _narration(para)
-    if re.search(r"\b(I|me|my)\b", narration):
-        return []                                  # first person: not this check
-    out = []
-    for c in getattr(project, "characters", None) or []:
-        if not c.name or c.name.lower() in pov.lower() or pov.lower() in c.name.lower():
-            continue
-        m = re.search(rf"\b({_name_rx(c.name)})\b(?:\s+\w+){{0,2}}?\s+({_THOUGHT_VERBS})\b",
-                      narration)
-        if m:
-            out.append(Note("pov", f"Head-hop? This chapter is in {pov}'s point of view, but the "
-                                   f"narration tells us what {c.name} {m.group(2)}.",
-                            index, m.group(0)))
-    return out
+    return [Note("pov", f"Head-hop? This chapter is in {pov}'s point of view, but the "
+                        f"narration tells us what {h.name} {h.verb}.", index, h.words)
+            for h in pov_scan.hops(getattr(project, "characters", None) or [], pov, para)]
 
 
 def _tense_notes(para: str, index: int, voice) -> List[Note]:

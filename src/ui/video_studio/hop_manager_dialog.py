@@ -19,6 +19,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from src.ui.ui_kit import stay_plain  # S.1
+
 
 class HopManagerDialog(QDialog):
     """List-based hop editor for one scene.
@@ -72,7 +74,7 @@ class HopManagerDialog(QDialog):
         out_row.addWidget(QLabel("→ Add hop TO:"))
         self._out_combo = QComboBox()
         out_row.addWidget(self._out_combo, stretch=1)
-        self._add_out_btn = QPushButton("+ Add")
+        self._add_out_btn = stay_plain(QPushButton("+ Add"))  # S.1: Enter's, drawn plain
         self._add_out_btn.clicked.connect(self._on_add_outgoing)
         out_row.addWidget(self._add_out_btn)
         self._remove_out_btn = QPushButton("Remove selected")

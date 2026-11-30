@@ -88,16 +88,18 @@ def build(project: Any, scopes: List[Optional[str]], title: str, call: str,
     author = (getattr(main, "author", "") or "").strip()
     comp = Compilation(title=(title or "").strip() or getattr(project, "name", "") or "Untitled",
                        author=author, call=(call or "").strip() or "Collection")
+    from src.models import project_kind as pk
     for scope in scopes:
         ms = project.get_manuscript_for(scope)
         if ms is None:
             continue
         chapters = list(ms.chapters or [])
-        part = PartPage(title=project.scope_label(scope) or getattr(ms, "title", "") or "",
-                        call=(calls or {}).get(scope) or ec.call_for(project, scope),
-                        words=words_in(chapters), scope=scope)
-        comp.parts.append(part)
-        comp.chapters.append(part)
-        comp.chapters.extend(_headed(project, chapters))
+        with pk.as_manuscript(project, scope):    # G.1: each part in its own kind's words
+            part = PartPage(title=project.scope_label(scope) or getattr(ms, "title", "") or "",
+                            call=(calls or {}).get(scope) or ec.call_for(project, scope),
+                            words=words_in(chapters), scope=scope)
+            comp.parts.append(part)
+            comp.chapters.append(part)
+            comp.chapters.extend(_headed(project, chapters))
     comp.total_word_count = sum(p.words for p in comp.parts)
     return comp

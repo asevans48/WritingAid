@@ -30,6 +30,8 @@ import traceback
 from dataclasses import asdict, dataclass, field, fields
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
+from src.models import project_kind as _pk
+
 STAGES = ("structure", "scene", "line", "copyedit", "proof")
 STAGE_LABELS = {"structure": "Structure", "scene": "Scene", "line": "Line",
                 "copyedit": "Copyedit", "proof": "Proof", "info": "Information"}
@@ -74,13 +76,16 @@ class Item:
     paragraph: int = -1             # line number in the chapter text
     note: str = ""                  # the model's reason, when it judged the item (1.7)
     dismissed: bool = False         # set when the report is assembled (3.3)
+    # G.12: the place in another manuscript a note across formats points at
+    # ({"chapter", "scope", "quote", "model"}); None for every other item.
+    other: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         """Only what differs from the defaults (the file stays small)."""
         d = asdict(self)
         d.pop("dismissed", None)
         defaults = {"kind": "", "key": "", "suggestions": [], "verdict": "",
-                    "chapter_id": "", "paragraph": -1, "note": ""}
+                    "chapter_id": "", "paragraph": -1, "note": "", "other": None}
         return {k: v for k, v in d.items() if k not in defaults or v != defaults[k]}
 
     @classmethod
@@ -101,16 +106,25 @@ class CheckResult:
     version: int = 1
     error: str = ""
     found: int = 0                  # every item found, before cleared and dismissed
+    # G.12: notes across formats (a model's reading against another
+    # manuscript's facts): shown, never counted. Stored only when there are some.
+    notes: List[Item] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
         d["items"] = [i.to_dict() for i in self.items]
+        if self.notes:
+            d["notes"] = [i.to_dict() for i in self.notes]
+        else:
+            d.pop("notes", None)                # a result without notes is stored as before
         return d
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "CheckResult":
         r = _from_dict(cls, data)
         r.items = [Item.from_dict(i) for i in (data.get("items") or []) if isinstance(i, dict)]
+        r.notes = [Item.from_dict(i) for i in (data.get("notes") or []) if isinstance(i, dict)] \
+            if isinstance(data.get("notes"), list) else []
         if r.status not in Status.ALL:
             r.status = Status.COULD_NOT_CHECK       # a newer app's status
         return r
@@ -249,6 +263,7 @@ class CheckOutput:
     measure: Optional[float] = None
     status: Optional[str] = None
     message: str = ""
+    notes: List[Item] = field(default_factory=list)     # G.12: shown, never counted
 
 
 @dataclass
@@ -436,6 +451,7 @@ class CheckContext:
     def __init__(self, project, scope, chapter, text, *, is_opening, route, genre,
                  llm=None, scanner: Optional[Scanner] = None, book: Optional[Book] = None):
         from src.data import script_marks          # F.4: a script's cues are not prose
+        self.raw = text or ""                      # G.19: as written (the breaks' lengths)
         text = script_marks.mask(project, text)
         self.project, self.scope, self.chapter, self.text = project, scope, chapter, text
         self.words = len(text.split())
@@ -636,7 +652,8 @@ def _run_check(spec: CheckSpec, ctx: CheckContext) -> Optional[CheckResult]:
         keep = {Status.READY: 25, Status.NEEDS_MODEL: 40}.get(status, MAX_ITEMS)
         return CheckResult(check=spec.name, stage=spec.stage, status=status, count=len(live),
                            items=items[:keep], measure=out.measure, message=message,
-                           judged=False, version=spec.version, found=len(items))
+                           judged=False, version=spec.version, found=len(items),
+                           notes=list(getattr(out, "notes", None) or [])[:MAX_ITEMS])
     except Exception as e:
         print(f"[readiness] {spec.name} failed: {e}\n{traceback.format_exc(limit=3)}")
         return CheckResult(check=spec.name, stage=spec.stage, status=Status.COULD_NOT_CHECK,
@@ -695,6 +712,11 @@ def _manuscript(project, scope):
     return getattr(project, "manuscript", None) if scope is None else None
 
 
+def _kind_scope(project, chapter=None, *_a, scope=_UNSET, **_k):
+    return _scope_of(project, chapter) if scope is _UNSET else scope
+
+
+@_pk.in_manuscript(_kind_scope)                  # G.1: the checked manuscript's kind
 def chapter_report(project, chapter, *, scope=_UNSET, text=None, llm=None, use_cache=True,
                    checks: Optional[Sequence[str]] = None, scanner: Optional[Scanner] = None,
                    save: bool = True, _goal=None, _dismissed=None,
@@ -884,6 +906,7 @@ def _figure(report: BookReport) -> Tuple[float, int]:
     return (sum(values) / len(values) if values else 0.0), len(values)
 
 
+@_pk.in_manuscript(lambda project, scope=None, *_a, **_k: scope)       # G.1
 def book_report(project, scope: Optional[str] = None, *, texts: Optional[Dict[str, str]] = None,
                 llm=None, use_cache: bool = True, progress=None, stop=None,
                 scanner: Optional[Scanner] = None, partial=None) -> BookReport:
@@ -1014,6 +1037,7 @@ def _snapshot(report: BookReport) -> BookReport:
     return copy
 
 
+@_pk.in_manuscript(lambda project, scope=None, *_a, **_k: scope)       # G.1
 def model_work(project, scope: Optional[str] = None,
                texts: Optional[Dict[str, str]] = None) -> Tuple[int, int]:
     """(chapters a model would judge, chapters in the manuscript): those
@@ -1239,21 +1263,17 @@ def _book_checks(project, scope, book: Book, report: BookReport, goal, llm, scan
                            genre=genre, llm=llm, scanner=scanner)
         target = report.book_results
     tier = "scan" if llm is None else f"model:{getattr(llm, 'model', '') or 'model'}"
-    kind = kind_checks.fingerprint(project) + _marks_key(project)  # "" for a Novel: keys as before
-    base = "|".join([book.hash, book.planning_hash(), goal.route, genre,
-                     str(THRESHOLDS_VERSION)] + ([kind] if kind else []))
+    base = _book_base(project, book, goal, genre)
     stored = (rs.stored_book(project, scope).get("results") or {}) if use_cache else {}
     fresh: Dict[str, Any] = {}
-    project_hash = None
+    hashes: Dict[str, str] = {}
+
+    def project_hash() -> str:                   # once, and only when a check needs it
+        if "p" not in hashes:
+            hashes["p"] = _project_hash(project, scope, book)
+        return hashes["p"]
     for spec in specs:
-        extra = ""
-        if spec.book_wide:                       # looks across every manuscript
-            if project_hash is None:
-                project_hash = _project_hash(project, scope, book)
-            extra = "|" + project_hash
-        if spec.depends is not None:             # F.3: "" for a Novel (keys as before)
-            extra += spec.depends(bctx) or ""
-        key = _hash(f"{base}|{spec.name}|{spec.version}{extra}")
+        key = _book_key(base, spec, bctx, project_hash)
         cached = stored.get(spec.name)
         rerun_with_model = (llm is not None and spec.needs_model and spec.model_ready
                             and isinstance(cached, dict) and cached.get("tier", "scan") == "scan")
@@ -1276,6 +1296,54 @@ def _book_checks(project, scope, book: Book, report: BookReport, goal, llm, scan
                                     bctx.threshold(spec.name))
     if fresh:
         report.saved = rs.store_book(project, scope, fresh) and report.saved
+
+
+def _book_base(project, book: Book, goal, genre: str) -> str:
+    """What every whole-book (and opening) check's cache key starts with."""
+    from src.data import kind_checks
+    kind = kind_checks.fingerprint(project) + _marks_key(project)  # "" for a Novel: keys as before
+    return "|".join([book.hash, book.planning_hash(), goal.route, genre,
+                     str(THRESHOLDS_VERSION)] + ([kind] if kind else []))
+
+
+def _book_key(base: str, spec, bctx, project_hash) -> str:
+    """One whole-book (or opening) check's cache key; ``project_hash()`` is
+    asked only for a check that looks across every manuscript."""
+    extra = ""
+    if spec.book_wide:                           # looks across every manuscript
+        extra = "|" + project_hash()
+    if spec.depends is not None:                 # F.3: "" for a Novel (keys as before)
+        extra += spec.depends(bctx) or ""
+    return _hash(f"{base}|{spec.name}|{spec.version}{extra}")
+
+
+def stored_opening(project, scope: Optional[str] = None, name: str = "hook",
+                   texts: Optional[Dict[str, str]] = None):
+    """C.15: an Opening pages check's stored result (1.8) when it is current:
+    made from the manuscript as it is now (``texts``: chapter id → live text),
+    with the same plan, route and genre. (result dict, the opening's spans
+    ``[(start, end, chapter id)]`` in the opening's text) or None. Nothing is
+    run or written."""
+    from src.data import kind_checks, readiness_state as rs
+    from src.data.publishing_goal import publishing_goal
+    _load_checks()
+    spec = REGISTRY.get(name)
+    if spec is None or spec.level != "opening":
+        return None
+    cached = (rs.stored_book(project, scope).get("results") or {}).get(name)
+    if not isinstance(cached, dict) or cached.get("not_applicable"):
+        return None
+    goal = publishing_goal(project, scope)
+    genre = kind_checks.genre_for(project, goal.genre)
+    book = Book(project, scope, texts)
+    bctx = OpeningContext(project, scope, book, route=goal.route, genre=genre)
+    if not bctx.text.strip():
+        return None
+    key = _book_key(_book_base(project, book, goal, genre), spec, bctx,
+                    lambda: _project_hash(project, scope, book))
+    if cached.get("key") != key:
+        return None
+    return cached, list(bctx.spans)
 
 
 def _project_hash(project, scope, book: Book) -> str:

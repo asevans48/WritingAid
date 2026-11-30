@@ -137,6 +137,11 @@ class PassageContext:
     dialogue_notes: List[str] = field(default_factory=list)   # scan findings
     character_names: List[str] = field(default_factory=list)
     profiles: Dict[str, Any] = field(default_factory=dict)
+    # C.3 (prompt 7): the passage's emotion reading, only when one exists
+    emotion: str = ""           # "WHAT THE CHARACTERS FEEL HERE …" block
+    emotion_rule: str = ""      # keep each character's emotion
+    emotion_items: List[Dict[str, Any]] = field(default_factory=list)
+    show_feeling: Optional[Dict[str, str]] = None   # one Show the feeling suggestion
 
     def notes_text(self) -> str:
         """Everything from the story bible the model was shown."""
@@ -467,6 +472,8 @@ def build_prompt(ctx: PassageContext, focus: str = "") -> str:
         parts.append(DIALOGUE_CHECKLIST)
     if focus.strip():
         parts.append(f"=== THE AUTHOR WANTS YOU TO FOCUS ON ===\n{focus.strip()}")
+    if ctx.emotion:                                   # C.3: prompt 7, only with a reading
+        parts.append(ctx.emotion)
     parts.append(
         "Critique ONLY the passage. Judge it on:\n"
         "- ORDER AND FLOW: is everything in the right sequence? Check that causes come "
@@ -483,6 +490,7 @@ def build_prompt(ctx: PassageContext, focus: str = "") -> str:
         "- The prose: clarity, rhythm, showing vs telling, tension. The author's measured "
         "voice gives ranges, not rules — don't fault a sentence only for its length.\n\n"
         + _SCOPE_RULES + "\n\n" + _REWRITE_RULES + "- " + _avoid_line() + "\n\n"
+        + _emotion_rule(ctx) +
         "Answer in exactly this format:\n\n"
         "WHAT WORKS:\n- <a specific strength>\n- <another>\n\n"
         "WHAT DOESN'T WORK:\n- <a specific problem and why>\n- <another>\n\n"
@@ -493,10 +501,27 @@ def build_prompt(ctx: PassageContext, focus: str = "") -> str:
         + "".join(f"SUGGESTION {i} ({name}):\n<a complete rewrite — {how}>\n"
                   f"WHY: <one sentence>\n\n"
                   for i, (name, how) in enumerate(ANGLES[:NUM_SUGGESTIONS], 1)) +
+        _show_feeling_slot(ctx) +
         "Each suggestion replaces the whole passage, so write it in full, about the same "
         "length unless length is the problem (the expanded one may run a little longer). If "
         "anything is out of order, every suggestion must fix the order.")
     return "\n\n".join(parts)
+
+
+def _emotion_rule(ctx: PassageContext) -> str:
+    """Prompt 7's rule (C.3), only when there is a reading ("" otherwise)."""
+    return f"{ctx.emotion_rule}\n\n" if ctx.emotion_rule else ""
+
+
+def _show_feeling_slot(ctx: PassageContext) -> str:
+    """The one Show the feeling suggestion (C.3), where the reading says a
+    feeling is told ("" otherwise)."""
+    show = ctx.show_feeling
+    if not show:
+        return ""
+    from src.ai.character_prompts import SHOW_FEELING
+    return (f"SUGGESTION {NUM_SUGGESTIONS + 1} ({SHOW_FEELING}):\n<a complete rewrite — "
+            f"{show['how']}>\nWHY: <one sentence>\n\n")
 
 
 def _avoid_line() -> str:
@@ -515,7 +540,8 @@ def build_more_prompt(ctx: PassageContext, have: List["Suggestion"], wanted: int
     return ("=== THE SCENE (the passage is marked) ===\n" + ctx.scene(1500) + "\n\n"
             + (f"=== EXISTING REWRITES ===\n{seen}\n\n" if seen else "")
             + f"{_SCOPE_RULES}\n\n{_REWRITE_RULES}- {_avoid_line()}\n\n"
-              f"Write {wanted} more rewrite(s) of the marked passage, "
+            + _emotion_rule(ctx)
+            + f"Write {wanted} more rewrite(s) of the marked passage, "
               f"each different from the existing ones, keeping the same point of view, tense "
               f"and voice. Format:\n\n"
             + "\n\n".join(f"SUGGESTION {i + 1} ({name}):\n<the rewrite — {how}>\n"
@@ -658,6 +684,10 @@ def build_fix_prompt(ctx: PassageContext, failed: List[Tuple["Suggestion", List[
     kept = "\n\n".join(s.text for s in keep or [])
     angles = ([ANGLES[i % len(ANGLES)] for i in slots] if slots
               else _angles_for(len(failed), [s.angle for s in keep or []]))
+    if ctx.show_feeling:                               # C.3: a Show the feeling stays one
+        from src.ai.character_prompts import SHOW_FEELING
+        angles = [(SHOW_FEELING, ctx.show_feeling["how"]) if s.angle == SHOW_FEELING else a
+                  for (s, _p), a in zip(failed, angles)]
     from src.ai.event_order import events_prompt
     timeline = events_prompt(ctx.passage)
     return ("=== THE SCENE (the passage is marked) ===\n" + ctx.scene(1500) + "\n\n"
@@ -666,6 +696,7 @@ def build_fix_prompt(ctx: PassageContext, failed: List[Tuple["Suggestion", List[
             + (f"=== REWRITES ALREADY KEPT (yours must differ from these in opening and "
                f"approach) ===\n{kept}\n\n" if kept else "")
             + f"{_SCOPE_RULES}\n\n{_REWRITE_RULES}- {_avoid_line()}\n\n"
+            + _emotion_rule(ctx)
             + (f"=== {ctx.voice}\n\n" if ctx.voice else "")
             + (f"=== NAMES IN THE STORY ===\n{', '.join(ctx.known_names[:40])}\n\n"
                if ctx.known_names else "")
@@ -687,7 +718,8 @@ def _check_all(ctx: PassageContext, suggestions: List["Suggestion"], voice: Any,
                                  sep)
     checks = [check_rewrite(ctx.passage, s.text, voice=voice, known_names=ctx.known_names,
                             before=ctx.before, after=ctx.after, focus=focus,
-                            notes=ctx.notes_text(), allowed_reorders=ctx.allowed_reorders)
+                            notes=ctx.notes_text(), allowed_reorders=ctx.allowed_reorders,
+                            **({"emotion": ctx.emotion_items} if ctx.emotion_items else {}))
               for s in suggestions]
     if ctx.dialogue_mode:
         from src.ai.dialogue_craft import rewrite_dialogue_problems
@@ -715,6 +747,26 @@ def _mark_twins(suggestions: List["Suggestion"], checks) -> None:
             checks[i].minor.append(note)
 
 
+def _shows(ctx: PassageContext) -> int:
+    return 1 if ctx.show_feeling else 0
+
+
+def _mark_show(ctx: PassageContext, suggestions: List["Suggestion"]) -> None:
+    """At most one Show the feeling, its reason saying what is told."""
+    from src.ai.character_prompts import SHOW_FEELING
+    seen = False
+    for s in suggestions:
+        if s.angle != SHOW_FEELING:
+            continue
+        if seen:
+            s.angle = ""
+            continue
+        seen = True
+        head = ctx.show_feeling["why"]
+        if not s.why.startswith(head):
+            s.why = f"{head} {s.why}".strip()
+
+
 def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
                      progress: Optional[Callable[[str], None]] = None,
                      voice: Any = None) -> PassageCritique:
@@ -739,7 +791,9 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
         result.suggestions += extra.suggestions[:wanted]
     passage = " ".join(ctx.passage.split())
     result.suggestions = [s for s in result.suggestions
-                          if " ".join(s.text.split()) != passage][:NUM_SUGGESTIONS]
+                          if " ".join(s.text.split()) != passage][:NUM_SUGGESTIONS + _shows(ctx)]
+    if ctx.show_feeling:                               # C.3: what it is for, in its reason
+        _mark_show(ctx, result.suggestions)
     # What the scan found is reported even if the model skipped it.
     for note in ctx.observations:
         if not any(note[:14] in o or "restat" in o.lower() or "repeat" in o.lower()

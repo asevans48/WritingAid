@@ -141,8 +141,11 @@ def _safe(fn, *args) -> None:
 def tab_links(kind: Any) -> str:
     """HTML for the top of the tab, or "" when ``kind`` is no analysis's
     main report."""
-    from src.ai.analysis_reports import item_for_kind
+    from src.ai.analysis_reports import AnalysisKind, item_for_kind
     from src.ui.ui_kit import PALETTE
+    if kind == AnalysisKind.CLAIMS:              # G.9: View: Claims · Quotes
+        from src.ui import quote_ledger_ui
+        return quote_ledger_ui.view_links("claims")
     key = item_for_kind(kind)
     if not key:
         return ""
@@ -165,7 +168,7 @@ def on_link(grader, url: str) -> None:
         _, action, key = (url.split(":", 2) + ["", ""])[:3]
         if action.startswith("claims-"):           # F.8: the claims report's links
             from src.ui import claims_report_ui
-            claims_report_ui.on_link(grader, action)
+            claims_report_ui.on_link(grader, action, key)
         elif action == "copy":
             _copy(grader, key)
         elif action in ("again", "old"):      # "old": a link from before D.11 runs it again

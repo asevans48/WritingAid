@@ -16,10 +16,14 @@ from typing import Any, Iterable, List, Set, Tuple
 from src.utils.ear_checks import EAR_KIND_SET
 
 
-def split(kinds: Iterable[str]) -> Tuple[Set[str], Set[str]]:
-    """(the other ticked kinds, the ticked ear kinds)."""
+def split(kinds: Iterable[str], rules: Any = None) -> Tuple[Set[str], Set[str]]:
+    """(the other ticked kinds, the ticked ear kinds). None of the ear kinds
+    run for a transcript brought in (G.8: ``rules._ear_off``, set by
+    ``transcript_ui.attach``) until the writer turns them on for it."""
     kinds = set(kinds)
     ear = kinds & EAR_KIND_SET
+    if ear and getattr(rules, "_ear_off", False):
+        return kinds - ear, set()
     return kinds - ear, ear
 
 

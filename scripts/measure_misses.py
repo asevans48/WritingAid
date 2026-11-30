@@ -5,6 +5,8 @@
     venv/bin/python scripts/measure_misses.py --rounds 10  # more seeded copies
     venv/bin/python scripts/measure_misses.py --model --limit 6 --cases 8   # a quick sample
     venv/bin/python scripts/measure_misses.py --model --editor --limit 3 --cases 4
+    venv/bin/python scripts/measure_misses.py --model --no-wait   # stop if the model is busy
+    venv/bin/python scripts/measure_misses.py --cross-only [--model] [--out FILE.md]   # G.12
 
 LanguageTool is used when it is installed, as in the app (P.5);
 ``--no-languagetool`` leaves it out, for a comparison with the built-in
@@ -28,6 +30,17 @@ scorecard shows) on a throwaway project in a temporary folder:
   which the last chapter contradicts the first (or doesn't). With
   ``--model``: how many contradictions the story read caught, and how many
   findings it raised on the books with nothing wrong.
+* **Across formats** (G.12). ``benchmark/story/cross_cases.json``: a
+  novel's chapter and an episode adapted from it, one telling a fact
+  differently (or not), read against each other without a model; with
+  ``--model`` the model's notes against the novel's facts and the spoiler
+  guard on dated parts. ``--cross-only`` runs just these (written to
+  ``miss_rates_cross.md``, never over the full report).
+
+One model at a time (M.1): an on-device model is used by one program
+at a time, so with the app (or another script) using it the run waits for
+the model, saying once who has it; ``--no-wait`` stops instead. A model on
+a server or in the cloud never waits. Never alongside the tests.
 
 Writes ``docs/publishing/miss_rates.md`` and ``miss_rates.json``. Nothing
 is sent anywhere without ``--model``; no real project or store is touched.
@@ -233,6 +246,201 @@ def score_story(llm, limit: Optional[int] = None) -> Dict[str, Any]:
     return out
 
 
+# ── Across formats (G.12) ─────────────────────────────────────────────
+
+CROSS_CHECKS = ("continuity", "character_disconnects")
+
+
+def cross_cases() -> List[Dict[str, Any]]:
+    return json.loads((BENCH / "story" / "cross_cases.json").read_text(encoding="utf-8"))["cases"]
+
+
+def _hybrid(folder: Path, case: Dict[str, Any]):
+    """A saved Novel with the case's chapters (c1…) and a podcast season
+    "The Fall" with its episodes (e1…), linked and dated as the case says."""
+    from src.data import adapted_from as af
+    from src.data import series_status as ss
+    from src.models import project_kind as pk
+    from src.models.project import Chapter, Manuscript, WriterProject
+    p = WriterProject(name="Benchmark", manuscript=Manuscript(title="The Novel"))
+    p.project_path = str(folder / "benchmark.writerproj")
+    p.manuscript.chapters = [Chapter(id=f"c{i + 1}", number=i + 1, title=f"Chapter {i + 1}",
+                                     content=t) for i, t in enumerate(case["novel"])]
+    sp = p.create_subproject("The Fall")
+    sp.manuscript.chapters = [Chapter(id=f"e{i + 1}", number=i + 1, title=f"Episode {i + 1}",
+                                      content=t) for i, t in enumerate(case["episode"])]
+    p._normalize_manuscript_roots()
+    p.save_project(p.project_path)
+    pk.set_manuscript_kind(p, sp.id, "podcast")
+    for e, c in case.get("adapted", []):
+        af.link(p, f"e{e + 1}", f"c{c + 1}")
+    for side, prefix in (("novel", "c"), ("episode", "e")):
+        for i, d in enumerate((case.get("dates") or {}).get(side, [])):
+            ss.set_date(p, f"{prefix}{i + 1}", d)
+    return p, sp.id
+
+
+def _where_expected(case: Dict[str, Any]) -> Tuple[str, Optional[Tuple[int, int]]]:
+    """(the episode's chapter id, the span of the expected words in it)."""
+    index = case["adapted"][0][0] if case["type"] == "pair" else len(case["episode"]) - 1
+    text = case["episode"][index]
+    if not case["expect"]:
+        return f"e{index + 1}", None
+    at = text.find(case["expect"])
+    return f"e{index + 1}", (at, at + len(case["expect"]))
+
+
+def score_cross(llm=None) -> Dict[str, Any]:
+    """The cross-format cases: a part read against the part it is adapted
+    from without a model (always), and with ``llm`` the model's notes
+    against the other format's facts and the spoiler guard (which reads the
+    facts the model recorded)."""
+    from src.ai import canon_across, spoiler_guard
+    from src.ai import readiness as rd
+    from src.models import chapter_backups as cb
+    from src.models import project_kind as pk
+    from src.utils import pair_checks as pc
+    from src.utils import proof_store
+    rules = {"planted": 0, "readable": 0, "found": 0, "flags": 0, "right": 0, "controls": 0,
+             "control_flags": 0, "missed": [], "wrong": [], "words": 0}
+    model = {"planted": 0, "caught": 0, "controls": 0, "control_notes": 0, "other_notes": 0,
+             "missed": [], "wrong": [], "could_not_read": 0}
+    spoil = {"planted": 0, "caught": 0, "controls": 0, "control_notes": 0, "missed": [],
+             "wrong": [], "facts": 0}
+    for case in cross_cases():
+        proof_store.clear()
+        cid, span = _where_expected(case)
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                p, season = _hybrid(Path(tmp), case)
+                if case["type"] == "pair":
+                    notes = canon_across.pair_notes(p, cid)
+                    text = case["episode"][int(cid[1:]) - 1]
+                    hits = [n for n in notes if span and _overlaps((n.start, n.end), span)]
+                    rules["flags"] += len(notes)
+                    rules["right"] += len(hits)
+                    if span is None:
+                        rules["controls"] += 1
+                        rules["control_flags"] += len(notes)
+                        rules["words"] += len(text.split())
+                        rules["wrong"] += [f"{case['id']}: “{n.quote}”" for n in notes]
+                    else:
+                        rules["planted"] += 1
+                        readable = case.get("kind") != "fact"
+                        rules["readable"] += readable
+                        rules["found"] += bool(hits) and readable
+                        if readable and not hits:
+                            rules["missed"].append(f"{case['id']} ({case['note']})")
+                        rules["wrong"] += [f"{case['id']}: “{n.quote}”" for n in notes
+                                           if n not in hits]
+                if llm is None:
+                    continue
+                # The story read only (one request a part), the novel's facts first.
+                for scope in (None, season):
+                    book = rd.Book(p, scope)
+                    reports = {ch.id: rd.chapter_report(p, ch, scope=scope, llm=llm,
+                                                        checks=list(STORY_CHECKS), book=book)
+                               for ch in book.chapters}
+                part = reports[cid]
+                if any(r.status == rd.Status.COULD_NOT_CHECK
+                       for r in part.results.values() if r.check in CROSS_CHECKS):
+                    model["could_not_read"] += 1
+                if case["type"] == "pair":
+                    found = [i for name in CROSS_CHECKS if name in part.results
+                             for i in part.results[name].notes]
+                    hit = bool(span) and any(_overlaps((i.start, i.end), span) for i in found)
+                    if span is None:
+                        model["controls"] += 1
+                        model["control_notes"] += len(found)
+                        model["wrong"] += [f"{case['id']}: “{i.text[:50]}”" for i in found]
+                    else:
+                        model["planted"] += 1
+                        model["caught"] += hit
+                        model["other_notes"] += sum(1 for i in found
+                                                    if not _overlaps((i.start, i.end), span))
+                        if not hit:
+                            model["missed"].append(f"{case['id']} ({case['note']})")
+                    print(f"  cross case {case['id']}: "
+                          f"{'caught' if hit else 'MISSED' if span else f'{len(found)} notes'}",
+                          flush=True)
+                else:
+                    from src.ai import story_ledger
+                    spoil["facts"] += len(story_ledger.for_project(p, None).all_facts())
+                    found = spoiler_guard.notes_for(p, cid)
+                    hit = bool(span) and any(_overlaps((s.start, s.end), span) for s in found)
+                    if span is None:
+                        spoil["controls"] += 1
+                        spoil["control_notes"] += len(found)
+                        spoil["wrong"] += [f"{case['id']}: “{s.quote[:50]}”" for s in found]
+                    else:
+                        spoil["planted"] += 1
+                        spoil["caught"] += hit
+                        if not hit:
+                            spoil["missed"].append(f"{case['id']} ({case['note']})")
+                    print(f"  spoiler case {case['id']}: "
+                          f"{'caught' if hit else 'MISSED' if span else f'{len(found)} notes'}",
+                          flush=True)
+            finally:
+                pk.forget()
+                cb.unpin_all()
+    rules["clean_per_1000"] = round(rules["control_flags"] * 1000.0 / max(rules["words"], 1), 1)
+    out: Dict[str, Any] = {"rules": rules, "scores_in_code": dict(pc.SCORES)}
+    if llm is not None:
+        out["model"], out["spoiler"] = model, spoil
+    return out
+
+
+def cross_markdown(cross: Optional[Dict[str, Any]], model_name: str = "") -> List[str]:
+    """The report's section for the cross-format cases."""
+    lines = ["## Across formats: a part against its source, and spoilers", ""]
+    if not cross:
+        return lines + ["Not measured in this run.", ""]
+    r = cross["rules"]
+    lines += [f"`benchmark/story/cross_cases.json`: a novel's chapter and an episode adapted "
+              f"from it, {r['planted']} with one fact told differently and {r['controls']} "
+              "retelling the same facts; and four spoiler cases (dated parts).", "",
+              "**Without a model** (names, numbers, dates, seasons, the time of day):", "",
+              f"- Flags right: **{r['right']} of {r['flags']}**"
+              + (f" ({_pct(r['right'], r['flags'] - r['right'])})." if r["flags"] else "."),
+              f"- Found: {r['found']} of the {r['readable']} differences of the kinds it reads "
+              f"({r['planted'] - r['readable']} more are facts only a model can read).",
+              f"- Flags on the {r['controls']} retellings with nothing changed: "
+              f"{r['control_flags']} ({r['clean_per_1000']} per 1,000 words)."]
+    if r["missed"]:
+        lines.append("- Missed: " + "; ".join(r["missed"]) + ".")
+    if r["wrong"]:
+        lines.append("- Wrongly raised: " + "; ".join(r["wrong"]) + ".")
+    m, s = cross.get("model"), cross.get("spoiler")
+    lines += [""]
+    if m is None:
+        lines += ["**With the model:** not measured (run with `--model`). The spoiler guard "
+                  "reads the facts the model records, so it is measured with the model too.", ""]
+        return lines
+    lines += [f"**With the model ({model_name or 'model'})**, its notes against the novel's "
+              "facts:", "",
+              f"- Differences caught: **{m['caught']} of {m['planted']}** "
+              f"({_pct(m['caught'], m['planted'] - m['caught'])}).",
+              f"- Notes on the {m['controls']} retellings with nothing changed: "
+              f"**{m['control_notes']}**.",
+              f"- Other notes on the cases with a difference: {m['other_notes']}."]
+    if m["could_not_read"]:
+        lines.append(f"- Cases where a reply could not be read: {m['could_not_read']}.")
+    if m["missed"]:
+        lines.append("- Missed: " + "; ".join(m["missed"]) + ".")
+    if m["wrong"]:
+        lines.append("- Wrongly raised: " + "; ".join(m["wrong"]) + ".")
+    lines += ["", "**The spoiler guard** (no model of its own; the facts are the model's):", "",
+              f"- Spoilers noted: **{s['caught']} of {s['planted']}**.",
+              f"- Notes where nothing is given away: **{s['control_notes']}** "
+              f"(of {s['controls']} cases).",
+              f"- Facts the model recorded from the novels: {s['facts']}."]
+    if s["missed"]:
+        lines.append("- Missed: " + "; ".join(s["missed"]) + ".")
+    if s["wrong"]:
+        lines.append("- Wrongly raised: " + "; ".join(s["wrong"]) + ".")
+    return lines + [""]
+
+
 EDITOR_CHECKS = ("scene_purpose", "pov_slips", "reader_pull")
 
 
@@ -361,7 +569,8 @@ def to_markdown(res: Dict[str, Any]) -> str:
             lines.append("- Wrongly raised: " + "; ".join(s["false_cases"]) + ".")
     else:
         lines.append("Not measured: the story read needs a model. Run with `--model`.")
-    lines += ["", "## Structure: planted flaws caught", ""]
+    lines += [""] + cross_markdown(res.get("cross"), res.get("model_name", ""))
+    lines += ["## Structure: planted flaws caught", ""]
     if model and model.get("editor"):
         ed = model["editor"]
         lines += [f"- Planted flaws caught by the editor's checks: **{ed['caught']} of "
@@ -382,6 +591,8 @@ def to_markdown(res: Dict[str, Any]) -> str:
               "- The story cases are short and hand-written, with the contradiction two "
               "chapters after the fact. A novel's contradictions are further apart and "
               "subtler.",
+              "- The cross-format cases were written by the session that wrote the "
+              "comparison (G.12), so they flatter it; real adaptations differ in more ways.",
               "- The structure cases are four short chapters with one obvious flaw each: "
               "a floor, not a measure of how the letter does on a real novel.",
               "- Model results vary by model and from run to run; the model is named above.",
@@ -422,13 +633,34 @@ def run(rounds: int = 5, languagetool: bool = False, llm=None,
                            "passages": len(passages), "languagetool": languagetool,
                            "ngrams": ngrams,
                            "story_cases": len(story_cases(cases)),
-                           "rules": score_errors(passages)}
+                           "rules": score_errors(passages),
+                           "cross": score_cross()}
     if llm is not None:
         res["model_name"] = str(getattr(llm, "model", "") or "model")
         res["model"] = {"editor": score_editor(llm)} if editor else {}
         res["model"].update(story=score_story(llm, cases),
                             errors=score_errors(passages, llm))
+        res["cross"] = score_cross(llm)
     return res
+
+
+def run_cross(llm=None) -> Dict[str, Any]:
+    """Only the cross-format cases (``--cross-only``): minutes, not hours."""
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    sys.path.insert(0, str(ROOT))
+    from src.ai import readiness as rd
+    rd.Scanner._languagetool_ready = staticmethod(lambda: False)
+    res: Dict[str, Any] = {"date": time.strftime("%Y-%m-%d"), "cross": score_cross(llm)}
+    if llm is not None:
+        res["model_name"] = str(getattr(llm, "model", "") or "model")
+    return res
+
+
+def cross_report(res: Dict[str, Any]) -> str:
+    return "\n".join(["# Across formats: what the checks catch", "",
+                      f"Written by `scripts/measure_misses.py --cross-only` on {res['date']}. "
+                      "The full measurement is in `miss_rates.md`.", ""]
+                     + cross_markdown(res.get("cross"), res.get("model_name", "")))
 
 
 def main(argv: List[str]) -> int:
@@ -444,6 +676,14 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--editor", action="store_true",
                     help="with --model: also the planted structural flaws and the letter")
     ap.add_argument("--no-write", action="store_true", help="print only")
+    ap.add_argument("--cross-only", action="store_true",
+                    help="only the cross-format cases (G.12); written to "
+                         "miss_rates_cross.md unless --out says where")
+    ap.add_argument("--out", help="write the report here (and its .json beside it) "
+                                  "instead of miss_rates.md")
+    ap.add_argument("--no-wait", action="store_true",
+                    help="with --model: stop instead of waiting when another program "
+                         "is using the on-device model")
     ap.add_argument("--no-ngrams", action="store_true",
                     help="LanguageTool without its n-gram data, even when installed (P.6)")
     args = ap.parse_args(argv)
@@ -465,16 +705,28 @@ def main(argv: List[str]) -> int:
     llm = None
     if args.model:
         sys.path.insert(0, str(ROOT))
+        from src.ai import device_lock
+        busy = device_lock.script_setup(args.no_wait)
+        if busy:
+            print(busy)
+            return device_lock.NO_WAIT_EXIT
         llm = _model()
         if llm is None:
             print("No model is configured; measuring the rules alone.")
-    res = run(args.rounds, args.languagetool, llm, args.limit, args.cases, args.editor)
-    md = to_markdown(res)
+    if args.cross_only:
+        res = run_cross(llm)
+        md = cross_report(res)
+        out_md = Path(args.out) if args.out else OUT_MD.with_name("miss_rates_cross.md")
+    else:
+        res = run(args.rounds, args.languagetool, llm, args.limit, args.cases, args.editor)
+        md = to_markdown(res)
+        out_md = Path(args.out) if args.out else OUT_MD
     print(md)
     if not args.no_write:
-        OUT_MD.write_text(md, encoding="utf-8")
-        OUT_JSON.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-        print(f"Wrote {OUT_MD.relative_to(ROOT)} and {OUT_JSON.relative_to(ROOT)}")
+        out_json = out_md.with_suffix(".json")
+        out_md.write_text(md, encoding="utf-8")
+        out_json.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        print(f"Wrote {out_md} and {out_json}")
     sys.stdout.flush()
     return 0
 

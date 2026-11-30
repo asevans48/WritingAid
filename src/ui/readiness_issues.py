@@ -126,13 +126,24 @@ class ChapterIssues(QTextBrowser):
         tier_of = lambda n: rd.REGISTRY[n].tier if n in rd.REGISTRY else "factor"
         names = sorted(names, key=lambda n: rd.TIERS.index(tier_of(n)))
         shown_tier = None
+        from src.ui import canon_ui                         # G.12: across formats
+        across = "" if checks is not None and "continuity" not in checks \
+            else canon_ui.notes_html(self, ch, live_text)
         for name in names:
             if checks is None and tier_of(name) != shown_tier:
+                if across and shown_tier == "major":
+                    parts.append(across)
+                    across = ""
                 shown_tier = tier_of(name)
                 parts.append(f"<div style='margin-top:14px; font-size:11px; font-weight:bold; "
                              f"letter-spacing:1px; color:{PALETTE['ink_faint']}'>"
                              f"{_e(rd.TIER_LABELS[shown_tier].upper())}</div>")
             parts.append(self._check_html(name, ch.results[name], text, ch))
+            if across and name == "continuity":
+                parts.append(across)
+                across = ""
+        if across:
+            parts.append(across)
         if ch.chapter_id == rd.BOOK_ROW and self.editor_plan is not None:
             plan = self.editor_plan
             colour = PALETTE["success"] if plan.ready else PALETTE["ink"]
@@ -171,6 +182,7 @@ class ChapterIssues(QTextBrowser):
                 f"them. <a href='{self._link('sheet', None)}'>Show the style sheet</a></p>")
         if ch.chapter_id == rd.BOOK_ROW:
             from src.ui import final_sweep; parts.append(final_sweep.book_row_html(self))  # 9.1
+            from src.ui import emotion_report_ui; parts.append(emotion_report_ui.book_row_html(self))  # C.3
         if ch.chapter_id not in (rd.BOOK_ROW, rd.OPENING_ROW):
             parts.append(f"<p style='color:{PALETTE['ink_faint']}'>For this chapter's full "
                          "reports (pacing, voice, dialogue and the rest), <b>Run Critique</b> "
@@ -200,6 +212,7 @@ class ChapterIssues(QTextBrowser):
                     f"{PALETTE['ink_soft']}'>“{_e(f.get('quote', ''))}”</a> · "
                     f"<a href='{self._link('sheet-edit', f)}'>reword</a> · "
                     f"<a href='{self._link('sheet-remove', f)}'>remove</a></div>")
+        from src.ui import canon_ui; parts.append(canon_ui.sheet_html(self))   # G.12
         if self.style_sheet_removed:
             parts.append(f"<div style='margin-top:14px; font-weight:bold; "
                          f"color:{PALETTE['ink_faint']}'>Removed by you</div>")
@@ -460,6 +473,8 @@ class ChapterIssues(QTextBrowser):
             self.letter_requested.emit(kind[7:])
         elif kind == "chapter":
             self.chapter_requested.emit(item)
+        elif kind.startswith("canon-"):            # across formats (G.12)
+            from src.ui import canon_ui; canon_ui.on_link(self, kind, item)
         elif kind.startswith("sweep-"):            # the final sweep (9.1)
             from src.ui import final_sweep; final_sweep.on_issues_link(self, kind, item)
         elif kind.startswith("sheet-"):

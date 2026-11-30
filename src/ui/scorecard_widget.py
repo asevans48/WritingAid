@@ -538,8 +538,14 @@ class ScorecardWidget(QWidget):
         self.empty.setText(text)
         self.empty.setVisible(True)
         self.series_next.setVisible(False)                                    # F.13
+        from src.ui import release_calendar_ui; release_calendar_ui.hide(self)  # G.15
 
     def _render(self, report) -> None:
+        from src.models import project_kind as pk          # G.1: the report's manuscript's kind
+        with pk.as_manuscript(self.project, self.scope() if report is None else report.scope):
+            self._render_report(report)
+
+    def _render_report(self, report) -> None:
         if report is None:
             if self.project is not None:
                 self._show_empty(_say("Click “Check readiness” to check this manuscript."))

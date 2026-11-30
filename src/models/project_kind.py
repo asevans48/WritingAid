@@ -24,17 +24,54 @@ a Novel screen cannot change. ``word(project, "chapter")`` and
 ``kind_of(project)`` cover text built from parts. Stored names (chapter
 folders, ``Subproject.kind``, check names) are never passed to ``say``.
 
+A kind for each manuscript (piece G.1). The project's kind stays and is
+what a manuscript uses until it is given one of its own. A manuscript's own
+kind is kept in ``<project>.kind.json`` under ``"manuscript_kinds"``, by
+manuscript id (the main manuscript under ``"main"``), written only when it
+differs from the project's; "Same as the project" removes it (a saved
+project only: an unsaved one has no file of its own yet). **One
+lookup answers for all of it:** ``kind_of(project)`` is the kind of the
+project's open manuscript (``active_subproject_id``), and
+``kind_of(project, manuscript)`` of the one named (``None``: the main
+manuscript; ``PROJECT``: the project's own kind). Code that draws or works
+on a manuscript that is not the open one runs inside
+``with as_manuscript(project, manuscript):``, where the plain lookup
+answers for that manuscript (in this thread only). Nothing else reads the
+stored key. Settings kept per kind (renamed words, pace and targets by
+unit) are shared by every manuscript of that kind; the check switches are
+the project's for its own kind and kept per kind for a manuscript of
+another kind (``check_switches.for_kind``). "A true story" stays the
+project's tick; a manuscript of a kind that is always true is true.
+``Subproject.kind`` ("novella") is a different, stored thing.
+
 No Qt here.
 """
 
 from __future__ import annotations
 
+import os
 import re
+import threading
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 KIND_KEY, WORDS_KEY, TRUE_KEY = "project_kind", "project_words", "true_story"
 NOVEL = "novel"
+# G.1: a manuscript's own kind, in ``kind.json``: {"main": "podcast", "<id>": …}.
+MANUSCRIPT_KINDS_KEY, MAIN = "manuscript_kinds", "main"
+
+
+class _Which:
+    def __init__(self, name: str):
+        self._name = name
+
+    def __repr__(self) -> str:
+        return self._name
+
+
+ACTIVE = _Which("ACTIVE")       # the open manuscript (or ``as_manuscript``'s)
+PROJECT = _Which("PROJECT")     # the project's own kind, whatever is open
 
 # The words ``say`` swaps, longest first (F.0 §1). "words" after a count is
 # left to F.3, which turns it into minutes where the kind counts minutes.
@@ -139,7 +176,9 @@ _FICTION_ONLY = frozenset({
 # one tick away, as for every other kind.
 EAR_ON = frozenset({"breath", "say_aloud", "lost_thread"})
 # F.6: the Critique's Hook & Retention report (``hook_report``) starts ticked
-# for the spoken kinds (``reports_on``); no other kind is offered it.
+# for the spoken kinds (``reports_on``). S.1: Editorial series and Journalism
+# are offered its opening and ending parts (Lede & Kicker), unticked to start
+# (off in ``reports``, no ``reports_on``), as measures until scored from use (M.2).
 _TOLD = {"readiness": frozenset({"pacing"}), "style": frozenset(), "reports": frozenset(),
          "genre_figures": False, "style_on": EAR_ON,
          "reports_on": frozenset({"hook_retention"})}
@@ -151,7 +190,8 @@ _TOLD = {"readiness": frozenset({"pacing"}), "style": frozenset(), "reports": fr
 CLAIMS_ON = frozenset({"claim"})
 _NONFICTION = {"readiness": _FICTION_ONLY, "style": frozenset({"sensory"}),
                "reports": frozenset({"pacing", "tension", "plot", "dialog", "canon",
-                                     "worldbuilding"}),
+                                     "worldbuilding",
+                                     "hook_retention"}),   # S.1: Lede & Kicker, unticked
                "genre_figures": False, "style_on": CLAIMS_ON}
 CHECKS: Dict[str, Dict[str, Any]] = {
     "novel": {"readiness": frozenset(), "style": frozenset(), "reports": frozenset(),
@@ -208,12 +248,207 @@ def _extra(project: Any) -> Dict[str, Any]:
     return getattr(project, "__dict__", {})
 
 
-def kind_of(project: Any = None) -> str:
-    """The project's kind: ``"novel"`` when nothing (or something this
-    version does not know, from a newer app) is set."""
+def kind_of(project: Any = None, manuscript: Any = ACTIVE) -> str:
+    """The kind in use: the open manuscript's own kind when it has one, else
+    the project's; ``"novel"`` when nothing (or something this version does
+    not know, from a newer app) is set.
+
+    ``manuscript`` names another manuscript where a screen shows more than
+    one: ``None`` for the main manuscript, a novella's id, or ``PROJECT``
+    for the project's own kind. A manuscript's kind this version does not
+    know reads as the project's."""
     p = current() if project is None else project
     k = _extra(p).get(KIND_KEY)
-    return k if isinstance(k, str) and k in KINDS else NOVEL
+    base = k if isinstance(k, str) and k in KINDS else NOVEL
+    if p is None or manuscript is PROJECT:
+        return base
+    scope = open_manuscript(p) if manuscript is ACTIVE else (manuscript or None)
+    if scope is PROJECT:
+        return base
+    own = _own_kinds(p)
+    if not own:
+        return base
+    k = own.get(MAIN if scope is None else scope)
+    return k if isinstance(k, str) and k in KINDS else base
+
+
+# ── A kind for each manuscript (G.1) ───────────────────────────────────
+
+_LOCAL = threading.local()
+_OWN: Dict[str, Tuple[int, Dict[str, Any]]] = {}     # kind.json's path → (mtime, entry)
+
+
+def open_manuscript(project: Any) -> Any:
+    """The manuscript the plain lookup answers for: the one open in Write
+    (``None``: the main one), or the one ``as_manuscript`` named."""
+    over = getattr(_LOCAL, "over", None)
+    if over is not None and over[0] is project:
+        return over[1]
+    return getattr(project, "active_subproject_id", None) or None
+
+
+@contextmanager
+def as_manuscript(project: Any, manuscript: Any) -> Iterator[None]:
+    """Inside, ``kind_of(project)`` (and so every word, check, pace and
+    target) answers for ``manuscript`` (``None``: the main one; ``PROJECT``:
+    the project's own kind) instead of the open one: for a row of the tree,
+    the manuscript the Critique shows, a part of a compilation, or work in a
+    background thread. This thread only; nests."""
+    before = getattr(_LOCAL, "over", None)
+    _LOCAL.over = (project, manuscript if manuscript is PROJECT else (manuscript or None))
+    try:
+        yield
+    finally:
+        _LOCAL.over = before
+
+
+def in_manuscript(find):
+    """Decorator: the function runs ``as_manuscript(project, find(project,
+    *args, **kwargs))``, so work on one manuscript (a readiness run, in a
+    background thread too) uses that manuscript's kind whatever is open."""
+    import functools
+
+    def wrap(fn):
+        @functools.wraps(fn)
+        def run(project, *args, **kwargs):
+            try:
+                scope = find(project, *args, **kwargs)
+            except Exception:
+                return fn(project, *args, **kwargs)
+            with as_manuscript(project, scope):
+                return fn(project, *args, **kwargs)
+        return run
+    return wrap
+
+
+def can_have_own(project: Any) -> bool:
+    """A manuscript can be given a kind of its own once the project is saved
+    (the entry lives in the file beside it)."""
+    return project is not None and bool(getattr(project, "project_path", "") or "")
+
+
+def _own_kinds(project: Any) -> Dict[str, Any]:
+    """``manuscript_kinds`` as stored ({} when none): read again only when
+    ``kind.json`` changes, so the lookup costs one ``stat``. Never writes."""
+    if not can_have_own(project):
+        return {}
+    path = str(kind_path(project))
+    try:
+        stamp = os.stat(path).st_mtime_ns
+    except OSError:
+        return {}
+    hit = _OWN.get(path)
+    if hit is not None and hit[0] == stamp:
+        return hit[1]
+    try:
+        from src.data import runtime
+        own = runtime.load(project).get(MANUSCRIPT_KINDS_KEY)
+    except Exception as e:                       # a file problem: the project's kind
+        print(f"[project kind] manuscript kinds not read: {e}")
+        own = None
+    own = own if isinstance(own, dict) else {}   # a newer app's shape: kept, not read
+    _OWN[path] = (stamp, own)
+    return own
+
+
+def stored_manuscript_kinds(project: Any) -> Dict[str, Any]:
+    """The entry as stored (a copy), unknown kinds and gone novellas too:
+    for the project safety check."""
+    return dict(_own_kinds(project))
+
+
+def forget(project: Any = None) -> None:
+    """Read the manuscripts' kinds again at the next lookup."""
+    if project is None:
+        _OWN.clear()
+    elif can_have_own(project):
+        _OWN.pop(str(kind_path(project)), None)
+
+
+def _key(scope: Any) -> str:
+    return MAIN if not scope else scope
+
+
+def own_kind(project: Any, manuscript: Any = ACTIVE) -> Optional[str]:
+    """What is stored for the manuscript itself (even a kind this version
+    does not know); None when it uses the project's kind."""
+    if project is None:
+        return None
+    scope = open_manuscript(project) if manuscript is ACTIVE else (manuscript or None)
+    if scope is PROJECT:
+        return None
+    k = _own_kinds(project).get(_key(scope))
+    return k if isinstance(k, str) and k else None
+
+
+def manuscript_kinds(project: Any) -> Dict[Optional[str], str]:
+    """Every manuscript that has a kind of its own: scope (None: the main
+    one) → its kind. Only manuscripts still in the project, and only kinds
+    this version knows."""
+    out: Dict[Optional[str], str] = {}
+    own = _own_kinds(project) if project is not None else {}
+    if not own:
+        return out
+    scopes: List[Optional[str]] = [None]
+    scopes += [getattr(sp, "id", None) for sp in getattr(project, "subprojects", None) or []]
+    for scope in scopes:
+        k = own.get(_key(scope))
+        if isinstance(k, str) and k in KINDS:
+            out[scope] = k
+    return out
+
+
+def mixed(project: Any) -> bool:
+    """A manuscript's kind differs from the project's (a hybrid project)."""
+    base = kind_of(project, PROJECT)
+    return any(k != base for k in manuscript_kinds(project).values())
+
+
+def apart(project: Any) -> Optional[str]:
+    """The open manuscript's kind when it is not the project's, else None.
+    Settings kept once per project (the check switches) are kept for the
+    project's kind where they always were, and per kind for a manuscript
+    of another kind."""
+    if project is None:
+        return None
+    k = kind_of(project)
+    return None if k == kind_of(project, PROJECT) else k
+
+
+def set_manuscript_kind(project: Any, manuscript: Optional[str], kind: Optional[str]) -> bool:
+    """Give a manuscript (None: the main one) a kind of its own. ``None``,
+    or the project's own kind, is "Same as the project": the entry is
+    removed (and the key with its last entry). Other manuscripts' entries,
+    a newer app's kinds among them, are kept. The text is never touched.
+    False when it could not be saved (an unsaved project, a newer app's
+    file)."""
+    if not can_have_own(project):
+        return False
+    if kind is not None and kind not in KINDS:
+        raise ValueError(f"unknown kind: {kind}")
+    if kind == kind_of(project, PROJECT):
+        kind = None
+    key = _key(manuscript)
+    if own_kind(project, manuscript) == kind:
+        return True
+    from src.data import runtime
+
+    def change(data):
+        own = data.get(MANUSCRIPT_KINDS_KEY, {})
+        if not isinstance(own, dict):
+            return                               # a newer app's shape: not ours to overwrite
+        own = dict(own)
+        if kind is None:
+            own.pop(key, None)
+        else:
+            own[key] = kind
+        if own:
+            data[MANUSCRIPT_KINDS_KEY] = own
+        else:
+            data.pop(MANUSCRIPT_KINDS_KEY, None)
+    runtime._update(project, change)
+    forget(project)
+    return own_kind(project, manuscript) == kind
 
 
 def stored_kind(project: Any) -> Optional[str]:
@@ -250,6 +485,23 @@ def true_story(project: Any = None) -> bool:
     """A true story: ticked, or a kind that always is (editorial, journalism)."""
     p = current() if project is None else project
     return kind_of(p) in ALWAYS_TRUE or _extra(p).get(TRUE_KEY) is True
+
+
+def real_people(project: Any = None) -> bool:
+    """The project's characters may be real people: the project is ticked
+    a true story, or it (or any of its manuscripts) is of a kind that always
+    is. Characters are the project's, shared by every manuscript, so this
+    asks of the whole project, not the open manuscript (G.19). Used to keep
+    a person's secret out of what a model is sent."""
+    p = current() if project is None else project
+    if p is None:
+        return False
+    if true_story(p) or kind_of(p, PROJECT) in ALWAYS_TRUE:
+        return True
+    try:
+        return any(k in ALWAYS_TRUE for k in manuscript_kinds(p).values())
+    except Exception:
+        return True
 
 
 def set_true_story(project: Any, on: bool) -> None:
@@ -332,7 +584,7 @@ def renamed(project: Any) -> bool:
 def unchanged(project: Any = None) -> bool:
     """A Novel with no renamed words: every screen shows today's text."""
     p = current() if project is None else project
-    return p is None or (kind_of(p) == NOVEL and not renamed(p))
+    return p is None or (kind_of(p) == NOVEL and not _renamed(p).get(NOVEL))
 
 
 def words_line(project: Any) -> str:
@@ -344,7 +596,7 @@ def title_name(project: Any) -> str:
     """The project's name for the title bar: "Night Shift (Podcast)" for any
     kind but Novel, the name alone for a Novel."""
     name = getattr(project, "name", "") or ""
-    kind = kind_of(project)
+    kind = kind_of(project, PROJECT)             # the project's, whatever is open (G.1)
     return name if kind == NOVEL else f"{name} ({label(kind)})"
 
 
@@ -443,10 +695,10 @@ def say(project: Any, text: str, **per_kind: str) -> str:
     if not text or not isinstance(text, str) or p is None or "\x00" in text \
             or len(text) > 12000:
         return text
-    kind = kind_of(p)
+    kind = kind_of(p)                            # one lookup for the whole text
     if kind in per_kind:
         return per_kind[kind]
-    if unchanged(p):
+    if kind == NOVEL and not _renamed(p).get(NOVEL):     # ``unchanged(p)``
         return text
     if not _PATTERN.search(text):
         return text
@@ -471,7 +723,7 @@ def say(project: Any, text: str, **per_kind: str) -> str:
             key, plural = low[:-1], True
         else:
             return m.group(0)
-        one, many = words_for(p, key)
+        one, many = words_for(p, key, kind)      # the swapped words have no true-story form
         out = _cased(src, many if plural else one)
         if m.group("s"):
             out += "(s)" if many == one + "s" else ("" if many == one else f" or {_cased(src, many)}")

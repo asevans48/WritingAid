@@ -166,11 +166,19 @@ class Ledger:
         facts = self.shown(chapter, text)
         return _hash("\n".join(line(f) for f in facts)) if facts else ""
 
+    def shown_key(self, chapter: Any, text: str) -> str:
+        """``shown_hash``, and (G.12) the other formats' facts the chapter is
+        read against in a hybrid project ("" otherwise, so the key of a
+        project of one manuscript is ``shown_hash`` as before)."""
+        from src.ai import canon_across
+        return self.shown_hash(chapter, text) + canon_across.key(self.project, self.scope,
+                                                                 chapter, text)
+
     def is_current(self, chapter: Any, text: str, text_hash: str) -> bool:
         """The chapter was read as it is now, against the facts as they are now."""
         entry = self.entries.get(chapter.id)
         return (isinstance(entry, dict) and entry.get("text_hash") == text_hash
-                and entry.get("shown", "") == self.shown_hash(chapter, text))
+                and entry.get("shown", "") == self.shown_key(chapter, text))
 
     # ── Recording ────────────────────────────────────────────────
 
@@ -199,7 +207,7 @@ class Ledger:
                          "fact": str(f.get("fact", "")).strip()[:160],
                          "quote": text[where[0]:where[1]][:240]})
             spans.append(where)
-        entry = {"text_hash": text_hash, "shown": self.shown_hash(chapter, text),
+        entry = {"text_hash": text_hash, "shown": self.shown_key(chapter, text),
                  "facts": kept}
         self.entries[chapter.id] = entry
         self._valid.pop(chapter.id, None)

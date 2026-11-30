@@ -1,0 +1,1153 @@
+{
+ "who": {
+  "scan": {
+   "passages": 41,
+   "lines": 331,
+   "right": 163,
+   "chance": 158.33,
+   "unsure": 0,
+   "unknown": 0,
+   "unreadable": 0,
+   "left_out": 0,
+   "seconds": 0.0,
+   "by_book": {
+    "emma": {
+     "lines": 29,
+     "right": 13,
+     "chance": 14.5
+    },
+    "pride-and-prejudice": {
+     "lines": 35,
+     "right": 14,
+     "chance": 14.666666666666668
+    },
+    "anne-green-gables": {
+     "lines": 30,
+     "right": 16,
+     "chance": 12.166666666666666
+    },
+    "virginian": {
+     "lines": 32,
+     "right": 14,
+     "chance": 16.0
+    },
+    "man-who-was-thursday": {
+     "lines": 33,
+     "right": 20,
+     "chance": 16.5
+    },
+    "three-men-boat": {
+     "lines": 27,
+     "right": 11,
+     "chance": 13.5
+    },
+    "vanity-fair": {
+     "lines": 33,
+     "right": 20,
+     "chance": 16.5
+    },
+    "sense-sensibility": {
+     "lines": 41,
+     "right": 22,
+     "chance": 19.0
+    },
+    "wuthering-heights": {
+     "lines": 29,
+     "right": 18,
+     "chance": 14.5
+    },
+    "mysterious-affair-styles": {
+     "lines": 5,
+     "right": 4,
+     "chance": 2.5
+    },
+    "father-brown": {
+     "lines": 37,
+     "right": 11,
+     "chance": 18.5
+    }
+   },
+   "date": "2026-11-28"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 41,
+    "lines": 154,
+    "right": 67,
+    "chance": 74.0,
+    "unsure": 62,
+    "unknown": 16,
+    "unreadable": 0,
+    "left_out": 0,
+    "seconds": 604.8,
+    "by_book": {
+     "emma": {
+      "lines": 20,
+      "right": 14,
+      "chance": 10.0
+     },
+     "pride-and-prejudice": {
+      "lines": 13,
+      "right": 6,
+      "chance": 5.5
+     },
+     "anne-green-gables": {
+      "lines": 15,
+      "right": 13,
+      "chance": 6.333333333333334
+     },
+     "virginian": {
+      "lines": 16,
+      "right": 1,
+      "chance": 8.0
+     },
+     "man-who-was-thursday": {
+      "lines": 16,
+      "right": 5,
+      "chance": 8.0
+     },
+     "three-men-boat": {
+      "lines": 20,
+      "right": 1,
+      "chance": 10.0
+     },
+     "vanity-fair": {
+      "lines": 16,
+      "right": 11,
+      "chance": 8.0
+     },
+     "sense-sensibility": {
+      "lines": 23,
+      "right": 11,
+      "chance": 10.666666666666666
+     },
+     "wuthering-heights": {
+      "lines": 6,
+      "right": 1,
+      "chance": 3.0
+     },
+     "mysterious-affair-styles": {
+      "lines": 1,
+      "right": 0,
+      "chance": 0.5
+     },
+     "father-brown": {
+      "lines": 8,
+      "right": 4,
+      "chance": 4.0
+     }
+    },
+    "compact": true,
+    "date": "2026-11-28"
+   }
+  }
+ },
+ "pov": {
+  "scan": {
+   "passages": 20,
+   "planted": 13,
+   "found": 7,
+   "false": 2,
+   "paras": 87,
+   "paras_right": 69,
+   "all_knowing": 0,
+   "all_knowing_said": 0,
+   "all_knowing_wrongly": 0,
+   "dropped": 0,
+   "unreadable": 0,
+   "seconds": 0.0,
+   "by_person": {
+    "third": {
+     "passages": 13,
+     "planted": 11,
+     "found": 7,
+     "false": 2
+    },
+    "first": {
+     "passages": 4,
+     "planted": 2,
+     "found": 0,
+     "false": 0
+    },
+    "omniscient": {
+     "passages": 3,
+     "planted": 0,
+     "found": 0,
+     "false": 0
+    }
+   },
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 20,
+    "planted": 13,
+    "found": 12,
+    "false": 13,
+    "paras": 87,
+    "paras_right": 58,
+    "all_knowing": 3,
+    "all_knowing_said": 0,
+    "all_knowing_wrongly": 0,
+    "dropped": 0,
+    "unreadable": 0,
+    "seconds": 208.4,
+    "by_person": {
+     "third": {
+      "passages": 13,
+      "planted": 11,
+      "found": 10,
+      "false": 6
+     },
+     "first": {
+      "passages": 4,
+      "planted": 2,
+      "found": 2,
+      "false": 3
+     },
+     "omniscient": {
+      "passages": 3,
+      "planted": 0,
+      "found": 0,
+      "false": 4
+     }
+    },
+    "compact": true,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "cold": {
+  "scan": {
+   "passages": 18,
+   "name": {
+    "found": 5,
+    "planted": 6,
+    "false": 0
+   },
+   "pronoun": {
+    "found": 6,
+    "planted": 6,
+    "false": 2
+   },
+   "opening": {
+    "found": 5,
+    "planted": 6,
+    "false": 0
+   },
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 18,
+    "planted": 18,
+    "found": 9,
+    "false": 7,
+    "unclear": 12,
+    "where_unsure": 6,
+    "dropped": 1,
+    "unreadable": 0,
+    "compact": true,
+    "by_kind": {
+     "name": {
+      "planted": 6,
+      "found": 1
+     },
+     "pronoun": {
+      "planted": 6,
+      "found": 2
+     },
+     "opening": {
+      "planted": 6,
+      "found": 6
+     }
+    },
+    "seconds": 217.7,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "wants": {
+  "scan": {
+   "passages": 15,
+   "dialogue": 15,
+   "speakers": 30,
+   "found": 30,
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 15,
+    "speakers": 30,
+    "read": 29,
+    "right": 21,
+    "quotes": 0,
+    "dropped": 0,
+    "unknown": 0,
+    "plain_marked": 6,
+    "plain_said": 0,
+    "plain_false": 0,
+    "turns": 0,
+    "unreadable": 0,
+    "compact": true,
+    "seconds": 372.3,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "tone": {
+  "scan": {
+   "passages": 25,
+   "right": 22,
+   "named": 24,
+   "exact": 20,
+   "misses": [
+    "picnic-turns: ominous (marked playful)",
+    "market-wry: none (marked wry)",
+    "night-drive: urgent (marked tense)"
+   ],
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 25,
+    "right": 23,
+    "exact": 20,
+    "turns": 5,
+    "turns_found": 5,
+    "turns_false": 16,
+    "set_by": 25,
+    "dropped": 0,
+    "unreadable": 0,
+    "compact": true,
+    "misses": [
+     "first-dance: wistful (marked tender)",
+     "warm-to-tense: ominous (marked warm)"
+    ],
+    "seconds": 223.4,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "knows": {
+  "scan": {
+   "projects": 3,
+   "knows": 25,
+   "knows_right": 22,
+   "doesnt": 21,
+   "doesnt_right": 20,
+   "planted": 6,
+   "found": 3,
+   "false": 0,
+   "misses": [
+    "harbour: missed Elsie's “Is that weather coming in on Friday, then?”",
+    "manor: missed Ned's “More like Reeve, round the eyes.”",
+    "station: missed Sam's “Off somewhere north on Saturday, are we, Ada?”"
+   ],
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "projects": 3,
+    "knows": 25,
+    "knows_right": 18,
+    "doesnt": 21,
+    "doesnt_right": 7,
+    "planted": 6,
+    "found": 1,
+    "false": 1,
+    "assumes": 11,
+    "dropped": 1,
+    "unmatched": 0,
+    "unreadable": 0,
+    "compact": true,
+    "misses": [
+     "harbour: missed Mara's “Elsie forged the harbourmaster's signature on the ”",
+     "harbour: missed Elsie's “Is that weather coming in on Friday, then?”",
+     "manor: missed Clara's “There's white powder in the decanter of port.”",
+     "manor: missed Ned's “More like Reeve, round the eyes.”",
+     "station: a note on “The stolen payroll is behind the paraffin drums in”",
+     "station: missed Sam's “Off somewhere north on Saturday, are we, Ada?”"
+    ],
+    "seconds": 204.3,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "senses": {
+  "scan": {
+   "passages": 15,
+   "counted": 87,
+   "right": 73,
+   "marked": 80,
+   "found": 73,
+   "figures": 13,
+   "unmarked": 0,
+   "misses": [
+    "argument: bitter as taste (figure)",
+    "argument: cold as touch (figure)",
+    "argument: saw as sight (figure)",
+    "argument: deafening as sound (figure)",
+    "night_drive: hot as touch (smell)",
+    "memory: sweet as taste (figure)",
+    "memory: sour as taste (figure)",
+    "memory: quiet as sound (none)",
+    "memory: grey as sight (figure)",
+    "memory: see as sight (figure)",
+    "memory: dark as sight (figure)",
+    "article: heard as sound (none)",
+    "article: bitter as taste (figure)",
+    "article: taste as taste (figure)"
+   ],
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 15,
+    "counted": 80,
+    "right": 71,
+    "figures": 13,
+    "figures_out": 6,
+    "real": 74,
+    "real_kept": 73,
+    "unsent": 0,
+    "unreadable": 0,
+    "compact": true,
+    "misses": [
+     "kitchen: sipped as touch (taste)",
+     "argument: saw as sight (figure)",
+     "memory: sour as sight (figure)",
+     "memory: quiet as sound (none)",
+     "memory: grey as sight (figure)",
+     "memory: see as sight (figure)",
+     "hospital: smelled as sight (smell)",
+     "article: heard as sound (none)",
+     "article: taste as taste (figure)"
+    ],
+    "seconds": 67.9,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "facts": {
+  "scan": {
+   "touch": {
+    "found": 6,
+    "planted": 12,
+    "touches": 17,
+    "passages": 29,
+    "misses": [
+     "swim: missed “Mara dived off the quay and swam hard”",
+     "arm: missed “He swung the axe with both hands”",
+     "brother: missed “wrote that night to his brother in the city”",
+     "winter: missed “Snow lay a foot deep over the frozen ground”",
+     "fear: missed “Dunstan knelt at once, ruffled its ears”",
+     "fact-home: missed “Hesper went home to the farm, where her husband ha”"
+    ]
+   },
+   "page": {
+    "found": 7,
+    "planted": 8,
+    "false": 2,
+    "passages": 29,
+    "misses": [
+     "page-two: false “Jonah's eyes: “green” here; their page says brown eyes.”",
+     "page-dialogue: false “Jonah's eyes: “grey” here; their page says brown eyes.”",
+     "page-dialogue: missed “grey” (Mara)"
+    ]
+   },
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 29,
+    "planted": 20,
+    "found": 20,
+    "false": 25,
+    "clean": 10,
+    "clean_false": 12,
+    "new": 0,
+    "dropped": 3,
+    "unmatched": 0,
+    "unreadable": 0,
+    "compact": true,
+    "misses": [
+     "swim: false “water streaming from her hair”",
+     "letter: false “Hesper broke the seal”",
+     "arm: false “before breakfast”",
+     "horse: false “went out to the stable”",
+     "horse: false “Ilse”",
+     "brother: false “as he had every week since they were boys”",
+     "winter: false “The same afternoon Petra walked out across the mea”",
+     "key: false “unlocked the door”",
+     "dead: false “Captain Orrin stood at the rail and gave the order”",
+     "dead: false “The funeral was well attended”",
+     "dead: false “His widow wore grey”",
+     "fear: false “A huge stray came snarling out of the alley”",
+     "ok-learned: false “taught Mara to swim”",
+     "ok-learned: false “the buoy slipped its chain”",
+     "ok-gap: false “Six months later”",
+     "ok-gap: false “the meadow lay under snow”",
+     "ok-gap: false “Six months later”",
+     "ok-secret: false “Hesper read it through twice”",
+     "ok-secret: false “Nobody in the village knew she could”",
+     "ok-bought: false “bought the grey mare back”",
+     "page-eyes: false “Mara pushed the hair from her face”",
+     "page-dialogue: false “Mara”",
+     "page-near: false “Hesper's grey hair”",
+     "page-ilse: false “Ilse's golden hair”",
+     "fact-door: false “knocked twice”"
+    ],
+    "seconds": 192.8,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "narration": {
+  "scan": {
+   "books": 2,
+   "passages": 48,
+   "right": 20,
+   "chance": 16.8,
+   "unsure": 1,
+   "unknown": 0,
+   "unreadable": 0,
+   "seconds": 0.0,
+   "alike": [
+    [
+     "tenant-wildfell-hall",
+     "Gilbert Markham",
+     "Helen Huntingdon",
+     10
+    ],
+    [
+     "moonstone",
+     "Franklin Blake",
+     "Gabriel Betteredge",
+     6
+    ],
+    [
+     "moonstone",
+     "Drusilla Clack",
+     "Mathew Bruff",
+     5
+    ],
+    [
+     "moonstone",
+     "Franklin Blake",
+     "Mathew Bruff",
+     4
+    ]
+   ],
+   "by_book": {
+    "tenant-wildfell-hall": {
+     "passages": 24,
+     "right": 13,
+     "chance": 12.0
+    },
+    "moonstone": {
+     "passages": 24,
+     "right": 7,
+     "chance": 4.8
+    }
+   },
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "books": 2,
+    "passages": 36,
+    "right": 31,
+    "chance": 18.0,
+    "unsure": 2,
+    "unknown": 2,
+    "unreadable": 0,
+    "seconds": 102.9,
+    "alike": [],
+    "by_book": {
+     "tenant-wildfell-hall": {
+      "passages": 24,
+      "right": 21,
+      "chance": 12.0
+     },
+     "moonstone": {
+      "passages": 12,
+      "right": 10,
+      "chance": 6.0
+     }
+    },
+    "compact": true,
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "hook": {
+  "scan": {
+   "openings": 16,
+   "first": 8,
+   "back": 12,
+   "marked": 18,
+   "false": 4,
+   "misses": [
+    "mill-burned: missed “The village still talked”",
+    "letter-drawer: first happens at “nothing”, marked “Jonah found it on the day”",
+    "letter-drawer: false “It was addressed to him, in his father's”",
+    "knock-midnight: first happens at “nothing”, marked “At midnight someone knocked”",
+    "knock-midnight: false “Nobody had come at all since the winter ”",
+    "landscape: first happens at “Sheep grazed on the lower slopes.”, marked “nothing”",
+    "childhood-house: missed “We lived in the yellow house”",
+    "storm-boat: first happens at “Water poured over the deck.”, marked “The wave hit the boat side on”",
+    "resume: first happens at “He had studied law at Durham and worked ”, marked “nothing”",
+    "resume: missed “He had studied law at Durham”",
+    "resume: missed “He had married twice”",
+    "missing-girl: false “On the morning the Carter girl went miss”",
+    "council-vote: first happens at “\"We were never asked,\" said Joan Tully, ”, marked “The council voted last night to close”",
+    "council-vote: missed “The library opened in 1934”",
+    "council-vote: missed “For decades it was the only place”",
+    "bridge-report: first happens at “nothing”, marked “Repairs to the Dunmore bridge will cost”",
+    "bridge-report: false “When the work was approved two years ago”",
+    "dream-opening: first happens at “nothing”, marked “Tonight she woke with her heart going”"
+   ],
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "openings": 16,
+    "hook_right": 12,
+    "hooked": 12,
+    "unhooked": 4,
+    "low_right": 0,
+    "low": 0,
+    "pulls": [
+     [
+      "ferry-late",
+      4
+     ],
+     [
+      "mill-burned",
+      3
+     ],
+     [
+      "kitchen-morning",
+      3
+     ],
+     [
+      "letter-drawer",
+      5
+     ],
+     [
+      "knock-midnight",
+      5
+     ],
+     [
+      "grandfather-war",
+      4
+     ],
+     [
+      "station-wait",
+      3
+     ],
+     [
+      "landscape",
+      4
+     ],
+     [
+      "the-gun",
+      4
+     ],
+     [
+      "childhood-house",
+      3
+     ],
+     [
+      "storm-boat",
+      3
+     ],
+     [
+      "resume",
+      3
+     ],
+     [
+      "missing-girl",
+      5
+     ],
+     [
+      "council-vote",
+      3
+     ],
+     [
+      "bridge-report",
+      3
+     ],
+     [
+      "dream-opening",
+      4
+     ]
+    ],
+    "quotes": 32,
+    "dropped": 0,
+    "unreadable": 0,
+    "compact": true,
+    "seconds": 107.0,
+    "misses": [
+     "kitchen-morning: hook found, marked none",
+     "landscape: hook found, marked none",
+     "childhood-house: hook found, marked none",
+     "resume: hook found, marked none"
+    ],
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "pace": {
+  "scan": {
+   "passages": 25,
+   "paragraphs": 102,
+   "words": 2145,
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 25,
+    "paragraphs": 102,
+    "rated": 102,
+    "unreadable": 0,
+    "quotes": 37,
+    "dropped": 2,
+    "lulls": 20,
+    "flat": 5,
+    "values": {
+     "3": 18,
+     "4": 13,
+     "5": 7,
+     "1": 33,
+     "2": 31
+    },
+    "first": [
+     3,
+     4,
+     4,
+     5,
+     4,
+     3,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     3,
+     1,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     4,
+     1,
+     1,
+     1,
+     1,
+     3,
+     4,
+     5,
+     2,
+     1,
+     2,
+     3,
+     4,
+     2,
+     3,
+     4,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     4,
+     1,
+     2,
+     3,
+     4,
+     5,
+     1,
+     1,
+     2,
+     4,
+     1,
+     1,
+     1,
+     5,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     2,
+     5,
+     2,
+     2,
+     3,
+     4,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2,
+     3,
+     3,
+     4,
+     2,
+     5,
+     2,
+     2,
+     3,
+     2
+    ],
+    "second": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     3,
+     1,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     4,
+     1,
+     1,
+     1,
+     1,
+     3,
+     4,
+     5,
+     2,
+     1,
+     2,
+     3,
+     4,
+     2,
+     3,
+     4,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     4,
+     1,
+     2,
+     2,
+     3,
+     4,
+     1,
+     1,
+     2,
+     4,
+     1,
+     1,
+     1,
+     5,
+     1,
+     3,
+     2,
+     3,
+     1,
+     1,
+     2,
+     5,
+     2,
+     2,
+     3,
+     4,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2,
+     3,
+     3,
+     4,
+     3,
+     5,
+     2,
+     2,
+     3,
+     2
+    ],
+    "compact": true,
+    "seconds": 582.7,
+    "misses": [],
+    "agreement": {
+     "n": 102,
+     "exact": 0.873,
+     "within_one": 0.99,
+     "kappa": 0.947
+    },
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "engage": {
+  "scan": {
+   "passages": 16,
+   "paragraphs": 49,
+   "marked": 9,
+   "misses": [
+    "e06 paragraph 1: long named, marked held",
+    "e14 paragraph 1: described named, marked held",
+    "e07 paragraph 2: a marked drift not named",
+    "e08 paragraph 3: a marked drift not named",
+    "e10 paragraph 2: a marked drift not named",
+    "e12 paragraph 1: a marked drift not named",
+    "e15 paragraph 1: a marked drift not named"
+   ],
+   "long": {
+    "named": 2,
+    "right": 1
+   },
+   "back": {
+    "named": 2,
+    "right": 2
+   },
+   "described": {
+    "named": 2,
+    "right": 1
+   },
+   "together": 4,
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "passages": 16,
+    "paragraphs": 49,
+    "marked_read": 49,
+    "drifts": 9,
+    "drift_right": 1,
+    "helds": 40,
+    "held_right": 31,
+    "lost": 12,
+    "lost_right": 5,
+    "pulls": [
+     [
+      "e01",
+      5
+     ],
+     [
+      "e02",
+      5
+     ],
+     [
+      "e03",
+      4
+     ],
+     [
+      "e04",
+      5
+     ],
+     [
+      "e05",
+      3
+     ],
+     [
+      "e06",
+      5
+     ],
+     [
+      "e07",
+      3
+     ],
+     [
+      "e08",
+      4
+     ],
+     [
+      "e09",
+      4
+     ],
+     [
+      "e10",
+      3
+     ],
+     [
+      "e11",
+      5
+     ],
+     [
+      "e12",
+      4
+     ],
+     [
+      "e13",
+      3
+     ],
+     [
+      "e14",
+      3
+     ],
+     [
+      "e15",
+      3
+     ],
+     [
+      "e16",
+      4
+     ]
+    ],
+    "quotes": 28,
+    "dropped": 0,
+    "unreadable": 0,
+    "compact": true,
+    "seconds": 175.2,
+    "misses": [
+     "e01 paragraph 1: held, marked drift",
+     "e01 paragraph 2: skimmed, marked held",
+     "e02 paragraph 2: held, marked drift",
+     "e03 paragraph 4: drifted, marked held",
+     "e05 paragraph 1: held, marked drift",
+     "e05 paragraph 2: skimmed, marked held",
+     "e07 paragraph 1: drifted, marked held",
+     "e07 paragraph 2: held, marked drift",
+     "e07 paragraph 3: skimmed, marked held",
+     "e08 paragraph 2: skimmed, marked held",
+     "e08 paragraph 3: held, marked drift",
+     "e09 paragraph 2: skimmed, marked held",
+     "e11 paragraph 2: held, marked drift",
+     "e12 paragraph 1: held, marked drift",
+     "e13 paragraph 2: skimmed, marked held",
+     "e15 paragraph 1: held, marked drift",
+     "e15 paragraph 2: skimmed, marked held"
+    ],
+    "date": "2026-11-29"
+   }
+  }
+ },
+ "setups": {
+  "scan": {
+   "manuscripts": 8,
+   "marked": 26,
+   "misses": [
+    "harbour: The kettle named only, marked scenery",
+    "manor: a candle named only, marked scenery",
+    "manor: the music named only, marked scenery",
+    "manor: a chair named only, marked scenery",
+    "station: Lindau named returns, marked scenery",
+    "station: her novel named only, marked setup",
+    "station: Ulm named only, marked scenery",
+    "orchard: The estate agent named only, marked scenery",
+    "court: Bible named only, marked scenery",
+    "ship: Bristol named returns, marked scenery",
+    "ship: the water barrels named only, marked scenery",
+    "library: Leeds named only, marked scenery",
+    "library: Councillor Dunmore named returns, marked scenery",
+    "marrow: a torch named only, marked scenery",
+    "marrow: A wheelbarrow named only, marked scenery",
+    "court: calder marked, not named rightly",
+    "harbour: letter marked, not named rightly",
+    "manor: piano marked, not named rightly",
+    "manor: thimble marked, not named rightly",
+    "orchard: pen marked, not named rightly",
+    "ship: compass marked, not named rightly",
+    "station: novel marked, not named rightly"
+   ],
+   "only": {
+    "named": 15,
+    "right": 3
+   },
+   "returns": {
+    "named": 15,
+    "right": 12
+   },
+   "later": {
+    "named": 7,
+    "right": 7
+   },
+   "together": 19,
+   "date": "2026-11-29"
+  },
+  "models": {
+   "Cydonia 24B": {
+    "manuscripts": 8,
+    "paid": 11,
+    "paid_right": 7,
+    "paid_false": 3,
+    "setups": 16,
+    "setups_right": 10,
+    "here": 13,
+    "here_found": 10,
+    "quotes": 26,
+    "dropped": 7,
+    "bad_number": 0,
+    "unreadable": 0,
+    "compact": true,
+    "seconds": 136.6,
+    "misses": [
+     "harbour: PAYOFF 2, not marked paid",
+     "manor: setup 2 paid here, not found",
+     "orchard: PAYOFF 1, not marked paid",
+     "court: setup 1 paid here, not found",
+     "court: setup 2 paid here, not found",
+     "library: PAYOFF 2, not marked paid",
+     "marrow: setup 2 paid here, not found"
+    ],
+    "date": "2026-11-29"
+   }
+  }
+ }
+}

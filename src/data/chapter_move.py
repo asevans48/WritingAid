@@ -32,7 +32,8 @@ back. No Qt.
   ``working_dir``. Undo and a failed move put the old ids back. The
   chapter videos listed in ``<project>.kind.json`` (F.10) follow their
   cards in the same way (``_move_videos``), and a part's series status,
-  link and date (F.13) are copied to the new id (``_move_series``).
+  link and date (F.13) are copied to the new id (``_move_series``), and its
+  Adapted from links (G.2) use the new id (``_move_adapted``).
 * **What travels in the project file** (the chapter's own entry): its
   text, title, drafts list, outline and planning (events, notes, to-dos,
   subplot notes, feedback) and annotations.
@@ -41,7 +42,9 @@ back. No Qt.
   stage, its digest, its style-sheet facts, its draft-beside-plan
   corrections and its scene markers (7.4) (each kept per manuscript, so they are moved from the old
   manuscript's part to the new one's), and in ``<project>.improve_notes.json``
-  the Improve window's notes on it (D.14b, the same layout). The companion file
+  the Improve window's notes on it (D.14b, the same layout), and in
+  ``<project>.readers.json`` the readers' comments on it (G.17, the same
+  layout). The companion file
   (``<project>.companion_state.json``) keeps chapters by id alone, so its
   entry (last opened, where you stopped, heard marks) stays with the
   chapter; after an id clash it is copied to the new id. An entry already
@@ -233,6 +236,17 @@ def _move_state(project: Any, moves: List[Tuple[str, str, str, str]],
                 if not notes.save(project, data):
                     raise ChapterMoveError("the Improve notes file could not be saved")
                 result.state_files[-1] = (str(path), before, _read_bytes(path))
+    from src.data import reader_notes as readers     # readers' comments (G.17)
+    path = readers.path_for(project)
+    if path.is_file():
+        with readers._lock:
+            data = readers.load(project)
+            if not readers.is_read_only(data) and move_entries(data, moves):
+                before = _read_bytes(path)
+                result.state_files.append((str(path), before, None))
+                if not readers.save(project, data):
+                    raise ChapterMoveError("the readers' comments file could not be saved")
+                result.state_files[-1] = (str(path), before, _read_bytes(path))
     if renamed:
         data = cs.load(project)
         chapters = data.get("chapters")
@@ -362,6 +376,42 @@ def _move_series(project: Any, renamed: List[Tuple[str, str]], result: MoveResul
         return
     if done is False:
         raise ChapterMoveError("the series status in the kind file could not be saved")
+    _record(result, path, before)
+
+
+def _move_adapted(project: Any, renamed: List[Tuple[str, str]], result: MoveResult) -> None:
+    """After an id clash: a part's Adapted from links (G.2, kept by chapter
+    id in ``kind.json``), at either end, use the new id, the file's bytes
+    before and after recorded for a rollback and Undo."""
+    from src.data import adapted_from
+    from src.models import project_kind as pk
+    path = pk.kind_path(project)
+    before = _read_bytes(path)
+    if before is None:
+        return
+    done = adapted_from.follow_chapters(project, renamed)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the Adapted from links in the kind file could not be saved")
+    _record(result, path, before)
+
+
+def _move_transcripts(project: Any, renamed: List[Tuple[str, str]], result: MoveResult) -> None:
+    """After an id clash: that a part was brought in from a transcript (G.8,
+    kept by chapter id in ``kind.json``) is copied to the new id, the file's
+    bytes before and after recorded for a rollback and Undo."""
+    from src.data import transcript_import
+    from src.models import project_kind as pk
+    path = pk.kind_path(project)
+    before = _read_bytes(path)
+    if before is None:
+        return
+    done = transcript_import.copy_chapters(project, renamed)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the transcripts in the kind file could not be saved")
     _record(result, path, before)
 
 
@@ -554,6 +604,8 @@ def move_chapters(project: Any, chapters: Sequence[Tuple[Optional[str], str]],
             _move_packages(project, renamed, result)     # F.11: a video's package follows
             _move_timeline(project, renamed, result)     # F.9: the timeline's chapters follow
             _move_series(project, renamed, result)       # F.13: a part's status follows
+            _move_adapted(project, renamed, result)      # G.2: its Adapted from links follow
+            _move_transcripts(project, renamed, result)  # G.8: a transcript stays one
         if from_main:
             _move_videos(project, result)        # F.10: kind.json's chapter videos follow
 

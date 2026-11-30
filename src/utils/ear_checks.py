@@ -66,13 +66,32 @@ whereas wherever while despite given with without following during whether
 _BREAK_RX = re.compile(r"\s*(?:,|;|:|—|–|\s-\s)\s*")
 
 
+def speaking_pace() -> int:
+    """Words a minute for the seconds in the message: the open project's
+    speaking pace for a timed kind (F.3), as the Say it aloud card uses, so
+    one line never shows two second counts (G.19); 150 otherwise. A
+    paragraph is checked without its project, so this asks for the open
+    one. The flag itself (25 words) does not move with the pace."""
+    try:
+        from src.data import runtime
+        from src.models import project_kind as pk
+        project = pk.current()
+        if project is not None and runtime.timed(project):
+            return int(runtime.pace(project)) or SPOKEN_PACE
+    except Exception:
+        pass
+    return SPOKEN_PACE
+
+
 def _breath(text: str, sentences, add) -> None:
     from src.utils.style_checks import StyleIssue, _WORD_RX
+    wpm = None
     for start, end, sent in sentences:
         words = _WORD_RX.findall(sent)
         n = len(words)
         if n >= BREATH_WORDS:
-            secs = round(n * 60 / SPOKEN_PACE)
+            wpm = wpm or speaking_pace()
+            secs = round(n * 60 / wpm)
             add(StyleIssue("breath", start, end, sent,
                            f"Too long for one breath ({n} words, about {secs} seconds aloud) "
                            f"— split it where you would pause.", sentence_level=True))

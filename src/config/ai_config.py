@@ -126,6 +126,15 @@ class AIConfig:
             except Exception as e:
                 print(f"Error loading AI config: {e}")
 
+        # K.1: each key through key_store.key (the keychain first, once the
+        # keys have moved; the files second).
+        self._keys_seen = {}
+        try:
+            from src.config import key_store
+            key_store.fill(settings, seen=self._keys_seen)
+        except Exception as e:
+            print(f"[AIConfig] Keys not read from the keychain: {type(e).__name__}")
+
         return settings
 
     def save_settings(self, settings: Dict[str, Any]) -> bool:
@@ -147,7 +156,10 @@ class AIConfig:
             # Save to file: temporary file, then swap, so an interrupted
             # save leaves the old settings whole (piece 0.4).
             from src.data.safe_store import write_text
-            write_text(self.config_file, json.dumps(self.settings, indent=2))
+            from src.config import key_store            # K.1: keys to the keychain
+            data = key_store.for_file(self.settings, self.config_file,
+                                      seen=getattr(self, "_keys_seen", None))
+            write_text(self.config_file, json.dumps(data, indent=2))
 
             return True
         except Exception as e:

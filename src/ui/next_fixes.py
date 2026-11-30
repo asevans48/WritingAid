@@ -37,7 +37,7 @@ from PyQt6.QtGui import QKeySequence, QShortcut
 from PyQt6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
                              QWidget)
 
-from src.ui import check_outcomes_ui, final_sweep
+from src.ui import answer_scores_ui, check_outcomes_ui, final_sweep
 from src.ui.ui_kit import PALETTE, primary_button
 
 KEYS = {"accept": "Ctrl+Shift+Return", "skip": "Ctrl+Shift+]", "back": "Ctrl+Shift+[",
@@ -90,6 +90,7 @@ class NextFixCard(QWidget):
     outcome_requested = pyqtSignal(str)             # "bring-back:<check>" | "switch-off:…" (4.3)
     sweep_requested = pyqtSignal(str)               # "sweep-next" and the like (9.1)
     ear_requested = pyqtSignal(str)                 # "ear-read" | "ear-listen" (F.5)
+    adapt_requested = pyqtSignal(str)               # "adapt-show:…" | "adapt-ok:…" (G.2)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -103,9 +104,12 @@ class NextFixCard(QWidget):
         links = {"undo": self.undo_requested, "intended": self.intended_requested,
                  "only": self.only_requested, "three": self.three_requested}
         self.status.linkActivated.connect(
-            lambda h: self.outcome_requested.emit(h) if h.startswith(("bring-back:", "switch-off:"))
+            lambda h: self.outcome_requested.emit(h) if h.startswith(
+                ("bring-back:", "switch-off:", "try-on:", "try-no:", "try-off:", "full-on:",
+                 "keep-on:"))                                                    # M.2: trials
             else self.sweep_requested.emit(h) if h.startswith("sweep-")          # 9.1
             else self.ear_requested.emit(h) if h.startswith(("ear-", "claim-"))  # F.5, F.15
+            else self.adapt_requested.emit(h) if h.startswith("adapt-")          # G.2
             else links.get(h, self.find_requested).emit())
         v.addWidget(self.status)
         self.find_btn = primary_button("🎯 Find the next fixes")
@@ -324,6 +328,8 @@ class Queue:
         from src.ui import claims_ui                                            # F.15: Link a source…
         self.card.ear_requested.connect(lambda h: claims_ui.on_card_link(self, h)
                                         if h.startswith("claim-") else ear_review.on_link(self, h))
+        from src.ui import adapted_from_ui                                      # G.2
+        self.card.adapt_requested.connect(lambda h: adapted_from_ui.on_card_link(self, h))
         self.extra: List[Any] = []          # the editor's style flags no check reports (D.3)
         self.given = ""                     # a list sent to the card: its name (D.6)
 
@@ -343,6 +349,7 @@ class Queue:
                              loaded=False, links=self._three_link())
         from src.ui import ear_review; ear_review.offer(self)                  # F.5: listen first
         final_sweep.chapter_loaded(self)                                        # 9.1
+        from src.ui import adapted_from_ui; adapted_from_ui.on_chapter_loaded(self)  # G.2
 
     def _three_link(self) -> str:
         """The model's three that matter most (Today's three fixes, D.6):
@@ -401,6 +408,7 @@ class Queue:
         """The fix was made elsewhere (Suggestions): drop it from the card."""
         entry = self._entry_for(fix)
         from src.ui import heard_notes; heard_notes.entry_done(self, entry)     # 6.2
+        from src.ui import readers_ui; readers_ui.entry_done(self, entry)       # G.17
         if entry is not None and entry in self.entries:
             at = self.entries.index(entry)
             self.entries.pop(at)
@@ -528,6 +536,7 @@ class Queue:
                 note = "skipped before" if entry.key in self.skipped else ""
                 self.card.show_fix(fix, self.index + 1, len(self.entries), self._scope_line(),
                                    note, self._links(entry))
+                from src.ui import readers_ui; readers_ui.dress_card(self, entry)   # G.17: Decline
                 self._count()
                 self._rewrites(entry, fix)
                 return
@@ -555,6 +564,7 @@ class Queue:
         only = (f" · <a href='only'>Only {html.escape(entry.label)}</a>" if mixed else "")
         return (only + ("" if self.given else self._three_link())
                 + check_outcomes_ui.card_link(self, entry)                      # 4.3
+                + answer_scores_ui.card_links(self, entry)                      # M.2
                 + claims_ui_link(self, entry)                                   # F.15
                 + ("" if self.given else final_sweep.card_links(self, entry)))  # 9.1
 
@@ -612,6 +622,7 @@ class Queue:
         check_outcomes_ui.accepted(self, done)                                  # 4.3
         final_sweep.accepted(self, done, before)                                # 9.1
         from src.ui import heard_notes; heard_notes.entry_done(self, done)      # 6.2
+        from src.ui import readers_ui; readers_ui.entry_done(self, done)        # G.17
         if done is not None:
             at = self.entries.index(done)
             self.entries.pop(at)
@@ -663,6 +674,9 @@ class Queue:
         entry = self.entries[self.index]
         from src.ui import heard_notes
         if heard_notes.queue_dismiss(self, entry):     # a mark: cleared (6.2)
+            return
+        from src.ui import readers_ui
+        if readers_ui.queue_dismiss(self, entry):      # a reader's suggestion: declined (G.17)
             return
         project, _scope, chapter = self._where()
         was_toned = check_outcomes_ui.before_dismiss(self, entry)              # 4.3

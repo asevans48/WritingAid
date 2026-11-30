@@ -59,7 +59,8 @@ def stored_off(project: Any) -> Optional[Set[str]]:
     """What the writer set, or None when the kind's starting switches apply."""
     if project is None:
         return None
-    off = _entry(project).get(KEY)
+    from src.data import check_switches
+    off = check_switches.for_kind(project, _entry(project)).get(KEY)   # G.1: per kind
     return {n for n in off if isinstance(n, str)} if isinstance(off, list) else None
 
 
@@ -83,12 +84,18 @@ def _write(project: Any, off: Optional[Set[str]]) -> None:
     entry = data.get(check_switches.KEY, {})
     if not isinstance(entry, dict):
         return                                   # not ours to overwrite (a newer app's)
+    mine = check_switches.for_kind(project, entry, make=off is not None)   # G.1
     if off is None:
-        if KEY not in entry:
+        if KEY not in mine:
             return
-        entry.pop(KEY, None)
+        mine.pop(KEY, None)
+        by = entry.get(check_switches.BY_KIND)
+        if mine is not entry and not mine and isinstance(by, dict):
+            by.pop(pk.apart(project), None)      # nothing left for that kind
+            if not by:
+                entry.pop(check_switches.BY_KIND, None)
     else:
-        entry[KEY] = sorted(off)
+        mine[KEY] = sorted(off)
     created = check_switches._created(project)
     if created is not None and entry:
         entry.setdefault("project_created", created.isoformat(timespec="seconds"))

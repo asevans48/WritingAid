@@ -696,6 +696,7 @@ def install(ce: Any) -> Optional[SourcesView]:
         if panel is not None and hasattr(panel, "notes_changed"):
             panel.notes_changed.connect(view.refresh_later)
         ce.right_panel.currentChanged.connect(lambda _i: view.refresh_later())
+        from src.ui import readers_ui; readers_ui.install(ce, fw)          # G.17: Readers
         return view
     except Exception as e:                       # the Feedback tab stays as it was
         print(f"[feedback] other sources not added: {e}")

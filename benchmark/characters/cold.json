@@ -1,0 +1,403 @@
+{
+ "about": "C.6 Cold read: short passages written for the test by the build session (28-29 Nov 2026) before anything was scored, each with what a first reader should take away and one planted confusion: a name the manuscript has not used before with nothing near it to say who they are, a pronoun a first reader cannot place, or an opening with no place or time. 'before' is the manuscript before the passage; 'names' the characters with a page. The session knew the scan's rules while writing them, so the scan's figure is likely generous.",
+ "passages": [
+  {
+   "id": "harbour-keys",
+   "names": [
+    "Mara",
+    "Jonah"
+   ],
+   "before": "Mara Quinn had piloted the harbour boats for nine years, and she was never late.",
+   "setting": [],
+   "opens": true,
+   "text": "The tide was low at dawn, and the harbour smelled of diesel and weed.\nMara walked the length of the pier with her coat buttoned to the throat. Jonah, her brother, was waiting by the ferry office with two cups of tea.\n\"You're late,\" Jonah said.\n\"Ewan kept me,\" Mara said. \"He wanted the keys again.\"\nJonah looked away across the water and said nothing.",
+   "takeaway": {
+    "who": {
+     "Mara": "a woman who works the harbour",
+     "Jonah": "her brother"
+    },
+    "where": "the harbour pier",
+    "when": "dawn"
+   },
+   "confusion": {
+    "kind": "name",
+    "quote": "Ewan kept me"
+   }
+  },
+  {
+   "id": "motel-office",
+   "names": [
+    "Dana"
+   ],
+   "before": "Dana had driven all day from Tucson. She was tired, and her sister had still not called back.",
+   "setting": [],
+   "opens": true,
+   "text": "It was past midnight when Dana parked outside the motel on Route 9.\nThe office light was still on. Dana pushed the door open and rang the little bell on the counter.\nPriya came out from the back room, wiping her hands on a towel. \"We're full,\" she said.\n\"I'm not here for a room,\" Dana said. \"I'm here about my sister.\"",
+   "takeaway": {
+    "who": {
+     "Dana": "a woman looking for her sister"
+    },
+    "where": "a motel office",
+    "when": "past midnight"
+   },
+   "confusion": {
+    "kind": "name",
+    "quote": "Priya came out from the back room"
+   }
+  },
+  {
+   "id": "bakery-envelope",
+   "names": [
+    "Elena",
+    "Marco"
+   ],
+   "before": "Elena and her husband Marco had kept the bakery on Via Roma for twenty years. She did the bread; he did the books.",
+   "setting": [],
+   "opens": true,
+   "text": "On Saturday morning the bakery was full before seven.\nElena worked the ovens while Marco took the money at the till. The queue went out of the door and down the street.\nAt half past eight Bruno pushed to the front and leaned on the counter. \"Two loaves,\" he said, \"and the envelope.\"\nMarco went white. Elena kept her eyes on the dough.",
+   "takeaway": {
+    "who": {
+     "Elena": "the baker",
+     "Marco": "her husband, at the till"
+    },
+    "where": "a bakery",
+    "when": "Saturday morning"
+   },
+   "confusion": {
+    "kind": "name",
+    "quote": "Bruno pushed to the front"
+   }
+  },
+  {
+   "id": "river-body",
+   "names": [
+    "Hollis"
+   ],
+   "before": "Detective Ray Hollis had worked the river district for six years, and he knew every bridge on it.",
+   "setting": [],
+   "opens": true,
+   "text": "The body was found under the Granton bridge at six in the morning.\nHollis got there before the van. A uniformed constable held the tape up for him and pointed down the bank.\n\"Kessler's already been,\" the constable said. \"Took one look and left.\"\nHollis crouched by the water and did not answer.",
+   "takeaway": {
+    "who": {
+     "Hollis": "a detective"
+    },
+    "where": "under a bridge by a river",
+    "when": "six in the morning"
+   },
+   "confusion": {
+    "kind": "name",
+    "quote": "Kessler's already been"
+   }
+  },
+  {
+   "id": "station-clock",
+   "names": [
+    "Ada",
+    "Tom"
+   ],
+   "before": "Ada had not seen her brother Tom since the funeral. He had not written once.",
+   "setting": [],
+   "opens": true,
+   "text": "The train pulled into York just after four in the afternoon.\nAda saw Tom at once, standing under the clock with a newspaper folded under his arm. He looked older.\n\"Where's Kit?\" Ada asked.\n\"Not coming,\" Tom said, and turned towards the taxis.",
+   "takeaway": {
+    "who": {
+     "Ada": "a woman meeting her brother",
+     "Tom": "her brother"
+    },
+    "where": "York station",
+    "when": "after four in the afternoon"
+   },
+   "confusion": {
+    "kind": "name",
+    "quote": "Where's Kit?"
+   }
+  },
+  {
+   "id": "farm-kitchen",
+   "names": [
+    "Nell"
+   ],
+   "before": "Nell had been up since four with the ewes.",
+   "setting": [],
+   "opens": true,
+   "text": "Nell came in from the yard with mud to her knees and the lamb under one arm.\nThe kitchen was warm. Her father sat at the table with the accounts spread out in front of him, and he did not look up.\n\"Sorensen called,\" he said. \"Twice.\"\nNell set the lamb down by the stove and pulled off her boots.",
+   "takeaway": {
+    "who": {
+     "Nell": "a girl on a farm",
+     "her father": "the farmer"
+    },
+    "where": "a farm kitchen",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "name",
+    "quote": "Sorensen called"
+   }
+  },
+  {
+   "id": "letter-before-name",
+   "names": [
+    "Mara",
+    "Jonah"
+   ],
+   "before": "Mara and her brother Jonah shared the cottage above the harbour.",
+   "setting": [],
+   "opens": true,
+   "text": "In the grey light of the morning the kitchen was cold.\nShe had read the letter three times before she understood it. The paper shook in her hands.\nMara folded it, put it back in its envelope and set it under the clock on the mantel.\nWhen Jonah came down she was making the tea as if nothing had happened.",
+   "takeaway": {
+    "who": {
+     "Mara": "a woman who has had a letter",
+     "Jonah": "someone who lives with her"
+    },
+    "where": "a kitchen",
+    "when": "morning"
+   },
+   "confusion": {
+    "kind": "pronoun",
+    "quote": "She had read the letter three times"
+   }
+  },
+  {
+   "id": "two-men-map",
+   "names": [
+    "Tom",
+    "Jonah"
+   ],
+   "before": "Tom said he would lead the way. Jonah laughed at him, and Tom said he would go alone if he had to. Jonah had never liked his brother's plans.",
+   "setting": [],
+   "opens": true,
+   "text": "That night the wind came round to the east and the camp was loud with it.\nTom and Jonah argued over the map by the light of the lamp, their voices low. He threw it on the floor and walked out into the dark.\nThe other men pretended to sleep.",
+   "takeaway": {
+    "who": {
+     "Tom": "one of the men",
+     "Jonah": "another"
+    },
+    "where": "a camp",
+    "when": "night"
+   },
+   "confusion": {
+    "kind": "pronoun",
+    "quote": "He threw it on the floor"
+   }
+  },
+  {
+   "id": "sisters-dress",
+   "names": [
+    "Lily",
+    "Rose"
+   ],
+   "before": "Lily said she would do her sister's hair. Rose said she would rather do it herself. Lily was the older by two years.",
+   "setting": [],
+   "opens": true,
+   "text": "The wedding was at three, and by noon the bedroom at the back of the house was full of tissue paper.\nLily held the dress up against Rose and frowned. She said it was too long.\nTheir mother called up the stairs that the cars were early.",
+   "takeaway": {
+    "who": {
+     "Lily": "a sister",
+     "Rose": "the bride, her sister"
+    },
+    "where": "a bedroom",
+    "when": "the morning of a wedding"
+   },
+   "confusion": {
+    "kind": "pronoun",
+    "quote": "She said it was too long"
+   }
+  },
+  {
+   "id": "they-before-name",
+   "names": [
+    "Owen"
+   ],
+   "before": "Owen had taken the bus every winter for ten years.",
+   "setting": [],
+   "opens": true,
+   "text": "By the time the snow stopped, the road over the pass was gone.\nThey had been walking since the bus broke down, and nobody spoke any more.\nOwen counted the group again at the top of the rise. Seven. There had been eight at the bus.",
+   "takeaway": {
+    "who": {
+     "Owen": "one of a group walking"
+    },
+    "where": "a mountain pass",
+    "when": "after a snowfall"
+   },
+   "confusion": {
+    "kind": "pronoun",
+    "quote": "They had been walking since the bus broke down"
+   }
+  },
+  {
+   "id": "brothers-boat",
+   "names": [
+    "Sam",
+    "Peter"
+   ],
+   "before": "Sam said he would take the boat out alone. Peter said he was a fool. Sam was the younger brother, and he never listened.",
+   "setting": [],
+   "opens": true,
+   "text": "The boat came in on the evening tide, low in the water with the catch.\nSam threw the rope to Peter on the quay, and Peter made it fast. He was angry about the nets.\nNeither of them said much while they unloaded.",
+   "takeaway": {
+    "who": {
+     "Sam": "a fisherman",
+     "Peter": "his brother on the quay"
+    },
+    "where": "a quay",
+    "when": "evening"
+   },
+   "confusion": {
+    "kind": "pronoun",
+    "quote": "He was angry about the nets"
+   }
+  },
+  {
+   "id": "he-before-name",
+   "names": [
+    "Arthur"
+   ],
+   "before": "Arthur Penrose had driven the coast road every Sunday of his life.",
+   "setting": [],
+   "opens": true,
+   "text": "The ward was quiet after midnight, and the nurses had turned the lights down.\nHe woke to the sound of the trolley and for a long moment did not know where he was.\nThen Arthur saw the drip in his arm and remembered the car.",
+   "takeaway": {
+    "who": {
+     "Arthur": "a man in hospital after a car crash"
+    },
+    "where": "a hospital ward",
+    "when": "after midnight"
+   },
+   "confusion": {
+    "kind": "pronoun",
+    "quote": "He woke to the sound of the trolley"
+   }
+  },
+  {
+   "id": "opening-argument",
+   "names": [
+    "Mara",
+    "Jonah"
+   ],
+   "before": "Mara and her brother Jonah shared the cottage above the harbour.",
+   "setting": [],
+   "opens": true,
+   "text": "\"You said you'd burn it,\" Mara said. \"You promised.\"\nJonah turned the envelope over in his hands. \"I know what I said.\"\nOutside, the gulls were fighting over something on the roof of the shed.",
+   "takeaway": {
+    "who": {
+     "Mara": "a woman",
+     "Jonah": "someone who kept a letter"
+    },
+    "where": "unclear",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "opening",
+    "quote": "\"You said you'd burn it,\" Mara said."
+   }
+  },
+  {
+   "id": "opening-thoughts",
+   "names": [
+    "Dana"
+   ],
+   "before": "Dana had driven all day from Tucson.",
+   "setting": [],
+   "opens": true,
+   "text": "Dana had always believed that people told you who they were if you let them talk long enough.\nHer sister had talked for twenty-nine years and said nothing at all.\nNow the phone sat on the seat beside her and did not ring.",
+   "takeaway": {
+    "who": {
+     "Dana": "a woman waiting to hear from her sister"
+    },
+    "where": "unclear",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "opening",
+    "quote": "Dana had always believed that people told you who they were"
+   }
+  },
+  {
+   "id": "opening-hands",
+   "names": [
+    "Elena"
+   ],
+   "before": "Elena and her husband Marco had kept the bakery for twenty years.",
+   "setting": [],
+   "opens": true,
+   "text": "Flour, water, salt, and the starter that had been her grandmother's.\nElena worked the dough with the heels of her hands until it was smooth and cool.\nMarco came down the stairs behind her and stopped.",
+   "takeaway": {
+    "who": {
+     "Elena": "a baker",
+     "Marco": "someone who lives with her"
+    },
+    "where": "unclear",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "opening",
+    "quote": "Flour, water, salt, and the starter"
+   }
+  },
+  {
+   "id": "opening-chase",
+   "names": [
+    "Hollis"
+   ],
+   "before": "Detective Ray Hollis had worked the river district for six years.",
+   "setting": [],
+   "opens": true,
+   "text": "Hollis ran.\nHe heard the man ahead of him go over the fence, the wire singing, and he went over after him and tore his coat.\n\"Police!\" he shouted, to nobody.",
+   "takeaway": {
+    "who": {
+     "Hollis": "a policeman"
+    },
+    "where": "unclear",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "opening",
+    "quote": "Hollis ran."
+   }
+  },
+  {
+   "id": "opening-podcast",
+   "names": [
+    "Priya"
+   ],
+   "before": "",
+   "setting": [],
+   "opens": true,
+   "text": "[MUSIC: theme up and under]\nPRIYA: Some stories don't want to be told. This is one of them.\nPRIYA: I first heard the name from a woman who wouldn't give me hers.\n[MUSIC: out]",
+   "takeaway": {
+    "who": {
+     "Priya": "the host"
+    },
+    "where": "unclear",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "opening",
+    "quote": "PRIYA: Some stories don't want to be told."
+   }
+  },
+  {
+   "id": "opening-letter-scene",
+   "names": [
+    "Ada",
+    "Tom"
+   ],
+   "before": "Ada had not seen her brother Tom since the funeral.",
+   "setting": [],
+   "opens": true,
+   "text": "The letter said only that the house had been sold.\nAda read it standing up, then sat down and read it again.\nTom would have known. Tom always knew, and never said.",
+   "takeaway": {
+    "who": {
+     "Ada": "a woman",
+     "Tom": "someone close to her"
+    },
+    "where": "unclear",
+    "when": "unclear"
+   },
+   "confusion": {
+    "kind": "opening",
+    "quote": "The letter said only that the house had been sold."
+   }
+  }
+ ]
+}

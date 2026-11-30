@@ -1,6 +1,6 @@
 # How good are the checks?
 
-Written by `scripts/score_checks.py` (piece Q.2) on 2026-11-27. Rerun it after any
+Written by `scripts/score_checks.py` (piece Q.2) on 2026-11-28. Rerun it after any
 change to a check and compare with this table. The numbers are also in
 `check_scores.json`.
 
@@ -16,8 +16,8 @@ Checks run as the editor shows them, with its quick rules for dialogue and names
 
 | Check | Scored on | Found | Missed | Flags right | Flags wrong | Right (precision) | Found (recall) | Clean prose, per 1,000 words | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| Spelling | seeded | 12 | 0 | 15 | 7 | 68% | 100% | 1.9 | below 4 in 5 |
-| Grammar | seeded | 43 | 3 | 41 | 7 | 85% | 93% | 1.7 | meets both targets |
+| Spelling | seeded | 12 | 0 | 15 | 4 | 79% | 100% | 1.2 | below 4 in 5 |
+| Grammar | seeded | 43 | 3 | 41 | 4 | 91% | 93% | 1.0 | meets both targets |
 | Overused words | clean only | — | — | — | — | — | — | 23.8 | too many on clean prose |
 | Repeated phrases | clean only | — | — | — | — | — | — | 10.0 | too many on clean prose |
 | Passive voice | marked | 3 | 0 | 3 | 3 | 50% | 100% | 2.4 | below 4 in 5 |
@@ -73,9 +73,9 @@ Checks run as the editor shows them, with its quick rules for dialogue and names
 | hard_sentence | 12 | 2.9 | “I came from Cuba, where I have been spen”, “The boys, who had to wriggle hastily dow”, “Ruby Gillis, who got a glimpse of it as ” |
 | intensifier | 11 | 2.6 | “just”, “fairly”, “rather” |
 | passive | 10 | 2.4 | “was swept”, “were beaten”, “was required” |
-| spelling | 8 | 1.9 | “un”, “peu”, “sauvage” |
-| grammar | 7 | 1.7 | “last”, “ hopefully”, “it” |
+| spelling | 5 | 1.2 | “acksually”, “forevalued”, “unmollified” |
 | wordy | 5 | 1.2 | “shrugged his shoulders”, “made an attempt”, “began to” |
+| grammar | 4 | 1.0 | “it”, “evil-doer”, “.” |
 | alliteration | 3 | 0.7 | “pale with pity, plucked”, “Suddenly she stepped swiftly”, “never knew the names” |
 | sensory | 2 | 0.5 | “But it was in giving the law and making ”, “I was jealous of Tony’s admiration for C” |
 | pronoun | 1 | 0.2 | “him when he went hunting, to mend his ba” |

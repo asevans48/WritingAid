@@ -1,0 +1,125 @@
+{
+ "id": "station",
+ "about": "Four chapters at a railway station. Felix learns of the timetable on the page (chapter 2); Rosa's notes say she doesn't know of the money (a negative note); two lines speak too soon: Rosa of the stolen payroll in the lamp room (closely), Sam of Ada's ticket to Glasgow (in other words).",
+ "characters": [
+  {
+   "name": "Ada",
+   "type": "protagonist",
+   "notes": "the stationmaster's daughter"
+  },
+  {
+   "name": "Felix",
+   "type": "major",
+   "notes": "a porter, new to the line"
+  },
+  {
+   "name": "Rosa",
+   "type": "major",
+   "notes": "runs the tea room"
+  },
+  {
+   "name": "Sam",
+   "type": "minor",
+   "notes": "the signalman"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "The Night Mail",
+   "text": "Ada and Sam stood in the signal box while the night mail went through.\n\"The express will stop here on Thursdays from next month,\" Sam said. \"Orders from York.\"\nAda wrote it in the book.\n***\nFelix carried the strongbox into the lamp room when no one was looking. He hid the stolen payroll behind the paraffin drums and locked the door.\n"
+  },
+  {
+   "title": "Thursday",
+   "text": "Ada found Felix on the platform and told him plainly.\n\"The express will stop here on Thursdays from next month,\" Ada said. \"You'll need to be quick with the bags.\"\nFelix nodded.\n***\nIn the booking office Ada bought a single ticket to Glasgow for the Saturday train and hid it in her glove.\n"
+  },
+  {
+   "title": "The Tea Room",
+   "text": "Rosa poured tea for Sam at the corner table.\n\"My brother is coming out of prison in May,\" Rosa said. \"Don't look at me like that.\"\nSam stirred his tea.\n***\nFelix and Sam walked the length of the down platform at dusk, talking about nothing.\n"
+  },
+  {
+   "title": "The Lamp Room",
+   "text": "Ada, Felix, Rosa and Sam were on the platform when the police inspector got down from the train.\n\"They'll stop the express here on Thursdays now,\" Felix said. \"Busy times.\"\n\"The stolen payroll is behind the paraffin drums in the lamp room,\" Rosa said. \"I'd look there first.\"\nFelix dropped the case he was carrying.\n\"Your brother's out of prison in May, isn't he?\" Sam said to Rosa.\n\"Off somewhere north on Saturday, are we, Ada?\" Sam said. \"Long way to go.\"\nAda put her gloved hand behind her back.\n"
+  }
+ ],
+ "facts": [
+  {
+   "chapter": 1,
+   "subject": "express",
+   "fact": "will stop here on Thursdays from next month",
+   "quote": "The express will stop here on Thursdays from next month"
+  },
+  {
+   "chapter": 1,
+   "subject": "payroll",
+   "fact": "is hidden behind the paraffin drums in the lamp room",
+   "quote": "He hid the stolen payroll behind the paraffin drums"
+  },
+  {
+   "chapter": 2,
+   "subject": "Ada",
+   "fact": "has a ticket to Glasgow for the Saturday train",
+   "quote": "Ada bought a single ticket to Glasgow for the Saturday train"
+  },
+  {
+   "chapter": 3,
+   "subject": "Rosa",
+   "fact": "has a brother coming out of prison in May",
+   "quote": "My brother is coming out of prison in May"
+  }
+ ],
+ "notes": [
+  "Rosa doesn't know about the payroll"
+ ],
+ "marks": {
+  "Ada": {
+   "knows": [
+    0,
+    2
+   ],
+   "doesnt": [
+    1,
+    3
+   ]
+  },
+  "Felix": {
+   "knows": [
+    0,
+    1
+   ],
+   "doesnt": [
+    2,
+    3
+   ]
+  },
+  "Rosa": {
+   "knows": [
+    3
+   ],
+   "doesnt": [
+    0,
+    1,
+    2
+   ]
+  },
+  "Sam": {
+   "knows": [
+    0,
+    3
+   ],
+   "doesnt": [
+    1,
+    2
+   ]
+  }
+ },
+ "too_soon": [
+  {
+   "speaker": "Rosa",
+   "quote": "The stolen payroll is behind the paraffin drums in the lamp room,"
+  },
+  {
+   "speaker": "Sam",
+   "quote": "Off somewhere north on Saturday, are we, Ada?"
+  }
+ ]
+}

@@ -7,6 +7,8 @@ the scene outline.
   one of those kinds, so All, None, the chat's critique and every run take
   it like any report; for every other kind, and above all a Novel, it is
   hidden and out of the list, so a Novel's reports and runs are as before.
+  S.1: Editorial series and Journalism see it too, as **Lede & Kicker**
+  (the opening and ending parts, measures only), unticked to start.
   It starts ticked for those two kinds (``project_kind.CHECKS[kind]
   ["reports_on"]``) and follows a kind change by F.2's rule: a box still at
   the old kind's start takes the new kind's; one the writer set stays.
@@ -30,6 +32,11 @@ TIP = ("For a script: the first 30 seconds (is there a hook, and a promise of wh
        "{who} will get?), whether the ending keeps that promise, stretches with no turn, "
        "question or reveal (in minutes), the ends between {chapters}, and the close. "
        "Measured without a model; a model adds its judgement of the hook and the promise.")
+ARTICLE_LABEL = "Lede && Kicker"            # S.1: Editorial series and Journalism
+ARTICLE_TIP = ("For an article: the opening (the lede: a question, a turn or a reveal, and "
+               "what the {who} will get) and the ending (the kicker: does it come back to "
+               "the lede?). Measures to look at, not issues: they were measured on scripts, "
+               "and your own answers will score them. Measured without a model.")
 PACING_TIP = ("Sentence rhythm, without the comparison with published novels (a script is "
               "not a novel). Pacing in minutes is in Hook & Retention.")
 
@@ -67,14 +74,16 @@ def follow(grader: Any) -> None:
         if old != kind and box.isChecked() == _starts_on(old):
             box.setChecked(_starts_on(kind))
         on = project is not None and hook_report.applies(project)
+        article = on and hook_report.for_article(project)      # S.1: the lede and kicker
         box.setVisible(on)
+        box.setText(ARTICLE_LABEL if article else "Hook && Retention")
         if on:
-            box.setToolTip(TIP.format(who=pk.word(project, "audience"),
-                                      chapters=pk.word(project, "chapter", True)))
+            box.setToolTip((ARTICLE_TIP if article else TIP).format(
+                who=pk.word(project, "audience"), chapters=pk.word(project, "chapter", True)))
             boxes[hook_report.KIND] = box
         else:
             boxes.pop(hook_report.KIND, None)
-        _pacing_tip(grader, on)
+        _pacing_tip(grader, on and not article)
     except Exception as e:
         print(f"[hook] box not set: {e}")
 

@@ -1,0 +1,86 @@
+{
+ "note": "C.17 Reader engagement: short passages written for this test by the session before anything was scored, each paragraph marked as an ordinary reader would read it: 'drift' where attention drifts or a reader would skim, 'held' otherwise, with why. The marks follow the reading, not the scan's rules (some drifts are in dialogue or short paragraphs the scan cannot see; some long still paragraphs hold).",
+ "passages": [
+  {"id": "e01", "kind": "fiction", "paragraphs": [
+   {"mark": "drift", "why": "a long still description before anything happens", "text": "The lighthouse stood at the end of the spit, a white tower banded in red, with a gallery around the lamp room and a weathervane above it in the shape of a fish. Its base was a ring of grey stone, older than the tower, and around that ring the keepers of a hundred years had planted thrift and sea campion, which grew pink and white in the cracks. The door was painted green. There were eleven windows on the seaward side and four on the landward side, each with a deep sill, and each sill held a jar of sea glass, sorted by colour: brown, green, white, and a single jar of blue that was only a quarter full. The path to the door was laid with flat stones from the beach, and the stones were worn smooth in the middle where the boots of the keepers had gone back and forth. A bench of silvered driftwood sat beside the door, facing the harbour, and a rusted bell hung from a bracket over the bench."},
+   {"mark": "held", "why": "someone speaks", "text": "\"Anyone here?\" Tom called."},
+   {"mark": "held", "why": "an answer, and a threat", "text": "The green door swung open on its own, and a dog the size of a calf came out growling."}
+  ]},
+  {"id": "e02", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "she acts", "text": "Ella pushed the gate open with her hip and dragged the suitcase up the path."},
+   {"mark": "drift", "why": "a run of backstory stops the scene", "text": "Her father had built the gate the summer she turned nine. He had always said it would outlast the house. Years ago he had painted it blue, and then red, and then blue again when her mother had complained. He had used to sit on the step in the evenings and watch the road. Back then the road had been gravel, and the gate had creaked."},
+   {"mark": "held", "why": "a voice from inside, a question", "text": "\"You're late,\" said a voice from the porch. \"He waited for you.\""},
+   {"mark": "held", "why": "a reaction with weight", "text": "Ella let go of the suitcase."}
+  ]},
+  {"id": "e03", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "a quick exchange", "text": "\"Where's the key?\""},
+   {"mark": "held", "why": "a quick exchange", "text": "\"I gave it to you.\""},
+   {"mark": "held", "why": "a quick exchange", "text": "\"You gave me the car key. The other one.\""},
+   {"mark": "held", "why": "a turn", "text": "Sam opened his hand. It was empty. \"Then somebody took it,\" he said."},
+   {"mark": "held", "why": "fear", "text": "They both looked at the cellar door."}
+  ]},
+  {"id": "e04", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "a long paragraph, but a chase", "text": "Kit ran. She took the alley at full tilt, skidded on the wet cobbles, caught herself on a drainpipe and flung herself round the corner into the market. Behind her the men shouted. She ducked under a fishmonger's awning, vaulted a crate of lemons, and knocked a stack of baskets into the path behind her. A trader swore at her. She did not look back. She cut between two stalls, tore her sleeve on a nail, and burst out into the square, where the bells of the cathedral were ringing noon and the pigeons rose in a grey cloud around her. She grabbed the rail of the tram as it pulled away, swung herself onto the step, and clung there with her heart hammering, while the men reached the square and stood in the falling feathers, looking every way but up. The tram rattled over the bridge. Kit laughed once, out loud, and the conductor stared at her."},
+   {"mark": "held", "why": "short, a consequence", "text": "Then she felt in her pocket, and the letter was gone."}
+  ]},
+  {"id": "e05", "kind": "fiction", "paragraphs": [
+   {"mark": "drift", "why": "overwritten description that tells and hedges", "text": "The house was very old and almost too quiet. The hallway seemed impossibly long and somehow sad. The air felt very heavy and rather cold. Everything seemed extremely still, and the light was really quite dim, and the stairs looked incredibly steep."},
+   {"mark": "held", "why": "a voice", "text": "\"Hello?\" Nell said. Nobody answered."},
+   {"mark": "held", "why": "a sign of someone", "text": "On the bottom stair was a wet footprint, still spreading."}
+  ]},
+  {"id": "e06", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "long and still, but every detail is wrong and the dread builds", "text": "The kitchen was as she had left it on Friday, except that it was not. The kettle stood on the hob where she always put it, but its handle was turned to the wall, and she never turned it to the wall. The chairs were tucked under the table, all four of them, and she lived alone and never tucked in more than one. The calendar on the door showed March, though she had turned it to April that morning. The radio was on, very low, tuned to a station she did not know, a man reading numbers in a flat voice. The window over the sink was shut and latched, but the curtain moved as if a draught were behind it. On the table, in the middle, lay her own front door key, which was at that moment in her coat pocket, where she could feel it against her hip, cold through the lining."},
+   {"mark": "held", "why": "a voice, a threat", "text": "\"Don't turn round,\" said the man by the fridge."}
+  ]},
+  {"id": "e07", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "a question with stakes", "text": "\"Why can't we just cross?\" asked Pell."},
+   {"mark": "drift", "why": "an explanation in a speech: an info dump a reader skims", "text": "\"As you know,\" said the captain, \"the Treaty of Varn was signed forty years ago by the three river houses, after the long war, and under its terms no armed party may cross the Ash without the consent of all three. The northern house holds the fords, the eastern house holds the toll bridges, and the southern house holds the right of passage for grain barges, which is why the barges still run while soldiers cannot. Each house sends a delegate to the council at Merrow every spring, and the council sets the tolls and hears complaints, and any crossing must be entered in the council's rolls with the names of every person in the party, their purpose, and the date of their return.\""},
+   {"mark": "held", "why": "a short refusal with feeling", "text": "Pell spat in the water. \"Then we go round.\""}
+  ]},
+  {"id": "e08", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "the letter arrives", "text": "The letter came on Tuesday, in her mother's handwriting, though her mother had been dead for a year."},
+   {"mark": "held", "why": "a reaction", "text": "Ruth read it twice at the kitchen table."},
+   {"mark": "drift", "why": "the same thought turned over and over", "text": "She thought about the letter. She thought about what it might mean, and what it might not mean. She thought about it while she washed the cups, and she thought about it while she dried them. It could mean anything, she thought. It could mean nothing at all."},
+   {"mark": "held", "why": "she acts", "text": "At six she put on her coat and drove to the cemetery."}
+  ]},
+  {"id": "e09", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "action with one line of the past in it", "text": "Hal climbed the ladder to the hayloft, the lantern swinging from his wrist. He had hidden the money there years ago, under the third board from the wall. He knelt and worked his knife into the gap."},
+   {"mark": "held", "why": "a discovery", "text": "The board came up. The space beneath was empty, and swept clean."},
+   {"mark": "held", "why": "a voice behind him", "text": "\"Looking for this?\" said his brother from the ladder."}
+  ]},
+  {"id": "e10", "kind": "news", "paragraphs": [
+   {"mark": "held", "why": "the news itself", "text": "The county will close three of its five libraries in June, the council said on Monday."},
+   {"mark": "drift", "why": "a block of figures a reader skims", "text": "The council's budget for the coming year is 412 million pounds, of which 18 million is set aside for leisure and culture, down from 21 million last year and 24 million the year before. Libraries account for 6.2 million of that sum, museums for 4.1 million, the county's two theatres for 3.3 million, and parks and open spaces for the remainder. Staff costs make up 71 per cent of the library budget, buildings and maintenance 19 per cent, and books and other stock 10 per cent. The three branches to close, at Ferris Lane, Upton and Coldharbour, together cost 1.9 million a year to run and recorded 148,000 visits last year, against 410,000 at the two branches that will stay open. The council estimates that the closures will save 1.4 million a year once redundancy costs have been met, which it expects to take two years."},
+   {"mark": "held", "why": "a person, a quote", "text": "\"My children learned to read in Upton,\" said Maya Reed, who has used the branch for twenty years. \"Where are they supposed to go now?\""}
+  ]},
+  {"id": "e11", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "a present moment", "text": "Grace stopped at the top of the stairs and listened."},
+   {"mark": "drift", "why": "a long run of memory: the scene waits", "text": "When she was a girl she had slept in the room at the end of this landing. She had learned every board that creaked. She had known the house in the dark the way she knew her own hands. Her grandmother had taught her to step on the left side of the fourth stair and the right side of the seventh. Back then she had thought every house had a song like this one. In those days the landing had smelled of beeswax and oranges."},
+   {"mark": "held", "why": "a sound, a threat", "text": "Below her, the fourth stair creaked on its left side."}
+  ]},
+  {"id": "e12", "kind": "fiction", "paragraphs": [
+   {"mark": "drift", "why": "a long landscape with nothing at stake", "text": "Beyond the village the valley opened out, wide and green, with the river running slow and brown between banks of willow and alder. The fields on either side were divided by low stone walls, grey with lichen, and in the corners of the fields stood single oaks, each with a pool of shade beneath it where the sheep lay. Further up, the slopes grew steeper and the walls gave way to bracken, rust red at this time of year, and above the bracken the open moor rose to a line of crags against the sky. There were three farms in the valley, each with its whitewashed house and its barns roofed in slate, and a chapel with a small graveyard and a yew tree, and a bridge of three arches where the road crossed the river. Clouds moved slowly over the moor, and their shadows moved slowly over the fields below, one after another."},
+   {"mark": "held", "why": "a person and a choice", "text": "Owen shouldered his pack and took the left fork, away from home."}
+  ]},
+  {"id": "e13", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "an attack", "text": "The first blow caught Rafe on the shoulder. He rolled with it."},
+   {"mark": "held", "why": "dialogue under pressure", "text": "\"Give it up,\" Dace said, circling. \"You can't win this.\""},
+   {"mark": "held", "why": "a feint", "text": "Rafe feinted left and drove his fist into Dace's ribs."},
+   {"mark": "held", "why": "a reversal", "text": "Dace grunted, caught his wrist, and twisted. The knife clattered to the floor between them."},
+   {"mark": "held", "why": "both lunge", "text": "They both dived for it."}
+  ]},
+  {"id": "e14", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "short, warm, and over at once", "text": "The bakery was very warm and almost too bright. The loaves seemed impossibly soft."},
+   {"mark": "held", "why": "she acts", "text": "Molly took two from the rack and tucked them under her arm."},
+   {"mark": "held", "why": "a voice", "text": "\"On the slate?\" the baker asked. Molly nodded and ran."}
+  ]},
+  {"id": "e15", "kind": "fiction", "paragraphs": [
+   {"mark": "drift", "why": "a long rumination that goes round in circles", "text": "It was not that she disliked her sister. It was that she had never known what to say to her, and that every time she tried, the words came out wrong, and her sister heard something in them that she had not meant, or perhaps had meant without knowing it. Perhaps that was the trouble. Perhaps she did mean it, somewhere underneath, and her sister could hear what she could not. Or perhaps her sister simply heard what she expected to hear, as people do, and nothing Anna could say would ever be heard any other way. It was hard to know. It was always hard to know, with families, what was meant and what was only heard, and whether there was any difference in the end, and whether it would matter if there was. She supposed it would matter to her sister. She supposed it mattered to her, too, more than she liked to admit, more than she was ready to think about tonight."},
+   {"mark": "held", "why": "the phone rings", "text": "The phone rang. It was her sister."}
+  ]},
+  {"id": "e16", "kind": "fiction", "paragraphs": [
+   {"mark": "held", "why": "a long paragraph, but someone at work and a danger", "text": "Joss climbed the last of the scaffolding with the wind tearing at his jacket and the rain running down inside his collar. He clipped his line to the top rail, checked it, checked it again, and edged out along the planks toward the bell tower, where the slates had come loose in the storm. Below him the square was empty except for a single car with its lights on. He pulled the hammer from his belt and reached for the first slate. It came away in his hand. He threw it clear, watched it spin down into the dark, and heard it shatter on the cobbles a long second later. The next slate was jammed. He worked it loose an inch at a time, his fingers numb, and as it came free the plank beneath his left foot tilted, slid, and dropped away, and he swung out over the square on his line, turning slowly, with nothing under him at all."},
+   {"mark": "held", "why": "a cliffhanger", "text": "Somewhere above him, the clip began to creak."}
+  ]}
+ ]
+}

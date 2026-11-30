@@ -19,10 +19,18 @@ the Nth copy of a second is dated N − 1 microseconds after it, so copies
 sort in the order they were made and each has its own time to restore.
 An older version of the app lists only the first form; it leaves the
 others alone (it never deletes a name it cannot read).
+
+**Pinned texts (G.2).** A copy whose text an "Adapted from" link was made
+against (``adapted_from``) is the one "Show what changed" compares with, so
+it is never pruned while the link points at it: the links register their
+texts' fingerprints with ``pin`` and ``to_remove`` keeps any copy with one
+of them. Nothing is stored for this; with nothing pinned (every project
+without links) pruning is exactly as before.
 """
 
 from __future__ import annotations
 
+import hashlib
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -98,6 +106,33 @@ def label(dt: datetime) -> str:
 
 Backup = Tuple[datetime, Path]
 
+_PINNED: set = set()
+
+
+def fingerprint(text: str) -> str:
+    """A short fingerprint of a chapter's text: the same words give the same
+    print whatever the line endings or trailing spaces (G.2)."""
+    t = (text or "").replace("\r\n", "\n").replace("\r", "\n")
+    t = "\n".join(line.rstrip() for line in t.split("\n")).strip()
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
+
+
+def pin(prints) -> None:
+    """Keep every copy whose text has one of these fingerprints (G.2)."""
+    _PINNED.update(p for p in prints or () if isinstance(p, str) and p)
+
+
+def unpin_all() -> None:
+    """Forget the pinned texts (tests; a project closing needs nothing)."""
+    _PINNED.clear()
+
+
+def _pinned(path: Path) -> bool:
+    try:
+        return fingerprint(path.read_text(encoding="utf-8")) in _PINNED
+    except (OSError, UnicodeDecodeError):
+        return False
+
 
 def to_remove(backups: Sequence[Backup], *, today: Optional[date] = None,
               saving_empty: bool = False,
@@ -121,6 +156,9 @@ def to_remove(backups: Sequence[Backup], *, today: Optional[date] = None,
             if check(path):
                 keep.add(path)
                 break
+
+    if _PINNED:                                  # G.2: a copy an adaptation points at
+        keep.update(path for _, path in newest_first if path not in keep and _pinned(path))
 
     return [path for _, path in newest_first if path not in keep]
 

@@ -112,7 +112,18 @@ def test_first_visit_has_no_last_time(project):
     assert not any(l.startswith("Last time") for l in brief.lines)
 
 
-def test_session_state_round_trip(project):
+def test_session_state_round_trip(project, monkeypatch):
+    # One frozen second: the session key is the second mark_opened stamps,
+    # so a clock crossing a second between the two calls made a second
+    # session (500 instead of 260; seen once, 28 Nov, round 51).
+    import datetime as _dt
+    fixed = _dt.datetime(2026, 11, 28, 9, 0, 0)
+
+    class _Frozen(_dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixed
+    monkeypatch.setattr(cs, "datetime", _Frozen)
     before = cs.mark_opened(project, "c1")
     assert before == {}
     cs.record_session(project, "c1", 100, 340, "The fog closed in.")

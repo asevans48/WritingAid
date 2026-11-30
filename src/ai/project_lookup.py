@@ -206,6 +206,16 @@ _WORLDBUILDING_CATEGORIES = {
 }
 
 
+def _real_people() -> bool:
+    """The open project's characters may be real people: their secret is
+    never sent (G.19)."""
+    try:
+        from src.models import project_kind as pk
+        return pk.real_people()
+    except Exception:
+        return True
+
+
 def _format_character(c) -> str:
     """Render a Character into a model-friendly profile block."""
     lines = [f"NAME: {c.name}",
@@ -225,7 +235,7 @@ def _format_character(c) -> str:
         ("Fears", getattr(c, "fears", "")),
         ("Moral code", getattr(c, "moral_code", "")),
         ("Worldview", getattr(c, "worldview", "")),
-        ("Secret", getattr(c, "secret", "")),
+        ("Secret", "" if _real_people() else getattr(c, "secret", "")),
         ("Contradictions", getattr(c, "contradictions", "")),
         ("Defining relationship", getattr(c, "defining_relationship", "")),
         ("Quirks", getattr(c, "quirks", "")),

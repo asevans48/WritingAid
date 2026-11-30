@@ -19,6 +19,22 @@ The report kind is ``AnalysisKind.HOOK`` (``"hook_retention"``), kept apart
 from ``ReportType`` (D.5), so an older app never files a saved one under a
 kind it knows. A Novel never runs it: the box is not shown and
 ``with_hook`` adds it only for these kinds. No Qt.
+
+**S.1 (28 Nov 2026, the writer's answer to F.6 (b)):** Editorial series
+and Journalism are offered the opening and ending parts (the lede and the
+kicker), unticked to start (``project_kind.CHECKS``: no ``reports_on``).
+Every finding there is a **measure, never an issue**: the flags were
+scored on scripts, not articles, and are scored from the writer's own
+answers from M.2 on. No model is asked for an article.
+
+**M.2 (28 Nov 2026): scored from the writer's answers.** Each measure and
+issue the scan lists, and each of the model's notes, has **Right** · **Not
+right** in the Critique (``src/ui/answer_scores_ui.py``). A flag's place
+follows the writer's own figure once it has 20 answers
+(``answer_scores.is_issue``: four in five right is an issue, below a
+measure); until then, the samples'. A model's note is a note until that
+model has 20 answers at four in five (``answer_scores.model_is_issue``);
+its name is kept in the report's metrics (``"model"``) for the links.
 """
 
 from __future__ import annotations
@@ -27,6 +43,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 from src.ai import hook_retention as hr
+from src.data import answer_scores
 from src.ai.analysis_reports import AnalysisKind, link_quotes
 from src.ai.chapter_analysis_agent import (
     _ANALYZER_REGISTRY, _BaseAnalyzer, ReportSection, is_local_llm,
@@ -39,10 +56,23 @@ SYSTEM = ("You are an editor of video and podcast scripts. You judge what a view
           "listener hears, not how it reads. You are honest and specific.")
 
 
+ARTICLE_KINDS = frozenset({"editorial_series", "journalism"})
+
+
+def for_article(project: Any) -> bool:
+    """An Editorial series or Journalism: the lede and the kicker only (S.1)."""
+    try:
+        from src.models import project_kind as pk
+        return pk.kind_of(project) in ARTICLE_KINDS
+    except Exception:
+        return False
+
+
 def applies(project: Any) -> bool:
-    """Offered for this project: a Video series or a Podcast."""
+    """Offered for this project: a Video series or a Podcast; and (S.1) an
+    Editorial series or Journalism, its opening and ending as measures."""
     from src.data import script_marks
-    return script_marks.applies(project)
+    return script_marks.applies(project) or for_article(project)
 
 
 def _w(project: Any, key: str, plural: bool = False) -> str:
@@ -59,13 +89,108 @@ def _q(text: str) -> str:
     return f"“{text}”"
 
 
-def _measure_note(name: str) -> str:
+def _measure_note(name: str, project: Any = None) -> str:
+    mine = answer_scores.verdict_words(project, f"hook:{name}") if project is not None else ""
+    if mine:                                   # M.2: the writer's own figure decides
+        return f" _(A measure, not an issue: {mine}.)_"
     return f" _(A measure, not an issue: {hr.why(name)}.)_"
+
+
+def _on(project: Any) -> frozenset:
+    """The flags shown as issues: four in five on the samples, or (M.2) in
+    the writer's own answers once there are 20."""
+    return frozenset(n for n in hr.FLAGS
+                     if answer_scores.is_issue(project, f"hook:{n}", hr.meets(n)))
+
+
+def flag_of(text: str) -> str:
+    """The flag a line of this report is (M.2: its Right · Not right are
+    counted under ``hook:<flag>``); "" for any other line. Read from the
+    words ``fill`` and ``fill_article`` write, so a saved report works too."""
+    t = (text or "").strip()
+    if t.startswith("Measure: "):
+        t = t[9:]
+    if t.startswith("No question, turn or reveal in the first"):
+        return "no_hook"
+    if t.startswith("Nothing in the first") and " will get" in t:
+        return "no_promise"
+    if (t.startswith("The last") and "don't use the opening" in t) \
+            or t.startswith("The ending doesn't come back to the lede"):
+        return "not_kept"
+    if "with no question, turn or reveal, from" in t:
+        return "flat"
+    if t.startswith("Nothing in the last") and "gives a reason to" in t:
+        return "no_forward"
+    if t.startswith("Nothing in the first") and " a way in " in t:
+        return "no_way_in"
+    if t.startswith("No sign-off and nothing pointing on"):
+        return "no_close"
+    from src.data import pacing_map                    # G.5: the pacing map's findings
+    if pacing_map.is_finding(t):
+        return pacing_map.FLAG
+    return ""
+
+
+def fill_article(section: ReportSection, project: Any, res: "hr.Result") -> None:
+    """An article's lede and kicker (S.1): the opening and ending parts,
+    every finding a measure, never an issue."""
+    who = _w(project, "audience")
+    flagged = set(res.flags)
+    note = (" _(A measure, not an issue: measured on scripts, not on articles; your own "
+            "answers will score it.)_")
+    lines: List[str] = [
+        f"_A scan of the opening (the lede, the first {res.opening_words} words) and the "
+        "ending (the kicker). Each finding here is a measure to look at, not an issue._", ""]
+
+    def measure(text: str, name: str = "") -> None:
+        if name and answer_scores.meets(project, f"hook:{name}"):   # M.2: earned its place
+            lines.append(f"- ⚠ {text}")
+            section.minor_issues.append(text)
+            return
+        lines.append(f"- {text}{note}")
+        section.findings.append(f"Measure: {text}")
+
+    def good(text: str) -> None:
+        lines.append(f"- ✅ {text}")
+        section.strengths.append(text)
+
+    lines.append(f"### The lede (the first {res.opening_words} words)")
+    if res.hook is not None:
+        what = {"question": "a question", "turn": "a turn", "reveal": "a reveal",
+                "promise": "a promise of what's coming"}.get(res.hook.what, "a hook")
+        good(f"Opens on {what}: {_q(res.hook.quote)}")
+    elif "no_hook" in flagged:
+        measure(f"No question, turn or reveal in the first {res.opening_words} words.",
+                "no_hook")
+    if res.promise is not None:
+        good(f"Says what the {who} will get: {_q(res.promise.quote)}")
+    elif "no_promise" in flagged:
+        measure(f"Nothing in the first {res.opening_words} words says what the {who} will get.",
+                "no_promise")
+    lines.append("")
+    lines.append("### The kicker (the ending)")
+    if res.ending:
+        lines.append(f"- Ends on: {_q(res.ending)}")
+    if res.promise_words:
+        if res.returned:
+            good("The ending comes back to the lede's words: " + ", ".join(res.returned) + ".")
+        else:
+            measure("The ending doesn't come back to the lede's words ("
+                    + ", ".join(res.promise_words[:5]) + ").", "not_kept")
+    section.narrative = "\n".join(lines).strip()
+    section.metrics = {"lede words": res.opening_words,
+                       "opens on": res.hook.what if res.hook else "none"}
+    n = len(section.findings)
+    section.summary = (f"{n} measure{'s' if n != 1 else ''} to look at in the lede and the "
+                       "kicker." if n else "The lede and the kicker: nothing to look at.")
 
 
 def fill(section: ReportSection, project: Any, res: "hr.Result") -> None:
     """The scan's findings as the report's narrative and lists."""
-    on = hr.flags_on()
+    if for_article(project):                 # S.1: the lede and the kicker, measures only
+        fill_article(section, project, res)
+        return
+    on = _on(project)                                   # M.2: the writer's figure, then the samples'
     chapter, chapters = _w(project, "chapter"), _w(project, "chapter", True)
     who = _w(project, "audience")
     flagged = set(res.flags)
@@ -80,7 +205,7 @@ def fill(section: ReportSection, project: Any, res: "hr.Result") -> None:
             lines.append(f"- ⚠ {text}")
             (section.major_issues if major else section.minor_issues).append(text)
         else:
-            lines.append(f"- {text}{_measure_note(name)}")
+            lines.append(f"- {text}{_measure_note(name, project)}")
             section.findings.append(f"Measure: {text}")
 
     def good(text: str) -> None:
@@ -181,6 +306,11 @@ def fill(section: ReportSection, project: Any, res: "hr.Result") -> None:
     section.metrics = {"runtime": hr.fmt(res.seconds),
                        "first hook": hr.fmt(res.hook.seconds) if res.hook else "none",
                        "flat stretches": len(scan)}
+    summarise(section, res)
+
+
+def summarise(section: ReportSection, res: "hr.Result") -> None:
+    """The report's one line (again after G.5's map adds to the lists)."""
     problems = section.major_issues + section.minor_issues
     if problems:
         summary = (f"{len(problems)} thing{'s' if len(problems) != 1 else ''} to look at: "
@@ -256,7 +386,8 @@ def ask_model(llm: Any, project: Any, text: str, promises: List[dict],
 # The model's answers scored on the marked scripts (``score_hook_checks.py
 # --model``, 28 Nov 2026, round 38b, the app closed): (right, answered).
 # F.15: an answer that meets four in five (decision 3) is an issue when it
-# says no; one below is shown as one reader's view only.
+# says no; one below is shown as one reader's view only. M.2: the samples
+# no longer decide; the writer's answers per model do (``add_model``).
 MODEL_SCORES = {"hook": (11, 15), "kept": (9, 11)}
 
 
@@ -268,25 +399,36 @@ def model_meets(answer: str) -> bool:
 def model_score_line() -> str:
     h, k = MODEL_SCORES["hook"], MODEL_SCORES["kept"]
     return (f"_On the marked scripts the model's hook answer was right {h[0]} times in {h[1]} "
-            f"({round(100 * h[0] / h[1])}%: below four in five, so a \"no\" is a note, not an "
-            f"issue) and its kept-promise answer {k[0]} in {k[1]} "
-            f"({round(100 * k[0] / k[1])}%)._")
+            f"({round(100 * h[0] / h[1])}%) and its kept-promise answer {k[0]} in {k[1]} "
+            f"({round(100 * k[0] / k[1])}%). A \"no\" from the model is a note, not an issue, "
+            "until your own answers score it (M.2: 20 answers, four in five right)._")
 
 
-def add_model(section: ReportSection, project: Any, verdict: Dict[str, Any]) -> None:
+def add_model(section: ReportSection, project: Any, verdict: Dict[str, Any],
+              model: str = "") -> None:
+    """The model's reading. M.2: its "no" is a note until this model's
+    notes of that kind have 20 of the writer's answers at four in five."""
     lines = ["", "### The model's reading (one reader's view)", model_score_line()]
+    for note in ("hook", "kept"):
+        mine = answer_scores.model_line(project, note, model)
+        if mine:
+            lines.append(f"_{mine}_")
+    if model:
+        section.metrics = dict(section.metrics or {})
+        section.metrics["model"] = model
     if verdict.get("hook") is not None:
         lines.append(f"- Hook: {'yes' if verdict['hook'] else 'no'} — {verdict['hook_why']}")
         if verdict["hook"] is False:
-            (section.major_issues if model_meets("hook") else section.findings).append(
-                f"The model: no hook — {verdict['hook_why']}")
+            (section.major_issues if answer_scores.model_is_issue(project, "hook", model)
+             else section.findings).append(f"The model: no hook — {verdict['hook_why']}")
     if verdict.get("promise"):
         lines.append(f"- What the opening promises: {verdict['promise']}")
     if verdict.get("kept") is not None:
         word = "partly" if verdict.get("partly") else ("yes" if verdict["kept"] else "no")
         lines.append(f"- Kept by the ending: {word} — {verdict['kept_why']}")
         if verdict["kept"] is False:
-            (section.major_issues if model_meets("kept") else section.findings).append(
+            (section.major_issues if answer_scores.model_is_issue(project, "kept", model)
+             else section.findings).append(
                 f"The model: the ending doesn't keep the promise — {verdict['kept_why']}")
     section.narrative = (section.narrative + "\n" + "\n".join(lines)).strip()
 
@@ -315,7 +457,13 @@ class HookAnalyzer(_BaseAnalyzer):
         res = hr.analyze(self.project, text, chapter_id=getattr(chapter, "id", "") or "",
                          has_previous=prev, has_next=nxt)
         fill(section, self.project, res)
-        if llm is None:
+        if not for_article(self.project):          # G.5: the pacing map, in Pacing
+            from src.ai import pacing_report
+            pacing_report.add(section, self.project, text, res)
+            summarise(section, res)
+        if for_article(self.project):
+            pass                                   # S.1: measures only; no model for an article
+        elif llm is None:
             section.findings.append("No model is set up, so this is the scan alone. With a "
                                     "model, it also judges the hook and the promise.")
         else:
@@ -328,7 +476,7 @@ class HookAnalyzer(_BaseAnalyzer):
                 section.prompt, section.system_prompt = verdict["prompt"], verdict["system"]
                 self._record_call("Hook and promise", "report", verdict["system"],
                                   verdict["prompt"], verdict["reply"])
-                add_model(section, self.project, verdict)
+                add_model(section, self.project, verdict, answer_scores.model_name(llm))
             except Exception as e:                    # the scan stays whole
                 section.findings.append(f"(The model could not judge the hook: {e})")
         if chapter is not None:

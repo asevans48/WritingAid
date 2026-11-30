@@ -1474,6 +1474,7 @@ class EnhancedTextEditor(QTextEdit):
         if fix_all.everywhere(self, suggestion, error):
             return
         self._replace_word(cursor, suggestion)
+        from src.ui import answer_scores_ui; answer_scores_ui.editor_fixed(self, error)   # M.2
         if error is not None and error.error_type in (ErrorType.OVERUSE, ErrorType.STYLE) \
                 and len((error.word or "").split()) == 1:
             self._learn("fix_word", error.word)

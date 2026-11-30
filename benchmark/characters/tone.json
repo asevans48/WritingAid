@@ -1,0 +1,225 @@
+{
+ "about": "C.8 Tone: short passages written for the test by the build session (29 Nov 2026) before anything was scored, each marked with the tone a reader meets (and a second where there is one) and, in five, a planted turn (the paragraph where the tone turns, the tone before and after). The session knew the scan's word lists while writing them, so the scan's figure is likely generous.",
+ "passages": [
+  {
+   "id": "cellar-steps",
+   "tone": "tense",
+   "also": "ominous",
+   "plan": "",
+   "text": "Mara stopped on the third step and listened.\nBelow her the cellar was black. Something shifted against the far wall, a scrape of wood on stone, and then nothing.\nShe held her breath. The torch was in her pocket. Her fingers found it and stayed there.\nAnother scrape. Closer.\nShe did not move. She counted. Four. Five. Six.\nThe boards above her creaked as someone crossed the kitchen.",
+   "turn": null
+  },
+  {
+   "id": "harvest-supper",
+   "tone": "warm",
+   "also": "tender",
+   "plan": "",
+   "text": "The kitchen was full by six. Aunt Bel had the big pot of soup on the stove, and the bread was still warm from the oven, wrapped in a tea towel on the table.\nSomeone had lit the candles, though it wasn't dark yet. The twins were under the table again, and nobody minded.\n\"Pass the butter,\" said Uncle Fred, for the third time.\nJonah squeezed in at the end of the bench beside his sister, and she moved her plate to make room without being asked. The fire popped. The windows steamed. It was, everyone agreed later, the best harvest supper in years.",
+   "turn": null
+  },
+  {
+   "id": "ward-seven",
+   "tone": "detached",
+   "also": "",
+   "plan": "",
+   "text": "The subject was admitted at 0340 hours with a laceration approximately four centimetres in length above the left eye.\nBlood pressure was recorded at intervals of fifteen minutes. The readings were within the expected range. A second laceration was noted on the forearm and catalogued.\nThe procedure took forty minutes. Twelve sutures were applied. The forms were completed and filed with the night report.\nAt 0510 the subject asked whether her daughter had been found. The question was logged.",
+   "turn": null
+  },
+  {
+   "id": "lighthouse-fog",
+   "tone": "eerie",
+   "also": "ominous",
+   "plan": "",
+   "text": "The fog came in after supper and did not lift.\nBy nine the lighthouse was a pale smear above the rocks, and the beam passed over the water without touching anything. No one had lit the lamp. No one had been out to the light in eleven years.\nFrom the cottage window Ewan watched it turn, slow and steady, a faint glimmer in the mist.\nSomewhere below the cliff a bell was ringing, though the harbour had no bell.",
+   "turn": null
+  },
+  {
+   "id": "after-the-flood",
+   "tone": "bleak",
+   "also": "",
+   "plan": "",
+   "text": "The water had gone down by Thursday and left everything grey.\nMud lay a foot deep in the high street. The bakery's windows were broken and boarded. A car sat on its roof in the churchyard, and nobody had come to move it.\nDana walked past the ruined shops with her collar up against the drizzle. There was nothing left in the house worth saving. She had known that since Monday.\nAt the end of the street the river ran brown and endless under a cold sky.",
+   "turn": null
+  },
+  {
+   "id": "fathers-coat",
+   "tone": "melancholy",
+   "also": "wistful",
+   "plan": "",
+   "text": "His coat still hung on the hook by the door.\nNobody had moved it since the funeral. Mara passed it every morning on her way out and every evening on her way in, and every time she meant to take it down.\nIt smelled of rain and pipe tobacco. One pocket was torn. She had sewn it once, years ago, badly, and he had worn it like that anyway.\nTonight she stood in front of it a long time with her keys in her hand. Then she sighed and went up to bed alone, and left it where it was.",
+   "turn": null
+  },
+  {
+   "id": "summer-lake",
+   "tone": "wistful",
+   "also": "warm",
+   "plan": "",
+   "text": "We used to spend every summer at the lake, back when Grandad still had the cabin.\nI remember the jetty most. The boards were warm under our feet and grey with age, and Ellie and I would lie on them for hours with our faces over the edge, watching the little fish.\nThere are photographs of those summers somewhere, faded to orange. I've looked for them twice and not found them.\nThe cabin was sold the year I turned twelve. I've never been back. I'm not sure I want to see what it is now.",
+   "turn": null
+  },
+  {
+   "id": "rooftop-chase",
+   "tone": "urgent",
+   "also": "tense",
+   "plan": "",
+   "text": "Jonah hit the roof running.\nThe tiles were slick with rain. He slid, caught the gutter, ran again. Behind him the hatch slammed open and someone shouted his name.\nNo time. He grabbed the drainpipe and swung out over the alley.\nThe pipe groaned. A bracket gave. He dropped the last six feet and landed hard, and then he was up and sprinting for the river, the sirens already rising behind him.",
+   "turn": null
+  },
+  {
+   "id": "garden-morning",
+   "tone": "calm",
+   "also": "",
+   "plan": "",
+   "text": "The garden was quiet in the early morning.\nDew lay on the grass, and the bees had not yet started on the lavender. Mara carried her tea out to the bench by the wall and sat with it in both hands, letting it steam.\nA blackbird worked slowly along the flower bed, turning leaves. Somewhere down the lane a gate swung and settled.\nShe had nowhere to be until noon. She drank her tea and watched the light move across the lawn.",
+   "turn": null
+  },
+  {
+   "id": "finish-line",
+   "tone": "triumphant",
+   "also": "",
+   "plan": "",
+   "text": "With two hundred metres to go, Priya was fourth.\nShe found something she did not know she had. She passed the girl from Leeds on the bend, then the tall one in blue, and the crowd in the stand rose to its feet.\nAt the line she threw her chest forward and felt the tape break across it.\nThen the roar. Her coach was over the barrier, shouting, and someone pushed a flag into her hands, and she raised it above her head and held it there, at last, in the rain and the noise and the glory of it.",
+   "turn": null
+  },
+  {
+   "id": "first-shoots",
+   "tone": "hopeful",
+   "also": "",
+   "plan": "",
+   "text": "On the first warm morning of spring, Dana went out to look at the beds.\nThe winter had been hard. Half the hedge had died, and the shed roof had come off in February. She had not expected much.\nBut there they were: the first green shoots, a dozen of them, pushing up through the dark soil where she had put the seeds in October.\nShe crouched and touched one with her finger. Maybe this year. Maybe, after all, it could begin again.",
+   "turn": null
+  },
+  {
+   "id": "wedding-goose",
+   "tone": "comic",
+   "also": "playful",
+   "plan": "",
+   "text": "The goose arrived during the vows.\nNobody knew where it had come from. It came up the aisle at a brisk waddle, honked once at the bridesmaids, and went for the vicar's trousers.\nThe vicar, to his credit, kept reading. The best man lunged, tripped over the ring cushion and sprawled in a heap at the bride's feet. The goose sat on him.\nIt was at this point that the flower girl, who had been very good all morning, burst into hiccups.",
+   "turn": null
+  },
+  {
+   "id": "committee-meeting",
+   "tone": "wry",
+   "also": "comic",
+   "plan": "",
+   "text": "The committee met, as usual, to decide nothing.\nMr. Pell had prepared a report, of course, which nobody had read. Mrs. Ames had prepared a cake, which everybody had eaten. The question of the car park was raised, discussed for an hour, and adjourned to next month, as it had been every month since March.\nAt least the tea was hot. That was something.\nAfterwards they agreed it had been a very productive evening, and went home.",
+   "turn": null
+  },
+  {
+   "id": "first-dance",
+   "tone": "tender",
+   "also": "warm",
+   "plan": "",
+   "text": "He held her hand as if it might break.\nThey had cleared the chairs from the middle of the hall, and the band was playing something slow. She put her cheek against his shoulder. He smelled of soap and the cold air outside.\n\"I can't dance,\" he said into her hair.\n\"I know,\" she said. They turned, very slowly, in a small circle, and she closed her eyes and let him lead her nowhere in particular, his whole hand warm against her back.",
+   "turn": null
+  },
+  {
+   "id": "kite-hill",
+   "tone": "playful",
+   "also": "warm",
+   "plan": "",
+   "text": "The kite would not stay up.\nEllie ran with it down the hill, shrieking, and it bounced along behind her on the grass like a puppy. Jonah chased her. The dog chased them both.\n\"Higher!\" Ellie yelled. \"Make it go higher!\"\nOn the fourth try the wind caught it and the kite leapt into the sky, and Ellie danced in circles with the string, giggling, while Jonah lay on his back in the grass and grinned at the clouds.",
+   "turn": null
+  },
+  {
+   "id": "the-visitor",
+   "tone": "ominous",
+   "also": "tense",
+   "plan": "",
+   "text": "The stranger came to the village on the last day of October.\nHe took the room above the inn and paid in old coins. He did not eat. In the evenings he sat by the window with the lamp unlit and watched the road that led up to the church.\nThe dogs would not go near the inn after that. The crows gathered on its roof in a long black line, and stayed.\nOn the third night the storm came down off the hills, and the thunder rolled over the valley, and the stranger smiled.",
+   "turn": null
+  },
+  {
+   "id": "picnic-turns",
+   "tone": "playful",
+   "also": "warm",
+   "plan": "",
+   "text": "The picnic was going beautifully.\nEllie had found a frog and named it Reginald. Jonah was teasing her about it, and she was chasing him around the blanket with it, both of them laughing, while Mum unpacked the sandwiches.\nThen Mum looked up at the sky and stopped laughing.\nThe clouds over the hill had gone a strange dark colour, like a bruise. The wind dropped. The birds in the hedge fell silent all at once, and in the hush the first low rumble of thunder rolled toward them across the fields.",
+   "turn": {
+    "para": 3,
+    "before": "playful",
+    "after": "ominous"
+   }
+  },
+  {
+   "id": "quiet-then-alarm",
+   "tone": "calm",
+   "also": "urgent",
+   "plan": "",
+   "text": "The ward was quiet at four in the morning.\nNurse Okafor moved slowly from bed to bed, checking drips, straightening blankets. Most of the patients slept. Outside the window the car park lay still under its orange lamps.\nShe stopped at the window for a moment to rest her eyes.\nThen the alarm went. Bed nine. She ran. The crash cart, the doctor, someone shouting numbers, hands on the chest, no time, no time, faster.",
+   "turn": {
+    "para": 4,
+    "before": "calm",
+    "after": "urgent"
+   }
+  },
+  {
+   "id": "grief-to-hope",
+   "tone": "melancholy",
+   "also": "hopeful",
+   "plan": "",
+   "text": "The house was very empty after the funeral.\nDana sat in her mother's chair for a long time. The clocks ticked. The tea went cold in its cup. She thought of all the things she had not said, and wept a little, and then sat with the grief the way you sit with weather.\nIn the morning she opened the curtains.\nLight came in across the floor. On the sill her mother's geranium had put out a new bud, red at the tip. Dana watered it. Then she opened the window, and the spring air came in, and she thought that perhaps she could begin.",
+   "turn": {
+    "para": 3,
+    "before": "melancholy",
+    "after": "hopeful"
+   }
+  },
+  {
+   "id": "warm-to-tense",
+   "tone": "warm",
+   "also": "tense",
+   "plan": "",
+   "text": "Christmas Eve, and the house was full of the smell of baking.\nGran was at the stove. The little ones were in their pyjamas by the fire, and Dad was reading to them, doing all the voices. Mara curled up on the end of the sofa under a blanket, warm and drowsy.\nThe phone rang in the hall.\nDad went to answer it. When he came back his face was tight and pale. He did not look at anyone. He took his coat from the hook, and the car keys, and he said, very carefully, \"Stay inside. All of you. Don't open the door.\"",
+   "turn": {
+    "para": 3,
+    "before": "warm",
+    "after": "tense"
+   }
+  },
+  {
+   "id": "eerie-nursery",
+   "tone": "eerie",
+   "also": "",
+   "plan": "",
+   "text": "The nursery at the top of the house had not been opened since 1952.\nThe key turned easily. Inside, everything was as it had been left: the narrow bed, the rocking horse, a row of china dolls on the shelf with their faces to the wall.\nSomebody had turned them all to face the wall.\nMara stood in the doorway. Dust hung in the pale light from the window, and somewhere in the empty rooms below, faint and slow, a music box began to play.",
+   "turn": null
+  },
+  {
+   "id": "market-wry",
+   "tone": "wry",
+   "also": "",
+   "plan": "",
+   "text": "The market was, as advertised, a farmers' market, in the sense that there was one farmer.\nHe sold eggs. The other forty stalls sold scented candles, artisanal dog biscuits and, inexplicably, a great many hats.\nJonah bought a hat. It was that kind of day.\nNaturally it began to rain as soon as they reached the car, which at least gave the hat something to do.",
+   "turn": null
+  },
+  {
+   "id": "bleak-to-wry",
+   "tone": "bleak",
+   "also": "wry",
+   "plan": "",
+   "text": "The office had been grey for as long as anyone could remember.\nGrey carpet, grey desks, grey rain against the windows. The coffee machine had been broken since spring. Nobody had been promoted in six years, and the plants on the windowsill had died and been left there, brown and curled.\nInto this, on Monday morning, came the new manager, who had a motivational poster.\nIt showed a kitten hanging from a branch. HANG IN THERE, it said. It was, everyone agreed, exactly what the place needed, in the sense that it was not.",
+   "turn": {
+    "para": 3,
+    "before": "bleak",
+    "after": "wry"
+   }
+  },
+  {
+   "id": "night-drive",
+   "tone": "tense",
+   "also": "",
+   "plan": "",
+   "text": "The lorry had been behind them for twenty miles.\nEvery time Dana slowed, it slowed. When she took the turning for the village, its headlights swung after her into the lane. Her knuckles were white on the wheel.\n\"Is it still there?\" Mara whispered.\nDana looked in the mirror. The lane was narrow and dark. The lights were closer now — closer than they had ever been. She pressed the accelerator. The engine whined. Ahead, the bridge. Behind, the lights.",
+   "turn": null
+  },
+  {
+   "id": "tender-hospital",
+   "tone": "tender",
+   "also": "melancholy",
+   "plan": "",
+   "text": "She sat by his bed all night.\nHis hand lay on the blanket, thin and pale, and she held it in both of hers. Now and then she stroked his knuckles with her thumb, the way he used to stroke hers when she was small and could not sleep.\nOnce he woke and looked at her and smiled.\n\"There you are,\" he said. She leaned down and kissed his forehead, softly, and told him she loved him, and he closed his eyes again.",
+   "turn": null
+  }
+ ]
+}

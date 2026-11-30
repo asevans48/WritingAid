@@ -1,153 +1,80 @@
 {
- "date": "2026-11-27",
+ "date": "2026-11-28",
  "rounds": 5,
- "passages": 3,
+ "passages": 60,
  "languagetool": true,
  "ngrams": true,
- "story_cases": 4,
+ "story_cases": 15,
  "rules": {
   "by_kind": {
    "punctuation": {
-    "caught": 3,
+    "caught": 60,
     "missed": 0,
     "examples": []
    },
    "agreement": {
-    "caught": 3,
+    "caught": 49,
     "missed": 0,
     "examples": []
    },
    "harder_confusion": {
-    "caught": 0,
-    "missed": 3,
+    "caught": 23,
+    "missed": 37,
     "examples": [
      "his \u2192 he's",
+     "his \u2192 he's",
      "of \u2192 off",
-     "from \u2192 form"
+     "his \u2192 he's",
+     "of \u2192 off"
     ]
    },
    "repeated_word": {
-    "caught": 3,
+    "caught": 60,
     "missed": 0,
     "examples": []
    },
    "spelling": {
-    "caught": 3,
+    "caught": 60,
     "missed": 0,
     "examples": []
    },
    "missing_word": {
-    "caught": 1,
-    "missed": 2,
+    "caught": 15,
+    "missed": 45,
     "examples": [
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped",
      "\u201cthe\u201d dropped",
      "\u201cthe\u201d dropped"
     ]
    },
    "confused_word": {
-    "caught": 3,
-    "missed": 0,
-    "examples": []
+    "caught": 38,
+    "missed": 22,
+    "examples": [
+     "to \u2192 too",
+     "to \u2192 too",
+     "to \u2192 too",
+     "their \u2192 there",
+     "where \u2192 were"
+    ]
    }
   },
-  "caught": 16,
-  "missed": 5,
-  "wrong_per_1000": 3.96,
-  "clean_per_1000": 3.97,
+  "caught": 305,
+  "missed": 104,
+  "wrong_per_1000": 2.33,
+  "clean_per_1000": 2.14,
   "clean_examples": [
-   "\u201cun\u201d (a rule: Possible misspelling.)",
-   "\u201cpeu\u201d (a rule: Possible misspelling.)",
-   "\u201csauvage\u201d (a rule: Possible misspelling.)",
-   "\u201cOldring\u201d (a rule: Possible misspelling.)"
+   "\u201cacksually\u201d (a rule: Possible misspelling.)",
+   "\u201cforevalued\u201d (a rule: Possible misspelling.)",
+   "\u201cunmollified\u201d (a rule: Possible misspelling.)",
+   "\u201cit\u201d (a rule: Did you mean \u201cit's\u201d (short for \u2018it is\u2019) instead of \u2018its\u2019 (po)",
+   "\u201cOldring\u201d (a rule: Possible misspelling.)",
+   "\u201croadman\u201d (a rule: Possible misspelling.)",
+   "\u201cevil-doer\u201d (a rule: This word is normally spelled as one.)",
+   "\u201c.\u201d (a rule: If this is a question, use a question mark.)",
+   "\u201cso as to\u201d (a rule: \u2018So as to\u2019 expresses purpose and is used in formal texts. Co)"
   ]
- },
- "model_name": "mlx-community/Cydonia-24B-v3.1-4bit",
- "model": {
-  "editor": {
-   "caught": 3,
-   "missed": 1,
-   "missed_cases": [
-    "head-hop (the bailiff's private thoughts inside Ilse's scene)"
-   ],
-   "in_letter": 4,
-   "flawed": 4,
-   "control_findings": 4,
-   "control_cases": [
-    "ok-paid: 4"
-   ],
-   "letters_unreadable": 0
-  },
-  "story": {
-   "caught": 2,
-   "missed": 1,
-   "missed_cases": [
-    "letter (ability contradicted)"
-   ],
-   "controls": 1,
-   "false_findings": 2,
-   "false_cases": [
-    "ok-learned: \u201cBy September she could cross the harbor mouth\u201d"
-   ],
-   "other_findings": 2,
-   "could_not_read": 0,
-   "facts": 42
-  },
-  "errors": {
-   "by_kind": {
-    "punctuation": {
-     "caught": 3,
-     "missed": 0,
-     "examples": []
-    },
-    "agreement": {
-     "caught": 2,
-     "missed": 1,
-     "examples": [
-      "I am \u2192 I is"
-     ]
-    },
-    "harder_confusion": {
-     "caught": 1,
-     "missed": 2,
-     "examples": [
-      "of \u2192 off",
-      "from \u2192 form"
-     ]
-    },
-    "repeated_word": {
-     "caught": 3,
-     "missed": 0,
-     "examples": []
-    },
-    "spelling": {
-     "caught": 3,
-     "missed": 0,
-     "examples": []
-    },
-    "missing_word": {
-     "caught": 1,
-     "missed": 2,
-     "examples": [
-      "\u201cthe\u201d dropped",
-      "\u201cthe\u201d dropped"
-     ]
-    },
-    "confused_word": {
-     "caught": 3,
-     "missed": 0,
-     "examples": []
-    }
-   },
-   "caught": 16,
-   "missed": 5,
-   "wrong_per_1000": 0.0,
-   "clean_per_1000": 3.97,
-   "clean_examples": [
-    "\u201cun\u201d (a rule the model kept: Possible misspelling.)",
-    "\u201cdoesn\u2019t\u201d (the model: tense slip (past tense context) (found by the model))",
-    "\u201ctwilight:\u201d (the model: colon should be period (not a complete sentence) (found by t)",
-    "\u201cOldring\u201d (a rule the model kept: Possible misspelling.)"
-   ]
-  }
  }
 }

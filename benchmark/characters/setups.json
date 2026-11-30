@@ -1,0 +1,319 @@
+{
+ "note": "C.18 Setups and payoffs: short sample manuscripts written for this test by the session before anything was scored, four chapters each; the passage is the third. In it, the things that matter are marked by hand as a reader would see them: 'payoff' (it answers or returns to something an earlier chapter set up), 'setup' (set up here and returned to in a later chapter, sometimes in other words) or 'loose' (given weight here and never returned to). Anything else the scan names is scenery. earlier_setups are what a chapter digest would record for the chapters before (written by hand); paid: the numbers the passage pays off; set_up_here: words of the passage's own setups. The session knew the scan's rules while writing them, so its figure is likely generous.",
+ "manuscripts": [
+  {
+   "id": "harbour",
+   "kind": "novel",
+   "characters": [
+    "Mara",
+    "Jonah"
+   ],
+   "passage": 2,
+   "chapters": [
+    "Mara found a brass key wedged under the floorboards of the Harbour Inn. It was old and green at the teeth. She slipped it into her coat and said nothing to Jonah. Outside, the rain came down on the quay.",
+    "Jonah mended the nets all morning. The rain did not stop. At noon a man from the Customs House came asking for the old innkeeper, Ezra Pell, who had drowned a year before.",
+    "Mara turned the brass key over by the fire. The key was heavier than it looked.\nOn the mantel stood a sea chest with a lock the size of a fist, and the chest had been there as long as she could remember. Jonah poured the tea. The kettle hissed and he set the kettle back on the hob.\n\"Ezra Pell kept that chest locked,\" he said. \"Nobody ever saw inside.\"\nA letter with a red seal lay on the table; Mara pushed the letter under a plate before Jonah could read it.",
+    "At dawn Mara knelt by the sea chest and fitted the key to the lock. It turned. Inside were Ezra Pell's ledgers, and a map of the reef marked in red."
+   ],
+   "marks": {
+    "key": "payoff",
+    "pell": "payoff",
+    "chest": "setup",
+    "letter": "loose"
+   },
+   "earlier_setups": [
+    {
+     "what": "Mara hides a brass key she found at the inn",
+     "quote": "Mara found a brass key wedged under the floorboards",
+     "chapter": 1
+    },
+    {
+     "what": "a stranger asks after the drowned innkeeper",
+     "quote": "a man from the Customs House came asking for the old innkeeper",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    1
+   ],
+   "set_up_here": [
+    "chest",
+    "letter"
+   ]
+  },
+  {
+   "id": "manor",
+   "kind": "novel",
+   "characters": [
+    "Clara Vane"
+   ],
+   "passage": 2,
+   "chapters": [
+    "The new governess, Clara Vane, arrived at Thornfield Hall in October. The housekeeper showed her the west wing and told her the east wing was shut. Clara asked why. The housekeeper did not answer.",
+    "Clara taught the twins their letters in the schoolroom. The twins were quick and cruel. In the evening she heard a piano somewhere in the house, though the only piano she had seen was covered with a sheet.",
+    "That night the piano began again. Clara took a candle and followed the music down the corridor to the east wing.\nThe door was locked, but a portrait hung beside it: a woman in grey with the twins' pale eyes. The portrait's eyes seemed to follow the candle. Behind the door the music stopped, and something heavy was dragged across the floor.\nClara ran back to her room and wedged a chair under the handle. On the chair she found a silver thimble that was not hers, and she turned the thimble in her fingers until dawn.",
+    "At breakfast Clara asked the housekeeper about the woman in the portrait. \"That was the first Mrs Ashdown,\" the housekeeper said, \"and you will not speak of her again.\""
+   ],
+   "marks": {
+    "piano": "payoff",
+    "portrait": "setup",
+    "thimble": "loose"
+   },
+   "earlier_setups": [
+    {
+     "what": "the east wing is shut and no one will say why",
+     "quote": "told her the east wing was shut",
+     "chapter": 1
+    },
+    {
+     "what": "a piano plays though the only piano is covered",
+     "quote": "she heard a piano somewhere in the house",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    1,
+    2
+   ],
+   "set_up_here": [
+    "portrait",
+    "thimble"
+   ]
+  },
+  {
+   "id": "station",
+   "kind": "novel",
+   "characters": [
+    "Anton",
+    "Marta"
+   ],
+   "passage": 2,
+   "chapters": [
+    "Anton waited at the Ostbahnhof with a folded newspaper. The courier never came. Before he left, a porter pressed a ticket into his hand: Platform 9, the night train to Lindau.",
+    "In his room Anton burned the newspaper in the sink. He checked the pistol, then hid it in the lining of his case. Marta knocked twice, the signal, and came in shaking. \"They have taken Felix,\" she said.",
+    "The night train to Lindau was half empty. The train rocked through the dark. Anton sat by the window with his case on his knees and the ticket in his glove.\nA woman in a fur hat read the same page of her novel for an hour; when she got off at Ulm she left the novel on the seat. Anton opened the novel. Someone had underlined three words on the flyleaf: Felix is alive.\nThe conductor came through and punched the ticket without looking at him.",
+    "In Lindau the safe house was empty. Anton found Felix's scarf on the hook and the stove still warm. He sat down and waited for whoever had underlined the words."
+   ],
+   "marks": {
+    "train": "payoff",
+    "ticket": "payoff",
+    "felix": "payoff",
+    "novel": "setup"
+   },
+   "earlier_setups": [
+    {
+     "what": "a porter gives Anton a ticket for the night train",
+     "quote": "a porter pressed a ticket into his hand",
+     "chapter": 1
+    },
+    {
+     "what": "Anton hides a pistol in his case",
+     "quote": "hid it in the lining of his case",
+     "chapter": 2
+    },
+    {
+     "what": "Felix has been taken",
+     "quote": "They have taken Felix",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    1,
+    3
+   ],
+   "set_up_here": [
+    "novel"
+   ]
+  },
+  {
+   "id": "orchard",
+   "kind": "novel",
+   "characters": [
+    "Nell"
+   ],
+   "passage": 2,
+   "chapters": [
+    "Grandad planted the pear tree the year Nell was born. \"It'll fruit when you're ten,\" he told her, \"and not a day before.\" Every spring Nell measured herself against its trunk.",
+    "Grandad's cough got worse in the winter. Nell read to him from the seed catalogue because he liked the names: Conference, Williams, Beurre Hardy. Her mother said the house would have to be sold.",
+    "The estate agent came on a Tuesday in a silver car. He walked the garden with a clipboard and wrote something down beside the pear tree. Nell watched from the shed.\nThe agent tapped the trunk as if it were a wall. When he had gone she found a pen in the grass, a fat blue pen with the agency's name on it, and she kept the pen in her sock drawer.\nThat spring the tree flowered for the first time.",
+    "Nell turned ten in August. The new owners let her come back for one afternoon, and she picked the first pear herself, and it was hard and sour, and she ate all of it."
+   ],
+   "marks": {
+    "tree": "payoff",
+    "pen": "loose"
+   },
+   "earlier_setups": [
+    {
+     "what": "the pear tree will fruit when Nell is ten",
+     "quote": "It'll fruit when you're ten",
+     "chapter": 1
+    },
+    {
+     "what": "the house will have to be sold",
+     "quote": "the house would have to be sold",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    2
+   ],
+   "set_up_here": [
+    "tree",
+    "pen"
+   ]
+  },
+  {
+   "id": "court",
+   "kind": "novel",
+   "characters": [
+    "Ruth Okafor"
+   ],
+   "passage": 2,
+   "chapters": [
+    "The prosecutor, Ruth Okafor, kept a list of every witness who had lied to her. It was a short list. At the top, underlined twice, was the name Calder.",
+    "Defence counsel filed a motion to exclude the phone records. Ruth spent the weekend reading them anyway, and on page forty she found a call to a number in Dover at 2:14 a.m.",
+    "Calder took the stand in a grey suit and swore on the Bible. Ruth let him talk for an hour about the night of the fire. Then she handed him the phone records.\n\"Who did you call in Dover?\" she asked.\nCalder looked at the records for a long time. The judge asked him to answer. In the gallery a young man in a denim jacket stood up and walked out, and the denim jacket was the last she saw of him. Calder said he could not remember.",
+    "The young man in the denim jacket was waiting by Ruth's car. \"I'm his son,\" he said. \"He called me. I can tell you what he said.\""
+   ],
+   "marks": {
+    "calder": "payoff",
+    "record": "payoff",
+    "dover": "payoff",
+    "jacket": "setup"
+   },
+   "earlier_setups": [
+    {
+     "what": "Calder is a witness who lied to Ruth",
+     "quote": "At the top, underlined twice, was the name Calder",
+     "chapter": 1
+    },
+    {
+     "what": "a 2:14 a.m. call to a number in Dover",
+     "quote": "she found a call to a number in Dover",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    1,
+    2
+   ],
+   "set_up_here": [
+    "jacket"
+   ]
+  },
+  {
+   "id": "ship",
+   "kind": "novel",
+   "characters": [
+    "Hesketh",
+    "Tom"
+   ],
+   "passage": 2,
+   "chapters": [
+    "The Albatross left Bristol with forty men and a parrot that belonged to nobody. The captain kept a compass in a velvet bag and would let no one touch it.",
+    "Off the Azores they lost the foremast in a squall. Tom, the cabin boy, was nearly washed overboard; the parrot screamed the whole night.",
+    "On the fortieth day the water ran low. Hesketh called the men aft and opened the velvet bag. The compass inside the bag was broken, its needle loose and spinning.\n\"We have been sailing blind since Bristol,\" he said. Nobody spoke.\nTom looked at the water barrels and counted them twice: six barrels, two of them empty. Far off, a column of smoke stood up from the sea, and the smoke did not move.",
+    "The smoke was a burning brig, abandoned, her boats gone. In her hold they found water enough for a month, and a second compass, whole."
+   ],
+   "marks": {
+    "compass": "payoff",
+    "bag": "payoff",
+    "water": "setup",
+    "smoke": "setup"
+   },
+   "earlier_setups": [
+    {
+     "what": "the captain guards a compass no one may touch",
+     "quote": "kept a compass in a velvet bag and would let no one touch it",
+     "chapter": 1
+    },
+    {
+     "what": "a parrot that belongs to nobody",
+     "quote": "a parrot that belonged to nobody",
+     "chapter": 1
+    }
+   ],
+   "paid": [
+    1
+   ],
+   "set_up_here": [
+    "water",
+    "smoke"
+   ]
+  },
+  {
+   "id": "library",
+   "kind": "journalism",
+   "characters": [
+    "Ana Ruiz"
+   ],
+   "passage": 2,
+   "chapters": [
+    "The council voted in March to close the Westgate library. Councillor Dunmore said the building was unsafe. No survey has been published.",
+    "Residents gathered outside the library on Saturday. Ana Ruiz, who has run the reading group for twelve years, collected four hundred signatures.",
+    "This week we obtained the survey. It was written in 2019 by an engineer from Leeds, and it says the roof needs repair, not that the building is unsafe.\nThe survey also names a buyer: a firm called Harlow Estates, which had offered for the site a month before the vote.\nWe asked Councillor Dunmore about the survey. His office said he would respond in writing. We will return to Harlow Estates in next week's report.",
+    "Harlow Estates is registered at an address in Jersey. Its sole director is Councillor Dunmore's brother-in-law. Mr Dunmore has not responded."
+   ],
+   "marks": {
+    "survey": "payoff",
+    "harlow estates": "setup"
+   },
+   "earlier_setups": [
+    {
+     "what": "no survey of the unsafe building has been published",
+     "quote": "No survey has been published",
+     "chapter": 1
+    },
+    {
+     "what": "four hundred signatures against the closure",
+     "quote": "collected four hundred signatures",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    1
+   ],
+   "set_up_here": [
+    "harlow"
+   ]
+  },
+  {
+   "id": "marrow",
+   "kind": "novel",
+   "characters": [
+    "Agatha Penhallow"
+   ],
+   "passage": 2,
+   "chapters": [
+    "Mrs Penhallow's prize marrow vanished from the allotment two days before the show. Inspector Lowe was not interested. \"It's a vegetable, madam.\"",
+    "Agatha Penhallow made a list of suspects: the vicar, who had lost to her three years running; the Fenwick boy; and Mr Gill, who grew marrows of his own and denied it.",
+    "Agatha walked the allotments at dusk with a torch. Mr Gill's shed was padlocked, and through its window she saw a tarpaulin heaped over something long and green; the tarpaulin stirred in the wind.\nA wheelbarrow stood by the door with fresh soil in it. She shone the torch at the wheelbarrow and found a show ticket tucked under the rim, number 47.\nOn the way home the vicar passed her on his bicycle and raised his hat, and she thought the vicar looked pleased with himself.",
+    "At the show the judge lifted the tarpaulin from entry 47. Beneath it lay Agatha's marrow, labelled in the vicar's handwriting."
+   ],
+   "marks": {
+    "gill": "payoff",
+    "vicar": "payoff",
+    "tarpaulin": "setup"
+   },
+   "earlier_setups": [
+    {
+     "what": "the prize marrow vanished before the show",
+     "quote": "prize marrow vanished from the allotment",
+     "chapter": 1
+    },
+    {
+     "what": "Mr Gill grows marrows and denies it",
+     "quote": "Mr Gill, who grew marrows of his own and denied it",
+     "chapter": 2
+    }
+   ],
+   "paid": [
+    2
+   ],
+   "set_up_here": [
+    "tarpaulin",
+    "ticket"
+   ]
+  }
+ ]
+}

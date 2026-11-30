@@ -1000,6 +1000,35 @@ def stack_when_narrow(row, host: QWidget, room) -> None:
     keeper.fit()
 
 
+class FitLabel(QLabel):
+    """A wrapped label whose size hint is its height at the width it has:
+    the Companion's sections cap their height at their size hint, so a long
+    wrapped label would otherwise squeeze the section's header (G.18; shared
+    in G.19 by Said before, the Tests cards and From the earlier books)."""
+
+    def hasHeightForWidth(self) -> bool:                      # noqa: N802 (Qt)
+        # No (as FlowLayout): a parent with height-for-width works out
+        # heights at the widest size hint and squeezes the headers.
+        return False
+
+    def _fit(self, size: QSize) -> QSize:
+        w = self.width()
+        if w > 0 and self.wordWrap():
+            size.setHeight(self.heightForWidth(w))
+        return size
+
+    def sizeHint(self) -> QSize:                              # noqa: N802 (Qt)
+        return self._fit(super().sizeHint())
+
+    def minimumSizeHint(self) -> QSize:                       # noqa: N802 (Qt)
+        return self._fit(super().minimumSizeHint())
+
+    def resizeEvent(self, event) -> None:                     # noqa: N802 (Qt)
+        super().resizeEvent(event)
+        if event.oldSize().width() != event.size().width():
+            self.updateGeometry()
+
+
 class ElidedLabel(QLabel):
     """A one-line label that gives up its width: when the room is short it
     shows the start of its text and "…" instead of pushing the window wider
@@ -1066,11 +1095,17 @@ class ElidedLabel(QLabel):
         from PyQt6.QtGui import QPainter
         painter = QPainter(self)
         rect = self.contentsRect()
-        text = self.fontMetrics().elidedText(" ".join(self.plain_text().split()),
-                                             Qt.TextElideMode.ElideRight, rect.width())
+        short = getattr(self, "short_text", "")      # G.19: shorter words before "…"
+        if short and self.fontMetrics().horizontalAdvance(short) <= rect.width():
+            text = short
+        else:
+            text = self.fontMetrics().elidedText(" ".join(self.plain_text().split()),
+                                                 Qt.TextElideMode.ElideRight, rect.width())
         painter.setPen(self.palette().color(self.foregroundRole()))
         painter.setFont(self.font())
-        painter.drawText(rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), text)
+        side = (Qt.AlignmentFlag.AlignRight if self.alignment() & Qt.AlignmentFlag.AlignRight
+                and text == short else Qt.AlignmentFlag.AlignLeft)
+        painter.drawText(rect, int(Qt.AlignmentFlag.AlignVCenter | side), text)
 
 
 def empty_state(text: str) -> QLabel:

@@ -267,10 +267,20 @@ def exchange_context(project: Any, chapter: Any, speakers: Sequence[str]) -> str
     by_name = {c.name: c for c in getattr(project, "characters", None) or []}
     people = [by_name[s] for s in speakers if s in by_name]
     lines = []
+    # A fictional character's secret is the material for subtext and goes to
+    # the writer's own model for dialogue help; a real person's (F.9) never
+    # goes (G.19): characters are the project's, so any true story counts.
+    fields = (("want", "wants"), ("need", "needs"), ("secret", "hides"),
+              ("fears", "fears"), ("defining_relationship", "bond"))
+    try:
+        from src.models import project_kind as pk
+        if pk.real_people(project):
+            fields = tuple(f for f in fields if f[0] != "secret")
+    except Exception:
+        fields = tuple(f for f in fields if f[0] != "secret")
     for c in people:
         bits = []
-        for attr, label in (("want", "wants"), ("need", "needs"), ("secret", "hides"),
-                            ("fears", "fears"), ("defining_relationship", "bond")):
+        for attr, label in fields:
             v = (getattr(c, attr, "") or "").strip()
             if v:
                 bits.append(f"{label}: {v[:160]}")

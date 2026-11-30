@@ -66,10 +66,10 @@ def test_the_corpus_library_colours_only_download(app, db):
     from src.ui.ui_kit import PALETTE
     dlg = _CorpusLibraryDialog(db)
     assert _coloured(dlg) == ["⬇ Download checked"]
-    # Both 🎯 Smart Pick buttons stay (an open question) but lose their violet.
+    # 🎯 Smart Pick loses its violet. S.1 (28 Nov): one Smart Pick, not two.
     from PyQt6.QtWidgets import QPushButton
     picks = [b for b in dlg.findChildren(QPushButton) if "Smart Pick" in b.text()]
-    assert len(picks) == 2
+    assert len(picks) == 1
     assert all(PALETTE["violet_tint"] not in b.styleSheet() for b in picks)
     dlg.deleteLater()
 

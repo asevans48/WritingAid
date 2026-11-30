@@ -223,6 +223,14 @@ def _marks(project: Any, chapter_id: str, text: str, scope: Optional[str]) -> Li
                                       scene_marks.ANY if scope is None else scope))
 
 
+def spans(project: Any, chapter_id: str, text: str,
+          scope: Optional[str] = None) -> List[Tuple[int, int]]:
+    """The scenes a stored rating is one per: ``split_scenes`` with the
+    scene markers, as ``stored`` matches them (public for C.16's card)."""
+    from src.ai.reverse_outline import split_scenes
+    return split_scenes(text, _marks(project, chapter_id, text, scope))
+
+
 def save(project: Any, scope: Optional[str], chapter_id: str, entry: Dict[str, Any]) -> bool:
     try:
         from src.data import readiness_state as rs

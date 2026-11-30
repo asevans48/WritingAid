@@ -1,0 +1,49 @@
+{
+ "scan": {
+  "marked": 34,
+  "right": 20,
+  "named": 25,
+  "told_marked": 8,
+  "told_found": 7,
+  "told_wrongly": 0,
+  "wrong_examples": [
+   "e01 Jonah: marked tenderness, scan fear",
+   "e04 Rook: marked contempt/anger, scan calm",
+   "e05 Jonah: marked shame/fear, scan nothing",
+   "e06 Ada: marked joy, scan anger",
+   "e09 Tobin: marked sadness/longing, scan nothing",
+   "e10 Mara: marked surprise/fear, scan nothing",
+   "e11 Rook: marked disgust/contempt, scan surprise",
+   "e12 Ada: marked sadness/fear, scan nothing",
+   "e15 Priya: marked calm, scan nothing",
+   "e18 Rook: marked flat/calm, scan nothing",
+   "e20 Mara: marked sadness/tenderness, scan nothing",
+   "e21 Rook: marked calm/contempt, scan nothing"
+  ],
+  "date": "2026-11-28"
+ },
+ "models": {
+  "Cydonia 24B": {
+   "marked": 34,
+   "right": 30,
+   "strength_marked": 34,
+   "strength_within_one": 31,
+   "told_marked": 8,
+   "told_found": 5,
+   "told_wrongly": 0,
+   "quotes": 32,
+   "quotes_kept": 28,
+   "unreadable": 0,
+   "not_read": 0,
+   "seconds": 202.5,
+   "compact": true,
+   "wrong_examples": [
+    "e01 Mara: marked fear/sadness, model anger",
+    "e01 Jonah: marked tenderness, model flat",
+    "e04 Rook: marked contempt/anger, model calm",
+    "e12 Ada: marked sadness/fear, model flat"
+   ],
+   "date": "2026-11-28"
+  }
+ }
+}

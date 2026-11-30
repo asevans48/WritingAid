@@ -13,6 +13,10 @@
   (``ChapterDeckEditorDialog``, kept for this piece by D.12 and D.14):
   the chapter's cards in order, a transition into each, a length for each,
   voice-over over the whole, and Export MP4 or PowerPoint.
+* **A manuscript's row** (S.1) has the same entry after Kind ▸: **▶ Add a
+  video…**, or **▶ Video ▸** (Open “…” in the Studio, Add another video…)
+  once it has one: a series' or season's trailer, a card with no chapter,
+  kept in ``kind.json`` under ``"manuscript_videos"``.
 * **A chapter with a video** shows ▶ beside it in the tree (only cards
   added this way count: ``chapter_video.marks``).
 
@@ -128,6 +132,46 @@ def chapter_entry(me: Any, menu: QMenu, project: Any, chapter: Any, scope: Optio
     return sub.menuAction()
 
 
+# ── A manuscript's right-click (S.1) ───────────────────────────────────
+
+def add_to_manuscript_menu(tree: Any, menu: QMenu, scope: Optional[str]) -> Optional[QAction]:
+    """The call line in ``ManuscriptTree._manuscript_menu``: ▶ Add a video…
+    (none yet) or ▶ Video ▸ for the manuscript ``scope`` (None: the main
+    one). Its entries run when chosen (not through the menu's own table)."""
+    try:
+        me = tree.me
+        project = getattr(me, "project", None)
+        if project is None or not hasattr(project, "scope_label"):
+            return None
+        label = project.scope_label(scope)
+        word = "main manuscript" if scope is None else "novella"
+        have = cv.manuscript_cards(project, scope)
+
+        def add():
+            pick_and_add(me, project, None, scope, me=me, manuscript=True,
+                         title=label)
+        if not have:
+            act = menu.addAction(ADD)
+            act.setToolTip(_say(f"Choose a video file (a trailer for this {word}, say): it is "
+                                f"copied into the project and becomes a card of this {word}'s "
+                                "own in the Studio, where you refine it.", project))
+            act.triggered.connect(lambda _=False: add())
+            return act
+        sub = menu.addMenu(VIDEO_MENU)
+        sub.setToolTipsVisible(True)
+        for scene in have:
+            a = sub.addAction(f"Open “{_short(scene.name or 'video')}” in the Studio")
+            a.setToolTip(scene.name or "")
+            a.triggered.connect(lambda _=False, i=scene.id: open_from_write(me, project, i))
+        sub.addSeparator()
+        a = sub.addAction(ADD_ANOTHER)
+        a.triggered.connect(lambda _=False: add())
+        return sub.menuAction()
+    except Exception as e:                       # the menu still opens
+        print(f"[chapter video] no manuscript entry: {e}")
+        return None
+
+
 def _place(menu: QMenu, entry: QAction, project: Any) -> None:
     """After Move to ▸ (and its Undo), before the separator above Delete
     Chapter; at the end when that is not there."""
@@ -155,15 +199,17 @@ def chapter_label(project: Any, chapter: Any) -> str:
 
 def pick_and_add(parent: Any, project: Any, chapter: Any = None, scope: Optional[str] = None, *,
                  me: Any = None, sw: Any = None, mw: Any = None,
-                 path: Optional[str] = None) -> Optional[Any]:
+                 path: Optional[str] = None, manuscript: bool = False,
+                 title: str = "") -> Optional[Any]:
     """Choose a video and make its card; then show it in the Studio.
-    Returns the card, or None when nothing was added."""
+    With ``manuscript`` (S.1) the card is the manuscript ``scope``'s own
+    (``title`` its name). Returns the card, or None when nothing was added."""
     from src.ui import notify
     if project is None or cv.studio_root(project) is None:
         notify.empty(parent, "Save the project first",
                      "Save the project first, so the video can be kept beside it.")
         return None
-    title = getattr(chapter, "title", "") if chapter is not None else ""
+    title = getattr(chapter, "title", "") if chapter is not None else (title or "")
     if path is None:
         path, _ = QFileDialog.getOpenFileName(
             parent, f"Add a video to “{_short(title)}”" if title else "Add a video",
@@ -205,7 +251,8 @@ def pick_and_add(parent: Any, project: Any, chapter: Any = None, scope: Optional
     QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
     try:
         scene, recorded = cv.add_video(project, src, chapter, root=root,
-                                       description=description, in_main=scope is None)
+                                       description=description, in_main=scope is None,
+                                       manuscript=manuscript, scope=scope)
     except cv.VideoError as e:
         QApplication.restoreOverrideCursor()
         QMessageBox.warning(parent, "Not added", str(e))
@@ -316,7 +363,10 @@ def open_deck_editor(parent: Any, project: Any, chapter_id: str, label: str,
     holder: dict = {}
 
     def on_export(deck, chapter_scenes, output_path):
-        ok, msg, skipped = cv.render_deck(deck, chapter_scenes, Path(output_path), root)
+        box = getattr(holder.get("dlg"), "keep_sound_box", None)
+        keep = bool(box is not None and box.isChecked())        # S.1: the tick, on to start
+        ok, msg, skipped = cv.render_deck(deck, chapter_scenes, Path(output_path), root,
+                                          **({"keep_sound": True} if keep else {}))
         dlg = holder.get("dlg")
         if dlg is None or not dlg.isVisible():   # never a box after its window closed
             return ok

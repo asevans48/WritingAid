@@ -189,7 +189,9 @@ def shown_texts(top: Any, focus: Any) -> List[Tuple[str, Any, str]]:
         if vis(w):
             if w.toPlainText():
                 out.append((f"text in {type(w).__name__}", w, w.toPlainText()))
-            elif w.placeholderText():
+            if w.placeholderText():
+                # G.19: a placeholder is checked even behind text (the samples'
+                # chapters are never empty, so Write's was never seen).
                 out.append(("placeholder", w, w.placeholderText()))
     for w in focus.findChildren(QTreeWidget):
         if not vis(w):
@@ -314,7 +316,10 @@ def compare(kinds: Dict[str, Any], baseline: Dict[str, Any]) -> List[str]:
     rises = []
     recorded = baseline.get("kinds", {}) or {}
     for key, now in kinds.items():
-        if not isinstance(now, dict) or "error" in now:
+        if isinstance(now, dict) and "error" in now:            # G.19: never dropped in silence
+            rises.append(f"kind {key}: could not be counted: {now['error']}")
+            continue
+        if not isinstance(now, dict):
             continue
         kind, _, screen = key.partition(" ")
         if screen.startswith("right-click "):

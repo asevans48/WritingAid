@@ -83,7 +83,10 @@ SHARED_LLM_DEFAULTS: Dict[str, Any] = {
     #                    model-made voice profiles. Empty = today's models
     #                    (Rephrase for names, the Critique's for the rest).
     #   * general      — fallback for chat / lookup
+    #   * adaptation   — Start an adaptation's first drafts (G.14). Empty =
+    #                    the Writing & rephrasing model, as before.
     "model_for_rephrase": "",
+    "model_for_adaptation": "",
     "model_for_plot": "",
     "model_for_worldbuilding": "",
     "model_for_character": "",
@@ -134,6 +137,7 @@ SHARED_LLM_DEFAULTS: Dict[str, Any] = {
 # Order is the order shown in the settings UI.
 TASK_MODEL_KEYS: List[str] = [
     "model_for_rephrase",
+    "model_for_adaptation",
     "model_for_plot",
     "model_for_worldbuilding",
     "model_for_character",
@@ -144,6 +148,7 @@ TASK_MODEL_KEYS: List[str] = [
 
 TASK_MODEL_LABELS: Dict[str, str] = {
     "model_for_rephrase": "Writing & rephrasing",
+    "model_for_adaptation": "Adaptation drafts",
     "model_for_plot": "Plot / outline generation",
     "model_for_worldbuilding": "Worldbuilding",
     "model_for_character": "Character generation",
@@ -155,6 +160,9 @@ TASK_MODEL_LABELS: Dict[str, str] = {
 # A line of help for a task's row in Settings (its tooltip), where the
 # label alone does not say what the task covers.
 TASK_MODEL_HELP: Dict[str, str] = {
+    "model_for_adaptation": ("Start an adaptation's first drafts (the manuscript tree's "
+                             "right-click ▸ Adapt into ▸ … ▸ Draft it). (default) uses the "
+                             "Writing & rephrasing model."),
     "model_for_voice": ("Naming your voice groups, the Critique's reading of your voice and "
                         "its voice checks, and the voice profiles. (default) keeps today's "
                         "models: the Writing & rephrasing model for names and profiles, the "
@@ -556,6 +564,7 @@ class CreativeOSConfig:
         self.config_dir = CREATIVEOS_DIR
         self.config_file = CREATIVEOS_CONFIG_FILE
         self.settings: Dict[str, Any] = SHARED_LLM_DEFAULTS.copy()
+        self._keys_seen: Dict[Any, Any] = {}     # K.1: the keys as loaded
         self._load()
 
     # ── persistence ──
@@ -574,6 +583,7 @@ class CreativeOSConfig:
                 merged = SHARED_LLM_DEFAULTS.copy()
                 merged.update(loaded)
                 self.settings = merged
+                self._fill_keys()
                 return
             except Exception as e:
                 print(f"[CreativeOS] Could not read {self.config_file}: {e}")
@@ -602,12 +612,25 @@ class CreativeOSConfig:
             # Temporary file, then swap: an interrupted save leaves the old
             # settings whole (piece 0.4).
             from src.data.safe_store import write_text
+            from src.config import key_store            # K.1: keys to the keychain
+            data = key_store.for_file(self.settings, self.config_file,
+                                      self.settings, getattr(self, "_keys_seen", None))
             write_text(self.config_file,
-                       json.dumps(self.settings, indent=2, ensure_ascii=False))
+                       json.dumps(data, indent=2, ensure_ascii=False))
             return True
         except Exception as e:
             print(f"[CreativeOS] Could not save config: {e}")
             return False
+
+    def _fill_keys(self) -> None:
+        """K.1: each key through ``key_store.key`` (the keychain first, once
+        the keys have moved; this file second)."""
+        try:
+            from src.config import key_store
+            self._keys_seen = {}
+            key_store.fill(self.settings, self.settings, self._keys_seen)
+        except Exception as e:
+            print(f"[CreativeOS] Keys not read from the keychain: {type(e).__name__}")
 
     # ── accessors ──
 

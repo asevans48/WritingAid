@@ -145,6 +145,7 @@ def store(project: Any, key: str, entry: Dict[str, Any], check: str = "",
     ``check_outcomes``; ``check`` when the caller knows it)."""
     from src.data import check_outcomes as co
     from src.data import readiness_state as rs
+    kind = co.kind_now(project) if count else None
 
     def change(data):
         d = data.get("dismissed")
@@ -152,7 +153,8 @@ def store(project: Any, key: str, entry: Dict[str, Any], check: str = "",
             d = data["dismissed"] = {}
         if count and key not in d:
             co.count_into(data, check or co.check_for_key(key, entry.get("label", "")),
-                          co.INTENDED if entry.get("as") == INTENDED else co.NOT_A_PROBLEM)
+                          co.INTENDED if entry.get("as") == INTENDED else co.NOT_A_PROBLEM,
+                          kind=kind)                        # M.2: the manuscript's kind
         d[key] = entry
     ok = bool(rs.update(project, change))
     _forget()

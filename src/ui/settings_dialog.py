@@ -559,9 +559,8 @@ class SettingsDialog(QDialog):
         layout.addWidget(splitter, stretch=1)
 
         # Info
-        info_label = QLabel(
-            "💡 Tip: API keys are stored locally and encrypted. Your data never leaves your machine without explicit action."
-        )
+        from src.ui.key_store_note import tip as keys_tip       # K.1: says where they are
+        info_label = QLabel(keys_tip())
         info_label.setWordWrap(True)
         info_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; padding: 10px; background-color: {PALETTE['surface_muted']}; border-radius: 4px;")
         layout.addWidget(info_label)
@@ -691,6 +690,9 @@ class SettingsDialog(QDialog):
 
         api_group.setLayout(api_layout)
         layout.addWidget(api_group)
+        from src.ui.key_store_note import KeysNote       # K.1: where the keys are kept
+        self._keys_note = KeysNote()
+        layout.addWidget(self._keys_note)
 
         # Help text
         help_text = QLabel(

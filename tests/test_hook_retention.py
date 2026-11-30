@@ -248,11 +248,14 @@ def test_with_a_model_the_hook_and_the_promise_are_judged_and_marked_as_the_mode
     s = _section(p, llm=llm)
     assert "### The model's reading (one reader's view)" in s.narrative
     # F.15: the model's hook answer was right 11 in 15 (73%, round 38b): below
-    # four in five, its "no" is a note; the kept-promise answer (82%) an issue.
+    # four in five, its "no" is a note. M.2: the kept-promise answer (82% on
+    # the samples) is a note too, until this model has 20 of the writer's
+    # answers at four in five (tests/test_checks_scored_from_answers.py).
     assert "The model: no hook — it opens on the weather" in s.findings
     assert "The model: no hook — it opens on the weather" not in s.major_issues
     assert "right 11 times in 15" in s.narrative and "9 in 11" in s.narrative
-    assert any(i.startswith("The model: the ending doesn't keep") for i in s.major_issues)
+    assert any(i.startswith("The model: the ending doesn't keep") for i in s.findings)
+    assert not any(i.startswith("The model: the ending doesn't keep") for i in s.major_issues)
     assert "Who cut the power" in llm.prompts[0]              # the story's promises beside it
     assert "MUSIC" not in llm.prompts[0]                      # what is heard
     assert s.calls and s.calls[0]["label"] == "Hook and promise"
@@ -288,6 +291,7 @@ def test_a_saved_report_is_kept_apart_and_read_back(tmp_path):
 # ── On screen ──────────────────────────────────────────────────────────
 
 def test_the_critique_offers_it_for_the_spoken_kinds_only(app, tmp_path):
+    """And, since S.1, the lede and the kicker for an article."""
     from src.ui.grader_widget import GraderWidget
     g = GraderWidget()
     try:
@@ -303,7 +307,13 @@ def test_the_critique_offers_it_for_the_spoken_kinds_only(app, tmp_path):
         g.hook_box.setChecked(False)                         # set by hand: stays
         g.set_project(_project(tmp_path, "video_series"))
         assert not g.hook_box.isChecked() and AnalysisKind.HOOK in g.report_checkboxes
-        for kind in ("journalism", "novel"):
+        # S.1 (the writer's answer to F.6 (b)): an article is offered the lede and the
+        # kicker, unticked; was "hidden for Journalism" before.
+        g.set_project(_project(tmp_path, "journalism"))
+        assert AnalysisKind.HOOK in g.report_checkboxes and not g.hook_box.isHidden()
+        assert not g.hook_box.isChecked() and g.hook_box.text() == "Lede && Kicker"
+        assert "Genre-aware" in g.report_checkboxes[ReportType.PACING].toolTip()
+        for kind in ("novel",):
             g.set_project(_project(tmp_path, kind))
             assert AnalysisKind.HOOK not in g.report_checkboxes and g.hook_box.isHidden()
             assert "Genre-aware" in g.report_checkboxes[ReportType.PACING].toolTip()

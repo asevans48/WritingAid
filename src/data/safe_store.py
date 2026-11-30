@@ -36,10 +36,12 @@ _pending: List[str] = []         # notices raised before a notifier was set
 
 # ── Writing ────────────────────────────────────────────────────────────
 
-def write_text(path: PathLike, text: str, encoding: str = "utf-8") -> None:
+def write_text(path: PathLike, text: str, encoding: str = "utf-8",
+               newline: Optional[str] = None) -> None:
     """Write ``text`` to ``path`` safely: temporary file, flush to disk,
     then swap in. On any failure the old file is left as it was and the
-    error is raised. Keeps the old file's permissions."""
+    error is raised. Keeps the old file's permissions. ``newline=""``
+    writes the line endings exactly as given (an ``.ics`` file's CRLF)."""
     path = Path(path)
     folder = path.parent
     folder.mkdir(parents=True, exist_ok=True)
@@ -51,7 +53,7 @@ def write_text(path: PathLike, text: str, encoding: str = "utf-8") -> None:
         mode = 0o666 & ~umask
     fd, tmp = tempfile.mkstemp(dir=str(folder), prefix=f".{path.name}.", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w", encoding=encoding) as f:
+        with os.fdopen(fd, "w", encoding=encoding, newline=newline) as f:
             f.write(text)
             f.flush()
             os.fsync(f.fileno())

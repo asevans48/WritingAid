@@ -3,8 +3,9 @@
     venv/bin/python scripts/score_claims.py            # prints the table
     venv/bin/python scripts/score_claims.py --json     # the numbers
     venv/bin/python scripts/score_claims.py --model    # also the model's claims
-                                                       # (loads the Critique's model:
-                                                       # run with the app closed)
+                                                       # (loads the Critique's model;
+                                                       # waits for the model if busy)
+    venv/bin/python scripts/score_claims.py --model --no-wait   # stop if it is busy
 
 Reads ``benchmark/nonfiction/claims.json``. Each passage is read as the
 editor reads it for its kind (a podcast's cues and speaker labels blanked,
@@ -19,10 +20,20 @@ meets both starts ticked for Editorial series and Journalism
 (``project_kind.CHECKS[kind]["style_on"]``). The rate on published fiction
 (``benchmark/clean/``) is shown for a Novel writer who ticks it.
 
+**Quotes (G.9)**: the quote finder (``quote_finder.find``) on
+``benchmark/nonfiction/quotes.json``, each quotation and its speaker
+marked by hand; four in five right, and the speaker four in five, lists
+the quotes with no source first, as issues (``quote_finder.SCORES``).
+
 ``--model`` asks the model which of the sentences the scan did not flag
 state a fact to source (``claims_report.ask_model``, the report's own
 request) and scores its picks against the same marks. Nothing is written;
 no project or store is touched.
+
+One model at a time (M.1): an on-device model is used by one program
+at a time, so with the app (or another script) using it the run waits for
+the model, saying once who has it; ``--no-wait`` stops instead. A model on
+a server or in the cloud never waits. Never alongside the tests.
 """
 
 from __future__ import annotations
@@ -40,6 +51,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 BENCH = ROOT / "benchmark"
 DATA = BENCH / "nonfiction" / "claims.json"
+QUOTES = BENCH / "nonfiction" / "quotes.json"          # G.9: the quote finder
 TARGET_PRECISION = 0.8
 TARGET_CLEAN_RATE = 3.0
 
@@ -154,6 +166,74 @@ def score_model(llm: Any, data: Optional[Dict[str, Any]] = None) -> Dict[str, An
             "meets": precision is not None and precision >= TARGET_PRECISION}
 
 
+def _speaker_right(found: str, expected: str) -> bool:
+    from src.utils import quote_finder as qf
+    fw, ew = qf._name_words(found), qf._name_words(expected)
+    if not ew:
+        return not fw
+    return bool(fw) and (fw == ew or fw[-1] == ew[-1])
+
+
+def score_quotes(data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """G.9: the quote finder on the marked passages. A quote found is right
+    when it holds a marked quotation's words, wrong otherwise (a title, a
+    scare quote, or nothing marked); its speaker is right when it names the
+    marked speaker (the same surname, or the same description)."""
+    from src.data import script_marks
+    from src.utils import quote_finder as qf
+    data = data or json.loads(QUOTES.read_text(encoding="utf-8"))
+    right = wrong = speaker_right = marked = covered = 0
+    wrong_ex: List[str] = []
+    missed_ex: List[str] = []
+    speaker_ex: List[str] = []
+    for p in data["passages"]:
+        project = stand_in(p.get("kind", "journalism"), p.get("people"))
+        found = qf.find(p["text"], lambda t, pr=project: script_marks.mask(pr, t))
+        marks = p.get("quotes", [])
+        marked += len(marks)
+        hit = [False] * len(marks)
+        for q in found:
+            words = qf.normal(q.words)
+            mine = [i for i, m in enumerate(marks) if qf.normal(m["text"]) in words]
+            if not mine:
+                wrong += 1
+                wrong_ex.append(f"{p['id']}: {q.words[:50]}")
+                continue
+            right += 1
+            for i in mine:
+                hit[i] = True
+            if _speaker_right(q.speaker, marks[mine[0]]["speaker"]):
+                speaker_right += 1
+            else:
+                speaker_ex.append(f"{p['id']}: “{q.words[:30]}” said by “{q.speaker}”, "
+                                  f"marked “{marks[mine[0]]['speaker']}”")
+        covered += sum(hit)
+        missed_ex += [f"{p['id']}: {m['text'][:50]}" for m, h in zip(marks, hit) if not h]
+    precision = right / (right + wrong) if right + wrong else None
+    speakers = speaker_right / right if right else None
+    return {"passages": len(data["passages"]), "right": right, "wrong": wrong,
+            "found": right + wrong, "marked": marked, "covered": covered,
+            "speaker_right": speaker_right, "precision": precision,
+            "recall": covered / marked if marked else None, "speakers": speakers,
+            "meets": precision is not None and precision >= TARGET_PRECISION
+            and speakers is not None and speakers >= TARGET_PRECISION,
+            "wrong_examples": wrong_ex, "missed_examples": missed_ex,
+            "speaker_examples": speaker_ex}
+
+
+def quotes_table(res: Dict[str, Any]) -> str:
+    def pct(x):
+        return "—" if x is None else f"{x:.0%}"
+    return "\n".join([
+        f"Quotes (G.9): {res['passages']} marked passages, {res['marked']} quotations.", "",
+        "| Check | Quotes right | Found | Speaker right | Target |",
+        "|---|---|---|---|---|",
+        f"| Quote finder | {pct(res['precision'])} ({res['right']} of {res['found']}) | "
+        f"{pct(res['recall'])} ({res['covered']} of {res['marked']}) | "
+        f"{pct(res['speakers'])} ({res['speaker_right']} of {res['right']}) | "
+        f"{'meets: no-source quotes listed first, as issues' if res['meets'] else 'below: listed in order, as notes'} |"])
+
+
 def table(res: Dict[str, Any]) -> str:
     def pct(x):
         return "—" if x is None else f"{x:.0%}"
@@ -175,8 +255,18 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--json", action="store_true", help="print the numbers as JSON")
     ap.add_argument("--model", action="store_true",
                     help="also score the model's claims (the Critique's model)")
+    ap.add_argument("--no-wait", action="store_true",
+                    help="with --model: stop instead of waiting when another program "
+                         "is using the on-device model")
     args = ap.parse_args(argv)
+    if args.model:
+        from src.ai import device_lock
+        busy = device_lock.script_setup(args.no_wait)
+        if busy:
+            print(busy)
+            return device_lock.NO_WAIT_EXIT
     res = score()
+    res["quotes"] = score_quotes()
     if args.model:
         from src.ai import task_llm
         llm = task_llm.build_critique_llm()
@@ -189,6 +279,12 @@ def main(argv: List[str]) -> int:
         print(f"  wrong: {w}")
     for m in res["missed_examples"]:
         print(f"  missed: {m}")
+    print()
+    print(quotes_table(res["quotes"]))
+    for key, word in (("wrong_examples", "wrong"), ("missed_examples", "missed"),
+                      ("speaker_examples", "speaker")):
+        for line in res["quotes"][key]:
+            print(f"  {word}: {line}")
     if "model" in res:
         print("  model:", json.dumps(res["model"]))
     return 0

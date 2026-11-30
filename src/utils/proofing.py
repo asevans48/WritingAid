@@ -10,7 +10,8 @@ Grammar comes from two layers, merged:
     server (~260 MB) into ``~/.cache/language_tool_python``. Rules that
     misfire on fiction (smart quotes, dialog spanning paragraphs) and
     its spelling rule (the editor's own speller handles spelling, with
-    the project's names) are disabled. With LanguageTool's n-gram data
+    the project's names) are disabled, and a suggestion that only adds
+    or takes away a comma is the writer's choice (S.1). With LanguageTool's n-gram data
     installed (Settings ▸ Language, ``lt_ngrams``) it also catches more
     confused words; without it, nothing changes.
   * **Built-in rules** — fast regex rules that always run, so grammar
@@ -128,6 +129,28 @@ LT_DISABLED_RULES = {
 }
 
 
+# S.1 (28 Nov 2026, the writer's answer to P.5 (c)): a suggestion that only
+# adds or takes away a comma ("At last, he said", "suggested, hopefully") is
+# the writer's choice in fiction, as the model's commas are (``proofread``):
+# not flagged. A stray space by a comma ("word , next") or a doubled comma is
+# still flagged.
+_DOUBLED = re.compile(r",\s*[,.;:!?]|[.;:!?]\s*,")
+
+
+def comma_choice(text: str, start: int, end: int, suggestions: List[str]) -> bool:
+    """LanguageTool's first suggestion for ``text[start:end]`` only adds or
+    takes away commas: the writer's choice, not an error."""
+    if not suggestions:
+        return False
+    original, first = text[start:end], suggestions[0]
+    if original.count(",") == first.count(","):
+        return False
+    if _DOUBLED.search(original) or _DOUBLED.search(first):
+        return False
+    strip = lambda t: " ".join(t.replace(",", " ").split())   # noqa: E731
+    return strip(original) == strip(first)
+
+
 _EXIT_HOOKED: set = set()
 
 
@@ -238,11 +261,13 @@ class LanguageToolEngine:
             length = getattr(m, "error_length", None) or getattr(m, "errorLength", 0) or 0
             if length <= 0:
                 continue
+            suggestions = list(getattr(m, "replacements", None) or [])[:5]
+            if comma_choice(text, offset, offset + length, suggestions):
+                continue                    # a comma is the writer's choice (S.1)
             out.append(GrammarIssue(
                 offset, offset + length, original[offset:offset + length],
                 getattr(m, "message", "") or "Possible grammar issue",
-                list(getattr(m, "replacements", None) or [])[:5],
-                rule, "languagetool"))
+                suggestions, rule, "languagetool"))
         return out
 
     def close(self) -> None:

@@ -708,6 +708,9 @@ class LLMClient:
 
     def _generate_mlx_local(self, *args, **kwargs) -> str:
         from src.ai.mlx_utils import MLX_GENERATE_LOCK, load_mlx_model
+        if self._mlx_released_for_room and self._mlx_model is None:
+            from src.ai import device_lock
+            device_lock.acquire()     # M.1: any wait happens outside the generate lock
         with MLX_GENERATE_LOCK:
             if self._mlx_released_for_room and self._mlx_model is None:
                 self._mlx_model, self._mlx_tokenizer = load_mlx_model(self.hf_config.model_id)

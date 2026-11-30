@@ -110,6 +110,9 @@ class SuggestionWorker(QThread):
             ctx = build_context(project, chapter, text, start, end,
                                 compact=is_local_llm(llm), related=search,
                                 voice=voice, examples=examples)
+            from src.ai import emotion_suggestions       # C.3: keep the emotion
+            self.emotion_from = emotion_suggestions.add(ctx, project, chapter, text, start, end,
+                                                        llm, self.progress.emit)
             # Kept for the conversation that follows (and the
             # overly-descriptive review, even if the critique fails).
             self.llm, self.ctx, self.voice = llm, ctx, voice

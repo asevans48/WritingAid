@@ -78,6 +78,7 @@ def install(sc: Any) -> None:
     sc.series_next.setWordWrap(True)                  # wraps in a narrow window
     sc.series_next.setStyleSheet(f"color: {PALETTE['ink_soft']};")
     sc.series_next.setVisible(False)
+    sc.series_next.linkActivated.connect(lambda h: _on_next_link(sc, h))   # G.2's note
     outer = sc.layout()
     outer.insertWidget(max(0, outer.indexOf(sc.table)), sc.series_next)
     sc.series_link = QLabel("")
@@ -86,6 +87,7 @@ def install(sc: Any) -> None:
     sc.series_link.setStyleSheet("font-size: 11px;")
     sc.series_link.linkActivated.connect(lambda _h: toggle(sc))
     sc.legend.layout().addWidget(sc.series_link)
+    from src.ui import release_calendar_ui; release_calendar_ui.install(sc)   # G.15
 
 
 def _link_text(project: Any) -> str:
@@ -171,6 +173,7 @@ def add_columns(sc: Any) -> None:
     refresh_link(sc)
     if not active(sc) or sc.report is None:
         sc.series_next.setVisible(False)
+        from src.ui import release_calendar_ui; release_calendar_ui.hide(sc)  # G.15
         return
     project, t = sc.project, sc.table
     heads = _headers(project)
@@ -198,6 +201,7 @@ def add_columns(sc: Any) -> None:
         for c, item in enumerate(cells):
             t.setItem(r, c, item)
     _show_next(sc, parts)
+    from src.ui import release_calendar_ui; release_calendar_ui.apply(sc)     # G.15
 
 
 def _package_tip(project: Any, chapter_id: str) -> str:
@@ -246,8 +250,11 @@ def _part_cells(sc: Any, scope: Optional[str], ch: Any, live: dict, marks: dict)
         stage = cst.label(cst.stage_of(p, scope, ch.id))
         why = _say(p, f"From the chapter's stage ({stage}): Copyedit and Proof are revised, "
                       "the others drafted. Right-click the chapter's name to change its stage.")
-    status = _plain(ss.label(p, st), f"{ss.label(p, st)}. {why}{_package_tip(p, ch.id)}"
-                                     "\nClick to change.", faint=st == ss.PLANNED)
+    from src.ui import corrections_ui                     # G.10: ✎ and how many
+    fixed, fixed_tip = corrections_ui.mark(p, ch.id)
+    status = _plain(ss.label(p, st) + fixed,
+                    f"{ss.label(p, st)}. {why}{_package_tip(p, ch.id)}{fixed_tip}"
+                    "\nClick to change.", faint=st == ss.PLANNED)
     if st in TINTS:
         status.setBackground(tint(PALETTE[TINTS[st]]))
     cell, tip = ss.length(p, [ch], live)
@@ -323,6 +330,9 @@ def next_line(project: Any, scope: Optional[str], parts: list) -> str:
 
 def _show_next(sc: Any, parts: list) -> None:
     text = next_line(sc.project, sc.report.scope, parts)
+    if text:
+        from src.ui import adapted_from_ui                  # G.2: a source changed
+        text += adapted_from_ui.series_note(sc.project, parts)
     sc.series_next.setText(text)
     sc.series_next.setToolTip("The first one, in order, not yet at the next status.")
     sc.series_next.setVisible(bool(text))
@@ -332,9 +342,16 @@ def _show_next(sc: Any, parts: list) -> None:
 
 def on_click(sc: Any, row: int, col: int) -> bool:
     """A click on one of the four columns: select the row, then change the
-    cell. True when it was one of them."""
+    cell. True when it was one of them. In the kind of the manuscript the
+    scorecard shows (G.1)."""
     if not is_series(sc, col) or not _alive(sc):
         return False
+    report = getattr(sc, "report", None)
+    with pk.as_manuscript(sc.project, getattr(report, "scope", None)):
+        return _on_click(sc, row, col)
+
+
+def _on_click(sc: Any, row: int, col: int) -> bool:
     from src.ai.readiness import BOOK_ROW, OPENING_ROW
     item = sc.table.horizontalHeaderItem(col)
     key = item.data(Qt.ItemDataRole.UserRole + 1) if item is not None else None
@@ -395,10 +412,28 @@ def status_menu(sc: Any, scope: Optional[str], ch: Any) -> QMenu:
     sub = chapter_stage_ui.stage_menu(menu, stage, move)
     sub.setTitle(f"Stage ({cst.label(stage)})")
     menu.addMenu(sub)
+    from src.ui import adapted_from_ui                      # G.2: Adapted from ▸
+    adapted_from_ui.add_menus(menu, p, scope, ch.id, lambda msg, _undo: _changed(sc, msg),
+                              parent=sc)
     menu.setToolTipsVisible(True)
     menu.setToolTip(f"Now: {ss.label(p, now)}")
     exec_menu(menu)
     return menu
+
+
+def _on_next_link(sc: Any, href: str) -> None:
+    """The What's next line's Show what changed · Mark as reviewed (G.2)."""
+    try:
+        if not _alive(sc) or not href.startswith("adapt-"):
+            return
+        from src.ui import adapted_from_ui
+        message = adapted_from_ui.on_link(sc, sc.project, href)
+        if href.startswith("adapt-ok:"):
+            _changed(sc, message)
+        elif message and _alive(sc):
+            sc.status_label.setText(message)
+    except Exception as e:                       # never escape a slot
+        print(f"[series page] {e}")
 
 
 def video_menu(sc: Any, ch: Any) -> QMenu:

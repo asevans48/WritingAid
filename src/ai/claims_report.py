@@ -85,9 +85,10 @@ def claims(project: Any, chapter: Any, text: str) -> Dict[str, List[Dict[str, An
     out: Dict[str, List[Dict[str, Any]]] = {"open": [], "sourced": [], "answered": []}
     pos = 0
     from src.data import script_marks
+    people = cf.people(project)          # G.19: a one-word People name, as on Write (F.9)
     for para in (text or "").split("\n"):
         spoken = script_marks.mask(project, para)
-        for c in cc.find(spoken):
+        for c in cc.find(spoken, people):
             s0, e0 = c.sentence
             entry = {"start": pos + c.start, "end": pos + c.end, "text": para[c.start:c.end],
                      "sentence": para[s0:e0], "what": list(c.what)}
@@ -162,7 +163,7 @@ def parse_model(reply: str, count: int) -> Dict[str, Any]:
 # 28 Nov 2026, round 38b, the app closed): (right, picked). Far below four in
 # five, so they stay a labelled list here and are never drawn on Write (F.8;
 # F.15 says so in the report).
-MODEL_SCORE = (7, 26)
+MODEL_SCORE = (7, 27)          # rerun 28 Nov (round 42b); was 7 of 26 on 27 Nov
 MODEL_SCORE_LINE = (f"On marked passages {MODEL_SCORE[0]} of its {MODEL_SCORE[1]} picks were "
                     f"claims ({round(100 * MODEL_SCORE[0] / MODEL_SCORE[1])}%), so these are "
                     "suggestions to look at, never marked on Write.")
@@ -199,7 +200,7 @@ ANSWER_WORDS = {"not a claim": "Not a claim", "common knowledge": "Common knowle
 
 
 def fill(section: ReportSection, project: Any, found: Dict[str, List[Dict[str, Any]]],
-         model: Optional[List[Tuple[str, str]]] = None) -> None:
+         model: Optional[List[Tuple[str, str]]] = None, model_name: str = "") -> None:
     chapter = _w(project, "chapter")
     opened, sourced, answered = found["open"], found["sourced"], found["answered"]
     total = len(opened) + len(sourced) + len(answered)
@@ -232,10 +233,16 @@ def fill(section: ReportSection, project: Any, found: Dict[str, List[Dict[str, A
         lines += ["", f"### Claims in plain sentences: the model's reading ({len(model)})",
                   "_One reader's view of the sentences the scan did not flag; check each. "
                   + MODEL_SCORE_LINE + "_"]
+        from src.data import answer_scores                 # M.2: scored per model
+        mine = answer_scores.model_line(project, "claim", model_name)
+        if mine:
+            lines.append(f"_{mine}_")
+        issue = answer_scores.model_is_issue(project, "claim", model_name)
         for sentence, why in model:
             line = f"“{sentence}”" + (f" — {why}" if why else "")
             lines.append(f"- {line}")
-            section.findings.append(f"The model: may need a source: “{sentence}”")
+            (section.minor_issues if issue else section.findings).append(
+                f"The model: may need a source: “{sentence}”")
         if not model:
             lines.append("- None found.")
     section.narrative = "\n".join(lines).strip()
@@ -243,6 +250,8 @@ def fill(section: ReportSection, project: Any, found: Dict[str, List[Dict[str, A
                        "answered": len(answered)}
     if model is not None:
         section.metrics["the model's"] = len(model)
+        if model_name:
+            section.metrics["model"] = model_name           # M.2: for Right · Not right
     summary = (f"{total} claim{'s' if total != 1 else ''}: {len(sourced)} sourced, "
                f"{len(opened)} still open" + (f", {len(answered)} answered" if answered else "")
                + ".")
@@ -296,7 +305,9 @@ class ClaimsAnalyzer(_BaseAnalyzer):
                     model = []
             except Exception as e:                    # the scan stays whole
                 section.findings.append(f"(The model could not read the plain sentences: {e})")
-        fill(section, self.project, found, model)
+        from src.data import answer_scores
+        fill(section, self.project, found, model,
+             answer_scores.model_name(llm) if model is not None else "")
         if llm is None:
             section.findings.append("No model is set up, so this is the scan alone. With a "
                                     "model, it also looks for claims in plain sentences.")

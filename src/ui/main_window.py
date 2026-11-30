@@ -3003,6 +3003,8 @@ class MainWindow(QMainWindow):
         _install_store_notice(self)  # tell the writer if a stored file is unreadable
         from src.ui.model_notice import install as _install_model_notice
         _install_model_notice(self)  # V.6: a task's server didn't answer (status bar)
+        from src.ui.model_wait_notice import install as _install_model_wait
+        _install_model_wait(self)  # M.1: waiting for the on-device model (status bar, Cancel)
 
         self.current_project: Optional[WriterProject] = None
         self._loading_project = False  # Guard against auto-save during load
@@ -3409,6 +3411,7 @@ class MainWindow(QMainWindow):
         export_audio_action = QAction("Export &Audio Book...", self)
         export_audio_action.triggered.connect(self._export_audio_book)
         file_menu.addAction(export_audio_action)
+        from src.ui import readers_ui; readers_ui.add_to_file_menu(self, file_menu)   # G.17
 
         file_menu.addSeparator()
 
@@ -3769,6 +3772,7 @@ class MainWindow(QMainWindow):
         from src.ui import kind_words; kind_words.install(self)        # F.1: the kind's words
         from src.ui import kind_checks_ui; kind_checks_ui.install(self)  # F.2: checks by kind
         from src.ui import runtime_ui; runtime_ui.install(self)          # F.3: minutes and targets
+        from src.ui import manuscript_kind_ui; manuscript_kind_ui.install(self)  # G.1: a kind per manuscript
         from src.ui import people_timeline_ui; people_timeline_ui.install(self)  # F.9: People, Timeline
         self.agent_manager.content_changed.connect(self._on_content_changed)   # pen name (9.2)
 
@@ -14329,7 +14333,9 @@ class MainWindow(QMainWindow):
             self.settings = dialog.get_settings()
             # Save settings persistently
             if self.ai_config.save_settings(self.settings):
-                self.statusBar().showMessage("AI settings saved successfully", 3000)
+                from src.ui.key_store_note import after_settings_saved   # K.1: keys to the keychain
+                said = after_settings_saved(getattr(dialog, "_keys_note", None))
+                self.statusBar().showMessage(said or "AI settings saved successfully", 8000 if said else 3000)
                 from src.ui.spelling_settings import apply_spelling_settings
                 apply_spelling_settings(self)
             else:

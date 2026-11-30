@@ -14,9 +14,12 @@ What the writer sees:
 * **The next-fix card.** A toned-down check's findings come after the
   others of their stage. Its card says so, with "bring it back". When the
   writer's Not a problem tones a check down, the status line says so and
-  offers "Switch it off" (only for a check with a ✓ Checks ▾ switch, never
-  spelling or overused words) — the switch changes only if the writer
-  clicks it, through the same tick box as the menu.
+  offers "Switch it off" (never spelling or overused words) — the switch
+  changes only if the writer clicks it, through the same tick box as the
+  menu. S.1 (28 Nov 2026): every other check has a switch since F.2 (the
+  Prose Profile's Checks row), so the link is offered for those too; for a
+  check with no ✓ Checks ▾ switch it unticks its box in the Checks row
+  (``kind_checks.set_on``).
 * **✓ Checks ▾ › Style checks.** Each switch's tooltip gives the rate; a
   toned-down one says so in its name.
 
@@ -47,6 +50,8 @@ def toned(queue: Any) -> set:
 def accepted(queue: Any, entry: Any) -> None:
     if entry is not None:
         co.record(_project(queue), entry.check, co.ACCEPTED)
+        from src.ui import answer_scores_ui
+        answer_scores_ui.fixed_on_card(queue, entry)        # M.2: its undo takes it back
 
 
 def skipped(queue: Any, entry: Any) -> None:
@@ -73,7 +78,7 @@ def dismissed(queue: Any, entry: Any, was_toned: bool, stored: bool) -> str:
     judged = o.since_accepted + o.since_rejected
     line = (f"<br>You've turned down {o.since_rejected} of {judged} {label} fixes in this "
             "book, so it's toned down: later in this list, fainter in the Critique. ")
-    if co.can_switch_off(entry.check, _ticked(queue)):
+    if co.can_switch_off(entry.check, _ticked(queue)) or _row_switch(project, entry.check):
         line += f"<a href='switch-off:{entry.check}'>Switch it off</a> · "
     return line + f"<a href='bring-back:{entry.check}'>Keep it as it was</a>"
 
@@ -89,6 +94,20 @@ def card_link(queue: Any, entry: Any) -> str:
     if entry is None or entry.check not in co.toned_down(_project(queue)):
         return ""
     return f" · toned down for this book: <a href='bring-back:{entry.check}'>bring it back</a>"
+
+
+def _row_switch(project: Any, check: str) -> bool:
+    """A readiness check with no ✓ Checks ▾ switch, still on: its switch is
+    the Checks row's tick box (F.2). Never spelling or overused words."""
+    if project is None or not check or check in co.STAYS_ON or co.kinds_of(check):
+        return False
+    try:
+        from src.ai import readiness as rd
+        from src.data import kind_checks
+        rd._load_checks()
+        return check in rd.REGISTRY and kind_checks.is_on(project, check)
+    except Exception:                       # a file problem never breaks the card
+        return False
 
 
 def _ticked(queue: Any) -> Optional[set]:
@@ -117,14 +136,29 @@ def on_link(queue: Any, href: str) -> None:
                 act.setChecked(False)
         message = (f"{label} is switched off for this book. Tick it again in "
                    "✓ Checks ▾ › Style checks." if kinds else "")
-        queue.extra = [e for e in queue.extra if e.item.kind not in kinds]
-        queue.entries = [e for e in queue.entries if e.item.kind not in kinds]
+        gone = lambda e: e.item.kind in kinds   # noqa: E731
+        if not kinds and _row_switch(project, check):   # S.1: the Checks row's box
+            from src.data import kind_checks
+            kind_checks.set_on(project, check, False)
+            message = (f"{label} is switched off for this book. Tick it again in "
+                       "Revise ▸ Prose Profile ▸ Checks.")
+            gone = lambda e: e.check == check   # noqa: E731
+        queue.extra = [e for e in queue.extra if not gone(e)]
+        queue.entries = [e for e in queue.entries if not gone(e)]
         queue.show()
-    else:
-        return
+    else:                                   # M.2: a trial's links
+        from src.ui import answer_scores_ui
+        message = answer_scores_ui.on_link(queue, href)
+        if not message:
+            return
     if action == "bring-back" and queue.report is not None:   # the order follows at once
         queue.set_report(queue.report, queue.stage)
     if message:
+        try:
+            from src.models import project_kind as pk
+            message = pk.say(project, message)      # "book" in the kind's words
+        except Exception:
+            pass
         rest = queue.card.status.text() if queue.card.fix is not None else ""
         queue.card.status.setText(html.escape(message) + (" · " + rest if rest else ""))
 
@@ -133,8 +167,10 @@ def on_link(queue: Any, href: str) -> None:
 
 def fixed_everywhere(editor: Any, error: Any, n: int) -> None:
     if n > 0:
-        co.record(getattr(editor, "_project", None), co.check_for_error(error),
-                  co.ACCEPTED, n)
+        if co.record(getattr(editor, "_project", None), co.check_for_error(error),
+                     co.ACCEPTED, n):
+            from src.ui import answer_scores_ui
+            answer_scores_ui.fixed_everywhere(editor, error, n)     # M.2: undo takes it back
 
 
 # ── The Critique ─────────────────────────────────────────────────────

@@ -36,7 +36,7 @@ from PyQt6.QtWidgets import (
 from src.video_studio.models import (
     SlideDeckProject, SlideGroup, SlidePage,
 )
-from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.ui_kit import PALETTE, stay_plain  # one look (D.8)
 
 
 class SlidePreviewWindow(QDialog):
@@ -162,7 +162,7 @@ class SlidePreviewWindow(QDialog):
         outer.addWidget(self._image_label, stretch=1)
         # Transport row.
         transport = QHBoxLayout()
-        self._prev_btn = QPushButton("⏮ Prev")
+        self._prev_btn = stay_plain(QPushButton("⏮ Prev"))  # S.1: Enter's, drawn plain
         self._prev_btn.setToolTip(
             "Step back one slide. Stops playback.")
         self._prev_btn.clicked.connect(self._on_prev)

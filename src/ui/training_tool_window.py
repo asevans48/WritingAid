@@ -2431,7 +2431,7 @@ class _ChoiceTileDialog(QDialog):
         layout.addStretch()
         cancel_row = QHBoxLayout()
         cancel_row.addStretch()
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = stay_plain(QPushButton("Cancel"))  # S.1: Enter's, drawn plain
         cancel_btn.clicked.connect(self.reject)
         cancel_row.addWidget(cancel_btn)
         layout.addLayout(cancel_row)
@@ -8712,15 +8712,14 @@ class _CorpusLibraryDialog(QDialog):
         # rows in this dialog. Distinct visual treatment so it
         # stands out as the "do the smart thing" path next to the
         # generic Check-all/Uncheck-all defaults.
-        self.smart_pick_btn = QPushButton("🎯 Smart Pick")
+        self.smart_pick_btn = QPushButton("🎯 Smart Pick…")
         plain(self.smart_pick_btn, 13, "4px 10px", bold=True)
         self.smart_pick_btn.setToolTip(
-            "Recommend a small set of catalog entries based on "
-            "your current intent / genres / tones. Already-"
-            "ingested rows are skipped. With an LLM configured, "
-            "uses agentic refinement to choose complementary "
-            "picks. Ticks them in this list — you still confirm "
-            "by hitting Download.")
+            "Smart Pick: recommend a small set of catalog entries to "
+            "download based on the wizard's current intent / genres / "
+            "tones. Skips already-ingested corpora and (when an LLM is "
+            "configured) uses agentic refinement to pick complementary "
+            "picks. Refreshes this list when it finishes.")
         self.smart_pick_btn.clicked.connect(
             self._on_smart_pick_clicked)
         quick.addWidget(self.smart_pick_btn)
@@ -8782,7 +8781,7 @@ class _CorpusLibraryDialog(QDialog):
             "font-family: monospace; font-size: 11px; "
             f"background-color: {PALETTE['console_bg']}; color: {PALETTE['border_strong']};")
         layout.addWidget(self.log_box)
-        fold_log(self.log_box)
+        self.log_heading = fold_log(self.log_box)
 
         # ── Action buttons ──
         btn_row = QHBoxLayout()
@@ -8812,22 +8811,9 @@ class _CorpusLibraryDialog(QDialog):
             self._on_use_for_training_clicked)
         btn_row.addWidget(self.use_for_training_btn)
 
-        # Smart Pick lives inside the library — the user is here to
-        # pick what to download, and Smart Pick is "do that for me
-        # based on my current intent / genres." Was previously on
-        # Step 1 of the training wizard but that's the wrong place
-        # for it (a recommend-and-download action belongs next to
-        # the catalog list, not the trainer recipe).
-        self.smart_pick_btn = QPushButton("🎯 Smart Pick…")
-        plain(self.smart_pick_btn, 13, "6px 12px")
-        self.smart_pick_btn.setToolTip(
-            "Recommend a small set of catalog entries to download "
-            "based on the wizard's current intent / genres / "
-            "tones. Skips already-ingested corpora and (when an "
-            "LLM is configured) uses agentic refinement to pick "
-            "complementary picks.")
-        self.smart_pick_btn.clicked.connect(self._on_smart_pick_clicked)
-        btn_row.addWidget(self.smart_pick_btn)
+        # S.1: the second 🎯 Smart Pick… that sat here is gone; the one beside
+        # the Check buttons runs the same handler.
+
 
         self.add_btn = QPushButton("➕ Add Custom URL…")
         self.add_btn.setToolTip(
@@ -9390,6 +9376,7 @@ class _CorpusLibraryDialog(QDialog):
         from src.data.corpus_downloader import CorpusLicenseError
         from PyQt6.QtCore import QEventLoop
         self.log_box.clear()
+        self.log_heading.download_started()   # S.1: the log opens for a download
         self.download_btn.setEnabled(False)
         self.use_for_training_btn.setEnabled(False)
 

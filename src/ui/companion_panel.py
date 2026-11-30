@@ -102,6 +102,7 @@ class CompanionPanel(QWidget):
         outer.addWidget(scroll)
 
         layout.addWidget(_divider("THIS CHAPTER"))
+        from src.ui import tests_cards; tests_cards.install(self, layout)   # C.1: Tests, above the rest
 
         # Where you left off
         v = self._section(layout, "Where you left off", "left_off")
@@ -116,6 +117,8 @@ class CompanionPanel(QWidget):
         self.recap_label.setWordWrap(True)
         self.recap_label.setStyleSheet(text_style("primary_dark"))
         v.addWidget(self.recap_label)
+        from src.ui import series_carry_ui; series_carry_ui.install(self, v)   # G.16: earlier books
+        from src.ui import callbacks_ui; callbacks_ui.install(self, v)   # G.18: Said before
 
         # Notes
         v = self._section(layout, "Notes as you write", "notes")
@@ -781,6 +784,7 @@ class CompanionController(QObject):
         self.queue.chapter_loaded()               # the next-fix queue (3.2)
         from src.ui import heard_notes; heard_notes.chapter_loaded(self)   # marks (6.2)
         self._quick_overdescribed(text)
+        from src.ui import tests_cards; tests_cards.chapter_loaded(self.ce)   # C.1: kept readings
         if self.project is None or self.chapter is None:
             return
         before = cs.mark_opened(self.project, self.chapter.id)
@@ -805,6 +809,8 @@ class CompanionController(QObject):
         if keep_recap:
             self.panel.recap_label.setText(recap)         # a refresh keeps the scene so far
         self.panel.habit_link.refresh()
+        from src.ui import series_carry_ui; series_carry_ui.show(self.panel, self.project, self.chapter)  # G.16
+        from src.ui import callbacks_ui; callbacks_ui.show(self.panel, self.project, self.chapter, self.ce)  # G.18
         if not keep_recap or not self.banner.isHidden():  # a line the writer closed stays closed
             self.banner.show_text(brief.headline, "\n".join(brief.lines))
 

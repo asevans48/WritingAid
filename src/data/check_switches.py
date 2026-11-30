@@ -27,6 +27,18 @@ Defaults while a project has nothing stored:
 
 Only keys are added; kinds a newer app stored that this one does not know
 are kept on save. Opening a project never writes. No Qt.
+
+G.1 (a kind for each manuscript): the ticked style kinds and the readiness
+checks switched off (F.2) are kept where they always were for the
+project's own kind. For a manuscript of another kind they are kept per
+kind, under ``"kinds"``, so a podcast season's switches never change the
+novel's (and a second season shares them)::
+
+    "checks": {..., "kinds": {"podcast": {"style_kinds": [...],
+                                          "readiness_off": [...]}}}
+
+Written only when a switch is changed while such a manuscript is open.
+The four on/off switches stay the project's.
 """
 
 from __future__ import annotations
@@ -114,11 +126,35 @@ def _stored(project: Any) -> Dict[str, Any]:
     return {}
 
 
+BY_KIND = "kinds"
+
+
+def for_kind(project: Any, entry: Dict[str, Any], make: bool = False) -> Dict[str, Any]:
+    """Where the open manuscript's own switches are in ``entry``: ``entry``
+    itself for the project's kind, ``entry["kinds"][kind]`` for a manuscript
+    of another kind (G.1; made when ``make``)."""
+    from src.models import project_kind as pk
+    kind = pk.apart(project)
+    if kind is None:
+        return entry
+    by = entry.get(BY_KIND)
+    if not isinstance(by, dict):
+        if not make or BY_KIND in entry:         # a newer app's shape: not ours to overwrite
+            return {}
+        by = entry[BY_KIND] = {}
+    mine = by.get(kind)
+    if not isinstance(mine, dict):
+        if not make or kind in by:
+            return {}
+        mine = by[kind] = {}
+    return mine
+
+
 def resolve(project: Any) -> Tuple[Set[str], Dict[str, bool]]:
     """The ticked style kinds and the four check switches for ``project``."""
     entry = _stored(project)
     kinds = default_kinds(project)
-    stored_kinds = entry.get("style_kinds")
+    stored_kinds = for_kind(project, entry).get("style_kinds")
     if isinstance(stored_kinds, list):
         kinds = {k for k in stored_kinds if k in KINDS}
     on = dict(DEFAULT_ON)
@@ -136,9 +172,10 @@ def remember(project: Any, kinds: Set[str], on: Dict[str, bool]) -> None:
     entry = data.get(KEY, {})
     if not isinstance(entry, dict):
         return                       # not ours to overwrite (a newer app's)
-    old_kinds = entry.get("style_kinds")
+    mine = for_kind(project, entry, make=True)   # G.1: a manuscript of another kind: its own
+    old_kinds = mine.get("style_kinds")
     unknown = {k for k in old_kinds if k not in KINDS} if isinstance(old_kinds, list) else set()
-    entry["style_kinds"] = sorted({k for k in kinds if k in KINDS} | unknown)
+    mine["style_kinds"] = sorted({k for k in kinds if k in KINDS} | unknown)
     old_on = entry.get("on") if isinstance(entry.get("on"), dict) else {}
     entry["on"] = {**old_on, **{k: bool(v) for k, v in on.items() if k in DEFAULT_ON}}
     created = _created(project)

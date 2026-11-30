@@ -17,7 +17,9 @@ the video as its clip, and is refined there with the Studio's editors.
   goes up). Nothing large goes in the project file.
 * Which cards are a chapter's video: ``<project>.kind.json``, key
   ``"chapter_videos"`` (chapter id → card ids), and ``"project_videos"``
-  (card ids of the project's own videos). Only those cards mark the tree,
+  (card ids of the project's own videos); S.1: ``"manuscript_videos"``
+  (``"main"`` or a novella's id → card ids: a series' or season's trailer,
+  added from the manuscript's row). Only those cards mark the tree,
   so a project with Studio cards from before shows no new marks. The card's
   own ``chapter_id`` decides which chapter it shows under (so a card the
   writer re-points in the scene editor follows, and a card deleted in the
@@ -47,6 +49,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 CHAPTER_KEY = "chapter_videos"
 PROJECT_KEY = "project_videos"
+MANUSCRIPT_KEY = "manuscript_videos"     # S.1: {"main" | novella id: [card ids]}
 VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi")
 BIG = 1024 ** 3                    # over 1 GB: the size and free space are shown first (F.0 §9.3)
 MISSING_NOTE = "⚠ file missing"
@@ -154,6 +157,53 @@ def record(project: Any, card_id: str, chapter_id: Optional[str]) -> bool:
     return card_id in (c2.get(chapter_id, []) if chapter_id else o2)
 
 
+def _ms_key(scope: Optional[str]) -> str:
+    return "main" if not scope else str(scope)
+
+
+def _stored_manuscripts(project: Any) -> Dict[str, List[str]]:
+    from src.data import runtime
+    data = runtime.load(project) if project is not None else {}
+    by = data.get(MANUSCRIPT_KEY)
+    return {str(k): [str(i) for i in v if isinstance(i, str)]
+            for k, v in by.items() if isinstance(v, list)} if isinstance(by, dict) else {}
+
+
+def record_manuscript(project: Any, card_id: str, scope: Optional[str]) -> bool:
+    """Note ``card_id`` as a manuscript's own video (``scope`` None: the
+    main manuscript). Entries for cards the Studio no longer has are tidied
+    away; a key in a newer app's shape (not an object) is never written
+    over. True when it is in the file."""
+    from src.data import runtime
+    key = _ms_key(scope)
+    studio = _studio(project)
+
+    def change(data):
+        by = data.get(MANUSCRIPT_KEY)
+        if by is not None and not isinstance(by, dict):
+            return                               # not ours to overwrite
+        by = dict(by or {})
+        if studio is not None:
+            by = {k: [i for i in v if isinstance(i, str) and studio.get_scene(i) is not None]
+                  for k, v in by.items() if isinstance(v, list)}
+        lst = by.setdefault(key, [])
+        if card_id not in lst:
+            lst.append(card_id)
+        data[MANUSCRIPT_KEY] = {k: v for k, v in by.items() if v}
+    runtime._update(project, change)
+    return card_id in _stored_manuscripts(project).get(key, [])
+
+
+def manuscript_cards(project: Any, scope: Optional[str]) -> List[Any]:
+    """A manuscript's own video cards in the Studio (a deleted card is not
+    among them), in the order they were added."""
+    studio = _studio(project)
+    if studio is None:
+        return []
+    ids = _stored_manuscripts(project).get(_ms_key(scope), [])
+    return [s for s in (studio.get_scene(i) for i in ids) if s is not None]
+
+
 def listed(project: Any) -> List[str]:
     """Every card id the file names as a video."""
     chapters, own = _stored(project)
@@ -161,6 +211,8 @@ def listed(project: Any) -> List[str]:
     for ids in chapters.values():
         out.extend(i for i in ids if i not in out)
     out.extend(i for i in own if i not in out)
+    for ids in _stored_manuscripts(project).values():      # S.1
+        out.extend(i for i in ids if i not in out)
     return out
 
 
@@ -330,10 +382,13 @@ def check_file(src: Path) -> None:
 
 
 def add_video(project: Any, src: Path, chapter: Any = None, *, root: Optional[Path] = None,
-              name: str = "", description: str = "", in_main: bool = False) -> Tuple[Any, bool]:
+              name: str = "", description: str = "", in_main: bool = False,
+              manuscript: bool = False, scope: Optional[str] = None) -> Tuple[Any, bool]:
     """Make a Studio card for ``chapter`` (None: the project's own) with a
-    copy of ``src`` as its clip. Returns (the card, whether kind.json
-    records it). Raises ``VideoError`` with nothing changed."""
+    copy of ``src`` as its clip. With ``manuscript`` (S.1) the card is the
+    manuscript ``scope``'s own video (None: the main one; no chapter).
+    Returns (the card, whether kind.json records it). Raises
+    ``VideoError`` with nothing changed."""
     from src.video_studio.models import Scene, VideoClip, VideoStudio
     src = Path(src)
     check_file(src)
@@ -358,6 +413,8 @@ def add_video(project: Any, src: Path, chapter: Any = None, *, root: Optional[Pa
                              duration_seconds=_probe(dest), is_placeholder=False,
                              clip_type="video"))
     studio.add_scene(scene)
+    if manuscript and chapter is None:
+        return scene, record_manuscript(project, scene.id, scope)
     return scene, record(project, scene.id, cid)
 
 
@@ -420,15 +477,23 @@ def _hidden(output: Path, what: str, suffix: str) -> Path:
 
 def render_deck(deck: Any, scenes: List[Any], output: Path, root: Optional[Path] = None, *,
                 stitch: Optional[Callable] = None, mix: Optional[Callable] = None,
-                mux: Optional[Callable] = None) -> Tuple[bool, str, List[str]]:
+                mux: Optional[Callable] = None, keep_sound: bool = False,
+                sound: Optional[Callable] = None,
+                has_audio: Optional[Callable] = None) -> Tuple[bool, str, List[str]]:
     """Render the deck to ``output`` (MP4): its segments in order with their
     transitions, and its voice-over over everything. Returns (worked, what
     to tell the writer, segments left out). ``output`` is replaced only when
-    the render worked (the save box has asked first)."""
+    the render worked (the save box has asked first).
+
+    ``keep_sound`` (S.1; the deck editor's tick "Keep each video's own
+    sound", on to start): the videos' own sound is kept, lowered under the
+    voice-over (``stitcher.UNDER_VOICE``) or as it is with none. Without
+    it, or when no video has sound, the same calls as before make the file."""
     from src.video_studio import stitcher
     stitch = stitch or stitcher.stitch_with_transitions
     mix = mix or stitcher.mix_voiceover_segments
     mux = mux or stitcher.mux_audio
+    sound = sound or stitcher.own_sound_track
     output = Path(output)
     paths, durations, transitions, skipped = [], [], [], []
     for seg in deck.segments:
@@ -445,6 +510,7 @@ def render_deck(deck: Any, scenes: List[Any], output: Path, root: Optional[Path]
         return False, "None of the segments has a file to render.", skipped
     output.parent.mkdir(parents=True, exist_ok=True)
     temps: List[Path] = []
+    kept_sound = False
     try:
         pictures = _hidden(output, "pictures", ".mp4")
         temps.append(pictures)
@@ -457,16 +523,29 @@ def render_deck(deck: Any, scenes: List[Any], output: Path, root: Optional[Path]
         final = pictures
         voices = [v for v in (deck.voiceovers or []) if getattr(v, "audio_path", "")
                   and not getattr(v, "muted", False)]
+        total = sum(durations) - sum(s for k, s in transitions[1:] if k != "cut" and s > 0)
+        audio: Optional[Path] = None
         if voices:
-            total = sum(durations) - sum(s for k, s in transitions[1:] if k != "cut" and s > 0)
             track = _hidden(output, "voice", ".wav")
             temps.append(track)
             m = mix(voices, max(1.0, total), output_path=track)
             if not m.success:
                 return False, (m.error or "The voice-over could not be mixed."), skipped
+            audio = Path(m.output_path)
+        if keep_sound:                           # S.1: each video's own sound
+            own = _hidden(output, "sound", ".wav")
+            temps.append(own)
+            o = sound(list(paths), list(durations), list(transitions), own,
+                      level=stitcher.UNDER_VOICE if audio is not None else 1.0,
+                      voice_path=audio, has_audio=has_audio)
+            if o.success and own.exists():
+                audio, kept_sound = own, True
+            elif o.error:
+                return False, o.error, skipped
+        if audio is not None:
             muxed = _hidden(output, "with-voice", ".mp4")
             temps.append(muxed)
-            x = mux(pictures, Path(m.output_path), muxed, mode="trim",
+            x = mux(pictures, audio, muxed, mode="trim",
                     video_duration=max(1.0, total), audio_duration=max(1.0, total))
             if not x.success or not muxed.exists():
                 return False, (x.error or "The voice-over could not be added."), skipped
@@ -481,7 +560,10 @@ def render_deck(deck: Any, scenes: List[Any], output: Path, root: Optional[Path]
                 pass
     videos = any(Path(p).suffix.lower() in VIDEO_EXTS for p in paths)
     msg = f"Saved {output.name} ({len(paths)} segment{'s' if len(paths) != 1 else ''})."
-    if videos:
+    if videos and kept_sound:
+        msg += (" Each video's own sound is in it, under the voice-over." if voices else
+                " Each video's own sound is in it.")
+    elif videos:
         msg += (" The videos' own sound is not in it (the Studio's stitcher keeps the "
                 "pictures); the voice-over is.")
     return True, msg, skipped

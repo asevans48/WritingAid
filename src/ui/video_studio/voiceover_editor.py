@@ -41,7 +41,7 @@ from PyQt6.QtWidgets import (
 
 from src.video_studio.models import Scene, VoiceoverSegment
 from src.video_studio.tts.base import probe_audio_duration_seconds
-from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.ui_kit import PALETTE, stay_plain  # one look (D.8)
 
 
 _AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac",
@@ -136,7 +136,7 @@ class VoiceoverEditorDialog(QDialog):
         left_v.addWidget(self._segment_list, stretch=1)
 
         actions_row = QHBoxLayout()
-        self._import_btn = QPushButton("📥 Import…")
+        self._import_btn = stay_plain(QPushButton("📥 Import…"))  # S.1: Enter's, drawn plain
         self._import_btn.setToolTip(
             "Pick an existing audio file. It's copied into the "
             "scene's audio folder so the project stays portable.")

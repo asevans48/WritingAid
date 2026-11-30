@@ -371,7 +371,8 @@ def package_ready(project: Any, chapter_id: str) -> Tuple[List[str], List[str]]:
         from src.ai import media_package as mp
         from src.data import submission_store as store
         docs = [d for d in mp.DOCS.get(pk.kind_of(project), ())
-                if d not in mp.FACTS and d not in ("article_byline", "article_date")]
+                if d not in mp.FACTS and d not in ("article_byline", "article_date")
+                and d not in mp.NOT_PUBLISHED]                     # G.7: the guest sheet
         if not docs:
             return [], []
         scope = store.chapter_scope(chapter_id)

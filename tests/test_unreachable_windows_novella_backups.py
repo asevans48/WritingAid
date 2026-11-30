@@ -157,6 +157,9 @@ def answer(monkeypatch):
         lambda *a, **k: (said["name"], True)))
     monkeypatch.setattr(QInputDialog, "getMultiLineText", staticmethod(
         lambda *a, **k: ("", True)))
+    from src.ui import manuscript_kind_ui      # G.1: ＋ New novella…'s name box has the kind
+    monkeypatch.setattr(manuscript_kind_ui, "ask_name",
+                        lambda me, *a, **k: (said["name"], True))
     return said
 
 

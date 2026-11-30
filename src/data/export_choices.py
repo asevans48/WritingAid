@@ -150,6 +150,13 @@ def compilation(project: Any, scopes: List[Optional[str]]) -> Dict[str, Any]:
     keys = [rs.scope_key(s) for s in scopes]
     by_key = dict(zip(keys, scopes))
     order = [k for k in (saved.get("order") or []) if k in by_key]
+    if not order:                                # G.16: the series' reading order, once set
+        try:
+            from src.data import book_order
+            order = [k for k in (rs.scope_key(s) for s in book_order.order(project))
+                     if k in by_key]
+        except Exception:
+            order = []
     order += [k for k in keys if k not in order]
     left = {k for k in (saved.get("left_out") or []) if isinstance(k, str)}
     title = saved.get("title") if isinstance(saved.get("title"), str) else ""

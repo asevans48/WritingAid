@@ -29,9 +29,15 @@ def _read(ctx: CheckContext):
             from src.ai.readiness import text_hash
             ledger = story_ledger.for_book(ctx.book)
             shown = ledger.shown(ctx.chapter, ctx.text, compact)
+            from src.ai import canon_across                  # G.12: [] for one manuscript
+            other = canon_across.facts_for(ctx.project, ctx.scope, ctx.chapter, ctx.text,
+                                           compact)
             found = story_read.read_chapter(ctx.llm, ctx.project, ctx.chapter, ctx.text,
-                                            ctx.book, compact, ledger=shown)
+                                            ctx.book, compact, ledger=shown,
+                                            **({"other": other} if other else {}))
             found["_sheet"] = len(shown)
+            if other:
+                found["_other"] = len(other)
             ledger.record(ctx.chapter, ctx.text, text_hash(ctx.text), found.get("facts", []))
             return found
         except Exception as e:                    # the same failure for all three checks
@@ -46,7 +52,7 @@ def _sheet_key(ctx: CheckContext) -> str:
     """Part of the cache key: the earlier facts this chapter is read against."""
     try:
         from src.ai import story_ledger
-        return story_ledger.for_book(ctx.book).shown_hash(ctx.chapter, ctx.text)
+        return story_ledger.for_book(ctx.book).shown_key(ctx.chapter, ctx.text)
     except Exception:
         return ""
 
@@ -56,19 +62,33 @@ def _output(ctx: CheckContext, kind: str, nothing: str) -> CheckOutput:
     if found is None:
         return CheckOutput(message="Needs the model to read the chapter.")
     from src.ai.story_read import as_query
-    items = [Item(start=f["start"], end=f["end"], text=f["quote"][:200],
-                  reason=as_query(kind, f),
-                  kind=kind, key=f"{kind}:{f['quote'][:60].lower()}", verdict="problem",
-                  paragraph=ctx.paragraph_of(f["start"]))
-             for f in found[kind]]
+    items, notes = [], []
+    for f in found[kind]:
+        item = Item(start=f["start"], end=f["end"], text=f["quote"][:200],
+                    reason=as_query(kind, f),
+                    kind=kind, key=f"{kind}:{f['quote'][:60].lower()}", verdict="problem",
+                    paragraph=ctx.paragraph_of(f["start"]))
+        if f.get("other"):                       # G.12: against another format: a note
+            from src.ai import canon_across
+            from src.data import answer_scores
+            notes.append(canon_across.as_note(item, f, answer_scores.model_name(ctx.llm)))
+        else:
+            items.append(item)
     note = ""
     if found.get("_read_words", 0) < found.get("_total_words", 0):
         note = (f" The model read the first {found['_read_words']:,} of "
                 f"{found['_total_words']:,} words.")
     if kind == "continuity" and found.get("_sheet"):
         note += f" Read against {found['_sheet']} facts recorded from earlier chapters."
+    if kind == "continuity" and found.get("_other"):
+        n = found["_other"]
+        from src.ai import canon_across                  # G.16: "the earlier books" in a series
+        note += (f" Also read against {n} fact{'s' if n != 1 else ''} from "
+                 f"{canon_across.against_words(ctx.project, ctx.scope)}"
+                 + (f": {len(notes)} noted below, not counted." if notes
+                    else ": none told differently."))
     return CheckOutput(items=items, measure=float(len(items)),
-                       message=(nothing if not items else "") + note)
+                       message=(nothing if not items else "") + note, notes=notes)
 
 
 @check(name="character_disconnects", stage="scene", label="Character disconnects",
@@ -131,4 +151,5 @@ def _against_timeline(ctx: CheckContext, out: CheckOutput) -> CheckOutput:
         message = message[len("No contradictions found."):]
     return CheckOutput(items=list(out.items) + items,
                        measure=float(len(out.items) + len(items)),
-                       message=(message.strip() + note).strip(), status=out.status)
+                       message=(message.strip() + note).strip(), status=out.status,
+                       notes=list(out.notes))

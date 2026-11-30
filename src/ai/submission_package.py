@@ -341,6 +341,9 @@ def template(kind: str, project: Any, scope: Optional[str] = None,
              chosen_comps: Sequence[str] = (), agent: Optional[Dict[str, str]] = None) -> str:
     """The filled-in template for one document. Never needs a model.
     ``agent``: who the query letter is addressed to (9.3 addendum)."""
+    if kind == "previously":                       # G.16: a recap of the earlier books
+        from src.ai import series_recap
+        return series_recap.template(project, scope)
     f = facts(project, scope, chosen_comps)
     f["agent"] = agent or {}
     if kind == "audience":
@@ -503,6 +506,9 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
     """A model draft of one document: {"text", "model", "fit"}. Raises when
     the model fails or replies with nothing (the screen keeps what it had).
     ``agent``: who a query is addressed to (its greeting is the app's)."""
+    if kind == "previously":                       # G.16: a recap of the earlier books
+        from src.ai import series_recap
+        return series_recap.draft(llm, project, scope)
     f = facts(project, scope, chosen_comps)
     f["agent"] = agent or {}
     lines = placement(project, scope, f) if kind == "audience" else []
@@ -512,7 +518,7 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
     fit_voice = None
     try:
         from src.ai.writer_voice import project_voice
-        fit_voice = project_voice(project)
+        fit_voice = project_voice(project, scope=scope)    # G.13: this manuscript's voice
         voice = fit_voice.to_prompt()
     except Exception as e:
         print(f"[submission] voice: {e}")
@@ -540,7 +546,9 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
             fit = fit_voice.fit_score(reply)
         except Exception:
             fit = None
-    return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit}
+    from src.ai.format_voice import result_note                  # G.13: which voice
+    return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit,
+            **result_note(fit_voice)}
 
 
 # ── Comps the writer chose, and export ───────────────────────────────────
@@ -564,10 +572,10 @@ def export(project: Any, scope: Optional[str], texts: Dict[str, str], path: str,
     from src.export.manuscript_exporter import ManuscriptExporter
     from src.models.project import Chapter, Manuscript
     f = facts(project, scope)
-    kinds = [k for k in DOCS if (texts.get(k) or "").strip()]
+    kinds = [k for k in DOCS + ("previously",) if (texts.get(k) or "").strip()]   # G.16
     if not kinds:
         return False
-    chapters = [Chapter(id=k, number=i + 1, title=LABELS[k], content=texts[k])
+    chapters = [Chapter(id=k, number=i + 1, title=LABELS.get(k, "Previously"), content=texts[k])
                 for i, k in enumerate(kinds)]
     ms = Manuscript(title=f["title"], author=f["byline"])
     return ManuscriptExporter(ms).export_document(path, fmt, chapters,

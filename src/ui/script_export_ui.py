@@ -48,9 +48,11 @@ def takes(project: Any, format_type: str) -> bool:
     return format_type == "publisher" and se.entry(project) is not None
 
 
-def export(main_window: Any, path: str = "", fmt: str = "") -> bool:
+def export(main_window: Any, path: str = "", fmt: str = "", shots: bool = False) -> bool:
     """The Script or the Transcript: what to export (F.14's box, with
-    novellas), the save box, then the file."""
+    novellas), the save box, then the file. For the Script the save box
+    offers "Word, also the shot list" (G.3; ``shots`` when a path is given),
+    and for both the teleprompter and the captions (G.4)."""
     from PyQt6.QtWidgets import QFileDialog, QMessageBox
     from src.ui import export_choice, notify
     project = getattr(main_window, "current_project", None)
@@ -71,26 +73,31 @@ def export(main_window: Any, path: str = "", fmt: str = "") -> bool:
     if choice is None:
         return False
     name = se.LABELS[what]
+    types = se.save_types(what)
     if not path:
         path, chosen = QFileDialog.getSaveFileName(
             main_window, f"Export {name}", f"{choice.title} - {name}.docx",
-            ";;".join(se.FORMATS.values()))
+            ";;".join(t[0] for t in types))
         if not path:
             return False
-        fmt = next((k for k, v in se.FORMATS.items() if v == chosen), "")
+        fmt, shots = next(((k, also) for v, k, also in types if v == chosen), ("", False))
     fmt = fmt or (path.rsplit(".", 1)[-1].lower() if "." in path else "docx")
-    if fmt not in se.FORMATS:
+    fmt = {"html": "prompter_html"}.get(fmt, fmt)      # G.4: a typed .html, .srt, .vtt
+    if not se.known(fmt):
         fmt = "docx"
-    if not path.lower().endswith("." + fmt):
-        path += "." + fmt
+    ext = se.extension(fmt)
+    if not path.lower().endswith("." + ext):
+        path += "." + ext
     try:
-        ok = se.export(project, choice.manuscript, path, fmt, what)
+        ok = se.export(project, choice.manuscript, path, fmt, what,
+                       shots=shots and what == se.SCRIPT)
     except Exception as e:
         print(f"[script export] {e}")
         ok = False
     if ok:
-        notify.done(main_window, "Export Successful", f"{name} exported.\n\nFile: {path}",
-                    path=path)
+        from src.export import prompter_export as pe
+        done = pe.done_line(project, fmt) or f"{name} exported."
+        notify.done(main_window, "Export Successful", f"{done}\n\nFile: {path}", path=path)
     else:
         QMessageBox.critical(main_window, "Export Failed",
                              f"Failed to export the {name.lower()}. Nothing was changed.")

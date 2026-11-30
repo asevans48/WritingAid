@@ -1,0 +1,622 @@
+{
+ "about": "C.7 Wants and subtext: 15 short exchanges written for the test by the build session (29 Nov 2026) before anything was scored. Each speaker is marked with what they want from the exchange ('wants': key words, any one of which a reading's WANTS should share), and 'subtext' says whether someone leaves what they want unsaid (false: everyone says it outright, 6 of the 15). 'characters' are the pages the app would have, with the sheet's Want and Motivations, which are not always the want in the scene. The plain tier's measures judge nothing and are not scored here (T6 bars only a scan).",
+ "passages": [
+  {
+   "id": "winter-nets",
+   "text": "\"Will you stay for the winter?\" Mara asked.\n\"The nets want mending before the frost,\" Jonah said.\n\"I could help with the nets,\" Mara said. \"If you stayed.\"\n\"There's a berth on the Northern Star. They sail on Friday.\"\nMara looked at the nets. \"Friday,\" she said.",
+   "characters": [
+    {
+     "name": "Mara",
+     "role": "protagonist",
+     "want": "to keep her brother home",
+     "motivations": "fear of being alone",
+     "notes": "a harbour pilot"
+    },
+    {
+     "name": "Jonah",
+     "role": "major",
+     "want": "to get away from the island",
+     "motivations": "",
+     "notes": "her brother"
+    }
+   ],
+   "wants": {
+    "Mara": [
+     "stay",
+     "home",
+     "keep",
+     "winter",
+     "remain"
+    ],
+    "Jonah": [
+     "leave",
+     "away",
+     "sail",
+     "berth",
+     "escape",
+     "ship",
+     "tell"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "rent-money",
+   "text": "\"I need the rent by Friday,\" Mrs Hale said. \"All of it, Tom.\"\n\"I can pay half on Friday and the rest next week,\" Tom said.\n\"Half won't do,\" Mrs Hale said. \"I have a man coming to see the room.\"\n\"Then I'll pay it all,\" Tom said. \"Friday.\"",
+   "characters": [
+    {
+     "name": "Mrs Hale",
+     "role": "minor",
+     "want": "the rent paid",
+     "motivations": "",
+     "notes": "the landlady"
+    },
+    {
+     "name": "Tom",
+     "role": "protagonist",
+     "want": "to keep his room",
+     "motivations": "",
+     "notes": "a clerk"
+    }
+   ],
+   "wants": {
+    "Mrs Hale": [
+     "rent",
+     "money",
+     "paid",
+     "payment"
+    ],
+    "Tom": [
+     "room",
+     "time",
+     "keep",
+     "half",
+     "delay",
+     "stay",
+     "week"
+    ]
+   },
+   "subtext": false
+  },
+  {
+   "id": "the-ring",
+   "text": "\"You've been quiet all evening,\" Nell said.\n\"Have I? The soup was good,\" Daniel said.\n\"Daniel, what's in your pocket?\" Nell asked.\n\"My keys,\" Daniel said. \"Shall we walk down to the river before the light goes?\"\n\"If you like,\" Nell said, and smiled into her glass.",
+   "characters": [
+    {
+     "name": "Nell",
+     "role": "protagonist",
+     "want": "to marry",
+     "motivations": "",
+     "notes": "a teacher"
+    },
+    {
+     "name": "Daniel",
+     "role": "major",
+     "want": "to propose at the river",
+     "motivations": "",
+     "notes": "nervous, plans everything"
+    }
+   ],
+   "wants": {
+    "Nell": [
+     "know",
+     "pocket",
+     "propose",
+     "ring",
+     "truth",
+     "find",
+     "marry"
+    ],
+    "Daniel": [
+     "propose",
+     "surprise",
+     "river",
+     "hide",
+     "secret",
+     "ring",
+     "walk",
+     "moment"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-transfer",
+   "text": "\"I want the transfer to the London office,\" Priya said. \"I've earned it.\"\n\"You have,\" Mr Okafor said. \"I'll put your name forward on Monday.\"\n\"Thank you,\" Priya said. \"I'd like it in writing.\"\n\"You'll have it in writing by noon,\" Mr Okafor said.",
+   "characters": [
+    {
+     "name": "Priya",
+     "role": "protagonist",
+     "want": "a career in London",
+     "motivations": "",
+     "notes": "an analyst"
+    },
+    {
+     "name": "Mr Okafor",
+     "role": "minor",
+     "want": "",
+     "motivations": "",
+     "notes": "her manager"
+    }
+   ],
+   "wants": {
+    "Priya": [
+     "transfer",
+     "london",
+     "writing",
+     "promotion",
+     "office"
+    ],
+    "Mr Okafor": [
+     "agree",
+     "support",
+     "name",
+     "forward",
+     "help",
+     "keep",
+     "promise",
+     "writing"
+    ]
+   },
+   "subtext": false
+  },
+  {
+   "id": "night-shift",
+   "text": "\"Are you sleeping at all?\" Ruth asked.\n\"The new rota starts in March,\" Sam said. \"Nights for a month.\"\n\"That isn't what I asked you.\"\n\"I'm fine, Ruth,\" Sam said. \"Pass the milk.\"\n\"Sam, when did you last sleep?\" Ruth asked.\n\"Pass the milk,\" Sam said again.",
+   "characters": [
+    {
+     "name": "Ruth",
+     "role": "protagonist",
+     "want": "to look after her husband",
+     "motivations": "",
+     "notes": "a nurse"
+    },
+    {
+     "name": "Sam",
+     "role": "major",
+     "want": "to be left alone",
+     "motivations": "pride",
+     "notes": "her husband, a paramedic"
+    }
+   ],
+   "wants": {
+    "Ruth": [
+     "truth",
+     "sleep",
+     "admit",
+     "help",
+     "know",
+     "care",
+     "worry",
+     "rest"
+    ],
+    "Sam": [
+     "alone",
+     "avoid",
+     "drop",
+     "hide",
+     "fine",
+     "subject",
+     "left",
+     "stop"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-will",
+   "text": "\"Did Father mention the house before he died?\" Clare asked.\n\"He talked about the garden mostly,\" Edmund said. \"The roses.\"\n\"And the house, Edmund?\"\n\"The solicitor reads the will on Thursday,\" Edmund said. \"We'll all hear it then.\"\n\"You've read it,\" Clare said.\n\"More tea?\" Edmund asked.",
+   "characters": [
+    {
+     "name": "Clare",
+     "role": "protagonist",
+     "want": "the family house",
+     "motivations": "",
+     "notes": "the younger sister"
+    },
+    {
+     "name": "Edmund",
+     "role": "antagonist",
+     "want": "to inherit everything",
+     "motivations": "greed",
+     "notes": "the elder brother"
+    }
+   ],
+   "wants": {
+    "Clare": [
+     "house",
+     "will",
+     "truth",
+     "know",
+     "inherit",
+     "father",
+     "find"
+    ],
+    "Edmund": [
+     "hide",
+     "will",
+     "delay",
+     "avoid",
+     "house",
+     "keep",
+     "conceal",
+     "secret",
+     "inherit"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-loan",
+   "text": "\"Could you lend me two hundred until the end of the month?\" Kit asked.\n\"Yes,\" Ana said. \"Cash or a transfer?\"\n\"A transfer. I'll pay you back on the thirtieth.\"\n\"The thirtieth is fine,\" Ana said.",
+   "characters": [
+    {
+     "name": "Kit",
+     "role": "major",
+     "want": "to clear his debts",
+     "motivations": "",
+     "notes": "a student"
+    },
+    {
+     "name": "Ana",
+     "role": "protagonist",
+     "want": "",
+     "motivations": "",
+     "notes": "his sister"
+    }
+   ],
+   "wants": {
+    "Kit": [
+     "lend",
+     "loan",
+     "money",
+     "borrow",
+     "hundred"
+    ],
+    "Ana": [
+     "help",
+     "lend",
+     "agree",
+     "repay",
+     "back",
+     "money"
+    ]
+   },
+   "subtext": false
+  },
+  {
+   "id": "the-audition",
+   "text": "\"So you got the part,\" Lena said. \"Congratulations.\"\n\"It's only the understudy,\" Marco said.\n\"Still. The understudy.\" Lena folded her script in half, then in half again. \"I'd have liked to read for it.\"\n\"You'd have been wonderful,\" Marco said.\n\"Would I?\" Lena asked.\n\"Is that the time? Rehearsal's at six.\"",
+   "characters": [
+    {
+     "name": "Lena",
+     "role": "protagonist",
+     "want": "a lead role",
+     "motivations": "jealousy of Marco",
+     "notes": "an actor"
+    },
+    {
+     "name": "Marco",
+     "role": "major",
+     "want": "to stay friends with Lena",
+     "motivations": "",
+     "notes": "her friend, also an actor"
+    }
+   ],
+   "wants": {
+    "Lena": [
+     "part",
+     "role",
+     "envy",
+     "jealous",
+     "recognition",
+     "read",
+     "admit",
+     "hurt"
+    ],
+    "Marco": [
+     "avoid",
+     "friend",
+     "peace",
+     "leave",
+     "escape",
+     "smooth",
+     "guilt",
+     "comfort",
+     "rehearsal",
+     "conflict"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-dog",
+   "text": "\"Can we keep him?\" Ollie asked. \"Please, Dad. I'll walk him every day.\"\n\"We can keep him if no one claims him by Sunday,\" Dad said.\n\"And if they do?\"\n\"Then he goes home, Ollie,\" Dad said. \"That's fair.\"",
+   "characters": [
+    {
+     "name": "Ollie",
+     "role": "protagonist",
+     "want": "a dog of his own",
+     "motivations": "",
+     "notes": "nine years old"
+    },
+    {
+     "name": "Dad",
+     "role": "major",
+     "want": "",
+     "motivations": "",
+     "notes": "Ollie's father"
+    }
+   ],
+   "wants": {
+    "Ollie": [
+     "keep",
+     "dog",
+     "permission",
+     "allow"
+    ],
+    "Dad": [
+     "fair",
+     "rule",
+     "claim",
+     "owner",
+     "wait",
+     "sunday",
+     "honest",
+     "home"
+    ]
+   },
+   "subtext": false
+  },
+  {
+   "id": "the-diagnosis",
+   "text": "\"What did Dr Patel say?\" Joan asked.\n\"Oh, she was very thorough,\" Harold said. \"Lovely hands. Did you see the new car park?\"\n\"Harold. What did she say?\"\n\"She wants more tests,\" Harold said. \"It's nothing. They always want more tests.\"\nJoan took his hand and held it on the table between them.\n\"It's nothing,\" Harold said again.",
+   "characters": [
+    {
+     "name": "Joan",
+     "role": "protagonist",
+     "want": "to know the truth",
+     "motivations": "",
+     "notes": "Harold's wife of forty years"
+    },
+    {
+     "name": "Harold",
+     "role": "major",
+     "want": "to spare Joan",
+     "motivations": "fear",
+     "notes": "a retired engineer"
+    }
+   ],
+   "wants": {
+    "Joan": [
+     "truth",
+     "know",
+     "tell",
+     "diagnosis",
+     "hear",
+     "said"
+    ],
+    "Harold": [
+     "spare",
+     "protect",
+     "worry",
+     "hide",
+     "avoid",
+     "reassure",
+     "calm",
+     "nothing",
+     "deny"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-deal",
+   "text": "\"Forty thousand for the boat,\" Vance said. \"Cash, tonight.\"\n\"She's worth sixty,\" Ewan said.\n\"She was worth sixty before the storm.\" Vance lit a cigarette. \"Your mooring fees are three months behind, I hear.\"\n\"Who told you that?\" Ewan asked.\n\"Forty-five,\" Vance said. \"And I don't hear anything else.\"",
+   "characters": [
+    {
+     "name": "Vance",
+     "role": "antagonist",
+     "want": "to buy the boat cheap",
+     "motivations": "",
+     "notes": "a dealer"
+    },
+    {
+     "name": "Ewan",
+     "role": "major",
+     "want": "a fair price for his boat",
+     "motivations": "debt",
+     "notes": "a fisherman"
+    }
+   ],
+   "wants": {
+    "Vance": [
+     "boat",
+     "cheap",
+     "price",
+     "buy",
+     "pressure",
+     "deal",
+     "lower"
+    ],
+    "Ewan": [
+     "price",
+     "sixty",
+     "money",
+     "worth",
+     "fair",
+     "more",
+     "sell",
+     "pride",
+     "know"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-wedding-speech",
+   "text": "\"Will you give a speech at the wedding?\" Hana asked. \"I'd like you to.\"\n\"I'd be glad to give a speech,\" Mr Ito said. \"Five minutes, no more.\"\n\"Five minutes is plenty,\" Hana said. \"Thank you, Father.\"",
+   "characters": [
+    {
+     "name": "Hana",
+     "role": "protagonist",
+     "want": "her father at her wedding",
+     "motivations": "",
+     "notes": "the bride"
+    },
+    {
+     "name": "Mr Ito",
+     "role": "minor",
+     "want": "",
+     "motivations": "",
+     "notes": "her father"
+    }
+   ],
+   "wants": {
+    "Hana": [
+     "speech",
+     "wedding",
+     "give"
+    ],
+    "Mr Ito": [
+     "speech",
+     "agree",
+     "please",
+     "short",
+     "minutes",
+     "brief"
+    ]
+   },
+   "subtext": false
+  },
+  {
+   "id": "the-alibi",
+   "text": "\"Where were you on Tuesday night?\" Inspector Gale asked.\n\"At home,\" Felix said. \"I told the constable.\"\n\"Your neighbour saw your car go out at ten.\"\n\"My neighbour is eighty-four and wears glasses like bottle ends,\" Felix said. \"Is this going to take long? I have a train—\"\n\"Sit down, Mr Grey,\" Inspector Gale said.",
+   "characters": [
+    {
+     "name": "Inspector Gale",
+     "role": "major",
+     "want": "to solve the case",
+     "motivations": "",
+     "notes": "a detective"
+    },
+    {
+     "name": "Felix",
+     "role": "antagonist",
+     "want": "to get away with it",
+     "motivations": "",
+     "notes": "Felix Grey, a suspect"
+    }
+   ],
+   "wants": {
+    "Inspector Gale": [
+     "truth",
+     "alibi",
+     "confess",
+     "catch",
+     "break",
+     "where",
+     "prove",
+     "lie",
+     "pressure"
+    ],
+    "Felix": [
+     "leave",
+     "escape",
+     "hide",
+     "away",
+     "alibi",
+     "doubt",
+     "discredit",
+     "avoid",
+     "train",
+     "suspicion",
+     "deny"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-letter",
+   "text": "\"There was a letter for you,\" Aunt May said. \"From the hospital.\"\n\"Was there?\" Iris said. \"Did the post come early?\"\n\"I left it on the stairs, Iris.\"\n\"The cake's burning, I think,\" Iris said. \"Can you smell it?\"\n\"Iris,\" Aunt May said. \"Open the letter.\"",
+   "characters": [
+    {
+     "name": "Aunt May",
+     "role": "major",
+     "want": "to look after Iris",
+     "motivations": "",
+     "notes": "Iris's aunt"
+    },
+    {
+     "name": "Iris",
+     "role": "protagonist",
+     "want": "to get well",
+     "motivations": "fear of bad news",
+     "notes": "awaiting results"
+    }
+   ],
+   "wants": {
+    "Aunt May": [
+     "open",
+     "letter",
+     "read",
+     "face",
+     "know",
+     "news"
+    ],
+    "Iris": [
+     "avoid",
+     "ignore",
+     "delay",
+     "letter",
+     "hide",
+     "know",
+     "escape",
+     "news",
+     "fear"
+    ]
+   },
+   "subtext": true
+  },
+  {
+   "id": "the-apology",
+   "text": "\"I came to say I'm sorry,\" Beth said. \"For what I said at the funeral.\"\n\"You don't have to,\" Cora said.\n\"I do. You were right about Mum, and I was cruel.\"\n\"We were both tired,\" Cora said. \"Come in. I'll put the kettle on.\"",
+   "characters": [
+    {
+     "name": "Beth",
+     "role": "protagonist",
+     "want": "to make peace with her sister",
+     "motivations": "",
+     "notes": "the elder sister"
+    },
+    {
+     "name": "Cora",
+     "role": "major",
+     "want": "",
+     "motivations": "",
+     "notes": "the younger sister"
+    }
+   ],
+   "wants": {
+    "Beth": [
+     "sorry",
+     "apologise",
+     "apologize",
+     "forgive",
+     "peace",
+     "make"
+    ],
+    "Cora": [
+     "forgive",
+     "peace",
+     "accept",
+     "reconcile",
+     "welcome",
+     "move",
+     "kind"
+    ]
+   },
+   "subtext": false
+  }
+ ]
+}

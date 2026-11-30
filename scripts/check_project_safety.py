@@ -15,7 +15,7 @@ saves from the window, and checks the copy is unchanged
 
 The files kept beside the project (``<project>.kind.json``,
 ``.sources.json``, ``.submission.json``, ``.final_sweep.json``,
-``.improve_notes.json``, ``.readiness.json``) are read, loaded as the app
+``.improve_notes.json``, ``.readers.json``, ``.readiness.json``) are read, loaded as the app
 loads them, and must come through open and save unchanged; the
 ``<project>_video_studio`` folder is listed (never read) and must be left
 as it was. A project of any kind (Novel, Video series, Podcast, Editorial
@@ -289,11 +289,14 @@ def check(project_file: Path, screens: bool = False) -> bool:
 # (named the R.7 way: "<project>.<kind>.json"), with the app's own loader and
 # what may be said about each one. A file that is not there is fine.
 SIDE_FILES = (
-    ("kind", "kind.json (kind, pace, targets, series, people, events, videos)"),
+    ("kind", "kind.json (kind, pace, targets, series, people, events, videos, "
+             "manuscript kinds, adapted from, the voice's speaker, transcripts, "
+             "the series' book order)"),
     ("sources", "sources.json (the sources list, F.7)"),
     ("submission", "submission.json (packages, standfirst, byline, date)"),
     ("final_sweep", "final_sweep.json (the final sweep's record, 9.1)"),
     ("improve_notes", "improve_notes.json (the Improve window's notes)"),
+    ("readers", "readers.json (readers' comments, G.17)"),
     ("readiness", "readiness.json (the scorecard's results)"),
 )
 
@@ -314,6 +317,9 @@ def _side_loader(name: str):
     if name == "improve_notes":
         from src.data import improve_notes
         return improve_notes.load
+    if name == "readers":
+        from src.data import reader_notes
+        return reader_notes.load
     from src.data import readiness_state
     return readiness_state.load
 
@@ -329,8 +335,273 @@ def _side_summary(name: str, data: Dict[str, Any]) -> str:
             v = data[key]
             parts.append(f"{key} ({len(v)})" if isinstance(v, (dict, list)) else key)
         return ", ".join(parts) or "empty"
+    if name == "readers":                                    # G.17: counts only, no names
+        return _readers_summary(data)
     keys = sorted(k for k in data if k != "format_version")
-    return f"{len(keys)} top-level part(s)"
+    line = f"{len(keys)} top-level part(s)"
+    if name == "readiness" and isinstance(data.get("outcomes"), dict):
+        line += "; " + _answers_summary(data["outcomes"])
+    return line
+
+
+def _answers_summary(outcomes: Dict[str, Any]) -> str:
+    """4.3's and M.2's answer counts: how many checks, per kind, models and
+    trials (counts only; no text is stored there)."""
+    kinds: Dict[str, int] = {}
+    models, trials = set(), 0
+    from src.data import check_outcomes
+    unread = [c for c in outcomes if not check_outcomes.is_check(str(c))]   # G.19
+    outcomes = {c: e for c, e in outcomes.items() if check_outcomes.is_check(str(c))}
+    for check, entry in outcomes.items():
+        if not isinstance(entry, dict):
+            continue
+        if any(isinstance(entry.get(k), int) and entry.get(k) for k in
+               ("accepted", "not_a_problem", "intended", "skipped")):
+            kinds["novel"] = kinds.get("novel", 0) + 1
+        trials += isinstance(entry.get("trial"), dict)
+        by = entry.get("kinds")
+        if isinstance(by, dict):
+            for kind, sub in by.items():
+                if isinstance(sub, dict):
+                    kinds[kind] = kinds.get(kind, 0) + 1
+                    trials += isinstance(sub.get("trial"), dict)
+        if str(check).startswith("model:"):
+            models.add(str(check).partition("|")[2])
+    per = ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())) or "none"
+    return (f"answers counted for {len(outcomes)} check(s) ({per})"
+            + (f", {len(models)} model(s)" if models else "")
+            + (f", {trials} on trial" if trials else "")
+            + (f"; {len(unread)} kept unread (not a check: a list sent to the card)"
+               if unread else ""))
+
+
+def _guest_line(project) -> str:
+    """G.7: how many guest sheets the packages keep (counts only)."""
+    try:
+        from src.data import guest_sheet, submission_store
+        data = submission_store.load(project)
+    except Exception:
+        return ""
+    docs = set(guest_sheet.DOCS.values())
+    parts = list((data.get("manuscripts") or {}).values()) + \
+        list((data.get("chapters") or {}).values() if isinstance(data.get("chapters"), dict)
+             else [])
+    sheets = [d for part in parts if isinstance(part, dict)
+              for k, d in part.items() if k in docs and isinstance(d, dict)
+              and (d.get("text") or "").strip()]
+    if not sheets:
+        return ""
+    guests = sum(len(guest_sheet.parse(d.get("text") or "").guests) for d in sheets)
+    kept = sum(len(d.get("versions") or []) for d in sheets)
+    return (f"guest sheets: {len(sheets)} (with {guests} guest(s)); "
+            f"{kept} earlier version(s) kept")
+
+
+def _readers_summary(data: Dict[str, Any]) -> str:
+    """G.17: "3 import(s); 14 note(s) from 2 reader(s) (5 suggested change(s), 1 accepted,
+    1 declined; 2 dismissed)". No reader's name or words are printed."""
+    from src.data import reader_notes as rn
+    ms = data.get("manuscripts") if isinstance(data.get("manuscripts"), dict) else {}
+    notes = [n for scope in ms for _c, n in rn.every_note(data, None if scope == rn.MAIN
+                                                          else scope)]
+    imports = data.get("imports") if isinstance(data.get("imports"), list) else []
+    readers = {str(n.get("reader") or "") for n in notes}
+    changes = [n for n in notes if n.get("kind") == rn.CHANGE]
+    done = {s: sum(1 for n in changes if n.get("state") == s) for s in (rn.ACCEPTED, rn.DECLINED)}
+    gone = sum(1 for n in notes if n.get("dismissed"))
+    return (f"{len(imports)} import(s); {len(notes)} note(s) from {len(readers)} reader(s)"
+            + (f" ({len(changes)} suggested change(s), {done[rn.ACCEPTED]} accepted, "
+               f"{done[rn.DECLINED]} declined)" if changes else "")
+            + (f"; {gone} dismissed" if gone else ""))
+
+
+def _transcript_line(project) -> str:
+    """G.8: "transcripts: 2 part(s) brought in (1 with the ear checks on)"."""
+    try:
+        from src.data import transcript_import
+        stored = transcript_import.stored(project)
+    except Exception:
+        return ""
+    if not stored:
+        return ""
+    entries = [v for v in stored.values() if isinstance(v, dict)]
+    ear = sum(1 for v in entries if v.get("ear") is True)
+    have = {ch.id for _s, ms in project.iter_manuscripts() for ch in ms.chapters}
+    gone = sum(1 for k in stored if k not in have)
+    line = (f"transcripts: {len(entries)} part(s) brought in"
+            + (f" ({ear} with the ear checks on)" if ear else ""))
+    if gone:
+        line += f"; {gone} kept unread (a part no longer here)"
+    return line
+
+
+def _series_line(project) -> str:
+    """G.16: "book order: The Pier → Ash Road (2 in the series)" (kind.json's
+    ``book_order``, only once the writer sets one)."""
+    try:
+        from src.data import book_order
+        stored = book_order.stored(project)
+        order = book_order.order(project)
+    except Exception:
+        return ""
+    if not stored:
+        return ""
+    if not order:
+        return f"book order: {len(stored)} kept, fewer than two still here (not in use)"
+    line = (f"book order: {' → '.join(project.scope_label(s) for s in order)} "
+            f"({len(order)} in the series)")
+    gone = len(stored) - len(order)
+    if gone > 0:
+        line += f"; {gone} kept unread (a novella no longer here)"
+    return line
+
+
+def _quote_line(project) -> str:
+    """G.9: "quote states: 3 set (2 checked, 1 approved)" (the quote ledger's
+    states in kind.json, only once the writer sets one)."""
+    try:
+        from src.data import quote_ledger
+        stored = quote_ledger.states(project)
+    except Exception:
+        return ""
+    if not stored:
+        return ""
+    checked = sum(1 for v in stored.values() if v == quote_ledger.CHECKED)
+    return (f"quote states: {len(stored)} set ({checked} checked, "
+            f"{len(stored) - checked} approved)")
+
+
+def _reply_line(project) -> str:
+    """G.10: "right of reply: 3 requests for comment for 2 people;
+    corrections: 2 in 1 part" (People's Asked for comment in kind.json, an
+    article's Corrections in submission.json; only once used)."""
+    bits = []
+    try:
+        from src.data import right_of_reply
+        people, n = right_of_reply.counts(project)
+        if n:
+            bits.append(f"right of reply: {n} request{'s' if n != 1 else ''} for comment for "
+                        f"{people} {'person' if people == 1 else 'people'}")
+    except Exception:
+        pass
+    try:
+        from src.data import corrections
+        from src.data import submission_store as store
+        fixed = parts = 0
+        held = store.load(project).get(store.CHAPTERS)
+        for cid in held if isinstance(held, dict) else ():
+            k = len(corrections.parse(corrections.stored_text(project, cid)))
+            if k:
+                fixed, parts = fixed + k, parts + 1
+        if fixed:
+            bits.append(f"corrections: {fixed} in {parts} part{'s' if parts != 1 else ''}")
+    except Exception:
+        pass
+    return "; ".join(bits)
+
+
+def _variants_line(project) -> str:
+    """G.11: "title variants: one marked to use in 2 documents (Headline,
+    Standfirst)" (the ``"use"`` key in submission.json; only once marked)."""
+    try:
+        from src.ai import media_package as mp
+        from src.data import submission_store as store
+        data = store.load(project)
+    except Exception:
+        return ""
+    parts = list((data.get("manuscripts") or {}).values()) + \
+        list((data.get(store.CHAPTERS) or {}).values()
+             if isinstance(data.get(store.CHAPTERS), dict) else [])
+    marked = [k for part in parts if isinstance(part, dict)
+              for k, d in part.items() if isinstance(d, dict) and isinstance(d.get("use"), dict)]
+    if not marked:
+        return ""
+    names = ", ".join(dict.fromkeys(mp.label(k) for k in marked))
+    n = len(marked)
+    return f"title variants: one marked to use in {n} document{'s' if n != 1 else ''} ({names})"
+
+
+def _across_line(project) -> str:
+    """G.12: the model's notes across formats kept with the readiness
+    results, and the answers remembered (Not right, Meant, Not a spoiler)."""
+    try:
+        from src.data import readiness_state as rs
+        data = rs.load(project)
+    except Exception:
+        return ""
+    notes = 0
+    for per in (data.get("manuscripts") or {}).values() if isinstance(
+            data.get("manuscripts"), dict) else []:
+        for ch in ((per or {}).get("chapters") or {}).values() if isinstance(per, dict) else []:
+            for r in ((ch or {}).get("results") or {}).values() if isinstance(ch, dict) else []:
+                if isinstance(r, dict) and isinstance(r.get("notes"), list):
+                    notes += len(r["notes"])
+    d = data.get("dismissed") if isinstance(data.get("dismissed"), dict) else {}
+    answered = sum(1 for k in d if str(k).startswith(("across:", "pair:", "spoiler:")))
+    if not notes and not answered:
+        return ""
+    return (f"across formats: {notes} model note(s) kept with the results, "
+            f"{answered} answer(s) remembered")
+
+
+def _tests_line(project) -> str:
+    """C.1: the Tests tab's kept readings (a model's only, per chapter)."""
+    try:
+        from src.data import readiness_state as rs
+        part = rs.load(project).get("tests")
+    except Exception:
+        return ""
+    if not isinstance(part, dict):
+        return ""
+    every = [r for v in part.values() if isinstance(v, list) for r in v if isinstance(r, dict)]
+    # C.4: a scan's or the writer's score, kept only on Keep the score.
+    scores = [r for r in every if r.get("by") in ("scan", "you")]
+    readings = [r for r in every if r.get("by") not in ("scan", "you")]
+    if not every:
+        return ""
+    chapters = len([v for v in part.values() if isinstance(v, list) and v])
+    if not readings:
+        n = len(scores)
+        return (f"Tests tab: {n} score{'s' if n != 1 else ''} kept for {chapters} chapter(s) "
+                f"({', '.join(sorted({str(r.get('kind', '')) for r in scores}))})")
+    kinds = sorted({str(r.get("kind", "")) for r in readings})
+    models = {str(r.get("model", "")) for r in readings}
+    n = len(readings)
+    line = (f"Tests tab: {n} reading{'s' if n != 1 else ''} kept for {len(part)} chapter(s) "
+            f"({', '.join(kinds)}; {len(models)} model(s))")
+    if scores:
+        line += (f"; {len(scores)} score{'s' if len(scores) != 1 else ''} kept "
+                 f"({', '.join(sorted({str(r.get('kind', '')) for r in scores}))})")
+    return line
+
+
+def _interviews_line(project) -> str:
+    """C.2: the kept character interviews (per character, the newest 20)."""
+    try:
+        from src.data import readiness_state as rs
+        part = rs.load(project).get("interviews")
+    except Exception:
+        return ""
+    if not isinstance(part, dict):
+        return ""
+    kept = [i for v in part.values() if isinstance(v, list) for i in v if isinstance(i, dict)]
+    if not kept:
+        return ""
+    answers = sum(1 for i in kept for t in (i.get("turns") or [])
+                  if isinstance(t, dict) and t.get("answer"))
+    return (f"Interviews: {len(kept)} kept for {len(part)} character(s), "
+            f"{answers} answer(s)")
+
+
+def _emotion_line(project) -> str:
+    """C.3: the Critique's Emotion report ticked for this project (its arcs
+    are among the Tests tab's readings, kind "arc")."""
+    try:
+        from src.data import readiness_state as rs
+        on = rs.load(project).get("emotion_report") is True
+    except Exception:
+        return ""
+    return "Critique: the Emotion report is ticked" if on else ""
 
 
 def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
@@ -371,6 +642,81 @@ def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
         lines.append(f"{about.split(' ')[0]}: {_side_summary(name, raw)}"
                      + ("; from a newer app (read, never written)" if newer else ""))
     from src.models import project_kind as pk
+    pk.forget(project)
+    stored = pk.stored_manuscript_kinds(project)             # G.1: each manuscript's own kind
+    if stored:
+        shown = pk.manuscript_kinds(project)
+        line = ("manuscript kinds: " + ", ".join(
+            ("main" if scope is None else "1 novella") + " " + pk.label(k)
+            for scope, k in shown.items()) if shown else "manuscript kinds: none in use")
+        kept = len(stored) - len(shown)
+        if kept:
+            line += f"; {kept} kept unread (a newer app's kind, or a novella no longer here)"
+        lines.append(line)
+    from src.data import adapted_from                        # G.2: links between parts
+    links = adapted_from.stored(project)
+    if links:
+        n = sum(len(v) for v in links.values() if isinstance(v, dict))
+        live = adapted_from.all_links(project)
+        line = (f"adapted from: {len(live)} link(s) in use, "
+                f"{len({l.adaptation for l in live})} part(s) adapted")
+        if n - len(live) > 0:
+            line += f"; {n - len(live)} kept unread (a part no longer here)"
+        lines.append(line)
+    try:                                                     # G.13: whose lines the spoken voice reads
+        from src.data import runtime
+        who = runtime.load(project).get("voice_speaker")
+    except Exception:
+        who = None
+    if isinstance(who, str) and who.strip():
+        lines.append(f"voice: the spoken voice read for {who.strip().upper()}")
+    try:                                                     # G.6: the talk-time note's share
+        from src.data import runtime
+        share = runtime.load(project).get("talk_share")
+    except Exception:
+        share = None
+    if isinstance(share, (int, float)) and not isinstance(share, bool) and share:
+        lines.append(f"talk time: a note when one voice has over {int(share)}%")
+    try:                                                     # G.5: the pacing map's limit
+        from src.data import runtime
+        limits = runtime.load(project).get("pacing_limit")
+    except Exception:
+        limits = None
+    if isinstance(limits, dict):
+        for k, v in sorted(limits.items()):
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                lines.append(f"pacing map: a finding after {int(v)} s with nothing new "
+                             f"({pk.label(k) if k in pk.KINDS else k})")
+    line = _guest_line(project)                              # G.7: guest sheets
+    if line:
+        lines.append(line)
+    line = _across_line(project)                             # G.12: notes across formats
+    if line:
+        lines.append(line)
+    line = _transcript_line(project)                         # G.8: parts from a transcript
+    if line:
+        lines.append(line)
+    line = _series_line(project)                             # G.16: the series' book order
+    if line:
+        lines.append(line)
+    line = _quote_line(project)                              # G.9: the quote ledger's states
+    if line:
+        lines.append(line)
+    line = _reply_line(project)                              # G.10: right of reply, corrections
+    if line:
+        lines.append(line)
+    line = _variants_line(project)                           # G.11: the variant marked to use
+    if line:
+        lines.append(line)
+    line = _tests_line(project)                              # C.1: the Tests tab's readings
+    if line:
+        lines.append(line)
+    line = _interviews_line(project)                         # C.2: the kept interviews
+    if line:
+        lines.append(line)
+    line = _emotion_line(project)                            # C.3: the Emotion report's tick
+    if line:
+        lines.append(line)
     kind = pk.stored_kind(project)
     if kind:
         lines.insert(0, f"kind: {pk.label(kind) if kind in pk.KINDS else kind + ' (from a newer app)'}"
@@ -404,6 +750,40 @@ def _load_critique_history(project):
 STORE_DIRS = (Path.home() / ".creativeos", Path.home() / ".writer_platform")
 
 
+# K.1: the two settings files that hold keys. Only how many keys a file
+# holds is recorded (never a key), and whether they moved to the keychain.
+SETTINGS_FILES = ("config.json", "ai_config.json")
+
+
+def _key_counts(data: Dict[str, Any], path: Path) -> Dict[str, Any]:
+    from src.config import key_store
+    moved = data.get(key_store.MOVED)
+    if moved is None and path.name == "ai_config.json":
+        try:
+            cos = json.loads((path.parent.parent / ".creativeos" / "config.json")
+                             .read_text(encoding="utf-8"))
+            moved = cos.get(key_store.MOVED)
+        except Exception:
+            moved = None
+    backups = sorted(q.name for q in path.parent.glob(f"{path.stem}{key_store.BACKUP_MARK}*"))
+    return {"keys_in_file": key_store.keys_in(data), "keys_moved": bool(moved),
+            "key_backups": backups}
+
+
+def store_notes(before: Dict[str, Any], after: Dict[str, Any]) -> List[str]:
+    """K.1: what is not a problem but worth a line: keys that moved to the
+    keychain, and the copy of the file kept beside it."""
+    notes = []
+    for name, was in before.items():
+        now = after.get(name) or {}
+        lost = int(was.get("keys_in_file", 0) or 0) - int(now.get("keys_in_file", 0) or 0)
+        if lost > 0 and now.get("keys_moved"):
+            new = sorted(set(now.get("key_backups", [])) - set(was.get("key_backups", [])))
+            notes.append(f"{name}: {lost} key(s) moved to the keychain"
+                         + (f" (the file as it was: {new[-1]}, beside it)" if new else ""))
+    return notes
+
+
 def stores() -> Dict[str, Any]:
     """Shape of every settings file and database the app keeps for the user:
     setting names and row counts only."""
@@ -421,6 +801,8 @@ def stores() -> Dict[str, Any]:
                     data = json.loads(p.read_text(encoding="utf-8"))
                     out[name] = {"kind": "json", "keys": sorted(_keys(data)),
                                  "items": len(data) if isinstance(data, (list, dict)) else 1}
+                    if isinstance(data, dict) and p.name in SETTINGS_FILES:
+                        out[name].update(_key_counts(data, p))
                 except Exception as e:
                     out[name] = {"kind": "unreadable", "error": str(e)[:80]}
             elif p.suffix == ".db":
@@ -446,6 +828,10 @@ def compare_stores(before: Dict[str, Any], after: Dict[str, Any]) -> List[str]:
         elif now["kind"] == "unreadable" and was["kind"] != "unreadable":
             problems.append(f"{name} can no longer be read")
         elif was["kind"] == "json" and now["kind"] == "json":
+            gone = int(was.get("keys_in_file", 0) or 0) - int(now.get("keys_in_file", 0) or 0)
+            if gone > 0 and not now.get("keys_moved"):
+                problems.append(f"{name}: {gone} key(s) gone from the file and not moved "
+                                "to the keychain")
             lost = sorted(set(was["keys"]) - set(now["keys"]))
             if lost:
                 problems.append(f"{name} lost {len(lost)} setting(s): {lost[:6]}")
@@ -471,7 +857,10 @@ def main(argv: List[str]) -> int:
         print(f"Recorded {len(data)} store(s) to {argv[1]}")
         return 0
     if argv[0] == "--stores-compare" and len(argv) == 2:
-        problems = compare_stores(json.loads(Path(argv[1]).read_text(encoding="utf-8")), stores())
+        before, after = json.loads(Path(argv[1]).read_text(encoding="utf-8")), stores()
+        problems = compare_stores(before, after)
+        for n in store_notes(before, after):
+            print(f"  {n}")
         for p in problems:
             print(f"  PROBLEM: {p}")
         print("RESULT: " + ("stores intact" if not problems else f"{len(problems)} problem(s)"))

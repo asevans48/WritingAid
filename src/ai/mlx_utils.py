@@ -11,9 +11,14 @@ Also home to the shared local-model plumbing every loader uses:
     new one loads, ``mlx_vlm`` fallback, and a size check.
   * ``MLX_GENERATE_LOCK`` — MLX generation isn't thread-safe; concurrent
     callers (chat, critique, summariser) take turns.
+  * ``device_lock`` (M.1) — one on-device model on this computer: a load
+    takes the file lock shared with the scripts (waiting if another program
+    has it), and lets go when nothing is loaded any more, or after being
+    idle while another program waits.
 """
 
 import gc
+import json
 import importlib.metadata
 import platform
 import re
@@ -22,6 +27,8 @@ import threading
 import weakref
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
+
+from src.ai import device_lock
 
 
 def is_apple_silicon():
@@ -229,8 +236,35 @@ def check_model_fits(model_id: str) -> str:
 
 # Serialises loads so two features can't load the same 20 GB twice.
 _LOAD_LOCK = threading.RLock()
+
+
+class _UseLock:
+    """An RLock that also tells ``device_lock`` the model is in use (so an
+    idle unload never comes in the middle of a run of requests)."""
+
+    def __init__(self) -> None:
+        self._lock = threading.RLock()
+
+    def acquire(self, blocking: bool = True, timeout: float = -1) -> bool:
+        got = self._lock.acquire(blocking, timeout)
+        if got:
+            device_lock.touch()
+        return got
+
+    def release(self) -> None:
+        device_lock.touch()
+        self._lock.release()
+
+    def __enter__(self):
+        self.acquire()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.release()
+
+
 # MLX generation isn't thread-safe.
-MLX_GENERATE_LOCK = threading.RLock()
+MLX_GENERATE_LOCK = _UseLock()
 # Models still alive anywhere in the process (model_id → (ref, tokenizer)).
 _live_models: Dict[str, Tuple[Any, Any]] = {}
 # Keep at most this share of RAM in model weights; Metal aborts the whole
@@ -256,6 +290,46 @@ def release_mlx_memory() -> None:
         pass
 
 
+_MISTRAL_TYPES = ("mistral", "mistral3", "voxtral", "ministral", "pixtral")
+
+
+def _local_config(model_id: str) -> Optional[Dict[str, Any]]:
+    """The model's config.json from its folder or the Hugging Face cache,
+    never from the network; None when not found or unreadable."""
+    try:
+        path = Path(model_id).expanduser()
+        if path.is_dir():
+            f = path / "config.json"
+        else:
+            from huggingface_hub import try_to_load_from_cache
+            found = try_to_load_from_cache(model_id, "config.json")
+            f = Path(found) if isinstance(found, str) else None
+        if f is None or not f.is_file():
+            return None
+        data = json.loads(f.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def mistral_tokenizer_fix(model_id: str) -> Dict[str, Any]:
+    """``{"fix_mistral_regex": True}`` for a Mistral-family model saved by a
+    transformers before 5 (Cydonia, Skyfall), whose tokenizer.json carries
+    the wrong split pattern transformers warns about; ``{}`` otherwise.
+    The fix changes very little (on 400,000 characters of the benchmark's
+    text, 106,830 tokens instead of 106,834; G.19) but it is the right
+    tokenization, and the warning goes."""
+    config = _local_config(model_id)
+    if not config or config.get("model_type") not in _MISTRAL_TYPES:
+        return {}
+    made = str(config.get("transformers_version") or "")
+    try:
+        major = int(made.split(".")[0])
+    except ValueError:
+        major = 0
+    return {} if major >= 5 else {"fix_mistral_regex": True}
+
+
 def _load_with_fallback(model_id: str) -> Tuple[Any, Any]:
     """(model, tokenizer) via mlx_lm, falling back to mlx_vlm for
     architectures or environments mlx_lm can't handle."""
@@ -269,6 +343,12 @@ def _load_with_fallback(model_id: str) -> Tuple[Any, Any]:
             f"installed. Install with:\n  pip install mlx-lm\n"
             f"On Apple Silicon, also: pip install mlx-vlm")
     try:
+        extra = mistral_tokenizer_fix(model_id)
+        if extra:
+            try:
+                return mlx_load(model_id, tokenizer_config=extra)
+            except TypeError:
+                pass                    # an mlx-lm or tokenizer without the flag
         return mlx_load(model_id)
     except Exception as e:
         msg = str(e).lower()
@@ -358,27 +438,88 @@ def load_mlx_model(model_id: str, *, use_slot: bool = True) -> Tuple[Any, Any]:
         loaded = _reuse_loaded(model_id, use_slot)
     if loaded is not None:
         return loaded
-    # Lock order is generate → load. Waiting here also keeps weights from
-    # being released under a generation that is still running.
-    with MLX_GENERATE_LOCK, _LOAD_LOCK:
-        loaded = _reuse_loaded(model_id, use_slot)
-        if loaded is not None:
-            return loaded
-        cache = get_mlx_cache()
-        warning = check_model_fits(model_id)
-        if warning:
-            print(f"[models] {warning}")
-        if use_slot and cache.is_loaded():
-            cache.unload()              # free the old model first
-        _make_room_for(model_id)
-        model, tokenizer = _load_with_fallback(model_id)
+    while True:
+        # One on-device model on this computer (M.1): wait for another
+        # program outside the in-process locks, so nothing here is blocked
+        # by the wait. If an idle unload let go in between, take it again.
+        device_lock.acquire()
+        # Lock order is generate → load. Waiting here also keeps weights from
+        # being released under a generation that is still running.
+        with MLX_GENERATE_LOCK, _LOAD_LOCK:
+            if device_lock.held():
+                return _load_holding_locks(model_id, use_slot)
+
+
+def _load_holding_locks(model_id: str, use_slot: bool) -> Tuple[Any, Any]:
+    loaded = _reuse_loaded(model_id, use_slot)
+    if loaded is not None:
+        return loaded
+    cache = get_mlx_cache()
+    warning = check_model_fits(model_id)
+    if warning:
+        print(f"[models] {warning}")
+    if use_slot and cache.is_loaded():
+        cache.unload()              # free the old model first
+    _make_room_for(model_id)
+    model, tokenizer = _load_with_fallback(model_id)
+    try:
+        _live_models[model_id] = (weakref.ref(model), tokenizer)
+    except TypeError:
+        pass
+    if use_slot:
+        cache.set_model(model_id, model, tokenizer)
+    return model, tokenizer
+
+
+def _anything_loaded() -> bool:
+    if get_mlx_cache().is_loaded():
+        return True
+    if not _other_live_models(""):
+        return False
+    gc.collect()                       # a model kept alive only by a cycle
+    return bool(_other_live_models(""))
+
+
+def _unload_everything() -> None:
+    """Every holder lets go of its on-device model (they reload on use)."""
+    victims = set(_other_live_models("").values())
+    cache = get_mlx_cache()
+    if cache.is_loaded():
+        victims.add(id(cache._model))
+        cache.unload()
+    for hook in list(_release_hooks):
         try:
-            _live_models[model_id] = (weakref.ref(model), tokenizer)
-        except TypeError:
-            pass
-        if use_slot:
-            cache.set_model(model_id, model, tokenizer)
-        return model, tokenizer
+            hook(victims)
+        except Exception as e:
+            print(f"[models] release hook failed: {e}")
+    release_mlx_memory()
+
+
+def _release_if_idle(unload: bool) -> bool:
+    """``device_lock``'s release callback: never waits (a request in hand or
+    a load going on means not idle)."""
+    if not MLX_GENERATE_LOCK._lock.acquire(blocking=False):
+        return False
+    try:
+        if not _LOAD_LOCK.acquire(blocking=False):
+            return False
+        try:
+            if unload and _anything_loaded():
+                print(f"[models] another program is waiting for the on-device model: "
+                      f"unloading it after {device_lock.IDLE_UNLOAD_S:.0f} s idle "
+                      f"(it loads again on the next use)")
+                _unload_everything()
+            if _anything_loaded():
+                return False
+            device_lock.release()
+            return True
+        finally:
+            _LOAD_LOCK.release()
+    finally:
+        MLX_GENERATE_LOCK._lock.release()
+
+
+device_lock.set_release_callback(_release_if_idle)
 
 
 class MLXModelCache:

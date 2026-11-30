@@ -1,0 +1,158 @@
+{
+ "about": "C.15 Hook and opening: short openings written for the test by the build session (29 Nov 2026), fourteen of fiction and two news stories, each marked by hand as an editor would read them: the sentence where something first happens (a line of dialogue, or an action that moves the scene; none where nothing does), the sentences before it that look back (backstory), and whether the lines catch a reader (a hook). The session knew the Opening pages scans' rules while writing them, so their figure is likely generous; the marks follow the editor's reading, not the rules (a look back in other words, a state that is not an action).",
+ "openings": [
+  {
+   "id": "ferry-late",
+   "kind": "novel",
+   "text": "The ferry was late, and the pier was empty except for Mara.\nShe had waited here every Thursday for eleven years. Years ago her brother had taken this same boat and not come back.\n\"You'll freeze,\" said a voice behind her.\nShe did not turn round.",
+   "first": "\"You'll freeze,\" said a voice",
+   "back": [
+    "She had waited here every Thursday",
+    "Years ago her brother"
+   ],
+   "hook": true
+  },
+  {
+   "id": "mill-burned",
+   "kind": "novel",
+   "text": "The mill stood at the bottom of the valley, roofless and black.\nThree winters before, it had burned in a single night, and the Hallorans had left the valley the next spring. The village still talked of the smoke.\nTom kicked open the gate and walked in.",
+   "first": "Tom kicked open the gate",
+   "back": [
+    "Three winters before, it had burned",
+    "The village still talked"
+   ],
+   "hook": true
+  },
+  {
+   "id": "kitchen-morning",
+   "kind": "novel",
+   "text": "It was a Tuesday in March. The kitchen was warm and smelled of toast. Outside the rain fell steadily on the garden, as it often did in March.\nEllen was forty-two. She was a teacher at the primary school in the village, and she liked her work. Her husband was an engineer.\nThe kettle was on the stove. The cat was asleep on the chair.",
+   "first": null,
+   "back": [],
+   "hook": false
+  },
+  {
+   "id": "letter-drawer",
+   "kind": "novel",
+   "text": "The letter was in the bottom drawer, under the tea towels, where nobody would ever look.\nJonah found it on the day of the funeral.\nIt was addressed to him, in his father's hand, and it had never been opened.",
+   "first": "Jonah found it on the day",
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "knock-midnight",
+   "kind": "novel",
+   "text": "At midnight someone knocked three times on the cottage door.\nNell sat up in bed. Nobody came to the cottage after dark. Nobody had come at all since the winter her mother died.",
+   "first": "At midnight someone knocked",
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "grandfather-war",
+   "kind": "novel",
+   "text": "My grandfather used to say that the sea keeps what it is given.\nHe had been a fisherman all his life, and his father before him. When I was a girl I would sit on the harbour wall and watch him mend the nets. He had lost two brothers to the water and never once spoken their names.\nNow the boat is mine, and this morning I took her out alone.",
+   "first": "Now the boat is mine, and this morning I took her out",
+   "back": [
+    "My grandfather used to say",
+    "He had been a fisherman",
+    "When I was a girl I would sit",
+    "He had lost two brothers"
+   ],
+   "hook": true
+  },
+  {
+   "id": "station-wait",
+   "kind": "novel",
+   "text": "\"Is this the last train?\" the woman asked.\nThe porter shrugged. Snow was coming down hard on the tracks.",
+   "first": "\"Is this the last train?\"",
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "landscape",
+   "kind": "novel",
+   "text": "The hills rolled away to the south in long green waves, broken here and there by a line of hawthorn or a grey stone wall. Sheep grazed on the lower slopes. Above them the sky was pale and wide, and a few clouds drifted east.\nThe farm sat in a fold of the land, sheltered from the wind. It was an old farm, with a slate roof and thick walls, and it had belonged to the same family for two hundred years.",
+   "first": null,
+   "back": [],
+   "hook": false
+  },
+  {
+   "id": "the-gun",
+   "kind": "novel",
+   "text": "Mara put the gun on the table between them.\n\"Now,\" she said. \"Tell me again where you were on Friday.\"",
+   "first": "Mara put the gun on the table",
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "childhood-house",
+   "kind": "novel",
+   "text": "We lived in the yellow house on Lark Street until I was nine.\nBack then the street had a bakery at one end and a chapel at the other, and my mother knew everyone between them. She had grown up three doors down. In those days nobody locked a door.\nThe house is gone now. I drove past it yesterday and there is a car park where the kitchen was.",
+   "first": "I drove past it yesterday",
+   "back": [
+    "We lived in the yellow house",
+    "Back then the street had a bakery",
+    "She had grown up three doors down",
+    "In those days nobody locked"
+   ],
+   "hook": false
+  },
+  {
+   "id": "storm-boat",
+   "kind": "novel",
+   "text": "The wave hit the boat side on and threw Jonah against the rail.\nHe grabbed the rope and held. Water poured over the deck.",
+   "first": "The wave hit the boat side on",
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "resume",
+   "kind": "novel",
+   "text": "Daniel Price was born in Leeds in 1961. He had studied law at Durham and worked for a firm in Manchester for twenty years before he moved to the coast. He had married twice. He had one daughter, who lived in Canada.\nHe was sixty-three and he liked walking.",
+   "first": null,
+   "back": [
+    "He had studied law at Durham",
+    "He had married twice"
+   ],
+   "hook": false
+  },
+  {
+   "id": "missing-girl",
+   "kind": "novel",
+   "text": "On the morning the Carter girl went missing, the tide was the lowest it had been in fifty years.\nEveryone in the village remembers that. They remember the boats lying on their sides in the mud, and the smell, and the silence of the gulls.",
+   "first": null,
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "council-vote",
+   "kind": "journalism",
+   "text": "The council voted last night to close the Harbour Road library, ending a ninety-year service to the town.\nThe library opened in 1934 with money raised by the fishermen's union. For decades it was the only place in town with a public telephone.\n\"We were never asked,\" said Joan Tully, who has used it since she was six.",
+   "first": "The council voted last night to close",
+   "back": [
+    "The library opened in 1934",
+    "For decades it was the only place"
+   ],
+   "hook": true
+  },
+  {
+   "id": "bridge-report",
+   "kind": "journalism",
+   "text": "Repairs to the Dunmore bridge will cost twice what was promised, according to figures seen by this paper.\nWhen the work was approved two years ago, the county said it would cost four million pounds.",
+   "first": "Repairs to the Dunmore bridge will cost",
+   "back": [],
+   "hook": true
+  },
+  {
+   "id": "dream-opening",
+   "kind": "novel",
+   "text": "In the dream she was always running, and the corridor never ended.\nShe had dreamed it since she was small. Her mother used to sit on the end of the bed until it passed.\nTonight she woke with her heart going and the window open, though she had shut it.",
+   "first": "Tonight she woke with her heart going",
+   "back": [
+    "She had dreamed it since she was small",
+    "Her mother used to sit"
+   ],
+   "hook": true
+  }
+ ]
+}

@@ -76,7 +76,12 @@ def where(project: Any) -> str:
     """Where the drafts are kept, in words for the writer."""
     p = path_for(project)
     if getattr(project, "project_path", ""):
-        return f"“{p.name}”, beside the project file (never in the manuscript)"
+        try:                                     # G.10: in the kind's words (F.15)
+            from src.models import project_kind as pk
+            where = pk.say(project, "never in the manuscript")
+        except Exception:
+            where = "never in the manuscript"
+        return f"“{p.name}”, beside the project file ({where})"
     return f"“{p.name}” in the app's own folder until the project is saved"
 
 
@@ -238,6 +243,15 @@ def put_draft(project: Any, scope: Optional[str], kind: str, new_text: str,
     return out
 
 
+def keep_version(project: Any, scope: Optional[str], kind: str) -> bool:
+    """Keep the current text in the document's earlier versions, as it is
+    (G.7: before a guest is taken off the sheet). Nothing else changes."""
+    def change(data):
+        d = _doc(data, scope, kind)
+        _keep(d, "")
+    return update(project, change)
+
+
 def set_text(project: Any, scope: Optional[str], kind: str, new_text: str) -> bool:
     """The writer's edit. Stored as typed; nothing else changes."""
     def change(data):
@@ -253,6 +267,23 @@ def set_to(project: Any, scope: Optional[str], to: Optional[Dict[str, str]]) -> 
     older app does not know the key and leaves it alone."""
     def change(data):
         _doc(data, scope, "query")["to"] = dict(to or {})
+    return update(project, change)
+
+
+def set_use(project: Any, scope: Optional[str], kind: str, use: Dict[str, Any],
+            text: Optional[str] = None) -> bool:
+    """G.11: which variant of a headline, standfirst or title the writer
+    marked to use (``{"text", "n"}``), stored in the document's entry only
+    when the writer marks one. ``text``: the document's text to store with
+    it (the writer's latest typing, or a new variant added), as an edit.
+    An older app does not know the key and leaves it alone."""
+    def change(data):
+        d = _doc(data, scope, kind)
+        if text is not None and text != d.get("text"):
+            d["text"] = text
+            d.setdefault("generated", "")
+            d.setdefault("source", "writer")
+        d["use"] = dict(use)
     return update(project, change)
 
 

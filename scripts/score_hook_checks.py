@@ -11,6 +11,11 @@ pace. A flag is **right** when the script's mark says the problem is there
 holds one of the marked flat snippets), **wrong** otherwise. A part marked
 ``null`` (no promise to keep, no next or previous part) is not scored.
 
+**The pacing map** (G.5, ``score_pacing``) is scored on its own marked
+scripts, ``benchmark/spoken/pacing.json`` (videos and podcast episodes, at
+the kinds' limits to start): a finding is right when its stretch holds a
+marked ``still`` snippet. Its row ends the table.
+
 The target (decision 3): at least 4 in 5 flags right. A flag that meets it
 is shown as a problem in the report (``hook_retention.SCORES``); the others
 as a measure only. Nothing is written; no project or store is touched.
@@ -18,7 +23,12 @@ as a measure only. Nothing is written; no project or store is touched.
 **The model's judgement** of the hook and the promise (``--model``) asks the
 Critique's model (``task_llm.build_critique_llm``) once per script and
 scores its HOOK and KEPT answers against the same marks. It loads a model:
-**to run with the app closed**, by the writer, never from a test.
+run by the writer, never from a test.
+
+One model at a time (M.1): an on-device model is used by one program
+at a time, so with the app (or another script) using it the run waits for
+the model, saying once who has it; ``--no-wait`` stops instead. A model on
+a server or in the cloud never waits. Never alongside the tests.
 """
 
 from __future__ import annotations
@@ -34,6 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 BENCH = ROOT / "benchmark" / "spoken" / "hooks.json"
+PACING = ROOT / "benchmark" / "spoken" / "pacing.json"        # G.5: the pacing map
 TARGET = 0.8
 
 # flag → (the mark it is judged by, the mark's value that makes the flag right)
@@ -101,6 +112,58 @@ def score(data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     return {"scripts": len(data["scripts"]), "spoken_words": words, "flags": rows}
 
 
+def score_pacing(data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """G.5: the pacing map's findings on ``benchmark/spoken/pacing.json``. A
+    finding (a stretch over the kind's limit with nothing new, or the one
+    for a script with no marks) is right when its stretch holds a marked
+    ``still`` snippet, wrong otherwise; found is the marked snippets hit."""
+    from src.ai import hook_retention as hr
+    from src.data import pacing_map as pm
+    data = data or json.loads(PACING.read_text(encoding="utf-8"))
+    row = {"right": 0, "wrong": 0, "marked": 0, "found": 0, "wrong_examples": [],
+           "kinds": {}}
+    for sc in data["scripts"]:
+        p = SimpleNamespace(project_kind=sc["kind"],
+                            characters=[SimpleNamespace(name=n) for n in data.get("speakers", [])])
+        assert hr.pace(p) == int(data.get("pace") or 150), "the set is timed at its own pace"
+        m = pm.build(p, sc["text"])
+        spoken = hr.heard(p, sc["text"])
+        snippets = [" ".join(s.split()) for s in sc["marks"].get("still") or []]
+        row["marked"] += len(snippets)
+        per = row["kinds"].setdefault(sc["kind"], {"right": 0, "wrong": 0})
+        hit = set()
+        for st in m.still:
+            inside = _spoken_words_range(spoken, st.first_word, st.last_word)
+            which = [s for s in snippets if s in inside]
+            if which:
+                row["right"] += 1
+                per["right"] += 1
+                hit.update(which)
+            else:
+                row["wrong"] += 1
+                per["wrong"] += 1
+                row["wrong_examples"].append(f"{sc['id']} at {hr.fmt(st.start)}")
+        row["found"] += len(hit)
+    made = row["right"] + row["wrong"]
+    row["precision"] = row["right"] / made if made else None
+    row["recall"] = row["found"] / row["marked"] if row["marked"] else None
+    row["meets"] = row["precision"] is not None and row["precision"] >= TARGET
+    row["scripts"] = len(data["scripts"])
+    return row
+
+
+def pacing_line(r: Dict[str, Any]) -> str:
+    """The pacing map's row, in the table's form."""
+    from src.ai.hook_retention import FLAG_LABELS
+
+    def pct(x):
+        return "—" if x is None else f"{x:.0%}"
+    return (f"| {FLAG_LABELS['still']} ({r['scripts']} marked scripts of their own) | "
+            f"{pct(r['precision'])} ({r['right']} of {r['right'] + r['wrong']}) | "
+            f"{pct(r['recall'])} ({r['found']} of {r['marked']}) | "
+            f"{'meets' if r['meets'] else 'below'} |")
+
+
 def table(res: Dict[str, Any]) -> str:
     from src.ai.hook_retention import FLAG_LABELS
 
@@ -112,6 +175,8 @@ def table(res: Dict[str, Any]) -> str:
         lines.append(f"| {FLAG_LABELS[k]} | {pct(r['precision'])} ({r['right']} of "
                      f"{r['right'] + r['wrong']}) | {pct(r['recall'])} ({r['found']} of "
                      f"{r['marked']}) | {'meets' if r['meets'] else 'below'} |")
+    if res.get("pacing"):                                   # G.5
+        lines.append(pacing_line(res["pacing"]))
     return "\n".join(lines)
 
 
@@ -141,14 +206,27 @@ def main(argv: List[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--json", action="store_true", help="print the numbers as JSON")
     ap.add_argument("--model", action="store_true",
-                    help="also score the model's judgement (loads a model: run with the app closed)")
+                    help="also score the model's judgement (loads a model; waits for it "
+                         "when another program is using it)")
+    ap.add_argument("--no-wait", action="store_true",
+                    help="with --model: stop instead of waiting when another program "
+                         "is using the on-device model")
     args = ap.parse_args(argv)
+    if args.model:
+        from src.ai import device_lock
+        busy = device_lock.script_setup(args.no_wait)
+        if busy:
+            print(busy)
+            return device_lock.NO_WAIT_EXIT
     res = score()
+    res["pacing"] = score_pacing()                           # G.5: the pacing map
     print(json.dumps(res, indent=1) if args.json else table(res))
     if not args.json:
         for k, r in res["flags"].items():
             if r["wrong_examples"]:
                 print(f"  wrong {k}: " + "; ".join(r["wrong_examples"]))
+        if res["pacing"]["wrong_examples"]:
+            print("  wrong still: " + "; ".join(res["pacing"]["wrong_examples"]))
     if args.model:
         from src.ai import task_llm
         llm = task_llm.build_critique_llm()

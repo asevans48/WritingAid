@@ -248,6 +248,11 @@ class RephraseTab:
             self.win.set_rate_tip(self.key, RATE_TIP + (
                 f"\nLearned from rewrites you rated, {learned}." if learned else ""))
             self._update_summary()                       # who was detected
+            from src.ai.format_voice import note         # G.13: which voice, when several
+            which = note(getattr(d, "_writer_voice", None))
+            if which:
+                import html
+                self.win.set_status(self.key, html.escape(which))
             self.win.replace_versions(self.key, versions)
         except Exception as e:          # an exception escaping a slot aborts PyQt6
             print(f"[improve] could not show the rephrase options: {e}")

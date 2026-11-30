@@ -1,0 +1,200 @@
+{
+ "date": "2026-11-29",
+ "rounds": 5,
+ "passages": 3,
+ "languagetool": true,
+ "ngrams": true,
+ "story_cases": 4,
+ "rules": {
+  "by_kind": {
+   "punctuation": {
+    "caught": 3,
+    "missed": 0,
+    "examples": []
+   },
+   "agreement": {
+    "caught": 3,
+    "missed": 0,
+    "examples": []
+   },
+   "harder_confusion": {
+    "caught": 0,
+    "missed": 3,
+    "examples": [
+     "his \u2192 he's",
+     "of \u2192 off",
+     "from \u2192 form"
+    ]
+   },
+   "repeated_word": {
+    "caught": 3,
+    "missed": 0,
+    "examples": []
+   },
+   "spelling": {
+    "caught": 3,
+    "missed": 0,
+    "examples": []
+   },
+   "missing_word": {
+    "caught": 1,
+    "missed": 2,
+    "examples": [
+     "\u201cthe\u201d dropped",
+     "\u201cthe\u201d dropped"
+    ]
+   },
+   "confused_word": {
+    "caught": 3,
+    "missed": 0,
+    "examples": []
+   }
+  },
+  "caught": 16,
+  "missed": 5,
+  "wrong_per_1000": 0.99,
+  "clean_per_1000": 0.99,
+  "clean_examples": [
+   "\u201cOldring\u201d (a rule: Possible misspelling.)"
+  ]
+ },
+ "cross": {
+  "rules": {
+   "planted": 11,
+   "readable": 9,
+   "found": 8,
+   "flags": 8,
+   "right": 8,
+   "controls": 4,
+   "control_flags": 0,
+   "missed": [
+    "weekday (the day of the auction)"
+   ],
+   "wrong": [],
+   "words": 74,
+   "clean_per_1000": 0.0
+  },
+  "scores_in_code": {
+   "right": 8,
+   "flags": 8,
+   "readable": 9,
+   "found": 8,
+   "control_flags": 0
+  },
+  "model": {
+   "planted": 11,
+   "caught": 6,
+   "controls": 4,
+   "control_notes": 0,
+   "other_notes": 4,
+   "missed": [
+    "month (the month of the flood)",
+    "dawn (the time the storm broke)",
+    "weekday (the day of the auction)",
+    "vell (the captain's name spelt differently)",
+    "greywater (the town's name spelt differently)"
+   ],
+   "wrong": [],
+   "could_not_read": 0
+  },
+  "spoiler": {
+   "planted": 2,
+   "caught": 0,
+   "controls": 2,
+   "control_notes": 0,
+   "missed": [
+    "daughter (the reveal, out two months early)",
+    "daughter-plain (the reveal, out two weeks early)"
+   ],
+   "wrong": [],
+   "facts": 26
+  }
+ },
+ "model_name": "mlx-community/Cydonia-24B-v3.1-4bit",
+ "model": {
+  "editor": {
+   "caught": 3,
+   "missed": 1,
+   "missed_cases": [
+    "head-hop (the bailiff's private thoughts inside Ilse's scene)"
+   ],
+   "in_letter": 4,
+   "flawed": 4,
+   "control_findings": 3,
+   "control_cases": [
+    "ok-paid: 3"
+   ],
+   "letters_unreadable": 0
+  },
+  "story": {
+   "caught": 2,
+   "missed": 1,
+   "missed_cases": [
+    "letter (ability contradicted)"
+   ],
+   "controls": 1,
+   "false_findings": 4,
+   "false_cases": [
+    "ok-learned: \u201cAll that summer Tobias taught Mara to swim in the shallows b\u201d"
+   ],
+   "other_findings": 2,
+   "could_not_read": 0,
+   "facts": 47
+  },
+  "errors": {
+   "by_kind": {
+    "punctuation": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "agreement": {
+     "caught": 2,
+     "missed": 1,
+     "examples": [
+      "I am \u2192 I is"
+     ]
+    },
+    "harder_confusion": {
+     "caught": 1,
+     "missed": 2,
+     "examples": [
+      "of \u2192 off",
+      "from \u2192 form"
+     ]
+    },
+    "repeated_word": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "spelling": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    },
+    "missing_word": {
+     "caught": 0,
+     "missed": 3,
+     "examples": [
+      "\u201cthe\u201d dropped",
+      "\u201cthe\u201d dropped",
+      "\u201cto\u201d dropped"
+     ]
+    },
+    "confused_word": {
+     "caught": 3,
+     "missed": 0,
+     "examples": []
+    }
+   },
+   "caught": 15,
+   "missed": 6,
+   "wrong_per_1000": 0.0,
+   "clean_per_1000": 0.99,
+   "clean_examples": [
+    "\u201cOldring\u201d (a rule the model kept: Possible misspelling.)"
+   ]
+  }
+ }
+}

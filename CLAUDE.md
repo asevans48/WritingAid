@@ -1,0 +1,142 @@
+# WritingAid: instructions for a build session
+
+WritingAid is a PyQt6 writing app. It is built piece by piece from the plan
+in [docs/publishing/](docs/publishing/). This file is what every session
+needs before it starts; the plan's own files hold the detail.
+
+## What to do
+
+1. Read [docs/publishing/README.md](docs/publishing/README.md): *How to
+   work through this plan* and *Rules every piece follows*.
+2. Do **one piece**: the one the writer names, or the next unticked one in
+   [What is left to build](docs/publishing/README.md#what-is-left-to-build-no-server-needed).
+   Its brief is in `docs/publishing/pieces/`. Read the brief, its *Code to
+   read first*, and the *Outcome* of each piece it depends on.
+3. Finish as the brief's *When you finish* says, then stop. Do not start
+   the next piece.
+
+**Not to be built yet:** the five pieces that need the remote server
+(8.1b the job queue, P.7 the reader's eye, 8.3 server prompts, C.10
+relationships across the book, L.5 read once, used by all), and any try against the writer's own
+model server.
+
+## Never
+
+- **Never commit, stage, stash, reset or otherwise change git state.** The
+  writer commits. `git diff --cached` is empty when a session ends. The
+  working tree holds many rounds of uncommitted work: never use git to
+  undo an edit; change the file back by hand.
+- **Never start the app** (`main.py`). Screens are checked with the
+  harness and the tests.
+- **Never write to the writer's projects, `~/.creativeos` or
+  `~/.writer_platform`.** Reading them is fine. Never change the writer's
+  model settings file. Never touch the real keychain.
+- **Never run a real model alongside the tests, or two at once.** The
+  writer allows local-model measurement runs without asking (28 Nov), one
+  at a time; since M.1 a run waits for the on-device model's lock, so the
+  app need not be closed. Tests use fake models.
+- **Never build a full `SettingsDialog` in a test.**
+- **Never remove a feature** (rule 11). An older way in stays as a
+  shortcut.
+- **Never tick a box in sections 1 to 3 of the checklist.** Those are the
+  writer's. Record an answer the writer gives in italics under its item.
+
+## Commands
+
+- **Full suite** (once at the end; only the piece's own tests while
+  working):
+  `HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen venv/bin/python -m pytest -q -p no:cacheprovider`
+  The total is on the Tests line near the top of
+  [checklist.md](docs/publishing/checklist.md) (2,727 before phase G). A
+  test that fails once and passes alone is still a finding: say so and
+  find out why.
+- **Screens:** `venv/bin/python scripts/screen_harness.py --out DIR [screens]`
+  must end `RESULT: no problems`. Kinds: `scripts/kind_samples.py`,
+  `scripts/harness_kind_sweep.py`. Counts are compared with
+  `docs/publishing/screens_baseline.json`.
+- **Project safety:** `scripts/check_project_safety.py`.
+- **Before stopping:** no `pytest`, harness or LanguageTool process is
+  left running (`ps aux | grep -E "pytest|screen_harness|languagetool"`).
+  A LanguageTool server whose parent is the writer's own `main.py` is
+  theirs: leave it.
+
+## The rules that are broken most easily
+
+The README has all fifteen. These are the ones to keep in mind:
+
+- **2. Models are the writer's choice** in Settings, per task
+  (`model_for_*`, `src/ai/task_llm.py`; a task may use its own server).
+  Nothing is hard-wired. Every feature works with no model first.
+- **11. Backwards compatible.** A project from before the piece opens,
+  looks and saves unchanged; a Novel project's file byte for byte. New
+  data is written only when the writer uses the new thing. A test proves
+  it.
+- **12. Fits at 1024 × 600 and at 150% scaling.**
+- **13. No count rises** above `screens_baseline.json` for a Novel
+  without the writer's agreement. No new top-level tabs or screens.
+- **14. Files over 3,000 lines get call lines only**
+  (`manuscript_editor.py`, `main_window.py` among them). New code goes in
+  new, small modules.
+- **15. Nothing is overwritten or lost.** An unreadable file is not an
+  empty one. Deleting asks first.
+
+## The interface
+
+- The simplest thing that is clear. One coloured main button per screen.
+- **Narrow rows:** details wrap, titles elide, buttons get shorter words
+  before they wrap. No icon-only buttons; the full words head the
+  tooltip.
+- Words on screen follow the manuscript's kind (`project_kind.say`,
+  `word`; `src/ui/kind_words.py`). Never write "chapter", "novella",
+  "manuscript" or "book" straight into text another kind will see.
+- A model's judgement is shown as the model's, and is a note, not a flag,
+  until it is scored at four in five (decision 3; piece M.2).
+- Private details (how to reach a source, notes, anything off the record,
+  readers' names) never reach a model or an export.
+
+## PyQt traps already met here
+
+- **Stale wrappers:** do not use `isinstance` on an object Qt hands back.
+  Use `.inherits("QToolButton")` or `toolbar.widgetForAction(act)`.
+- **Tests drop the `QApplication`:** guard any message box or app-wide
+  event filter with `QApplication.instance()` and `sip.isdeleted(widget)`;
+  release filters when their owner goes.
+- **Background work** finishes after its window may have closed: check
+  before it lands (rule 15), and never let a test leave a worker running.
+- **Measuring a widget early:** `sizeHint()` before the widget is styled
+  caches a stale size (C.5 found button words cut this way); call
+  `ensurePolished()` first.
+- **Waiting on a background run:** never loop on `pgrep -f "<text>"` when
+  the loop's own command holds that text: it matches itself and never
+  ends. Wait on the task's notification or a PID.
+- **LanguageTool** starts a Java server: stop it when the test or script
+  ends.
+
+## When a piece is finished
+
+All in the same session (each brief's *When you finish* has the list):
+
+- the piece's tests, then the full suite once; the harness screenshots at
+  the four sizes;
+- the brief's **Outcome**: what was built, the names of new files and
+  functions, what was left out and why;
+- the **README tracker** ticked, with a note in the style of the entries
+  above it (`[~]` and why, if it could not finish);
+- **checklist.md:** a Round bullet in "Where things stand"; the Tests
+  line; a group of things to try in section 1, as tick boxes, before
+  "**Other formats (planned; nothing built)**"; a commit line at the end
+  of section 1; the tick in section 5; any question for the writer at the
+  end of section 3 (before "## 4."), each with a recommendation;
+- a line in *What has changed since this brief was written* of every
+  later brief whose assumptions the piece changed.
+
+**Questions for the writer.** Do not stop to ask about a small choice:
+build the recommended way, and put the question with its recommendation
+in section 3. Stop and ask only when a choice would remove a feature,
+raise a Novel's counts, change a stored format, or cannot be taken back.
+
+## Writing for the writer
+
+The writer reads the checklist and the Outcomes. Write plain sentences,
+name things as they appear on screen, give the figure when something was
+measured, and say plainly what was not done.

@@ -33,6 +33,8 @@ For each piece, in tracker order:
    written there is what gets built.
 2. **Start a fresh session** and say: *"Do the piece in
    docs/publishing/pieces/NN-….md. Read docs/publishing/README.md first."*
+   (Or: *"Do the next piece."* The next one is the first unticked line in
+   [What is left to build](#what-is-left-to-build-no-server-needed).)
 3. **The session ends with** the tests passing, screenshots for any piece with a
    screen, and the piece's *Outcome* section filled in: what was built, the
    names of new files and functions, and what was left out. Nothing is
@@ -68,7 +70,12 @@ For each piece, in tracker order:
 
 ### Who does what
 
-- **Opus implements.** The pieces are specified closely enough for it.
+- **Opus 5.5 implements** (the writer's choice, 28 November 2026): one piece per fresh
+  session, with no sub-agents. The pieces are specified closely enough for it.
+  The session's standing instructions are in [CLAUDE.md](../../CLAUDE.md) at
+  the top of the repository, which a session loads by itself: what never to
+  do, the commands, the traps already met, and what to update when a piece
+  is finished.
 - **Three design sessions carry the most risk:** [1.2a](pieces/13-1.2a-readiness-engine-design.md) (the engine every
   later piece builds on), [D.2a](pieces/45-D.2a-one-improve-window-design.md) (one window replacing three) and
   [8.1a](pieces/63-8.1a-job-queue-design.md) (the job queue). They write a design and no code. Review each
@@ -332,6 +339,711 @@ working path. Everything else can wait or be dropped.
 If the two books' voices are bleeding into each other's suggestions now, add
 V.1, V.2 and V.4.
 
+## What is left to build (no server needed)
+
+Written 28 November 2026. Everything here can be built without the remote
+server. Build in this order, one piece per session; tick here and in the
+[tracker](#tracker) as each is done.
+
+**First**
+1. [x] [G.1](pieces/90-G.1-a-kind-for-each-manuscript.md) A kind for each
+   manuscript (M). Built 28 Nov (round 40): the stopped session's code
+   reviewed and finished. Every later hybrid piece uses its lookup
+   (`project_kind.kind_of`, `as_manuscript`).
+2. [x] [S.1](pieces/109-S.1-small-changes-from-the-answers.md) Small changes
+   from the answers (M: twelve small things, each with its own test). Built
+   28 Nov (round 41): all twelve; comma and foreign-phrase figures in
+   `check_scores.md` and `miss_rates.md`.
+3. [x] [M.1](pieces/110-M.1-one-model-at-a-time.md) One model at a time (S).
+   Built 28 Nov (round 42): one lock for the on-device model on this
+   computer (`src/ai/device_lock.py`), shared by the app and the scripts.
+   No model measurement needs the app closed: a run waits for the model
+   (`--no-wait` stops instead); a model on a server never waits.
+4. [x] **Two model reruns** (done 28 Nov, round 42b: P.5 16 of 21, clean 2.98 per 1,000 with the model against 0.99 without; claims model 26%) (no brief; a short session, after M.1. *The
+   writer, 28 Nov: run the local models without asking, one at a time*;
+   never alongside the tests): `venv/bin/python
+   scripts/measure_misses.py --model --editor --limit 3 --cases 4` and
+   `venv/bin/python scripts/score_claims.py --model`. Write the figures to
+   `miss_rates.md` and the F.8 brief, and record them under P.5's and
+   F.8's items in the checklist's section 3.
+5. [x] [M.2](pieces/111-M.2-checks-scored-from-your-answers.md) Checks
+   scored from your answers (M). Before the pieces below, so their checks
+   and model notes are scored this way from the start. Built 28 Nov
+   (round 43): every answer counted per kind (and per model) in 4.3's
+   store; figures in Prose Profile ▸ Checks; Right · Not right on the
+   Hook and Claims reports' scored lines; Hard to say and Could be
+   misheard offered as trials in scripts.
+
+**Hybrid projects** (each needs G.1)
+6. [x] [G.2](pieces/91-G.2-adapted-from.md) Adapted from (M). Built 28 Nov
+   (round 44): a part is marked Adapted from parts of another manuscript
+   (the tree's chapter right-click ▸ Adapted from ▸, and the series page's
+   Status menu); a quiet note when a source changes, with Show what
+   changed and Mark as reviewed. Stored in `kind.json` (`"adapted_from"`).
+7. [x] [G.15](pieces/104-G.15-one-release-calendar.md) One release calendar (S).
+   Built 28 Nov (round 45): on the series page of a project with more
+   than one manuscript, **Show: This manuscript · Everything, by date**;
+   every part of every manuscript by publish date, What's next across
+   them, exports to CSV and `.ics` (titles only). Nothing new stored
+   (`src/data/release_calendar.py`, `src/ui/release_calendar_ui.py`).
+8. [x] [G.13](pieces/102-G.13-a-voice-for-each-format.md) A voice for each format (M).
+   Built 28 Nov (round 46): in a project whose manuscripts are of more
+   than one kind, the voice is read per kind (written, spoken, article;
+   `src/ai/format_voice.py`), and every "in my voice" action uses the
+   one of the manuscript it works on, saying which; Prose Profile ▸ Your
+   voice; a speaker's voice for scripts with two or more speakers
+   (`"voice_speaker"` in `kind.json`, only when chosen). One-kind
+   projects unchanged.
+9. [x] [G.12](pieces/101-G.12-one-canon-across-formats-and-the-spoiler-guard.md)
+   One canon across formats, and the spoiler guard (M; needs G.2).
+   Built 28 Nov (round 47): in a hybrid project each part's story read
+   also sees the other manuscripts' facts, and a contradiction with one
+   is a note with both places (`src/ai/canon_across.py`); a part is read
+   against the part it is adapted from without a model
+   (`src/utils/pair_checks.py`); the spoiler guard notes a part that gives
+   away what another manuscript tells later (`src/ai/spoiler_guard.py`).
+   All notes, never counted; under Continuity in the Critique
+   (`src/ui/canon_ui.py`). One-manuscript projects unchanged. Local model
+   (Cydonia, cross-format cases): 8 of 11 differences, 0 on retellings;
+   spoiler guard 0 of 2 (`miss_rates_cross_model_28nov.md`).
+10. [x] [G.14](pieces/103-G.14-start-an-adaptation.md) Start an adaptation
+    (M; needs G.2 and G.13). Built 28 Nov (round 48): a part's right-click
+    in the tree ▸ **Adapt into ▸** (each other manuscript, or ＋ New
+    manuscript… with a kind) makes a new, empty, planned part linked
+    Adapted from it, its plan the source's scenes (people, key lines, the
+    target length); **Draft it** asks the writer's model (Settings ▸
+    Per-Task Models ▸ Adaptation drafts, else the Writing model) for a
+    first draft in the new kind's form and voice, one section at a time,
+    shown until Accept or Discard (`src/ai/adaptation.py`,
+    `src/ui/adaptation_ui.py`). No new stored key: what is saved is the
+    new part, its plan and G.2's link; one new setting, `model_for_adaptation`.
+
+**Video and podcast**
+11. [x] [G.3](pieces/92-G.3-the-two-column-script-and-the-shot-list.md) The two-column script and the shot list (M).
+    Built 28 Nov (round 49): **Two columns…** in a Video series' 🎬 Cue
+    or speaker menu (the Insert tab's 📝 arrow, right-click ▸ More,
+    Ctrl+Shift+K) opens a read-only window, said beside shown with the
+    time down the side, click a row to go there, Copy and Export (Word,
+    HTML); two new cue words, `[TEXT: …]` and `[GFX: …]`; a **Shot list**
+    in the Video package and in Export Script's save box ("Word, also the
+    shot list"), a **Sound sheet** in the Podcast package. Nothing new
+    stored (`src/data/script_columns.py`, `src/ui/script_columns_ui.py`,
+    `src/export/two_column_export.py`).
+12. [x] [G.6](pieces/95-G.6-talk-time-and-breaks.md) Talk time and breaks (S).
+    Built 28 Nov (round 50): **Who speaks…** in a Podcast's 🎬 Cue or
+    speaker menu (and a Video series' with two voices or more): each
+    speaker's time and share in the part and across the season, Not
+    labelled for the rest, a note (never a flag) over a share the writer
+    sets (off to start; `"talk_share"` in `kind.json`, only when set);
+    talk time in the Podcast package's Speakers. Breaks take a length
+    (`[AD BREAK 60s]`, `[AD BREAK: sponsor, 1:30]`, a new `[BREAK: …]`),
+    shown beside the minutes ("+ 2 min of breaks") and listed with their
+    times in the Sound sheet and the show notes; a break with no length
+    counts nothing, as before (`src/data/talk_time.py`,
+    `src/ui/talk_time_ui.py`; the parser stays `script_marks`).
+13. [x] [G.4](pieces/93-G.4-teleprompter-and-captions.md) Teleprompter and captions (S).
+    Built 28 Nov (round 51): Export Script's and Export Transcript's save
+    box gains five types after its old ones: **Teleprompter** (.txt),
+    **Teleprompter, with [pause]** (.txt), **Teleprompter, full screen in
+    a browser** (.html, large type on black, a Show [pause] tick on the
+    page) and **Captions, estimated times** (.srt, .vtt; two lines of 42,
+    timed from the pace and the timed breaks, `script_marks.seconds_at`'s
+    figures). Only what is said, Say it as on the teleprompter, cues and
+    headings left out. Nothing new stored; no screen changed
+    (`src/data/prompter.py`, `src/export/prompter_export.py`). Not timed
+    from a narration: the audio export keeps no timings.
+14. [x] [G.5](pieces/94-G.5-the-pacing-map.md) The pacing map (S).
+    Built 28 Nov (round 52): in the Critique's Hook & Retention report,
+    each video's or episode's Pacing part gains **The pacing map**: a
+    strip along its minutes (a mark at each visual cue, or each change of
+    voice and music or sound cue, and each break; F.6's flat stretches
+    shaded under it), each stretch over the limit with nothing new as a
+    line with its ↗, one line for a script with no cues, and the marks as
+    a list. A measure (6 of 8 on new marked scripts,
+    `benchmark/spoken/pacing.json`), scored from your answers as
+    `hook:still`. The limit (video 45 s, podcast 3 min) in Prose Profile ▸
+    Length; stored only when changed (`"pacing_limit"` in `kind.json`)
+    (`src/data/pacing_map.py`, `src/ai/pacing_report.py`,
+    `src/ui/pacing_map_ui.py`).
+15. [x] [G.7](pieces/96-G.7-the-guest-sheet.md) The guest sheet (S).
+    Built 28 Nov (round 53): **Guest sheet** in a Podcast's or Video
+    series' package (one more document in its list; no new screen): the
+    guests from People / Characters (Guests ▾), for each an introduction
+    to read out, the questions in order with follow-ups (tick as asked,
+    drag or right-click to move) and Avoid; ✍ Fill in from their page and
+    the plan (no model) or ✍ Draft questions with the writer's model,
+    which is sent only the page and the plan (never notes, sources, F.9's
+    fields, Avoid; a planted marker tested); **Insert into the script**
+    puts `HOST: …` lines at the cursor in Write, replacing nothing; Copy,
+    Word and Markdown. Stored as the part's document in `submission.json`
+    (`podcast_guests` / `video_guests`, earlier versions kept)
+    (`src/data/guest_sheet.py`, `src/ai/guest_questions.py`,
+    `src/ui/guest_sheet_ui.py`).
+16. [x] [G.8](pieces/97-G.8-bring-in-a-transcript.md) Bring in a transcript (M).
+    Built 28 Nov (round 54): **＋ New episode from a transcript…** on a
+    Podcast or Video series manuscript's right-click in the tree (and its
+    parts'): an .srt, .vtt, text or Word file; a preview first (the
+    speakers, each matched to a known person, a new person or left as
+    written; the length; Times as a heading every 1 to 10 minutes or none;
+    what will be made; Cancel changes nothing); then a new part at the
+    end, its text put in through the editor, marked recorded, the ear
+    checks off for it to start (Style checks ▸ Check this transcript for
+    the ear too). A malformed file is refused in a sentence. Stored in
+    `kind.json` (`"transcripts"`) only once used (`src/data/transcript_import.py`,
+    `src/ui/transcript_ui.py`).
+
+**Articles**
+17. [x] [G.9](pieces/98-G.9-the-quote-ledger-and-the-fact-check-sheet.md) The quote ledger and the fact-check sheet (M).
+    Built 28 Nov (round 55): in a true story the Critique's Claims tab
+    gains **View: Claims · Quotes**; Quotes lists every quotation (curly,
+    straight, single, `>` block) with who said it (matched to People), its
+    source, the source's date, on the record or not, ↗ to it, and a state
+    the writer sets (Unchecked · Checked against the recording or notes ·
+    Approved by the speaker); no source, or a named person whose source is
+    off the record, first; "also in Part 3, worded differently". Export
+    the claims list… gains the **fact-check sheet** (Word, HTML, CSV;
+    public source details only). No model. The finder: 35 of 36 right,
+    the speaker 30 of 35 (`benchmark/nonfiction/quotes.json`). Stored in
+    `kind.json` (`"quote_states"`) only once set (`src/utils/quote_finder.py`,
+    `src/data/quote_ledger.py`, `src/ui/quote_ledger_ui.py`,
+    `src/export/fact_check_export.py`).
+18. [x] [G.10](pieces/99-G.10-right-of-reply-and-corrections.md) Right of reply and corrections (S).
+    Built 28 Nov (round 56): in a true story, a person's People page gains
+    **Asked for comment** (when, how (private), about what, the answer, a
+    tick **Say so in the article**); the Claims tab's view line gains
+    **Right of reply**, each allegation against a named person with "asked
+    12 Nov, no reply" or "not asked" (not asked first; a note), and the
+    ticked sentence offered with **Insert after this sentence** (through
+    the editor, never by itself). A published article part's package gains
+    **Corrections** (＋ Add a correction); Export Article prints them at the
+    end, newest first; the series page marks the part "Published · ✎ 2".
+    No model. Stored only once used: `kind.json` (`"people"` → `"asked"`)
+    and `submission.json` (`"article_corrections"`)
+    (`src/data/right_of_reply.py`, `src/data/corrections.py`,
+    `src/ui/asked_for_comment_ui.py`, `src/ui/right_of_reply_ui.py`,
+    `src/ui/corrections_ui.py`).
+19. [x] [G.11](pieces/100-G.11-title-variants-and-fit-to-length.md) Title variants and fit to length (S).
+    Built 28 Nov (round 57): the Article package's list starts with
+    **Headline** (one a line; it follows the part's title until changed),
+    the Standfirst gains **＋ Another standfirst**; under a Headline,
+    Standfirst, Title options, Thumbnail text or Episode title, **Which to
+    use**: each variant with ✓ on the one to use (**Use this**), its length
+    ("40 of about 60 characters") and whether the piece delivers it, no
+    model ("“Seven mistakes”: the text lists five"); **Use as the title**
+    renames the part through the tree; Export Article prints the marked
+    headline and standfirst; the Critique's model adds its view per
+    variant, a note scored through M.2. A part over its target shows
+    **Length: … over your target · Where to cut**: the sections, the
+    longest marked, **Tighten in Improve ↗** on each (nothing cut for the
+    writer). Stored only once a variant is marked: `"use"` in the
+    document's entry in `submission.json` (`src/data/title_variants.py`,
+    `src/data/fit_length.py`, `src/ui/title_variants_ui.py`).
+
+**Novels and every kind**
+20. [x] [G.16](pieces/105-G.16-series-tools-for-novels.md) Series tools for novels (M; needs G.12).
+    Built 28 Nov (round 58): **Order in the series…** on the tree's
+    right-click on a manuscript (two or more manuscripts) puts the books (or
+    seasons) in reading order; then a later book's chapter shows **From the
+    earlier books ▸** at the end of the Companion's Where you left off
+    (where each person was left, open threads, facts fixed so far; no
+    model), its package gains **Previously** (every earlier chapter's
+    summary in order without a model; a page of prose in the book's voice
+    with one, marked as a draft, kept with the package's drafts and their
+    versions), and the story read takes it against the earlier books' facts
+    (G.12's notes, **Across the books**, never counted). With no order
+    nothing changes. Stored in `kind.json` (`"book_order"`) only once set
+    (`src/data/book_order.py`, `src/ai/series_carry.py`,
+    `src/ai/series_recap.py`, `src/ui/book_order_ui.py`,
+    `src/ui/series_carry_ui.py`, `src/ui/series_recap_ui.py`).
+21. [x] [G.17](pieces/106-G.17-readers-comments.md) Readers' comments (M)
+    Built 28 Nov (round 59): **Import Readers' Comments…** (File, and a
+    link at the foot of the side panel's Feedback tab) brings a Word file's
+    comments and tracked changes, or a list of notes (.txt, .md, .csv),
+    into the open manuscript, for every kind. A preview first (each
+    reader, how many placed on their words, on their chapter, not placed,
+    the suggestions, how many brought in before); Cancel changes nothing;
+    the same file twice adds nothing. Feedback ▸ **Readers** (only once
+    something is brought in): each note with the reader's name, Go to,
+    Dismiss, a reader filter, Dismiss a reader's notes… (asks first, Undo,
+    Bring them back). Tracked changes are suggestions on the Companion's
+    Next fixes card, Accept or Decline one at a time; the import never
+    changes the text. No model; readers' names stay in
+    `<project>.readers.json`, only once something is brought in
+    (`src/data/reader_import.py`, `src/data/reader_notes.py`,
+    `src/ui/readers_ui.py`; `docx_import.review_marks`). No count rises.
+22. [x] [G.18](pieces/107-G.18-callbacks.md) Callbacks (S)
+    Built 28 Nov (round 60): **Said before ▸** at the end of the
+    Companion's Where you left off, on a part with earlier parts (a
+    Novel's only in a later book of a series): the earlier parts that
+    mention the same people, places or topics (by order, and by date where
+    set; never a later part), each with its date and sentence, **Open**
+    and **Insert a callback** (a bracketed reminder at the cursor, through
+    the editor, nothing replaced); the promises not yet returned to (the
+    plain phrases, no model; with the writer's model, its notes with
+    Right · Not right, scored as `model:promise|<model>`). A video's
+    Description and an episode's Show notes gain **Mentioned** with the
+    earlier parts' links. Nothing new stored (`src/ai/callbacks.py`, its
+    `promise_phrases()` for C.18; `src/ui/callbacks_ui.py`). No count
+    rises.
+
+**Characters** (added 28 Nov at the writer's request; decision 21; before the sweep so it covers them)
+22a. [x] [C.1](pieces/113-C.1-the-tests-tab-emotion-personality-and-voice.md) The Tests tab: emotion, personality and voice (M; a model adds to it). Adds Skyfall to the download list and the prompts module
+    Built 28 Nov (round 61): Write ▸ **Tests**, a fifth ribbon tab after Draft
+    (inner tabs 4 → 5, as agreed): 🎭 Emotion, 🧠 Personality, 🗣 Voice ▾ (Lines
+    out of voice, Test an emotion ▸ a character ▸ an emotion or A situation…),
+    🎤 Interview ▾ (greyed, C.2), and Model: <short name> ⇄ Change… (the
+    downloaded models and task servers for this session; Use for Character
+    tasks saves `model_for_character` only). Results under a **Tests** heading
+    at the top of Details, newest first, with Go to, Right · Not right per model
+    (the scan's under `scan`), Sounds like them · Doesn't, Copy and Keep (the
+    character's notes only). Without a model: the emotion scan (20 of 34 right
+    on `benchmark/characters/emotion.json`; Cydonia 24B 30 of 34), your notes and their lines'
+    measures, the voice scan, "needs a model"; a failed or slow model gives
+    the same with one sentence why (T1 to T11). Skyfall 31B v4.2 in the download
+    list. A model's readings only in `<project>.readiness.json` ▸ `"tests"`
+    (`src/ai/character_prompts.py`, `src/ai/character_tests.py`,
+    `src/ui/tests_tab.py`, `src/ui/tests_cards.py`; `scripts/score_emotion.py`,
+    `docs/publishing/emotion_scores.md`). No other count rises.
+22b. [x] [C.2](pieces/114-C.2-character-interview.md) Character interview (M; needs a model for the answers; needs C.1)
+    Built 28 Nov (round 62): the AI Assistant's **Interview** mode, opened
+    from Write ▸ Tests ▸ 🎤 Interview ▾ (no longer greyed), 🎤 Interview… on a
+    character's page, or the Mode list: 🎤 <name> ▾, As they are at the end
+    of [the book ▾ / each part], Model ⇄ Change… (shared with the Tests tab),
+    🗂 Kept ▾ (reopen, delete after asking). Prompt 5 in
+    `character_prompts.PROMPTS` with its OOC form; only the style sheet's
+    facts up to the chosen part reach the model (and a later book's earlier
+    books). After each answer the no-model fact check ("this goes against:
+    …"), Save to their page (the notes only) and Copy. Without a model or
+    when it fails: the plain line, their notes and lines, nothing stored.
+    Kept: `<project>.readiness.json` ▸ `"interviews"` ▸ character id, the
+    newest 20 (asks once before dropping one). Hidden in a true story
+    (`src/ai/character_interview.py`, `src/ui/interview_chat.py`). No count
+    rises; Ask another the same left to section 3.
+22c. [x] [C.3](pieces/115-C.3-emotional-state-in-the-critique-and-in-suggestions.md) Emotional state in the Critique and in Suggestions (M; needs C.1)
+    Built 28 Nov (round 63): Revise ▸ Critique ▸ Reports to run gains
+    **Emotion**, a tick box shown for every kind but a true story and
+    unticked to start (All leaves it; the tick remembered per project in
+    `readiness.json` ▸ `"emotion_report"`). Ticked: prompt 6 on each chapter
+    by scene with the Character model (else the Critique's): per character
+    a strip of the scenes and its list with Go to, and the model's notes
+    (jump, no reaction, told, flat, against the notes) with Right · Not
+    right, counted as `model:arc|<model>`, issues only at 20 answers, four in
+    five; without a model or when it fails, the scan by scene and its told
+    notes (`model:arc|scan`). The Whole manuscript row joins each
+    character's arcs across the book (a model's arc kept with C.1's
+    readings, kind `"arc"`). Suggestions: prompt 7 adds the passage's
+    reading (the Tests tab's when current, else read first) with the rule
+    to keep it, and **Suggestion 4 · show the feeling** where a feeling is
+    told; the rewrite check notes "changes Mara's fear to calm". The prompt
+    with no reading is byte for byte as before (`src/ai/emotion_report.py`,
+    `src/ui/emotion_report_ui.py`, `src/ai/emotion_suggestions.py`). No
+    count rises.
+
+**More tests** (proposed 28 Nov, decision 22; [tests_tab.md](tests_tab.md) has the tests and the rules without a model; answered 28 Nov: the recommendations; each needs C.1)
+22d. [x] [C.4](pieces/116-C.4-who-said-it.md) Who said it? (S; a model adds to it)
+    Built 28 Nov (round 64): Write ▸ Tests ▸ 🗣 Voice ▾ ▸ **Who said it?** on
+    the highlight or the scene at the cursor (the card says which scene).
+    The answer key is each line's tag or beat; a line without one is shown,
+    not scored. Without a model, the scan gives each line to the nearest
+    speech profile from the speakers' lines elsewhere in the open
+    manuscript (a speaker with fewer than five is left out and named); with
+    one, prompt 8 on the same lines. The card: the figure beside chance,
+    each line with chosen and tagged speaker and Go to, "mistaken for", and
+    "Mara and Jonah sound alike here" with Right · Not right (per model, the
+    scan's under `"scan"`); **Try it yourself** (names hidden, a menu per
+    line) and **Show the answers** (your score beside the scan's and the
+    model's); **Keep the score** keeps a scan's or your score in
+    `readiness.json` ▸ `"tests"`, nothing before. The scan: 163 of 331 lines
+    on 41 passages of published novels, chance 158 (shown: above two in
+    five; section 3 asks); Cydonia 24B (compact) 67 of 154, chance 74. `src/ai/who_said_it.py`, `src/ui/who_card.py`,
+    `scripts/score_character_tests.py`, `benchmark/characters/who.json`. No
+    count rises (the Tests tab reports 2 menu items beside "write", was 1).
+22e. [x] [C.5](pieces/117-C.5-whose-head.md) Whose head? (S; a model adds to it)
+    Built 28 Nov (round 65): Write ▸ Tests gains **🎬 Scene ▾** (agreed)
+    with **Whose head?** on the highlight or the scene at the cursor: a
+    strip of each paragraph's point of view against the chapter plan's
+    ("planned: Mara · this scene: Mara, then Jonah in paragraph 4"), each
+    slip with its words, Go to and Right · Not right · **Meant** (counted as
+    "intended"). Without a model the Companion's head-hop rule, moved (not
+    copied) to `src/ai/pov_scan.py`, on every paragraph; first person told
+    from one head; no plan: the plain line and the notes. With a model the
+    book check's stored slips when current (no call, no model loaded),
+    else prompt 9; all-knowing narration said. The scan: 7 of 13 planted
+    slips, 2 false, on 20 marked passages (`benchmark/characters/pov.json`);
+    Cydonia 24B (compact) 12 of 13, 13 false, all-knowing said 0 of 3. At 1024 × 600 with Details open and at 150% Emotion and
+    Personality fold into 🎭 Character ▾. A model's reading kept as C.1's
+    (kind `"pov"`); a scan never (`src/ai/whose_head.py`,
+    `src/ui/pov_card.py`, `scripts/score_character_tests.py --test pov`).
+    No count rises (the Tests tab reports 6 buttons, 3 menu items beside
+    "write").
+22f. [x] [C.6](pieces/118-C.6-cold-read.md) Cold read (M; a model adds to it)
+    Built 29 Nov (round 66): Write ▸ Tests ▸ 🎬 Scene ▾ ▸ **Cold read**, after
+    Whose head? (👁 Reader ▾ is not added for one test: the first of C.15 to
+    C.18 adds it and moves Cold read there), for every kind: in a true story
+    a new **📄 Passage ▾** holds it while the character buttons stay hidden.
+    On the highlight or the scene at the cursor. Without a model the scan of
+    what a first reader trips on, each with Go to and Right · Not right
+    (`model:cold|scan`): a name the manuscript has not used before with
+    nothing near it to say who they are, a "he", "she" or "they" before any
+    name or a "he" or "she" with two of it just before, and an opening (a
+    scene's or the chapter's) with no place or time word: 5 of 6, 6 of 6
+    and 5 of 6 planted confusions, 2 false flags, on 18 passages written for
+    it (`benchmark/characters/cold.json`); each part shown at two in five.
+    With a model prompt 10 given nothing but the numbered paragraphs, each
+    answer beside your notes, the plan's Locations and Timeline position
+    (and a true story's timeline dates, on the card only), and the planned
+    events after the passage ("a first reader sees this coming",
+    `plan_match`); UNCLEAR with Go to. **Copy for a reader** (every tier):
+    the words and six questions on the clipboard; nothing sent or stored.
+    The words follow the kind ("a first listener"). A model's reading kept
+    as C.1's (kind `"cold"`); a scan never (`src/ai/cold_read.py`,
+    `src/ui/cold_card.py`, `scripts/score_character_tests.py --test cold`).
+    Cydonia 24B (compact) found 9 of 18 (every placeless opening, by saying it couldn't tell where; 1 of 6 names, 2 of 6 pronouns). No count rises (the Tests tab reports 6 buttons, 4 menu
+    items beside "write").
+22g. [x] [C.7](pieces/119-C.7-wants-and-subtext.md) Wants and subtext (S; a model adds to it)
+    Built 29 Nov (round 67): Write ▸ Tests ▸ 🎬 Scene ▾ ▸ **Wants and
+    subtext**, between Whose head? and Cold read, on the highlight or the
+    exchange at the cursor (the run of dialogue around it, a short beat
+    kept in). Without a model, not a scan: each speaker's goal from their
+    page (Want, Motivations), their share of the words, and what the text
+    shows with Go to (questions left unanswered in the next line, changes
+    of subject, lines that trail off); "a model reads what they want". With
+    a model prompt 11: one line per speaker (wants · says · leaves unsaid ·
+    tactic · gets it) with Right · Not right, WANTS beside their goal, the
+    gap's words and the TURN with Go to, and "everyone says what they want
+    here: no subtext" as a model's note. Hidden in a true story. A model's
+    reading kept as C.1's (kind `"wants"`); nothing without one
+    (`src/ai/wants_subtext.py`, `src/ui/wants_card.py`,
+    `scripts/score_character_tests.py --test wants`). Cydonia 24B (compact)
+    want right 21 of 30 on 15 exchanges written for it; its "no subtext"
+    note appeared on none of the 6 plain ones. No count rises (the Tests
+    tab reports 6 buttons, 5 menu items beside "write").
+22h. [x] [C.8](pieces/120-C.8-tone.md) Tone (S; a model adds to it; asked for by the writer 28 Nov: tone is the passage's, emotion the character's)
+    Built 29 Nov (round 68): Write ▸ Tests ▸ 🎬 Scene ▾ ▸ **Tone**, first
+    (Tone, Whose head?, Wants and subtext, Cold read), on the highlight or
+    the scene at the cursor, for every kind (a true story's 📄 Passage ▾:
+    Tone, Cold read). Without a model the scan (named as one): tone words
+    in the narration only and, for tense and urgent, the rhythm (short
+    sentences in a row, dashes, ellipses); the likeliest tone and its words
+    with Go to, no strength, and the Rhythm line; 22 of 25 passages written
+    for it (`benchmark/characters/tone.json`), so it is shown. With a model
+    prompt 12, blind to the plan: tone and strength, what sets it, a strip
+    of the paragraphs where it turns, what pulls against it. Beside every
+    card the chapter plan's Tone, read through the synonyms and families
+    ("reads as eerie; your plan says lighthearted", a note with Right · Not
+    right; an empty field links to the plan), and C.1's current Emotion
+    reading of the same words as one line of information. A model's
+    reading kept as C.1's (kind `"tone"`); a scan never
+    (`src/ai/passage_tone.py`, `src/ui/tone_card.py`,
+    `scripts/score_character_tests.py --test tone`). Cydonia 24B (compact) tone right 23 of 25, turns found 5 of 5 but a turn said in 16 of 20 passages with none. No
+    count rises (the Tests tab reports 6 buttons, 6 menu items beside
+    "write").
+22i. [x] [C.9](pieces/121-C.9-who-knows-what.md) Who knows what, and what they assume (M; a model adds to it; asked for by the writer 28 Nov)
+    Built 29 Nov (round 69): Write ▸ Tests ▸ 🎬 Scene ▾ ▸ **Who knows
+    what**, below a line "this chapter" after Cold read, on the whole
+    chapter whatever is highlighted (the card says so); also **🔎 Who knows
+    what ▸** on a character's page (the open chapter, or another that names
+    them). Hidden in a true story. The facts are the style sheet's for this
+    chapter and those before it, never a later one, each with who was there
+    (the characters named in its scene): `who_knows.facts_up_to`, the one
+    function C.14 is to call. Without a model, per character: May know (was
+    there), Told (your notes say), Wasn't there, your story-memory notes,
+    and the scan's Speaks of it (a line of theirs that states a fact they
+    weren't there for and weren't told: "Was Mara told?", Right · Not right
+    · Meant): 3 of 6 planted lines found, none false, in three sample
+    projects written for it (`benchmark/characters/knows/`), so it is shown;
+    with no facts, "the facts come from the book check with a model; your
+    notes are below". With a model prompt 13, **in its own module**
+    (`src/ai/prompts_knows.py`, registered into `character_prompts.PROMPTS`
+    through `PROMPT_MODULES`: the pattern for C.11 to C.18): Knows ·
+    Doesn't know · Assumes with Go to, a false belief and an open one, those
+    about another character grouped, Too soon as the model's note, IRONY.
+    **＋ Note who knows…** keeps the line you type in story memory (nothing
+    else is written). C.2's interview now gives a character only what they
+    were there for or were told. A model's reading kept as C.1's (kind
+    `"knows"`, with the facts' and notes' fingerprint, stale when they
+    change); a scan never (`src/ai/who_knows.py`, `src/ui/knows_card.py`,
+    `src/ui/knows_page.py`, `scripts/score_character_tests.py --test
+    knows`). Cydonia 24B (compact) knows right 18 of 25, doesn't-know right 7 of 21, too soon found 1 of 6 (1 false). No count rises (the Tests tab reports 6 buttons, 7
+    menu items beside "write").
+
+**Eight more tests** (asked for by the writer 28 Nov: "i like the four, reader engagement, setups and payoffs, pacing and tension, hook and opening"; decision 22; each needs C.1. C.15 to C.18 are the passage-sized forms of what the book check already does: they call the existing modules and add no second copy)
+22j. [x] [C.11](pieces/123-C.11-senses.md) Senses (S; a model adds a little)
+    Built 29 Nov (round 71): Write ▸ Tests ▸ 🎬 Scene ▾ ▸ **Senses**, after
+    Tone, on the highlight or the scene at the cursor (in a true story under
+    📄 Passage ▾, after Tone). Every tier's result is the scan: P.2b's word
+    lists (`style_reports_more.SENSES`, the Sensory detail check's; no second
+    copy) counted in the narration only, sentence by sentence: a bar per
+    sense (sentences that use it, of how many), "Never used here: smell,
+    taste", a strip of the paragraphs, and the words with Go to. **Compare
+    with the whole manuscript** (the kind's word; a novella's own) works out
+    the same shares when asked, kept in memory only. With a model, prompt 21
+    (in its own module, `src/ai/prompts_senses.py`) sorts the found words,
+    the sentences only, one call: figures of speech are taken out of the
+    counts and listed. Information, not a flag: no note, no Right · Not
+    right, nothing toward readiness or in the Critique, and **nothing stored
+    in any tier**, a model's reading included (`character_tests.NOT_STORED`)
+    (`src/ai/senses.py`, `src/ui/senses_card.py`,
+    `scripts/score_character_tests.py --test senses`). Of the words the scan
+    counts on 15 passages written for it, 73 of 87 are the sense it says (it
+    finds 73 of 80 marked); Cydonia 24B (compact) took out 6 of 13 figures and other meanings and kept 73 of 74 real sense words. No count rises (the Tests tab reports
+    6 buttons, 9 menu items beside "write").
+22k. [x] [C.12](pieces/124-C.12-whose-narration.md) Whose narration? (S; a model adds to it; needs C.4)
+    Built 29 Nov (round 73): Write ▸ Tests ▸ 🗣 Voice ▾ ▸ **Whose
+    narration?**, between Who said it? and Say it aloud; greyed, its tooltip
+    saying what it needs, until two characters each have a chapter whose
+    plan names them as its point of view with 1,500 words of narration
+    between their chapters; hidden in a true story. One card, two questions:
+    **This passage** (the highlight or the scene at the cursor, the dialogue
+    and the narrators' names removed: whose telling is it nearest, beside the
+    chapter's planned narrator) and **the manuscript** (eight passages of
+    whole paragraphs, 120 words or more, spread evenly through the narrators'
+    chapters, the same each time while the text is unchanged), with C.4's
+    figure beside chance, who was taken for whom, "Mara's and Jonah's
+    chapters read alike" (Right · Not right), Try it yourself and Keep the
+    score; Go to opens a passage's own chapter. The scan gives each passage
+    to the narrator whose measured telling (`voice_fingerprint`) is nearest,
+    measured from their other chapters, never the passage's own: 20 of 48
+    passages on two published novels told by several narrators (The Tenant
+    of Wildfell Hall, The Moonstone; chance 17), so it is shown, just. With a
+    model prompt 15 **in its own module** (`src/ai/prompts_narration.py`),
+    each narrator's samples from chapters no passage came from. A model's
+    reading kept as C.1's (kind `"narration"`); a scan's or your score only
+    on Keep the score (`src/ai/whose_narration.py`,
+    `src/ui/narration_card.py`, `scripts/score_character_tests.py --test
+    narration`). Cydonia 24B (compact, after the full suite) gave the chapter's narrator for 31 of 36 passages (chance 18: the compact prompt asks three narrators, so on The Moonstone only the three with most chapters, 12 passages), 2 unsure, 2 naming someone not listed, no unreadable answer, 103 s; on The Tenant of Wildfell Hall 21 of 24 (chance 12). Its readings stay notes, scored from your answers (M.2). No count rises (the Tests tab reports 6 buttons,
+    11 menu items beside "write").
+22l. [x] [C.13](pieces/125-C.13-say-it-aloud.md) Say it aloud (S; no model)
+    Built 29 Nov (round 70): Write ▸ Tests ▸ 🗣 Voice ▾ ▸ **Say it aloud**,
+    last, on the highlight or the scene at the cursor (in a true story,
+    where the other Voice tests are hidden, the button **🗣 Say it aloud**
+    beside 📄 Passage ▾). No model in any tier: the tier is not even asked
+    (`character_tests.NO_MODEL`); the card is headed Scan. It runs F.5's five
+    checks for the ear, all of them, ticked or not, the page's way
+    (`analyze_paragraph` on the paragraph with a script's marks blanked), so
+    a script's card lists what the page's marks list. A Novel: the spoken
+    lines only, grouped by speaker; the card's tick **☐ Read the narration
+    too (for an audiobook)** adds every paragraph, remembered for the
+    session. A Video series or Podcast: the words as heard (labels and cues
+    left out); an article: every paragraph. Each line that trips, in the
+    check's own words, with Go to and its time aloud at the project's
+    speaking pace (150 a minute for a Novel); the longest stretch without a
+    breath; per speaker, how many lines trip; 🔊 Read it aloud (the toolbar's
+    Read Aloud on the same words). Right · Not right counts under the ear
+    check's own name (`style:breath` …, the page's count, so a trial still
+    counts). Nothing stored, no tick or mark changed (`src/ai/say_aloud.py`,
+    `src/ui/aloud_card.py`). No count rises (the Tests tab reports 6
+    buttons, 8 menu items beside "write").
+22m. [x] [C.14](pieces/126-C.14-check-against-the-facts.md) Check against the facts (M; a model adds to it)
+    Built 29 Nov (round 72): Write ▸ Tests ▸ 🎬 Scene ▾ ▸ **Check against
+    the facts**, after Who knows what under the line "this chapter", on the
+    highlight or the scene at the cursor; hidden in a true story (its facts
+    are claims and sources, F.8). The facts: the style sheet's from the
+    chapters **before** this one (C.9's `who_knows.facts_up_to` without this
+    chapter's own; never a later one) and the pages of the people named
+    (their Physical description; never the Backstory or the secret). When the book
+    check has read the chapter as it is now with a model, its Continuity
+    findings in these words are shown "from the book check", with no new
+    reading. Without a model, two scans: **Differs from their page** (a
+    colour of the eyes, hair, beard, brows or skin, or an age or height, not
+    the one on the page: Right · Not right · Meant, under "scan"; 7 of 8
+    planted found, 2 false) and **Touches a fact: check it** (a sentence set
+    beside a fact it names and shares words with; 6 of 12 planted
+    contradictions set beside their fact), on 29 passages
+    (`benchmark/characters/facts.json`: the story cases and fourteen written
+    for it), so both are shown; with no facts, the line saying where they
+    come from and the pages only. With a model prompt 16 **in its own
+    module** (`src/ai/prompts_facts.py`): Goes against, with the passage's
+    words and the fact's own (Go to opens its chapter), Right · Not right ·
+    Meant; This passage establishes, never written to the style sheet. A
+    model's reading kept as C.1's (kind `"facts"`, with the facts'
+    fingerprint); nothing else; the ledger is not written
+    (`src/ai/facts_check.py`, `src/ui/facts_card.py`,
+    `scripts/score_character_tests.py --test facts`). Cydonia 24B (compact, after the full suite) quoted all 20 planted places, but gave 25 notes elsewhere, 12 of them on the 10 passages with nothing wrong. No count
+    rises (the Tests tab reports 6 buttons, 10 menu items beside "write").
+22n. [x] [C.15](pieces/127-C.15-hook-and-opening.md) Hook and opening, on a passage (S; a model adds to it)
+    Built 29 Nov (round 74): Write ▸ Tests gains **👁 Reader ▾** after 🎬
+    Scene ▾ (the button the writer agreed, C.11–C.18 (a)), holding **Cold
+    read** (moved from Scene ▾ and from a true story's 📄 Passage ▾, now Tone,
+    Senses) and **Hook and opening**; shown in every project, after Passage ▾
+    in a true story. Hook and opening reads the highlight or the open
+    chapter's first 300 words (a script's first 30 seconds at the project's
+    pace), any chapter, and its ending when the words reach it. Without a
+    model: the first sentence and the Opening pages' own scans on these
+    lines, made public rather than copied
+    (`readiness_checks.opening.first_happening`, `looking_back`): 8 of 16
+    openings placed right, 12 of 18 look-backs found with 4 false
+    (`benchmark/characters/hook.json`), both shown; for a script F.6's first
+    question, turn or reveal in seconds (`hook_retention.beat_of`). With a
+    model prompt 17 **in its own module** (`src/ai/prompts_hook.py`): Hook,
+    Promises, Pull on the Reader's pull scale (`chapter_digest.PULL_SCALE`),
+    Waiting, Ending; HOOK: NONE and a pull of 2 or less are notes. The
+    Opening pages' own model reading, when current
+    (`readiness.stored_opening`, the run's own cache key), is shown with no
+    call, with Ask … about these lines; Open Opening pages or Open the Hook
+    report. Nothing counts toward readiness; a model's reading kept as C.1's
+    (kind `"hook"`) (`src/ai/hook_opening.py`, `src/ui/hook_card.py`,
+    `scripts/score_character_tests.py --test hook`). Cydonia 24B (compact, after the full suite) named a hook in all 16 openings, the 4 dull ones too, and never gave a pull below 3; every quote was in the text. No count
+    rises (the Tests tab reports 7 buttons, 12 menu items beside "write"); at
+    1024 × 600 with Details open a Novel's ⇄ Change… goes onto a second line
+    (checklist section 3).
+22o. [x] [C.16](pieces/128-C.16-pacing-and-tension.md) Pacing and tension, on a passage (S; a model adds the tension)
+    Built 29 Nov (round 75): 👁 Reader ▾ gains **Pacing and tension** after
+    Hook and opening (**Pacing** in an Editorial series or Journalism, which
+    has no tension reading and asks no model: `character_tests.uses_model`),
+    on the highlight or the scene at the cursor. In every tier the measures,
+    `pacing_analyzer`'s and `dialogue_craft.dialogue_share`'s own counts:
+    sentence length, paragraph length and dialogue here, beside the open
+    chapter's and the manuscript's (`senses.book_of`, made public; kept in
+    memory only) and the genre's published figures where set (P.3); a script
+    in seconds at its pace; a strip per paragraph, the slowest and fastest
+    with Go to. Tension on **the tension curve's own 1 to 5** (the brief's "0
+    to 5" could not be the curve's; character_prompts.md says so): the
+    curve's current reading of whole scenes shown with no call
+    (`scene_tension.spans`, made public; its store never written), otherwise
+    prompt 18 **in its own module** (`src/ai/prompts_pace.py`) per paragraph
+    (groups of three over 12 on an on-device model), with Peak, each Lull and
+    the Shape (a lull and flat-and-low are notes). Open the tension curve (the
+    Critique's Scene outline on this chapter) and, for a script, the pacing
+    map. Nothing counts toward readiness; a model's reading kept as C.1's
+    (kind `"pace"`), its measures never (`src/ai/passage_pace.py`,
+    `src/ui/pace_card.py`, `scripts/score_character_tests.py --test pace`).
+    Cydonia 24B (compact, after the full suite), read twice on 25 passages (102 paragraphs): every paragraph rated, 87% the same both times, 99% within one point, weighted kappa 0.95 (it repeats, by 7.2's bar; that is not a proof it is right); 37 of 39 quotes in the text; no unreadable answer. No count rises (the Tests tab reports 7 buttons, 13 menu
+    items beside "write").
+22p. [x] [C.17](pieces/129-C.17-reader-engagement.md) Reader engagement, on a passage (S; a model adds to it)
+    Built 29 Nov (round 76): 👁 Reader ▾ gains **Reader engagement** after
+    Pacing and tension, on the highlight or the scene at the cursor, in every
+    project. Without a model, where a reader may drift, each from the book
+    check's own scan: a paragraph over 150 words with no dialogue or action
+    (`opening.first_happening`), two or more sentences in a row that look back
+    (`opening.looking_back`), two or more sentences the Overly descriptive scan
+    nominates in a paragraph; on 16 passages written for it each part names 2
+    paragraphs, 1, 2 and 1 of them marked drifts, so all are shown (together 4
+    of 9 drifts). What the text shows (paragraph lengths, the longest, the
+    share of dialogue) in every tier. Prompt 19 **in its own module**
+    (`src/ai/prompts_engage.py`): held, drifted or skimmed per paragraph, the
+    Best line, each Lost me (a note), the Pull on the Reader's pull scale. The
+    book check's pull for the chapter beside, when the digest is current
+    (read, never written). "One reader's view, never a prediction of where
+    real readers stop" on every card; Copy for a reader (three questions);
+    Open Reader's pull. Nothing counts toward readiness; a model's reading
+    kept as C.1's (kind `"engage"`) (`src/ai/reader_engagement.py`,
+    `src/ui/engage_card.py`, `scripts/score_character_tests.py --test
+    engage`). Cydonia 24B (compact, after the full suite) marked every
+    paragraph and quoted only words in the text, but called 1 of the 9 marked
+    drifts drifted or skimmed and 5 of its 12 Lost me lines fell on a marked
+    drift; pulls 3 to 5. No count rises (the Tests tab reports 7 buttons, 14
+    menu items beside "write").
+22q. [x] [C.18](pieces/130-C.18-setups-and-payoffs.md) Setups and payoffs, on a passage (M; a model adds to it)
+    Built 29 Nov (round 77): 👁 Reader ▾ gains **Setups and payoffs** after
+    Reader engagement, on the highlight or the scene at the cursor, in every
+    project. Without a model, a scan of the names and things in the words
+    followed through the other chapters (and a series' earlier and later
+    books, by G.16's order and G.18's dates): Returns here ("first in chapter
+    1") and Comes back later ("again in chapter 9") are shown (12 of 15 and 7
+    of 7 right on 8 sample manuscripts written for it); Only here is not (3 of
+    15: mostly scenery; section 3 asks). The chapter outline's setups and
+    payoffs in these words are shown "from the book check" when current (with
+    a model chosen, instead of a new reading; Ask … about these lines).
+    Prompt 20 **in its own module** (`src/ai/prompts_setups.py`), given the
+    earlier setups the book check recorded and has not seen paid off (never a
+    later chapter's): Sets up and Pays off; a PAYOFF numbered outside the list
+    is dropped and counted. The app then looks ahead in the later chapters'
+    outlines and text: "returns in chapter 9" or "not returned to in what has
+    been read" (a question with Right · Not right · Meant). In a series,
+    G.18's promises (its scans made public in `callbacks`). Open Setups never
+    paid off. Nothing counts toward readiness; a model's reading kept as C.1's
+    (kind `"setups"`); the digests never written (`src/ai/setups_payoffs.py`,
+    `src/ui/setups_card.py`, `scripts/score_character_tests.py --test
+    setups`). Cydonia 24B (compact, after the full suite) found 7 of 11
+    marked payoffs (3 false) and 10 of 13 marked setups; 26 of 33 quotes in
+    the text; no unreadable answer. No count rises (the Tests tab reports 7
+    buttons, 15 menu items beside "write").
+
+**Last**
+23. [x] [G.19](pieces/108-G.19-sweep-for-phase-g.md) Sweep for phase G (M)
+    Built 29 Nov (round 78), for review: the 47 findings of the G and C
+    pieces, worked through by harm. A character's secret no longer reaches
+    a model or the AI-context export when the project's people may be real
+    (`project_kind.real_people`); Cydonia and Skyfall load with the
+    tokenizer fix transformers asked for (4 tokens in 106,834 differ);
+    answers to the scorecard's list and the model's three are no longer
+    counted as checks; the Claims report reads a one-word People name. At
+    1024 × 600 with Details open and at 150% 🎤 Interview ▾ folds into
+    🎭 Character ▾ (the writer's answer to C.15 (a)), so the Tests row is one
+    line, and its Model line says "No model" rather than "Model: n…"; the
+    package's manuscript picker elides; From the earlier books no longer
+    squeezes its header. The breath check's seconds, Hook & Retention's
+    times and the length checks count the project's pace and timed breaks as
+    the pacing map does; Who speaks… names voices as the package does; a
+    video's drafting prompt names [TEXT: …] and [GFX: …]; Write's empty
+    placeholder follows the kind; Settings ▸ Per-Task Models shows "Writing &
+    rephrasing"; Bulk Cut Chapters and Drop novella say so and drop Adapted
+    from links; the hybrid sample's novel chapter has a novel's title. The
+    proofreading model is no longer asked for tense slips or colon changes
+    (the writer's answer to P.5). The harness reports a screen it could not
+    count (F.6's four hook screens had been dropped in silence) and counts
+    the hybrid sample (recorded under `"kinds"`, nothing above a Novel's):
+    1,852 images of 466 screens, "RESULT: no problems". No count rises.
+24. [x] [K.1](pieces/112-K.1-keys-in-the-keychain.md) Keys in the keychain (S)
+    Built 29 Nov (round 79), for review: Claude's, OpenAI's, Gemini's, the
+    model server's and each task server's keys move to the system keychain
+    (through the `CredentialManager` the Hugging Face token used) the first
+    time Settings saves: copied, read back, and only then left out of both
+    settings files (the setting kept, empty), each file first copied beside
+    itself (`…before-keychain-<date>.json`); one failed read-back leaves
+    both files as they were. Read through one lookup, the keychain first
+    and the file second, and only once moved (`src/config/key_store.py`).
+    Settings ▸ API Keys says where the keys are, with Keep them in the file
+    as well for an older version of the app (`src/ui/key_store_note.py`);
+    the status bar says once "Keys now live in the keychain. An older
+    version of the app will ask for them again." No keychain: as before.
+    The real keychain is refused under pytest and under a scratch HOME
+    unless a stand-in is handed over. The safety check counts keys per
+    settings file (never a key). The harness: 1,856 images of 467 screens (one more, settings_keys, drawn, not counted), "RESULT: no problems". No count rises.
+
+**The server and larger models** (asked for 29 Nov; decision 23, open;
+[larger_models.md](larger_models.md)). These six need no real server:
+each is built and tested with a fake one, as V.6 was. They wait for the
+writer's answer to "L.1 to L.6" in checklist section 3.
+
+25. [ ] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any
+    model (M): the ten features that ignore their task's model follow
+    it; Use this server for…; a task for the book's long reads.
+26. [ ] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as
+    a connection (S–M; needs L.1): Test says what the box can do; time
+    limits by the size of the question; one request at a time.
+27. [ ] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by
+    the model, not the place (M; needs L.2).
+27a. [ ] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every
+    request fits its model (M; needs L.2 and L.3; asked for 29 Nov:
+    "appropriately manage context (same for the local models)").
+28. [ ] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (S–M;
+    needs L.1): Ask another model ▾ on a Tests-tab card.
+29. [ ] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before
+    anything goes online (S; needs L.1).
+
+**Pieces that add to a model's work** (G.12, G.14, G.16, G.18, G.7, G.11)
+are built and tested with a fake model; the writer tries them in the app
+with their own model afterwards. None needs the remote server.
+
+**After these, only the work that needs the real server is left:** [8.1b](pieces/64-8.1b-job-queue-build.md),
+[P.7](pieces/37-P.7-reader-s-eye-for-the-whole-book.md),
+[8.3](pieces/66-8.3-server-prompts.md),
+[C.10](pieces/122-C.10-relationships-across-the-book.md) (relationships
+across the book, after 8.1b and 8.3; the writer: "the remote server is
+fine for analyzing a relationship"),
+[L.5](pieces/135-L.5-read-once-used-by-all.md) (read once on the server,
+used by every tier; after 8.1b), and the try of V.6 and L.1 to L.3
+against the writer's own server. The order when the box is on: the try,
+8.1b, 8.3, L.5, P.7, C.10 ([larger_models.md](larger_models.md)).
+
+**Left with the writer, blocking nothing:** trying what is built
+(checklist section 1), the model tries in the app (8.2, 9.3's model tier,
+V.3's names, "Draft in my voice"), and the commits (the commit lines at
+the end of section 1; a commit before G.1 is finished would make any
+later mistake easier to take back).
+
 ## Tracker
 
 Work top to bottom within a group. A piece's file lists what it depends on.
@@ -455,7 +1167,7 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [x] [F.3](pieces/73-F.3-runtime-and-targets.md) Runtime estimate and targets by length (S) — built 27 Nov (round 27), for review: Video series and Podcast show minutes beside the words where the count is (Write's bottom bar, the tree's hovers), from the spoken words (headings, cues, speaker labels left out) at the writer's pace (150 to start); Editorial series and Journalism keep words with the reading time (230 a minute). Revise ▸ Prose Profile ▸ Length (other kinds only): the pace and a target for each chapter and each manuscript, from … to …; the Critique's two length checks, This chapter and the Publishing tab show the length beside the target (information only) instead of the novel figures. Stored in `<project>.kind.json` once set. A Novel unchanged (no row, no minutes, same notes and cache keys, nothing written). Next in phase F: F.4
 - [x] [F.4](pieces/74-F.4-speakers-and-cues.md) Speakers and cues in a script (M) — built 27 Nov (round 28), for review: in a Video series or Podcast, cues (`[B-ROLL: …]`, `[MUSIC: …]`, `[AD BREAK]`, any case) and speaker labels (`HOST:`, a character's name; known names only) are drawn in a quiet colour, added from right-click ▸ More ▸ 🎬 Cue or speaker ▸, Ctrl+Shift+K or the Insert tab's 📝 arrow (cues, Speaker ▸ from the characters, Cue list with times and Copy), and left out of Read Aloud, Listen and mark, the audio export, the minutes, the shown word counts and the prose checks (one parser, `src/data/script_marks.py`, shared with F.3's minutes). Plain text in the chapter, kept by save, export and import. A Novel unchanged (a bracket is a bracket; files byte for byte). Next in phase F: F.10
 - [x] [F.5](pieces/75-F.5-written-for-the-ear.md) Checks for the ear (M) — built 27 Nov (round 30), for review: five ✓ Checks style kinds (`src/utils/ear_checks.py`): Too long for one breath, Hard to say, Reads badly aloud (with the words to say), Could be misheard, Losing the thread; they read a script with its cues, labels and headings blanked. Measured on 25 marked script passages (`benchmark/spoken/marked.json`, `scripts/score_ear_checks.py`): breath 4 of 5, reads badly aloud 11 of 12 and losing the thread 3 of 3 met four in five and start ticked for Video series and Podcast (`project_kind.CHECKS[…]["style_on"]`); hard to say (3 of 5) and could be misheard (7 of 11) start off for every kind. The Companion's Next fixes card offers "Listen first: Read it aloud · Listen and mark" for those two kinds. Off and listed in a Novel; a Novel unchanged. No count rises. Next in phase F: F.6
-- [x] [F.6](pieces/76-F.6-hook-and-retention.md) Hook and retention checks (M; a model adds to it) — built 27 Nov (round 31), for review: a **Hook & Retention** report in the Critique for Video series and Podcast (a tick box in Reports to run, ticked for those kinds, hidden for others; `src/ai/hook_retention.py`, `src/ai/hook_report.py`): the first 30 seconds (hook and promise), the promise kept, flat stretches in minutes (with the tension ratings where stored), between episodes (pointing on, a way in) and the ending (close, call to action). No model needed; a model adds its judgement of the hook and the promise, marked as the model's. Measured on 15 marked scripts (`benchmark/spoken/hooks.json`, `scripts/score_hook_checks.py`): no hook 4 of 5, no promise 3 of 3, flat stretch 4 of 5, no way in 2 of 2 show as issues; promise kept 1 of 6, nothing pointing on 2 of 3, no close 2 of 4 show as measures. The scene outline shows minutes for those kinds. Pacing for the genre stays off for them (the report is the pacing in minutes). The model's judgement is to be measured with the app closed (`--model`). A Novel unchanged. No count rises. Next in phase F: F.11
+- [x] [F.6](pieces/76-F.6-hook-and-retention.md) Hook and retention checks (M; a model adds to it) — built 27 Nov (round 31), for review: a **Hook & Retention** report in the Critique for Video series and Podcast (a tick box in Reports to run, ticked for those kinds, hidden for others; `src/ai/hook_retention.py`, `src/ai/hook_report.py`): the first 30 seconds (hook and promise), the promise kept, flat stretches in minutes (with the tension ratings where stored), between episodes (pointing on, a way in) and the ending (close, call to action). No model needed; a model adds its judgement of the hook and the promise, marked as the model's. Measured on 15 marked scripts (`benchmark/spoken/hooks.json`, `scripts/score_hook_checks.py`): no hook 4 of 5, no promise 3 of 3, flat stretch 4 of 5, no way in 2 of 2 show as issues; promise kept 1 of 6, nothing pointing on 2 of 3, no close 2 of 4 show as measures. The scene outline shows minutes for those kinds. Pacing for the genre stays off for them (the report is the pacing in minutes). The model's judgement is to be measured with `--model` (since M.1 it waits for the model; no need to close the app). A Novel unchanged. No count rises. Next in phase F: F.11
 - [x] [F.7](pieces/77-F.7-sources-list.md) Sources list (M) — built 27 Nov (round 33), for review: for a true story (Journalism, Editorial series, or a project ticked "A true story") Revise ▸ Attributions gains **Sources** in its Filter by list (the screen extended, no new screen): each source with every place it is used, and its page (name, kind, who or what, date, how to reach it, on the record, notes; kept as typed); ＋ New source, More ▾ (Delete source… asking first, D.14; Copy and Export the list without private details). On Write, highlight a quote or claim, right-click ▸ 🔗 Source ▸ a source or ＋ New source…; linked words are drawn quietly and open their source (right-click or the margin mark). Sources in `<project>.sources.json` (created on the first source); a link is the chapter's existing annotation (`referenced_type="source"`) anchored by its words, which follow edits (a text cursor while open, settled on save; deleted words take the link, the source stays). How to reach it and the notes never leave the computer or reach a model; off the record the name is withheld. A Novel unchanged (byte for byte); no Novel count rises. Next in phase F: F.8
 - [x] [F.8](pieces/78-F.8-unsourced-claims.md) Unsourced-claim check and the claims report (M; a model adds to it) — built 27 Nov (round 34), for review: for a true story, a sentence stating a figure, a date, a quote, a claim credited in the text ("according to", "studies show"), a superlative with a scope or an allegation against a named person, with no source linked to it (F.7), gets a dotted line on Write (✓ Checks ▾ ▸ Style checks ▸ "For a true story:" ▸ Unsourced claims: ticked for Journalism and Editorial series, offered unticked for a true-story video, podcast or novel; drawn with Style off). Its hover card: Link a source… (the 🔗 Source list for the claim's words), Not a claim, Common knowledge (remembered like Not a problem), More ▾; linked words show their source's name. Revise ▸ Critique gains a **Claims** report (every claim: still open, sourced with the source's name, answered; Copy / Export the claims list; "the app never says whether a claim is true"); with a model it adds claims in plain sentences, marked as the model's (sentences only, never a source). Measured on 28 marked passages (`benchmark/nonfiction/claims.json`, `scripts/score_claims.py`): 20 of 22 flags right (91%), none on clean passages. A Novel unchanged (byte for byte); no count rises. Next in phase F: F.9
 - [x] [F.9](pieces/79-F.9-people-and-timeline.md) Real people and the timeline (M) — built 28 Nov (round 35), for review: for a true story, Story ▸ Characters reads **People** (each person's page gains Role in the story, On the record, Source from the sources list, and Say it as for video and podcast; the Story Arc Engine and Backstory are hidden, not deleted) and Story ▸ Plot's events read **Timeline** (By date: each event's date, the chapters that tell it, its sources, and where a chapter tells it differently; By act as before; the event editor gains Date, Told in and Sources). The Critique's Continuity reads each chapter against the dated timeline, no model (a different date, or a stated order the dates contradict). Stored in `kind.json` by id (a source by its id only); nothing reaches a model or an export. Measured on 36 marked passages (`benchmark/nonfiction/timeline.json`, `scripts/score_timeline.py`): 12 of 12 flags right, none on clean passages (first run 9 of 12; 8 held out, 3 of 3). People's one-word names now count in F.8's allegations (re-scored 22 of 24). A Novel unchanged (byte for byte); no count rises. Next in phase F: F.12, F.13, F.15
@@ -467,25 +1179,60 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [x] [F.15](pieces/85-F.15-sweep-for-the-new-kinds.md) Sweep for the new kinds (M, repeatable; last) — built 28 Nov (round 39), for review: the harness draws every main screen for a sample of each kind (`scripts/kind_samples.py`: long words, a script with cues and speakers, sources, a chapter's video, a published part; 87 screens `kinds_*`, four sizes) and flags any "Chapter", "Novella", "Manuscript" or "Book" left on screen in a project of another kind; those it found now follow the kind (`kind_words.app_text` for the app's long labels, `kind_html` keeping the writer's words in the Critique's long texts). Each kind's counts are recorded under `"kinds"` in `screens_baseline.json` and compared; the safety check covers `kind.json`, `sources.json`, `submission.json`, `final_sweep.json`, `improve_notes.json` and `readiness.json` (keys and counts only, nothing private printed) and the Studio folder. What F.1–F.14 left for it: the route hidden for the new kinds, the voice read from what is said, "Say it as" read aloud and in the Speakers document, headings spell-checked in a script, book-wide scans without cues, Link a source… on the next-fix card, the models' scores stated in the Claims and Hook reports (a model "no hook" is a note), an article's Prose Profile without the novel guide, the package beside a part's status, "(min)" on the spoken kinds' length columns; the test that failed once (a timestamp held "555") fixed. A Novel unchanged. **Phase F is complete.**
 
 **Phase G. Each kind, and hybrid projects** (added 28 Nov at the writer's request; decision 19; in this order)
-- [ ] [G.1](pieces/90-G.1-a-kind-for-each-manuscript.md) A kind for each manuscript (M)
-- [ ] [G.2](pieces/91-G.2-adapted-from.md) Adapted from (M)
-- [ ] [G.3](pieces/92-G.3-the-two-column-script-and-the-shot-list.md) The two-column script and the shot list (M)
-- [ ] [G.4](pieces/93-G.4-teleprompter-and-captions.md) Teleprompter and captions (S)
-- [ ] [G.5](pieces/94-G.5-the-pacing-map.md) The pacing map (S)
-- [ ] [G.6](pieces/95-G.6-talk-time-and-breaks.md) Talk time and breaks (S)
-- [ ] [G.7](pieces/96-G.7-the-guest-sheet.md) The guest sheet (S)
-- [ ] [G.8](pieces/97-G.8-bring-in-a-transcript.md) Bring in a transcript (M)
-- [ ] [G.9](pieces/98-G.9-the-quote-ledger-and-the-fact-check-sheet.md) The quote ledger and the fact-check sheet (M)
-- [ ] [G.10](pieces/99-G.10-right-of-reply-and-corrections.md) Right of reply and corrections (S)
-- [ ] [G.11](pieces/100-G.11-title-variants-and-fit-to-length.md) Title variants and fit to length (S)
-- [ ] [G.12](pieces/101-G.12-one-canon-across-formats-and-the-spoiler-guard.md) One canon across formats, and the spoiler guard (M; a model adds to it)
-- [ ] [G.13](pieces/102-G.13-a-voice-for-each-format.md) A voice for each format (M)
-- [ ] [G.14](pieces/103-G.14-start-an-adaptation.md) Start an adaptation (M; needs a model for the draft)
-- [ ] [G.15](pieces/104-G.15-one-release-calendar.md) One release calendar (S)
-- [ ] [G.16](pieces/105-G.16-series-tools-for-novels.md) Series tools for novels (M; a model adds to it)
-- [ ] [G.17](pieces/106-G.17-readers-comments.md) Readers' comments (M)
-- [ ] [G.18](pieces/107-G.18-callbacks.md) Callbacks (S; a model adds to it)
-- [ ] [G.19](pieces/108-G.19-sweep-for-phase-g.md) Sweep for phase G (M, repeatable; last)
+- [x] [G.1](pieces/90-G.1-a-kind-for-each-manuscript.md) A kind for each manuscript (M) — built 28 Nov (round 40), for review: each manuscript (the main one and every novella) can have a kind of its own, set from the tree's manuscript right-click ▸ Kind ▸ ("Same as the project" first, Undo on the status bar) or chosen beside the name in ＋ New novella…; the project's kind stays the default and Prose Profile's Kind row stays the project's, saying when the open manuscript has its own. One lookup, `project_kind.kind_of(project)`, answers for the open manuscript (`kind_of(project, scope)` for another; `as_manuscript` where a screen shows one that is not open: the tree's rows, the Critique's scorecard and series page, a compilation's parts, readiness runs in a background thread), so words, checks, minutes, cues, reports, packages and exports follow it; switching manuscripts redraws once when the kinds differ. Stored in `kind.json` under `"manuscript_kinds"` (saved projects only; unknown kinds and an older app's keys kept); check switches kept per kind for a manuscript of another kind. The harness draws a hybrid sample (`hybrid_*`). A Novel unchanged; no count rises
+- [x] [G.2](pieces/91-G.2-adapted-from.md) Adapted from (M) — built 28 Nov (round 44), for review: in a hybrid project a part's right-click in the tree ▸ **Adapted from ▸** lists each other manuscript and its parts, ticked where linked (a pick links or unlinks, Undo on the status bar); the same submenu is on the series page's Status menu. The source's hover and right-click (**Adapted as ▸**) say where it went and open it. When a source's text has changed since the link was made or last reviewed, a quiet note says so in the tree's hover, the series page's What's next line and the Companion's next-fix card ("“The Pier” (Night Shift) changed since this episode was written · Show what changed · Mark as reviewed"); Show what changed opens the chapter's Drafts window with the saved copy from then beside the text, what changed marked. Links follow renames, reorders and moves (an id clash too); deleting either end says so in the Delete question and drops only the link. Stored in `kind.json` under `"adapted_from"` (a fingerprint and a time per link; the saved copy it points at is never pruned). No model. A project of one kind sees nothing new; no count rises
+- [x] [G.3](pieces/92-G.3-the-two-column-script-and-the-shot-list.md) The two-column script and the shot list (M) — built 28 Nov (round 49), for review: Two columns… (said beside shown, times, click to go there, Copy, Export Word/HTML) for a Video series; `[TEXT: …]` and `[GFX: …]` cues; the Shot list (Video package, Export Script) and the Sound sheet (Podcast package); nothing new stored
+- [x] [G.4](pieces/93-G.4-teleprompter-and-captions.md) Teleprompter and captions (S) — built 28 Nov (round 51), for review: the teleprompter (.txt, .txt with [pause], a full-screen .html) and captions (.srt, .vtt, estimated times from the pace and the timed breaks) as five more types in Export Script / Export Transcript's save box; Say it as applied on the teleprompter; nothing stored
+- [x] [G.5](pieces/94-G.5-the-pacing-map.md) The pacing map (S) — built 28 Nov (round 52), for review: a strip per video or episode in Hook & Retention's Pacing part (marks at visual cues, or changes of voice and sound, and breaks; F.6's flat stretches shaded), a measure for each stretch over the limit with nothing new (one for a script with no cues), the marks as a list; the limit in Prose Profile ▸ Length (`"pacing_limit"` in `kind.json`, only when changed); 6 of 8 on marked scripts, scored from your answers
+- [x] [G.6](pieces/95-G.6-talk-time-and-breaks.md) Talk time and breaks (S) — built 28 Nov (round 50), for review: Who speaks… (each speaker's time and share in the part and the season; a note over a share the writer sets, off to start) for a Podcast and a two-voice Video series; talk time in the package's Speakers; breaks with a length beside the minutes and listed with their times; stored only when a share is set (`"talk_share"` in `kind.json`)
+- [x] [G.7](pieces/96-G.7-the-guest-sheet.md) The guest sheet (S) — built 28 Nov (round 53), for review: Guest sheet in a Podcast's or Video series' package (guests from People / Characters; an introduction, questions in order with follow-ups, ticked as asked and moved, and Avoid); filled in from the page and the plan without a model, Draft questions with the writer's model (never sent a private field); Insert into the script adds `HOST: …` lines at the cursor and replaces nothing; Copy, Word, Markdown; stored in `submission.json` beside the part's package, earlier versions kept; nothing new until opened; no count rises
+- [x] [G.8](pieces/97-G.8-bring-in-a-transcript.md) Bring in a transcript (M) — built 28 Nov (round 54), for review: ＋ New episode from a transcript… on a Podcast or Video series manuscript's right-click in the tree (and its parts'); .srt, .vtt, plain text or Word; a preview first (speakers matched to a known person, a new person or left as written; the length; times as headings or none; what will be made); Cancel changes nothing; a new part at the end through the editor, marked recorded, the ear checks off for it until turned on; a malformed file refused in a sentence; stored in `kind.json` (`"transcripts"`) only once used; no count rises
+- [x] [G.9](pieces/98-G.9-the-quote-ledger-and-the-fact-check-sheet.md) The quote ledger and the fact-check sheet (M) — built 28 Nov (round 55), for review: the Claims report's second view, Quotes (every quotation, who said it from People, its source, date and record, a state the writer sets; no source or a named off-the-record person first; "worded differently" noted); the fact-check sheet (Word, HTML, CSV, public source details only) from the claims export; no model; stored in `kind.json` (`"quote_states"`) only once set; no count rises
+- [x] [G.10](pieces/99-G.10-right-of-reply-and-corrections.md) Right of reply and corrections (S) — built 28 Nov (round 56), for review: People ▸ Asked for comment (how is private); the Claims tab's Right of reply view (allegations against named people, not asked first, a note; the "did not reply" sentence offered to insert, never inserted by itself); a published article's Corrections in its package, printed at the end of Export Article newest first, marked on the series page; no model; stored in `kind.json` (`"people"` → `"asked"`) and `submission.json` (`"article_corrections"`) only once used; no count rises
+- [x] [G.11](pieces/100-G.11-title-variants-and-fit-to-length.md) Title variants and fit to length (S) — built 28 Nov (round 57), for review: Headline and Standfirst variants in the Article package, the ✓ one exported (the part's title unchanged unless Use as the title); every package's titles with their length and whether the piece delivers them (no model; the Critique's model adds a note, scored through M.2); a part over its target shows Where to cut, opening Improve on a chosen section; no count rises; stored only once a variant is marked (`"use"` in `submission.json`)
+- [x] [G.12](pieces/101-G.12-one-canon-across-formats-and-the-spoiler-guard.md) One canon across formats, and the spoiler guard (M; a model adds to it) — built 28 Nov (round 47), for review: the other formats' facts in the story read (notes), a part against its source without a model, the spoiler guard on dated parts; one-manuscript projects unchanged
+- [x] [G.13](pieces/102-G.13-a-voice-for-each-format.md) A voice for each format (M) — built 28 Nov (round 46), for review: the voice read per kind of manuscript (written, spoken, article) and used by every "in my voice" action, Prose Profile ▸ Your voice, a speaker's voice; a one-kind project unchanged
+- [x] [G.14](pieces/103-G.14-start-an-adaptation.md) Start an adaptation (M; needs a model for the draft) — built 28 Nov (round 48), for review: Adapt into ▸ on a part's right-click makes a new planned part with the source's scenes as its outline, linked Adapted from; Draft it (fake models in the tests) shows a draft to accept or discard; the original never changes
+- [x] [G.15](pieces/104-G.15-one-release-calendar.md) One release calendar (S) — built 28 Nov (round 45), for review: Everything, by date on the series page (a project with more than one manuscript), CSV and `.ics` export; nothing new stored
+- [x] [G.16](pieces/105-G.16-series-tools-for-novels.md) Series tools for novels (M; a model adds to it) — built 28 Nov (round 58), for review: Order in the series… on a manuscript's right-click in the tree; From the earlier books in the Companion's Where you left off (people, open threads, facts fixed so far; no model); Previously in the package (every earlier chapter's summary in order; a page of prose with the writer's model, marked as a draft, versions kept); a later book read against the earlier books' facts (notes, Across the books); with no order nothing changes; stored in `kind.json` (`"book_order"`) only once set; no count rises
+- [x] [G.17](pieces/106-G.17-readers-comments.md) Readers' comments (M) — built 28 Nov (round 59), for review: Import Readers' Comments… (File, and the Feedback tab's foot) for a Word file's comments and tracked changes or a list of notes (.txt, .md, .csv), every kind; a preview first (readers, placed on their words / on their chapter / not placed, suggestions, already brought in), Cancel changes nothing, the same file twice adds nothing; Feedback ▸ Readers (only once used: names, Go to, Dismiss, a reader filter, Dismiss a reader's notes… asked first); tracked changes as suggestions on the Next fixes card, Accept or Decline one at a time, the text never changed by the import; no model, readers' names never sent; stored in `readers.json` only once something is brought in; no count rises
+- [x] [G.18](pieces/107-G.18-callbacks.md) Callbacks (S; a model adds to it) — built 28 Nov (round 60), for review: Said before ▸ in the Companion's Where you left off (earlier parts mentioning the same people, places or topics, by order and date, never later; Open, Insert a callback at the cursor; promises not yet returned to, by phrase without a model, the model's as scored notes); Mentioned with links in a video's Description and an episode's Show notes; a Novel only in a later book; nothing new stored; no count rises
+- [x] [G.19](pieces/108-G.19-sweep-for-phase-g.md) Sweep for phase G (M, repeatable; last) — built 29 Nov (round 78), for review: the G and C pieces' findings fixed by harm (a real person's secret kept from every model prompt and the AI-context export, the Mistral tokenizer fix, answers counted only for real checks, People names in the Claims report; the Tests row on one line at 1024 × 600 and 150% with Interview folded into Character; times and lengths with timed breaks; words per kind); the proofreader no longer asked for tense slips or colons; the hybrid's counts recorded; the harness reports what it could not count; no count rises
+
+**From the answers of 28 Nov** (decision 20; S.1, M.1 and M.2 are built after G.1 and before G.2; K.1 after G.19)
+- [x] [S.1](pieces/109-S.1-small-changes-from-the-answers.md) Small changes from the answers (M: twelve small things) — built 28 Nov (round 41), for review: one 🎯 Smart Pick in the corpus library (tt_library 11 → 10); its log opens for a download; Enter's button plain in seven dialogs; LanguageTool's comma suggestions and three unknown words in a row (a foreign phrase) not flagged (spelling 68% → 79% right, grammar 85% → 91%, clean passages 3.56 → 2.14 flags per 1,000 words, catches unchanged); "Switch it off" on the card for every check but spelling and overused words; ▶ Add a video… on a manuscript's row (`kind.json` `"manuscript_videos"`, only when used); the deck editor's MP4 keeps each video's own sound under the voice-over (a tick, on); no AI Generate picture for a real person; 🎬 Cue or speaker ▸ and 🔗 Source ▸ grouped (kinds' right-click 8 / 12 and 7 / 12); Lede & Kicker for articles, unticked, measures only. A Novel unchanged
+- [x] [M.1](pieces/110-M.1-one-model-at-a-time.md) One model at a time (S) — built 28 Nov (round 42), for review: a file lock for the on-device model, per user in the system's temporary folder (`/tmp/writingaid-<uid>/on-device-model.lock`, `src/ai/device_lock.py`), taken by the shared MLX loader and held while a model is loaded; freed when the process ends, however it ends. A script waits and prints once who holds it (`--no-wait` on `measure_misses.py`, `score_claims.py`, `score_hook_checks.py` stops with exit 3); in the app an action waits in its background thread with "The model is busy with a measurement. This will start when it ends." and Cancel in the status bar (`src/ui/model_wait_notice.py`); the app unloads its model after 60 s idle while another program waits. A server or cloud model never takes it. Nothing stored; no count rises
+- [x] [M.2](pieces/111-M.2-checks-scored-from-your-answers.md) Checks scored from your answers (M) — built 28 Nov (round 43), for review: every answer to a flag counted per kind of manuscript (a Novel, a script, an article; G.1's lookup) in 4.3's `"outcomes"` (a Novel's counts where they were, a script's and an article's under `"kinds"`, the date of the last; counts only). Right: the card's fix, Fix all, the editor's Replace with, an edit by hand on the card's flagged words; Ctrl+Z on a counted fix takes it back. Not right: Not a problem, Not a claim, Common knowledge, Meant. Figures in Revise ▸ Prose Profile ▸ Checks under each answered check ("right 17 of 20 in your scripts · 8 of 9 on the samples", "too few answers yet (6)"). The Hook report's measures and issues and the model's notes (hook, kept promise, claims) have Right · Not right in the Critique; a measure becomes an issue at 20 answers four in five right; a model's note (per model, its name in the key) only then. Hard to say and Could be misheard offered as trials on a script's next-fix card; at 20 answers offered as a full check or switched off. A script's or article's check is toned down below four in five; a Novel's stays at 4.3's two in five. Nothing stored until answered; a Novel unchanged; no count rises (`src/data/answer_scores.py`, `src/ui/answer_scores_ui.py`)
+- [x] [K.1](pieces/112-K.1-keys-in-the-keychain.md) Keys in the keychain (S) — built 29 Nov (round 79), for review: the five kinds of key in the system keychain once Settings saves (copied, read back, then left out of the files with a copy of each beside it; a failed read-back changes nothing); read keychain first, file second; Settings ▸ API Keys says where they are, with Keep them in the file as well; no keychain: as before; the real keychain refused in tests and the harness; no count rises
+
+**Characters** (decision 21; built after G.18, before G.19)
+- [x] [C.1](pieces/113-C.1-the-tests-tab-emotion-personality-and-voice.md) The Tests tab: emotion, personality and voice (M; a model adds to it) — built 28 Nov (round 61), for review: Write ▸ Tests, a fifth ribbon tab (inner tabs 4 → 5, agreed): 🎭 Emotion, 🧠 Personality, 🗣 Voice ▾ (Lines out of voice; Test an emotion), 🎤 Interview ▾ (greyed until C.2), Model: <name> ⇄ Change… (this session; Use for Character tasks); results under Tests at the top of Details with Go to, Right · Not right per model, Sounds like them · Doesn't, Copy, Keep (the character's notes only); a plain result in every tier (T1 to T11; the emotion scan 20 of 34 right); Skyfall 31B v4.2 in the download list; a model's readings only in `readiness.json` ▸ `"tests"`; no other count rises
+- [x] [C.2](pieces/114-C.2-character-interview.md) Character interview (M; needs a model) — built 28 Nov (round 62), for review: the AI Assistant's Interview mode (from Tests ▸ 🎤 Interview ▾, a character's page, or the Mode list) with As they are at the end of …, Model ⇄ Change…, the fact check, Save to their page (notes only), Copy, Kept ▾ (20 per character in `readiness.json` ▸ `"interviews"`); the plain line without a model; hidden in a true story; no count rises
+- [x] [C.3](pieces/115-C.3-emotional-state-in-the-critique-and-in-suggestions.md) Emotional state in the Critique and in Suggestions (M; a model adds to it) — built 28 Nov (round 63), for review
+- [x] [C.4](pieces/116-C.4-who-said-it.md) Who said it? (S; a model adds to it) — built 28 Nov (round 64), for review: 🗣 Voice ▾ ▸ Who said it? on the highlight or the scene at the cursor; the tags as the answer key; the scan by the speakers' measures (163 of 331 on published novels, chance 158), prompt 8 with a model, the figure beside chance, mistaken for, sound alike (Right · Not right), Try it yourself and Keep the score (the only way a scan or your score is stored); no count rises
+- [x] [C.5](pieces/117-C.5-whose-head.md) Whose head? (S; a model adds to it) — built 28 Nov (round 65), for review: 🎬 Scene ▾ ▸ Whose head? on the highlight or the scene at the cursor; the strip of each paragraph's point of view and its slips (Right · Not right · Meant); the Companion's rule moved to `pov_scan` (7 of 13 planted slips, 2 false); prompt 9, or the book check's stored slips with no call; Emotion and Personality fold into 🎭 Character ▾ when narrow; no count rises
+- [x] [C.6](pieces/118-C.6-cold-read.md) Cold read (M; a model adds to it) — built 29 Nov (round 66), for review: 🎬 Scene ▾ ▸ Cold read (👁 Reader ▾ later; a true story's 📄 Passage ▾) on the highlight or the scene at the cursor, for every kind; the scan of what a first reader trips on (5, 6 and 5 of 6 planted, 2 false); prompt 10 given only the passage, beside your notes, plan and later planned events; Copy for a reader; no count rises
+- [x] [C.7](pieces/119-C.7-wants-and-subtext.md) Wants and subtext (S; a model adds to it) — built 29 Nov (round 67), for review
+- [x] [C.8](pieces/120-C.8-tone.md) Tone (S; a model adds to it) — built 29 Nov (round 68), for review
+- [x] [C.9](pieces/121-C.9-who-knows-what.md) Who knows what, and what they assume (M; a model adds to it) — built 29 Nov (round 69), for review: 🎬 Scene ▾ ▸ Who knows what below a line "this chapter", on the whole chapter (and on a character's page); the facts up to this chapter with who was there; per character May know, Told, Wasn't there, your notes and the scan's Speaks of it; prompt 13 in its own module (`src/ai/prompts_knows.py`, registered into the one registry: the pattern for C.11 to C.18); ＋ Note who knows… into story memory; C.2's interview narrowed; no count rises
+- [ ] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (M) — asked for 28 Nov; **needs the remote server**: after 8.1b and 8.3, not built yet
+
+**The server and larger models** (asked for 29 Nov; decision 23, open; [larger_models.md](larger_models.md))
+- [ ] [L.1](pieces/131-L.1-any-task-on-any-model.md) Any task on any model (M) — no real server needed
+- [ ] [L.2](pieces/132-L.2-the-server-as-a-connection.md) The server as a connection (S–M) — no real server needed
+- [ ] [L.3](pieces/133-L.3-prompt-size-by-the-model.md) Prompt size by the model, not the place (M) — no real server needed; the buildable half of 8.3
+- [ ] [L.4](pieces/134-L.4-a-second-reading.md) A second reading (S–M) — no real server needed
+- [ ] [L.7](pieces/137-L.7-every-request-fits-its-model.md) Every request fits its model (M) — no real server needed; the same for a model on this computer
+- [ ] [L.5](pieces/135-L.5-read-once-used-by-all.md) Read once, used by all (M) — **needs the remote server**: after 8.1b, not built yet
+- [ ] [L.6](pieces/136-L.6-before-anything-goes-online.md) Before anything goes online (S) — no server needed
+- [x] [C.11](pieces/123-C.11-senses.md) Senses (S; a model adds a little) — built 29 Nov (round 71), for review: 🎬 Scene ▾ ▸ Senses (📄 Passage ▾ in a true story) on the highlight or the scene at the cursor; P.2b's word lists in the narration: a bar per sense, never used here, the paragraphs' strip, the words with Go to; Compare with the whole manuscript when asked, kept in memory only; prompt 21 in its own module takes figures of speech out of the counts; information, not a note; nothing stored in any tier; no count rises
+- [x] [C.12](pieces/124-C.12-whose-narration.md) Whose narration? (S; a model adds to it; needs C.4) — built 29 Nov (round 73), for review: 🗣 Voice ▾ ▸ Whose narration? (greyed with what it needs until two narrators have planned chapters) on the highlight or the scene at the cursor and eight passages spread through the narrators' chapters, the dialogue and the names removed; the scan by the measured telling from each narrator's other chapters (20 of 48 on published novels, chance 17); C.4's card, figure, Try it yourself and Keep the score; prompt 15 in its own module; a model's reading kept, a scan's only on Keep the score; no count rises
+- [x] [C.13](pieces/125-C.13-say-it-aloud.md) Say it aloud (S; no model) — built 29 Nov (round 70), for review: 🗣 Voice ▾ ▸ Say it aloud (🗣 Say it aloud in a true story) on the highlight or the scene at the cursor; F.5's five checks for the ear, ticked or not, on a Novel's spoken lines (☐ Read the narration too, for an audiobook) or a script as heard; each line that trips with Go to and its time aloud, the longest without a breath, per speaker; Right · Not right in the ear check's own counts; no model, nothing stored; no count rises
+- [x] [C.14](pieces/126-C.14-check-against-the-facts.md) Check against the facts (M; a model adds to it) — built 29 Nov (round 72), for review: 🎬 Scene ▾ ▸ Check against the facts (after Who knows what) on the highlight or the scene at the cursor, against the earlier chapters' facts and the pages of those named; the book check's current Continuity shown with no call; the scans Differs from their page (7 of 8 planted, 2 false) and Touches a fact (6 of 12); prompt 16 in its own module: Goes against with the fact's own words, This passage establishes (never written to the style sheet); hidden in a true story; no count rises
+- [x] [C.15](pieces/127-C.15-hook-and-opening.md) Hook and opening, on a passage (S; a model adds to it) — built 29 Nov (round 74), for review: 👁 Reader ▾ after 🎬 Scene ▾ (Cold read moved into it) ▸ Hook and opening on the highlight or the open chapter's first 300 words (a script's first 30 seconds); the first sentence and the Opening pages' own scans (8 of 16 placed, 12 of 18 look-backs, 4 false); prompt 17 in its own module; the Opening pages' current reading shown with no call; nothing toward readiness; no count rises (⇄ Change… wraps at 1024 × 600 with Details open: section 3)
+- [x] [C.16](pieces/128-C.16-pacing-and-tension.md) Pacing and tension, on a passage (S; a model adds the tension) — built 29 Nov (round 75), for review: 👁 Reader ▾ ▸ Pacing and tension ("Pacing" in an article, no model asked) on the highlight or the scene at the cursor; the measures in every tier beside the chapter's, the manuscript's and the genre's (seconds for a script); the tension curve's current reading of whole scenes with no call, else prompt 18 in its own module per paragraph on the curve's 1 to 5 (not 0 to 5: section 3); Open the tension curve; nothing toward readiness; measures never stored; no count rises
+- [x] [C.17](pieces/129-C.17-reader-engagement.md) Reader engagement, on a passage (S; a model adds to it) — built 29 Nov (round 76), for review: 👁 Reader ▾ ▸ Reader engagement on the highlight or the scene at the cursor; the scan of where a reader may drift (the Opening pages' and the Overly descriptive scans, each shown at two in five) and what the text shows; prompt 19 in its own module (held, drifted, skimmed; Best; Lost me; Pull); the book check's pull beside when its digest is current; one reader's view on every card; Copy for a reader; Open Reader's pull; nothing toward readiness; no count rises
+- [x] [C.18](pieces/130-C.18-setups-and-payoffs.md) Setups and payoffs, on a passage (M; a model adds to it) — built 29 Nov (round 77), for review: 👁 Reader ▾ ▸ Setups and payoffs on the highlight or the scene at the cursor; the scan of names and things followed through the other chapters (Returns here and Comes back later shown; Only here below two in five, not shown); the chapter outline's setups and payoffs shown with no call when current; prompt 20 in its own module (Sets up, Pays off) given the earlier setups not yet paid off; the app looks ahead (returns in chapter N, or a question with Meant); G.18's promises in a series; Open Setups never paid off; nothing toward readiness; no count rises
 
 **Cut** (see [cut.md](cut.md)): 5.1, 5.2, U.4, U.5, 9.4, 10.1
 
@@ -716,7 +1463,9 @@ New baselines wait for the writer's agreement.
 12. ~~**The on-device model cannot be shared.**~~ Settled 24 November 2026:
     accepted. A model job started while the
     app was using the on-device model crashed the app. Until 8.1 gives jobs
-    and the app one queue, model measurements are run with the app closed.
+    and the app one queue, model measurements were run with the app closed;
+    since M.1 (28 November) a run waits for the model instead (one model at
+    a time, enforced by the app and the scripts).
 13. ~~**How far to group the Write screen's buttons.**~~ Settled 24 November
     2026: by row, 24 to 18, nothing hidden more than one click away. (D.7)
 14. ~~**How a book-wide fix is made safe.**~~ Settled 24 November 2026:
@@ -804,3 +1553,150 @@ New baselines wait for the writer's agreement.
       judgement is a note until scored.
 
     (Phase G)
+
+20. ~~**The open questions of 28 November, and what replaced three
+    requests.**~~ Settled 28 November 2026: the writer accepted every open
+    recommendation in the checklist's section 3 (recorded there in
+    italics). Where a question asked the writer to do work the app should
+    do, a feature replaces it:
+    - **One model at a time** is enforced by the app (M.1): a lock shared
+      by the app and the measurement scripts for the on-device model; a
+      model on a server needs none. "Close the app first" is retired: M.1
+      is built (round 42), and a run waits for the model instead.
+    - **Checks are scored from the writer's own answers** to their flags,
+      per kind of manuscript (M.2, building on 4.3), so no passages need
+      marking or handing over; the sample scorers stay as a guard.
+    - **A model's notes are scored the same way, per model** (M.2): a
+      note becomes an issue only after 20 answers at four in five.
+    - The small changes the answers asked for are one piece (S.1); the
+      keys move to the keychain after phase G (K.1).
+
+    (S.1, M.1, M.2, K.1)
+
+21. ~~**Characters: voice, emotion and an interview.**~~ Asked for 28
+    November 2026: "character emotion testing/voice and a character
+    interview … with the ability to choose the model to use. Cydonia and
+    Skyfall should work." Then: "a tab in the write module called Tests
+    where we can highlight a section and determine a character's
+    emotional state and personality … add character emotional state to
+    the critique and suggestions. Prompts need to be fleshed out."
+    - **Write ▸ Tests** (C.1), a fifth ribbon tab, asked for by the
+      writer (Write's inner tabs 4 → 5): Emotion, Personality, Voice ▾
+      (lines out of voice, test an emotion), Interview ▾; results in
+      the Details panel. Skyfall is added to the download list.
+    - **The interview** (C.2): the app's chat as the character, knowing
+      only what they know by a chosen point.
+    - **Emotion in the Critique** (a report, unticked to start) **and in
+      Suggestions** (the reading kept by every suggestion; a new Show the
+      feeling kind) (C.3).
+    - The prompts are written in [character_prompts.md](character_prompts.md).
+    - The model is the existing Character task model (`model_for_character`,
+      unused on screen until now), with Change… for the session. A model's
+      reading is a note until scored (M.2); nothing changes a chapter by
+      itself; nothing speaks as a real person.
+
+    (C.1, C.2, C.3)
+
+22. **More tests, and the Tests tab without a model.** Proposed 28
+    November 2026, after the writer asked: "are there other tests an AI
+    model like Skyfall or Cydonia can help with? Can we build some rules
+    so these work if no AI (local, remote server, or online) is
+    configured?" Waiting for the writer's answers (checklist section 3,
+    "C.4 to C.7"). The detail is in [tests_tab.md](tests_tab.md); the
+    prompts are 8 to 11 in [character_prompts.md](character_prompts.md).
+    - **Four more tests**, in menus so the tab gains only one button
+      (🎬 Scene ▾): **Who said it?** (C.4, under Voice ▾: the speaker
+      tags hidden, can the voices be told apart; a figure beside chance),
+      **Whose head?** (C.5: each paragraph's point of view and its slips),
+      **Cold read** (C.6: what a first reader understands from the page
+      alone, for every kind), **Wants and subtext** (C.7: what each
+      speaker wants, says and leaves unsaid).
+    - **The rules without a model (T1 to T11)** apply to every test on
+      the tab, C.1's included: a plain result always (a scan, the
+      writer's own material, or a test the writer answers), never an
+      empty card or an error box; the tier found once, when the button
+      is pressed; a failed model gives the plain result with one
+      sentence why; one card whoever made it; a scan shown only when it
+      measures at two in five or better, its notes scored under "scan";
+      nothing sent, downloaded or stored by the plain tier.
+    - Considered and left out at first: a relationship across the
+      book, tone, who knows what, and rewriting in a character's voice.
+      *28 Nov, the writer: "the remote server is fine for analyzing a
+      relationship. can we show assumptions for the given chapter
+      though? include who knows what. rewriting a passage does belong
+      in the improve window. tone is separate from emotion. tone is
+      more about a passage and emotion is about character emotional
+      state."* So: **Tone** (C.8, the passage's mood, beside the
+      chapter plan's Tone; Scene ▾), **Who knows what** (C.9, on the
+      chapter: what each character knows, doesn't know and assumes,
+      from the story ledger's facts up to this chapter and who was in
+      the scene; Scene ▾), **Relationships across the book** (C.10, on
+      a character's page, a job on the remote server, built with the
+      server pieces); rewriting stays in the Improve window. For
+      Editorial series, Journalism and a true story the menu is
+      📄 Passage ▾ (Tone, Cold read).
+
+    - *28 Nov, the writer, to seven more offered and four left out
+      because the book check has them: "i like the four, reader
+      engagement, setups and payoffs, pacing and tension, hook and
+      opening."* So eight more: **Senses** (C.11), **Whose narration?**
+      (C.12), **Say it aloud** (C.13, the checks for the ear on a
+      novel's spoken lines; no model), **Check against the facts**
+      (C.14), and on a passage **Hook and opening** (C.15), **Pacing
+      and tension** (C.16), **Reader engagement** (C.17), **Setups and
+      payoffs** (C.18). The last four are the book check's own tools
+      asked about a highlight: the same modules and scales, a current
+      stored reading shown instead of a new call, a link to the full
+      report, nothing counted toward readiness, nothing taken out of the
+      Critique.
+    - **The tab's layout:** six buttons and the Model line: Emotion ·
+      Personality · Voice ▾ (how people and narrators sound) · Scene ▾
+      (what is on the page) · **Reader ▾** (how it lands on a reader:
+      Cold read and C.15 to C.18) · Interview ▾. A second new button,
+      put to the writer in checklist section 3.
+    - Offered and not taken up: Blocking, the Listener test, "Read
+      as…" on Cold read (kept at the end of tests_tab.md).
+
+    (C.4 to C.18; the rules also bind C.1 to C.3)
+23. **The server and larger models.** Asked for 29 November 2026 (the
+    writer: "lets embellish the remote server component and make sure it
+    can be used for any task we tell it to be used for. the model is a
+    120b parameter Qwen-3.8 flash next model. is there anything that can
+    be done ot leverage this and more powerful frontier models online as
+    well without compromising features using smaller models like gemma 4
+    locally?"). Proposed, not yet agreed; the questions are in checklist
+    section 3, "L.1 to L.6". The plan is
+    [larger_models.md](larger_models.md).
+    - **Found by reading the code:** a task's server (V.6) reaches the
+      Critique, the book check, the Companion, the Tests tab and most
+      other work, but ten features ignore their task's model unless it
+      is a trained one (the Assistant's chat among them), and prompt
+      size follows where a model runs, not what it is.
+    - **Nine rules, L1 to L9**, the chief of them: one feature, one
+      card, three prompt sizes (a larger model gets more to read, never
+      a screen a small one lacks); the size comes from the model; every
+      model call names a task; a reading is stored once and shown by
+      every tier; nothing goes online by itself.
+    - **Six pieces:** L.1 any task on any model; L.2 the server as a
+      connection; L.3 prompt size by the model; L.4 a second reading;
+      L.5 read once on the server, used by all (needs the server and
+      8.1b); L.6 before anything goes online.
+    - Not taken up: training the small model on the large model's
+      answers; waking the box from the app (asked); asking two models
+      every time; streaming.
+
+    - *Later on 29 Nov, the writer: the box is at `10.0.0.50`, built
+      with FastAPI, llama.cpp and a web UI; its own route is `POST
+      /tasks` (port 8000; it gives a task id, fetched with `GET
+      /tasks/<job_id>`), and it has a completions route (port 4000),
+      which the writer prefers; both want a key, which the app asks
+      for; a task is dropped only on success, failure or its time
+      limit; each model has its own setup (name, thinking, time limit,
+      tries, waits); about 30 tokens a second written.* All in
+      larger_models.md and L.2.
+    - *And: "please make sure the requests that will be sent
+      appropriately manage context (same for the local models).
+      compacting and other things are probably required."* Rule L9
+      and piece L.7.
+
+    (L.1 to L.7; 8.1b, 8.3, P.7 and C.10 follow the same rules)
