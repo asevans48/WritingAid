@@ -189,23 +189,3 @@ def compare_to_genre(
         "deltas": deltas,
     }
 
-
-def comparison_report(
-    text: str,
-    genre_key: str,
-    conlit_genre_stats: Dict[str, Any],
-) -> Dict[str, Any]:
-    """One-shot convenience: analyze + compare in one call.
-
-    Returns ``{"stats": {...}, "comparison": {...}, "n_words": N}``
-    or ``{}`` when the text is empty / the genre isn't in CONLIT.
-    """
-    stats = analyze_text(text)
-    if not stats:
-        return {}
-    cmp = compare_to_genre(stats, genre_key, conlit_genre_stats)
-    return {
-        "stats": stats,
-        "comparison": cmp,
-        "n_words": stats.get("token_count", 0),
-    }

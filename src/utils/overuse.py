@@ -585,20 +585,6 @@ class OveruseDetector:
 
     # Phrase detection methods
 
-    def analyze_phrases(self, text: str) -> Dict[str, int]:
-        """Analyze text and return phrase frequencies for non-ignored phrases.
-
-        Returns phrases that appear at least phrase_threshold times.
-        """
-        self.update_cache(text)
-
-        return {
-            phrase: count for phrase, count in self._cached_phrase_counts.items()
-            if phrase not in self.IGNORE_PHRASES
-            and phrase not in self._ignored_phrases
-            and count >= self.phrase_threshold
-        }
-
     def get_overused_phrases_in_range(self, text: str, start: int, end: int) -> List[Tuple[str, int, int, int]]:
         """Get all overused phrases that overlap with a given text range.
 

@@ -856,7 +856,7 @@ ALLOWED = {
     "src/ai/task_llm.py", "src/ai/task_model.py", "src/ai/default_models.py",
     "src/ai/agent_suite.py",
     # images, video, speech: not writing tasks
-    "src/ai/image_generation_agent.py", "src/ai/video_generation_agent.py",
+    "src/ai/image_generation_agent.py",
     "src/ui/export_audio_dialog.py", "src/services/tts_service.py",
     # the Training Studio, the Model Builder and its corpus: not writing tasks
     "src/ui/training_tool_window.py", "src/ai/model_builder_agent.py",

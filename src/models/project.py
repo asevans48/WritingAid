@@ -1001,21 +1001,6 @@ class Chapter(BaseModel):
 
         return loaded
 
-    def save_plan_to_file(self, project_dir: Path) -> bool:
-        """Save chapter plan to file inside chapter folder."""
-        if self.folder_path:
-            self.ensure_folder(project_dir)
-            plan_path = project_dir / self.folder_path / "plan.md"
-            safe_store.write_text_if_changed(plan_path, self.plan)
-            return True
-
-        # Legacy fallback
-        self.plan_file_path = f"{self._chapter_root()}/plans/chapter_{self.number:03d}_plan.md"
-        full_path = project_dir / self.plan_file_path
-        full_path.parent.mkdir(parents=True, exist_ok=True)
-        safe_store.write_text_if_changed(full_path, self.plan)
-        return True
-
     def _get_active_revision(self) -> Optional[ChapterRevision]:
         """Get the active revision object."""
         for rev in self.revisions:

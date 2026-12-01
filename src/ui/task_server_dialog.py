@@ -693,12 +693,6 @@ def ask_for_key(address: str, parent: Optional[QWidget]) -> Optional["TaskServer
     return dlg
 
 
-def ask_for_server(task_label: str, spec: str, parent: Optional[QWidget]) -> Optional[str]:
-    """Open the box; the server spec on OK, None on Cancel."""
-    got = ask_for_server_and_tasks(task_label, spec, parent)
-    return got[0] if got else None
-
-
 def ask_for_server_and_tasks(task_label: str, spec: str, parent: Optional[QWidget],
                              current: Optional[Dict[str, str]] = None
                              ) -> Optional[Tuple[str, List[str]]]:

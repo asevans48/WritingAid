@@ -992,13 +992,6 @@ class Fauna(BaseModel):
 
 
 # ===== MAPS =====
-class MapElementType(str, Enum):
-    """Type of map element."""
-    PLACE = "place"
-    LANDMARK = "landmark"
-    EVENT = "event"
-
-
 # NOTE: A second, smaller PlaceType enum used to live here for the
 # map-marker widgets and it silently shadowed the full 28-value
 # enum above. Every UI file that imports ``PlaceType`` was actually

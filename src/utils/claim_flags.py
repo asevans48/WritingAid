@@ -28,7 +28,7 @@ No Qt.
 
 from __future__ import annotations
 
-from typing import Any, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Iterable, List, Sequence, Set, Tuple
 
 from src.utils.claim_checks import KIND, LABEL, Claim, find as _find
 
@@ -161,19 +161,3 @@ def _kept(rules: Any, found: List[Any]) -> List[Any]:
         found = hide_intended_issues(project, found)
     return found
 
-
-def document_claims(project: Any, text: str, links: Optional[Sequence[str]] = None
-                    ) -> List[Tuple[int, Claim, bool]]:
-    """Every claim in a chapter's text, as (paragraph offset, claim, sourced),
-    cues blanked. ``links``: the chapter's linked words."""
-    from src.data import script_marks
-    links = list(links or [])
-    names = people(project)
-    out = []
-    pos = 0
-    for para in text.split("\n"):
-        spoken = script_marks.mask(project, para)
-        for c in _find(spoken, names):
-            out.append((pos, c, sourced(spoken, c, links)))
-        pos += len(para) + 1
-    return out

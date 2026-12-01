@@ -1337,19 +1337,6 @@ class _TitleDelegate(QStyledItemDelegate):
             print(f"[manuscript tree] rename failed: {e}")
 
 
-def _has_files(manuscript_editor: Any, sp_id: str) -> bool:
-    """Any file in the novella's folder but its own ``subproject.json``."""
-    try:
-        project_dir = manuscript_editor._get_project_dir()
-    except Exception:
-        project_dir = None
-    if not project_dir:
-        return False
-    folder = project_dir / "subprojects" / sp_id
-    return folder.is_dir() and any(p.is_file() and p.name != "subproject.json"
-                                   for p in folder.rglob("*"))
-
-
 def _modifiers():
     from PyQt6.QtWidgets import QApplication
     return QApplication.keyboardModifiers()

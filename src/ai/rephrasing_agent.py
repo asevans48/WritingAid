@@ -153,12 +153,6 @@ class _NLPCache:
 
         return self._spacy_nlp if self._spacy_available else None
 
-    def is_spacy_available(self) -> bool:
-        """Check if spaCy is available (triggers init if not checked)."""
-        if self._spacy_available is None:
-            self.get_spacy()
-        return self._spacy_available or False
-
     def get_wordnet(self):
         """Get cached WordNet, initializing if needed."""
         if self._wordnet_available is not None:
@@ -326,15 +320,6 @@ class RephraseTone(Enum):
     HUMOROUS = "humorous"
     OMINOUS = "ominous"
     URGENT = "urgent"
-
-
-@dataclass
-class RephraseContext:
-    """Context for rephrasing operations."""
-    character_voice: str = ""  # Whose POV/voice
-    scene_mood: str = ""  # Current scene mood
-    genre: str = ""  # Genre conventions to follow
-    plot_context: str = ""  # What's happening in the plot
 
 
 @dataclass

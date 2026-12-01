@@ -1,12 +1,11 @@
 """Annotation system for manuscript editor - notes and attributions at specific lines."""
 
 from PyQt6.QtWidgets import (
-    QWidget, QVBoxLayout, QPushButton, QLabel, QTextEdit, QDialog,
-    QDialogButtonBox, QComboBox, QFormLayout, QListWidget, QListWidgetItem,
+    QWidget, QVBoxLayout, QLabel, QTextEdit, QDialog,
+    QDialogButtonBox, QComboBox, QFormLayout,
     QGroupBox, QMessageBox, QScrollArea
 )
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QBrush
 from typing import List, Optional
 import uuid
 
@@ -218,94 +217,3 @@ class AnnotationDialog(QDialog):
         """Get the annotation."""
         return self.annotation
 
-
-class AnnotationSidebar(QWidget):
-    """Sidebar widget for displaying and managing annotations."""
-
-    annotation_clicked = pyqtSignal(str)  # annotation ID
-    annotation_deleted = pyqtSignal(str)  # annotation ID
-    add_annotation_requested = pyqtSignal(int)  # line number
-
-    def __init__(self, parent=None):
-        """Initialize annotation sidebar."""
-        super().__init__(parent)
-        self.annotations: List[Annotation] = []
-        self._init_ui()
-
-    def _init_ui(self):
-        """Initialize UI."""
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 8, 8, 8)
-
-        # Header
-        header = QLabel("Annotations")
-        header.setStyleSheet("font-size: 14px; font-weight: bold; padding: 4px;")
-        layout.addWidget(header)
-
-        # Add button
-        add_btn = QPushButton("+ Add at Current Line")
-        add_btn.clicked.connect(lambda: self.add_annotation_requested.emit(1))
-        layout.addWidget(add_btn)
-
-        # Annotation list
-        self.annotation_list = QListWidget()
-        self.annotation_list.itemClicked.connect(self._on_annotation_clicked)
-        layout.addWidget(self.annotation_list)
-
-        # Delete button
-        delete_btn = QPushButton("Delete Selected")
-        delete_btn.clicked.connect(self._delete_selected)
-        layout.addWidget(delete_btn)
-
-    def set_annotations(self, annotations: List[Annotation]):
-        """Set annotations to display."""
-        self.annotations = annotations
-        self._update_list()
-
-    def _update_list(self):
-        """Update annotation list display."""
-        self.annotation_list.clear()
-
-        # Sort by line number
-        sorted_annotations = sorted(self.annotations, key=lambda a: a.line_number)
-
-        for annotation in sorted_annotations:
-            # Create display text
-            type_icon = {"note": "📝", "attribution": "🔗", "recommendation": "💡"}
-            icon = type_icon.get(annotation.annotation_type, "📝")
-
-            preview = annotation.content[:50] + "..." if len(annotation.content) > 50 else annotation.content
-            text = f"{icon} Line {annotation.line_number}: {preview}"
-
-            item = QListWidgetItem(text)
-            item.setData(Qt.ItemDataRole.UserRole, annotation.id)
-
-            # Color code by type
-            if annotation.annotation_type == "attribution":
-                item.setBackground(QBrush(QColor(230, 244, 255)))  # Light blue
-            elif annotation.annotation_type == "recommendation":
-                item.setBackground(QBrush(QColor(255, 250, 230)))  # Light yellow
-
-            self.annotation_list.addItem(item)
-
-    def _on_annotation_clicked(self, item):
-        """Handle annotation click."""
-        annotation_id = item.data(Qt.ItemDataRole.UserRole)
-        self.annotation_clicked.emit(annotation_id)
-
-    def _delete_selected(self):
-        """Delete selected annotation."""
-        current_item = self.annotation_list.currentItem()
-        if not current_item:
-            return
-
-        reply = QMessageBox.question(
-            self,
-            "Delete Annotation",
-            "Are you sure you want to delete this annotation?",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-        )
-
-        if reply == QMessageBox.StandardButton.Yes:
-            annotation_id = current_item.data(Qt.ItemDataRole.UserRole)
-            self.annotation_deleted.emit(annotation_id)

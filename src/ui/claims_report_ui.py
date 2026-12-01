@@ -110,16 +110,6 @@ def copy(grader: Any) -> bool:
     return True
 
 
-def ask_path(grader: Any) -> str:
-    from PyQt6.QtWidgets import QFileDialog
-    project = getattr(grader, "project", None)
-    import re
-    name = re.sub(r"[^\w -]+", "", getattr(project, "name", "") or "Claims").strip() or "Claims"
-    path, _ = QFileDialog.getSaveFileName(grader, "Export the claims list",
-                                          f"{name} claims.md", "Markdown (*.md);;Text (*.txt)")
-    return path or ""
-
-
 # G.9: the fact-check sheet's types, after the claims list's own.
 SHEET_TYPES = (("Fact-check sheet, Word (*.docx)", "docx"),
                ("Fact-check sheet, web page (*.html)", "html"),

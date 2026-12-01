@@ -771,11 +771,6 @@ class CollapsibleSection(QWidget):
         """Add a widget to the content area."""
         self.content_layout.addWidget(widget)
 
-    def add_layout(self, layout):
-        """Add a layout to the content area."""
-        self.content_layout.addLayout(layout)
-
-
 class SubplotEditor(QDialog):
     """Dialog for editing a subplot."""
 

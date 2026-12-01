@@ -117,11 +117,6 @@ def summary_of(project: Any, scope: Optional[str], chapter: Any, text: str,
     return f"{n} scene{'s' if n != 1 else ''}: " + "; ".join(bits) + ".", "scenes"
 
 
-def chapter_summary(project: Any, scope: Optional[str], chapter: Any, text: str,
-                    digest: Optional[Dict[str, Any]] = None) -> str:
-    return summary_of(project, scope, chapter, text, digest)[0]
-
-
 def book_chapters(project: Any, scope: Optional[str]) -> List[tuple]:
     """[(chapter, label, summary, where it came from)] for one earlier
     book, in order."""

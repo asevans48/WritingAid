@@ -24,20 +24,6 @@ class WindowManager:
         if window not in self._windows:
             self._windows.append(window)
 
-    def register_window(self, window: QMainWindow):
-        """Register a new secondary window."""
-        if window not in self._windows:
-            self._windows.append(window)
-
-    def unregister_window(self, window: QMainWindow):
-        """Unregister a window (don't unregister main window)."""
-        if window in self._windows and window != self._main_window:
-            self._windows.remove(window)
-
-    def get_all_windows(self) -> List[QMainWindow]:
-        """Get all registered windows."""
-        return list(self._windows)
-
     def get_secondary_windows(self) -> List[QMainWindow]:
         """Get all secondary windows (excluding main window)."""
         return [w for w in self._windows if w != self._main_window]

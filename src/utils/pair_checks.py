@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 NUMBER, DATE, SEASON, TIME, NAME = "number", "date", "season", "time of day", "name"
 
@@ -314,9 +314,3 @@ def known_names(project) -> List[str]:
         pass
     return [n for n in names if n]
 
-
-def iter_values(text: str) -> Iterable[Tuple[str, str]]:
-    """(what, value) in ``text``: for tests and the benchmark's notes."""
-    for s, e in sentences(text):
-        for v in _read(text, s, e).values:
-            yield v[0], v[1]

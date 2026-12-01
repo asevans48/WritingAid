@@ -52,7 +52,7 @@ from __future__ import annotations
 
 import os
 import threading
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, Optional, Tuple
 
 from src.data import safe_store
 from src.models import project_kind as pk
@@ -269,14 +269,6 @@ CUE_KINDS = _sm.CUE_KINDS
 _CUE = _sm.CUE_RE
 _HEADING = _sm.HEADING_RE
 SPEAKER_WORDS = _sm.SPEAKER_WORDS
-
-
-def _speaker_names(project: Any) -> List[str]:
-    return _sm.speaker_names(project)
-
-
-def _speaker_re(project: Any):
-    return _sm.speaker_re(project)
 
 
 def spoken_text(project: Any, text: str) -> str:

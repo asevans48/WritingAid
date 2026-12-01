@@ -205,12 +205,6 @@ class ListenSession(QObject):
     def current_text(self) -> str:
         return _text(self.cursors[self.index]) if 0 <= self.index < self.total else ""
 
-    def current_span(self) -> tuple:
-        if not 0 <= self.index < self.total:
-            return (-1, -1)
-        c = self.cursors[self.index]
-        return (c.selectionStart(), c.selectionEnd())
-
     def marked_indices(self) -> List[int]:
         return sorted(self._marked)
 

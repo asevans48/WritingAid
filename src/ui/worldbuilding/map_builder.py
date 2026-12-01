@@ -1,91 +1,23 @@
 """Interactive map builder with drag-and-drop elements."""
 
 from PyQt6.QtWidgets import (
-    QVBoxLayout, QHBoxLayout, QGraphicsView, QGraphicsScene, QGraphicsItem,
-    QGraphicsPixmapItem, QGraphicsEllipseItem, QPushButton, QDialog,
+    QVBoxLayout, QHBoxLayout, QGraphicsItem,
+    QGraphicsEllipseItem, QPushButton, QDialog,
     QDialogButtonBox, QFormLayout, QLineEdit, QTextEdit, QComboBox,
     QSpinBox, QColorDialog, QGroupBox, QListWidget, QInputDialog, QGraphicsPathItem
 )
-from PyQt6.QtCore import Qt, pyqtSignal, QPointF
+from PyQt6.QtCore import Qt
 from PyQt6.QtGui import (
-    QPainter, QPen, QColor, QBrush, QPixmap, QPainterPath
+    QPen, QColor, QBrush, QPainterPath
 )
-from typing import List, Optional, Tuple, Any
+from typing import List, Optional, Any
 import uuid
-from pathlib import Path
 
 from src.models.worldbuilding_objects import (
-    WorldMap, MapPlace, MapLandmark, PlaceType, Faction
+    MapPlace, MapLandmark, PlaceType, Faction
 )
 from src.ui.ui_kit import PALETTE  # one look (D.8)
 from src.ui.ui_kit import scroll_dialog  # U.3b
-
-
-class MapUndoCommand:
-    """Base class for undo commands."""
-
-    def __init__(self, description: str):
-        self.description = description
-
-    def undo(self):
-        """Undo the command."""
-
-    def redo(self):
-        """Redo the command."""
-
-
-class AddElementCommand(MapUndoCommand):
-    """Command to add an element to the map."""
-
-    def __init__(self, canvas, element, element_type: str):
-        super().__init__(f"Add {element_type}")
-        self.canvas = canvas
-        self.element = element
-        self.element_type = element_type
-
-    def undo(self):
-        if self.element_type == "place":
-            self.canvas.current_map.places.remove(self.element)
-        elif self.element_type == "landmark":
-            self.canvas.current_map.landmarks.remove(self.element)
-        elif self.element_type == "event":
-            self.canvas.current_map.events.remove(self.element)
-        self.canvas.refresh_elements()
-
-    def redo(self):
-        if self.element_type == "place":
-            self.canvas.current_map.places.append(self.element)
-        elif self.element_type == "landmark":
-            self.canvas.current_map.landmarks.append(self.element)
-        elif self.element_type == "event":
-            self.canvas.current_map.events.append(self.element)
-        self.canvas.refresh_elements()
-
-
-class MoveElementCommand(MapUndoCommand):
-    """Command to move an element."""
-
-    def __init__(self, element, old_pos: Tuple[float, float], new_pos: Tuple[float, float]):
-        super().__init__("Move element")
-        self.element = element
-        self.old_pos = old_pos
-        self.new_pos = new_pos
-
-    def undo(self):
-        if hasattr(self.element, 'x'):
-            self.element.x, self.element.y = self.old_pos
-        elif hasattr(self.element, 'points') and len(self.element.points) > 0:
-            dx = self.old_pos[0] - self.new_pos[0]
-            dy = self.old_pos[1] - self.new_pos[1]
-            self.element.points = [(x + dx, y + dy) for x, y in self.element.points]
-
-    def redo(self):
-        if hasattr(self.element, 'x'):
-            self.element.x, self.element.y = self.new_pos
-        elif hasattr(self.element, 'points') and len(self.element.points) > 0:
-            dx = self.new_pos[0] - self.old_pos[0]
-            dy = self.new_pos[1] - self.old_pos[1]
-            self.element.points = [(x + dx, y + dy) for x, y in self.element.points]
 
 
 class MapElementItem(QGraphicsEllipseItem):
@@ -160,145 +92,6 @@ class MapLandmarkItem(QGraphicsPathItem):
         if landmark.description:
             tooltip += f"<br>{landmark.description[:100]}"
         self.setToolTip(tooltip)
-
-
-class MapCanvas(QGraphicsView):
-    """Interactive map canvas with zoom and pan."""
-
-    element_clicked = pyqtSignal(object, str)  # element, element_type
-    element_moved = pyqtSignal(object)
-    content_changed = pyqtSignal()
-
-    def __init__(self):
-        super().__init__()
-        self.scene = QGraphicsScene()
-        self.setScene(self.scene)
-
-        # Current map
-        self.current_map: Optional[WorldMap] = None
-        self.base_map_item: Optional[QGraphicsPixmapItem] = None
-
-        # Undo/redo
-        self.undo_stack: List[MapUndoCommand] = []
-        self.redo_stack: List[MapUndoCommand] = []
-        self.max_undo = 20
-
-        # Tool mode
-        self.tool_mode = "select"  # select, add_place, add_landmark, add_event, pan
-
-        # Configure view
-        self.setRenderHint(QPainter.RenderHint.Antialiasing)
-        self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        self.setDragMode(QGraphicsView.DragMode.NoDrag)
-        self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
-        self.setResizeAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-
-        # Panning state
-        self._is_panning = False
-        self._pan_start_pos = QPointF()
-
-    def load_map(self, world_map: WorldMap):
-        """Load a map onto the canvas."""
-        self.current_map = world_map
-        self.scene.clear()
-        self.base_map_item = None
-
-        # Load base map image if specified
-        if world_map.image_path and Path(world_map.image_path).exists():
-            pixmap = QPixmap(world_map.image_path)
-            if not pixmap.isNull():
-                self.base_map_item = self.scene.addPixmap(pixmap)
-                self.base_map_item.setZValue(-1)  # Behind everything
-                world_map.width = pixmap.width()
-                world_map.height = pixmap.height()
-                self.scene.setSceneRect(0, 0, pixmap.width(), pixmap.height())
-
-        # Refresh all elements
-        self.refresh_elements()
-
-    def refresh_elements(self):
-        """Refresh all map elements on the canvas."""
-        if not self.current_map:
-            return
-
-        # Remove existing element items (keep base map)
-        for item in list(self.scene.items()):
-            if item != self.base_map_item:
-                self.scene.removeItem(item)
-
-        # Add places
-        for place in self.current_map.places:
-            item = MapElementItem(place, "place")
-            self.scene.addItem(item)
-
-        # Add landmarks
-        for landmark in self.current_map.landmarks:
-            if len(landmark.points) > 1:
-                item = MapLandmarkItem(landmark)
-                self.scene.addItem(item)
-            else:
-                item = MapElementItem(landmark, "landmark")
-                self.scene.addItem(item)
-
-        # Add events
-        for event in self.current_map.events:
-            item = MapElementItem(event, "event")
-            self.scene.addItem(item)
-
-        self.content_changed.emit()
-
-    def set_tool_mode(self, mode: str):
-        """Set the current tool mode."""
-        self.tool_mode = mode
-        if mode == "pan":
-            self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
-        else:
-            self.setDragMode(QGraphicsView.DragMode.NoDrag)
-
-    def wheelEvent(self, event):
-        """Handle mouse wheel for zooming."""
-        # Zoom factor
-        zoom_in_factor = 1.15
-        zoom_out_factor = 1 / zoom_in_factor
-
-        # Calculate zoom
-        if event.angleDelta().y() > 0:
-            zoom_factor = zoom_in_factor
-        else:
-            zoom_factor = zoom_out_factor
-
-        # Apply zoom
-        self.scale(zoom_factor, zoom_factor)
-
-    def mousePressEvent(self, event):
-        """Handle mouse press."""
-        if event.button() == Qt.MouseButton.LeftButton and self.tool_mode == "select":
-            item = self.itemAt(event.pos())
-            if isinstance(item, (MapElementItem, MapLandmarkItem)):
-                if isinstance(item, MapElementItem):
-                    self.element_clicked.emit(item.element, item.element_type)
-                elif isinstance(item, MapLandmarkItem):
-                    self.element_clicked.emit(item.landmark, "landmark")
-
-        super().mousePressEvent(event)
-
-    def undo(self):
-        """Undo last command."""
-        if self.undo_stack:
-            command = self.undo_stack.pop()
-            command.undo()
-            self.redo_stack.append(command)
-            self.content_changed.emit()
-
-    def redo(self):
-        """Redo last undone command."""
-        if self.redo_stack:
-            command = self.redo_stack.pop()
-            command.redo()
-            self.undo_stack.append(command)
-            self.content_changed.emit()
 
 
 class PlaceEditorDialog(QDialog):

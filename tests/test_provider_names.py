@@ -103,12 +103,7 @@ def test_image_prompt_llm_uses_the_one_list(monkeypatch, name, expected):
     assert agent._get_prompt_llm().provider is expected
 
 
-def test_video_prompt_llm_uses_the_one_list():
-    # src/ai/video_generation_agent.py cannot be imported today (it imports
-    # VideoScene, which src.models.project no longer defines), and the only
-    # module that imports it, src/ui/video_studio_widget.py, is not used by
-    # the app. So check the source: the lookup goes through the one list and
-    # keeps its "unknown name means no client" default.
-    src = (ROOT / "src/ai/video_generation_agent.py").read_text()
-    assert "provider_for_name(provider_str, None)" in src
-    assert "LLMProvider.OPENAI" not in src
+# (test_video_prompt_llm_uses_the_one_list went with the old
+# src/ai/video_generation_agent.py and src/ui/video_studio_widget.py, removed
+# 30 Nov as dead code: neither could be imported or reached. The Video
+# Studio's prompts go through src/video_studio/ai_director.py.)

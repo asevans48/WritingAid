@@ -76,18 +76,6 @@ class LineItemSuggestion:
     example_fix: str = ""  # Example of how the text could be revised
 
 
-@dataclass
-class ChapterAnalysis:
-    """Complete analysis of a chapter."""
-    overall_assessment: str
-    strengths: List[str]
-    areas_for_improvement: List[str]
-    line_item_suggestions: List[LineItemSuggestion]
-    pacing_notes: str
-    character_consistency_notes: str
-    estimated_cost: float
-
-
 class ChapterAnalysisAgent:
     """Agent for analyzing chapters and providing editing suggestions."""
 
@@ -213,44 +201,6 @@ Be specific and constructive. Explain why each issue hurts publishability."""
         self.primary_llm = primary_llm
         self.local_llm = local_llm
         self.total_cost = 0.0
-
-    def _create_suggestion(
-        self,
-        data: Dict[str, str],
-        paragraph_num: int,
-        paragraphs: List[str] = None
-    ) -> LineItemSuggestion:
-        """Create LineItemSuggestion from parsed data."""
-        # Map type string to enum
-        type_str = data.get("type", "").lower().replace(' ', '_')
-        suggestion_type = SuggestionType.CLARITY  # Default
-
-        for stype in SuggestionType:
-            if stype.value in type_str or type_str in stype.value:
-                suggestion_type = stype
-                break
-
-        # Get original text - prefer quote, fallback to paragraph text
-        quote = data.get("quote", "").strip()
-        if quote:
-            original_text = quote[:200]
-        elif paragraphs and 0 < paragraph_num <= len(paragraphs):
-            # Use the actual paragraph text as fallback
-            original_text = paragraphs[paragraph_num - 1][:200]
-        else:
-            original_text = "[Text not available]"
-
-        return LineItemSuggestion(
-            line_number=None,
-            paragraph_number=paragraph_num,
-            suggestion_type=suggestion_type,
-            original_text=original_text,
-            suggestion=data.get("suggestion", ""),
-            explanation=data.get("why", ""),
-            priority=data.get("priority", "medium"),
-            reasoning=data.get("why", ""),  # Use same as explanation for general critique
-            example_fix=data.get("example", "")
-        )
 
     def _estimate_cost(self, prompt_tokens: float, completion_tokens: float) -> float:
         """Estimate cost of API call."""

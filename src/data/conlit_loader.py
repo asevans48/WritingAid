@@ -214,17 +214,6 @@ def compute_genre_stats(books: List[ConlitBook],
     return out
 
 
-def get_genre_baseline(canonical_genre: str,
-                       genre_stats: Dict[str, Dict[str, Any]]
-                       ) -> Dict[str, Any]:
-    """Return the per-genre stat block for a canonical genre key.
-
-    Empty dict when the genre isn't represented in CONLIT (e.g.
-    horror, western, fantasy — none of which CONLIT covers cleanly).
-    """
-    return genre_stats.get(canonical_genre, {})
-
-
 def summary_lines(genre_stats: Dict[str, Dict[str, Any]],
                   genre_key: str) -> List[str]:
     """Format a compact CONLIT baseline for display in the UI.
