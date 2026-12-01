@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"background":"#0f131c","border-strong":"#334155","surface-canvas":"#090d16","surface-tint":"#d0bcff","on-surface":"#dfe2ef","surface-container-high":"#262a34","flag-overused":"#38bdf8","text-primary":"#f8fafc","on-secondary-fixed-variant":"#005236","surface-panel":"#0f172a","secondary":"#4edea3","on-secondary":"#003824","outline-variant":"#494454","flag-repeated":"#c084fc","text-muted":"#64748b","on-tertiary-container":"#5b0017","surface-variant":"#31353f","on-tertiary":"#67001b","tertiary-fixed":"#ffdadb","surface-elevated":"#334155","inverse-primary":"#6d3bd7","accent-emerald-crisp":"#10b981","on-tertiary-fixed-variant":"#92002a","accent-amber-line":"#f59e0b","tertiary-container":"#ff516a","surface-container-highest":"#31353f","on-background":"#dfe2ef","primary-fixed":"#e9ddff","tertiary-fixed-dim":"#ffb2b7","primary-container":"#a078ff","text-secondary":"#94a3b8","surface-dim":"#0f131c","border-highlight":"#475569","secondary-fixed-dim":"#4edea3","surface-container-lowest":"#0a0e17","flag-style":"#fbbf24","primary":"#d0bcff","surface":"#0f131c","flag-spelling":"#f43f5e","border-subtle":"#1e293b","accent-cyan-scene":"#06b6d4","on-error":"#690005","on-primary-fixed":"#23005c","tertiary":"#ffb2b7","on-error-container":"#ffdad6","surface-card":"#1e293b","error":"#ffb4ab","surface-container-low":"#181b25","on-primary-fixed-variant":"#5516be","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#d0bcff","surface-bright":"#353943","inverse-surface":"#dfe2ef","on-secondary-fixed":"#002113","error-container":"#93000a","accent-electric-violet":"#8b5cf6","on-primary-container":"#340080","flag-grammar":"#10b981","surface-container":"#1c1f29","on-surface-variant":"#cbc3d7","accent-rose-proof":"#f43f5e","secondary-container":"#00a572","on-tertiary-fixed":"#40000d","outline":"#958ea0","inverse-on-surface":"#2c303a","on-primary":"#3c0091","on-secondary-container":"#00311f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","margin":"1.5rem","gutter-compact":"0.5rem","space-lg":"1.25rem","margin-mobile":"0.75rem","space-md":"0.75rem","gutter":"1rem"},"fontFamily":{"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-md":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"code-sm":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"code-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-accent-electric-violet selection:text-text-primary"><header class="fixed top-0 left-0 right-0 z-50 flex flex-col bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-8 px-space-md flex items-center justify-between bg-surface-canvas"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span></div><div class="flex items-center gap-space-xs text-text-muted font-body-sm text-body-sm"><span class="font-label-sm text-label-sm text-text-primary font-semibold tracking-wider">WRITINGAID</span><span class="text-border-highlight">/</span><span class="text-on-surface-variant font-label-sm text-label-sm">Night Shift (Novel)</span></div><div class="hidden md:flex items-center gap-space-sm pl-space-sm font-label-sm text-label-sm text-text-muted"><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">File</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Edit</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">View</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Review</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Export</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Help</button></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent-emerald-crisp"></span><span>Claude 3.5 Sonnet</span></div><div class="px-space-sm py-0.5 bg-surface-container rounded font-code-sm text-code-sm text-secondary">48,219 words</div></div></div><div class="h-12 px-space-md flex items-center justify-between bg-surface-panel"><nav class="flex items-center gap-space-sm h-full" data-active-classes="text-text-primary font-semibold border-b-2 border-accent-electric-violet"><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="write" href="#">Write</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="story-architect" href="#">Story</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="revision-lab" href="#">Revise</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="publish-hub" href="#">Publish</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="studio-production" href="#">Studio</a></nav><div class="flex items-center gap-space-sm"><button class="h-8 px-space-sm flex items-center gap-space-xs rounded bg-surface-container-low text-text-secondary hover:text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm" title="Toggle Companion Panel"><span class="material-symbols-outlined text-[16px]">auto_awesome</span><span class="hidden sm:inline">Companion</span></button><button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-text-secondary hover:text-on-surface hover:bg-surface-container transition-colors" title="Preferences &amp; Shortcuts"><span class="material-symbols-outlined text-[18px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-20 bottom-0 w-60 bg-surface-panel z-40 flex flex-col justify-between py-space-md"><div class="flex flex-col flex-1 overflow-y-auto px-space-sm"><div class="flex items-center justify-between px-space-sm pb-space-sm mb-space-sm"><span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Manuscript Navigator</span><button class="text-text-muted hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button></div><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-text-primary font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="write" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted">description</span><span class="truncate">Act I: The Dimming</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="chapter-outline" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted">folder</span><span class="truncate">Chapter 01: Midnight Shift</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="character-codex" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted">group</span><span class="truncate">Dramatis Personae</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="worldbuilding-dossier" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted">public</span><span class="truncate">World &amp; Lore</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="revision-lab" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted">checklist</span><span class="truncate">Editorial Flags</span></a></nav></div><div class="px-space-md pt-space-sm flex flex-col gap-space-xs font-code-sm text-code-sm text-text-muted"><div class="flex items-center justify-between"><span>Daily Goal</span><span class="text-secondary">1,420 / 2,000</span></div><div class="w-full h-1 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-secondary" style="width: 71%;"></div></div></div></aside><div class="pl-60"><main class="relative pt-20 w-full min-h-screen bg-surface-canvas"><div class="flex flex-col w-full">
+<!-- Subtle top accent gradient line -->
+<div class="w-full h-0.5 bg-gradient-to-r from-accent-electric-violet/80 via-accent-cyan-scene/40 to-transparent"></div>
+<div class="px-space-xl py-space-lg flex flex-col gap-space-lg max-w-[1580px] mx-auto w-full">
+<!-- 1. Header & Quick Controls -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted">
+<span class="text-accent-electric-violet uppercase tracking-wider font-semibold">Diagnostic Engine</span>
+<span>/</span>
+<span>Manuscript Assessment Matrix</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Writing Critique &amp; Reports</h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-3xl">
+          Pick a scope (one chapter, several, or the whole manuscript), choose which reports to run, and inspect structural balance and prose health metrics.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-elevated text-on-surface-variant hover:text-text-primary font-label-md text-label-md transition-all flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">psychology</span>
+<span>Check the book with the model...</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-elevated text-text-primary font-label-md text-label-md transition-all flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+<span>Check readiness</span>
+</button>
+</div>
+</div>
+<!-- 2. Path to Publish & Headline Banner Card -->
+<div class="bg-surface-card rounded-xl p-space-md flex flex-col gap-space-sm shadow-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-text-muted font-semibold">Path to Publish</span>
+<span class="w-1 h-1 rounded-full bg-border-highlight"></span>
+<div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent-emerald-crisp/10 text-accent-emerald-crisp font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-accent-emerald-crisp animate-pulse"></span>
+            Ready, as far as checked
+          </div>
+<span class="font-body-sm text-body-sm text-text-secondary font-medium">
+            No major issues. <strong class="text-text-primary font-semibold">6 optional polish items.</strong>
+</span>
+</div>
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+<span>Awaiting deep LLM parse for thematic jumps</span>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-panel/80 font-body-sm text-body-sm text-text-muted leading-relaxed flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-accent-amber-line text-[18px] shrink-0 mt-0.5">info</span>
+<div>
+<span class="text-text-secondary font-semibold">Rule-based preliminary scan complete.</span>
+          Not read yet (needs the model): Plot jumps, character disconnects, reader's pull, scenes that change nothing, repeated words &amp; phrases, continuity consistency, and POV slips.
+        </div>
+</div>
+</div>
+<!-- 3. Stage Filter Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-space-md bg-surface-panel px-space-md py-2.5 rounded-xl shadow-sm">
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="group flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-high text-accent-electric-violet font-label-md text-label-md font-semibold transition-all" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-electric-violet"></span>
+<span>Structure</span>
+<span class="px-1.5 py-0.2 rounded bg-accent-electric-violet/20 font-code-sm text-[10px] text-primary">Active</span>
+</button>
+<span class="text-text-muted font-code-sm">›</span>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-lg hover:bg-surface-container text-text-secondary hover:text-text-primary font-label-md text-label-md transition-all" type="button">
+<span>Scene</span>
+</button>
+<span class="text-text-muted font-code-sm">›</span>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-lg hover:bg-surface-container text-text-secondary hover:text-text-primary font-label-md text-label-md transition-all" type="button">
+<span>Line</span>
+</button>
+<span class="text-text-muted font-code-sm">›</span>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-lg hover:bg-surface-container text-text-secondary hover:text-text-primary font-label-md text-label-md transition-all" type="button">
+<span>Copyedit</span>
+</button>
+<span class="text-text-muted font-code-sm">›</span>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-lg hover:bg-surface-container text-text-secondary hover:text-text-primary font-label-md text-label-md transition-all" type="button">
+<span>Proof</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-text-muted italic">(Click any stage to filter checklist columns)</span>
+<button class="text-text-muted hover:text-on-surface p-1 rounded hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</div>
+<!-- 4. Scorecard Matrix (Desktop Bento Table) -->
+<div class="bg-surface-panel rounded-xl overflow-hidden shadow-lg flex flex-col">
+<!-- Scrollable container for the matrix -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1100px]">
+<thead>
+<tr class="bg-surface-container-high/60">
+<th class="p-space-sm font-label-sm text-label-sm uppercase tracking-wider text-text-muted w-44 sticky left-0 bg-surface-panel z-10">
+                Scope / Target
+              </th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Scenes that change nothing</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Reader's pull</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Setups never paid off</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Hook &amp; incident</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Hooks &amp; drop-offs</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Plot jumps</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Pacing genre</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Chapter length</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-electric-violet uppercase">Structure</span>
+<span class="text-text-primary font-semibold">Manuscript length</span>
+</div>
+</th>
+<th class="p-space-sm font-label-sm text-label-sm text-text-secondary font-medium text-center">
+<div class="flex flex-col items-center">
+<span class="font-code-sm text-[10px] text-accent-cyan-scene uppercase">Scene</span>
+<span class="text-text-primary font-semibold">POV slips</span>
+</div>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm">
+<!-- Row 1: Opening Pages -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer">
+<td class="p-space-sm font-label-md text-label-md text-text-primary font-medium sticky left-0 bg-surface-panel group-hover:bg-surface-container transition-colors">
+                Opening pages
+              </td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded bg-surface-container-high text-text-muted font-code-sm text-[11px]">—</span>
+</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+</tr>
+<!-- Row 2: Chapter 1 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer bg-surface-canvas/40">
+<td class="p-space-sm font-label-md text-label-md text-text-primary font-semibold sticky left-0 bg-surface-panel group-hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-emerald-crisp"></span>
+<span>1. Chapter 1</span>
+</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<!-- Pacing Genre highlight -->
+<td class="p-space-sm text-center">
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded bg-accent-emerald-crisp/20 text-accent-emerald-crisp font-code-sm text-code-sm font-bold">1</span>
+</td>
+<!-- Chapter Length highlight -->
+<td class="p-space-sm text-center font-code-sm text-code-sm text-text-primary font-semibold">67</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+</tr>
+<!-- Row 3: Chapter 2 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer">
+<td class="p-space-sm font-label-md text-label-md text-text-primary font-semibold sticky left-0 bg-surface-panel group-hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-emerald-crisp"></span>
+<span>2. Chapter 2</span>
+</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<!-- Pacing Genre highlight -->
+<td class="p-space-sm text-center">
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded bg-accent-emerald-crisp/20 text-accent-emerald-crisp font-code-sm text-code-sm font-bold">1</span>
+</td>
+<!-- Chapter Length highlight -->
+<td class="p-space-sm text-center font-code-sm text-code-sm text-text-primary font-semibold">67</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+</tr>
+<!-- Row 4: Whole Manuscript -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer bg-surface-container-high/40">
+<td class="p-space-sm font-label-md text-label-md text-primary font-bold italic sticky left-0 bg-surface-panel group-hover:bg-surface-container transition-colors">
+                Whole manuscript
+              </td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded bg-surface-container-high text-text-muted font-code-sm text-[11px]">—</span>
+</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+<!-- Manuscript length aggregate -->
+<td class="p-space-sm text-center font-code-sm text-code-sm text-accent-emerald-crisp font-bold">134</td>
+<td class="p-space-sm text-center text-text-muted font-code-sm">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Segmented Diagnostics Progress Bar -->
+<div class="px-space-md pt-3 pb-1 flex flex-col gap-1.5 bg-surface-container-low">
+<div class="w-full h-2 rounded-full overflow-hidden flex bg-surface-container-highest">
+<div class="h-full bg-accent-emerald-crisp" style="width: 22%;" title="Ready (22%)"></div>
+<div class="h-full bg-accent-amber-line" style="width: 4%;" title="Needs Work (4%)"></div>
+<div class="h-full bg-accent-rose-proof" style="width: 1%;" title="Problem (1%)"></div>
+<div class="h-full bg-surface-elevated" style="width: 73%;" title="Needs a model / pending (73%)"></div>
+</div>
+</div>
+<!-- Table Footnote & Legend -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex flex-wrap items-center justify-between gap-space-sm text-body-sm font-body-sm">
+<div class="flex items-center gap-space-md flex-wrap font-code-sm text-[11px]">
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="w-2 h-2 rounded-full bg-accent-emerald-crisp"></span>
+<span>Ready</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="w-2 h-2 rounded-full bg-accent-amber-line"></span>
+<span>Needs work</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="w-2 h-2 rounded-full bg-accent-rose-proof"></span>
+<span>Problem</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="w-2 h-2 rounded-full bg-surface-bright"></span>
+<span>Needs a model (not counted)</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="w-2 h-2 rounded-full bg-border-highlight"></span>
+<span>Could not check (not counted)</span>
+</div>
+</div>
+<button class="text-accent-electric-violet hover:underline font-label-sm text-label-sm font-medium" type="button">
+          Show status, length, video and date
+        </button>
+</div>
+</div>
+<!-- 5. Interactive Cell Inspector Banner -->
+<div class="p-space-md rounded-xl bg-surface-panel flex items-center justify-between text-body-md font-body-md text-text-secondary italic shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-muted text-[20px]">touch_app</span>
+<span>Click a chapter to see what the checks found in it, or a cell to see one check.</span>
+</div>
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted not-italic">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px]">Esc</kbd>
+<span>to deselect</span>
+</div>
+</div>
+<!-- 6. Collapsible Scope & Config Panel -->
+<div class="bg-surface-card rounded-xl overflow-hidden shadow-md flex flex-col">
+<details class="group" open="">
+<summary class="px-space-md py-space-sm bg-surface-panel hover:bg-surface-container flex items-center justify-between cursor-pointer list-none select-none transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-text-muted group-open:rotate-90 transition-transform">arrow_right</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Detailed critique: scope, reports and writing context</span>
+</div>
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted">
+<span>Configured:</span>
+<span class="text-secondary">Full Scope (Act I)</span>
+</div>
+</summary>
+<div class="p-space-lg bg-surface-panel/50 flex flex-col md:flex-row gap-space-lg justify-between items-start">
+<!-- Column 1: Scope selection -->
+<div class="flex flex-col gap-space-xs w-full md:w-1/3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-semibold">1. Scope of Critique</span>
+<div class="flex flex-col gap-1.5 mt-1">
+<label class="flex items-center gap-space-sm p-2 rounded-lg bg-surface-container hover:bg-surface-elevated cursor-pointer transition-colors">
+<input checked="" class="accent-accent-electric-violet" name="scope" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-semibold">Entire Manuscript</span>
+<span class="font-body-sm text-body-sm text-text-muted">48,219 words across 14 chapters</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-2 rounded-lg bg-surface-container-low hover:bg-surface-elevated cursor-pointer transition-colors">
+<input class="accent-accent-electric-violet" name="scope" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Act I Only (The Dimming)</span>
+<span class="font-body-sm text-body-sm text-text-muted">Chapters 1 through 4</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-2 rounded-lg bg-surface-container-low hover:bg-surface-elevated cursor-pointer transition-colors">
+<input class="accent-accent-electric-violet" name="scope" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Active Working Chapter</span>
+<span class="font-body-sm text-body-sm text-text-muted">Chapter 01: Midnight Shift</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Column 2: Check Category Toggles -->
+<div class="flex flex-col gap-space-xs w-full md:w-1/3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-semibold">2. Active Diagnostic Modules</span>
+<div class="flex flex-col gap-1.5 mt-1">
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container">
+<span class="font-label-md text-label-md text-text-primary">Structural Integrity &amp; Flow</span>
+<input checked="" class="accent-accent-electric-violet w-4 h-4 rounded" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container">
+<span class="font-label-md text-label-md text-text-primary">Pacing vs. Genre Standard (Noir/Sci-Fi)</span>
+<input checked="" class="accent-accent-electric-violet w-4 h-4 rounded" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container">
+<span class="font-label-md text-label-md text-text-primary">Point of View &amp; Head-Hopping Slips</span>
+<input checked="" class="accent-accent-electric-violet w-4 h-4 rounded" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container">
+<span class="font-label-md text-label-md text-text-primary">Overused Cadences &amp; Adverb Density</span>
+<input checked="" class="accent-accent-electric-violet w-4 h-4 rounded" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Column 3: Engine Selection & Launch -->
+<div class="flex flex-col justify-between h-full gap-space-md w-full md:w-1/3">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted font-semibold">3. Model Persona</span>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-accent-electric-violet">auto_stories</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-text-primary font-semibold">Tough Acquisitions Editor</span>
+<span class="font-code-sm text-[10px] text-text-muted">Rigorous, pacing-sensitive</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-muted text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Single Primary Colored Action Button -->
+<button class="w-full py-3 px-space-lg rounded-xl bg-accent-electric-violet hover:bg-[#7c3aed] text-white font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-lg shadow-accent-electric-violet/20 hover:shadow-accent-electric-violet/40 transition-all transform active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span>Run Critique</span>
+</button>
+</div>
+</div>
+</details>
+</div>
+<!-- 7. Critique Results Area -->
+<div class="bg-surface-card rounded-xl overflow-hidden shadow-md flex flex-col mb-space-xl">
+<!-- Tabs Strip -->
+<div class="px-space-md bg-surface-panel flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<button class="h-11 px-space-md font-label-md text-label-md text-text-primary font-semibold border-b-2 border-accent-electric-violet flex items-center gap-2" type="button">
+<span>Summary</span>
+<span class="px-1.5 py-0.5 rounded-full bg-accent-electric-violet/10 text-accent-electric-violet font-code-sm text-[10px]">Awaiting Run</span>
+</button>
+<button class="h-11 px-space-md font-label-md text-label-md text-text-muted hover:text-on-surface transition-colors flex items-center gap-2" type="button">
+<span>Detailed Ledger</span>
+</button>
+<button class="h-11 px-space-md font-label-md text-label-md text-text-muted hover:text-on-surface transition-colors flex items-center gap-2" type="button">
+<span>Scene Heatmap</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm text-text-muted">
+<button class="p-1 rounded hover:bg-surface-container hover:text-text-primary" title="Export Report" type="button">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container hover:text-text-primary" title="Expand Fullscreen" type="button">
+<span class="material-symbols-outlined text-[18px]">open_in_full</span>
+</button>
+</div>
+</div>
+<!-- Content Empty / Waiting State Card -->
+<div class="p-space-xl flex flex-col items-center justify-center text-center gap-space-md min-h-[220px] bg-surface-canvas/50">
+<div class="w-12 h-12 rounded-2xl bg-surface-panel flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-accent-electric-violet text-[26px]">analytics</span>
+</div>
+<div class="flex flex-col gap-1 max-w-md">
+<p class="font-headline-sm text-headline-sm text-text-primary font-semibold">No critique run yet</p>
+<p class="font-body-md text-body-md text-text-secondary">
+            Pick a scope above, select the desired reports, and click <strong class="text-primary font-semibold">Run Critique</strong> to generate an embellished narrative breakdown and pacing diagnosis.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm pt-2">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-elevated text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">history</span>
+<span>Load previous report (Yesterday, 22:40)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

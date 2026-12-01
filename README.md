@@ -353,7 +353,8 @@ sudo apt-get install default-jre
 
 | Document | What it covers |
 |---|---|
-| [DESIGN.md](DESIGN.md) | Architecture, configuration model and product principles |
+| [docs/design/DESIGN_v1.md](docs/design/DESIGN_v1.md) | Architecture, configuration model and product principles |
+| [docs/design/DESIGN.md](docs/design/DESIGN.md) | The look of the app: colours, type, parts and screens |
 | [docs/AI_AGENTS_GUIDE.md](docs/AI_AGENTS_GUIDE.md) | The AI assistant's modes, with example requests |
 | [docs/IMAGE_GENERATION_SETUP.md](docs/IMAGE_GENERATION_SETUP.md) | Setting up image generation |
 | [docs/HUGGINGFACE_SETUP.md](docs/HUGGINGFACE_SETUP.md) | Hugging Face token for gated models |

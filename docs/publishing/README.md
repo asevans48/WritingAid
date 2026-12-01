@@ -15,6 +15,19 @@ more pieces make the app work for video story scripts, podcasts, editorial
 series and journalism as well as novels, keeping every story feature
 (decision 18). They start after the final sweep (9.1).
 
+**After that: the design pass (phase N, added 30 November 2026).** Thirteen
+pieces rebuild the app's look as **Nocturne**, a dark theme drawn from the
+writer's mocks, with today's look kept as the Light theme. Nothing is
+added, removed or renamed; only how it is drawn changes. It is built in
+**four phases** (Foundation, The writing desk, The other screens, Finish).
+The look is in [docs/design/DESIGN.md](../design/DESIGN.md) and the order
+of work in [checklist.md](checklist.md) (decision 26).
+
+**The checklist was started afresh for phase N** on 30 November 2026.
+Where this file says "checklist section 1" or "section 3" about a piece
+before phase N, it means the earlier checklist, which is in git:
+`git show ac3b35b:docs/publishing/checklist.md`.
+
 | File | What it is | Who reads it |
 |---|---|---|
 | This file | How to work, the rules, the tracker, the decisions | Every session |
@@ -23,6 +36,14 @@ series and journalism as well as novels, keeping every story feature
 | [look-and-feel.md](look-and-feel.md) | How screens should look and behave | Sessions that touch a screen |
 | [background.md](background.md) | The critical review, what "publishable" means, sources | You, when reviewing |
 | [cut.md](cut.md) | Pieces cut from the plan | Nobody, unless one is restored |
+| [../design/DESIGN.md](../design/DESIGN.md) | The look: colours, type, shapes, parts, and what each screen takes from the mocks | Phase N sessions, and any session that touches a screen |
+| [checklist.md](checklist.md) | The design pass, in four phases: what to try, each phase's gate, what to decide, what every piece proves, the order | Every session, and you |
+
+**The briefs of the built pieces.** On 30 November 2026 `pieces/` no longer
+held the briefs of the pieces built so far, so their links below lead
+nowhere in the working tree. They are in git
+(`git show HEAD:docs/publishing/pieces/<name>`). The folder now holds
+phase N's thirteen.
 
 ## How to work through this plan
 
@@ -201,7 +222,8 @@ These are the specs agreed earlier. A piece is not done unless it meets all of t
       were on, and reopen on a visible screen if that monitor is gone. Panels
       that can be popped out can be moved to another screen.
     - **Check it.** Render at 1024 × 600, 1440 × 900 and 2560 × 1440, and once
-      at 150% scaling, using the harness from U.2.
+      at 150% scaling, using the harness from U.2. From phase N: in both
+      themes, Nocturne and Light.
 13. **Declutter. Never add without taking away.**
     - **No new top-level tabs and no new dialogs** where an existing screen can
       show the same thing. The scorecard lives inside the existing Critique
@@ -223,6 +245,9 @@ These are the specs agreed earlier. A piece is not done unless it meets all of t
       module. Six files are over that today; `main_window.py` is over 15,000.
     - **Use the shared parts.** No new copy of the provider list, the
       background-thread pattern, the screen-fit code or a colour value.
+      From phase N a colour, a font and a corner come from the theme's
+      tokens ([DESIGN.md](../design/DESIGN.md)); a screen never writes a
+      colour value.
     - **Refactors change no behaviour.** A refactor piece moves or merges code,
       keeps the old import paths working, and passes the existing tests
       unchanged. It is never mixed with a feature in the same piece.
@@ -314,9 +339,13 @@ here: what to try, what to decide, and the remaining pieces in sequence.
 This plan governs new work on the revision features. The other documents
 describe the app as it is:
 
-- [DESIGN.md](../../DESIGN.md): architecture, the configuration model and the
-  product principles. The plan's rules build on its principles and are
-  stricter where they differ.
+- [DESIGN_v1.md](../design/DESIGN_v1.md) (it was `DESIGN.md` at the top of
+  the repository until 30 November 2026): architecture, the configuration
+  model and the product principles. The plan's rules build on its
+  principles and are stricter where they differ.
+- [DESIGN.md](../design/DESIGN.md): the look being built (Nocturne).
+  [DESIGN_v2.md](../design/DESIGN_v2.md): the look before it, kept as the
+  Light theme.
 - [README.md](../../README.md): what the app does and how to install it.
 - [AI_AGENTS_GUIDE.md](../AI_AGENTS_GUIDE.md): the assistant's modes. Piece 3.1
   adds one action to the assistant and updates that guide.
@@ -1076,6 +1105,47 @@ P.7, C.10 and V.6's try. The box's routes, models (`critic`, `coder`,
 29f. [x] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (M; with the box on): on a character's page, 🤝 How they see ▸ another character who shares a chapter; what the text shows in every tier (the chapters they share, the lines naming the other, the kept Who knows what lines about the other); Read how they see each other runs a job, one request a shared chapter (prompt 14), kept per pair and chapter; the card shows how each sees the other chapter by chapter, where it turns and notes against your notes. Built 30 Nov (round 97), for review; measured once on the box (`fast`, two invented four-chapter books, 53 s: the planted turn 2 of 2, the planted contradiction of the notes 2 of 2) and on Gemma 4.
 29g. [x] The try of [V.6](pieces/57b-V.6-voice-profiling-model.md) and [L.1](pieces/131-L.1-any-task-on-any-model.md) to [L.3](pieces/133-L.3-prompt-size-by-the-model.md) against the box (with the box on; no new screen). Tried 30 Nov (round 98), for review: the three voice jobs on Voice profiling = the box's `fast` (names, profiles, the Critique's voice reading, "Dialogue fits the speaker" in its own request), the writer's question placed between background ones, at most one request in flight, the on-device lock never waited on; tasks through `task_model` to both box addresses; Test on both; a `/tasks` number fetched by a fresh process with no second send; Prompt size on the box's names. Three small fixes: a connection that never opens is "off" (asked once, 13.5 s, not three times and 77 s); a stand-in that is another server is named with its address; the `/tasks` address takes every name its machine lists (it refused `critic` after a Test with `fast`). The box cleared a planted dialogue misfit: section 3. Dates and figures in each brief's Outcome ("Tried against the box").
 
+**The design pass: Nocturne** (asked for 30 Nov; decision 26;
+[DESIGN.md](../design/DESIGN.md); [checklist.md](checklist.md)). Four
+phases. No model and no server needed. Appearance and arrangement only: each
+screen takes its mock's placement of boxes and shows the project's own
+pictures where the mock shows art; no control is added, removed, renamed
+or moved to another screen, no word changes, no count rises, and Light
+draws the app as it was. The sixteen questions in the checklist's
+section 3 each have a recommendation and the briefs are written to them,
+so N.1 can start before they are answered. Nocturne is not what the app
+opens in until N.13.
+
+*Phase 1. Foundation* (in order; after it every screen is dark and
+readable in Nocturne, and Light is unchanged)
+
+36. [ ] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M): `src/ui/theme.py` holds two tables, Light (today's values exactly) and Nocturne; View ▸ Theme; the harness draws either theme and reports contrast.
+37. [ ] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1): Plus Jakarta Sans, Inter and JetBrains Mono bundled for Nocturne; the app's sizes kept; Light keeps the system font.
+38. [ ] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2): buttons, fields, tabs, lists, menus, cards, sections and chips drawn from the tokens; four new parts built and not yet used.
+39. [ ] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3): 378 colour values in 36 files, 196 inside rich text and about 275 painted colours become tokens, worst first, so every screen is legible in Nocturne.
+
+*Phase 2. The writing desk* (N.5 first; after it Write matches its mock)
+
+40. [ ] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M; needs N.3, N.4): the frame every screen sits in.
+41. [ ] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5): the dark page, thirteen flag colours and three washes, the hover card, the five ribbons.
+42. [ ] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5): Planner, Feedback, Companion and Chat, and the Improve window.
+
+*Phase 3. The other screens* (any order; after it every screen and box
+is in the new look)
+
+43. [ ] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M; needs N.3, N.4): the scorecard with one band per stage and cells as chips; reports; stat tiles.
+44. [ ] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M; needs N.3, N.4): the arc chart, list and detail, the map, graph and timeline on dark.
+45. [ ] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M; needs N.3, N.4): Publishing, Visuals and the Video Studio.
+46. [ ] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable; needs N.3, N.4): Settings with its pages down the left, New Project, the Training Studio, the launcher, every import and export box.
+
+*Phase 4. Finish* (after it the app opens in Nocturne)
+
+47. [ ] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; the writer said yes, 30 Nov; in Nocturne): one line icon before the same words.
+48. [ ] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last): every file under the guard, every screen clean in both themes, then Nocturne is what the app opens in.
+
+A phase starts when the writer has passed the one before (the gates are
+in [checklist.md](checklist.md), section 2). N.13 is last.
+
 **Pieces that add to a model's work** (G.12, G.14, G.16, G.18, G.7, G.11)
 are built and tested with a fake model; the writer tries them in the app
 with their own model afterwards. None needs the remote server.
@@ -1295,6 +1365,29 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [x] [C.16](pieces/128-C.16-pacing-and-tension.md) Pacing and tension, on a passage (S; a model adds the tension) — built 29 Nov (round 75), for review: 👁 Reader ▾ ▸ Pacing and tension ("Pacing" in an article, no model asked) on the highlight or the scene at the cursor; the measures in every tier beside the chapter's, the manuscript's and the genre's (seconds for a script); the tension curve's current reading of whole scenes with no call, else prompt 18 in its own module per paragraph on the curve's 1 to 5 (not 0 to 5: section 3); Open the tension curve; nothing toward readiness; measures never stored; no count rises
 - [x] [C.17](pieces/129-C.17-reader-engagement.md) Reader engagement, on a passage (S; a model adds to it) — built 29 Nov (round 76), for review: 👁 Reader ▾ ▸ Reader engagement on the highlight or the scene at the cursor; the scan of where a reader may drift (the Opening pages' and the Overly descriptive scans, each shown at two in five) and what the text shows; prompt 19 in its own module (held, drifted, skimmed; Best; Lost me; Pull); the book check's pull beside when its digest is current; one reader's view on every card; Copy for a reader; Open Reader's pull; nothing toward readiness; no count rises
 - [x] [C.18](pieces/130-C.18-setups-and-payoffs.md) Setups and payoffs, on a passage (M; a model adds to it) — built 29 Nov (round 77), for review: 👁 Reader ▾ ▸ Setups and payoffs on the highlight or the scene at the cursor; the scan of names and things followed through the other chapters (Returns here and Comes back later shown; Only here below two in five, not shown); the chapter outline's setups and payoffs shown with no call when current; prompt 20 in its own module (Sets up, Pays off) given the earlier setups not yet paid off; the app looks ahead (returns in chapter N, or a question with Meant); G.18's promises in a series; Open Setups never paid off; nothing toward readiness; no count rises
+
+**The design pass: Nocturne (phase N, added 30 Nov 2026; decision 26), in four phases**
+
+*Phase 1. Foundation*
+- [ ] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M)
+- [ ] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1)
+- [ ] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2)
+- [ ] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3)
+
+*Phase 2. The writing desk*
+- [ ] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M; needs N.3, N.4)
+- [ ] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5)
+- [ ] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5)
+
+*Phase 3. The other screens*
+- [ ] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M; needs N.3, N.4)
+- [ ] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M; needs N.3, N.4)
+- [ ] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M; needs N.3, N.4)
+- [ ] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable; needs N.3, N.4)
+
+*Phase 4. Finish*
+- [ ] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; in Nocturne)
+- [ ] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last)
 
 **Cut** (see [cut.md](cut.md)): 5.1, 5.2, U.4, U.5, 9.4, 10.1
 
@@ -1822,3 +1915,87 @@ New baselines wait for the writer's agreement.
       built round 85).
 
     (D.16 to D.20)
+
+26. **The design pass: a dark look, Nocturne.** Asked for 30 November 2026
+    (the writer: "docs/design/stitch_modern_dark_ui_redesign contains some
+    redesigned tabs. we need to redo the design.md and create a checklist
+    and update plan to match this style").
+    - **What this reverses.** Look and feel left a dark theme out "to
+      avoid clutter", and the design notes of 30 November said "one light
+      theme". The writer's request settles the direction: the app is
+      rebuilt dark.
+    - **What it does not reverse.** Decision 10 (the simplest interface,
+      nothing cut), rule 11 (nothing a writer has breaks), rule 12
+      (1024 × 600 and 150%) and rule 13 (no count rises, no new screens).
+      The mocks give the look, not the feature list: a control, a screen
+      or a sentence the app does not have today is not built because a
+      mock shows it. [DESIGN.md](../design/DESIGN.md), *Screens*, lists
+      what is taken from each mock and what is not.
+    - **Light stays.** Today's look becomes the Light theme, unchanged,
+      one menu entry away (View ▸ Theme). It is also the proof: after
+      every piece, Light must draw the pictures it drew before.
+    - **Corrections to the mocks' own figures.** Their grey for small
+      text (#64748b) is under 4.5 : 1 on every surface, and white on
+      their violet (#8b5cf6) is 4.2 : 1; DESIGN.md uses #94a3b8 for the
+      first and fills buttons with #7c3aed. Their sizes (14 px text,
+      30 px titles) are a web page's; the app keeps 13 px and 22 px so
+      screens still fit 1024 × 600. (Changed later the same day: the
+      mocks' sizes are used on a large screen; see below.)
+    - **Thirteen pieces, N.1 to N.13, in four phases:** 1 Foundation
+      (N.1 to N.4: the themes, the fonts, the shared parts, every
+      hand-written colour onto the theme); 2 The writing desk (N.5 to
+      N.7: the window, Write, the side panel and Improve); 3 The other
+      screens (N.8 to N.11: Revise, Story, Publish and Studio, Settings
+      and the rest); 4 Finish (N.12 icons, N.13 the sweep and the
+      change of default). Each phase ends with a gate the writer passes
+      before the next starts.
+    - *30 Nov, later, the writer: "can we add some of the placement of
+      boxes, generated art; etc. the look and feel is dramatically
+      improved from Stitch."* So the pass takes three things from the
+      mocks, not one: the look, **where each box sits on its screen**,
+      and **pictures where the mocks show art**. A box may move on its
+      own screen; nothing moves to another screen. The pictures are the
+      project's own (a character's image, a world element's, the
+      generated images, a video's slides); nothing is generated unless
+      the writer presses Generate, and the mocks' sample pictures are
+      not shipped. Still not taken: a control, a screen or a sentence
+      the app does not have. (DESIGN.md, *Screen layouts* and *Art*;
+      built by N.5 to N.11.)
+    - *30 Nov, later again, the writer: "the closer we get the better. i'll take recommendations that get there."*
+      *And then: "we don't need to build any new features. we want to get close to the look and feel".*
+      Together these settle the sixteen questions. The aim is the mocks'
+      look and feel, as close as the app can get, with nothing new
+      built:
+      - **No new features and no new boxes of figures** come from the
+        mocks. (A phase that would have added the boxes the app could
+        fill, N.14 to N.17, was planned between the two replies and
+        taken out again.)
+      - **Rule 13 is relaxed in one place, by the writer's agreement:**
+        the chapters list is shown beside every screen with room for it
+        (1280 px wide or more), because every mock has it there, and
+        those screens' counts rise by the list's. It is the same
+        widget, moved, as D.20 moves the side panel. Recorded in
+        `screens_baseline.json` with this date by N.5. Nothing else in
+        rule 13 changes.
+      - **Two small things on Write show what the app already has, in
+        the mock's place:** the daily goal's bar under the chapters
+        list, and one line above the page naming the part and chapter.
+        Neither is a control.
+      - **Line icons replace emoji,** in Nocturne (N.12).
+      - **The mocks' sizes on a large screen** (1440 × 900 or more);
+        the app's own sizes below that and at 150% scaling, so rule 12
+        holds.
+      - **Out, because the cost is real:** a hand-drawn title bar (it
+        loses window snapping and full screen), glow and blur (Qt
+        cannot draw them cheaply); and the writer's own font for the
+        text is left as it is.
+      - **How close is checked:** N.13 draws each screen beside its mock
+        and gives a reason for every difference.
+    - **Sixteen questions for the writer,** each with a recommendation,
+      in [checklist.md](checklist.md), section 3. **Answered 30 November**
+      from the writer's reply above; each answer is written under its
+      question.
+    - **The checklist was started afresh** for this pass, at the
+      writer's request; the earlier one is in git at `ac3b35b`.
+
+    (N.1 to N.13)

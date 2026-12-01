@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-tint": "#d0bcff", "on-primary-container": "#340080", "on-tertiary-fixed": "#40000d", "text-secondary": "#94a3b8", "flag-style": "#fbbf24", "outline": "#958ea0", "secondary-fixed-dim": "#4edea3", "primary-fixed": "#e9ddff", "accent-electric-violet": "#8b5cf6", "flag-spelling": "#f43f5e", "border-subtle": "#1e293b", "surface-dim": "#0f131c", "secondary": "#4edea3", "on-tertiary-container": "#5b0017", "error-container": "#93000a", "primary-fixed-dim": "#d0bcff", "secondary-fixed": "#6ffbbe", "on-tertiary": "#67001b", "border-highlight": "#475569", "accent-rose-proof": "#f43f5e", "accent-cyan-scene": "#06b6d4", "surface-variant": "#31353f", "text-primary": "#f8fafc", "primary-container": "#a078ff", "flag-repeated": "#c084fc", "inverse-primary": "#6d3bd7", "on-secondary-fixed": "#002113", "surface-card": "#1e293b", "on-primary-fixed-variant": "#5516be", "accent-emerald-crisp": "#10b981", "flag-grammar": "#10b981", "inverse-on-surface": "#2c303a", "on-primary-fixed": "#23005c", "tertiary-fixed-dim": "#ffb2b7", "surface-container-low": "#181b25", "background": "#0f131c", "outline-variant": "#494454", "error": "#ffb4ab", "tertiary-fixed": "#ffdadb", "surface-canvas": "#090d16", "on-background": "#dfe2ef", "surface": "#0f131c", "border-strong": "#334155", "surface-container": "#1c1f29", "on-secondary": "#003824", "on-primary": "#3c0091", "on-secondary-fixed-variant": "#005236", "surface-container-lowest": "#0a0e17", "accent-amber-line": "#f59e0b", "surface-container-highest": "#31353f", "on-surface-variant": "#cbc3d7", "text-muted": "#64748b", "surface-bright": "#353943", "inverse-surface": "#dfe2ef", "surface-elevated": "#334155", "on-surface": "#dfe2ef", "tertiary-container": "#ff516a", "on-error-container": "#ffdad6", "on-secondary-container": "#00311f", "on-tertiary-fixed-variant": "#92002a", "on-error": "#690005", "secondary-container": "#00a572", "surface-container-high": "#262a34", "flag-overused": "#38bdf8", "tertiary": "#ffb2b7", "surface-panel": "#0f172a", "primary": "#d0bcff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-compact": "0.5rem", "gutter": "1rem", "margin": "1.5rem", "space-xl": "2rem", "margin-mobile": "0.75rem", "space-md": "0.75rem", "space-lg": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem" }, "fontFamily": { "code-sm": ["JetBrains Mono"], "label-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "body-sm": ["Inter"] }, "fontSize": { "code-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col flex-1 min-h-0"><div class="p-space-md bg-surface-container-lowest"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-accent-electric-violet text-[18px]">auto_stories</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Manuscript</span></div><div class="flex items-center gap-space-xs"><button class="w-5 h-5 rounded flex items-center justify-center text-text-muted hover:text-on-surface hover:bg-surface-container transition-colors" title="Previous Chapter"><span class="material-symbols-outlined text-[14px]">chevron_left</span></button><button class="w-5 h-5 rounded flex items-center justify-center text-text-muted hover:text-on-surface hover:bg-surface-container transition-colors" title="Next Chapter"><span class="material-symbols-outlined text-[14px]">chevron_right</span></button></div></div><div class="mt-space-xs flex items-baseline justify-between"><span class="font-headline-sm text-headline-sm text-text-primary truncate">Night Shift</span><span class="font-code-sm text-code-sm text-accent-emerald-crisp">48,219w</span></div><div class="font-body-sm text-body-sm text-text-muted">3 Acts • 9 Chapters • Novel</div></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-md"><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider"><span>Act I: Fracture</span><span class="font-code-sm text-code-sm text-text-secondary">14.2k</span></div><div class="space-y-[2px]"><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="studio" href="#"><span class="truncate">1. Midnight Shift</span><span class="material-symbols-outlined text-[14px] text-text-muted">bookmark</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="write" href="#"><span class="truncate">2. Wardens' Watch</span><span class="material-symbols-outlined text-[14px] text-text-muted">check</span></a></div></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider"><span>Act II: Drift</span><span class="font-code-sm text-code-sm text-text-secondary">21.6k</span></div><div class="space-y-[2px]"><div class="px-space-sm py-1 text-text-muted font-body-sm text-body-sm italic">4 Chapters in progress</div></div></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider"><span>Act III: Resonance</span><span class="font-code-sm text-code-sm text-text-secondary">12.4k</span></div><div class="space-y-[2px]"><div class="px-space-sm py-1 text-text-muted font-body-sm text-body-sm italic">3 Chapters drafted</div></div></div><div class="pt-space-xs space-y-space-xs"><div class="px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider">Project Bible</div><div class="space-y-[2px]"><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="story" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">group</span>Dramatis Personae</span><span class="font-code-sm text-code-sm text-text-muted">12</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="story" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-amber-line">menu_book</span>World & Lore</span><span class="font-code-sm text-code-sm text-text-muted">8</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-container-highest text-text-primary transition-all font-body-sm text-body-sm" data-path="studio" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">palette</span>Visual Assets</span><span class="font-code-sm text-code-sm text-accent-electric-violet font-bold">6</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="revise" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-rose-proof">flag</span>Editorial Flags</span><span class="font-code-sm text-code-sm text-accent-rose-proof">3</span></a></div></div></div></div><div class="p-space-md bg-surface-container-lowest"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-text-muted">Daily Goal</span><span class="font-code-sm text-code-sm text-text-primary">1,420 / 2,000 w</span></div><div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-accent-electric-violet rounded-full" style="width: 71%"></div></div><div class="mt-space-xs flex justify-between items-center"><span class="font-code-sm text-code-sm text-accent-emerald-crisp">71% achieved</span><span class="font-code-sm text-code-sm text-text-muted">Session: +480w</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 z-40 bg-surface-dim/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-gutter"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">WritingAid</span><span class="text-text-muted">/</span><span class="font-body-md text-body-md text-text-secondary">Night Shift (Novel)</span></div><div class="hidden lg:flex items-center gap-space-sm pl-space-sm"><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">File</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Edit</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">View</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Review</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Export</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Help</span></div></div><nav class="flex items-center gap-space-lg h-full" data-active-classes="text-text-primary font-bold border-b-2 border-accent-electric-violet"><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="write" href="#">Write</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="story" href="#">Story</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="revise" href="#">Revise</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="publish" href="#">Publish</a><a aria-current="page" class="h-full flex items-center transition-colors text-text-primary font-bold border-b-2 border-accent-electric-violet" data-path="studio" href="#">Studio</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded-full text-text-secondary"><span class="w-2 h-2 rounded-full bg-accent-emerald-crisp"></span><span class="font-code-sm text-code-sm">Claude 3.5 Sonnet</span><span class="text-text-muted text-code-sm">•</span><span class="font-code-sm text-code-sm">48,219 words</span></div><button class="flex items-center gap-1 px-space-sm py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-on-surface transition-colors font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">neurology</span>Companion</button><button class="text-text-secondary hover:text-on-surface transition-colors p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-12 px-gutter bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-gutter"><div class="flex items-center gap-space-sm font-label-sm text-label-sm"><span class="text-text-muted uppercase tracking-wider">Workspace:</span><div class="flex items-center gap-space-xs"><a class="px-space-sm py-1 rounded-lg bg-accent-electric-violet text-text-primary font-bold text-label-sm font-label-sm transition-all shadow-[0_0_12px_rgba(139,92,246,0.3)]" data-path="studio" href="#">Visuals & Cover Art</a><a class="px-space-sm py-1 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-colors text-label-sm font-label-sm" data-path="studio-video" href="#">Video Studio</a><a class="px-space-sm py-1 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-colors text-label-sm font-label-sm" data-path="studio-assets" href="#">Asset Library</a></div></div></div><div class="flex items-center gap-space-sm"><span class="font-code-sm text-code-sm text-text-muted flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-accent-emerald-crisp">sync</span>Bible Linked (6 items)</span><button class="flex items-center gap-space-xs bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary px-space-md py-1.5 rounded-lg font-label-sm text-label-sm font-bold transition-all shadow-[0_0_14px_rgba(139,92,246,0.35)]"><span class="material-symbols-outlined text-[16px]">add_photo_alternate</span>Generate New Asset</button></div></div></header><main class="relative pt-26 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full">
+<div class="px-margin py-space-md">
+<!-- Top Studio Context Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-accent-electric-violet/15 text-accent-electric-violet font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-electric-violet animate-pulse"></span>
+            SYNTHESIS ENGINE v4.2
+          </span>
+<span class="text-text-muted font-code-sm text-code-sm">· Project Bible Synchronized (Ch. 01–09)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Visuals & Cover Art Generator</h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-3xl">
+          Synthesize high-fidelity book covers, scene concept art, character portraits, and atmospheric illustrations anchored directly to your Project Bible and manuscript beats.
+        </p>
+</div>
+<!-- Quick Preset Trays & Primary Action -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center bg-surface-container-low px-space-xs py-space-xs rounded-xl shadow-sm">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-highest text-text-primary font-label-sm text-label-sm shadow-sm transition-colors">
+            Dust Jacket 6×9
+          </button>
+<button class="px-space-sm py-1.5 rounded-lg text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors">
+            Character Bust
+          </button>
+<button class="px-space-sm py-1.5 rounded-lg text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors">
+            Scene Concept
+          </button>
+<button class="px-space-sm py-1.5 rounded-lg text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors">
+            Moodboard
+          </button>
+</div>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px]">history</span>
+          History (18)
+        </button>
+<button class="flex items-center gap-space-xs px-space-lg py-2.5 rounded-xl bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary font-label-sm text-label-sm font-bold shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+          Generate Artwork
+        </button>
+</div>
+</div>
+<!-- Main Workspace Grid (Left Controller ~520px, Right Live Canvas & Gallery) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- ================= LEFT COLUMN: Controls & Context Ingestion ================= -->
+<div class="xl:col-span-5 space-y-space-md">
+<!-- Card 1: Asset Type & Aspect Ratio -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-accent-electric-violet"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Target Asset Specification</span>
+</div>
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> Preset: Nocturne Noir
+            </span>
+</div>
+<!-- Asset Type Selector -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm text-text-secondary flex justify-between">
+<span>Primary Asset Category</span>
+<span class="text-text-muted">CMYK 300DPI Mode Ready</span>
+</label>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg bg-accent-electric-violet/20 text-text-primary font-label-sm text-label-sm shadow-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">auto_stories</span>
+                  Book Cover Art
+                </span>
+<span class="w-1.5 h-1.5 rounded-full bg-accent-electric-violet"></span>
+</button>
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-label-sm text-label-sm transition-colors">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                  Character Portrait
+                </span>
+</button>
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-label-sm text-label-sm transition-colors">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">landscape</span>
+                  Scene Concept
+                </span>
+</button>
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-label-sm text-label-sm transition-colors">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">map</span>
+                  Cartography / Map
+                </span>
+</button>
+</div>
+</div>
+<!-- Format / Aspect Ratio Pills -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary">Aspect Ratio & Template</span>
+<span class="font-code-sm text-code-sm text-text-muted">6.0 × 9.0 in</span>
+</div>
+<div class="grid grid-cols-4 gap-space-xs">
+<button class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-highest text-text-primary shadow-sm text-center">
+<span class="font-code-sm text-code-sm font-bold text-accent-electric-violet">2:3</span>
+<span class="font-label-sm text-[10px] text-text-primary leading-tight mt-0.5">6×9 Hardcover</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors text-center">
+<span class="font-code-sm text-code-sm">1:1</span>
+<span class="font-label-sm text-[10px] text-text-muted leading-tight mt-0.5">Square / Audio</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors text-center">
+<span class="font-code-sm text-code-sm">16:9</span>
+<span class="font-label-sm text-[10px] text-text-muted leading-tight mt-0.5">Cinematic Banner</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors text-center">
+<span class="font-code-sm text-code-sm">3:4</span>
+<span class="font-label-sm text-[10px] text-text-muted leading-tight mt-0.5">E-Reader Standard</span>
+</button>
+</div>
+</div>
+<!-- Art Style Preset -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-md bg-gradient-to-tr from-accent-electric-violet via-surface-canvas to-accent-emerald-crisp shadow-inner flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-text-primary">brush</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-text-primary">Dark Gothic Speculative / Oil Noir</div>
+<div class="font-body-sm text-body-sm text-text-muted">Heavy chiaroscuro, salt mist grain, cold violet cast</div>
+</div>
+</div>
+<button class="text-text-muted hover:text-text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Core Visual Description Prompt -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">edit_note</span>
+              Core Scene & Visual Subject
+            </label>
+<span class="font-code-sm text-code-sm text-text-muted">148 chars</span>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-panel p-space-sm rounded-lg text-text-primary font-body-sm text-body-sm leading-relaxed placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric-violet resize-none shadow-inner" placeholder="Describe subject, action, framing, lighting..." rows="3">Mara Venn standing at the edge of Pier 4 in the driving salt mist at dusk. Behind her, the silhouette of the sunken lighthouse looms through green-violet brine fog. Atmospheric rim lighting from a brass Caelum lantern held in her right hand.</textarea>
+</div>
+<!-- Negative Prompt Accordion / Row -->
+<div class="pt-space-xs">
+<div class="flex items-center justify-between text-text-muted font-label-sm text-label-sm mb-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-accent-rose-proof">block</span> Negative Filter
+              </span>
+<span class="font-code-sm text-code-sm text-text-muted">Excluded elements</span>
+</div>
+<input class="w-full bg-surface-container px-space-sm py-1.5 rounded-lg text-text-secondary font-code-sm text-code-sm focus:outline-none focus:ring-1 focus:ring-accent-electric-violet shadow-inner" type="text" value="modern electronics, bright sunlight, cartoon, flat shading, extra limbs, anime style"/>
+</div>
+</div>
+<!-- Card 3: Narrative Context Injectors (Story Bible Linkage) -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">hub</span>
+                Narrative Context Injectors (Active Bible)
+              </div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Directly extracted from Dramatis Personae & Lore</div>
+</div>
+<button class="text-accent-electric-violet hover:text-text-primary font-code-sm text-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span> Resync
+            </button>
+</div>
+<!-- Character Token Binding -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-1.5 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-accent-electric-violet/20 text-accent-electric-violet flex items-center justify-center font-bold text-[12px]">👤</span>
+<span class="font-label-sm text-label-sm font-bold text-text-primary">Character Context: Mara Venn</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-accent-emerald-crisp font-code-sm text-[10px]">Protagonist</span>
+</div>
+<button class="font-code-sm text-code-sm text-text-muted hover:text-text-primary flex items-center gap-1">
+                Swap <span class="material-symbols-outlined text-[12px]">expand_more</span>
+</button>
+</div>
+<div class="bg-surface-panel/70 p-2 rounded text-text-secondary font-code-sm text-code-sm flex flex-wrap gap-1.5">
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Trench coat</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Salt-soaked dark hair</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Guarded posture</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Piercing grey eyes</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-muted">+ 2 lore tags</span>
+</div>
+</div>
+<!-- Setting & World Token Binding -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-1.5 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-accent-amber-line/20 text-accent-amber-line flex items-center justify-center font-bold text-[12px]">🏛️</span>
+<span class="font-label-sm text-label-sm font-bold text-text-primary">Setting Context: Pier 4 Belltower</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-accent-amber-line font-code-sm text-[10px]">Harbor Slums</span>
+</div>
+<button class="font-code-sm text-code-sm text-text-muted hover:text-text-primary flex items-center gap-1">
+                Swap <span class="material-symbols-outlined text-[12px]">expand_more</span>
+</button>
+</div>
+<div class="bg-surface-panel/70 p-2 rounded text-text-secondary font-code-sm text-code-sm flex flex-wrap gap-1.5">
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Occult Caelum violet glow</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Weathered black timber</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Rusted iron buoys</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-text-primary">Tidal froth</span>
+</div>
+</div>
+<!-- Plot Arc & Scene Beat Token Binding -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-1.5 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-accent-rose-proof/20 text-accent-rose-proof flex items-center justify-center font-bold text-[12px]">⚡</span>
+<span class="font-label-sm text-label-sm font-bold text-text-primary">Plot Beat: Ch. 01 The Lantern Warning</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-accent-rose-proof font-code-sm text-[10px]">Inciting Incident</span>
+</div>
+<button class="font-code-sm text-code-sm text-text-muted hover:text-text-primary flex items-center gap-1">
+                Edit Beat <span class="material-symbols-outlined text-[12px]">tune</span>
+</button>
+</div>
+<div class="bg-surface-panel/70 p-2 rounded text-text-secondary font-code-sm text-code-sm flex items-center justify-between">
+<span>Dramatic tension: High · Ominous atmosphere · Dusk tide</span>
+<span class="text-accent-electric-violet">Tension +35%</span>
+</div>
+</div>
+<!-- Quick Binding Injector Trigger -->
+<button class="w-full py-2 px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary font-label-sm text-label-sm flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">post_add</span>
+            + Bind Custom Manuscript Fragment (Select Text Range)
+          </button>
+</div>
+<!-- Card 4: Model Parameters & Synthesized Terminal Preview -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">settings_input_component</span>
+              Synthesis Hyperparameters
+            </div>
+<span class="font-code-sm text-code-sm text-text-secondary">Imagen 3 Pro (Specular)</span>
+</div>
+<!-- Sliders Grid -->
+<div class="grid grid-cols-2 gap-space-md">
+<div class="space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-secondary">
+<span>Guidance Scale (CFG)</span>
+<span class="font-code-sm text-code-sm text-accent-electric-violet">7.5</span>
+</div>
+<input class="w-full accent-accent-electric-violet bg-surface-container rounded-lg h-1.5 cursor-pointer" max="20" min="1" step="0.5" type="range" value="7.5"/>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-secondary">
+<span>Lore Fidelity</span>
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp">88%</span>
+</div>
+<input class="w-full accent-accent-emerald-crisp bg-surface-container rounded-lg h-1.5 cursor-pointer" max="100" min="0" type="range" value="88"/>
+</div>
+</div>
+<!-- Synthesized Prompt Terminal -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-accent-electric-violet">terminal</span>
+                Assembled Diffusion Prompt
+              </span>
+<button class="font-code-sm text-code-sm text-accent-electric-violet hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">refresh</span> Re-synthesize
+              </button>
+</div>
+<div class="p-space-sm bg-surface-panel rounded-lg font-code-sm text-code-sm text-text-secondary leading-relaxed max-h-24 overflow-y-auto selection:bg-accent-electric-violet selection:text-text-primary shadow-inner">
+<span class="text-text-primary">Mara Venn</span>, weathered trench coat, salt-soaked hair, standing on <span class="text-accent-amber-line">black timber Pier 4 belltower</span>, holding <span class="text-accent-electric-violet">glowing Caelum brass lantern</span> emitting intense violet phosphorescent rim light, turbulent ocean spray at twilight, sunken Victorian lighthouse silhouette in background, chiaroscuro, cinematic oil noir masterpiece, 8k resolution, photorealistic, 35mm film grain --ar 2:3 --chaos 2
+            </div>
+</div>
+<!-- Primary Submit Button -->
+<button class="w-full py-3 px-space-md rounded-xl bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(139,92,246,0.35)] transition-all">
+<span class="material-symbols-outlined text-[20px]">magic_button</span>
+            Synthesize 4 Variations (Est. 6s)
+          </button>
+</div>
+</div>
+<!-- ================= RIGHT COLUMN: Active Canvas Preview & Gallery ================= -->
+<div class="xl:col-span-7 space-y-space-md">
+<!-- Live Preview Stage Card -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-xl space-y-space-md">
+<!-- Canvas Top Bar Metadata -->
+<div class="flex flex-wrap items-center justify-between gap-space-xs pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-1 rounded-md bg-accent-electric-violet/10 text-accent-electric-violet font-code-sm text-code-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-emerald-crisp"></span>
+                Batch #084
+              </span>
+<span class="font-label-sm text-label-sm text-text-primary font-bold">Hardcover Dust Jacket Preview</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-text-muted">2400 × 3600 px · 300 DPI</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-secondary font-code-sm text-code-sm">Color: sRGB Verified</span>
+</div>
+</div>
+<!-- Big Canvas Hero Frame: Book Cover Showcase -->
+<div class="relative w-full aspect-[2/3] max-h-[640px] rounded-xl overflow-hidden bg-surface-canvas shadow-2xl flex items-center justify-center group">
+<!-- Book Artwork Image Layer -->
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out" data-alt="Dramatic nocturnal book cover art in dark speculative oil noir style. A solitary trench-coated woman Mara Venn stands at the edge of a rain-lashed black wooden pier at twilight. She holds a heavy ornate brass lantern casting intense electric violet and cyan illumination onto sea spray and wet wood. In the foggy distance, the haunting silhouette of a submerged Victorian lighthouse pierces through the stormy green brine mist. Deep moody shadows, cinematic lighting, book cover composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChdXm-o361Y0jVmQpGO5DYiNP948V2r1N-CfmHSE1MqE8UdrbINHtydPwqGJuJgiX_WfS6gOlRtk9jObINrxEO185JTqKV2JmpfE39dMTz4wF6ggy7zw4mYTILNL8V6vPPW5NQaxmRY_ftQ-2GlhRKbfF-IWh3RfobU7cqhEwcpIsKiLJmDCN7HXFy2A_3cKZyLHJJ-tDuiyyiJCPQBt9HnigN9-Vu8qH_2ccIlolW"/>
+<!-- Atmospheric Dark Scrim for Typography & Contrast -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-canvas via-transparent to-surface-canvas/80 pointer-events-none"></div>
+<!-- Typography Overlay: Book Title & Byline (Print Simulation) -->
+<div class="absolute inset-0 p-space-xl flex flex-col justify-between pointer-events-none">
+<!-- Top Cover Elements -->
+<div class="text-center space-y-1">
+<div class="font-code-sm text-[12px] tracking-[0.3em] uppercase text-accent-electric-violet drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] font-bold">
+                  THE CAELUM CHRONICLES · BOOK ONE
+                </div>
+<div class="font-label-sm text-label-sm tracking-widest text-text-secondary uppercase opacity-90 drop-shadow-md">
+                  A Novel of Salt and Occult Mist
+                </div>
+</div>
+<!-- Center Centerpiece Light Splash (Subtle) -->
+<div class="text-center my-auto">
+<div class="w-16 h-16 mx-auto rounded-full bg-accent-electric-violet/20 blur-2xl"></div>
+</div>
+<!-- Bottom Cover Title Block -->
+<div class="text-center space-y-2 pb-space-sm">
+<h2 class="font-headline-lg text-[44px] leading-tight font-extrabold tracking-tight text-text-primary uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+                  NIGHT SHIFT
+                </h2>
+<div class="w-12 h-0.5 bg-accent-electric-violet mx-auto"></div>
+<p class="font-headline-sm text-headline-sm tracking-[0.25em] text-text-secondary uppercase font-semibold drop-shadow-md">
+                  M. V. STERLING
+                </p>
+<div class="font-code-sm text-[10px] text-text-muted tracking-widest uppercase pt-1">
+                  National Bestselling Author of The Drift Wardens
+                </div>
+</div>
+</div>
+<!-- Floating Overlay Actions Pill (Interactive Hover) -->
+<div class="absolute top-space-md right-space-md flex items-center gap-1.5 bg-surface-panel/90 backdrop-blur-md p-1.5 rounded-xl shadow-lg transition-opacity duration-200">
+<button class="p-2 rounded-lg hover:bg-surface-container text-text-secondary hover:text-text-primary transition-colors" title="Inspect Fullscreen">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-container text-text-secondary hover:text-text-primary transition-colors" title="Color Profile CMYK">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-container text-accent-electric-violet hover:bg-accent-electric-violet/20 transition-colors" title="Reroll Seed">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+</button>
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-accent-electric-violet text-text-primary font-label-sm text-label-sm font-bold shadow-md hover:bg-accent-electric-violet/90 transition-all">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                Export 300 DPI
+              </button>
+</div>
+<!-- Book Spine Simulation Marker (Visual realism) -->
+<div class="absolute top-0 bottom-0 left-0 w-3 bg-gradient-to-r from-black/80 to-transparent pointer-events-none"></div>
+</div>
+<!-- Batch Variations Strip (4 Generated Candidates) -->
+<div class="space-y-space-xs pt-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Batch Variations (Seed #891204)</span>
+<span class="font-code-sm text-code-sm text-text-secondary">Click thumbnail to inspect</span>
+</div>
+<div class="grid grid-cols-4 gap-space-sm">
+<!-- Variation 1 (Active) -->
+<div class="relative rounded-lg overflow-hidden bg-surface-panel p-1 ring-2 ring-accent-electric-violet cursor-pointer group">
+<div class="aspect-[2/3] rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Cover variation 1: Mara Venn standing in cold driving salt mist on Pier 4 with vivid violet lantern light casting dramatic shadows on sea tide and wooden slipway, moody oil noir fantasy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7QRwBcv6A6MkYflmIx1TQM74ghX_ljunCZUXqyqpmp-PTYdb4OS0NEtJRgT4AQv9RN3fqJajBdHcJPVBGuBW6Uia0MMYV_-pYt6JU7EvvFRUH2-CULkMuCix2NODqdiQfeCTdzvtbhNl5g5E4MCW7O0Vg4Gph04gWLtcz4B_58cC2WlKoB_cSTISGGtyAShzLWtefc1YHV_-VqHsleaUtrAaJC4HzoC8Z9mBobY7j"/>
+<div class="absolute top-1 left-1 px-1 rounded bg-accent-electric-violet text-text-primary font-code-sm text-[9px] font-bold">ACTIVE</div>
+</div>
+<div class="mt-1 flex items-center justify-between px-1">
+<span class="font-label-sm text-[11px] text-text-primary truncate">Var 1: Pier Tide</span>
+<span class="font-code-sm text-[10px] text-accent-emerald-crisp">94%</span>
+</div>
+</div>
+<!-- Variation 2 -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container p-1 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="aspect-[2/3] rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Cover variation 2: Mara Venn seen inside the belltower looking out at the drowned lighthouse silhouette through broken gothic arched window, deep purple fog, dark mystery fantasy novel style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuWfQhrCqzGJHEzz7CNWQ31e4cDKLYiCpfAGKX6vPuQA5Sjy2oGqTX-riPylkrbdjfFI2SFwMVLz0UEWmrFy7ZfuBUiCq7mtxy_aLZ4AIIIsjO9s0Spc9V7oFwYRs4mAIy_JwGkxWj_o-9-_ESfJcGCoPf9b8jZNtAXAQQWx72PvS5kXr6CHvIJNTWg3eNMmeS6XvdxyKi0mQ7FbggDYF9JlxykojYTtkthaoVtg47"/>
+</div>
+<div class="mt-1 flex items-center justify-between px-1">
+<span class="font-label-sm text-[11px] text-text-secondary truncate">Var 2: Arched Belfry</span>
+<span class="font-code-sm text-[10px] text-text-muted">91%</span>
+</div>
+</div>
+<!-- Variation 3 -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container p-1 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="aspect-[2/3] rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Cover variation 3: Dramatic close-up of Mara Venn's determined face illuminated by glowing violet runes etched into an ancient brass nautical lantern, storm spray, highly detailed oil painting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW7YqadmF9QSEGERQldno8DNNF9QVo32nOPk4GW7ev85c6_8Q6nrsCDQMUxaoHx_e-iUmxXlrc_0ymMrbu4wJOgjOuysvdmRURiB6K0KJ2eTqBN_TVmTNWf5oeb77n7C2IFzDaXHecdXnebDk_GAdOtM-JxPAwPtnOrmYERDInyaCt9pZ6KDctvOIJe4-lS95GPTsDvqy4Ty-fiPWIGxfsg_mnBj6EqEc0oAalHEdA"/>
+</div>
+<div class="mt-1 flex items-center justify-between px-1">
+<span class="font-label-sm text-[11px] text-text-secondary truncate">Var 3: Caelum Glow</span>
+<span class="font-code-sm text-[10px] text-text-muted">89%</span>
+</div>
+</div>
+<!-- Variation 4 -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container p-1 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="aspect-[2/3] rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Cover variation 4: Panoramic wide shot of Pier 4 in crashing dark ocean waves under thunderous violet aurora sky, Mara as a solitary silhouette holding lantern beacon, epic dark fantasy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACpazkLC2RJiQB9Ih7wEFDlhTred0P0_wkZBppyo2DT3ED-6OtCM6cjzQuM-0b5D7V5CcPpd_u7NmTYaFXiJUgj8ubOjdCRnWaIyaqsxdwxUbgxwxSlVXGN9yvEhoRM46hOn7Pd8nU_wkgpfW6NktPyx8Ug-85rCjkJr-xXPeVliUgORyH6PN0R9GCaSbV_I-9ISjXVzVPbFfRChBYWErsdxrSpIGqYCvCfQk_rylB"/>
+</div>
+<div class="mt-1 flex items-center justify-between px-1">
+<span class="font-label-sm text-[11px] text-text-secondary truncate">Var 4: Surge at Dusk</span>
+<span class="font-code-sm text-[10px] text-text-muted">87%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Direct Integration Strip -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container mt-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-accent-emerald-crisp">bookmark_added</span>
+<div>
+<div class="font-label-sm text-label-sm text-text-primary">Insert Artwork into Manuscript Story Bible</div>
+<div class="font-body-sm text-body-sm text-text-muted">Attaches cover art to metadata and exports with EPUB / Print PDF bundles</div>
+</div>
+</div>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-panel hover:bg-surface-container-highest text-text-primary font-label-sm text-label-sm shadow-sm transition-colors">
+              Bind to Project Meta
+            </button>
+</div>
+</div>
+<!-- Recent Project Assets Tray / Gallery Carousel -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">photo_library</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Recent Generations in "Night Shift"</span>
+</div>
+<a class="font-code-sm text-code-sm text-accent-electric-violet hover:underline flex items-center gap-1" data-path="studio-assets" href="#">
+              View Asset Library (6) <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
+<!-- Asset 1 -->
+<div class="bg-surface-container p-2 rounded-lg hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="aspect-square rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Dark gothic portrait of Mara Venn, 30s detective with intense gaze, short dark hair, high collar leather jacket against rain-slicked Victorian alleyway, moody oil lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPzJEPf65TxUz79NWMd1r2irb7-rP7Du2zBlJLloj1WDCy2sjH1_4JAC9ycmf5TkjqqqyGzqcxQdgQwMGQHjPRYI70IQDku2EFMApUbPHZRkLjMx33cLKR2iVC0AlfzW01_6gXgDQyixEa-iiwT7I19FCPJlXlHxHCM1s1w-JWFHuY9ABvUAucEVhHxmmqvWJVMdzVORExB8yu_1BNv9_dnaMWkkpe583BX-ymk4iY"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-surface-canvas/80 text-text-secondary font-code-sm text-[9px]">Portrait</span>
+</div>
+<div class="mt-1.5 font-label-sm text-label-sm text-text-primary truncate">Mara Venn (Bust)</div>
+<div class="font-code-sm text-[10px] text-text-muted">Ch. 01 Persona</div>
+</div>
+<!-- Asset 2 -->
+<div class="bg-surface-container p-2 rounded-lg hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="aspect-square rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Architectural study of Pier 4 belltower outpost, weathered black timber structure on stilts over dark choppy ocean at twilight, faint purple light glowing in watchtower room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtTTzD7XPtDe4BHJFTNx1m1xM7n3cFFxeDvmM5B5lPvRXFupE6WgaHuOYD8Aiy8xedRCMF0xoqKNruQv3-7-mUH4cGOlLfX2n-g7ii_syKFTJJXSETrVRFopUtAqz80LNjAYSPlY4jXvGB3CrykMzvR5-WYEq0nQQTKmGRCd_IcClOP6Uf_xn5tvrBSGq4is2shJe119ZB6COYy8CZS6IbuRo3Mft0UXdYvDdlxbn9"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-surface-canvas/80 text-text-secondary font-code-sm text-[9px]">Location</span>
+</div>
+<div class="mt-1.5 font-label-sm text-label-sm text-text-primary truncate">Belltower Outpost</div>
+<div class="font-code-sm text-[10px] text-text-muted">World & Lore</div>
+</div>
+<!-- Asset 3 -->
+<div class="bg-surface-container p-2 rounded-lg hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="aspect-square rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Occult brass emblem cipher of the Conclave Divers guild, embossed intricate nautical compass with serpent tentacles and deep purple enamel inlay on dark stone background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrhUbU48UWRD4WAVJnMKqTvXDAt7kZfSFBg_P-3sM4leJyt9EsGV6upeCRuKx__prdDDG4Y346ygjN9zSG4XteS-wFgGVh8Lp7JP0daEvxk4B_HVJSSkiezdmB4vQqzQwkdwROxERYilZovF-qTBqCuDfhCgs991MytOEh8uvEARJwNZtEawbL6Ay1nRzwymXFoIgRc_YOc1ewMXKzcsYZNrGRU6VPcpki3LV-pJd2"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-surface-canvas/80 text-text-secondary font-code-sm text-[9px]">Emblem</span>
+</div>
+<div class="mt-1.5 font-label-sm text-label-sm text-text-primary truncate">Conclave Cipher</div>
+<div class="font-code-sm text-[10px] text-text-muted">Faction Crest</div>
+</div>
+<!-- Asset 4 -->
+<div class="bg-surface-container p-2 rounded-lg hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="aspect-square rounded overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Concept art of rusted iron buoy ringing an ominous bell in swirling cold ocean froth, bioluminescent violet algae glowing beneath the tide under starry night sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRD4MWzUdmriuhxfg44q7xXhLcJ4l-dO-f-A9YGxzRo239i6K51z7Cn5cKYuUZ3jYee5HZtqyNuUIp7lrA3V41chjJUctSJnQCJ3Z7aF7hVO2Ts0BxTlKhJmAaXC_qU1egcoIdXm77X7d3y7HiVxFMPEuRo2jfv5V9GmJbR7uT59BUiRwbNJQQWohF9oSnn0f9Q6HAX-MmiXm7ztKsgV3cu5uKZF76UGbuAStaG0WS"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-surface-canvas/80 text-text-secondary font-code-sm text-[9px]">Concept</span>
+</div>
+<div class="mt-1.5 font-label-sm text-label-sm text-text-primary truncate">Salt Buoy Warning</div>
+<div class="font-code-sm text-[10px] text-text-muted">Act II Mood</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -4,6 +4,15 @@ The aim is a calmer app than today's: fewer places to look, one obvious next
 step, and nothing on screen that the writer does not need at that moment.
 Every point below either replaces something or removes something.
 
+**From 30 November 2026 the look itself is Nocturne,** a dark theme
+(README decision 26). Colours, type, shapes and the parts are in
+[docs/design/DESIGN.md](../design/DESIGN.md); this file is still the
+agreement about where things live and how little is shown. Where the two
+differ on a colour, a size or where a box sits on its screen, DESIGN.md
+is right. Where a mock shows
+something this file rules out (a new screen, a second coloured button, a
+control the app does not have), this file is right.
+
 **Agreed with the writer in 0.2:** the simplest interface possible that is
 still intuitive, **without cutting any feature.** Every merge keeps every
 ability, and its piece carries a capability checklist. Menu entries that open
@@ -70,12 +79,13 @@ a glance, cells turning green as work is done, and far less around them.
 
 **Left out to avoid clutter:** a progress ring (a plain figure does the job), an
 issue strip beside the text and a new pop-out mechanism for side panels (pieces
-U.4 and U.5, now cut), a dark theme, a command palette, streaks and
-badges.
+U.4 and U.5, now cut), a command palette, streaks and badges. (A dark
+theme was on this list until 30 November 2026; it is now the look, with
+the light one kept as a choice.)
 
 **Already in the app, and kept:** top-level tabs can be detached into their own
 windows and moved to another screen (see
 [multi_window_architecture.md](../multi_window_architecture.md)). The scorecard
 lives in the Critique tab, so it detaches with it. Grouping tabs (D.4) must
-keep every screen detachable. The app has one light theme today; the dark
-colours in `src/ui/styles.py` are not used as a theme.
+keep every screen detachable. Until phase N is built the app has one light
+theme; the dark colours in `src/ui/styles.py` are not used as a theme.

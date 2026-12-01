@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-tint": "#d0bcff", "on-primary-container": "#340080", "on-tertiary-fixed": "#40000d", "text-secondary": "#94a3b8", "flag-style": "#fbbf24", "outline": "#958ea0", "secondary-fixed-dim": "#4edea3", "primary-fixed": "#e9ddff", "accent-electric-violet": "#8b5cf6", "flag-spelling": "#f43f5e", "border-subtle": "#1e293b", "surface-dim": "#0f131c", "secondary": "#4edea3", "on-tertiary-container": "#5b0017", "error-container": "#93000a", "primary-fixed-dim": "#d0bcff", "secondary-fixed": "#6ffbbe", "on-tertiary": "#67001b", "border-highlight": "#475569", "accent-rose-proof": "#f43f5e", "accent-cyan-scene": "#06b6d4", "surface-variant": "#31353f", "text-primary": "#f8fafc", "primary-container": "#a078ff", "flag-repeated": "#c084fc", "inverse-primary": "#6d3bd7", "on-secondary-fixed": "#002113", "surface-card": "#1e293b", "on-primary-fixed-variant": "#5516be", "accent-emerald-crisp": "#10b981", "flag-grammar": "#10b981", "inverse-on-surface": "#2c303a", "on-primary-fixed": "#23005c", "tertiary-fixed-dim": "#ffb2b7", "surface-container-low": "#181b25", "background": "#0f131c", "outline-variant": "#494454", "error": "#ffb4ab", "tertiary-fixed": "#ffdadb", "surface-canvas": "#090d16", "on-background": "#dfe2ef", "surface": "#0f131c", "border-strong": "#334155", "surface-container": "#1c1f29", "on-secondary": "#003824", "on-primary": "#3c0091", "on-secondary-fixed-variant": "#005236", "surface-container-lowest": "#0a0e17", "accent-amber-line": "#f59e0b", "surface-container-highest": "#31353f", "on-surface-variant": "#cbc3d7", "text-muted": "#64748b", "surface-bright": "#353943", "inverse-surface": "#dfe2ef", "surface-elevated": "#334155", "on-surface": "#dfe2ef", "tertiary-container": "#ff516a", "on-error-container": "#ffdad6", "on-secondary-container": "#00311f", "on-tertiary-fixed-variant": "#92002a", "on-error": "#690005", "secondary-container": "#00a572", "surface-container-high": "#262a34", "flag-overused": "#38bdf8", "tertiary": "#ffb2b7", "surface-panel": "#0f172a", "primary": "#d0bcff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-compact": "0.5rem", "gutter": "1rem", "margin": "1.5rem", "space-xl": "2rem", "margin-mobile": "0.75rem", "space-md": "0.75rem", "space-lg": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem" }, "fontFamily": { "code-sm": ["JetBrains Mono"], "label-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "body-sm": ["Inter"] }, "fontSize": { "code-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col flex-1 min-h-0"><div class="p-space-md bg-surface-container-lowest"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-accent-electric-violet text-[18px]">auto_stories</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Manuscript</span></div><div class="flex items-center gap-space-xs"><button class="w-5 h-5 rounded flex items-center justify-center text-text-muted hover:text-on-surface hover:bg-surface-container transition-colors" title="Previous Chapter"><span class="material-symbols-outlined text-[14px]">chevron_left</span></button><button class="w-5 h-5 rounded flex items-center justify-center text-text-muted hover:text-on-surface hover:bg-surface-container transition-colors" title="Next Chapter"><span class="material-symbols-outlined text-[14px]">chevron_right</span></button></div></div><div class="mt-space-xs flex items-baseline justify-between"><span class="font-headline-sm text-headline-sm text-text-primary truncate">Night Shift</span><span class="font-code-sm text-code-sm text-accent-emerald-crisp">48,219w</span></div><div class="font-body-sm text-body-sm text-text-muted">3 Acts • 9 Chapters • Novel</div></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-md"><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider"><span>Act I: Fracture</span><span class="font-code-sm text-code-sm text-text-secondary">14.2k</span></div><div class="space-y-[2px]"><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="studio" href="#"><span class="truncate">1. Midnight Shift</span><span class="material-symbols-outlined text-[14px] text-text-muted">bookmark</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="write" href="#"><span class="truncate">2. Wardens' Watch</span><span class="material-symbols-outlined text-[14px] text-text-muted">check</span></a></div></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider"><span>Act II: Drift</span><span class="font-code-sm text-code-sm text-text-secondary">21.6k</span></div><div class="space-y-[2px]"><div class="px-space-sm py-1 text-text-muted font-body-sm text-body-sm italic">4 Chapters in progress</div></div></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider"><span>Act III: Resonance</span><span class="font-code-sm text-code-sm text-text-secondary">12.4k</span></div><div class="space-y-[2px]"><div class="px-space-sm py-1 text-text-muted font-body-sm text-body-sm italic">3 Chapters drafted</div></div></div><div class="pt-space-xs space-y-space-xs"><div class="px-space-xs text-text-muted font-label-sm text-label-sm uppercase tracking-wider">Project Bible</div><div class="space-y-[2px]"><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="story" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">group</span>Dramatis Personae</span><span class="font-code-sm text-code-sm text-text-muted">12</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="story" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-amber-line">menu_book</span>World &amp; Lore</span><span class="font-code-sm text-code-sm text-text-muted">8</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-container-highest text-text-primary transition-all font-body-sm text-body-sm" data-path="studio" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">palette</span>Visual Assets</span><span class="font-code-sm text-code-sm text-accent-electric-violet font-bold">6</span></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="revise" href="#"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-rose-proof">flag</span>Editorial Flags</span><span class="font-code-sm text-code-sm text-accent-rose-proof">3</span></a></div></div></div></div><div class="p-space-md bg-surface-container-lowest"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-text-muted">Daily Goal</span><span class="font-code-sm text-code-sm text-text-primary">1,420 / 2,000 w</span></div><div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-accent-electric-violet rounded-full" style="width: 71%"></div></div><div class="mt-space-xs flex justify-between items-center"><span class="font-code-sm text-code-sm text-accent-emerald-crisp">71% achieved</span><span class="font-code-sm text-code-sm text-text-muted">Session: +480w</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 z-40 bg-surface-dim/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-gutter"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">WritingAid</span><span class="text-text-muted">/</span><span class="font-body-md text-body-md text-text-secondary">Night Shift (Novel)</span></div><div class="hidden lg:flex items-center gap-space-sm pl-space-sm"><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">File</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Edit</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">View</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Review</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Export</span><span class="font-body-sm text-body-sm text-text-muted hover:text-on-surface cursor-pointer">Help</span></div></div><nav class="flex items-center gap-space-lg h-full" data-active-classes="text-text-primary font-bold border-b-2 border-accent-electric-violet"><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="write" href="#">Write</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="story" href="#">Story</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="revise" href="#">Revise</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="publish" href="#">Publish</a><a class="h-full flex items-center font-label-md text-label-md text-text-primary font-bold border-b-2 border-accent-electric-violet transition-colors" data-path="studio-video" href="#">Studio</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded-full text-text-secondary"><span class="w-2 h-2 rounded-full bg-accent-emerald-crisp"></span><span class="font-code-sm text-code-sm">Claude 3.5 Sonnet</span><span class="text-text-muted text-code-sm">•</span><span class="font-code-sm text-code-sm">48,219 words</span></div><button class="flex items-center gap-1 px-space-sm py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-on-surface transition-colors font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">neurology</span>Companion</button><button class="text-text-secondary hover:text-on-surface transition-colors p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-12 px-gutter bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-gutter"><div class="flex items-center gap-space-sm font-label-sm text-label-sm"><span class="text-text-muted uppercase tracking-wider">Workspace:</span><div class="flex items-center gap-space-xs"><a class="px-space-sm py-1 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-colors text-label-sm font-label-sm" data-path="studio" href="#">Visuals &amp; Cover Art</a><a class="px-space-sm py-1 rounded-lg bg-accent-electric-violet text-text-primary font-bold text-label-sm font-label-sm transition-all shadow-[0_0_12px_rgba(139,92,246,0.3)]" data-path="studio-video" href="#">Video Studio</a><a class="px-space-sm py-1 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-on-surface transition-colors text-label-sm font-label-sm" data-path="studio-assets" href="#">Asset Library</a></div></div></div><div class="flex items-center gap-space-sm"><span class="font-code-sm text-code-sm text-text-muted flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-accent-emerald-crisp">sync</span>Bible Linked (6 items)</span><button class="flex items-center gap-space-xs bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary px-space-md py-1.5 rounded-lg font-label-sm text-label-sm font-bold transition-all shadow-[0_0_14px_rgba(139,92,246,0.35)]"><span class="material-symbols-outlined text-[16px]">video_call</span>Generate Scene Video</button></div></div></header><main class="relative pt-26 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Secondary Workspace Control Ribbon -->
+<section class="w-full bg-surface-container-low px-space-md py-space-sm shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<!-- Chapter Context & Storyboard Selector -->
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">movie_filter</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-label-md text-text-primary">Chapter 01: Midnight Shift</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted cursor-pointer hover:text-text-primary transition-colors">expand_more</span>
+</div>
+<span class="font-code-sm text-code-sm text-text-muted">6 scenes · Total runtime 02:45.12 · 4K Master</span>
+</div>
+</div>
+<div class="hidden xl:flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1.5 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-accent-emerald-crisp animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-text-secondary">Sync: Runway Gen-3 Alpha &amp; ElevenLabs v2</span>
+</div>
+</div>
+<!-- Center Action Toolbar -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-text-primary px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-accent-emerald-crisp">add_box</span>
+<span>Add Scene</span>
+</button>
+<button class="flex items-center gap-space-xs bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary px-space-md py-1.5 rounded-lg font-label-md text-label-md font-bold transition-all shadow-[0_0_16px_rgba(139,92,246,0.35)]">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+<span>AI-Fill Storyboard</span>
+</button>
+<!-- Style Preset Dropdown Pill -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded-lg text-text-secondary">
+<span class="material-symbols-outlined text-[15px] text-accent-amber-line">style</span>
+<span class="font-label-sm text-label-sm text-text-muted uppercase">Style:</span>
+<span class="font-label-md text-label-md text-text-primary">Cinematic Dark Noir (4K · 24fps)</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted cursor-pointer">arrow_drop_down</span>
+</div>
+<!-- Audio Sync Pill -->
+<div class="hidden lg:flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded-lg text-text-secondary">
+<span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">graphic_eq</span>
+<span class="font-label-sm text-label-sm text-text-primary">Mara Vocal Synced</span>
+<span class="font-code-sm text-code-sm text-text-muted">(11Labs)</span>
+</div>
+</div>
+<!-- Right Export & Render CTAs -->
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[16px]">movie_edit</span>
+<span class="hidden sm:inline">Stitch Reel</span>
+</button>
+<button class="flex items-center gap-space-xs bg-surface-card hover:bg-surface-container-highest text-accent-cyan-scene px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Cut</span>
+</button>
+<button class="flex items-center gap-space-xs bg-primary-container text-on-primary-container hover:brightness-110 px-space-sm py-1.5 rounded-lg font-label-md text-label-md font-bold transition-all shadow-[0_0_12px_rgba(160,120,255,0.3)]">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span class="hidden md:inline">Play All</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Cinema Monitor & Scene Director Deck -->
+<section class="w-full p-space-md grid grid-cols-1 xl:grid-cols-12 gap-space-md bg-surface-canvas">
+<!-- Center-Left: High Definition Cinema Monitor Canvas (8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-sm">
+<!-- Player Header Card -->
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-panel rounded-t-xl">
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-accent-rose-proof animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-primary">Preview Monitor</span>
+</div>
+<span class="text-text-muted">•</span>
+<span class="font-code-sm text-code-sm text-accent-electric-violet">Scene 02: The Pier Lantern at Dusk</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-surface-container font-code-sm text-code-sm text-text-secondary">Rec.709 DCI-P3</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container font-code-sm text-code-sm text-accent-emerald-crisp">4K UHD · 24.00 fps</span>
+<button class="text-text-muted hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">aspect_ratio</span>
+</button>
+</div>
+</div>
+<!-- Main 16:9 Video Canvas Frame -->
+<div class="relative w-full aspect-video bg-surface-container-lowest rounded-xl overflow-hidden shadow-2xl group flex flex-col justify-between">
+<!-- Living Background Visual Frame (Scene 02) -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-1000 group-hover:scale-[1.01]" data-alt="Cinematic cinematic shot of a female detective in a salt-soaked dark trench coat walking across a wet weathered wooden pier at twilight blue hour. She holds a heavy ornate lantern radiating an ethereal electric violet glow that cuts through dense drifting maritime fog. Towering harbor crane silhouettes and rusted belltower in background, crashing dark ocean waves spraying foam, anamorphic lens flare, photorealistic 8k film still, moody noir lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4gFcF7Rov8yar9R65ffehNqyW7hPKK7xz4kwY1fUrc9D3sxAxV98uTVvbLDl8etKnqih7QnqMzCx77ZqCBpW-MLvfp_m39UtoKLwMI2f4VbK5O5zNqYs0-AkbgZqSslFNQUokbvWxxs6LRLB56_RiyfMmCbx_Ym2s2prsR2WdVwMEKKiLvJRpd1bOJM0znPmJXT3vD1yK_9AGzn0Cgpo_tNR9KGEfLAlwXAdcH35g')">
+</div>
+<!-- Cinematic Ambient Scrims & Atmospheric Gradients -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-canvas via-transparent to-surface-canvas/40 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-accent-electric-violet/10 via-transparent to-transparent pointer-events-none"></div>
+<!-- Top In-Video Safe Zone Overlays -->
+<div class="relative z-10 p-space-md flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-panel/80 backdrop-blur-md font-code-sm text-code-sm text-text-primary">TC 00:24:18:04</span>
+<span class="px-2 py-0.5 rounded bg-accent-electric-violet/80 text-text-primary font-code-sm text-code-sm shadow-sm">SHOT #02</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high/80 text-accent-emerald-crisp font-code-sm text-code-sm">RENDER COMPLETE</span>
+</div>
+<span class="text-body-sm font-body-sm text-text-secondary drop-shadow">Focal Measure: 35mm Prime · T/1.8 · ISO 800</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-panel/75 backdrop-blur-md p-1 rounded-lg">
+<button class="w-7 h-7 rounded flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors" title="Toggle Aspect Grid">
+<span class="material-symbols-outlined text-[16px]">grid_4x4</span>
+</button>
+<button class="w-7 h-7 rounded flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors" title="Histogram">
+<span class="material-symbols-outlined text-[16px]">equalizer</span>
+</button>
+<button class="w-7 h-7 rounded flex items-center justify-center text-accent-electric-violet hover:bg-surface-container transition-colors" title="Loop Shot">
+<span class="material-symbols-outlined text-[16px]">all_inclusive</span>
+</button>
+</div>
+</div>
+<!-- Center Interactive Screen HUD (Subtle Reticle & Motion Vector Vector Display) -->
+<div class="relative z-10 flex-1 flex items-center justify-center pointer-events-none">
+<div class="w-48 h-32 rounded-lg opacity-40 flex items-center justify-center relative">
+<div class="absolute -top-1 -left-1 w-2 h-2 bg-accent-electric-violet"></div>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-accent-electric-violet"></div>
+<div class="absolute -bottom-1 -left-1 w-2 h-2 bg-accent-electric-violet"></div>
+<div class="absolute -bottom-1 -right-1 w-2 h-2 bg-accent-electric-violet"></div>
+<span class="font-code-sm text-code-sm text-accent-electric-violet bg-surface-canvas/80 px-2 py-0.5 rounded shadow">Tracking Push +15%</span>
+</div>
+</div>
+<!-- Bottom In-Video Transport & Audio Monitor Bar -->
+<div class="relative z-10 p-space-md flex flex-col gap-space-xs bg-gradient-to-t from-surface-canvas via-surface-canvas/90 to-transparent pt-8">
+<!-- Live Playhead Scrubber Bar -->
+<div class="w-full flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-text-primary">00:24.18</span>
+<div class="relative flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden cursor-pointer group/bar">
+<div class="h-full bg-gradient-to-r from-accent-cyan-scene via-accent-electric-violet to-accent-electric-violet rounded-full relative" style="width: 48%;">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-text-primary rounded-full shadow-lg scale-0 group-hover/bar:scale-100 transition-transform"></div>
+</div>
+</div>
+<span class="font-code-sm text-code-sm text-text-muted">00:45.00</span>
+</div>
+<!-- Transport Playback Controls & Frame Steppers -->
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-container text-text-muted hover:text-text-primary transition-colors" title="First Frame">
+<span class="material-symbols-outlined text-[18px]">skip_previous</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-text-muted hover:text-text-primary transition-colors" title="Frame Step Backward">
+<span class="material-symbols-outlined text-[18px]">fast_rewind</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary flex items-center justify-center transition-all shadow-[0_0_14px_rgba(139,92,246,0.4)]" title="Play / Pause">
+<span class="material-symbols-outlined text-[20px]">pause</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-text-muted hover:text-text-primary transition-colors" title="Frame Step Forward">
+<span class="material-symbols-outlined text-[18px]">fast_forward</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-text-muted hover:text-text-primary transition-colors" title="Next Scene">
+<span class="material-symbols-outlined text-[18px]">skip_next</span>
+</button>
+<div class="h-4 w-[1px] bg-surface-container-highest mx-1"></div>
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp px-2 py-0.5 rounded bg-surface-container">1.0x Realtime</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1 text-text-muted font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">volume_up</span>
+<span>Stereo -4.2dB</span>
+</div>
+<button class="p-1.5 rounded hover:bg-surface-container text-text-muted hover:text-text-primary transition-colors" title="Fullscreen">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Directorial Motion & Prompt Configuration Deck (Below Video) -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-accent-electric-violet">prompt_suggestion</span>
+<span class="font-label-md text-label-md text-text-primary font-bold">Active Scene Prompt &amp; Cinematography Direction</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm text-text-muted">Preset: Noir Thriller Ultra</span>
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors">
+              Enhance with Claude
+            </button>
+</div>
+</div>
+<!-- Prompt Textarea Display -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest text-text-primary font-body-sm text-body-sm leading-relaxed">
+<span class="text-accent-electric-violet font-semibold">Cinematic tracking shot, low angle:</span> Mara Venn in salt-soaked trench coat holding pulsing violet Caelum lantern. Volumetric maritime fog rolling over dilapidated wooden pier, rough waves crashing against rusted iron pilings, twilight dusk, anamorphic 35mm bokeh, atmospheric water droplets on camera lens, hyper-realistic, dark ambient noir.
+        </div>
+<!-- Directorial Motion Parameters -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm pt-1">
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted">Camera Movement</span>
+<span class="font-code-sm text-code-sm text-text-primary font-bold flex items-center justify-between">
+              Slow Push-In (Z+15%)
+              <span class="material-symbols-outlined text-[14px] text-accent-electric-violet">zoom_in</span>
+</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted">Motion Intensity</span>
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-text-primary font-bold">Grade 4 / 10</span>
+<div class="flex gap-0.5">
+<span class="w-1.5 h-3 rounded-full bg-accent-electric-violet"></span>
+<span class="w-1.5 h-3 rounded-full bg-accent-electric-violet"></span>
+<span class="w-1.5 h-3 rounded-full bg-accent-electric-violet"></span>
+<span class="w-1.5 h-3 rounded-full bg-accent-electric-violet"></span>
+<span class="w-1.5 h-3 rounded-full bg-surface-container-highest"></span>
+</div>
+</div>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted">Dynamic Fog Density</span>
+<span class="font-code-sm text-code-sm text-accent-cyan-scene font-bold flex items-center justify-between">
+              82% (Volumetric)
+              <span class="material-symbols-outlined text-[14px]">cloud</span>
+</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted">Render Seed</span>
+<span class="font-code-sm text-code-sm text-text-secondary flex items-center justify-between">
+              #774192-A
+              <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-text-primary">refresh</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Scene Inspector, Bible Anchor & Motion Brush (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-sm">
+<!-- Inspector Header Card -->
+<div class="bg-surface-panel p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-accent-electric-violet">tune</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Scene Inspector</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container font-code-sm text-code-sm text-text-secondary">SCN 02 / 06</span>
+</div>
+<!-- Project Bible Cross-Reference Linkers (Novel Anchor) -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Project Bible Anchors</span>
+<div class="grid grid-cols-1 gap-1.5">
+<div class="flex items-center justify-between p-space-xs px-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">person</span>
+<span class="font-body-sm text-body-sm text-text-primary">Mara Venn (Protagonist)</span>
+</div>
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp">Locked Face Ref</span>
+</div>
+<div class="flex items-center justify-between p-space-xs px-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-accent-amber-line">explore</span>
+<span class="font-body-sm text-body-sm text-text-primary">Pier 4 Old Belltower</span>
+</div>
+<span class="font-code-sm text-code-sm text-text-muted">Act I · Set Piece</span>
+</div>
+<div class="flex items-center justify-between p-space-xs px-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">menu_book</span>
+<span class="font-body-sm text-body-sm text-text-primary">Manuscript Para 18-22</span>
+</div>
+<span class="material-symbols-outlined text-[14px] text-text-muted">open_in_new</span>
+</div>
+</div>
+</div>
+<!-- Audio & Dialogue Layer Track Card -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Sound &amp; Voice Track</span>
+<span class="font-code-sm text-code-sm text-accent-cyan-scene">Spatial Atmos 5.1</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-accent-electric-violet/20 text-accent-electric-violet flex items-center justify-center font-bold text-[11px]">M</span>
+<span class="font-label-md text-label-md text-text-primary font-semibold">Mara Venn (Voiceover)</span>
+</div>
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp">00:04 - 00:19</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary italic">
+              "The tide is coming in early tonight, Voss. If the spark doesn't light before the bell tolls three, the gate won't hold."
+            </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1 text-text-muted font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-[14px] text-accent-emerald-crisp">check_circle</span>
+<span>ElevenLabs Latent #Mara_03</span>
+</div>
+<button class="text-accent-electric-violet hover:underline font-label-sm text-label-sm">Regenerate Audio</button>
+</div>
+</div>
+</div>
+<!-- Inpainting & Motion Brush Palette -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Canvas Brushes &amp; Modifiers</span>
+<div class="grid grid-cols-3 gap-2">
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 text-center transition-colors">
+<span class="material-symbols-outlined text-[18px] text-accent-electric-violet">brush</span>
+<span class="font-label-sm text-label-sm text-text-primary">Motion Brush</span>
+</button>
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 text-center transition-colors">
+<span class="material-symbols-outlined text-[18px] text-accent-cyan-scene">filter_tilt_shift</span>
+<span class="font-label-sm text-label-sm text-text-primary">Depth Mask</span>
+</button>
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 text-center transition-colors">
+<span class="material-symbols-outlined text-[18px] text-accent-amber-line">flare</span>
+<span class="font-label-sm text-label-sm text-text-primary">Light Inpaint</span>
+</button>
+</div>
+</div>
+<!-- Rapid Generative Actions -->
+<div class="pt-space-xs flex flex-col gap-2">
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-space-sm bg-surface-container hover:bg-surface-container-high rounded-lg text-text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">content_copy</span>
+<span>Gen Variant</span>
+</button>
+<button class="py-2 px-space-sm bg-surface-container hover:bg-surface-container-high rounded-lg text-text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px] text-accent-emerald-crisp">more_time</span>
+<span>Extend +4s</span>
+</button>
+</div>
+<button class="w-full py-2.5 px-space-md bg-accent-electric-violet hover:bg-accent-electric-violet/90 text-text-primary rounded-lg font-headline-sm text-label-md font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_16px_rgba(139,92,246,0.3)]">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+<span>Reroll Scene 02 Shot</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Multi-Track Storyboard & Sequence Timeline Workspace (Bottom NLE Panel) -->
+<section class="w-full bg-surface-panel p-space-md shadow-xl flex flex-col gap-space-sm">
+<!-- Timeline Utility Header Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-accent-electric-violet">view_timeline</span>
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">Sequence Storyboard Timeline</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-space-sm py-1 rounded-lg">
+<span class="font-code-sm text-code-sm text-text-muted">Total Run:</span>
+<span class="font-code-sm text-code-sm text-text-primary font-bold">02:45.00</span>
+<span class="font-code-sm text-code-sm text-text-muted ml-2">Cut: 6 Shots</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- Snapping & Magnetic Timeline Toggles -->
+<div class="flex items-center gap-1">
+<button class="p-1 rounded bg-accent-electric-violet/20 text-accent-electric-violet" title="Magnet Snapping On">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary" title="Razor Tool">
+<span class="material-symbols-outlined text-[16px]">content_cut</span>
+</button>
+</div>
+<!-- Zoom Control Bar -->
+<div class="flex items-center gap-space-xs text-text-muted">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-3/5 h-full bg-text-secondary rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-[14px]">add</span>
+</div>
+<button class="flex items-center gap-1 text-label-sm font-label-sm text-text-secondary hover:text-text-primary bg-surface-container px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">fit_screen</span>
+          Fit Sequence
+        </button>
+</div>
+</div>
+<!-- Timeline Tracks Wrapper -->
+<div class="flex flex-col bg-surface-canvas rounded-xl p-space-sm gap-space-xs overflow-x-auto shadow-inner">
+<!-- Timecode Marker Ruler Ribbon -->
+<div class="w-full flex items-center text-text-muted font-code-sm text-code-sm border-b-0 pb-1 px-2 select-none min-w-[960px]">
+<div class="w-24 text-text-secondary font-bold uppercase text-[10px]">Track / Ruler</div>
+<div class="flex-1 grid grid-cols-6 text-center">
+<span class="text-left">00:00.00</span>
+<span>00:30.00</span>
+<span>01:00.00</span>
+<span>01:30.00</span>
+<span>02:00.00</span>
+<span class="text-right">02:30.00</span>
+</div>
+</div>
+<!-- TRACK 1: Video Scene Storyboard Blocks -->
+<div class="w-full flex items-center min-w-[960px] py-1">
+<div class="w-24 flex items-center gap-1 text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-accent-electric-violet">videocam</span>
+<span>Video V1</span>
+</div>
+<div class="flex-1 grid grid-cols-12 gap-2 h-24">
+<!-- Scene 01: Veridian Harbor (2 Cols) -->
+<div class="col-span-2 relative bg-surface-container-low rounded-lg overflow-hidden flex flex-col justify-between p-2 hover:bg-surface-container transition-all cursor-pointer shadow-sm group">
+<div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-45 transition-opacity" data-alt="Wide cinematic atmospheric establishing shot of a Victorian industrial harbor enveloped in thick midnight sea mist. Silhouettes of docked steamships with glowing amber deck lamps cutting through the dark cold night." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3k8qePDzDhp3UV-_FDjMxTRTDfzXV70M0p5073U5GblnpM-6g3Y5P4vO0UOr2Mhb1jugOK5btJ44YrQWKDibsl67-q2mH_h_y2zGQPz6zTp2JV5kS87edFuyypmPMRvP55TqNGLEwiSo7YIsATvg3Cn6xzYHwLfpAGQQN0fElKPl7fWw9Qli6ZHnZQk7dJGeZNbqd2ZICpY1np_i-GH4pDtuSILvNZ5IsGkkxBGX5')">
+</div>
+<div class="relative z-10 flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp font-bold">SCN 01</span>
+<span class="material-symbols-outlined text-[14px] text-accent-emerald-crisp">check_circle</span>
+</div>
+<div class="relative z-10">
+<div class="font-label-sm text-label-sm text-text-primary truncate font-bold">Fog Over Harbor</div>
+<div class="font-code-sm text-code-sm text-text-muted">00:00 - 00:18 (18s)</div>
+</div>
+</div>
+<!-- Scene 02: ACTIVE SHOT - The Pier Lantern at Dusk (3 Cols) -->
+<div class="col-span-3 relative bg-surface-card rounded-lg overflow-hidden flex flex-col justify-between p-2 transition-all cursor-pointer shadow-[0_0_18px_rgba(139,92,246,0.35)] ring-2 ring-accent-electric-violet">
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="Cinematic shot of Mara Venn walking down wet wooden dock planks holding glowing violet crystal lantern. Rain streaks, ocean foam, deep blue-grey atmospheric darkness." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXDdqCEPz1oA7yRe5Y8sCaiCScWB8vmHO7JzwHmlB104JtTHoEIlFPNiJxYk50HvYcwinpeg7IwM0X7O1x0MeEvcDQxqI4e6sj6juQrlHiGGf1P8ZnKvE0tlB0_Foy4ujRXf5CWWb04jl9S_YWZGhPnMugGB5NwixR6jbJl7qmaGxPurJ-lLCgJZxbbdbUodi7PFG6gT5n_-BXjkZGiSd8AAI5leMzOWvLZOoie9Wm')">
+</div>
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-accent-electric-violet animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-accent-electric-violet font-bold uppercase">SCN 02 (Active)</span>
+</div>
+<span class="px-1.5 py-0.2 bg-accent-electric-violet text-text-primary rounded font-code-sm text-[10px]">4K READY</span>
+</div>
+<div class="relative z-10">
+<div class="font-label-sm text-label-sm text-text-primary font-bold truncate">The Pier Lantern at Dusk</div>
+<div class="font-code-sm text-code-sm text-accent-electric-violet">00:18 - 00:45 (27s)</div>
+</div>
+</div>
+<!-- Scene 03: Meeting Voss (2 Cols) -->
+<div class="col-span-2 relative bg-surface-container-low rounded-lg overflow-hidden flex flex-col justify-between p-2 hover:bg-surface-container transition-all cursor-pointer shadow-sm group">
+<div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-45 transition-opacity" data-alt="Medium cinematic shot of two conspirators meeting underneath the shadow of a stone clocktower at midnight in pouring rain. One figure holds a rolled parchment map, cinematic rim lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhwfqGknUnwTP984LpJoBKGJeHlzPoiTN2pRdf8mLZdDQHp2aewWx2l2FLVpAoDeL6u3dTNLU0xV7jWXCNvtlX7Yv8Uy_sbAdb2OsSVFHpGp97Q_y8pPbr7GOVybgCzElWlhUheEveNhBLbN4C0DHE9gP0m985JGm4_87v0AYjdW2gO3wjlwX9mNyIUWAxK6iGwaxCzeag_1UrcEVqqhEdwnED7mB4QN698f-F6lME')">
+</div>
+<div class="relative z-10 flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-accent-emerald-crisp font-bold">SCN 03</span>
+<span class="material-symbols-outlined text-[14px] text-accent-emerald-crisp">check_circle</span>
+</div>
+<div class="relative z-10">
+<div class="font-label-sm text-label-sm text-text-primary truncate font-bold">Meeting Dr. Voss</div>
+<div class="font-code-sm text-code-sm text-text-muted">00:45 - 01:20 (35s)</div>
+</div>
+</div>
+<!-- Scene 04: The Caelum Spark (Generating 68%) (2 Cols) -->
+<div class="col-span-2 relative bg-surface-container-low rounded-lg overflow-hidden flex flex-col justify-between p-2 transition-all cursor-pointer shadow-sm group">
+<div class="relative z-10 flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-accent-amber-line font-bold">SCN 04</span>
+<span class="material-symbols-outlined text-[14px] text-accent-amber-line animate-spin">sync</span>
+</div>
+<div class="relative z-10 flex flex-col gap-1">
+<div class="font-label-sm text-label-sm text-text-primary truncate font-bold">Caelum Spark Ignition</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-accent-amber-line h-full rounded-full" style="width: 68%;"></div>
+</div>
+<div class="font-code-sm text-code-sm text-accent-amber-line">Generating 68%...</div>
+</div>
+</div>
+<!-- Scene 05: Harbor Outpost Alarm (1.5 Cols / span-2) -->
+<div class="col-span-2 relative bg-surface-container-lowest rounded-lg overflow-hidden flex flex-col justify-between p-2 transition-all opacity-80 cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-text-muted font-bold">SCN 05</span>
+<span class="font-code-sm text-code-sm text-text-muted">QUEUED</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-text-secondary truncate">Alarm at Outpost</div>
+<div class="font-code-sm text-code-sm text-text-muted">01:55 - 02:25</div>
+</div>
+</div>
+<!-- Add Scene Block Slot (1 Col) -->
+<div class="col-span-1 border-2 border-dashed border-border-strong hover:border-accent-electric-violet/60 rounded-lg flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[20px] text-text-muted group-hover:text-accent-electric-violet transition-colors">add</span>
+<span class="font-code-sm text-[10px] text-text-muted group-hover:text-text-primary transition-colors">Slot</span>
+</div>
+</div>
+</div>
+<!-- TRACK 2: Audio Waveform & Narration Sync Track -->
+<div class="w-full flex items-center min-w-[960px] py-1">
+<div class="w-24 flex items-center gap-1 text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-accent-cyan-scene">graphic_eq</span>
+<span>Audio A1</span>
+</div>
+<div class="flex-1 bg-surface-container-low h-12 rounded-lg relative overflow-hidden flex items-center px-2">
+<!-- Synchronized Audio Waveform Graphic Component -->
+<svg class="w-full h-8 text-accent-cyan-scene/70" preserveaspectratio="none" viewbox="0 0 800 40">
+<path d="M0,20 Q10,12 20,20 T40,20 T60,8 T80,20 T100,28 T120,20 T140,5 T160,20 T180,32 T200,20 T220,10 T240,20 T260,35 T280,20 T300,14 T320,20 T340,30 T360,20 T380,8 T400,20 T420,25 T440,20 T460,5 T480,20 T500,35 T520,20 T540,15 T560,20 T580,28 T600,20 T620,12 T640,20 T660,32 T680,20 T700,10 T720,20 T740,25 T760,20 T780,15 T800,20" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+<!-- Dialogue Voiceover Chips Overlaid on Audio -->
+<div class="absolute inset-y-1 left-24 w-80 bg-accent-cyan-scene/15 rounded flex items-center justify-between px-2">
+<span class="font-code-sm text-code-sm text-accent-cyan-scene truncate">VO: "The tide is coming in early tonight, Voss..."</span>
+<span class="material-symbols-outlined text-[14px] text-accent-cyan-scene">mic</span>
+</div>
+<div class="absolute inset-y-1 left-[440px] w-64 bg-accent-amber-line/15 rounded flex items-center justify-between px-2">
+<span class="font-code-sm text-code-sm text-accent-amber-line truncate">SFX: Harbor Foghorn &amp; Surf</span>
+<span class="material-symbols-outlined text-[14px] text-accent-amber-line">surround_sound</span>
+</div>
+</div>
+</div>
+<!-- TRACK 3: Story Beats & Manuscript Anchor Chips -->
+<div class="w-full flex items-center min-w-[960px] py-1">
+<div class="w-24 flex items-center gap-1 text-text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-accent-amber-line">bookmarks</span>
+<span>Story Beat</span>
+</div>
+<div class="flex-1 h-8 rounded-lg flex items-center gap-3">
+<div class="px-2.5 py-1 rounded bg-surface-container text-text-secondary font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-cyan-scene"></span>
+<span>Beat 1: The Inciting Signal</span>
+</div>
+<div class="px-2.5 py-1 rounded bg-accent-electric-violet/15 text-accent-electric-violet font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-electric-violet"></span>
+<span>Beat 2: Mara's Solo Entrance</span>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container text-text-secondary font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-amber-line"></span>
+<span>Beat 3: Suspense Spike at Belltower</span>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container text-text-muted font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span>
+<span>Beat 4: Ignition Revelation</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main></div></body></html>

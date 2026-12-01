@@ -58,7 +58,7 @@ server.
   test fails only in parallel, it shares state between processes: run it
   alone, then fix the sharing. Drop `-n 4` to run serially.)
   The total is on the Tests line near the top of
-  [checklist.md](docs/publishing/checklist.md) (2,727 before phase G). A
+  [checklist.md](docs/publishing/checklist.md) (4,439 before phase N). A
   test that fails once and passes alone is still a finding: say so and
   find out why.
 - **Screens:** `venv/bin/python scripts/screen_harness.py --out DIR [screens]`
@@ -85,6 +85,8 @@ The README has all fifteen. These are the ones to keep in mind:
 - **12. Fits at 1024 × 600 and at 150% scaling.**
 - **13. No count rises** above `screens_baseline.json` for a Novel
   without the writer's agreement. No new top-level tabs or screens.
+  (Agreed for phase N, 30 Nov: the chapters list beside every screen.
+  README decision 26.)
 - **14. Files over 3,000 lines get call lines only**
   (`manuscript_editor.py`, `main_window.py` among them). New code goes in
   new, small modules.
@@ -93,6 +95,18 @@ The README has all fifteen. These are the ones to keep in mind:
 
 ## The interface
 
+- **The look is in [docs/design/DESIGN.md](docs/design/DESIGN.md)**
+  (Nocturne, a dark theme; phase N builds it; today's look stays as the
+  Light theme). A phase N session reads it whole, and
+  [checklist.md](docs/publishing/checklist.md) section 4 says what its
+  piece must prove. The mocks give the look, the placement of
+  boxes on each screen and the places for the project's pictures, not
+  the feature list. The writer wants the app as close to the mocks' look
+  and feel as it can get, **with no new features** (30 Nov): match a
+  mock's placement, proportions and spacing for what the app has, and
+  never build a control, a screen, a box of figures or a sentence
+  because a mock shows one. Never generate a picture the writer did not
+  ask for, and never move a control to another screen.
 - The simplest thing that is clear. One coloured main button per screen.
 - **Narrow rows:** details wrap, titles elide, buttons get shorter words
   before they wrap. No icon-only buttons; the full words head the
@@ -137,10 +151,12 @@ All in the same session (each brief's *When you finish* has the list):
   functions, what was left out and why;
 - the **README tracker** ticked, with a note in the style of the entries
   above it (`[~]` and why, if it could not finish);
-- **checklist.md:** a Round bullet in "Where things stand"; the Tests
-  line; a group of things to try in section 1, as tick boxes, before
-  "**Other formats (planned; nothing built)**"; a commit line at the end
-  of section 1; the tick in section 5; any question for the writer at the
+- **checklist.md** (started afresh for phase N on 30 Nov; the earlier
+  one is in git at `ac3b35b`): a Round bullet in "Where things stand";
+  the Tests line; the things to try in section 1, as tick boxes under the
+  piece's phase (already listed for phase N: correct them if what was
+  built differs); a commit line under "When you are happy" at the end of
+  section 1; the tick in section 5; any question for the writer at the
   end of section 3 (before "## 4."), each with a recommendation;
 - a line in *What has changed since this brief was written* of every
   later brief whose assumptions the piece changed.

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"background":"#0f131c","border-strong":"#334155","surface-canvas":"#090d16","surface-tint":"#d0bcff","on-surface":"#dfe2ef","surface-container-high":"#262a34","flag-overused":"#38bdf8","text-primary":"#f8fafc","on-secondary-fixed-variant":"#005236","surface-panel":"#0f172a","secondary":"#4edea3","on-secondary":"#003824","outline-variant":"#494454","flag-repeated":"#c084fc","text-muted":"#64748b","on-tertiary-container":"#5b0017","surface-variant":"#31353f","on-tertiary":"#67001b","tertiary-fixed":"#ffdadb","surface-elevated":"#334155","inverse-primary":"#6d3bd7","accent-emerald-crisp":"#10b981","on-tertiary-fixed-variant":"#92002a","accent-amber-line":"#f59e0b","tertiary-container":"#ff516a","surface-container-highest":"#31353f","on-background":"#dfe2ef","primary-fixed":"#e9ddff","tertiary-fixed-dim":"#ffb2b7","primary-container":"#a078ff","text-secondary":"#94a3b8","surface-dim":"#0f131c","border-highlight":"#475569","secondary-fixed-dim":"#4edea3","surface-container-lowest":"#0a0e17","flag-style":"#fbbf24","primary":"#d0bcff","surface":"#0f131c","flag-spelling":"#f43f5e","border-subtle":"#1e293b","accent-cyan-scene":"#06b6d4","on-error":"#690005","on-primary-fixed":"#23005c","tertiary":"#ffb2b7","on-error-container":"#ffdad6","surface-card":"#1e293b","error":"#ffb4ab","surface-container-low":"#181b25","on-primary-fixed-variant":"#5516be","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#d0bcff","surface-bright":"#353943","inverse-surface":"#dfe2ef","on-secondary-fixed":"#002113","error-container":"#93000a","accent-electric-violet":"#8b5cf6","on-primary-container":"#340080","flag-grammar":"#10b981","surface-container":"#1c1f29","on-surface-variant":"#cbc3d7","accent-rose-proof":"#f43f5e","secondary-container":"#00a572","on-tertiary-fixed":"#40000d","outline":"#958ea0","inverse-on-surface":"#2c303a","on-primary":"#3c0091","on-secondary-container":"#00311f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","margin":"1.5rem","gutter-compact":"0.5rem","space-lg":"1.25rem","margin-mobile":"0.75rem","space-md":"0.75rem","gutter":"1rem"},"fontFamily":{"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-md":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"code-sm":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"code-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-accent-electric-violet selection:text-text-primary"><header class="fixed top-0 left-0 right-0 z-50 flex flex-col bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-8 px-space-md flex items-center justify-between bg-surface-canvas"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span></div><div class="flex items-center gap-space-xs text-text-muted font-body-sm text-body-sm"><span class="font-label-sm text-label-sm text-text-primary font-semibold tracking-wider">WRITINGAID</span><span class="text-border-highlight">/</span><span class="text-on-surface-variant font-label-sm text-label-sm">Night Shift (Novel)</span></div><div class="hidden md:flex items-center gap-space-sm pl-space-sm font-label-sm text-label-sm text-text-muted"><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">File</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Edit</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">View</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Review</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Export</button><button class="hover:text-on-surface hover:bg-surface-container px-space-xs py-0.5 rounded transition-colors">Help</button></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent-emerald-crisp"></span><span>Claude 3.5 Sonnet</span></div><div class="px-space-sm py-0.5 bg-surface-container rounded font-code-sm text-code-sm text-secondary">48,219 words</div></div></div><div class="h-12 px-space-md flex items-center justify-between bg-surface-panel"><nav class="flex items-center gap-space-sm h-full" data-active-classes="text-text-primary font-semibold border-b-2 border-accent-electric-violet"><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="write" href="#">Write</a><a aria-current="page" class="h-full flex items-center px-space-md transition-colors text-text-primary font-semibold border-b-2 border-accent-electric-violet" data-path="story" href="#">Story</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="revise" href="#">Revise</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="publish" href="#">Publish</a><a class="h-full flex items-center px-space-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="studio" href="#">Studio</a></nav><div class="flex items-center gap-space-sm"><button class="h-8 px-space-sm flex items-center gap-space-xs rounded bg-surface-container-low text-text-secondary hover:text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm" title="Toggle Companion Panel"><span class="material-symbols-outlined text-[16px]">auto_awesome</span><span class="hidden sm:inline">Companion</span></button><button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-text-secondary hover:text-on-surface hover:bg-surface-container transition-colors" title="Preferences &amp; Shortcuts"><span class="material-symbols-outlined text-[18px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-20 bottom-0 w-64 bg-surface-panel z-40 flex flex-col justify-between border-r border-border-subtle py-space-sm select-none"><div class="flex flex-col flex-1 overflow-y-auto px-space-xs"><div class="flex items-center justify-between px-space-xs pb-space-xs mb-space-xs border-b border-border-subtle"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">auto_stories</span><span class="font-label-sm text-label-sm text-text-primary font-bold uppercase tracking-wider">Manuscript Navigator</span></div><button class="w-6 h-6 flex items-center justify-center rounded text-text-muted hover:text-on-surface hover:bg-surface-container transition-colors" title="New item"><span class="material-symbols-outlined text-[16px]">add</span></button></div><div class="mb-space-xs px-space-xs"><div class="flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-text-primary font-label-md text-label-md cursor-pointer transition-colors"><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-[16px] text-text-muted">menu_book</span><div class="flex flex-col truncate"><span class="font-semibold truncate text-[13px] leading-tight">Night Shift (Novel)</span><span class="font-code-sm text-code-sm text-text-muted truncate">3 Acts · 48,219 words</span></div></div><span class="material-symbols-outlined text-[16px] text-text-muted">unfold_more</span></div></div><div class="grid grid-cols-2 gap-1 px-space-xs mb-space-xs"><button class="flex items-center justify-center gap-1 py-1 rounded bg-surface-container-low hover:bg-surface-container text-text-muted hover:text-text-primary font-label-sm text-label-sm transition-colors"><span class="material-symbols-outlined text-[14px]">arrow_left</span><span>Prev</span></button><button class="flex items-center justify-center gap-1 py-1 rounded bg-surface-container-low hover:bg-surface-container text-text-muted hover:text-text-primary font-label-sm text-label-sm transition-colors"><span>Next</span><span class="material-symbols-outlined text-[14px]">arrow_right</span></button></div><nav class="flex flex-col gap-0.5"><div class="flex flex-col"><div class="flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer text-text-primary transition-colors"><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">arrow_drop_down</span><span class="material-symbols-outlined text-[16px] text-accent-electric-violet">folder_open</span><span class="font-semibold text-label-sm text-label-sm truncate">Act I: The Dimming</span></div><span class="px-1.5 py-0.2 rounded-full bg-surface-container-highest text-text-secondary font-code-sm text-code-sm">2 ch</span></div><div class="pl-4 flex flex-col gap-0.5 mt-0.5"><button class="w-full text-left flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-accent-electric-violet text-white font-label-md text-label-md shadow-[0_2px_10px_rgba(139,92,246,0.35)]"><div class="flex items-center gap-2 truncate"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span><span class="font-medium truncate text-[13px]">1. Chapter 01: Midnight Shift</span></div><span class="font-code-sm text-code-sm opacity-90">67w</span></button><button class="w-full text-left flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-low font-label-md text-label-md transition-colors"><div class="flex items-center gap-2 truncate"><span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span><span class="truncate text-[13px]">2. Chapter 02: Wardens' Watch</span></div><span class="font-code-sm text-code-sm text-text-muted">0w</span></button><button class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg text-text-muted hover:text-primary hover:bg-surface-container-low font-label-sm text-label-sm transition-colors text-left"><span class="material-symbols-outlined text-[15px]">add</span><span>New Chapter...</span></button></div></div><div class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-low cursor-pointer transition-colors"><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-[16px] text-text-muted">arrow_right</span><span class="material-symbols-outlined text-[16px] text-text-muted">folder</span><span class="font-medium text-label-sm text-label-sm truncate">Act II: The Deepening</span></div><span class="font-code-sm text-code-sm text-text-muted">4 ch</span></div><div class="flex items-center justify-between px-space-sm py-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container-low cursor-pointer transition-colors"><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-[16px] text-text-muted">arrow_right</span><span class="material-symbols-outlined text-[16px] text-text-muted">folder</span><span class="font-medium text-label-sm text-label-sm truncate">Act III: Dawn's Reckoning</span></div><span class="font-code-sm text-code-sm text-text-muted">3 ch</span></div><div class="my-space-xs border-t border-border-subtle pt-space-xs"><div class="px-space-sm pb-1 flex items-center justify-between"><span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider text-[10px]">Project Bible</span><button class="text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[14px]">add</span></button></div><a class="flex items-center justify-between px-space-sm py-1 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#"><div class="flex items-center gap-2 truncate"><span class="material-symbols-outlined text-[16px] text-text-muted">group</span><span class="truncate text-[13px]">Dramatis Personae</span></div><span class="font-code-sm text-code-sm text-text-muted">12</span></a><a class="flex items-center justify-between px-space-sm py-1 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#"><div class="flex items-center gap-2 truncate"><span class="material-symbols-outlined text-[16px] text-text-muted">public</span><span class="truncate text-[13px]">World &amp; Lore</span></div><span class="font-code-sm text-code-sm text-text-muted">8</span></a><a class="flex items-center justify-between px-space-sm py-1 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#"><div class="flex items-center gap-2 truncate"><span class="material-symbols-outlined text-[16px] text-flag-style">checklist</span><span class="truncate text-[13px]">Editorial Flags</span></div><span class="px-1.5 py-0.2 rounded-full bg-surface-container text-flag-style font-code-sm text-code-sm">3</span></a></div></nav></div><div class="p-space-xs bg-surface-container-low border-t border-border-subtle flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs"><button class="flex-1 py-1 rounded bg-surface-container hover:bg-surface-container-high text-text-primary flex items-center justify-center gap-1 font-medium text-label-sm transition-colors" title="Add Chapter"><span class="material-symbols-outlined text-[15px]">add</span><span>Chapter</span></button><button class="w-8 py-1 rounded bg-surface-container hover:bg-surface-container-high text-text-primary flex items-center justify-center font-bold text-label-sm transition-colors" title="Move Up"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button><button class="w-8 py-1 rounded bg-surface-container hover:bg-surface-container-high text-text-primary flex items-center justify-center font-bold text-label-sm transition-colors" title="Move Down"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button></div><div class="flex flex-col gap-space-xs font-code-sm text-code-sm text-text-muted px-1 pt-1"><div class="flex items-center justify-between text-[11px]"><span>Daily Goal</span><span class="text-secondary font-semibold">1,420 / 2,000</span></div><div class="w-full h-1 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-secondary" style="width: 71%;"></div></div></div></div></aside><div class="pl-64"><main class="relative pt-20 w-full min-h-screen bg-surface-canvas"><div class="flex flex-col w-full text-on-surface">
+<!-- Top Utility Context Bar / Stage Header -->
+<div class="w-full bg-surface-container-low px-space-xl py-space-md shadow-sm">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-headline-md text-headline-md text-text-primary tracking-tight">Story Planning</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-card text-accent-electric-violet font-code-sm text-code-sm">Act Arc Beta</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">
+          Plan your story's dramatic arc with visual Freytag's pyramid, act pacing, and beat progression.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<div class="flex items-center bg-surface-container rounded-lg p-0.5">
+<button class="px-space-md py-1 rounded bg-accent-electric-violet text-text-primary font-label-sm text-label-sm shadow-sm transition-all">Plot</button>
+<button class="px-space-md py-1 rounded text-text-muted hover:text-text-primary font-label-sm text-label-sm transition-colors">Characters</button>
+<button class="px-space-md py-1 rounded text-text-muted hover:text-text-primary font-label-sm text-label-sm transition-colors">World</button>
+</div>
+<button class="flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-surface-card hover:bg-surface-elevated text-text-primary font-label-sm text-label-sm shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">auto_fix_high</span>
+<span>AI Plot Suggestions</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full max-w-[1440px] mx-auto px-space-xl py-space-lg flex flex-col gap-space-lg">
+<!-- Collapsible Logline Section -->
+<details class="group bg-surface-panel rounded-xl shadow-md overflow-hidden transition-all open:ring-0">
+<summary class="list-none flex items-center justify-between px-space-lg py-space-md cursor-pointer select-none bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-md truncate">
+<span class="material-symbols-outlined text-accent-electric-violet text-[20px] transition-transform group-open:rotate-90">expand_more</span>
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider font-semibold">Main Plot Logline</span>
+<span class="truncate font-body-sm text-body-sm text-text-primary italic">
+            “A veteran harbor watchman and an outcast scholar uncover an occult conspiracy along the fogbound coastal pier before the solstice eclipse.”
+          </span>
+</div>
+<div class="flex items-center gap-space-sm pl-space-md shrink-0">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-code-sm text-code-sm">Status: High Concept Lock</span>
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary" title="Quick edit premise">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+</button>
+</div>
+</summary>
+<div class="p-space-lg bg-surface-panel flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md font-body-sm text-body-sm">
+<div class="p-space-md rounded-lg bg-surface-container-lowest">
+<span class="font-code-sm text-code-sm text-text-muted uppercase block mb-1">Protagonist Hook</span>
+<p class="text-text-secondary leading-relaxed">Silas Thorne: Bound by ancient oath to ring the harbor tide-bells at twilight, haunted by a shipwreck he failed to signal seven years prior.</p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-lowest">
+<span class="font-code-sm text-code-sm text-accent-rose-proof uppercase block mb-1">Primary Antagonistic Force</span>
+<p class="text-text-secondary leading-relaxed">The Solstice Conclave: Hidden cabal draining the tidal wards beneath the sunken lantern vault to resurrect the Salt King.</p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-lowest">
+<span class="font-code-sm text-code-sm text-secondary uppercase block mb-1">Stakes &amp; Ticking Clock</span>
+<p class="text-text-secondary leading-relaxed">Total submersion of the lower district upon the solstice alignment; 48 hours remaining before perpetual storm surge.</p>
+</div>
+</div>
+</div>
+</details>
+<!-- Freytag's Pyramid Canvas Section -->
+<div class="w-full bg-surface-panel rounded-xl shadow-lg overflow-hidden flex flex-col">
+<!-- Arc Toolbar -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-wrap items-center justify-between gap-space-sm select-none">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5 text-text-primary font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-accent-electric-violet text-[20px]">show_chart</span>
+<span>Freytag's Pyramid Structure</span>
+</div>
+<div class="flex items-center gap-space-xs pl-space-md">
+<span class="font-label-sm text-label-sm text-text-muted">Partition:</span>
+<div class="relative inline-flex items-center">
+<select class="appearance-none bg-surface-card hover:bg-surface-elevated text-text-primary font-code-sm text-code-sm rounded-lg pl-2.5 pr-7 py-1 cursor-pointer focus:outline-none focus:bg-surface-elevated">
+<option selected="">3 Acts (Standard Classic)</option>
+<option>4 Acts (Midpoint Split)</option>
+<option>5 Acts (Shakespearean Pacing)</option>
+</select>
+<span class="material-symbols-outlined absolute right-1.5 text-text-muted text-[16px] pointer-events-none">unfold_more</span>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+<span>Edit Act Names</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center bg-surface-container rounded-lg p-0.5">
+<button class="px-2.5 py-1 rounded bg-surface-card text-text-primary font-label-sm text-label-sm shadow-sm">Pyramid Curve</button>
+<button class="px-2.5 py-1 rounded text-text-muted hover:text-text-primary font-label-sm text-label-sm transition-colors">Hero's Journey</button>
+<button class="px-2.5 py-1 rounded text-text-muted hover:text-text-primary font-label-sm text-label-sm transition-colors">Story Grid</button>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-card hover:bg-surface-elevated flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors" title="Expand View">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Freytag Visual SVG Stage -->
+<div class="relative w-full h-[340px] bg-surface-canvas overflow-hidden select-none">
+<!-- SVG Backdrop Graphic -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1200 340">
+<defs>
+<!-- Shading Gradients for Acts -->
+<lineargradient id="act1Grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.14"></stop>
+<stop offset="100%" stop-color="#090d16" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="act2Grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#10b981" stop-opacity="0.14"></stop>
+<stop offset="100%" stop-color="#090d16" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="act3Grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#f43f5e" stop-opacity="0.12"></stop>
+<stop offset="100%" stop-color="#090d16" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="curveGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#64748b"></stop>
+<stop offset="30%" stop-color="#8b5cf6"></stop>
+<stop offset="50%" stop-color="#a078ff"></stop>
+<stop offset="70%" stop-color="#10b981"></stop>
+<stop offset="100%" stop-color="#f43f5e"></stop>
+</lineargradient>
+<filter height="140%" id="glow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Act Zone Shading -->
+<!-- Act I: 0 to 400 -->
+<rect fill="url(#act1Grad)" height="340" width="400" x="0" y="0"></rect>
+<!-- Act II: 400 to 800 -->
+<rect fill="url(#act2Grad)" height="340" width="400" x="400" y="0"></rect>
+<!-- Act III: 800 to 1200 -->
+<rect fill="url(#act3Grad)" height="340" width="400" x="800" y="0"></rect>
+<!-- Act Separators (Dashed) -->
+<line stroke="#334155" stroke-dasharray="4 4" stroke-width="1.5" x1="400" x2="400" y1="20" y2="320"></line>
+<line stroke="#334155" stroke-dasharray="4 4" stroke-width="1.5" x1="800" x2="800" y1="20" y2="320"></line>
+<!-- Horizontal Ambient Guide Lines -->
+<line stroke="#1e293b" stroke-dasharray="2 6" stroke-width="1" x1="40" x2="1160" y1="90" y2="90"></line>
+<line stroke="#1e293b" stroke-dasharray="2 6" stroke-width="1" x1="40" x2="1160" y1="180" y2="180"></line>
+<line stroke="#1e293b" stroke-dasharray="2 6" stroke-width="1" x1="40" x2="1160" y1="270" y2="270"></line>
+<!-- Fill Under Curve (Atmospheric Density) -->
+<polygon fill="#181b25" fill-opacity="0.4" points="50,290 200,250 380,185 600,60 820,185 1000,250 1150,290 1150,340 50,340"></polygon>
+<!-- Main Freytag Tension Trajectory -->
+<polyline fill="none" points="50,290 200,250 380,185 600,60 820,185 1000,250 1150,290" stroke="url(#curveGradient)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<!-- Curve Pulse Glow -->
+<circle cx="600" cy="60" fill="#8b5cf6" fill-opacity="0.2" r="14"></circle>
+<circle cx="600" cy="60" fill="#8b5cf6" filter="url(#glow)" r="7"></circle>
+<circle cx="600" cy="60" fill="#f8fafc" r="3.5"></circle>
+<!-- Node 1: Exposition (50, 290) -->
+<circle cx="50" cy="290" fill="#64748b" r="4.5"></circle>
+<!-- Node 2: Inciting Incident (200, 250) -->
+<circle cx="200" cy="250" fill="#8b5cf6" r="6" stroke="#090d16" stroke-width="2"></circle>
+<!-- Node 3: Rising Action (380, 185) -->
+<circle cx="380" cy="185" fill="#10b981" r="5" stroke="#090d16" stroke-width="2"></circle>
+<!-- Node 4: Falling Action (820, 185) -->
+<circle cx="820" cy="185" fill="#10b981" r="5" stroke="#090d16" stroke-width="2"></circle>
+<!-- Node 5: Climax Fall / Resolution beat (1000, 250) -->
+<circle cx="1000" cy="250" fill="#f43f5e" r="5" stroke="#090d16" stroke-width="2"></circle>
+<!-- Node 6: Resolution (1150, 290) -->
+<circle cx="1150" cy="290" fill="#64748b" r="4.5"></circle>
+</svg>
+<!-- HTML Interactive Pin Badges Layered Over SVG -->
+<!-- Act Titles in Background -->
+<div class="absolute top-4 left-6 pointer-events-none flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary uppercase tracking-wider font-bold">Act I: The Dimming</span>
+<span class="font-code-sm text-code-sm text-text-muted">Setup · Stasis Breach (22% Narrative Mass)</span>
+</div>
+<div class="absolute top-4 left-[416px] pointer-events-none flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary uppercase tracking-wider font-bold">Act II: The Deepening</span>
+<span class="font-code-sm text-code-sm text-text-muted">Escalation · Crucible · Reversal (54% Mass)</span>
+</div>
+<div class="absolute top-4 left-[816px] pointer-events-none flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary uppercase tracking-wider font-bold">Act III: Dawn's Reckoning</span>
+<span class="font-code-sm text-code-sm text-text-muted">Crisis · Climax · Aftermath (24% Mass)</span>
+</div>
+<!-- Dynamic Beat Cards Attached to Vertices -->
+<!-- Beat 1: Exposition -->
+<div class="absolute left-6 bottom-4 flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container text-text-secondary font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span>
+<span>Exposition: The Salt Watch</span>
+</div>
+<!-- Beat 2: Inciting Incident (Pin 200, 250) -->
+<div class="absolute left-[13%] top-[56%] -translate-y-full flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-card px-2.5 py-1.5 rounded-lg shadow-xl flex items-center gap-2 group-hover:bg-surface-elevated transition-colors">
+<span class="w-2 h-2 rounded-full bg-accent-electric-violet"></span>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-text-primary font-semibold leading-tight">Ch. 01: Midnight Shift</span>
+<span class="font-code-sm text-code-sm text-accent-electric-violet">Inciting: Waterlogged Cipher</span>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-accent-electric-violet"></div>
+</div>
+<!-- Beat 3: Rising Tension (Pin 380, 185) -->
+<div class="absolute left-[29%] top-[38%] -translate-y-full flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-card px-2.5 py-1.5 rounded-lg shadow-xl flex items-center gap-2 group-hover:bg-surface-elevated transition-colors">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-text-primary font-semibold leading-tight">Ch. 02: Wardens' Watch</span>
+<span class="font-code-sm text-code-sm text-text-muted">Voss burns the manifest</span>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-secondary"></div>
+</div>
+<!-- Beat 4: Climax Apex (Pin 600, 60) -->
+<div class="absolute left-1/2 -translate-x-1/2 top-4 flex flex-col items-center group cursor-pointer z-10">
+<div class="bg-surface-card px-3 py-1.5 rounded-lg shadow-2xl flex items-center gap-2.5 group-hover:bg-surface-elevated transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">local_fire_department</span>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-text-primary font-bold">CLIMAX: The Pier Fire &amp; Breach</span>
+<span class="font-code-sm text-code-sm text-primary">Tidal Ward Collapse · Ch. 09</span>
+</div>
+</div>
+<div class="w-0.5 h-6 bg-accent-electric-violet animate-pulse"></div>
+</div>
+<!-- Beat 5: Falling Action (Pin 820, 185) -->
+<div class="absolute left-[67%] top-[38%] -translate-y-full flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-card px-2.5 py-1.5 rounded-lg shadow-xl flex items-center gap-2 group-hover:bg-surface-elevated transition-colors">
+<span class="w-2 h-2 rounded-full bg-accent-rose-proof"></span>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-text-primary font-semibold leading-tight">Ch. 12: Belltower Siege</span>
+<span class="font-code-sm text-code-sm text-text-muted">Falling Action · Voss Retreat</span>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-accent-rose-proof"></div>
+</div>
+<!-- Beat 6: Resolution (Pin 1000, 250) -->
+<div class="absolute right-[8%] top-[56%] -translate-y-full flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-card px-2.5 py-1.5 rounded-lg shadow-xl flex items-center gap-2 group-hover:bg-surface-elevated transition-colors">
+<span class="w-2 h-2 rounded-full bg-text-muted"></span>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-text-primary font-semibold leading-tight">Ch. 14: Solstice Dawn</span>
+<span class="font-code-sm text-code-sm text-text-muted">Denouement · The New Tide</span>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-border-highlight"></div>
+</div>
+</div>
+</div>
+<!-- Story Beat Sub-Categorization Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm bg-surface-container-low p-1.5 rounded-xl">
+<div class="flex items-center gap-1 overflow-x-auto">
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-lg bg-surface-card text-text-primary font-label-md text-label-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-accent-electric-violet"></span>
+<span>Plot Events</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-text-primary font-code-sm text-code-sm">4</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-cyan-scene">alt_route</span>
+<span>Subplots</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-text-muted font-code-sm text-code-sm">2</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-amber-line">handshake</span>
+<span>Promises</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-text-muted font-code-sm text-code-sm">3</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-rose-proof">bolt</span>
+<span>Tensions</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-text-muted font-code-sm text-code-sm">5</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-secondary">psychology</span>
+<span>Themes</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-text-muted font-code-sm text-code-sm">3</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs pl-space-sm">
+<button class="flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-elevated text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">forum</span>
+<span>Discuss Arc with AI</span>
+</button>
+</div>
+</div>
+<!-- Timeline Action Bar & Story Beat Ledger -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-xs">
+<div class="flex items-center gap-space-md">
+<button class="px-space-lg py-2 rounded-lg bg-accent-electric-violet hover:bg-[#7c3aed] text-white font-label-md text-label-md font-semibold flex items-center gap-2 shadow-lg transition-all focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Event Beat</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-text-primary font-semibold">Manuscript Chronology</span>
+</div>
+<div class="flex items-center gap-space-sm text-text-muted font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Timeline view — events ordered within each act. Drag or use controls to reorder.</span>
+</div>
+</div>
+<!-- Chronological Act Columns / Groups -->
+<div class="flex flex-col gap-space-lg">
+<!-- Act I Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-accent-electric-violet"></span>
+<span class="font-label-md text-label-md text-text-primary font-bold uppercase tracking-wider">Act I: The Dimming</span>
+<span class="text-text-muted">•</span>
+<span class="font-code-sm text-code-sm text-text-muted">Target: ~12,000 words · 2 Events recorded</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-container" title="Add Beat to Act I">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Cards in Act I -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Event 1 -->
+<div class="p-space-lg rounded-xl bg-surface-card hover:bg-surface-elevated shadow-md transition-all flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-accent-electric-violet font-code-sm text-code-sm font-semibold">Beat 01 · Inciting</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-code-sm text-code-sm">Drafted · 67w</span>
+</div>
+<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">drag_indicator</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">The Lantern Warning</h3>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+                  During the gale, Mara discovers a salt-soaked wax cipher trapped inside the rusted harbor buoy. Silas recognizes the mark of the sunken lighthouse guild.
+                </p>
+</div>
+<div class="flex items-center justify-between pt-space-sm font-code-sm text-code-sm text-text-muted">
+<div class="flex items-center gap-1.5 text-text-primary">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">bookmark</span>
+<span>Ch. 01: Midnight Shift</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-accent-amber-line font-medium">Δ Tension: +35%</span>
+<span>Scene 1</span>
+</div>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="p-space-lg rounded-xl bg-surface-card hover:bg-surface-elevated shadow-md transition-all flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-accent-cyan-scene font-code-sm text-code-sm font-semibold">Beat 02 · Complication</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-muted font-code-sm text-code-sm">Outlined</span>
+</div>
+<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">drag_indicator</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">Voss Refuses Passage</h3>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+                  Doctor Voss incinerates the harbor transit logbook moments before the Wardens break through the dispensary doors. Silas realizes Voss is actively complicit.
+                </p>
+</div>
+<div class="flex items-center justify-between pt-space-sm font-code-sm text-code-sm text-text-muted">
+<div class="flex items-center gap-1.5 text-text-primary">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">bookmark</span>
+<span>Ch. 02: Wardens' Watch</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-accent-amber-line font-medium">Δ Tension: +50%</span>
+<span>Scene 3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Act II Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-text-primary font-bold uppercase tracking-wider">Act II: The Deepening</span>
+<span class="text-text-muted">•</span>
+<span class="font-code-sm text-code-sm text-text-muted">Target: ~26,000 words · 1 Event recorded</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-container" title="Add Beat to Act II">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Event 3 -->
+<div class="p-space-lg rounded-xl bg-surface-card hover:bg-surface-elevated shadow-md transition-all flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-code-sm text-code-sm font-semibold">Beat 03 · Midpoint Reversal</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-muted font-code-sm text-code-sm">Planned</span>
+</div>
+<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">drag_indicator</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">The Sinking Barge Ambush</h3>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+                  While ferrying across the black water, Silas and Mara are ambushed by the Conclave divers. The barge scuttles; Mara is dragged down into the sunken canal cisterns.
+                </p>
+</div>
+<div class="flex items-center justify-between pt-space-sm font-code-sm text-code-sm text-text-muted">
+<div class="flex items-center gap-1.5 text-text-primary">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">bookmark</span>
+<span>Ch. 07: Sinking Toll</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-accent-rose-proof font-medium">Δ Tension: +85% (Critical)</span>
+<span>Scene 2</span>
+</div>
+</div>
+</div>
+<!-- Empty Act II Slot Encouragement -->
+<button class="p-space-lg rounded-xl bg-surface-container-lowest hover:bg-surface-card transition-colors flex flex-col items-center justify-center gap-2 text-center group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container group-hover:bg-accent-electric-violet group-hover:text-white flex items-center justify-center text-text-muted transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+<span class="font-label-md text-label-md text-text-secondary group-hover:text-text-primary font-medium">Insert All Is Lost / Dark Night of Soul</span>
+<span class="font-code-sm text-code-sm text-text-muted">Between Midpoint and Act II Climax</span>
+</button>
+</div>
+</div>
+<!-- Act III Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-accent-rose-proof"></span>
+<span class="font-label-md text-label-md text-text-primary font-bold uppercase tracking-wider">Act III: Dawn's Reckoning</span>
+<span class="text-text-muted">•</span>
+<span class="font-code-sm text-code-sm text-text-muted">Target: ~14,000 words · 1 Event recorded</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-container" title="Add Beat to Act III">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Event 4 -->
+<div class="p-space-lg rounded-xl bg-surface-card hover:bg-surface-elevated shadow-md transition-all flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-accent-rose-proof font-code-sm text-code-sm font-semibold">Beat 04 · Grand Climax</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-flag-style font-code-sm text-code-sm">Idea</span>
+</div>
+<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">drag_indicator</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-text-muted hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">Solstice at the Flooded Beacon</h3>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+                  Silas must choose between re-igniting the warding beacon to save the sleeping city or diving into the submerged mechanism to save Mara before the eclipse completes.
+                </p>
+</div>
+<div class="flex items-center justify-between pt-space-sm font-code-sm text-code-sm text-text-muted">
+<div class="flex items-center gap-1.5 text-text-primary">
+<span class="material-symbols-outlined text-[16px] text-accent-electric-violet">bookmark</span>
+<span>Ch. 14: Solstice Peak</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-accent-rose-proof font-medium">Δ Tension: 100% (Apex)</span>
+<span>Final Scene</span>
+</div>
+</div>
+</div>
+<!-- Empty Act III Slot Encouragement -->
+<button class="p-space-lg rounded-xl bg-surface-container-lowest hover:bg-surface-card transition-colors flex flex-col items-center justify-center gap-2 text-center group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container group-hover:bg-accent-electric-violet group-hover:text-white flex items-center justify-center text-text-muted transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+<span class="font-label-md text-label-md text-text-secondary group-hover:text-text-primary font-medium">Add Denouement / New Normal</span>
+<span class="font-code-sm text-code-sm text-text-muted">Closing Chapter Beat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Diagnostics & Telemetry Ribbon -->
+<div class="w-full bg-surface-card rounded-xl p-space-md shadow-md flex flex-col lg:flex-row items-center justify-between gap-space-md mb-space-xl">
+<div class="flex flex-wrap items-center gap-space-lg w-full lg:w-auto">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-text-muted uppercase">Arc Symmetry</span>
+<span class="font-label-md text-label-md text-text-primary font-semibold">22% / 54% / 24% · Optimal</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-accent-electric-violet">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-text-muted uppercase">Pacing Escalation</span>
+<span class="font-label-md text-label-md text-text-primary font-semibold">Geometric (Freytag Classic)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-flag-style">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-text-muted uppercase">Unresolved Hooks</span>
+<span class="font-label-md text-label-md text-text-primary font-semibold">2 Open Narrative Promises</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end lg:self-auto text-text-muted font-code-sm text-code-sm">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Autosaved to Project Bible</span>
+</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-elevated text-text-primary font-label-sm text-label-sm transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Beat Sheet</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
