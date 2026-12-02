@@ -644,9 +644,20 @@ class SceneCanvasView(QGraphicsView):
         self._refresh_hops()
 
     def _on_card_context(self, scene_id: str, scene_pos: QPointF) -> None:
-        if self._studio is None:
+        menu = self.card_menu(scene_id)
+        if menu is None:
             return
-        menu = QMenu(self)
+        # Position the menu using the view-space coordinate.
+        view_pos = self.mapFromScene(scene_pos)
+        global_pos = self.mapToGlobal(view_pos)
+        menu.exec(global_pos)
+
+    def card_menu(self, scene_id: str, parent=None):
+        """A card's right-click menu (N.15: the Studio view's strip and
+        inspector open the same one). None without a studio."""
+        if self._studio is None:
+            return None
+        menu = QMenu(parent or self)
         menu.addAction("Edit scene", lambda:
                        self.sceneEditRequested.emit(scene_id))
         menu.addAction(
@@ -740,10 +751,24 @@ class SceneCanvasView(QGraphicsView):
         menu.addSeparator()
         menu.addAction("Delete scene", lambda:
                        self.deleteSceneRequested.emit(scene_id))
-        # Position the menu using the view-space coordinate.
-        view_pos = self.mapFromScene(scene_pos)
-        global_pos = self.mapToGlobal(view_pos)
-        menu.exec(global_pos)
+        return menu
+
+    def select_scene(self, scene_id: str) -> None:
+        """Choose a card (N.15: the Studio view's choice shows here)."""
+        from PyQt6 import sip
+        card = self._cards.get(scene_id)
+        if card is None or sip.isdeleted(card):
+            return
+        self.scene().clearSelection()
+        card.setSelected(True)
+        self.ensureVisible(card)
+
+    def chosen_scene_id(self) -> str:
+        from PyQt6 import sip
+        for sid, card in list(self._cards.items()):
+            if not sip.isdeleted(card) and card.isSelected():
+                return sid
+        return ""
 
     def _begin_connect(self, scene_id: str) -> None:
         self._connect_from_id = scene_id

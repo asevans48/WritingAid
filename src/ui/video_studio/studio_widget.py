@@ -582,6 +582,7 @@ class VideoStudioWidget(QWidget):
         root.addWidget(splitter, stretch=1)
         from src.ui.video_studio import studio_side_panel; studio_side_panel.install(self)  # 26 Nov: dropped by default, on right-click
         from src.ui.video_studio import chapter_video_ui; chapter_video_ui.install(self)  # F.10: a chapter's video
+        from src.ui.video_studio import studio_view; studio_view.install(self, toolbar_row1, toolbar_row2, root)  # N.15
 
     @staticmethod
     def _vline() -> QFrame:

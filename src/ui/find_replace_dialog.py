@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import (
     QLabel, QCheckBox, QFrame
 )
 from PyQt6.QtCore import Qt, pyqtSignal
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class FindReplaceDialog(QDialog):
@@ -78,7 +79,7 @@ class FindReplaceDialog(QDialog):
 
         # Status label
         self.status_label = QLabel("")
-        self.status_label.setStyleSheet("color: gray;")
+        self.status_label.setStyleSheet(f"color: {_tc('words-gray')};")
         layout.addWidget(self.status_label)
 
         # Buttons row

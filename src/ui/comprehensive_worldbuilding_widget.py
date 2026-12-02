@@ -133,6 +133,7 @@ class ComprehensiveWorldBuildingWidget(QWidget):
         self.section_combo.currentIndexChanged.connect(self.stack.setCurrentIndex)
 
         layout.addWidget(self.stack, stretch=1)
+        from src.ui import world_page; world_page.install(self)  # N.16
 
         # Connect faction changes to update other widgets
         self.factions_widget.content_changed.connect(self._update_mythology_factions)
@@ -414,6 +415,7 @@ class ComprehensiveWorldBuildingWidget(QWidget):
         # Load encyclopedia custom entries
         if hasattr(worldbuilding, 'custom_encyclopedia'):
             self.encyclopedia_widget.load_custom_entries(worldbuilding.custom_encyclopedia)
+        from src.ui import world_page; world_page.counts(self)  # N.16
 
     def get_data(self):
         """Get worldbuilding data."""

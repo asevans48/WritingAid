@@ -25,12 +25,12 @@ PAIRS = {                      # mock folder → harness screen
     "revise_prose_profile": "prose_profile",
     "revise_attributions_audit": "attributions",
     "story_plot_freytag_s_pyramid": "timeline_plot_novel",
-    "story_characters_codex": "character_book",
+    "story_characters_codex": "characters",          # N.16: the page itself
     "story_worldbuilding_factions": "world",
     "publish_agent_management_publishing": "publishing_package",
     "studio_visuals_cover_art_generator": "visuals",
     "studio_asset_library": "visuals",
-    "studio_video_studio": "video_studio_card",
+    "studio_video_studio": "video_studio",            # N.15: the Studio view
     "settings_configuration_modal": "settings",
 }
 

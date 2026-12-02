@@ -599,8 +599,8 @@ def test_the_characters_widget_has_the_button_after_who_knows_what(qapp, tmp_pat
         w.load_data(p.characters)
         w.character_list.setCurrentRow(0)
         page = w.current_character_widget
-        lay = page.relation_btn.parentWidget().layout()
-        order = [lay.itemAt(i).widget() for i in range(lay.count())]
+        lay = getattr(page, "header_actions", None) or page.relation_btn.parentWidget().layout()
+        order = [lay.itemAt(i).widget() for i in range(lay.count())]   # N.16: in the header
         assert order.index(page.relation_btn) == order.index(page.knows_btn) + 1
     finally:
         w.close()

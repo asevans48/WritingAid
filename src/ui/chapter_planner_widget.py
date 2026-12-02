@@ -17,6 +17,7 @@ from src.ui.ui_kit import ARC_COLOURS, PALETTE, PRIMARY_BUTTON, compact_button, 
 from src.ui import notify  # D.9: messages that need no click
 from src.ui import planner_deletes  # D.14: a question before each delete
 from src.ui import planner_outline  # D.17: the chapter outline's beats are the Events list
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 # Tags the chapter-planner AI emits when it wants to propose a new
@@ -667,7 +668,7 @@ class ChapterArcWidget(QWidget):
 
             # Draw event number
             order = event.get('order', 0)
-            painter.setPen(QPen(QColor("white" if not completed else PALETTE["ink_faint"])))
+            painter.setPen(QPen(QColor(_tc("on-primary") if not completed else PALETTE["ink_faint"])))
             font.setPointSize(6)  # Smaller font for compact markers
             font.setBold(True)
             painter.setFont(font)

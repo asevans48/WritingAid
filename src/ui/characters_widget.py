@@ -571,6 +571,7 @@ class CharacterWidget(QWidget):
         from src.ui import interview_chat; interview_chat.attach_page(self, layout)   # C.2
         from src.ui import knows_page; knows_page.attach_page(self, layout)   # C.9
         from src.ui import relation_page; relation_page.attach_page(self, layout)   # C.10
+        from src.ui import characters_page; characters_page.dress(self, layout, scroll_area)   # N.16
 
         # Set content widget to scroll area and add to main layout
         scroll_area.setWidget(content_widget)
@@ -1298,6 +1299,7 @@ class CharactersWidget(QWidget):
         left_layout.addWidget(self.strengthen_btn)
 
         left_panel.setMaximumWidth(250)
+        from src.ui import characters_page; characters_page.list_tools(self, left_layout, list_label)  # N.16
         layout.addWidget(left_panel)
 
         # Right panel - character details
@@ -1445,6 +1447,7 @@ class CharactersWidget(QWidget):
 
     def load_data(self, characters: List[Character]):
         """Load characters data."""
+        from src.ui import characters_page; keep = characters_page.before_load(self)   # A.1
         self.characters = characters
         self.character_list.clear()
 
@@ -1453,6 +1456,7 @@ class CharactersWidget(QWidget):
             item.setData(Qt.ItemDataRole.UserRole, character.id)
             self.character_list.addItem(item)
         from src.ui import people_ui; people_ui.apply_list(self)   # F.9: People in a true story
+        characters_page.after_load(self, keep)   # A.1: the chosen one stays chosen
 
     def get_data(self) -> List[Character]:
         """Get characters data."""

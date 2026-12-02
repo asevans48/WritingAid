@@ -15,6 +15,7 @@ from src.ui.styles import COLORS, T   # the theme's tokens (N.2)
 from src.export.summary_exporter import (
     SummaryExporter, ProjectSummarizer, SummarizationMethod, ExportResult
 )
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class ExportWorker(QThread):
@@ -398,7 +399,7 @@ class ExportSummaryDialog(QDialog):
             )
         else:
             self.result_text.setHtml(
-                f"<b style='color: red;'>Export failed!</b><br/>"
+                f"<b style='color: {_tc('words-red')};'>Export failed!</b><br/>"
                 f"<br/>Error: {result.error_message}"
             )
 

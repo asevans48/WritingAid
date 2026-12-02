@@ -229,6 +229,12 @@ LIGHT: Dict[str, Value] = {
     "arc-wash-blue": "#1e3b82f6", "arc-wash-green": "#1e10b981",
     "arc-wash-red": "#1eef4444", "arc-wash-amber": "#1ef59e0b",
     "arc-wash-purple": "#1e8b5cf6",
+    # D.8, last session: colours written by name (Light: the name, as today).
+    "words-red": "red", "words-gray": "gray", "words-orange": "orange",
+    "list-amber": "#808000", "list-ok": "#008000", "list-bad": "#800000",
+    "list-red": "#ff0000", "list-grey": "#a0a0a4",
+    "on-fill-soft": "rgba(255, 255, 255, 0.85)", "on-fill-wash": "rgba(255,255,255,0.15)",
+    "on-fill-edge": "rgba(255,255,255,0.3)", "map-mark": "#ffffff",
 
     # Font, corners and spacing.
     "font-ui": SYSTEM_FONT,
@@ -348,6 +354,11 @@ NOCTURNE: Dict[str, Value] = {
     "arc-wash-blue": "#1e3b82f6", "arc-wash-green": "#1e10b981",
     "arc-wash-red": "#1eef4444", "arc-wash-amber": "#1ef59e0b",
     "arc-wash-purple": "#1e8b5cf6",
+    "words-red": "#fb7185", "words-gray": "#94a3b8", "words-orange": "#fbbf24",
+    "list-amber": "#fbbf24", "list-ok": "#34d399", "list-bad": "#fb7185",
+    "list-red": "#f43f5e", "list-grey": "#7c8aa0",
+    "on-fill-soft": "rgba(255, 255, 255, 0.85)", "on-fill-wash": "rgba(255,255,255,0.15)",
+    "on-fill-edge": "rgba(255,255,255,0.3)", "map-mark": "#ffffff",
 
     "font-ui": "Inter",                 # bundled; fonts.py falls back if it cannot load
     "radius-sm": 4, "radius-md": 6, "radius-lg": 8, "radius-xl": 12,
@@ -355,6 +366,31 @@ NOCTURNE: Dict[str, Value] = {
 }
 
 TABLES: Dict[str, Dict[str, Value]] = {LIGHT_NAME: LIGHT, NOCTURNE_NAME: NOCTURNE}
+
+# Colours drawn the same in both themes: the Video Studio's clip timeline,
+# dark like a video editor's (the writer's choice, 2 Dec). Kept here so no
+# screen writes a colour by hand.
+FIXED: Dict[str, str] = {
+    "timeline-ground": "#0f172a", "timeline-text-soft": "#94a3b8", "timeline-lane": "#000000",
+    "timeline-band": "#1e293b", "timeline-kept": "#3b82f6", "timeline-handle": "#facc15",
+    "timeline-playhead": "#ef4444", "timeline-edge": "#334155", "timeline-violet": "#a78bfa",
+    "timeline-text-faint": "#64748b", "timeline-text": "#e2e8f0",
+    "timeline-missing-fill": "#3f1d1d", "timeline-missing-edge": "#7f1d1d",
+    "timeline-missing-name": "#fecaca", "timeline-missing-meta": "#fca5a5",
+    "timeline-group-fill": "#1e1b4b", "timeline-group-edge": "#4c1d95",
+    "timeline-group-name": "#c4b5fd", "timeline-group-meta": "#a5b4fc",
+    "timeline-cyan": "#22d3ee", "timeline-green": "#34d399", "timeline-orange": "#fb923c",
+    "timeline-pink": "#f472b6", "timeline-chosen": "#fef3c7", "timeline-sky-pale": "#e0f2fe",
+    "timeline-indigo-pale": "#e0e7ff", "timeline-amber": "#d97706", "timeline-indigo": "#6366f1",
+    "timeline-slate": "#475569",
+    "timeline-shade": "#aa000000", "timeline-wave": "#dcffffff",      # #AARRGGBB
+}
+
+
+def fixed_qcolor(token: str):
+    """A ``QColor`` for a colour drawn the same in both themes (``FIXED``)."""
+    from PyQt6.QtGui import QColor
+    return QColor(FIXED[token])
 
 # The 48 keys styles.COLORS has always had, in their old order: everything
 # in LIGHT before the first DESIGN.md token.

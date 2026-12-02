@@ -16,6 +16,7 @@ from src.ui.ui_kit import FlowLayout, short_label  # U.3a, U.3b
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
 from src.ui.styles import T  # the theme's tokens (N.9)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class HierarchyNodeEditor(QWidget):
@@ -159,7 +160,7 @@ class HierarchyTreeWidget(QWidget):
             }}
             QTreeWidget::item:selected {{
                 background-color: {PALETTE['primary']};
-                color: white;
+                color: {_tc('on-primary')};
             }}
         """)
         self.tree.itemClicked.connect(self._on_item_clicked)

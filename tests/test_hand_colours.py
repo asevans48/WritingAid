@@ -37,7 +37,6 @@ DATA_COLOURS = {
     "src/ui/video_studio/slide_canvas.py": "a slide's own colours and the editor's dark backdrop",
     "src/ui/video_studio/card_editor_dialog.py": "a card's colours as the writer types them",
     "src/ui/video_studio/group_editor_dialog.py": "a new slide's default colours",
-    "src/ui/video_studio/group_timeline_widget.py": "the timeline, drawn dark in both themes",
 }
 HEX = re.compile(r"#[0-9a-fA-F]{6}\b|['\":\s]#[0-9a-fA-F]{3}\b")
 
@@ -63,6 +62,40 @@ def test_hard_to_read_text_is_a_problem_in_nocturne_only(monkeypatch):
 # A QColor written with numbers, or a Qt.GlobalColor, unless fully transparent
 # (that is no colour).
 PAINT = re.compile(r"QColor\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*(?!0\s*\))\d+\s*)?\)|Qt\.GlobalColor\.(?!transparent)")
+
+# D.8, last session: a colour written by name ("white", "red") or as rgb(),
+# in a QColor or after a style's colour, background or border.
+_NAMES = ("white|black|red|green|blue|gray|grey|orange|yellow|purple|pink|navy|"
+          "darkgray|lightgray|darkred|darkgreen|silver|maroon|teal|cyan|magenta")
+NAMED = re.compile(r"QColor\(\s*['\"](?:" + _NAMES + r")['\"]"
+                   r"|(?<![\w-])(?:color|background(?:-color)?|border(?:-[a-z]+)?)\s*:"
+                   r"[^;'\"{}\n]*?(?:\b(?:" + _NAMES + r")\b|rgba?\()", re.I)
+
+
+def test_no_screen_writes_a_colour_by_name_or_number():
+    """The blind spot N.13 left: every file but the data files takes its
+    colours from the theme, however the colour would be written."""
+    found = []
+    for f in sorted((ROOT / "src" / "ui").rglob("*.py")):
+        name = str(f.relative_to(ROOT))
+        if name in DATA_COLOURS:
+            continue
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            if line.lstrip().startswith("#"):
+                continue
+            if NAMED.search(line) or PAINT.search(line):
+                found.append(f"{name}:{i}: {line.strip()}")
+    assert not found, "use a theme token:\n" + "\n".join(found)
+
+
+def test_the_clip_timeline_keeps_its_colours_in_both_themes():
+    from src.ui import theme
+    from src.ui.video_studio import group_timeline_widget as gt
+    text = Path(gt.__file__).read_text()
+    used = set(re.findall(r'_fixed\("([a-z-]+)"\)', text))
+    assert used and used <= set(theme.FIXED)
+    assert theme.fixed_qcolor("timeline-shade").alpha() == 170
+    assert theme.fixed_qcolor("timeline-ground").name() == "#0f172a"
 
 
 @pytest.mark.parametrize("name", PAINT_CLEANED)

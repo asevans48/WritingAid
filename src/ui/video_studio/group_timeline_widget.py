@@ -47,6 +47,8 @@ from PyQt6.QtGui import (
 )
 from PyQt6.QtWidgets import QSizePolicy, QWidget
 
+from src.ui.theme import fixed_qcolor as _fixed
+
 from src.video_studio.models import SlideDeckProject, SlideGroup, SlidePage
 
 # Layout constants. Picked once instead of computed from font
@@ -785,9 +787,9 @@ class GroupTimelineWidget(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         # Background.
-        painter.fillRect(self.rect(), QColor("#0f172a"))
+        painter.fillRect(self.rect(), _fixed("timeline-ground"))
         # Header.
-        painter.setPen(QColor("#94a3b8"))
+        painter.setPen(_fixed("timeline-text-soft"))
         f = QFont(painter.font())
         f.setPointSize(max(9, f.pointSize() - 1))
         painter.setFont(f)
@@ -802,8 +804,8 @@ class GroupTimelineWidget(QWidget):
         n_tracks = self._track_count()
         for ti in range(n_tracks):
             lane = self._lane_rect(ti)
-            painter.fillRect(lane, QColor("#000000"))
-            painter.setPen(QPen(QColor("#1e293b"), 1))
+            painter.fillRect(lane, _fixed("timeline-lane"))
+            painter.setPen(QPen(_fixed("timeline-band"), 1))
             painter.drawRect(lane)
             # Lane header on the left: name + volume readout.
             self._draw_lane_header(painter, ti)
@@ -826,7 +828,7 @@ class GroupTimelineWidget(QWidget):
             kept = QRect(
                 in_x, track.top(),
                 max(0, out_x - in_x), track.height())
-            painter.fillRect(kept, QColor("#3b82f6"))
+            painter.fillRect(kept, _fixed("timeline-kept"))
         if len(clips) <= 1:
             self._draw_waveform(painter, track)
         # Trim handles (still on lane 0 since they reference the
@@ -834,7 +836,7 @@ class GroupTimelineWidget(QWidget):
         if self._audio_duration() > 0:
             in_x = self._seconds_to_x(self._trim_in())
             out_x = self._seconds_to_x(self._trim_out())
-            handle_pen = QPen(QColor("#facc15"), 3)
+            handle_pen = QPen(_fixed("timeline-handle"), 3)
             painter.setPen(handle_pen)
             painter.drawLine(
                 in_x, track.top() - 4,
@@ -842,7 +844,7 @@ class GroupTimelineWidget(QWidget):
             painter.drawLine(
                 out_x, track.top() - 4,
                 out_x, track.bottom() + 4)
-            painter.setPen(QColor("#facc15"))
+            painter.setPen(_fixed("timeline-handle"))
             painter.drawText(
                 in_x + 3, track.top() - 2,
                 f"in {self._trim_in():.2f}s")
@@ -856,7 +858,7 @@ class GroupTimelineWidget(QWidget):
                 and 0 <= self._playhead_seconds
                 <= self._audio_duration()):
             px = self._seconds_to_x(self._playhead_seconds)
-            painter.setPen(QPen(QColor("#ef4444"), 2))
+            painter.setPen(QPen(_fixed("timeline-playhead"), 2))
             slide_bottom = (
                 self._slide_band_rect().bottom() + 4)
             painter.drawLine(
@@ -866,8 +868,8 @@ class GroupTimelineWidget(QWidget):
         self._draw_ruler(painter)
         # Slide band background.
         band = self._slide_band_rect()
-        painter.fillRect(band, QColor("#1e293b"))
-        painter.setPen(QPen(QColor("#334155"), 1))
+        painter.fillRect(band, _fixed("timeline-band"))
+        painter.setPen(QPen(_fixed("timeline-edge"), 1))
         painter.drawRect(band)
         # Slide blocks.
         for page, start, end in self._placed_blocks():
@@ -876,7 +878,7 @@ class GroupTimelineWidget(QWidget):
         # (Drawn in dragMoveEvent via update() — we cache the
         #  x position in _drag_grab_dx_pixels via _drag_hover_x.)
         if getattr(self, "_drag_hover_x", None) is not None:
-            painter.setPen(QPen(QColor("#a78bfa"), 2,
+            painter.setPen(QPen(_fixed("timeline-violet"), 2,
                                 Qt.PenStyle.DashLine))
             painter.drawLine(
                 self._drag_hover_x, band.top() - 6,
@@ -899,7 +901,7 @@ class GroupTimelineWidget(QWidget):
     def _draw_ruler(self, painter: QPainter) -> None:
         track = self._track_rect()
         y = track.bottom() + 2
-        painter.setPen(QColor("#64748b"))
+        painter.setPen(_fixed("timeline-text-faint"))
         f = QFont(painter.font())
         f.setPointSize(8)
         painter.setFont(f)
@@ -941,20 +943,20 @@ class GroupTimelineWidget(QWidget):
         # music-bed lanes read differently from foreground
         # narration lanes. Mute wins visually when both apply.
         if muted:
-            fill_color = QColor("#3f1d1d")
-            border_color = QColor("#7f1d1d")
-            name_color = QColor("#fecaca")
-            meta_color = QColor("#fca5a5")
+            fill_color = _fixed("timeline-missing-fill")
+            border_color = _fixed("timeline-missing-edge")
+            name_color = _fixed("timeline-missing-name")
+            meta_color = _fixed("timeline-missing-meta")
         elif background:
-            fill_color = QColor("#1e1b4b")
-            border_color = QColor("#4c1d95")
-            name_color = QColor("#c4b5fd")
-            meta_color = QColor("#a5b4fc")
+            fill_color = _fixed("timeline-group-fill")
+            border_color = _fixed("timeline-group-edge")
+            name_color = _fixed("timeline-group-name")
+            meta_color = _fixed("timeline-group-meta")
         else:
-            fill_color = QColor("#1e293b")
-            border_color = QColor("#334155")
-            name_color = QColor("#e2e8f0")
-            meta_color = QColor("#94a3b8")
+            fill_color = _fixed("timeline-band")
+            border_color = _fixed("timeline-edge")
+            name_color = _fixed("timeline-text")
+            meta_color = _fixed("timeline-text-soft")
         painter.fillRect(rect, fill_color)
         painter.setPen(QPen(border_color, 1))
         painter.drawRect(rect)
@@ -1044,9 +1046,9 @@ class GroupTimelineWidget(QWidget):
         painter.setFont(f)
         fm = _QFM(painter.font())
         palette = [
-            QColor("#22d3ee"), QColor("#34d399"),
-            QColor("#a78bfa"), QColor("#fb923c"),
-            QColor("#f472b6"), QColor("#facc15"),
+            _fixed("timeline-cyan"), _fixed("timeline-green"),
+            _fixed("timeline-violet"), _fixed("timeline-orange"),
+            _fixed("timeline-pink"), _fixed("timeline-handle"),
         ]
         # Walk only the clips that belong on THIS lane.
         for idx, clip in enumerate(clips):
@@ -1082,9 +1084,9 @@ class GroupTimelineWidget(QWidget):
         painter.setFont(f)
         fm = _QFM(painter.font())
         palette = [
-            QColor("#22d3ee"), QColor("#34d399"),
-            QColor("#a78bfa"), QColor("#fb923c"),
-            QColor("#f472b6"), QColor("#facc15"),
+            _fixed("timeline-cyan"), _fixed("timeline-green"),
+            _fixed("timeline-violet"), _fixed("timeline-orange"),
+            _fixed("timeline-pink"), _fixed("timeline-handle"),
         ]
         for idx, clip in enumerate(clips):
             # Unplaced clips (``start_time_seconds is None``)
@@ -1121,8 +1123,8 @@ class GroupTimelineWidget(QWidget):
             self._draw_clip_block_waveform(
                 painter, clip, rect)
             border = QPen(
-                QColor("#0f172a") if not selected
-                else QColor("#fef3c7"),
+                _fixed("timeline-ground") if not selected
+                else _fixed("timeline-chosen"),
                 2 if selected else 1)
             painter.setPen(border)
             painter.drawRect(rect)
@@ -1132,7 +1134,7 @@ class GroupTimelineWidget(QWidget):
             if (selected
                     and rect.width()
                     >= CLIP_EDGE_HANDLE_PX * 2):
-                handle_color = QColor("#facc15")
+                handle_color = _fixed("timeline-handle")
                 left_handle = QRect(
                     rect.left(), rect.top(),
                     CLIP_EDGE_HANDLE_PX, rect.height())
@@ -1161,9 +1163,9 @@ class GroupTimelineWidget(QWidget):
                     rect.top() + 2,
                     min(txt_w, rect.width() - 4),
                     txt_h)
-                bg = QColor(0, 0, 0, 170)
+                bg = _fixed("timeline-shade")
                 painter.fillRect(pill, bg)
-                painter.setPen(QColor("#fef3c7"))
+                painter.setPen(_fixed("timeline-chosen"))
                 painter.drawText(
                     pill.left() + 4,
                     pill.top() + fm.ascent() + 1,
@@ -1211,15 +1213,15 @@ class GroupTimelineWidget(QWidget):
         self._draw_clip_block_waveform(
             painter, clip, rect)
         border = QPen(
-            QColor("#0f172a") if not selected
-            else QColor("#fef3c7"),
+            _fixed("timeline-ground") if not selected
+            else _fixed("timeline-chosen"),
             2 if selected else 1)
         painter.setPen(border)
         painter.drawRect(rect)
         if (selected
                 and rect.width()
                 >= CLIP_EDGE_HANDLE_PX * 2):
-            handle_color = QColor("#facc15")
+            handle_color = _fixed("timeline-handle")
             left_handle = QRect(
                 rect.left(), rect.top(),
                 CLIP_EDGE_HANDLE_PX, rect.height())
@@ -1253,9 +1255,9 @@ class GroupTimelineWidget(QWidget):
                 rect.top() + 2,
                 min(txt_w, rect.width() - 4),
                 txt_h)
-            bg = QColor(0, 0, 0, 170)
+            bg = _fixed("timeline-shade")
             painter.fillRect(pill, bg)
-            painter.setPen(QColor("#fef3c7"))
+            painter.setPen(_fixed("timeline-chosen"))
             painter.drawText(
                 pill.left() + 4,
                 pill.top() + fm.ascent() + 1,
@@ -1336,7 +1338,7 @@ class GroupTimelineWidget(QWidget):
         half_h = max(1, avail_h // 2)
         # Waveform color — soft white at high alpha; the
         # block's color shows around the edges of the trace.
-        pen = QPen(QColor(255, 255, 255, 220))
+        pen = QPen(_fixed("timeline-wave"))
         pen.setWidth(1)
         painter.setPen(pen)
         # For each pixel column in the block, find the bucket
@@ -1784,7 +1786,7 @@ class GroupTimelineWidget(QWidget):
         # One vertical line per bucket, scaled to the track
         # width. When buckets > pixels we sub-sample; when
         # buckets < pixels we just stretch.
-        pen = QPen(QColor("#e0f2fe"), 1)
+        pen = QPen(_fixed("timeline-sky-pale"), 1)
         painter.setPen(pen)
         bucket_count = peaks.num_buckets
         # Map: bucket idx → x. Skip buckets that collide on the
@@ -1820,8 +1822,8 @@ class GroupTimelineWidget(QWidget):
             x_left + 1, band.top() + 6,
             width, band.height() - 12)
         selected = (page.id == self._selected_page_id)
-        bg = QColor("#fef3c7") if selected else QColor("#e0e7ff")
-        border = QColor("#d97706") if selected else QColor("#6366f1")
+        bg = _fixed("timeline-chosen") if selected else _fixed("timeline-indigo-pale")
+        border = _fixed("timeline-amber") if selected else _fixed("timeline-indigo")
         painter.setBrush(QBrush(bg))
         painter.setPen(QPen(border, 2))
         painter.drawRoundedRect(rect, 6, 6)
@@ -1837,7 +1839,7 @@ class GroupTimelineWidget(QWidget):
                 rect.left() + 6, rect.top() + 6,
                 scaled.copy(0, 0, thumb_w, thumb_h))
         # Label + duration.
-        painter.setPen(QColor("#1e1b4b"))
+        painter.setPen(_fixed("timeline-group-fill"))
         label_x = rect.left() + 6
         if pix is not None and rect.width() > 70:
             label_x = rect.left() + 6 + min(
@@ -1855,7 +1857,7 @@ class GroupTimelineWidget(QWidget):
             meta += f"  · {page.transition_in}"
             if page.transition_seconds:
                 meta += f" {page.transition_seconds:.1f}s"
-        painter.setPen(QColor("#475569"))
+        painter.setPen(_fixed("timeline-slate"))
         painter.drawText(label_x, rect.bottom() - 6, meta)
 
     # ------------------------------------------------------------------
@@ -2615,9 +2617,9 @@ def start_audio_clip_drag(
     # dragging; we don't have a thumbnail for audio.
     from PyQt6.QtGui import QPainter as _QP
     pix = QPixmap(160, 28)
-    pix.fill(QColor("#22d3ee"))
+    pix.fill(_fixed("timeline-cyan"))
     p = _QP(pix)
-    p.setPen(QColor("#0f172a"))
+    p.setPen(_fixed("timeline-ground"))
     p.drawText(pix.rect(),
                Qt.AlignmentFlag.AlignCenter,
                f"🔊 {label}")

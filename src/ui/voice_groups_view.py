@@ -34,6 +34,7 @@ from src.ai import voice_fingerprint as vf
 from src.data import voice_ratings as vr
 from src.ui import ui_kit
 from src.ui import voice_profiles_view as vpv    # V.6: the model-made voice profiles
+from src.ui.theme import color as _tc, qcolor as _tq
 
 VOICE = "__by_voice__"          # the Source picker's entry
 RATINGS = ("excellent", "good", "neutral", "poor", "bad")
@@ -223,7 +224,7 @@ class VoiceGroupsView(QWidget):
             tip.append(f"Defined by {g['examples']} example passage(s).")
         item.setToolTip(0, "\n".join(tip))
         if g["loose"]:
-            item.setForeground(2, Qt.GlobalColor.darkYellow)
+            item.setForeground(2, _tq('list-amber'))
         vpv.add_group_row(item, g["id"], getattr(self, "_profiles", {}))
         for e in g["sources"]:
             self._add_source(item, e, open_keys)

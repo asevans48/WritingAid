@@ -25,6 +25,7 @@ from src.export.llm_package import (
     ImportMode, ImportPlan, LLMPackageImporter,
 )
 from src.models.project import WriterProject
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class LLMPackageImportDialog(QDialog):
@@ -198,7 +199,7 @@ class LLMPackageImportDialog(QDialog):
             # it via the issues list rather than crashing the dialog.
             self._plan = None
             self._summary_label.setText(
-                "<b style='color:red'>Could not build plan:</b> "
+                f"<b style='color:{_tc('words-red')}'>Could not build plan:</b> "
                 f"{e}")
             self._changes_list.clear()
             self._issues_list.clear()
@@ -230,7 +231,7 @@ class LLMPackageImportDialog(QDialog):
             f"<b>Warnings:</b> {warnings}")
         if errors:
             head += (
-                f" &nbsp; <span style='color:red'>"
+                f" &nbsp; <span style='color:{_tc('words-red')}'>"
                 f"<b>Errors:</b> {errors}</span>")
         self._summary_label.setText(head)
 
@@ -244,19 +245,19 @@ class LLMPackageImportDialog(QDialog):
                 f"({entry.file_path})")
             item = QListWidgetItem(label)
             if entry.action == "add":
-                item.setForeground(Qt.GlobalColor.darkGreen)
+                item.setForeground(_tq('list-ok'))
             self._changes_list.addItem(item)
         for kind, ent_id in plan.to_delete:
             item = QListWidgetItem(
                 f"- delete  [{kind}] {ent_id}")
-            item.setForeground(Qt.GlobalColor.darkRed)
+            item.setForeground(_tq('list-bad'))
             self._changes_list.addItem(item)
 
         # Issues list — errors first (red), warnings after.
         self._issues_list.clear()
         for err in plan.errors:
             item = QListWidgetItem(f"ERROR  {err}")
-            item.setForeground(Qt.GlobalColor.red)
+            item.setForeground(_tq('list-red'))
             self._issues_list.addItem(item)
         for warn in plan.warnings:
             item = QListWidgetItem(f"warning  {warn}")

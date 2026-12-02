@@ -170,6 +170,7 @@ SCREENS["feedback_sources"] = ("panel", "Write side panel: Feedback with sample 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness_windows  # noqa: E402
 import harness_theme  # noqa: E402  (N.1: the two themes, contrast)
+import harness_main_buttons  # noqa: E402  (D.8: one coloured button a screen)
 
 WINDOW_SCREENS = harness_windows.WINDOWS
 for _name, (_where, _make) in WINDOW_SCREENS.items():
@@ -871,6 +872,10 @@ def main(argv: List[str]) -> int:
     (out / "report.json").write_text(json.dumps(results, indent=1))
     lines, ok = summarise(results, baseline)
     lines += harness_theme.summary(results)           # information (N.1)
+    lines += harness_main_buttons.summary(results)    # D.8: one coloured button a screen
+    two_main = harness_main_buttons.problems(results)
+    ok = ok and not two_main
+    lines += ["More than one coloured button:"] * bool(two_main) + [f"  {x}" for x in two_main]
     hard_to_read = harness_theme.problems(results)    # N.4: a problem in Nocturne
     if hard_to_read:
         ok = False
@@ -966,6 +971,7 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
                     + kind_sweep.problems(top, focus)}      # F.15: words left, any kind
             if count:                                         # N.1: once, at 1440x900
                 info["contrast"] = harness_theme.measure(top, shot)
+                info["main_buttons"] = harness_main_buttons.measure(top)
             report["screens"][name] = info
             top.close()
             top.deleteLater()

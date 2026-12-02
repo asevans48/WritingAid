@@ -298,26 +298,74 @@ the dark theme at the next start.
   Undo), Fix the text, It's intended, Talk it through. Nothing changes
   without your click.
 
-- **Planned, 2 December: A.1, the chat's agents and the rebuilt screens**
-  (your request). Part 1 is a rule of every rebuild: what the chat can
-  create or change today (characters, world elements, plot events,
-  subplots, the outline) must show at once on the new screens, with your
-  selection kept, proved by one table of tests. Part 2 adds what the
-  chat cannot do yet: set the Prose Profile's targets and do-not-write
-  rules, add and change Video Studio scenes, change the chapter's plan,
-  and remove an element (it asks first). Not built.
+- **Round 122** (2 December): **N.15, the Video Studio as its mock**,
+  as you asked: two views, Studio first and Board (today's canvas,
+  unchanged), switched at the left of the tool card. Studio has the
+  chosen scene's preview (its clip played in place, or its still, or
+  Generate links), its prompt edited in place, an inspector (who is in
+  the scene, its sound, its clips; Generate video clip; More ▾ with the
+  card's whole menu) and your short scene cards in a strip across the
+  foot (click, double-click, right-click, drag to reorder; it asks when
+  the board branches). The second row of tools is under More ▾ in
+  Studio. Not built: the time ruler, and the audio and beat lanes under
+  the strip.
 
-- **Planned, 2 December: N.16, Characters and World as the mocks**
-  (your request): Characters with a search box, picture thumbnails, a
-  header strip and a jump row; World keeping its Section dropdown (with
-  counts), elements as cards, and the chosen one shown beside the list.
-  Not built: it follows N.15.
+- **Round 123** (2 December): **N.16, Characters and World as their
+  mocks**, as you answered. Characters: a search over the list (it never
+  reads a secret or notes), pictures or initials beside each name, a
+  header strip with the page's actions, "in 7 of 12 chapters" once
+  Across the book has counted, a jump row, and a small tag on each card.
+  World: the Section dropdown stays, each entry with its count; in the
+  eleven list sections the elements are cards and the chosen one is
+  shown at the right to read, with Edit… opening today's editor. No
+  count of buttons rose.
 
-- **Planned, 2 December: N.15, the Video Studio as the mock**, compact,
-  with your short scene cards kept and the board as a second view
-  (your request). Not built: it is the next piece.
+- **Round 124** (2 December): **A.1, the chat and the rebuilt screens.**
+  One table of tests proves each chat change shows at once on the new
+  screens with your choice kept. Two faults were found and fixed: a
+  character the chat renamed could get its old name back from the open
+  page, and World forgot which element you had chosen. New in the
+  chat, each with an Undo link: the Prose Profile (tone, style, voice,
+  genre, notes, point of view, comparable authors, the do-not-write
+  list), Video Studio scenes (add, change, put in order), the open
+  chapter's plan (description, to-dos, a note), and removing a character
+  or world element (the app asks first; Cancel is the default). "What
+  can you change?" lists it all. Clips and stills are never generated
+  from the chat; it says where the buttons are. Not yet tried with a
+  real model.
 
-Tests: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+- **Round 125** (2 December): **N.13 finished.** The full harness in both
+  themes ended "no problems" (500 screens). The pictures in
+  `docs/design/screens/` are now Nocturne's. Each mocked screen was set
+  beside its mock and the differences are written in N.13's Outcome
+  (most are figures the mocks invent). Your three projects on USB321FD
+  (Adelphus, Teller County, Data and AI Foundations) were checked on
+  copies: each opens, saves and reopens with nothing lost, and the
+  originals were not touched.
+
+- **Round 126** (2 December): **One look (D.8) finished, and what was
+  left.** Every colour on every screen now comes from the theme: 40
+  lines that wrote a colour by name ("white", "red"), as `rgba(…)` or as
+  Qt's own colours, in 23 files, took a token whose Light value is what the screen
+  wrote, so Light looks the same. The Video Studio's clip timeline stays
+  dark in both themes (your answer); its 31 colours are named in the
+  theme. The colour test now fails on any of those forms. Only maps,
+  slides and title cards keep colours of their own (they are yours).
+  The harness now counts the coloured buttons each screen shows: 21
+  screens showed two. Four were fixed (Modal cost's Close, the drift
+  window's Measure, Fill with AI, and the Video Studio's ➕ Add in the
+  Studio view, where Generate video clip is the main one); the side
+  panel beside Characters is two screens, each with its own, and is
+  allowed. A screen with two is now a harness problem. Typing in Story
+  Planning is kept when the chat changes the outline (A.1 (c)). The
+  Light pictures were compared with the app from before the pass: the
+  differences seen are the icons, the rebuilt screens, the chapters list
+  and the server pieces' new rows; one fault was found and fixed (the
+  Characters and World lists showed a sideways scroll bar). Your three
+  projects, saved by today's app, open in the app from before the pass
+  with nothing missing. 0.5 and D.9 are closed with your answers.
+
+Tests: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
 N.7's Outcome). Before: 4,629 after round 108.
@@ -537,6 +585,44 @@ still be there.
 - [ ] Ask about "the whole book": records the book never names are
       listed too.
 
+### Video Studio, Characters, World and the chat (rounds 122 to 124)
+- [ ] Studio ▸ Video Studio opens in Studio: choose a scene in the strip,
+      it is chosen on the Board too; Play its clip; type in its prompt,
+      switch scenes and back: the prompt is kept.
+- [ ] Drag a scene card in the strip to a new place: the Board shows the
+      new order. On a board that branches it asks first; No changes
+      nothing.
+- [ ] More ▾ (top) holds Install…, Save, Load, Arrange, Clear, Fit,
+      Backend status… and Hints…; in Board the row is as it was.
+- [ ] Story ▸ Characters: type in the search; open a character with
+      Across the book open: the header says "in N of M chapters". The
+      jump row goes to each card.
+- [ ] Story ▸ World: the Section list shows counts; choose a faction:
+      it is shown at the right with its facts and relations; click a
+      relation; Edit… opens the editor.
+- [ ] In the chat: "add 'suddenly' to my do-not-write list", then Undo;
+      "add a scene called The lantern" with a chapter open: it is last
+      in the strip; "move the lantern scene before the …"; "add a to-do:
+      check the tides" (the Planner shows it); "delete the faction …"
+      (it asks; Cancel keeps it); "what can you change?".
+- [ ] Ask the chat to rename a faction or a character while it is open:
+      the card changes while you watch and it stays chosen.
+
+### One look finished (round 126)
+- [ ] In Light, open Find & Replace, Plot's chat, the Outline panel and
+      World's builders: they look as they did. In Nocturne the same
+      places show no white or red written by hand.
+- [ ] Video Studio in the Studio view: only Generate video clip is
+      coloured; ➕ Add is plain there, coloured again in Board. The clip
+      timeline (a group's editor) is dark in both themes, as before.
+- [ ] Training Studio ▸ Modal cost: only 💾 Save prices is coloured.
+      Model drift: only the recommended button is. Add a name from a
+      chapter to the canon: only Add character is.
+- [ ] Story ▸ Characters and World: the lists have no scroll bar at
+      the bottom.
+- [ ] Type in Story ▸ Plot's main plot, then ask the chat to change a
+      plot event: your typing is still there.
+
 ### Prose Profile (N.14)
 - [ ] Revise ▸ Prose Profile: four figures across the top; with a chapter
       open in Write they show its words and "n of m" measures on target.
@@ -712,6 +798,39 @@ still be there.
       `src/ui/world_check_chat.py`, `tests/test_world_check.py` (new);
       `src/ai/chat_actions.py`, `src/ui/main_window.py`,
       `src/ui/chat_widget.py`; the brief, this file and the README).
+- [ ] Commit round 122: N.15 (`src/ui/video_studio/studio_view.py`,
+      `scene_strip.py`, `scene_preview.py`, `scene_inspector.py`,
+      `tests/test_video_studio_view.py` (new);
+      `src/ui/video_studio/scene_canvas.py`,
+      `src/ui/video_studio/studio_widget.py`,
+      `docs/publishing/screens_baseline.json`, `tests/test_fit_sweep_u3b.py`;
+      the brief, DESIGN.md, this
+      file and the README).
+- [ ] Commit round 123: N.16 (`src/ui/characters_page.py`,
+      `src/ui/world_page.py`, `tests/test_story_pages.py` (new);
+      `src/ui/characters_widget.py`, `src/ui/character_book_section.py`,
+      `src/ui/comprehensive_worldbuilding_widget.py`,
+      `tests/test_relations.py`, `tests/test_story_look.py`; the brief,
+      DESIGN.md, this file and the README).
+- [ ] Commit round 124: A.1 (`src/ai/chat_reach.py`,
+      `src/ui/chat_reach_ui.py`, `tests/chat_stand.py`,
+      `tests/test_chat_reach.py`, `tests/test_chat_reaches_the_screens.py`
+      (new); `src/ai/chat_actions.py`, `src/ui/main_window.py`,
+      `src/ui/chat_widget.py`; the brief, this file and the README).
+- [ ] Commit round 125: N.13 finished (`docs/design/screens/`,
+      `scripts/mock_pairs.py`; the brief, DESIGN.md, this file and the
+      README).
+- [ ] Commit round 126: D.8 finished and what was left
+      (`scripts/harness_main_buttons.py`, `tests/test_one_look_last.py`
+      (new); `src/ui/theme.py`, the 23 recoloured files under `src/ui`,
+      `src/ui/video_studio/group_timeline_widget.py`,
+      `src/ui/video_studio/studio_view.py`, `src/ui/canon_add_dialog.py`,
+      `src/ui/model_drift_dialog.py`, `src/ui/training_tool_window.py`,
+      `src/ui/characters_page.py`, `src/ui/world_page.py`,
+      `src/ui/chat_reach_ui.py`, `scripts/screen_harness.py`,
+      `tests/test_hand_colours.py`, `tests/test_story_pages.py`,
+      `tests/test_chat_reaches_the_screens.py`; N.13's and A.1's briefs,
+      this file and the README).
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -1014,11 +1133,14 @@ is ticked for you; untick or rewrite any answer you disagree with.
 
 - [ ] **N.15 (a): which Video Studio view opens first** the first time:
       Studio (the mock's layout; recommended) or Board.
+      *Answered 2 Dec: as recommended.*
 - [ ] **N.15 (b): the second row of tools** (Backends, Install…, Save,
       Load, +) folded into one line with "More ▾" in the Studio view, to
       save height. Recommended: yes; the Board view keeps the row.
+      *Answered 2 Dec: as recommended.*
 - [ ] **N.15 (c): dragging scenes in the strip** rewires the board's hops
       into one line (it asks first when they branch). Recommended: yes.
+      *Answered 2 Dec: as recommended.*
 
 - [ ] **N.16 (a): World's twenty sections as chips with counts**, the
       Section list kept at the row's end. Recommended: yes.
@@ -1027,18 +1149,34 @@ is ticked for you; untick or rewrite any answer you disagree with.
 - [ ] **N.16 (b): the chosen world element shown beside the list to
       read, with Edit opening today's editor** (recommended), or every
       field editable in place (a larger rebuild of the editors).
+      *Answered 2 Dec: read, with Edit opening today's editor.*
 - [ ] **N.16 (c): a character's header strip** shows "in 7 of 12
       chapters" only once Across the book has counted it. Recommended:
       so.
+      *Answered 2 Dec: as recommended.*
 - [ ] **N.16 (d): the small tags on a character's cards** (PORTRAIT,
       IDENTITY, PSYCHOLOGY…). Recommended: as listed in the brief.
+      *Answered 2 Dec: as recommended.*
 
 - [ ] **A.1 (a): generating a clip or a picture from the chat.** Not
       offered (it is slow and may cost; the chat says where the button
       is). Recommended: so; say if you want it, with a confirm first.
+      *Answered 2 Dec: no; the chat points to the button.*
 - [ ] **A.1 (b): removing a character or world element from the chat**
       asks the app's own "Delete …?" first, Cancel the default.
       Recommended: so.
+      *Answered 2 Dec: as recommended.*
+
+- [ ] **N.15 (d): the time ruler and the audio and beat lanes** under the
+      Video Studio's strip (the brief's second session) are not built.
+      Recommended: build them as a small piece of their own if the strip
+      feels bare once you have used it; nothing is lost without them.
+      *Answered 2 Dec: leave for later.*
+- [ ] **A.1 (c): typing in Story Planning's own fields** (main plot and
+      the stages) is not written to the project before the chat changes
+      the outline, as it now is for characters, the Prose Profile and
+      the Planner. Recommended: do the same there in a small piece.
+      *Answered 2 Dec: build it. Built in round 126.*
 
 ## 4. For every piece from here on
 
@@ -1116,13 +1254,13 @@ for any of them.
 - [x] [N.14](pieces/165-N.14-prose-profile-as-the-mock.md) Prose Profile, rebuilt as the mock (L; asked for 2 Dec; before N.13) — built 2 Dec (round 119), for review
 
 **Phase 4. Finish**
-- [~] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last)
+- [x] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last) — built 2 Dec (rounds 120 and 125), for review
 
 **After the design pass** (asked for 1 Dec)
 - [x] [W.1](pieces/164-W.1-world-check-in-the-chat.md) World check in the chat (L) — built 2 Dec (round 121), for review
-- [ ] [N.15](pieces/166-N.15-video-studio-as-the-mock.md) Video Studio, arranged as the mock (L; asked for 2 Dec)
-- [ ] [N.16](pieces/167-N.16-characters-and-world-as-the-mocks.md) Characters and World, rebuilt as the mocks (L, repeatable; asked for 2 Dec)
-- [ ] [A.1](pieces/168-A.1-the-chat-can-change-what-the-screens-can.md) The chat's agents and the rebuilt screens (asked for 2 Dec)
+- [x] [N.15](pieces/166-N.15-video-studio-as-the-mock.md) Video Studio, arranged as the mock (L; asked for 2 Dec) — built 2 Dec (round 122), for review
+- [x] [N.16](pieces/167-N.16-characters-and-world-as-the-mocks.md) Characters and World, rebuilt as the mocks (L, repeatable; asked for 2 Dec) — built 2 Dec (round 123), for review
+- [x] [A.1](pieces/168-A.1-the-chat-can-change-what-the-screens-can.md) The chat's agents and the rebuilt screens (asked for 2 Dec) — built 2 Dec (round 124), for review
 
 ## 6. Finished when
 

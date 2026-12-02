@@ -13,6 +13,7 @@ from src.models.worldbuilding_objects import MagicSystem, MagicType, Faction
 from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui.ui_kit import PALETTE, fit_to_screen, main_button  # one look (D.8); U.3b
 from src.ui.ui_kit import confirm_delete
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class MagicSystemEditor(QDialog):
@@ -235,7 +236,7 @@ class MagicSystemEditor(QDialog):
         name = self.name_edit.text().strip()
         if not name:
             self.name_edit.setFocus()
-            self.name_edit.setStyleSheet("border: 1px solid red;")
+            self.name_edit.setStyleSheet(f"border: 1px solid {_tc('words-red')};")
             return
 
         types = list(MagicType)

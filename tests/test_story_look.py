@@ -88,12 +88,12 @@ w.load_data([Character(id="m", name="Mara Venn", character_type="protagonist"),
 lst = w.character_list
 d = lst.itemDelegate()
 texts = [lst.item(i).text() for i in range(lst.count())]
-roles = [d.role_of(lst.item(i).data(256)) for i in range(lst.count())] \\
-    if hasattr(d, "role_of") else []
+roles = [(d.character_of(lst.item(i).data(256)).character_type or "").capitalize()
+         for i in range(lst.count())]
 print(json.dumps([type(d).__name__, texts, roles]))
 """)
     kind, texts, roles = got
-    assert kind == "RoleDelegate"
+    assert kind == "RowDelegate"                     # N.16: a picture, the name, the role
     assert texts == ["Mara Venn", "Tobin"] and roles == ["Protagonist", "Minor"]   # names as they were
 
 

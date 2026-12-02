@@ -48,6 +48,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class _ClickToEditLineEdit(QLineEdit):
@@ -679,14 +680,14 @@ class OutlinePanel(QWidget):
 
         title_label = self.title_label = QLabel("📋  Chapter Outline")
         title_label.setStyleSheet(
-            "QLabel { background-color: transparent; color: white; "
+            f"QLabel {{ background-color: transparent; color: {_tc('on-primary')}; "
             " font-size: 12px; font-weight: 600; padding: 2px; }")
         header_layout.addWidget(title_label)
         header_layout.addStretch()
 
         self.chapter_label = QLabel("(no chapter)")
         self.chapter_label.setStyleSheet(
-            "color: rgba(255, 255, 255, 0.85); font-size: 11px;")
+            f"color: {_tc('on-fill-soft')}; font-size: 11px;")
         header_layout.addWidget(self.chapter_label)
 
         # Mode toggle — flips between Checklist (rendered + per-beat
@@ -697,8 +698,8 @@ class OutlinePanel(QWidget):
             "Switch to raw-markdown source view.")
         self.mode_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.mode_btn.setStyleSheet(
-            "QPushButton { background-color: rgba(255,255,255,0.15); "
-            " color: white; border: 1px solid rgba(255,255,255,0.3); "
+            f"QPushButton {{ background-color: {_tc('on-fill-wash')}; "
+            f" color: {_tc('on-primary')}; border: 1px solid {_tc('on-fill-edge')}; "
             " border-radius: 4px; padding: 2px 8px; font-size: 11px; "
             " font-weight: 500; } "
             "QPushButton:hover { background-color: "

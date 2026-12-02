@@ -18,6 +18,7 @@ from src.models.worldbuilding_objects import (
 )
 from src.ui.ui_kit import PALETTE  # one look (D.8)
 from src.ui.ui_kit import scroll_dialog  # U.3b
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class MapElementItem(QGraphicsEllipseItem):
@@ -38,7 +39,7 @@ class MapElementItem(QGraphicsEllipseItem):
         # Set appearance
         color = QColor(element.marker_style.color if hasattr(element, 'marker_style') else PALETTE['info'])
         self.setBrush(QBrush(color))
-        self.setPen(QPen(Qt.GlobalColor.white, 2))
+        self.setPen(QPen(_tq('map-mark'), 2))
 
         # Make draggable
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable, True)

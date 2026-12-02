@@ -30,6 +30,7 @@ def run_background(fn: Callable[[], Any], on_done: Callable[[Any, str], None]) -
 # Moved to the shared kit (U.1); imported here so every existing
 # ``from src.ui.companion_panel import CollapsibleSection`` keeps working.
 from src.ui.ui_kit import PALETTE, CollapsibleSection, plain_qss, section_header, text_style  # noqa: E402
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 def _divider(text: str) -> QLabel:
@@ -528,7 +529,7 @@ class CompanionPanel(QWidget):
             label = ("💡 suggested: " if r.status == "suggested" else "") + r.text
             item = QListWidgetItem(label)
             if r.status == "suggested":
-                item.setForeground(Qt.GlobalColor.darkYellow)
+                item.setForeground(_tq('list-amber'))
             self.sheet_list.addItem(item)
             self._rule_ids.append(r.id)
 
@@ -590,7 +591,7 @@ class CompanionPanel(QWidget):
             mark = "📌 " if e.pinned else ("💡 suggested: " if e.status == "suggested" else "")
             item = QListWidgetItem(mark + e.text + (" · this chapter" if e.id in here else ""))
             if e.status == "suggested":
-                item.setForeground(Qt.GlobalColor.darkYellow)
+                item.setForeground(_tq('list-amber'))
             self.memory_list.addItem(item)
             self._memory_ids.append(e.id)
 

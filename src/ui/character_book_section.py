@@ -236,6 +236,7 @@ def draw(section) -> None:
     if section.analysis is None:
         return
     section.label.setText(html(section.analysis, arc_line(section)))
+    from src.ui import characters_page; characters_page.counted(section)   # N.16 (c)
     try:
         from src.ui.ui_kit import relayout
         relayout(section)

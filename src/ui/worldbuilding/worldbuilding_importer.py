@@ -22,6 +22,7 @@ from src.models.worldbuilding_objects import (
     GovernmentSystem, JusticeSystem, ServiceSystem
 )
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 # Mapping of JSON keys to model classes and display names
@@ -420,7 +421,7 @@ class ImportPreviewDialog(QDialog):
 
         if error:
             self.status_label.setText(f"❌ Error: {error}")
-            self.status_label.setStyleSheet("color: red;")
+            self.status_label.setStyleSheet(f"color: {_tc('words-red')};")
             return
 
         # Extract nested sections (e.g., militaries from factions)
@@ -430,7 +431,7 @@ class ImportPreviewDialog(QDialog):
 
         if not self.detected_sections:
             self.status_label.setText("❌ No valid worldbuilding sections found")
-            self.status_label.setStyleSheet("color: red;")
+            self.status_label.setStyleSheet(f"color: {_tc('words-red')};")
             return
 
         # Filter to target section if specified
@@ -441,7 +442,7 @@ class ImportPreviewDialog(QDialog):
         elif self.target_section and self.target_section not in self.detected_sections:
             display_name = WORLDBUILDING_SECTIONS.get(self.target_section, (self.target_section,))[0]
             self.status_label.setText(f"❌ No {display_name} found in file")
-            self.status_label.setStyleSheet("color: red;")
+            self.status_label.setStyleSheet(f"color: {_tc('words-red')};")
             return
 
         total_items = sum(len(items) for items in self.detected_sections.values())
@@ -478,7 +479,7 @@ class ImportPreviewDialog(QDialog):
 
             if len(items) > 5:
                 child = QTreeWidgetItem([f"  ... and {len(items) - 5} more", "", ""])
-                child.setForeground(0, Qt.GlobalColor.gray)
+                child.setForeground(0, _tq('list-grey'))
                 item.addChild(child)
 
             self.sections_tree.addTopLevelItem(item)

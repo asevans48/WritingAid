@@ -1239,6 +1239,9 @@ class ChatWidget(QWidget):
         from src.ui import world_check_chat                # W.1: Fix the record, …
         if world_check_chat.on_link(self, url.toString()):
             return
+        from src.ui import chat_reach_ui                   # A.1: Undo a chat change
+        if chat_reach_ui.on_link(self, url.toString()):
+            return
         from src.ai.text_links import parse_link
         target = parse_link(url.toString())
         if target is not None:

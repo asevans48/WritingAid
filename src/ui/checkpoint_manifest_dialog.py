@@ -25,6 +25,7 @@ from PyQt6.QtWidgets import (
     QLineEdit, QComboBox, QGroupBox, QSizePolicy, QInputDialog,
 )
 from src.ui.ui_kit import PALETTE, make_main, plain, stay_plain  # one look (D.8)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 _KEEP = "keep"
@@ -132,7 +133,7 @@ class _ParagraphRow(QFrame):
             f"border:1px solid {PALETTE['border_strong']};font-size:11px;"
             "font-weight:bold; }"
             f"QPushButton:checked {{ background:{color};"
-            f" color:white;border-color:{color}; }}")
+            f" color:{_tc('on-primary')};border-color:{color}; }}")
         btn.setToolTip(tooltip)
         btn.clicked.connect(lambda _=False, s=status:
                               self._set_status(s, from_button=True))

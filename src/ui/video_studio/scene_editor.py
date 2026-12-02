@@ -28,6 +28,7 @@ from src.video_studio.models import Scene, VideoClip
 from src.video_studio.pending_removals import PendingRemovals
 from src.ui.ui_kit import PALETTE, confirm_delete, flow_row, short_label, wrap_details
 from src.ui.video_studio.conversation_panel import CreativeConversationPanel
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class SceneEditorDialog(QDialog):
@@ -822,7 +823,7 @@ class SceneEditorDialog(QDialog):
         if n.duration_seconds:
             bits.append(f"{n.duration_seconds:.1f}s")
         if not p.exists():
-            bits.append("<span style='color:red'>FILE MISSING</span>")
+            bits.append(f"<span style='color:{_tc('words-red')}'>FILE MISSING</span>")
         self._narration_status_label.setText(
             " · ".join(bits))
 

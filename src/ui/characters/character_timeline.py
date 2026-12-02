@@ -15,6 +15,7 @@ from src.ui.ui_kit import PALETTE, compact_button  # narrow buttons show their s
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
 from src.ui.styles import T  # the theme's tokens (N.9)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class CharacterTimelineVisualization(QWidget):
@@ -70,7 +71,7 @@ class CharacterTimelineVisualization(QWidget):
                 # Event dot - color by type
                 color = self._get_event_color(evt.event_type)
                 painter.setBrush(QColor(color))
-                painter.setPen(QPen(QColor("white"), 2))
+                painter.setPen(QPen(_tq('on-primary'), 2))
                 painter.drawEllipse(int(x - 8), int(line_y - 8), 16, 16)
 
                 # Event name

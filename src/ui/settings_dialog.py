@@ -28,6 +28,7 @@ from src.ui.model_picker_widget import (
     get_available_models,
     ModelDownloadWorker,  # noqa: F401
 )
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 AVAILABLE_MODELS = get_available_models()
@@ -487,7 +488,7 @@ class SettingsDialog(QDialog):
             f"QListWidget {{ border: 1px solid {PALETTE['border']}; border-radius: 6px; background: {PALETTE['surface_soft']}; outline: 0; padding: 4px; }}"
             f" QListWidget::item {{ padding: 8px 10px; border-radius: 4px; color: {PALETTE['ink']}; }}"
             f" QListWidget::item:hover {{ background: {PALETTE['primary_tint']}; }}"
-            f" QListWidget::item:selected {{ background: {PALETTE['primary_dark']}; color: white; }}")
+            f" QListWidget::item:selected {{ background: {PALETTE['primary_dark']}; color: {_tc('on-primary')}; }}")
         from src.ui import window_look; window_look.page_list(self._category_list)   # N.11
         sidebar_layout.addWidget(self._category_list, stretch=1)
 
@@ -3519,11 +3520,11 @@ class SettingsDialog(QDialog):
             # Platform check
             is_apple_silicon = can_use_mlx()
             if model_info.platform == "apple_silicon" and not is_apple_silicon:
-                info_parts.append("⚠️ <span style='color: orange;'>This model requires Apple Silicon (M-series chip)</span>")
+                info_parts.append(f"⚠️ <span style='color: {_tc('words-orange')};'>This model requires Apple Silicon (M-series chip)</span>")
             elif model_info.platform == "nvidia" and is_apple_silicon:
-                info_parts.append("⚠️ <span style='color: orange;'>This model is optimized for NVIDIA GPUs</span>")
+                info_parts.append(f"⚠️ <span style='color: {_tc('words-orange')};'>This model is optimized for NVIDIA GPUs</span>")
             elif model_info.platform == "apple_silicon" and is_apple_silicon:
-                info_parts.append("✅ <span style='color: green;'>Compatible with your Apple Silicon Mac</span>")
+                info_parts.append(f"✅ <span style='color: {_tc('ok-text')};'>Compatible with your Apple Silicon Mac</span>")
             elif model_info.platform == "nvidia":
                 info_parts.append("ℹ️ Requires NVIDIA GPU with CUDA support")
 

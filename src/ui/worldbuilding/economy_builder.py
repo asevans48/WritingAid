@@ -19,6 +19,7 @@ from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import CHART_COLOURS, PALETTE, main_button  # one look (D.8)
 from src.ui.ui_kit import confirm_delete
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class TradeRouteGraph(QWidget):
@@ -154,7 +155,7 @@ class TradeRouteGraph(QWidget):
 
             # Node circle
             painter.setBrush(QColor(color))
-            painter.setPen(QPen(QColor("white"), 3))
+            painter.setPen(QPen(_tq('on-primary'), 3))
             painter.drawEllipse(int(x - 20), int(y - 20), 40, 40)
 
             # Economy name below

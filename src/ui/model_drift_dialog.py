@@ -22,7 +22,7 @@ from src.ai.model_drift import (
     DataFingerprint, DriftReport, append_drift_log, compare_fingerprints,
     compute_fingerprint, load_drift_log,
 )
-from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON  # one look (D.8)
+from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON, stay_plain  # one look (D.8)
 
 _LEVEL = {
     "low": (PALETTE['success_ink'], "● low"),
@@ -166,7 +166,7 @@ class ModelDriftDialog(QDialog):
         lay.addStretch()
 
         btns = QHBoxLayout()
-        self.perf_btn = QPushButton("🔬 Measure performance on unseen data")
+        self.perf_btn = stay_plain(QPushButton("🔬 Measure performance on unseen data"))  # D.8: Enter's, plain
         self.perf_btn.setToolTip(
             "Load the model and score up to 64 examples it never saw. "
             "Compares their loss with the model's validation loss at "

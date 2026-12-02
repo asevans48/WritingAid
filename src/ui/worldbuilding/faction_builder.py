@@ -18,6 +18,7 @@ from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import CHART_COLOURS, PALETTE, FlowLayout, main_button  # D.8; U.3b
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class FactionRelationshipGraph(QWidget):
@@ -112,7 +113,7 @@ class FactionRelationshipGraph(QWidget):
 
             # Node circle
             painter.setBrush(QColor(color))
-            painter.setPen(QPen(QColor("white"), 3))
+            painter.setPen(QPen(_tq('on-primary'), 3))
             painter.drawEllipse(int(x - 20), int(y - 20), 40, 40)
 
             # Faction name below
@@ -759,7 +760,7 @@ class FactionBuilderWidget(QWidget):
             }}
             QListWidget::item:selected {{
                 background-color: {PALETTE['primary']};
-                color: white;
+                color: {_tc('on-primary')};
             }}
         """)
         layout.addWidget(self.faction_list)

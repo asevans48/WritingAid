@@ -9874,6 +9874,7 @@ class MainWindow(QMainWindow):
             from src.ai.chat_actions import extract_actions
             chat_actions, response_wo_actions = extract_actions(response)
             # Check for and handle element creation blocks in general mode
+            from src.ui import chat_reach_ui; chat_reach_ui.keep_typing(self)   # A.1: typing kept first
             display_response, created_elements = self._parse_and_create_elements(
                 response_wo_actions)
             action_notes, deferred_actions = self._apply_chat_actions(chat_actions)
@@ -11703,6 +11704,8 @@ class MainWindow(QMainWindow):
             from src.ui.chapter_stage_ui import run_chat; return run_chat(self, message)
         if kind == "world_check":                                  # W.1: story against the world
             from src.ui.world_check_chat import run_chat; return run_chat(self, intent, message)
+        if kind in ("reach", "reach_list", "reach_generate"):      # A.1: what else the chat can change
+            from src.ui.chat_reach_ui import run_chat; return run_chat(self, intent, message)
         if kind == "story_outline" and self.current_project:
             notes, _ = self._apply_chat_actions([("update_story_outline", intent.get("data") or {})])
             if not notes:
@@ -11838,6 +11841,7 @@ class MainWindow(QMainWindow):
             return notes, deferred
         sp = self.current_project.story_planning
         story_changed = world_changed = False
+        from src.ui import chat_reach_ui; chat_reach_ui.keep_typing(self)   # A.1: typing kept first
         for tag, data in actions:
             try:
                 if tag == "run_critique":
@@ -11874,6 +11878,8 @@ class MainWindow(QMainWindow):
                                  f"Couldn't find {data.get('element_type', 'element')} "
                                  f"“{data.get('name', '')}”")
                     world_changed |= bool(r)
+                elif tag in ca._reach.TAGS:                        # A.1: asks, redraws, offers Undo
+                    from src.ui import chat_reach_ui; notes.append(chat_reach_ui.apply(self, tag, data))
             except Exception as e:
                 print(f"[chat-actions] {tag} failed: {e}")
                 notes.append(f"Couldn't apply {tag.replace('_', ' ')}: {e}")

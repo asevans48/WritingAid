@@ -26,6 +26,7 @@ from PyQt6.QtWidgets import (
 
 from src.models.project import PlotEvent
 from src.ui.ui_kit import PALETTE, compact_button  # narrow buttons show their symbol
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 # Colors for the stage chip. Match the existing pyramid color scheme
@@ -108,7 +109,7 @@ class _EventCard(QFrame):
         badge.setFixedSize(28, 28)
         badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         badge.setStyleSheet(
-            f"background-color: {PALETTE['ink']}; color: white; "
+            f"background-color: {PALETTE['ink']}; color: {_tc('on-primary')}; "
             "border-radius: 14px; font-weight: 600;")
         outer.addWidget(badge, 0, Qt.AlignmentFlag.AlignTop)
 
@@ -129,7 +130,7 @@ class _EventCard(QFrame):
         chip = QLabel(_STAGE_NAMES.get(event.stage, event.stage))
         chip_color = _STAGE_COLORS.get(event.stage, PALETTE['ink_faint'])
         chip.setStyleSheet(
-            f"background-color: {chip_color}; color: white; "
+            f"background-color: {chip_color}; color: {_tc('on-primary')}; "
             f"padding: 2px 8px; border-radius: 10px; "
             f"font-size: 10px; font-weight: 600;")
         chip.setFixedHeight(20)

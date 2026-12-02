@@ -22,6 +22,7 @@ from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE, main_button, make_main, plain, plain_qss  # one look (D.8)
 from src.ui.styles import T  # the theme's tokens (N.9)
 from src.ui.ui_kit import confirm_delete
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 # Plot-AI system prompt. Lives at module scope so the worker thread
@@ -2128,9 +2129,9 @@ class PlotManagerWidget(QWidget):
         if is_user:
             frame.setStyleSheet(
                 f"QFrame {{ background-color: {PALETTE['primary']}; "
-                "color: white; border-radius: 8px; "
+                f"color: {_tc('on-primary')}; border-radius: 8px; "
                 "padding: 6px 10px; }"
-                "QLabel { color: white; }")
+                f"QLabel {{ color: {_tc('on-primary')}; }}")
         else:
             frame.setStyleSheet(
                 f"QFrame {{ background-color: {T['field']}; "

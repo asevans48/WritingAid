@@ -31,7 +31,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.ai import canon_from_critique as cc
-from src.ui.ui_kit import PALETTE, fit_to_screen, primary_button, scrollable
+from src.ui.ui_kit import PALETTE, fit_to_screen, primary_button, scrollable, stay_plain
 
 WORLD_HEADING = "New elements (not in worldbuilding)"
 CHARACTER_HEADING = "Speakers with no character record"
@@ -135,7 +135,7 @@ class CanonAddDialog(QDialog):
         self.mode_new.toggled.connect(lambda _on: self._on_mode())
 
         row = QHBoxLayout()
-        self.ai_btn = QPushButton("✨ Fill with AI")
+        self.ai_btn = stay_plain(QPushButton("✨ Fill with AI"))   # D.8: Add is the main one
         self.ai_btn.setToolTip("Draft the empty fields from the passages where the name "
                                "appears. Anything you've typed stays as it is.")
         self.ai_btn.clicked.connect(self.fill_with_ai)

@@ -239,7 +239,9 @@ def test_the_studio_board_actions_sit_behind_plus(app):
     (the writer, 26 Nov). Each entry clicks its old button."""
     from PyQt6.QtWidgets import QToolButton
     from src.ui.video_studio.studio_widget import VideoStudioWidget
+    from src.ui.video_studio import studio_view
     w = VideoStudioWidget()
+    w.view_switch.setCurrentIndex(studio_view.BOARD)     # N.15: the Board keeps the row
     w.resize(1024, 560)
     w.show()
     _settle(app)
@@ -262,7 +264,9 @@ def test_the_studio_board_actions_sit_behind_plus(app):
 def test_video_studio_fits_a_small_screen_and_its_tiled_share(app):
     from src.ui.ui_kit import FlowLayout
     from src.ui.video_studio.studio_widget import VideoStudioWidget
+    from src.ui.video_studio import studio_view
     w = VideoStudioWidget()
+    w.view_switch.setCurrentIndex(studio_view.BOARD)     # N.15: the Board keeps the row
     rows = w.findChildren(FlowLayout)
     assert len(rows) >= 2, "the two toolbar rows wrap"
     w.resize(1600, 800)

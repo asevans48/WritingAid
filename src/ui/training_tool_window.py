@@ -2117,6 +2117,7 @@ class _ModalCostDialog(QDialog):
 
         # Footer close button.
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        stay_plain(bb.button(QDialogButtonBox.StandardButton.Close))  # D.8: Save prices is the main one
         bb.rejected.connect(self.reject)
         bb.accepted.connect(self.accept)
         layout.addWidget(bb)

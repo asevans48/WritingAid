@@ -101,6 +101,9 @@ def detect_intent(message: str) -> Optional[Dict[str, str]]:
     world = world_check.detect(text)
     if world is not None:
         return world
+    reach = _reach.detect(text)                     # A.1: Prose Profile, scenes, plan, delete
+    if reach is not None:
+        return reach
     if _CONTINUITY_RX.search(text):
         return {"kind": "critique", "scope": "continuity"}
     if any(rx.search(text) for rx in _CRITIQUE_RX):
@@ -155,11 +158,14 @@ Edit worldbuilding (or a character) — overwrites the named fields:
   the element in the context. Ask before overwriting something substantial.
 """
 
+from src.ai import chat_reach as _reach                      # A.1: what else the chat can change
+ACTIONS_PROMPT_BLOCK += _reach.PROMPT_BLOCK
+
 ACTION_TAGS = (
     "run_critique", "regenerate_chapter_outline", "update_story_outline",
     "update_plot_event", "delete_plot_event", "update_subplot", "update_element",
     "prose_profile",
-)
+) + _reach.TAGS
 _TAG_RX = re.compile(
     r"<(?P<tag>" + "|".join(ACTION_TAGS) + r")>\s*(?P<body>.*?)\s*</(?P=tag)>",
     re.S | re.I)

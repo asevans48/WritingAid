@@ -21,6 +21,7 @@ from PyQt6.QtGui import QFont
 from src.models.project import Chapter, ChapterRevision
 from src.ui.styles import SYSTEM_FONT
 from src.ui.ui_kit import PALETTE, make_main, make_remove, plain  # one look (D.8)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 def _age_label(timestamp) -> str:
@@ -111,7 +112,7 @@ class RevisionDialog(QDialog):
             }}
             QListWidget::item:selected {{
                 background-color: {PALETTE['primary']};
-                color: white;
+                color: {_tc('on-primary')};
             }}
         """)
         self.revision_list.currentRowChanged.connect(self._on_revision_selected)

@@ -18,6 +18,7 @@ from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE  # one look (D.8)
 from src.ui.styles import T  # the theme's tokens (N.9)
+from src.ui.theme import color as _tc, qcolor as _tq
 
 
 class TimelineVisualization(QWidget):
@@ -133,7 +134,7 @@ class TimelineVisualization(QWidget):
         """Draw a single event on the timeline."""
         # Event dot
         painter.setBrush(QColor(PALETTE['primary']))
-        painter.setPen(QPen(QColor("white"), 2))
+        painter.setPen(QPen(_tq('on-primary'), 2))
         painter.drawEllipse(int(x - 8), int(line_y - 8), 16, 16)
 
         # Event name
