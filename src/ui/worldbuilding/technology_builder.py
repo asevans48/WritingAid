@@ -13,6 +13,7 @@ from src.models.worldbuilding_objects import Technology, TechnologyType, Faction
 from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui.ui_kit import PALETTE, main_button  # one look (D.8)
 from src.ui.ui_kit import confirm_delete
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 class TechnologyEditor(QDialog):
@@ -138,7 +139,7 @@ class TechnologyEditor(QDialog):
                 faction_layout.addWidget(checkbox)
         else:
             no_factions_label = QLabel("No factions available. Create factions first.")
-            no_factions_label.setStyleSheet(f"color: {PALETTE['error']}; font-style: italic;")
+            no_factions_label.setStyleSheet(f"color: {T['error-words']}; font-style: italic;")
             faction_layout.addWidget(no_factions_label)
 
         faction_group.setLayout(faction_layout)

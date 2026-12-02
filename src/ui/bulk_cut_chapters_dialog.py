@@ -32,6 +32,8 @@ from PyQt6.QtWidgets import (
     QListWidget, QListWidgetItem, QInputDialog, QMessageBox,
     QFrame, QSizePolicy,
 )
+from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class BulkCutChaptersDialog(QDialog):
@@ -88,7 +90,7 @@ class BulkCutChaptersDialog(QDialog):
             f"stack. The recommended path is to take a project "
             f"checkpoint first; one click does both.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;padding:6px;")
+        intro.setStyleSheet(f"color:{T['text-body-strong']};font-size:12px;padding:6px;")
         outer.addWidget(intro)
 
         # Select-all / select-none helpers
@@ -124,8 +126,8 @@ class BulkCutChaptersDialog(QDialog):
         self._summary_label = QLabel("")
         self._summary_label.setWordWrap(True)
         self._summary_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;"
-            "padding:6px 10px;color:#374151;font-size:11px;")
+            f"background:{COLORS['surface_muted']};border-radius:4px;"
+            f"padding:6px 10px;color:{T['text-body-strong']};font-size:11px;")
         outer.addWidget(self._summary_label)
 
         # Action row. The primary action is the checkpoint-first
@@ -144,10 +146,10 @@ class BulkCutChaptersDialog(QDialog):
             "separate backup.")
         self._delete_only_btn.setStyleSheet(
             "QPushButton { padding:6px 14px;border-radius:5px;"
-            " color:#b91c1c;background:transparent;"
-            " border:1px solid #fca5a5;font-size:11px; }"
-            "QPushButton:hover { background:#fef2f2; }"
-            "QPushButton:disabled { color:#fca5a5;border-color:#fee2e2; }")
+            f" color:{T['error-text-strong']};background:transparent;"
+            f" border:1px solid {T['remove-edge-soft']};font-size:11px; }}"
+            f"QPushButton:hover {{ background:{COLORS['error_tint']}; }}"
+            f"QPushButton:disabled {{ color:{T['remove-text-faint']};border-color:{T['remove-edge-faint']}; }}")
         self._delete_only_btn.setEnabled(False)
         self._delete_only_btn.clicked.connect(self._on_delete_only)
         actions.addWidget(self._delete_only_btn)
@@ -159,10 +161,10 @@ class BulkCutChaptersDialog(QDialog):
             "first (you can restore it later from File → Project "
             "Checkpoints), then deletes the ticked chapters.")
         self._cp_then_delete_btn.setStyleSheet(
-            "QPushButton { background-color:#10b981;color:white;"
+            f"QPushButton {{ background-color:{T['ok-fill']};color:{T['on-primary']};"
             " padding:6px 14px;border-radius:5px;font-weight:bold; }"
-            "QPushButton:hover { background-color:#059669; }"
-            "QPushButton:disabled { background-color:#86efac; }")
+            f"QPushButton:hover {{ background-color:{T['ok-fill-hover']}; }}"
+            f"QPushButton:disabled {{ background-color:{T['ok-fill-faint']}; }}")
         self._cp_then_delete_btn.setEnabled(False)
         self._cp_then_delete_btn.clicked.connect(
             self._on_checkpoint_then_delete)

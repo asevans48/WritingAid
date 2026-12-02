@@ -10,6 +10,7 @@ from PyQt6.QtCore import Qt
 
 from src.models.project import PlotEvent
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 class PlotEventEditor(QDialog):
@@ -185,7 +186,7 @@ class PlotEventEditor(QDialog):
                 subplot_layout.addWidget(checkbox)
         else:
             no_subplots_label = QLabel("No subplots available. Create subplots first.")
-            no_subplots_label.setStyleSheet(f"color: {PALETTE['error']}; font-style: italic;")
+            no_subplots_label.setStyleSheet(f"color: {T['error-words']}; font-style: italic;")
             subplot_layout.addWidget(no_subplots_label)
 
         subplot_group.setLayout(subplot_layout)

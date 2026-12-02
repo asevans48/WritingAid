@@ -140,6 +140,11 @@ The README has all fifteen. These are the ones to keep in mind:
   process. Never bypass it (no `CFPreferences`, no explicit native path).
 - **LanguageTool** starts a Java server: stop it when the test or script
   ends.
+- **A font set in code loses to the style sheet** (found in N.3): the
+  app-wide sheet sets every widget's family and size, so `setFont` keeps
+  only what sheets cannot say (capitals, letter spacing). Put a role's
+  family and size in the widget's own sheet: `fonts.give(widget, role)`
+  or `fonts.css(role)`. Test a part's font with the app's sheet applied.
 
 ## When a piece is finished
 

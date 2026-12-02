@@ -10,6 +10,7 @@ from PyQt6.QtGui import QBrush, QColor
 from typing import List
 
 from src.models.project import Annotation
+from src.ui import theme as ui_theme  # the theme's colours (N.4)
 
 
 class AnnotationListDialog(QDialog):
@@ -154,9 +155,9 @@ class AnnotationListDialog(QDialog):
 
             # Color code by type
             if annotation.annotation_type == "attribution":
-                item.setBackground(QBrush(QColor(230, 244, 255)))  # Light blue
+                item.setBackground(QBrush(ui_theme.qcolor("note-row-attribution")))  # blue
             elif annotation.annotation_type == "recommendation":
-                item.setBackground(QBrush(QColor(255, 250, 230)))  # Light yellow
+                item.setBackground(QBrush(ui_theme.qcolor("note-row-recommendation")))  # yellow
 
             self.annotation_list.addItem(item)
 

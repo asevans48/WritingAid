@@ -472,6 +472,8 @@ class ImageGeneratorWidget(QWidget):
 
         gallery_group.setLayout(gallery_layout)
         layout.addWidget(gallery_group)
+        from src.ui import studio_look; studio_look.visuals_page(            # N.10
+            self, header, generator_group, gallery_group, gallery_layout, preview_widget)
 
         # Set content widget to scroll area and add to main layout
         scroll_area.setWidget(content_widget)

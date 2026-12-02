@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
     QWidget, QScrollArea, QFrame, QLineEdit
 )
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 def _parse_suggestions(response: str) -> list:
@@ -359,7 +360,7 @@ class WorldWordDialog(QDialog):
         voice_layout.addWidget(self.char_combo)
         self.status_label = QLabel("")
         self.status_label.setWordWrap(True)
-        self.status_label.setStyleSheet("color: #6b7280; font-size: 10px; font-style: italic;")
+        self.status_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px; font-style: italic;")
         self.status_label.setVisible(False)
         voice_layout.addWidget(self.status_label)
         voice_layout.addStretch()
@@ -413,7 +414,7 @@ class WorldWordDialog(QDialog):
         self.explanation_label = QLabel("")
         self.explanation_label.setWordWrap(True)
         self.explanation_label.setStyleSheet(
-            "color: #4b5563; font-style: italic; font-size: 10px;"
+            f"color: {COLORS['ink_soft']}; font-style: italic; font-size: 10px;"
         )
         self.explanation_label.setMaximumHeight(40)
         sug_layout.addWidget(self.explanation_label)

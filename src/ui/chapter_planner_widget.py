@@ -12,7 +12,7 @@ from typing import Optional, Callable, List
 import threading
 import uuid
 
-from src.ui.styles import SYSTEM_FONT
+from src.ui.styles import SYSTEM_FONT, T  # N.7: the Chapter Arc's tokens
 from src.ui.ui_kit import ARC_COLOURS, PALETTE, PRIMARY_BUTTON, compact_button, plain_qss, text_style  # shared parts (U.1, D.8)
 from src.ui import notify  # D.9: messages that need no click
 from src.ui import planner_deletes  # D.14: a question before each delete
@@ -593,7 +593,7 @@ class ChapterArcWidget(QWidget):
         )
 
         # Draw arc line
-        pen = QPen(QColor(PALETTE["border"]), 3)
+        pen = QPen(QColor(T["arc-line"]), 3)
         painter.setPen(pen)
         painter.drawPath(path)
 
@@ -602,7 +602,7 @@ class ChapterArcWidget(QWidget):
         fill_path.lineTo(end_x, base_y)
         fill_path.lineTo(start_x, base_y)
         fill_path.closeSubpath()
-        painter.fillPath(fill_path, QBrush(QColor(PALETTE["surface_muted"])))
+        painter.fillPath(fill_path, QBrush(QColor(T["arc-fill"])))
 
         # Draw stage labels - abbreviated for compact display
         painter.setPen(QPen(QColor(PALETTE["ink_disabled"])))
@@ -620,7 +620,7 @@ class ChapterArcWidget(QWidget):
 
         for label, pos in labels:
             x = start_x + arc_width * pos
-            painter.drawText(int(x - 25), height - 3, 50, 12,
+            painter.drawText(int(x - 25), base_y + 1, 50, height - base_y - 2,
                            Qt.AlignmentFlag.AlignCenter, label)
 
         # Draw event markers

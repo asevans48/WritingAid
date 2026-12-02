@@ -47,6 +47,7 @@ from PyQt6.QtCore import QObject, Qt, pyqtSignal
 from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QSlider
 
 from src.ui.outline_panel import OutlinePanel, _Beat, _BeatCard, _parse_beats, _serialize_beats
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 STAGES = ("exposition", "rising", "climax", "falling", "resolution")
 STAGE_SHORT = {"exposition": "Expo", "rising": "Rise", "climax": "Climax",
@@ -243,7 +244,7 @@ def _card_extras(planner: Any, card: _BeatCard, index: int, beat: _Beat) -> None
     from src.ui.ui_kit import ARC_COLOURS
     stage = row.stage_combo.currentData() or "rising"
     card.number_label.setStyleSheet(
-        f"color: {ARC_COLOURS.get(stage, '#4f46e5')}; font-size: 11px; font-weight: 600;")
+        f"color: {ARC_COLOURS.get(stage, f'{T["accent-ink"]}')}; font-size: 11px; font-weight: 600;")
     line = QHBoxLayout()
     line.setSpacing(4)
     combo = QComboBox(card)
@@ -279,7 +280,7 @@ def _stage_changed(planner: Any, state: dict, card: _BeatCard, _i: int) -> None:
     card.arc_slider.blockSignals(False)
     from src.ui.ui_kit import ARC_COLOURS
     card.number_label.setStyleSheet(
-        f"color: {ARC_COLOURS.get(combo.currentData(), '#4f46e5')}; "
+        f"color: {ARC_COLOURS.get(combo.currentData(), f'{T["accent-ink"]}')}; "
         "font-size: 11px; font-weight: 600;")
     _rows_to_chapter(planner)
 

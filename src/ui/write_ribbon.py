@@ -274,6 +274,7 @@ class Ribbon(QWidget):
         self._remember = True
         self.bar.currentChanged.connect(self._changed)
         self.show_tab(saved_tab(), remember=False)
+        from src.ui import page_sheet; page_sheet.one_row(self)   # N.6: tools on the tab row
 
     def current(self) -> str:
         return TABS[max(0, self.bar.currentIndex())]

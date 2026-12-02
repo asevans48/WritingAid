@@ -51,6 +51,8 @@ def prose_prompt(project: Any, text: str) -> str:
             targets.append(f"- **Target Genre:** {pp.genre}")
         if pp.notes:
             targets.append(f"- **Additional Notes:** {pp.notes}")
+        from src.data import prose_extras                     # N.14: POV, authors, do-not-write
+        targets += [f"- **{label}:** {text}" for label, text in prose_extras.lines(pp)]
         if targets:
             profile_context = "\n\nPROJECT PROSE TARGETS (the author's intended direction):\n" + "\n".join(targets) + "\n"
             profile_comparison_section = """

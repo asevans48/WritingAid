@@ -114,7 +114,8 @@ def toggle(sc: Any) -> None:
 
 def refresh_link(sc: Any) -> None:
     words, tip = _link_text(sc.project)
-    sc.series_link.setText(f"<a href='series' style='color:{PALETTE['primary']}'>"
+    from src.ui import revise_look                       # N.8: readable on the card
+    sc.series_link.setText(f"<a href='series' style='color:{revise_look.link(PALETTE['primary'])}'>"
                            f"{html.escape(words)}</a>")
     sc.series_link.setToolTip(tip)
 

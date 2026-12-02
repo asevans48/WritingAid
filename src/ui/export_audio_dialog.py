@@ -18,6 +18,7 @@ from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from typing import List, Optional
 import numpy as np
 import re
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 # ── Text chunking ────────────────────────────────────────────────
@@ -833,7 +834,7 @@ class ExportAudioDialog(QDialog):
         self.progress_bar.setVisible(False)
         layout.addWidget(self.progress_bar)
         self.progress_label = QLabel("")
-        self.progress_label.setStyleSheet("font-size: 11px; color: #6b7280;")
+        self.progress_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_faint']};")
         self.progress_label.setVisible(False)
         layout.addWidget(self.progress_label)
 

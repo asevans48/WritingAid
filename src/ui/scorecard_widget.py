@@ -29,6 +29,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.models.project_kind import say as _say_kind
+from src.ui import revise_look  # N.8: Revise in Nocturne
 from src.ui.kind_words import app_text  # F.15: long labels in the kind's words
 from src.ui.ui_kit import (
     PALETTE, STAGE_COLOURS, CollapsibleSection, FlowLayout, empty_state, plain, primary_button,
@@ -190,6 +191,8 @@ class ScorecardWidget(QWidget):
         outer.addWidget(self.ribbon)
 
         self.table = QTableWidget()
+        revise_look.score_header(self.table)                 # N.8: Nocturne's header and chips
+        revise_look.chip_cells(self.table)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         # The chosen chapter is marked on its name, so its cells keep their colours.
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
@@ -226,7 +229,8 @@ class ScorecardWidget(QWidget):
 
         legend = FlowLayout(spacing=10)           # U.3a: wraps in a narrow window
         for status, text in LEGEND:
-            swatch = QLabel(f"<span style='color:{STATUS_COLOURS[status]}'>■</span> {text}")
+            swatch = QLabel(f"<span style='color:{STATUS_COLOURS[status]}'>"
+                            f"{revise_look.legend_mark()}</span> {text}")
             swatch.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             legend.addWidget(swatch)
         self.legend = QWidget()
@@ -251,6 +255,7 @@ class ScorecardWidget(QWidget):
         self.status_label = QLabel("")
         self.status_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-style: italic;")
         outer.addWidget(self.status_label)
+        revise_look.cards(self)                              # N.8: the parts in cards (Nocturne)
         self._show_empty("Open a project to see its path to publish.")
 
     # ── Project and manuscripts ──────────────────────────────────
@@ -725,6 +730,7 @@ class ScorecardWidget(QWidget):
         self.table.setColumnCount(0)
         self.table.setVisible(False)
         self.legend.setVisible(False)
+        revise_look.follow(self)                                        # N.8
         self.issues.setVisible(False)
         self.ribbon.setText("")
         self.figure_label.setText("—")
@@ -756,6 +762,7 @@ class ScorecardWidget(QWidget):
         self.empty.setVisible(False)
         self.table.setVisible(True)
         self.legend.setVisible(True)
+        revise_look.follow(self)                                        # N.8
         self.issues.setVisible(True)
         self._show_verdict(report)
         self._show_trend(report)
@@ -775,6 +782,7 @@ class ScorecardWidget(QWidget):
         v = verdict(report)
         colour = PALETTE[self.VERDICT_COLOURS.get(v.level, "ink")]
         self.figure_label.setText(f"<span style='color:{colour}'>●</span> {v.title}")
+        revise_look.verdict(self.figure_label, colour)                # N.8b
         self.figure_caption.setText(_say(v.detail))               # the kind's words (F.15)
         pct = f"{round(report.readiness * 100)}%" if report.cells else "—"
         self.figure_label.setToolTip(
@@ -869,6 +877,10 @@ class ScorecardWidget(QWidget):
 
     def _ribbon_html(self, stages_with_checks: List[str]) -> str:
         from src.ai.readiness import STAGE_LABELS, STAGES
+        alt = revise_look.ribbon_html(STAGES, STAGE_LABELS, stages_with_checks, self._collapsed,
+                                      STAGE_COLOURS, "(click a stage to show or hide its checks)")
+        if alt is not None:
+            return alt
         parts = []
         for stage in STAGES:
             colour = STAGE_COLOURS.get(stage, PALETTE["ink"])
@@ -953,10 +965,12 @@ class ScorecardWidget(QWidget):
                     item = self._cell(col[1], by_name.get(col[1].name))
                     if col[1].name in toned:
                         check_outcomes_ui.fade(item)                          # 4.3
+                        revise_look.mark_toned(item)                          # N.8
                 else:
                     item = self._stage_cell(col[1], [(s, by_name.get(s.name)) for s in col[2]])
                 self.table.setItem(r, c, item)
         from src.ui import series_columns; series_columns.add_columns(self)    # F.13
+        revise_look.share(self, g)                                              # N.8
         self._fit_columns()
         self._fit_height()
 
@@ -1030,6 +1044,7 @@ class ScorecardWidget(QWidget):
         item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
         item.setBackground(tint(STATUS_COLOURS.get(result.status, PALETTE["border"])))
         item.setForeground(QColor(PALETTE["ink"]))
+        revise_look.mark(item, result.status)                     # N.8: its chip (Nocturne)
         if result.status in (Status.NEEDS_MODEL, Status.COULD_NOT_CHECK):
             font = item.font()
             font.setItalic(True)
@@ -1058,6 +1073,7 @@ class ScorecardWidget(QWidget):
         item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
         if worst:
             item.setBackground(tint(STATUS_COLOURS.get(worst, PALETTE["border"])))
+            revise_look.mark(item, worst)                         # N.8
         item.setForeground(QColor(PALETTE["ink"] if counted else PALETTE["ink_faint"]))
         if not counted:
             font = item.font()
@@ -1396,6 +1412,7 @@ def install_scorecard(grader, layout, setup_groups) -> ScorecardWidget:
     setup = CollapsibleSection(SETUP_TITLE, SETUP_KEY)
     for g in setup_groups:
         setup.body_layout.addWidget(g)
+    revise_look.setup_columns(setup, setup_groups)                         # N.8
     try:
         is_open = str(_settings().value(SETUP_KEY, "false")).lower() == "true"
     except Exception:

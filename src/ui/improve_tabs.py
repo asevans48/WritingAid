@@ -34,6 +34,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QPushButton, QTextBr
 
 from src.ui import background
 from src.ui.ui_kit import GAP, PALETTE, plain
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 def _disconnect(signal, slot=None) -> None:
@@ -287,7 +288,7 @@ class CritiqueTab:
         self.discussion.setHtml(discussion_html(result))
 
     def show_error(self, error: str) -> None:
-        self.discussion.setHtml(f"<p style='color:{PALETTE['error']}'>{html.escape(error)}</p>")
+        self.discussion.setHtml(f"<p style='color:{T['error-words']}'>{html.escape(error)}</p>")
 
     def rate(self, version, value, text):          # its versions are Suggestions'
         return self.suggestions.rate(version, value, text)

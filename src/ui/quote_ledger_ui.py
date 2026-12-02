@@ -48,6 +48,9 @@ def live_texts(grader: Any) -> Dict[str, str]:
         from src.ui.analysis_menu import _chapter_editor
         ce = _chapter_editor(grader)
         ch = getattr(ce, "chapter", None)
+        mine, theirs = getattr(grader, "project", None), getattr(ce, "project", None)
+        if mine is not None and theirs is not None and theirs is not mine:
+            return {}                     # another project's window: its words are not these
         if ce is not None and ch is not None and getattr(ch, "id", None):
             return {ch.id: ce.editor.toPlainText()}
     except Exception as e:

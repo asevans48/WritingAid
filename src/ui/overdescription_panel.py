@@ -24,9 +24,10 @@ from PyQt6.QtWidgets import (
 )
 
 from src.ai import overdescription as od
+from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
 
-HIGHLIGHT = "#fde68a"          # flagged statement
-CUE_COLOR = "#b45309"          # the cue words inside it
+HIGHLIGHT = __import__("src.ui.theme", fromlist=["x"]).paper("find-highlight")   # on the page: paper (N.6)
+CUE_COLOR = COLORS["warning_ink"]  # the cue words inside it
 
 # A QThread destroyed while running aborts the app; keep running ones here.
 # Running workers are kept alive by the shared helper (R.2); the name stays
@@ -68,7 +69,7 @@ def highlight_flags(edit: QTextEdit, text: str, flags: List[od.Flag], offset: in
 
 def _heading(text: str) -> QLabel:
     label = QLabel(f"<b>{text}</b>")
-    label.setStyleSheet("color: #333;")
+    label.setStyleSheet(f"color: {T['text-grey-333']};")
     return label
 
 
@@ -90,7 +91,7 @@ class OverdescriptionPanel(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         self.status = QLabel("")
         self.status.setWordWrap(True)
-        self.status.setStyleSheet("color: #555; font-style: italic;")
+        self.status.setStyleSheet(f"color: {T['text-grey-555']}; font-style: italic;")
         layout.addWidget(self.status)
         split = QSplitter(Qt.Orientation.Horizontal)
         split.setChildrenCollapsible(False)
@@ -116,11 +117,11 @@ class OverdescriptionPanel(QWidget):
         rl.addWidget(self.statement)
         self.reason = QLabel("")
         self.reason.setWordWrap(True)
-        self.reason.setStyleSheet("color: #444;")
+        self.reason.setStyleSheet(f"color: {T['text-grey-444']};")
         rl.addWidget(self.reason)
         self.hints = QLabel("")
         self.hints.setWordWrap(True)
-        self.hints.setStyleSheet("color: #555; font-size: 11px;")
+        self.hints.setStyleSheet(f"color: {T['text-grey-555']}; font-size: 11px;")
         rl.addWidget(self.hints)
         rl.addSpacing(4)
         rl.addWidget(_heading("Ways to expand it"))
@@ -135,7 +136,7 @@ class OverdescriptionPanel(QWidget):
         rl.addWidget(self.expansion_list)
         self.notes = QLabel("")
         self.notes.setWordWrap(True)
-        self.notes.setStyleSheet("color: #b45309; font-size: 11px;")
+        self.notes.setStyleSheet(f"color: {COLORS['warning_ink']}; font-size: 11px;")
         rl.addWidget(self.notes)
         rl.addSpacing(4)
         rl.addWidget(_heading("Your version (edit before accepting)"))

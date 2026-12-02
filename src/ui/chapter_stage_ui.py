@@ -20,6 +20,8 @@ from PyQt6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout, 
 
 from src.ai import chapter_stages as cst
 from src.ai.readiness import STAGES
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 def confirm(parent, text: str) -> bool:
@@ -135,11 +137,11 @@ def header_html(project: Any, chapter: Any) -> str:
         nxt = cst.suggestion_for(stage, stored_statuses(project, scope, chapter.id))
     except Exception:
         return ""
-    out = (f"<span style='color:#6b7280;font-weight:normal;font-size:10px'> · Stage: "
-           f"<a href='stage:menu' style='color:#4338ca'>{html.escape(cst.label(stage))} ▾</a>")
+    out = (f"<span style='color:{COLORS['ink_faint']};font-weight:normal;font-size:10px'> · Stage: "
+           f"<a href='stage:menu' style='color:{T['link-ink']}'>{html.escape(cst.label(stage))} ▾</a>")
     if nxt:
         out += (f" · every {html.escape(cst.label(stage))} check passes: "
-                f"<a href='stage:{nxt}' style='color:#4338ca'>move to "
+                f"<a href='stage:{nxt}' style='color:{T['link-ink']}'>move to "
                 f"{html.escape(cst.label(nxt))}</a>")
     return out + "</span>"
 

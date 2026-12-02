@@ -9,6 +9,8 @@ from PyQt6.QtWidgets import (
     QFileDialog, QTreeWidget, QTreeWidgetItem, QSplitter
 )
 from PyQt6.QtCore import Qt, pyqtSignal
+from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class JSONImportDialog(QDialog):
@@ -35,7 +37,7 @@ class JSONImportDialog(QDialog):
 
         # Header
         header = QLabel("Import AI-Generated JSON Data")
-        header.setStyleSheet("font-size: 20px; font-weight: bold; color: #6366f1; padding: 8px;")
+        header.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {T['primary-text']}; padding: 8px;")
         layout.addWidget(header)
 
         intro = QLabel(
@@ -43,7 +45,7 @@ class JSONImportDialog(QDialog):
             "The importer will detect what type of data it is and let you preview before importing."
         )
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #666; padding: 0 8px 8px 8px;")
+        intro.setStyleSheet(f"color: {T['note-text']}; padding: 0 8px 8px 8px;")
         layout.addWidget(intro)
 
         # Main content splitter
@@ -69,15 +71,15 @@ class JSONImportDialog(QDialog):
             "- Complete Project JSON\n\n"
             "The importer will automatically detect the format."
         )
-        self.json_input.setStyleSheet("""
-            QTextEdit {
+        self.json_input.setStyleSheet(f"""
+            QTextEdit {{
                 font-family: 'Consolas', 'Monaco', monospace;
                 font-size: 12px;
-                background-color: #f8f9fa;
-                border: 1px solid #e5e7eb;
+                background-color: {T['code-bg']};
+                border: 1px solid {COLORS['border']};
                 border-radius: 6px;
                 padding: 8px;
-            }
+            }}
         """)
         self.json_input.textChanged.connect(self._on_json_changed)
         left_layout.addWidget(self.json_input)
@@ -101,18 +103,18 @@ class JSONImportDialog(QDialog):
 
         # Status label
         self.status_label = QLabel("Waiting for JSON input...")
-        self.status_label.setStyleSheet("color: #666; padding: 4px;")
+        self.status_label.setStyleSheet(f"color: {T['note-text']}; padding: 4px;")
         right_layout.addWidget(self.status_label)
 
         # Preview tree
         self.preview_tree = QTreeWidget()
         self.preview_tree.setHeaderLabels(["Element", "Type", "Details"])
-        self.preview_tree.setStyleSheet("""
-            QTreeWidget {
-                background-color: white;
-                border: 1px solid #e5e7eb;
+        self.preview_tree.setStyleSheet(f"""
+            QTreeWidget {{
+                background-color: {T['field']};
+                border: 1px solid {COLORS['border']};
                 border-radius: 6px;
-            }
+            }}
         """)
         right_layout.addWidget(self.preview_tree)
 
@@ -136,7 +138,7 @@ class JSONImportDialog(QDialog):
 
         # Full rebuild options
         rebuild_group = QGroupBox("Full Rebuild (Replace All)")
-        rebuild_group.setStyleSheet("QGroupBox { color: #ef4444; font-weight: bold; }")
+        rebuild_group.setStyleSheet(f"QGroupBox {{ color: {T['error-words']}; font-weight: bold; }}")
         rebuild_layout = QVBoxLayout(rebuild_group)
 
         rebuild_note = QLabel(
@@ -145,7 +147,7 @@ class JSONImportDialog(QDialog):
         )
         rebuild_note.setWordWrap(True)
         from src.ui.kind_words import app_text; app_text(rebuild_note)  # F.15: the kind's words
-        rebuild_note.setStyleSheet("color: #666; font-weight: normal; font-size: 11px;")
+        rebuild_note.setStyleSheet(f"color: {T['note-text']}; font-weight: normal; font-size: 11px;")
         rebuild_layout.addWidget(rebuild_note)
 
         self.rebuild_characters_checkbox = QCheckBox("Rebuild Characters (replace all)")
@@ -182,19 +184,19 @@ class JSONImportDialog(QDialog):
         self.import_btn = QPushButton("Import Data")
         self.import_btn.setEnabled(False)
         self.import_btn.clicked.connect(self._import_data)
-        self.import_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #10b981;
-                color: white;
+        self.import_btn.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {T['ok-fill']};
+                color: {T['on-primary']};
                 font-weight: bold;
                 padding: 10px 20px;
-            }
-            QPushButton:hover {
-                background-color: #059669;
-            }
-            QPushButton:disabled {
-                background-color: #9ca3af;
-            }
+            }}
+            QPushButton:hover {{
+                background-color: {T['ok-fill-hover']};
+            }}
+            QPushButton:disabled {{
+                background-color: {T['fill-disabled']};
+            }}
         """)
         button_layout.addWidget(self.import_btn)
 
@@ -226,7 +228,7 @@ class JSONImportDialog(QDialog):
         text = self.json_input.toPlainText().strip()
         if not text:
             self.status_label.setText("Waiting for JSON input...")
-            self.status_label.setStyleSheet("color: #666;")
+            self.status_label.setStyleSheet(f"color: {T['note-text']};")
             self.import_btn.setEnabled(False)
             self.preview_tree.clear()
             self._parsed_data = {}
@@ -238,7 +240,7 @@ class JSONImportDialog(QDialog):
             self._update_preview()
         except json.JSONDecodeError as e:
             self.status_label.setText(f"Invalid JSON: {str(e)}")
-            self.status_label.setStyleSheet("color: #ef4444;")
+            self.status_label.setStyleSheet(f"color: {T['error-words']};")
             self.import_btn.setEnabled(False)
             self.preview_tree.clear()
             self._parsed_data = {}
@@ -509,11 +511,11 @@ class JSONImportDialog(QDialog):
         # Update status
         if detected_sections:
             self.status_label.setText(f"Detected: {', '.join(detected_sections)}")
-            self.status_label.setStyleSheet("color: #10b981; font-weight: bold;")
+            self.status_label.setStyleSheet(f"color: {T['ok-words']}; font-weight: bold;")
             self.import_btn.setEnabled(True)
         else:
             self.status_label.setText("No recognized data sections found in JSON")
-            self.status_label.setStyleSheet("color: #f59e0b;")
+            self.status_label.setStyleSheet(f"color: {T['warn-words']};")
             self.import_btn.setEnabled(False)
 
         self.preview_tree.expandAll()

@@ -21,6 +21,7 @@ from src.ui.model_picker_widget import ModelPickerWidget
 from src.ui.per_task_model_picker import (
     populate_task_combo, read_task_combo_spec, attach_custom_handler,
 )
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class CreativeOSSettingsDialog(QDialog):
@@ -44,8 +45,8 @@ class CreativeOSSettingsDialog(QDialog):
             "can still override them in its own settings if needed.")
         intro.setWordWrap(True)
         intro.setStyleSheet(
-            "color: #6b7280; padding: 8px 12px; "
-            "background-color: #f3f4f6; border-radius: 6px;")
+            f"color: {COLORS['ink_faint']}; padding: 8px 12px; "
+            f"background-color: {COLORS['surface_muted']}; border-radius: 6px;")
         layout.addWidget(intro)
 
         tabs = QTabWidget()
@@ -207,7 +208,7 @@ class CreativeOSSettingsDialog(QDialog):
             "Leave a row on <b>(default)</b> to keep using the global "
             "Local Model ID or your cloud provider.")
         task_intro.setWordWrap(True)
-        task_intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        task_intro.setStyleSheet(f"color: {COLORS['ink_faint']}; padding: 6px;")
         task_form.addRow(task_intro)
 
         try:
@@ -260,7 +261,7 @@ class CreativeOSSettingsDialog(QDialog):
             "global model cache honour these limits. LRU eviction "
             "drops the least-recently-used model when either cap "
             "is hit.<br>"
-            f"<span style='color:#6b7280;font-size:11px;'>"
+            f"<span style='color:{COLORS['ink_faint']};font-size:11px;'>"
             f"Detected available RAM at app start: "
             f"<b>{avail_gb:.1f} GB</b></span>")
         mem_intro.setWordWrap(True)
@@ -296,7 +297,7 @@ class CreativeOSSettingsDialog(QDialog):
         # what the percentage actually means on this machine.
         self._ram_preview_label = QLabel("")
         self._ram_preview_label.setStyleSheet(
-            "color:#6b7280;font-size:11px;padding:0 0 0 4px;")
+            f"color:{COLORS['ink_faint']};font-size:11px;padding:0 0 0 4px;")
 
         def _refresh_preview():
             if avail_gb <= 0:
@@ -327,7 +328,7 @@ class CreativeOSSettingsDialog(QDialog):
             "Training Studio uses this database to fine-tune a model on "
             "your writing voice. Nothing is sent off your machine.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #6b7280; padding: 6px;")
+        intro.setStyleSheet(f"color: {COLORS['ink_faint']}; padding: 6px;")
         data_form.addRow(intro)
 
         self.collect_rephrases_cb = QCheckBox(

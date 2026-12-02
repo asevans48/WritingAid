@@ -432,6 +432,24 @@ struck through on rose at 18%.
 and parts as well as its colours, so choosing it gives the app exactly as
 it was before this pass.
 
+**Where the tokens live (built in N.1).** Both tables are in
+`src/ui/theme.py`, under the same keys. The 48 colour names screens have
+always used (`COLORS['surface']`, `COLORS['ink']` …) are kept and take, in
+Nocturne, the value that does the same job; the table of which is which is
+in that module's docstring.
+
+**Tints and washes are stored as solid colours.** The tokens above written
+as a colour at 10–18% (`primary-tint`, the `-tint`s, the washes, the diff
+colours) are kept in the table as the solid colour they make on the
+surface they usually sit on: tints and chips on a card (`primary-tint`
+#2b2f51, `success-tint` #1c3a43, `warning-tint` #383735, `error-tint`
+#332b3e, `info-tint` #213b52), washes and the diff colours on the page
+(`wash-long-sentence` #142b43, `wash-hard-to-read` #2a1c30, `wash-sticky`
+#2b2726, `diff-added` #0f343a, `diff-removed` #381e33). Painted widgets
+read colours through `QColor`, which cannot read `rgba(…)`. Where one sits
+on a different surface the shift is slight; a piece that needs the true
+blend there adds a token.
+
 ## Typography
 
 Three families, bundled with the app (all under the SIL Open Font License)
@@ -473,6 +491,16 @@ it can get, so there are two sets and the app picks one when it opens:
   while a window is being resized. Spacing follows it: in Large the gaps
   are 8, 12, 16 and 20 px in place of 6, 8, 12 and 16.
 - Light always uses today's sizes.
+- **How the screen is read (built in N.2).** The main screen's size in the
+  units Qt lays out in, before any window opens: on macOS its size in
+  points (a Retina display's own doubling is not "scaling"); on Windows
+  its size after the display's scaling, with Settings ▸ Accessibility ▸
+  Text size above 100% meaning Compact. `WRITINGAID_SCALE` overrides it.
+  The spacing built so far is 8, 12 and 16 (`GAP`, `PANEL_MARGIN`,
+  `DIALOG_MARGIN`); 20 has no constant yet.
+- **A width written to hold words** (a button's fixed width, a dialog's
+  least width) grows with the body text in Large (`fonts.widen`), so the
+  wider face never cuts a word.
 
 **Two sizes of tab, not three:** main tabs one size; every inner tab row
 (the ribbon, the side panel, Story's and Revise's screens) one size
@@ -512,9 +540,16 @@ hand-drawn title bar loses window snapping and full-screen behaviour.
 3. **The side panel** (340 to 420 px on a wide window; today's share of the
    width otherwise): Planner, Feedback, Companion, Chat.
 
-**The page.** A `panel` surface with 12 px corners on the `canvas`. The
-text column is at most 720 px wide and centred, so a line never runs the
-width of a large monitor.
+**The page.** A white sheet with 12 px corners on the dark `canvas`: in
+Nocturne the page is **white with black text** (the writer's choice, 1
+December 2026, question c), and everything drawn on it (flag underlines
+and their washes, the sentence washes, the "found it" highlight, the
+annotation margin, which sits inside the sheet) uses its paper colours,
+the Light values. The window, the ribbon and the side panel around it are
+dark. Light's page has the same rounded corners (the writer, 1 December:
+"lights pages should be rounded as well"), the one change to Light this
+pass makes on purpose. The text column is at most 720 px wide and centred,
+so a line never runs the width of a large monitor.
 
 **A screen's heading** (Story, Revise, Publish, Studio): the title in Plus
 Jakarta Sans with the screen's actions on the same row at the right, main
@@ -548,10 +583,11 @@ Depth is one step up the surface scale and a 1 px border.
 | 2 | `card` | `border`; `border-strong` on hover | Cards, section bars, fields' pop-up lists |
 | 3 | `card` | `border-strong`, with a soft shadow | Menus, the hover card, dialogs |
 
-The shadow at level 3 (black at 45%, 24 px blur, 8 px down) is drawn with
-Qt's drop-shadow effect and only on those three things. If it costs
-redraw speed or draws wrongly on Windows it is left out; the border alone
-is enough.
+**No drawn shadow (tried in N.3).** A menu, a hover card or a dialog is
+a window of its own, and Qt's drop-shadow effect cannot draw outside a
+window's edge: the shadow did not show, and with the effect on, the menu
+lost its 1 px edge. Level 3 is the `card` fill with the `border-strong`
+edge; macOS draws its own shadow under menus.
 
 **Selected and focused.** The mocks show a violet glow. Here: a selected
 card has a 1 px `primary` border and a 3 px `primary` bar on its left
@@ -577,11 +613,26 @@ Unchanged from [DESIGN_v2.md](DESIGN_v2.md). In short:
 - Every feature works with no model, and says so in place.
 - Deleting asks first.
 
-**Icons.** The mocks replace emoji with line icons (Material Symbols).
-The writer agreed to that on 30 November (question h). In Nocturne each
-emoji becomes one line icon before the same words, drawn in the colour of
-the words. Light keeps the emoji. An icon never stands alone: a button
-still has words.
+**Icons.** The mocks replace emoji with line icons: Material Symbols
+Outlined, regular weight, unfilled, used 552 times across the twelve
+mocks. The writer agreed to that on 30 November (question h), and on 1
+December asked for it in **both themes** ("the icons should carry across
+both styles"). Each emoji becomes one line icon before the same words,
+drawn in the colour of the words, the same glyph the mocks use for the
+same job (`auto_awesome` for Improve and the Companion, `add`,
+`menu_book`, `group`, `public`, `settings`, `flag`, `check_circle`,
+`expand_more`, `edit`, `search`, `close` …). An icon never stands alone:
+a button still has words.
+
+*How it is drawn (N.12, 1 Dec):* the emoji stay in the words; a bundled
+font, "WritingAid Icons" (`assets/icons/`, built by
+`scripts/build_icon_font.py`), draws each one as its Material glyph, and
+the style sheet lists that font after every text family. The table of
+emoji and glyphs is `src/ui/icons.py`'s `MAP`. Icons are 1.4 times the
+text, as the mocks (the writer's answer, 1 Dec), and rows keep their height. Typographic signs
+(→ ▸ ▾ ✓ ✕ ● ★ ☐ ⌘) stay text; the coloured status circles stay in
+colour; emoji on the page stay as the writer typed them. A new emoji in
+a label needs a line in `MAP` and a rebuild of the font.
 
 **The mocks' invented text is not used.** "Cloud Saved", "encrypted
 vault", "Canon Sync Active", "Hardware Acceleration", "Zero Telemetry",
@@ -615,9 +666,11 @@ does not do. A screen states only what is true.
 - **List.** Rows 8 × 12 px; hover `card`; the selected row `primary-fill`
   with white words. A count or a size at the right of a row is mono.
 - **Collapsible section.** A card. Its bar holds the ▸/▾ arrow, the title
-  in mono small capitals and, at the right, an optional count in the
-  colour of what it counts ("3 active"). Open and shut look the same but
-  for the arrow.
+  in mono small capitals and an optional count. Open and shut look the
+  same but for the arrow. *As built (N.3):* the count stays after the
+  title ("NEXT FIXES  (3)"), because it is part of the bar's words, which
+  code and tests read; moving it to the right in the colour of what it
+  counts needs the bar drawn by hand, and is N.7's to decide.
 - **Card.** `card` fill, 1 px `border`, 8 px corners, 12 px padding.
   A card's title is 14 px Plus Jakarta Sans; a mono small-capitals note
   may sit at its right.
@@ -697,7 +750,7 @@ folder has `screen.png` and `code.html`).
 |---|---|---|---|
 | `write_unified_manuscript_chapter_navigator` | Write, with the side panel on Companion | The three-column frame; the chapters list's header card, mono counts and violet selected row, with the add and move buttons and the daily goal's bar at its foot; the ribbon as underlined tabs with tools at the right; the line above the page naming the part and the chapter, with the chapter's target where it has one; the page as a rounded panel with a 720 px column; Companion sections as cards with mono small-capitals bars; "Find the next fixes" full width; the segmented "This chapter · Whole book · Results"; the mono status line | "Project Bible" links; "Cloud Saved"; "Flow cadence", "Pacing Analysis", "Sensory Detail +"; "Pacing Rhythm" bars; "Ask Claude about this scene…"; the model name and avatar in the top bar; the drop capital |
 | `revise_critique_scorecard` | Revise ▸ Critique | The heading with its buttons at the right; the headline card; the stage ribbon as a chevron path in its own card; the scorecard card with cells as chips, the share bar and the dot legend; the hint line as its own strip; "Detailed critique" as one card with three numbered columns; the report card with its tabs and a centred empty state | "Diagnostic Engine" and "Awaiting deep LLM parse"; the invented report names and "Model persona" card; "Load previous report" |
-| `revise_prose_profile` | Revise ▸ Prose Profile | A row of stat tiles under the heading for figures the screen already shows; two columns of cards below (what you set at the left, what was measured at the right); meters with the target beside the figure; removable chips for lists of words | The radar chart; "Benchmark Proximity" to named authors; "Live Heuristic Stream"; "embedding vector" and "cosine" figures; "Sync Profile to Project Bible" |
+| `revise_prose_profile` | Revise ▸ Prose Profile | **Since N.14 (2 Dec, the writer asked for the mock's features):** four stat tiles (Target, Measured, On target as a count, Voice); Project and scope and Project Targets at the left, with suggestion chips and three new fields (Point of view, Comparable authors, Do not write as removable chips); at the right This chapter with a radar of its measures, "Against your voice" (the chapter beside the whole manuscript, the mock's Benchmark Proximity made honest) and "Notes on this chapter" (the mock's Live Heuristic Stream, from checks already run); both themes | "Adherence score" as a percentage (a count instead); a named author's match from a model (only from their own text, not built yet); "embedding vector", "cosine" and latency figures; "Sync Profile to Project Bible" |
 | `revise_attributions_audit` | Revise ▸ Attributions | A row of stat tiles (how many, by kind and by state); the filter row as chips with counts; the list at the left as cards with a kind chip and a status chip, the chosen one bordered violet; the chosen one's detail at the right as a column of cards, with its passage quoted in a card | Copyright-office compliance tiles and guide; "Generate Publisher Statement"; the icon-only edit, bookmark and delete buttons; a green second main button |
 | `story_plot_freytag_s_pyramid` | Story ▸ Plot | The logline in a card at the top; the arc in a card with act washes and labelled points; the inner tabs as a row with counts; events as cards in two columns under an act heading, each with its chapter and state as chips; "Add" as the one main button at the head of the list | "Hero's Journey" and "Story Grid" views; "Tension +35%" figures; the "Arc symmetry" footer; "Export Beat Sheet"; placeholder "Insert…" cards |
 | `story_characters_codex` | Story ▸ Characters | The list at the left as a card of rows with the role under the name in mono; Add as the main button under it with Remove and the next action side by side below; the detail as cards in the mock's order: the picture with Upload and Generate beside it, basic information in two columns, physical description, personality and traits | The search field (unless the list already has one) |
@@ -955,9 +1008,9 @@ switched on from View ▸ Theme to try what was built.
 | Phase | Pieces | What is built | Sections of this file it builds | Done when |
 |---|---|---|---|---|
 | **1. Foundation** | N.1 the theme's tokens, with Light kept · N.2 fonts and the type scale · N.3 the shared parts · N.4 colours that bypass the tokens | The two themes and the switch; the three font families; buttons, fields, tabs, lists, menus, cards, sections and chips; every hand-written colour moved onto a token | Colors, Typography, Elevation & Depth, Shapes, Components (the general parts) | In Nocturne every screen is dark and readable. In Light every picture matches the one from before |
-| **2. The writing desk** | N.5 the window · N.6 Write · N.7 the side panel and the Improve window | The frame, the chapters list and the status line; the page, the ribbon, the thirteen flag colours and the hover card; Planner, Feedback, Companion, Chat and Improve | Layout (the window, Write, the page); Screen layouts (Write); Components (hover card, segmented control, collapsible section, chat, Improve window); the Write row of Screens | Write in Nocturne matches its mock in look and in where each box sits, for everything the "Taken" column lists, with every control it has today |
+| **2. The writing desk** | N.5 the window · N.6 Write · N.12 icons in place of emoji, both themes (moved here 1 Dec) · N.7 the side panel and the Improve window | The frame, the chapters list and the status line; the page, the ribbon, the thirteen flag colours and the hover card; Planner, Feedback, Companion, Chat and Improve | Layout (the window, Write, the page); Screen layouts (Write); Components (hover card, segmented control, collapsible section, chat, Improve window); the Write row of Screens | Write in Nocturne matches its mock in look and in where each box sits, for everything the "Taken" column lists, with every control it has today |
 | **3. The other screens** | N.8 Revise · N.9 Story · N.10 Publish and Studio · N.11 Settings and the remaining windows | The scorecard and reports; the plot, characters and world screens with their painted charts and maps; Publishing, Visuals and the Video Studio; Settings and every other box | Layout (a screen's heading, list and detail, two columns that become one); Screen layouts (every screen but Write); Art; Components (scorecard, stage ribbon, stat tile, charts); the remaining rows of Screens | Every screen is laid out as its drawing above, with the project's pictures in place, and every screen and box the harness lists is drawn in Nocturne with no problems at the four sizes |
-| **4. Finish** | N.12 icons in place of emoji, in Nocturne · N.13 the sweep, and Nocturne becomes the look | Line icons before the same words; the guard over every file; the default changed | Voice & Content Strategy (icons); Do's and Don'ts, as a whole | The app opens in Nocturne; no colour value is left outside the tokens; this file matches what was built |
+| **4. Finish** | N.13 the sweep, and Nocturne becomes the look | the guard over every file; the default changed | Voice & Content Strategy (icons); Do's and Don'ts, as a whole | The app opens in Nocturne; no colour value is left outside the tokens; this file matches what was built |
 
 **Order inside a phase.** Phase 1 in order. In phase 2, N.5 first. Phase 3
 in any order. N.13 last.

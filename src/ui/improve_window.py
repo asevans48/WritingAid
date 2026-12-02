@@ -573,9 +573,10 @@ class ImproveWindow(QDialog):
 
     def _update_changes(self) -> None:
         from src.ai.rewrite_quality import diff_html
+        from src.ui import side_look        # N.7: the diff washes in Nocturne
         text = self.preview_edit.toPlainText()
         base = self.original_for(self._showing)
-        self.changes_view.setHtml(diff_html(base, text) if text.strip() else "")
+        self.changes_view.setHtml(diff_html(base, text, *side_look.diff_styles()) if text.strip() else "")
 
     def _reset(self) -> None:
         v = self._showing

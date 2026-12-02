@@ -322,6 +322,8 @@ class LongFormWriterAgent:
             if pp.style: pp_lines.append(f"Style: {pp.style}")
             if pp.voice: pp_lines.append(f"Voice: {pp.voice}")
             if pp.notes: pp_lines.append(f"Notes: {pp.notes}")
+            from src.data import prose_extras                 # N.14
+            pp_lines += [f"{label}: {text}" for label, text in prose_extras.lines(pp)]
             if pp_lines:
                 parts.append("PROJECT PROSE PROFILE:\n" + "\n".join(pp_lines))
 

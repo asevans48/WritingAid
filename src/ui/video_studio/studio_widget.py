@@ -479,6 +479,7 @@ class VideoStudioWidget(QWidget):
         self._status_label.setMinimumWidth(0)
         toolbar_row2.addWidget(self._status_label, stretch=1)
         root.addLayout(toolbar_row2)
+        from src.ui import studio_look; studio_look.studio_bar(self, root, toolbar_row1, toolbar_row2)  # N.10
 
         # ── Splitter: canvas (left) + side panel (right) ──────────
         # Collapsible right panel so the user can hide tips/backend

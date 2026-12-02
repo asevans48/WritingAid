@@ -17,6 +17,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.utils.consistency_checks import KIND_LABELS, ConsistencyChecker, ConsistencyGroup
+from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
 
 
 class ConsistencyDialog(QDialog):
@@ -47,7 +48,7 @@ class ConsistencyDialog(QDialog):
         top.addWidget(self.scope)
         top.addStretch()
         self.summary = QLabel("")
-        self.summary.setStyleSheet("color: #4b5563;")
+        self.summary.setStyleSheet(f"color: {COLORS['ink_soft']};")
         top.addWidget(self.summary)
         recheck = QPushButton("Re-check")
         recheck.clicked.connect(self.run)
@@ -66,7 +67,7 @@ class ConsistencyDialog(QDialog):
         sv = QVBoxLayout(side)
         self.detail = QLabel("Select an issue.")
         self.detail.setWordWrap(True)
-        self.detail.setStyleSheet("color: #374151;")
+        self.detail.setStyleSheet(f"color: {T['text-body-strong']};")
         sv.addWidget(self.detail)
         sv.addWidget(QLabel("Keep this form:"))
         self.target = QComboBox()
@@ -87,7 +88,7 @@ class ConsistencyDialog(QDialog):
                       "Only the open chapter's changes can be undone (Ctrl+Z in it); the "
                       "other chapters are changed directly, with no undo.")   # D.14: true words
         hint.setWordWrap(True)
-        hint.setStyleSheet("color: #6b7280; font-size: 11px;")
+        hint.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
         sv.addWidget(hint)
         split.addWidget(side)
         split.setSizes([560, 260])
@@ -120,13 +121,13 @@ class ConsistencyDialog(QDialog):
                                         str(len(g.changes()))])
                 item.setData(0, Qt.ItemDataRole.UserRole, ("group", g))
                 if g.review:
-                    item.setForeground(0, QColor("#6b7280"))
+                    item.setForeground(0, QColor(f"{COLORS['ink_faint']}"))
                 head.addChild(item)
                 for occ in g.occurrences[:200]:
                     text = self._context(chapters, occ)
                     child = QTreeWidgetItem([f"{occ.chapter_title}: {text}", ""])
                     child.setData(0, Qt.ItemDataRole.UserRole, ("occ", g, occ))
-                    child.setForeground(0, QColor("#374151"))
+                    child.setForeground(0, QColor(f"{T['text-body-strong']}"))
                     item.addChild(child)
             head.setExpanded(True)
         total = sum(len(g.changes()) for g in self.groups)

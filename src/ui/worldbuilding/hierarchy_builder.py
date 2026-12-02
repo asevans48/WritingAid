@@ -15,6 +15,7 @@ from src.ui.ui_kit import PALETTE, compact_button, empty_state, main_button  # n
 from src.ui.ui_kit import FlowLayout, short_label  # U.3a, U.3b
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
+from src.ui.styles import T  # the theme's tokens (N.9)
 
 
 class HierarchyNodeEditor(QWidget):
@@ -149,7 +150,7 @@ class HierarchyTreeWidget(QWidget):
         self.tree.setHeaderLabels(["Position", "Held By", "Power"])
         self.tree.setStyleSheet(f"""
             QTreeWidget {{
-                background-color: white;
+                background-color: {T['field']};
                 border: 1px solid {PALETTE['border']};
                 border-radius: 8px;
             }}

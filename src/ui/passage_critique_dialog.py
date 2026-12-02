@@ -15,6 +15,7 @@ from typing import Any, Optional
 from PyQt6.QtCore import QThread, pyqtSignal
 
 from src.ai.passage_critique import PassageCritique, build_context, critique_passage
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 EXPANDED_ANGLE = "your text, expanded"
 
@@ -158,10 +159,10 @@ def discussion_html(result: PassageCritique) -> str:
             return ""
         rows = "".join(f"<li>{html.escape(i)}</li>" for i in items)
         return f"<h3 style='color:{color}'>{mark} {title}</h3><ul>{rows}</ul>"
-    body = (section("What works", result.works, "#2e7d32", "✓")
-            + section("What doesn't work", result.issues, "#c62828", "✗")
-            + section("Dialogue", getattr(result, "dialogue", []), "#7c3aed", "💬")
-            + section("Order and flow", result.order, "#1d4ed8", "⇅"))
+    body = (section("What works", result.works, f"{T['heading-good']}", "✓")
+            + section("What doesn't work", result.issues, f"{T['heading-bad']}", "✗")
+            + section("Dialogue", getattr(result, "dialogue", []), f"{T['heading-dialogue']}", "💬")
+            + section("Order and flow", result.order, f"{T['heading-flow']}", "⇅"))
     return body or "<p><i>No discussion — see the suggestions below.</i></p>"
 
 

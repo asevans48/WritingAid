@@ -169,6 +169,7 @@ SCREENS["feedback_sources"] = ("panel", "Write side panel: Feedback with sample 
 # found (27 Nov 2026).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness_windows  # noqa: E402
+import harness_theme  # noqa: E402  (N.1: the two themes, contrast)
 
 WINDOW_SCREENS = harness_windows.WINDOWS
 for _name, (_where, _make) in WINDOW_SCREENS.items():
@@ -622,6 +623,9 @@ SCREENS.update(emotion_screens.SCREENS)
 import harness_panel_away as panel_away_screens  # noqa: E402
 
 SCREENS.update(panel_away_screens.SCREENS)
+import harness_chapters_away as chapters_away_screens  # noqa: E402  (N.5)
+
+SCREENS.update(chapters_away_screens.SCREENS)
 # Added by L.6: the book check's box and the editorial letter's box on an
 # online model, saying what they send (``harness_online``: book_check_online,
 # letter_online). Drawn, not counted.
@@ -741,6 +745,7 @@ def run(names: List[str], out: Path, sizes=SIZES) -> Dict[str, Any]:
         env["QT_QPA_PLATFORM"] = f"offscreen:configfile={_screen_config(out, width, height)}"
         env["HOME"] = str(home)                       # never the writer's real settings
         env.pop("QT_SCALE_FACTOR", None)
+        env["WRITINGAID_SCALE"] = harness_theme.size_set(width, height, scale)   # N.2
         if scale != 1.0:
             env["QT_SCALE_FACTOR"] = str(scale)
         child_out = out / f"_{tag}.json"
@@ -835,6 +840,9 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--compare", help="an earlier run's folder to compare images with")
     ap.add_argument("--menus", action="store_true",
                     help="also print the Write menus and right-click menus as counted")
+    ap.add_argument("--theme", choices=("light", "nocturne", "both"),
+                    help="draw in this theme, each into its own folder (default: Light, as before)")
+    ap.add_argument("--theme-one", help=argparse.SUPPRESS)
     ap.add_argument("--child", help=argparse.SUPPRESS)
     ap.add_argument("--child-report", help=argparse.SUPPRESS)
     ap.add_argument("--count", dest="count", action="store_true", help=argparse.SUPPRESS)
@@ -854,11 +862,19 @@ def main(argv: List[str]) -> int:
         return child(args.child, names, Path(args.out), Path(args.child_report), args.count)
 
     out = Path(args.out) if args.out else Path(tempfile.gettempdir()) / "writingaid-screens" / time.strftime("%Y%m%d_%H%M%S")
+    if args.theme:                                    # N.1: one folder per theme
+        return harness_theme.run_per_theme(main, args, out)
+    harness_theme.choose(args.theme_one)              # never the writer's own choice
     started = time.time()
     results = run(names, out)
     baseline = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
     (out / "report.json").write_text(json.dumps(results, indent=1))
     lines, ok = summarise(results, baseline)
+    lines += harness_theme.summary(results)           # information (N.1)
+    hard_to_read = harness_theme.problems(results)    # N.4: a problem in Nocturne
+    if hard_to_read:
+        ok = False
+        lines += ["Text under 4.5:1 in Nocturne:"] + [f"  {x}" for x in hard_to_read]
 
     images = sorted(p.name for p in out.glob("*.png"))
     print(f"{len(images)} image(s) of {len(names)} screen(s) in {time.time() - started:.0f} s:")
@@ -913,10 +929,16 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
     sys.path.insert(0, str(ROOT))
     from PyQt6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox
 
+    from src.ui import icons as _icons
+    _icons.prepare()                          # N.12: emoji as line icons
     app = QApplication(sys.argv[:1])
     try:                                      # draw with the app's own style sheet
         from src.ui.styles import get_modern_style
+        from src.ui import fonts as _fonts
+        _fonts.apply(app)                             # N.2: Nocturne's families
         app.setStyleSheet(get_modern_style())
+        from src.ui import theme as _theme
+        _theme.apply_palette(app)                     # Nocturne: unstyled widgets too
     except Exception as e:
         print(f"[harness] app style sheet not applied: {e}")
     # Nothing may block, reach a model, or touch real stores.
@@ -935,12 +957,15 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
             top, focus = _build(name, project)
             _settle(app)
             img = out / f"{name}_{tag}.png"
-            top.grab().save(str(img))
+            shot = top.grab()
+            shot.save(str(img))
             least = top.minimumSizeHint().expandedTo(top.minimumSize())
             info = {"image": img.name, "window": [top.width(), top.height()],
                     "needs": [least.width(), least.height()],   # its smallest (U.3a)
                     "problems": _check(top, focus, app)
                     + kind_sweep.problems(top, focus)}      # F.15: words left, any kind
+            if count:                                         # N.1: once, at 1440x900
+                info["contrast"] = harness_theme.measure(top, shot)
             report["screens"][name] = info
             top.close()
             top.deleteLater()
@@ -1102,6 +1127,8 @@ def _build(name: str, project):
         return emotion_screens.build(sys.modules[__name__], name)
     if name in panel_away_screens.SCREENS:       # D.20
         return panel_away_screens.build(sys.modules[__name__], name)
+    if name in chapters_away_screens.SCREENS:    # N.5
+        return chapters_away_screens.build(sys.modules[__name__], name)
     if name in online_screens.SCREENS:           # L.6
         return online_screens.build(sys.modules[__name__], name)
     if name in job_screens.SCREENS:              # 8.1b
@@ -2878,6 +2905,7 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
                 or name in readers.SCREENS or name in callbacks_screens.SCREENS \
                 or name in tests_tab_screens.SCREENS or name in emotion_screens.SCREENS \
                 or name in panel_away_screens.SCREENS or name in online_screens.SCREENS \
+                or name in chapters_away_screens.SCREENS \
                 or name in job_screens.SCREENS or name in reader_eye_screens.SCREENS \
                 or name in relation_screens.SCREENS \
                 or name in HOOK_SCREENS:                # G.19: F.6's, drawn, not counted

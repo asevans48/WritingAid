@@ -492,3 +492,30 @@ def test_the_safety_check_counts_the_quote_states(tmp_path):
     ql.set_state(p, items[1].key, ql.APPROVED)
     assert cps._quote_line(p) == \
         "quote states: 2 set (1 checked, 1 approved)"
+
+
+def test_another_projects_open_chapter_is_not_read(app, tmp_path):
+    """A main window of another project, left open, has its own chapter
+    "c1" open in Write: its words are not this project's (found 1 Dec: a
+    window left by an earlier test on the same worker made the Quotes view
+    count 31 quotations from another book)."""
+    from types import SimpleNamespace
+    from PyQt6.QtWidgets import QPlainTextEdit, QWidget
+    from src.ui import quote_ledger_ui
+    mine = _project(tmp_path)
+    other = _project(tmp_path / "other")
+    stray = QWidget()                                  # a top-level window, as the app's
+    grader = QWidget(stray)                            # found through its parent, first
+    grader.project = mine
+    text = QPlainTextEdit('"I don\'t know where it\'s gone," she said.')
+    stray.grader_widget = object()
+    stray.manuscript_editor = SimpleNamespace(current_chapter_editor=SimpleNamespace(
+        chapter=other.manuscript.chapters[0], project=other, editor=text))
+    try:
+        assert quote_ledger_ui.live_texts(grader) == {}
+        stray.manuscript_editor.current_chapter_editor.project = mine
+        assert quote_ledger_ui.live_texts(grader) == {"c1": text.toPlainText()}
+    finally:
+        stray.deleteLater()
+        text.deleteLater()
+        app.processEvents()

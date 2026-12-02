@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, pyqtSignal
 
 from src.models.project import Manuscript
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class AttributionsTab(QWidget):
@@ -55,7 +56,7 @@ class AttributionsTab(QWidget):
 
         stats_label = QLabel()
         self.stats_label = QLabel("0 annotations")
-        self.stats_label.setStyleSheet("color: #6b7280; font-size: 12px;")
+        self.stats_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 12px;")
         filter_layout.addWidget(self.stats_label)
 
         layout.addLayout(filter_layout)
@@ -118,6 +119,7 @@ class AttributionsTab(QWidget):
         splitter.setStretchFactor(1, 1)
 
         layout.addWidget(splitter)
+        from src.ui import revise_look; revise_look.attributions(self, header, splitter)   # N.8
 
     def set_manuscript(self, manuscript: Manuscript):
         """Set manuscript and update display."""

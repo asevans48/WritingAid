@@ -44,7 +44,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from src.ui.styles import COLORS
+from src.ui.styles import COLORS, T
+from src.ui import fonts as _fonts   # N.2: a size written here follows the type scale
 
 # ── Colours ─────────────────────────────────────────────────────────────
 
@@ -52,12 +53,10 @@ PALETTE: Dict[str, str] = COLORS
 
 # The editor's colour for each family of flag (spelling, grammar, ...).
 # ``ErrorCard.COLORS`` in enhanced_text_editor.py points here.
+# From the active theme (N.1): flag-<family> in src/ui/theme.py.
 FLAG_COLOURS: Dict[str, str] = {
-    "spelling": "#dc2626",
-    "grammar": "#16a34a",
-    "overuse": "#2563eb",
-    "overused_phrase": "#7c3aed",
-    "style": "#d97706",
+    family: T["flag-" + family.replace("_", "-")]
+    for family in ("spelling", "grammar", "overuse", "overused_phrase", "style")
 }
 
 
@@ -74,13 +73,10 @@ def _style_kind_colours() -> Dict[str, str]:
 PROBLEM_COLOURS: Dict[str, str] = {**FLAG_COLOURS, **_style_kind_colours()}
 
 # The revision stages (Structure › Scene › Line › Copyedit › Proof), coloured
-# from the existing palette. Change them here and every screen follows.
+# from the active theme (stage-<name>). Change them there and every screen
+# follows.
 STAGE_COLOURS: Dict[str, str] = {
-    "structure": COLORS["primary"],
-    "scene": COLORS["info"],
-    "line": COLORS["warning"],
-    "copyedit": COLORS["success"],
-    "proof": COLORS["accent"],
+    stage: T["stage-" + stage] for stage in ("structure", "scene", "line", "copyedit", "proof")
 }
 
 
@@ -88,8 +84,8 @@ STAGE_COLOURS: Dict[str, str] = {
 # faction's type, an economy's type, a timeline event's kind). Each screen
 # that colours categories takes them from PALETTE or here, never by hand.
 CHART_COLOURS: Dict[str, str] = {
-    "teal": "#14b8a6", "orange": "#f97316", "gold": "#ca8a04", "violet": "#7c3aed",
-    "zinc": "#71717a", "light_green": "#22c55e",
+    hue: T["chart-" + hue.replace("_", "-")]
+    for hue in ("teal", "orange", "gold", "violet", "zinc", "light_green")
 }
 
 # The planner's story-arc stages (Freytag), used by its arc drawing and its
@@ -105,11 +101,8 @@ ARC_COLOURS: Dict[str, str] = {
 TINTS: Dict[str, tuple] = {
     "red": (COLORS["error_tint"], COLORS["error_border"], COLORS["error_ink"]),
     "yellow": (COLORS["warning_tint"], COLORS["warning_border"], COLORS["warning_ink"]),
-    "blue": ("#eff6ff", "#bfdbfe", "#1e40af"),
-    "pink": ("#fdf2f8", "#fbcfe8", "#9d174d"),
-    "green": ("#f0fdf4", "#bbf7d0", "#14532d"),
-    "orange": ("#fff7ed", "#fed7aa", "#9a3412"),
-    "violet": ("#f5f3ff", "#ddd6fe", "#5b21b6"),
+    **{hue: (T[f"tint-{hue}-fill"], T[f"tint-{hue}-edge"], T[f"tint-{hue}-text"])
+       for hue in ("blue", "pink", "green", "orange", "violet")},
     "indigo": (COLORS["primary_tint"], COLORS["primary_border"], COLORS["primary_ink"]),
 }
 
@@ -369,10 +362,20 @@ class CollapsibleSection(QWidget):
         self.header.setCursor(Qt.CursorShape.PointingHandCursor)
         self.header.setToolTip("Click to open or close")
         self.header.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.header.setStyleSheet(
+        if _fonts.theme.is_nocturne():              # N.3: a card bar, alike open or shut
+            self.header.setStyleSheet(
+                "QPushButton { text-align: left; border: 1px solid " + T["border"] + ";"
+                " border-radius: 8px; background: " + T["card"] + "; color: " + T["text"] + ";"
+                " padding: 4px 8px; min-height: 0; " + _fonts.css("eyebrow") + " }"
+                "QPushButton:hover, QPushButton:checked:hover { background: " + T["elevated"] + ";"
+                " border-color: " + T["border-strong"] + "; }"
+                "QPushButton:checked { background: " + T["card"] + "; color: " + T["text"] + "; }")
+            self.header.setFont(_fonts.font("eyebrow"))
+        else:
+            self.header.setStyleSheet(
             "QPushButton { text-align: left; border: none; border-radius: 4px;"
             f" background: {COLORS['surface_muted']}; color: {COLORS['ink']};"
-            " font-weight: bold; font-size: 11px;"
+            f" font-weight: bold; font-size: {_fonts.scaled(11)}px;"
             " padding: 5px 8px; min-height: 0; }"
             f"QPushButton:hover, QPushButton:checked:hover {{ background: {COLORS['surface_hover']}; }}"
             f"QPushButton:checked {{ background: {COLORS['primary_tint']};"
@@ -424,7 +427,12 @@ class CollapsibleSection(QWidget):
 def section_header(text: str) -> QLabel:
     """A small capitalised label that heads a group ("THIS CHAPTER")."""
     label = QLabel(text)
-    label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px; font-weight: bold; "
+    if _fonts.theme.is_nocturne():
+        # N.2: the eyebrow role, small capitals drawn by the font (the
+        # words themselves are not changed).
+        _fonts.give(label, "eyebrow", f"color: {COLORS['ink_faint']}; padding: 8px 2px 2px 2px;")
+        return label
+    label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: {_fonts.px('eyebrow')}px; font-weight: bold; "
                         "letter-spacing: 1px; padding: 8px 2px 2px 2px;")
     return label
 
@@ -433,6 +441,15 @@ def card(parent: Optional[QWidget] = None) -> QFrame:
     """A bordered card with a vertical layout (``card.layout()``)."""
     frame = QFrame(parent)
     frame.setObjectName("uiCard")
+    if _fonts.theme.is_nocturne():                 # N.3: 8 px corners, 12 px inside
+        frame.setStyleSheet(
+            f"QFrame#uiCard {{ background: {T['card']}; border: 1px solid {T['border']};"
+            f" border-radius: {T['radius-lg']}px; }}")
+        layout = QVBoxLayout(frame)
+        pad = PANEL_MARGIN + 4
+        layout.setContentsMargins(pad, pad, pad, pad)
+        layout.setSpacing(GAP)
+        return frame
     frame.setStyleSheet(
         f"QFrame#uiCard {{ background: {COLORS['surface']}; border: 1px solid {COLORS['border']};"
         " border-radius: 6px; }")
@@ -447,18 +464,30 @@ def status_chip(text: str, kind: str = "") -> QLabel:
     semantic name."""
     colour = colour_for(kind)
     chip = QLabel(text)
+    if _fonts.theme.is_nocturne():                 # N.3: words and edge in the colour, 12% fill
+        fill = _fonts.theme.tint(colour)
+        words = _fonts.theme.readable(colour, fill)   # the hue, light enough to read (N.4)
+        chip.setStyleSheet(
+            f"QLabel {{ color: {words}; border: 1px solid {colour};"
+            f" background: {fill}; border-radius: {T['radius-sm']}px;"
+            f" padding: 1px 6px; font-size: {_fonts.px('chip')}px; font-weight: {_fonts.weight('chip')};"
+            f"{_fonts.css_family('chip')} }}")
+        chip.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Preferred)
+        return chip
     chip.setStyleSheet(
         f"QLabel {{ color: {colour}; border: 1px solid {colour}; border-radius: 8px;"
-        " padding: 1px 7px; font-size: 10px; font-weight: bold; }")
+        f" padding: 1px 7px; font-size: {_fonts.px('chip')}px;"
+        f" font-weight: {'bold' if _fonts.weight('chip') >= 700 else _fonts.weight('chip')};"
+        f"{_fonts.css_family('chip')} }}")
     chip.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Preferred)
     return chip
 
 
 PRIMARY_BUTTON = (
-    f"QPushButton {{ background: {COLORS['primary']}; color: white; font-weight: bold;"
-    " border: none; border-radius: 5px; padding: 6px 14px; }"
-    f"QPushButton:hover {{ background: {COLORS['primary_dark']}; }}"
-    f"QPushButton:disabled {{ background: {COLORS['primary_light']}; }}")
+    f"QPushButton {{ background: {T['primary-fill']}; color: {T['on-primary']}; font-weight: bold;"
+    f" border: none; border-radius: {T['main-radius']}px; padding: 6px 14px; }}"
+    f"QPushButton:hover {{ background: {T['primary-fill-hover']}; }}"
+    f"QPushButton:disabled {{ background: {T['primary-fill-disabled']}; }}")
 
 
 def make_main(btn, pad: str = "8px 16px", size: Optional[int] = None, bold: bool = False):
@@ -468,24 +497,40 @@ def make_main(btn, pad: str = "8px 16px", size: Optional[int] = None, bold: bool
     words are never cut off; the default fits a button with the app-wide
     style. Unlike ``primary_button`` it does not make the button a dialog's
     default, so Enter does what it did before."""
-    extra = (f" font-size: {size}px;" if size else "") + ("" if bold else " font-weight: 500;")
+    extra = (f" font-size: {_fonts.scaled(size)}px;" if size else "") + ("" if bold else " font-weight: 500;")
     btn.setStyleSheet(PRIMARY_BUTTON + f"QPushButton {{ padding: {pad};{extra} }}")
     btn.setCursor(Qt.CursorShape.PointingHandCursor)
     return btn
 
 
 REMOVE_BUTTON = (
-    f"QPushButton {{ background: {COLORS['error_ink']}; color: white; font-weight: bold;"
+    f"QPushButton {{ background: {T['remove-fill']}; color: {T['on-primary']}; font-weight: bold;"
     " border: none; border-radius: 5px; padding: 6px 14px; }"
-    f"QPushButton:hover {{ background: {COLORS['error']}; }}"
-    f"QPushButton:disabled {{ background: {COLORS['error_border']}; }}")
+    f"QPushButton:hover {{ background: {T['remove-fill-hover']}; }}"
+    f"QPushButton:disabled {{ background: {T['remove-fill-disabled']}; }}"
+) if not _fonts.theme.is_nocturne() else (
+    # N.3: the rose tint with a rose edge and rose words; solid on hover. The
+    # edge takes 1 px of the padding, so the button is the size it was.
+    f"QPushButton {{ background: {T['remove-fill']}; color: {T['remove-text']}; font-weight: bold;"
+    f" border: {T['remove-edge']}; border-radius: {T['main-radius']}px; padding: 5px 13px; }}"
+    f"QPushButton:hover {{ background: {T['remove-fill-hover']}; color: {T['on-primary']}; }}"
+    f"QPushButton:disabled {{ background: {T['remove-fill-disabled']}; color: {T['text-disabled']};"
+    f" border-color: {T['border-subtle']}; }}")
+
+
+def _less_edge(pad: str) -> str:
+    """``pad`` less the 1 px edge Nocturne's remove button draws, so the
+    button is the size it was (N.3)."""
+    if not _fonts.theme.is_nocturne():
+        return pad
+    return " ".join(f"{max(int(p.rstrip('px') or 0) - 1, 0)}px" for p in pad.split())
 
 
 def make_remove(btn, pad: str = "6px 14px", size: Optional[int] = None, bold: bool = False):
     """Keep a button that removes or stops something red (a delete, a drop,
     cancelling a paid run), sized as ``make_main`` sizes a main one."""
-    extra = (f" font-size: {size}px;" if size else "") + ("" if bold else " font-weight: 500;")
-    btn.setStyleSheet(REMOVE_BUTTON + f"QPushButton {{ padding: {pad};{extra} }}")
+    extra = (f" font-size: {_fonts.scaled(size)}px;" if size else "") + ("" if bold else " font-weight: 500;")
+    btn.setStyleSheet(REMOVE_BUTTON + f"QPushButton {{ padding: {_less_edge(pad)};{extra} }}")
     return btn
 
 
@@ -507,18 +552,26 @@ def primary_button(text: str, parent: Optional[QWidget] = None) -> QPushButton:
 # ── One look (D.8) ──────────────────────────────────────────────────────
 
 # Spacing: the same margins and gaps inside panels and dialogs.
-GAP = 6                 # between controls in a row or column
-PANEL_MARGIN = 8        # inside side panels and cards
-DIALOG_MARGIN = 12      # inside dialogs
+# In Nocturne's large size set each steps up as DESIGN.md says (6, 8, 12
+# become 8, 12, 16); chosen once, at start, with the theme (N.2).
+_LARGE_SPACING = {"gap": 8, "panel-margin": 12, "dialog-margin": 16}
+GAP = _LARGE_SPACING["gap"] if _fonts.is_large() else int(T["gap"])
+PANEL_MARGIN = (_LARGE_SPACING["panel-margin"] if _fonts.is_large()
+                else int(T["panel-margin"]))    # inside side panels and cards
+DIALOG_MARGIN = (_LARGE_SPACING["dialog-margin"] if _fonts.is_large()
+                 else int(T["dialog-margin"]))  # inside dialogs
 
 
 def text_style(tone: str = "ink_faint", size: Optional[int] = None, *,
                bold: bool = False, italic: bool = False, extra: str = "") -> str:
     """A label's style sheet from the palette: ``tone`` is a ``PALETTE``
     name (or "" for the default text colour)."""
-    parts = [f"color: {COLORS[tone]};" if tone else ""]
+    colour = COLORS[tone] if tone in COLORS else T.get(tone, "") if tone else ""
+    if colour and _fonts.theme.is_nocturne():          # N.4: words that read on a card
+        colour = _fonts.theme.readable(colour, T["card"])
+    parts = [f"color: {colour};" if colour else ""]
     if size:
-        parts.append(f"font-size: {size}px;")
+        parts.append(f"font-size: {_fonts.scaled(size)}px;")
     if bold:
         parts.append("font-weight: bold;")
     if italic:
@@ -533,9 +586,19 @@ def plain_qss(selector: str = "QPushButton", size: int = 11, pad: str = "3px 8px
     ``pad`` includes the 1 px border, so a borderless button keeps its size."""
     c, weight = COLORS, "bold" if bold else "normal"
     inner = " ".join(f"{max(int(p.rstrip('px') or 0) - 1, 0)}px" for p in pad.split())
+    if _fonts.theme.is_nocturne():                  # N.3: no fill, a thin edge
+        return (f"{selector} {{ background: transparent; color: {T['text']}; font-weight: {weight};"
+                f" border: 1px solid {T['border']}; border-radius: {T['radius-sm']}px;"
+                f" padding: {inner}; font-size: {_fonts.scaled(size)}px; }}"
+                f"{selector}:hover {{ background: {T['card']}; border-color: {T['border-strong']}; }}"
+                f"{selector}:checked {{ background: {T['primary-tint']}; color: {T['text']};"
+                f" border-color: {T['primary']}; }}"
+                f"{selector}:disabled {{ background: transparent; color: {T['text-disabled']};"
+                f" border-color: {T['border-subtle']}; }}"
+                f"{selector}::menu-indicator {{ image: none; }}")
     return (f"{selector} {{ background: {c['surface']}; color: {c['ink']}; font-weight: {weight};"
             f" border: 1px solid {c['border_strong']}; border-radius: 4px; padding: {inner};"
-            f" font-size: {size}px; }}"
+            f" font-size: {_fonts.scaled(size)}px; }}"
             f"{selector}:hover {{ background: {c['surface_hover']}; }}"
             f"{selector}:checked {{ background: {c['primary_tint']}; color: {c['primary_ink']};"
             f" border-color: {c['primary_border']}; }}"
@@ -1113,7 +1176,9 @@ def empty_state(text: str) -> QLabel:
     label = QLabel(text)
     label.setWordWrap(True)
     label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-style: italic; padding: 12px;")
+    label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-style: italic; padding: 12px;"
+                        if not _fonts.theme.is_nocturne() else
+                        f"color: {T['text-soft']}; padding: 12px;")       # N.3
     return label
 
 

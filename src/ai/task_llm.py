@@ -137,6 +137,16 @@ def _default_chain(task: str):
     model (unless that is the task itself), else the default model. A
     task server that doesn't answer falls back to this (V.6)."""
     def build():
+        if task != "every_task":                  # L.8: Every task first
+            try:
+                from src.config.creativeos_config import EVERY_TASK_KEY, get_creativeos_config
+                spec = (get_creativeos_config().get(EVERY_TASK_KEY, "") or "").strip()
+                if spec:
+                    llm = build_llm_from_spec(spec, task="every_task")
+                    if llm is not None:
+                        return llm
+            except Exception:
+                pass
         if task != "general":
             try:
                 from src.config.creativeos_config import get_creativeos_config
@@ -192,7 +202,8 @@ def build_task_llm_override(task: str, fallback=None) -> Optional["LLMClient"]:
         from src.ai import task_server
         # The notice names the task whose setting holds the server (L.1):
         # General's server, reached through an empty task, is General's.
-        holder = "general" if (res or {}).get("source") == "general" else task
+        holder = {"general": "general", "every": "every_task"}.get(
+            (res or {}).get("source"), task)                          # L.8: Every task's
         return task_server.build(spec, holder, fallback or _default_chain(holder))
     return None
 

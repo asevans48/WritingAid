@@ -42,6 +42,34 @@ CLEANED = [
     "src/ui/test_history_widgets.py", "src/ui/model_hub_window.py",
     "src/ui/model_picker_widget.py", "src/ui/chat_widget.py", "src/ui/revision_dialog.py",
     "src/ui/fold_log.py",
+    # N.1 (30 November 2026): every colour from the theme's tokens (src/ui/theme.py).
+    "src/ui/styles.py", "src/ui/ui_kit.py", "src/ui/main_window.py", "src/ui/theme_menu.py",
+    "src/utils/style_checks.py",
+    # N.2: the three windows whose fit it fixed.
+    "src/ui/export_summary_dialog.py", "src/ui/import_guide_dialog.py",
+    "src/ui/video_studio/group_preview_window.py",
+    "src/ui/ui_parts.py",                            # N.3
+    # N.4, first session: the strip, the tree, the Planner, the launcher, the
+    # editor's marks and hover card, and the files whose greys were the last.
+    "src/ui/outline_panel.py", "src/ui/manuscript_tree.py", "src/ui/creative_os_launcher.py",
+    "src/ui/enhanced_text_editor.py", "src/ui/world_word_dialog.py", "src/ui/export_audio_dialog.py",
+    "src/ui/kind_checks_row.py", "src/ui/ai_debug_panel.py", "src/ui/project_kind_row.py",
+    "src/ui/story_planning_widget.py", "src/ui/new_project_box.py", "src/ui/attributions_tab.py",
+    "src/ui/creativeos_settings_dialog.py", "src/ui/prose_profile_widget.py",
+    "src/ui/consistency_dialog.py", "src/ui/rewrite_chat_panel.py", "src/ui/chapter_stage_ui.py",
+    "src/ui/json_import_dialog.py", "src/ui/bulk_cut_chapters_dialog.py",
+    "src/ui/project_checkpoints_dialog.py", "src/ui/overdescription_panel.py",
+    # N.4, second session: every file but the six holding data (test_hand_colours).
+    "src/ui/rating_bar.py", "src/ui/rephrase_dialog.py", "src/ui/passage_critique_dialog.py",
+    "src/ui/knowledge_settings_widget.py", "src/ui/context_preview_dialog.py",
+    "src/ui/planner_outline.py", "src/ui/prose_profile_chapter.py", "src/ui/source_links_ui.py",
+    "src/ui/claims_ui.py", "src/ui/script_marks_ui.py", "src/ui/annotation_list_dialog.py",
+    # N.7 and N.12
+    "src/ui/side_look.py", "src/ui/feedback_sources.py", "src/ui/companion_views.py",
+    "src/ui/revise_look.py", "src/ui/prose_profile_widget.py", "src/ui/attributions_tab.py",
+    "src/ui/story_look.py", "src/ui/studio_look.py", "src/ui/window_look.py",
+    "src/ui/prose_profile_page.py", "src/ui/prose_radar.py",
+    "src/ui/icons.py",
 ] + [f"src/ui/video_studio/{n}.py" for n in (
     "audio_editor_dialog", "chapter_deck_editor", "chapter_deck_export_dialog",
     "chapter_prose_window", "chapter_text_picker", "group_preview_window", "hop_manager_dialog",
@@ -186,3 +214,39 @@ def test_each_story_and_studio_screen_has_one_coloured_button(app, screen, main)
     else:
         assert coloured == [main], coloured
     w.deleteLater()
+
+
+# N.13: every file in src/ui is under the guard. These keep colour values,
+# each for its reason: a stored colour's default, or a colour that is the
+# writer's data (it is drawn as it is), or a part drawn the same in both
+# themes on purpose.
+COLOUR_ALLOWED = {
+    "src/ui/theme.py": "the tokens themselves",
+    "src/ui/worldbuilding/enhanced_map_canvas.py":
+        "a map's terrain, border and pen colours: the writer's data and their defaults",
+    "src/ui/worldbuilding/map_settings_dialog.py":
+        "the colours offered for a map's terrain and grid: stored with the map",
+    "src/ui/video_studio/slide_canvas.py":
+        "a slide's own text, box and background colours: stored with the slide",
+    "src/ui/video_studio/card_editor_dialog.py":
+        "a title card's colours, typed by the writer: stored with the card",
+    "src/ui/video_studio/group_editor_dialog.py":
+        "a new title card's starting colours: stored with the card",
+    "src/ui/video_studio/group_timeline_widget.py":
+        "the group timeline is drawn dark in both themes, as it always was, and its "
+        "clips' colours are a lane's data (N.13 finding: it could take the tokens later)",
+}
+
+
+def test_every_ui_file_is_under_the_guard():
+    found = []
+    for path in sorted((ROOT / "src/ui").rglob("*.py")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel in COLOUR_ALLOWED:
+            continue
+        for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if HEX.search(line):
+                found.append(f"{rel}:{i}: {line.strip()}")
+    assert not found, "use the theme's tokens (src/ui/styles.T):\n" + "\n".join(found[:20])
+    for rel in COLOUR_ALLOWED:
+        assert (ROOT / rel).exists(), rel

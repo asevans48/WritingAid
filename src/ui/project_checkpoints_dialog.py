@@ -24,6 +24,8 @@ from PyQt6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QHeaderView, QAbstractItemView,
     QInputDialog, QMessageBox, QFrame,
 )
+from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 def _human_bytes(n: int) -> str:
@@ -86,14 +88,14 @@ class ProjectCheckpointsDialog(QDialog):
             f"(auto)\" checkpoint is created first so you can "
             f"undo the restore.")
         intro.setWordWrap(True)
-        intro.setStyleSheet("color:#374151;font-size:12px;padding:6px;")
+        intro.setStyleSheet(f"color:{T['text-body-strong']};font-size:12px;padding:6px;")
         outer.addWidget(intro)
 
         # Status / count strip.
         self._status_label = QLabel("")
         self._status_label.setStyleSheet(
-            "background:#f3f4f6;border-radius:4px;padding:6px 10px;"
-            "color:#374151;font-size:11px;")
+            f"background:{COLORS['surface_muted']};border-radius:4px;padding:6px 10px;"
+            f"color:{T['text-body-strong']};font-size:11px;")
         outer.addWidget(self._status_label)
 
         # Checkpoint table.
@@ -122,9 +124,9 @@ class ProjectCheckpointsDialog(QDialog):
         actions = QHBoxLayout()
         self._create_btn = QPushButton("➕ Create checkpoint…")
         self._create_btn.setStyleSheet(
-            "QPushButton { background-color:#2563eb;color:white;"
+            f"QPushButton {{ background-color:{T['info-fill-hover']};color:{T['on-primary']};"
             " padding:6px 14px;border-radius:5px;font-weight:bold; }"
-            "QPushButton:hover { background-color:#1d4ed8; }")
+            f"QPushButton:hover {{ background-color:{T['info-fill-press']}; }}")
         self._create_btn.clicked.connect(self._on_create)
         actions.addWidget(self._create_btn)
 
@@ -135,17 +137,17 @@ class ProjectCheckpointsDialog(QDialog):
         actions.addStretch()
 
         self._delete_btn = QPushButton("🗑 Delete selected")
-        self._delete_btn.setStyleSheet("color:#b91c1c;")
+        self._delete_btn.setStyleSheet(f"color:{T['error-text-strong']};")
         self._delete_btn.setEnabled(False)
         self._delete_btn.clicked.connect(self._on_delete)
         actions.addWidget(self._delete_btn)
 
         self._restore_btn = QPushButton("↺ Restore selected")
         self._restore_btn.setStyleSheet(
-            "QPushButton { background-color:#dc2626;color:white;"
+            f"QPushButton {{ background-color:{T['remove-fill']};color:{T['on-primary']};"
             " padding:6px 14px;border-radius:5px;font-weight:bold; }"
-            "QPushButton:hover { background-color:#b91c1c; }"
-            "QPushButton:disabled { background-color:#fca5a5; }")
+            f"QPushButton:hover {{ background-color:{T['remove-fill-press']}; }}"
+            f"QPushButton:disabled {{ background-color:{T['remove-fill-faint']}; }}")
         self._restore_btn.setEnabled(False)
         self._restore_btn.clicked.connect(self._on_restore)
         actions.addWidget(self._restore_btn)

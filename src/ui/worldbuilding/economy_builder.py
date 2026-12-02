@@ -18,6 +18,7 @@ from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import CHART_COLOURS, PALETTE, main_button  # one look (D.8)
 from src.ui.ui_kit import confirm_delete
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 class TradeRouteGraph(QWidget):
@@ -31,7 +32,7 @@ class TradeRouteGraph(QWidget):
         self.economy_positions: Dict[str, Tuple[float, float]] = {}
         self.setMinimumHeight(400)
         self.setMinimumWidth(500)
-        self.setStyleSheet(f"background-color: white; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
+        self.setStyleSheet(f"background-color: {T['field']}; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
 
     def set_data(self, economies: List[Economy], factions: List[Faction]):
         """Set economies and factions to display."""
@@ -230,7 +231,7 @@ class TradeRouteGraphDialog(QDialog):
         legend_layout.addWidget(import_label)
 
         embargo_label = QLabel("- - Embargo")
-        embargo_label.setStyleSheet(f"color: {PALETTE['error']}; font-weight: bold;")
+        embargo_label.setStyleSheet(f"color: {T['error-words']}; font-weight: bold;")
         legend_layout.addWidget(embargo_label)
 
         legend_layout.addStretch()

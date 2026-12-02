@@ -10,6 +10,8 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 
 from src.models.project import WriterProject
+from src.ui import fonts
+from src.ui.styles import COLORS, T   # the theme's tokens (N.2)
 from src.export.summary_exporter import (
     SummaryExporter, ProjectSummarizer, SummarizationMethod, ExportResult
 )
@@ -70,7 +72,7 @@ class ExportSummaryDialog(QDialog):
     def _init_ui(self):
         """Initialize the UI."""
         self.setWindowTitle("Export Project Summary")
-        self.setMinimumWidth(600)
+        self.setMinimumWidth(fonts.widen(600))   # grows with Nocturne's larger text (N.2)
         self.setMinimumHeight(500)
 
         layout = QVBoxLayout(self)
@@ -84,7 +86,7 @@ class ExportSummaryDialog(QDialog):
             "Optionally use AI or ML to condense content."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #6b7280; margin-bottom: 10px;")
+        desc.setStyleSheet(f"color: {COLORS['ink_faint']}; margin-bottom: 10px;")
         layout.addWidget(desc)
 
         # Scroll area for options
@@ -169,13 +171,13 @@ class ExportSummaryDialog(QDialog):
 
         # Info about summarization
         info_frame = QFrame()
-        info_frame.setStyleSheet("""
-            QFrame {
-                background-color: #f0f9ff;
-                border: 1px solid #bae6fd;
+        info_frame.setStyleSheet(f"""
+            QFrame {{
+                background-color: {COLORS['info_tint']};
+                border: 1px solid {T['info-edge']};
                 border-radius: 6px;
                 padding: 10px;
-            }
+            }}
         """)
         info_layout = QVBoxLayout(info_frame)
         info_label = QLabel(
@@ -228,20 +230,20 @@ class ExportSummaryDialog(QDialog):
 
         self.export_btn = QPushButton("Export Summary...")
         self.export_btn.clicked.connect(self._start_export)
-        self.export_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #6366f1;
-                color: white;
+        self.export_btn.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {T['primary-fill']};
+                color: {T['on-primary']};
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: bold;
-            }
-            QPushButton:hover {
-                background-color: #4f46e5;
-            }
-            QPushButton:disabled {
-                background-color: #9ca3af;
-            }
+            }}
+            QPushButton:hover {{
+                background-color: {T['primary-fill-hover']};
+            }}
+            QPushButton:disabled {{
+                background-color: {COLORS['ink_disabled']};
+            }}
         """)
         button_layout.addWidget(self.export_btn)
 
@@ -266,22 +268,22 @@ class ExportSummaryDialog(QDialog):
                 or task_model.is_set("general"))           # L.1
             if configured:
                 self.ai_status_label.setText("✅ Configured")
-                self.ai_status_label.setStyleSheet("color: #059669;")
+                self.ai_status_label.setStyleSheet(f"color: {COLORS['success_ink']};")
             else:
                 self.ai_status_label.setText("⚠️ No API key")
-                self.ai_status_label.setStyleSheet("color: #d97706;")
+                self.ai_status_label.setStyleSheet(f"color: {T['caution-text']};")
         except:
             self.ai_status_label.setText("⚠️ Not available")
-            self.ai_status_label.setStyleSheet("color: #d97706;")
+            self.ai_status_label.setStyleSheet(f"color: {T['caution-text']};")
 
     def _update_ml_status(self):
         """Update ML model availability status."""
         try:
             self.ml_status_label.setText("✅ Available")
-            self.ml_status_label.setStyleSheet("color: #059669;")
+            self.ml_status_label.setStyleSheet(f"color: {COLORS['success_ink']};")
         except ImportError:
             self.ml_status_label.setText("⚠️ Install: pip install transformers torch")
-            self.ml_status_label.setStyleSheet("color: #d97706;")
+            self.ml_status_label.setStyleSheet(f"color: {T['caution-text']};")
 
     def _on_summary_method_changed(self, button):
         """Handle summary method change."""

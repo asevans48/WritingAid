@@ -27,6 +27,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from src.utils.claim_checks import KIND
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 LINK = "Link a source…"
 NOT_A_CLAIM = "Not a claim"
@@ -80,7 +81,7 @@ def add_to_card(card: Any, actions: Any, error: Any) -> None:
         head = card._layout.itemAt(0).widget() if card._layout.count() else None
         if isinstance(head, QLabel):
             import html
-            colour = card.COLORS.get("style", "#374151")
+            colour = card.COLORS.get("style", T["text-body-strong"])
             head.setText(f"<span style='color:{colour}; font-weight:bold'>Unsourced claim</span>"
                          f" · <b>{html.escape(error.word[:60])}</b>")
         row = QHBoxLayout()

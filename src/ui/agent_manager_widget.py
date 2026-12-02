@@ -228,6 +228,8 @@ class AgentManagerWidget(QWidget):
 
         publishing_group.setLayout(publishing_layout)
         layout.addWidget(publishing_group)
+        from src.ui import studio_look; studio_look.publishing_page(        # N.10
+            self, header, publishing_group, route_row, publish_kindle_button, publish_bn_button)
 
     def _add_agent(self):
         """Add new agent contact."""

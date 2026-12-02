@@ -97,6 +97,10 @@ def detect_intent(message: str) -> Optional[Dict[str, str]]:
     prose = prose_chat.detect(text)
     if prose is not None:
         return prose
+    from src.ai import world_check                  # W.1: "check the story against the world"
+    world = world_check.detect(text)
+    if world is not None:
+        return world
     if _CONTINUITY_RX.search(text):
         return {"kind": "critique", "scope": "continuity"}
     if any(rx.search(text) for rx in _CRITIQUE_RX):

@@ -922,6 +922,7 @@ class GraderWidget(QWidget):
         layout.addWidget(results_group)
 
         layout.addStretch()
+        from src.ui import revise_look; revise_look.critique_page(self, header, description)  # N.8
         scroll.setWidget(container)
 
         # Main layout
@@ -2036,7 +2037,7 @@ class GraderWidget(QWidget):
                     + (f" — <i>{self._escape_html(ci.suggestion)}</i>" if ci.suggestion else "")
                     + "</li>")
             lines.append("</ul></div>")
-        return "\n".join(lines)
+        from src.ui import revise_look; return revise_look.report_html("\n".join(lines))  # N.8c
 
     def _format_report_tab_html(
         self,
@@ -2054,7 +2055,7 @@ class GraderWidget(QWidget):
         from src.ui.analysis_menu import tab_links; lines.append(tab_links(rt))   # D.5
         for s in sections:
             lines.append(self._format_section_html(s))
-        return "\n".join(lines)
+        from src.ui import revise_look; return revise_look.report_html("\n".join(lines))  # N.8c
 
     _RATE_LABELS = (("excellent", "★ excellent"), ("good", "good"),
                     ("poor", "poor"), ("bad", "bad"))

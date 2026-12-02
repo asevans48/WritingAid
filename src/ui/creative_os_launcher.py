@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
 from src.config.creativeos_config import (
     CreativeOSTool, default_tools, get_creativeos_config,
 )
+from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
 
 
 class _ToolTile(QFrame):
@@ -40,9 +41,9 @@ class _ToolTile(QFrame):
         self.setCursor(Qt.CursorShape.PointingHandCursor
                        if tool.available else Qt.CursorShape.ForbiddenCursor)
 
-        bg = "#ffffff" if tool.available else "#f3f4f6"
-        hover_bg = "#eef2ff" if tool.available else "#f3f4f6"
-        border = "#e5e7eb"
+        bg = f"{COLORS['surface']}" if tool.available else f"{COLORS['surface_muted']}"
+        hover_bg = f"{COLORS['primary_tint']}" if tool.available else f"{COLORS['surface_muted']}"
+        border = f"{COLORS['border']}"
         self.setStyleSheet(f"""
             QFrame#toolTile {{
                 background-color: {bg};
@@ -51,7 +52,7 @@ class _ToolTile(QFrame):
             }}
             QFrame#toolTile:hover {{
                 background-color: {hover_bg};
-                border: 1px solid #6366f1;
+                border: 1px solid {COLORS['primary']};
             }}
         """)
 
@@ -75,15 +76,15 @@ class _ToolTile(QFrame):
         desc = QLabel(tool.description)
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #6b7280; font-size: 11px;")
+        desc.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
         layout.addWidget(desc)
 
         if not tool.available:
             badge = QLabel("Coming Soon")
             badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
             badge.setStyleSheet(
-                "color: #9ca3af; font-size: 10px; font-weight: 600; "
-                "background-color: #e5e7eb; border-radius: 8px; padding: 2px 8px;")
+                f"color: {T['badge-text']}; font-size: 10px; font-weight: 600; "
+                f"background-color: {COLORS['surface_hover']}; border-radius: 8px; padding: 2px 8px;")
             layout.addWidget(badge)
 
     def mousePressEvent(self, event):
@@ -126,13 +127,14 @@ class CreativeOSLauncher(QMainWindow):
         title_font.setPointSize(28)
         title_font.setBold(True)
         title.setFont(title_font)
-        title.setStyleSheet("color: #1f2937;")
+        title.setStyleSheet(f"color: {COLORS['ink']};")
         header.addWidget(title)
 
         subtitle = QLabel("• Pick a tool to start creating")
-        subtitle.setStyleSheet("color: #6b7280; font-size: 14px; "
+        subtitle.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 14px; "
                                "padding-left: 8px;")
         header.addWidget(subtitle)
+        from src.ui import window_look; window_look.launcher_title(title, subtitle)   # N.11
         header.addStretch()
 
         self.settings_btn = QToolButton()
@@ -157,9 +159,9 @@ class CreativeOSLauncher(QMainWindow):
                 "launcher (\"Ask CreativeOS what to do\"). Until then, click "
                 "a tool below.")
             hint.setStyleSheet(
-                "color: #6b7280; font-size: 12px; font-style: italic; "
-                "background-color: #f9fafb; padding: 10px 14px; "
-                "border-radius: 8px; border: 1px dashed #e5e7eb;")
+                f"color: {COLORS['ink_faint']}; font-size: 12px; font-style: italic; "
+                f"background-color: {COLORS['surface_soft']}; padding: 10px 14px; "
+                f"border-radius: 8px; border: 1px dashed {COLORS['border']};")
             hint.setWordWrap(True)
             outer.addWidget(hint)
 
@@ -187,12 +189,12 @@ class CreativeOSLauncher(QMainWindow):
 
     def _build_ask_panel(self) -> QWidget:
         panel = QFrame()
-        panel.setStyleSheet("""
-            QFrame {
-                background-color: #f0f9ff;
-                border: 1px solid #bae6fd;
+        panel.setStyleSheet(f"""
+            QFrame {{
+                background-color: {COLORS['info_tint']};
+                border: 1px solid {T['info-edge']};
                 border-radius: 10px;
-            }
+            }}
         """)
         layout = QHBoxLayout(panel)
         layout.setContentsMargins(14, 10, 14, 10)
@@ -207,16 +209,16 @@ class CreativeOSLauncher(QMainWindow):
             "Ask CreativeOS what you want to do — e.g. \"work on my novel\", "
             "\"draft a marketing email\"…")
         self.ask_input.setStyleSheet(
-            "QLineEdit { background-color: #ffffff; border: 1px solid #93c5fd; "
+            f"QLineEdit {{ background-color: {COLORS['surface']}; border: 1px solid {T['info-edge-strong']}; "
             "border-radius: 6px; padding: 6px 10px; font-size: 13px; }")
         self.ask_input.returnPressed.connect(self._ask_submitted)
         layout.addWidget(self.ask_input, stretch=1)
 
         self.ask_btn = QPushButton("Go")
         self.ask_btn.setStyleSheet(
-            "QPushButton { background-color: #3b82f6; color: white; "
+            f"QPushButton {{ background-color: {T['info-fill']}; color: {T['on-primary']}; "
             "border: none; border-radius: 6px; padding: 6px 16px; }"
-            "QPushButton:hover { background-color: #2563eb; }")
+            f"QPushButton:hover {{ background-color: {T['info-fill-hover']}; }}")
         self.ask_btn.clicked.connect(self._ask_submitted)
         layout.addWidget(self.ask_btn)
 

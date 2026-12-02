@@ -469,6 +469,10 @@ def test_a_models_reading_is_drawn_kept_and_scored_once(app, tmp_path, monkeypat
         tests_cards.on_link(panel, f"setupsgo:{res['_id']}:{pay}:earlier")
         assert "Open that chapter in Write to see it: “Mara found a brass key”" in \
             unescape(panel.tests_label.text())
+        # No main window here: the card's fallback would find one an earlier
+        # test in the same worker left open (found by N.2's parallel run).
+        from src.ui import analysis_menu
+        monkeypatch.setattr(analysis_menu, "main_window_of", lambda _w: None)
         tests_cards.on_link(panel, f"setupsopen:{res['_id']}")
         assert "Setups never paid off is in Revise ▸ Critique: select the whole manuscript's" \
             in unescape(panel.tests_label.text())

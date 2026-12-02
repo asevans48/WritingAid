@@ -29,8 +29,10 @@ file before it stops:
 The writer ticks sections 1 to 3. A session never ticks those for them. A
 session records an answer the writer gives in italics under its item.
 
-**Where things stand** (30 November): the app is the light app described in
-[DESIGN_v2.md](../design/DESIGN_v2.md). Nothing of phase N is built.
+**Where things stand** (1 December): phases 1 and 2 (N.1 to N.7 and N.12) and N.8 are built, not committed. The app
+still opens as the light app described in
+[DESIGN_v2.md](../design/DESIGN_v2.md); View ▸ Theme ▸ Nocturne switches to
+the dark theme at the next start.
 
 - **Round 100** (30 November): **the design pass, planned.** No code
   changed and no test was run. Your twelve mocks of a dark look
@@ -68,9 +70,258 @@ session records an answer the writer gives in italics under its item.
   the pass is four phases and thirteen pieces, as first written. Not
   taken: anything the app does not already have, a hand-drawn title bar,
   and glow. No code changed.
+- **Round 101** (30 November): **N.1, the theme's tokens, with Light
+  kept.** View ▸ Theme ▸ Nocturne / Light, taking effect the next time
+  the app opens. Every colour the app's shared code used now comes from
+  one of two tables in `src/ui/theme.py`: Light holds today's values,
+  checked character for character against a copy taken before, and
+  Nocturne holds DESIGN.md's. In Nocturne the window, menus, tabs,
+  buttons, fields and dialogs are dark; screens that set their own
+  colours still show light patches (the chapters list, the scorecard's
+  cells), which N.4 and the screen pieces fix. Light is unchanged: of
+  1,964 pictures, the 411 that differ from the run before are all ones
+  that differ between two runs of the old code too (times, dates, folder
+  names). The harness draws either theme (`--theme`) and now counts text
+  that is hard to read: 2,419 in Light today, 357 in Nocturne. One
+  decision while building: tints are stored as solid colours, because
+  painted widgets cannot read see-through ones (DESIGN.md corrected).
 
-Tests: 4,439 after round 99 (checked 30 Nov on 4 workers, 4 min 39 s, no
-failures). Round 100 changed no code and ran no tests.
+- **Round 102** (30 November): **N.2, fonts and the type scale.** In
+  Nocturne the interface is in Inter and titles in Plus Jakarta Sans,
+  with figures and small labels in JetBrains Mono (all bundled, free
+  licences, 1.7 MB). On a screen 1440 × 900 or larger it uses the mocks'
+  larger sizes (14 px text, 30 px titles); on a smaller screen or at 150%
+  today's sizes, so everything still fits 1024 × 600. **Your text on the
+  page keeps its font in both themes**: the first drawing showed the new
+  font reaching it, and one rule now keeps it as it was. Three windows no
+  longer fitted with the wider font and were fixed without making text
+  smaller (the Import Guide's copy buttons, the export summary, the Video
+  Studio's preview, whose file name now ends in "…" when long, in Light
+  too: the one change you will see in Light). Light is otherwise
+  unchanged. Found: two tests that passed alone failed in the parallel
+  run because they found a window an earlier test left open; both fixed.
+
+- **Round 103** (30 November): **N.3, the shared parts.** In Nocturne
+  the pieces every screen is made of now look like the mocks: outline
+  buttons with no fill, one violet main button, a rose tint for buttons
+  that delete, fields with a visible edge and a thin violet line when in
+  use, drawn tick boxes and radio buttons, tabs over a thin violet line,
+  dark lists and tables, raised menus, thin scroll bars, section bars as
+  cards with small monospaced titles. Every button and field is the size
+  it was. Four new parts are ready for the screen pieces (a segmented
+  choice, a figure tile, a screen heading, a progress line). Found: a font
+  set in code loses to the app's style sheet, so N.2's small capitals had
+  come out in the ordinary font; fixed. Tried and not kept: a shadow under
+  menus. One screen looks worse for now: the Planner's beat cards, whose
+  small buttons are light on their own pale tints until N.4.
+
+- **Round 104** (30 November – 1 December): **N.4, first session: the
+  colours screens wrote by hand.** In Nocturne the white strip beside your
+  text is gone, the chapters tree is dark, the Planner's beat cards are
+  dark, the launcher is dark, and the card over a flagged word is dark;
+  flagged words keep their colours on a dark wash. Hard-to-read text in
+  Nocturne fell from 328 places on 148 screens to 13 on 8. Light is
+  unchanged. Left for the next session: 168 colours still written by hand,
+  most in the Video Studio (many of them a slide's own content).
+
+- **Round 105** (1 December): **N.4 finished; phase 1 is complete.** In
+  Nocturne every screen now reads: the last hand-coloured buttons, labels
+  and boxes follow the theme, and hard-to-read text fell to one place, a
+  colour swatch whose fill is the colour you choose. A picture run now
+  fails if Nocturne has any other. Tooltips are floating cards, as you
+  asked. Your answers of 1 December are written into the plan: a white
+  page with rounded corners in both themes (N.6), icons in both themes
+  and sooner (N.12 now comes right after N.6).
+
+- **Round 106** (1 December): **N.5, the window.** In Nocturne the
+  chapters list has a card at its top with your project's name and size,
+  its counts and the line under the page are in figures, and your daily
+  goal's bar sits at its foot when a goal is set. On a window 1280 px wide
+  or more the same list now sits beside Story, Revise, Publish and Studio
+  too: choose a chapter there and the side panel follows; double-click to
+  go to Write. Light is unchanged.
+
+- **Round 107** (1 December): **N.6, the page.** As you asked, the page
+  is a white sheet with black text and rounded corners in Nocturne, and
+  Light's page has the same rounded corners (nothing else changed in
+  Light). In Nocturne the note margin sits inside the sheet, the text is
+  a centred column on a wide window, flags and highlights keep their
+  paper colours, one line above the page names the manuscript and the
+  chapter, and the ribbon's tools sit on the same row as its tabs.
+
+- **Round 108** (1 December): **N.12, the icons.** As you asked, in both
+  themes and before the other screens: every emoji on a button, label,
+  tab, menu or tree row now draws as a line icon from the mocks' own set
+  (Material Symbols Outlined), in the colour of the words beside it (✨
+  Improve shows the `auto_awesome` sparkle, 🗑 Delete a bin outline, 🤖 a
+  robot outline). The words themselves did not change: the app draws the
+  emoji with a small bundled icon font, so nothing saved, exported or
+  sent to a model is different. Arrows and signs such as ▸ ▾ ✓ ✕ stay
+  text; the red, yellow and green status circles keep their colour;
+  emoji you type in a chapter stay in colour.
+
+- **Round 109** (1 December): **N.7, the side panel and Improve. Phase 2
+  is complete.** In Nocturne the Companion's "This chapter · Whole book ·
+  Results" is one segmented control across the panel; Chat's messages are
+  blocks (yours on violet, the assistant's on a card) and its Mode box,
+  prompt box and small buttons are dark fields instead of white boxes;
+  each Feedback note is a card; the Planner's outline box lost its orange
+  edges, and the Chapter Arc is drawn in violet; in the Improve window,
+  the Next fix card and the revision window, removed words are struck
+  through on a rose wash and added words sit on a green one. Nothing
+  moved and no word changed; Light is unchanged.
+
+- **Round 110** (1 December): **your answers to the phase 2 questions.**
+  The icons are larger, 1.4 times the text as in the mocks (they were
+  1.15), in both themes; rows keep their height. The Chapter Arc's stage
+  labels (Expo, Rise, Climax, Fall, End) now sit whole under the arc
+  instead of half below the box's edge, in both themes. Emoji you type
+  stay in colour, and a section bar's count stays after its title, as
+  you chose. Also found and fixed: the two Quotes tests that failed in
+  round 109's first full run failed again. The Quotes view, the
+  fact-check sheet and Right of reply take the open chapter's unsaved
+  words from any open main window, even one of another project, when
+  its chapter has the same id. They now take them only from a window of
+  the same project. In the app this could have shown another open
+  book's quotations; in the tests a window left by an earlier test did.
+
+- **Round 111** (1 December): **N.8, Revise, in Nocturne.** The
+  Critique's scorecard: each cell a small chip in its state's colour with
+  the figure, a dash where nothing was checked, each column's stage in
+  small capitals in its colour over the check's name; the headline, the
+  stage ribbon (the stages shown are chips) and the table each in a card,
+  with a thin bar of ready / needs work / problem over a legend of dots.
+  "Detailed critique"'s three groups sit side by side on a wide window.
+  The Critique, Prose Profile and Attributions have large titles; Prose
+  Profile's targets and "This chapter" sit side by side; Attributions'
+  list and preview sit right under the filter (they were spread down the
+  screen). Nothing moved off its screen, no word changed; Light is
+  unchanged.
+
+- **Round 112** (1 December): **L.8, local models, as you asked.** The
+  Local Models Hub (from the launcher) has ➕ Add for a HuggingFace id or
+  link, or a server's address; ⬇ Download and ⏹ Stop with a bar and an On
+  disk column; and a Servers box. Write's Settings ▸ Per-Task Models has
+  Every task as its first row (a task's own row still wins), and every
+  task's list holds the saved servers and says which models are not
+  downloaded yet. Nothing was downloaded or sent to a server in testing.
+
+- **Round 113** (1 December): **the grey strip behind the tabs, as you
+  asked.** On a Mac, Write · Story · Revise · Publish · Studio (and every
+  other row of tabs) sat on a grey band that macOS draws under a tab bar.
+  In Nocturne the tab bars now draw no band of their own, so the tabs sit
+  on the dark window. Drawn with the macOS style to check (the harness
+  draws without it, which is why its pictures never showed the band).
+  Light is unchanged.
+
+- **Round 114** (1 December): **N.8b, Revise closer to the mocks, as you
+  asked** (labels allowed: README decision 27). The Critique: "REVISE /
+  CRITIQUE" over the title, Check the book with the model… and Check
+  readiness at the title's right, the verdict on one line in its colour,
+  the scan note in an inset box, taller rows, "Detailed critique" as a
+  card with its groups numbered 1 to 3, and "No critique run yet" as a
+  centred card. Prose Profile: the targets at the left and a card of
+  Kind, Checks, Length and Voice at the right. Attributions: the filter
+  in a card. Also fixed: in a podcast (or any project whose set-up is
+  wide) the Critique ran off the right of the window at 1440 px; it now
+  stacks the set-up's groups instead. Light is unchanged.
+
+- **Round 115** (1 December): **N.9, Story, as close to its mocks as the
+  app can get** (decision 27). Plot: "STORY / PLOT" over the title; Main
+  Plot Summary and Freytag's Pyramid as cards; the chart with each act in
+  its own colour, the line shaded through them, a dot at each turning
+  point and the stage names on small plates; the six tabs as pills; each
+  act under "● ACT I · 2 events" with its events as cards two across and
+  a dashed "+ Add event to Act I" card. Characters: the title at the top
+  of the list, each name with its role under it. World: its heading, and
+  the faction list no longer a large white box. Every card's title now
+  sits inside the card in white, as the mocks draw it, on every screen.
+  Light is unchanged.
+
+- **Round 116** (1 December): **N.10, Publish and Studio.** Publishing:
+  "PUBLISH / PUBLISHING" over the title, the list of agents and packages
+  as cards, the two Publish to… buttons side by side; and a fix in both
+  themes: in a narrow window "Your details for the title page" now goes
+  under the route instead of running off the screen (the narrow Name and
+  Pen name fields). Visuals: the settings at the left, the picture and
+  the gallery at the right. Video Studio: its tools on one card, a
+  quieter grid. The Video Studio keeps its board of cards (question
+  N.10 (a)).
+
+- **Round 117** (1 December): **N.8c, the Critique's reports, as you
+  asked.** After Run Critique, the Summary and each report's tab show
+  each chapter as a card, the model's narrative in an inset with a
+  violet bar, the headings in small capitals, and Strengths, Major issues
+  and Minor issues in green, rose and amber. The words and every link
+  (the ratings, 👍 👎, ＋ Add to World…) are as they were.
+
+- **Round 118** (1 December): **N.11, Settings and the other windows.**
+  Settings' list of pages as the mock: no box round it, the chosen page
+  on a violet tint with a violet edge (it was a solid violet bar). The
+  launcher's "CreativeOS" as a large title. The character interview's
+  replies were white bubbles with light words in Nocturne; they are dark
+  cards now. Every other window (New Project, the Training Studio, the
+  Models Hub, imports, exports, checkpoints) was looked at and already
+  takes the look. **Phase 3 is complete.**
+
+- **Round 119** (2 December): **N.14, Prose Profile as the mock, as you
+  asked.** Four figures across the top (Target, Measured, On target as
+  "4 of 6" measures, Voice); Project and scope and Project Targets at the
+  left, with suggestion chips under Tone, Style and the new Point of
+  view, and two more new fields, Comparable authors and Do not write
+  (your rules, as chips). At the right: This chapter with a radar of its
+  measures, Against your voice (the chapter beside your whole
+  manuscript) and Notes on this chapter (do-not-write words found, and
+  the scorecard's open issues). The new fields go to Rephrase, Improve,
+  the chat and the Critique with the rest of the profile, and are saved
+  only once you type in them. In both themes.
+
+- **Round 120** (2 December): **N.13, the sweep; the app now opens in
+  Nocturne**, as you agreed. An install that never chose a theme opens in
+  Nocturne and says once in the status bar: "This is the new look. View ▸
+  Theme ▸ Light brings back the old one." A theme you chose in View ▸
+  Theme is kept. Every file of the interface is now under the colour
+  guard; six keep colours for a named reason (a map's and a slide's own
+  colours, which are your data, and the Video Studio's group timeline,
+  drawn dark in both themes as before). Each mocked screen was set beside
+  its mock can be made with `scripts/mock_pairs.py`. **Not finished:**
+  the written list of each screen's differences from its mock, new
+  Nocturne pictures in `docs/design/screens/`, and the safety check on
+  your own projects (I found none on this computer to run it on).
+
+- **Round 121** (2 December): **W.1, the world check in the chat**, as you
+  asked. Type "check the story against the worldbuilding" (or click it in
+  Worldbuilding mode): first what needs no model (names with no record, a
+  character dead and then seen, a faction's capital or leader that names
+  nothing), then the Worldbuilding model reads each record beside the
+  passages that name it. Each discrepancy is a card: Fix the record (with
+  Undo), Fix the text, It's intended, Talk it through. Nothing changes
+  without your click.
+
+- **Planned, 2 December: A.1, the chat's agents and the rebuilt screens**
+  (your request). Part 1 is a rule of every rebuild: what the chat can
+  create or change today (characters, world elements, plot events,
+  subplots, the outline) must show at once on the new screens, with your
+  selection kept, proved by one table of tests. Part 2 adds what the
+  chat cannot do yet: set the Prose Profile's targets and do-not-write
+  rules, add and change Video Studio scenes, change the chapter's plan,
+  and remove an element (it asks first). Not built.
+
+- **Planned, 2 December: N.16, Characters and World as the mocks**
+  (your request): Characters with a search box, picture thumbnails, a
+  header strip and a jump row; World keeping its Section dropdown (with
+  counts), elements as cards, and the chosen one shown beside the list.
+  Not built: it follows N.15.
+
+- **Planned, 2 December: N.15, the Video Studio as the mock**, compact,
+  with your short scene cards kept and the board as a second view
+  (your request). Not built: it is the next piece.
+
+Tests: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+first run had two failures in `tests/test_quote_ledger.py`, passing alone,
+in six group runs and in the second full run, which passed in full; see
+N.7's Outcome). Before: 4,629 after round 108.
+
 
 ## The four phases
 
@@ -81,9 +332,9 @@ section 2.
 | Phase | Pieces | What it does | What you see at the end |
 |---|---|---|---|
 | **1. Foundation** | N.1 to N.4 | The two themes and the switch between them; the fonts and the two sets of sizes; the shared parts (buttons, fields, tabs, cards); every hand-written colour moved onto the theme | Choose Nocturne and every screen is dark and readable, though not yet arranged like the mocks. Light is unchanged |
-| **2. The writing desk** | N.5 to N.7 | The window's frame and the chapters list, on every screen where there is room; the page, the ribbon, the flags and the hover card; the side panel's four tabs and the Improve window | Write looks like the mock and is arranged like it, with everything it has today |
+| **2. The writing desk** | N.5, N.6, N.12, N.7 | The window's frame and the chapters list, on every screen where there is room; the page, the ribbon, the flags and the hover card; the line icons, in both themes (N.12); the side panel's four tabs and the Improve window | Write looks like the mock and is arranged like it, with everything it has today |
 | **3. The other screens** | N.8 to N.11 | Revise, Story, Publish and Studio, then Settings and every remaining window, each laid out as its mock with the project's pictures in place | Every screen and box in the app is in the new look and arrangement |
-| **4. Finish** | N.12, N.13 | Line icons in place of emoji; the last sweep; a side-by-side comparison with the mocks; Nocturne becomes what the app opens in | A fresh start of the app is Nocturne; Light is one menu entry away |
+| **4. Finish** | N.13 | The last sweep; a side-by-side comparison with the mocks; Nocturne becomes what the app opens in | A fresh start of the app is Nocturne; Light is one menu entry away |
 
 Throughout phases 1 to 3 the app still opens in Light. You switch to
 Nocturne (View ▸ Theme, then reopen) to try what a piece built.
@@ -159,6 +410,15 @@ still be there.
 - [ ] Export a chapter and open the print preview: black on white, as
       before.
 
+**Icons (N.12, moved here on 1 Dec)**
+- [ ] Every button that had an emoji has an icon and the same words, in
+      both themes.
+- [ ] The icons are the mocks' own (the same glyph for the same job) and
+      look the same weight as the text beside them.
+- [ ] In Light too: the same icons, in Light's text colours; nothing
+      else in Light changed.
+- [ ] Type an emoji in a chapter: it still shows in colour on the page.
+
 **The side panel and Improve (N.7)**
 - [ ] Planner, Feedback, Companion, Chat: all four tabs, on every screen.
 - [ ] Companion: This chapter / Whole book / Results as one segmented
@@ -166,58 +426,83 @@ still be there.
       "Find the next fixes" the one violet button.
 - [ ] A Next fix card shows the before and after with added text on green
       and removed text struck through on rose.
-- [ ] Chat: your messages and the assistant's are separate blocks; the
-      box grows as you type; Send works.
+- [ ] Chat: your messages and the assistant's are separate blocks (square
+      corners: Qt's text cannot round them); the Mode box and the prompt
+      box are dark; the box grows as you type; Send works.
+- [ ] Planner: the outline box has no orange edge; the Chapter Arc is
+      violet.
+- [ ] Planner: the Chapter Arc's labels (Expo, Rise, Climax, Fall, End)
+      can be read whole under the arc, in both themes (round 110).
+- [ ] The icons are larger (1.4 times the text, round 110) and no row or
+      button looks taller or cut because of them.
+- [ ] Feedback: each note is a card.
 - [ ] Improve: the four tabs, the versions with their voice match, "Your
       version", the rating row, Close and ✔ Accept.
 
 ### Phase 3. The other screens
 
 **Revise (N.8)**
-- [ ] The scorecard reads at a glance: one coloured band per stage over
-      its columns, cells as small coloured chips, a dash where nothing
+- [ ] The scorecard reads at a glance: over each column its stage in
+      small capitals in the stage's colour (as the mock; see N.8 (a)),
+      cells as small coloured chips with the figure, a dash where nothing
       was checked.
-- [ ] Under it, the bar of ready / needs work / problem and the legend.
-- [ ] Top to bottom the Critique reads: the headline, the stage ribbon,
-      the scorecard, the hint, "Detailed critique" (scope, reports and
-      the model side by side on a wide window, with Run Critique in the
-      third), then the report.
-- [ ] Prose Profile and Attributions: a row of figures in tiles under
-      the title, then two columns of cards.
+- [ ] Under it, a thin bar of ready / needs work / problem, then the
+      legend with dots.
+- [ ] Top to bottom the Critique reads: the large title, a card with
+      "Path to publish", Check readiness and the verdict, the stage
+      ribbon in a card (the stages shown are coloured chips), the
+      scorecard's card, the hint, "Detailed critique" (scope, reports and
+      writing context side by side on a window 1200 wide or more), Run
+      Critique, then the report.
+- [ ] Prose Profile: "REVISE / PROSE PROFILE" over the large title; the
+      targets at the left; at the right a card of Kind, Checks, Length and
+      Voice, and "This chapter" under it with a chapter open (round 114).
+- [ ] The Critique (round 114): the two Check buttons at the title's
+      right; the verdict on one line; "Detailed critique" opens as one
+      card with "1. SCOPE", "2. REPORTS TO RUN", "3. WRITING CONTEXT";
+      before any run, "No critique run yet" sits as a centred card; in a
+      podcast project nothing runs off the right edge.
+- [ ] Attributions: the large title, and the list and the preview right
+      under the filter, with no gaps (they were spread down the screen).
 - [ ] Click a stage on the ribbon: its checks show or hide as before.
       Click a chapter or a cell: what the checks found opens as before.
-- [ ] Run a critique: the report is readable, and its links work.
+- [ ] Run a critique: each chapter's report is a card, the narrative an
+      inset with a violet bar, the issue headings in their colours; the
+      links (ratings, 👍 👎, ＋ Add to World…) work (round 117).
 - [ ] Prose Profile and Attributions show everything they showed.
 
 **Story (N.9)**
-- [ ] Plot: the logline at the top, the arc under it on dark with the
-      three acts washed, then events as cards two across under each
-      act's heading; all six inner tabs are there.
-- [ ] Characters: the list at the left with Add under it; at the right
-      the picture first, with Upload and Generate beside it, then basic
-      information, description and personality as cards. Every field is
-      there. In a true story the words say People.
+- [ ] Plot: "STORY / PLOT" over the title; Main Plot Summary and
+      Freytag's Pyramid as cards; the arc on dark with each act in its
+      colour and its points labelled; the six tabs as pills; events as
+      cards two across under "● ACT I" (one across in a narrow window).
+- [ ] Characters: "Characters" as the title over the list, each name
+      with its role under it; the cards at the right with their titles
+      inside them. Every field is there. In a true story the words say
+      People.
 - [ ] A character with a picture shows it; one without shows "No
       picture yet". Nothing was generated that you did not ask for.
-- [ ] World: the kinds of element as chips with counts; the chosen
-      element's picture beside its name, its facts in a row, and its
-      picture or map beside its notes. The map, the faction graph and
-      the timeline are drawn on dark and their labels are readable.
+- [ ] World: "STORY / WORLD" over the title, Strengthen World at the
+      right; the list of factions (and every other section) on dark, not
+      white. The map, the faction graph and the timeline are drawn on
+      dark and their labels are readable. (No chips or detail panel: the
+      app has a Section choice and opens an element in its editor.)
 - [ ] Narrow the window to 1024 wide: the right-hand cards drop under
       the list in one column and nothing is cut.
 
 **Publish and Studio (N.10)**
-- [ ] Publishing: packages as cards at the left; the chosen one at the
-      right with a row per document and its main action in a strip at
-      its foot; its details below in two columns. Every button is there.
-- [ ] Visuals: settings at the left with Generate at their foot; the
-      picture large at the right, its variations in a row under it, the
-      recent ones below.
-- [ ] Visuals' gallery: a grid of picture cards, and the one you choose
-      shown large at the right with what the app knows about it.
-- [ ] Video Studio: the preview at the top left, the inspector at the
-      right, the timeline across the foot with each block's picture on
-      it; drag a block; open each editor box.
+- [ ] Publishing: the list of agents and packages as cards; Publish to
+      Kindle and to Barnes & Noble side by side. Make the window narrow
+      (or tiled): "Your details for the title page" moves under the route
+      and Name and Pen name can be read. Every button is there.
+- [ ] Visuals: the settings at the left with Generate Image at their
+      foot; at the right the picture large, its prompt and Save Image As…,
+      then the list of pictures.
+- [ ] Visuals' gallery: choose a picture in the list and it shows large
+      above it with its prompt. (A grid of thumbnails was not built.)
+- [ ] Video Studio: the tools on one card at the top; the board's grid
+      as faint dots; drag a card; open each editor box. (The mock's
+      preview, inspector and timeline: question N.10 (a).)
 - [ ] A picture whose file you have moved away shows the empty place and
       says so; put the file back and it returns.
 
@@ -231,11 +516,6 @@ still be there.
 
 ### Phase 4. Finish
 
-**Icons (N.12)**
-- [ ] Every button that had an emoji has an icon and the same words.
-- [ ] The icons look the same weight as the text beside them.
-- [ ] In Light the emoji are still there.
-
 **The last look (N.13)**
 - [ ] Look through N.13's side-by-side pictures (each screen at 1440 wide
       beside its mock). For each difference it lists, the reason given is
@@ -245,12 +525,193 @@ still be there.
       nothing but what you changed.
 - [ ] One project of each other kind looks right.
 
+### The new look by default and the world check (rounds 120, 121)
+- [ ] Open the app as usual: it opens in the theme you chose. (On a new
+      computer it would open in Nocturne and say so once.)
+- [ ] In the chat, type "check the story against the worldbuilding" with
+      a chapter open: cards for what it finds; with a Worldbuilding model
+      chosen, the model's notes follow, one at a time.
+- [ ] On a card: Fix the record, then Undo; Fix the text opens the
+      passage; It's intended (ask again: it is gone); Talk it through
+      puts it in the conversation.
+- [ ] Ask about "the whole book": records the book never names are
+      listed too.
+
+### Prose Profile (N.14)
+- [ ] Revise ▸ Prose Profile: four figures across the top; with a chapter
+      open in Write they show its words and "n of m" measures on target.
+- [ ] Click a suggestion under Tone: the word is added once.
+- [ ] Type a Point of view, Comparable authors, and a Do not write rule
+      (e.g. "suddenly"); save, close, reopen: they are there. With the
+      chapter open, Notes on this chapter says where "suddenly" appears.
+- [ ] Remove a rule with ✕, then "Put it back".
+- [ ] This chapter shows the radar over its table; Against your voice
+      shows the chapter beside the whole manuscript.
+- [ ] A project where you never typed in the new fields saves exactly as
+      before.
+
+### The tabs' grey band (round 113)
+- [ ] In Nocturne, the row Write · Story · Revise · Publish · Studio sits
+      on the dark window with no grey band; so do the rows inside (Plot ·
+      Characters · World, Write's ribbon, the side panel's tabs).
+
+### Local models (L.8, asked for 1 Dec)
+- [ ] Open the Local Models Hub from the launcher. Paste a huggingface.co
+      link (or type org/name) and click ➕ Add: it is in the list, On disk
+      "No".
+- [ ] Select it and click ⬇ Download: the bar fills with the size beside
+      it; ⏹ Stop stops it (On disk "Part"); Download again carries on;
+      at the end On disk says "Yes". (Mind the room on the disk: it asks
+      first when there is too little.)
+- [ ] Type a server's address (e.g. http://localhost:11434/v1, or the
+      box) and click ➕ Add, or click Add a server…: the server box opens
+      with Test; name it; it is under Servers. Remove asks first.
+- [ ] Write ▸ Settings ▸ Per-Task Models: Every task is the first row;
+      choose a model there and leave the others on (default): every task
+      uses it. Choose another for one task: that task uses its own.
+- [ ] The lists show "Saved servers (Local Models Hub)" and "(not
+      downloaded)" after a model not on this computer yet.
+
 **When you are happy**
 - [ ] Commit round 100: the design pass, planned (`docs/design/DESIGN.md`
       (new), with the mocks and the two older design files beside it;
       thirteen briefs in `docs/publishing/pieces/`; this file started
       afresh; the plan's README, `look-and-feel.md`, `CLAUDE.md` and the
       app's README). No code.
+- [ ] Commit round 101: N.1 (`src/ui/theme.py`, `src/ui/theme_menu.py`,
+      `scripts/harness_theme.py`, `tests/test_theme_tokens.py` and
+      `tests/data/theme_light_before_n1.json` (new); `src/ui/styles.py`,
+      `src/ui/ui_kit.py`, `src/utils/style_checks.py`,
+      `src/ui/main_window.py`, `scripts/screen_harness.py`,
+      `tests/conftest.py`, `tests/test_one_look.py`; the brief's Outcome,
+      the notes in N.2, N.3, N.4, N.6 and N.13, DESIGN.md, this file and
+      the README).
+- [ ] Commit round 102: N.2 (`src/ui/fonts.py`, `assets/fonts/`,
+      `tests/test_fonts.py` (new); `src/ui/styles.py`, `src/ui/ui_kit.py`,
+      `src/ui/theme.py`, `src/ui/main_window.py`,
+      `src/ui/export_summary_dialog.py`, `src/ui/import_guide_dialog.py`,
+      `src/ui/video_studio/group_preview_window.py`,
+      `scripts/screen_harness.py`, `scripts/harness_theme.py`,
+      `tests/test_one_look.py`, `tests/test_setups_payoffs.py`,
+      `tests/test_title_variants.py`; the brief's Outcome, the notes in
+      N.3 to N.6, DESIGN.md, this file and the README).
+- [ ] Commit round 103: N.3 (`src/ui/ui_parts.py`, `assets/ui/`,
+      `tests/test_shared_parts.py` (new); `src/ui/styles.py`,
+      `src/ui/ui_kit.py`, `src/ui/theme.py`, `src/ui/fonts.py`,
+      `scripts/harness_theme.py`, `tests/test_fonts.py`,
+      `tests/test_theme_tokens.py`, `tests/test_one_look.py`; the brief's
+      Outcome, the notes in N.4 to N.10, DESIGN.md, CLAUDE.md, this file
+      and the README).
+- [ ] Commit round 104: N.4's first session (`tests/test_hand_colours.py`
+      (new); `src/ui/theme.py`, `src/ui/ui_kit.py`, `main.py`,
+      `src/ui/manuscript_editor.py`, `src/ui/manuscript_tree.py`,
+      `src/ui/outline_panel.py`, `src/ui/creative_os_launcher.py`,
+      `src/ui/enhanced_text_editor.py` and 33 more files under `src/ui`
+      whose colours went onto tokens; `scripts/harness_theme.py`,
+      `tests/test_one_look.py`, `tests/test_shared_parts.py`; the brief's
+      Outcome, this file and the README).
+- [ ] Commit round 105: N.4 finished (the files listed in N.4's Outcome,
+      session 2; `tests/test_hand_colours.py`, `tests/test_one_look.py`,
+      `tests/test_shared_parts.py`; DESIGN.md, the briefs of N.6 and N.12,
+      this file and the README).
+- [ ] Commit round 106: N.5 (`src/ui/write_frame.py`,
+      `src/ui/chapters_away.py`, `scripts/harness_chapters_away.py`,
+      `tests/test_write_frame.py` (new); `src/ui/manuscript_editor.py`,
+      `src/ui/chat_side.py`, `scripts/screen_harness.py`; the brief's
+      Outcome, this file and the README).
+- [ ] Commit round 107: N.6 (`src/ui/page_sheet.py`,
+      `tests/test_page_sheet.py` (new); `src/ui/theme.py`,
+      `src/ui/styles.py`, `src/ui/manuscript_editor.py`,
+      `src/ui/enhanced_text_editor.py`, `src/ui/write_ribbon.py`,
+      `src/ui/main_window.py`, `src/ui/overdescription_panel.py`,
+      `src/ui/listen_mark.py`, `src/ui/source_links_ui.py`,
+      `src/ui/script_marks_ui.py`, `tests/test_theme_tokens.py`,
+      `tests/test_hand_colours.py`, `tests/test_one_look.py`; the brief's
+      Outcome, this file and the README).
+- [ ] Commit round 108: N.12 (`src/ui/icons.py`,
+      `scripts/build_icon_font.py`, `assets/icons/WritingAidIcons.ttf`,
+      `assets/icons/LICENSE-MaterialSymbols.txt`, `tests/test_icons.py`
+      (new); `src/ui/styles.py`, `src/ui/fonts.py`, `main.py`,
+      `scripts/screen_harness.py`, `tests/conftest.py`,
+      `tests/test_theme_tokens.py`; the brief's Outcome, DESIGN.md, the
+      briefs of N.7 to N.11 and N.13, this file and the README).
+- [ ] Commit round 109: N.7 (`src/ui/side_look.py`,
+      `tests/test_side_look.py` (new); `src/ui/chat_widget.py`,
+      `src/ui/companion_views.py`, `src/ui/feedback_sources.py`,
+      `src/ui/next_fixes.py`, `src/ui/outline_panel.py`,
+      `src/ui/chapter_planner_widget.py`, `src/ui/improve_window.py`,
+      `src/ui/revision_dialog.py`, `src/ai/rewrite_quality.py`,
+      `src/ui/theme.py`, `tests/test_one_look.py`; the brief's Outcome,
+      this file and the README).
+- [ ] Commit round 110: your answers (`scripts/build_icon_font.py`,
+      `assets/icons/WritingAidIcons.ttf`, `src/ui/chapter_planner_widget.py`,
+      `tests/test_chapter_arc_labels.py` (new); `src/ui/quote_ledger_ui.py`,
+      `tests/test_quote_ledger.py`; DESIGN.md, the N.12 brief and this
+      file).
+- [ ] Commit round 111: N.8 (`src/ui/revise_look.py`,
+      `tests/test_revise_look.py` (new); `src/ui/scorecard_widget.py`,
+      `src/ui/grader_widget.py`, `src/ui/prose_profile_widget.py`,
+      `src/ui/prose_profile_chapter.py`, `src/ui/attributions_tab.py`,
+      `src/ui/series_columns.py`, `tests/test_one_look.py`; the brief's
+      Outcome, the briefs of N.9 to N.11 and N.13, this file and the
+      README).
+- [ ] Commit round 112: L.8 (`src/data/model_sources.py`,
+      `src/data/model_download.py`, `src/ui/model_hub_sources.py`,
+      `src/ui/every_task_row.py`, `tests/test_local_models_l8.py`, the
+      brief `163-L.8-…` (new); `src/ui/model_hub_window.py`,
+      `src/ui/settings_dialog.py`, `src/ui/per_task_model_picker.py`,
+      `src/config/creativeos_config.py`, `src/ai/task_llm.py`; this file
+      and the README).
+- [ ] Commit round 113: no grey band behind the tabs in Nocturne
+      (`src/ui/styles.py`; this file).
+- [ ] Commit round 114: N.8b (`src/ui/revise_look.py`,
+      `src/ui/grader_widget.py`, `src/ui/scorecard_widget.py`,
+      `src/ui/prose_profile_widget.py`, `tests/test_revise_look.py`; the
+      N.8 brief's Outcome, the N.9 brief, this file and the README).
+- [ ] Commit the L.8 (a) line (`src/ui/settings_dialog.py`; this file and
+      the L.8 brief).
+- [ ] Commit round 115: N.9 (`src/ui/story_look.py`,
+      `tests/test_story_look.py` (new); `src/ui/styles.py`,
+      `src/ui/revise_look.py`, `src/ui/story_planning_widget.py`,
+      `src/ui/characters_widget.py`,
+      `src/ui/comprehensive_worldbuilding_widget.py`,
+      `src/ui/plot/freytag_pyramid_visual.py`, `src/ui/plot/plot_timeline.py`,
+      `src/ui/plot/plot_manager.py`, five files in `src/ui/worldbuilding/`,
+      `src/ui/characters/character_timeline.py`, `tests/test_one_look.py`;
+      the brief's Outcome, the briefs of N.10, N.11 and N.13, this file
+      and the README).
+- [ ] Commit round 116: N.10 (`src/ui/studio_look.py`,
+      `tests/test_studio_look.py` (new); `src/ui/revise_look.py`,
+      `src/ui/agent_manager_widget.py`, `src/ui/image_generator_widget.py`,
+      `src/ui/video_studio/studio_widget.py`,
+      `src/ui/video_studio/scene_canvas.py`,
+      `src/ui/video_studio/conversation_panel.py`, `tests/test_one_look.py`;
+      the brief's Outcome, this file and the README).
+- [ ] Commit round 117: N.8c (`src/ui/revise_look.py`,
+      `src/ui/grader_widget.py`, `tests/test_revise_look.py`; the N.8
+      brief, this file and the README).
+- [ ] Commit round 118: N.11 (`src/ui/window_look.py`,
+      `tests/test_window_look.py` (new); `src/ui/settings_dialog.py`,
+      `src/ui/creative_os_launcher.py`, `src/ui/interview_chat.py`,
+      `tests/test_one_look.py`; the brief's Outcome, this file and the
+      README).
+- [ ] Commit round 119: N.14 (`src/data/prose_extras.py`,
+      `src/ui/prose_profile_page.py`, `src/ui/prose_radar.py`,
+      `tests/test_prose_profile_page.py` (new); `src/models/project.py`,
+      `src/ui/prose_profile_widget.py`, `src/ui/prose_profile_chapter.py`,
+      `src/ai/analysis_prompts.py`, `src/ui/rephrase_dialog.py`,
+      `src/ai/long_form_writer_agent.py`, `src/ui/main_window.py`,
+      `docs/publishing/screens_baseline.json`, `tests/test_one_look.py`;
+      the brief, this file and the README).
+- [ ] Commit round 120: N.13 (`src/ui/theme_notice.py`,
+      `scripts/mock_pairs.py` (new); `src/ui/theme.py`,
+      `src/ui/main_window.py`, `tests/test_theme_tokens.py`,
+      `tests/test_one_look.py`, `docs/design/screens/`; the brief, DESIGN.md,
+      this file and the README).
+- [ ] Commit round 121: W.1 (`src/ai/world_check.py`,
+      `src/ui/world_check_chat.py`, `tests/test_world_check.py` (new);
+      `src/ai/chat_actions.py`, `src/ui/main_window.py`,
+      `src/ui/chat_widget.py`; the brief, this file and the README).
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -318,6 +779,16 @@ is ticked for you; untick or rewrite any answer you disagree with.
       is no separate "paper" switch; Light is the paper choice. Exports
       and print stay black on white whatever the theme. (N.6)
       *Answered 30 Nov: as recommended: the page follows the theme.*
+      *Changed 1 Dec, the writer: "for write. i am liking a white page with
+      black text now. can we round the pages borders?"* So in Nocturne the
+      page is **white with black text**, a sheet on the dark desk, with
+      **rounded corners** (12 px); everything drawn on it (flags and their
+      washes, the long-sentence washes, highlights, the annotation margin)
+      takes its paper colours, as in Light. The window around it stays
+      dark. Built in N.6.
+      *1 Dec, the writer: "lights pages should be rounded as well".* So
+      Light's page gets the same 12 px rounded corners: the one change to
+      Light this pass makes on purpose (N.6 lists it as such).
 - [ ] **d. The font of your text.** The mock shows a serif at 14.
       Recommended: no change. Your font and size on the Home ribbon stay
       as you set them, and a new project starts as it does today. (N.6)
@@ -364,6 +835,11 @@ is ticked for you; untick or rewrite any answer you disagree with.
       skipped; nothing else depends on it.
       *Answered 30 Nov: **yes: line icons replace emoji.** N.12 is built, in
       Nocturne; Light keeps the emoji so that it stays exactly today's app.*
+      *Changed 1 Dec, the writer: "the icons should carry across both
+      styles".* So the line icons replace the emoji in **Light too**: the
+      same icons in both themes, Light's drawn in its own text colours. A
+      deliberate change to Light, listed as such by N.12. The set is the
+      mocks' own, Material Symbols Outlined (regular weight, unfilled).
 - [ ] **i. The top bar.** The mocks put the menus in a hand-drawn title
       bar with the model's name, the book's word count and an avatar.
       Recommended: none of the four. The system's title bar and menu bar
@@ -433,6 +909,137 @@ is ticked for you; untick or rewrite any answer you disagree with.
       *Answered 30 Nov: as recommended: the project's own pictures; nothing
       generated unasked.*
 
+- [ ] **N.1 (a): one new menu entry.** View had 4 entries (Toggle Chat,
+      Voice Input, Multi-Window Mode, AI Debug Panel) and now has 5:
+      Theme ▸ Nocturne / Light, after Multi-Window Mode (6 counted item
+      by item). The harness does not count the menu bar, so no baseline
+      changes. This is the one menu entry the pass adds (question a).
+      Recommended: keep it where it is.
+- [ ] **N.1 (b): the old tooltip colours.** In Light the tooltip stays
+      as it was (near-black with white words). In Nocturne it is the
+      raised slate (#334155) with near-white words, as DESIGN.md says.
+      Nothing to decide unless you want Nocturne's tooltip darker than
+      the menus. Recommended: as built.
+
+- [ ] **N.2 (a): the large size set on this Mac.** Your main screen reads
+      as 1512 × 982, so Nocturne opens with the mocks' sizes (14 px text,
+      30 px titles). Recommended: as built. If it feels too large, say so
+      and the threshold can rise, or a View ▸ Theme entry can choose.
+- [ ] **N.2 (b): the page's font.** Your text keeps the font it shows
+      today (the system font at 13 px where your text sets none), in both
+      themes; only the interface around it changes. Recommended: as built
+      (question d). Say if you would rather the page used Inter too.
+
+- [ ] **N.3 (a): the count on a section bar.** DESIGN.md puts it at the
+      right of the bar in the colour of what it counts; it stays after the
+      title ("NEXT FIXES  (3)"), because it is part of the bar's words.
+      Recommended: leave it until N.7 rebuilds the Companion, and decide
+      there.
+- [ ] **N.12 (a): the icons' size.** They are 1.15 times the text; the
+      mocks draw theirs at about 1.4 times. Larger icons would make some
+      rows taller and some buttons wider. Recommended: as built. Say if
+      you want them larger, and the font is rebuilt (one figure in
+      `scripts/build_icon_font.py`).
+      *Answered 1 Dec: 1.4 times, as the mocks. Done in round 110.*
+- [ ] **N.12 (b): emoji you type in a chapter.** They stay in colour, as
+      the writer's own text. Recommended: as built.
+      *Answered 1 Dec: keep them in colour.*
+- [ ] **N.7 (a): the count on a section bar** ("OVERLY DESCRIPTIVE  (2)")
+      stays after the title, not at the bar's right in a colour as the
+      mock has it: moving it means drawing the bar differently, and six
+      tests read its words. Recommended: leave it.
+      *Answered 1 Dec: leave it after the title (this answers N.3 (a)
+      too).*
+- [ ] **N.7 (b): the Chapter Arc's labels** (Expo, Rise, Climax, Fall,
+      End) are drawn half below the box's edge, in both themes, so they
+      can hardly be read. Fixing it moves them up a few pixels in Light
+      too. Recommended: fix it (say yes and the next session does).
+      *Answered 1 Dec: fix it. Done in round 110.*
+
+- [ ] **N.8 (a): the stage over the scorecard's columns.** The brief
+      asked for one coloured band per stage across its columns; the mock
+      itself writes the stage over each column in small capitals in its
+      colour, and that is what was built (a band means a second header
+      row drawn by hand). Neither stops the table scrolling sideways at
+      1440 wide (26 checks). Recommended: as built.
+      *1 Dec: the writer asked for Revise as close to the mocks as can be,
+      labels allowed (decision 27); built in N.8b as the mock has it.*
+- [ ] **N.8 (b): stat tiles on Prose Profile and Attributions.** Not
+      built: Attributions has no figure but its count, and Prose
+      Profile's figures are in "This chapter", shown only with a chapter
+      open, so tiles would repeat them. Recommended: leave them out.
+
+- [ ] **L.8 (a): the line at the top of Per-Task Models** still says a
+      row on (default) falls back to the global model; with Every task it
+      falls back to Every task first. Changing it means one line of words
+      in `settings_dialog.py`, a file that gets call lines only.
+      Recommended: allow that one line to change.
+      *Answered 1 Dec: yes. Changed: "A row left on (default) uses Every
+      task's model, else the global Local Model ID or your cloud
+      default."*
+
+- [ ] **W.1 (a): where the world check starts.** A typed request in the
+      chat (any mode: "check the story against the worldbuilding") and a
+      suggestion in Worldbuilding mode's empty chat. Recommended: so.
+- [ ] **W.1 (b): which model reads.** The Worldbuilding task's model in
+      Settings ▸ Per-Task Models, else Every task. Recommended: so; say
+      if it should be the chat's own choice instead.
+- [ ] **W.1 (c): fixing the text.** The model suggests a rewrite of the
+      sentence and you accept it (as Improve does), or the chat only
+      points to the passage. Recommended: suggest, never apply without
+      your click.
+      *Answered 1 Dec (W.1 (a) to (c)): build as recommended.*
+
+- [ ] **N.10 (a): the Video Studio's arrangement.** The mock shows a
+      preview monitor, an inspector and a timeline across the foot. The
+      app's Video Studio is a board of scene cards you place and drag,
+      each card's editor in its own window. Arranging it as the mock
+      would make it a different tool (a new feature). Recommended: keep
+      the board, with the new look; say if you want the timeline
+      arrangement as a later piece.
+      *Answered 1 Dec: keep the board. Changed 2 Dec: the board is kept as
+      a second view and the mock's layout is added in front of it (N.15).*
+
+- [ ] **N.14 (a): the rebuilt Prose Profile in Light too?** Recommended:
+      yes, both themes (its new fields and figures must exist in both).
+- [ ] **N.14 (b): "On target: 5 of 7 measures"** in place of the mock's
+      "Adherence score 94.2%". Recommended: the count; a percentage reads
+      as a grade the app cannot stand behind.
+- [ ] **N.14 (c): named authors** are compared only where you have that
+      author's corpus in the Training Studio; never a model's guess at a
+      match. Recommended: so.
+- [ ] **N.14 (d): the suggestion chips' words** (Tone: foreboding,
+      melancholic, tense…): the first list will be in the piece's Outcome
+      for you to edit.
+
+- [ ] **N.15 (a): which Video Studio view opens first** the first time:
+      Studio (the mock's layout; recommended) or Board.
+- [ ] **N.15 (b): the second row of tools** (Backends, Install…, Save,
+      Load, +) folded into one line with "More ▾" in the Studio view, to
+      save height. Recommended: yes; the Board view keeps the row.
+- [ ] **N.15 (c): dragging scenes in the strip** rewires the board's hops
+      into one line (it asks first when they branch). Recommended: yes.
+
+- [ ] **N.16 (a): World's twenty sections as chips with counts**, the
+      Section list kept at the row's end. Recommended: yes.
+      *Answered 2 Dec: no chips. The dropdown stays the way to switch
+      sections; its entries gain their counts ("Factions (5)").*
+- [ ] **N.16 (b): the chosen world element shown beside the list to
+      read, with Edit opening today's editor** (recommended), or every
+      field editable in place (a larger rebuild of the editors).
+- [ ] **N.16 (c): a character's header strip** shows "in 7 of 12
+      chapters" only once Across the book has counted it. Recommended:
+      so.
+- [ ] **N.16 (d): the small tags on a character's cards** (PORTRAIT,
+      IDENTITY, PSYCHOLOGY…). Recommended: as listed in the brief.
+
+- [ ] **A.1 (a): generating a clip or a picture from the chat.** Not
+      offered (it is slow and may cost; the chat says where the button
+      is). Recommended: so; say if you want it, with a confirm first.
+- [ ] **A.1 (b): removing a character or world element from the chat**
+      asks the app's own "Delete …?" first, Cancel the default.
+      Recommended: so.
+
 ## 4. For every piece from here on
 
 **The routine**
@@ -490,25 +1097,32 @@ One piece per session, top to bottom. No model and no server is needed
 for any of them.
 
 **Phase 1. Foundation** (in this order; nothing looks different in Light after any of them)
-- [ ] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M)
-- [ ] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1)
-- [ ] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2)
-- [ ] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3)
+- [x] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M) — built 30 Nov (round 101), for review
+- [x] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1) — built 30 Nov (round 102), for review
+- [x] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2) — built 30 Nov (round 103), for review
+- [x] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3) — built 1 Dec (rounds 104, 105), for review
 
-**Phase 2. The writing desk** (N.5 first; then N.6 and N.7 in either order)
-- [ ] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M)
-- [ ] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5)
-- [ ] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5)
+**Phase 2. The writing desk** (N.5, N.6, N.12, then N.7)
+- [x] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M) — built 1 Dec (round 106), for review
+- [x] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5) — built 1 Dec (round 107), for review
+- [x] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; both themes; after N.6) — built 1 Dec (round 108), for review
+- [x] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5) — built 1 Dec (round 109), for review
 
 **Phase 3. The other screens** (in any order)
-- [ ] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M)
-- [ ] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M)
-- [ ] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M)
-- [ ] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable)
+- [x] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M) — built 1 Dec (round 111), for review
+- [x] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M) — built 1 Dec (round 115), for review
+- [x] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M) — built 1 Dec (round 116), for review
+- [x] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable) — built 1 Dec (round 118), for review
+- [x] [N.14](pieces/165-N.14-prose-profile-as-the-mock.md) Prose Profile, rebuilt as the mock (L; asked for 2 Dec; before N.13) — built 2 Dec (round 119), for review
 
 **Phase 4. Finish**
-- [ ] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; in Nocturne)
-- [ ] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last)
+- [~] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last)
+
+**After the design pass** (asked for 1 Dec)
+- [x] [W.1](pieces/164-W.1-world-check-in-the-chat.md) World check in the chat (L) — built 2 Dec (round 121), for review
+- [ ] [N.15](pieces/166-N.15-video-studio-as-the-mock.md) Video Studio, arranged as the mock (L; asked for 2 Dec)
+- [ ] [N.16](pieces/167-N.16-characters-and-world-as-the-mocks.md) Characters and World, rebuilt as the mocks (L, repeatable; asked for 2 Dec)
+- [ ] [A.1](pieces/168-A.1-the-chat-can-change-what-the-screens-can.md) The chat's agents and the rebuilt screens (asked for 2 Dec)
 
 ## 6. Finished when
 

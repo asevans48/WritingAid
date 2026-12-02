@@ -336,9 +336,10 @@ class RevisionDialog(QDialog):
 
         if identifier == SAVED_COPY:            # G.2: what changed since, marked
             from src.ai.rewrite_quality import diff_html
+            from src.ui import side_look        # N.7: the diff washes in Nocturne
             self.left_pane_label.setText(self._pane_title(identifier)
                                          + " · what changed since is marked")
-            self.left_pane.setHtml(diff_html(content, self.current_content))
+            self.left_pane.setHtml(diff_html(content, self.current_content, *side_look.diff_styles()))
         elif html:
             self.left_pane.setHtml(html)
         else:

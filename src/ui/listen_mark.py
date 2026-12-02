@@ -40,11 +40,12 @@ from PyQt6.QtWidgets import QTextEdit
 
 from src.data import listen_marks
 from src.ui.styles import COLORS
+from src.ui import theme as _theme
 
 TICK_MS = 100
-CURRENT_COLOUR = COLORS["warning_border"]       # the sentence being read
-MARKED_COLOUR = COLORS["violet_tint"]           # a marked sentence
-MARKED_INK = COLORS["violet"]
+CURRENT_COLOUR = _theme.paper("warning_border")   # the sentence being read (on the page: paper, N.6)
+MARKED_COLOUR = _theme.paper("violet_tint")      # a marked sentence
+MARKED_INK = _theme.paper("violet")
 _MINE = int(QTextFormat.Property.UserProperty) + 61   # tags our extra selections
 
 _MODIFIERS = (Qt.KeyboardModifier.ControlModifier, Qt.KeyboardModifier.AltModifier,

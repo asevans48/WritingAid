@@ -30,6 +30,8 @@ from src.utils.markdown_editor import (
 from src.data import script_marks              # F.4: what a script says aloud
 from src.ui import script_marks_ui             # F.4: its cues drawn quietly
 from src.ui import source_links_ui            # F.7: words linked to a source
+from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
+from src.ui import theme as ui_theme
 
 # TTS imports (lazy loaded)
 try:
@@ -280,10 +282,10 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
         # see) plus a thin underline in the same hue (still visible inside
         # a tinted style sentence). Highlights are recomputed per paragraph
         # as it changes, so they follow the words and vanish once fixed.
-        self.spelling_format = self._mark_format("#fca5a5", QColor(255, 0, 0))      # red
-        self.grammar_format = self._mark_format("#86efac", QColor(0, 180, 0))       # green
-        self.overuse_format = self._mark_format("#bfdbfe", QColor(0, 120, 255))     # blue
-        self.phrase_format = self._mark_format("#ddd6fe", QColor(148, 0, 211))      # purple
+        self.spelling_format = self._mark_format(ui_theme.paper("mark-spelling"), ui_theme.paper_qcolor("mark-spelling-line"))      # red
+        self.grammar_format = self._mark_format(ui_theme.paper("mark-grammar"), ui_theme.paper_qcolor("mark-grammar-line"))       # green
+        self.overuse_format = self._mark_format(ui_theme.paper("mark-overuse"), ui_theme.paper_qcolor("mark-overuse-line"))     # blue
+        self.phrase_format = self._mark_format(ui_theme.paper("mark-phrase"), ui_theme.paper_qcolor("mark-phrase-line"))      # purple
         # Master switch: hide every check mark without turning checks off.
         self._highlights_visible = True
         self.project = None             # for the writer's style sheet
@@ -477,7 +479,11 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
     def _build_style_formats() -> Dict[str, QTextCharFormat]:
         from src.utils.style_checks import KINDS
         formats = {}
+        from src.ui import theme as page_theme
         for kind, (_label, color, sentence_level) in KINDS.items():
+            token = "kind-" + kind.replace("_", "-")     # drawn on the page: its paper colour
+            if token in page_theme.LIGHT:
+                color = page_theme.paper(token)
             fmt = QTextCharFormat()
             if sentence_level:
                 fmt.setBackground(QColor(color))
@@ -963,12 +969,12 @@ class ErrorCard(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)   # paint border + background
         self.setStyleSheet(
-            "ErrorCard { background: #ffffff; border: 1px solid #d1d5db; border-radius: 6px; }"
+            f"ErrorCard {{ background: {COLORS['surface']}; border: 1px solid {COLORS['border_strong']}; border-radius: 6px; }}"
             "QLabel { background: transparent; }"
-            "QPushButton#fix { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;"
+            f"QPushButton#fix {{ background: {T['tint-blue-fill']}; color: {T['fix-text']}; border: 1px solid {COLORS['info_border']};"
             " border-radius: 4px; padding: 3px 8px; font-weight: bold; }"
-            "QPushButton#fix:hover { background: #dbeafe; }"
-            "QPushButton#act { background: transparent; color: #4b5563; border: none;"
+            f"QPushButton#fix:hover {{ background: {T['fix-hover']}; }}"
+            f"QPushButton#act {{ background: transparent; color: {COLORS['ink_soft']}; border: none;"
             " padding: 2px 4px; text-decoration: underline; }")
         self._layout = QVBoxLayout(self)
         self._layout.setContentsMargins(10, 8, 10, 8)
@@ -1007,7 +1013,9 @@ class ErrorCard(QWidget):
         self.span = (block.position() + error.start, block.position() + error.end)
         self._clear()
         kind = error.error_type.value
-        color = self.COLORS.get(kind, "#374151")
+        color = self.COLORS.get(kind, f"{T['text-body-strong']}")
+        if ui_theme.is_nocturne():                    # the kind's colour, light enough to read
+            color = ui_theme.readable(color, T["surface"])
         head = QLabel(f"<span style='color:{color}; font-weight:bold'>"
                       f"{self.NAMES.get(kind, 'Issue')}</span> · <b>{_html(error.word[:60])}</b>")
         self._layout.addWidget(head)
@@ -1015,18 +1023,18 @@ class ErrorCard(QWidget):
         why = QLabel(_html(reason))
         why.setWordWrap(True)
         why.setMaximumWidth(340)
-        why.setStyleSheet("color: #4b5563;")
+        why.setStyleSheet(f"color: {COLORS['ink_soft']};")
         self._layout.addWidget(why)
 
         self._block = block
         self._fix_row(error, block)
         if not error.suggestions and kind == "spelling":
             none = QLabel("<i>No suggestions.</i>")
-            none.setStyleSheet("color: #6b7280;")
+            none.setStyleSheet(f"color: {COLORS['ink_faint']};")
             self._layout.addWidget(none)
         elif not error.suggestions and kind == "overused_phrase":
             none = QLabel("<i>No standard fix — try ✨ Suggest in context.</i>")
-            none.setStyleSheet("color: #6b7280;")
+            none.setStyleSheet(f"color: {COLORS['ink_faint']};")
             self._layout.addWidget(none)
 
         actions = QHBoxLayout()
@@ -1054,7 +1062,7 @@ class ErrorCard(QWidget):
             note = QLabel(_html(phrase.reason))
             note.setWordWrap(True)
             note.setMaximumWidth(340)
-            note.setStyleSheet("color: #4b5563;")
+            note.setStyleSheet(f"color: {COLORS['ink_soft']};")
             self._layout.addWidget(note)
             self._fix_row(phrase, block)
             more = QHBoxLayout()
@@ -1827,7 +1835,7 @@ class EnhancedTextEditor(QTextEdit):
 
             # Header showing error type and word
             header_label = QLabel(f"<b>{type_name}:</b> {error.word}")
-            header_label.setStyleSheet("padding: 5px; background-color: #f0f0f0;")
+            header_label.setStyleSheet(f"padding: 5px; background-color: {T['header-grey']};")
             header_action = QWidgetAction(self)
             header_action.setDefaultWidget(header_label)
             menu.addAction(header_action)
@@ -1836,7 +1844,7 @@ class EnhancedTextEditor(QTextEdit):
             reason_label = QLabel(f"<i>{error.reason}</i>")
             reason_label.setWordWrap(True)
             reason_label.setMaximumWidth(300)
-            reason_label.setStyleSheet("padding: 5px; color: #666;")
+            reason_label.setStyleSheet(f"padding: 5px; color: {T['note-text']};")
             reason_action = QWidgetAction(self)
             reason_action.setDefaultWidget(reason_label)
             menu.addAction(reason_action)
@@ -2748,7 +2756,7 @@ class TTSSettingsDialog(QDialog):
             "Edge: High-quality Microsoft neural voices, requires internet\n"
             "VibeVoice: Best quality local TTS (requires installation)"
         )
-        engine_note.setStyleSheet("color: #6b7280; font-size: 10px;")
+        engine_note.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px;")
         engine_note.setWordWrap(True)
         engine_layout.addWidget(engine_note)
 
@@ -2932,7 +2940,7 @@ class TTSDocumentGeneratorDialog(QDialog):
             "Configure speakers/voices for narrator and dialogue."
         )
         info_label.setWordWrap(True)
-        info_label.setStyleSheet("color: #374151; padding: 8px; background-color: #f3f4f6; border-radius: 4px;")
+        info_label.setStyleSheet(f"color: {T['text-body-strong']}; padding: 8px; background-color: {COLORS['surface_muted']}; border-radius: 4px;")
         layout.addWidget(info_label)
 
         # Format selection
@@ -2957,7 +2965,7 @@ class TTSDocumentGeneratorDialog(QDialog):
             "Double-click a speaker to change their name or voice."
         )
         voice_info.setWordWrap(True)
-        voice_info.setStyleSheet("color: #6b7280; font-size: 11px; padding: 4px;")
+        voice_info.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px; padding: 4px;")
         speakers_layout.addWidget(voice_info)
 
         # Number of speakers
@@ -2974,15 +2982,15 @@ class TTSDocumentGeneratorDialog(QDialog):
         # Speaker list with better formatting
         self.speaker_list = QListWidget()
         self.speaker_list.setMaximumHeight(160)
-        self.speaker_list.setStyleSheet("""
-            QListWidget::item {
+        self.speaker_list.setStyleSheet(f"""
+            QListWidget::item {{
                 padding: 6px;
-                border-bottom: 1px solid #e5e7eb;
-            }
-            QListWidget::item:selected {
-                background-color: #e0e7ff;
-                color: #3730a3;
-            }
+                border-bottom: 1px solid {COLORS['border']};
+            }}
+            QListWidget::item:selected {{
+                background-color: {T['indigo-tint-2']};
+                color: {T['indigo-ink']};
+            }}
         """)
         self.speaker_list.itemDoubleClicked.connect(self._edit_speaker)
         speakers_layout.addWidget(self.speaker_list)
@@ -3019,12 +3027,12 @@ class TTSDocumentGeneratorDialog(QDialog):
         output_dir = get_tts_output_dir() if TTS_AVAILABLE else Path.home() / ".writer_platform" / "tts_output"
         self.output_label = QLabel(f"Output folder: {output_dir}")
         self.output_label.setWordWrap(True)
-        self.output_label.setStyleSheet("color: #6b7280; font-size: 11px;")
+        self.output_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
         output_layout.addWidget(self.output_label)
 
         safe_name = re.sub(r'[^\w\-_]', '_', self.chapter_name)
         self.filename_label = QLabel(f"Filename: {safe_name}_tts.txt")
-        self.filename_label.setStyleSheet("color: #059669; font-weight: bold;")
+        self.filename_label.setStyleSheet(f"color: {COLORS['success_ink']}; font-weight: bold;")
         output_layout.addWidget(self.filename_label)
 
         layout.addWidget(output_group)
@@ -3035,17 +3043,17 @@ class TTSDocumentGeneratorDialog(QDialog):
         button_layout = QHBoxLayout()
 
         generate_btn = QPushButton("Generate TTS Document")
-        generate_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #6366f1;
-                color: white;
+        generate_btn.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {T['primary-fill']};
+                color: {T['on-primary']};
                 padding: 10px 20px;
                 border-radius: 4px;
                 font-weight: bold;
-            }
-            QPushButton:hover {
-                background-color: #4f46e5;
-            }
+            }}
+            QPushButton:hover {{
+                background-color: {T['primary-fill-hover']};
+            }}
         """)
         generate_btn.clicked.connect(self._generate_document)
         button_layout.addWidget(generate_btn)
@@ -3246,8 +3254,8 @@ class SpeakerEditDialog(QDialog):
         self.voice_desc_label = QLabel()
         self.voice_desc_label.setWordWrap(True)
         self.voice_desc_label.setStyleSheet(
-            "color: #6b7280; font-size: 11px; padding: 8px; "
-            "background-color: #f3f4f6; border-radius: 4px;"
+            f"color: {COLORS['ink_faint']}; font-size: 11px; padding: 8px; "
+            f"background-color: {COLORS['surface_muted']}; border-radius: 4px;"
         )
         voice_layout.addWidget(self.voice_desc_label)
         self._on_voice_changed(self.voice_combo.currentIndex())
@@ -3272,7 +3280,7 @@ class SpeakerEditDialog(QDialog):
             "Tip: Choose different voices for narrator vs characters to make dialogue clearer."
         )
         info_label.setWordWrap(True)
-        info_label.setStyleSheet("color: #059669; font-size: 11px; padding: 8px;")
+        info_label.setStyleSheet(f"color: {COLORS['success_ink']}; font-size: 11px; padding: 8px;")
         layout.addWidget(info_label)
 
         layout.addStretch()

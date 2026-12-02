@@ -358,7 +358,7 @@ def test_the_kind_row_in_the_prose_profile(app, tmp_path):
     app.processEvents()
     row = w.kind_row
     counts = screen_harness.count_widget(w)
-    assert counts["buttons"] == 0 and counts["sections"] == 1        # rule 13: as before
+    assert counts["buttons"] == 1 and counts["sections"] == 1        # N.14: + Add (Do not write), asked for 2 Dec
     assert row.kind_combo.currentData() == "novel" and row.true_box.isVisibleTo(w)
     assert row.words_label.text() == "Chapter · Novella · Main manuscript"
     seen = []
@@ -381,7 +381,7 @@ def test_the_kind_row_in_the_prose_profile(app, tmp_path):
     assert p.model_extra.get("true_story") is True
     row.reset()
     assert pk.words_for(p, "chapter") == ("Episode", "Episodes") and one.text() == "Episode"
-    assert screen_harness.count_widget(w)["buttons"] == 0
+    assert screen_harness.count_widget(w)["buttons"] == 1   # N.14: + Add
     w.close()
 
 

@@ -15,6 +15,7 @@ from PyQt6.QtWidgets import QMessageBox
 from src.ui.ui_kit import PALETTE, compact_button, empty_state, main_button  # narrow buttons show their symbol
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
+from src.ui.styles import T  # the theme's tokens (N.9)
 
 
 class GovernmentBranchEditor(QWidget):
@@ -189,7 +190,7 @@ class GovernmentTreeWidget(QWidget):
         self.tree.setHeaderLabels(["Branch", "Type", "Head"])
         self.tree.setStyleSheet(f"""
             QTreeWidget {{
-                background-color: white;
+                background-color: {T['field']};
                 border: 1px solid {PALETTE['border']};
                 border-radius: 8px;
             }}

@@ -39,6 +39,7 @@ from PyQt6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxL
 
 from src.ui import answer_scores_ui, check_outcomes_ui, final_sweep
 from src.ui.ui_kit import PALETTE, primary_button
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 KEYS = {"accept": "Ctrl+Shift+Return", "skip": "Ctrl+Shift+]", "back": "Ctrl+Shift+[",
         "dismiss": "Ctrl+Shift+Backspace"}
@@ -49,16 +50,18 @@ def before_after(before: str, after: str) -> str:
     """The sentence with what goes struck through in red and what comes in
     green, word by word."""
     a, b = before.split(" "), after.split(" ")
+    from src.ui import side_look
+    gone, come = side_look.diff_styles()                  # N.7: on the diff washes in Nocturne
     out: List[str] = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == "equal":
             out.append(html.escape(" ".join(a[i1:i2])))
             continue
         if i2 > i1:
-            out.append(f"<span style='color:{PALETTE['error']}; text-decoration:line-through'>"
+            out.append(f"<span style='{gone or ('color:' + T['error-words'] + '; text-decoration:line-through')}'>"
                        f"{html.escape(' '.join(a[i1:i2]))}</span>")
         if j2 > j1:
-            out.append(f"<span style='color:{PALETTE['success']}; font-weight:bold'>"
+            out.append(f"<span style='{come or ('color:' + PALETTE['success'] + '; font-weight:bold')}'>"
                        f"{html.escape(' '.join(b[j1:j2]))}</span>")
     return " ".join(p for p in out if p)
 

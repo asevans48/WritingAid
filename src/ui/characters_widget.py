@@ -1273,6 +1273,7 @@ class CharactersWidget(QWidget):
         self.character_list = QListWidget()
         self.character_list.currentItemChanged.connect(self._on_character_selected)
         left_layout.addWidget(self.character_list)
+        from src.ui import story_look; story_look.characters_page(self, list_label)   # N.9
 
         # Buttons
         button_layout = QHBoxLayout()

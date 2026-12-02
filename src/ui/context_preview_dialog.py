@@ -23,6 +23,8 @@ from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QTextEdit, QTabWidget, QWidget, QApplication,
 )
+from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 def show_context_preview(parent,
@@ -59,8 +61,8 @@ def show_context_preview(parent,
         intro_label = QLabel(intro)
         intro_label.setWordWrap(True)
         intro_label.setStyleSheet(
-            "color:#374151;font-size:11px;padding:6px;"
-            "background:#f3f4f6;border-radius:4px;")
+            f"color:{T['text-body-strong']};font-size:11px;padding:6px;"
+            f"background:{COLORS['surface_muted']};border-radius:4px;")
         layout.addWidget(intro_label)
 
     tabs = QTabWidget()
@@ -126,7 +128,7 @@ def show_context_preview(parent,
                    + len(research_brief or ""))
     footer = QHBoxLayout()
     size_label = QLabel(
-        f"<span style='color:#6b7280;font-size:11px;'>"
+        f"<span style='color:{COLORS['ink_faint']};font-size:11px;'>"
         f"Total payload: <b>{total_chars:,}</b> chars across all "
         f"tabs.</span>")
     footer.addWidget(size_label)
@@ -135,10 +137,10 @@ def show_context_preview(parent,
     copy_btn = QPushButton("📋 Copy current tab")
     copy_btn.setStyleSheet(
         "QPushButton { padding: 4px 12px; font-size: 11px; "
-        " border: 1px solid #d1d5db; border-radius: 4px; "
-        " background: white; color: #374151; }"
-        "QPushButton:hover { border-color: #6366f1; "
-        " color: #6366f1; }")
+        f" border: 1px solid {COLORS['border_strong']}; border-radius: 4px; "
+        f" background: {T['card']}; color: {T['text-body-strong']}; }}"
+        f"QPushButton:hover {{ border-color: {COLORS['primary']}; "
+        f" color: {T['primary-text']}; }}")
 
     def _copy_current_tab():
         current = tabs.currentWidget()
@@ -162,9 +164,9 @@ def show_context_preview(parent,
     close_btn = QPushButton("✕ Close")
     close_btn.setStyleSheet(
         "QPushButton { padding: 4px 14px; font-size: 11px; "
-        " border: 1px solid #d1d5db; border-radius: 4px; "
-        " background: white; color: #374151; }"
-        "QPushButton:hover { border-color: #6b7280; }")
+        f" border: 1px solid {COLORS['border_strong']}; border-radius: 4px; "
+        f" background: {T['card']}; color: {T['text-body-strong']}; }}"
+        f"QPushButton:hover {{ border-color: {T['edge-hover']}; }}")
     close_btn.clicked.connect(dlg.accept)
     footer.addWidget(close_btn)
     layout.addLayout(footer)

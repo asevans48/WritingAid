@@ -37,7 +37,8 @@ from src.ui.json_import_dialog import JSONImportDialog
 from src.export.manuscript_exporter import ManuscriptExporter
 from src.export.llm_context_exporter import LLMContextExporter
 from src.ui.export_summary_dialog import ExportSummaryDialog
-from src.ui.styles import get_modern_style, get_icon
+from src.ui.styles import get_modern_style, get_icon, COLORS
+from src.ui import theme as ui_theme  # the two themes (N.1)
 from src.config import get_ai_config
 from src.ai.enhanced_rag import EnhancedRAGSystem
 from src.ai.semantic_search import SearchMethod
@@ -2923,6 +2924,8 @@ class MainWindow(QMainWindow):
         self.window_manager.set_main_window(self)
 
         # Apply modern stylesheet to MainWindow.
+        from src.ui import fonts as ui_fonts      # Nocturne's families, before the sheet (N.2)
+        ui_fonts.apply(QApplication.instance())
         self.setStyleSheet(get_modern_style())
         # ALSO apply at the QApplication level so the QToolTip rules
         # in the modern stylesheet actually reach tooltip popups.
@@ -2934,12 +2937,13 @@ class MainWindow(QMainWindow):
             qapp = QApplication.instance()
             if qapp is not None:
                 qapp.setStyleSheet(get_modern_style())
+                ui_theme.apply_palette(qapp)       # Nocturne: the unstyled widgets too
         except Exception:
             pass
         # Belt-and-braces: force the tooltip text/background colors
         # via QPalette. The modern stylesheet sets
-        #   QWidget  { color: #1a1a1a }  (near-black text everywhere)
-        #   QToolTip { color: white;  background-color: #1a1a1a }
+        #   QWidget  { color: <ordinary text> }  (near-black in Light)
+        #   QToolTip { color: <tooltip text>; background-color: <tooltip> }
         # but Qt's QSS resolution lets the QWidget rule win for
         # tooltip popups in some cases — the result is dark text on
         # the dark tooltip background, so the tooltip looks blank
@@ -2952,9 +2956,9 @@ class MainWindow(QMainWindow):
             from PyQt6.QtWidgets import QToolTip
             tt_palette = QToolTip.palette()
             tt_palette.setColor(
-                QPalette.ColorRole.ToolTipBase, QColor("#1a1a1a"))
+                QPalette.ColorRole.ToolTipBase, ui_theme.qcolor("tooltip-palette"))
             tt_palette.setColor(
-                QPalette.ColorRole.ToolTipText, QColor("#ffffff"))
+                QPalette.ColorRole.ToolTipText, ui_theme.qcolor("tooltip-palette-text"))
             QToolTip.setPalette(tt_palette)
         except Exception:
             pass
@@ -3290,6 +3294,8 @@ class MainWindow(QMainWindow):
         self.multi_window_action.setToolTip("Enable to detach tabs into separate windows")
         self.multi_window_action.triggered.connect(self._toggle_multi_window_mode)
         view_menu.addAction(self.multi_window_action)
+        from src.ui.theme_menu import add_theme_menu   # View ▸ Theme (N.1)
+        self.theme_menu = add_theme_menu(view_menu, self)
 
         view_menu.addSeparator()
 
@@ -3440,6 +3446,7 @@ class MainWindow(QMainWindow):
     def _create_status_bar(self):
         """Create status bar."""
         self.statusBar().showMessage("Ready")
+        from src.ui import theme_notice; theme_notice.tell(self)     # N.13: once, the new look
 
     def _setup_system_tray(self):
         """Set up the system tray icon and menu."""
@@ -7433,25 +7440,25 @@ class MainWindow(QMainWindow):
         """Update mic button appearance based on listening state."""
         if hasattr(self.chat_widget, 'mic_button'):
             if active:
-                self.chat_widget.mic_button.setStyleSheet("""
-                    QPushButton {
-                        background-color: #ef4444;
+                self.chat_widget.mic_button.setStyleSheet(f"""
+                    QPushButton {{
+                        background-color: {COLORS['error']};
                         border: none;
                         border-radius: 8px;
                         font-size: 16px;
-                    }
-                    QPushButton:hover { background-color: #dc2626; }
+                    }}
+                    QPushButton:hover {{ background-color: {COLORS['error_ink']}; }}
                 """)
                 self.chat_widget.mic_button.setToolTip("Listening... click to cancel")
             else:
-                self.chat_widget.mic_button.setStyleSheet("""
-                    QPushButton {
-                        background-color: #f3f4f6;
-                        border: 1px solid #e5e7eb;
+                self.chat_widget.mic_button.setStyleSheet(f"""
+                    QPushButton {{
+                        background-color: {COLORS['surface_muted']};
+                        border: 1px solid {COLORS['border']};
                         border-radius: 8px;
                         font-size: 16px;
-                    }
-                    QPushButton:hover { background-color: #e5e7eb; }
+                    }}
+                    QPushButton:hover {{ background-color: {COLORS['surface_hover']}; }}
                 """)
                 self.chat_widget.mic_button.setToolTip("Voice input (Ctrl+Shift+V)")
 
@@ -8790,7 +8797,7 @@ class MainWindow(QMainWindow):
                 "style": (pp.style or "").strip(),
                 "voice": (pp.voice or "").strip(),
                 "genre": (pp.genre or "").strip(),
-                "notes": (pp.notes or "").strip(),
+                "notes": __import__("src.data.prose_extras", fromlist=["x"]).notes_with(pp),  # N.14
             }
             if any(profile_dict.values()):
                 context['prose_profile'] = profile_dict
@@ -11674,7 +11681,7 @@ class MainWindow(QMainWindow):
         sel = QTextEdit.ExtraSelection()
         sel.cursor = QTextCursor(cursor)
         fmt = QTextCharFormat()
-        fmt.setBackground(QColor("#fde68a"))
+        fmt.setBackground(ui_theme.paper_qcolor("find-highlight"))
         sel.format = fmt
         previous = editor.extraSelections()
         editor.setExtraSelections(previous + [sel])
@@ -11694,6 +11701,8 @@ class MainWindow(QMainWindow):
             from src.ui.prose_profile_chapter import run_chat; return run_chat(self, intent, message)
         if kind == "stage":                                        # chapter stages (3.1)
             from src.ui.chapter_stage_ui import run_chat; return run_chat(self, message)
+        if kind == "world_check":                                  # W.1: story against the world
+            from src.ui.world_check_chat import run_chat; return run_chat(self, intent, message)
         if kind == "story_outline" and self.current_project:
             notes, _ = self._apply_chat_actions([("update_story_outline", intent.get("data") or {})])
             if not notes:

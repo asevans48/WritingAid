@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import (
     QFileDialog, QMessageBox
 )
 from PyQt6.QtCore import Qt
+from src.ui.styles import COLORS, T   # the theme's tokens (N.2)
 
 
 # Platform-specific instructions and prompt adaptations
@@ -151,7 +152,7 @@ class ImportGuideDialog(QDialog):
 
         # Header
         header = QLabel("Build Your Project with AI Assistance")
-        header.setStyleSheet("font-size: 20px; font-weight: bold; color: #6366f1; padding: 8px;")
+        header.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {T['primary-text']}; padding: 8px;")
         layout.addWidget(header)
 
         intro = QLabel(
@@ -159,7 +160,7 @@ class ImportGuideDialog(QDialog):
             "and generate structured data for Writer Platform. Copy prompts, paste responses, and build your project step by step."
         )
         intro.setWordWrap(True)
-        intro.setStyleSheet("color: #666; padding: 0 8px 8px 8px;")
+        intro.setStyleSheet(f"color: {T['note-text']}; padding: 0 8px 8px 8px;")
         layout.addWidget(intro)
 
         # Main content with tabs
@@ -228,14 +229,14 @@ class ImportGuideDialog(QDialog):
 
         # Title
         title_label = QLabel(title)
-        title_label.setStyleSheet("font-weight: bold; font-size: 14px; color: #1a1a1a;")
+        title_label.setStyleSheet(f"font-weight: bold; font-size: 14px; color: {COLORS['text_dark']};")
         layout.addWidget(title_label)
 
         # Notes if provided
         if notes:
             notes_label = QLabel(notes)
             notes_label.setWordWrap(True)
-            notes_label.setStyleSheet("color: #666; font-style: italic; padding: 4px 0;")
+            notes_label.setStyleSheet(f"color: {T['note-text']}; font-style: italic; padding: 4px 0;")
             layout.addWidget(notes_label)
 
         # Prompt text area
@@ -243,21 +244,22 @@ class ImportGuideDialog(QDialog):
         prompt_edit.setPlainText(prompt)
         prompt_edit.setReadOnly(True)
         prompt_edit.setMinimumHeight(150)
-        prompt_edit.setStyleSheet("""
-            QTextEdit {
-                background-color: #f8f9fa;
-                border: 1px solid #e5e7eb;
+        prompt_edit.setStyleSheet(f"""
+            QTextEdit {{
+                background-color: {T['code-bg']};
+                border: 1px solid {COLORS['border']};
                 border-radius: 6px;
                 padding: 8px;
                 font-family: 'Consolas', 'Monaco', monospace;
                 font-size: 12px;
-            }
+            }}
         """)
         layout.addWidget(prompt_edit)
 
         # Copy button
         copy_btn = QPushButton("Copy to Clipboard")
-        copy_btn.setMaximumWidth(150)
+        copy_btn.ensurePolished()                 # never cut its words (N.2: wider fonts)
+        copy_btn.setMaximumWidth(max(150, copy_btn.sizeHint().width()))
         copy_btn.clicked.connect(lambda: self._copy_to_clipboard(prompt))
         layout.addWidget(copy_btn)
 

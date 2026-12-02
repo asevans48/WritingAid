@@ -19,13 +19,15 @@ from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import (
     QCheckBox, QHBoxLayout, QLabel, QPushButton, QWidget,
 )
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 _RATING_BUTTONS = [
-    ("excellent", "⭐ Excellent", "#10b981"),
-    ("good",      "👍 Good",      "#3b82f6"),
-    ("poor",      "👎 Poor",      "#f59e0b"),
-    ("bad",       "✖ Bad",        "#ef4444"),
+    ("excellent", "⭐ Excellent", f"{T['ok-fill']}"),
+    ("good",      "👍 Good",      f"{T['info-fill']}"),
+    ("poor",      "👎 Poor",      f"{T['warn-fill']}"),
+    ("bad",       "✖ Bad",        f"{T['error-fill']}"),
 ]
 # U.3b: the words a narrow row switches to before it wraps (the others are short).
 _SHORT_WORDS = {"excellent": "⭐ Best"}
@@ -57,7 +59,7 @@ class RatingBar(QWidget):
         layout.setContentsMargins(0, 4, 0, 4)
 
         lbl = QLabel(label)
-        lbl.setStyleSheet("color: #6b7280; font-size: 11px;")
+        lbl.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
         short_label(lbl, "Rate:")                  # U.3b: shorter words, then wrap
         layout.addWidget(lbl)
 
@@ -66,15 +68,15 @@ class RatingBar(QWidget):
             btn.setCheckable(True)
             btn.setStyleSheet(f"""
                 QPushButton {{
-                    background-color: #f3f4f6; color: #374151;
-                    border: 1px solid #d1d5db; border-radius: 4px;
+                    background-color: {COLORS['surface_muted']}; color: {T['text-body-strong']};
+                    border: 1px solid {COLORS['border_strong']}; border-radius: 4px;
                     padding: 3px 10px; font-size: 11px;
                 }}
                 QPushButton:checked {{
-                    background-color: {color}; color: white;
+                    background-color: {color}; color: {T['on-primary']};
                     border-color: {color};
                 }}
-                QPushButton:hover {{ background-color: #e5e7eb; }}
+                QPushButton:hover {{ background-color: {COLORS['surface_hover']}; }}
                 QPushButton:checked:hover {{ background-color: {color}; }}
             """)
             btn.clicked.connect(lambda _checked=False, v=value: self._on_clicked(v))
@@ -90,13 +92,13 @@ class RatingBar(QWidget):
             "your judgments. Requires data collection to be enabled "
             "in Creative OS settings.")
         self.save_check.setChecked(self._save_default)
-        self.save_check.setStyleSheet("font-size: 11px; color: #4b5563;")
+        self.save_check.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_soft']};")
         short_label(self.save_check, "Save")
         layout.addWidget(self.save_check)
 
         self.status_label = QLabel("")
         self.status_label.setStyleSheet(
-            "color: #059669; font-size: 11px; font-style: italic;")
+            f"color: {COLORS['success_ink']}; font-size: 11px; font-style: italic;")
         layout.addWidget(self.status_label)
 
         if compact:
@@ -114,7 +116,7 @@ class RatingBar(QWidget):
         self.status_label.setText(text)
         self.status_label.setStyleSheet(
             "color: {color}; font-size: 11px; font-style: italic;".format(
-                color="#059669" if ok else "#dc2626"))
+                color=f"{COLORS['success_ink']}" if ok else f"{COLORS['error_ink']}"))
 
     def reset(self):
         """Clear the selected rating + status (for re-use in another row)."""
@@ -253,7 +255,7 @@ class LongFormRatingDialog(QDialog):
             sub = QLabel(plan_summary)
             sub.setWordWrap(True)
             sub.setStyleSheet(
-                "color: #6b7280; font-size: 11px; padding: 2px 4px;")
+                f"color: {COLORS['ink_faint']}; font-size: 11px; padding: 2px 4px;")
             layout.addWidget(sub)
         self.bar = RatingBar(label="Rate this draft:", compact=False)
         self.bar.rated.connect(self._on_rated)

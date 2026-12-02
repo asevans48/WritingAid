@@ -215,6 +215,7 @@ def _install(panel: Any, outer: QVBoxLayout, layout: QVBoxLayout) -> Views:
     for name, tip in zip(NAMES, TIPS):
         bar.setTabToolTip(bar.addTab(name), tip)
     tab_names.whole(bar, 11)
+    from src.ui import side_look; side_look.segment_bar(bar)   # N.7: segmented in Nocturne
     outer.insertWidget(1, bar)                    # under the title line
     views = Views(panel, bar, pages)
     panel.views = views

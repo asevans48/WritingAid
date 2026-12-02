@@ -624,6 +624,7 @@ class SourcesView(QWidget):
                                       | Qt.TextInteractionFlag.LinksAccessibleByKeyboard)
         label.setStyleSheet(f"QLabel {{ padding: 3px 2px 5px 2px; border-bottom: 1px solid "
                             f"{c['border']}; font-size: 11px; }}")
+        from src.ui import side_look; side_look.note_card(label)   # N.7: a card in Nocturne
         label.setAccessibleName(f"{TITLES[item.source]}: {item.kind}")
         label.setAccessibleDescription(item.text)
         if item.passage:

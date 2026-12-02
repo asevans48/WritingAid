@@ -379,7 +379,10 @@ class _CE:
 def test_where_to_cut_opens_improve_on_the_chosen_section_and_cuts_nothing(app, tmp_path,
                                                                          monkeypatch):
     from types import SimpleNamespace
-    from src.ui import improve, title_variants_ui
+    from src.ui import analysis_menu, improve, title_variants_ui
+    # No main window here: the fallback would find one an earlier test in the
+    # same worker left open (found by N.2's parallel run).
+    monkeypatch.setattr(analysis_menu, "main_window_of", lambda _w: None)
     p = _project(tmp_path, "podcast", texts=(SCRIPT,))
     runtime.set_target(p, runtime.CHAPTER, 1, 1)
     w, view = _package(app, p, doc="podcast_summary")

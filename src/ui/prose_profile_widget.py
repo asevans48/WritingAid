@@ -7,6 +7,8 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import pyqtSignal
 
 from src.models.project import ProseProfile
+from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class ProseProfileWidget(QWidget):
@@ -48,7 +50,7 @@ class ProseProfileWidget(QWidget):
         )
         desc.setWordWrap(True)
         from src.ui.kind_words import app_text; app_text(desc)          # F.15: the kind's words
-        desc.setStyleSheet("padding: 0 10px 10px 10px; color: #666;")
+        desc.setStyleSheet(f"padding: 0 10px 10px 10px; color: {T['note-text']};")
         layout.addWidget(desc)
 
         # Fields
@@ -113,6 +115,7 @@ class ProseProfileWidget(QWidget):
         layout.addWidget(fields_group)
 
         layout.addStretch()
+        from src.ui import prose_profile_page; prose_profile_page.build(self, header, desc)   # N.14
 
     def _add_field(self, parent_layout, label_text: str, placeholder: str) -> QLineEdit:
         """Add a labeled line edit field."""
@@ -121,7 +124,7 @@ class ProseProfileWidget(QWidget):
         parent_layout.addWidget(lbl)
         edit = QLineEdit()
         edit.setPlaceholderText(placeholder)
-        edit.setStyleSheet("padding: 6px; border-radius: 4px; border: 1px solid #d1d5db;")
+        edit.setStyleSheet(f"padding: 6px; border-radius: 4px; border: 1px solid {COLORS['border_strong']};")
         edit.textChanged.connect(self.content_changed.emit)
         parent_layout.addWidget(edit)
         return edit
@@ -140,13 +143,16 @@ class ProseProfileWidget(QWidget):
         self.voice_edit.setText(profile.voice)
         self.genre_edit.setText(profile.genre)
         self.notes_edit.setPlainText(profile.notes)
+        from src.ui import prose_profile_page; prose_profile_page.load(self, profile)   # N.14
 
     def get_data(self) -> ProseProfile:
         """Get prose profile data from the widget."""
-        return ProseProfile(
+        profile = ProseProfile(
             tone=self.tone_edit.text().strip(),
             style=self.style_edit.text().strip(),
             voice=self.voice_edit.text().strip(),
             genre=self.genre_edit.text().strip(),
             notes=self.notes_edit.toPlainText().strip(),
         )
+        from src.ui import prose_profile_page; prose_profile_page.store(self, profile)   # N.14
+        return profile

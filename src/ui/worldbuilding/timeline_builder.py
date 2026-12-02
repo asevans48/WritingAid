@@ -17,6 +17,7 @@ from src.ui.styles import SYSTEM_FONT
 from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.styles import T  # the theme's tokens (N.9)
 
 
 class TimelineVisualization(QWidget):
@@ -29,7 +30,7 @@ class TimelineVisualization(QWidget):
         super().__init__()
         self.events: List[HistoricalEvent] = []
         self.setMinimumHeight(200)
-        self.setStyleSheet(f"background-color: white; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
+        self.setStyleSheet(f"background-color: {T['field']}; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
 
     def _parse_date(self, date_str: str) -> Optional[int]:
         """Parse date string to numeric value for sorting and spacing."""

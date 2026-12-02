@@ -23,6 +23,7 @@ from src.ai.chapter_memory import ChapterMemoryManager
 from src.utils.markdown_editor import MarkdownStyle, toggle_inline_style
 from src.utils.thesaurus import get_synonyms, get_antonyms
 from src.ui.styles import SYSTEM_FONT
+from src.ui import theme as ui_theme  # the margin's colours (N.4)
 from src.ui import notify  # quiet messages (D.9)
 from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON, compact_button, plain, plain_qss, text_style  # shared parts (U.1, D.8)
 from src.ui.ui_kit import ElidedLabel, grow_with_text  # U.3a
@@ -52,7 +53,7 @@ class AnnotationMarginArea(QWidget):
     def paintEvent(self, event):
         """Paint annotation indicators."""
         painter = QPainter(self)
-        painter.fillRect(event.rect(), QColor(250, 250, 250))
+        painter.fillRect(event.rect(), ui_theme.paper_qcolor("page" if ui_theme.is_nocturne() else "annotation-margin"))
 
         # Get document
         document = self.editor.document()
@@ -75,7 +76,7 @@ class AnnotationMarginArea(QWidget):
                 # Only draw if within visible area
                 if rect.top() >= -rect.height() and rect.top() <= self.height():
                     # Draw plus indicator
-                    painter.setPen(QColor(100, 100, 255))
+                    painter.setPen(ui_theme.paper_qcolor("annotation-mark"))
                     painter.setFont(QFont("Arial", 10, QFont.Weight.Bold))
                     painter.drawText(0, rect.top(), self.width(), rect.height(),
                                    Qt.AlignmentFlag.AlignCenter, "+")
@@ -491,12 +492,14 @@ class ChapterEditor(QWidget):
         editor_container.addWidget(self.annotation_margin)
         editor_container.addWidget(self.editor)
         from src.ui import scene_marks_ui; scene_marks_ui.install(self)  # 7.4: scene markers' margin line
+        from src.ui import page_sheet; page_sheet.wrap(self, editor_container)   # N.6: one white sheet
 
         # "Where you left off" — one line above the text (see Companion tab).
         from src.ui.companion_panel import CompanionBanner
         self.companion_banner = CompanionBanner()
         editor_layout.addWidget(self.companion_banner)
         editor_layout.addLayout(editor_container)
+        from src.ui import page_sheet; page_sheet.head(self, editor_layout, editor_container)   # N.6
 
         # Bottom toolbar - compact buttons for small screens
         bottom_toolbar = QHBoxLayout()
@@ -518,6 +521,7 @@ class ChapterEditor(QWidget):
         self.grammar_status_label = ElidedLabel("", least_chars=3)
         self.grammar_status_label.setStyleSheet(text_style("ink_faint", 10, extra="padding-left: 8px;"))
         bottom_toolbar.addWidget(self.grammar_status_label)
+        from src.ui import write_frame; write_frame.dress_status(self)     # N.5: figures in mono
         self.editor.writing_highlighter.grammar_status.connect(
             self.grammar_status_label.setText)
 
@@ -2536,11 +2540,11 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
             # Color based on type
             fmt = QTextCharFormat()
             if annotation.annotation_type == "attribution":
-                fmt.setBackground(QColor(230, 244, 255, 100))  # Light blue
+                fmt.setBackground(ui_theme.paper_qcolor("note-wash-attribution"))  # blue
             elif annotation.annotation_type == "recommendation":
-                fmt.setBackground(QColor(255, 250, 230, 100))  # Light yellow
+                fmt.setBackground(ui_theme.paper_qcolor("note-wash-recommendation"))  # yellow
             else:
-                fmt.setBackground(QColor(240, 240, 240, 100))  # Light gray
+                fmt.setBackground(ui_theme.paper_qcolor("note-wash-other"))  # grey
 
             cursor.mergeCharFormat(fmt)
 
@@ -3145,6 +3149,7 @@ class ManuscriptEditor(QWidget):
         left_panel.setMaximumWidth(250)
         self.left_panel = left_panel
         from src.ui import manuscript_tree; manuscript_tree.install(self)  # D.10: one manuscript tree
+        from src.ui import write_frame; write_frame.dress_chapters(self)   # N.5: Nocturne's frame
         splitter.addWidget(left_panel)
 
         # Right panel - chapter editor

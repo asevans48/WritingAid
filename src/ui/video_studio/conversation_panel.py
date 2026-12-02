@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
     QScrollArea, QSizePolicy, QTextEdit, QVBoxLayout, QWidget,
 )
+from src.ui.styles import T  # the theme's tokens (N.10)
 from src.ui.ui_kit import PALETTE, plain  # one look (D.8)
 
 
@@ -147,7 +148,7 @@ class CreativeConversationPanel(QFrame):
         self._history_edit = QTextEdit()
         self._history_edit.setReadOnly(True)
         self._history_edit.setStyleSheet(
-            f"QTextEdit {{ background: white; border: 1px solid {PALETTE['border']}; "
+            f"QTextEdit {{ background: {T['field']}; border: 1px solid {PALETTE['border']}; "
             "border-radius: 4px; padding: 4px; font-size: 11px; }"
         )
         self._history_edit.setMinimumHeight(120)

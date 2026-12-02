@@ -9,6 +9,8 @@ from PyQt6.QtGui import QPainter, QPen, QColor, QFont, QBrush, QMouseEvent
 from src.models.project import PlotEvent
 from src.ui.styles import SYSTEM_FONT
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui import theme as ui_theme  # the theme's colours (N.4)
+from src.ui.styles import T  # the theme's tokens (N.9)
 
 
 class FreytagPyramidVisual(QWidget):
@@ -24,7 +26,7 @@ class FreytagPyramidVisual(QWidget):
         self.act_names = ["Act I", "Act II", "Act III"]
         self.setMinimumHeight(350)
         self.setMinimumWidth(600)
-        self.setStyleSheet(f"background-color: white; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
+        self.setStyleSheet(f"background-color: {T['field']}; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         # Track event positions for click detection
@@ -111,6 +113,15 @@ class FreytagPyramidVisual(QWidget):
 
         # Draw pyramid structure
         pen = QPen(QColor(PALETTE['ink_faint']), 3)
+        from src.ui import story_look                     # N.9: the line in the acts' colours
+        if story_look.on():
+            from PyQt6.QtGui import QLinearGradient
+            grad = QLinearGradient(margin_left, 0, margin_left + width, 0)
+            n = max(1, self.num_acts)
+            for i in range(n):
+                grad.setColorAt(min(1.0, (i + 0.5) / n), QColor(story_look.act_colour(i)))
+            pen = QPen(QBrush(grad), 3)
+            pen.setCapStyle(Qt.PenCapStyle.RoundCap)
         painter.setPen(pen)
 
         # Draw lines
@@ -128,11 +139,20 @@ class FreytagPyramidVisual(QWidget):
         painter.setFont(font)
         painter.setPen(QColor(PALETTE['ink']))
 
-        painter.drawText(int(exposition_x), int(exposition_y + 20), "Exposition")
-        painter.drawText(int(rising_mid_x - 30), int(rising_mid_y + 25), "Rising Action")
-        painter.drawText(int(climax_x - 20), int(climax_y - 10), "Climax")
-        painter.drawText(int(falling_mid_x - 30), int(falling_mid_y + 25), "Falling Action")
-        painter.drawText(int(resolution_x - 50), int(resolution_y + 20), "Resolution")
+        if story_look.on():                               # N.9: points, and labels on plates
+            self._nocturne_points(painter, [
+                (exposition_x, exposition_y, "Exposition", 0, 14),
+                (rising_mid_x, rising_mid_y, "Rising Action", -40, 22),
+                (climax_x, climax_y, "Climax", -24, -14),
+                (falling_mid_x, falling_mid_y, "Falling Action", -40, 22),
+                (resolution_x, resolution_y, "Resolution", -76, 14)],
+                margin_left, width)
+        else:
+            painter.drawText(int(exposition_x), int(exposition_y + 20), "Exposition")
+            painter.drawText(int(rising_mid_x - 30), int(rising_mid_y + 25), "Rising Action")
+            painter.drawText(int(climax_x - 20), int(climax_y - 10), "Climax")
+            painter.drawText(int(falling_mid_x - 30), int(falling_mid_y + 25), "Falling Action")
+            painter.drawText(int(resolution_x - 50), int(resolution_y + 20), "Resolution")
 
         # Group events by act
         events_by_act = {}
@@ -240,8 +260,9 @@ class FreytagPyramidVisual(QWidget):
         color = colors.get(event.stage, PALETTE['ink_faint'])
 
         # Draw circle
+        from src.ui import story_look
         painter.setBrush(QBrush(QColor(color)))
-        painter.setPen(QPen(QColor("white"), 2))
+        painter.setPen(QPen(QColor(T["canvas"] if story_look.on() else "white"), 2))
 
         # Size based on intensity
         size = 8 + (event.intensity / 100) * 8  # 8-16px radius
@@ -252,8 +273,12 @@ class FreytagPyramidVisual(QWidget):
 
         # Draw event title next to marker
         font = QFont(SYSTEM_FONT, 8)
+        if story_look.on():                               # N.9: the figures face
+            from src.ui import fonts
+            font = QFont(fonts.family("metric"))
+            font.setPixelSize(fonts.px("metric") + 1)
         painter.setFont(font)
-        painter.setPen(QColor(PALETTE['text_dark']))
+        painter.setPen(QColor(T["text"] if story_look.on() else PALETTE['text_dark']))
 
         # Truncate long titles
         title = event.title[:20] if len(event.title) > 20 else event.title
@@ -275,18 +300,22 @@ class FreytagPyramidVisual(QWidget):
 
         # Act colors for background shading
         act_colors = [
-            QColor(59, 130, 246, 30),   # Blue
-            QColor(16, 185, 129, 30),   # Green
-            QColor(239, 68, 68, 30),    # Red
-            QColor(245, 158, 11, 30),   # Amber
-            QColor(139, 92, 246, 30),   # Purple
+            ui_theme.qcolor("arc-wash-blue"),     # Blue
+            ui_theme.qcolor("arc-wash-green"),    # Green
+            ui_theme.qcolor("arc-wash-red"),      # Red
+            ui_theme.qcolor("arc-wash-amber"),    # Amber
+            ui_theme.qcolor("arc-wash-purple"),   # Purple
         ]
 
         # Draw act background regions
+        from src.ui import story_look
+        from src.ui import theme as _t
         act_width = width / self.num_acts
         for i in range(self.num_acts):
             act_x = margin_left + i * act_width
             color = act_colors[i % len(act_colors)]
+            if story_look.on():                           # N.9: each act's own colour, at 10%
+                color = QColor(_t.tint(story_look.act_colour(i), 0.10, "field"))
             painter.fillRect(
                 int(act_x), int(margin_top - 20),
                 int(act_width), int(height + 40),
@@ -296,6 +325,9 @@ class FreytagPyramidVisual(QWidget):
         # Draw vertical division lines between acts
         pen = QPen(QColor(PALETTE['ink_disabled']), 2, Qt.PenStyle.DashLine)
         painter.setPen(pen)
+        if story_look.on():                               # N.9: the washes divide the acts
+            self._nocturne_act_names(painter, margin_left, margin_top, act_width)
+            return
 
         for i in range(1, self.num_acts):
             x = margin_left + i * act_width
@@ -313,3 +345,48 @@ class FreytagPyramidVisual(QWidget):
             # Center the label in the act region
             text_x = act_x + (act_width / 2) - (len(act_name) * 4)
             painter.drawText(int(text_x), int(margin_top - 25), act_name)
+
+    # ── Nocturne (N.9) ───────────────────────────────────────────────
+
+    def _nocturne_act_names(self, painter: QPainter, margin_left: float, margin_top: float,
+                            act_width: float) -> None:
+        """Each act's name in capitals at its top left, as the mock."""
+        from src.ui import fonts
+        font = QFont(fonts.family("group-title"))
+        font.setPixelSize(fonts.px("group-title"))
+        font.setWeight(QFont.Weight.Bold)
+        font.setCapitalization(QFont.Capitalization.AllUppercase)
+        painter.setFont(font)
+        painter.setPen(QColor(T["text"]))
+        for i in range(self.num_acts):
+            act_x = margin_left + i * act_width
+            name = self.act_names[i] if i < len(self.act_names) else f"Act {i+1}"
+            fm = painter.fontMetrics()
+            name = fm.elidedText(name, Qt.TextElideMode.ElideRight, int(act_width - 20))
+            painter.drawText(int(act_x + 12), int(margin_top - 2), name)
+
+    def _nocturne_points(self, painter: QPainter, points, margin_left: float,
+                         width: float) -> None:
+        """A dot at each turning point in its act's colour, and the stage's
+        name in the figures face on a small plate."""
+        from src.ui import fonts, story_look
+        font = QFont(fonts.family("metric"))
+        font.setPixelSize(fonts.px("metric"))
+        painter.setFont(font)
+        fm = painter.fontMetrics()
+        n = max(1, self.num_acts)
+        for x, y, words, dx, dy in points:
+            i = min(n - 1, int((x - margin_left) / max(1.0, width) * n))
+            painter.setPen(QPen(QColor(T["canvas"]), 2))
+            painter.setBrush(QBrush(QColor(story_look.act_colour(i))))
+            painter.drawEllipse(QPointF(x, y), 5, 5)
+            w = fm.horizontalAdvance(words) + 14
+            h = fm.height() + 6
+            left = max(2, min(self.width() - w - 2, int(x + dx)))
+            top = int(y + dy - h / 2)
+            painter.setPen(QPen(QColor(T["border"]), 1))
+            painter.setBrush(QBrush(QColor(T["field"])))
+            painter.drawRoundedRect(left, top, w, h, 4, 4)
+            painter.setPen(QColor(T["text-soft"]))
+            painter.drawText(left, top, w, h, Qt.AlignmentFlag.AlignCenter, words)
+

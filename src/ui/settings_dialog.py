@@ -488,6 +488,7 @@ class SettingsDialog(QDialog):
             f" QListWidget::item {{ padding: 8px 10px; border-radius: 4px; color: {PALETTE['ink']}; }}"
             f" QListWidget::item:hover {{ background: {PALETTE['primary_tint']}; }}"
             f" QListWidget::item:selected {{ background: {PALETTE['primary_dark']}; color: white; }}")
+        from src.ui import window_look; window_look.page_list(self._category_list)   # N.11
         sidebar_layout.addWidget(self._category_list, stretch=1)
 
         self._category_stack = QStackedWidget()
@@ -3280,9 +3281,9 @@ class SettingsDialog(QDialog):
             "from your <b>Trained models</b> (Training Studio), any "
             "of your <b>Local pretrained models</b> (MLX or "
             "HuggingFace), or a <b>Cloud provider</b> (Claude / "
-            "ChatGPT / Gemini). Leave a row on <b>(default)</b> to "
-            "fall back to the global Local Model ID or your cloud "
-            "default.")
+            "ChatGPT / Gemini). A row left on <b>(default)</b> uses "
+            "<b>Every task</b>'s model, else the global Local Model ID "
+            "or your cloud default.")
         intro.setWordWrap(True)
         intro.setStyleSheet(f"color:{PALETTE['ink_soft']};font-size:12px;padding:6px;")
         outer.addWidget(intro)
@@ -3323,6 +3324,7 @@ class SettingsDialog(QDialog):
             picker_form.addRow(         # "&" doubled shows as written (as G.19 did)
                 TASK_MODEL_LABELS.get(key, key).replace("&", "&&") + ":", combo)
             self._per_task_states[key] = state
+        from src.ui import every_task_row; every_task_row.add(self, picker_form, cfg)   # L.8
         outer.addWidget(picker_box)
 
         # Memory & multi-model controls.
@@ -3462,6 +3464,7 @@ class SettingsDialog(QDialog):
         updates: dict = {}
         for key, state in self._per_task_states.items():
             updates[key] = read_task_combo_spec(state)
+        from src.ui import every_task_row; every_task_row.keep_unused_out(updates, cfg)   # L.8
         old_max = int(cfg.get("max_loaded_models", 2) or 2)
         old_pct = int(cfg.get("model_cache_ram_pct", 60) or 60)
         new_max = int(self._max_models_spin.value())

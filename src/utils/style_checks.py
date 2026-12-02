@@ -35,7 +35,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from src.ui.styles import COLORS as _PALETTE   # plain dict, no Qt
+from src.ui.styles import T as _T   # a plain dict, no Qt
 
 
 @dataclass
@@ -51,36 +51,36 @@ class StyleIssue:
 
 # kind → (label, colour, sentence_level)
 KINDS: Dict[str, Tuple[str, str, bool]] = {
-    "passive": ("Passive voice", "#ea580c", False),
-    "adverb": ("Adverbs", "#d97706", False),
-    "intensifier": ("Weak intensifiers", "#ca8a04", False),
-    "wordy": ("Wordy phrases", "#16a34a", False),
-    "cliche": ("Clichés", "#9333ea", False),
-    "repeated_start": ("Repeated sentence starts", "#0284c7", False),
-    "echo": ("Echoes", "#0d9488", False),
-    "preference": ("Your style sheet", "#be185d", False),
-    "long_sentence": ("Long sentences", "#dbeafe", True),
-    "hard_sentence": ("Hard-to-read sentences", "#fee2e2", True),
-    "sticky_sentence": ("Sticky sentences", "#fef3c7", True),
-    # P.2a (style_reports.py), colours from the palette.
-    "transition": ("Few transitions", _PALETTE["info_tint"], True),
-    "pronoun": ("Pronouns", _PALETTE["violet"], False),
-    "alliteration": ("Alliteration", _PALETTE["accent"], False),
-    "acronym": ("Acronyms", _PALETTE["primary_dark"], False),
-    # P.2b (homonyms.py, style_reports_more.py), colours from the palette.
-    "homonym": ("Homonyms", _PALETTE["error_ink"], False),
-    "sensory": ("Sensory detail", _PALETTE["warning_tint"], True),
-    "sentence_structure": ("Sentence structure", _PALETTE["violet_tint"], True),
-    "vague": ("Vague words", _PALETTE["info_ink"], False),
-    # F.5 (ear_checks.py): checks for the ear, colours from the palette.
-    "breath": ("Too long for one breath", _PALETTE["primary_border"], True),
-    "hard_to_say": ("Hard to say", _PALETTE["violet_ink"], False),
-    "say_aloud": ("Reads badly aloud", _PALETTE["success_ink"], False),
-    "misheard": ("Could be misheard", _PALETTE["warning_ink"], False),
-    "lost_thread": ("Losing the thread", _PALETTE["accent_ink"], False),
+    "passive": ("Passive voice", _T["kind-passive"], False),
+    "adverb": ("Adverbs", _T["kind-adverb"], False),
+    "intensifier": ("Weak intensifiers", _T["kind-intensifier"], False),
+    "wordy": ("Wordy phrases", _T["kind-wordy"], False),
+    "cliche": ("Clichés", _T["kind-cliche"], False),
+    "repeated_start": ("Repeated sentence starts", _T["kind-repeated-start"], False),
+    "echo": ("Echoes", _T["kind-echo"], False),
+    "preference": ("Your style sheet", _T["kind-preference"], False),
+    "long_sentence": ("Long sentences", _T["kind-long-sentence"], True),
+    "hard_sentence": ("Hard-to-read sentences", _T["kind-hard-sentence"], True),
+    "sticky_sentence": ("Sticky sentences", _T["kind-sticky-sentence"], True),
+    # P.2a (style_reports.py), colours from the theme.
+    "transition": ("Few transitions", _T["kind-transition"], True),
+    "pronoun": ("Pronouns", _T["kind-pronoun"], False),
+    "alliteration": ("Alliteration", _T["kind-alliteration"], False),
+    "acronym": ("Acronyms", _T["kind-acronym"], False),
+    # P.2b (homonyms.py, style_reports_more.py), colours from the theme.
+    "homonym": ("Homonyms", _T["kind-homonym"], False),
+    "sensory": ("Sensory detail", _T["kind-sensory"], True),
+    "sentence_structure": ("Sentence structure", _T["kind-sentence-structure"], True),
+    "vague": ("Vague words", _T["kind-vague"], False),
+    # F.5 (ear_checks.py): checks for the ear, colours from the theme.
+    "breath": ("Too long for one breath", _T["kind-breath"], True),
+    "hard_to_say": ("Hard to say", _T["kind-hard-to-say"], False),
+    "say_aloud": ("Reads badly aloud", _T["kind-say-aloud"], False),
+    "misheard": ("Could be misheard", _T["kind-misheard"], False),
+    "lost_thread": ("Losing the thread", _T["kind-lost-thread"], False),
     # F.8 (claim_checks.py, claim_flags.py): a true story's claims with no source
     # attached; drawn with a dotted line, read with the project (never here).
-    "claim": ("Unsourced claims", _PALETTE["error_ink"], False),
+    "claim": ("Unsourced claims", _T["kind-claim"], False),
 }
 # On in a fresh editor. The P.2a and P.2b kinds stay off until the writer ticks
 # them, so every existing project shows what it showed before (rule 11).

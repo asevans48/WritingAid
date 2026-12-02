@@ -17,6 +17,7 @@ from src.ui.styles import SYSTEM_FONT
 from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import CHART_COLOURS, PALETTE, FlowLayout, main_button  # D.8; U.3b
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 class FactionRelationshipGraph(QWidget):
@@ -31,7 +32,7 @@ class FactionRelationshipGraph(QWidget):
         self.faction_positions: Dict[str, Tuple[float, float]] = {}
         self.setMinimumHeight(400)
         self.setMinimumWidth(500)
-        self.setStyleSheet(f"background-color: white; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
+        self.setStyleSheet(f"background-color: {T['field']}; border: 1px solid {PALETTE['border']}; border-radius: 8px;")
 
     def set_factions(self, factions: List[Faction]):
         """Set factions to display."""
@@ -174,7 +175,7 @@ class FactionRelationshipGraphDialog(QDialog):
         legend_layout.addWidget(ally_label)
 
         enemy_label = QLabel("- - Enemies")
-        enemy_label.setStyleSheet(f"color: {PALETTE['error']}; font-weight: bold;")
+        enemy_label.setStyleSheet(f"color: {T['error-words']}; font-weight: bold;")
         legend_layout.addWidget(enemy_label)
 
         legend_layout.addStretch()
@@ -747,7 +748,7 @@ class FactionBuilderWidget(QWidget):
         self.faction_list.itemDoubleClicked.connect(self._edit_faction)
         self.faction_list.setStyleSheet(f"""
             QListWidget {{
-                background-color: white;
+                background-color: {T['field']};
                 border: 1px solid {PALETTE['border']};
                 border-radius: 8px;
             }}

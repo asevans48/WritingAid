@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.models import project_kind as pk
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 class NewProjectBox(QDialog):
@@ -40,7 +41,7 @@ class NewProjectBox(QDialog):
         form.addRow("Kind", self.kind_combo)
         self.about = QLabel(pk.about(pk.NOVEL))
         self.about.setWordWrap(True)
-        self.about.setStyleSheet("color: #666;")
+        self.about.setStyleSheet(f"color: {T['note-text']};")
         form.addRow("", self.about)
         lay.addLayout(form)
         self.kind_combo.currentIndexChanged.connect(

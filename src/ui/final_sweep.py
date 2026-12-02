@@ -41,6 +41,7 @@ import difflib
 import html
 import re
 from typing import Any, Dict, List, Optional
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 CHAPTER, BOOK = "chapter", "book"          # decision 18: a Novel's words (kept for callers)
 
@@ -761,7 +762,7 @@ def change_html(c: Dict[str, Any]) -> str:
     old, new = c.get("old", ""), c.get("new", "")
     out = _e(after[:lead])
     if old:
-        out += (f"<span style='color:{PALETTE['error']}; text-decoration:line-through'>"
+        out += (f"<span style='color:{T['error-words']}; text-decoration:line-through'>"
                 f"{_e(old)}</span>")
     if new:
         out += f"<span style='color:{PALETTE['success']}; font-weight:bold'>{_e(new)}</span>"

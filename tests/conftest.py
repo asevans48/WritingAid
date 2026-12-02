@@ -109,6 +109,22 @@ def _own_model_lock_folder() -> None:
 _own_model_lock_folder()
 
 
+def _light_theme() -> None:
+    """N.1: every test draws in Light, whatever the writer chose in View ▸
+    Theme (a subprocess on macOS would otherwise read their real setting).
+    A test of Nocturne starts its own process with WRITINGAID_THEME set."""
+    os.environ["WRITINGAID_THEME"] = "light"
+
+
+_light_theme()
+
+
+# N.12: as in the app, emoji take the icon font where a widget lists it,
+# not Qt's colour emoji segmenter (src/ui/icons.py). Set before any
+# QApplication exists; subprocesses inherit it.
+os.environ.setdefault("QT_DISABLE_EMOJI_SEGMENTER", "1")
+
+
 def _no_collection_while_restyling() -> None:
     """D.19 found: the app's style sheet is set again by every main window a
     test builds (``MainWindow.__init__``) and by fixtures that put the old

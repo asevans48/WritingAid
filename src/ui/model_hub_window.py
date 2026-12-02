@@ -324,6 +324,7 @@ class ModelHubWindow(QMainWindow):
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         actions.addWidget(self.delete_btn)
         left_layout.addLayout(actions)
+        from src.ui import model_hub_sources; model_hub_sources.install(self, left_layout)   # L.8
 
         # Loaded summary + RAM bar.
         loaded_box = QGroupBox("Currently loaded")
@@ -443,6 +444,7 @@ class ModelHubWindow(QMainWindow):
             # Restore previous selection if it survived the filter.
             if prev_selection and prev_selection.id == e.id:
                 item.setSelected(True)
+        from src.ui import model_hub_sources; model_hub_sources.mark_on_disk(self)   # L.8
 
     def _selected_entry(self) -> Optional[ModelEntry]:
         items = self.registry_tree.selectedItems()

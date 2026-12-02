@@ -14,6 +14,8 @@ from PyQt6.QtWidgets import (
 # Running workers are kept alive by the shared helper (R.2); the name stays
 # for existing imports.
 from src.ui import background  # noqa: E402
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 _RUNNING = background._RUNNING
 
@@ -45,7 +47,7 @@ class ConversationPanel(QWidget):
         layout.setSpacing(4)
         self.transcript = QTextBrowser()
         self.transcript.setMinimumHeight(110)
-        self.transcript.setStyleSheet("background: #f9fafb; font-size: 11px;")
+        self.transcript.setStyleSheet(f"background: {COLORS['surface_soft']}; font-size: 11px;")
         self.transcript.setPlaceholderText(
             "Talk about the results: ask why, give direction, or ask for changes "
             "(\"combine 1 and 3\", \"darker\", \"keep Tobin rambling\").")
@@ -65,7 +67,7 @@ class ConversationPanel(QWidget):
         row.addWidget(self.remember_btn)
         layout.addLayout(row)
         self.status = QLabel("")
-        self.status.setStyleSheet("color: #6b7280; font-size: 10px; font-style: italic;")
+        self.status.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px; font-style: italic;")
         layout.addWidget(self.status)
         self._html: list = []
         self._last_author = ""
@@ -86,7 +88,7 @@ class ConversationPanel(QWidget):
     def add_message(self, who: str, text: str) -> None:
         if who == "You":
             self._last_author = text
-        color = "#1f2937" if who == "You" else "#4338ca"
+        color = f"{COLORS['ink']}" if who == "You" else f"{T['link-ink']}"
         body = html.escape(text).replace("\n", "<br>")
         self._html.append(f"<p><b style='color:{color}'>{html.escape(who)}:</b> {body}</p>")
         self.transcript.setHtml("".join(self._html))

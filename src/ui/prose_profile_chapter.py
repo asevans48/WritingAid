@@ -38,8 +38,8 @@ class ChapterProfilePanel(QFrame):
         self.snapshot = None
         self.setObjectName("chapterProfilePanel")
         self.setStyleSheet(
-            f"#chapterProfilePanel {{ background: {PALETTE.get('surface', '#ffffff')};"
-            f" border: 1px solid {PALETTE.get('border', '#e5e7eb')}; border-radius: 6px; }}")
+            f"#chapterProfilePanel {{ background: {PALETTE['surface']};"
+            f" border: 1px solid {PALETTE['border']}; border-radius: 6px; }}")
         lay = QVBoxLayout(self)
         lay.setContentsMargins(12, 10, 12, 10)
         lay.setSpacing(6)
@@ -91,6 +91,7 @@ class ChapterProfilePanel(QFrame):
             self.body.setText("Open a chapter in Write and its measures show here, beside "
                               "these targets.")
             self.links.setVisible(False)
+            from src.ui import prose_profile_page; prose_profile_page.on_snapshot(self.profile_widget, None)
             return
         chapter = ce.chapter
         title = chapter.title or f"Chapter {getattr(chapter, 'number', '')}".strip()
@@ -106,13 +107,15 @@ class ChapterProfilePanel(QFrame):
         self.title.setText(f"This chapter: {html.escape(title)}")
         self.body.setText(self._html(self.snapshot))
         self.links.setVisible(True)
+        from src.ui import prose_profile_page                           # N.14: the radar above
+        prose_profile_page.on_snapshot(self.profile_widget, self.snapshot, ce.editor.toPlainText())
 
     @staticmethod
     def _html(snap) -> str:
         head = f"<p>{html.escape(snap.headline())}</p>"
         if not snap.rows:
             return head
-        muted = PALETTE.get("text_muted", "#737373")
+        muted = PALETTE["text_muted"]
         rows = []
         for r in snap.rows:
             mark, tone = _MARK.get(r.verdict, ("·", "text_muted"))
@@ -237,6 +240,9 @@ def install(main_window) -> Optional[ChapterProfilePanel]:
     panel = ChapterProfilePanel(widget, main_window)
     layout = getattr(widget, "content_layout", None) or widget.layout()
     layout.insertWidget(max(layout.count() - 1, 0), panel)       # above the stretch
+    from src.ui import prose_profile_page, revise_look                 # N.14, else N.8
+    if not prose_profile_page.attach_panel(widget, panel):
+        revise_look.prose_columns(widget, panel)
     widget.chapter_panel = panel
     widget.installEventFilter(_Watch(panel))
     for edit in (widget.genre_edit, widget.tone_edit, widget.style_edit, widget.voice_edit):

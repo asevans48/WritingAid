@@ -32,6 +32,7 @@ from typing import List, Optional, Tuple
 import re
 
 from PyQt6.QtCore import QMimeData, QTimer, Qt, pyqtSignal
+from src.ui.styles import COLORS, T   # the theme's tokens (N.4)
 from PyQt6.QtGui import QDrag, QMouseEvent, QFocusEvent
 from PyQt6.QtWidgets import (
     QApplication,
@@ -246,11 +247,11 @@ class _BeatCard(QFrame):
         self.drag_handle = QLabel("⋮", self)
         self.drag_handle.setToolTip("Drag to reorder")
         self.drag_handle.setCursor(Qt.CursorShape.OpenHandCursor)
-        self.drag_handle.setStyleSheet("color: #9ca3af; font-size: 11px;")
+        self.drag_handle.setStyleSheet(f"color: {T['text-faint']}; font-size: 11px;")
         top.addWidget(self.drag_handle, 0, Qt.AlignmentFlag.AlignTop)
         self.number_label = QLabel(f"{index + 1}.", self)
         self.number_label.setStyleSheet(
-            "color: #4f46e5; font-size: 11px; font-weight: 600;")
+            f"color: {T['accent-ink']}; font-size: 11px; font-weight: 600;")
         top.addWidget(self.number_label, 0, Qt.AlignmentFlag.AlignTop)
 
         self.checkbox = QCheckBox(self)
@@ -279,9 +280,9 @@ class _BeatCard(QFrame):
         # needed inline (per-widget stylesheets scope a new style
         # context that can blank the tooltip text).
         _CHEVRON_TOOLTIP_RULE = (
-            "QToolTip { background-color: #1a1a1a; "
-            " color: #ffffff; "
-            " border: 1px solid #4f46e5; "
+            f"QToolTip {{ background-color: {T['tooltip']}; "
+            f" color: {T['tooltip-white']}; "
+            f" border: 1px solid {T['accent-edge']}; "
             " padding: 6px 10px; border-radius: 4px; "
             " font-size: 12px; }")
         self.expand_btn = QPushButton("▾", self)
@@ -292,9 +293,9 @@ class _BeatCard(QFrame):
         self.expand_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.expand_btn.setStyleSheet(
             "QPushButton { background: transparent; border: none; "
-            " color: #6b7280; font-size: 11px; "
+            f" color: {COLORS['ink_faint']}; font-size: 11px; "
             " padding: 0 4px; min-width: 16px; } "
-            "QPushButton:hover { color: #4f46e5; } "
+            f"QPushButton:hover {{ color: {T['accent-ink']}; }} "
             + _CHEVRON_TOOLTIP_RULE)
         self.expand_btn.clicked.connect(self._toggle_expanded)
         top.addWidget(
@@ -325,26 +326,26 @@ class _BeatCard(QFrame):
         # override the global QWidget color rule, but per-button
         # setStyleSheet calls scope a fresh style context, and
         # without this block the tooltip popup spawned from these
-        # buttons inherits the button's own ``color: #6b7280`` (or
-        # the global ``color: #1a1a1a`` in some Qt builds) → dark
+        # buttons inherits the button's own faint text colour (or
+        # the global text colour in some Qt builds) → dark
         # text on the dark tooltip background → text invisible.
         # Inlining the QToolTip rule pins the popup colors to high-
         # contrast white-on-dark whenever it's spawned from one of
         # these buttons.
         _TOOLTIP_RULE = (
-            "QToolTip { background-color: #1a1a1a; "
-            " color: #ffffff; "
-            " border: 1px solid #4f46e5; "
+            f"QToolTip {{ background-color: {T['tooltip']}; "
+            f" color: {T['tooltip-white']}; "
+            f" border: 1px solid {T['accent-edge']}; "
             " padding: 6px 10px; border-radius: 4px; "
             " font-size: 12px; }")
         # Action buttons — ↑ ↓ × ✨
         action_btn_style = (
             "QPushButton { background: transparent; border: none; "
-            " color: #6b7280; font-size: 12px; "
+            f" color: {COLORS['ink_faint']}; font-size: 12px; "
             " padding: 0 4px; min-width: 18px; } "
-            "QPushButton:hover { color: #4f46e5; "
-            "  background: #eef2ff; border-radius: 3px; } "
-            "QPushButton:disabled { color: #d1d5db; } "
+            f"QPushButton:hover {{ color: {T['accent-ink']}; "
+            f"  background: {COLORS['primary_tint']}; border-radius: 3px; }} "
+            f"QPushButton:disabled {{ color: {COLORS['border_strong']}; }} "
             + _TOOLTIP_RULE)
         self.up_btn = QPushButton("↑", self)
         self.up_btn.setStyleSheet(action_btn_style)
@@ -371,7 +372,7 @@ class _BeatCard(QFrame):
         self.delete_btn = QPushButton("×", self)
         self.delete_btn.setStyleSheet(
             action_btn_style.replace(
-                "color: #6b7280;", "color: #b91c1c;"))
+                f"color: {COLORS['ink_faint']};", f"color: {T['error-text-strong']};"))
         self.delete_btn.setToolTip(
             "Remove this beat. The matching event is also removed "
             "from the chapter plot arc.")
@@ -415,14 +416,14 @@ class _BeatCard(QFrame):
         # rendered content is the affordance; tooltips on the body
         # text area get in the way when hovering to read.
         self.body.setStyleSheet(
-            "QTextEdit { background: rgba(254, 252, 232, 0.5); "
+            f"QTextEdit {{ background: {T['paper-wash']}; "
             " border: 1px dashed transparent; "
             " border-radius: 4px; "
             " padding: 4px 6px; "
-            " color: #374151; font-size: 12px; } "
-            "QTextEdit:hover { border-color: #fde68a; } "
-            "QTextEdit:focus { border-color: #f59e0b; "
-            "  background: white; }")
+            f" color: {T['text-body-strong']}; font-size: 12px; }} "
+            f"QTextEdit:hover {{ border-color: {T['outline-edge']}; }} "
+            f"QTextEdit:focus {{ border-color: {T['outline-edge-focus']}; "
+            f"  background: {T['field']}; }}")
         if body_md:
             self._suppress_body_signal = True
             try:
@@ -485,16 +486,16 @@ class _BeatCard(QFrame):
         # outline header so the highlight reads as "active focus".
         if self._is_selected:
             self.setStyleSheet(
-                "QFrame#beatCard { background-color: #eef2ff; "
-                " border: 2px solid #4f46e5; border-radius: 6px; }")
+                f"QFrame#beatCard {{ background-color: {COLORS['primary_tint']}; "
+                f" border: 2px solid {T['accent-edge']}; border-radius: 6px; }}")
         elif self._checked:
             self.setStyleSheet(
-                "QFrame#beatCard { background-color: #ecfdf5; "
-                " border: 1px solid #a7f3d0; border-radius: 6px; }")
+                f"QFrame#beatCard {{ background-color: {COLORS['success_tint']}; "
+                f" border: 1px solid {T['success-edge-soft']}; border-radius: 6px; }}")
         else:
             self.setStyleSheet(
-                "QFrame#beatCard { background-color: #ffffff; "
-                " border: 1px solid #fde68a; border-radius: 6px; }")
+                f"QFrame#beatCard {{ background-color: {COLORS['surface']}; "
+                f" border: 1px solid {T['outline-edge']}; border-radius: 6px; }}")
 
     def set_selected(self, selected: bool) -> None:
         """Toggle the visible selected highlight on this card."""
@@ -570,23 +571,23 @@ class _BeatCard(QFrame):
         if self._checked:
             self.title_input.setStyleSheet(
                 "QLineEdit { font-size: 13px; font-weight: 600; "
-                " color: #6b7280; background: transparent; "
+                f" color: {COLORS['ink_faint']}; background: transparent; "
                 " border: 1px solid transparent; padding: 2px 4px; "
                 " border-radius: 3px; } "
-                "QLineEdit:hover { border-color: #fde68a; "
-                " background: rgba(254, 243, 199, 0.4); } "
-                "QLineEdit:focus { border-color: #f59e0b; "
-                " background: white; }")
+                f"QLineEdit:hover {{ border-color: {T['outline-edge']}; "
+                f" background: {T['paper-hover']}; }} "
+                f"QLineEdit:focus {{ border-color: {T['outline-edge-focus']}; "
+                f" background: {T['field']}; }}")
         else:
             self.title_input.setStyleSheet(
                 "QLineEdit { font-size: 13px; font-weight: 600; "
-                " color: #111827; background: transparent; "
+                f" color: {T['text-strong']}; background: transparent; "
                 " border: 1px solid transparent; padding: 2px 4px; "
                 " border-radius: 3px; } "
-                "QLineEdit:hover { border-color: #fde68a; "
-                " background: rgba(254, 243, 199, 0.4); } "
-                "QLineEdit:focus { border-color: #f59e0b; "
-                " background: white; }")
+                f"QLineEdit:hover {{ border-color: {T['outline-edge']}; "
+                f" background: {T['paper-hover']}; }} "
+                f"QLineEdit:focus {{ border-color: {T['outline-edge-focus']}; "
+                f" background: {T['field']}; }}")
 
     def _on_toggled(self, checked: bool) -> None:
         self._checked = checked
@@ -671,7 +672,7 @@ class OutlinePanel(QWidget):
 
         self.header_frame = QFrame()
         self.header_frame.setStyleSheet(
-            "QFrame { background-color: #4f46e5; border-radius: 6px; }")
+            f"QFrame {{ background-color: {COLORS['primary_dark']}; border-radius: 6px; }}")
         header_layout = QHBoxLayout(self.header_frame)
         header_layout.setContentsMargins(10, 4, 10, 4)
         header_layout.setSpacing(8)
@@ -724,14 +725,14 @@ class OutlinePanel(QWidget):
         self._checklist_scroll.setHorizontalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self._checklist_scroll.setStyleSheet(
-            "QScrollArea { background-color: #fefce8; "
-            " border: 1px solid #fde68a; border-radius: 6px; } "
-            "QScrollBar:vertical { background: #fef3c7; "
+            f"QScrollArea {{ background-color: {T['paper']}; "
+            f" border: 1px solid {T['outline-edge']}; border-radius: 6px; }} "
+            f"QScrollBar:vertical {{ background: {T['paper-track']}; "
             " width: 10px; border-radius: 5px; margin: 4px 2px; } "
-            "QScrollBar::handle:vertical { background: #fbbf24; "
+            f"QScrollBar::handle:vertical {{ background: {T['paper-handle']}; "
             " border-radius: 5px; min-height: 24px; } "
             "QScrollBar::handle:vertical:hover { "
-            " background: #f59e0b; } "
+            f" background: {T['paper-handle-hover']}; }} "
             "QScrollBar::add-line:vertical, "
             "QScrollBar::sub-line:vertical { height: 0; } "
             "QScrollBar::add-page:vertical, "
@@ -750,12 +751,12 @@ class OutlinePanel(QWidget):
         self.editor = QTextEdit()
         self.editor.setPlaceholderText(self._PLACEHOLDER_NO_CHAPTER)
         self.editor.setStyleSheet(
-            "QTextEdit { background-color: #fefce8; "
-            " border: 1px solid #fde68a; border-radius: 6px; "
+            f"QTextEdit {{ background-color: {T['paper']}; "
+            f" border: 1px solid {T['outline-edge']}; border-radius: 6px; "
             " padding: 8px; font-family: 'SF Mono', Menlo, "
             " Consolas, monospace; font-size: 12px; "
             " line-height: 1.45; } "
-            "QTextEdit:focus { border-color: #f59e0b; }")
+            f"QTextEdit:focus {{ border-color: {T['outline-edge-focus']}; }}")
         self.editor.textChanged.connect(self._on_edit_text_changed)
         self._stack.addWidget(self.editor)
 
@@ -883,7 +884,7 @@ class OutlinePanel(QWidget):
             preamble_view.setFrameShape(QFrame.Shape.NoFrame)
             preamble_view.setStyleSheet(
                 "QTextEdit { background: transparent; "
-                " border: none; color: #6b7280; "
+                f" border: none; color: {COLORS['ink_faint']}; "
                 " font-size: 11px; padding: 0; }")
             preamble_view.setMarkdown(self._preamble)
             doc = preamble_view.document()
@@ -903,7 +904,7 @@ class OutlinePanel(QWidget):
                 self._checklist_container))
             empty.setWordWrap(True)
             empty.setStyleSheet(
-                "QLabel { color: #9ca3af; font-size: 12px; "
+                f"QLabel {{ color: {T['text-faint']}; font-size: 12px; "
                 " padding: 12px; }")
             layout.insertWidget(insert_at, empty)
         else:
@@ -943,12 +944,12 @@ class OutlinePanel(QWidget):
         add_btn = QPushButton("+ Add Beat", self._checklist_container)
         add_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         add_btn.setStyleSheet(
-            "QPushButton { background: #fef3c7; "
-            " border: 1px dashed #fbbf24; border-radius: 6px; "
-            " color: #92400e; font-size: 12px; "
+            f"QPushButton {{ background: {T['paper-track']}; "
+            f" border: 1px dashed {T['paper-edge']}; border-radius: 6px; "
+            f" color: {T['paper-ink']}; font-size: 12px; "
             " font-weight: 500; padding: 8px; } "
-            "QPushButton:hover { background: #fde68a; "
-            " border-color: #d97706; color: #78350f; }")
+            f"QPushButton:hover {{ background: {T['paper-button-hover']}; "
+            f" border-color: {T['paper-edge-hover']}; color: {T['paper-ink-hover']}; }}")
         add_btn.clicked.connect(self._on_beat_add_requested)
         layout.insertWidget(insert_at, add_btn)
 

@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt
 from typing import Optional
 from datetime import datetime
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class AIDebugPanel(QDockWidget):
@@ -44,7 +45,7 @@ class AIDebugPanel(QDockWidget):
         header.addWidget(clear_btn)
 
         self.turn_label = QLabel("No turns yet")
-        self.turn_label.setStyleSheet("font-size: 11px; color: #6b7280;")
+        self.turn_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_faint']};")
         header.addWidget(self.turn_label)
         layout.addLayout(header)
 

@@ -77,6 +77,7 @@ class ComprehensiveWorldBuildingWidget(QWidget):
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header)
+        from src.ui import story_look; story_look.world_page(self, title, subtitle, self.strengthen_btn)  # N.9
 
         # Section selector (dropdown) + stacked widget
         selector_row = QHBoxLayout()

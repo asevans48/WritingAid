@@ -1,86 +1,49 @@
-"""Modern stylesheet for Writer Platform."""
-import sys
+"""Modern stylesheet for Writer Platform.
 
-# Platform-native UI font: avoids Qt font-alias warnings on both macOS and Windows
-SYSTEM_FONT = "Helvetica Neue" if sys.platform == "darwin" else "Segoe UI"
+Every colour here comes from the active theme (``src/ui/theme.py``, piece
+N.1). With the Light theme ``COLORS`` and ``MODERN_STYLE`` are exactly what
+they were before N.1; with Nocturne they are DESIGN.md's dark look.
+"""
+from src.ui import theme as _theme
+from src.ui import fonts as _fonts   # N.2: families and the two size sets
+from src.ui import icons as _icons   # N.12: emoji drawn as line icons, both themes
 
-# Color palette - inspired by creative writing tools
-COLORS = {
-    # Primary colors - warm, creative tones
-    'primary': '#6366f1',      # Indigo
-    'primary_dark': '#4f46e5',
-    'primary_light': '#818cf8',
+# The active theme's tokens, and the palette under the names screens have
+# always used (none renamed or removed; each keeps its meaning in Nocturne).
+T = _theme.active()
 
-    # Accent colors
-    'accent': '#ec4899',       # Pink for creative elements
-    'accent_light': '#f9a8d4',
+# The interface font: the platform's own in Light (avoids Qt font-alias
+# warnings on macOS and Windows), Inter in Nocturne (N.2).
+SYSTEM_FONT = T['font-ui']
+COLORS = {key: T[key] for key in _theme.LEGACY_KEYS}
 
-    # Neutrals - comfortable for long writing sessions
-    'bg_primary': '#1e1e1e',   # Dark background
-    'bg_secondary': '#2a2a2a',
-    'bg_tertiary': '#353535',
-    'bg_light': '#f5f5f5',     # Light mode background
-
-    # Text colors
-    'text_primary': '#e5e5e5',
-    'text_secondary': '#a3a3a3',
-    'text_muted': '#737373',
-    'text_dark': '#1a1a1a',    # For light backgrounds
-
-    # Semantic colors
-    'success': '#10b981',
-    'warning': '#f59e0b',
-    'error': '#ef4444',
-    'info': '#3b82f6',
-
-    # Light panels (the app's light theme). These are the values the newer
-    # panels set by hand; the shared kit (ui_kit.py) uses them by name.
-    'surface': '#ffffff',
-    'surface_muted': '#f3f4f6',
-    'surface_hover': '#e5e7eb',
-    'border': '#e5e7eb',
-    'border_strong': '#d1d5db',
-    'ink': '#1f2937',          # body text on light panels
-    'ink_soft': '#4b5563',
-    'ink_faint': '#6b7280',
-    'primary_tint': '#eef2ff',
-    'primary_ink': '#312e81',
-    # One look (D.8): the tints and darker text shades screens set by hand.
-    'primary_border': '#c7d2fe',
-    'surface_soft': '#f9fafb', 'paper_warm': '#fffdf7', 'ink_disabled': '#9ca3af',
-    'success_ink': '#059669', 'success_tint': '#ecfdf5',
-    'warning_ink': '#b45309', 'warning_tint': '#fffbeb', 'warning_border': '#fde68a',
-    'error_ink': '#dc2626', 'error_tint': '#fef2f2', 'error_border': '#fecaca',
-    'info_ink': '#0369a1', 'info_tint': '#f0f9ff',
-    'violet': '#8b5cf6', 'violet_ink': '#6d28d9', 'violet_tint': '#ede9fe',
-    'accent_ink': '#be185d',
-    # D.8 third session: a run log's dark box, and two more borders.
-    'console_bg': '#111827', 'success_border': '#6ee7b7', 'info_border': '#bfdbfe',
-}
+# The type scale (src/ui/fonts.py): a role's size, and in Nocturne its family
+# where it differs from the body's. In Light every one is today's text.
+_px, _fam = _fonts.px, _fonts.css_family
 
 # Modern stylesheet
 MODERN_STYLE = f"""
 /* Global styles - explicit font-size prevents Qt warning about point size <= 0 */
 QWidget {{
-    font-family: '{SYSTEM_FONT}';
-    font-size: 13px;
+    font-family: {_icons.family_list(_fonts.family('body'))};
+    font-size: {_px('body')}px;
     color: {COLORS['text_dark']};
 }}
 
 /* Explicit font sizes for interactive elements to prevent font inheritance issues */
 QToolButton, QToolBar QToolButton {{
-    font-size: 13px;
+    font-size: {_px('button')}px;
 }}
 
 QAction {{
-    font-size: 13px;
+    font-size: {_px('button')}px;
 }}
 
 QToolTip {{
-    font-size: 12px;
-    background-color: #1a1a1a;
-    color: white;
-    border: 1px solid #333;
+    font-size: {_px('hint')}px;
+    background-color: {T['tooltip']};
+    color: {T['tooltip-text']};
+    border: 1px solid {T['tooltip-border']};
     padding: 4px 8px;
     border-radius: 4px;
 }}
@@ -93,7 +56,7 @@ QMainWindow {{
 /* Tab widget - modern, minimal */
 QTabWidget::pane {{
     border: none;
-    background-color: white;
+    background-color: {T['pane']};
     border-radius: 8px;
 }}
 
@@ -105,17 +68,17 @@ QTabBar::tab {{
     border: none;
     border-bottom: 3px solid transparent;
     font-weight: 500;
-    font-size: 14px;
+    font-size: {_px('tab')}px;
 }}
 
 QTabBar::tab:selected {{
-    color: {COLORS['primary']};
+    color: {T['tab-selected-text']};
     border-bottom: 3px solid {COLORS['primary']};
 }}
 
 QTabBar::tab:hover {{
-    color: {COLORS['primary_light']};
-    background-color: rgba(99, 102, 241, 0.05);
+    color: {T['hover-text']};
+    background-color: {T['tab-hover-wash']};
 }}
 
 /* Buttons - modern, rounded */
@@ -131,7 +94,7 @@ QPushButton {{
     border-radius: 6px;
     padding: 7px 15px;
     font-weight: 500;
-    font-size: 13px;
+    font-size: {_px('button')}px;
     min-height: 28px;
 }}
 
@@ -146,13 +109,13 @@ QPushButton:pressed, QPushButton:checked {{
 }}
 
 QPushButton:default {{
-    background-color: {COLORS['primary']};
-    color: white;
-    border: 1px solid {COLORS['primary']};
+    background-color: {T['primary-fill']};
+    color: {T['on-primary']};
+    border: 1px solid {T['primary-fill']};
 }}
 
 QPushButton:default:hover {{
-    background-color: {COLORS['primary_dark']};
+    background-color: {T['primary-fill-hover']};
 }}
 
 QPushButton:disabled {{
@@ -164,22 +127,22 @@ QPushButton:disabled {{
 /* Secondary button style */
 QPushButton[secondary="true"] {{
     background-color: transparent;
-    color: {COLORS['primary']};
+    color: {T['primary-text']};
     border: 1px solid {COLORS['primary']};
 }}
 
 QPushButton[secondary="true"]:hover {{
-    background-color: rgba(99, 102, 241, 0.1);
+    background-color: {T['hover-wash']};
 }}
 
 /* Text input fields - clean, minimal */
 QLineEdit, QTextEdit, QPlainTextEdit {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['field']};
+    border: 1px solid {T['border-field']};
     border-radius: 6px;
     padding: 8px 12px;
     color: {COLORS['text_dark']};
-    selection-background-color: {COLORS['primary_light']};
+    selection-background-color: {T['selection']};
 }}
 
 QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {{
@@ -189,8 +152,8 @@ QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {{
 
 /* List widgets - clean cards */
 QListWidget {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['list']};
+    border: 1px solid {COLORS['border']};
     border-radius: 8px;
     outline: none;
     padding: 4px;
@@ -205,18 +168,18 @@ QListWidget::item {{
 }}
 
 QListWidget::item:selected {{
-    background-color: {COLORS['primary']};
-    color: white;
+    background-color: {T['primary-fill']};
+    color: {T['on-primary']};
 }}
 
 QListWidget::item:hover {{
-    background-color: rgba(99, 102, 241, 0.1);
+    background-color: {T['hover-wash']};
 }}
 
 /* Group boxes - subtle cards */
 QGroupBox {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['card']};
+    border: 1px solid {COLORS['border']};
     border-radius: 8px;
     margin-top: 12px;
     padding: 16px;
@@ -228,9 +191,9 @@ QGroupBox::title {{
     subcontrol-origin: margin;
     subcontrol-position: top left;
     padding: 0 8px;
-    background-color: white;
-    color: {COLORS['primary']};
-    font-size: 14px;
+    background-color: {T['card']};
+    color: {T['primary-text']};
+    font-size: {_px('group-title')}px;{_fam('group-title')}
 }}
 
 /* Scrollbars - minimal, modern */
@@ -278,8 +241,8 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
 
 /* Combo boxes - modern dropdown */
 QComboBox {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['field']};
+    border: 1px solid {T['border-field']};
     border-radius: 6px;
     padding: 6px 12px;
     min-height: 28px;
@@ -287,7 +250,7 @@ QComboBox {{
 }}
 
 QComboBox:hover {{
-    border-color: {COLORS['primary_light']};
+    border-color: {T['hover-border']};
 }}
 
 QComboBox::drop-down {{
@@ -304,19 +267,19 @@ QComboBox::down-arrow {{
 }}
 
 QComboBox QAbstractItemView {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['card']};
+    border: 1px solid {COLORS['border']};
     border-radius: 6px;
-    selection-background-color: {COLORS['primary']};
-    selection-color: white;
+    selection-background-color: {T['primary-fill']};
+    selection-color: {T['on-primary']};
     outline: none;
     padding: 4px;
 }}
 
 /* Spin boxes */
 QSpinBox {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['field']};
+    border: 1px solid {T['border-field']};
     border-radius: 6px;
     padding: 4px 8px;
     min-height: 28px;
@@ -324,8 +287,8 @@ QSpinBox {{
 
 /* Menu bar - clean and minimal */
 QMenuBar {{
-    background-color: white;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: {T['panel']};
+    border-bottom: 1px solid {T['border-subtle']};
     padding: 4px;
 }}
 
@@ -336,13 +299,13 @@ QMenuBar::item {{
 }}
 
 QMenuBar::item:selected {{
-    background-color: rgba(99, 102, 241, 0.1);
-    color: {COLORS['primary']};
+    background-color: {T['hover-wash']};
+    color: {T['primary-text']};
 }}
 
 QMenu {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['card']};
+    border: 1px solid {COLORS['border']};
     border-radius: 8px;
     padding: 4px;
 }}
@@ -353,29 +316,29 @@ QMenu::item {{
 }}
 
 QMenu::item:selected {{
-    background-color: {COLORS['primary']};
-    color: white;
+    background-color: {T['primary-fill']};
+    color: {T['on-primary']};
 }}
 
 /* Status bar */
 QStatusBar {{
-    background-color: white;
-    border-top: 1px solid #e5e7eb;
+    background-color: {T['panel']};
+    border-top: 1px solid {T['border-subtle']};
     color: {COLORS['text_secondary']};
     padding: 4px 8px;
 }}
 
 /* Toolbar - minimal */
 QToolBar {{
-    background-color: white;
+    background-color: {T['panel']};
     border: none;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid {T['border-subtle']};
     spacing: 8px;
     padding: 8px;
 }}
 
 QToolBar::separator {{
-    background-color: #e5e7eb;
+    background-color: {T['border-subtle']};
     width: 1px;
     margin: 4px 8px;
 }}
@@ -386,20 +349,20 @@ QLabel {{
 }}
 
 QLabel[heading="true"] {{
-    font-size: 24px;
+    font-size: {_px('screen-title')}px;{_fam('screen-title')}
     font-weight: 700;
     color: {COLORS['text_dark']};
 }}
 
 QLabel[subheading="true"] {{
-    font-size: 16px;
+    font-size: {_px('subheading')}px;{_fam('subheading')}
     font-weight: 600;
     color: {COLORS['text_dark']};
 }}
 
 QLabel[muted="true"] {{
     color: {COLORS['text_secondary']};
-    font-size: 12px;
+    font-size: {_px('hint')}px;
 }}
 
 /* Splitter - invisible */
@@ -409,28 +372,338 @@ QSplitter::handle {{
 }}
 
 QSplitter::handle:hover {{
-    background-color: {COLORS['primary_light']};
+    background-color: {T['splitter-hover']};
 }}
 
 /* Chat widget - special styling */
 #chatWidget {{
-    background-color: white;
-    border-left: 1px solid #e5e7eb;
+    background-color: {T['panel']};
+    border-left: 1px solid {T['border-subtle']};
 }}
 
 /* Cards for content sections */
 .card {{
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    background-color: {T['card']};
+    border: 1px solid {COLORS['border']};
     border-radius: 8px;
     padding: 16px;
 }}
 
 .card:hover {{
-    border-color: {COLORS['primary_light']};
+    border-color: {T['hover-border']};
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }}
 """
+
+# Question d (N.2): the page keeps the font the writer's text has always had
+# where it sets none of its own, the platform font at 13 px, whatever the
+# interface's font and size set. Nocturne only: Light's text is above as it was.
+if _theme.is_nocturne():
+    MODERN_STYLE += (f"\nEnhancedTextEditor {{\n    font-family: '{_theme.SYSTEM_FONT}';\n"
+                     f"    font-size: {_fonts.LIGHT_ROLES['body'][0]}px;\n}}\n")
+
+# N.6: the page is a white sheet with rounded corners in both themes (the
+# writer, 1 Dec 2026: "i am liking a white page with black text now. can we
+# round the pages borders?" and "lights pages should be rounded as well").
+# In Light only the corners change (PAGE_CORNERS, the one change to Light
+# this pass makes on purpose); in Nocturne the sheet is white with black
+# text and its paper edge, on the dark window.
+_P = _theme.paper
+PAGE_CORNERS = "\nEnhancedTextEditor {\n    border-radius: 12px;\n}\n"
+# In Nocturne the sheet is a frame round the margin and the text
+# (page_sheet.wrap); the text inside it has no fill or edge of its own.
+PAGE_SHEET = (f"\nEnhancedTextEditor {{\n"
+              f"    background-color: transparent;\n"
+              f"    color: {_P('page-text')};\n"
+              f"    border: none;\n"
+              f"    border-radius: 0px;\n"
+              f"    selection-background-color: {_P('selection')};\n"
+              f"    selection-color: {_P('page-text')};\n}}\n"
+              f"EnhancedTextEditor:focus {{\n    border: none;\n}}\n")
+
+# N.3: the shared parts in Nocturne (DESIGN.md, Components, Elevation &
+# Depth, Shapes). Later rules win, so these restate only what differs from
+# the rules above; Light never reads them. Paddings and border widths are
+# kept, so a button, a field and a tab are the size they were.
+from pathlib import Path as _Path
+_UI = (_Path(__file__).resolve().parent.parent.parent / "assets" / "ui").as_posix()
+
+NOCTURNE_PARTS = f"""
+/* Plain button: no fill, a thin edge; hover lifts it a step. */
+QPushButton {{
+    background-color: transparent;
+    color: {T['text']};
+    border: 1px solid {T['border']};
+}}
+QPushButton:hover {{
+    background-color: {T['card']};
+    border-color: {T['border-strong']};
+}}
+QPushButton:pressed, QPushButton:checked {{
+    background-color: {T['primary-tint']};
+    color: {T['text']};
+    border-color: {T['primary']};
+}}
+QPushButton:disabled {{
+    background-color: transparent;
+    color: {T['text-disabled']};
+    border-color: {T['border-subtle']};
+}}
+QPushButton:default {{
+    background-color: {T['primary-fill']};
+    color: {T['on-primary']};
+    border: 1px solid {T['primary-fill']};
+}}
+QPushButton:default:hover {{
+    background-color: {T['primary-fill-hover']};
+    border-color: {T['primary-fill-hover']};
+}}
+QPushButton:default:disabled {{
+    background-color: {T['primary-fill-disabled']};
+    color: {T['text-disabled']};
+    border-color: {T['primary-fill-disabled']};
+}}
+QToolButton {{
+    background-color: transparent;
+    color: {T['text']};
+    border: 1px solid transparent;
+    border-radius: 6px;
+}}
+QToolButton:hover {{
+    background-color: {T['card']};
+    border-color: {T['border']};
+}}
+QToolButton:pressed, QToolButton:checked {{
+    background-color: {T['primary-tint']};
+    border-color: {T['primary']};
+}}
+
+/* Fields: a panel fill and an edge you can find; focus is a 1 px accent line. */
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus,
+QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {{
+    border: 1px solid {T['primary']};
+}}
+QDoubleSpinBox, QDateEdit, QTimeEdit, QDateTimeEdit {{
+    background-color: {T['field']};
+    border: 1px solid {T['border-field']};
+    border-radius: 6px;
+    color: {T['text']};
+}}
+QSpinBox {{
+    color: {T['text']};
+}}
+QComboBox:hover {{
+    border-color: {T['border-strong']};
+}}
+QComboBox::down-arrow {{
+    image: url({_UI}/arrow-down.svg);
+    border: none;
+    width: 10px;
+    height: 10px;
+}}
+QComboBox QAbstractItemView {{
+    background-color: {T['card']};
+    border: 1px solid {T['border-strong']};
+    border-radius: 8px;
+    color: {T['text']};
+    selection-background-color: {T['elevated']};
+    selection-color: {T['text']};
+}}
+
+/* Tick boxes and radio buttons. */
+QCheckBox, QRadioButton {{
+    color: {T['text']};
+    spacing: 8px;
+}}
+QCheckBox::indicator, QRadioButton::indicator {{
+    width: 14px;
+    height: 14px;
+    border: 1px solid {T['border-field']};
+    background-color: {T['panel']};
+}}
+QCheckBox::indicator {{ border-radius: 4px; }}
+QRadioButton::indicator {{ border-radius: 8px; }}
+QCheckBox::indicator:hover, QRadioButton::indicator:hover {{
+    border-color: {T['primary']};
+}}
+QCheckBox::indicator:checked {{
+    background-color: {T['primary-fill']};
+    border-color: {T['primary-fill']};
+    image: url({_UI}/check.svg);
+}}
+QRadioButton::indicator:checked {{
+    background-color: {T['primary-fill']};
+    border-color: {T['primary-fill']};
+    image: url({_UI}/radio-dot.svg);
+}}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {{
+    border-color: {T['border-subtle']};
+    background-color: {T['canvas']};
+}}
+QCheckBox:disabled, QRadioButton:disabled {{
+    color: {T['text-disabled']};
+}}
+
+/* Tab bars sit on the surface under them: no strip of their own. macOS
+   draws a grey base under a tab bar (most of all a document-mode one, as
+   the main window's Write · Story · Revise · Publish · Studio) unless
+   the bar is told not to; drawBase off and no fill or edge here. */
+QTabBar {{
+    qproperty-drawBase: 0;
+    background-color: transparent;
+    border: none;
+}}
+QTabWidget::tab-bar {{
+    background-color: transparent;
+}}
+
+/* Tabs: words over a 2 px accent line (the bottom padding takes the third
+   pixel, so a tab is the height it was). */
+QTabBar::tab {{
+    border-bottom: 2px solid transparent;
+    padding-bottom: 13px;
+}}
+QTabBar::tab:selected {{
+    color: {T['text']};
+    border-bottom: 2px solid {T['primary']};
+}}
+QTabWidget::pane {{
+    background-color: {T['panel']};
+}}
+
+/* Lists, trees and tables. */
+QListView, QTreeView, QTableView {{
+    background-color: {T['panel']};
+    alternate-background-color: {T['card']};
+    border: 1px solid {T['border']};
+    border-radius: 8px;
+    color: {T['text']};
+    outline: none;
+    selection-background-color: {T['primary-fill']};
+    selection-color: {T['on-primary']};
+}}
+QTreeView::item:hover, QListView::item:hover, QTableView::item:hover {{
+    background-color: {T['card']};
+}}
+QTreeView::item:selected, QListView::item:selected, QTableView::item:selected {{
+    background-color: {T['primary-fill']};
+    color: {T['on-primary']};
+}}
+QListWidget::item:hover {{
+    background-color: {T['card']};
+}}
+QHeaderView::section {{
+    background-color: {T['card']};
+    color: {T['text-soft']};
+    border: none;
+    border-bottom: 1px solid {T['border']};
+    border-right: 1px solid {T['border-subtle']};
+    padding: 4px 8px;
+}}
+QTableCornerButton::section {{
+    background-color: {T['card']};
+    border: none;
+}}
+
+/* Group boxes: a card. */
+QGroupBox {{
+    background-color: {T['card']};
+    border: 1px solid {T['border']};
+}}
+/* N.9: a card's title sits inside it, in the text colour at the
+   subheading size, as every mock draws it (it sat on the edge in violet). */
+QGroupBox {{
+    margin-top: 0;
+    padding: 38px 16px 14px 16px;
+}}
+QGroupBox::title {{
+    subcontrol-origin: padding;
+    subcontrol-position: top left;
+    left: 16px;
+    top: 12px;
+    padding: 0;
+    background-color: transparent;
+    color: {T['text']};
+    font-size: {_px('subheading')}px;{_fam('subheading')}
+    font-weight: 600;
+}}
+
+/* Tooltips float like the mocks' cards (the writer, 1 Dec: "lets use the
+   floating cards"): the card, the stronger edge, 8 px corners. */
+QToolTip {{
+    background-color: {T['tooltip']};
+    color: {T['tooltip-text']};
+    border: 1px solid {T['tooltip-border']};
+    border-radius: {T['radius-lg']}px;
+    padding: 6px 10px;
+    font-size: {_px('hint')}px;
+}}
+
+/* Things that float: menus at level 3 (card, a stronger edge). */
+QMenu {{
+    background-color: {T['card']};
+    border: 1px solid {T['border-strong']};
+    color: {T['text']};
+}}
+QMenu::item:selected {{
+    background-color: {T['elevated']};
+    color: {T['text']};
+}}
+QMenu::item:disabled {{
+    color: {T['text-disabled']};
+}}
+QMenu::separator {{
+    height: 1px;
+    background-color: {T['border']};
+    margin: 4px 8px;
+}}
+QMenuBar::item:selected {{
+    background-color: {T['card']};
+    color: {T['text']};
+}}
+
+/* Scroll bars: thin handles on the panel (the bar keeps its width). */
+QScrollBar:vertical, QScrollBar:horizontal {{
+    background-color: transparent;
+}}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {{
+    background-color: {T['elevated']};
+    margin: 3px;
+}}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {{
+    background-color: {T['border-strong']};
+}}
+QScrollBar::add-page, QScrollBar::sub-page {{
+    background: transparent;
+}}
+
+/* Splitters and progress bars. */
+QSplitter::handle:hover {{
+    background-color: {T['primary']};
+}}
+QProgressBar {{
+    background-color: {T['elevated']};
+    border: none;
+    border-radius: 4px;
+    color: {T['text']};
+    text-align: center;
+}}
+QProgressBar::chunk {{
+    background-color: {T['success']};
+    border-radius: 4px;
+}}
+
+/* Dialogs and the window behind everything. */
+QDialog {{
+    background-color: {T['canvas']};
+}}
+"""
+
+if _theme.is_nocturne():
+    MODERN_STYLE += NOCTURNE_PARTS
+
+# The page comes last, so its rules win over the general ones (N.6).
+MODERN_STYLE += PAGE_SHEET if _theme.is_nocturne() else PAGE_CORNERS
 
 # Icon mappings for modern UI
 ICONS = {
@@ -451,8 +724,14 @@ ICONS = {
 
 
 def get_modern_style():
-    """Get the modern stylesheet."""
-    return MODERN_STYLE
+    """Get the modern stylesheet. In Nocturne a bundled family that did not
+    load is replaced by the system font (N.2)."""
+    if not _theme.is_nocturne():
+        return MODERN_STYLE
+    style = MODERN_STYLE
+    for name in _fonts.failed():
+        style = style.replace(f"'{name}'", f"'{_theme.SYSTEM_FONT}'")
+    return style
 
 
 def get_icon(name: str) -> str:

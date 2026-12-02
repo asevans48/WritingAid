@@ -162,7 +162,14 @@ TASK_MODEL_LABELS: Dict[str, str] = {
     "model_for_book": "Book check & long reads",
     "model_for_voice": "Voice profiling",
     "model_for_general": "General chat / lookup",
+    "model_for_every_task": "Every task",          # L.8: not one task; see EVERY_TASK_KEY
 }
+
+# L.8: the model every task uses unless its own row says otherwise. Not in
+# TASK_MODEL_KEYS (it is not a task); absent from the settings until the
+# writer chooses one. The chain: the task's own choice, then this, then
+# General's, then the app's own model.
+EVERY_TASK_KEY = "model_for_every_task"
 
 # A line of help for a task's row in Settings (its tooltip), where the
 # label alone does not say what the task covers.
@@ -689,7 +696,7 @@ class CreativeOSConfig:
         Returned shape::
 
             {
-              "source": "task" | "general" | "fallback",
+              "source": "task" | "every" | "general" | "fallback",
               "spec":   {<parsed_task_model_spec>},
               "trained_model": <registry entry|None>,
               "fallback_local_model_id": <global local_model_id>,
@@ -741,6 +748,11 @@ class CreativeOSConfig:
                 (self.settings.get(key) or "").strip())
             if chosen_spec is not None:
                 source = "task"
+        if chosen_spec is None:                   # L.8: Every task, before General
+            chosen_spec, trained_entry = _resolve(
+                (self.settings.get(EVERY_TASK_KEY) or "").strip())
+            if chosen_spec is not None:
+                source = "every"
         if chosen_spec is None:
             chosen_spec, trained_entry = _resolve(
                 (self.settings.get("model_for_general") or "").strip())

@@ -1272,7 +1272,13 @@ class ProjectSummary(BaseModel):
 
 
 class ProseProfile(BaseModel):
-    """Target prose profile for the project — tone, style, voice, genre."""
+    """Target prose profile for the project — tone, style, voice, genre.
+
+    N.14: point of view, comparable authors and "do not write" rules are
+    kept as extra fields (``src/data/prose_extras.py``), written only once
+    the writer has used them, so an older project saves byte for byte; an
+    older app keeps them (extra fields are allowed)."""
+    model_config = ConfigDict(extra="allow")
     tone: str = ""  # e.g. "dark, tense, foreboding"
     style: str = ""  # e.g. "minimalist, cinematic, short punchy sentences"
     voice: str = ""  # e.g. "sardonic first-person, unreliable narrator"

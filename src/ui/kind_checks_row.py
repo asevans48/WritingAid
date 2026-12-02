@@ -25,6 +25,7 @@ from PyQt6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from src.data import kind_checks
 from src.models import project_kind as pk
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 def _link(text: str, href: str) -> QLabel:
@@ -81,7 +82,7 @@ class ChecksRow(QWidget):
         note = QLabel("A ticked check runs in the Critique and the next fixes. Unticking "
                       "one keeps its results; tick it again to see them.")
         note.setWordWrap(True)
-        note.setStyleSheet("color: #666;")
+        note.setStyleSheet(f"color: {T['note-text']};")
         note.setProperty("kind_words_skip", True)
         plain.addWidget(note)
         from src.ai import readiness as rd
@@ -92,7 +93,7 @@ class ChecksRow(QWidget):
             if spec.stage != stage:
                 stage = spec.stage
                 lab = QLabel(rd.STAGE_LABELS.get(stage, stage.title()))
-                lab.setStyleSheet("color: #666; font-weight: bold; padding-top: 4px;")
+                lab.setStyleSheet(f"color: {T['note-text']}; font-weight: bold; padding-top: 4px;")
                 lab.setProperty("kind_words_skip", True)
                 plain.addWidget(lab)
             box = QCheckBox(spec.label)

@@ -9,6 +9,7 @@ from typing import List
 from src.models.project import StoryPlanning
 from src.ui.plot import PlotManagerWidget
 from src.ui.plot.plot_manager import CollapsibleSection
+from src.ui.styles import COLORS  # the theme's tokens (N.4)
 
 
 class StoryPlanningWidget(QWidget):
@@ -32,14 +33,14 @@ class StoryPlanningWidget(QWidget):
         header_layout.setContentsMargins(16, 12, 16, 8)
 
         header = QLabel("📖 Story Planning")
-        header.setStyleSheet("font-size: 18px; font-weight: 600; color: #1a1a1a;")
+        header.setStyleSheet(f"font-size: 18px; font-weight: 600; color: {COLORS['text_dark']};")
         header_layout.addWidget(header)
 
         explanation = QLabel(
             "Plan your story's structure with visual pyramid, detailed events, and subplot tracking"
         )
         explanation.setWordWrap(True)
-        explanation.setStyleSheet("color: #6b7280; font-size: 12px;")
+        explanation.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 12px;")
         header_layout.addWidget(explanation)
 
         layout.addWidget(header_widget)
@@ -53,7 +54,7 @@ class StoryPlanningWidget(QWidget):
 
         help_text = QLabel(
             "High-level overview of your main plot (optional):")
-        help_text.setStyleSheet("color: #6b7280; font-size: 11px;")
+        help_text.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
         self._main_plot_section.add_widget(help_text)
 
         self.main_plot_edit = QTextEdit()
@@ -82,6 +83,7 @@ class StoryPlanningWidget(QWidget):
         self.plot_manager = PlotManagerWidget()
         self.plot_manager.content_changed.connect(self.content_changed.emit)
         layout.addWidget(self.plot_manager, stretch=1)
+        from src.ui import story_look; story_look.plot_page(self, header, explanation)   # N.9
 
     def load_data(self, story_planning: StoryPlanning):
         """Load story planning data.

@@ -409,15 +409,16 @@ class ManuscriptTree(QTreeWidget):
         self._last_rename = None                 # (chapter, old title, new title)
         self._rebuild_after_edit = False
         from src.ui.ui_kit import PALETTE
+        from src.ui.styles import T             # the theme's tokens (N.4)
         self.setStyleSheet(
-            "QTreeWidget#manuscriptTree { background: white; border: 1px solid "
+            f"QTreeWidget#manuscriptTree {{ background: {T['list']}; border: 1px solid "
             f"{PALETTE['border']}; border-radius: 8px; outline: none; padding: 4px; }}"
             " QTreeWidget#manuscriptTree::item { padding: 5px 4px; border: none; "
             f"color: {PALETTE['text_dark']}; }}"
             " QTreeWidget#manuscriptTree::item:selected { background: "
-            f"{PALETTE['primary']}; color: white; }}"
+            f"{T['primary-fill']}; color: {T['on-primary']}; }}"
             " QTreeWidget#manuscriptTree::item:hover:!selected { background: "
-            "rgba(99, 102, 241, 0.1); }")
+            f"{T['hover-wash']}; }}")
 
     # ── shown in place of the old row and list ──
 

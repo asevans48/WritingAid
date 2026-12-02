@@ -86,6 +86,9 @@ class _EventCard(QFrame):
             f"  border-color: {PALETTE['ink_faint']};"
             "}"
         )
+        from src.ui import story_look                    # N.9: Nocturne's card
+        if story_look.card_sheet():
+            self.setStyleSheet(story_look.card_sheet())
         self._build(event, index_in_act, can_move_up, can_move_down)
 
     def _build(
@@ -130,6 +133,7 @@ class _EventCard(QFrame):
             f"padding: 2px 8px; border-radius: 10px; "
             f"font-size: 10px; font-weight: 600;")
         chip.setFixedHeight(20)
+        from src.ui import story_look; story_look.stage_chip(chip, chip_color)   # N.9
         title_row.addWidget(chip, 0, Qt.AlignmentFlag.AlignTop)
         body.addLayout(title_row)
 
@@ -287,6 +291,7 @@ class PlotTimelineWidget(QWidget):
             item = self._content_layout.takeAt(0)
             w = item.widget()
             if w is not None:
+                w.hide()                  # gone at once, not when the loop deletes it
                 w.deleteLater()
                 continue
             child_layout = item.layout()
@@ -299,6 +304,7 @@ class PlotTimelineWidget(QWidget):
             item = layout.takeAt(0)
             w = item.widget()
             if w is not None:
+                w.hide()
                 w.deleteLater()
             child = item.layout()
             if child is not None:
@@ -373,13 +379,45 @@ class PlotTimelineWidget(QWidget):
             f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         header_row.addWidget(count_chip)
         header_row.addStretch()
-        self._content_layout.addLayout(header_row)
+        from src.ui import story_look                    # N.9: "● ACT I · 2 events"
+        alt = story_look.act_header(name, len(events_in_act), act_num - 1)
+        if alt is not None:
+            header.deleteLater()
+            count_chip.deleteLater()
+            self._content_layout.addWidget(alt)
+        else:
+            self._content_layout.addLayout(header_row)
 
-        # Divider line under the header
-        divider = QFrame()
-        divider.setFrameShape(QFrame.Shape.HLine)
-        divider.setStyleSheet(f"color: {PALETTE['border_strong']};")
-        self._content_layout.addWidget(divider)
+            # Divider line under the header
+            divider = QFrame()
+            divider.setFrameShape(QFrame.Shape.HLine)
+            divider.setStyleSheet(f"color: {PALETTE['border_strong']};")
+            self._content_layout.addWidget(divider)
+        across = story_look.columns(self.width())
+        self._across = across
+        grid = None
+        if across > 1:                                   # N.9: two cards across, as the mock
+            from PyQt6.QtWidgets import QGridLayout
+            grid = QGridLayout()
+            grid.setHorizontalSpacing(12)
+            grid.setVerticalSpacing(12)
+            for c in range(across):
+                grid.setColumnStretch(c, 1)
+            self._content_layout.addLayout(grid)
+        cell = [0]
+
+        def place(widget, full=False):
+            if grid is None:
+                self._content_layout.addWidget(widget)
+                return
+            if full:
+                if cell[0] % across:
+                    cell[0] += across - cell[0] % across
+                grid.addWidget(widget, cell[0] // across, 0, 1, across)
+                cell[0] += across
+            else:
+                grid.addWidget(widget, cell[0] // across, cell[0] % across)
+                cell[0] += 1
 
         # Group events within this act by stage so we can render
         # stage sub-headers when an act spans multiple stages. The
@@ -408,7 +446,7 @@ class PlotTimelineWidget(QWidget):
                 sub_color = _STAGE_COLORS.get(stage, PALETTE['ink_faint'])
                 sub_header.setStyleSheet(
                     f"color: {sub_color}; padding: 4px 0 2px 0;")
-                self._content_layout.addWidget(sub_header)
+                place(sub_header, full=True)
             for stage_idx, ev in enumerate(stage_events):
                 idx += 1
                 # can_move_up/down are *within the stage group* — the
@@ -433,7 +471,7 @@ class PlotTimelineWidget(QWidget):
                 if getattr(self, "_timeline_extra", None):        # F.9: dates on the cards
                     timeline_by_date.decorate(card, self._timeline_extra[0], ev,
                                               self._timeline_extra[1])
-                self._content_layout.addWidget(card)
+                place(card)
 
         # Per-act add button
         add_btn = QPushButton(f"+ Add event to {name}")
@@ -445,10 +483,21 @@ class PlotTimelineWidget(QWidget):
         add_btn.setSizePolicy(
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Fixed)
+        if story_look.add_sheet():                      # N.9: a dashed card in the next place
+            add_btn.setStyleSheet(story_look.add_sheet())
+            add_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         add_btn.clicked.connect(
             lambda _checked=False, n=act_num:
             self.add_event_requested.emit(n))
-        self._content_layout.addWidget(add_btn)
+        place(add_btn)
+
+    def resizeEvent(self, event) -> None:  # type: ignore[override]
+        super().resizeEvent(event)
+        from src.ui import story_look                    # N.9: one column or two, by the room
+        if hasattr(self, "_across") and story_look.columns(self.width()) != self._across:
+            from PyQt6.QtCore import QTimer
+            self._across = story_look.columns(self.width())
+            QTimer.singleShot(0, self._render)
 
     def _on_card_selected(self, event_id: str) -> None:
         self._selected_event_id = event_id

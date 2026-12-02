@@ -35,6 +35,7 @@ from PyQt6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, 
 
 from src.data import source_links as sl
 from src.data import sources_store as store
+from src.ui.theme import paper as _paper  # colours on the page (N.6)
 
 MENU = "🔗 Source"
 POINT_AT = "Point the highlight at:"
@@ -198,9 +199,9 @@ def _format() -> QTextCharFormat:
     if not _FORMAT:
         from src.ui.ui_kit import PALETTE
         f = QTextCharFormat()
-        f.setBackground(QColor(PALETTE.get("info_tint", "#f0f9ff")))
+        f.setBackground(QColor(_paper("info_tint")))      # on the page (N.6)
         f.setUnderlineStyle(QTextCharFormat.UnderlineStyle.SingleUnderline)
-        f.setUnderlineColor(QColor(PALETTE.get("info_border", "#bfdbfe")))
+        f.setUnderlineColor(QColor(_paper("info_border")))
         _FORMAT.append(f)
     return _FORMAT[0]
 

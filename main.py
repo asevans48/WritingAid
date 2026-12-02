@@ -209,6 +209,8 @@ def main():
         Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
     )
 
+    from src.ui import icons as ui_icons
+    ui_icons.prepare()          # N.12: emoji take the icon font (both themes)
     app = QApplication(sys.argv)
     app.setApplicationName("CreativeOS")
     app.setOrganizationName("CreativeOS")
@@ -221,6 +223,18 @@ def main():
     if default_font.pointSize() <= 0:
         default_font.setPointSize(10)
     app.setFont(default_font)
+
+    ui_icons.load()
+
+    # N.4: in Nocturne the first window (the launcher) is dark too; Light
+    # starts exactly as before (its style sheet arrives with the Writing Tool).
+    from src.ui import theme as ui_theme
+    if ui_theme.is_nocturne():
+        from src.ui import fonts as ui_fonts
+        from src.ui.styles import get_modern_style
+        ui_fonts.apply(app)
+        app.setStyleSheet(get_modern_style())
+        ui_theme.apply_palette(app)
 
     # Startup modules live for the whole session; keeping them out of every
     # collection shortens the GC pauses during typing and chapter switches.

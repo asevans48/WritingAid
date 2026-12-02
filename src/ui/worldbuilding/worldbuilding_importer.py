@@ -21,6 +21,7 @@ from src.models.worldbuilding_objects import (
     Fauna, Technology, ClimatePreset,
     GovernmentSystem, JusticeSystem, ServiceSystem
 )
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 
 # Mapping of JSON keys to model classes and display names
@@ -451,7 +452,7 @@ class ImportPreviewDialog(QDialog):
             status_text += f"\n  (+ {', '.join(self.extraction_info)})"
 
         self.status_label.setText(status_text)
-        self.status_label.setStyleSheet("color: green;")
+        self.status_label.setStyleSheet(f"color: {T['ok-text']};")
 
         self._populate_sections_tree()
         self._update_preview()

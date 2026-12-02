@@ -562,8 +562,13 @@ def log_rated_rewrite(source: str, output: str, rating: str, *, accepted: bool,
 
 # ── Showing changes ──────────────────────────────────────────────────
 
-def diff_html(original: str, rewrite: str) -> str:
-    """Word-level diff: removed words struck through red, added green."""
+def diff_html(original: str, rewrite: str, removed_style: Optional[str] = None,
+              added_style: Optional[str] = None) -> str:
+    """Word-level diff: removed words struck through red, added green. A
+    caller may give its own inline styles (N.7: the diff washes in the
+    dark theme); without them the colours are as they always were."""
+    removed_style = removed_style or "color:#b91c1c;text-decoration:line-through"
+    added_style = added_style or "color:#15803d;font-weight:600"
     a = re.findall(r"\S+|\s+", original or "")
     b = re.findall(r"\S+|\s+", rewrite or "")
     out: List[str] = []
@@ -572,10 +577,10 @@ def diff_html(original: str, rewrite: str) -> str:
             out.append(html.escape("".join(a[i1:i2])))
             continue
         if tag in ("delete", "replace") and "".join(a[i1:i2]).strip():
-            out.append("<span style='color:#b91c1c;text-decoration:line-through'>"
+            out.append(f"<span style='{removed_style}'>"
                        f"{html.escape(''.join(a[i1:i2]))}</span>")
         if tag in ("insert", "replace") and "".join(b[j1:j2]).strip():
-            out.append("<span style='color:#15803d;font-weight:600'>"
+            out.append(f"<span style='{added_style}'>"
                        f"{html.escape(''.join(b[j1:j2]))}</span>")
     return "".join(out).replace("\n", "<br>")
 

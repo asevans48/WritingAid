@@ -30,6 +30,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.models import project_kind as pk
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 # The words the list offers, by their Novel name (what each one stands for).
 EDITABLE = (("chapter", "Chapter"), ("novella", "Novella"),
@@ -79,7 +80,7 @@ class KindRow(QWidget):
         lay.addLayout(row)
         self.about = QLabel()
         self.about.setWordWrap(True)
-        self.about.setStyleSheet("color: #666;")
+        self.about.setStyleSheet(f"color: {T['note-text']};")
         self.about.setProperty("kind_words_skip", True)
         lay.addWidget(self.about)
         self.notice = QLabel()
@@ -93,7 +94,7 @@ class KindRow(QWidget):
         self.own_line = QLabel()
         self.own_line.setWordWrap(True)
         self.own_line.setProperty("kind_words_skip", True)
-        self.own_line.setStyleSheet("color: #666;")
+        self.own_line.setStyleSheet(f"color: {T['note-text']};")
         self.own_line.setVisible(False)
         lay.addWidget(self.own_line)
         # L.6: never to an online model, whatever a task is set to (a side
@@ -124,7 +125,7 @@ class KindRow(QWidget):
         grid.setHorizontalSpacing(8)
         for col, text in enumerate(("Stands for", "One", "Several")):
             lab = QLabel(text)
-            lab.setStyleSheet("color: #666;")
+            lab.setStyleSheet(f"color: {T['note-text']};")
             lab.setProperty("kind_words_skip", True)
             grid.addWidget(lab, 0, col)
         self.edits: Dict[str, Tuple[QLineEdit, QLineEdit]] = {}

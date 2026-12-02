@@ -67,7 +67,7 @@ def _say(project: Any, text: str) -> str:
 
 def _formats():
     from src.ui.ui_kit import PALETTE
-    colour = QColor(PALETTE.get("text_muted", "#737373"))
+    colour = QColor(__import__("src.ui.theme", fromlist=["x"]).paper("text_muted"))   # on the page (N.6)
     cue = QTextCharFormat()
     cue.setForeground(colour)
     cue.setFontItalic(True)

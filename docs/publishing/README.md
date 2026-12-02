@@ -1105,6 +1105,8 @@ P.7, C.10 and V.6's try. The box's routes, models (`critic`, `coder`,
 29f. [x] [C.10](pieces/122-C.10-relationships-across-the-book.md) Relationships across the book (M; with the box on): on a character's page, 🤝 How they see ▸ another character who shares a chapter; what the text shows in every tier (the chapters they share, the lines naming the other, the kept Who knows what lines about the other); Read how they see each other runs a job, one request a shared chapter (prompt 14), kept per pair and chapter; the card shows how each sees the other chapter by chapter, where it turns and notes against your notes. Built 30 Nov (round 97), for review; measured once on the box (`fast`, two invented four-chapter books, 53 s: the planted turn 2 of 2, the planted contradiction of the notes 2 of 2) and on Gemma 4.
 29g. [x] The try of [V.6](pieces/57b-V.6-voice-profiling-model.md) and [L.1](pieces/131-L.1-any-task-on-any-model.md) to [L.3](pieces/133-L.3-prompt-size-by-the-model.md) against the box (with the box on; no new screen). Tried 30 Nov (round 98), for review: the three voice jobs on Voice profiling = the box's `fast` (names, profiles, the Critique's voice reading, "Dialogue fits the speaker" in its own request), the writer's question placed between background ones, at most one request in flight, the on-device lock never waited on; tasks through `task_model` to both box addresses; Test on both; a `/tasks` number fetched by a fresh process with no second send; Prompt size on the box's names. Three small fixes: a connection that never opens is "off" (asked once, 13.5 s, not three times and 77 s); a stand-in that is another server is named with its address; the `/tasks` address takes every name its machine lists (it refused `critic` after a Test with `fast`). The box cleared a planted dialogue misfit: section 3. Dates and figures in each brief's Outcome ("Tried against the box").
 
+29h. [x] [L.8](pieces/163-L.8-local-models-added-downloaded-and-chosen-for-every-task.md) Local models: added, downloaded, and chosen for every task (M; asked for 1 Dec, built between N.8 and N.9): the Local Models Hub's Add takes a HuggingFace id or link or a server's address; Download and Stop with a bar and an On disk column; saved servers; Write's Settings ▸ Per-Task Models gains Every task first, and every list the saved servers. Built 1 Dec (round 112), for review.
+
 **The design pass: Nocturne** (asked for 30 Nov; decision 26;
 [DESIGN.md](../design/DESIGN.md); [checklist.md](checklist.md)). Four
 phases. No model and no server needed. Appearance and arrangement only: each
@@ -1119,29 +1121,39 @@ opens in until N.13.
 *Phase 1. Foundation* (in order; after it every screen is dark and
 readable in Nocturne, and Light is unchanged)
 
-36. [ ] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M): `src/ui/theme.py` holds two tables, Light (today's values exactly) and Nocturne; View ▸ Theme; the harness draws either theme and reports contrast.
-37. [ ] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1): Plus Jakarta Sans, Inter and JetBrains Mono bundled for Nocturne; the app's sizes kept; Light keeps the system font.
-38. [ ] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2): buttons, fields, tabs, lists, menus, cards, sections and chips drawn from the tokens; four new parts built and not yet used.
-39. [ ] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3): 378 colour values in 36 files, 196 inside rich text and about 275 painted colours become tokens, worst first, so every screen is legible in Nocturne.
+36. [x] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M): `src/ui/theme.py` holds two tables, Light (today's values exactly) and Nocturne; View ▸ Theme; the harness draws either theme and reports contrast. Built 30 Nov (round 101), for review: Light equal to before, character for character, and no Light picture changed (every difference is one two runs of the old code also show); Nocturne turns the shared parts dark, the screens' own colours wait for N.4; 4,522 tests pass.
+37. [x] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1): Plus Jakarta Sans, Inter and JetBrains Mono bundled for Nocturne; Light keeps the system font. Built 30 Nov (round 102), for review: two size sets (the mocks' on a 1440 × 900 screen or larger, the app's below and at 150%); the page's text keeps its font; three windows' fit fixed; 4,550 tests pass.
+38. [x] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2): buttons, fields, tabs, lists, menus, cards, sections and chips drawn from the tokens; four new parts built and not yet used. Built 30 Nov (round 103), for review: sizes held; Light unchanged; a menu shadow tried and not kept; 4,563 tests pass.
+39. [x] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3): 378 colour values in 36 files, 196 inside rich text and about 275 painted colours become tokens, worst first, so every screen is legible in Nocturne. First session built 1 Dec (round 104), for review: the strip beside the page, the chapters tree, the Planner, the launcher, the hover card and the flags' washes; hard-to-read text in Nocturne 328 → 13; hand-written colours 378 → 168; second session (round 105) finished it: Nocturne's hard-to-read text 1 (an allowed colour swatch), and now a problem in the harness; colours by hand only in seven data files; tooltips as floating cards.
 
-*Phase 2. The writing desk* (N.5 first; after it Write matches its mock)
+*Phase 2. The writing desk* (N.5, N.6, N.12, then N.7; after it Write matches its mock)
 
-40. [ ] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M; needs N.3, N.4): the frame every screen sits in.
-41. [ ] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5): the dark page, thirteen flag colours and three washes, the hover card, the five ribbons.
-42. [ ] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5): Planner, Feedback, Companion and Chat, and the Improve window.
+40. [x] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M; needs N.3, N.4): the frame every screen sits in.
+41. [x] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5): the dark page, thirteen flag colours and three washes, the hover card, the five ribbons.
+41a. [x] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; the writer said yes, 30 Nov; moved here 1 Dec: "icons should be sooner"; in both themes): one line icon before the same words. Built 1 Dec (round 108): a bundled icon font draws the emoji as Material glyphs; no word changed.
+42. [x] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5): Planner, Feedback, Companion and Chat, and the Improve window. Built 1 Dec (round 109).
 
 *Phase 3. The other screens* (any order; after it every screen and box
 is in the new look)
 
-43. [ ] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M; needs N.3, N.4): the scorecard with one band per stage and cells as chips; reports; stat tiles.
-44. [ ] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M; needs N.3, N.4): the arc chart, list and detail, the map, graph and timeline on dark.
-45. [ ] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M; needs N.3, N.4): Publishing, Visuals and the Video Studio.
-46. [ ] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable; needs N.3, N.4): Settings with its pages down the left, New Project, the Training Studio, the launcher, every import and export box.
+43. [x] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M; needs N.3, N.4): the scorecard with one band per stage and cells as chips; reports; stat tiles. Built 1 Dec (round 111): the stage over each column as the mock, not a band; no stat tiles (see its Outcome).
+43a. [x] N.8b Revise, closer to the mocks (asked for 1 Dec; decision 27): the breadcrumb, the Critique's two buttons at the title's right, the verdict on one line, "Detailed critique" as a card with numbered groups, the empty report as a card, Prose Profile in two cards side by side, Attributions' filter in a card; and a fix: the set-up no longer runs the page off the screen. Built 1 Dec (round 114), for review.
+43b. [x] N.8c The Critique's reports as cards (asked for 1 Dec): after Run Critique, each chapter's block is a card, the model's narrative an inset with a violet bar, headings in small capitals, strengths, major and minor issues in their colours; same words and links. Built 1 Dec (round 117), for review.
+44. [x] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M; needs N.3, N.4): the arc chart, list and detail, the map, graph and timeline on dark. Built 1 Dec (round 115), to decision 27.
+45. [x] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M; needs N.3, N.4): Publishing, Visuals and the Video Studio. Built 1 Dec (round 116), to decision 27; the Video Studio keeps its board (question N.10 (a)).
+46. [x] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable; needs N.3, N.4): Settings with its pages down the left, New Project, the Training Studio, the launcher, every import and export box. Built 1 Dec (round 118).
+46a. [x] [N.14](pieces/165-N.14-prose-profile-as-the-mock.md) Prose Profile, rebuilt as the mock, with its missing features (L; asked for 2 Dec; before N.13): four figures, the project and scope card, voice and tone with suggestion chips, Point of view, Comparable authors and Do not write (new fields, written only when used), This chapter as a radar and meters, Against your voice, Notes on this chapter. "No new features" is lifted for this screen at the writer's request. Built 2 Dec (round 119), in both themes.
 
-*Phase 4. Finish* (after it the app opens in Nocturne)
+*Phase 4. Finish* (after it the app opens in Nocturne; N.12 moved to phase 2 on 1 Dec)
 
-47. [ ] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; the writer said yes, 30 Nov; in Nocturne): one line icon before the same words.
-48. [ ] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last): every file under the guard, every screen clean in both themes, then Nocturne is what the app opens in.
+48. [~] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last): every file under the guard, every screen clean in both themes, then Nocturne is what the app opens in. Partly built: the switch to Nocturne by default with the once-only line, the colour guard over every file of the interface, and `scripts/mock_pairs.py` are built (2 Dec, round 120); left: the list of each mocked screen's differences from its mock, the Nocturne pictures in `docs/design/screens/`, and the safety check on the writer's own projects (none was found on this computer to run it on).
+
+*After the design pass* (asked for 1 Dec: "add a feature to the end")
+
+49. [x] [W.1](pieces/164-W.1-world-check-in-the-chat.md) World check in the chat (L; works with no model; a model for the readings): ask the chat to check the story and characters against the worldbuilding; the chosen model (Worldbuilding, else Every task) reads each record beside its passages; the conversation goes through each discrepancy: fix the record, fix the text, it's intended, or talk it through, nothing changed without a click. Built 2 Dec (round 121), as recommended; not yet measured on a real model.
+50. [ ] [N.15](pieces/166-N.15-video-studio-as-the-mock.md) Video Studio, arranged as the mock: compact, with the board kept (L; asked for 2 Dec): two views, Studio first (a preview, the scene's prompt, an inspector, the scenes as short cards in a strip across the foot) and Board (today's canvas, unchanged); nothing dropped.
+51. [ ] [N.16](pieces/167-N.16-characters-and-world-as-the-mocks.md) Characters and World, rebuilt as the mocks, with their missing features (L, repeatable; asked for 2 Dec): Characters with a search, thumbnails, a header strip, a jump row and the page's cards two across; World keeping its Section dropdown (with counts), elements as cards and the chosen one shown beside the list; nothing dropped.
+52. [ ] [A.1](pieces/168-A.1-the-chat-can-change-what-the-screens-can.md) The chat's agents keep working with the rebuilt screens, and reach what they could not (M + M; asked for 2 Dec): part 1, a rule of N.15 and N.16 and a check on N.14 and W.1: every change the chat makes today shows at once on the rebuilt screens, the selection kept, one table of tests; part 2, new chat actions for the Prose Profile, Video Studio scenes, the chapter plan and removing an element (asks first), each with Undo.
 
 A phase starts when the writer has passed the one before (the gates are
 in [checklist.md](checklist.md), section 2). N.13 is last.
@@ -1369,25 +1381,32 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 **The design pass: Nocturne (phase N, added 30 Nov 2026; decision 26), in four phases**
 
 *Phase 1. Foundation*
-- [ ] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M)
-- [ ] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1)
-- [ ] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2)
-- [ ] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3)
+- [x] [N.1](pieces/150-N.1-the-themes-tokens-with-light-kept.md) The theme's tokens, with Light kept (M) — built 30 Nov (round 101), for review: `src/ui/theme.py` (two tables of 164 tokens), View ▸ Theme ▸ Nocturne / Light (next start), `harness --theme`, a contrast report (Light 2,419 texts under 4.5 : 1, Nocturne 357)
+- [x] [N.2](pieces/151-N.2-fonts-and-the-type-scale.md) Fonts and the type scale (S–M; needs N.1) — built 30 Nov (round 102), for review: `src/ui/fonts.py`, `assets/fonts/` (1.7 MB, SIL OFL), large and compact size sets
+- [x] [N.3](pieces/152-N.3-the-shared-parts-in-nocturne.md) The shared parts in Nocturne (M; needs N.1, N.2) — built 30 Nov (round 103), for review: `styles.NOCTURNE_PARTS`, the kit's parts, `src/ui/ui_parts.py`
+- [x] [N.4](pieces/153-N.4-colours-that-bypass-the-tokens.md) Colours that bypass the tokens (M, repeatable; needs N.1, N.3) — built 1 Dec (rounds 104, 105), for review: Nocturne's hard-to-read text 357 → 1 (allowed), now a harness problem; colours by hand only in seven data files
 
 *Phase 2. The writing desk*
-- [ ] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M; needs N.3, N.4)
-- [ ] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5)
-- [ ] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5)
+- [x] [N.5](pieces/154-N.5-the-window.md) The window: main tabs, menus, the status line, the chapters list (M; needs N.3, N.4) — built 1 Dec (round 106), for review: the list's card and goal bar, figures in mono, the list beside every screen from 1280 px (Nocturne)
+- [x] [N.6](pieces/155-N.6-write-the-page-the-ribbon-flags.md) Write: the page, the ribbon, flags, the hover card (M; needs N.5) — built 1 Dec (round 107), for review: the white sheet with rounded corners (corners in Light too), paper colours on the page, the centred column, the line above the page, the ribbon in one row
+- [x] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; both themes; after N.6, the writer, 1 Dec) — built 1 Dec (round 108), for review: "WritingAid Icons", a font of 136 Material Symbols glyphs listed after every text family, so every emoji on a button, label, tab, menu or tree row draws as a line icon in the text's colour, in both themes; no word, saved file or prompt changed; typographic signs, the coloured status circles and emoji on the page stay as they were
+- [x] [N.7](pieces/156-N.7-the-side-panel-and-the-improve-window.md) The side panel's four tabs and the Improve window (M; needs N.5) — built 1 Dec (round 109), for review: the Companion's three views as a segmented control, Chat's messages as blocks and its fields dark, Feedback's notes as cards, the Planner's outline box without its orange edges, the Chapter Arc in violet, before-and-after on the diff washes; Light unchanged; the section count stays after the title (question in the checklist)
 
 *Phase 3. The other screens*
-- [ ] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M; needs N.3, N.4)
-- [ ] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M; needs N.3, N.4)
-- [ ] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M; needs N.3, N.4)
-- [ ] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable; needs N.3, N.4)
+- [x] [N.8](pieces/157-N.8-revise.md) Revise: Critique and the scorecard, Prose Profile, Attributions (M; needs N.3, N.4) — built 1 Dec (round 111), for review: in Nocturne the scorecard's cells are chips with a dash where nothing was checked, each column's stage in small capitals in its colour, the headline, ribbon and table in cards with a share bar over a legend of dots, "Detailed critique"'s groups side by side from 1200 px, large titles on the three screens, Prose Profile's targets and "This chapter" side by side, Attributions without its gaps; Light unchanged; no band and no stat tiles (questions in the checklist)
+- [x] [N.9](pieces/158-N.9-story.md) Story: Plot, Characters, World (M; needs N.3, N.4) — built 1 Dec (round 115), for review: Plot's sections as cards, the chart in the acts' colours with its points and plates, the tabs as pills, the events under "● ACT I" two across; Characters with its title and each role under the name; World with its heading and no white box; every card's title inside it (the shared style); Light unchanged
+- [x] [N.10](pieces/159-N.10-publish-and-studio.md) Publish and Studio (M; needs N.3, N.4) — built 1 Dec (round 116), for review: Publishing's list as cards and its title-page details under the route when narrow (a fix in both themes), Visuals' settings and gallery side by side with the picture first, the Video Studio's tools on one card; Light otherwise unchanged
+- [x] [N.11](pieces/160-N.11-settings-and-the-remaining-windows.md) Settings and the remaining windows (M, repeatable; needs N.3, N.4) — built 1 Dec (round 118), for review: Settings' page list as the mock, the launcher's title, the interview's white bubble dark; every other window already in the look
 
 *Phase 4. Finish*
-- [ ] [N.12](pieces/161-N.12-icons-in-place-of-emoji.md) Icons in place of emoji (M, repeatable; in Nocturne)
-- [ ] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last)
+- [x] [N.14](pieces/165-N.14-prose-profile-as-the-mock.md) Prose Profile, rebuilt as the mock, with its missing features (L; asked for 2 Dec; before N.13) — built 2 Dec (round 119), for review: four figures, Project and scope, Point of view, Comparable authors and Do not write (written only when used, passed to the prompts), the radar, Against your voice, Notes on this chapter; both themes
+- [~] [N.13](pieces/162-N.13-the-sweep-and-nocturne-becomes-the-look.md) The sweep, and Nocturne becomes the look (M, repeatable; last) — the switch to Nocturne by default with the once-only line, the colour guard over every file of the interface, and `scripts/mock_pairs.py` are built (2 Dec, round 120); left: the list of each mocked screen's differences from its mock, the Nocturne pictures in `docs/design/screens/`, and the safety check on the writer's own projects (none was found on this computer to run it on)
+
+*After the design pass*
+- [x] [W.1](pieces/164-W.1-world-check-in-the-chat.md) World check in the chat (L; asked for 1 Dec) — built 2 Dec (round 121), for review: the request in the chat, the no-model findings, the chosen model's reading one record at a time, cards with Fix the record (Undo), Fix the text, It's intended, Talk it through
+- [ ] [N.15](pieces/166-N.15-video-studio-as-the-mock.md) Video Studio, arranged as the mock, with the board kept (L; asked for 2 Dec)
+- [ ] [N.16](pieces/167-N.16-characters-and-world-as-the-mocks.md) Characters and World, rebuilt as the mocks (L, repeatable; asked for 2 Dec)
+- [ ] [A.1](pieces/168-A.1-the-chat-can-change-what-the-screens-can.md) The chat's agents keep working with the rebuilt screens, and reach what they could not (asked for 2 Dec)
 
 **Cut** (see [cut.md](cut.md)): 5.1, 5.2, U.4, U.5, 9.4, 10.1
 
@@ -1486,6 +1505,8 @@ New baselines wait for the writer's agreement.
 13. **Look and feel.** The points in [look-and-feel.md](look-and-feel.md)
     stand as written, with the changes agreed in 0.2. Settled when the writer
     asked for U.1 to be built.
+
+27. **The design pass may add labels (1 Dec).** To come as close to the Stitch mocks as the app can, a screen may move its own buttons within it, show an empty-state card, and carry small labels made from names the app already has (a breadcrumb such as "Revise / Critique", numbered set-up headings, a count badge). Still no new feature, button or box of figures. N.8b and N.9 onward are built to this.
 
 ### Open
 
@@ -1946,8 +1967,8 @@ New baselines wait for the writer's agreement.
       hand-written colour onto the theme); 2 The writing desk (N.5 to
       N.7: the window, Write, the side panel and Improve); 3 The other
       screens (N.8 to N.11: Revise, Story, Publish and Studio, Settings
-      and the rest); 4 Finish (N.12 icons, N.13 the sweep and the
-      change of default). Each phase ends with a gate the writer passes
+      and the rest); 4 Finish (N.13 the sweep and the change of
+      default). N.12, the icons, moved into phase 2 after N.6 on 1 Dec. Each phase ends with a gate the writer passes
       before the next starts.
     - *30 Nov, later, the writer: "can we add some of the placement of
       boxes, generated art; etc. the look and feel is dramatically
@@ -1981,7 +2002,8 @@ New baselines wait for the writer's agreement.
         the mock's place:** the daily goal's bar under the chapters
         list, and one line above the page naming the part and chapter.
         Neither is a control.
-      - **Line icons replace emoji,** in Nocturne (N.12).
+      - **Line icons replace emoji,** in both themes (N.12; both
+        themes and earlier, after N.6, at the writer's word on 1 Dec).
       - **The mocks' sizes on a large screen** (1440 × 900 or more);
         the app's own sizes below that and at 150% scaling, so rule 12
         holds.

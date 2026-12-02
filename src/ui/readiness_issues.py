@@ -20,6 +20,7 @@ from PyQt6.QtWidgets import QSizePolicy, QTextBrowser
 from src.ui import kind_html                     # F.15: the kind's words, the writer's kept
 from src.ui.kind_html import mine
 from src.ui.ui_kit import PALETTE, STAGE_COLOURS
+from src.ui.styles import T  # the theme's tokens (N.4)
 
 MAX_PER_CHECK = 60          # groups shown per check; the rest are counted
 MAX_PLACES = 12             # links to each place of a repeated finding
@@ -283,7 +284,7 @@ class ChapterIssues(QTextBrowser):
         meant = [i for i in result.items if i.verdict != "cleared" and i.dismissed]
         items = [i for i in result.items if i.verdict != "cleared" and not i.dismissed]
         if result.status == "could_not_check":
-            out.append(f"<div style='color:{PALETTE['error']}'>{_e(result.error)}</div>")
+            out.append(f"<div style='color:{T['error-words']}'>{_e(result.error)}</div>")
             return "".join(out)
         if result.status == "info" and not items:
             return "".join(out)

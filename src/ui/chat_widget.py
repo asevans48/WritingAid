@@ -17,6 +17,8 @@ from src.ai.conversation_store import (
 )
 from src.config import get_ai_config
 from src.ui.ui_kit import PALETTE, compact_button, make_main, plain  # narrow buttons show their symbol; D.8
+from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui import side_look  # N.7: the messages as blocks in Nocturne
 
 
 # Visible-row bounds for the prompt box. The user can grow/shrink
@@ -106,7 +108,7 @@ class _ChatInput(QPlainTextEdit):
             f" font-size: {_INPUT_FONT_PX}px;"
             f" border-radius: 8px;"
             f" border: 1px solid {PALETTE['border']};"
-            f" background-color: white;"
+            f" background-color: {T['field']};"
             f" }}"
             f"QPlainTextEdit:focus {{ border: 2px solid {PALETTE['primary']}; }}")
         self._rows = _INPUT_ROWS_DEFAULT
@@ -427,7 +429,7 @@ class ChatWidget(QWidget):
                 font-size: 11px;
                 border-radius: 4px;
                 border: 1px solid {PALETTE['border_strong']};
-                background-color: white;
+                background-color: {T['field']};
                 min-width: 120px;
             }}
             QComboBox:hover {{
@@ -457,6 +459,7 @@ class ChatWidget(QWidget):
         self.mode_description.setWordWrap(True)
         self.mode_description.setStyleSheet(f"font-size: 10px; color: {PALETTE['ink_disabled']}; font-style: italic; margin-bottom: 4px;")
         content_layout.addWidget(self.mode_description)
+        from src.ui import world_check_chat; world_check_chat.install_suggestion(self, content_layout)  # W.1
 
         # Writer mode insert options (only visible in Writer mode)
         self.insert_mode_widget = QWidget()
@@ -475,7 +478,7 @@ class ChatWidget(QWidget):
                 font-size: 11px;
                 border-radius: 4px;
                 border: 1px solid {PALETTE['border_strong']};
-                background-color: white;
+                background-color: {T['field']};
                 min-width: 140px;
             }}
             QComboBox:hover {{
@@ -506,7 +509,7 @@ class ChatWidget(QWidget):
                 font-size: 11px;
                 border-radius: 4px;
                 border: 1px solid {PALETTE['border_strong']};
-                background-color: white;
+                background-color: {T['field']};
                 min-width: 110px;
             }}
             QComboBox:hover {{
@@ -552,7 +555,7 @@ class ChatWidget(QWidget):
                 font-size: 11px;
                 border-radius: 4px;
                 border: 1px solid {PALETTE['border_strong']};
-                background-color: white;
+                background-color: {T['field']};
                 min-width: 120px;
             }}
             QComboBox:hover {{
@@ -578,7 +581,7 @@ class ChatWidget(QWidget):
                 font-size: 11px;
                 border-radius: 4px;
                 border: 1px solid {PALETTE['border_strong']};
-                background-color: white;
+                background-color: {T['field']};
                 min-width: 140px;
             }}
             QComboBox:hover {{
@@ -682,7 +685,7 @@ class ChatWidget(QWidget):
         size_btn_style = (
             "QPushButton { padding: 1px 8px; font-size: 11px;"
             f"  border: 1px solid {PALETTE['border_strong']}; border-radius: 4px;"
-            f"  background: white; color: {PALETTE['ink']}; }}"
+            f"  background: {T['card']}; color: {PALETTE['ink']}; }}"
             f"QPushButton:hover {{ border-color: {PALETTE['primary']}; "
             f"  color: {PALETTE['primary']}; }}"
             f"QPushButton:disabled {{ color: {PALETTE['border_strong']};"
@@ -767,7 +770,7 @@ class ChatWidget(QWidget):
         self.preview_btn.setStyleSheet(
             "QPushButton { padding: 3px 10px; font-size: 11px; "
             f" border: 1px solid {PALETTE['border_strong']}; border-radius: 4px; "
-            f" background: white; color: {PALETTE['ink']}; }}"
+            f" background: {T['card']}; color: {PALETTE['ink']}; }}"
             f"QPushButton:hover {{ border-color: {PALETTE['primary']}; "
             f" color: {PALETTE['primary']}; }}")
         self.preview_btn.setToolTip(
@@ -890,6 +893,7 @@ class ChatWidget(QWidget):
         mode_info = CHAT_MODE_INFO[self._current_mode]
         self.subtitle.setText(mode_info["subtitle"])
         self.mode_description.setText(mode_info["description"])
+        from src.ui import world_check_chat; world_check_chat.mode_changed(self)   # W.1
         self.input_field.setPlaceholderText(mode_info["placeholder"])
 
         # Show/hide writer mode options
@@ -1106,13 +1110,16 @@ class ChatWidget(QWidget):
 
         # Different styling for user vs AI
         if is_user:
-            bubble_style = f"background-color: {PALETTE['primary']}; color: white; border-radius: 12px 12px 4px 12px; padding: 8px 12px; margin: 4px 0 4px 40px; display: inline-block;"
+            bubble_style = f"background-color: {PALETTE['primary']}; color: {T['on-primary']}; border-radius: 12px 12px 4px 12px; padding: 8px 12px; margin: 4px 0 4px 40px; display: inline-block;"
             formatted = f'<div style="text-align: right;"><span style="{bubble_style}">{message}</span></div>'
+            formatted = side_look.chat_block(True, message) or formatted   # N.7: a block in Nocturne
         else:
             # Convert markdown to HTML for AI responses
             html_message = self._markdown_to_html(message)
-            bubble_style = f"background-color: white; color: {PALETTE['ink']}; border: 1px solid {PALETTE['border']}; border-radius: 12px 12px 12px 4px; padding: 8px 12px; margin: 4px 40px 4px 0; display: inline-block;"
+            bubble_style = f"background-color: {T['card']}; color: {PALETTE['ink']}; border: 1px solid {PALETTE['border']}; border-radius: 12px 12px 12px 4px; padding: 8px 12px; margin: 4px 40px 4px 0; display: inline-block;"
             formatted = f'<div style="text-align: left;"><span style="{bubble_style}"><strong style="color: {PALETTE["primary"]};">AI:</strong> {html_message}</span></div>'
+            formatted = side_look.chat_block(
+                False, f'<strong style="color: {PALETTE["primary"]};">AI:</strong> {html_message}') or formatted
 
             # Check if training is enabled to show rating widget
             settings = self._ai_config.get_settings()
@@ -1228,6 +1235,9 @@ class ChatWidget(QWidget):
     def _on_chat_link_clicked(self, url) -> None:
         from src.ui import interview_chat              # C.2: Save to their page, Copy, …
         if interview_chat.on_link(self, url.toString()):
+            return
+        from src.ui import world_check_chat                # W.1: Fix the record, …
+        if world_check_chat.on_link(self, url.toString()):
             return
         from src.ai.text_links import parse_link
         target = parse_link(url.toString())
@@ -1459,7 +1469,7 @@ class ChatWidget(QWidget):
         except Exception as e:
             print(f"Failed to save conversation: {e}")
             self.chat_history.append(
-                f'<div style="text-align: center; color: {PALETTE["error"]}; font-size: 11px; margin: 4px 0;">'
+                f'<div style="text-align: center; color: {T["error-words"]}; font-size: 11px; margin: 4px 0;">'
                 f'Failed to save rating: {str(e)}</div>'
             )
 

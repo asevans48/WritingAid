@@ -43,6 +43,7 @@ from PyQt6.QtWidgets import QComboBox, QLabel, QMenu, QToolButton, QWidget
 from src.ai import character_interview as ci
 from src.ai import character_prompts as cp
 from src.ai import character_tests as ct
+from src.ui.styles import T  # the theme's tokens (N.11)
 from src.ui.ui_kit import PALETTE, ElidedLabel, FlowLayout, plain, short_label, text_style
 
 MODE = "interview"
@@ -788,7 +789,7 @@ def _bubble(inner: str, mine: bool = False) -> str:
         style = (f"background-color:{PALETTE['primary']}; color:white; padding:6px 10px; "
                  "margin:4px 0 4px 40px;")
         return f'<div style="text-align:right;"><span style="{style}">{inner}</span></div>'
-    style = (f"background-color:white; color:{PALETTE['ink']}; border:1px solid "
+    style = (f"background-color:{T['card']}; color:{PALETTE['ink']}; border:1px solid "
              f"{PALETTE['border']}; padding:6px 10px; margin:4px 40px 4px 0;")
     return f'<div style="{style}">{inner}</div>'
 

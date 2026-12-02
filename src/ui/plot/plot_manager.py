@@ -20,6 +20,7 @@ from src.ui.plot.plot_event_ordering import normalize_sort_orders
 from src.ui.plot.plot_timeline import PlotTimelineWidget
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE, main_button, make_main, plain, plain_qss  # one look (D.8)
+from src.ui.styles import T  # the theme's tokens (N.9)
 from src.ui.ui_kit import confirm_delete
 
 
@@ -2132,7 +2133,7 @@ class PlotManagerWidget(QWidget):
                 "QLabel { color: white; }")
         else:
             frame.setStyleSheet(
-                "QFrame { background-color: white; "
+                f"QFrame {{ background-color: {T['field']}; "
                 f"border: 1px solid {PALETTE['border']}; border-radius: 8px; "
                 "padding: 6px 10px; }")
         v = QVBoxLayout(frame)

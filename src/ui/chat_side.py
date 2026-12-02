@@ -333,6 +333,7 @@ class ChatSide(QObject):
         self._carry = self.bring_open = False
         self._marks()
         panel_away.sync_head(self)
+        from src.ui import chapters_away; chapters_away.place(self.mw)   # N.5: the list beside
 
     def fill_change(self) -> None:
         from src.ui import panel_away
@@ -505,6 +506,7 @@ def install(main_window: Any) -> Optional[ChatSide]:
         splitter.addWidget(side.box)
         splitter.setStretchFactor(0, 3)
         splitter.setStretchFactor(1, 1)
+        from src.ui import chapters_away; chapters_away.install(main_window)   # N.5 (Nocturne)
         side.panel_shortcut = QShortcut(QKeySequence(PANEL_KEY), main_window)
         side.panel_shortcut.setObjectName("sidePanelShortcut")
         side.panel_shortcut.activated.connect(side.toggle_panel)

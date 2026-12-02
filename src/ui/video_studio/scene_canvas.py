@@ -511,6 +511,7 @@ class SceneCanvasView(QGraphicsView):
             return
         s = self.scene()
         pen = QPen(QColor(PALETTE['border']), 1, Qt.PenStyle.DashLine)
+        from src.ui import studio_look; pen = studio_look.grid_pen() or pen   # N.10
         cols = self._studio.grid_cols
         rows = self._studio.grid_rows
         x_extent = cols * CELL_W

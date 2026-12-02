@@ -101,7 +101,7 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
                 tag = "auto"
             size_part = f"  ({e.size_b:.0f}B)" if e.size_b else ""
             items.append((
-                f"  {e.display_name}{size_part}  [{tag}]  —  {mid}",
+                f"  {e.display_name}{size_part}  [{tag}]  —  {mid}" + _not_downloaded(mid),
                 spec,
                 False,
             ))
@@ -122,6 +122,18 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
             False,
         ))
 
+    try:                                           # L.8: the Hub's saved servers
+        from src.data import model_sources
+        saved = model_sources.list_servers()
+    except Exception as e:
+        print(f"[per_task_picker] saved servers: {e}")
+        saved = []
+    if saved:
+        items.append(("── Saved servers (Local Models Hub) ──", None, True))
+        for server in saved:
+            items.append((f"  {model_sources.server_label(server)}",
+                          model_sources.server_spec(server), False))
+
     items.append(("── Your own server ──", None, True))
     items.append(("  A server…  (its address and model name)", SERVER_SENTINEL, False))
 
@@ -129,6 +141,19 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
     items.append(("  Custom… (paste any model id or spec)",
                   "__custom__", False))
     return items
+
+
+def _not_downloaded(model_id: str) -> str:
+    """L.8: "  (not downloaded)" for a HuggingFace id with nothing in the
+    cache; a local folder or a downloaded model says nothing."""
+    try:
+        if "/" not in model_id or model_id.startswith(("/", "~", ".")):
+            return ""
+        from src.data import model_sources
+        state = model_sources.on_disk(model_id)
+        return {"no": "  (not downloaded)", "part": "  (partly downloaded)"}.get(state, "")
+    except Exception:
+        return ""
 
 
 def find_combo_idx_for_spec(combo: QComboBox, spec: str) -> int:

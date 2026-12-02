@@ -1,0 +1,199 @@
+{
+ "COLORS": {
+  "primary": "#6366f1",
+  "primary_dark": "#4f46e5",
+  "primary_light": "#818cf8",
+  "accent": "#ec4899",
+  "accent_light": "#f9a8d4",
+  "bg_primary": "#1e1e1e",
+  "bg_secondary": "#2a2a2a",
+  "bg_tertiary": "#353535",
+  "bg_light": "#f5f5f5",
+  "text_primary": "#e5e5e5",
+  "text_secondary": "#a3a3a3",
+  "text_muted": "#737373",
+  "text_dark": "#1a1a1a",
+  "success": "#10b981",
+  "warning": "#f59e0b",
+  "error": "#ef4444",
+  "info": "#3b82f6",
+  "surface": "#ffffff",
+  "surface_muted": "#f3f4f6",
+  "surface_hover": "#e5e7eb",
+  "border": "#e5e7eb",
+  "border_strong": "#d1d5db",
+  "ink": "#1f2937",
+  "ink_soft": "#4b5563",
+  "ink_faint": "#6b7280",
+  "primary_tint": "#eef2ff",
+  "primary_ink": "#312e81",
+  "primary_border": "#c7d2fe",
+  "surface_soft": "#f9fafb",
+  "paper_warm": "#fffdf7",
+  "ink_disabled": "#9ca3af",
+  "success_ink": "#059669",
+  "success_tint": "#ecfdf5",
+  "warning_ink": "#b45309",
+  "warning_tint": "#fffbeb",
+  "warning_border": "#fde68a",
+  "error_ink": "#dc2626",
+  "error_tint": "#fef2f2",
+  "error_border": "#fecaca",
+  "info_ink": "#0369a1",
+  "info_tint": "#f0f9ff",
+  "violet": "#8b5cf6",
+  "violet_ink": "#6d28d9",
+  "violet_tint": "#ede9fe",
+  "accent_ink": "#be185d",
+  "console_bg": "#111827",
+  "success_border": "#6ee7b7",
+  "info_border": "#bfdbfe"
+ },
+ "SYSTEM_FONT": "Helvetica Neue",
+ "MODERN_STYLE": "\n/* Global styles - explicit font-size prevents Qt warning about point size <= 0 */\nQWidget {\n    font-family: 'Helvetica Neue';\n    font-size: 13px;\n    color: #1a1a1a;\n}\n\n/* Explicit font sizes for interactive elements to prevent font inheritance issues */\nQToolButton, QToolBar QToolButton {\n    font-size: 13px;\n}\n\nQAction {\n    font-size: 13px;\n}\n\nQToolTip {\n    font-size: 12px;\n    background-color: #1a1a1a;\n    color: white;\n    border: 1px solid #333;\n    padding: 4px 8px;\n    border-radius: 4px;\n}\n\n/* Main window */\nQMainWindow {\n    background-color: #f5f5f5;\n}\n\n/* Tab widget - modern, minimal */\nQTabWidget::pane {\n    border: none;\n    background-color: white;\n    border-radius: 8px;\n}\n\nQTabBar::tab {\n    background-color: transparent;\n    color: #a3a3a3;\n    padding: 12px 24px;\n    margin-right: 4px;\n    border: none;\n    border-bottom: 3px solid transparent;\n    font-weight: 500;\n    font-size: 14px;\n}\n\nQTabBar::tab:selected {\n    color: #6366f1;\n    border-bottom: 3px solid #6366f1;\n}\n\nQTabBar::tab:hover {\n    color: #818cf8;\n    background-color: rgba(99, 102, 241, 0.05);\n}\n\n/* Buttons - modern, rounded */\nQPushButton {\n    /* Plain by default (D.8, the writer's choice): white, a thin border.\n       The padding is 1 px less than before so the border keeps every\n       button's size. A screen's main action sets its own colour\n       (ui_kit.primary_button); a dialog's default button (OK, Save) is\n       coloured below. */\n    background-color: #ffffff;\n    color: #1f2937;\n    border: 1px solid #d1d5db;\n    border-radius: 6px;\n    padding: 7px 15px;\n    font-weight: 500;\n    font-size: 13px;\n    min-height: 28px;\n}\n\nQPushButton:hover {\n    background-color: #e5e7eb;\n}\n\nQPushButton:pressed, QPushButton:checked {\n    background-color: #eef2ff;\n    color: #312e81;\n    border-color: #c7d2fe;\n}\n\nQPushButton:default {\n    background-color: #6366f1;\n    color: white;\n    border: 1px solid #6366f1;\n}\n\nQPushButton:default:hover {\n    background-color: #4f46e5;\n}\n\nQPushButton:disabled {\n    background-color: #ffffff;\n    color: #737373;\n    border-color: #e5e7eb;\n}\n\n/* Secondary button style */\nQPushButton[secondary=\"true\"] {\n    background-color: transparent;\n    color: #6366f1;\n    border: 1px solid #6366f1;\n}\n\nQPushButton[secondary=\"true\"]:hover {\n    background-color: rgba(99, 102, 241, 0.1);\n}\n\n/* Text input fields - clean, minimal */\nQLineEdit, QTextEdit, QPlainTextEdit {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 6px;\n    padding: 8px 12px;\n    color: #1a1a1a;\n    selection-background-color: #818cf8;\n}\n\nQLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {\n    border: 2px solid #6366f1;\n    outline: none;\n}\n\n/* List widgets - clean cards */\nQListWidget {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 8px;\n    outline: none;\n    padding: 4px;\n}\n\nQListWidget::item {\n    background-color: transparent;\n    border-radius: 6px;\n    padding: 10px 12px;\n    margin: 2px 0;\n    color: #1a1a1a;\n}\n\nQListWidget::item:selected {\n    background-color: #6366f1;\n    color: white;\n}\n\nQListWidget::item:hover {\n    background-color: rgba(99, 102, 241, 0.1);\n}\n\n/* Group boxes - subtle cards */\nQGroupBox {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 8px;\n    margin-top: 12px;\n    padding: 16px;\n    font-weight: 600;\n    color: #1a1a1a;\n}\n\nQGroupBox::title {\n    subcontrol-origin: margin;\n    subcontrol-position: top left;\n    padding: 0 8px;\n    background-color: white;\n    color: #6366f1;\n    font-size: 14px;\n}\n\n/* Scrollbars - minimal, modern */\nQScrollBar:vertical {\n    background-color: transparent;\n    width: 12px;\n    margin: 0;\n}\n\nQScrollBar::handle:vertical {\n    background-color: #737373;\n    border-radius: 6px;\n    min-height: 30px;\n    margin: 2px;\n}\n\nQScrollBar::handle:vertical:hover {\n    background-color: #a3a3a3;\n}\n\nQScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {\n    height: 0;\n}\n\nQScrollBar:horizontal {\n    background-color: transparent;\n    height: 12px;\n    margin: 0;\n}\n\nQScrollBar::handle:horizontal {\n    background-color: #737373;\n    border-radius: 6px;\n    min-width: 30px;\n    margin: 2px;\n}\n\nQScrollBar::handle:horizontal:hover {\n    background-color: #a3a3a3;\n}\n\nQScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {\n    width: 0;\n}\n\n/* Combo boxes - modern dropdown */\nQComboBox {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 6px;\n    padding: 6px 12px;\n    min-height: 28px;\n    color: #1a1a1a;\n}\n\nQComboBox:hover {\n    border-color: #818cf8;\n}\n\nQComboBox::drop-down {\n    border: none;\n    width: 20px;\n}\n\nQComboBox::down-arrow {\n    image: none;\n    border-left: 4px solid transparent;\n    border-right: 4px solid transparent;\n    border-top: 6px solid #a3a3a3;\n    margin-right: 6px;\n}\n\nQComboBox QAbstractItemView {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 6px;\n    selection-background-color: #6366f1;\n    selection-color: white;\n    outline: none;\n    padding: 4px;\n}\n\n/* Spin boxes */\nQSpinBox {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 6px;\n    padding: 4px 8px;\n    min-height: 28px;\n}\n\n/* Menu bar - clean and minimal */\nQMenuBar {\n    background-color: white;\n    border-bottom: 1px solid #e5e7eb;\n    padding: 4px;\n}\n\nQMenuBar::item {\n    background-color: transparent;\n    padding: 8px 12px;\n    border-radius: 4px;\n}\n\nQMenuBar::item:selected {\n    background-color: rgba(99, 102, 241, 0.1);\n    color: #6366f1;\n}\n\nQMenu {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 8px;\n    padding: 4px;\n}\n\nQMenu::item {\n    padding: 8px 24px 8px 12px;\n    border-radius: 4px;\n}\n\nQMenu::item:selected {\n    background-color: #6366f1;\n    color: white;\n}\n\n/* Status bar */\nQStatusBar {\n    background-color: white;\n    border-top: 1px solid #e5e7eb;\n    color: #a3a3a3;\n    padding: 4px 8px;\n}\n\n/* Toolbar - minimal */\nQToolBar {\n    background-color: white;\n    border: none;\n    border-bottom: 1px solid #e5e7eb;\n    spacing: 8px;\n    padding: 8px;\n}\n\nQToolBar::separator {\n    background-color: #e5e7eb;\n    width: 1px;\n    margin: 4px 8px;\n}\n\n/* Labels - hierarchy */\nQLabel {\n    color: #1a1a1a;\n}\n\nQLabel[heading=\"true\"] {\n    font-size: 24px;\n    font-weight: 700;\n    color: #1a1a1a;\n}\n\nQLabel[subheading=\"true\"] {\n    font-size: 16px;\n    font-weight: 600;\n    color: #1a1a1a;\n}\n\nQLabel[muted=\"true\"] {\n    color: #a3a3a3;\n    font-size: 12px;\n}\n\n/* Splitter - invisible */\nQSplitter::handle {\n    background-color: transparent;\n    width: 1px;\n}\n\nQSplitter::handle:hover {\n    background-color: #818cf8;\n}\n\n/* Chat widget - special styling */\n#chatWidget {\n    background-color: white;\n    border-left: 1px solid #e5e7eb;\n}\n\n/* Cards for content sections */\n.card {\n    background-color: white;\n    border: 1px solid #e5e7eb;\n    border-radius: 8px;\n    padding: 16px;\n}\n\n.card:hover {\n    border-color: #818cf8;\n    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);\n}\n",
+ "FLAG_COLOURS": {
+  "spelling": "#dc2626",
+  "grammar": "#16a34a",
+  "overuse": "#2563eb",
+  "overused_phrase": "#7c3aed",
+  "style": "#d97706"
+ },
+ "STAGE_COLOURS": {
+  "structure": "#6366f1",
+  "scene": "#3b82f6",
+  "line": "#f59e0b",
+  "copyedit": "#10b981",
+  "proof": "#ec4899"
+ },
+ "PROBLEM_COLOURS": {
+  "spelling": "#dc2626",
+  "grammar": "#16a34a",
+  "overuse": "#2563eb",
+  "overused_phrase": "#7c3aed",
+  "style": "#d97706",
+  "passive": "#ea580c",
+  "adverb": "#d97706",
+  "intensifier": "#ca8a04",
+  "wordy": "#16a34a",
+  "cliche": "#9333ea",
+  "repeated_start": "#0284c7",
+  "echo": "#0d9488",
+  "preference": "#be185d",
+  "long_sentence": "#dbeafe",
+  "hard_sentence": "#fee2e2",
+  "sticky_sentence": "#fef3c7",
+  "transition": "#f0f9ff",
+  "pronoun": "#8b5cf6",
+  "alliteration": "#ec4899",
+  "acronym": "#4f46e5",
+  "homonym": "#dc2626",
+  "sensory": "#fffbeb",
+  "sentence_structure": "#ede9fe",
+  "vague": "#0369a1",
+  "breath": "#c7d2fe",
+  "hard_to_say": "#6d28d9",
+  "say_aloud": "#059669",
+  "misheard": "#b45309",
+  "lost_thread": "#be185d",
+  "claim": "#dc2626"
+ },
+ "CHART_COLOURS": {
+  "teal": "#14b8a6",
+  "orange": "#f97316",
+  "gold": "#ca8a04",
+  "violet": "#7c3aed",
+  "zinc": "#71717a",
+  "light_green": "#22c55e"
+ },
+ "ARC_COLOURS": {
+  "exposition": "#3b82f6",
+  "rising": "#22c55e",
+  "climax": "#ef4444",
+  "falling": "#f97316",
+  "resolution": "#8b5cf6"
+ },
+ "TINTS": {
+  "red": [
+   "#fef2f2",
+   "#fecaca",
+   "#dc2626"
+  ],
+  "yellow": [
+   "#fffbeb",
+   "#fde68a",
+   "#b45309"
+  ],
+  "blue": [
+   "#eff6ff",
+   "#bfdbfe",
+   "#1e40af"
+  ],
+  "pink": [
+   "#fdf2f8",
+   "#fbcfe8",
+   "#9d174d"
+  ],
+  "green": [
+   "#f0fdf4",
+   "#bbf7d0",
+   "#14532d"
+  ],
+  "orange": [
+   "#fff7ed",
+   "#fed7aa",
+   "#9a3412"
+  ],
+  "violet": [
+   "#f5f3ff",
+   "#ddd6fe",
+   "#5b21b6"
+  ],
+  "indigo": [
+   "#eef2ff",
+   "#c7d2fe",
+   "#312e81"
+  ]
+ },
+ "PRIMARY_BUTTON": "QPushButton { background: #6366f1; color: white; font-weight: bold; border: none; border-radius: 5px; padding: 6px 14px; }QPushButton:hover { background: #4f46e5; }QPushButton:disabled { background: #818cf8; }",
+ "REMOVE_BUTTON": "QPushButton { background: #dc2626; color: white; font-weight: bold; border: none; border-radius: 5px; padding: 6px 14px; }QPushButton:hover { background: #ef4444; }QPushButton:disabled { background: #fecaca; }",
+ "plain_qss": [
+  "QPushButton { background: #ffffff; color: #1f2937; font-weight: normal; border: 1px solid #d1d5db; border-radius: 4px; padding: 2px 7px; font-size: 11px; }QPushButton:hover { background: #e5e7eb; }QPushButton:checked { background: #eef2ff; color: #312e81; border-color: #c7d2fe; }QPushButton:disabled { background: #f3f4f6; color: #9ca3af; }QPushButton::menu-indicator { image: none; }",
+  "QToolButton { background: #ffffff; color: #1f2937; font-weight: bold; border: 1px solid #d1d5db; border-radius: 4px; padding: 7px 15px; font-size: 13px; }QToolButton:hover { background: #e5e7eb; }QToolButton:checked { background: #eef2ff; color: #312e81; border-color: #c7d2fe; }QToolButton:disabled { background: #f3f4f6; color: #9ca3af; }QToolButton::menu-indicator { image: none; }"
+ ],
+ "text_style": [
+  "color: #6b7280;",
+  "color: #1f2937; font-size: 12px; font-weight: bold; font-style: italic; x: y;"
+ ],
+ "KINDS": {
+  "passive": "#ea580c",
+  "adverb": "#d97706",
+  "intensifier": "#ca8a04",
+  "wordy": "#16a34a",
+  "cliche": "#9333ea",
+  "repeated_start": "#0284c7",
+  "echo": "#0d9488",
+  "preference": "#be185d",
+  "long_sentence": "#dbeafe",
+  "hard_sentence": "#fee2e2",
+  "sticky_sentence": "#fef3c7",
+  "transition": "#f0f9ff",
+  "pronoun": "#8b5cf6",
+  "alliteration": "#ec4899",
+  "acronym": "#4f46e5",
+  "homonym": "#dc2626",
+  "sensory": "#fffbeb",
+  "sentence_structure": "#ede9fe",
+  "vague": "#0369a1",
+  "breath": "#c7d2fe",
+  "hard_to_say": "#6d28d9",
+  "say_aloud": "#059669",
+  "misheard": "#b45309",
+  "lost_thread": "#be185d",
+  "claim": "#dc2626"
+ },
+ "GAP": [
+  6,
+  8,
+  12
+ ]
+}

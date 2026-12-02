@@ -39,7 +39,7 @@ from PyQt6.QtWidgets import (
     QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
     QWidget,
 )
-from src.ui.ui_kit import PALETTE, stay_plain  # one look (D.8)
+from src.ui.ui_kit import ElidedLabel, PALETTE, stay_plain  # one look (D.8)
 
 
 class GroupPreviewWindow(QDialog):
@@ -110,7 +110,7 @@ class GroupPreviewWindow(QDialog):
         stop_btn.clicked.connect(self._player.stop)
         controls.addWidget(stop_btn)
         controls.addStretch()
-        self._status = QLabel(
+        self._status = ElidedLabel(              # a long file name shortens with … (N.2)
             f"Source: {self._video_path.name}")
         self._status.setStyleSheet(
             f"color: {PALETTE['ink_faint']}; font-size: 11px;")
