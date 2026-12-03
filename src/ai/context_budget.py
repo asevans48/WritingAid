@@ -257,6 +257,25 @@ def online_context(provider: str, name: str) -> int:
     return 0
 
 
+def _limits_context(llm: Any) -> Optional[Tuple[int, str, bool]]:
+    """The context set in Settings ▸ Models (the writer's figure, or a
+    model on this computer's starting figure), or None."""
+    try:
+        from src.ai import model_limits
+        got = model_limits.for_llm(llm)
+    except Exception:
+        return None
+    n = _int(got.get("context"))
+    if not n:
+        return None
+    if _provider(llm) == "server":           # the server's "too long" still lowers it
+        found, source = server_context(getattr(llm, "server_url", "") or "",
+                                       getattr(llm, "model", "") or "")
+        if found and found < n and source.startswith("lowered"):
+            return found, source, True
+    return n, ("your figure" if got.get("set") else "the model's starting figure"), True
+
+
 def context_of(llm: Any) -> Tuple[int, str, bool]:
     """(tokens, where the figure came from, known). Never raises."""
     if llm is None:
@@ -267,6 +286,9 @@ def context_of(llm: Any) -> Tuple[int, str, bool]:
             return forced, "the model's own", True
         provider = _provider(llm)
         name = getattr(llm, "model", "") or ""
+        mine = _limits_context(llm)                         # Settings ▸ Models
+        if mine:
+            return mine
         if provider == "server":
             n, source = server_context(getattr(llm, "server_url", "") or "", name)
             if n:
@@ -291,6 +313,14 @@ _CLOUD_NAMES = {"openai": "chatgpt", "gpt": "chatgpt", "anthropic": "claude",
 
 
 def _spec_context(spec: Dict[str, Any]) -> int:
+    try:                                                    # Settings ▸ Models
+        from src.ai import model_limits
+        key = model_limits.key_of_spec(spec or {})
+        n = _int(model_limits.limits(key).get("context")) if key else 0
+        if n:
+            return n
+    except Exception:
+        pass
     kind = (spec or {}).get("kind", "")
     if kind == "server":
         return server_context(spec.get("url") or "", spec.get("model") or "")[0]
@@ -371,7 +401,26 @@ def room(llm: Any, reply_tokens: int = 0, thinking: Optional[bool] = None) -> in
     if thinking is None:
         thinking = thinks(llm, reply_tokens)
     left = ctx - _int(reply_tokens) - (THINKING if thinking else 0) - ctx // HOLD_BACK
+    cap = _input_cap(llm)                    # the most it is sent (Settings ▸ Models)
+    if cap:
+        left = min(left, cap)
     return max(0, left)
+
+
+def _input_cap(llm: Any) -> int:
+    try:
+        from src.ai import model_limits
+        return model_limits.input_cap(llm)
+    except Exception:
+        return 0
+
+
+def _output_cap(llm: Any) -> int:
+    try:
+        from src.ai import model_limits
+        return model_limits.output_cap(llm)
+    except Exception:
+        return 0
 
 
 # ── Parts and fitting ────────────────────────────────────────────────
@@ -724,7 +773,7 @@ class Guarded:
 def too_long_words(name: str, tokens: int, can: int) -> str:
     return (f"This request is too long for {name or 'the model'}: about {tokens:,} tokens, "
             f"and it can be sent about {can:,}. Ask about less of the text, or give the "
-            "task a model with more room in Settings ▸ Per-Task Models.")
+            "task a model with more room in Settings ▸ Task Routing.")
 
 
 def guard(llm: Any, prompt: str, system: Optional[str], history: Optional[List[Dict[str, Any]]],
@@ -740,6 +789,11 @@ def guard(llm: Any, prompt: str, system: Optional[str], history: Optional[List[D
     history = list(history or [])
     same = Guarded(prompt, system, history, int(max_tokens or 0))
     try:
+        cap = _output_cap(llm)               # the longest reply (Settings ▸ Models)
+        if cap and int(max_tokens or 0) > cap:
+            max_tokens = cap
+            same = Guarded(prompt, system, history, cap, changed=True,
+                           how=f"the reply held to {cap:,} tokens (the model's limit)")
         ctx, _source, known = context_of(llm)
         if not known:
             return same
@@ -757,6 +811,10 @@ def guard(llm: Any, prompt: str, system: Optional[str], history: Optional[List[D
             used = count_messages(llm, prompt, system, sent)
             if used <= limit:
                 return out
+        in_cap = _input_cap(llm)
+        if in_cap and used > in_cap:         # a shorter reply would not make the input fit
+            out.refused = too_long_words(getattr(llm, "model", "") or "", used, in_cap)
+            return out
         left = ctx - used - (THINKING if thinking else 0) - ctx // HOLD_BACK
         if left >= min(reply, MIN_REPLY):
             out.max_tokens = left

@@ -163,7 +163,7 @@ def write(view, keys: Optional[List[str]], confirm: Optional[bool] = None, llm=N
 
 
 NO_MODEL = ("No model is set up to write voice profiles: choose one under Settings ▸ "
-            "Per-Task Models ▸ Voice profiling (or Writing & rephrasing).")
+            "Task Routing ▸ Voice profiling (or Writing & rephrasing).")
 
 
 def with_note(view, header: str) -> str:

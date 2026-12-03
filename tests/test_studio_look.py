@@ -79,16 +79,21 @@ from PyQt6.QtWidgets import QGroupBox
 groups = {g.title(): g for g in w.findChildren(QGroupBox)}
 gen, gal = groups.get("Generate New Image"), groups.get("Generated Images")
 side = gen.mapTo(w, gen.rect().topLeft()).y() == gal.mapTo(w, gal.rect().topLeft()).y()
-first = gal.layout().itemAt(0).widget()
-print(json.dumps({"side": side, "picture_first": bool(first and first.isAncestorOf(w.preview_label)),
+lst = w.image_list
+pic = w.preview_label.mapTo(w, w.preview_label.rect().topLeft())
+grid = lst.mapTo(w, lst.rect().topLeft())
+print(json.dumps({"side": side, "picture_beside": pic.x() > grid.x() + lst.width() // 2,
+                  "grid": lst.viewMode().name,
                   "buttons": sorted(b.text() for b in w.findChildren(QPushButton))}))
 """
 
 
 def test_nocturne_visuals_settings_left_and_picture_right():
     dark, light = _run(VISUALS), _run(VISUALS, theme="light")
-    assert dark["side"] and dark["picture_first"]
-    assert not light["side"]                                   # Light as it was
+    # Question 3 (f), answered 30 Nov, built 2 Dec (round 127): the gallery
+    # is a grid of picture cards at the left, the chosen picture beside it.
+    assert dark["side"] and dark["picture_beside"] and dark["grid"] == "IconMode"
+    assert not light["side"] and light["grid"] == "ListMode"   # Light as it was
     assert dark["buttons"] == light["buttons"]
 
 

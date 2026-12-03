@@ -1,6 +1,6 @@
 """The Voice profiling model (piece V.6).
 
-One task in Settings ▸ Per-Task Models, "Voice profiling"
+One task in Settings ▸ Task Routing, "Voice profiling"
 (``model_for_voice``), for the three voice jobs:
 
 * naming the voice groups (V.3, ``voice_naming``);

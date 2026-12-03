@@ -1,6 +1,6 @@
 """"A server…" in a task's model picker (piece V.6).
 
-Settings ▸ Per-Task Models (and the CreativeOS settings' Per-Task Models)
+Settings ▸ Task Routing (and the CreativeOS settings' Per-Task Models)
 offer one more choice in every task's list: **A server…**. It asks for
 the server's address and model name, and a key only if the server wants
 one; **Test** lists the models the server offers (``/v1/models``) or says

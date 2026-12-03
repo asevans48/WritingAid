@@ -30,30 +30,182 @@ from PyQt6.QtWidgets import (
 
 
 SERVER_SENTINEL = "__server__"     # "A server…": opens the server box (V.6)
+MORE_SENTINEL = "__more__"         # "More models…": the whole catalog in this list (L.9)
 
 
-def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
-    """Return ``(label, spec, is_separator)`` for every picker item.
+def _cached_ids() -> set:
+    """The Hugging Face cache's model ids, read at most every 20 seconds
+    (Settings fills a dozen task lists at once)."""
+    import time
+    now = time.monotonic()
+    if _cache_seen.get("at") is None or now - _cache_seen["at"] > 20:
+        try:
+            from src.data.model_registry import _hf_cached_ids
+            _cache_seen["ids"] = _hf_cached_ids()
+        except Exception:
+            _cache_seen["ids"] = set()
+        _cache_seen["at"] = now
+    return _cache_seen["ids"]
 
-    Categories appear in this order so the most user-specific items
-    (their trained models) show first:
-      1. Default fallback
+
+_cache_seen: Dict[str, Any] = {}
+
+
+# ── What the Models list says is available (N.18, 2 Dec) ─────────────────
+#
+# Each task's list offers the models Settings ▸ Models has ready: those on
+# this computer, the model server and the saved servers, the online models
+# with a key. A Settings window that is open says so through ``set_live``
+# (its Models page, so a key typed there counts before Save); otherwise
+# the saved settings decide. "More models…" still brings back the whole
+# catalog and every online model, and a task's own choice is always kept.
+
+_live: List[Tuple[Any, Callable[[], Dict[str, Any]], Any]] = []
+
+
+def set_live(owner: Any, available: Callable[[], Dict[str, Any]], widget: Any = None) -> None:
+    """An open Models page: ``available()`` gives {"here": ids on this
+    computer, "online": providers with a key, "server": address set}. It
+    counts only while ``widget``'s window is on screen."""
+    clear_live(owner)
+    _live.append((owner, available, widget))
+
+
+def clear_live(owner: Any) -> None:
+    _live[:] = [entry for entry in _live if entry[0] is not owner]
+
+
+def _open_page() -> Optional[Callable[[], Dict[str, Any]]]:
+    for _owner, fn, widget in reversed(_live):
+        try:
+            from PyQt6 import sip
+            if widget is None or (not sip.isdeleted(widget) and widget.window().isVisible()):
+                return fn
+        except Exception:
+            continue
+    return None
+
+
+def _stored_online() -> set:
+    """Providers with a key in the saved settings or the keychain."""
+    keys = {"claude": "claude_api_key", "chatgpt": "chatgpt_api_key",
+            "gemini": "gemini_api_key"}
+    found = set()
+    sources = []
+    try:
+        from src.config.ai_config import get_ai_config
+        sources.append(get_ai_config().settings)
+    except Exception:
+        pass
+    try:
+        from src.config.creativeos_config import get_creativeos_config
+        sources.append(get_creativeos_config().settings)
+    except Exception:
+        pass
+    for p, k in keys.items():
+        if any((src.get(k) or "").strip() for src in sources):
+            found.add(p)
+            continue
+        try:
+            from src.config.credential_manager import get_credential_manager
+            if (get_credential_manager().get_api_key(p) or "").strip():
+                found.add(p)
+        except Exception:
+            pass
+    return found
+
+
+def _stored_server() -> bool:
+    for get in (lambda: __import__("src.config.ai_config", fromlist=["x"]).get_ai_config()
+                .settings, lambda: __import__("src.config.creativeos_config", fromlist=["x"])
+                .get_creativeos_config().settings):
+        try:
+            if (get().get("server_url") or "").strip():
+                return True
+        except Exception:
+            pass
+    return False
+
+
+def available() -> Dict[str, Any]:
+    """{"here", "online", "server"}: from the open Models page, else saved."""
+    page = _open_page()
+    if page is not None:
+        try:
+            got = dict(page())
+            got["here"] = set(got.get("here") or ()) | _cached_ids()
+            return got
+        except Exception as e:
+            print(f"[per_task_picker] the Models page did not answer: {e}")
+    return {"here": _cached_ids(), "online": _stored_online(), "server": _stored_server()}
+
+
+def _short(builtin: List[Any], keep: Optional[set] = None,
+           here: Optional[set] = None) -> Tuple[List[Any], int]:
+    """The catalog's models a task's list shows by default: those on this
+    computer, and any a setting uses. Returns them and how many are left
+    for More models…."""
+    from src.ai import model_limits
+    here = _cached_ids() if here is None else here
+    used = model_limits.in_use_ids() | set(keep or ())
+    shown = [e for e in builtin if (e.base_model or e.id) in here or (e.base_model or e.id) in used]
+    return shown, len(builtin) - len(shown)
+
+
+ONLINE_WORDS = {"claude": "Claude (Anthropic)", "chatgpt": "ChatGPT (OpenAI)",
+                "openai": "OpenAI", "gemini": "Gemini (Google)"}
+MODEL_SETTING = {"claude": "claude_model", "chatgpt": "openai_model", "openai": "openai_model",
+                 "gemini": "gemini_model"}
+
+
+def online_name(provider: str, have: Optional[Dict[str, Any]] = None) -> str:
+    """What Models calls an online model: the name the writer gave it, else
+    its model's name (from the open Models page, else the settings)."""
+    names = (have or {}).get("names") or {}
+    if names.get(provider):
+        return names[provider]
+    model = ""
+    try:
+        from src.config.ai_config import get_ai_config
+        model = (get_ai_config().settings.get(MODEL_SETTING.get(provider, "")) or "").strip()
+    except Exception:
+        pass
+    if not model:
+        try:
+            from src.config.creativeos_config import get_creativeos_config
+            model = (get_creativeos_config().get(MODEL_SETTING.get(provider, ""), "") or "").strip()
+        except Exception:
+            pass
+    try:
+        from src.ai import model_limits
+        return model_limits.name_of(model_limits.online_key(provider, model)) or model
+    except Exception:
+        return model
+
+
+def build_task_picker_options(show_all: bool = False, keep: Optional[set] = None
+                              ) -> List[Tuple[str, Optional[str], bool]]:
+    """Return ``(label, spec, is_separator)`` for every picker item, as
+    Settings ▸ Models lists them (N.18):
+
+      1. Default: the main model in Models
       2. Trained models from the Training Studio
-      3. Local pretrained models (MLX + HuggingFace, both built-in
-         catalog and any HF ids the user has pinned)
-      4. Cloud providers
-      5. A server… (the task's own server, V.6)
-      6. Custom… (paste any model id / spec)
+      3. On this computer: the downloaded models
+      4. Your servers: the model server, the saved servers
+      5. Online: Claude, ChatGPT, Gemini, each with a key
+      6. More models… (the rest of the catalog, online models with no key)
+      7. A server… (the task's own server, V.6)
+      8. Custom… (paste any model id / spec)
 
-    Separator items have ``spec=None`` and ``is_separator=True`` so
-    the caller can flag them as non-selectable in the combo.
+    ``keep`` holds model ids and specs a row shows now: they are listed
+    whatever their state. Separator items have ``spec=None``.
     """
-    from src.config.creativeos_config import (
-        format_task_model_spec, TASK_CLOUD_PROVIDERS,
-    )
+    from src.config.creativeos_config import format_task_model_spec
 
+    keep = set(keep or ())
+    have = available()
     items: List[Tuple[str, Optional[str], bool]] = []
-    items.append(("(default — use global model)", "", False))
+    items.append(("(default — the main model in Models)", "", False))
 
     try:
         from src.data.model_registry import (
@@ -69,10 +221,8 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
         KIND_PRETRAINED_PINNED = "pretrained_pinned"
 
     trained = [e for e in all_entries if e.kind == KIND_TRAINED]
-    builtin = [e for e in all_entries
-               if e.kind == KIND_PRETRAINED_BUILTIN]
-    pinned = [e for e in all_entries
-              if e.kind == KIND_PRETRAINED_PINNED]
+    local = [e for e in all_entries
+             if e.kind in (KIND_PRETRAINED_BUILTIN, KIND_PRETRAINED_PINNED)]
 
     if trained:
         items.append(("── Trained (Training Studio) ──", None, True))
@@ -84,10 +234,13 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
                 False,
             ))
 
-    local_pretrained = builtin + pinned
-    if local_pretrained:
-        items.append(("── Local pretrained models ──", None, True))
-        for e in local_pretrained:
+    hidden = 0
+    if not show_all:                               # what is on this computer (N.18)
+        local, hidden = _short(local, keep, have.get("here"))
+    if local:
+        items.append(("── On this computer ──" if not show_all else
+                      "── On this computer, or to download ──", None, True))
+        for e in local:
             mid = e.base_model or e.id
             framework = (e.framework or "").lower()
             if framework == "mlx":
@@ -106,33 +259,40 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
                 False,
             ))
 
-    items.append(("── Cloud providers ──", None, True))
-    cloud_labels = {
-        "claude": "Claude (Anthropic)",
-        "chatgpt": "ChatGPT (OpenAI)",
-        "openai": "OpenAI",
-        "gemini": "Gemini (Google)",
-        "server": "My model server",
-    }
-    for prov in TASK_CLOUD_PROVIDERS:
-        items.append((
-            f"  {cloud_labels.get(prov, prov)}  "
-            f"(uses model from AI Settings)",
-            format_task_model_spec("cloud", provider=prov),
-            False,
-        ))
-
-    try:                                           # L.8: the Hub's saved servers
+    servers: List[Tuple[str, Optional[str], bool]] = []
+    model_server = format_task_model_spec("cloud", provider="server")
+    if have.get("server") or show_all or model_server in keep:
+        servers.append(("  My model server  (its model in Models)", model_server, False))
+    try:                                           # L.8: the saved servers
         from src.data import model_sources
-        saved = model_sources.list_servers()
+        for server in model_sources.list_servers():
+            servers.append((f"  {model_sources.server_label(server)}",
+                            model_sources.server_spec(server), False))
     except Exception as e:
         print(f"[per_task_picker] saved servers: {e}")
-        saved = []
-    if saved:
-        items.append(("── Saved servers (Local Models Hub) ──", None, True))
-        for server in saved:
-            items.append((f"  {model_sources.server_label(server)}",
-                          model_sources.server_spec(server), False))
+    if servers:
+        items.append(("── Your servers ──", None, True))
+        items.extend(servers)
+
+    online: List[Tuple[str, Optional[str], bool]] = []
+    for prov, words in ONLINE_WORDS.items():
+        spec = format_task_model_spec("cloud", provider=prov)
+        given = prov in have.get("online", set()) or \
+            (prov == "openai" and "chatgpt" in have.get("online", set()))
+        if prov == "openai" and spec not in keep and not show_all:
+            continue                               # ChatGPT's row stands for it
+        if given or spec in keep or show_all:
+            called = online_name(prov, have) if prov != "openai" else ""
+            online.append((f"  {called + '  —  ' if called else ''}{words}"
+                           + ("" if given else "  (no key yet)"), spec, False))
+        else:
+            hidden += 1
+    if online:
+        items.append(("── Online ──", None, True))
+        items.extend(online)
+    if hidden:
+        items.append((f"  More models…  ({hidden} more: not downloaded, or no key)",
+                      MORE_SENTINEL, False))
 
     items.append(("── Your own server ──", None, True))
     items.append(("  A server…  (its address and model name)", SERVER_SENTINEL, False))
@@ -141,6 +301,33 @@ def build_task_picker_options() -> List[Tuple[str, Optional[str], bool]]:
     items.append(("  Custom… (paste any model id or spec)",
                   "__custom__", False))
     return items
+
+
+def refresh_rows(rows: Optional[Dict[str, Dict]]) -> None:
+    """Fill every task's list again (the Models page may have changed what
+    is available); each row keeps its choice and its first item's words."""
+    for state in (rows or {}).values():
+        try:
+            combo: QComboBox = state["combo"]
+            current = read_task_combo_spec(state)
+            first = combo.itemText(0)
+            combo.blockSignals(True)
+            mid = _model_id_of(current)
+            _fill(combo, bool(state.get("show_all")), {x for x in (mid, current) if x})
+            combo.setItemText(0, first)
+            idx = find_combo_idx_for_spec(combo, current)
+            if idx < 0 and current:
+                combo.insertItem(1, custom_label_for_spec(current), current)
+                _server_tip(combo, 1, current)
+                idx = 1
+            combo.setCurrentIndex(max(0, idx))
+        except Exception as e:
+            print(f"[per_task_picker] refresh: {e}")
+        finally:
+            try:
+                state["combo"].blockSignals(False)
+            except Exception:
+                pass
 
 
 def _not_downloaded(model_id: str) -> str:
@@ -218,7 +405,30 @@ def _server_tip(combo: QComboBox, idx: int, spec: str) -> None:
         print(f"[per_task_picker] {type(e).__name__}")
 
 
-def populate_task_combo(combo: QComboBox, current_spec: str) -> Dict:
+def _fill(combo: QComboBox, show_all: bool, keep: Optional[set] = None) -> None:
+    combo.clear()
+    for label, spec, is_separator in build_task_picker_options(show_all, keep):
+        combo.addItem(label, spec)
+        if is_separator:
+            idx = combo.count() - 1
+            item = combo.model().item(idx)
+            if item is not None:
+                # Disable so the user can't pick the separator.
+                item.setFlags(
+                    item.flags()
+                    & ~Qt.ItemFlag.ItemIsSelectable
+                    & ~Qt.ItemFlag.ItemIsEnabled)
+
+
+def _model_id_of(spec: str) -> Optional[str]:
+    try:
+        from src.config.creativeos_config import parse_task_model_spec
+        return parse_task_model_spec(spec or "").get("model_id")
+    except Exception:
+        return None
+
+
+def populate_task_combo(combo: QComboBox, current_spec: str, show_all: bool = False) -> Dict:
     """Fill ``combo`` with all picker options + pre-select ``current_spec``.
 
     Returns a state dict the caller stashes per-row so the save path
@@ -231,26 +441,15 @@ def populate_task_combo(combo: QComboBox, current_spec: str) -> Dict:
       * ``custom_spec`` — a spec the user pasted via Custom… (empty
         until used)
     """
-    combo.clear()
     combo.setMinimumWidth(420)
-
-    for label, spec, is_separator in build_task_picker_options():
-        combo.addItem(label, spec)
-        if is_separator:
-            idx = combo.count() - 1
-            model = combo.model()
-            item = model.item(idx)
-            if item is not None:
-                # Disable so the user can't pick the separator.
-                item.setFlags(
-                    item.flags()
-                    & ~Qt.ItemFlag.ItemIsSelectable
-                    & ~Qt.ItemFlag.ItemIsEnabled)
+    mid = _model_id_of(current_spec)
+    _fill(combo, show_all, {x for x in (mid, current_spec) if x})   # the task's own is kept
 
     state = {
         "combo": combo,
         "saved_spec": (current_spec or "").strip(),
         "custom_spec": "",
+        "show_all": show_all,
     }
 
     # Pre-select the saved spec. Exact then normalised match;
@@ -276,7 +475,7 @@ def read_task_combo_spec(state: Dict) -> str:
     """
     combo: QComboBox = state["combo"]
     data = combo.itemData(combo.currentIndex())
-    if data in ("__custom__", SERVER_SENTINEL) or data is None:
+    if data in ("__custom__", SERVER_SENTINEL, MORE_SENTINEL) or data is None:
         return state.get("custom_spec") or ""
     return data or ""
 
@@ -428,6 +627,26 @@ def use_for(keys: List[str], spec: str, rows: Optional[Dict[str, Dict]] = None) 
         task_model.forget()
 
 
+def show_more(state: Dict) -> None:
+    """More models…: this list shows the whole catalog, the model chosen
+    before still chosen."""
+    combo: QComboBox = state["combo"]
+    previous = state.get("last_spec") or state.get("custom_spec") or \
+        state.get("saved_spec") or ""
+    combo.blockSignals(True)
+    try:
+        mid = _model_id_of(previous)
+        _fill(combo, True, {x for x in (mid, previous) if x})
+        state["show_all"] = True
+        idx = find_combo_idx_for_spec(combo, previous)
+        if idx < 0 and previous:
+            combo.insertItem(1, custom_label_for_spec(previous), previous)
+            idx = 1
+        combo.setCurrentIndex(max(0, idx))
+    finally:
+        combo.blockSignals(False)
+
+
 def attach_custom_handler(state: Dict, parent: QWidget,
                           task_label: str = "",
                           rows: Optional[Dict[str, Dict]] = None) -> Callable[[int], None]:
@@ -442,6 +661,11 @@ def attach_custom_handler(state: Dict, parent: QWidget,
 
     def _on_changed(i: int):
         data = combo.itemData(i)
+        if data == MORE_SENTINEL:
+            show_more(state)
+            return
+        if data not in (None, "__custom__", SERVER_SENTINEL):
+            state["last_spec"] = data
         if data == "__custom__":
             open_custom_spec_dialog(state, parent)
         elif data == SERVER_SENTINEL:

@@ -101,6 +101,10 @@ def test_chat_requests(message, depth):
 @pytest.mark.parametrize("message", [
     "set the tone to dark", "Change the prose profile voice to wry",
     "what is prose?", "write the next scene",
+    # Found by the A.1 trial with a real model (2 Dec): polite openings.
+    "Could you make my prose profile's tone a little more wry, and stop me ever writing 'very'?",
+    "I'd like you to change the prose profile's voice to wry",
+    "Please could you update my prose profile genre to noir",
 ])
 def test_not_a_prose_request(message):
     assert prose_chat.detect(message) is None

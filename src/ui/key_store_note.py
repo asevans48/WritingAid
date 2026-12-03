@@ -1,4 +1,4 @@
-"""Settings ▸ API Keys: where the keys are kept (piece K.1).
+"""Settings ▸ Connections & Keys: where the keys are kept (piece K.1).
 
 One line saying where the keys live, and the tick box "Keep them in the
 file as well" for a writer who goes back and forth to an older version of

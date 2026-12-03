@@ -12,7 +12,7 @@ Grammar comes from two layers, merged:
     its spelling rule (the editor's own speller handles spelling, with
     the project's names) are disabled, and a suggestion that only adds
     or takes away a comma is the writer's choice (S.1). With LanguageTool's n-gram data
-    installed (Settings ▸ Language, ``lt_ngrams``) it also catches more
+    installed (Settings ▸ Writing Tools ▸ Language, ``lt_ngrams``) it also catches more
     confused words; without it, nothing changes.
   * **Built-in rules** — fast regex rules that always run, so grammar
     checking works without Java and catches a few things LanguageTool

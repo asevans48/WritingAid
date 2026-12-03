@@ -579,6 +579,7 @@ def qapp():
 def test_every_task_picker_offers_a_server(qapp, cfg):
     from PyQt6.QtWidgets import QComboBox
     from src.ui import per_task_model_picker as pk
+    cfg.set("server_url", "http://10.9.9.9:1")                    # N.18: listed once set
     combo = QComboBox()
     state = pk.populate_task_combo(combo, "")
     labels = [combo.itemText(i) for i in range(combo.count())]

@@ -829,7 +829,7 @@ class RephraseDialog(QDialog):
             llm = task_model.chosen("rephrase", default_models.cloud_only, trained=False)
             if llm is not None:
                 self.cloud_radio.setText(f"{task_model.short(llm)} (your Writing model)")
-                self.cloud_radio.setToolTip("Settings ▸ 🎯 Per-Task Models ▸ Writing & rephrasing")
+                self.cloud_radio.setToolTip("Settings ▸ Task Routing ▸ Writing & rephrasing")
             else:
                 llm = default_models.cloud_only()
 

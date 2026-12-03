@@ -1,4 +1,4 @@
-"""Settings ▸ Per-Task Models: the **Every task** row (piece L.8).
+"""Settings ▸ Task Routing: the **Every task** row (piece L.8).
 
 The first row of "Task → model": the model every task uses unless its own
 row says otherwise. Its list is the tasks' list (every model the app

@@ -509,6 +509,11 @@ V6_SCREENS["task_server_key"] = ("dialog", "The “A server…” box opened bec
 # choose Large. Drawn, not counted (the box is not a counted screen).
 V6_SCREENS["task_server_size"] = ("dialog", "The “A server…” box at a model's Prompt size: "
                                             "Automatic says what it found (L.3)")
+# Added by round 131, made one page by N.18: Settings ▸ Models (readiness,
+# one list of every model with Download or Use as main model, Add a
+# model…, the Hugging Face key). Drawn, not counted.
+V6_SCREENS["settings_models"] = ("dialog", "Settings on Models: one list, local, server and "
+                                           "online (N.18)")
 SCREENS.update(V6_SCREENS)
 VOICE_SCREENS = VOICE_SCREENS + tuple(V6_SCREENS)
 # Added by F.15: every main screen for a sample of each new kind, with the
@@ -1388,7 +1393,7 @@ def _voice_screen(name: str, project):
     V.6's screens: the same with voice profiles, Settings' task models and
     the server box (``_v6_screen``)."""
     if name in ("settings_task_models", "task_server_box", "settings_keys", "task_server_key",
-                "task_server_size"):
+                "task_server_size", "settings_models"):
         return _v6_screen(name)
     import random
     from src.data import rephrase_database as rd
@@ -1496,15 +1501,16 @@ def _v6_screen(name: str):
         dlg = TaskServerDialog("Voice profiling", spec, wants_key="http://192.168.1.50:8080/v1")
         dlg.show()
         return dlg, dlg
-    page = "Per-Task Models"
+    page = {"settings_models": "Models"}.get(name, "Per-Task Models")
     if name == "settings_keys":                  # K.1: a keychain in memory only
         from src.config import credential_manager
         credential_manager.use_keychain(credential_manager.MemoryKeychain())
         page = "API Keys"
     dlg = _settings_dialog()
-    for i in range(dlg._category_list.count()):
-        if page in dlg._category_list.item(i).text():
-            dlg._category_list.setCurrentRow(i)
+    from src.ui import settings_look                 # a page by its old name too (2 Dec)
+    row = settings_look.find_row(dlg, page)
+    if row >= 0:
+        dlg._category_list.setCurrentRow(row)
     if name == "settings_keys":
         from src.config import credential_manager
         credential_manager.use_keychain(None)
@@ -2509,6 +2515,12 @@ def _settings_dialog():
 
     class Host:
         settings: Dict[str, Any] = {}
+        # the model list filled as the dialog fills it (the Models and Local
+        # Setup pages, 2 Dec): read-only, from the stand-in HOME's cache
+        _populate_model_list = SettingsDialog._populate_model_list
+        _on_model_selected = SettingsDialog._on_model_selected
+        _get_selected_model_id = SettingsDialog._get_selected_model_id
+        _create_model_server_group = SettingsDialog._create_model_server_group
 
         def __getattr__(self, name):
             if name.startswith("_"):
@@ -2517,12 +2529,20 @@ def _settings_dialog():
 
     pages = [n for n in vars(SettingsDialog) if n.startswith("_create_") and n.endswith("_tab")]
     host = Host()
-    light = type("HarnessSettings", (SettingsDialog,), {
-        n: (lambda self, _n=n: getattr(SettingsDialog, _n)(host)) for n in pages})
+
+    def from_host(self, name):                       # the pages' controls, for the frame
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(host, name)
+
+    methods = {n: (lambda self, _n=n: getattr(SettingsDialog, _n)(host)) for n in pages}
+    methods["__getattr__"] = from_host
+    light = type("HarnessSettings", (SettingsDialog,), methods)
     dlg = light({})
-    for i in range(dlg._category_list.count()):
-        if "AI Features" in dlg._category_list.item(i).text():
-            dlg._category_list.setCurrentRow(i)
+    from src.ui import settings_look                 # AI Features is in Writing Tools (2 Dec)
+    row = settings_look.find_row(dlg, "AI Features")
+    if row >= 0:
+        dlg._category_list.setCurrentRow(row)
     dlg.show()
     return dlg
 

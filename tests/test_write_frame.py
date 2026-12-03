@@ -95,9 +95,9 @@ write_frame.dress_chapters(me)
 state["screen"] = other
 mw.resize(1440, 900); mw.show(); app.processEvents()
 print(json.dumps([box is None, panel.styleSheet() == before, hasattr(me, "chapters_head"),
-                  mw.main_splitter.count()]))
+                  mw.main_splitter.count(), hasattr(me, "goal_foot")]))
 """, theme="light")
-    assert got == [True, True, False, 2]
+    assert got == [True, True, False, 2, True]     # the daily target in Light too (2 Dec)
 
 
 def test_the_head_card_shows_the_project_and_its_size_and_keeps_the_words():
@@ -105,11 +105,13 @@ def test_the_head_card_shows_the_project_and_its_size_and_keeps_the_words():
 write_frame.dress_chapters(me)
 head = me.chapters_head
 print(json.dumps([head.label.text(), head.name.text(), head.size.text(),
-                  panel.layout().itemAt(0).widget() is head, me.goal_foot.isHidden()]))
+                  panel.layout().itemAt(0).widget() is head, me.goal_foot.isHidden(),
+                  me.goal_foot.figure.text()]))
 """)
-    label, name, size, first, goal_hidden = got
+    label, name, size, first, goal_hidden, says = got
     assert label == "Chapters" and name == "Night Shift"            # the words it always had
-    assert size == "2 chapters · 60 words" and first and goal_hidden
+    assert size == "2 chapters · 60 words" and first
+    assert not goal_hidden and "Settings ▸ Writing Tools" in says   # no target: where to set one
 
 
 def test_the_goal_bar_shows_today_against_the_daily_goal(monkeypatch):

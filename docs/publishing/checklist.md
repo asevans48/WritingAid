@@ -365,7 +365,184 @@ the dark theme at the next start.
   projects, saved by today's app, open in the app from before the pass
   with nothing missing. 0.5 and D.9 are closed with your answers.
 
-Tests: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+- **Round 127** (2 December): **the open items.** The Video Studio's
+  strip has its running-time ruler above the cards, and under them a
+  sound lane (each scene's narration or voiceover as a bar of its
+  length; click opens the scene's editor) and a beat lane (each scene's
+  actions as chips). At 1024 × 600 the lanes scroll inside the strip, so
+  the screen still fits. Visuals' gallery is now a grid of picture
+  cards with the chosen picture large beside it and its kind, date and
+  character (your answer to 3 (f) of 30 Nov, which had not been built).
+  The chat's new changes were tried on your server (`critic`) with
+  seven requests on a sample project: 7 of 7 did what was asked, in 4
+  to 23 seconds. The trial found one fault, now fixed: "Could you make my
+  prose profile's tone more wry…" was taken as "measure my prose" and
+  never reached the model.
+
+- **Round 128** (2 December): **Local Models set up as Cline sets up its
+  models** (L.9, asked for today). Settings ▸ Local Models lists the
+  models on this computer, the Gemma 4 family, Cydonia, Skyfall and your
+  own: 13 rows here instead of 17, each with what it is good for under
+  its name. **Show every model in the catalog** brings back the rest.
+  Choose one to see what it is and set its **Context window**, **Max
+  input tokens** and **Max output tokens**; the app keeps to them on
+  every request. A model on this computer starts at 32,768 and 8,192:
+  nothing the app sends today is cut. **Add a model…** takes an
+  OpenAI-compatible server (List models asks it) or a Hugging Face id,
+  which is then downloaded. Per-Task Models' lists are as they were
+  (question L.9 (a)).
+
+- **Round 129** (2 December): **L.9, your answers.** A model on this
+  computer now starts with the context that fits this computer's memory
+  beside it, worked out from the model's own shape: on this 32 GB Mac
+  Gemma 4 31B starts at about 100,000 tokens, Cydonia at 86,000, Gemma 3
+  27B at 20,000. Settings warns, in amber, when a context you set may
+  need more memory than there is, when a model may not fit at all, and
+  before a download that may not fit in memory or on the disk. Servers'
+  models are not fitted: their figures are yours. Per-Task Models' lists
+  show the same short list, with "More models…" for the rest.
+
+- **Round 130** (2 December): **N.17, Settings as the two Settings
+  mocks, and the daily target.** Settings' eleven pages are nine rows
+  under two headings, with the mock's plainer names: AI & Privacy,
+  Connections & Keys, Local Setup, Your Data, Task Routing; Images & Art,
+  Voice & Audio, Writing Tools, Knowledge Bases. Training Data and Your
+  Details share Your Data; AI Features and Language share Writing Tools.
+  Nothing is removed, and "Filter settings…" finds a page by any word on
+  it or by its old name. The foot is Test Connection, then Discard
+  Changes and Save & Apply. Local Setup opens with your computer's
+  memory, storage and processor. Writing Tools opens with the **Daily
+  target**, and the chapters list ends with the mock's DAILY TARGET card
+  (share, bar, "1,420 / 2,000 words"), in both looks. Click it to set
+  the target.
+
+- **Round 131** (2 December): **Settings ▸ Models and Local Setup,
+  rebuilt as the mocks.** You were right that round 130 had changed the
+  names, not the pages. Now:
+  - **Local Setup** is the readiness card, then a card for each model to
+    run here (Gemma 4, Cydonia, Skyfall by default, and any you add),
+    each with its own Download; Add a Hugging Face model…; the Hugging
+    Face key underneath.
+  - **Models** is one list of every model the app can use, on this
+    computer, on your servers or online, with Add OpenAI-compatible…,
+    Add online model… (Claude, ChatGPT, Gemini), Use as main model and
+    Remove.
+  - Model Settings and API Keys are now inside Models, folded, and
+    nothing is gone.
+  - Also fixed: a test that crashed when run after the checkpoint tests
+    (it let its QApplication go).
+
+- **Round 132** (2 December): **N.18, one Models page in both Settings
+  windows.** **Restart the app first.** Write's Settings had changed in
+  round 131; an app left running still shows the old one.
+  - The launcher's Settings (CreativeOS) had never been changed. Its
+    Cloud Models and Local Models tabs are now one **Models** tab, and
+    Write's Models and Local Setup are one **Models** page, both laid
+    out as the mock.
+  - The page: your computer's readiness, then **one list** of every
+    model:
+    - the main one first;
+    - then those on this computer, your servers', and Claude, ChatGPT
+      and Gemini;
+    - then Gemma 4, Cydonia and Skyfall to download.
+  - Each card carries the button that applies: **Download**, **Use as
+    main model** or **Add its key…**. Choosing a card opens its settings
+    under it.
+  - **Add a model…** takes a Hugging Face model (then downloaded), an
+    OpenAI-compatible server, or an online model.
+  - The Hugging Face key is under the list. Every older setting is in
+    **More model settings**.
+
+- **Round 133** (2 December): **N.18, each task's list follows the
+  Models list.**
+  - Task Routing, the launcher's Per-Task Models and Every task now
+    offer what Models has ready: the models downloaded, your servers,
+    and the online models with a key.
+  - **More models…** still brings back the rest, and a task keeps the
+    model it uses.
+  - A key typed on Models counts as soon as you open Task Routing, even
+    before Save.
+
+- **Round 134** (2 December): **added models are saved under their
+  names.**
+  - Fixed: an online model typed in Add a model… (for example
+    claude-opus-4-7) was dropped by Write's Settings on Save, because
+    its model box was a fixed list. It is now kept.
+  - Online models gain Name, Description and Good for. Each added model
+    (online, server, Hugging Face) is listed under its name in Models
+    and in each task's list.
+
+- **Round 135** (2 December): **the launcher's Settings and Write's are
+  one.** A choice made in either window is now made in both.
+  - Before, Write's old copy of your models won over the launcher's, and
+    the launcher never saw the Hugging Face token Write keeps in the
+    keychain.
+  - On your files (worked out without writing): both now show Server ·
+    critic as the main model, "prefer local" off, and Gemma 4 26B as the
+    local model.
+  - **Restart the app** before checking.
+
+- **Round 136** (2 December): **on a Mac, each tool window opens
+  windowed at the screen's size, never maximized.**
+  - Write, the Training Studio and the Model Hub open as a normal window
+    on the screen the launcher is on. Each fills the free area (inside
+    the menu bar and the Dock) less 8 points at each edge, never
+    maximized or full screen.
+  - Before, Write had no starting size, so it took one from its contents,
+    which could be larger than the screen: the likely cause of the blank
+    screen.
+  - Other systems are unchanged.
+
+- **Round 137** (2 December): **A.2, large models read the whole
+  manuscript.**
+  - The chat's context now grows with the model: your 200,000-token
+    model gets about eleven times what a small model gets, and the open
+    chapter is sent whole (up to about 167,000 characters).
+  - The model can call three new tools: a map of every chapter, reading
+    a chapter in parts sized to it, and searching the whole manuscript.
+  - It gets rules for working in chunks: plan, read in order, write
+    notes after each chunk, cite chapters, say what it did not read.
+  - It may take up to 12 rounds, and older rounds are compacted when
+    they no longer fit.
+  - These go with any message about the book or across chapters, and
+    always for a large model outside Write mode.
+  - A model of 16K or less is unchanged.
+
+- **Round 138** (2 December): **A.3, web research from the chat.**
+  - Give the chat a public page's address, or ask it to research
+    something: it reads the page (or searches Wikipedia and reads the
+    best match).
+  - It answers with a SUMMARY (with each source) and HOW TO USE IT:
+    where each piece belongs in World, Characters, the Encyclopedia, the
+    plot or the Prose Profile.
+  - When you say so, it adds them with the chat's actions, including a
+    new World ▸ Encyclopedia entry that keeps its source. Each can be
+    undone.
+  - Never pages on this computer or your network. A project kept on
+    your own machines gets no web tools.
+
+- **Round 139** (2 December): **the list of changes.** Whenever the chat
+  changes the project, a "Changes made (n)" list follows its reply, with
+  anything asked for but not done listed apart. Characters and world
+  elements the chat creates used to show only in the status bar.
+
+- **Round 140** (2 December): **"Failed to save project: wrapped C/C++
+  object of type QLineEdit has been deleted".**
+  - I could not make it happen with your steps (editing a character,
+    removing another). I tried the Characters screen in both looks and
+    as a true story, and the whole main window with a real save.
+  - **Fixed what can cause it:**
+    - After a character was removed, the Characters screen still pointed
+      at the removed character's closed page. It now lets it go.
+    - Saving gathers each screen on its own. A screen whose box has
+      already closed keeps its last state, and everything else is saved.
+      Before, one closed box stopped the whole save, and the plot, the
+      manuscript and the Prose Profile were not gathered either.
+  - **If it happens again,** the save still succeeds. The status line
+    says which screen kept its last state, and the console gives the
+    file and line: please send me that line.
+
+Tests: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
 N.7's Outcome). Before: 4,629 after round 108.
@@ -623,6 +800,172 @@ still be there.
 - [ ] Type in Story ▸ Plot's main plot, then ask the chat to change a
       plot event: your typing is still there.
 
+### The open items (round 127)
+- [ ] Studio ▸ Video Studio in the Studio view: above the scene cards,
+      each scene's start time; under them, a bar for each scene with
+      narration or voiceover (click it: the scene's editor opens) and its
+      actions as chips (click: the scene is chosen). At 1024 × 600 the
+      strip scrolls to show them.
+- [ ] Studio ▸ Visuals with some pictures: the gallery is a grid of
+      picture cards; choose one: it is large at the right with its kind
+      and date; Rename, Delete, Save Image As… and right-click work as
+      before. In Light the gallery is the list it was.
+- [ ] In the chat, with a model: "Could you make my prose profile's tone
+      a little more wry?" changes the tone (it no longer just measures
+      the chapter).
+
+### Local Models set up as Cline (L.9, round 128)
+- [ ] Settings ▸ 🤗 Local Models: the list shows the models on this
+      computer (✓, first), Gemma 4, Cydonia and Skyfall, each with what
+      it is good for under its name. Tick **Show every model in the
+      catalog**: the rest come back.
+- [ ] Choose Gemma 4 31B: what it is, Good for, and Context window
+      32,768, Max input tokens Automatic, Max output tokens 8,192, with
+      "This model can take up to 256K tokens". Change one, Save, reopen
+      Settings: it is kept. **Starting figures** puts it back.
+- [ ] **Add a model…** ▸ OpenAI-compatible server: the box's address
+      (`http://10.0.0.50:4000/v1`) and its key; **List models** lists
+      critic, coder and fast; choose one, add Good for, Add. It is in
+      the list as a server, and Per-Task Models offers it under Saved
+      servers.
+- [ ] **Add a model…** ▸ Hugging Face: paste a huggingface.co link; Add
+      and download asks before downloading. **Remove** asks first and
+      leaves the files on disk.
+- [ ] Set a model's Max output tokens to 500 and ask the chat for a long
+      answer with that model: the reply stops near 500 tokens.
+- [ ] (Round 129) Choose Gemma 4 31B: its context starts at about
+      100,000 and the line under it says "Fitted to this computer (32 GB
+      of memory)". Set 262,144: an amber warning gives the memory needed;
+      Save still keeps your figure.
+- [ ] (Round 129) Choose Gemma 4 31B 8-bit and Download: it asks first,
+      saying it may not fit in memory.
+- [ ] (Round 129) A server model you added: no fitting and no warning;
+      the figures are what you typed.
+- [ ] (Round 129) Settings ▸ Per-Task Models: each task's list is short;
+      "More models… (n more in the catalog)" fills that list with the
+      rest, your choice kept.
+
+### Settings as the mocks, and the daily target (N.17, round 130)
+(From round 130, Local Models is called Local Setup and Per-Task Models
+Task Routing; the items above still hold.)
+- [ ] Open Settings: "Settings" with a line under it; on the left, AI &
+      MODELS over four rows (Models, Local Setup, Task Routing, Your
+      Data) and WRITING & STUDIO over four. The chosen row has a violet
+      edge, in Light and in Nocturne. (Round 131 changed the first group.)
+- [ ] Type "per-task", then "daily target", then "spelling" in Filter
+      settings…: each shows the one row that holds it. Clear it: all
+      nine come back.
+- [ ] Your Data shows Training Data and then Your Details; Writing Tools
+      shows Daily target, AI Features, then Language. Change something on
+      each, Save & Apply, reopen: kept.
+- [ ] Models ▸ More model settings starts with the line on where the
+      keys are kept (round 131: Connections & Keys is now inside Models).
+- [ ] Local Setup starts with Your computer's readiness: Memory 32 GB,
+      Storage with the disk's free room, Processor Apple Silicon.
+- [ ] Discard Changes closes without saving; Test Connection still tests.
+- [ ] Writing Tools ▸ Daily target: set Each day to 2,000 and Save &
+      Apply. Under the chapters list: DAILY TARGET, the share in green,
+      the bar and "… / 2,000 words". Write and save a paragraph: the
+      figure follows (at once on a chapter switch, else within a minute).
+- [ ] Set the daily target to 0: the card says where to set one. Click
+      it: the goals box opens.
+- [ ] Switch to the Light look: the card is there too.
+
+### Settings ▸ Models and Local Setup as the mocks (round 131)
+- [ ] Settings ▸ Local Setup: readiness, then a card for each of Gemma 4
+      (six), Cydonia and Skyfall, plus your downloaded models (marked On
+      this computer). Download on a card asks first and shows the bar
+      under the cards. The Hugging Face key is under the list.
+- [ ] Add a Hugging Face model… with a huggingface.co link: it joins the
+      cards (Added), asks before downloading; its Remove asks first.
+- [ ] Settings ▸ Models: the cards under On this computer, Your servers
+      and Online; the one with **Main** is the one the app uses.
+- [ ] Add OpenAI-compatible… with the box's address and key, List
+      models, choose one, Add: it is under Your servers. Use as main
+      model: it becomes your model server (asks if another is set) and
+      Primary AI says Server; Save & Apply, reopen: kept.
+- [ ] Add online model… ▸ Claude with its key: Claude under Online, key
+      given. Choose a model on this computer and Use as main model: Main
+      moves to it. Remove Claude: asks, and its key is gone after Save &
+      Apply.
+- [ ] More model settings and More local model settings open to the old
+      pages: every setting is still there (Primary AI, temperature,
+      quantization, critique model…).
+
+### One Models page in both Settings windows (N.18, round 132)
+(Restart the app first. Round 131's items above about Local Setup and
+the two lists now happen on the one Models page.)
+- [ ] The launcher ▸ Settings: the tabs are Models, Per-Task Models,
+      Data Collection. Write ▸ Settings: AI & models holds Models, Task
+      Routing, Your Data.
+- [ ] On Models: the readiness card, then one list. The main model is
+      first with **Main** and a violet edge, then Claude, ChatGPT and
+      Gemini, then Gemma 4 (six), Cydonia and Skyfall marked Not
+      downloaded, each with **Download**.
+- [ ] Download a small one (Gemma 4 E2B): it asks first, the bar runs
+      under the list, and the card moves up marked On this computer
+      with **Use as main model**.
+- [ ] **Add its key…** on ChatGPT: its settings open under it; type the
+      key; Save; reopen: ChatGPT has its key and **Use as main model**.
+- [ ] **Add a model…** ▸ OpenAI-compatible server (the box's address
+      and key, List models): it joins the list as Server, Added. **Use
+      as main model**: it becomes your model server.
+- [ ] **Add a model…** ▸ Online ▸ Gemini with a key; then **Clear its
+      key** on its card asks first.
+- [ ] The Hugging Face key is under the list; **More model settings**
+      holds every older setting in both windows.
+- [ ] (Round 133) Task Routing: a task's list shows only the models on
+      this computer, your servers, and the online ones with a key, then
+      More models… (n more). Type a Gemini key on Models, open Task
+      Routing: Gemini is in each list.
+- [ ] (Round 133) A task already set to a model that is not downloaded
+      keeps it, shown in its list.
+- [ ] (Round 133) The launcher ▸ Settings ▸ Per-Task Models: the same.
+- [ ] (Round 134) Add a model… ▸ Online ▸ Claude, model claude-opus-4-7,
+      Name "Night editor", a key; Save & Apply; reopen Settings: the
+      card says Night editor, its model is claude-opus-4-7, and Task
+      Routing lists "Night editor — Claude (Anthropic)".
+- [ ] (Round 134) Add a model… ▸ OpenAI-compatible server with a Name;
+      reopen: listed under that name; Use as main model: the one card
+      keeps the name.
+- [ ] (Round 134) Add a model… ▸ Hugging Face with a Name: listed under
+      it after reopening.
+- [ ] (Round 135) Open Write ▸ Settings ▸ Models: the main model is
+      critic on your server, as the launcher has it. The Hugging Face
+      key shows in both windows.
+- [ ] (Round 135) Make another model the main one in the launcher and
+      save; open Write's Settings: it is the main one there too. Then
+      the other way round.
+- [ ] (Round 136) On the Mac, open Write from the launcher: a normal
+      window (the green button not in its zoomed state) filling the
+      screen inside the menu bar and the Dock, no blank screen. With two
+      screens, it opens on the launcher's.
+- [ ] (Round 137) With the 200K model chosen for general chat, ask in
+      Chat: "Check the continuity of <a detail> across the book." It
+      should map the book, read the chapters it needs in rounds, write
+      notes between them, then answer citing chapters (the rounds show
+      as it works).
+- [ ] (Round 137) With a small model, the same question: the same
+      tools, smaller parts; the reply says which chapters it did not
+      read.
+- [ ] (Round 137) Write mode, "write the next scene": no reading tools
+      (the prose is not interrupted).
+- [ ] (Round 138) In Chat: "Research Victorian lighthouse keepers for
+      the world." It searches, reads a page, and answers with SUMMARY
+      (with addresses) and HOW TO USE IT. Then "add the keepers' duties
+      to the encyclopedia": World ▸ Encyclopedia has the entry with its
+      source; Undo takes it away.
+- [ ] (Round 138) Paste a public page's address and ask what fits the
+      story: it reads that page. Paste http://localhost:8000: refused.
+- [ ] (Round 138) Tick Keep this project on my own machines and ask for
+      research: it says web research is off for this project.
+- [ ] (Round 139) Ask the chat to create a character and change a
+      faction: "Changes made (2)" under the reply, one line each.
+- [ ] (Round 140) Edit a character, remove another, Save: it saves, and
+      reopening the project shows the edit and not the removed one. If
+      the status line says "Kept the last state of …", note the file and
+      line it names.
+
 ### Prose Profile (N.14)
 - [ ] Revise ▸ Prose Profile: four figures across the top; with a chapter
       open in Write they show its words and "n of m" measures on target.
@@ -831,6 +1174,87 @@ still be there.
       `tests/test_hand_colours.py`, `tests/test_story_pages.py`,
       `tests/test_chat_reaches_the_screens.py`; N.13's and A.1's briefs,
       this file and the README).
+- [ ] Commit round 127: the open items
+      (`src/ui/video_studio/scene_lanes.py`, `src/ui/visuals_gallery.py`,
+      `tests/test_strip_lanes_and_gallery.py` (new);
+      `src/ui/video_studio/scene_strip.py`, `src/ui/studio_look.py`,
+      `src/ai/prose_chat.py`, `tests/test_studio_look.py`,
+      `tests/test_prose_profile_chapter.py`; the N.10, N.15 and A.1
+      briefs, this file and the README).
+- [ ] Commit round 128: L.9, Local Models set up as Cline
+      (`src/ai/model_limits.py`, `src/ui/local_models_page.py`,
+      `src/ui/add_model_dialog.py`, `tests/test_local_models_page.py`,
+      the brief `169-L.9-local-models-set-up-as-cline.md` (new);
+      `src/ai/context_budget.py`, `src/ui/settings_dialog.py` (call
+      lines), `tests/test_every_request_fits.py`; this file and the
+      README).
+- [ ] Commit round 129: L.9 with your answers (`src/ai/model_limits.py`,
+      `src/ui/local_models_page.py`, `src/ui/add_model_dialog.py`,
+      `src/ui/per_task_model_picker.py`, `src/ui/settings_dialog.py`
+      (one call line), `tests/test_local_models_page.py`; the L.9 brief,
+      this file and the README).
+- [ ] Commit round 130: N.17, Settings as the mocks and the daily target
+      (`src/ui/settings_look.py`, `tests/test_settings_look.py`, the
+      brief `170-N.17-settings-simplified-and-the-daily-target.md`
+      (new); `src/ui/settings_dialog.py` (two call lines and words),
+      `src/ui/habit_view.py`, `src/ui/write_frame.py`,
+      `scripts/screen_harness.py`, `tests/test_write_frame.py`, and the
+      page names in the words of 21 files under `src/`; the L.9 brief,
+      this file and the README).
+- [ ] Commit round 131: Settings ▸ Models and Local Setup as the mocks
+      (`src/ui/model_pages.py` (new); `src/ui/settings_look.py`,
+      `scripts/screen_harness.py`, `tests/test_local_models_page.py`,
+      `tests/test_export_import.py`, `tests/test_overdescription.py`; the
+      N.17 brief, this file and the README). With round 130 if you
+      commit both together.
+- [ ] Commit round 132: N.18, one Models page in both Settings windows
+      (`src/ui/model_controls.py` (new); `src/ui/model_pages.py`,
+      `src/ui/add_model_dialog.py`, `src/ui/settings_look.py`,
+      `src/ui/creativeos_settings_dialog.py` (one call line),
+      `src/ui/settings_dialog.py` (two sentences),
+      `src/ui/local_models_page.py`, `src/ai/model_limits.py`,
+      `src/ai/context_budget.py` (comments),
+      `scripts/screen_harness.py`, `docs/publishing/screens_baseline.json`,
+      `tests/test_local_models_page.py`; the N.18 brief, this file and the
+      README).
+- [ ] Commit round 133: each task's list follows the Models list
+      (`src/ui/per_task_model_picker.py`, `src/ui/model_pages.py`,
+      `src/ui/settings_look.py`, `tests/test_local_models_page.py`,
+      `tests/test_model_layer.py`, `tests/test_local_models_l8.py`,
+      `tests/test_voice_profiling_model.py`; the N.18 brief, this file and
+      the README).
+- [ ] Commit round 134: added models saved under their names
+      (`src/ai/model_limits.py`, `src/ui/model_controls.py`,
+      `src/ui/add_model_dialog.py`, `src/ui/model_pages.py`,
+      `src/ui/per_task_model_picker.py`, `tests/test_local_models_page.py`;
+      the N.18 brief, this file and the README).
+- [ ] Commit round 135: the two Settings are one
+      (`src/config/shared_settings.py`, `tests/test_shared_settings.py`
+      (new); `src/config/ai_config.py`, `src/config/creativeos_config.py`,
+      `src/ui/creativeos_settings_dialog.py`, `src/ui/settings_dialog.py`
+      (the token's fallback), `src/ui/main_window.py` (one call line),
+      `tests/test_keys_in_keychain.py`; the N.18 brief, this file and the
+      README).
+- [ ] Commit round 136: windowed on a Mac at the screen's size
+      (`src/ui/window_start.py`, `tests/test_window_start.py` (new);
+      `main.py`; this file and the README).
+- [ ] Commit round 137: A.2, large models read the whole manuscript
+      (`src/ai/chat_room.py`, `src/ai/manuscript_tools.py`,
+      `tests/test_chat_room.py`, the brief
+      `172-A.2-large-models-read-the-whole-manuscript.md` (new);
+      `src/ai/project_lookup.py`, `src/ui/main_window.py` (call lines);
+      this file and the README).
+- [ ] Commit rounds 138 and 139: web research and the list of changes
+      (`src/ai/web_research.py`, `src/ai/change_review.py`,
+      `tests/test_web_research.py`, `tests/test_change_review.py`, the
+      brief `173-A.3-web-research-from-the-chat.md` (new);
+      `src/ai/project_lookup.py`, `src/ai/chat_reach.py`,
+      `src/ui/chat_reach_ui.py`, `src/ui/main_window.py` (call lines);
+      this file and the README).
+- [ ] Commit round 140: saving never stops on a closed box
+      (`src/ui/save_guard.py`, `tests/test_save_guard.py` (new);
+      `src/ui/main_window.py` (call lines), `src/ui/characters_widget.py`;
+      this file and the README).
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -1034,26 +1458,31 @@ is ticked for you; untick or rewrite any answer you disagree with.
       by item). The harness does not count the menu bar, so no baseline
       changes. This is the one menu entry the pass adds (question a).
       Recommended: keep it where it is.
+      *Answered 2 Dec: the recommendation.*
 - [ ] **N.1 (b): the old tooltip colours.** In Light the tooltip stays
       as it was (near-black with white words). In Nocturne it is the
       raised slate (#334155) with near-white words, as DESIGN.md says.
       Nothing to decide unless you want Nocturne's tooltip darker than
       the menus. Recommended: as built.
+      *Answered 2 Dec: the recommendation.*
 
 - [ ] **N.2 (a): the large size set on this Mac.** Your main screen reads
       as 1512 × 982, so Nocturne opens with the mocks' sizes (14 px text,
       30 px titles). Recommended: as built. If it feels too large, say so
       and the threshold can rise, or a View ▸ Theme entry can choose.
+      *Answered 2 Dec: the recommendation.*
 - [ ] **N.2 (b): the page's font.** Your text keeps the font it shows
       today (the system font at 13 px where your text sets none), in both
       themes; only the interface around it changes. Recommended: as built
       (question d). Say if you would rather the page used Inter too.
+      *Answered 2 Dec: the recommendation.*
 
 - [ ] **N.3 (a): the count on a section bar.** DESIGN.md puts it at the
       right of the bar in the colour of what it counts; it stays after the
       title ("NEXT FIXES  (3)"), because it is part of the bar's words.
       Recommended: leave it until N.7 rebuilds the Companion, and decide
       there.
+      *Answered 2 Dec: the recommendation.*
 - [ ] **N.12 (a): the icons' size.** They are 1.15 times the text; the
       mocks draw theirs at about 1.4 times. Larger icons would make some
       rows taller and some buttons wider. Recommended: as built. Say if
@@ -1087,6 +1516,7 @@ is ticked for you; untick or rewrite any answer you disagree with.
       built: Attributions has no figure but its count, and Prose
       Profile's figures are in "This chapter", shown only with a chapter
       open, so tiles would repeat them. Recommended: leave them out.
+      *Answered 2 Dec: the recommendation.*
 
 - [ ] **L.8 (a): the line at the top of Per-Task Models** still says a
       row on (default) falls back to the global model; with Every task it
@@ -1121,15 +1551,19 @@ is ticked for you; untick or rewrite any answer you disagree with.
 
 - [ ] **N.14 (a): the rebuilt Prose Profile in Light too?** Recommended:
       yes, both themes (its new fields and figures must exist in both).
+      *Answered 2 Dec: the recommendation.*
 - [ ] **N.14 (b): "On target: 5 of 7 measures"** in place of the mock's
       "Adherence score 94.2%". Recommended: the count; a percentage reads
       as a grade the app cannot stand behind.
+      *Answered 2 Dec: the recommendation.*
 - [ ] **N.14 (c): named authors** are compared only where you have that
       author's corpus in the Training Studio; never a model's guess at a
       match. Recommended: so.
+      *Answered 2 Dec: the recommendation.*
 - [ ] **N.14 (d): the suggestion chips' words** (Tone: foreboding,
       melancholic, tense…): the first list will be in the piece's Outcome
       for you to edit.
+      *Answered 2 Dec: the recommendations are fine; the list stays as built.*
 
 - [ ] **N.15 (a): which Video Studio view opens first** the first time:
       Studio (the mock's layout; recommended) or Board.
@@ -1171,12 +1605,101 @@ is ticked for you; untick or rewrite any answer you disagree with.
       Video Studio's strip (the brief's second session) are not built.
       Recommended: build them as a small piece of their own if the strip
       feels bare once you have used it; nothing is lost without them.
-      *Answered 2 Dec: leave for later.*
+      *Answered 2 Dec: leave for later. Then, the same day: finish it.
+      Built in round 127.*
 - [ ] **A.1 (c): typing in Story Planning's own fields** (main plot and
       the stages) is not written to the project before the chat changes
       the outline, as it now is for characters, the Prose Profile and
       the Planner. Recommended: do the same there in a small piece.
       *Answered 2 Dec: build it. Built in round 126.*
+
+- [ ] **L.9 (a): the Per-Task Models lists** still offer every catalog
+      model (MLX, PyTorch and the training bases), with the same long
+      list you found too long on Local Models. Recommended: give them the
+      same short list, with a "More models…" row that shows the rest, so
+      nothing is lost.
+      *Answered 2 Dec: yes. Built in round 129.*
+- [ ] **L.9 (b): the starting context for a model on this computer** is
+      32,768 tokens, not the model's full window (Gemma 4 31B can take
+      256K, which would not fit in 32 GB beside the model). Recommended:
+      keep it; raise it per model on the page when you want longer reads.
+      *Answered 2 Dec: fit the context to the computer; warn when there
+      may be too little room; leave models outside the computer alone (a
+      server may be on your own network or online but not a big
+      provider); you can still change every figure. Built in round 129.*
+
+- [ ] **N.17 (a): three page names differ from the mock.** The mock says
+      Data & Security, Writing Rules and Story Bible. Built: **Your
+      Data** (Training Data and Your Details; nothing there is about
+      security), **Writing Tools** (the daily target, the AI features
+      and spelling data, which are tools more than rules) and
+      **Knowledge Bases** (reference datasets; "Story Bible" would be
+      mistaken for the project's own bible). Recommended: keep these.
+      Say the word and the mock's names go in; it is one table.
+- [ ] **N.17 (b): the mock's AI & Privacy page** has three cards (Cloud,
+      your own server, On-device), an air-gapped switch and a grid of
+      features with Select All. Built: the page as it was, renamed. The
+      cards would need Primary AI to gain an On-device choice, and the
+      switch would be a new, app-wide "nothing online" setting (today
+      that is per project, in Prose Profile). Recommended: leave them,
+      or ask for that switch as its own piece if you want it.
+- [ ] **N.17 (c): the daily target card with no target set** says where
+      to set one, so the card is always under the chapters list.
+      Recommended: keep it, so the target can be found. The other way:
+      hide the card until a target is set, as the Nocturne bar did.
+
+- [ ] **N.18 (a): which Settings looked the same to you?** There are
+      two windows: the launcher's (CreativeOS Settings, with the tabs
+      Cloud Models and Local Models), which no round has changed, and
+      Write's (the gear in the main window), rebuilt in rounds 128 to
+      131. Restart the app and open Write's: Models and Local Setup
+      should be the new pages. Recommended: build N.18, which gives the
+      launcher's window the same two pages, so it no longer matters.
+      *Answered 2 Dec: both, the launcher's and Write's. N.18 now starts
+      by finding out why Write's did not change for you (Part 0), then
+      rebuilds the launcher's.*
+      *Also 2 Dec: cloud models and local models become one tab, called
+      Models, laid out as the mock settings_local_model, in both
+      windows. The N.18 brief is written to that.*
+      *Also 2 Dec: one list of models, with local models downloaded
+      from it.*
+      *Built in round 132.*
+
+- [ ] **A.2 (a): native tool calling.** The chat's tools are tags the
+      model writes and the app runs: every model here (MLX, your server,
+      Claude, ChatGPT) can follow them. OpenAI-style `tools` and Claude's
+      `tool_use` would be more reliable for the online models and some
+      servers, but need a path per provider. Recommended: try the tags
+      with the 200K model first; add native calls only if it misses them.
+- [ ] **Finding, round 137: one intermittent test.**
+      `test_kind_sweep.py::test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back`
+      failed once in a 4-worker run (a tab name stayed "Manuscript
+      Analysis" for a podcast while the list beside it changed) and has
+      passed every time since. Nothing it uses changed this round.
+      Recommended: a later session runs it a few times under -n 4 and
+      looks at the tab bar's window check in `kind_words.relabel`.
+
+- [ ] **A.4 (a): five tiers of model** (none, small, mid, large,
+      frontier), worked out from what the app knows, with your own
+      choice per model in Settings ▸ Models. Recommended: yes. The other
+      way: keep today's three sizes and treat frontier as large.
+      *Answered 2 Dec: yes, five tiers with your own choice per model.*
+- [ ] **A.5 (a): changes the chat makes.** A survey of the code found
+      that most are made at once with no Undo (creating, updating and
+      merging elements, plot events, the story outline). Recommended:
+      Undo for every one, and a question first only for delete, merge,
+      an overwrite of more than one field, and any change after a web
+      page was read. The other way: ask before every change.
+      *Answered 2 Dec: as recommended. Undo for every change; a question
+      first for delete, merge, an overwrite of more than one field, and
+      any change after a web page was read.*
+- [ ] **A.6 (a): the prompts most models get today** stay as they are
+      until the new ones have been measured (A.9). Recommended: yes.
+      *Answered 2 Dec: yes.*
+- [ ] **A.9 (a): a frontier model in the measurements** costs money for
+      each run. Recommended: one run of the fixed set, with the cost said
+      first.
+      *Answered 2 Dec: yes, one run, the cost said first.*
 
 ## 4. For every piece from here on
 
@@ -1261,6 +1784,17 @@ for any of them.
 - [x] [N.15](pieces/166-N.15-video-studio-as-the-mock.md) Video Studio, arranged as the mock (L; asked for 2 Dec) — built 2 Dec (round 122), for review
 - [x] [N.16](pieces/167-N.16-characters-and-world-as-the-mocks.md) Characters and World, rebuilt as the mocks (L, repeatable; asked for 2 Dec) — built 2 Dec (round 123), for review
 - [x] [A.1](pieces/168-A.1-the-chat-can-change-what-the-screens-can.md) The chat's agents and the rebuilt screens (asked for 2 Dec) — built 2 Dec (round 124), for review
+- [x] [L.9](pieces/169-L.9-local-models-set-up-as-cline.md) Settings ▸ Local Models set up as Cline (asked for 2 Dec) — built 2 Dec (round 128), for review
+- [x] [N.17](pieces/170-N.17-settings-simplified-and-the-daily-target.md) Settings simplified as the mocks, and the daily target (asked for 2 Dec) — built 2 Dec (round 130), for review
+- [x] [N.18](pieces/171-N.18-one-models-page-in-both-settings-windows.md) One Models page, in both Settings windows (asked for 2 Dec) — built 2 Dec (round 132), for review
+- [x] [A.2](pieces/172-A.2-large-models-read-the-whole-manuscript.md) Large models read the whole manuscript (asked for 2 Dec) — built 2 Dec (round 137), for review
+- [x] [A.3](pieces/173-A.3-web-research-from-the-chat.md) Web research from the chat, and the list of changes (asked for 2 Dec) — built 2 Dec (rounds 138, 139), for review
+- [ ] [A.4](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Tiers and the adapter's frame — planned 2 Dec, the next piece
+- [ ] [A.5](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The tool registry and safe changes — planned 2 Dec
+- [ ] [A.6](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The prompt bank and house rules — planned 2 Dec
+- [ ] [A.7](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The context plan — planned 2 Dec
+- [ ] [A.8](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) With no model — planned 2 Dec
+- [ ] [A.9](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Measured on each tier — planned 2 Dec
 
 ## 6. Finished when
 

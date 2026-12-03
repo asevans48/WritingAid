@@ -8,7 +8,8 @@ clip), its length and its status. Click chooses it; double-click opens
 the scene editor; right-click is the board card's own menu; a card can be
 dragged to another place, which puts the scenes in that order (the hops
 rewired into one line, asking first when they branch). A dashed "+" card
-at the end adds a scene. Above the cards, the running time.
+at the end adds a scene. Above the cards, the running time; under them,
+the sound and the beats (``scene_lanes``, N.15's second session).
 """
 
 from __future__ import annotations
@@ -310,13 +311,32 @@ class SceneStrip(QWidget):
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QScrollArea.Shape.NoFrame)
-        self.scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFixedHeight(CARD_H + 18)
+        from src.ui.video_studio import scene_lanes as sl
         self.row = _Row()
         self.row.dropped.connect(self._dropped)
-        self.scroll.setWidget(self.row)
+        self.ruler = sl.Ruler(self._cards)
+        self.audio = sl.AudioLane(self._cards)
+        self.audio.clicked.connect(self.editRequested.emit)
+        self.beats = sl.BeatLane(self._cards)
+        self.beats.clicked.connect(self.choose)
+        body = QWidget()
+        col = QVBoxLayout(body)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(3)
+        col.addWidget(self.ruler)
+        col.addWidget(self.row)
+        col.addWidget(self.audio)
+        col.addWidget(self.beats)
+        col.addStretch(1)
+        self.row.setFixedHeight(CARD_H)
+        # The cards' height at the least, as before the lanes (1024 × 600 fits);
+        # the ruler and lanes too where there is room, else they scroll.
+        self.scroll.setMinimumHeight(CARD_H + 18)
+        self.scroll.setMaximumHeight(CARD_H + 18 + sl.RULER_H + sl.AUDIO_H + sl.BEAT_H + 9)
+        self.scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.scroll.setWidget(body)
         outer.addWidget(self.scroll)
-        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
 
     def refresh(self, studio: Any, chapter_id: str = "") -> None:
         lay = self.row.lay
@@ -343,6 +363,20 @@ class SceneStrip(QWidget):
         self.total.setText(f"{n} scene{'s' if n != 1 else ''} · {clock(total)}")
         if self.chosen_id and not any(s.id == self.chosen_id for s in self.scenes):
             self.chosen_id = ""
+        self._lanes()
+
+    def _cards(self) -> list:
+        """Each card's scene and place in the row: (scene, x, width)."""
+        out = []
+        for i in range(self.row.lay.count()):
+            w = self.row.lay.itemAt(i).widget()
+            if isinstance(w, SceneChip) and not w.isHidden():
+                out.append((w.scene, float(w.x()), float(w.width())))
+        return out
+
+    def _lanes(self) -> None:
+        for lane in (self.ruler, self.audio, self.beats):
+            lane.update()
 
     def choose(self, scene_id: str) -> None:
         self.chosen_id = scene_id

@@ -169,7 +169,7 @@ class HabitTracker(QObject):
                 wh.set_nudge(on=False, asked=_now().date())
                 from src.ui import notify
                 notify.done(self.c.ce, "Writing habit",
-                            "Nudges are off. Settings ▸ AI Features ▸ Writing habit "
+                            "Nudges are off. Settings ▸ Writing Tools ▸ Daily target "
                             "turns them back on.")
                 return
             wh.set_nudge(asked=_now().date())

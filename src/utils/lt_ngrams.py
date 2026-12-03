@@ -2,7 +2,7 @@
 
 LanguageTool can use word-sequence counts from Google Books to catch
 confused words its rules miss ("put on the breaks", "their" for "there").
-The data is a separate download, offered in Settings ▸ Language:
+The data is a separate download, offered in Settings ▸ Writing Tools ▸ Language:
 
   * the file: ``ngrams-en-20150817.zip`` from
     https://languagetool.org/download/ngram-data/ (8,961,853,713 bytes, 9.0 GB;

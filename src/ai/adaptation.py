@@ -27,7 +27,7 @@ episode, an episode into an article, a script into prose).
 The original is never changed. The new part is linked **Adapted from**
 each source (G.2, ``adapted_from.link``).
 
-**The model** is the writer's choice (rule 2): Settings ▸ Per-Task Models
+**The model** is the writer's choice (rule 2): Settings ▸ Task Routing
 ▸ "Adaptation drafts" (``model_for_adaptation``); left at (default), the
 Writing & rephrasing model (``word_suggest.get_llm``).
 

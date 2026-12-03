@@ -32,7 +32,8 @@ class CreativeOSSettingsDialog(QDialog):
         self.setWindowTitle("CreativeOS Settings")
         self.setMinimumWidth(620)
         self.setMinimumHeight(640)
-        self.config = get_creativeos_config()
+        from src.config import shared_settings   # read again: Write may have saved (2 Dec)
+        self.config = shared_settings.fresh_config()
         self._init_ui()
         from src.ui.ui_kit import scroll_dialog    # a short screen scrolls (U.3b)
         scroll_dialog(self, 680, 760)
@@ -83,7 +84,9 @@ class CreativeOSSettingsDialog(QDialog):
         self.gemini_key.setEchoMode(QLineEdit.EchoMode.Password)
         cloud_form.addRow("Gemini API key:", self.gemini_key)
 
-        self.hf_token = QLineEdit(self.config.get("huggingface_token", ""))
+        from src.config import shared_settings   # the one token (2 Dec)
+        self.hf_token = QLineEdit(shared_settings.hf_token(self.config.settings))
+        self._hf_shown = self.hf_token.text()
         self.hf_token.setEchoMode(QLineEdit.EchoMode.Password)
         self.hf_token.setToolTip(
             "HuggingFace token (for downloading gated models)")
@@ -190,6 +193,8 @@ class CreativeOSSettingsDialog(QDialog):
         local_outer.addWidget(self.model_picker, 1)
 
         tabs.addTab(local_tab, "Local Models")
+        from src.ui import model_pages          # one Models tab, as the mock (N.18)
+        self.models_page = model_pages.build_launcher(self, tabs, cloud_tab, local_tab)
 
         # ── Per-task model picker ──
         # Lets the user route specific writing-tool tasks (rephrasing,
@@ -431,13 +436,16 @@ class CreativeOSSettingsDialog(QDialog):
         return read_task_combo_spec(state)
 
     def _save_and_close(self):
+        from src.config import shared_settings
         updates = dict(
             disable_all_ai=self.disable_cb.isChecked(),
             default_llm=self.provider_combo.currentData(),
             claude_api_key=self.claude_key.text().strip(),
             chatgpt_api_key=self.openai_key.text().strip(),
             gemini_api_key=self.gemini_key.text().strip(),
-            huggingface_token=self.hf_token.text().strip(),
+            huggingface_token=shared_settings.store_hf_token(       # the keychain first
+                self.hf_token.text(), shared_settings.on_disk("huggingface_token"),
+                self._hf_shown),
             claude_model=self.claude_model.text().strip() or "claude-opus-4-7",
             openai_model=self.openai_model.text().strip() or "gpt-4-turbo-preview",
             gemini_model=self.gemini_model.text().strip() or "gemini-pro",
@@ -457,6 +465,7 @@ class CreativeOSSettingsDialog(QDialog):
         )
         for key, row in self.task_rows.items():
             updates[key] = self._read_task_row_spec(row)
+        updates[shared_settings.MARK] = True         # Write and the launcher are one (2 Dec)
         # Memory & multi-model controls.
         old_max = int(self.config.get("max_loaded_models", 2) or 2)
         old_pct = int(self.config.get("model_cache_ram_pct", 60) or 60)

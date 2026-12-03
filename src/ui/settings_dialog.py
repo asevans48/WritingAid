@@ -29,6 +29,7 @@ from src.ui.model_picker_widget import (
     ModelDownloadWorker,  # noqa: F401
 )
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui import local_models_page
 
 
 AVAILABLE_MODELS = get_available_models()
@@ -545,6 +546,7 @@ class SettingsDialog(QDialog):
             self._category_stack.setCurrentIndex)
         # Open on the first category by default.
         self._category_list.setCurrentRow(0)
+        from src.ui import settings_look; settings_look.arrange(self)   # the mocks, 2 Dec
 
         # Splitter so the writer can resize the sidebar if they
         # want more / less room. We constrain the sidebar to a
@@ -586,6 +588,7 @@ class SettingsDialog(QDialog):
         button_layout.addWidget(cancel_button)
 
         layout.addLayout(button_layout)
+        settings_look.foot(self)                # Test left; Discard Changes, Save & Apply (2 Dec)
 
     def _add_category(self, label: str, widget: QWidget) -> None:
         """Register one settings category — adds an entry to the
@@ -721,7 +724,7 @@ class SettingsDialog(QDialog):
         intro = QLabel("A machine running a model server (llama.cpp, vLLM, Ollama, LM Studio "
                        "or anything OpenAI-compatible). Choose <b>Server</b> as the Primary "
                        "AI to use it everywhere, or pick “My model server” for single tasks "
-                       "under Per-Task Models.")
+                       "under Task Routing.")
         intro.setWordWrap(True)
         intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
         form.addRow(intro)
@@ -921,7 +924,7 @@ class SettingsDialog(QDialog):
         self.chapter_planning_button_group.addButton(self.use_cloud_for_planning, 0)
         chapter_planning_layout.addWidget(self.use_cloud_for_planning)
 
-        self.use_local_for_planning = QRadioButton("Use local storytelling model (configure in 'Local Models' tab)")
+        self.use_local_for_planning = QRadioButton("Use local storytelling model (set up in Models)")
         self.use_local_for_planning.setToolTip("Uses a specialized storytelling model running on your device")
         self.chapter_planning_button_group.addButton(self.use_local_for_planning, 1)
         chapter_planning_layout.addWidget(self.use_local_for_planning)
@@ -940,7 +943,7 @@ class SettingsDialog(QDialog):
             "  📝 Qwen 2.5 7B - Long chapters with 128K context (14GB)\n"
             "  📖 TinyStories - Ultra-fast CPU story generation (70MB)\n"
             "  • Gemma, Phi - General purpose storytelling\n\n"
-            "Go to the 'Local Models' tab to download and configure storytelling models."
+            "Go to Models to download and configure storytelling models."
         )
         local_models_info.setWordWrap(True)
         local_models_info.setStyleSheet(
@@ -1072,6 +1075,7 @@ class SettingsDialog(QDialog):
 
         download_group.setLayout(download_layout)
         layout.addWidget(download_group)
+        local_models_page.install(self, download_group)    # short list, limits, Add (2 Dec)
 
         # Hugging Face API
         hf_api_group = QGroupBox("Hugging Face Inference API (Optional)")
@@ -1088,7 +1092,9 @@ class SettingsDialog(QDialog):
             self.hf_api_key_edit.setText(hf_token)
         else:
             # Fall back to settings if no secure credential found
-            self.hf_api_key_edit.setText(self.settings.get("huggingface_api_key", ""))
+            from src.config import shared_settings   # the one token: the launcher's too (2 Dec)
+            self.hf_api_key_edit.setText(self.settings.get("huggingface_api_key", "")
+                                         or shared_settings.hf_token())
 
         self.hf_api_key_edit.setPlaceholderText("hf_...")
         hf_key_container.addWidget(self.hf_api_key_edit)
@@ -1141,6 +1147,7 @@ class SettingsDialog(QDialog):
         else:
             # If not in list, add it as custom entry
             self.local_model_combo.setEditText(current_model)
+        local_models_page.trim_combo(self)                 # the same short list (2 Dec)
 
         active_layout.addRow("Model:", self.local_model_combo)
 
@@ -1503,6 +1510,8 @@ class SettingsDialog(QDialog):
 
     def _on_model_selected(self, row: int):
         """Handle model selection in the list."""
+        if local_models_page.selected(self, row):
+            return
         if row < 0:
             self.model_details_label.setText("Select a model to see details...")
             self.download_btn.setEnabled(False)
@@ -1534,12 +1543,15 @@ class SettingsDialog(QDialog):
         item = self.model_list.item(row)
         model: LocalModelInfo = item.data(Qt.ItemDataRole.UserRole)
 
+        if not local_models_page.room_to_download(self):   # disk and memory (2 Dec)
+            return
         # Confirm download
         reply = QMessageBox.question(
             self,
             "Download Model",
             f"Download {model.display_name}?\n\n"
-            f"This will download approximately {model.size_gb}GB of data.\n"
+            + (f"This will download approximately {model.size_gb}GB of data.\n" if model.size_gb
+               else "Its size is not known until the download starts.\n") +
             f"The model will be cached in your Hugging Face cache directory.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
@@ -1609,6 +1621,8 @@ class SettingsDialog(QDialog):
 
     def _populate_model_list(self):
         """Populate model list with download status indicators."""
+        if local_models_page.populate(self):
+            return
         self.model_list.clear()
 
         # Get set of downloaded model IDs
@@ -2759,7 +2773,7 @@ class SettingsDialog(QDialog):
         self.enable_writing_suggestions.setChecked(self.settings.get("enable_writing_suggestions", True))
         features_layout.addWidget(self.enable_writing_suggestions)
 
-        self.enable_grammar_check = QCheckBox("Enable AI Grammar & Style Checking")
+        self.enable_grammar_check = QCheckBox("Enable AI Grammar && Style Checking")
         self.enable_grammar_check.setChecked(self.settings.get("enable_grammar_check", True))
         features_layout.addWidget(self.enable_grammar_check)
 
@@ -3493,6 +3507,7 @@ class SettingsDialog(QDialog):
         # ``settings`` dict, which holds ai_config keys.
         self._save_per_task_models()
         self._contact_page.form.save()      # title page details (9.2)
+        local_models_page.save(self)        # each model's limits (2 Dec)
         self.habit_option.save()            # writing goals and the nudge (H.1)
         # Call parent accept to close dialog
         super().accept()

@@ -63,7 +63,8 @@ def test_every_task_can_select_gemma4_quants(model_id, monkeypatch):
 
 def test_picker_offers_gemma4_quants():
     from src.ui.per_task_model_picker import build_task_picker_options
-    specs = {spec for _, spec, sep in build_task_picker_options() if not sep}
+    # not downloaded here: behind More models… (N.18), still offered
+    specs = {spec for _, spec, sep in build_task_picker_options(show_all=True) if not sep}
     for model_id in IDS.values():
         assert any(s and s.endswith(model_id) for s in specs), model_id
 

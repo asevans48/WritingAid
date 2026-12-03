@@ -1358,6 +1358,7 @@ class CharactersWidget(QWidget):
 
             from src.ui import people_ui
             self.details_scroll.setWidget(empty_state(people_ui.words(self._project)["empty"]))
+            self.current_character_widget = None   # its page is gone with it (2 Dec)
             self.content_changed.emit()
 
     def _on_character_selected(self, current, previous):

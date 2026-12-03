@@ -339,7 +339,7 @@ def test_critique_tab_lists_statements_and_links_to_the_editor(app):
 def test_hints_show_apostrophes_as_written():
     """The hint read "can&#x27;t": the label does not read that code."""
     from PyQt6.QtWidgets import QApplication
-    QApplication.instance() or QApplication([])
+    app = QApplication.instance() or QApplication([])   # kept: a dropped one is freed at once
     from src.ui.overdescription_panel import OverdescriptionPanel
     import inspect
     src = inspect.getsource(OverdescriptionPanel)

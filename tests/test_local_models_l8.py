@@ -159,7 +159,7 @@ def test_the_every_task_row_is_first_saved_and_kept_out_until_used(app):
     rows = holder._per_task_states
     assert rows["model_for_plot"]["combo"].itemText(0) == every_task_row.DEFAULT_WORDS
     texts = [combo.itemText(i) for i in range(combo.count())]
-    assert any("Saved servers" in t for t in texts) and any("llama3 at" in t for t in texts)
+    assert any("Your servers" in t for t in texts) and any("llama3 at" in t for t in texts)
     updates = {k: read_task_combo_spec(s) for k, s in rows.items()}
     every_task_row.keep_unused_out(updates, c)
     assert cc.EVERY_TASK_KEY not in updates                       # not written until used
@@ -177,9 +177,11 @@ def test_the_lists_say_when_a_local_model_is_not_downloaded(scratch):
     register_pretrained_id("org/fresh-7b")
     _fake_files(scratch, "org/here-7b")
     register_pretrained_id("org/here-7b")
-    labels = [label for label, _spec, _sep in build_task_picker_options()]
+    labels = [label for label, _spec, _sep in build_task_picker_options(show_all=True)]
     assert any("org/fresh-7b" in t and "(not downloaded)" in t for t in labels)
     assert any("org/here-7b" in t and "downloaded)" not in t for t in labels)
+    short = [label for label, _spec, _sep in build_task_picker_options()]   # N.18: what is here
+    assert not any("org/fresh-7b" in t for t in short)
 
 
 # ── The Hub ─────────────────────────────────────────────────────────────

@@ -24,7 +24,7 @@ from datetime import date
 from typing import Any, Optional, Tuple
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtWidgets import QLabel, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QProgressBar, QVBoxLayout, QWidget
 
 from src.ui import fonts, theme
 from src.ui.styles import COLORS, T
@@ -124,42 +124,106 @@ class ChaptersHead(QWidget):
         self.size.setVisible(project is not None)
 
 
-class GoalFoot(QWidget):
-    """The daily goal's bar at the foot of the chapters list."""
+class GoalFoot(QFrame):
+    """The daily target's card at the foot of the chapters list, as the
+    mocks: "DAILY TARGET" and the share done, the bar, "1,420 / 2,000 words".
+    With no target set it says where to set one; a click opens the goals."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setObjectName("goalFoot")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setStyleSheet(
+            f"QFrame#goalFoot {{ background: {T['card']}; border: 1px solid {T['border']};"
+            f" border-radius: {T['radius-lg']}px; }}")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(2, 4, 2, 0)
-        lay.setSpacing(2)
+        lay.setContentsMargins(10, 8, 10, 8)
+        lay.setSpacing(4)
         from src.ui.ui_kit import ElidedLabel
+        top = QHBoxLayout()
+        top.setSpacing(6)
         self.what = ElidedLabel()
-        fonts.give(self.what, "eyebrow", f"color: {T['text-soft']};")
-        lay.addWidget(self.what)
-        self.line: Optional[QWidget] = None
-        self.lay = lay
+        fonts.give(self.what, "eyebrow", f"color: {T['text-soft']}; background: transparent;")
+        top.addWidget(self.what, 1)
+        self.share = QLabel("")
+        fonts.give(self.share, "metric", f"color: {T['success-text']}; background: transparent;")
+        top.addWidget(self.share)
+        lay.addLayout(top)
+        self.bar = QProgressBar()
+        self.bar.setTextVisible(False)
+        self.bar.setFixedHeight(6)
+        self.bar.setStyleSheet(
+            f"QProgressBar {{ background: {T['border']}; border: none; border-radius: 3px; }}"
+            f" QProgressBar::chunk {{ background: {T['success']}; border-radius: 3px; }}")
+        lay.addWidget(self.bar)
+        self.figure = QLabel("")
+        self.figure.setWordWrap(True)
+        fonts.give(self.figure, "metric", f"color: {T['text-soft']}; background: transparent;")
+        lay.addWidget(self.figure)
         self.refresh()
 
     def refresh(self) -> None:
         figures = goal_figures()
-        self.setVisible(figures is not None)
-        if figures is None:
+        if figures is None:                      # where to set one
+            self.what.setText("Daily target")
+            self.share.setText("")
+            self.bar.setVisible(False)
+            self.figure.setText("Set one in Settings ▸ Writing Tools, or click here.")
+            self.setToolTip("Daily target: the new words you aim for each day, in every "
+                            "project. Click to set it.")
             return
         done, of, what = figures
-        self.what.setText(f"{what}'s goal")
-        from src.ui.ui_parts import progress_line
-        if self.line is not None and not _deleted(self.line):
-            self.line.setParent(None)
-            self.line.deleteLater()
-        self.line = progress_line(done, of)
-        self.line.setToolTip(f"{what}: {done:,} of {of:,} words. Set the goal from the "
-                             "Companion's writing record.")
-        self.lay.addWidget(self.line)
+        self.what.setText("Daily target" if what == "Today" else "Weekly target")
+        share = int(round(100 * done / of)) if of else 0
+        self.share.setText(f"{share}%")
+        self.bar.setVisible(True)
+        self.bar.setRange(0, max(of, 1))
+        self.bar.setValue(max(0, min(done, max(of, 1))))
+        self.figure.setText(f"{done:,} / {of:,} words")
+        self.setToolTip(f"{what}: {done:,} of {of:,} new words. Click to change the target "
+                        "(also in Settings ▸ Writing Tools).")
+
+    def mousePressEvent(self, event):            # noqa: N802 (Qt)
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.set_target()
+        super().mousePressEvent(event)
+
+    def enterEvent(self, event):                 # noqa: N802 (Qt): today's words since
+        self.refresh()
+        super().enterEvent(event)
+
+    def set_target(self) -> bool:
+        try:
+            from PyQt6.QtWidgets import QDialog
+            from src.ui.habit_view import GoalDialog
+            if GoalDialog(self).exec() == QDialog.DialogCode.Accepted:
+                self.refresh()
+                return True
+        except Exception as e:
+            print(f"[write frame] daily target: {e}")
+        return False
+
+
+def add_goal_foot(manuscript_editor: Any) -> Optional[GoalFoot]:
+    """The daily target's card at the list's foot, in either theme."""
+    me = manuscript_editor
+    try:
+        lay = me.left_panel.layout()
+        foot = GoalFoot()
+        lay.addWidget(foot)
+        me.goal_foot = foot
+        return foot
+    except Exception as e:                       # never break the Write tab
+        print(f"[write frame] daily target: {e}")
+        return None
 
 
 def dress_chapters(manuscript_editor: Any) -> None:
     """The editor's call line, once its chapters list is built."""
     if not theme.is_nocturne():
+        add_goal_foot(manuscript_editor)          # the daily target, asked for in both (2 Dec)
+        _follow_saves(manuscript_editor)
         return
     me = manuscript_editor
     try:
@@ -181,9 +245,8 @@ def dress_chapters(manuscript_editor: Any) -> None:
         total = getattr(me, "total_word_count_label", None)     # "Total: …", a figure
         if total is not None:
             fonts.give(total, "metric", f"color: {COLORS['ink_faint']};")
-        foot = GoalFoot()
-        lay.addWidget(foot)
-        me.goal_foot = foot
+        add_goal_foot(me)
+        _follow_saves(me)
         tree = getattr(me, "manuscript_tree", None)
         if tree is not None:
             _figures_in(tree)
@@ -220,6 +283,27 @@ def _figures_in(tree: Any) -> None:
             it += 1
     except Exception:
         pass
+
+
+def _follow_saves(me: Any) -> None:
+    """The daily target follows the day's saves: a look once a minute while
+    it shows, and on each chapter switch."""
+    foot = getattr(me, "goal_foot", None)
+    if foot is None or _deleted(foot):
+        return
+    timer = QTimer(foot)
+    timer.setInterval(60_000)
+    timer.timeout.connect(lambda: (not _deleted(foot) and foot.isVisible()
+                                   and foot.refresh()))
+    timer.start()
+    foot.follow_timer = timer
+    if not theme.is_nocturne():                  # Nocturne's refresh(me) already does
+        changed = getattr(me, "chapter_switched", None)
+        if changed is not None:
+            try:
+                changed.connect(lambda *_: not _deleted(foot) and foot.refresh())
+            except Exception:
+                pass
 
 
 def _follow_tree(tree: Any, me: Any) -> None:

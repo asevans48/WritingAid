@@ -237,7 +237,7 @@ def test_import_asks_before_replacing_text_and_defaults_to_cancel(app, monkeypat
 def test_the_route_s_format_comes_first(monkeypatch):
     from types import SimpleNamespace as NS
     from PyQt6.QtWidgets import QApplication, QMenu
-    QApplication.instance() or QApplication([])
+    app = QApplication.instance() or QApplication([])   # kept: a dropped one is freed at once
     from src.ui import export_route
     menu = QMenu()
     for t in export_route.FORMATS:

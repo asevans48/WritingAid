@@ -20,7 +20,14 @@ from __future__ import annotations
 import re
 from typing import Dict, Optional
 
-_CHANGE = re.compile(r"^\s*(?:please\s+)?(?:set|change|update|make|edit|replace|add)\b", re.I)
+# A request to change the profile, after any polite opening ("could you …",
+# "I'd like you to …"): found by the A.1 trial with a real model (2 Dec),
+# where "Could you make my prose profile's tone more wry" was read as
+# "measure my prose" and never reached the model.
+_CHANGE = re.compile(
+    r"^\s*(?:(?:could|can|would|will)\s+you\s+|please\s+|i'?d\s+like\s+(?:you\s+)?to\s+"
+    r"|i\s+want\s+(?:you\s+)?to\s+|let'?s\s+)*(?:please\s+)?"
+    r"(?:set|change|update|make|edit|replace|add|remove|stop|ban|turn)\b", re.I)
 _THING = r"(?:prose|writing|style|voice|tone)"
 _WHOSE = r"(?:my|the|this|our|this\s+chapter'?s|the\s+chapter'?s|current\s+chapter'?s)"
 

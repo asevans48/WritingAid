@@ -594,6 +594,7 @@ class CreativeOSConfig:
                 merged.update(loaded)
                 self.settings = merged
                 self._fill_keys()
+                self._with_write()
                 return
             except Exception as e:
                 print(f"[CreativeOS] Could not read {self.config_file}: {e}")
@@ -631,6 +632,16 @@ class CreativeOSConfig:
         except Exception as e:
             print(f"[CreativeOS] Could not save config: {e}")
             return False
+
+    def _with_write(self) -> None:
+        """Until the two have saved as one, take each shared setting from
+        where the writer chose it, Write's file included (in memory only;
+        ``shared_settings``, 2 Dec)."""
+        try:
+            from src.config import shared_settings
+            shared_settings.merge_from_write(self.settings)
+        except Exception as e:
+            print(f"[CreativeOS] Write's settings not merged: {type(e).__name__}")
 
     def _fill_keys(self) -> None:
         """K.1: each key through ``key_store.key`` (the keychain first, once

@@ -118,6 +118,8 @@ def visuals_page(widget: Any, header: Any, generator: Any, gallery: Any,
             gallery_layout.setDirection(QBoxLayout.Direction.TopToBottom)
             gallery_layout.removeWidget(preview)
             gallery_layout.insertWidget(0, preview, 0, Qt.AlignmentFlag.AlignHCenter)
+            from src.ui import visuals_gallery     # question 3 (f): a grid, the picture beside
+            visuals_gallery.install(widget, gallery_layout, preview)
         _columns(generator.parentWidget(), row, [42, 58])
     except Exception as e:
         print(f"[studio look] visuals: {e}")

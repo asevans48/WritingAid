@@ -1513,6 +1513,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
         characters_budget      = 8000 if is_writer else 4000
         worldbuilding_budget   = 10000 if is_writer else 4000
         rag_context_budget     = 3000 if is_writer else 1500
+        from src.ai import chat_room; (plot_summary_budget, plot_freytag_budget, plot_events_budget, plot_subplots_budget, plot_promises_budget, plot_tensions_budget, plot_themes_budget, plot_map_budget, characters_budget, worldbuilding_budget, rag_context_budget) = chat_room.grow(getattr(self, "_room", 1.0), plot_summary_budget, plot_freytag_budget, plot_events_budget, plot_subplots_budget, plot_promises_budget, plot_tensions_budget, plot_themes_budget, plot_map_budget, characters_budget, worldbuilding_budget, rag_context_budget)   # A.2
 
         # ── Header — project identity (always at top) ─────────────
         header_parts = []
@@ -1980,7 +1981,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             if (self.context.get('current_chapter_content')
                     and not is_outline_mode):
                 content = self.context['current_chapter_content']
-                MAX_CHAPTER_CHARS = 15000
+                MAX_CHAPTER_CHARS = chat_room.chars(15000, getattr(self, "_room", 1.0))   # A.2
                 if len(content) <= MAX_CHAPTER_CHARS:
                     chapter_emit.append(f"\n=== CURRENT CHAPTER CONTENT ===\n{content}")
                 else:
@@ -2329,7 +2330,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
         if self.context.get('all_chapters'):
             if not (is_chapter_focused
                     and self.context.get('previous_chapters_summary')):
-                chapters_info = self.context['all_chapters'][:1500]
+                chapters_info = self.context['all_chapters'][:chat_room.chars(1500, getattr(self, "_room", 1.0))]   # A.2
                 parts.append(f"\nMANUSCRIPT CHAPTERS:\n{chapters_info}")
 
         # Chapter excerpts (opening + closing of each). Plot discussion
@@ -2340,7 +2341,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
         if self.context.get('chapter_excerpts'):
             parts.append(
                 f"\nCHAPTER EXCERPTS (opening + closing of each):\n"
-                f"{self.context['chapter_excerpts'][:9000]}"
+                f"{self.context['chapter_excerpts'][:chat_room.chars(9000, getattr(self, '_room', 1.0))]}"   # A.2
             )
 
         full_context = "\n".join(parts) if parts else ""
@@ -2531,6 +2532,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             # REPLACES the broad rosters in the system prompt (the
             # writer still gets manuscript anchors via _build_context_prompt
             # — chapter content + previous-chapter ending are kept).
+            from src.ai import chat_room; self._room = chat_room.scale(llm, int(settings.get("max_tokens", 2000) or 2000))   # A.2: a larger model, more context
             context_prompt = self._build_context_prompt()
             if context_prompt:
                 system_prompt += f"\n\n{'='*60}\nPROJECT CONTEXT:\n{'='*60}\n{context_prompt}"
@@ -2587,10 +2589,16 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             # before it produces the final response.
             lookup_modes = {"writer", "chapter_focus", "plot", "worldbuilding"}
             uses_lookups = self.mode in lookup_modes
+            uses_lookups, reading = chat_room.tools_for(self.message, self.mode, getattr(self, "_room", 1.0))   # A.2: the tools this message needs
+            from src.ai import web_research; web = web_research.wanted(self.message); uses_lookups = uses_lookups or web; web_research.forget_pages()   # A.3: a page given, or research asked for
             if uses_lookups:
                 system_prompt = (
                     f"{system_prompt}\n\n{'='*60}\n"
                     f"{LOOKUP_TOOLS_PROMPT_BLOCK}")
+            if reading:
+                system_prompt = f"{system_prompt}\n\n{'='*60}\n{chat_room.reading_block(llm, effective_max_tokens)}"   # A.2
+            if web:
+                system_prompt = f"{system_prompt}\n\n{'='*60}\n{web_research.prompt_block(self.context.get('_project'))}"   # A.3
             # Edit-last-insertion tool docs — appended for writer +
             # chapter_focus so the model knows to emit
             # ``<edit_last_insertion>`` when the user asks to revise
@@ -2611,6 +2619,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             history = self.context.get('conversation_history') or []
             from src.ai import chat_fit; system_prompt, history = chat_fit.fit_history(llm, self.message, system_prompt, history, effective_max_tokens, "assistant")   # L.7
             if uses_lookups:
+                from src.ai import manuscript_tools; manuscript_tools.set_part_chars(chat_room.part_chars(llm, effective_max_tokens))   # A.2
                 response, _lookup_log = run_with_lookups(
                     llm=llm,
                     prompt=self.message,
@@ -2620,8 +2629,9 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     max_tokens=effective_max_tokens,
                     temperature=settings.get("temperature", 0.7),
                     conversation_history=history,
-                    max_lookup_rounds=2,
+                    max_lookup_rounds=chat_room.rounds(getattr(self, "_room", 1.0), reading or web),   # A.2, A.3
                     continue_if_truncated=effective_continue,
+                    fit=lambda p, h: chat_fit.fit_history(llm, p, system_prompt, h, effective_max_tokens, "assistant")[1],   # A.2: compact as reading grows
                 )
             else:
                 response = llm.generate_text(
@@ -3846,6 +3856,7 @@ class MainWindow(QMainWindow):
             from src.ui import manuscript_tree  # D.14: the writer's save ends the last move's Undo
             manuscript_tree.forget_last(getattr(self, "manuscript_editor", None))
             self.statusBar().showMessage(f"Saved: {file_path}")
+            from src.ui import save_guard; save_guard.say(self)   # a screen that kept its last state
             # Remember this project for next startup
             self.ai_config.set_last_project_path(file_path)
         except Exception as e:
@@ -7288,25 +7299,7 @@ class MainWindow(QMainWindow):
         """Collect data from UI widgets into project model."""
         if not self.current_project:
             return
-
-        self.current_project.worldbuilding = self.worldbuilding_widget.get_data()
-        self.current_project.characters = self.characters_widget.get_data()
-        self.current_project.story_planning = self.story_planning_widget.get_data()
-        # get_manuscript() also flushes the open chapter into its model.
-        # Only adopt the returned object if it is the active manuscript or
-        # a brand-new one — never another novella's (that would make two
-        # tabs share one chapter list).
-        editor_ms = self.manuscript_editor.get_manuscript()
-        if editor_ms is not None and editor_ms is not self.current_project.manuscript:
-            known = [ms for _, ms in self.current_project.iter_manuscripts()]
-            if any(editor_ms is ms for ms in known):
-                print("[subprojects] Editor holds a different manuscript than "
-                      "the active one; not adopting it.")
-            else:
-                self.current_project.manuscript = editor_ms
-        self.current_project.generated_images = self.image_generator.get_data()
-        self.current_project.agent_contacts = self.agent_manager.get_data()
-        self.current_project.prose_profile = self.prose_profile_widget.get_data()
+        from src.ui import save_guard; save_guard.collect(self)   # each screen on its own: a closed box never stops the save (2 Dec)
 
     def _confirm_unsaved_changes(self) -> bool:
         """Ask user to confirm discarding unsaved changes."""
@@ -9878,9 +9871,7 @@ class MainWindow(QMainWindow):
             display_response, created_elements = self._parse_and_create_elements(
                 response_wo_actions)
             action_notes, deferred_actions = self._apply_chat_actions(chat_actions)
-            if action_notes:
-                display_response = (display_response + "\n\n" +
-                                    "\n".join(f"✓ {n}" for n in action_notes)).strip()
+            from src.ai import change_review; display_response = change_review.under(display_response, created_elements, action_notes)   # every change listed in the chat (2 Dec)
             # Quotes from the manuscript become "↗" links to the passage.
             # (History keeps the un-linked text.)
             shown_response = display_response
@@ -10320,12 +10311,9 @@ class MainWindow(QMainWindow):
                 self._parse_and_create_elements(response))
             response = cleaned_for_creates
             if created_elements:
-                names = ", ".join(
-                    f"{kind}: {name}"
-                    for kind, name in created_elements)
+                from src.ai import change_review   # the list of changes (2 Dec)
                 self.chat_widget.add_message(
-                    "Assistant",
-                    f"(Created from writer mode → {names})")
+                    "Assistant", change_review.review(created_elements))
                 self._refresh_project_widgets()
         except Exception as e:
             print(f"[writer] create-parser failed: {e}")
@@ -13700,6 +13688,7 @@ class MainWindow(QMainWindow):
 
     def _show_settings(self):
         """Show settings dialog."""
+        from src.config import shared_settings; self.settings = shared_settings.fresh(self.settings)   # 2 Dec
         dialog = SettingsDialog(self.settings, self)
         # Pass current project so knowledge base can download project-specific articles
         if hasattr(dialog, 'knowledge_widget') and self.current_project:

@@ -97,7 +97,13 @@ def test_an_online_model_and_a_model_on_this_computer(monkeypatch):
     monkeypatch.setattr(mlx_utils, "_local_config",
                         lambda mid: {"text_config": {"max_position_embeddings": 131072}})
     here = Rec(LLMProvider.MLX_LOCAL, "mlx-community/gemma-4-26b-a4b-it-4bit")
-    assert cb.context_of(here) == (131072, "the model's own", True)
+    # Since Settings ▸ Local Models' limits (2 Dec): a model on this computer
+    # starts at its window up to 32,768 tokens, the writer's figure over it.
+    assert cb.context_of(here) == (32768, "the model's starting figure", True)
+    odd = Rec(LLMProvider.MLX_LOCAL, "someone/small-model")
+    monkeypatch.setattr(mlx_utils, "_local_config",
+                        lambda mid: {"max_position_embeddings": 8192})
+    assert cb.context_of(odd)[0] == 8192                  # a smaller window is kept
 
 
 # ── count ────────────────────────────────────────────────────────────

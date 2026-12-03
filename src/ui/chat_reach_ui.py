@@ -173,7 +173,8 @@ def redraw(mw: Any, kind: str) -> None:
 # ── Applying ─────────────────────────────────────────────────────────────
 
 KIND_OF = {"update_prose_profile": "prose", "create_scene": "scene", "update_scene": "scene",
-           "order_scenes": "scene", "update_chapter_plan": "plan", "delete_element": "world"}
+           "order_scenes": "scene", "update_chapter_plan": "plan", "delete_element": "world",
+           "add_encyclopedia_entry": "world"}
 
 
 def change_for(mw: Any, tag: str, data: Dict[str, Any]) -> cr.Change:
@@ -191,6 +192,8 @@ def change_for(mw: Any, tag: str, data: Dict[str, Any]) -> cr.Change:
         return cr.update_chapter_plan(_open_chapter(mw), data)
     if tag == "delete_element":
         return cr.delete_element(project, data)
+    if tag == "add_encyclopedia_entry":                 # A.3: from web research
+        return cr.add_encyclopedia_entry(project, data)
     return cr._nothing(f"I can't do {tag.replace('_', ' ')}.")
 
 
@@ -269,8 +272,8 @@ def run_chat(mw: Any, intent: Dict[str, Any], message: str) -> bool:
         return True
     if kind == "reach" and getattr(mw, "current_project", None) is not None:
         notes, _ = mw._apply_chat_actions(intent.get("actions") or [])
-        _say(mw, "\n".join(f"✓ {n}" if "Nothing was changed" not in n and ": no, kept" not in n
-                           else n for n in notes) or "Nothing was changed.", message)
+        from src.ai import change_review                # the same list as a reply's (2 Dec)
+        _say(mw, change_review.review((), notes) or "Nothing was changed.", message)
         return True
     return False
 

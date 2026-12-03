@@ -369,19 +369,22 @@ class HabitWindow(QDialog):
                 self._on_changed()
 
 
-# ── Settings ▸ AI Features ▸ Writing habit ─────────────────────────────
+# ── Settings ▸ Writing Tools ▸ Daily target ─────────────────────────────
 
 class HabitOption:
     """The goals and the nudge switch (two call lines in ``SettingsDialog``)."""
 
     def __init__(self, layout):
         daily, weekly = wh.goals()
-        group = QGroupBox("Writing habit")
+        group = QGroupBox("Daily target")                 # the writing habit (H.1)
+        group.setToolTip("Daily target: the new words you aim for each day, shown under "
+                         "the chapters list. 0 turns it off.")
+        self.group = group
         form = QFormLayout()
         self.daily = _goal_spin(daily, DAILY_MAX, 50)
         self.weekly = _goal_spin(weekly, WEEKLY_MAX, 250)
-        form.addRow("Daily goal:", self.daily)
-        form.addRow("Weekly goal:", self.weekly)
+        form.addRow("Each day:", self.daily)
+        form.addRow("Each week:", self.weekly)
         self.nudge = QCheckBox("Nudge me to move on when I've only been revising")
         self.nudge.setToolTip("For a novel or novella still being drafted: after seven writing "
                               "days of revising with almost no new words, the app asks once, "

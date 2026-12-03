@@ -1,4 +1,4 @@
-"""Settings ▸ Language: LanguageTool's extra data, download and remove (P.6).
+"""Settings ▸ Writing Tools ▸ Language: LanguageTool's extra data, download and remove (P.6).
 
 One entry in the style of the NLTK resources beside it: name and size,
 what it is for, a progress bar while it downloads, and one button that is

@@ -1,6 +1,6 @@
 """A task's own model server (piece V.6).
 
-Any task in Settings ▸ Per-Task Models can use its own OpenAI-compatible
+Any task in Settings ▸ Task Routing can use its own OpenAI-compatible
 server (llama.cpp, vLLM, Ollama, LM Studio…), separate from the app-wide
 one (``ai_config`` ``server_url`` / ``server_model`` / ``server_api_key``,
 which keeps working as before, ``cloud:server``). The task's setting holds
@@ -570,7 +570,7 @@ class TaskServerClient(LLMClient):
             refused = at in _refused and _refused[at] == key
         if refused:
             self.last_failure = ("key", "The server wants a key.")
-            return self._use_fallback("It wants a key: give it in Settings ▸ Per-Task Models "
+            return self._use_fallback("It wants a key: give it in Settings ▸ Task Routing "
                                       "▸ A server….", *args, lead=self._key_lead())
         if is_down(at):
             self.last_failure = ("unreachable", "It did not answer a few minutes ago.")
@@ -612,8 +612,8 @@ class TaskServerClient(LLMClient):
                 return f"Error generating text: {e}"
             if e.kind == "key":
                 self._key_was_refused(key)
-                return self._use_fallback("It wants a key: give it in Settings ▸ Per-Task "
-                                          "Models ▸ A server….", *args,
+                return self._use_fallback("It wants a key: give it in Settings ▸ Task "
+                                          "Routing ▸ A server….", *args,
                                           lead=self._key_lead())
             if e.kind in DOWN_KINDS:
                 _mark_down(at)

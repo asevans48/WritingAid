@@ -12,7 +12,7 @@ a part's menu already is, and shows the draft:
   source's scenes as its outline (the side panel's outline in Write; the
   Critique's Scene outline marks which the draft has told). It opens.
 * **The adaptation's window** ("Start an adaptation") shows the outline;
-  **Draft it** asks the writer's model (Settings ▸ Per-Task Models ▸
+  **Draft it** asks the writer's model (Settings ▸ Task Routing ▸
   Adaptation drafts; (default) the Writing model) for a first draft in the
   new kind's form and that format's voice, one section at a time
   (**Stop** keeps what is done). The draft is shown as the model's:

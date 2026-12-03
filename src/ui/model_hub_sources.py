@@ -82,7 +82,7 @@ def install(hub: Any, left_layout: Any) -> None:
     hub.server_list = QListWidget()
     hub.server_list.setMaximumHeight(64)            # the models' list keeps the room
     hub.server_list.setToolTip("Servers saved here are in every task's list in Write's "
-                               "Settings ▸ Per-Task Models.")
+                               "Settings ▸ Task Routing.")
     lay.addWidget(hub.server_list)
     buttons = QHBoxLayout()
     hub.add_server_btn = QPushButton("Add a server…")
@@ -167,7 +167,7 @@ def add_server(hub: Any, url: str = "") -> bool:
         return False
     refresh_servers(hub)
     hub._set_status(f"Saved {name}. Choose it for any task in Write's Settings ▸ "
-                    "Per-Task Models.")
+                    "Task Routing.")
     return True
 
 
@@ -336,7 +336,7 @@ def _ended(hub: Any, job: _Download, code: int) -> None:
                           "from there.")
     elif code == 0 and "done" in job.output:
         _finish(hub, job, f"Downloaded {job.hf_id}. Choose it for any task in Write's "
-                          "Settings ▸ Per-Task Models.")
+                          "Settings ▸ Task Routing.")
     else:
         why = next((ln[len("error:"):].strip() for ln in job.output.splitlines()
                     if ln.startswith("error:")), "") or f"it stopped (code {code})"

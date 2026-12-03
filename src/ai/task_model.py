@@ -1,7 +1,7 @@
 """One way to get a task's model (piece L.1).
 
 Every model call names a task (rule L3), and every task can use any
-model the writer sets for it in Settings ▸ 🎯 Per-Task Models: a trained
+model the writer sets for it in Settings ▸ Task Routing: a trained
 model, a model on this computer, an online model, or a server of its own
 (V.6). This module is the one place a feature asks for that model.
 

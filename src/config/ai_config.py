@@ -117,7 +117,7 @@ class AIConfig:
         except Exception as e:
             print(f"[AIConfig] Could not pull shared CreativeOS settings: {e}")
 
-        # Layer in this tool's persisted overrides last (highest priority)
+        # Layer in this tool's persisted overrides
         if self.config_file.exists():
             try:
                 with open(self.config_file, 'r', encoding='utf-8') as f:
@@ -125,6 +125,14 @@ class AIConfig:
                 settings.update(loaded)
             except Exception as e:
                 print(f"Error loading AI config: {e}")
+
+        # The models, keys and server are shared with the launcher and kept
+        # there: its values win (shared_settings, 2 Dec)
+        try:
+            from src.config import shared_settings
+            settings = shared_settings.overlay(settings)
+        except Exception as e:
+            print(f"[AIConfig] Shared settings not read: {type(e).__name__}")
 
         # K.1: each key through key_store.key (the keychain first, once the
         # keys have moved; the files second).
@@ -160,6 +168,8 @@ class AIConfig:
             data = key_store.for_file(self.settings, self.config_file,
                                       seen=getattr(self, "_keys_seen", None))
             write_text(self.config_file, json.dumps(data, indent=2))
+            from src.config import shared_settings     # and to the launcher's (2 Dec)
+            shared_settings.push(settings)
 
             return True
         except Exception as e:

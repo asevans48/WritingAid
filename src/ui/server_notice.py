@@ -102,7 +102,7 @@ def _ask_key(parent: QWidget, address: str) -> None:
     """Open the A server… box for the key, once, while the window is up."""
     try:
         if not _alive(parent) or not parent.isVisible():
-            print("[task server] a server wants a key: Settings ▸ Per-Task Models ▸ "
+            print("[task server] a server wants a key: Settings ▸ Task Routing ▸ "
                   "A server…")
             return
         from PyQt6 import sip

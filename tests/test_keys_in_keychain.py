@@ -219,7 +219,13 @@ def test_no_keychain_everything_as_before(home):
     assert after_settings_saved(None) == ""
     ai.save_settings({"claude_api_key": "test-new-0008"})
     assert json.loads(_files(home)["ai"])["claude_api_key"] == "test-new-0008"
-    assert _files(home)["cos"] == before["cos"]
+    # 2 Dec: the launcher's settings and Write's are one, so the key is
+    # there too (no keychain: in the file, as before); nothing else changes
+    cos_now, cos_before = json.loads(_files(home)["cos"]), json.loads(before["cos"])
+    assert cos_now.pop("claude_api_key") == "test-new-0008"
+    assert cos_now.pop("shared_with_write") is True
+    cos_before.pop("claude_api_key", None)
+    assert all(cos_now.get(k) == v for k, v in cos_before.items())   # what it held, kept
     assert _backups(home) == []
     assert ks.status() == "none"
 

@@ -161,7 +161,7 @@ def run_chat(mw: Any, intent: Dict[str, str], message: str) -> bool:
         if found else "Without a model: nothing found."))
     llm = _model()
     if llm is None:
-        head += (" With a model chosen for Worldbuilding (Settings ▸ Per-Task Models, or Every "
+        head += (" With a model chosen for Worldbuilding (Settings ▸ Task Routing, or Every "
                  "task), I would also read each character and world record beside the "
                  "passages that name them.")
     _say(mw, pk.say(project, head), message)

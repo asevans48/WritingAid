@@ -71,6 +71,13 @@ _LOOKUP_TAGS = (
     # plausible real-world detail (e.g. "what does a real medieval
     # forge look like?") — NOT to fetch story facts.
     "lookup_encyclopedia",
+    # A.2 (2 Dec): reading the whole manuscript in chunks (manuscript_tools)
+    "manuscript_map",
+    "read_chapter",
+    "find_in_manuscript",
+    # A.3 (2 Dec): web research (web_research)
+    "fetch_page",
+    "web_search",
 )
 
 _LOOKUP_RX = {
@@ -700,6 +707,10 @@ _HANDLERS: Dict[str, Callable] = {
     "search_project":        _handle_search_project,
     "lookup_encyclopedia":   _handle_lookup_encyclopedia,
 }
+from src.ai.manuscript_tools import HANDLERS as _READING   # noqa: E402  (A.2)
+_HANDLERS.update(_READING)
+from src.ai.web_research import HANDLERS as _WEB   # noqa: E402  (A.3)
+_HANDLERS.update(_WEB)
 
 
 # ── Dispatcher ───────────────────────────────────────────────────────
@@ -734,7 +745,7 @@ def dispatch_lookups(
 
 
 def format_lookup_results_block(
-    results: List[Dict[str, Any]], round_index: int = 1) -> str:
+    results: List[Dict[str, Any]], round_index: int = 1, rounds_left: int = 1) -> str:
     """Render dispatched results as a single LOOKUP RESULTS block to
     feed back to the model.
     """
@@ -749,9 +760,10 @@ def format_lookup_results_block(
         lines.append(f"--- [{i}/{len(results)}] {r['tool']} {params_repr} ---")
         lines.append(r["result"])
         lines.append("")
+    more = ("1 more round" if rounds_left == 1 else f"{rounds_left} more rounds")
     lines.append(
         "Use these results to ground your writing. If you need more "
-        "lookups, emit them now (max 1 more round). Otherwise, "
+        f"lookups, emit them now (at most {more}). Otherwise, "
         "produce the final response.")
     return "\n".join(lines)
 
@@ -804,8 +816,8 @@ There are TWO distinct sources, and the tools are split so you can never confuse
 PROTOCOL:
 - Use lookups BEFORE you write. Reach for project tools whenever you'd otherwise guess at a name, ritual, location detail, character voice, or how a subplot is supposed to land. Reach for the encyclopedia tool when you want a real-world parallel to ground the prose.
 - Emit a batch in one reply — the engine dispatches them in parallel and feeds all results back at once.
-- After receiving results, either emit MORE lookups (capped at 2 rounds total) or produce your final response (the prose, the answer, etc.).
-- After 2 lookup rounds the engine forces the final response. Don't stack lookup rounds when you already have what you need.
+- After receiving results, either emit MORE lookups or produce your final response (the prose, the answer, etc.). Each results block says how many rounds are left (2 in all, more when you have the reading tools).
+- When the rounds run out the engine forces the final response. Don't stack lookup rounds when you already have what you need.
 - The lookup tags themselves are stripped before display, so they don't leak into the chat or the manuscript."""
 
 
@@ -821,6 +833,7 @@ def run_with_lookups(
     max_lookup_rounds: int = 2,
     continue_if_truncated: bool = False,
     progress_cb: Optional[Callable[[str], None]] = None,
+    fit: Optional[Callable[[str, List[Dict[str, str]]], List[Dict[str, str]]]] = None,
 ) -> Tuple[str, List[Dict[str, Any]]]:
     """Pre-flight lookup loop wrapper around ``llm.generate_text``.
 
@@ -921,7 +934,13 @@ def run_with_lookups(
                         if round_idx == 0 else prompt_for_round})
         history.append({"role": "assistant", "content": response})
         results_block = format_lookup_results_block(
-            results, round_index=round_idx + 1)
+            results, round_index=round_idx + 1,
+            rounds_left=max(1, max_lookup_rounds - round_idx - 1))
+        if fit is not None:                      # A.2: compact older rounds as reading grows
+            try:
+                history = fit(results_block, history)
+            except Exception as e:               # never lose the run over it
+                print(f"[lookup] not compacted: {type(e).__name__}")
         # The next round's prompt is the lookup results block — the
         # model will reply with either more lookups or the final
         # response.

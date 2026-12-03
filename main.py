@@ -244,9 +244,10 @@ def main():
     _group_voices_later()
 
     # Direct-launch the Writing Tool with --writer (legacy entry point)
+    from src.ui.window_start import show_windowed   # on a Mac: windowed, the screen's size (2 Dec)
     if "--writer" in sys.argv:
         main_window = MainWindow()
-        main_window.show()
+        show_windowed(main_window)
         sys.exit(app.exec())
         return
 
@@ -264,12 +265,12 @@ def main():
             return
         if tool_id == "writing":
             window = MainWindow()
-            window.show()
+            show_windowed(window, launcher)
             open_tools[tool_id] = window
         elif tool_id == "training":
             from src.ui.training_tool_window import TrainingToolWindow
             window = TrainingToolWindow()
-            window.show()
+            show_windowed(window, launcher)
             open_tools[tool_id] = window
         elif tool_id == "model_hub":
             # Local Models Hub — single OS-level surface for browsing,
@@ -278,7 +279,7 @@ def main():
             # Studio test runner and the Writing Tool agent suite.
             from src.ui.model_hub_window import ModelHubWindow
             window = ModelHubWindow()
-            window.show()
+            show_windowed(window, launcher)
             open_tools[tool_id] = window
         else:
             # Future tools land here. The launcher already blocks selection

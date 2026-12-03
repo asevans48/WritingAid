@@ -59,9 +59,12 @@ TABLE: List[Tuple[str, str, str]] = [
      "move the pier scene before the fire scene"),
     ("update_chapter_plan", "the open chapter's description, to-do items and notes in the "
                             "Planner", "add a to-do: check the tide times"),
+    ("add_encyclopedia_entry", "a reference entry in World ▸ Encyclopedia (from research, "
+                               "with its source)", "add what we found on lighthouses to the "
+                                                   "encyclopedia"),
 ]
 TAGS = ("update_prose_profile", "create_scene", "update_scene", "order_scenes",
-        "update_chapter_plan", "delete_element")
+        "update_chapter_plan", "delete_element", "add_encyclopedia_entry")
 
 PROMPT_BLOCK = """
 Prose Profile (the writer's targets):
@@ -81,6 +84,11 @@ Video Studio (the open chapter's scenes; never start generating a clip or a stil
 The open chapter's plan (the Planner):
   <update_chapter_plan>{"description": "...", "append_description": "...",
      "add_todos": ["..."], "done_todos": ["<existing to-do>"], "note": "..."}</update_chapter_plan>
+
+World ▸ Encyclopedia (a reference entry, e.g. from web research; keep the source):
+  <add_encyclopedia_entry>{"title": "...", "category": "History", "summary": "one line",
+     "description": "...", "writing_tips": "...", "tags": ["..."],
+     "source": "https://…"}</add_encyclopedia_entry>
 
 Removing a character or world element (the app asks the writer first):
   <delete_element>{"element_type": "faction", "name": "<existing name>"}</delete_element>
@@ -398,6 +406,50 @@ def update_chapter_plan(chapter: Any, data: Dict[str, Any]) -> Change:
         return "The plan is as it was."
     return Change(note=f"Planner for {chapter.title or 'the open chapter'}: " + "; ".join(done)
                        + ".", undo=undo, changed="plan")
+
+
+# ── World ▸ Encyclopedia (A.3) ───────────────────────────────────────────
+
+def add_encyclopedia_entry(project: Any, data: Dict[str, Any]) -> Change:
+    """A reference entry in World ▸ Encyclopedia, stored as the
+    Encyclopedia stores one (every value text, tags joined); its source
+    page kept under ``source``. An entry of the same title is updated."""
+    wb = getattr(project, "worldbuilding", None)
+    title = str(data.get("title") or "").strip()
+    if wb is None or not title:
+        return _nothing("An encyclopedia entry needs a title.")
+    if not isinstance(getattr(wb, "custom_encyclopedia", None), list):
+        wb.custom_encyclopedia = []
+    tags = data.get("tags") or []
+    tags = tags if isinstance(tags, (list, tuple)) else [str(tags)]
+    entry = {"title": title,
+             "category": str(data.get("category") or "Research").strip(),
+             "summary": str(data.get("summary") or "").strip(),
+             "description": str(data.get("description") or "").strip(),
+             "writing_tips": str(data.get("writing_tips") or "").strip(),
+             "tags": ", ".join(str(t).strip() for t in tags if str(t).strip()),
+             "is_custom": "true"}
+    source = str(data.get("source") or data.get("url") or "").strip()
+    if source:
+        entry["source"] = source
+        if source not in entry["description"]:
+            entry["description"] = (entry["description"] + f"\n\nSource: {source}").strip()
+    entry = {k: v for k, v in entry.items() if v != "" or k in ("title", "category")}
+    before = copy.deepcopy(wb.custom_encyclopedia)
+    same = next((e for e in wb.custom_encyclopedia
+                 if str(e.get("title", "")).strip().lower() == title.lower()), None)
+    if same is not None:
+        same.update(entry)
+        words = f"Encyclopedia: “{title}” updated"
+    else:
+        wb.custom_encyclopedia.append(entry)
+        words = f"Encyclopedia: “{title}” added under {entry['category']}"
+
+    def undo() -> str:
+        wb.custom_encyclopedia = before
+        return "The Encyclopedia is as it was."
+    return Change(note=words + (f" (source: {source})." if source else "."), undo=undo,
+                  changed="world")
 
 
 # ── Removing ─────────────────────────────────────────────────────────────
