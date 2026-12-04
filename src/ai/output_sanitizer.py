@@ -231,3 +231,25 @@ def is_degenerate_output(text: str, threshold: float = 0.40) -> bool:
     rate but well below the "model emitted only tokens" failure mode.
     """
     return degeneration_score(text) >= threshold
+
+
+def clean_reply(text: str) -> str:
+    """What ``generate_text`` returns (A.4): a reply with no leaked chat
+    tokens or thinking blocks comes back exactly as it was; one with them
+    has them taken out (nothing else: passage markers and spacing are the
+    feature's business). A reply that is mostly tokens is returned as it
+    is, so the feature's own degeneration check still sees it."""
+    if not text or not isinstance(text, str):
+        return text
+    leaked = (_META_TOKEN_RE.search(text) or _MISTRAL_INST_RE.search(text)
+              or any(rx.search(text) for rx in _THINK_BLOCK_RES))
+    if not leaked:
+        return text
+    out = text
+    for rx in _THINK_BLOCK_RES:                  # thinking is never the answer
+        out = rx.sub("", out)
+    if is_degenerate_output(out):                # mostly tokens: the feature's check decides
+        return text
+    out = _META_TOKEN_RE.sub("", out)
+    out = _MISTRAL_INST_RE.sub("", out)
+    return _MULTIBLANK_RE.sub("\n\n", out).strip()

@@ -170,6 +170,9 @@ def build_task_llm_override(task: str, fallback=None) -> Optional["LLMClient"]:
     returning a model) is what a task server hands over to when it
     doesn't answer; by default the task's default chain.
     """
+    from src.ai.adapter import ai_off
+    if ai_off():                                    # A.4: Disable all AI holds on every route
+        return None
     try:
         from src.config.creativeos_config import get_creativeos_config
         cfg = get_creativeos_config()
@@ -248,6 +251,9 @@ def build_critique_llm(spec_override: str = "") -> Optional["LLMClient"]:
     ``model_for_plot`` setting the critique used before it had its own
     task → ``None`` (caller uses the global default model).
     """
+    from src.ai.adapter import ai_off
+    if ai_off():                                    # A.4: Disable all AI holds on every route
+        return None
     if spec_override:
         llm = (build_llm_from_spec(spec_override, fallback=lambda: build_critique_llm(""),
                                    task="critique")

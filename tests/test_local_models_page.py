@@ -728,3 +728,49 @@ def test_the_launcher_saves_an_added_online_model(app, monkeypatch):
         assert got["gemini_api_key"] == "AIza-1" and got["gemini_model"] == "gemini-2.5-pro"
     finally:
         dlg.close()
+
+
+# ── A.4: the writer's tier for a model, in Settings ▸ Models ─────────
+
+def test_the_tier_is_chosen_beside_the_limits_and_kept_on_save(app, monkeypatch):
+    from src.ai import model_tier
+    d, p = _write_page(app, monkeypatch)
+    here = next(c.entry for c in p.cards if c.entry["id"] == QWEN30)
+    p.pick(here)
+    assert d.limit_tier.currentData() == model_tier.AUTOMATIC
+    d.limit_tier.setCurrentIndex(d.limit_tier.findData("large"))
+    assert ml.saved(QWEN30).get("tier") is None                    # not until Save
+    page_mod = __import__("src.ui.local_models_page", fromlist=["save"])
+    assert QWEN30 in page_mod.save(d)
+    assert ml.saved(QWEN30)["tier"] == "large" and model_tier.chosen(QWEN30) == "large"
+    claude = next(c.entry for c in p.cards if c.entry["id"] == "claude")
+    p.pick(claude)
+    p.online_tier.setCurrentIndex(p.online_tier.findData("mid"))
+    page_mod.save(d)
+    key = ml.online_key("claude", d.claude_model_combo.currentText())
+    assert model_tier.chosen(key) == "mid"
+    p.pick(claude)
+    assert p.online_tier.currentData() == "mid"                    # shown again
+    p.pick(here)
+    d.limit_tier.setCurrentIndex(d.limit_tier.findData(model_tier.AUTOMATIC))
+    page_mod.save(d)
+    assert "tier" not in ml.saved(QWEN30)
+
+
+def test_the_launchers_save_keeps_a_models_limits_and_tier(app, monkeypatch):
+    from src.ui.creativeos_settings_dialog import CreativeOSSettingsDialog
+    monkeypatch.setattr("src.ui.local_models_page.downloaded_text_models",
+                        lambda: {QWEN30: 15.0})
+    monkeypatch.setattr("src.ai.task_model.forget", lambda: None)
+    dlg = CreativeOSSettingsDialog()
+    try:
+        p = dlg.models_page
+        p.pick(next(c.entry for c in p.cards if c.entry["id"] == QWEN30))
+        host = p.host
+        host.limit_tier.setCurrentIndex(host.limit_tier.findData("mid"))
+        host.limit_output.setValue(4096)
+        dlg._save_and_close()
+        assert ml.saved(QWEN30).get("tier") == "mid"
+        assert ml.saved(QWEN30).get("output") == 4096           # before A.4 these were lost
+    finally:
+        dlg.close()

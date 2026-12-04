@@ -1095,6 +1095,7 @@ class _BaseAnalyzer:
     def _excerpt(self, text: str, words: int = 2500) -> str:
         """Chapter excerpt sized for the model's context window."""
         limit = min(words, 1200) if self.compact else words
+        from src.ai import context_plan; limit = context_plan.excerpt_words(getattr(self, "_llm", None), limit)   # A.7: the whole chapter on large and frontier
         tokens = text.split()
         clipped = " ".join(tokens[:limit])
         if len(tokens) > limit:

@@ -131,9 +131,11 @@ def quantization_of(model_id: str) -> str:
 
 
 def parameter_billions(model_id: str) -> float:
-    m = re.search(r"(\d+(?:\.\d+)?)\s*b\b",
-                  (model_id or "").lower().replace("-", " ").replace("_", " "))
-    return float(m.group(1)) if m else 0.0
+    """Billions of parameters from the name (A.4: one parser,
+    ``model_profile.params_in``; a mixture such as 8x7B counts 56)."""
+    from src.ai.model_profile import params_in
+    got = params_in(model_id or "")
+    return float(got[0]) if got else 0.0
 
 
 def estimate_weights_gb(model_id: str) -> float:

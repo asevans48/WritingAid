@@ -196,6 +196,10 @@ def install(dlg: Any, group: Any) -> None:
         form.addRow("Context window:", dlg.limit_context)
         form.addRow("Max input tokens:", dlg.limit_input)
         form.addRow("Max output tokens:", dlg.limit_output)
+        dlg.limit_tier = tier_box()                         # A.4: the writer's tier
+        dlg.tier_edits = {}
+        dlg.limit_tier.currentIndexChanged.connect(lambda _i: _tier_edited(dlg))
+        form.addRow("Tier:", dlg.limit_tier)
         dlg.limit_note = QLabel("")
         dlg.limit_note.setWordWrap(True)
         form.addRow("", dlg.limit_note)
@@ -398,6 +402,7 @@ def selected(dlg: Any, row: int) -> bool:
     dlg.limits_box.setEnabled(True)
     size = 0.0 if server else float(getattr(model, "size_gb", 0) or 0)
     dlg.limit_sizes[model.model_id] = size
+    show_tier(dlg, model.model_id)                          # A.4
     pending = dlg.limit_edits.get(model.model_id)
     _set_spins(dlg, pending or model_limits.limits(model.model_id, size))
     _note(dlg, model.model_id)
@@ -478,6 +483,10 @@ def save(dlg: Any) -> List[str]:
     """Keep the limits changed on the page (the dialog's Save). Returns the
     models whose figures were written."""
     written: List[str] = []
+    for key, tier in (getattr(dlg, "tier_edits", None) or {}).items():   # A.4
+        if model_limits.set_tier(key, tier):
+            written.append(key)
+    dlg.tier_edits = {}
     for key, lim in (getattr(dlg, "limit_edits", None) or {}).items():
         c, i, o = lim.get("context", 0), lim.get("input", 0), lim.get("output", 0)
         if c and o and o >= c:
@@ -575,6 +584,41 @@ def remove(dlg: Any) -> bool:
         delete_custom_model(model.model_id)
     refresh(dlg)
     return True
+
+
+# ── The writer's tier for a model (A.4) ──────────────────────────────
+
+def tier_box() -> Any:
+    """Automatic, then the four tiers a writer may set."""
+    from PyQt6.QtWidgets import QComboBox
+    from src.ai import model_tier
+    box = QComboBox()
+    box.addItem("Automatic", model_tier.AUTOMATIC)
+    for t in model_tier.CHOOSABLE:
+        box.addItem(model_tier.WORDS[t], t)
+    box.setToolTip("Tier: how much the app asks of this model (Small, Mid, Large, Frontier). "
+                   "Automatic works it out from where the model runs and its size.")
+    return box
+
+
+def show_tier(dlg: Any, key: str) -> None:
+    """The tier list shows the choice kept (or pending) for ``key``."""
+    box = getattr(dlg, "limit_tier", None)
+    if box is None:
+        return
+    from src.ai import model_tier
+    pending = (getattr(dlg, "tier_edits", None) or {}).get(key)
+    want = pending if pending is not None else model_tier.chosen(key)
+    box.blockSignals(True)
+    i = box.findData(want)
+    box.setCurrentIndex(i if i >= 0 else 0)
+    box.blockSignals(False)
+
+
+def _tier_edited(dlg: Any) -> None:
+    key = getattr(dlg, "limits_for", "")
+    if key:
+        dlg.tier_edits[key] = dlg.limit_tier.currentData() or ""
 
 
 # ── The Active Local Model list ──────────────────────────────────────

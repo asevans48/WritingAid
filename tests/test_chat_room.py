@@ -13,6 +13,15 @@ from src.ai import chat_room, manuscript_tools as mt
 from src.ai import project_lookup as pl
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _one_app():
+    """One QApplication for the whole file: a test that made its own and
+    dropped it left the next window test with none (it aborted)."""
+    from PyQt6.QtWidgets import QApplication
+    app = QApplication.instance() or QApplication([])
+    yield app
+
+
 class Fake:
     """A model the budget knows the context of."""
     def __init__(self, context, replies=()):

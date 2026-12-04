@@ -489,10 +489,15 @@ class TaskServerClient(LLMClient):
             # model on this computer or the home network, else none.
             from src.ai import own_machines
             try:
-                self._fallback, self._passed_over = own_machines.stand_in(self._fallback)
+                self._fallback, self._passed_over = own_machines.stand_in(self._fallback,
+                                                                          exclude=self)
             except Exception as e:
                 print(f"[task server] stand-in not checked: {e}")
                 self._fallback, self._passed_over = None, ""
+            # A.4: a server never stands in for itself (it would only fail
+            # again, and its failure was shown as the chat's answer).
+            if own_machines.same_server(self._fallback, self):
+                self._fallback = None
         return self._fallback
 
     def _use_fallback(self, why: str, prompt, system_prompt, max_tokens, temperature,
@@ -631,7 +636,8 @@ class TaskServerClient(LLMClient):
         except Exception:
             pass
         self.last_used = "server"
-        return reply
+        from src.ai.output_sanitizer import clean_reply   # A.4: as every model's reply
+        return clean_reply(reply)
 
     def _shrunk(self, error, prompt, system_prompt, history, max_tokens):
         """The request one step smaller after a server's "too long", with the

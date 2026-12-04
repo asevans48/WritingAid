@@ -640,6 +640,8 @@ class LLMClient:
                     glue = "" if response.endswith((" ", "\n")) else " "
                     response = (response + glue + next_chunk).strip()
 
+            from src.ai.output_sanitizer import clean_reply   # A.4: leaked tokens, once, here
+            response = clean_reply(response)
             # Log assistant response
             if self.enable_conversation_logging:
                 self._current_messages.append({"role": "assistant", "content": response})

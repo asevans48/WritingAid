@@ -492,7 +492,10 @@ def test_readers_names_reach_no_model(app, tmp_path, monkeypatch):
     users = sorted(str(f.relative_to(root)) for f in (root / "src").rglob("*.py")
                    if "reader_notes" in f.read_text(encoding="utf-8")
                    or "readers_ui" in f.read_text(encoding="utf-8"))
-    assert users == ["src/data/chapter_move.py", "src/data/reader_import.py",
+    # A.5: src/data/private_terms.py lists the readers' names only so
+    # src/ai/privacy.py can take them OUT of what is sent.
+    assert users == ["src/data/chapter_move.py", "src/data/private_terms.py",
+                     "src/data/reader_import.py",
                      "src/ui/feedback_sources.py",
                      "src/ui/main_window.py", "src/ui/next_fixes.py", "src/ui/readers_ui.py"]
 

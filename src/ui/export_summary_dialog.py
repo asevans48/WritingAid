@@ -308,6 +308,7 @@ class ExportSummaryDialog(QDialog):
             return
 
         self.output_path = file_path
+        self._plain_note = ""
 
         # Determine summarization method
         if self.ai_summary_radio.isChecked():
@@ -326,10 +327,12 @@ class ExportSummaryDialog(QDialog):
                 from src.ai.task_llm import no_model_message
                 from src.ai import task_model
                 llm = task_model.for_task("general")      # L.1: General, else the default
-                if llm is None:
-                    QMessageBox.warning(self, "No AI model", no_model_message())
-                    return
-                summarizer.set_llm_client(llm)
+                if llm is None:   # A.8: export in full, say so, never stop
+                    self._plain_note = ("No model is set up, so the text is exported in full, "
+                                        "without summaries.")
+                    summarizer = ProjectSummarizer(SummarizationMethod.NONE)
+                else:
+                    summarizer.set_llm_client(llm)
             except Exception as e:
                 QMessageBox.warning(
                     self,
@@ -384,6 +387,9 @@ class ExportSummaryDialog(QDialog):
                 f"<b>Method:</b> {result.summarization_method.value}<br/>",
                 f"<br/><b>Sections:</b>"
             ]
+            note = getattr(self, "_plain_note", "")
+            if note:
+                lines.insert(1, f"{note}<br/>")
             for section in result.sections:
                 summarized = " (summarized)" if section.summarized else ""
                 lines.append(f"• {section.title}: {section.word_count:,} words{summarized}")

@@ -365,16 +365,28 @@ def _local_model() -> Any:
     return task_llm._build_local_llm(local)
 
 
-def home_model() -> Any:
+def same_server(a: Any, b: Any) -> bool:
+    """A.4: two clients for the same model on the same server."""
+    if a is None or b is None:
+        return False
+    url_a = (getattr(a, "server_url", "") or "")
+    url_b = (getattr(b, "server_url", "") or "")
+    return bool(url_a) and isinstance(url_a, str) and isinstance(url_b, str) and \
+        url_a.rstrip("/") == url_b.rstrip("/") and \
+        (getattr(a, "model", "") or "") == (getattr(b, "model", "") or "")
+
+
+def home_model(exclude: Any = None) -> Any:
     """A model on this computer or the home network, or None: General chat /
     lookup's when it is one, else AI Settings' local model when local models
-    are on."""
+    are on. ``exclude``: a server that has just failed is never the answer
+    (A.4: it would stand in for itself)."""
     spec = _general_spec()
     if spec:
         try:
             from src.ai import task_llm
             llm = task_llm.build_llm_from_spec(spec, fallback=_local_model, task="general")
-            if llm is not None and not is_online(llm):
+            if llm is not None and not is_online(llm) and not same_server(llm, exclude):
                 return llm
         except Exception as e:
             print(f"[own machines] General's model not built: {e}")
@@ -466,12 +478,15 @@ def instead(online: str) -> Any:
     return HomeModel(name, spec, online)
 
 
-def stand_in(fallback: Any, lead: str = "") -> Tuple[Any, str]:
-    """A server's stand-in, never online (section 3 (d)): (the model to use,
-    the online model's name when one was passed over, else "")."""
-    if fallback is None or not is_online(fallback):
+def stand_in(fallback: Any, lead: str = "", exclude: Any = None) -> Tuple[Any, str]:
+    """A server's stand-in, never online (section 3 (d)) and never the
+    server that failed (``exclude``, A.4): (the model to use, the online
+    model's name when one was passed over, else "")."""
+    if fallback is not None and not is_online(fallback) and not same_server(fallback, exclude):
         return fallback, ""
-    return home_model(), name_of(fallback)
+    if fallback is None:
+        return None, ""
+    return home_model(exclude), (name_of(fallback) if is_online(fallback) else "")
 
 
 def before_sending(llm: Any) -> Any:

@@ -1098,15 +1098,14 @@ class CharacterWidget(QWidget):
             from src.ai.mlx_utils import can_use_mlx
 
             config = get_ai_config()
-            if config.is_ai_disabled():
-                QMessageBox.warning(self, "AI Disabled", "AI is disabled in settings.")
-                return
-
             # The Character generation model, else today's default (L.1)
-            from src.ai import task_model, default_models
-            llm_client = task_model.for_task("character", default_models.personality)
-            if llm_client is None:
-                QMessageBox.warning(self, "No AI", "No AI provider configured.")
+            from src.ai import task_model, default_models, plain_results
+            off = config.is_ai_disabled()
+            llm_client = None if off else task_model.for_task("character", default_models.personality)
+            if llm_client is None:   # A.8: a plain snapshot, not a stop
+                self._on_assessment_complete(plain_results.personality(
+                    self.character, content, ch.id, ch.number, self._snapshot_title(ch),
+                    "AI is switched off in Settings" if off else "none is set up"))
                 return
         except Exception as e:
             QMessageBox.warning(self, "Error", f"Failed to initialize AI:\n{e}")

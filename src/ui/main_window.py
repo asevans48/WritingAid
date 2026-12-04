@@ -1295,7 +1295,7 @@ If THIS beat genuinely needs a character / place / faction / culture / myth / et
 
 1. PREFER PHASE 1: ask the user in your questions ("Should I introduce a new neighbour as the witness, or is there an existing character I should pull in?"). Lookup tools first — confirm it isn't already in the project under a different name.
 
-2. PROPOSE A CREATION in Phase 2 ALONGSIDE the prose. Emit the matching ``<create_*>`` block at the END of your reply (after the prose, BEFORE the <writing_summary>). The user clicks Add or Skip; the engine creates the element and refreshes the project widgets. Use the same JSON schema the project's existing entries use (mirror what's in MAIN CHARACTERS / WORLDBUILDING blocks).
+2. PROPOSE A CREATION in Phase 2 ALONGSIDE the prose. Emit the matching ``<create_*>`` block at the END of your reply (after the prose, BEFORE the <writing_summary>). The app adds it at once and lists it under your reply, where the writer can Undo it. Use the same JSON schema the project's existing entries use (mirror what's in MAIN CHARACTERS / WORLDBUILDING blocks).
 
 Available creation tools:
 
@@ -1431,7 +1431,7 @@ Help the author design, refine, and connect worldbuilding elements:
 
 === PROPOSING NEW ELEMENTS ===
 
-When the discussion calls for a new worldbuilding element, emit the matching ``<create_*>`` block at the END of your reply (after your reasoning prose). The user clicks Add or Skip; the engine creates the element via the existing creation pipeline.
+When the discussion calls for a new worldbuilding element, emit the matching ``<create_*>`` block at the END of your reply (after your reasoning prose). The app adds it at once and lists it under your reply, where the writer can Undo it.
 
 Available creation tools (each takes a JSON body; see the EXISTING ELEMENTS for the schema your project uses — when in doubt, mirror what's already there):
 
@@ -2432,7 +2432,11 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
 
             # Check if AI is disabled
             if ai_config.is_ai_disabled():
-                self.error.emit("AI features are disabled. Enable them in Settings > AI Settings.")
+                from src.ai import plain_chat   # A.8: an answer from the project, not only "disabled"
+                if self.mode == "writer":
+                    self.error.emit("AI is switched off in Settings, so nothing is written. " + plain_chat.HELP)
+                else:
+                    self.finished.emit(plain_chat.answer(self.message, self.context.get('_project'), plain_chat.why_none(True)), "")
                 return
 
             # Per-task model routing. Writer-mode chat (the model is
@@ -2473,11 +2477,16 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                 llm = default_models.chat(settings, ai_config)
             if llm is None:
                 default_provider = settings.get("default_llm", "claude")
-                self.error.emit(f"No API key configured for {default_provider}. Please add your API key in Settings > AI Settings, or enable local models.")
+                from src.ai import plain_chat   # A.8: rule 1, an answer from the project with no model
+                if self.mode == "writer":
+                    self.error.emit(f"No model is set up (no key for {default_provider}, and no local model), so nothing is written. Choose one in Settings ▸ Models.")
+                else:
+                    self.finished.emit(plain_chat.answer(self.message, self.context.get('_project'), f"no key for {default_provider}, and no local model"), "")
                 return
 
             # Build system prompt based on mode
             system_prompt = self.SYSTEM_PROMPTS.get(self.mode, self.SYSTEM_PROMPTS["general"])
+            from src.ai import adapter, prompt_bank; self.plan = adapter.plan(_task, llm=llm, message=self.message); system_prompt = prompt_bank.chat_system(self.mode, self.plan.tier, self.context.get('writer_output_mode') or "", self.message) or system_prompt   # A.6: the prompt for the model's tier; A.9: a small model's tags only when asked
 
             # Writer mode now uses dedicated JSON-only prompts that
             # share the same Phase-1-questions / Phase-2-output
@@ -2488,7 +2497,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             #     beat's prose + writing_summary per reply)
             # Both prompts force the model to declare its phase via
             # JSON so questions never leak into the deliverable.
-            if self.mode == "writer":
+            if self.mode == "writer" and not prompt_bank.jobs():   # A.6: the bank gives these now
                 wmode = self.context.get('writer_output_mode')
                 if wmode == "outline":
                     system_prompt = OUTLINE_SYSTEM_PROMPT
@@ -2533,6 +2542,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             # writer still gets manuscript anchors via _build_context_prompt
             # — chapter content + previous-chapter ending are kept).
             from src.ai import chat_room; self._room = chat_room.scale(llm, int(settings.get("max_tokens", 2000) or 2000))   # A.2: a larger model, more context
+            from src.ai import context_plan; self._room = context_plan.room_scale(self.plan.tier, self._room)   # A.7: a small model, its share
             context_prompt = self._build_context_prompt()
             if context_prompt:
                 system_prompt += f"\n\n{'='*60}\nPROJECT CONTEXT:\n{'='*60}\n{context_prompt}"
@@ -2592,9 +2602,10 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             uses_lookups, reading = chat_room.tools_for(self.message, self.mode, getattr(self, "_room", 1.0))   # A.2: the tools this message needs
             from src.ai import web_research; web = web_research.wanted(self.message); uses_lookups = uses_lookups or web; web_research.forget_pages()   # A.3: a page given, or research asked for
             if uses_lookups:
+                from src.ai import tool_registry as _tr   # A.5: the documentation at the model's tier
                 system_prompt = (
                     f"{system_prompt}\n\n{'='*60}\n"
-                    f"{LOOKUP_TOOLS_PROMPT_BLOCK}")
+                    f"{_tr.doc(_tr.names('lookups'), self.plan.tier, 'LOOKUP TOOLS', full_block=LOOKUP_TOOLS_PROMPT_BLOCK)}")
             if reading:
                 system_prompt = f"{system_prompt}\n\n{'='*60}\n{chat_room.reading_block(llm, effective_max_tokens)}"   # A.2
             if web:
@@ -2604,7 +2615,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             # ``<edit_last_insertion>`` when the user asks to revise
             # something it previously wrote (instead of just writing
             # a new version inline that the engine can't track).
-            if self.mode in ("writer", "chapter_focus"):
+            if self.mode == "chapter_focus":   # A.5: Write mode's reply path never read the tag
                 from src.ai.edit_insertion_tool import (
                     EDIT_INSERTION_PROMPT_BLOCK as _EIPB)
                 system_prompt = (
@@ -2616,6 +2627,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                 system_prompt = (
                     f"{system_prompt}\n\n{'='*60}\n{ACTIONS_PROMPT_BLOCK}")
 
+            from src.ai import house_rules; system_prompt = f"{system_prompt}\n\n{'='*60}\n{house_rules.block('writer' if self.mode == 'writer' else 'chat', self.plan.tier, self.context.get('_project'))}"   # A.6: the house rules
             history = self.context.get('conversation_history') or []
             from src.ai import chat_fit; system_prompt, history = chat_fit.fit_history(llm, self.message, system_prompt, history, effective_max_tokens, "assistant")   # L.7
             if uses_lookups:
@@ -2632,7 +2644,10 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     max_lookup_rounds=chat_room.rounds(getattr(self, "_room", 1.0), reading or web),   # A.2, A.3
                     continue_if_truncated=effective_continue,
                     fit=lambda p, h: chat_fit.fit_history(llm, p, system_prompt, h, effective_max_tokens, "assistant")[1],   # A.2: compact as reading grows
+                    tier=self.plan.tier, result_chars=2 * chat_room.part_chars(llm, effective_max_tokens),   # A.5: the caps
                 )
+                self.read_web = any(c.get("tool") in ("web_search", "fetch_page") for r in _lookup_log for c in (r.get("calls") or []))   # A.5: changes after a web page are asked first
+                self.lookup_log = _lookup_log   # A.7: what the reply read, for its checks
             else:
                 response = llm.generate_text(
                     prompt=self.message,
@@ -2643,10 +2658,23 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     continue_if_truncated=effective_continue,
                 )
 
+            from src.ai import adapter   # A.4: a model's failure is never a reply, nor prose in the chapter
+            if adapter.llm_failed(response):
+                self.error.emit(adapter.failure_words(response))
+                return
             self.finished.emit(response, system_prompt)
 
         except Exception as e:
             self.error.emit(f"Error: {str(e)}")
+
+
+from src.ai import model_tier as _mt, prompt_bank as _pb   # A.6: the chat's prompts in the bank
+for _mode, _text in ChatWorker.SYSTEM_PROMPTS.items():
+    _pb.register(f"chat.{_mode}", _text,
+                 {_mt.SMALL: _pb.GENERAL_SMALL, _mt.MID: _pb.GENERAL_MID, _mt.LARGE: _text}
+                 if _mode == "general" else None)
+_pb.register("chat.writer.prose", WRITER_SYSTEM_PROMPT)
+_pb.register("chat.writer.outline", OUTLINE_SYSTEM_PROMPT)
 
 
 class LongFormWriterWorker(QThread):
@@ -2666,6 +2694,7 @@ class LongFormWriterWorker(QThread):
     # input for this beat so callers can persist (prompt, prose) as
     # training data.
     point_written = pyqtSignal(int, str, str, str)
+    plain = pyqtSignal(str)             # A.8: the reply with no model
 
     def __init__(
         self,
@@ -2701,10 +2730,9 @@ class LongFormWriterWorker(QThread):
         try:
             self.progress.emit("Building writing engine…")
             llm = self._build_llm()
-            if llm is None:
-                self.error.emit(
-                    "Long-form writing requires a configured LLM. "
-                    "Enable a model in Settings > AI Settings.")
+            if llm is None:   # A.8: the chapter's plan as an outline, said once
+                from src.ai import plain_results
+                self.plain.emit(plain_results.long_form_outline(self.chapter))
                 return
             agent = LongFormWriterAgent(
                 primary_llm=llm,
@@ -7697,6 +7725,7 @@ class MainWindow(QMainWindow):
         # mirrors what ChatWorker.run does before generation.
         system_prompt = ChatWorker.SYSTEM_PROMPTS.get(
             mode, ChatWorker.SYSTEM_PROMPTS.get("general", ""))
+        from src.ai import chat_preview; system_prompt = chat_preview.system(mode, ctx) or system_prompt   # A.6: the prompt that is sent
         if ctx_block:
             system_prompt = (
                 f"{system_prompt}\n\n{'='*60}\n"
@@ -8745,6 +8774,7 @@ class MainWindow(QMainWindow):
         """
         context = {}
         context['mode'] = mode
+        from src.ai import context_plan; _cp = context_plan.for_chat(mode, user_message)   # A.7: the amounts by the model's tier, what the message names first
         try:
             from src.ai.story_memory import prompt_block
             context['story_memory'] = prompt_block(self.current_project, user_message)
@@ -8863,7 +8893,7 @@ class MainWindow(QMainWindow):
         expand_kg = mode in ("plot", "chapter_focus", "writer")
         kg_hops = 2 if mode == "plot" else 1
         if user_message and self._rag_initialized:
-            rag_tokens = 1500 if mode == "general" else 1000
+            rag_tokens = _cp.count(1500 if mode == "general" else 1000)   # A.7
             rag_context = self._get_rag_context(
                 user_message, max_tokens=rag_tokens, project_only=True,
                 expand_neighbors=expand_kg, hops=kg_hops)
@@ -8920,7 +8950,7 @@ class MainWindow(QMainWindow):
                 rag_chars = self._rag_top_chunks_per_type(
                     user_message, source_types=['character'],
                     top_k=8, max_chars_per_chunk=500,
-                    max_total_chars=3000,
+                    max_total_chars=_cp.count(3000),
                     expand_neighbors=True, hops=2)
                 if rag_chars:
                     context['rag_focused_characters'] = rag_chars
@@ -8934,7 +8964,7 @@ class MainWindow(QMainWindow):
                 rag_world = self._rag_top_chunks_per_type(
                     user_message, source_types=world_types,
                     top_k=8, max_chars_per_chunk=500,
-                    max_total_chars=3500,
+                    max_total_chars=_cp.count(3500),
                     expand_neighbors=True, hops=2)
                 if rag_world:
                     context['rag_focused_worldbuilding'] = rag_world
@@ -8942,7 +8972,7 @@ class MainWindow(QMainWindow):
                 rag_subplots = self._rag_top_chunks_per_type(
                     user_message, source_types=['subplot'],
                     top_k=5, max_chars_per_chunk=400,
-                    max_total_chars=2000,
+                    max_total_chars=_cp.count(2000),
                     expand_neighbors=True, hops=2)
                 if rag_subplots:
                     context['rag_focused_subplots'] = rag_subplots
@@ -8952,7 +8982,7 @@ class MainWindow(QMainWindow):
                     source_types=['chapter_content',
                                   'chapter_key_point'],
                     top_k=5, max_chars_per_chunk=600,
-                    max_total_chars=3000)
+                    max_total_chars=_cp.count(3000))
                 if rag_chapters:
                     context['rag_focused_chapters'] = rag_chapters
             except Exception as e:
@@ -8998,8 +9028,8 @@ class MainWindow(QMainWindow):
             # Characters - include more detail for writer mode
             if hasattr(project, 'characters') and project.characters:
                 char_summaries = []
-                char_limit = 15 if is_chapter_focused else 10
-                for char in project.characters[:char_limit]:
+                char_limit = _cp.count(15 if is_chapter_focused else 10)   # A.7
+                for char in _cp.named_first(project.characters)[:char_limit]:
                     if is_chapter_focused:
                         # Include more character detail for writing
                         char_info = f"- {char.name} ({char.character_type})"
@@ -9034,7 +9064,7 @@ class MainWindow(QMainWindow):
             if hasattr(project, 'worldbuilding') and project.worldbuilding:
                 wb = project.worldbuilding
                 wb_parts = []
-                detail_limit = 500 if is_chapter_focused else 300
+                detail_limit = _cp.count(500 if is_chapter_focused else 300)
                 if wb.mythology:
                     wb_parts.append(f"Mythology: {wb.mythology[:detail_limit]}")
                 if wb.history:
@@ -9044,7 +9074,7 @@ class MainWindow(QMainWindow):
                 if wb.factions:
                     if is_chapter_focused:
                         faction_lines = []
-                        for f in wb.factions[:8]:
+                        for f in _cp.named_first(wb.factions)[:_cp.count(8)]:
                             desc = (f.description[:100]
                                     if hasattr(f, 'description')
                                        and f.description else '')
@@ -9063,7 +9093,7 @@ class MainWindow(QMainWindow):
                 if wb.places:
                     if is_chapter_focused:
                         place_lines = []
-                        for p in wb.places[:8]:
+                        for p in _cp.named_first(wb.places)[:_cp.count(8)]:
                             desc = (p.description[:100]
                                     if hasattr(p, 'description')
                                        and p.description else '')
@@ -9150,7 +9180,7 @@ class MainWindow(QMainWindow):
                     map_parts.append("FREYTAG PYRAMID:\n" + block)
                 if getattr(fp, 'events', None):
                     event_lines = []
-                    for e in fp.events[:25]:
+                    for e in fp.events[:_cp.count(25)]:
                         head = f"  - {e.title}"
                         if getattr(e, 'description', ''):
                             head += f": {e.description[:150]}"
@@ -9171,7 +9201,7 @@ class MainWindow(QMainWindow):
                 # carrying it, and up to 3 of its events so the AI
                 # can see *what's happening inside* the subplot.
                 sub_lines = []
-                for s in sp.subplots[:10]:
+                for s in sp.subplots[:_cp.count(10)]:
                     title = getattr(s, 'title', '') or '(untitled)'
                     status = getattr(s, 'status', '') or 'active'
                     head = f"  - {title}  (status: {status})"
@@ -9230,7 +9260,7 @@ class MainWindow(QMainWindow):
                     "plot):\n" + block)
             if getattr(sp, 'promises', None):
                 promise_lines = []
-                for p in sp.promises[:15]:
+                for p in sp.promises[:_cp.count(15)]:
                     ptype = getattr(p, 'promise_type', '') or '?'
                     title = getattr(p, 'title', '') or '(untitled)'
                     desc = getattr(p, 'description', '') or ''
@@ -9295,7 +9325,7 @@ class MainWindow(QMainWindow):
                 ranked = sorted(
                     sp.tensions,
                     key=lambda t: -int(getattr(t, 'intensity', 0)))
-                for t in ranked[:15]:
+                for t in ranked[:_cp.count(15)]:
                     ttype = getattr(t, 'tension_type', '') or '?'
                     title = getattr(t, 'title', '') or '(untitled)'
                     state = getattr(t, 'current_state', '') or '?'
@@ -9416,7 +9446,7 @@ class MainWindow(QMainWindow):
                         context['referenced_chapter'] = {
                             'title': ch.title,
                             'number': ch.number,
-                            'content': ch.content[:8000],
+                            'content': ch.content[:_cp.count(8000)],
                         }
                         break
 
@@ -9494,7 +9524,7 @@ class MainWindow(QMainWindow):
         if hasattr(project, 'manuscript') and project.manuscript and project.manuscript.chapters:
             all_chapters = project.manuscript.chapters
             chapter_list = []
-            for i, ch in enumerate(all_chapters[:20]):  # Limit to 20
+            for i, ch in enumerate(all_chapters[:_cp.count(20)]):  # A.7: by the tier (20 for mid)
                 word_count = len(ch.content.split()) if ch.content else 0
                 chapter_list.append(f"{i+1}. {ch.title} ({word_count} words)")
             context['all_chapters'] = "\n".join(chapter_list)
@@ -9521,7 +9551,7 @@ class MainWindow(QMainWindow):
                         prev_ch = project.manuscript.chapters[current_idx - 1]
                         if prev_ch.content:
                             # Last 500 chars of previous chapter
-                            context['previous_chapter_ending'] = prev_ch.content[-500:]
+                            context['previous_chapter_ending'] = prev_ch.content[-_cp.count(500):]
 
             # Story-so-far summary — a digested rundown of every prior
             # chapter so the writer + chapter-focus discussions have
@@ -9868,9 +9898,8 @@ class MainWindow(QMainWindow):
             chat_actions, response_wo_actions = extract_actions(response)
             # Check for and handle element creation blocks in general mode
             from src.ui import chat_reach_ui; chat_reach_ui.keep_typing(self)   # A.1: typing kept first
-            display_response, created_elements = self._parse_and_create_elements(
-                response_wo_actions)
-            action_notes, deferred_actions = self._apply_chat_actions(chat_actions)
+            from src.ui import reply_changes; display_response, created_elements, action_notes, deferred_actions = reply_changes.apply(self, response_wo_actions, chat_actions)   # A.5: asked first where needed, Undo for all
+            from src.ai import reply_checks; display_response = reply_checks.under(display_response, self.current_project, getattr(getattr(self, "_chat_worker", None), "lookup_log", None))   # A.7: the do-not-write list, chapters not read
             from src.ai import change_review; display_response = change_review.under(display_response, created_elements, action_notes)   # every change listed in the chat (2 Dec)
             # Quotes from the manuscript become "↗" links to the passage.
             # (History keeps the un-linked text.)
@@ -10272,6 +10301,9 @@ class MainWindow(QMainWindow):
         confirmation so the author can see at a glance which plot
         events the model claims to have covered).
         """
+        from src.ai import reply_checks   # A.7: Write mode's prose checked against the do-not-write list
+        for _note in reply_checks.notes(self.current_project, response):
+            self.chat_widget.add_message("Assistant", _note)
         insert_mode = getattr(self, '_pending_insert_mode', 'insert_at_cursor')
 
         # Get the current chapter editor
@@ -10307,8 +10339,7 @@ class MainWindow(QMainWindow):
         # Surface created element names in chat + refresh the relevant
         # UI tabs so the user sees the additions immediately.
         try:
-            cleaned_for_creates, created_elements = (
-                self._parse_and_create_elements(response))
+            from src.ui import reply_changes; cleaned_for_creates, created_elements, _notes, _later = reply_changes.apply(self, response, [])   # A.5: Undo for Write mode's additions too
             response = cleaned_for_creates
             if created_elements:
                 from src.ai import change_review   # the list of changes (2 Dec)
@@ -11225,6 +11256,8 @@ class MainWindow(QMainWindow):
             self._on_long_form_finished)
         self._long_form_worker.error.connect(
             self._on_long_form_error)
+        self._long_form_worker.plain.connect(lambda t: (
+            self.chat_widget.add_message("Assistant", t), setattr(self, "_long_form_state", {})))
         self._long_form_worker.start()
         self.statusBar().showMessage("Long-form writing: planning…", 5000)
 

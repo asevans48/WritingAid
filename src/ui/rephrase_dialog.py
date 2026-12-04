@@ -153,6 +153,21 @@ from src.ui import background  # noqa: E402
 _RUNNING_MOMENTS = background._RUNNING
 
 
+def _local_model_here(settings: dict, model_id: str) -> bool:
+    """A.8: the local model can answer: local models on, and its files on
+    this computer (or a folder of its own)."""
+    if not settings.get("enable_local_models", False) or not model_id:
+        return False
+    try:
+        from pathlib import Path
+        if Path(model_id).expanduser().is_dir():
+            return True
+        from src.data import model_sources
+        return model_sources.on_disk(model_id) == "yes"
+    except Exception:
+        return False
+
+
 class RephraseDialog(QDialog):
     """Dialog for rephrasing selected text with AI.
 
@@ -839,6 +854,18 @@ class RephraseDialog(QDialog):
                     project=self.project,
                     local_model_id=local_model_id
                 )
+            elif not _local_model_here(settings, local_model_id):
+                # A.8: no model chosen and the local model is not on this
+                # computer: the Python-library rewrite (it used to try to
+                # load a model that was never downloaded)
+                self.agent = RephrasingAgent(project=self.project, use_python_libraries=True)
+                self.cloud_radio.setEnabled(False)
+                self.local_radio.setEnabled(False)
+                self.cloud_radio.setVisible(False)
+                self.local_radio.setVisible(False)
+                self.python_mode_label.setText(
+                    "Using Python libraries: no model is set up (choose one in Settings ▸ Models)")
+                self.python_mode_label.setVisible(True)
             else:
                 # No API key - will need to use local model
                 self.agent = RephrasingAgent(

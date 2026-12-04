@@ -156,25 +156,20 @@ def extract_lookup_calls(response: str) -> List[Dict[str, Any]]:
     Order is preserved (tools are dispatched in the order the model
     emitted them, which may matter for downstream summarisation).
     """
-    calls: List[Tuple[int, Dict[str, Any]]] = []
-    for tool, rx in _LOOKUP_RX.items():
-        for m in rx.finditer(response):
-            params = _safe_json_loads(m.group(1))
-            calls.append((m.start(), {
-                "tool": tool,
-                "params": params,
-                "raw": m.group(0),
-            }))
-    calls.sort(key=lambda x: x[0])
-    return [c for _, c in calls]
+    from src.ai import tool_registry       # A.5: one forgiving reading of every tag
+    return tool_registry.find_calls(response or "", _LOOKUP_TAGS)[0]
+
+
+def broken_lookup_calls(response: str) -> List[Any]:
+    """The lookup tags in a reply that could not be read (A.5)."""
+    from src.ai import tool_registry
+    return tool_registry.find_calls(response or "", _LOOKUP_TAGS)[1]
 
 
 def strip_lookup_calls(response: str) -> str:
     """Remove every lookup tag from a response (for chat display)."""
-    out = response
-    for rx in _LOOKUP_RX.values():
-        out = rx.sub("", out)
-    return out.strip()
+    from src.ai import tool_registry       # A.5: empty and self-closing tags too
+    return tool_registry.strip_calls(response or "", _LOOKUP_TAGS).strip()
 
 
 # ── Per-tool handlers ────────────────────────────────────────────────
@@ -396,7 +391,8 @@ def _handle_lookup_worldbuilding(params: Dict[str, Any],
             out.append(_truncate(desc, 600))
         # Pull other useful per-type fields
         extras = []
-        for attr in ("type", "leader", "size", "ideology", "secret",
+        for attr in ("type", "leader", "size", "ideology",
+                     *(() if _real_people() else ("secret",)),   # A.5: never in a true story
                      "rituals", "beliefs", "architecture",
                      "language", "customs", "taboos",
                      "principles", "limits", "cost",
@@ -713,6 +709,45 @@ from src.ai.web_research import HANDLERS as _WEB   # noqa: E402  (A.3)
 _HANDLERS.update(_WEB)
 
 
+# ── A.5: every tool in the registry (its documentation by tier) ──────────
+
+def _register_tools() -> None:
+    from src.ai.tool_registry import Tool, register
+    rows = [
+        ("lookup_character", {"name": "Marcus"}, "a character's full profile", "lookups"),
+        ("lookup_subplot", {"title": "the loyalty arc"}, "a subplot, its status and arc",
+         "lookups"),
+        ("lookup_worldbuilding", {"category": "places", "query": "north temple"},
+         "the project's own world elements of a category (query optional)", "lookups"),
+        ("lookup_plot_event", {"title": "the betrayal"}, "a plot beat: stage, intensity, "
+         "characters, outcome", "lookups"),
+        ("lookup_chapter", {"ref": "Ch3"}, "a chapter's synopsis, plan, opening and closing",
+         "lookups"),
+        ("lookup_tension", {"title": "loyalty vs duty"}, "a tension: state, stakes, who",
+         "lookups"),
+        ("lookup_theme", {"title": "redemption"}, "a theme: statement, motifs, who carries it",
+         "lookups"),
+        ("search_project", {"query": "forge of frost"}, "search the project's own material",
+         "lookups"),
+        ("lookup_encyclopedia", {"query": "medieval forge layout"},
+         "real-world reference (never story facts)", "lookups"),
+        ("manuscript_map", {}, "every chapter: number, title, words, one line", "reading"),
+        ("read_chapter", {"ref": "3", "part": 1}, "a chapter's full text, one part at a time",
+         "reading"),
+        ("find_in_manuscript", {"query": "the brass key"}, "every place the words appear",
+         "reading"),
+        ("web_search", {"query": "Victorian lighthouse keepers"},
+         "Wikipedia's best matches with their addresses", "web"),
+        ("fetch_page", {"url": "https://…"}, "a public page's text, in parts", "web"),
+    ]
+    for name, example, short, group in rows:
+        register(Tool(name=name, example=example, short=short,
+                      handler=_HANDLERS.get(name), reads_only=True, group=group))
+
+
+_register_tools()
+
+
 # ── Dispatcher ───────────────────────────────────────────────────────
 
 
@@ -729,6 +764,8 @@ def dispatch_lookups(
     always concatenate results into the LOOKUP RESULTS block.
     """
     out: List[Dict[str, Any]] = []
+    from src.ai import privacy                  # A.5: private values never sent
+    private = privacy.terms(project)
     for call in calls:
         tool = call.get("tool", "")
         params = call.get("params", {}) or {}
@@ -740,6 +777,8 @@ def dispatch_lookups(
                 result = handler(params, project, rag_search) or "(empty result)"
             except Exception as e:  # pragma: no cover — defensive
                 result = f"({tool} failed: {e})"
+        if private:
+            result = privacy.redact(result, private)
         out.append({"tool": tool, "params": params, "result": result})
     return out
 
@@ -815,10 +854,54 @@ There are TWO distinct sources, and the tools are split so you can never confuse
 
 PROTOCOL:
 - Use lookups BEFORE you write. Reach for project tools whenever you'd otherwise guess at a name, ritual, location detail, character voice, or how a subplot is supposed to land. Reach for the encyclopedia tool when you want a real-world parallel to ground the prose.
-- Emit a batch in one reply — the engine dispatches them in parallel and feeds all results back at once.
+- Emit a batch in one reply — the engine runs them in order and feeds all results back at once.
 - After receiving results, either emit MORE lookups or produce your final response (the prose, the answer, etc.). Each results block says how many rounds are left (2 in all, more when you have the reading tools).
 - When the rounds run out the engine forces the final response. Don't stack lookup rounds when you already have what you need.
 - The lookup tags themselves are stripped before display, so they don't leak into the chat or the manuscript."""
+
+
+def _key(call: Dict[str, Any]) -> str:
+    return call.get("tool", "") + json.dumps(call.get("params") or {}, sort_keys=True,
+                                             ensure_ascii=False)
+
+
+def _run_round(calls: List[Dict[str, Any]], project: Any, rag_search: Any, tier: str,
+               result_chars: int, seen: Dict[str, int], round_no: int) -> List[Dict[str, Any]]:
+    """A.5: one round's calls, kept to the caps: at most so many calls for
+    the model's tier, a call made before answered from its first result,
+    and the round's results no longer than ``result_chars`` in all."""
+    from src.ai.tool_registry import calls_per_round
+    limit = calls_per_round(tier) if tier else len(calls)
+    out: List[Dict[str, Any]] = []
+    fresh = []
+    for i, call in enumerate(calls):
+        key = _key(call)
+        if i >= limit:
+            out.append(dict(call, result=f"(not run: at most {limit} tools a round; ask for it "
+                                         "again next round if you still need it)"))
+        elif key in seen:
+            out.append(dict(call, result=f"(the same as in round {seen[key]}: use that result)"))
+        else:
+            seen[key] = round_no
+            fresh.append(call)
+            out.append(None)
+    ran = iter(dispatch_lookups(fresh, project, rag_search))
+    used = 0
+    final: List[Dict[str, Any]] = []
+    for call, slot in zip(calls, out):
+        r = slot if slot is not None else next(ran)
+        text = str(r.get("result", ""))
+        if result_chars and slot is None:
+            if used + len(text) > result_chars:
+                room = max(0, result_chars - used)
+                text = (text[:room] + "\n(cut: this round's results reached the room; ask "
+                        "for the rest next round)") if room > 400 else (
+                    "(not sent: this round's results reached the room; ask for it again "
+                    "next round)")
+            used += len(text)
+        final.append({"tool": r.get("tool", call.get("tool")), "params": r.get("params",
+                     call.get("params", {})), "result": text})
+    return final
 
 
 def run_with_lookups(
@@ -834,6 +917,8 @@ def run_with_lookups(
     continue_if_truncated: bool = False,
     progress_cb: Optional[Callable[[str], None]] = None,
     fit: Optional[Callable[[str, List[Dict[str, str]]], List[Dict[str, str]]]] = None,
+    tier: str = "",
+    result_chars: int = 0,
 ) -> Tuple[str, List[Dict[str, Any]]]:
     """Pre-flight lookup loop wrapper around ``llm.generate_text``.
 
@@ -849,6 +934,8 @@ def run_with_lookups(
     history = list(conversation_history or [])
     lookup_log: List[Dict[str, Any]] = []
     current_prompt = prompt
+    repaired = False                       # A.5: one chance to write a broken tag again
+    seen: Dict[str, int] = {}              # A.5: a call already run, and in which round
 
     # Meta-token sanitiser keeps Harmony / ChatML / Llama 3 / Mistral
     # leakage out of the lookup-tag parser. A model that's degrading
@@ -888,6 +975,10 @@ def run_with_lookups(
             conversation_history=history,
             continue_if_truncated=continue_if_truncated,
         )
+        from src.ai.adapter import llm_failed      # A.4: a failure is not parsed for tags
+        if llm_failed(raw_response):
+            lookup_log.append({"round": round_idx + 1, "failed": True})
+            return raw_response, lookup_log
         # Degeneration check on the RAW response — a model that's
         # leaked mostly meta-tokens (Harmony / ChatML / etc.) is in
         # a broken state and won't produce useful output by retrying.
@@ -911,6 +1002,17 @@ def run_with_lookups(
 
         # If we forced final OR no lookups were requested, return.
         calls = extract_lookup_calls(response)
+        if not calls and not is_final_round and not repaired:
+            broken = broken_lookup_calls(response)
+            if broken:                           # A.5: once, the model writes them again
+                repaired = True
+                from src.ai.tool_registry import repair_words
+                lookup_log.append({"round": round_idx + 1, "repair": [b.tool for b in broken]})
+                history.append({"role": "user", "content": current_prompt
+                                if round_idx == 0 else prompt_for_round})
+                history.append({"role": "assistant", "content": response})
+                current_prompt = repair_words(broken)
+                continue
         if is_final_round or not calls:
             # Strip any lookup tags that snuck through on the final
             # round so they never leak into prose / chat display.
@@ -921,7 +1023,8 @@ def run_with_lookups(
             progress_cb(
                 f"Round {round_idx + 1}: dispatching "
                 f"{len(calls)} lookup(s)…")
-        results = dispatch_lookups(calls, project, rag_search)
+        results = _run_round(calls, project, rag_search, tier, result_chars, seen,
+                             round_idx + 1)
         lookup_log.append({
             "round": round_idx + 1,
             "calls": calls,

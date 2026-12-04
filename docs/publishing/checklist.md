@@ -542,7 +542,107 @@ the dark theme at the next start.
     says which screen kept its last state, and the console gives the
     file and line: please send me that line.
 
-Tests: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+- **Round 141** (2 December): **A.4, the tiers and the adapter's frame.**
+  - The app now knows five tiers of model: none, small, mid, large,
+    frontier. You can set a model's tier yourself in Settings ▸ Models
+    (Tier, beside its limits); Automatic works it out.
+  - **No prompt or reply changes yet:** that is A.5 to A.7. A test proves
+    the same request sends the same prompt on every tier.
+  - Disable all AI now holds on every route, even a task's own setting.
+  - A model's failure is said as a failure, never shown as the chat's
+    answer or written into a chapter.
+  - **Found and fixed:**
+    - when General chat's server did not answer, that same server was
+      chosen to stand in for itself;
+    - the launcher's Settings did not save a model's limits.
+
+- **Round 142** (3 December): **A.5, safe changes and the tool
+  registry.**
+  - Every change a chat reply makes now has one Undo under the reply.
+  - The chat asks first, in one question with Cancel the default, before:
+    - a merge;
+    - deleting a plot event;
+    - rebuilding a chapter's outline;
+    - changing more than one field;
+    - any change after it read a web page.
+  - A block it could not read is listed as not done, instead of the reply
+    saying it was added.
+  - The chat's tools are in one registry:
+    - a small model gets a fifth of the old tool documentation;
+    - tags written a little wrong are read anyway;
+    - a broken one is asked for once more;
+    - calls, repeats and result size are capped.
+  - Private values (sources' details, off-the-record names, readers'
+    names) are taken out of what the tools send, in code. A web search
+    holding one is refused.
+
+- **Round 143** (3 December): **A.6, prompts by tier and house rules.**
+  - A small model now gets a general chat prompt of about 3,000
+    characters instead of 23,600, and a mid model about 6,000. Large
+    and frontier models get the prompt as before.
+  - Every chat request, and the Rephrase window, now ends with house
+    rules:
+    - do not invent;
+    - private details never repeated;
+    - your spelling (British or American, or older spellings kept);
+    - your do-not-write list;
+    - the manuscript kind's words;
+    - quote exactly;
+    - keep your voice.
+  - The context preview now shows the prompt that is actually sent.
+
+- **Round 144** (3 December): **A.7, the right amount for each model.**
+  - The chat's context now follows the model's tier: a mid model gets
+    exactly what it did, a small model half, a large one twice, a
+    frontier model three times. What your message names (a character, a
+    place) comes first.
+  - The critique reads the whole chapter on a large or frontier model,
+    instead of the first 2,500 words.
+  - Under each reply, a note when it uses a word on your do-not-write
+    list, or cites a chapter it did not read.
+- **Round 145** (3 December): **A.8, everything works with no model.**
+  - With no model, or with AI switched off, the chat answers from the
+    project: "chapter 3", a character's or place's name, "find …",
+    "chapters". Each answer says it comes from the project, not a model.
+  - Assess from Writing makes a snapshot from the chapter's text and
+    your notes; the export summary exports the text in full; the
+    planner's outline from the text puts a beat where each part begins;
+    the long-form writer shows the chapter's plan and writes nothing;
+    Rephrase uses its Python
+    rewrite. Each says no model made it.
+  - With only a model on this computer and no online key, the planner,
+    Plot's assistant and Rephrase now use that model instead of saying
+    no AI is set up.
+- **Round 146** (3 December): **A.9, the chat's prompts measured.**
+  - Five requests, three times each, on a made-up project, with the new
+    prompts against the old on three models: Qwen 2.5 7B and Gemma 4
+    26B on this computer, and your server's model. No frontier model.
+  - The new prompts are kept on all three. Small model: rules kept 15
+    of 15 against 13, in 3.8 seconds a reply against 12.9. Mid: 14
+    against 11. Your server: 15 and 15, with fewer lookup rounds.
+  - What the figures changed: a small model is given the "add to the
+    project" tags only when you ask to add, keep or change something
+    (with them it added a plot event to every scene it wrote); a new
+    house rule, add nothing unasked; a WRITING line in the small and
+    mid prompts; a tag written without its ">" is now read.
+  - Not measured yet: Rephrase, critique and Write mode.
+- **Round 147** (3 December): **A.9 (b), Rephrase, Write mode and the
+  passage critique measured**, as you answered.
+  - Each was run with and without the house rules, on the same made-up
+    project and the same three models (your server both as mid and as
+    large): 36 requests a model. No frontier model.
+  - Kept on every model and task. For example, Write mode on Gemma 4
+    26B: 12 of 12 against 11; the passage critique on your server as
+    mid: 12 against 11. On the server as large, Rephrase twice gave back
+    an "active voice" option unchanged with the rules. Five more runs
+    showed the old prompt does the same (3 times against 2), so it is
+    the request, not the rules.
+  - What it changed: the passage critique (the Improve window on a
+    selected passage) now sends its house rules. They were written in A.6 but
+    never sent.
+  - Not measured: the chapter Critique reports (section 3 asks).
+
+Tests: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
 N.7's Outcome). Before: 4,629 after round 108.
@@ -961,6 +1061,48 @@ the two lists now happen on the one Models page.)
       research: it says web research is off for this project.
 - [ ] (Round 139) Ask the chat to create a character and change a
       faction: "Changes made (2)" under the reply, one line each.
+- [ ] (Round 144) Add "suddenly" to Prose Profile ▸ Do not write; ask
+      the chat for a sentence with it: the note under the reply names it.
+- [ ] (Round 144) With your server's 120B model for Critique, run a
+      critique on a long chapter: the report speaks to its end, not only
+      its first 2,500 words.
+- [ ] (Round 146) With a small local model for general chat, ask it to
+      "write two lines where the lamp fails": it writes them, and
+      nothing is added to the project. Then "add a character: Ilse, a
+      pilot": it is added, with Undo.
+- [ ] (Round 147) With British spelling and a do-not-write list set,
+      open Improve on a selected passage: the critique quotes the passage word
+      for word, and its rewrites keep your spelling and avoid the list.
+- [ ] (Round 145) Tick Disable all AI in Settings, then ask the chat
+      "chapter 2", a character's name, and find "a phrase you used":
+      each answer comes from the project and says no model is answering.
+- [ ] (Round 145) Still with AI off: Characters ▸ Assess from Writing on
+      a chapter. A snapshot appears, marked made without a model, with
+      the traits you listed that the text names near the character.
+- [ ] (Round 145) Still with AI off: the long-form writer on a planned
+      chapter shows the plan in the chat and the chapter is unchanged.
+- [ ] (Round 143) With a small local model chosen for general chat, ask
+      it to add a place: it still uses the tag (the shorter prompt keeps
+      the tags), and the reply keeps to your spelling.
+- [ ] (Round 143) The chat's context preview in Write mode shows the
+      Write prompt that is sent (JSON beats), not the old one.
+- [ ] (Round 142) Ask the chat to add a character: it is added and
+      "Undo: all of this reply's changes" is under the reply; Undo takes
+      it away.
+- [ ] (Round 142) Ask the chat to merge two characters, or delete a plot
+      event: a question lists it first; Cancel leaves it, and the list
+      under the reply says "you said no".
+- [ ] (Round 142) Ask for research on a public page, then for a change:
+      every change is asked first.
+- [ ] (Round 141) Settings ▸ Models: choose a model; under its limits,
+      Tier: Automatic. Set Large, Save, reopen: Large. Set Automatic
+      again: gone. An online model shows Tier under its key.
+- [ ] (Round 141) Tick Disable all AI, Save, ask the chat something:
+      no model is called (Write's chat says there is no model).
+- [ ] (Round 141) With your server off and General chat set to it, ask
+      the chat: "The model did not answer: …", and the notice says why
+      no other model stood in (or the local model answers, if local
+      models are on).
 - [ ] (Round 140) Edit a character, remove another, Save: it saves, and
       reopening the project shows the edit and not the removed one. If
       the status line says "Kept the last state of …", note the file and
@@ -1255,6 +1397,57 @@ the two lists now happen on the one Models page.)
       (`src/ui/save_guard.py`, `tests/test_save_guard.py` (new);
       `src/ui/main_window.py` (call lines), `src/ui/characters_widget.py`;
       this file and the README).
+- [ ] Commit round 141: A.4, the tiers and the adapter's frame
+      (`src/ai/model_tier.py`, `src/ai/adapter.py`,
+      `tests/test_adapter_tiers.py` (new); `src/ai/task_model.py`,
+      `src/ai/task_llm.py`, `src/ai/default_models.py`,
+      `src/ai/llm_client.py`, `src/ai/task_server.py`,
+      `src/ai/output_sanitizer.py`, `src/ai/own_machines.py`,
+      `src/ai/project_lookup.py`, `src/ai/mlx_utils.py`,
+      `src/ai/model_limits.py`, `src/ui/local_models_page.py`,
+      `src/ui/model_pages.py`, `src/ui/main_window.py` (call lines),
+      `tests/test_local_models_page.py`,
+      `tests/test_any_task_on_any_model.py`; the A.4 brief, this file and
+      the README).
+- [ ] Commit round 142: A.5, safe changes and the tool registry
+      (`src/ai/tool_registry.py`, `src/ai/privacy.py`,
+      `src/data/private_terms.py`, `src/ui/reply_changes.py`,
+      `tests/test_safe_changes.py` (new); `src/ai/project_lookup.py`,
+      `src/ai/web_research.py`, `src/ai/change_review.py`,
+      `src/ui/main_window.py` (call lines and two prompt sentences),
+      `tests/test_readers_comments.py`; the A.4 brief, this file and the
+      README).
+- [ ] Commit round 143: A.6, the prompt bank and house rules
+      (`src/ai/prompt_bank.py`, `src/ai/house_rules.py`,
+      `src/ai/chat_preview.py`, `tests/test_prompt_bank.py` (new);
+      `src/ui/main_window.py` (call lines), `src/ai/rephrasing_agent.py`
+      (one call line), `tests/test_adapter_tiers.py`,
+      `tests/test_chat_room.py`, `tests/test_shared_settings.py`; the A.4
+      brief, this file and the README).
+- [ ] Commit round 144: A.7, the context plan (`src/ai/context_plan.py`,
+      `src/ai/reply_checks.py`, `tests/test_context_plan.py` (new);
+      `src/ui/main_window.py` (call lines), `src/ai/chat_room.py`,
+      `src/ai/chapter_analysis_agent.py` (one call line); the A.4 brief,
+      this file and the README).
+- [ ] Commit round 145: A.8, with no model (`src/ai/plain_chat.py`,
+      `src/ai/plain_results.py`, `tests/test_no_model.py` (new);
+      `src/ui/main_window.py` (call lines), `src/ui/characters_widget.py`,
+      `src/ui/chapter_planner_widget.py` (call lines),
+      `src/ui/export_summary_dialog.py`, `src/ui/rephrase_dialog.py`,
+      `src/ai/default_models.py`,
+      `tests/test_any_task_on_any_model.py`; the A.4 brief, this file and
+      the README).
+- [ ] Commit round 146: A.9, measured (`scripts/measure_tiers.py`,
+      `docs/publishing/tier_runs/` (new); `src/ai/prompt_bank.py`,
+      `src/ai/house_rules.py`, `src/ui/reply_changes.py`,
+      `src/ui/main_window.py` (one call line), `tests/test_prompt_bank.py`,
+      `tests/test_safe_changes.py`, `tests/test_adapter_tiers.py`; the A.4
+      brief, this file and the README).
+- [ ] Commit round 147: A.9 (b), measured (`scripts/measure_tasks.py`
+      and its runs in `docs/publishing/tier_runs/` (new);
+      `src/ai/passage_critique.py` (one call line),
+      `tests/test_prompt_bank.py`; the A.4 brief, this file and the
+      README).
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -1701,6 +1894,41 @@ is ticked for you; untick or rewrite any answer you disagree with.
       first.
       *Answered 2 Dec: yes, one run, the cost said first.*
 
+- [ ] **A.5 (b): the Video Studio's slide agent** changes a slide deck
+      (adds, removes, moves slides and cards) with no Undo, and removing
+      does not ask. It is outside the chat, so A.5 left it. Recommended:
+      give it the same one Undo per reply, and a question before removing
+      a slide, in a small piece.
+
+- [ ] **A.6 (b): the drifted prompt copies.** The Plot tab's own chat
+      prompt (13,800 characters) and the chat's plot mode (6,500) were
+      written separately; so were four rephrase prompts. A.6 registered
+      them, not merged them, because merging changes what those screens
+      do. Recommended: merge each pair after A.9 has measured both on
+      your server.
+
+- [ ] **A.9 (b): measure Rephrase, critique and Write mode the same
+      way.** Their house rules went live in A.6 unmeasured. A run is
+      about 30 requests a model, one model at a time, on the made-up
+      project. Recommended: yes, on the same three models, before the
+      next change to those prompts.
+      *Answered 3 Dec: yes, as recommended.*
+- [ ] **A.9 (c): a small model's tags only when asked.** A message
+      giving a name and details without a word like "add" or "keep"
+      ("Ilse is the pilot, she distrusts Penhale") now gets no tags on
+      a small model, so nothing is added. Recommended: keep it. The 7B
+      model added unasked entries otherwise, and "add Ilse" still
+      works.
+      *Answered 3 Dec: keep it, as recommended.*
+- [ ] **A.9 (d): the chapter Critique reports and the house rules.**
+      The reports (Revise ▸ Critique) get the editing standards but not
+      the house rules. A.9 (b) found that the passage critique was in
+      the same state: its rules were written but never sent. Measured,
+      sending them cost nothing on any model, so they are sent now.
+      Recommended: send the reports the same rules after one
+      measurement on a long made-up chapter. That run would also check
+      A.7's whole-chapter reading on your server.
+
 ## 4. For every piece from here on
 
 **The routine**
@@ -1789,12 +2017,12 @@ for any of them.
 - [x] [N.18](pieces/171-N.18-one-models-page-in-both-settings-windows.md) One Models page, in both Settings windows (asked for 2 Dec) — built 2 Dec (round 132), for review
 - [x] [A.2](pieces/172-A.2-large-models-read-the-whole-manuscript.md) Large models read the whole manuscript (asked for 2 Dec) — built 2 Dec (round 137), for review
 - [x] [A.3](pieces/173-A.3-web-research-from-the-chat.md) Web research from the chat, and the list of changes (asked for 2 Dec) — built 2 Dec (rounds 138, 139), for review
-- [ ] [A.4](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Tiers and the adapter's frame — planned 2 Dec, the next piece
-- [ ] [A.5](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The tool registry and safe changes — planned 2 Dec
-- [ ] [A.6](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The prompt bank and house rules — planned 2 Dec
-- [ ] [A.7](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The context plan — planned 2 Dec
-- [ ] [A.8](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) With no model — planned 2 Dec
-- [ ] [A.9](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Measured on each tier — planned 2 Dec
+- [x] [A.4](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Tiers and the adapter's frame — built 2 Dec (round 141), for review
+- [x] [A.5](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The tool registry and safe changes — built 3 Dec (round 142), for review
+- [x] [A.6](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The prompt bank and house rules — built 3 Dec (round 143), for review
+- [x] [A.7](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The context plan — built 3 Dec (round 144), for review
+- [x] [A.8](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) With no model — built 3 Dec (round 145), for review
+- [x] [A.9](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Measured on each tier — the general chat measured 3 Dec (round 146); Rephrase, Write mode and the passage critique 3 Dec (round 147), for review
 
 ## 6. Finished when
 

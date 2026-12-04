@@ -741,6 +741,7 @@ For each option, briefly explain what makes it different from the original."""
         self._mlx_model = None
         self._mlx_tokenizer = None
         self._mlx_model_id = None
+        from src.ai import house_rules; self.REPHRASE_SYSTEM = house_rules.with_rules(type(self).REPHRASE_SYSTEM, "rephrase", house_rules.tier_for(llm_client, use_local_model), project)   # A.6
 
     def _get_huggingface_token(self) -> Optional[str]:
         """Get HuggingFace token from secure storage, config, or environment.

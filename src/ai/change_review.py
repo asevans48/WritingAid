@@ -27,7 +27,7 @@ import re
 from typing import Iterable, List, Sequence, Tuple
 
 UNCHANGED = re.compile(r"nothing was changed|nothing to change|i can't|no chapter is open|"
-                       r"not found|could not|couldn't|was not changed|: no, kept", re.IGNORECASE)
+                       r"not found|could not|couldn't|was not changed|: no, kept|you said no", re.IGNORECASE)
 
 
 def _kind(kind: str) -> Tuple[str, str]:

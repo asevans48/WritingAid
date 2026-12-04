@@ -521,6 +521,37 @@ def save(key: str, context: int = 0, input: int = 0, output: int = 0,   # noqa: 
         return False
 
 
+def set_tier(key: str, tier: str) -> bool:
+    """Keep the writer's tier for a model (A.4): small, mid, large or
+    frontier; "" (Automatic) takes the choice away. Written only when the
+    writer sets one; the rest of the model's entry is kept."""
+    if not key:
+        return False
+    tier = (tier or "").strip().lower()
+    try:
+        from src.ai.model_tier import CHOOSABLE
+        if tier and tier not in CHOOSABLE:
+            return False
+        cfg = _config()
+        every = copy.deepcopy(_all())
+        entry = dict(every.get(key) or {}) if isinstance(every.get(key), dict) else {}
+        if (entry.get("tier") or "") == tier:
+            return True
+        if tier:
+            entry["tier"] = tier
+        else:
+            entry.pop("tier", None)
+        if entry:
+            every[key] = entry
+        else:
+            every.pop(key, None)
+        cfg.set(SETTING, every)
+        return True
+    except Exception as e:
+        print(f"[model limits] tier not saved: {type(e).__name__}")
+        return False
+
+
 def forget(key: str) -> bool:
     every = copy.deepcopy(_all())
     if key not in every:

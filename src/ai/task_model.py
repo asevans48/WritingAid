@@ -58,11 +58,9 @@ def _kind(task: str) -> str:
 
 
 def _ai_off() -> bool:
-    try:
-        from src.config.ai_config import get_ai_config
-        return bool(get_ai_config().is_ai_disabled())
-    except Exception:
-        return False
+    """Disable all AI (A.4: the one check, ``adapter.ai_off``)."""
+    from src.ai.adapter import ai_off
+    return ai_off()
 
 
 # ── The chosen model ─────────────────────────────────────────────────
@@ -80,6 +78,8 @@ def chosen(task: str, default: Optional[Callable[[], Any]] = None, *,
     over to (the task's next model; else the task's default chain).
     ``trained=False`` leaves a trained model to a caller that already
     reaches it its own way (the Assistant's chat, the Rephrase window)."""
+    if _ai_off():                                   # A.4: no route builds a model with AI off
+        return None
     from src.ai import task_llm
     if task == BOOK:
         return book_llm(include_default=False)
@@ -112,7 +112,7 @@ def for_task(task: str, default: Optional[Callable[[], Any]] = None, *,
     default model, built as it always was), else the task's usual default.
     ``unless_off``: None when AI is turned off in Settings (the places that
     checked that first still do)."""
-    if unless_off and _ai_off():
+    if _ai_off():                                   # A.4: always, not only ``unless_off``
         return None
     llm = chosen(task, default, trained=trained)
     if llm is not None:

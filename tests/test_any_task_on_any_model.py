@@ -393,7 +393,9 @@ def test_the_chat_with_every_task_empty_uses_todays_model(ai, built, qapp):
     assert built[0].args == _today_local(LOCAL)
     built.clear()
     ai(CLOUD, keys=())
-    assert "No API key configured for claude" in _chat("general")["error"]
+    out = _chat("general")                       # A.8: rule 1, an answer from the project
+    assert "error" not in out and "no key for claude" in out["reply"][0]
+    assert "Settings ▸ Models" in out["reply"][0]
 
 
 def test_the_chat_keeps_a_trained_model_its_old_way(ai, built, cfg, tmp_path, qapp):
@@ -409,8 +411,14 @@ def test_the_chat_keeps_a_trained_model_its_old_way(ai, built, cfg, tmp_path, qa
 def test_the_chat_with_the_server_silent_is_answered_by_the_stand_in(ai, built, cfg, notices,
                                                                      qapp):
     _set(cfg, "general", _closed_port())
-    assert "error" not in _chat("general")
+    out = _chat("general")
+    # A.4: the default model here is Claude, online, which never stands in
+    # (L.6), and the silent server never stands in for itself: the chat
+    # says the model did not answer, never shows the failure as its answer
+    assert out["error"].startswith("The model did not answer")
+    assert "reply" not in out
     assert built and "“General chat / lookup”" in notices[0]
+    assert "Claude (online) was not asked" in notices[0]
 
 
 # The Rephrase window's agent.
@@ -453,10 +461,21 @@ def test_the_rephrase_windows_agent_follows_writing(ai, built, server, cfg):
     assert ns.agent.llm.generate_text("x") == "Answer from the server."
 
 
-def test_the_rephrase_windows_agent_without_a_key_is_as_before(ai, built):
+def test_the_rephrase_windows_agent_without_a_key_is_as_before(ai, built, monkeypatch):
+    # A.8: no key and no local model on this computer: the Python-library
+    # rewrite (it used to try a local model that was never downloaded)
     ai(CLOUD, keys=())
     ns = _rephrase_agent()
-    assert ns.agent.llm is None and not ns.cloud_radio.enabled and ns.local_radio.checked
+    assert ns.agent.llm is None and ns.agent.use_python_libraries
+    assert not ns.cloud_radio.enabled and not ns.local_radio.enabled
+    # with local models on: the model on this computer (A.8: cloud_only
+    # falls back to it when there is no key)
+    from src.data import model_sources
+    monkeypatch.setattr(model_sources, "on_disk", lambda mid: "yes")
+    ai(dict(LOCAL, prefer_local_model=False), keys=())
+    ns = _rephrase_agent()
+    assert not ns.agent.use_python_libraries and ns.agent.llm is not None
+    assert ns.agent.llm.args["hf_config"]["model_id"] == LOCAL["local_model_id"]
 
 
 def test_the_rephrase_windows_speaker_detection_follows_writing(ai, built, server, cfg):

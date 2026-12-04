@@ -2885,7 +2885,12 @@ RULES:
         self._set_processing(True)
         extract = self._extract_response_only
 
-        def job() -> str:
+        def job() -> str:   # A.8: with no model's reply, the text's own parts
+            from src.ai import plain_results
+            got = model_job() or ""
+            return got if got.strip() else plain_results.scene_outline(text)
+
+        def model_job() -> str:
             if len(sections) == 1:
                 prompt = self._from_text_prompt(title, sections[0], merged_beats=False)
                 return extract(handler(prompt, "Auto") or "", prompt, prompt)
@@ -2909,7 +2914,9 @@ RULES:
             added = len(self._event_widgets)
             ok = (f"Outline built from {scope}: {added} beat"
                   f"{'s' if added != 1 else ''}. Review and adjust as needed."
-                  + (f" Stages not reached in the text: **{gaps}**." if gaps else ""))
+                  + (f" Stages not reached in the text: **{gaps}**." if gaps else "")
+                  + (" No model answered, so each beat is where a part of the text begins."
+                     if response and response.startswith("(Built without a model") else ""))
             self._finish_replacement(added, snapshot, ok,
                                      "Couldn't build an outline from the text.")
 

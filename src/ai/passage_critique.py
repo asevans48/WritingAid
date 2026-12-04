@@ -776,7 +776,13 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
     say = progress or (lambda _msg: None)
     say("Reading the passage against your story notes…")
     from src.ai.editorial_standards import with_standards
-    raw = llm.generate_text(build_prompt(ctx, focus), with_standards(SYSTEM_PROMPT),
+    system = with_standards(SYSTEM_PROMPT)
+    try:                                   # A.9 (b): the house rules, measured kept on each tier
+        from src.ai import house_rules
+        system = house_rules.with_rules(system, "passage", house_rules.tier_for(llm))
+    except Exception:
+        pass
+    raw = llm.generate_text(build_prompt(ctx, focus), system,
                             max_tokens=1800, temperature=0.7)
     result = parse_critique(raw)
     # Rewrites may reorder only what the critique found out of order.

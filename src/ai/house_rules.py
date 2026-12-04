@@ -1,0 +1,169 @@
+"""The house rules every model is given, by task and tier (piece A.6, 3 Dec).
+
+Before A.6 the only shared rules were ``editorial_standards`` (critique,
+the editorial letter, passage critique); "do not invent" was written 22
+times in different words, and no prompt carried the writer's spelling or
+their do-not-write list. Here each rule is written once, with:
+
+* the tasks it applies to (``"*"`` for every task);
+* a short wording (small and mid models) and a full one (large and
+  frontier);
+* where the app checks it in code, if it does (said in :data:`CHECKED`).
+
+:func:`block` gives the rules for one request; rules that need the
+project (the kind's words, the spelling, the do-not-write list) read it.
+A small model gets the short wording of the rules for its task only.
+
+No Qt here.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Callable, List, Optional, Tuple
+
+from src.ai import model_tier
+
+WRITING = ("chat", "writer", "rephrase", "long_form", "passage")
+JUDGING = ("critique", "tests", "passage")
+
+
+@dataclass
+class Rule:
+    name: str
+    tasks: Tuple[str, ...]                     # "*" for every task
+    short: str
+    full: str
+    needs: Optional[Callable[[Any], str]] = None   # the project's own words, or "" to leave it out
+
+
+def _kind_words(project: Any) -> str:
+    try:
+        from src.models import project_kind as pk
+        if project is None or pk.unchanged(project):
+            return ""
+        return (f"Call a chapter “{pk.word(project, 'chapter')}” and the manuscript "
+                f"“{pk.word(project, 'manuscript')}”, as this project does.")
+    except Exception:
+        return ""
+
+
+def _spelling(project: Any) -> str:
+    try:
+        from src.utils import spelling_varieties as sv
+        cur = sv.current()
+    except Exception:
+        return ""
+    if cur.get("british") and cur.get("period"):
+        return "Use British spelling; older spellings the writer uses are deliberate."
+    if cur.get("british"):
+        return "Use British spelling (colour, realise, travelled)."
+    if cur.get("period"):
+        return "Older spellings the writer uses are deliberate: keep them."
+    return "Use American spelling (color, realize, traveled), as the writer does."
+
+
+def _do_not_write(project: Any) -> str:
+    try:
+        from src.data import prose_extras
+        rules = prose_extras.rules(getattr(project, "prose_profile", None))
+    except Exception:
+        return ""
+    if not rules:
+        return ""
+    return "Never write these (the writer's do-not-write list): " + "; ".join(rules[:30]) + "."
+
+
+RULES: List[Rule] = [
+    Rule("no_inventing", ("*",),
+         "Do not invent story facts. If the project does not say, say so.",
+         "Do not invent story facts: names, events, relationships or details the project "
+         "does not hold. When the project does not say, say so plainly, or offer a "
+         "suggestion marked as yours."),
+    Rule("private", ("*",),
+         "Never repeat anything marked private or off the record.",
+         "Never repeat anything marked private or off the record, a source's contact "
+         "details, or a reader's name, in a reply, a search or anything written for "
+         "export."),
+    Rule("kind_words", ("*",), "", "", _kind_words),
+    Rule("spelling", WRITING, "", "", _spelling),
+    Rule("do_not_write", WRITING, "", "", _do_not_write),
+    Rule("quote_exactly", JUDGING + ("chat",),
+         "Quote the manuscript word for word, or not at all.",
+         "When you quote the manuscript, quote it word for word and say which chapter; "
+         "never paraphrase inside quotation marks."),
+    Rule("a_note_not_a_flag", JUDGING,
+         "Your judgement is a suggestion for the writer, not a ruling.",
+         "Your judgement is offered as a note for the writer to weigh, not a ruling: say "
+         "how sure you are when it matters."),
+    Rule("format", ("*",),
+         "Write any tag or format exactly as shown.",
+         "When the instructions give a tag or a format for your reply, write it exactly "
+         "as shown: the app reads it, and a tag written differently is not run."),
+    Rule("only_what_is_asked", ("chat",),   # A.9: small models added a plot event to every scene
+         "Add nothing to the project unless the writer asks you to add or keep it.",
+         "Add nothing to the project (no tag) unless the writer asks you to add, keep or "
+         "change something; a scene, a description or an answer adds nothing."),
+    Rule("the_writers_voice", WRITING,
+         "Keep the writer's voice, tense and point of view.",
+         "Keep the writer's voice, tense and point of view; match the Prose Profile's "
+         "targets; never lecture the writer about their own style unless asked."),
+]
+
+#: Rules the app also checks in code, after the reply.
+CHECKED = {"private": "privacy.redact on tool results; web searches refused",
+           "do_not_write": "prose_extras.broken on writing (A.7)",
+           "quote_exactly": "find_quote in the tests",
+           "format": "tool_registry and its repair round (A.5)"}
+
+
+def applies(rule: Rule, task: str) -> bool:
+    return "*" in rule.tasks or task in rule.tasks
+
+
+def lines(task: str, tier: str, project: Any = None) -> List[str]:
+    """The rules for one request, each as one line."""
+    if project is None:
+        try:
+            from src.models import project_kind as pk
+            project = pk.current()
+        except Exception:
+            project = None
+    small = tier in (model_tier.SMALL, model_tier.MID, model_tier.NONE, "")
+    out: List[str] = []
+    for r in RULES:
+        if not applies(r, task):
+            continue
+        if r.needs is not None:
+            words = r.needs(project)
+            if words:
+                out.append(words)
+            continue
+        text = r.short if small else r.full
+        if text:
+            out.append(text)
+    return out
+
+
+def block(task: str, tier: str, project: Any = None) -> str:
+    """The HOUSE RULES block for one request ("" when no rule applies)."""
+    got = lines(task, tier, project)
+    if not got:
+        return ""
+    return "=== HOUSE RULES ===\n" + "\n".join(f"- {line}" for line in got)
+
+
+def with_rules(prompt: str, task: str, tier: str, project: Any = None) -> str:
+    """``prompt`` with the house rules after it (once)."""
+    if "=== HOUSE RULES ===" in (prompt or ""):
+        return prompt
+    rules = block(task, tier, project)
+    return f"{prompt.rstrip()}\n\n{rules}" if rules else prompt
+
+
+def tier_for(llm: Any, on_device: bool = False) -> str:
+    """The tier for a feature that may run a model on this computer
+    without a client (the Rephrase window's own local model): small."""
+    if llm is not None:
+        return model_tier.tier_of(llm)
+    return model_tier.SMALL if on_device else model_tier.MID

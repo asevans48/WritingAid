@@ -17,6 +17,15 @@ import src.config.creativeos_config as cc
 from src.config import credential_manager, shared_settings
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _one_app():
+    """One QApplication for the whole file: a test that made its own and
+    dropped it left the next window test with none (it aborted)."""
+    from PyQt6.QtWidgets import QApplication
+    app = QApplication.instance() or QApplication([])
+    yield app
+
+
 @pytest.fixture
 def homes(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))

@@ -66,9 +66,28 @@ def _get(url: str) -> Tuple[str, str, bytes]:
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": AGENT,
                                                "Accept": "text/html,text/plain,application/json"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:          # noqa: S310 (checked above)
+    opener = urllib.request.build_opener(_CheckedRedirects())   # A.5: every hop checked first
+    with opener.open(req, timeout=TIMEOUT) as r:                 # noqa: S310 (checked above)
         body = r.read(MAX_BYTES + 1)
         return r.geturl(), r.headers.get("Content-Type", ""), body
+
+
+def _redirect_handler():
+    import urllib.request
+
+    class Checked(urllib.request.HTTPRedirectHandler):
+        """A redirect is followed only to a public address (A.5): before,
+        it was followed first and its end checked after."""
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            why = check_url(newurl)
+            if why:
+                raise ValueError(f"the page sent the request elsewhere: {why}")
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+    return Checked
+
+
+def _CheckedRedirects():                                           # noqa: N802
+    return _redirect_handler()()
 
 
 # ── Which addresses ──────────────────────────────────────────────────────
@@ -220,6 +239,10 @@ def handle_web_search(params: Dict[str, Any], project: Any,
     query = str(params.get("query") or params.get("q") or "").strip()
     if not query:
         return "(web_search: missing 'query')"
+    from src.ai import privacy                       # A.5: a private value never searched for
+    if privacy.carries(query, privacy.terms(project)):
+        return ("(web_search: not searched: the words hold something private to this project. "
+                "Search with general words only.)")
     url = SEARCH + "?" + urllib.parse.urlencode({
         "action": "query", "list": "search", "srsearch": query, "format": "json",
         "srlimit": RESULTS, "utf8": 1})

@@ -391,6 +391,10 @@ class ModelsPage:
         self.online_model = QComboBox()
         self.online_model.setEditable(True)
         form.addRow("Model:", self.online_model)
+        from src.ui.local_models_page import tier_box        # A.4: the writer's tier
+        self.online_tier = tier_box()
+        self.online_tier.currentIndexChanged.connect(self._tier_chosen)
+        form.addRow("Tier:", self.online_tier)
         self.key_edit.textEdited.connect(self._key_typed)
         self.online_model.currentTextChanged.connect(self._model_typed)
         dl.addWidget(self.online_box)
@@ -476,6 +480,12 @@ class ModelsPage:
             self.online_model.clear()
             self.online_model.addItems(self.c.online_models(entry["id"]))
             self.online_model.setCurrentText(self.c.online_model(entry["id"]))
+            from src.ai import model_tier
+            key = self._online_key()
+            pending = (getattr(self.host, "tier_edits", None) or {}).get(key)
+            want = pending if pending is not None else model_tier.chosen(key)
+            i = self.online_tier.findData(want)
+            self.online_tier.setCurrentIndex(i if i >= 0 else 0)
             self._binding = False
         self.remove_btn.setVisible(can_remove(entry))
         self.remove_btn.setText("Clear its key" if kind == "online" else "Remove")
@@ -484,6 +494,20 @@ class ModelsPage:
         e = self.chosen
         if e and e["kind"] == "online" and not self._binding:
             self.c.set_online_key(e["id"], text)
+
+    def _online_key(self) -> str:
+        from src.ai import model_limits
+        e = self.chosen
+        if not e or e["kind"] != "online":
+            return ""
+        return model_limits.online_key(e["id"], self.c.online_model(e["id"]))
+
+    def _tier_chosen(self, _i: int) -> None:
+        key = self._online_key()
+        if key and not self._binding:
+            if not isinstance(getattr(self.host, "tier_edits", None), dict):
+                self.host.tier_edits = {}
+            self.host.tier_edits[key] = self.online_tier.currentData() or ""
 
     def _model_typed(self, text: str) -> None:
         e = self.chosen
@@ -673,6 +697,8 @@ def build_launcher(dlg: Any, tabs: Any, cloud_tab: QWidget,
     tabs.currentChanged.connect(to_tab)
     try:
         dlg.finished.connect(lambda *_: controls.host.stop())    # no download left running
+        from src.ui import local_models_page                     # A.4: its limits and tiers kept on Save
+        dlg.accepted.connect(lambda: local_models_page.save(controls.host))
     except Exception:
         pass
     return page

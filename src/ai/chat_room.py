@@ -64,12 +64,12 @@ def scale(llm: Any, reply_tokens: int = 0) -> float:
 
 def grow(s: float, *budgets: int) -> Tuple[int, ...]:
     """Each budget times ``s`` (never smaller)."""
-    s = max(1.0, float(s or 1.0))
+    s = max(0.4, float(s or 1.0))                # A.7: a small model's share may be under 1
     return tuple(int(b * s) for b in budgets)
 
 
 def chars(base: int, s: float) -> int:
-    return int(base * max(1.0, float(s or 1.0)))
+    return int(base * max(0.4, float(s or 1.0)))
 
 
 def tools_for(message: str, mode: str, s: float) -> Tuple[bool, bool]:
