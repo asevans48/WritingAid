@@ -638,3 +638,39 @@ def guard() -> None:
 def build(name: str, project, folder: Path):
     """The window ``name``, built on the sample (not yet shown)."""
     return WINDOWS[name][1](project, folder)
+
+
+# Added by A.23b: the beat window, three sample versions of a beat and a
+# bar with something to say (sample figures; no model, no project saved).
+_BEAT_ONE = ("The hold was black as the inside of a boot, and the noise of the sea came "
+             "through the planks so near that I thought it must come in upon me.\n\n"
+             "My head ached where the blow had fallen. I put up my hands and found them "
+             "bound before me with a cord that bit into the wrists.")
+_BEAT_TWO = ("I woke in the dark, and for a long while I could not tell where I was, only "
+             "that the floor rose and fell under me.\n\n"
+             "Then I heard the sea, and the creak of timbers, and I knew it all at once.")
+_BEAT_THREE = ("It was the motion that told me first. The boards heaved and settled, and "
+               "somewhere above a block knocked against a spar.")
+
+
+def _beat_window(project, folder):
+    from src.ai import beat_choice, draft_engine
+    from src.ai.draft_checks import Finding
+    from src.ui.beat_window import BeatWindow
+    win = BeatWindow(None)
+    versions = [draft_engine.Version(_BEAT_ONE, [], 0.41),
+                draft_engine.Version(_BEAT_TWO, [Finding("beat_place", "fix")], 0.63),
+                draft_engine.Version(_BEAT_THREE, [], float("nan"))]
+
+    def measure(text):
+        return beat_choice.Bar(voice=0.41, voice_word="close", words=len(text.split()),
+                               planned=450, plot_have=3, plot_of=3, lines_in=1, lines_of=1,
+                               continuity=[Finding("start_state", "fix", "Mr. Riach came in",
+                                                   "Mr. Riach left earlier in the chapter.")],
+                               flat=[Finding("flat", "note", "It was dark.", "Flat")] * 2)
+    win.show_beat(2, 7, "He wakes bound in the hold", versions, measure=measure)
+    return win
+
+
+WINDOWS["beat_window"] = ("The chat's beat window: three versions of a beat, your beat and the "
+                          "bar (A.23b)", _beat_window)

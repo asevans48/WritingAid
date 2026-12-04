@@ -76,19 +76,25 @@ def lines(pp: Any) -> List[Tuple[str, str]]:
     return out
 
 
-_PLAIN = re.compile(r"^[\w'’ -]{2,40}$")
+_PLAIN = re.compile(r"^[\w'’ ,.!?;:-]{2,160}$")
 
 
 def broken(pp: Any, text: str) -> List[Tuple[str, int]]:
-    """Rules that are a word or short phrase (up to four words), and how
-    often the text has them. Anything else is not checked here."""
+    """Rules that are a word or a phrase of any length (A.17; before, up to
+    four words), and how often the text has them, ignoring case, curly
+    apostrophes and line breaks. A rule that reads as an instruction
+    ("avoid adverbs") is not a phrase and is not checked here."""
     out = []
-    low = (text or "").lower()
+    low = " ".join((text or "").lower().replace("’", "'").split())
     for rule in rules(pp):
         phrase = rule.strip().strip('"“”').strip()
-        if not phrase or not _PLAIN.match(phrase) or len(phrase.split()) > 4:
+        if not phrase or not _PLAIN.match(phrase):
             continue
-        n = len(re.findall(r"(?<!\w)" + re.escape(phrase.lower()) + r"(?!\w)", low))
+        if re.match(r"(?i)^(?:avoid|no|never|don'?t|do not|use|keep|limit|less|fewer)\b", phrase) \
+                and len(phrase.split()) > 2:
+            continue
+        p = " ".join(phrase.lower().replace("’", "'").split()).rstrip(".!?;:,")
+        n = len(re.findall(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low))
         if n:
             out.append((rule, n))
     return out

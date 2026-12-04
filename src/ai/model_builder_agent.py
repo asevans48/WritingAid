@@ -553,7 +553,8 @@ def _heuristic_recipe(description: str, *,
 
     # Source-type mix based on intent
     if rec.intent == "voice":
-        rec.source_types = [SOURCE_REPHRASE, SOURCE_CHAT_WRITING, SOURCE_CORPUS]
+        rec.source_types = [SOURCE_REPHRASE, SOURCE_CHAT_WRITING, SOURCE_CORPUS,
+                            "draft_revision"]           # A.26: the writer's revisions of drafts
         rec.export_format = "instruction"
     elif rec.intent == "plot":
         rec.source_types = [SOURCE_CORPUS, SOURCE_PLOT]
@@ -860,7 +861,7 @@ def _llm_refine(base: TrainingRecipe, description: str,
                                SOURCE_CHAT_GENERAL, SOURCE_CORPUS,
                                SOURCE_AGENT, SOURCE_WORLDBUILDING,
                                SOURCE_CHARACTER, SOURCE_PLOT,
-                               SOURCE_CRITIQUE)]
+                               SOURCE_CRITIQUE, "draft_revision")]
                      or base.source_types,
         recommended_corpora=cor,
         export_format=data.get("export_format", base.export_format),

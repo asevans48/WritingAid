@@ -619,6 +619,9 @@ FOR CHARACTERS:
   "personality": "Personality description",
   "backstory": "Character backstory",
   "physical_description": "Physical appearance for visualization",
+  "want": "What they think they want (optional)", "need": "What they truly need (optional)",
+  "lie": "The false belief (optional)", "ghost": "The old wound (optional)",
+  "arc": "positive change|flat|negative change (optional)", "speaking_style": "How they talk (optional)",
   "notes": "Additional notes"
 }
 </create_character>
@@ -2033,18 +2036,16 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                         "what they want next.)")
                 # Ready-to-write signal
                 ready = self.context.get('writer_ready_to_write')
-                if ready:
+                if ready:   # A.11: in the JSON prompt's own words (no <context_ready/>)
                     lines.append(
-                        "\nSESSION STATE: <context_ready/> already "
-                        "emitted for this chapter — proceed straight "
-                        "to writing the remaining beats unless the "
-                        "user asks otherwise.")
+                        "\nSESSION STATE: the writer has said to go "
+                        "ahead — reply with phase=\"prose\" for the "
+                        "current beat unless the user asks otherwise.")
                 else:
                     lines.append(
-                        "\nSESSION STATE: <context_ready/> NOT yet "
-                        "emitted — you are in the PRE-WRITE phase. "
-                        "Do coverage / lookups / questions before "
-                        "writing prose.")
+                        "\nSESSION STATE: questions are still open for "
+                        "this beat — reply with phase=\"questions\" if "
+                        "you need answers, else phase=\"prose\".")
                 chapter_emit.append("\n".join(lines))
 
             # CURRENT BEAT FOCUS — writer mode is now per-beat. The
@@ -2073,17 +2074,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                 if cb.get('description'):
                     cb_lines.append(
                         f"Beat description: {cb['description']}")
-                if audit_status == "pending_request":
-                    cb_lines.append(
-                        "*** FIRST TURN — produce phase=\"audit\" "
-                        "now. Look at the PLANNED BEATS list, "
-                        "any existing outline panel content, and "
-                        "the CURRENT CHAPTER CONTENT. Mark each "
-                        "beat as written / outlined / pending and "
-                        "set first_pending_beat. Do NOT produce "
-                        "phase=questions or phase=prose on this "
-                        "turn. ***")
-                elif cb.get('force_write'):
+                if cb.get('force_write'):   # A.11: the audit is the engine's, never the model's turn
                     cb_lines.append(
                         "*** ROUND CAP REACHED — produce phase=\"prose\" "
                         "for THIS beat now. Do NOT ask more questions. "
@@ -2178,16 +2169,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     f"Hard cap: {ob['max_beats']} beats per chapter "
                     f"(set outline_complete=true at the final beat).",
                 ]
-                if audit_status == "pending_request":
-                    ob_lines.append(
-                        "*** FIRST TURN — produce phase=\"audit\" "
-                        "now. Look at the PLANNED BEATS list "
-                        "below + any existing outline panel "
-                        "content + any existing chapter prose. "
-                        "Mark each beat as outlined / written / "
-                        "pending and set first_pending_beat. Do "
-                        "NOT produce phase=questions or "
-                        "phase=beat on this turn. ***")
+                # A.11: the audit is the engine's, never the model's turn (the "FIRST TURN — produce phase=audit" line went)
                 if ob.get('rounds_for_beat', 0) >= ob.get(
                         'max_rounds', 4):
                     ob_lines.append(
@@ -2234,8 +2216,8 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                 qa_lines = [
                     "\n=== PRIOR Q&A IN THIS WRITING SESSION ==="
                     " (you ALREADY asked these — DO NOT repeat them; "
-                    "if you'd ask them again, you have enough — emit "
-                    "<context_ready/> and proceed):"
+                    "if you'd ask them again, you have enough — reply "
+                    "with phase=\"prose\"):"
                 ]
                 for i, entry in enumerate(qa_log, 1):
                     asked = entry.get("questions") or []
@@ -2519,13 +2501,17 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     settings.get("writer_two_pass_research", True))
             except Exception:
                 two_pass_enabled = True
+            from src.ai import research_once   # A.11: once per beat, never for "proceed"
+            if self.mode == "writer" and two_pass_enabled:
+                research_brief = research_once.cached(self.context)
             if (self.mode == "writer" and two_pass_enabled
-                    and self.message):
+                    and self.message and research_once.wanted(self.context, self.message)):
                 try:
                     from src.ai.research_agent import ResearchAgent
                     researcher = ResearchAgent()
                     research_brief = researcher.research(
                         self.message, self.context, llm=llm)
+                    research_once.keep(self.context, research_brief)
                 except Exception as e:
                     print(f"[writer] research pass failed: {e}; "
                           f"falling back to single-pass context")
@@ -2676,6 +2662,8 @@ for _mode, _text in ChatWorker.SYSTEM_PROMPTS.items():
                  if _mode == "general" else None)
 _pb.register("chat.writer.prose", WRITER_SYSTEM_PROMPT)
 _pb.register("chat.writer.outline", OUTLINE_SYSTEM_PROMPT)
+_pb.mark_unused("chat.writer", "A.11: Write mode sends chat.writer.prose or chat.writer.outline; this older XML prompt is never sent")   # 4 Dec
+_pb.mark_unused("OUTLINE_MODE_PROMPT_BLOCK", "A.11: defined in main_window.py, never sent")   # 4 Dec
 
 
 class LongFormWriterWorker(QThread):
@@ -2683,9 +2671,9 @@ class LongFormWriterWorker(QThread):
 
     Emits per-beat progress as the agent writes plot point by plot
     point so the UI can stream prose into the editor. Builds its own
-    LLM client + RAG provider using the same selection logic the
-    chat path uses, so the user's configured plot-task model is
-    honoured when set.
+    LLM client + RAG provider. The model is the one set for "Writing &
+    rephrasing" (``task_model.for_task("rephrase")``), not the Plot model
+    (corrected A.11, 4 Dec).
     """
     finished = pyqtSignal(object, str)  # (ChapterWritingPlan, full_prose)
     error = pyqtSignal(str)
@@ -3889,6 +3877,8 @@ class MainWindow(QMainWindow):
             # Remember this project for next startup
             self.ai_config.set_last_project_path(file_path)
             from src.ui import chat_sessions_ui; chat_sessions_ui.saved(self, file_path)   # 3 Dec: the chats go beside it
+            from src.ui import draft_chat; draft_chat.saved_as(self, file_path)   # A.24: the drafting session too
+            from src.ai import draft_capture; draft_capture.pick_up(self.current_project)   # A.26: your revisions of drafted beats
         except Exception as e:
             QMessageBox.critical(
                 self,
@@ -4399,11 +4389,10 @@ class MainWindow(QMainWindow):
         if not message:
             return False
         s = message.strip().lower().rstrip(".!?")
-        return s in (
-            "looks good", "ok", "okay", "yes", "y",
-            "good", "great", "perfect", "lgtm",
-            "confirm", "confirmed", "accept", "accepted",
-            "proceed", "go", "go ahead")
+        if s in ("looks good", "ok", "okay", "yes", "y", "good", "great", "perfect", "lgtm",
+                 "confirm", "confirmed", "accept", "accepted", "proceed", "go", "go ahead"):
+            return True
+        from src.ai import go_ahead; return go_ahead.is_approval(message)   # A.11: and refuses a no
 
     @staticmethod
     def _parse_user_beat_override(message: str) -> Optional[int]:
@@ -5376,38 +5365,7 @@ class MainWindow(QMainWindow):
         Returns ``None`` for malformed input so the caller can fall
         back to the legacy markdown writer path.
         """
-        import json
-        import re as _re
-        if not text or not text.strip():
-            return None
-
-        candidates: list = []
-        fence_re = _re.compile(
-            r"```(?:json)?\s*\n?(.*?)```",
-            _re.IGNORECASE | _re.DOTALL)
-        for m in fence_re.finditer(text):
-            candidates.append(m.group(1).strip())
-        candidates.append(text.strip())
-        first = text.find("{")
-        last = text.rfind("}")
-        if 0 <= first < last:
-            candidates.append(text[first:last + 1])
-
-        for cand in candidates:
-            cand = cand.strip()
-            if not cand or not cand.startswith("{"):
-                continue
-            try:
-                obj = json.loads(cand)
-            except Exception:
-                continue
-            if not isinstance(obj, dict):
-                continue
-            phase = obj.get("phase")
-            if phase not in ("audit", "questions", "prose"):
-                continue
-            return obj
-        return None
+        from src.ai import writer_json; return writer_json.parse(text, writer_json.WRITER_PHASES)   # A.11: forgiving, as tags are read
 
     def _handle_writer_json_questions(self,
                                        chapter_id: str,
@@ -5425,28 +5383,7 @@ class MainWindow(QMainWindow):
         questions = [str(q).strip() for q in questions if q]
 
         beat_state = self._writer_beat_state.get(chapter_id) or {}
-        # Round counter: each questions-turn burns one round.
-        beat_state.setdefault("rounds_for_beat", 0)
-        beat_state.setdefault(
-            "max_rounds", self._WRITER_MAX_ROUNDS_PER_BEAT)
-        # DEFENSIVE PER-BEAT RESET. If the round counter is still
-        # carrying state from a PRIOR beat (because the prose
-        # handler / advance path missed the reset, or the model
-        # returned questions in a state where in_progress was
-        # transiently False), reset to 0 here. Without this the
-        # counter accumulates across beats and the round cap fires
-        # after only 2-3 beats of work.
-        cur_beat_no_for_counter = (
-            beat_state.get("current_beat_number")
-            or (beat_state.get("current_idx", 0) + 1))
-        last_counter_beat = beat_state.get("_round_counter_beat_no")
-        if last_counter_beat != cur_beat_no_for_counter:
-            beat_state["rounds_for_beat"] = 0
-            beat_state["_round_counter_beat_no"] = (
-                cur_beat_no_for_counter)
-        beat_state["rounds_for_beat"] += 1
-        rounds = beat_state["rounds_for_beat"]
-        cap = beat_state["max_rounds"]
+        from src.ui import writer_state; rounds, cap, _capped = writer_state.bump_round(beat_state, self._WRITER_MAX_ROUNDS_PER_BEAT)   # A.11: the one round counter
         cur_beat = self._current_beat(chapter_id) or {}
         cur_title = cur_beat.get("text", "current beat")
         beat_no = (
@@ -5516,7 +5453,7 @@ class MainWindow(QMainWindow):
         records the insertion for ``<edit_last_insertion>``, and
         advances the per-beat state. Honours ``writing_complete``.
         """
-        prose_text = (parsed.get("prose") or "").strip()
+        from src.ai import writer_json; prose_text = writer_json.clean_prose(parsed.get("prose") or "")   # A.11: leaked tokens out
         thinking = (parsed.get("thinking") or "").strip()
         summary_obj = parsed.get("writing_summary") or {}
         writing_complete = bool(parsed.get("writing_complete"))
@@ -5540,49 +5477,12 @@ class MainWindow(QMainWindow):
         insert_mode = getattr(
             self, '_pending_insert_mode', 'insert_at_cursor')
 
-        # Insert the prose using the same logic as the legacy path.
-        cursor = editor.textCursor()
-        ins_start = cursor.position()
-        action = ""
         try:
-            if insert_mode == 'replace_selection':
-                if cursor.hasSelection():
-                    ins_start = min(cursor.selectionStart(),
-                                     cursor.selectionEnd())
-                    cursor.insertText(prose_text)
-                    action = "replaced selection"
-                else:
-                    cursor.insertText(prose_text)
-                    action = "inserted at cursor"
-            elif insert_mode == 'insert_at_cursor':
-                ins_start = cursor.position()
-                cursor.insertText(prose_text)
-                action = "inserted at cursor"
-            elif insert_mode == 'append_to_chapter':
-                cursor.movePosition(cursor.MoveOperation.End)
-                current = editor.toPlainText()
-                if current and not current.endswith('\n\n'):
-                    cursor.insertText('\n\n')
-                ins_start = cursor.position()
-                cursor.insertText(prose_text)
-                action = "appended to chapter"
-            elif insert_mode == 'replace_chapter':
-                editor.setPlainText(prose_text)
-                ins_start = 0
-                cur = editor.textCursor()
-                cur.movePosition(cur.MoveOperation.End)
-                editor.setTextCursor(cur)
-                action = "replaced chapter"
-            else:
-                ins_start = cursor.position()
-                cursor.insertText(prose_text)
-                action = "inserted"
+            from src.ui import writer_insert; ins_start, ins_end, action = writer_insert.insert(self, ce, prose_text, insert_mode)   # A.11: one insert; Replace keeps a revision and its undo
         except Exception as e:
             self.chat_widget.add_message(
                 "Assistant", f"Failed to insert prose: {e}")
             return
-
-        ins_end = editor.textCursor().position()
         # Render the writing summary into a markdown block so it
         # reuses the existing chat formatting.
         summary_md = self._render_writing_summary(summary_obj)
@@ -5633,6 +5533,7 @@ class MainWindow(QMainWindow):
         beat_no = engine_no if engine_no is not None else (
             model_no if model_no is not None else None)
 
+        from src.ui import writer_state; writer_state.beat_written(self, ce.chapter, self._current_beat(chapter_id))   # A.11: questions start again; the beat ticked
         if beat_state and beat_state.get("in_progress"):
             beat_state["rounds_for_beat"] = 0
             beat_state["force_write"] = False
@@ -5740,42 +5641,7 @@ class MainWindow(QMainWindow):
         None). Other fields are returned untouched for the caller
         to interpret.
         """
-        import json
-        import re as _re
-        if not text or not text.strip():
-            return None
-
-        candidates: list = []
-        # Prefer ```json fenced block when present.
-        fence_re = _re.compile(
-            r"```(?:json)?\s*\n?(.*?)```",
-            _re.IGNORECASE | _re.DOTALL)
-        for m in fence_re.finditer(text):
-            candidates.append(m.group(1).strip())
-        # Also try the raw text and the largest balanced {...} substring.
-        candidates.append(text.strip())
-        first = text.find("{")
-        last = text.rfind("}")
-        if 0 <= first < last:
-            candidates.append(text[first:last + 1])
-
-        for cand in candidates:
-            cand = cand.strip()
-            if not cand or not cand.startswith("{"):
-                continue
-            try:
-                obj = json.loads(cand)
-            except Exception:
-                continue
-            if not isinstance(obj, dict):
-                continue
-            phase = obj.get("phase")
-            if phase not in (
-                    "audit", "questions", "beat",
-                    "start_suggestion"):
-                continue
-            return obj
-        return None
+        from src.ai import writer_json; return writer_json.parse(text, writer_json.OUTLINE_PHASES)   # A.11: forgiving, as tags are read
 
     @staticmethod
     def _outline_beat_json_to_markdown(beat: dict,
@@ -5972,17 +5838,8 @@ class MainWindow(QMainWindow):
         s = self._outline_session_state.get(chapter_id) or {}
         if s.get("started"):
             beat_no = s.get("current_beat_number") or 1
-            s.setdefault("rounds_for_beat", 0)
-            s.setdefault(
-                "max_rounds", self._OUTLINE_MAX_ROUNDS_PER_BEAT)
-            # Defensive per-beat reset: same logic as writer mode.
-            last_counter_beat = s.get("_round_counter_beat_no")
-            if last_counter_beat != beat_no:
-                s["rounds_for_beat"] = 0
-                s["_round_counter_beat_no"] = beat_no
-            s["rounds_for_beat"] += 1
-            rounds = s["rounds_for_beat"]
-            cap = s["max_rounds"]
+            s["current_beat_number"] = beat_no
+            from src.ui import writer_state; rounds, cap, _capped = writer_state.bump_round(s, self._OUTLINE_MAX_ROUNDS_PER_BEAT)   # A.11: the one round counter
             self._outline_session_state[chapter_id] = s
         else:
             ob_state = (
@@ -6842,6 +6699,7 @@ class MainWindow(QMainWindow):
         # (loading chapters fires chapter_switched signals)
         self._loading_project = True
         from src.ui import chat_sessions_ui; chat_sessions_ui.attach(self)   # 3 Dec: the project's chats
+        from src.ui import writer_state; writer_state.reset(self)   # A.11: no Write mode progress carried from the last project
 
         # Set project reference on manuscript editor for RAG
         self.manuscript_editor.set_project(self.current_project)
@@ -7849,6 +7707,9 @@ class MainWindow(QMainWindow):
         if self._chat_worker and self._chat_worker.isRunning():
             self.chat_widget.add_message("Assistant", "Please wait, I'm still thinking...")
             return
+        from src.ui import draft_chat
+        if draft_chat.route(self, message, mode):   # A.24: drafting a chapter with the writer, typed only
+            return
 
         # Explicit project actions ("give me an overall critique",
         # "redo the chapter outline") run directly — reliable with any
@@ -7916,7 +7777,8 @@ class MainWindow(QMainWindow):
         if (mode == "writer"
                 and hasattr(self, "manuscript_editor")
                 and self.manuscript_editor.current_chapter_editor
-                and self._looks_like_proceed_signal(message)):
+                and self._looks_like_proceed_signal(message)
+                and not __import__("src.ui.writer_state", fromlist=["x"]).audit_waiting(self, self.manuscript_editor.current_chapter_editor.chapter.id)):   # A.11: "looks good" to the audit answers the audit only
             ch_id_now = (self.manuscript_editor
                          .current_chapter_editor.chapter.id)
             self._writer_ready_chapters.add(ch_id_now)
@@ -8274,6 +8136,7 @@ class MainWindow(QMainWindow):
                     "writer", chapter.id, "state_init_audit")
                 self._surface_engine_audit(
                     chapter.id, "full_text")
+                from src.ui import writer_state; writer_state.hold_request(self, chapter.id, message)   # A.11: kept, sent once the audit is answered
                 self._pending_chat_message = ""
                 return
             # Apply audit confirmation/correction BEFORE building
@@ -8285,6 +8148,7 @@ class MainWindow(QMainWindow):
                     state_dict=self._writer_beat_state)
                 beat_state = self._writer_beat_state.get(
                     chapter.id) or beat_state
+                from src.ui import writer_state; message = writer_state.with_held_request(self, chapter.id, message); self._pending_chat_message = message   # A.11
             if beat_state.get("in_progress"):
                 cur = self._current_beat(chapter.id)
                 if cur is not None:
@@ -8303,6 +8167,8 @@ class MainWindow(QMainWindow):
                         "audit_status": beat_state.get(
                             "audit_status", "confirmed"),
                     }
+            if not hasattr(self, "_writer_research_cache"): self._writer_research_cache = {}
+            context['_research_cache'] = self._writer_research_cache; context['_research_key'] = (chapter.id, (context.get('writer_current_beat') or {}).get('beat_number'), (context.get('writer_current_beat') or {}).get('title'))   # A.11: the research brief, once per beat
             # Always render the planned-beats list and audit hint
             # for writer mode so the model can do the audit on its
             # first turn.
@@ -8408,7 +8274,7 @@ class MainWindow(QMainWindow):
             text = getattr(ev, "text", "") or ""
             desc = getattr(ev, "description", "") or ""
             stage = getattr(ev, "stage", "") or ""
-            entry = {"text": text, "description": desc, "stage": stage}
+            entry = {"text": text, "description": desc, "stage": stage, "id": getattr(ev, "id", "")}   # A.11: the id, to tick it
             result["planned_events"].append(entry)
             if not content:
                 # Empty chapter — everything is remaining
@@ -10012,6 +9878,7 @@ class MainWindow(QMainWindow):
         """
         if not chapter_id or not (prose or "").strip():
             return
+        from src.data import drafted_text; drafted_text.record(self.current_project, chapter_id, prose, model=str(getattr(getattr(self, "_chat_worker", None), "model_name", "") or ""), how=mode) if getattr(self, "current_project", None) is not None else None   # A.16: a model's words are not the writer's voice
         from datetime import datetime
         bucket = self._writer_insertions.setdefault(chapter_id, [])
         bucket.append({
@@ -10220,7 +10087,8 @@ class MainWindow(QMainWindow):
         orchestration starts at the first PENDING beat (not Beat 1).
         """
         existing = self._writer_beat_state.get(chapter_id)
-        if existing is not None:
+        from src.ui import writer_state   # A.11: the queue checked again when the Planner's beats change
+        if existing is not None and writer_state.still_current(existing, chapter):
             return existing
         coverage = self._compute_chapter_coverage(chapter)
         remaining = list(coverage.get("remaining_events") or [])
@@ -10239,6 +10107,10 @@ class MainWindow(QMainWindow):
             "audit_status": "pending_request",
             "audit": None,
         }
+        if existing is not None:                 # A.11: beats changed; the audit already answered stays answered
+            state["audit_status"] = existing.get("audit_status", "pending_request")
+            state["audit"] = existing.get("audit")
+        state["_beats_sig"] = writer_state.beats_signature(chapter)
         self._writer_beat_state[chapter_id] = state
         return state
 
@@ -10279,23 +10151,7 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _looks_like_proceed_signal(text: str) -> bool:
         """True when the user's message reads like 'proceed / go ahead'."""
-        if not text:
-            return False
-        s = text.strip().lower()
-        if len(s) > 60:
-            return False  # too long to be just a signal
-        triggers = (
-            "proceed", "go ahead", "looks good", "ok proceed",
-            "ok go", "go for it", "ship it", "write it",
-            "do it", "let's go", "lets go", "sounds good",
-            "approved", "looks fine", "you have enough",
-            "you have what you need", "yes proceed", "fine, proceed",
-            "no further questions", "no more questions", "good to go",
-        )
-        for t in triggers:
-            if t in s:
-                return True
-        return False
+        from src.ai import go_ahead; return go_ahead.is_go_ahead(text)   # A.11: "don't do it" is not "do it"
 
     def _handle_writer_response(self, response: str):
         """Handle AI response in writer mode - insert into editor.
@@ -10476,18 +10332,7 @@ class MainWindow(QMainWindow):
             # so the counter doesn't carry over from a prior beat
             # (which would let the cap fire after only 2-3 beats).
             if per_beat_active:
-                cur_beat_no_for_counter = (
-                    beat_state.get("current_beat_number")
-                    or (beat_state.get("current_idx", 0) + 1))
-                last_counter_beat = beat_state.get(
-                    "_round_counter_beat_no")
-                if last_counter_beat != cur_beat_no_for_counter:
-                    beat_state["rounds_for_beat"] = 0
-                    beat_state["_round_counter_beat_no"] = (
-                        cur_beat_no_for_counter)
-                beat_state["rounds_for_beat"] += 1
-                rounds = beat_state["rounds_for_beat"]
-                cap = beat_state["max_rounds"]
+                from src.ui import writer_state; rounds, cap, _capped = writer_state.bump_round(beat_state, self._WRITER_MAX_ROUNDS_PER_BEAT)   # A.11: the one round counter
                 cur_beat = self._current_beat(chapter_id) or {}
                 cur_title = cur_beat.get("text", "(unnamed beat)")
                 if rounds >= cap:
@@ -10584,6 +10429,11 @@ class MainWindow(QMainWindow):
             self._pending_chat_message = ""
             return
 
+        from src.ai import writer_json   # A.11: a JSON reply that could not be read is shown, never inserted
+        if writer_json.looks_like_reply(response):
+            self.chat_widget.add_message("Assistant", "The model's reply could not be read, so nothing was put in the chapter. Here it is as it came; ask again if you want the prose.\n\n" + strip_meta_tokens(response).strip())
+            self._pending_chat_message = ""
+            return
         prose, summary = self._split_writer_response(response)
         word_count = len(prose.split())
 
@@ -10776,63 +10626,7 @@ class MainWindow(QMainWindow):
             # lands. Capturing both the start position + the cursor
             # position immediately after the insert gives us a stable
             # range for the registry.
-            pre_cursor = editor.textCursor()
-            ins_start = pre_cursor.position()
-            if insert_mode == 'replace_selection':
-                # Replace selected text
-                cursor = editor.textCursor()
-                if cursor.hasSelection():
-                    ins_start = min(cursor.selectionStart(),
-                                     cursor.selectionEnd())
-                    cursor.insertText(prose)
-                    action = "replaced selection"
-                else:
-                    # Fallback to insert at cursor if no selection
-                    cursor.insertText(prose)
-                    action = "inserted at cursor"
-
-            elif insert_mode == 'insert_at_cursor':
-                # Insert at current cursor position
-                cursor = editor.textCursor()
-                ins_start = cursor.position()
-                cursor.insertText(prose)
-                action = "inserted at cursor"
-
-            elif insert_mode == 'append_to_chapter':
-                # Append to end of chapter
-                cursor = editor.textCursor()
-                cursor.movePosition(cursor.MoveOperation.End)
-                # Add spacing before appending
-                current_text = editor.toPlainText()
-                if current_text and not current_text.endswith('\n\n'):
-                    cursor.insertText('\n\n')
-                ins_start = cursor.position()
-                cursor.insertText(prose)
-                action = "appended to chapter"
-
-            elif insert_mode == 'replace_chapter':
-                # Replace entire chapter content
-                editor.setPlainText(prose)
-                ins_start = 0
-                # Land cursor at end so the registry-end calc below
-                # uses the right value.
-                cursor = editor.textCursor()
-                cursor.movePosition(cursor.MoveOperation.End)
-                editor.setTextCursor(cursor)
-                action = "replaced chapter"
-
-            else:
-                # Fallback
-                cursor = editor.textCursor()
-                ins_start = cursor.position()
-                cursor.insertText(prose)
-                action = "inserted"
-
-            # Record the insertion in the registry. ``end`` is the
-            # cursor position AFTER the insert (which sits at the end
-            # of the freshly-inserted text). This range lets the
-            # ``<edit_last_insertion>`` tool target the prose later.
-            ins_end = editor.textCursor().position()
+            from src.ui import writer_insert; ins_start, ins_end, action = writer_insert.insert(self, self.manuscript_editor.current_chapter_editor, prose, insert_mode)   # A.11: one insert
             output_mode = getattr(
                 self, "_pending_output_mode", "full_text") or "full_text"
             self._record_writer_insertion(
@@ -10864,6 +10658,7 @@ class MainWindow(QMainWindow):
             if per_beat_active:
                 cur_beat = self._current_beat(chapter_id) or {}
                 cur_title = cur_beat.get("text", "current beat")
+                from src.ui import writer_state; writer_state.beat_written(self, self.manuscript_editor.current_chapter_editor.chapter, cur_beat)   # A.11: the beat ticked
                 # Mark this beat completed in the state
                 beat_state.setdefault("completed", []).append({
                     "title": cur_title,
@@ -12270,6 +12065,7 @@ class MainWindow(QMainWindow):
             physical_description=data.get('physical_description', ''),
             notes=data.get('notes', ''),
         )
+        from src.ai import plan_changes; [setattr(character, k, v) for k, v in plan_changes.character_story_fields(data).items()]   # A.15: want, need, lie, ghost, arc, speech
 
         self.current_project.characters.append(character)
         print(f"Created character: {name} ({char_type})")
@@ -14519,6 +14315,7 @@ class MainWindow(QMainWindow):
         if self.current_project and not self._confirm_unsaved_changes():
             event.ignore()
         else:
+            from src.ui import draft_worker; draft_worker.stop_all(self)   # A.24: a draft still running
             # Stop speech-to-text and unload model
             try:
                 stt = get_stt_service()

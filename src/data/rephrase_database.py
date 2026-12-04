@@ -84,10 +84,13 @@ SOURCE_PLOT = "plot"
 # system prompt can be tuned to the task.
 SOURCE_CRITIQUE = "critique"
 SOURCE_LONG_FORM = "long_form"
+# A.26 (4 Dec): a drafted beat as the writer left it after editing; the
+# only drafting rows counted as the writer's own voice.
+SOURCE_DRAFT_REVISION = "draft_revision"
 SOURCE_TYPES = (SOURCE_REPHRASE, SOURCE_CHAT_WRITING, SOURCE_CHAT_GENERAL,
                 SOURCE_CORPUS, SOURCE_AGENT,
                 SOURCE_WORLDBUILDING, SOURCE_CHARACTER, SOURCE_PLOT,
-                SOURCE_CRITIQUE, SOURCE_LONG_FORM)
+                SOURCE_CRITIQUE, SOURCE_LONG_FORM, SOURCE_DRAFT_REVISION)
 
 # Rating taxonomy — kept in sync with src.ai.conversation_store.ConversationRating
 # so the same vocabulary is used across chat and rephrase data.
@@ -1002,6 +1005,16 @@ class RephraseDatabase:
                 "ORDER BY created_at DESC")
             return [dict(r) for r in cur.fetchall()]
 
+    def failed_draft_rows(self) -> List[Dict[str, Any]]:
+        """Drafted versions the checks rejected (A.26): not rated by the
+        writer, paired only with a well-rated row for the same request."""
+        with self._conn() as c:
+            cur = c.execute(
+                "SELECT * FROM rephrases WHERE source_type = ? AND accepted = 0 "
+                "AND notes LIKE 'draft=1%' AND notes LIKE '%kind=failed%' "
+                "ORDER BY created_at DESC", (SOURCE_LONG_FORM,))
+            return [dict(r) for r in cur.fetchall()]
+
     def dpo_pairs(self) -> List[Dict[str, Any]]:
         """Build chosen/rejected pairs for preference fine-tuning (DPO).
 
@@ -1014,8 +1027,12 @@ class RephraseDatabase:
         """
         positives = self.positive_rows()
         negatives = self.negative_rows()
-        if not positives or not negatives:
+        failed = self.failed_draft_rows()                # A.26: tries the checks rejected
+        if not positives or not (negatives or failed):
             return []
+        failed_by_source: Dict[str, List[Dict[str, Any]]] = {}
+        for n in failed:
+            failed_by_source.setdefault(n["source_text"], []).append(n)
 
         neg_by_source: Dict[str, List[Dict[str, Any]]] = {}
         for n in negatives:
@@ -1023,6 +1040,10 @@ class RephraseDatabase:
 
         pairs: List[Dict[str, Any]] = []
         for p in positives:
+            for n in failed_by_source.get(p["source_text"], []):
+                pairs.append({"chosen": p, "rejected": n, "matched": "failed_check"})
+            if not negatives:
+                continue
             same_source = neg_by_source.get(p["source_text"])
             if same_source:
                 for n in same_source:
@@ -1124,7 +1145,7 @@ class RephraseDatabase:
     # an export oversamples user-voice rows (so the user's style
     # dominates the LoRA loss instead of being drowned by larger genre
     # corpora), these are the rows that get repeated.
-    USER_VOICE_SOURCES = {SOURCE_REPHRASE, SOURCE_CHAT_WRITING}
+    USER_VOICE_SOURCES = {SOURCE_REPHRASE, SOURCE_CHAT_WRITING, SOURCE_DRAFT_REVISION}
 
     def export_jsonl(self, output_path: Path,
                      fmt: str = "instruction",
@@ -1136,6 +1157,8 @@ class RephraseDatabase:
                      corpus_collection_keys: Optional[Iterable[str]] = None,
                      expand_corpus_windows: bool = False,
                      enforce_purpose_fit: bool = False,
+                     max_voice_distance: Optional[float] = None,
+                     only_revised: bool = False,
                      ) -> int:
         """Write the database to a JSONL file in the chosen training format.
 
@@ -1172,6 +1195,9 @@ class RephraseDatabase:
                         "poor": 1, "bad": 0}
         threshold = rating_order.get(min_rating, 2)
         rows = self.all_rows(only_accepted=only_accepted)
+        if max_voice_distance is not None or only_revised:      # A.26: drafted rows
+            rows = [r for r in rows if self._draft_row_kept(r, max_voice_distance,
+                                                            only_revised)]
         st_filter = set(source_types) if source_types else None
         repeat = max(1, int(user_voice_oversample))
         wanted_genres = (set(g.lower().strip() for g in genre_filter)
@@ -1451,6 +1477,27 @@ class RephraseDatabase:
                 f.write("\n")
                 n += 1
         return n
+
+    @classmethod
+    def _draft_row_kept(cls, row: Dict[str, Any], max_distance: Optional[float],
+                        only_revised: bool) -> bool:
+        """The export's two filters (A.26) on a drafted row; any other row
+        passes. ``max_distance``: only drafted beats measured within it
+        (a writer's revision passes); ``only_revised``: only the writer's
+        revisions among the drafted rows."""
+        notes = row.get("notes") or ""
+        if not notes.startswith("draft=1"):
+            return True
+        kv = cls._parse_notes_kv(notes)
+        revised = kv.get("revised") == "1"
+        if only_revised and not revised:
+            return False
+        if max_distance is not None and not revised:
+            try:
+                return float(kv.get("distance", "nan")) <= max_distance
+            except ValueError:
+                return False
+        return True
 
     @staticmethod
     def _parse_notes_kv(notes: str) -> Dict[str, str]:

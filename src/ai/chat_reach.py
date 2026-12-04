@@ -12,8 +12,12 @@ puts at the end of its reply (``TAGS``, in ``chat_actions.ACTION_TAGS``):
 * ``create_scene``, ``update_scene``, ``order_scenes``: a scene in the open
   chapter's video, a scene's words or length, the scenes' order (refused
   where the board branches: the Board and the strip ask first there).
-* ``update_chapter_plan``: the open chapter's description, to-do items and
-  a note in the Planner.
+* ``update_chapter_plan``: a chapter's description, to-do items and a note
+  in the Planner; since A.15 also its point of view, time, people, places,
+  themes, tone, voice, style, pacing, subplot notes and beats, for the
+  open chapter or one the request names (``plan_changes.py``).
+* ``update_promise``, ``update_tension``, ``update_theme`` (A.15): change
+  one that exists (before, they could only be created).
 * ``delete_element``: a character or world element, only after the app's
   own question (``src/ui/chat_reach_ui.py`` asks; Cancel is the default).
 
@@ -57,14 +61,23 @@ TABLE: List[Tuple[str, str, str]] = [
      "set the pier scene's prompt to …"),
     ("order_scenes", "the order of the open chapter's scenes",
      "move the pier scene before the fire scene"),
-    ("update_chapter_plan", "the open chapter's description, to-do items and notes in the "
-                            "Planner", "add a to-do: check the tide times"),
+    ("update_chapter_plan", "a chapter's plan in the Planner: its description, to-do items, "
+                            "notes, point of view, time, people, places, themes, tone, voice, "
+                            "style, pacing, subplot notes and beats (add, change, order, tick)",
+     "add a to-do: check the tide times"),
+    ("update_promise", "a promise's title, description or kind", "reword the promise The heir"),
+    ("update_tension", "a tension's description, stakes, state or intensity",
+     "mark the feud tension escalating"),
+    ("update_theme", "a theme's statement, description or motifs",
+     "add frost to the motifs of the theme Cost of loyalty"),
     ("add_encyclopedia_entry", "a reference entry in World ▸ Encyclopedia (from research, "
                                "with its source)", "add what we found on lighthouses to the "
                                                    "encyclopedia"),
 ]
 TAGS = ("update_prose_profile", "create_scene", "update_scene", "order_scenes",
-        "update_chapter_plan", "delete_element", "add_encyclopedia_entry")
+        "update_chapter_plan", "delete_element", "add_encyclopedia_entry",
+        "update_promise", "update_tension", "update_theme")                # A.15
+STORY_TAGS = ("update_promise", "update_tension", "update_theme")
 
 PROMPT_BLOCK = """
 Prose Profile (the writer's targets):
@@ -81,9 +94,24 @@ Video Studio (the open chapter's scenes; never start generating a clip or a stil
   <order_scenes>{"move": "<scene>", "before": "<scene>"}</order_scenes>  ("after" also works;
      or {"order": ["<scene>", "<scene>", ...]})
 
-The open chapter's plan (the Planner):
-  <update_chapter_plan>{"description": "...", "append_description": "...",
-     "add_todos": ["..."], "done_todos": ["<existing to-do>"], "note": "..."}</update_chapter_plan>
+A chapter's plan (the Planner; the open chapter unless "chapter" names another):
+  <update_chapter_plan>{"chapter": 7, "description": "...", "append_description": "...",
+     "add_todos": ["..."], "done_todos": ["<existing to-do>"], "note": "...",
+     "pov_character": "...", "timeline_position": "...", "tone": "...", "voice": "...",
+     "style": "...", "pacing": "...", "characters_featured": ["..."], "locations": ["..."],
+     "themes": ["..."], "add_to": {"locations": ["..."]},
+     "subplot_notes": [{"title": "...", "content": "...", "status": "active"}],
+     "add_events": [{"text": "<beat title>", "description": "...", "who": "...",
+        "where": "...", "senses": "...", "unsaid": "...", "after": "<beat>"}],
+     "update_event": {"title": "<beat>", "set": {"description": "..."}, "rename": "..."},
+     "order_events": ["<beat>", "<beat>"], "complete_events": ["<beat>"]}</update_chapter_plan>
+  Only the keys you are changing.
+
+Promises, tensions and themes (found by title; "rename" to retitle):
+  <update_promise>{"title": "<existing>", "set": {"description": "..."}}</update_promise>
+  <update_tension>{"title": "<existing>", "set": {"current_state": "escalating",
+     "intensity": 70, "stakes": "..."}}</update_tension>
+  <update_theme>{"title": "<existing>", "set": {"statement": "...", "motifs": ["..."]}}</update_theme>
 
 World ▸ Encyclopedia (a reference entry, e.g. from web research; keep the source):
   <add_encyclopedia_entry>{"title": "...", "category": "History", "summary": "one line",
@@ -362,15 +390,23 @@ def order_scenes(project: Any, chapter_id: str, data: Dict[str, Any]) -> Change:
 # ── The open chapter's plan ──────────────────────────────────────────────
 
 def update_chapter_plan(chapter: Any, data: Dict[str, Any]) -> Change:
+    """A chapter's plan in the Planner. Since A.15 (4 Dec) also its point
+    of view, time, people, places, themes, tone, voice, style, pacing,
+    subplot notes and beats (``plan_changes``); the caller picks the
+    chapter (``"chapter"`` in ``data`` names another than the open one)."""
     if chapter is None:
         return _nothing("No chapter is open.")
-    from src.models.project import ChapterTodo, NoteEntry, NoteSubject
+    from src.ai import plan_changes
+    from src.models.project import NoteEntry, NoteSubject
+    from src.models.project import ChapterTodo
     pl = chapter.planning
-    before = (pl.description, copy.deepcopy(pl.todos), copy.deepcopy(pl.notes))
+    before = plan_changes.snapshot(pl)
     done = []
     if "description" in data:
-        pl.description = str(data.get("description") or "").strip()
-        done.append("description set")
+        new_desc = str(data.get("description") or "").strip()
+        if new_desc != (pl.description or "").strip():
+            pl.description = new_desc
+            done.append("description set")
     if str(data.get("append_description") or "").strip():
         extra = str(data["append_description"]).strip()
         pl.description = f"{pl.description.rstrip()}\n{extra}" if pl.description.strip() else extra
@@ -398,14 +434,22 @@ def update_chapter_plan(chapter: Any, data: Dict[str, Any]) -> Change:
             pl.notes.append(subject)
         subject.entries.append(NoteEntry(title="From the chat", content=note))
         done.append("a note added under General")
-    if not done or all(d.startswith("no to-do") for d in done):
+    plan_changes.apply_plan(pl, data, done)               # A.15
+    if not done or all(d.startswith("no ") for d in done):
         return _nothing("I found nothing to change in the plan. " + "; ".join(done))
 
     def undo() -> str:
-        pl.description, pl.todos, pl.notes = before
+        plan_changes.restore(pl, before)
         return "The plan is as it was."
-    return Change(note=f"Planner for {chapter.title or 'the open chapter'}: " + "; ".join(done)
-                       + ".", undo=undo, changed="plan")
+    title = chapter.title or "the open chapter"
+    return Change(note=f"Planner for {title}: " + "; ".join(done) + ".", undo=undo,
+                  changed="plan", extra={"chapter_id": getattr(chapter, "id", "")})
+
+
+def update_story_item(project: Any, tag: str, data: Dict[str, Any]) -> Change:
+    """``update_promise``, ``update_tension``, ``update_theme`` (A.15)."""
+    from src.ai import plan_changes
+    return plan_changes.update_story_item(project, tag, data)
 
 
 # ── World ▸ Encyclopedia (A.3) ───────────────────────────────────────────

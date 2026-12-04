@@ -1,0 +1,10 @@
+{
+  "writer": {"author": "Robert Louis Stevenson", "title": "Kidnapped", "year": 1886,
+             "source": "Project Gutenberg (the app's download gutenberg-kidnapped.txt)",
+             "files": ["writer_ch1.txt", "writer_ch2.txt", "writer_ch3.txt", "writer_ch4.txt",
+                       "writer_ch5.txt", "writer_ch6.txt", "writer_ch7.txt"],
+             "note": "Chapters I-VII. Chapter VII is held apart: the real chapter a draft can be compared with."},
+  "other": {"author": "Jane Austen", "title": "Emma", "year": 1815,
+            "source": "Project Gutenberg (the app's download gutenberg-emma.txt)",
+            "files": ["other_writer.txt"], "note": "Chapters I-VI, about 15,000 words."}
+}

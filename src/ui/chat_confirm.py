@@ -78,6 +78,59 @@ def offer(chat: Any, lead: str, words: List[str], on_yes: Callable[[], str],
     return i
 
 
+def choices_html(i: int, lead: str, labels: List[str]) -> str:
+    from src.ui.ui_kit import PALETTE
+    link = (f"color:{PALETTE['primary']}; text-decoration:none; font-weight:600;")
+    quiet = f"color:{PALETTE['ink_faint']}; text-decoration:none;"
+    links = " &nbsp;·&nbsp; ".join(
+        f"<a style='{link if k == 0 else quiet}' href='{SCHEME}{i}:{k}'>{html.escape(w)}</a>"
+        for k, w in enumerate(labels))
+    lead_html = "".join(f"<p>{html.escape(x)}</p>" for x in lead.split("\n\n") if x.strip())
+    return f"<div>{lead_html}<p>{links}</p></div>"
+
+
+def choices(chat: Any, lead: str, options: List[tuple], *, now: bool = False) -> int:
+    """Links for more than two choices (A.24): ``options`` are (label,
+    fn returning the words for the chat). The first is the main one. One
+    may be followed, once, as with :func:`offer`."""
+    pending = _pending(chat)
+    pending.append({"options": [fn for _w, fn in options], "done": False,
+                    "words": [w for w, _fn in options]})
+    i = len(pending) - 1
+    text = choices_html(i, lead, [w for w, _fn in options])
+
+    def put():
+        try:
+            if _gone(chat):
+                return
+            chat.chat_history.append(text)
+        except Exception as e:                   # never let a slot raise (Qt aborts)
+            print(f"[chat confirm] choices: {e}")
+    if now:
+        put()
+    else:
+        from PyQt6.QtCore import QTimer
+        QTimer.singleShot(0, put)
+    return i
+
+
+def choose(chat: Any, i: int, k: int) -> str:
+    """Follow choice ``k`` of question ``i``; returns the words for the chat."""
+    pending = _pending(chat)
+    if not (0 <= i < len(pending)) or "options" not in pending[i]:
+        return "That question is from an earlier session; nothing was changed."
+    q = pending[i]
+    if q["done"]:
+        return "That has been answered already."
+    if not (0 <= k < len(q["options"])):
+        return ""
+    q["done"] = True
+    try:
+        return q["options"][k]() or ""
+    except Exception as e:
+        return f"That could not be done: {e}. Nothing else was changed."
+
+
 def answer(chat: Any, i: int, yes: bool) -> str:
     """Follow one of the links; returns the words for the chat."""
     pending = _pending(chat)
@@ -101,7 +154,10 @@ def on_link(chat: Any, href: str) -> bool:
         return False
     try:
         idx, what = href[len(SCHEME):].split(":", 1)
-        words = answer(chat, int(idx), what == "yes")
+        if what.isdigit():                       # A.24: one of several choices
+            words = choose(chat, int(idx), int(what))
+        else:
+            words = answer(chat, int(idx), what == "yes")
     except ValueError:
         return True
     if words:

@@ -503,6 +503,22 @@ def _handle_lookup_chapter(params: Dict[str, Any],
             lines.append(f"Tone: {cp.tone}")
         if cp.voice:
             lines.append(f"Voice: {cp.voice}")
+        # A.13 (4 Dec): the fields this left out.
+        if getattr(cp, "characters_featured", None):
+            lines.append("Characters: " + ", ".join(cp.characters_featured))
+        if getattr(cp, "locations", None):
+            lines.append("Places: " + ", ".join(cp.locations))
+        if getattr(cp, "timeline_position", ""):
+            lines.append(f"When: {cp.timeline_position}")
+        open_todos = [t.text for t in (getattr(cp, "todos", None) or []) if not t.completed]
+        if open_todos:
+            lines.append("To do: " + "; ".join(_truncate(t, 120) for t in open_todos[:6]))
+        try:
+            subs = cp.subplots_as_text()
+        except Exception:
+            subs = ""
+        if subs:
+            lines.append(f"Threads: {_truncate(subs, 400)}")
         events = list(getattr(cp, "events", []) or [])
         if events:
             lines.append("Planned story events:")

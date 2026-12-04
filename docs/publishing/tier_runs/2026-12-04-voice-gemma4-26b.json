@@ -1,0 +1,1030 @@
+{
+ "label": "voice-gemma4-26b",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "when": "2026-12-04 12:58",
+ "own_words": 13714,
+ "beats": 10,
+ "part1": {
+  "rows": [
+   {
+    "beat": 0,
+    "way": "none",
+    "words": 373,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The first sensation to greet my consciousness was not sight, but a crushing, rhythmic darkness. It was a darkness that seemed to press against my very eyes, heavy and suffocating, as if the night itself had found a way to seep through the cracks of the world. My head throbbed with a dull, pulsing agony that radiated from my temples to the base of my neck, a lingering souvenir of the violence that had preceded this stupor. As I attempted to shift my weight, a sharp, biting constriction around my wrists and ankles snapped me into a state of agonizing alertness. I was bound. The ropes were coarse, biting into my skin with a familiarity that suggested they had been tightened by hands far more callous than my own.\n\nThen came the sound. It was not the silence of a tomb, but a low, groaning tumult that seemed to rise from the bowels of the earth. It was the sound of timber straining against an invisible force, a rhythmic creaking that spoke of great weights and shifting depths. Beneath that, there was the relentless, churning wash of water—a heavy, muscular slapping against wood that resonated through the very boards beneath my body. I lay there, gasping in the gloom, my breath coming in shallow, ragged bursts. The air was thick, tasting of salt, damp rot, and the sour stench of unwashed bodies.\n\nIt was in that moment of mounting panic that the truth coalesced in my mind. The swaying was not the swaying of the earth, nor the shifting of a carriage upon a rutted road. It was a slow, heavy heave—a lateral roll that sent a sickening lurch through my stomach. The world was moving, not forward, but side to side, caught in the grasp of a vast, undulating power. The realization struck me with more force than the pain in my limbs: I was no longer upon the solid, predictable earth of Scotland. I was at sea. I was trapped in the dark, salt-choked belly of a vessel, tossed upon the unpredictable whims of the deep, and the journey that had begun with the hope of a new life had turned into a descent into a living purgatory.",
+    "rewrite": ""
+   },
+   {
+    "beat": 0,
+    "way": "instructions",
+    "words": 286,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "I awoke to a darkness so profound it felt like a physical weight. My limbs were bound tight with coarse hempen ropes. The pain in my wrists was a great, throbbing ache. It pulsed with every heavy beat of my heart.\n\nThe ship groaned around me. It was a low, rhythmic sound of timber against waves. I realized then that I was at sea. The motion was heavy and uncertain.\n\n\"Where am I?\" I whispered to the dark. No one answered.\n\nThe air was thick with the smell of bilge water. It was a suffocating, salt-heavy stench. I struggled against my bonds. The ropes bit deep into my skin.\n\nI began to remember the chaos at the Queensferry. My mind was a blur of terror. I could not grasp the sequence of events.\n\nA great shudder shook the hull. It felt as if the very world were breaking. I lay shivering in the dark.\n\n\"Is there anyone there?\" I cried out.\n\nMy voice sounded hollow to my own ears. It was the voice of a man lost. I was no longer the lad who left the farm.\n\nThe darkness seemed to press against my eyes. It was a heavy, sightless shroud. I stayed still to catch my breath.\n\nThe sea was a restless master. It tossed us through the blackness. I felt a cold dread take hold.\n\nI began to wonder if I would survive. The thought was a bitter pill. I was a man alone.\n\nMy uncle would not want to see me thus. He would find this state most wretched. I closed my eyes against the pain.\n\nThe darkness was absolute. It was a vast and lonely place. I waited for the light.",
+    "rewrite": ""
+   },
+   {
+    "beat": 0,
+    "way": "passages",
+    "words": 426,
+    "before": 6.103,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "It was not by the light of day, nor by any gentle summons, that I returned to the world of the living, but by a sudden, violent wrenching of my very being. I awoke in a darkness so absolute that it seemed a physical weight upon my eyes, and for a moment, I could not tell if I were dead or merely buried. My head throbmed with a dull, heavy ache, as if some great hammer had been applied to my temples, and my limbs felt leaden and strangely constricted.\n\nAs I attempted to move, I found myself met with a sharp, biting resistance. I was not merely lying upon a hard floor, but was bound; my wrists were secured by coarse hempen ropes that bit into the flesh with every involuntary twitch of my hands, and my ankles were likewise fettered. The floor beneath me was not the solid earth of the Queensferry, nor the polished boards of an inn, but a shifting, groaning surface that moved with a slow, rhythmic heave. A great, hollow booming sound echoed through the darkness—the sound of water striking wood—and a damp, salt-laden wind whisted through cracks somewhere above my head.\n\nThe realization struck me with a coldness that even the fever of my pain could not dispel: I was in the hold of a ship, and I was a prisoner.\n\nThe darkness was absolute, save for the occasional, sickly shimmer of light that filtered through a small, salt-crusted grating far above. It revealed nothing but the swirling dust of the bilge and the terrifying vastness of the gloom. My mind raced back through the events of the previous evening—the promises made to my uncle, the dark warnings of the landlord, and the departure of the *Covenant*. I had been taken, or perhaps I had surrendered to a fate I had not fully grasped while sitting in the warmth of the inn.\n\nThe motion of the vessel increased; the groaning of the timbers grew more frequent, and the splashing of the waves against the hull seemed to grow more insistent, as if the sea itself were trying to break into my dark confinement. I lay there, shivering despite the heat of my own fever, listening to the muffled sounds of men’s voices and the heavy tread of boots upon the decks above. I was cast adrift in a world of shadows, caught between the treacherous sea and the malice of men, with nothing to my name but the heavy chains of my own misfortune.",
+    "rewrite": "No gentle summons brought me back to the living. A violent wrenching of being pulled me from sleep. The darkness was a physical weight upon my eyes. I could not tell if I were dead or merely buried. My head throbbed with a heavy ache. My limbs felt leaden and constricted.\n\nMovement brought a sharp, biting resistance. I was not merely lying on a floor. I was bound. Coarse hempen ropes bit into my wrists. My ankles were likewise fettered. The floor was not solid earth or polished boards. It was a shifting, groaning surface. A great, hollow booming echoed through the gloom. Water struck wood. A damp, salt-laden wind whistled through cracks above.\n\nThe realization struck with a coldness that even fever could not dispel. I was in the hold of a ship. I was a prisoner.\n\nThe darkness was absolute. A sickly shimmer of light filtered through a salt-crusted grating far above. It revealed nothing but swirling dust and terrifying vastness. My mind raced through the previous evening. I remembered the promises to my uncle and the landlord's dark warnings. I remembered the departure of the *Covenant*. I had been taken. Perhaps I had surrendered to a fate I had not grasped in the warmth of the inn.\n\nThe motion of the vessel increased. The groaning of the timbers grew more frequent. The splashing of the waves grew more insistent. The sea seemed to be trying to break into my confinement. I lay there, shivering despite the fever. I listened to the muffled voices of men. I heard the heavy tread of boots upon the decks above. I was cast adrift in a world of shadows. I was caught between the sea and the malice of men. I had nothing but the heavy chains of misfortune."
+   },
+   {
+    "beat": 0,
+    "way": "both",
+    "words": 369,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "I woke in a darkness so thick it seemed to press against my very eyes. My head throbbed with a great, heavy pain; it was as if a man had struck me with a mallet. I tried to move my arms, but they were held fast to my sides. A rough hempen rope bit into my wrists, and my ankles were bound with equal force. I was lying upon a floor of coarse, damp planks.\n\n“Where am I?” I asked, though my voice was but a low, dry whisper.\n\nThe only answer I received was the heavy, rhythmic groaning of timber. It was a great, rolling sound that rose and fell with a slow, heavy movement. I felt the ship heave beneath me; the floor rose and fell like the breathing of a great beast. It was then I understood my state. I was in the dark hold of a vessel, and the sea was moving us.\n\n“Is there any man there?” I called out.\n\nI heard only the splashing of water against a hull and the creaking of masts far above. The air was thick with the smell of bilge-water, old bilge, and much salt. It was a cold, suffocating atmosphere. I struggled against my bonds, but the knots were tight; they held me with a strength that seemed more than human.\n\n“Help me!” I cried, but the cry died in the gloom.\n\nI sat in the dark, wondering how I had come to such a wretched state. My mind was a fog of half-remembered faces and the terror of the Queensferry. I could not recall the exact moment my luck had turned for the worse. I only knew that I was a prisoner, and the sea was my jailer.\n\nThe darkness seemed to pulse with the motion of the waves. Every great roll of the ship brought a new wave of pain to my head. I was a man cast into a pit of shadows.\n\n“Is there no soul to hear me?” I asked the dark.\n\nI sat in the dark, waiting. I waited for a light, or a voice, or the hand of a man to release me. But there was only the sea.",
+    "rewrite": ""
+   },
+   {
+    "beat": 1,
+    "way": "none",
+    "words": 438,
+    "before": 5.758,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The world was a grey, pulsing fog when I first felt the sting of reality. For a time, I believed I had passed into that quiet realm where the troubles of men are but distant echoes, but the sharp, medicinal scent of spirits and the firm pressure of hands upon my brow told a different tale. I was not in the arms of angels, but in a bed of coarse linen, and the pain in my head was a heavy iron band that refused to loosen.\n\nAs my sight began to clear, I found myself not in a hospital or a house of mourning, but in a room that smelled of salt and old timber. The light was dim, filtered through a window that looked out upon a world of shifting shadows. It was then I realized I was being watched, not by a specter, but by a man of business and quiet purpose.\n\nMr. Riach was there. He moved with a quiet efficiency that spoke of a man accustomed to managing both accounts and crises. He did not approach me with the frantic energy of a healer, but with the steady, methodical hand of one who understands that life, like a ledger, must often be balanced through patience.\n\nWith a basin of water and a cloth, he began to tend to the wounds that the tumult at the Queensferry had left upon me. He dressed the swelling of my head with a gentleness that I had not expected from a man of his stern countenance. There was no judgment in his eyes, only a peculiar kind of kindness—the sort of kindness found in men who have seen much of the world’s roughness and have decided to remain civil despite it.\n\n\"You have a restless spirit, lad,\" he remarked, his voice low and even, as if speaking to a weary traveler rather than a wounded youth. \"It is a heavy price to pay for a journey so sudden.\"\n\nHe spoke little, but his words were chosen with care. He did not offer empty platitudes or false hopes; instead, he spoke of the necessity of rest and the slow mending of bone and spirit. As he worked, his manner was such that I felt the weight of my misfortunes, though heavy as they were, begin to lift just a fraction. He treated my injuries as one might treat a damaged piece of fine machinery—with respect for the damage and a quiet determination to restore its function. In that dim room, amidst the lingering ache of my ordeal, I found a strange sort of sanctuary in his ministrations.",
+    "rewrite": "The world was a grey, pulsing fog. Reality arrived with a sharp sting. For a time, I believed death had come. Troubles of men felt like distant echoes. Then, the scent of spirits filled the air. Firm hands pressed upon my brow. I was not in the arms of angels. I lay upon coarse linen. The pain in my head was a heavy iron band.\n\nThe sight cleared slowly. This was no hospital or house of mourning. The room smelled of salt and old timber. Dim light filtered through a window. Outside, the world was a mass of shifting shadows. An observer waited in the gloom. It was not a specter. It was a man of business.\n\nMr. Riach was there. He moved with a quiet efficiency. He was a man of accounts and crises. He did not approach with a healer's panic. Instead, he possessed the steady hand of a man who balances ledgers.\n\nHe brought a basin of water and a cloth. He began to tend my wounds. The tumult at the Queensferry had left them deep. He dressed the swelling of my head. His gentleness was unexpected for such a stern man. No judgment lived in his eyes. Only a peculiar kindness remained. It was the kindness of men who have seen the world's roughness.\n\n\"You have a restless spirit, lad,\" he remarked. His voice was low and even. He spoke to a weary traveler. \"It is a heavy price to pay for a journey so sudden.\"\n\nHe spoke little. His words were chosen with care. He offered no empty platitudes. He spoke only of rest and the mending of spirit. His manner allowed the weight of misfortune to lift. He treated my injuries like damaged machinery. He respected the damage. He worked to restore my function. In that dim room, I found a strange sanctuary."
+   },
+   {
+    "beat": 1,
+    "way": "instructions",
+    "words": 276,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "\"You are safe now, lad.\"\n\nMr. Riach spoke softly. He moved with a quiet, steady hand. He was a man of great care. He began to clean the wound upon my brow. The linen was cool against my skin. It felt much better.\n\nA little water was brought to me. He washed the blood away. I sat in the dim light. The pain was a great weight. It began to lessen as he worked. He was a kindly man.\n\n\"It was a narrow escape,\" he said. \n\nHe looked at me with eyes of pity. I felt a little shame. My head throbbed with a great rhythm. He applied a fresh dressing. He worked with a practiced hand. He was a second officer.\n\n\"You must rest,\" he said.\n\nHe moved to the side. He adjusted the pillows. I felt the strength leave me. My uncle would not have known me. I was a man of shadows. He looked at the door. He checked the latch.\n\n\"The night is long,\" he said.\n\nHe brought a small lamp. The light flickered. I watched him work. He was a man of steady spirit. He spoke no more. He simply watched.\n\n\"Sleep now,\" he said.\n\nI closed my eyes. The darkness was heavy. He remained in the room. He sat by the chair. He waited for the morning. He was a quiet presence.\n\n\"Rest well,\" he said.\n\nThe pain remained. I felt a little better. He was a good man. He worked with care. \n\n\"Peace to you,\" he said. \n\nHe turned the lamp down. The room grew dark. He sat in the shadows. He was a watchful man. \n\n\"Goodnight,\" he said.",
+    "rewrite": ""
+   },
+   {
+    "beat": 1,
+    "way": "passages",
+    "words": 439,
+    "before": 6.07,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The violence of the encounter had passed as quickly as it had broken, leaving me in a state of wretchedness that no amount of stoicism could mask. When the tumult was over, and the men had departed with their dark purposes and heavy footsteps, I was left in a condition far from the prosperous thoughts that had occupied my mind but an hour before. I was cast down, shaken, and much bloodied; my head throbbed with a dull, sickening rhythm, and the very air of the Queensferry seemed to press against my brow with a heavy, suffocating weight.\n\nIt was then that Mr. Riach, the second officer of the *Covenant*, stepped forward to perform the ministrations of a healer. He was a man of a different temper than the captain—less given to the sudden, commanding authority of the sea, and more possessed of a steady, quiet resolve. He led me, somewhat unsteady on my feet, to a place of repose where I might lie down.\n\nWith a hand that was remarkably sure, though not unkind, he began to tend to my wounds. He moved with the practiced efficiency of a man used to the rough necessities of a voyage, yet there was no roughness in his manner toward me. He took up the linen and the water, cleaning the abrasions and dressing the swelling upon my head with a careful touch that seemed to ease the sharpest stings of my pain.\n\nAs he worked, he spoke to me in a low, even voice, his words serving as a gentle anchor to the drifting currents of my own terror. He did not offer the empty platitudes of a flatterer, nor the coarse jests of the sailors I had encountered on the pier; rather, he spoke with a plain, seasoned kindness that seemed to acknowledge my misfortune without making me a spectacle of it.\n\n“Steady now, Mr. Balfour,” he said, his eyes meeting mine for a brief moment with a look of sober sympathy. “The storm has passed, and the sea is calm for the moment. You must find your strength again, for the tide waits for no man, and the voyage ahead will require a stout heart.”\n\nHis words were simple, yet in my weakened state, they carried a weight of comfort that I had not expected to find in such a rugged quarter of the world. He continued his work, dressing the head with a meticulousness that spoke of a man who understood both the frailty of the flesh and the necessity of order. Under his quiet ministrations, the fog of my distress began, very slowly, to lift.",
+    "rewrite": "The violence passed as quickly as it had broken. I was left in a state of wretchedness. No amount of stoicism could mask my misery. The men departed with their dark purposes and heavy footsteps. An hour before, my thoughts had been prosperous. Now, I was cast down, shaken, and bloodied. My head throbbed with a sickening rhythm. The very air of the Queensferry pressed against my brow with a suffocating weight.\n\nMr. Riach, the second officer of the *Covenant*, stepped forward. He came to perform the ministrations of a healer. He was a man of a different temper than the captain. He possessed a steady, quiet resolve rather than commanding authority. He led me to a place of repose. My feet were unsteady as we moved.\n\nHis hands were remarkably sure, though not unkind. He began to tend to my wounds with practiced efficiency. There was no roughness in his manner. He took up the linen and the water. He cleaned the abrasions and dressed the swelling upon my head. His careful touch seemed to ease the sharpest stings of pain.\n\nHe spoke in a low, even voice. His words served as an anchor to my drifting terror. He offered no empty platitudes. He made no coarse jests like the sailors on the pier. He spoke with a plain, seasoned kindness. He acknowledged my misfortune without making me a spectacle.\n\n“Steady now, Mr. Balfour,” he said. His eyes met mine with a look of sober sympathy. “The storm has passed, and the sea is calm for the moment. You must find your strength again, for the tide waits for no man, and the voyage ahead will require a stout heart.”\n\nThe words were simple. In my weakened state, they carried a weight of comfort. I had not expected such kindness in this rugged quarter of the world. He continued his work with meticulousness. He understood both the frailty of the flesh and the necessity of order. Under his quiet ministrations, the fog of my distress began to lift."
+   },
+   {
+    "beat": 1,
+    "way": "both",
+    "words": 362,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "“You are much hurt, sir,” said Mr. Riach.\n\nHe led me to a small room where a chair stood near the window. I sat down with a groan, for my head throbbed with a great pain. The second officer moved about the room with a quiet step; he was a tall man, with a face that looked much seasoned by the sea. He brought a basin of water and a clean cloth to my side.\n\n“It was a great fall,” I said.\n\n“It was a great misfortune,” he replied.\n\nHe began to dress my head with a gentle hand. He used a little lint and some soothing waters to bind the bruises. He spoke kindly to me, as if I were a lad of much younger years. His voice was low, but it had a steady strength that put me at ease. I looked at him, and he seemed to be a man of great sense.\n\n“Will I be much marked?” I asked.\n\n“The swelling will go down, sir,” said he. “Ye’ll find the skin is much better by the morrow.”\n\nHe wiped the blood from my brow; then he sat upon a low stool to look at the work. He did not hurry his movements, nor did he speak of the danger we had escaped. He was a man who seemed to know much of trouble, yet he showed no fear of it.\n\n“You have a kind manner, sir,” I said.\n\n“We must be kind to those who are in distress,” he replied.\n\nHe finished the dressing, and the pain began to ebb a little. He stood to his feet, and I saw that he was a man of fine bearing. He looked toward the door, as if waiting for some news from the coast.\n\n“I shall leave you to rest,” said he.\n\n“I thank you for your care,” I said.\n\nHe nodded once, and with that he went out of the room. I lay back upon the bed, and the silence of the house fell upon me. I felt the weight of my journey, and the muchness of my luck. It was a long road to the House of Shaws.",
+    "rewrite": ""
+   },
+   {
+    "beat": 2,
+    "way": "none",
+    "words": 428,
+    "before": 5.324,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The vessel was a stout, salt-stained brig, her timbers creaking with the weary rhythm of a ship destined for far-off waters. As we weighed anchor and the coastline of Scotland began to dissolve into a grey, receding ribbon of mist, I found myself standing upon the deck, staring into the vastness of the Atlantic. The wind was cold, biting through my coat, but it was nothing compared to the chill that had taken root in my breast. I was no longer a traveler on a road, but a wanderer upon a trackless sea, and the uncertainty of my future weighed upon me like a leaden shroud.\n\nIt was during those first few days of salt and spray that Riach, a man whose countenance was as weathered as the ship’s hull, drew me into a quiet corner of the forecastle. He was a man of few words, but his eyes held a depth of experience that spoke of many such departures. He watched me for a moment, observing the restless pacing of my feet, before he spoke in a voice that was low, almost a whisper against the groaning of the masts.\n\n\"You look to the horizon as if you expect to see the end of the world, lad,\" he said, his gaze fixed on the churning wake. He told me then of our course, of the long, arduous passage toward the Carolinas. He spoke of the heat that would eventually replace this northern chill, and the vast, untamed forests that awaited us on the other side of the world.\n\nBut his tone shifted, losing its maritime roughness and taking on a somber, heavy quality. He spoke of the nature of our voyage—not merely of transit, but of the commerce that governed such journeys. He told me of the boys who were taken in the ports, those young souls whose lives were bartered like sacks of grain or bolts of linen. He spoke of the fates of those who were sold into servitude in the colonies, where the sun was a furnace and the law was often dictated by the strength of a master’s hand.\n\n\"Many a lad goes where we go,\" he remarked, his eyes meeting mine with a piercing intensity, \"and not all find the life they sought. Some find a new beginning; others find only a gilded cage.\"\n\nI listened, the salt spray stinging my eyes, as the reality of my situation began to settle. I was bound for a world of strangers, moving toward a destiny that felt increasingly like a trap.",
+    "rewrite": "The stout, salt-stained brig creaked with a weary rhythm. The timbers groaned as the anchor rose. Scotland dissolved into a grey ribbon of mist. I stood upon the deck to watch the receding coast. The Atlantic stretched out in vast, grey waves. The wind bit through my coat with a cold sting. A deeper chill had taken root in my breast. I was no longer a traveler on a road. I was a wanderer upon a trackless sea. The uncertainty of my future weighed upon me like lead.\n\nRiach drew me into a quiet corner of the forecastle. His countenance was as weathered as the ship’s hull. He was a man of few words. His eyes held a depth of experience. He watched my restless pacing for a moment. He spoke in a low voice against the groaning masts.\n\n\"You look to the horizon as if you expect to see the end of the world, lad,\" he said. His gaze remained fixed on the churning wake. He told me of our long, arduous course toward the Carolinas. He spoke of the heat that would replace this northern chill. He spoke of the vast, untamed forests waiting on the other side.\n\nHis tone shifted to a somber, heavy quality. The maritime roughness vanished from his voice. He spoke of the nature of our voyage. He spoke of the commerce that governed such journeys. He told me of the boys taken in the ports. Those young souls were bartered like sacks of grain. He spoke of those sold into servitude in the colonies. The sun there was a furnace. The law was often dictated by a master’s hand.\n\n\"Many a lad goes where we go,\" he remarked. His eyes met mine with a piercing intensity. \"And not all find the life they sought. Some find a new beginning; others find only a gilded cage.\"\n\nThe salt spray stung my eyes as I listened. The reality of my situation began to settle. I was bound for a world of strangers. My destiny felt increasingly like a trap."
+   },
+   {
+    "beat": 2,
+    "way": "instructions",
+    "words": 179,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "\"We sail for the Carolinas,\" Riach said. He looked at the sea.\n\n\"Is it a distant shore?\" I asked.\n\n\"It is a far land,\" he said. \n\nHe paced the deck. The wind blew cold.\n\n\"The course is set for the Americas,\" he told me.\n\n\"Will it be a great journey?\" I asked.\n\n\"It is a long voyage,\" he said.\n\nHe stopped to look at me. His eyes were hard.\n\n\"Many boys are sold there,\" he said.\n\nI felt a little chill. The thought was grim.\n\n\"Sold to whom?\" I asked.\n\n\"To masters in the colonies,\" he said.\n\nHe spoke of a dark fate. I felt a great dread.\n\n\"Will we find work?\" I asked.\n\n\"Work is waiting,\" he said.\n\nHe turned back to the rail. The ship moved on.\n\n\"The boys find no mercy there,\" he said.\n\nI looked at the waves. The water was dark.\n\n\"It is a hard life,\" he said.\n\nI thought of my uncle. I thought of home.\n\n\"We go to the new world,\" he said.\n\nThe ship surged forward. The journey had truly began.",
+    "rewrite": ""
+   },
+   {
+    "beat": 2,
+    "way": "passages",
+    "words": 426,
+    "before": 4.696,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The evening grew late, and the air in the inn became thick with the scent of peat-smoke and the heavy, salt-laden breath of the Firth. I sat with Ransome, who had much to say of the voyage, and as the shadows lengthened against the whitewashed walls, his talk turned from the whims of the wind to the true course of our undertaking.\n\n“We’re bound for the Carolinas, Mr. Balfour,” he said, his eyes gleaming in the low light of the hearth. “The *Covenant* is a stout ship, and she’ll carry us far beyond the sight of these rocky coasts. We’ll cross the great Atlantic, and the sun will bake the very marrow in your bones before we see landfall again.”\n\nI listened, my own thoughts drifting to the wide, uncertain reaches of the sea. To a young man, the prospect of such a journey was a mixture of terror and a strange, pulsing excitement.\n\n“And what is to become of us when we arrive?” I asked, though part of me feared the answer.\n\nRanseling leaned forward, his voice dropping to a low, conspiratorial murmur. “There, the world is a different thing. We are not merely sailing for trade, but for a new life. In the Carolinas, there is much to be gained by men of spirit—and men of our particular calling. There are lands to be cleared, and men who need labor, and men who need... service.”\n\nHe paused, a crooked smile playing upon his lips. “There are boys, too, who find themselves in the same position as yourself—young men with nothing to their names but the clothes upon their backs and a hunger for adventure. Some go to the plantations to find their fortune; others find that the life they sought is far harder than the tales suggest. The colonies can swallow a man whole, or they can make him a king. It depends entirely upon the luck of the draw and the strength of his arm.”\n\nHe spoke of the southern plantations, of the heat that could wither a man’s resolve, and of the hard-handed life of the frontier. He described a world where the laws of Scotland held no sway, and where a man might reinvent himself—or vanish entirely.\n\n“It is a long way to go to find out who you are,” I remarked, feeling the weight of his words.\n\n“Ay,” he replied, his gaze fixed upon me with a sudden, piercing intensity. “But it is a long way to go to stay as you are, too.”",
+    "rewrite": "The evening grew late. The air in the inn hung thick with peat-smoke and the salt breath of the Firth. Ransome sat across from me. His talk turned from the whims of the wind to the true course of our undertaking.\n\n“We’re bound for the Carolinas, Mr. Balfour,” he said. His eyes gleamed in the low hearth light. “The *Covenant* is a stout ship. She will carry us far beyond these rocky coasts. We shall cross the great Atlantic. The sun will bake the marrow in your bones before we see landfall again.”\n\nI listened. My own thoughts drifted to the uncertain reaches of the sea. The prospect was a mixture of terror and a strange excitement.\n\n“And what is to become of us when we arrive?” I asked.\n\nRansome leaned forward. His voice dropped to a low murmur. “There, the world is a different thing. We are not sailing for trade alone. We sail for a new life. In the Carolinas, there is much to be gained by men of spirit. There are lands to be cleared. There are men who need labor, and men who need... service.”\n\nA crooked smile played upon his lips. “There are boys, too, in your position. They have nothing but the clothes upon their backs and a hunger for adventure. Some go to the plantations to find fortune. Others find the life is harder than the tales suggest. The colonies can swallow a man whole, or they can make him a king. It depends upon the luck of the draw and the strength of his arm.”\n\nHe spoke of the southern plantations. He spoke of the heat that withers resolve and the hard-handed life of the frontier. He described a world where the laws of Scotland held no sway. A man might reinvent himself, or he might vanish entirely.\n\n“It is a long way to go to find out who you are,” I remarked.\n\n“Ay,” he replied. His gaze became piercing. “But it is a long way to go to stay as you are, too.”"
+   },
+   {
+    "beat": 2,
+    "way": "both",
+    "words": 388,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "“We are bound for the Carolinas,” said Ransome, as he sat across from me at the table. He looked at me with a dark, knowing smile. “The ship is a fine vessel, and the course is set for the American plantations.”\n\nI asked him what that meant for the passengers.\n\n“It means a great distance, Mr. Balfour,” said he, and he leaned forward. “It means the heat of the tropics and the salt of the sea. Many a lad goes to the Carolinas to find his fortune; but many a lad goes there to be lost.”\n\nHe began to speak of the fate of young men who went to those distant shores. He told me of the indentures and the hard lives of the boys who were sold to serve in the southern colonies. He spoke of the work, the sun, and the many who never returned to their native soil.\n\n“The plantations are a hard place,” said he. “A man might find gold, or he might find a grave. Most find only the first, and they are changed by it.”\n\nI sat in silence, listening to his words. The thought of such a journey was a little heavy upon my mind. I looked out the window toward the firth, where the ship lay waiting.\n\n“Is it a hard life, truly?” I asked.\n\n“It is a life of toil,” said he. “But it is a life for those who have naught else to turn to. You are a young man, and the world is wide.”\n\nHe laughed then, a short and hollow sound. He seemed to take a little pleasure in my unease. I wondered if he meant to suggest that I might find myself amongst such men.\n\n“You have a fine look about you, sir,” said he. “You do not look like a man who belongs to the plantations.”\n\n“I am not going there to be a servant,” I replied.\n\n“We shall see,” said he. “The sea has a way of deciding such things.”\n\nHe stood up, and for a moment, he looked much older than his years. He was a man who had seen much of the world’s darker sides. I felt a great chill despite the warmth of the room. He left me then, to find his own business. I remained alone with my thoughts.",
+    "rewrite": ""
+   },
+   {
+    "beat": 3,
+    "way": "none",
+    "words": 369,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The transition from the cabin to the forecastle was a transition from a state of relative civility to one of salt-crusted chaos. As I stepped across the threshold, the very air seemed to change, thickening with the scent of wet hemp, old wood, and the sharp, penetrating odor of men who lived by the rhythm of the tides. The ship swayed beneath my feet, a living thing that demanded a constant, balancing vigilance, and for a moment, I felt the dizzying sensation that the world had lost its level.\n\nI was not permitted much time to contemplate my new station. Riach, whose manner was as restless as the wind, gripped my arm with a strength that brooked no hesitation. He did not merely guide me; he propelled me forward into the heart of the vessel, as if driving a stray calf toward a much-needed pen. He seemed determined to thrust me into the thick of our maritime existence, much to my own trepidation.\n\nAs we moved toward the forward reaches of the deck, the crew coalesced around us like a gathering storm. These were men of rugged countenance, their faces etched with the deep lines of sun and spray, peering at me with a mixture of curiosity and seasoned skepticism. I felt the weight of their collective gaze—a silent appraisal of the young man who had appeared from the mist of the Queensferry to join their company.\n\nIt was amidst this rough assembly that I first encountered Ransome. He stood among the men, not as a stranger to their habits, but as a seasoned fixture of the deck. As the Captain’s eye moved toward us, signaling the meeting of new company, I found myself standing before the reality of my situation. The House of Shaws, the secrets of the road, and the tribulations of my journey were suddenly distant echoes, replaced by the creak of timber and the grim, salt-stained faces of my companions. I was no longer a traveler on a road, but a passenger upon the whims of the sea, cast into a world of salt and shadow where my own name was but a trifle to the men who worked the ropes.",
+    "rewrite": ""
+   },
+   {
+    "beat": 3,
+    "way": "instructions",
+    "words": 163,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "“Move forward, lad,” the captain said. He gestured toward the forecastle.\n\nI stepped into the lower deck. The air grew thick. It smelled of salt and old wood. I moved through the narrow passage.\n\n“He is a young man,” Riach remarked. He looked at the captain.\n\nThe crew sat in a circle. They watched me with dark eyes. I felt a little uneasy. They were a great many men. \n\n“He will learn,” the captain said.\n\nI looked around the cramped space. I saw the faces of the sailors. They were weathered men. One man sat apart from the rest. He was much older than the others. He watched me with a steady gaze.\n\n“This is Ransome,” the captain said.\n\nHe pointed to the man. Ransome nodded once. He did not speak.\n\n“He is a man of few words,” Riach remarked.\n\nI stepped closer to the group. The deck swayed beneath my feet. I began to find my footing. The journey had truly begun.",
+    "rewrite": ""
+   },
+   {
+    "beat": 3,
+    "way": "passages",
+    "words": 456,
+    "before": 4.87,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The tide was turning, and with it, the business of the *Covenant* moved apace. The sea-air, though bracing, had begun to lose that novel sweetness of the shore, and the restless spirit of the voyage beckoned me toward the pier. Ransome, having finished his ale with a hearty gulp, was already looking toward the water with a glint of eager mischief in his eyes.\n\n“Come, Mr. Balfour,” he said, catching my sleeve with a hand that felt remarkably strong for a man of his appearance. “The Captain will no want ye lingering on the cobbles like a land-bound pedlar. It is time ye saw the real life of the sea.”\n\nHe led me down to the quayside, where the *Covenant* lay even now straining at her cables, her dark hull riding the swell with a heavy, rhythmic grace. The transition from the solid earth to the shifting deck was a sudden and disorienting thing; the world seemed to tilt, and for a moment, my footing was as uncertain as my thoughts.\n\n“Step lively, lad!” called a voice from the deck. It was Riach, the mate, a man of stout build and a voice like the grinding of gravel. He stood by the companionway, watching our approach with an eye that seemed to weigh my worth. “The Captain wants the new hand forward. We’ll no have him loitering in the waist like a guest at a wedding.”\n\nHe directed me toward the companionway, and with a bit of a heave, I was ushered down into the much more cramped and shadowed confines of the forecastle. It was a low-ceilinged space, smelling strongly of tar, salt-damp, and the heavy scent of seasoned oak. The light filtered in through the small, circular ports in much diminished quantities, casting long, shifting shadows across the deck-beams.\n\nAs I stepped into the midst of the crew, I found myself surrounded by a circle of weathered faces. They were men of many nations, or perhaps merely men of many habits, their skin leathern from the sun and their eyes keen with a restless energy. Some sat upon bunks, some leaned against the bulkheads, but all looked upon me with a collective, silent curiosity. \n\nRansome moved among them with an easy, almost swaggering familiarity, nodding to certain men and sharing a brief, low word with others. He seemed to be the bridge between my precarious new reality and the rugged world of the sailors. As I stood there, feeling the heavy roll of the vessel beneath my feet, the gravity of my situation began to press upon me; I was no longer a traveller from the forests of Ettrick, but a passenger upon a vessel bound for the deep.",
+    "rewrite": "The tide turned. The business of the *Covenant* moved with it. The sea-air lost its sweetness. The restless spirit of the voyage called me to the pier. Ransome finished his ale with a gulp. He looked toward the water with mischief in his eyes.\n\n“Come, Mr. Balfour,” he said. He caught my sleeve with a strong hand. “The Captain will no want ye lingering on the cobbles like a land-bound pedlar. It is time ye saw the real life of the sea.”\n\nHe led me to the quayside. The *Covenant* lay straining at her cables. Her dark hull rode the swell with a heavy grace. The shift from earth to deck was sudden. The world seemed to tilt. My footing felt uncertain.\n\n“Step lively, lad!” a voice called. It was Riach, the mate. He was a stout man with a voice like grinding gravel. He stood by the companionway. He watched us with an eye that weighed my worth. “The Captain wants the new hand forward. We’ll no have him loitering in the waist like a guest at a wedding.”\n\nHe directed me toward the companionway. I was ushered down into the cramped forecastle. It was a low space. It smelled of tar, salt, and seasoned oak. Light filtered through the small ports. It cast long shadows across the beams.\n\nI stood among the crew. They were a circle of weathered faces. They were men of many nations or many habits. Their skin was leathern from the sun. Their eyes were keen. Some sat on bunks. Some leaned against the bulkheads. All looked upon me with silent curiosity.\n\nRansome moved among them with an easy swagger. He nodded to some and spoke briefly to others. He was the bridge to this rugged world. The vessel rolled beneath my feet. The gravity of my situation pressed upon me. I was no longer a traveller from Ettrick. I was a passenger bound for the deep."
+   },
+   {
+    "beat": 3,
+    "way": "both",
+    "words": 415,
+    "before": 2.641,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "“Come, lad, and move forward with us,” said the captain, as he beckoned me toward the pier.\n\nI followed him toward the vessel, which sat low and heavy in the water. Ransome was already there, standing by the side of the ship; he looked up at us with a grin that was a little too wide. I felt a great reluctance to leave the solid earth, for the sight of so much moving water was a little daunting to my spirit. But the captain was a man of purpose, and he would not have me linger at the quay like a lost child.\n\n“Here is the lad,” said the captain, as he gested toward me with a heavy hand.\n\n“He’s a fine-looking lad, sir,” said Ransome, his eyes twinkling with some mischief.\n\n“He’ll learn to be a man of the sea, if he has the stomach for it,” said the captain.\n\nHe led me down the gangway, and we moved into the forecastle. It was a dark and cramped space, yet it smelled strongly of tar, salt, and old wood. The crew were gathered there in a great mass of bodies; some sat upon bunks, while others stood leaning against the bulkheads. They were a rugged lot, with faces weathered like the bark of an oak. I felt their eyes upon me, some with curiosity, and some with a little scorn.\n\n“This is Mr. Balfour,” said the captain, as he presented me to the men.\n\n“Welcome to the *Covenant*, sir,” said one of the seamen, who was a tall, thick-set man with a beard as white as sea-foam.\n\nRansome stepped forward, moving to my side with a quickness that spoke of his eagerness. He put a hand upon my shoulder, as if to steady me or perhaps to guide me. We stood there for a moment, a little apart from the rest, as the crew began to murmur amongst themselves. It was a strange feeling to be so far from the house of my uncle, and so close to the deep, dark waters of the firth.\n\n“We must get to work,” said the captain, as he looked around the room.\n\nHe turned to me, his gaze steady and much more serious than before.\n\n“You’ll find life here is not for the faint of heart, Mr. Balfour,” said he.\n\nI looked at the men, and then at the dark wood of the ship. I felt my own heart beat with a little wonder.",
+    "rewrite": "“Come, lad, and move forward with us,” the captain said. He beckoned toward the pier.\n\nThe vessel sat low and heavy in the water. Ransome stood by its side with a grin too wide. Leaving the solid earth felt daunting to my spirit. The captain was a man of purpose. He would not have me linger like a lost child.\n\n“Here is the lad,” the captain said with a heavy hand.\n\n“He’s a fine-looking lad, sir,” Ransome said. His eyes twinkled with mischief.\n\n“He’ll learn to be a man of the sea,” the captain said. “If he has the stomach for it.”\n\nThe gangway led down into the forecastle. The space was dark and cramped. It smelled strongly of tar, salt, and old wood. The crew gathered there in a great mass of bodies. Some sat upon bunks. Others leaned against the bulkheads. Their faces were weathered like the bark of an oak. Their eyes watched me with curiosity or scorn.\n\n“This is Mr. Balfour,” the captain said to the men.\n\n“Welcome to the *Covenant*, sir,” a seaman said. He was tall with a beard white as sea-foam.\n\nRansome stepped forward to my side. He put a hand upon my shoulder to steady me. We stood apart from the rest. The crew began to murmur. It was a strange feeling to be so far from my uncle’s house. The deep, dark waters of the firth felt very close.\n\n“We must get to work,” the captain said. He looked around the room.\n\nHis gaze turned steady and serious.\n\n“You’ll find life is not for the faint of heart, Mr. Balfour,” he said.\n\nI looked at the men and the dark wood of the ship. My heart beat with a little wonder."
+   },
+   {
+    "beat": 4,
+    "way": "none",
+    "words": 450,
+    "before": 4.392,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The wind howled about the timbers of the vessel, a restless, driving gale that seemed to mimic the turbulent thoughts within my own breast. We were far from the solid earth of Scotland, tossed upon a grey and unforgiving sea, and the salt spray clung to my skin like a shroud. It was in such an hour, amidst the creaking of the masts and the groaning of the hull, that the lad—the cabin-boy who had served us since we departed the Queensferry—approached me.\n\nHe was a creature of keen eyes and even keener spirit, a lad whose youth seemed a mere mask for the hardness he had acquired in his travels. As he leaned against the bulkhead to catch his breath, the lantern light fell across his forearm. He did not pull his sleeve down; rather, he pushed the rough wool upward, baring the flesh to the dim light.\n\n\"Look here, Master Balfour,\" he said, his voice possessing a sudden, sharp gravity. He did not speak with the tremor of a child, but with the grim pride of a soldier displaying his medals.\n\nI looked. The skin was puckered and white, a map of violent history etched into the young limb. There were three distinct marks, jagged and deep, crossing the pulse of his wrist like the claw-marks of a beast. They were not the accidents of a fall or the marks of a common sailor’s toil. They were the deliberate work of iron and malice.\n\n\"What manner of wound is this?\" I asked, feeling a coldness settle in my stomach that had nothing to do with the sea spray.\n\n\"The legacy of Mr. Shuan,\" the boy replied, a thin, mirthless smile dancing upon his lips. He traced the scars with a calloused finger, as if reading a familiar text. \"He thought to break the spirit with the lash, but he only succeeded in tempering the steel. He gave me these in the dark of a cabin, thinking no one would hear the cry.\"\n\nHe looked up at me, his eyes bright with a terrifying sort of triumph. He was boasting, certainly, but it was not the boast of a vain youth. It was the boast of a man who had looked into the eyes of his tormentor and survived to tell the tale. He held the scars up as if they were his most precious possessions, the price he had paid to become what he was.\n\n\"He meant to mark me as his servant,\" the lad whispered, the sound barely audible above the crashing waves. \"But now, every time I look upon them, I remember that he is but a man, and men can bleed.\"",
+    "rewrite": "The wind howled through the timbers. The gale mimicked the restless thoughts in my breast. We were far from Scotland, tossed upon an unforgiving sea. Salt spray clung to my skin like a shroud. The masts creaked and the hull groaned. The lad approached me in the dark. He had served since we left the Queensferry.\n\nHis eyes were keen and his spirit even keener. Youth acted as a mask for his hardness. He leaned against the bulkhead to catch his breath. The lantern light fell across his forearm. He did not pull his sleeve down. Instead, he pushed the rough wool upward.\n\n\"Look here, Master Balfour,\" he said. His voice held a sudden, sharp gravity. He did not speak with a child's tremor. He spoke with the grim pride of a soldier.\n\nI looked at the white, puckered skin. The marks were a map of violent history. Three jagged scars crossed the pulse of his wrist. They looked like the claw-marks of a beast. These were not the accidents of toil. They were the deliberate work of iron and malice.\n\n\"What manner of wound is this?\" I asked. A coldness settled in my stomach.\n\n\"The legacy of Mr. Shuan,\" the boy replied. A thin, mirthless smile danced upon his lips. He traced the scars with a calloused finger. \"He thought to break the spirit with the lash. He only succeeded in tempering the steel. He gave me these in the dark of a cabin. He thought no one would hear the cry.\"\n\nHe looked up with eyes bright with triumph. This was not the boast of a vain youth. It was the boast of a survivor. He held the scars up like precious possessions. They were the price he paid to become himself.\n\n\"He meant to mark me as his servant,\" the lad whispered. The sound was barely audible above the waves. \"But now, I remember that he is but a man. And men can bleed.\""
+   },
+   {
+    "beat": 4,
+    "way": "instructions",
+    "words": 240,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "\"Look at this mark, sir.\" The lad pulled back his sleeve.\n\nThe boy grinned at me. He showed the white scars on his forearm. They were jagged lines from Mr. Shuan. He seemed to relish the pain they represented.\n\n\"He gave me these,\" he said. \n\nThe boy was a mere lad. He was a cabin-boy with a restless spirit. He began to trace the old wounds with a finger. He boasted of the lesson learned.\n\n\"A great lesson, I suppose,\" I said.\n\nHe looked up with a bright eye. He did not seem to fear the memory. He was a man of much spirit.\n\n\"He meant well, I think,\" the lad said. \n\nThe scars were deep. They spoke of a heavy hand. My uncle would have found the discipline stern. \n\n\"It was a hard lesson,\" I said. \n\nThe boy laughed then. He did not mind the sting. He was proud of his survival. He lived to tell the tale.\n\n\"I am a man now,\" he said.\n\nHe rolled up his sleeve further. He wanted me to see the work. It was a muckle display of his history. \n\n\"You have a great courage,\" I said.\n\nHe nodded at me. He was a lad of little fear. He looked toward the sea. He waited for his next task.\n\n\"The sea is hard,\" he said.\n\nHe pulled his sleeve back down. The scars vanished from sight. He was ready for the work.",
+    "rewrite": ""
+   },
+   {
+    "beat": 4,
+    "way": "passages",
+    "words": 487,
+    "before": 4.789,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The ale was strong, and as the evening deepened, the talk grew more reckless. Ransome, who had seemed at first little more than a surly lad with a coarse manner, began to take a greater liking to the company. He sat with a swagger that spoke of a youth too much acquainted with the rougher side of life, yet he possessed a certain wiry strength that even his rough clothing could not entirely disguise.\n\n“Ye look at me as if I were a common thief, Mr. Balfour,” he said, with a sudden, sharp grin that caused the landlord to cast a wary eye toward our table. “But there is more to a man than the clothes he wears, or the way he walks through a clean street.”\n\nI did not answer him, for I was more interested in observing the character of the man than in engaging in his playful provocations. But he was not content to let the silence remain. He leaned forward, his eyes glinting in the low light of the inn, and with a sudden movement, he pushed up the sleeve of his rough linen shirt.\n\n“Look here,” he said, his voice dropping to a tone of mock-heroism. “Look upon the marks of a hard life.”\n\nHe rolled back the cloth to reveal his forearm. It was not merely tanned by the sun, nor was it merely scarred by the accidents of labor. There, etched into the skin in jagged, white lines, were the unmistakable marks of a heavy lash. They were deep, irregular welts that spoke of a punishment administered with great violence and little mercy.\n\n“A gift from Mr. Shuan,” he said, and though he spoke with a smirk, there was a strange, hard pride in his eyes. “He thought to teach me a lesson in the service of the coast, and he did not miss his mark. He calls it the sailor’s education; I call it the price of a restless spirit.”\n\nHe shook his arm slightly, as if to show the permanence of the scars to the room. “He is a man of iron, that one. He does not believe in soft words or gentle hands. He believes that a man is made by what he can endure, and he has made me quite a sturdy fellow, if nothing else.”\n\nHe pulled the sleeve back down with a flourish, his expression shifting from pride to a sort of grim satisfaction. He seemed to relish the sight of his own suffering, as if the scars were trophies of a war he was still fighting. I looked at him, and for the first time, a coldness entered my heart. I realized then that the life he led was one of violence and shifting loyalties, and that the company we had joined was not merely a gathering of travelers, but a knot of men bound by much darker threads than mere commerce.",
+    "rewrite": "The ale was strong. As the evening deepened, the talk grew reckless. Ransome had seemed a surly lad at first. He sat with a swagger born of a rough life. He possessed a wiry strength beneath his coarse clothing.\n\n“Ye look at me as if I were a common thief, Mr. Balfour,” he said. A sharp grin caused the landlord to cast a wary eye toward us. “But there is more to a man than the clothes he wears, or the way he walks through a clean street.”\n\nI did not answer. I was more interested in observing him than in his provocations. He was not content to let the silence remain. He leaned forward, eyes glinting in the low light. He pushed up the sleeve of his linen shirt.\n\n“Look here,” he said. His voice dropped to a tone of mock-heroism. “Look upon the marks of a hard life.”\n\nHe rolled back the cloth. The forearm was not merely tanned or scarred by labor. Jagged, white lines were etched into his skin. They were the unmistakable marks of a heavy lash. The welts spoke of violence and little mercy.\n\n“A gift from Mr. Shuan,” he said. He spoke with a smirk, yet a hard pride sat in his eyes. “He thought to teach me a lesson in the service of the coast. He did not miss his mark. He calls it the sailor’s education; I call it the price of a restless spirit.”\n\nHe shook his arm to show the permanence of the scars. “He is a man of iron, that one. He does not believe in soft words or gentle hands. He believes a man is made by what he can endure. He has made me a sturdy fellow, if nothing else.”\n\nHe pulled the sleeve down with a flourish. His expression shifted to a grim satisfaction. He seemed to relish the sight of his own suffering. The scars were trophies of a war still being fought. \n\nI looked at him. A coldness entered my heart. The life he led was one of violence and shifting loyalties. This company was not merely a gathering of travelers. We were a knot of men bound by much darker threads."
+   },
+   {
+    "beat": 4,
+    "way": "both",
+    "words": 403,
+    "before": 5.506,
+    "after": 5.218,
+    "verdict_before": "not yours",
+    "verdict_after": "not yours",
+    "text": "“Look at this, Mr. Balfour,” said Ransome, pulling back his heavy sleeve. \n\nHe held up his arm to the light of the window. There were several white, jagged lines upon his skin; they were old scars. They looked like the tracks of some strange beast upon a field.\n\n“Who gave me these?” he asked.\n\n“A man of great temper, sir,” said he.\n\nHe laughed, and the sound was much like the cracking of dry wood. He seemed to take a great pride in the marks.\n\n“It was Mr. Shuan,” said he. “He was a man of iron, and he had a heavy hand.”\n\n“He was not a man to be trifled with, it seems,” I remarked.\n\n“He was more than that,” said Ransome. “He was a man of great purpose, and he did not care for the flesh of his servants.”\n\nHe rubbed the scars with a thick finger; they looked much more prominent then.\n\n“He gave them to me when I was but a boy,” said he. “He thought it would make me a man of grit.”\n\n“It seems he succeeded in that, in a fashion,” I said.\n\n“Ay, it did,” said he. “I am a man of much character now, because of his lessons.”\n\nHe looked at me with a sudden, sharp eye. It was a look of great mischief.\n\n“Do ye think he would have done the same to you, sir?” he asked.\n\n“I think I should prefer to avoid his company,” I replied.\n\n“Then ye are a wise man,” said he.\n\nHe rolled up his sleeve again; the scars vanished beneath the dark cloth. He looked as though he had forgotten the matter entirely. \n\n“He was a great man to fear,” said he. “But a man must learn his lessons, or he will never grow.”\n\nHe took a long draught from his glass; his eyes glittered in the dim light. I watched him, and I felt a little chill despite the warmth of the room.\n\n“He was a hard man,” I said.\n\n“He was the law,” said he.\n\nI looked away from him toward the window. The sea was dark now, and the shadows were growing long.\n\n“He was a man of his word,” said he.\n\nI thought of the stories of the Shaws; they seemed to haunt the very air. \n\n“He was a man of much violence,” I said.\n\n“He was a man of the world,” said he.",
+    "rewrite": "Ransome pulled back a heavy sleeve, casting his arm into the pale light of the window to show Mr. Balfour the jagged, white lines etched into his skin. The old scars resembled the tracks of some strange beast upon a field, pale ghosts against the weathered flesh.\n\n“Who gave me these?” he asked.\n\n“A man of great temper, sir,” he replied.\n\nA laugh broke from him, sounding much like the sharp cracking of dry wood, and he seemed to take a sudden, dark pride in the marks.\n\n“It was Mr. Shuan,” he said, his voice hardening. “He was a man of iron, and he had a heavy hand.”\n\n“He was not a man to be trifled with, it seems,” I remarked.\n\n“He was more than that,” Ransome said. “He was a man of great purpose, and he did not care for the flesh of his servants.”\n\nHe rubbed the scars with a thick finger, making the raised ridges look much more prominent.\n\n“He gave them to me when I was but a boy,” he said. “He thought it would make me a man of grit.”\n\n“It seems he succeeded in that, in a fashion,” I said.\n\n“Ay, it did,” he said. “I am a man of much character now, because of his lessons.”\n\nHe looked at me with a sudden, sharp eye, a gaze full of sudden mischief.\n\n“Do ye think he would have done the same to you, sir?” he asked.\n\n“I think I should prefer to avoid his company,” I replied.\n\n“Then ye are a wise man,” he said.\n\nHe rolled up his sleeve again, allowing the scars to vanish beneath the dark cloth as if he had forgotten the matter entirely.\n\n“He was a great man to fear,” he said. “But a man must learn his lessons, or he will never grow.”\n\nHe took a long draught from his glass, his eyes glittering in the dim light. Despite the warmth of the room, I felt a chill as I watched him.\n\n“He was a hard man,” I said.\n\n“He was the law,” he replied.\n\nI looked away toward the window, where the sea was dark and the shadows were growing long.\n\n“He was a man of his word,” he said.\n\nThe stories of the Shaws seemed to haunt the very air between us.\n\n“He was a man of much violence,” I said.\n\n“He was a man of the world,” he said."
+   },
+   {
+    "beat": 5,
+    "way": "none",
+    "words": 380,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The vessel groaned under the weight of the Firth, a restless thing that seemed to mirror the uncertainty in my own breast. I sat upon a coil of hemp, my limbs aching from the unfamiliar rigours of the sea, and felt the vastness of my isolation. I was a man adrift, cast out from the familiar hearths of my youth, cast upon a shifting world of salt and spray.\n\nYet, as the evening shadows lengthened across the deck, a warmth began to permeate the gloom, one that owed nothing to the setting sun. It was the kindness of those I had hitherto feared—the rough-hewn men of the crew, whose faces were etched with the harshness of many winters and whose hands were calloused to the texture of stone.\n\nOne such man, a burly fellow with a beard as grey as the churning wake, approached me. He carried a tin, and with a gesture that was neither mocking nor distant, he broke a piece of his hard biscuit and offered it to me.\n\n\"Eat, lad,\" he said, his voice a low rumble like distant thunder. \"A hollow belly makes for a heavy heart, and we have many leagues yet to traverse.\"\n\nAs we sat in the flickering lantern light, the men began to speak. They did not speak of greatness or of gold, but of the places they had left behind—the mist-shrouded glens of Argyll, the bustling, soot-stained streets of Edinburgh, and the quiet, rolling hills of the Lothians. They told tales of wives left waiting by the fireside and sons who were now men grown. Through their rugged vernacular, I heard the echoes of their homes, and I realized that beneath the salt-crusted wool and the iron resolve, they were but men bound to the same earthly sorrows and joys that haunted my own thoughts.\n\nThey shared their meager rations and their quietest recollections, treating me not as a stranger to be shunned, but as a fellow traveller upon this transient voyage. In their company, the terror of the deep seemed to recede. I found that even in the midst of a great and uncertain journey, the simplest crumb of bread, shared between strangers, can forge a bond more enduring than the strongest cable.",
+    "rewrite": ""
+   },
+   {
+    "beat": 5,
+    "way": "instructions",
+    "words": 315,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "“Take a bit of this, lad,” a man said. He pushed a dry biscuit toward me. He was a weathered man with hands like rough bark. We sat upon the deck. The wind blew cold from the firth.\n\n“It is a bit hard,” I said.\n\n“It will keep your strength,” he replied. He smiled. He had eyes that saw much.\n\n“Where is your home?” I asked.\n\n“A small farm near the hills,” he said. He looked at the grey sea. He spoke of his kin. He spoke of his wife.\n\n“My uncle would not like this,” I said.\n\n“Your uncle is far away,” he said.\n\n“He is a great man,” I said.\n\n“Then you must grow strong,” he said. He shared his portion. He shared his bread.\n\n“Do you eat like this always?” I asked.\n\n“We eat to live,” he said. He leaned back. He looked at the sky.\n\n“It is a hard life,” I said.\n\n“It is a life,” he said.\n\n“We must eat,” I said.\n\n“Aye,” he said.\n\n“Is there more porridge?” I asked.\n\n“Not tonight,” he said.\n\n“The journey is long,” I said.\n\n“It is a long way,” he said.\n\n“I began to wonder,” I said.\n\n“Wonder at what?” he asked.\n\n“At my luck,” I said.\n\n“Luck is a fickle thing,” he said.\n\n“I am a man of little luck,” I said.\n\n“You have enough for now,” he said.\n\n“I shall try,” I said. \n \n“You will try,” he said.\n\n“The crew is kind,” I said.\n\n“They are men,” he said.\n\n“They are good men,” I said.\n\n“We are all men,” he said. \n\n“I am hungry still,” I said.\n\n“Eat your biscuit,” he said. \n\n“I shall,” I said.\n\n“Eat well,” he said.\n\n“I will,” I said.\n\n“It is enough,” he said.\n\n“It is a little,” I said.\n\n“It is a great deal,” he said.\n\n“I suppose,” I said.\n\n“It is so,” he said.",
+    "rewrite": ""
+   },
+   {
+    "beat": 5,
+    "way": "passages",
+    "words": 454,
+    "before": 7.262,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The embarkation was soon completed, and as the *Covenant* began to gather her strength from the tide, I found myself cast into the midst of a crew that was as rough in manner as they were hearty in spirit. They were men of the sea, weathered by salt and hardened by the gale, and to my young eyes, they seemed a lawless breed, much like the fellows I had encountered at the Queensferry. Yet, as the vessel worked her way out to the open water, I discovered that the coarseness of their speech was not the measure of their hearts.\n\nWe were even now making our first course, and the novelty of the rolling deck kept me much occupied. As the sun began to dip towards the horizon, casting long, golden shadows across the foaming wake, I sat upon a coil of rope, feeling somewhat isolated in my strange new station. It was then that one of the seamen, a man with a face as lined as an old map and eyes that seemed to hold the very essence of the North Sea, approached me. He carried a tin plate, and with a hearty laugh that seemed to shake his very frame, he sat down upon a deck-chest beside me.\n\n“Ye look a bit peaked, young master,” he said, his voice like the grinding of pebbles in the surf. “A man cannot face the deep on an empty belly.”\n\nWith a nod of his head, he broke a piece of hard, salt-crusted biscuit and offered it to me. It was a rugged, coarse thing, hardly fit for a gentleman, but when I took it, he did not do so with mockery, but with a sort of gruff, paternal kindness. \n\n“Eat, lad,” he urged. “The sea is a hard mistress, and she does not suffer the weak.”\n\nAs we ate, he began to tell me of his home—a small, wind-swept fishing village where the houses clung to the cliffs like barnacles to a hull. He spoke of the nets, the herring, and the wives who waited by the lamp-light, and in his tales, I heard not the ferocity of a sailor, but the melancholy of a man who loved the land as much as the water. Other men joined us, and though they spoke in their heavy, salt-laden dialects, they shared their meager stores and their histories with a generosity that surprised me. They told me of the coasts they had traversed and the storms they had weathered, and I saw that beneath the rough jackets and the weathered skin, there lived a fellowship of men who knew the value of a comrade in the dark of a gale.",
+    "rewrite": "The embarkation finished. The *Covenant* gathered her strength from the tide. I stood among a crew rough in manner and hearty in spirit. They were men of salt and gale. To my young eyes, they seemed a lawless breed, much like the fellows at the Queensferry. Yet, as the vessel reached open water, I found their coarse speech was not the measure of their hearts.\n\nWe made our first course. The rolling deck kept me occupied. The sun dipped toward the horizon, casting golden shadows across the foam. I sat upon a coil of rope, feeling isolated in my new station. A seaman approached me. His face was lined like an old map. His eyes held the essence of the North Sea. He carried a tin plate. He sat on a deck-chest with a hearty laugh.\n\n“Ye look a bit peaked, young master,” he said. His voice sounded like pebbles in the surf. “A man cannot face the deep on an empty belly.”\n\nHe broke a piece of salt-crusted biscuit. He offered it to me. It was a rugged thing, hardly fit for a gentleman. He did not mock me. He showed a gruff, paternal kindness.\n\n“Eat, lad,” he urged. “The sea is a hard mistress, and she does not suffer the weak.”\n\nHe spoke of his home. It was a wind-swept fishing village where houses clung to the cliffs like barnacles. He spoke of nets, herring, and wives waiting by the lamp-light. I heard no ferocity in his tales. Instead, I heard the melancholy of a man who loved the land. \n\nOther men joined us. They spoke in heavy, salt-laden dialects. They shared their meager stores and their histories with surprising generosity. They told of distant coasts and weathered storms. Beneath the rough jackets, I saw a fellowship. They were men who knew the value of a comrade in the dark of a gale."
+   },
+   {
+    "beat": 5,
+    "way": "both",
+    "words": 409,
+    "before": 3.366,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The men were gathered in a small nook of the inn, where the firelight threw long shadows against the walls. I sat among them, feeling the weight of my own youth and the strangeness of my new station. They were rough men, with hands calloused by hemp and salt; yet they looked upon me with a curious sort of regard. One man, a stout fellow with a face like weathered oak, pushed a plate toward me.\n\n“Take a share of this, lad,” said he, his voice low and gravelly.\n\nIt was a hard biscuit, meant for the sea-voyage, but he offered it as if it were a fine cake. I hesitated, for I was not used to such suddenness from strangers.\n\n“It is too much, sir,” I said.\n\n“It is nae too much for a traveler,” he replied.\n\nHe began to tell me of his home in the north, where the hills are green and the wind never ceases to blow. Another man, a tall fellow with eyes as bright as the firth, listened to him and added his own tales. They spoke of their wives, their children, and the hard lives they led upon the waves. They spoke of the many things they had lost to the sea, and the many things they hoped to find.\n\n“We are but men of the water,” said the first man, looking at me with a sudden gravity. “We have little to our names, but we have our bread and our courage.”\n\nIt occurred to me then that these men were not the devils Ransome had painted them to be. They were men of toil, whose lives were measured by the tides and the whims of the wind. They shared their stories as they shared their bread, as if the act of speaking were a necessary sustenance.\n\n“And what of your own kin, Mr. Balfour?” asked the tall man.\n\nI told them little, for my own history was a heavy thing to carry. I told them of the house of Shaws, and of the uncle who had brought me to this coast. They listened with a quiet respect, as if they understood the weight of a name.\n\n“A man’s name is his own,” said the stout man. “But a man’s character is his own to keep.”\n\nI sat there, eating the hard biscuit, and felt a little less alone in the world. It was a small kindness, but a great one.",
+    "rewrite": "The men gathered in a small nook of the inn. Firelight threw long shadows against the walls. I sat among them, feeling the weight of my youth. They were rough men with calloused hands. They looked upon me with a curious regard. One stout fellow pushed a plate toward me. His face was carved like weathered oak.\n\n“Take a share of this, lad,” he said. His voice was low and gravelly.\n\nThe biscuit was hard, meant for sea-voyage. He offered it as if it were fine cake. I hesitated at the suddenness of the gesture.\n\n“It is too much, sir,” I said.\n\n“It is nae too much for a traveler,” he replied.\n\nHe told me of his home in the north. There, the hills are green and the wind never ceases. A tall man with bright eyes listened closely. He added his own tales to the air. They spoke of wives and children. They spoke of hard lives upon the waves. They spoke of things lost to the sea. They spoke of things they hoped to find.\n\n“We are but men of the water,” the first man said. He looked at me with sudden gravity. “We have little to our names. We have our bread and our courage.”\n\nThese men were not the devils Ransome painted. They were men of toil. Their lives were measured by the tides. They shared their stories like their bread. The act of speaking seemed like a necessity.\n\n“And what of your own kin, Mr. Balfour?” the tall man asked.\n\nI told them little. My own history was a heavy thing. I told them of the house of Shaws. I spoke of the uncle who brought me here. They listened with a quiet respect. They understood the weight of a name.\n\n“A man’s name is his own,” the stout man said. “But a man’s character is his own to keep.”\n\nI sat there and ate the hard biscuit. I felt a little less alone. It was a small kindness. It was a great one."
+   },
+   {
+    "beat": 6,
+    "way": "none",
+    "words": 416,
+    "before": 6.898,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The morning broke with a grey, heavy light that seemed to press against the very windows of our lodgings, as if the heavens themselves were reluctant to witness the events of the day. I rose early, my mind still clouded by the tumult of the Queensferry, seeking some small measure of quietude before the business of our journey resumed. As I sat by the hearth, the fire little more than a collection of glowing embers, I found myself drawn to the window, watching the stirrings of the street below.\n\nIt was then that I observed the Captain. He was seated in a chair near the window, the light from the pane falling across his face in sharp, unforgiving lines. He was not engaged in the usual business of restless movement or the quiet calculation of his next scheme; instead, he sat with a heavy, motionless gravity. In his hands, he held a Bible.\n\nI watched him for a long while, feeling a strange, creeping hesitation. The man I had come to know—the man whose character was a shifting sand of opportunism and sudden, sharp temper—was nowhere to be seen. The figure before me was sober, almost ascetic. He read with a slow, rhythmic deliberation, his eyes moving across the sacred pages with a focus that seemed to command the very air around him. There was no mockery in his expression, no trace of that restless cunning that had so often guided our movements. He looked, for all the world, like a man possessed of a profound and terrible earnestness.\n\nI could not square this vision with the man of my acquaintance. I thought of the dark dealings, the suddenness of his impulses, and the muchness of his pride. How could a hand so accustomed to the grasping of worldly advantage find such peace in the contemplation of the divine? It was as if I were looking upon a stranger wearing the skin of an old adversary.\n\nAs I watched, he turned a page, and the sound of the paper rustling seemed to echo through the silent room like a sudden crack of thunder. He looked up then, his gaze momentarily drifting toward the window, and for a fleeting second, I felt the weight of his scrutiny. It was as if he sensed my observation, as if the soul of the man I knew was warring with the shadow of the man I saw. I turned away, my heart troubled by a sudden, inexplicable dread.",
+    "rewrite": "Grey, heavy light pressed against the windows. It felt as if the heavens were reluctant to witness the coming day. I rose early to find quietude. The tumult of the Queensferry still clouded my mind. I sat by the hearth among the glowing embers. The street stirred below the window.\n\nThe Captain sat near the pane. Light fell across his face in sharp, unforgiving lines. He did not move with his usual restless energy. He sat with a heavy, motionless gravity. A Bible rested in his hands.\n\nA strange hesitation crept over me. The man I knew was nowhere to be seen. He had been a shifting sand of opportunism and temper. This figure was sober and almost ascetic. He read with a slow, rhythmic deliberation. His eyes moved across the sacred pages. There was no mockery in his expression. He looked like a man possessed of a terrible earnestness.\n\nThis vision did not square with my acquaintance. I thought of his dark dealings and sudden impulses. How could such a hand find peace in the divine? It was as if a stranger wore the skin of an old adversary.\n\nThe rustle of a turning page echoed like thunder. He looked up and his gaze drifted toward the window. I felt the weight of his scrutiny. It was as if the soul he once held was warring with the shadow he now cast. I turned away. An inexplicable dread troubled my heart."
+   },
+   {
+    "beat": 6,
+    "way": "instructions",
+    "words": 333,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "I sat alone in the dim light. The morning air felt chill. My uncle was at his prayers. He moved through the house with a heavy tread. I listened to the quiet sounds of the morning.\n\nThe captain was in the next room. He sat by the small window. He held a Bible in his hands. He looked quite sober and grave. He read the holy words with a steady eye.\n\n\"He is a man of prayer,\" I thought. I could not square this with his nature. I knew the man he truly was. He was a man of violence and greed.\n\nIt was a great mystery to me. A man cannot be both a devil and a saint. He looked as though he were a pious soul. He seemed to seek wisdom from the text.\n\nI thought of the things I had seen. I thought of the danger in the house. The captain's face was calm as he read. It was a mask of goodness.\n\n\"He is not the man I know,\" I whispered. The truth was hard to grasp. He looked like a godly man.\n\nMy uncle moved toward the door. He stepped into the hall with a frown. He did not see the captain reading. He did not know the man's true face.\n\nThe captain turned a page. He looked like a man of virtue. He seemed to find peace in the book. It was a strange sight to behold.\n\nI wondered if men can change. I wondered if they can hide their souls. The captain's eyes were fixed upon the page. He looked quite settled.\n\n\"He is a strange man,\" I thought. He was a man of many masks. It was a great struggle to believe him.\n\nHe looked nothing like a villain. He looked like a man of God. I could not reconcile the two.\n\nThe morning sun rose higher. The light fell upon his brow. He looked very much like a saint. It was a great deception.",
+    "rewrite": ""
+   },
+   {
+    "beat": 6,
+    "way": "passages",
+    "words": 429,
+    "before": 6.186,
+    "after": 11.629,
+    "verdict_before": "not yours",
+    "verdict_after": "not yours",
+    "text": "The evening drew on with a creeping chill, and having finished my talk with the landlord, I returned to the inn to seek a moment’s repose. The fire in the main room had burned down to a low, pulsing red, and the shadows gathered thick in the corners, lending a heavy aspect to the much-furnished room. As I moved toward the stairs, my eye was drawn once more to the captain, who had returned to his chamber.\n\nThe door stood slightly ajar, and a sliver of light fell across the floor. I had intended to pass by without interruption, but a sudden movement within caught my gaze, and I found myself pausing, almost involuntarily, to look.\n\nThe captain was not at his writing-desk, nor was he engaged in the boisterous fellowship of his men. He was standing alone by the small window, the moonlight from without casting a pale, ghostly shroud over his tall figure. He had removed his sea-jacket, and in his shirtsleeves, he appeared less like a master of a brig and more like a man of much higher station. In his hand, he held a small, well-worn book, and he was reading from it with a profound and quiet intensity.\n\nAs I watched, he fell upon his knees. He did not kneel with the suddenness of a man struck, but with a slow, deliberate gravity, as if the movement were a natural conclusion to his thoughts. He bowed his head, and for a long moment, he remained perfectly still, his silhouette etched sharply against the dimness of the room. It was the posture of a man deep in prayer—a man seeking communion with the Almighty.\n\nI stood in the passage, half-hidden by the gloom, feeling a strange and unsettling hesitation. I could not help but think of the talk I had heard upon the beach; I could not reconcile this image of the pious, kneeling seaman with the fierce, swearing men who had surrounded him at the pier. To see such a man, with a face so sober and a manner so much steeped in the sanctity of the Word, was to look upon a person I did not recognize. It was as if I were beholding a mask of righteousness, yet the gravity of his devotion was so absolute that I felt a sudden, inexplicable doubt. I wondered if the man I saw was the true captain, or if the man I had heard of was the reality, and this was but a shadow cast to deceive the eye.",
+    "rewrite": "The evening chill crept inward. My talk with the landlord was finished, and I returned to the inn for a moment’s repose. The fire in the main room had burned down to a low, pulsing red. Thick shadows gathered in the corners, lending a heavy aspect to the much-furnished room. As I moved toward the stairs, my eye was drawn once more to the captain. He had returned to his chamber.\n\nThe door stood slightly ajar. A sliver of light fell across the floor. I intended to pass by without interruption, but a sudden movement within caught my gaze. I found myself pausing, almost involuntarily, to look.\n\nThe captain was not at his writing-desk. He was not engaged in the boisterous fellowship of his men. He stood alone by the small window. The moonlight from without cast a pale, ghostly shroud over his tall figure. He had removed his sea-jacket. In his shirtsleeves, he appeared less like a master of a brig and more like a man of much higher station. He held a small, well-worn book in his hand. He was reading from it with a profound and quiet intensity.\n\nHe fell upon his knees as I watched. He did not kneel with the suddenness of a man struck. He moved with a slow, deliberate gravity. It was as if the movement were a natural conclusion to his thoughts. He bowed his head. For a long moment, he remained perfectly still, his silhouette etched sharply against the dimness of the room. It was the posture of a man deep in prayer. He was a man seeking communion with the Almighty.\n\nI stood in the passage, half-hidden by the gloom. A strange and unsettling hesitation took hold of me. I could not help but think of the talk I had heard upon the beach. I could not reconcile this pious, kneeling seaman with the fierce, swearing men at the pier. To see such a man, with a face so sober and a manner so steeped in the Word, was to look upon a stranger. It was as if I were beholding a mask of righteousness. Yet the gravity of his devotion was so absolute that I felt a sudden, inexplicable doubt. I wondered if the man I saw was the true captain. I wondered if the man I had heard of was the reality, and this was but a shadow cast to deceive the eye."
+   },
+   {
+    "beat": 6,
+    "way": "both",
+    "words": 421,
+    "before": 3.89,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The following morning, I returned to the inn to find my uncle in the parlor. He was sitting by the hearth, but he was not alone. Captain Hoseason was there too, and he was kneeling upon the floor. The captain was bowed low in prayer, his large hands clasped, his face set in a look of most profound and solemn devotion. It was a sight that seemed to belong to a much older age; it was the image of a godly man seeking grace from the Almighty.\n\n“He is a man of great piety, Mr. Balfour,” said my uncle, as he watched me approach.\n\nI looked upon the captain, and I could not square the sight with the man I had seen upon the pier. The rugged sailor, with his pistols and his heavy bludgeons, seemed to have vanished. In his place sat a man of grave and quiet spirit, whose very bearing suggested a soul much acquainted with the Word of God. He spoke no word to the sailors, nor did he look upon the worldly things of the house; he was entirely lost in his own communion.\n\n“He is a man of deep feeling, it seems,” I said.\n\n“He is a man of the Book, sir,” replied my uncle, and he looked at me with a little smile.\n\nI watched him for a moment, wondering at the change. It was difficult to believe that the same man who could command a crew with such authority could also kneel so humbly before his Maker. Yet, there was a truth in his countenance that I could not deny. He looked every bit the man of prayer; he looked like a man who lived by the laws of his conscience. It was a great thing to behold, and it left me in a state of much perplexity.\n\n“The captain is finishing his orisons,” said my uncle. \n\nHe rose from his chair, and the captain stood also. He wiped his face with a large hand, and a little peace seemed to linger about him. He looked upon us with a calm and steady eye, as if he had just stepped from a sanctuary. It was a strange thing to see such a man among such men. I felt that I was looking upon a mystery; for I knew that the sea and the Word were two different worlds.\n\n“The Lord has heard us,” said the captain, and he turned to my uncle.\n\nHe looked as though he had never known a moment's doubt.",
+    "rewrite": "The next morning brought me back to the inn. My uncle sat in the parlor by the hearth. He was not alone. Captain Hoseason knelt upon the floor. His large hands were clasped in prayer. His face held a look of profound devotion. The sight belonged to an older age. He looked like a godly man seeking grace.\n\n“He is a man of great piety, Mr. Balfour,” my uncle said.\n\nThe captain was a stranger to me now. I could not square this sight with the man on the pier. The rugged sailor with his pistols had vanished. A man of quiet spirit sat in his place. His bearing suggested a soul acquainted with the Word. He spoke no word to the sailors. He ignored the worldly things of the house. He was lost in his own communion.\n\n“He is a man of deep feeling, it seems,” I said.\n\n“He is a man of the Book, sir,” my uncle replied. He watched me with a little smile.\n\nI wondered at the sudden change. It was hard to believe such a man could kneel so humbly. Yet, there was a truth in his countenance. He looked like a man who lived by his conscience. The sight left me in much perplexity.\n\n“The captain is finishing his orisons,” said my uncle.\n\nThe captain rose from the floor. He wiped his face with a large hand. A sense of peace lingered about him. He looked upon us with a steady eye. He looked as if he had stepped from a sanctuary. It was a strange thing to see such a man among these men. The sea and the Word seemed like two different worlds.\n\n“The Lord has heard us,” the captain said. He turned to my uncle.\n\nHe looked as though he had never known doubt."
+   },
+   {
+    "beat": 7,
+    "way": "none",
+    "words": 436,
+    "before": 4.986,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The voyage to the Americas was a wretched affair, characterized more by the rolling fury of the Atlantic than by any comfort of travel. We were packed into the hold like salted herrings, and the air was a thick, suffocating soup of bilge water, unwashed bodies, and the sickly sweet stench of damp timber. It was during one such night, when the moon was swallowed by a wall of black clouds and the ship groaned under the weight of a rising gale, that I learned the true nature of the men who held our lives in their hands.\n\nI was lying in my narrow berth, the salt spray whistling through the cracks in the bulwarks, when the heavy tread of boots began to echo upon the deck above. It was not the rhythmic pacing of a man on watch, but the uneven, stumbling gait of one whose wits had been surrendered to the bottle. The first officer, a man of brutish countenance and eyes that burned with a restless, hollow fire, had taken to the spirits with a ferocity that promised nothing but trouble.\n\nAs the ship pitched violently to the port side, a muffled roar erupted from the deck, cutting through the wind like a jagged knife. Through the narrow slit of the hatchway, I could see the dim, flickering lantern light dancing wildly. The officer was there, leaning heavily against a rail, his face flushed a bruised purple in the moonlight. He was cursing—not merely the weather, nor the currents, but the very vessel that carried us and the wretched souls within her.\n\n\"A floating coffin!\" he bellowed, his voice cracking with a drunken, vitriolic rage. \"A cursed brig of wood and sin, carrying nothing but lice and lost souls!\"\n\nHe paused to heave a great, liquid breath, his eyes squinting into the darkness as if searching for an enemy in the waves. Then, his voice lowered to a menacing, gravelly snarl that sent a cold shiver through my marrow.\n\n\"And may the devil claim the boy, too,\" he hissed, his gaze momentarily sweeping toward the dark hold where we lay. \"May the salt take the lad, and the deep swallow his soul before the sun rises. To the devil with the boy, and to the devil with us all!\"\n\nI lay motionless, my breath held tight in my chest, listening to his drunken footsteps retreat into the gloom. In that moment, amidst the creaking of the masts and the crashing of the sea, I realized that the perils of the ocean were secondary to the darkness of the men who governed us.",
+    "rewrite": "The voyage to the Americas was a wretched affair. The Atlantic rolled with fury. We were packed like salted herrings in the hold. The air was a thick, suffocating soup of bilge and unwashed bodies. It smelled of damp timber and sickness. One night, the moon vanished behind black clouds. The ship groaned under a rising gale. I learned then the true nature of our masters.\n\nI lay in my narrow berth. Salt spray whistled through the cracks. Heavy boots began to echo on the deck above. The gait was not rhythmic. It was the uneven stumble of a man lost to the bottle. The first officer had eyes of hollow fire. He had taken to the spirits with a ferocity that promised trouble.\n\nThe ship pitched violently to the port side. A muffled roar erupted from the deck. It cut through the wind like a knife. Through the hatchway, lantern light danced wildly. The officer leaned heavily against a rail. His face was a bruised purple in the moonlight. He cursed the weather and the currents. He cursed the vessel and the souls within her.\n\n\"A floating coffin!\" he bellowed. His voice cracked with drunken rage. \"A cursed brig of wood and sin, carrying nothing but lice and lost souls!\"\n\nHe paused to heave a great breath. His eyes searched the darkness for an enemy in the waves. Then, his voice lowered to a menacing snarl. A cold shiver ran through my marrow.\n\n\"And may the devil claim the boy, too,\" he hissed. His gaze swept toward the dark hold. \"May the salt take the lad, and the deep swallow his soul before the sun rises. To the devil with the boy, and to the devil with us all!\"\n\nI lay motionless with held breath. His drunken footsteps retreated into the gloom. The masts creaked and the sea crashed. The perils of the ocean were secondary to the darkness of men."
+   },
+   {
+    "beat": 7,
+    "way": "instructions",
+    "words": 343,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The night was dark upon the firth. I lay in the cramped quarters of the ship. The wood groaned beneath me.\n\n\"Curse that boy and his luck,\" the first officer muttered. He was a man of much drink. He sat alone with a bottle.\n\n\"He brings nothing but trouble to this brig,\" he said. He cursed the boy's name.\n\nHe was quite drunk. His voice was a low growl.\n\n\"The lad is a curse,\" he said. He wiped his mouth with a hand.\n\nHe thought of my journey. He thought of the House of Shaws. He began to curse the very wind.\n\n\"He'll ruin us all,\" he said. He looked at the dark waves.\n\nThe air was cold. I listened to his heavy breathing.\n\n\"There is no peace in him,\" he said. He finished his drink.\n\nHe stood up with a heavy step. He paced the small deck.\n\n\"May the devil take the boy,\" he said. He slammed the bottle down.\n\nHe was a man of sudden temper. The darkness hid his face.\n\n\"He'll find no rest,\" he said. He turned away from me.\n\nI remained silent. I did not wish to meet his wrath.\n\n\"The boy is a shadow,\" he muttered. He looked at the door.\n\nHe would not sleep. He would only drink.\n\n\"He'll bring the storm,\" he said. He sat back down.\n\nHe was a man of great bitterness. He waited for the dawn.\n\n\"The lad is a curse,\" he said. He began to laugh.\n\nThe laughter was thin. It died in the salt air.\n\n\"He'll pay for his luck,\" he said. He gripped the wood.\n\nI kept my eyes closed. I dreaded the morning light.\n\n\"He is a great trouble,\" he said. He wiped his brow.\n\nHe was a man of dark thoughts. The brig rolled on.\n\n\"He'll never find peace,\" he said. He looked at the stars.\n\nHe was alone in his malice. I felt the weight of it.\n\n\"The boy is lost,\" he said. He breathed heavily.\n\nHe waited for the end. He waited for the morning.",
+    "rewrite": ""
+   },
+   {
+    "beat": 7,
+    "way": "passages",
+    "words": 461,
+    "before": 5.393,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The evening drew on with a heavy, salt-laden gloom, and as the tide began its slow retreat, the men of the *Covenant* retired to the warmth of the inn to prepare for the morrow’s labor. I remained for a time, watching the shadows lengthen across the pier, until the sounds of revelry and the rougher notes of maritime fellowship began to drift through the windows. It was not long before I perceived that the first officer, a man of much coarser temper than the Captain, had found his way to the strength of the spirit.\n\nHe emerged from the inn after a time, his gait somewhat unsteady, though he maintained a certain fierce, swaying dignity that spoke of a man accustomed to the deck. His face, usually set in a mask of grim command, was flushed with the heat of the ale, and his eyes, even in the dimming light, possessed a restless, turbulent quality. He did not walk so much as he struggled against the very air, his heavy boots striking the cobbles with a sound as much like a threat as a footfall.\n\nAs he passed near to where I stood, he cast a dark and searching eye upon me. There was no kindness in that look, nor even the mere indifference of a stranger; it was the gaze of a man who saw in me a sudden and unwelcome complication to his affairs. He paused, leaning heavily against a timber post, and let forth a low, guttrations laugh that seemed to grate upon the very silence of the coast.\n\n\"So,\" he muttered, his voice thick with the influence of the bottle, \"the young gentleman has found his way to the water.\"\n\nHe turned his gaze toward the pier, where the dark hull of the brig lay like a great, slumbering beast against the tide. His expression curdled into a sudden, violent malediction.\n\n\"A cursed vessel,\" he hissed, the words spat out with a sudden venom. \"And a cursed journey to boot. To be tethered to such a fate, and to have such baggage brought upon our decks—'tis a heavy price to pay for a cargo of salt and wind.\"\n\nHe looked back at me, his eyes narrowing with a sudden, sharp malice.\n\n\"And there is the lad,\" he added, gesturing with a heavy hand toward my direction. \"A fine thing, to bring a whelp into the teeth of a gale. May the sea take the trouble we’ve gathered, and may the wind blow us all to the devil before we sight the first coast.\"\n\nWith a final, bitter laugh, he turned his back upon me and staggered toward the water, leaving the air heavy with the scent of spirits and the dark omen of his words.",
+    "rewrite": "The evening grew heavy with salt and gloom. The tide began its slow retreat. The men of the *Covenant* retired to the inn to prepare for tomorrow. I remained on the pier. Shadows lengthened across the wood. Sounds of revelry drifted through the windows. The first officer had found his strength in the spirit. He was a man of much coarser temper than the Captain.\n\nHe emerged from the inn after a time. His gait was unsteady. He maintained a fierce, swaying dignity. His face was flushed with the heat of ale. His eyes possessed a restless, turbulent quality. He struggled against the very air. His heavy boots struck the cobbles like a threat.\n\nHe cast a dark eye upon me. There was no kindness in that look. It was the gaze of a man seeing an unwelcome complication. He paused against a timber post. He let forth a low, guttural laugh. The sound grated upon the silence of the coast.\n\n\"So,\" he muttered. His voice was thick with the bottle. \"The young gentleman has found his way to the water.\"\n\nThe dark hull of the brig lay against the tide. It looked like a slumbering beast. His expression curdled into a violent malediction.\n\n\"A cursed vessel,\" he hissed. The words were spat with venom. \"And a cursed journey to boot. To be tethered to such a fate, and to have such baggage brought upon our decks—'tis a heavy price to pay for a cargo of salt and wind.\"\n\nHis eyes narrowed with sharp malice.\n\n\"And there is the lad,\" he added. He gestured toward me with a heavy hand. \"A fine thing, to bring a whelp into the teeth of a gale. May the sea take the trouble we’ve gathered, and may the wind blow us all to the devil before we sight the first coast.\"\n\nHe turned his back upon me. He staggered toward the water with a bitter laugh. The air remained heavy with spirits and dark omens."
+   },
+   {
+    "beat": 7,
+    "way": "both",
+    "words": 425,
+    "before": 3.789,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The night grew dark and the air became much chillier. I sat in the corner of the inn, watching the shadows lengthen across the floor. The first officer of the *Covenant* was a man of much larger appetite than the captain. He sat at a table near the hearth, and a great bottle of spirits stood before him. He drank with a heavy hand, and his face grew redder with every glass.\n\n“A cursed boy is he,” said the officer, looking toward the door. He spoke with a voice that was thick and coarse.\n\n“He is but a lad,” said I, though I felt a little uneasy.\n\n“He is a whelp of a devil,” the officer returned. He slammed his glass upon the wood; the sound was like a shot. “He brings nothing but trouble to this voyage. He is a fine thing to have near us, when the wind turns foul.”\n\nI looked away from him, but his words remained in my mind. He seemed to find a great pleasure in his anger. s He began to mutter more low oaths against the boy and the ship.\n\n“The brig will be a heavy coffin for such a lad,” he said. “He’ll find no comfort in the deep water, nor in the brig. He’s a curse upon us all, and he’ll be the death of our peace before we reach the firth.”\n\nHe turned his attention to the bottle once more. His eyes were glassy, and he looked like a man who had lost his wits to the drink. It was a dark thing to hear such talk from a man in command of men. I wondered if the captain knew of these outbursts.\n\n“He’ll not be the death of us,” said I, though I spoke softly to myself.\n\n“He’ll be the death of many a man’s patience,” the officer replied. He laughed, but it was a hollow and bitter sound. “And when we are out upon the great sea, we shall see how well he fares. He’ll wish for the hills of his home, when the waves rise to meet him. He is a wretched thing, and we’ll have no use for him.”\n\nHe looked at me then, with a dark and piercing gaze. I felt the weight of his malice; it was a great thing to behold. I did not wish to be his enemy, but I knew he was a man of hard temper. He returned to his drink, and the darkness of the night seemed to press closer to the glass.",
+    "rewrite": "Shadows lengthened across the floor as the night grew dark and the air turned cold. The first officer of the *Covenant* sat near the hearth with a great bottle of spirits. He possessed a much larger appetite than the captain. His face grew redder with every heavy draught.\n\n“A cursed boy is he,” the officer said, looking toward the door with a coarse voice.\n\n“He is but a lad,” I said. A sense of unease settled in my chest.\n\n“He is a whelp of a devil,” the officer returned. He slammed his glass upon the wood with the sound of a shot. “He brings nothing but trouble to this voyage. He is a fine thing to have near us when the wind turns foul.”\n\nHis words remained in my mind even as I looked away. He seemed to find a great pleasure in his anger. Low oaths against the boy and the ship began to mutter from his lips.\n\n“The brig will be a heavy coffin for such a lad,” he said. “He’ll find no comfort in the deep water, nor in the brig. He’s a curse upon us all. He’ll be the death of our peace before we reach the firth.”\n\nHe turned his attention to the bottle once more. His eyes were glassy, like a man who had lost his wits to the drink. It was a dark thing to hear such talk from a man in command. I wondered if the captain knew of these outbursts.\n\n“He’ll not be the death of us,” I spoke softly to myself.\n\n“He’ll be the death of many a man’s patience,” the officer replied. He laughed a hollow and bitter sound. “When we are out upon the great sea, we shall see how well he fares. He’ll wish for the hills of his home when the waves rise to meet him. He is a wretched thing, and we’ll have no use for him.”\n\nHe looked at me then with a dark and piercing gaze. The weight of his malice was a great thing to behold. I did not wish to be his enemy, but he was a man of hard temper. He returned to his drink as the darkness of the night pressed closer to the glass."
+   },
+   {
+    "beat": 8,
+    "way": "none",
+    "words": 390,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The transition from the relative safety of the coast to the grey uncertainty of the Minch was a passage into a world where the solid earth seemed but a distant memory. We had departed the harbor with the morning tide, my spirits somewhat buoyed by the novelty of the voyage, yet even as the shoreline of Mull began to recede, a heavy sense of unease settled upon my breast. It was not a storm of wind or wave that threatened us, but a silence—a vast, suffocating shroud that seemed to descend from the very heavens to swallow the sea.\n\nThe fog came not in patches, but as a singular, moving wall of white. It rolled over the waves with a silent, predatory grace, erasing the horizon and blurring the distinction between the brine and the sky. One moment, the rugged peaks of the island were visible in their somber majesty; the next, they were gone, replaced by a grey void that felt more like a tomb than a seascape. The brig, once a proud vessel of timber and sail, appeared to shrink within this gloom, as if the very elements were pressing inward to crush us.\n\nThe captain, a man of weathered skin and even more weathered temperament, ordered the lead to be cast. We moved at a crawl, the vessel creeping through the white blindness with a cautious, rhythmic hesitation. Each time the lead struck the bottom, the sound was muffled, as if the sea itself were being heard through layers of wool. The sailors worked in a ghostly quiet, their voices stripped of their usual boisterousness by the damp weight of the air.\n\nI stood by the rail, watching the white nothingness. It was a strange thing to realize that one could be lost while in the middle of a known sea. The compass might point the way, and the lead might tell us the depth, but the soul felt adrift when the eye could find no purchase upon the world. We were a speck of wood and hemp, wandering through a phantom realm, where the only reality was the creak of the masts and the heavy, rhythmic pulse of the tide. The fog did not merely obscure our sight; it seemed to mask the very passage of time, leaving us suspended in a perpetual, watery twilight.",
+    "rewrite": ""
+   },
+   {
+    "beat": 8,
+    "way": "instructions",
+    "words": 354,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The fog rolled in from the sea. It was a thick, grey shroud. It swallowed the waves.\n\n\"The coast is gone,\" my uncle remarked. He looked toward the bow.\n\n\"We are lost,\" I said.\n\nThe brig crept along the swell. It moved with a heavy, slow gait. The lead went down into the dark. It felt like reaching into a void.\n\n\"The lead will find us,\" he said.\n\nWe drifted through the gloom of the firth. The water was silent. No bird sang. No wind blew.\n\n\"We must watch the currents,\" he remarked.\n\nI watched the sailors. They worked in the white mist. They moved like ghosts.\n\n\"It is a great sight,\" I said.\n\nThe fog was a wall. It pressed against the wood. It felt heavy.\n\n\"The vessel groans,\" I noted.\n\nThe ship moved slowly. It was a slow, rhythmic motion.\n\n\"Steady she goes,\" he said.\n\nThe fog was thick. It was a great, white shroud.\n\n\"Keep the watch,\" he said.\n\nThe lead hit the bottom. It was a sudden sound.\n\n\"We have found depth,\" he said.\n\nThe fog remained. It was constant.\n\n\"It is a muckle fog,\" I said.\n\nHe looked at me. He was a man of iron.\n\n\"Watch the waves,\" he said.\n\nThe brig moved through the grey. It was a quiet journey.\n\n\"The coast is near,\" he said.\n\nI felt a chill. It was a cold, damp chill.\n\n\"We are safe,\" he said.\n\nThe fog was thick. It was a great barrier.\n\n\"Wait for the light,\" he said.\n\nThe sailors worked quietly. They moved without sound.\n\n\"The lead is back,\" he said.\n\nThe ship creaked. It was a slow, wooden creak.\n\n\"We move forward,\" he said.\n\nThe fog was a wall. It was a great, grey wall.\n\n\"The sea is deep,\" he said.\n\nWe drifted. We moved through the white.\n\n\"The end is near,\" he said.\n\nThe fog was thick. It was a great weight.\n\n\"Keep your eyes,\" he said.\n\nThe brig moved on. It was a slow trek.\n\n\"The path is hidden,\" he said.\n\nThe fog was thick. It was a great shroud.\n\n\"We sail on,\" he said.",
+    "rewrite": ""
+   },
+   {
+    "beat": 8,
+    "way": "passages",
+    "words": 466,
+    "before": 5.252,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The time for our departure arrived with the ebb, and as the men worked with a heavy, rhythmic industry to clear the decks and receive our gear, the weather took a turn that none of us could have foreseen. The sky, which had been a pale and uncertain grey throughout the morning, began to thicken with a suddenness that was almost unnatural. A great, heavy gloom rolled in from the direction of Mull, creeping across the water like a shroud being drawn over the face of the world.\n\nIt was not a storm of wind and rain, but a fog of such density and profound stillness that it seemed to swallow the very light of the day. Within the space of an hour, the coastline, the distant hills, and even the pier upon which we stood were vanished. We were left in a world of grey, where the sea and the sky met in a seamless, ghostly union, and the only thing discernible was the dark, churning mass of the water beneath our feet.\n\nThe Captain, however, was not a man to be moved by the whims of the atmosphere. He remained as much himself as he had been in the warmth of the inn—sober, self-possessed, and possessed of that cold-blooded resolve that seemed to govern his every motion. To his mind, the voyage was a matter of necessity, and the sea was a path to be trod regardless of the veil that might fall upon it.\n\n“The fog is thick, Captain,” I remarked, feeling a sudden chill that had nothing to do with the dampness of the air. “Can we truly make our way in such a blind state?”\n\nHe looked toward the white wall of mist with a gaze that seemed to pierce it. “The sea does not vanish because you cannot see it, Mr. Balfour,” he replied, his voice even and deep. “The water remains, and the bottom remains. We shall proceed by the lead, and by the compass, and we shall find our way.”\n\nThus it was that we set out. The *Covenant* moved into the white gloom, her hull cutting through the water with a sound that seemed unnaturally loud in the muffled stillness. We moved with a cautious, creeping gait, the brig groaning as she met the swell. The lead-man stood at the forecastle, his movements rhythmic and grim, casting the heavy weight into the dark depths to sound the way. Each time the line was hauled back, the heavy thud of the lead against the ship’s side served as our only measure of the world beyond our sight. We crept along, a small, dark shape lost in a vast and sightless white, moving through the haar as if through the very breath of the dead.",
+    "rewrite": "The tide turned. Men worked the decks with heavy rhythm to clear our gear. The weather shifted without warning. The morning sky had been a pale grey. Now, it thickened. A great gloom rolled in from Mull. It crept across the water like a shroud.\n\nThere was no wind or rain. Instead, a dense fog arrived. It swallowed the light. Within an hour, the coastline vanished. The hills and the pier were gone. We stood in a grey world. The sea and sky met in a seamless union. Only the dark water remained beneath our feet.\n\nThe Captain was not moved by weather. He was as he had been at the inn. He was sober and self-possessed. He possessed a cold-blooded resolve. To him, the voyage was a necessity. The sea was a path to be trod.\n\n“The fog is thick, Captain,” I remarked. A sudden chill took me. “Can we truly make our way in such a blind state?”\n\nHe looked toward the white wall. His gaze seemed to pierce the mist. “The sea does not vanish because you cannot see it, Mr. Balfour,” he replied. His voice was even. “The water remains, and the bottom remains. We shall proceed by the lead and the compass. We shall find our way.”\n\nWe set out. The *Covenant* moved into the gloom. Her hull cut the water with a loud sound. The silence made it seem unnatural. The brig groaned as she met the swell. The lead-man stood at the forecastle. His movements were rhythmic and grim. He cast the weight into the dark depths. Each time the line was hauled, the lead thudded against the ship. This was our only measure of the world. We moved through the haar like shadows. We were a small shape lost in the white. We moved as if through the breath of the dead."
+   },
+   {
+    "beat": 8,
+    "way": "both",
+    "words": 385,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The fog off Mull came upon us with a suddenness that was almost physical. It descended from the heights of the hills, a great, grey wall of moisture that swallowed the sea and the sky alike. All color was lost to a dim, watery gloom; even the waves seemed to lose their shape as they rolled toward the coast. We were still upon the pier when the thickness began to settle about the vessel.\n\n“The weather’s turning,” said the captain, looking up at the heavy air.\n\n“It’s a thick one, sir,” I replied.\n\n“It’ll be a heavy one,” said he.\n\nThe brig sat low in the water, her lines becoming ghosts in the rising mist. We watched as the men began to move with a new, quiet haste. They worked through the white shroud as if they were moving through a dream. The lead-man stood at the bow, his figure a dark shape against the grey. He cast the lead into the deep, and we waited for the sound of its return. The vessel crept along, guided only by the sound of the sea and the heavy pulse of the tide. It was a slow, uncertain progress; the ship seemed to struggle against the weight of the air.\n\n“She’s creeping like a thief,” said Ransome, watching the prow move forward.\n\n“She’s making her way,” said the captain.\n\nI watched the little movements of the crew. They were shadows now, dark shapes that appeared and vanished in the gloom. The lead went down, and there was a great silence as it sought the bottom. We waited for the word, for the knowledge of the depth. It was a muckle thing to feel the sea pressing in from all sides; it was a thing that made a man feel very small.\n\n“The water’s deep here,” said the lead-man, his voice muffled by the fog.\n\n“Keep to the course,” said the captain.\n\nThe brig continued her slow crawl through the white waste. Every creak of the timber sounded unnaturally loud in the stillness. It was as if the world had shrunk to the size of our small deck. We were alone in a great, grey void. I felt a little chill, though the air remained salt and heavy. It was a strange, haunting thing to behold.",
+    "rewrite": ""
+   },
+   {
+    "beat": 9,
+    "way": "none",
+    "words": 398,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "The transition from the uncertainty of the Queensferry to the iron-clad reality of a merchantman was a shift of spirit as much as it was of circumstance. I found myself no longer a wanderer of the roads, but a creature of the tides, bound to the whims of the wind and the heavy hand of maritime law. It was decided, with that brusque finality common to men who deal in salt and hemp, that I was to be made cabin-boy. It was a lowly station, intended to temper the pride of a young man and to provide the necessary drudgery that keeps a vessel moving through the swell.\n\nI was not sent to the main deck to learn the ropes or to face the stinging spray of the bowsprit, but rather aft, toward the stern where the officers held their dominion. My new sphere of existence was the round-house, a cramped and wood-wrought enclosure where the airs were thick with the scent of tobacco, old parchment, and the heavy authority of command. It was there that I was sent to wait upon the officers, stepping into the vacancy left by Mr. Ransome.\n\nThe round-house was a place of shadowed corners and polished mahogany, a sharp contrast to the rugged, salt-crusted world of the sailors below. It was a sanctuary of order amidst the chaos of the sea, yet it felt to me like a gilded cage. I was to be the silent shadow, the hand that poured the spirits and the ear that heard nothing. To the officers, I was merely a piece of the ship's equipment, as much a fixture as a lamp or a compass, expected to move with quiet efficiency and to vanish when the business of command required privacy.\n\nAs I stood amidst the heavy furniture, watching the sunlight dance upon the brass fittings, I felt the weight of my new station. The journey that had brought me from the House of Shaws to this rolling, wooden world felt increasingly like a dream from another life. I was a boy of nineteen, cast into a world of men, learning that the sea does not care for the pedigree of those who sail it, only for their strength and their silence. I took my place, watching the door, waiting to see what manner of men I was to serve.",
+    "rewrite": ""
+   },
+   {
+    "beat": 9,
+    "way": "instructions",
+    "words": 311,
+    "before": null,
+    "after": null,
+    "verdict_before": "too short to measure",
+    "verdict_after": "too short to measure",
+    "text": "\"You are to be the cabin-boy now,\" said the Captain. He looked at me with cold eyes. I had no choice but to accept my lot.\n\n\"I shall serve as best I may, sir,\" I replied. The men watched me with grim amusement.\n\nThe ship was a great vessel upon the firth. It felt much larger than my small life in Scotland. I was sent aft toward the round-house. It was a cramped space for a man.\n\n\"Your place is now with the officers,\" the boatswain said. He pointed to a small corner.\n\nI moved to the round-house to wait on the officers. It was in the place of Mr. Ransome. The air was thick with the scent of salt. I began to feel the weight of my new life.\n\n\"Is there no work for a lad?\" I asked.\n\nA man looked up from his maps. He was a stern figure.\n\n\"Wait for your orders,\" the man said.\n\nI sat upon a hard stool. The ship swayed beneath my feet. It was a strange sensation.\n\n\"You must learn to be silent,\" the officer said.\n\nI began to realize that my journey was only beginning. My uncle would not recognize me here. I was no longer the boy from the House of Shaws. I was a mere lad upon the sea.\n\n\"The sea is a hard master,\" the man said.\n\nI watched the waves through the small ports. They were dark and deep. I felt a little fear.\n\n\"It is a great sea,\" I thought.\n\nThe officers spoke of many things. They spoke of wind and trade. I listened to every word. I knew I must learn their ways.\n\n\"You will do well enough,\" the officer said.\n\nHe turned back to his papers. I sat in the gloom. The sea was a great mystery. It was a new world.",
+    "rewrite": ""
+   },
+   {
+    "beat": 9,
+    "way": "passages",
+    "words": 439,
+    "before": 5.764,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "The time for much thought and much wandering was at an end, for the tide was drawing away, and the men were all much occupied with the business of the ship. It was not long before the Captain, having seen to the final arrangements for our departure, called me forward with a look that was neither unkind nor particularly friendly, but possessed that business-like air which men of his station often bear when they have much to attend to.\n\n“Mr. Balfour,” said he, his voice as steady as the keel of a ship, “we have little time to waste, and the vessel requires hands. You are a young man, and though you are not a seaman, you have a bit of spirit in you. We shall make use of it.”\n\nHe turned to Ransome, who was standing by with a look of mischievous interest, and added, “I shall put the lad to work. He shall serve as cabin-boy, to learn the ways of the sea and to wait upon the officers. He shall take Ransome’s place in the after-part of the ship, and there he shall learn to be useful.”\n\nRansome gave me a wink that was as much a mockery as a greeting, but I could not find the breath to reply. I was cast into the service of the *Covenant*, and it was felt by all that my life was to change instantly from that of a weary traveller to that of a lowly apprentice to the sea.\n\nI was directed to the ship, where the smell of tar, hemp, and salt-water rose up to meet me in a great, heavy cloud. The vessel, though she was a sturdy-looking brig, seemed to me a vast and formidable world of wood and iron. I was led down the companionway, through the narrow, dim passages where the light struggled to penetrate, until I reached the aft-part of the ship.\n\nThere I found the round-house, a stoutly built structure that served as the officers' quarters. It was a place of much activity, even as we were preparing to weigh anchor. I was told that my station was to be here, under the eye of the officers, to perform such duties as were required to maintain the cleanliness of the cabins and to wait upon the gentlemen of the deck.\n\nAs I stood there, looking upon the polished wood and the heavy brass fittings, I felt a strange mixture of apprehension and a certain grim resolve. My journey to the House of Shaws had ended, but a new and more turbulent journey was beginning.",
+    "rewrite": "The time for wandering was at an end. The tide was drawing away. The men were busy with the business of the ship. The Captain saw to the final arrangements. He called me forward with a business-like air.\n\n“Mr. Balfour,” he said. His voice was steady. “We have little time to waste. The vessel requires hands. You are a young man. You are not a seaman, but you have spirit. We shall make use of it.”\n\nHe turned to Ransome. The lad stood by with mischievous interest. \n\n“I shall put the lad to work,” the Captain added. “He shall serve as cabin-boy. He will learn the ways of the sea and wait upon the officers. He shall take Ransome’s place in the after-part of the ship. There he shall learn to be useful.”\n\nRansome gave me a mocking wink. I could not find the breath to reply. I was cast into the service of the *Covenant*. My life was to change from a weary traveller to a lowly apprentice.\n\nThe smell of tar, hemp, and salt-water rose up to meet me. The vessel was a sturdy-looking brig. She seemed a vast world of wood and iron. I was led down the narrow, dim passages. The light struggled to penetrate. At last, I reached the aft-part of the ship.\n\nThe round-house was a stoutly built structure. It served as the officers' quarters. It was a place of much activity. I was told my station was here. I was to work under the eye of the officers. I would maintain the cleanliness of the cabins and wait upon the gentlemen.\n\nI looked upon the polished wood and the heavy brass. I felt a mixture of apprehension and grim resolve. The journey to the House of Shaws had ended. A new and more turbulent journey was beginning."
+   },
+   {
+    "beat": 9,
+    "way": "both",
+    "words": 405,
+    "before": 7.426,
+    "after": null,
+    "verdict_before": "not yours",
+    "verdict_after": "too short to measure",
+    "text": "“You’ll do well to learn the ropes, lad,” said Ransome.\n\nHe looked at me with a squinting eye; he seemed to be weighing my worth. I was no longer the traveller from the hills, but a lad with a purpose to find. The captain had seen fit to take me on, and it was decided that I should serve.\n\n“I am ready to work,” I said.\n\n“Aye, ye are,” replied he. “But work on a ship is a different thing from work in the fields.”\n\nHe led me down to the pier, where the *Covenant* sat upon the water. She was a sturdy-looking vessel, and her masts reached up toward the grey sky like the fingers of a giant. The sailors were busy; they were hauling lines and securing the gear for our departure. I felt a little small beside them, but I kept my head up.\n\n“You are to be a cabin-boy,” said Ranssone. “It is a lowly station, but it will teach ye the ways of the sea.”\n\n“I understand, sir,” I replied.\n\nHe then pointed toward the aft of the ship, to a small, round-house that sat upon the deck. It was a dark space, tucked away from the wind, and it looked much like a little hut.\n\n“You will wait there,” said he. “It is the place for the officers, and you shall tend to their needs.”\n\n“Is that my place to be?” I asked.\n\n“It is the place you have been given,” he said.\n\nHe sent me down the gangway to the round-house. It was a cramped space, but it was clean enough. The air inside was thick with the smell of tar and old wood. I sat for a moment upon a low stool, looking out through the small porthole. The water of the firth lapped against the hull, and the ship swayed with a slow, heavy motion.\n\nI thought of my uncle, and of the house of Shaws. I thought of the life I had left behind, and the life that was beginning to unfold before me. I was a man now, or at least I was becoming one. The sea was wide, and the journey was only just begun.\n\nI stood up to prepare the cabin. I began to tidy the small space, for I knew that the officers would soon arrive. It was a great change from the life I had known.",
+    "rewrite": "“You’ll do well to learn the ropes, lad,” Ransome said. He squinted, weighing my worth as if measuring grain. The traveler from the hills was gone, replaced by a boy with a purpose. The captain had taken me on, and my service was decided.\n\n“I am ready to work,” I said.\n\n“Aye, ye are,” he replied. “But work on a ship is a different thing from work in the fields.”\n\nHe led me down the pier to the *Covenant*. The vessel sat sturdy upon the water, her masts reaching toward the grey sky like the fingers of a giant. Sailors worked to haul lines and secure the gear for departure. I felt small beside them, but I kept my head up.\n\n“You are to be a cabin-boy,” Ransome said. “It is a lowly station, but it will teach ye the ways of the sea.”\n\n“I understand, sir,” I replied.\n\nHe pointed toward the aft, to a small, round house upon the deck. The dark space sat tucked away from the wind, looking much like a little hut.\n\n“You will wait there,” he said. “It is the place for the officers, and you shall tend to their needs.”\n\n“Is that my place to be?” I asked.\n\n“It is the place you have been given,” he said.\n\nHe sent me down the gangway to the round house. The space was cramped but clean, the air thick with the smell of tar and old wood. I sat upon a low stool and looked through the small porthole. The water of the firth lapped against the hull, and the ship swayed with a heavy motion.\n\nI thought of my uncle and the house of Shaws. I thought of the life left behind and the life unfolding before me. I was a man now, or becoming one. The sea was wide, and the journey was only just begun.\n\nI stood up to prepare the cabin. I began to tidy the small space, for the officers would soon arrive. It was a great change from the life I had known."
+   }
+  ],
+  "by_way": {
+   "passages": {
+    "n": 1,
+    "before_mean": 6.186,
+    "after_mean": 11.629,
+    "moved_closer": 0,
+    "yours_before": 0,
+    "yours_after": 0,
+    "crossed": 0
+   },
+   "both": {
+    "n": 1,
+    "before_mean": 5.506,
+    "after_mean": 5.218,
+    "moved_closer": 1,
+    "yours_before": 0,
+    "yours_after": 0,
+    "crossed": 0
+   }
+  }
+ },
+ "part2": {
+  "rows": [
+   {
+    "repeat": 0,
+    "mode": "beat",
+    "distances": [
+     null,
+     7.303,
+     null,
+     null,
+     3.055,
+     2.759,
+     4.606,
+     3.702
+    ],
+    "words": [
+     392,
+     424,
+     367,
+     390,
+     443,
+     408,
+     400,
+     453
+    ],
+    "missed": 0,
+    "joins_flagged": 5,
+    "requests": 8,
+    "minutes": 1.88
+   },
+   {
+    "repeat": 0,
+    "mode": "scene",
+    "distances": [
+     null,
+     null,
+     null,
+     null,
+     4.523,
+     null,
+     6.564,
+     null
+    ],
+    "words": [
+     319,
+     323,
+     386,
+     378,
+     787,
+     0,
+     768,
+     0
+    ],
+    "missed": 2,
+    "joins_flagged": 1,
+    "requests": 4,
+    "minutes": 2.05
+   },
+   {
+    "repeat": 0,
+    "mode": "chapter",
+    "distances": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "words": [
+     174,
+     170,
+     165,
+     150,
+     147,
+     268,
+     0,
+     128
+    ],
+    "missed": 1,
+    "joins_flagged": 1,
+    "requests": 1,
+    "minutes": 0.61
+   },
+   {
+    "repeat": 1,
+    "mode": "beat",
+    "distances": [
+     null,
+     null,
+     null,
+     null,
+     6.276,
+     5.593,
+     null,
+     null
+    ],
+    "words": [
+     379,
+     387,
+     378,
+     390,
+     423,
+     411,
+     380,
+     390
+    ],
+    "missed": 0,
+    "joins_flagged": 4,
+    "requests": 8,
+    "minutes": 1.8
+   },
+   {
+    "repeat": 1,
+    "mode": "scene",
+    "distances": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "words": [
+     270,
+     284,
+     341,
+     316,
+     331,
+     307,
+     342,
+     305
+    ],
+    "missed": 0,
+    "joins_flagged": 4,
+    "requests": 4,
+    "minutes": 1.37
+   },
+   {
+    "repeat": 1,
+    "mode": "chapter",
+    "distances": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "words": [
+     283,
+     0,
+     277,
+     0,
+     132,
+     121,
+     117,
+     122
+    ],
+    "missed": 2,
+    "joins_flagged": 1,
+    "requests": 1,
+    "minutes": 0.53
+   }
+  ],
+  "summary": {
+   "beat": {
+    "distance_mean": 4.756,
+    "distance_first_half": 7.303,
+    "distance_second_half": 4.332,
+    "words_first_half": 388.4,
+    "words_second_half": 413.5,
+    "missed": 0,
+    "joins_flagged": 9,
+    "requests": 16,
+    "minutes": 3.68
+   },
+   "scene": {
+    "distance_mean": 5.543,
+    "distance_first_half": 0,
+    "distance_second_half": 5.543,
+    "words_first_half": 327.1,
+    "words_second_half": 355,
+    "missed": 2,
+    "joins_flagged": 5,
+    "requests": 8,
+    "minutes": 3.42
+   },
+   "chapter": {
+    "distance_mean": null,
+    "distance_first_half": 0,
+    "distance_second_half": 0,
+    "words_first_half": 152.4,
+    "words_second_half": 129.4,
+    "missed": 3,
+    "joins_flagged": 2,
+    "requests": 2,
+    "minutes": 1.14
+   }
+  }
+ },
+ "part3": {
+  "rows": [
+   {
+    "beat": 0,
+    "scored": [
+     [
+      3,
+      9.0
+     ],
+     [
+      2,
+      9.0
+     ],
+     [
+      2,
+      4.579093858702639
+     ]
+    ],
+    "best": {
+     "1": [
+      3,
+      9.0
+     ],
+     "2": [
+      2,
+      9.0
+     ],
+     "3": [
+      2,
+      4.579093858702639
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.43
+   },
+   {
+    "beat": 1,
+    "scored": [
+     [
+      1,
+      9.0
+     ],
+     [
+      2,
+      5.699958872446508
+     ],
+     [
+      0,
+      9.0
+     ]
+    ],
+    "best": {
+     "1": [
+      1,
+      9.0
+     ],
+     "2": [
+      1,
+      9.0
+     ],
+     "3": [
+      0,
+      9.0
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.47
+   },
+   {
+    "beat": 2,
+    "scored": [
+     [
+      0,
+      9.0
+     ],
+     [
+      2,
+      5.8561892237344875
+     ],
+     [
+      2,
+      4.842453061693973
+     ]
+    ],
+    "best": {
+     "1": [
+      0,
+      9.0
+     ],
+     "2": [
+      0,
+      9.0
+     ],
+     "3": [
+      0,
+      9.0
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.46
+   },
+   {
+    "beat": 3,
+    "scored": [
+     [
+      1,
+      2.6412019042208645
+     ],
+     [
+      6,
+      3.579839533041834
+     ],
+     [
+      4,
+      4.430905459220625
+     ]
+    ],
+    "best": {
+     "1": [
+      1,
+      2.6412019042208645
+     ],
+     "2": [
+      1,
+      2.6412019042208645
+     ],
+     "3": [
+      1,
+      2.6412019042208645
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.46
+   },
+   {
+    "beat": 4,
+    "scored": [
+     [
+      2,
+      5.505908374224982
+     ],
+     [
+      3,
+      6.150225600326829
+     ],
+     [
+      2,
+      4.764538678659284
+     ]
+    ],
+    "best": {
+     "1": [
+      2,
+      5.505908374224982
+     ],
+     "2": [
+      2,
+      5.505908374224982
+     ],
+     "3": [
+      2,
+      4.764538678659284
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.45
+   },
+   {
+    "beat": 5,
+    "scored": [
+     [
+      1,
+      3.365620912619569
+     ],
+     [
+      1,
+      3.036593299183478
+     ],
+     [
+      1,
+      3.5217288427866094
+     ]
+    ],
+    "best": {
+     "1": [
+      1,
+      3.365620912619569
+     ],
+     "2": [
+      1,
+      3.036593299183478
+     ],
+     "3": [
+      1,
+      3.036593299183478
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.45
+   },
+   {
+    "beat": 6,
+    "scored": [
+     [
+      4,
+      3.8897343239586775
+     ],
+     [
+      3,
+      5.573617523801033
+     ],
+     [
+      3,
+      3.52079593524437
+     ]
+    ],
+    "best": {
+     "1": [
+      4,
+      3.8897343239586775
+     ],
+     "2": [
+      3,
+      5.573617523801033
+     ],
+     "3": [
+      3,
+      3.52079593524437
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.45
+   },
+   {
+    "beat": 7,
+    "scored": [
+     [
+      3,
+      3.788884434579383
+     ],
+     [
+      3,
+      3.3605920802285842
+     ],
+     [
+      0,
+      9.0
+     ]
+    ],
+    "best": {
+     "1": [
+      3,
+      3.788884434579383
+     ],
+     "2": [
+      3,
+      3.3605920802285842
+     ],
+     "3": [
+      0,
+      9.0
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.44
+   },
+   {
+    "beat": 8,
+    "scored": [
+     [
+      4,
+      9.0
+     ],
+     [
+      1,
+      9.0
+     ],
+     [
+      2,
+      3.744765439641737
+     ]
+    ],
+    "best": {
+     "1": [
+      4,
+      9.0
+     ],
+     "2": [
+      1,
+      9.0
+     ],
+     "3": [
+      1,
+      9.0
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.44
+   },
+   {
+    "beat": 9,
+    "scored": [
+     [
+      3,
+      7.425567462475972
+     ],
+     [
+      0,
+      9.0
+     ],
+     [
+      2,
+      4.716712459628854
+     ]
+    ],
+    "best": {
+     "1": [
+      3,
+      7.425567462475972
+     ],
+     "2": [
+      0,
+      9.0
+     ],
+     "3": [
+      0,
+      9.0
+     ]
+    },
+    "extra_requests": 2,
+    "extra_minutes": 0.43
+   }
+  ],
+  "summary": {
+   "best_of_1": {
+    "fixes_mean": 2.2,
+    "distance_mean": 6.262
+   },
+   "best_of_2": {
+    "fixes_mean": 1.4,
+    "distance_mean": 6.512
+   },
+   "best_of_3": {
+    "fixes_mean": 1,
+    "distance_mean": 6.354
+   },
+   "minutes_per_extra_version": 0.22
+  }
+ },
+ "requests": 107,
+ "minutes": 25.4
+}

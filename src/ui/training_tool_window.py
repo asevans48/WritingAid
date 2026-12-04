@@ -3418,7 +3418,7 @@ class TrainingToolWindow(QMainWindow):
         """Return the source_types corresponding to the checked boxes."""
         out = []
         if self.src_rephrase_cb.isChecked():       out.append(SOURCE_REPHRASE)
-        if self.src_chat_writing_cb.isChecked():   out.append(SOURCE_CHAT_WRITING)
+        if self.src_chat_writing_cb.isChecked():   out += [SOURCE_CHAT_WRITING, "draft_revision"]   # A.26: your revisions of chat drafts
         if self.src_chat_general_cb.isChecked():   out.append(SOURCE_CHAT_GENERAL)
         if self.src_corpus_cb.isChecked():         out.append(SOURCE_CORPUS)
         if self.src_agent_cb.isChecked():          out.append(SOURCE_AGENT)
@@ -8009,6 +8009,7 @@ class TrainingToolWindow(QMainWindow):
             SOURCE_CHARACTER: "character",
             SOURCE_CHAT_WRITING: "chat",
             SOURCE_CHAT_GENERAL: "chat",
+            "draft_revision": "chat",                       # A.26
         }.get(dominant, "rephrase")
 
     def _run_test(self):
@@ -12855,7 +12856,8 @@ class _CorpusBrowserDialog(QDialog):
         self.source_combo = QComboBox()
         self.source_combo.addItem("All", "")
         for st in ("corpus", "rephrase", "chat_writing", "chat_general",
-                   "agent", "worldbuilding", "character", "plot"):
+                   "agent", "worldbuilding", "character", "plot",
+                   "long_form", "draft_revision"):         # A.26: drafts kept from the chat
             self.source_combo.addItem(st, st)
         self.source_combo.currentIndexChanged.connect(self._on_filter_changed)
         filter_row.addWidget(self.source_combo)

@@ -47,6 +47,24 @@ def jobs() -> list:
     return sorted(_BANK)
 
 
+#: Jobs registered but never sent (A.11, 4 Dec): kept, not deleted, so an
+#: older path that still names them finds them; marked so no one edits
+#: them thinking they are live.
+_UNUSED: Dict[str, str] = {}
+
+
+def mark_unused(job: str, why: str) -> None:
+    _UNUSED[job] = why
+
+
+def is_unused(job: str) -> bool:
+    return job in _UNUSED
+
+
+def unused() -> Dict[str, str]:
+    return dict(_UNUSED)
+
+
 def _text(t: Text) -> str:
     return t() if callable(t) else t
 
@@ -86,7 +104,7 @@ ADDING TO THE PROJECT: only when the writer asks, or gives a name and details to
 
 _TAGS_SHORT = """
 TAGS (JSON fields in brackets; give the ones you know):
-<create_character>{"name", "character_type": protagonist|antagonist|major|minor, "personality", "backstory", "physical_description"}</create_character>
+<create_character>{"name", "character_type": protagonist|antagonist|major|minor, "personality", "backstory", "physical_description", "want", "need", "lie", "ghost", "arc", "speaking_style"}</create_character>
 <create_place>{"name", "description", "location_type", "significance"}</create_place>
 <create_faction>{"name", "description", "ideology", "leadership", "relationships"}</create_faction>
 <create_culture>{"name", "description", "customs", "values"}</create_culture>

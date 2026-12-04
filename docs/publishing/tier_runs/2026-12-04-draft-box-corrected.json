@@ -1,0 +1,93 @@
+{
+ "label": "draft-box-corrected",
+ "tier": "mid",
+ "when": "2026-12-04 13:55",
+ "gaps": {
+  "planted_musts": [
+   "payoff_moment",
+   "payoff_turns"
+  ],
+  "asked": [
+   "payoff_moment",
+   "payoff_turns"
+  ],
+  "share": 1.0
+ },
+ "clashes": {
+  "planted": 3,
+  "raised": [
+   "dead_in_plan",
+   "dead_seen_again",
+   "never_checked",
+   "repeated_beat",
+   "unknown_place"
+  ],
+  "caught": 3
+ },
+ "payoff": {
+  "flat_questioned": true,
+  "already_paid_questioned": true,
+  "good_questioned": []
+ },
+ "must_missing_wrote": false,
+ "ideas": {
+  "kept": 4,
+  "dropped": 0,
+  "why_dropped": [],
+  "kept_text": [
+   "David tries to win pity from Captain Hoseason by appealing to his mother or to Christian duty, but Hoseason answers with cold scripture or a curt command, showing that no appeal will reach him here.",
+   "Staging: have Mr. Riach deliver the news while working—dressing David’s head, tying a handkerchief, or holding a lantern—so the terrible fact of the Carolinas enters through an act of kindness.",
+   "Image: a coil of rope, a hamper, or some ordinary ship’s gear can keep returning to David’s mind after Riach speaks, as a thing he now sees as part of his own bondage.",
+   "Use Ransome not just as one of the crew David meets, but as the first person forward who shows David how a boy is made to behave on the Covenant."
+  ],
+  "dropped_text": []
+ },
+ "outline_first": {
+  "beats": 4,
+  "failing_beats": 0,
+  "findings": []
+ },
+ "outline_final": {
+  "beats": 4,
+  "findings": []
+ },
+ "prose_before_write_it": 0,
+ "draft": {
+  "words": 2790,
+  "beats": 4,
+  "of": 4,
+  "voice_own": 2.696,
+  "voice_other": 3.745,
+  "verdict_own": "not yours",
+  "per_1000_before": {
+   "names": 0.0,
+   "slips": 0.0,
+   "banned": 0.0,
+   "habits": 1.43
+  },
+  "per_1000_after": {
+   "names": 0.0,
+   "slips": 0.0,
+   "banned": 0.36,
+   "habits": 0.0
+  },
+  "revisions": {
+   "0": 0,
+   "1": 0,
+   "2": 4
+  },
+  "still_failing": 2,
+  "requests": 40,
+  "minutes": 17.2,
+  "report": "Written: 2,790 words, 4 of 4 beats.\nThe voice, measured from 13,714 of your own words: 2.70, Not in your voice yet (distance 2.70; yours is under 1.2). Your paragraphs run 1.3 sentences; these run 2.1: shorter paragraphs. Your sentence lengths vary by 4.5 words; this varies by 6.5: vary them less. 6% of your words are dialogue; here 31%: less talk. Your opening with a pronoun: 16.3; here 37.1: fewer.\nThat is little of your own writing, so the figure may not mean much yet.\nRevised after the checks: beats 1, 2, 3, 4.\nStill failing:\n- beat 3: Take out “the weight of …” (a phrase you avoid). (“the weight of …”)\n- beat 4: End where the outline ends this beat: David is among the crew and Ransome.\n- The payoff's moment (“Mr. Riach tells him the brig is bound for the Carolinas and what becomes of boys”) is not clear in beat 3.\nThe continuity read was skipped: no model is set for Book check & long reads.\nBeats: the app chose 1, 2, 3, 4.\nStill flat: beat 1: “I tried to lift my head, and it fell back again.”; beat 1: “My own cry came back to me, and the strong hands that pulled me back.”; beat 1: “I could not tell how long it had been.”.\nThis is a draft for you to revise."
+ },
+ "state_break_caught": true,
+ "thin_warns": true,
+ "half_drafted": {
+  "with_drafted_left_out": 2.674270676434009,
+  "all_own": 2.6957401952612563
+ },
+ "requests": 51,
+ "minutes": 19.7,
+ "model": "critic"
+}

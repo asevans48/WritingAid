@@ -668,8 +668,122 @@ the dark theme at the next start.
     earlier replies found as well as the new detail, and say what was
     taken from earlier.
   - "Thinking..." is no longer saved as a message in a chat.
+- **Round 150** (4 December): **outlines and chapters drafted through
+  the chat, planned.** No code changed; no test or model was run.
+  - Three surveys of the code came first. What they found:
+    - The chat can already write in two ways (Write mode, and the
+      long-form tags), and neither checks what it wrote. The long-form
+      writer's questions lead nowhere: answering them starts a new plan
+      that asks again.
+    - The app measures your voice with no model, and no drafting path
+      uses those measurements.
+    - Nothing says what a chapter's plan lacks, and nothing compares a
+      plan with the earlier chapters before there is text.
+    - Write mode can put a reply's raw JSON into the chapter when the
+      reply is malformed, and "Replace chapter" empties the editor's
+      undo with no revision made first. A.11 repairs both.
+  - The plan is seventeen pieces, A.11 to A.26 with A.23b, with one shared design:
+    [176](pieces/176-A.11-outlines-and-chapters-drafted-through-the-chat.md).
+    Seven build or repair parts that stand alone; four tie them
+    together; one measures it on Gemma 4 and your server; one keeps
+    drafts as training data.
+  - It is typed in the chat and offered nowhere on screen (README
+    decision 28). No count rises.
+  - **Added the same day, at your word:** your voice is measured only
+    from words you wrote. Text the chat drafted is recorded
+    (`<project>.drafted.json`) and left out until you rewrite it. With
+    too few of your own words the chat warns, with the count, before any
+    prose; with far too few it stops and asks for a sample. And yes,
+    drafts can be kept as training data: piece A.26 puts each beat's
+    request, the kept prose, the rejected tries and your own revision
+    into the ratings store the Training window already exports from,
+    only while data collection is on.
+  - **Added later the same day, at your word:** an outline is always
+    agreed first, even when the chapter has beats; the chat finds the
+    chapter's payoff before outlining and holds it to nine rules; it
+    offers ideas for the chapter and for the story, each resting on the
+    project and new to it, used only if you take them; one message says
+    what is about to be written and nothing is written before **Write
+    it**; each beat is written with the whole outline and a running
+    record of the chapter so far, and checked against both.
+  - **You took the recommendations (4 Dec):** the brief was split into
+    one design (176) and a short brief for each piece (177 to 192);
+    a made-up project every piece tests on was added (A.12: its
+    chapters are public-domain prose by two authors, so there is a real
+    voice to measure); an early measurement was added (A.19: does
+    rewriting with the named differences move a draft toward the
+    writer, before the pieces that rely on it are built); the voice and
+    the questions pieces were each split in two; the chapter's running
+    record checks only who is present, where and when at first.
+  - **Your question, "is it better to write from the outline all at
+    once?"** The design now writes in pieces whose size depends on the
+    model: a beat for small and mid models, a scene for large ones, and
+    the whole chapter in one pass only if A.19's figures show it holds.
+    Checks still run beat by beat whatever the size.
+  - **Strong, and your own (4 Dec).** You have too little text to train
+    a model on yet, so that is set aside; A.26 gathers the pairs
+    meanwhile. Five things were added instead: your own lines asked for
+    and kept word for word; a list of what is distinctive in your prose
+    (favourite words, where your comparisons come from), not only its
+    rhythm; several versions of each beat; the flattest sentences
+    marked and sharpened with details from your pages; and the habits
+    in what you change, noticed and kept as rules only when you say.
+  - **The beat window (A.23b; README decision 29).** The chat opens it
+    when a beat's versions are ready: a version on one side, your beat
+    on the other, paragraphs taken across with a click, and a thin bar
+    on top with voice, continuity, plot, your lines, flat sentences and
+    words. Under about 900 points wide the two sides become two tabs.
+    What you accept is the beat that is used and the pair kept for
+    training.
+  - Twenty-three questions are at the end of section 3, each with a
+    recommendation. Only (c) holds anything back: until you answer it,
+    the project file's format is not touched.
 
-Tests: 4,957 after round 149 (2 new in test_chat_sessions.py; checked 3 Dec on 4 workers, all passed). Before: 4,955 after round 148 (15 new in test_chat_sessions.py; test_chat_reach.py's pop-up test replaced by one for the question in the chat; test_chat_side_panel.py and test_panel_every_screen.py now expect the chat panel's 11 buttons, as agreed; checked 3 Dec on 4 workers, all passed). Before: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+- **Round 151** (4 December): **drafting through the chat, built (A.11
+  to A.26, all seventeen pieces).** Typed in the chat only ("draft
+  chapter 7 with me", "outline this chapter with me"); nothing new on
+  any screen except the beat window the chat opens.
+  - What it does, in order: what is known and what must be fixed first;
+    questions in rounds until nothing essential is missing, the payoff
+    first, saved to the project only when you say; ideas if you want
+    them, each resting on the project; an outline, always agreed first;
+    one message saying what is about to be written, and nothing written
+    before **Write it**; each beat written in three versions, checked,
+    revised at most twice, and chosen by you in the beat window or by
+    the app; a report of what still fails; the draft put in as a new
+    revision with your text kept; what could go back to the project,
+    offered unticked; and, with data collection on, the draft kept as
+    training data.
+  - A.19, measured on the server's model and Gemma 4: rewriting toward
+    your voice with the named differences made it worse more often than
+    better, so the drafting never rewrites for the voice alone; a beat at
+    a time holds on both models, and the whole chapter at once does not;
+    three versions of a beat leave about a third of the faults one does.
+  - A.25, measured three times: every safeguard held on every run (no
+    prose before **Write it**, nothing written with an essential answer
+    missing, every planted gap, clash and flat payoff raised, a planted
+    continuity break caught). Six checks and prompts were corrected from
+    the figures; after them the server's outline passed first time and
+    its draft was nearer the made-up writer than the other (2.70 against
+    3.75; "yours" is under 1.2, so no draft yet sounds like its writer).
+  - Found and fixed on the way: "go on" did not end the questions; the
+    payoff's "late" rule, its plot match and its "opens" rule were
+    wrong; "night, then morning" was called time running back; "the last
+    one" took the first idea; a theme showed as a function's name; the
+    sentence splitter crashed every draft; "write this chapter" in Write
+    mode was taken by the new drafting session (Write mode keeps its own
+    flow).
+  - The keychain prompts you saw: every keychain read of the app's goes
+    through one switch that refuses under a scratch home folder, which
+    each run used, and every run after you said had the keychain turned
+    off outright too. The server run was stopped at once. The prompt
+    names the app that asked (ProWritingAid Everywhere was open).
+  - Not done: the outline of the rest of the story; the long-form tags on
+    the new engine (question (g)); A.25's hand counts on twenty; the
+    continuity read in the measurements (no Book check model was set).
+    Six questions are at the end of section 3, Round 151 (a) to (f).
+
+Tests: 5,209 after round 151 (252 new: 35 in test_write_mode_safe.py, 11 in test_drafting_project.py, 18 in test_draft_brief.py, 10 in test_draft_blocks.py, 18 in test_chat_saves_answers.py, 10 in test_drafted_text.py, 19 in test_draft_voice.py, 23 in test_draft_checks.py, 10 in test_draft_session.py, 24 in test_draft_interview.py, 21 in test_draft_outline.py, 22 in test_draft_engine.py, 9 in test_beat_window.py, 12 in test_draft_chat.py, 9 in test_draft_capture.py, 1 in test_measure_drafting.py; checked 4 Dec on 4 workers, all passed. In the run before, 4 failed and were fixed: the beat window's tint was a colour written by hand (2 guard tests), and two Write-mode tests found “write this chapter” taken by the drafting session). Before: 4,957 after round 149 (2 new in test_chat_sessions.py; checked 3 Dec on 4 workers, all passed). Before: 4,955 after round 148 (15 new in test_chat_sessions.py; test_chat_reach.py's pop-up test replaced by one for the question in the chat; test_chat_side_panel.py and test_panel_every_screen.py now expect the chat panel's 11 buttons, as agreed; checked 3 Dec on 4 workers, all passed). Before: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
 N.7's Outcome). Before: 4,629 after round 108.
@@ -1184,6 +1298,50 @@ the two lists now happen on the one Models page.)
 - [ ] The lists show "Saved servers (Local Models Hub)" and "(not
       downloaded)" after a model not on this computer yet.
 
+### Drafting a chapter through the chat (A.11 to A.26, round 151)
+Use a copy of a project, or a new one, the first time. Set a Writing
+model in Settings first; the Book check & long reads model is used for
+the continuity read if set.
+- [ ] Type "outline chapter N with me" (a chapter with a plan and some
+      chapters before it). The chat offers **Start · Not now**; Not now
+      changes nothing and makes no file.
+- [ ] Start: it says what it knows of the chapter and anything to fix
+      first (**Fix it first · Not a problem · Go on anyway**). Then
+      questions, a few at a time, the payoff first. Answer them in your
+      own words, numbered or not; "not sure" gets choices; "go on" moves
+      on once nothing essential is left.
+- [ ] It shows the payoff (**Keep it · Change it**) and offers **Save to
+      the project · Not now**. Save: the chapter's plan holds your
+      answers, and Undo takes them back.
+- [ ] It asks whether you want ideas (**Yes · No**). Yes: a numbered list,
+      each saying what it rests on; "use 2 but make it the mate" works.
+      **None of these** is remembered.
+- [ ] It shows the outline (**Use this outline · Change it · Stop
+      here**). "Swap 2 and 3", "cut 4" work. Use this outline: the
+      Planner's beats are these, ticks kept. An outline-only session ends
+      here.
+- [ ] Type "draft chapter N with me" for the next chapter and go through
+      to "What I am about to write": it lists the beats, the payoff, the
+      voice (and how many of your words it is measured from), the models
+      and where it lands. Nothing is written before **Write it**.
+- [ ] **I'll choose each beat**, then **Write it**: a window opens for
+      each beat with a version on the left and your beat on the right.
+      Try **Use this ¶**, **Add what I selected**, **More versions**,
+      typing in your beat (the bar's figures update), and **Accept this
+      beat**. Make the window narrow: the two sides become two tabs.
+- [ ] At the end the chat reports what was written and what still fails.
+      **Put it in the chapter**: your text before is kept as a revision
+      ("Your text before the draft"); the draft is "Drafted in the chat".
+      It is not counted as your voice until you rewrite it.
+- [ ] After it lands, the chat offers what could go back to the project
+      (ticks, a description, pages, facts): nothing is made until you
+      tick and click, and one Undo takes it all back.
+- [ ] Close the app halfway through a session, open it again and type
+      "go on": it says where you were and carries on. "stop" ends it.
+- [ ] With data collection on (Training window), the chat asks "How is
+      this draft?" after it lands; "what have you kept from my drafts"
+      says what was kept. With it off, nothing is kept.
+
 **When you are happy**
 - [ ] Commit round 100: the design pass, planned (`docs/design/DESIGN.md`
       (new), with the mocks and the two older design files beside it;
@@ -1500,6 +1658,32 @@ the two lists now happen on the one Models page.)
       `src/ai/house_rules.py`, `src/ui/chat_sessions_ui.py`,
       `src/ui/chat_widget.py`, `tests/test_chat_sessions.py`; the A.10
       brief and this file).
+- [ ] Commit round 151: drafting through the chat, A.11 to A.26
+      (new: `src/ai/writer_json.py`, `go_ahead.py`,
+      `research_once.py`, `draft_brief.py`, `draft_gaps.py`,
+      `draft_blocks.py`, `plan_changes.py`, `drafted_text.py` (in
+      `src/data/`), `draft_voice.py`, `ai_tells.py`, `draft_checks.py`,
+      `draft_session.py`, `draft_interview.py`, `draft_payoff.py`,
+      `draft_prompts.py`, `draft_ideas.py`, `draft_engine.py`,
+      `draft_running.py`, `draft_habits.py`, `draft_carry.py`,
+      `beat_choice.py`, `draft_intent.py`, `draft_capture.py`;
+      `src/ui/writer_insert.py`, `writer_state.py`, `draft_chat.py`,
+      `draft_worker.py`,
+      `beat_window.py`; `scripts/measure_voice_revise.py`,
+      `scripts/measure_drafting.py`; `benchmark/drafting/`;
+      `tests/drafting_project.py` and the `tests/test_draft_*.py`,
+      `test_beat_window.py`, `test_measure_drafting.py`,
+      `test_drafted_text.py`, `test_drafting_project.py`,
+      `test_write_mode_safe.py`, `test_chat_saves_answers.py` files; the runs
+      in `docs/publishing/tier_runs/`; briefs 176 to 193. Changed:
+      `src/ui/main_window.py` (call lines), `src/ai/house_rules.py`,
+      `prompt_bank.py`, `chat_reach.py`, `project_lookup.py`,
+      `long_form_writer_agent.py`, `model_builder_agent.py`,
+      `src/data/rephrase_database.py`, `prose_extras.py`,
+      `src/ui/chat_confirm.py`, `chat_reach_ui.py`, `reply_changes.py`,
+      `training_tool_window.py`, `scripts/harness_windows.py`,
+      `docs/publishing/screens_baseline.json` (the beat window added),
+      this file and the README). Check `git status` for the full list.
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -1980,6 +2164,140 @@ is ticked for you; untick or rewrite any answer you disagree with.
       Recommended: send the reports the same rules after one
       measurement on a long made-up chapter. That run would also check
       A.7's whole-chapter reading on your server.
+- [ ] **A.11 (a): how it is reached.** Typed in the chat only ("draft
+      chapter 7", "outline the next chapter with me"), confirmed with
+      "Start · Not now". No button, and nothing on screen mentions it.
+      Recommended: yes.
+- [ ] **A.11 (b): where the draft lands.** As a new revision of the
+      chapter, with your text kept as the revision before it. Nothing is
+      typed into the page while it runs. Recommended: yes.
+- [ ] **A.11 (c): a promise's place in the story.** To record "this
+      chapter pays the promise made in chapter 2", a promise needs two
+      new optional fields (where it was opened, where it was paid). The
+      project file changes only for a project that uses them.
+      Recommended: yes, written only when set. Until you answer, this is
+      kept in the chapter's subplot notes and the file's format is not
+      touched.
+- [ ] **A.11 (d): what stops a draft.** A plan that contradicts
+      something the earlier chapters established, and a major continuity
+      finding in an earlier chapter that you have not dismissed. The
+      chat stops and offers Fix it first, Not a problem, or Go on anyway
+      (which is printed in the draft's report). Recommended: yes, with
+      all three.
+- [ ] **A.11 (e): earlier chapters never checked.** The book check can
+      take a long time on a local model. Recommended: the chat says
+      which chapters are unchecked and offers the check; it does not
+      force it.
+- [ ] **A.11 (f): the session's file.** Where a drafting session's
+      answers, outline and beats are kept so it can be picked up after
+      the app closes: `<project>.drafting.json` beside the project, as
+      the chats are. Recommended: yes.
+- [ ] **A.11 (g): the long-form tags on the new engine.** Today the
+      chat's "write the full chapter" tags ask questions that lead
+      nowhere and check nothing. Recommended: run them on the new engine
+      in A.23, so they gain the voice, the checks and the revision.
+- [ ] **A.11 (h): Write mode on the new engine.** Write mode keeps its
+      own flow, repaired by A.11. Recommended: decide after A.25's
+      figures.
+- [ ] **A.11 (i): how many rewrites a beat gets.** Each rewrite is one
+      more request to the writing model. Recommended: two, then the
+      report says what is still wrong.
+- [ ] **A.11 (j): too little of your own text to measure a voice.** With
+      only a page or two written, the match cannot be trusted. A.17
+      measures how much is enough. Recommended: the chat says so, asks
+      for a sample or the Prose Profile, and drafts only if you say to,
+      with the report saying the voice was not measured.
+- [ ] **A.11 (k): when a drafted paragraph becomes yours.** Your voice
+      is measured only from words you wrote; a paragraph the chat
+      drafted is left out until you have rewritten it. Recommended: it
+      counts as yours once more than a third of its words are changed.
+- [ ] **A.11 (l): chapters a model wrote before today.** The app has no
+      record of them, and they would be measured as your voice.
+      Recommended: the chat asks once per project which chapters are not
+      your own writing; you can change the answer by telling it.
+- [ ] **A.11 (m): drafts kept as training data.** Each beat's request
+      and prose, the versions the checks rejected, and your own revised
+      version of the beat can go into the ratings store the Training
+      window already reads. Recommended: kept only while data collection
+      is on in Settings, on this computer only, private terms taken out;
+      a model's unedited prose never counted as your voice.
+- [ ] **A.11 (n): rating a draft.** Today a rating window opens after
+      long-form writing. Recommended: one line of links in the chat
+      under the report (Excellent · Good · Poor · Bad) instead.
+- [ ] **A.11 (o): your revision picked up when you save.** When you edit
+      a drafted beat, your version is the best training example there
+      is. Recommended: yes, kept at save without asking each time, while
+      collection is on.
+- [ ] **A.11 (p): the payoff's rules.** Before outlining, the chat finds
+      what the chapter gives the reader, and holds the payoff and
+      outline to nine rules (something turns; shown in a scene; in the
+      last third; earned; every beat does work; not a repeat; does not
+      spend what the plot keeps for later; what it opens stays open; the
+      draft delivers it). A failing rule is a question to you, never a
+      silent change. Recommended: all nine, each able to be passed with
+      "leave it".
+- [ ] **A.11 (q): ideas from the chat.** Ideas for the chapter after its
+      payoff is known, and up to three for the story from what the app
+      has found (a quiet thread, a person who dropped out, an unpaid
+      setup). Each must rest on the project and not repeat what the
+      story has done. Recommended: the chat asks before offering; none
+      is used unless you take it; a "no" is remembered for the session.
+- [ ] **A.11 (r): an outline and your approval, always.** Even a chapter
+      with beats in the Planner is shown, checked and agreed first, and
+      then one message says what is about to be written. Recommended:
+      nothing is written before you follow Write it, with no way round.
+- [ ] **A.11 (s): choosing each beat, or reviewing after.** Choosing
+      each beat in the window gives the most of your voice and takes
+      your time at every beat; letting the app choose drafts the chapter
+      unattended. Recommended: asked at approval each time, with "I'll
+      choose each beat" first.
+- [ ] **A.11 (t): how many versions of a beat.** Each version is one
+      more request to the writing model. Recommended: three on a
+      server's model, two on this computer's, changed to what A.19
+      measures.
+- [ ] **A.11 (u): a version you accept unchanged.** It is the model's
+      text. Recommended: it stays out of your voice measure and is not
+      counted as your voice in training; a beat you edit or write is.
+- [ ] **A.11 (v): the beat window's shape.** A window the chat opens,
+      with the figures in a thin bar across the top (a side bar costs
+      more width on a small screen) and two tabs in place of two panes
+      when narrow. Recommended: yes.
+- [ ] **A.11 (w): habits noticed in what you change.** After five beats
+      changed the same way the app notices ("you cut the last sentence
+      of a paragraph"). Recommended: it asks once after a chapter and
+      makes a rule only when you say.
+- [ ] **Round 151 (a): the Planner's Tone, Voice, Style, Pacing and
+      Themes boxes.** Found in A.15: what you type in those five boxes
+      is never saved (it was so before this round). An answer the chat
+      saves to them is kept. Recommended: a small fix in the Planner so
+      the boxes save, in its own piece.
+- [ ] **Round 151 (b): rewriting toward your voice.** A.19 found that
+      a rewrite told how the draft differs from your voice moved it
+      further away more often than nearer (on the server's model, with
+      the instructions only, 3.75 before and 5.56 after). So the
+      drafting never rewrites for the voice alone; it writes three
+      versions, each shown different passages of yours, and keeps the
+      best. Recommended: keep it so; measure again when you have a
+      model trained on your writing.
+- [ ] **Round 151 (c): three versions of a beat on this computer.**
+      Question (t) recommended two. A.19 measured three halving the
+      faults left (Gemma 4: 2.2 to 1.0) at 13 seconds a version.
+      Recommended: three, as built.
+- [ ] **Round 151 (d): the long-form tags (question (g)).** Not
+      answered, so the tags keep their own writer. Moving them onto
+      the new engine means they too need an agreed outline, payoff and
+      your approval before writing. Recommended: yes, as a small piece
+      after you have tried the drafting session.
+- [ ] **Round 151 (e): "outline the rest of the story".** The chat
+      recognises it and says it is not built. Recommended: build it as
+      its own piece once a chapter's session has been tried.
+- [ ] **Round 151 (f): the training export's two new filters.** A.26
+      gives the export "only beats you revised" and "only drafts near
+      your voice", in code only: a control in the Training window would
+      raise its count of buttons. Your revisions of drafted beats are
+      counted under the existing "Chat — writing assistance" box.
+      Recommended: add the two filters as one small menu on the export
+      button, when you next export.
 
 ## 4. For every piece from here on
 
@@ -2076,6 +2394,25 @@ for any of them.
 - [x] [A.8](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) With no model — built 3 Dec (round 145), for review
 - [x] [A.9](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Measured on each tier — the general chat measured 3 Dec (round 146); Rephrase, Write mode and the passage critique 3 Dec (round 147), for review
 - [x] [A.10](pieces/175-A.10-chats-kept-sized-and-asked-in-the-chat.md) Chats kept, sized and asked in the chat (asked for 3 Dec) — built 3 Dec (round 148), for review
+
+**Drafting through the chat** (asked for 4 Dec; in this order; the design they share is [176](pieces/176-A.11-outlines-and-chapters-drafted-through-the-chat.md); A.19 and A.25 run a real model, the others do not)
+- [x] [A.11](pieces/177-A.11-write-mode-and-the-long-form-writer-made-safe.md) Write mode and the long-form writer made safe, with tests (M) — built 4 Dec (round 151), for review
+- [x] [A.12](pieces/178-A.12-the-made-up-project-for-drafting.md) The made-up project every drafting piece tests on (S–M) — built 4 Dec (round 151), for review
+- [x] [A.13](pieces/179-A.13-what-is-known-and-what-is-missing.md) What is known about a chapter and what is missing (M–L; needs A.12) — built 4 Dec (round 151), for review
+- [x] [A.14](pieces/180-A.14-what-must-be-fixed-first.md) What must be fixed first (M; needs A.13) — built 4 Dec (round 151), for review
+- [x] [A.15](pieces/181-A.15-the-chat-can-save-what-it-learns.md) The chat can save what it learns (M) — built 4 Dec (round 151), for review
+- [x] [A.16](pieces/182-A.16-the-writers-own-words.md) The writer's own words (M; needs A.12) — built 4 Dec (round 151), for review
+- [x] [A.17](pieces/183-A.17-voice-for-a-draft.md) Voice for a draft, and machine-prose habits (M–L; needs A.16) — built 4 Dec (round 151), for review
+- [x] [A.18](pieces/184-A.18-checks-for-a-fresh-draft.md) Checks for a fresh draft (M; needs A.13, A.17) — built 4 Dec (round 151), for review
+- [x] [A.19](pieces/185-A.19-measured-early-does-a-rewrite-move-the-voice.md) Measured early: does a rewrite move the voice, and how much to write at once (S–M; needs A.17, A.18) — measured 4 Dec (round 151)
+- [x] [A.20](pieces/186-A.20-the-drafting-session.md) The drafting session kept beside the project (S–M) — built 4 Dec (round 151), for review
+- [x] [A.21](pieces/187-A.21-the-questions-and-the-payoff.md) The questions and the payoff (L; needs A.13 to A.15, A.20) — built 4 Dec (round 151), for review
+- [x] [A.22](pieces/188-A.22-ideas-the-outline-and-the-approval.md) Ideas, the outline and the approval (L; needs A.21) — built 4 Dec (round 151), for review
+- [x] [A.23](pieces/189-A.23-the-draft.md) The draft: write, check, revise, read, carry back (L; needs A.16 to A.22) — built 4 Dec (round 151), for review
+- [x] [A.23b](pieces/193-A.23b-the-beat-window.md) The beat window: versions side by side, chosen and shaped (L; needs A.23) — built 4 Dec (round 151), for review
+- [x] [A.24](pieces/190-A.24-the-chat-ties-it-together.md) The chat ties it together (L; needs all above) — built 4 Dec (round 151), for review
+- [x] [A.25](pieces/191-A.25-measured-on-each-tier.md) Measured on each tier, and the prompts corrected (M; needs A.24) — measured 4 Dec (round 151)
+- [x] [A.26](pieces/192-A.26-drafts-kept-as-training-data.md) Drafts kept as training data (M; needs A.23, A.24) — built 4 Dec (round 151), for review
 
 ## 6. Finished when
 

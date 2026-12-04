@@ -98,6 +98,10 @@ def planner_dict(chapter: Any) -> Dict[str, Any]:
         "locations": pl.locations,
         "pov_character": pl.pov_character,
         "timeline_position": pl.timeline_position,
+        # A.15: the planner's own fields, so a redraw does not blank them
+        "themes": list(getattr(pl, "themes", None) or []),
+        "tone": getattr(pl, "tone", ""), "voice": getattr(pl, "voice", ""),
+        "style": getattr(pl, "style", ""), "pacing": getattr(pl, "pacing", ""),
     }
 
 
@@ -138,6 +142,8 @@ def _keep_typing(mw: Any, kind: str) -> None:
                 project.prose_profile = w.get_data()
             except Exception as e:
                 print(f"[chat reach] prose typing: {e}")
+    elif kind == "story":
+        keep_typing(mw)
     elif kind == "plan":
         ce = _chapter_editor(mw)
         if ce is not None and getattr(ce, "chapter", None) is not None:
@@ -167,6 +173,10 @@ def redraw(mw: Any, kind: str) -> None:
                 planner_outline.load(ce)
         elif kind == "world":
             mw._refresh_project_widgets()
+        elif kind == "story":                            # A.15: promises, tensions, themes
+            sp = getattr(mw, "story_planning_widget", None)
+            if sp is not None:
+                sp.load_data(project.story_planning)
     except Exception as e:
         print(f"[chat reach] redraw {kind}: {e}")
     try:
@@ -179,7 +189,15 @@ def redraw(mw: Any, kind: str) -> None:
 
 KIND_OF = {"update_prose_profile": "prose", "create_scene": "scene", "update_scene": "scene",
            "order_scenes": "scene", "update_chapter_plan": "plan", "delete_element": "world",
-           "add_encyclopedia_entry": "world"}
+           "add_encyclopedia_entry": "world", "update_promise": "story",
+           "update_tension": "story", "update_theme": "story"}
+
+
+def plan_chapter(mw: Any, data: Dict[str, Any]) -> tuple:
+    """(the chapter a plan change is for, words when the one named is not
+    found): the open chapter, or since A.15 the one ``data`` names."""
+    from src.ai import plan_changes
+    return plan_changes.target(getattr(mw, "current_project", None), _open_chapter(mw), data or {})
 
 
 def change_for(mw: Any, tag: str, data: Dict[str, Any]) -> cr.Change:
@@ -194,7 +212,12 @@ def change_for(mw: Any, tag: str, data: Dict[str, Any]) -> cr.Change:
     if tag == "order_scenes":
         return cr.order_scenes(project, cid, data)
     if tag == "update_chapter_plan":
-        return cr.update_chapter_plan(_open_chapter(mw), data)
+        chapter, missing = plan_chapter(mw, data)
+        if missing:
+            return cr._nothing(missing)
+        return cr.update_chapter_plan(chapter, data)
+    if tag in cr.STORY_TAGS:                               # A.15
+        return cr.update_story_item(project, tag, data)
     if tag == "delete_element":
         return cr.delete_element(project, data)
     if tag == "add_encyclopedia_entry":                 # A.3: from web research

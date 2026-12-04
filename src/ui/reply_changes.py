@@ -66,7 +66,7 @@ def _block_words(tag: str, data: Dict[str, Any]) -> str:
     return f"add the {kind} “{name}”" if name else f"add a {kind}"
 
 
-def _action_words(tag: str, data: Dict[str, Any]) -> str:
+def _action_words(tag: str, data: Dict[str, Any], overwrite_count: int = 0) -> str:
     if tag == "delete_plot_event":
         return f"delete the plot event “{data.get('title', '?')}”"
     if tag == "regenerate_chapter_outline":
@@ -79,11 +79,35 @@ def _action_words(tag: str, data: Dict[str, Any]) -> str:
     if tag in ("update_plot_event", "update_subplot"):
         what = "plot event" if tag == "update_plot_event" else "subplot"
         return f"change {_n(data.get('updates'))} details of the {what} “{data.get('title', '?')}”"
+    if tag == "update_chapter_plan":                                       # A.15
+        where = f" of chapter {data['chapter']}" if data.get("chapter") not in (None, "") else ""
+        return f"write over {overwrite_count} things in the plan{where}".replace(
+            "over 1 things", "over 1 thing") if overwrite_count else f"change the plan{where}"
+    if tag in ("update_promise", "update_tension", "update_theme"):
+        return (f"change {overwrite_count or 1} detail{'s' if overwrite_count != 1 else ''} of the "
+                f"{tag[len('update_'):]} “{data.get('title', '?')}”")
     return tag.replace("_", " ")
 
 
+def _overwrites(mw: Any, tag: str, data: Dict[str, Any]) -> int:
+    """A.15: what a plan, promise, tension or theme change writes over."""
+    if mw is None:
+        return 0
+    try:
+        from src.ai import plan_changes
+        if tag == "update_chapter_plan":
+            from src.ui import chat_reach_ui
+            chapter, _missing = chat_reach_ui.plan_chapter(mw, data)
+            return plan_changes.overwrites(getattr(chapter, "planning", None), data)
+        if tag in ("update_promise", "update_tension", "update_theme"):
+            return plan_changes.story_overwrites(getattr(mw, "current_project", None), tag, data)
+    except Exception as e:
+        print(f"[reply changes] overwrites: {e}")
+    return 0
+
+
 def needs_asking(blocks: List[Tuple[str, Dict[str, Any]]],
-                 actions: List[Tuple[str, Dict[str, Any]]], web: bool
+                 actions: List[Tuple[str, Dict[str, Any]]], web: bool, mw: Any = None
                  ) -> Tuple[List[int], List[int], List[str]]:
     """(blocks to ask about, actions to ask about, the words for each)."""
     ask_b: List[int] = []
@@ -99,14 +123,16 @@ def needs_asking(blocks: List[Tuple[str, Dict[str, Any]]],
     for i, (tag, data) in enumerate(actions):
         if tag in NOT_CHANGES or tag == "delete_element":      # delete_element asks itself
             continue
-        big = (tag in ("delete_plot_event", "regenerate_chapter_outline")
+        over = _overwrites(mw, tag, data)                 # A.15: plan, promise, tension, theme
+        big = (over >= 2
+               or tag in ("delete_plot_event", "regenerate_chapter_outline")
                or (tag == "update_element"
                    and _n(data.get("set")) + (1 if data.get("rename") else 0) >= 2)
                or (tag == "update_story_outline" and len(data) >= 2)
                or (tag in ("update_plot_event", "update_subplot") and _n(data.get("updates")) >= 2))
         if web or big:
             ask_a.append(i)
-            words.append(_action_words(tag, data))
+            words.append(_action_words(tag, data, over))
     return ask_b, ask_a, words
 
 
@@ -225,7 +251,8 @@ def apply(mw: Any, text: str, actions: List[Tuple[str, Dict[str, Any]]]
     web = bool(getattr(worker, "read_web", False))
     text = mend(text)
     text, blocks, failed = _read_blocks(text)
-    ask_b, ask_a, words = needs_asking([(t, d) for t, d, _r in blocks], list(actions or []), web)
+    ask_b, ask_a, words = needs_asking([(t, d) for t, d, _r in blocks], list(actions or []), web,
+                                       mw)
     declined: List[str] = []
     answer = ask(mw, words, web) if words else True
     if words and answer is not True:

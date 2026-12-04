@@ -1,0 +1,1221 @@
+{
+ "label": "voice-box",
+ "model": "critic (the server's model, qwen3.8-flash-next-halogen-acemagic)",
+ "tier": "mid (as the app reads it)",
+ "when": "2026-12-04",
+ "note": "Stopped by hand in part 3 (2 of 20 beats) on 4 Dec; parts 1 and 2 complete. Rebuilt from the run's log.",
+ "part1": {
+  "by_way": {
+   "none": {
+    "n": 14,
+    "before_mean": 7.469,
+    "after_mean": 8.745,
+    "moved_closer": 8,
+    "yours_before": 0,
+    "yours_after": 0,
+    "crossed": 0
+   },
+   "instructions": {
+    "n": 13,
+    "before_mean": 3.751,
+    "after_mean": 5.564,
+    "moved_closer": 6,
+    "yours_before": 0,
+    "yours_after": 0,
+    "crossed": 0
+   },
+   "passages": {
+    "n": 17,
+    "before_mean": 7.278,
+    "after_mean": 7.169,
+    "moved_closer": 9,
+    "yours_before": 0,
+    "yours_after": 0,
+    "crossed": 0
+   },
+   "both": {
+    "n": 15,
+    "before_mean": 3.497,
+    "after_mean": 3.866,
+    "moved_closer": 6,
+    "yours_before": 0,
+    "yours_after": 0,
+    "crossed": 0
+   }
+  },
+  "rows": [
+   {
+    "beat": 0,
+    "way": "none",
+    "before": 6.604,
+    "after": 3.414,
+    "words": 570
+   },
+   {
+    "beat": 0,
+    "way": "instructions",
+    "before": 4.195,
+    "after": 3.177,
+    "words": 400
+   },
+   {
+    "beat": 0,
+    "way": "passages",
+    "before": 8.502,
+    "after": null,
+    "words": 420
+   },
+   {
+    "beat": 0,
+    "way": "both",
+    "before": 4.392,
+    "after": null,
+    "words": 405
+   },
+   {
+    "beat": 1,
+    "way": "none",
+    "before": 6.288,
+    "after": 7.914,
+    "words": 478
+   },
+   {
+    "beat": 1,
+    "way": "instructions",
+    "before": 3.175,
+    "after": 6.845,
+    "words": 435
+   },
+   {
+    "beat": 1,
+    "way": "passages",
+    "before": 5.579,
+    "after": 7.007,
+    "words": 513
+   },
+   {
+    "beat": 1,
+    "way": "both",
+    "before": 3.415,
+    "after": 3.85,
+    "words": 451
+   },
+   {
+    "beat": 2,
+    "way": "none",
+    "before": 7.581,
+    "after": null,
+    "words": 483
+   },
+   {
+    "beat": 2,
+    "way": "instructions",
+    "before": 3.553,
+    "after": 3.365,
+    "words": 533
+   },
+   {
+    "beat": 2,
+    "way": "passages",
+    "before": 9.577,
+    "after": 3.157,
+    "words": 508
+   },
+   {
+    "beat": 2,
+    "way": "both",
+    "before": 2.813,
+    "after": 2.813,
+    "words": 439
+   },
+   {
+    "beat": 3,
+    "way": "none",
+    "before": 8.068,
+    "after": 12.982,
+    "words": 625
+   },
+   {
+    "beat": 3,
+    "way": "instructions",
+    "before": 6.831,
+    "after": 2.966,
+    "words": 453
+   },
+   {
+    "beat": 3,
+    "way": "passages",
+    "before": 7.701,
+    "after": 9.257,
+    "words": 655
+   },
+   {
+    "beat": 3,
+    "way": "both",
+    "before": 4.382,
+    "after": 5.47,
+    "words": 450
+   },
+   {
+    "beat": 4,
+    "way": "none",
+    "before": 7.525,
+    "after": 4.343,
+    "words": 468
+   },
+   {
+    "beat": 4,
+    "way": "instructions",
+    "before": 2.367,
+    "after": 2.541,
+    "words": 413
+   },
+   {
+    "beat": 4,
+    "way": "passages",
+    "before": 8.7,
+    "after": 3.377,
+    "words": 492
+   },
+   {
+    "beat": 4,
+    "way": "both",
+    "before": null,
+    "after": null,
+    "words": 386
+   },
+   {
+    "beat": 5,
+    "way": "none",
+    "before": 7.174,
+    "after": 13.261,
+    "words": 451
+   },
+   {
+    "beat": 5,
+    "way": "instructions",
+    "before": null,
+    "after": null,
+    "words": 364
+   },
+   {
+    "beat": 5,
+    "way": "passages",
+    "before": 9.134,
+    "after": 2.874,
+    "words": 452
+   },
+   {
+    "beat": 5,
+    "way": "both",
+    "before": 2.278,
+    "after": 1.917,
+    "words": 474
+   },
+   {
+    "beat": 6,
+    "way": "none",
+    "before": 7.749,
+    "after": 3.667,
+    "words": 601
+   },
+   {
+    "beat": 6,
+    "way": "instructions",
+    "before": 2.982,
+    "after": 2.909,
+    "words": 465
+   },
+   {
+    "beat": 6,
+    "way": "passages",
+    "before": 6.626,
+    "after": 4.266,
+    "words": 542
+   },
+   {
+    "beat": 6,
+    "way": "both",
+    "before": 4.979,
+    "after": 9.238,
+    "words": 460
+   },
+   {
+    "beat": 7,
+    "way": "none",
+    "before": 5.819,
+    "after": null,
+    "words": 416
+   },
+   {
+    "beat": 7,
+    "way": "instructions",
+    "before": 3.266,
+    "after": 8.377,
+    "words": 467
+   },
+   {
+    "beat": 7,
+    "way": "passages",
+    "before": 7.846,
+    "after": 15.826,
+    "words": 602
+   },
+   {
+    "beat": 7,
+    "way": "both",
+    "before": 3.13,
+    "after": 3.089,
+    "words": 445
+   },
+   {
+    "beat": 8,
+    "way": "none",
+    "before": 7.877,
+    "after": 10.64,
+    "words": 517
+   },
+   {
+    "beat": 8,
+    "way": "instructions",
+    "before": 1.775,
+    "after": 12.265,
+    "words": 479
+   },
+   {
+    "beat": 8,
+    "way": "passages",
+    "before": 8.206,
+    "after": 2.024,
+    "words": 505
+   },
+   {
+    "beat": 8,
+    "way": "both",
+    "before": 6.94,
+    "after": 1.936,
+    "words": 475
+   },
+   {
+    "beat": 9,
+    "way": "none",
+    "before": 6.423,
+    "after": null,
+    "words": 451
+   },
+   {
+    "beat": 9,
+    "way": "instructions",
+    "before": null,
+    "after": null,
+    "words": 384
+   },
+   {
+    "beat": 9,
+    "way": "passages",
+    "before": 6.018,
+    "after": 10.423,
+    "words": 561
+   },
+   {
+    "beat": 9,
+    "way": "both",
+    "before": null,
+    "after": null,
+    "words": 388
+   },
+   {
+    "beat": 10,
+    "way": "none",
+    "before": 8.124,
+    "after": 7.141,
+    "words": 505
+   },
+   {
+    "beat": 10,
+    "way": "instructions",
+    "before": null,
+    "after": null,
+    "words": 398
+   },
+   {
+    "beat": 10,
+    "way": "passages",
+    "before": 6.535,
+    "after": 6.904,
+    "words": 528
+   },
+   {
+    "beat": 10,
+    "way": "both",
+    "before": 3.143,
+    "after": 2.541,
+    "words": 486
+   },
+   {
+    "beat": 11,
+    "way": "none",
+    "before": 5.803,
+    "after": null,
+    "words": 450
+   },
+   {
+    "beat": 11,
+    "way": "instructions",
+    "before": 3.429,
+    "after": 10.05,
+    "words": 508
+   },
+   {
+    "beat": 11,
+    "way": "passages",
+    "before": 5.069,
+    "after": 5.451,
+    "words": 509
+   },
+   {
+    "beat": 11,
+    "way": "both",
+    "before": 4.892,
+    "after": 2.335,
+    "words": 447
+   },
+   {
+    "beat": 12,
+    "way": "none",
+    "before": 4.439,
+    "after": 3.365,
+    "words": 442
+   },
+   {
+    "beat": 12,
+    "way": "instructions",
+    "before": null,
+    "after": null,
+    "words": 374
+   },
+   {
+    "beat": 12,
+    "way": "passages",
+    "before": 5.811,
+    "after": null,
+    "words": 492
+   },
+   {
+    "beat": 12,
+    "way": "both",
+    "before": null,
+    "after": null,
+    "words": 398
+   },
+   {
+    "beat": 13,
+    "way": "none",
+    "before": 7.519,
+    "after": 9.448,
+    "words": 510
+   },
+   {
+    "beat": 13,
+    "way": "instructions",
+    "before": 4.692,
+    "after": 5.179,
+    "words": 519
+   },
+   {
+    "beat": 13,
+    "way": "passages",
+    "before": 10.486,
+    "after": 9.539,
+    "words": 491
+   },
+   {
+    "beat": 13,
+    "way": "both",
+    "before": 2.305,
+    "after": 4.836,
+    "words": 490
+   },
+   {
+    "beat": 14,
+    "way": "none",
+    "before": 5.629,
+    "after": 5.198,
+    "words": 460
+   },
+   {
+    "beat": 14,
+    "way": "instructions",
+    "before": 4.156,
+    "after": null,
+    "words": 459
+   },
+   {
+    "beat": 14,
+    "way": "passages",
+    "before": 5.239,
+    "after": 5.178,
+    "words": 458
+   },
+   {
+    "beat": 14,
+    "way": "both",
+    "before": 2.954,
+    "after": 2.954,
+    "words": 490
+   },
+   {
+    "beat": 15,
+    "way": "none",
+    "before": 7.553,
+    "after": 4.799,
+    "words": 539
+   },
+   {
+    "beat": 15,
+    "way": "instructions",
+    "before": null,
+    "after": null,
+    "words": 390
+   },
+   {
+    "beat": 15,
+    "way": "passages",
+    "before": 7.81,
+    "after": null,
+    "words": 441
+   },
+   {
+    "beat": 15,
+    "way": "both",
+    "before": 2.533,
+    "after": 8.317,
+    "words": 461
+   },
+   {
+    "beat": 16,
+    "way": "none",
+    "before": 6.117,
+    "after": null,
+    "words": 437
+   },
+   {
+    "beat": 16,
+    "way": "instructions",
+    "before": 3.633,
+    "after": 3.321,
+    "words": 431
+   },
+   {
+    "beat": 16,
+    "way": "passages",
+    "before": 7.376,
+    "after": 5.646,
+    "words": 467
+   },
+   {
+    "beat": 16,
+    "way": "both",
+    "before": 2.15,
+    "after": 2.15,
+    "words": 403
+   },
+   {
+    "beat": 17,
+    "way": "none",
+    "before": 8.936,
+    "after": 5.254,
+    "words": 452
+   },
+   {
+    "beat": 17,
+    "way": "instructions",
+    "before": 3.527,
+    "after": 9.255,
+    "words": 460
+   },
+   {
+    "beat": 17,
+    "way": "passages",
+    "before": 4.519,
+    "after": 10.385,
+    "words": 473
+   },
+   {
+    "beat": 17,
+    "way": "both",
+    "before": 2.477,
+    "after": 2.506,
+    "words": 523
+   },
+   {
+    "beat": 18,
+    "way": "none",
+    "before": 11.077,
+    "after": 31.001,
+    "words": 552
+   },
+   {
+    "beat": 18,
+    "way": "instructions",
+    "before": 5.344,
+    "after": 2.082,
+    "words": 428
+   },
+   {
+    "beat": 18,
+    "way": "passages",
+    "before": 8.112,
+    "after": 13.799,
+    "words": 497
+   },
+   {
+    "beat": 18,
+    "way": "both",
+    "before": 4.064,
+    "after": 4.044,
+    "words": 468
+   },
+   {
+    "beat": 19,
+    "way": "none",
+    "before": 8.333,
+    "after": null,
+    "words": 503
+   },
+   {
+    "beat": 19,
+    "way": "instructions",
+    "before": null,
+    "after": null,
+    "words": 352
+   },
+   {
+    "beat": 19,
+    "way": "passages",
+    "before": 7.007,
+    "after": 6.768,
+    "words": 583
+   },
+   {
+    "beat": 19,
+    "way": "both",
+    "before": 2.693,
+    "after": null,
+    "words": 462
+   }
+  ]
+ },
+ "part2": {
+  "summary": {
+   "beat": {
+    "distance_mean": 3.14,
+    "distance_first_half": 2.898,
+    "distance_second_half": 3.359,
+    "words_first_half": 468.4,
+    "words_second_half": 446.5,
+    "missed": 0,
+    "joins_flagged": 9,
+    "requests": 24,
+    "minutes": 7.31
+   },
+   "scene": {
+    "distance_mean": 3.043,
+    "distance_first_half": 3.011,
+    "distance_second_half": 3.075,
+    "words_first_half": 336.6,
+    "words_second_half": 350.3,
+    "missed": 0,
+    "joins_flagged": 3,
+    "requests": 12,
+    "minutes": 6.98
+   },
+   "chapter": {
+    "distance_mean": 4.263,
+    "distance_first_half": 4.263,
+    "distance_second_half": 0,
+    "words_first_half": 199.3,
+    "words_second_half": 0,
+    "missed": 18,
+    "joins_flagged": 0,
+    "requests": 3,
+    "minutes": 4.75
+   }
+  },
+  "rows": [
+   {
+    "mode": "beat",
+    "repeat": 0,
+    "words": [
+     427,
+     464,
+     398,
+     435,
+     462,
+     512,
+     401,
+     511
+    ],
+    "distances": [
+     2.781,
+     2.888,
+     null,
+     3.302,
+     3.794,
+     3.652,
+     1.946,
+     2.859
+    ],
+    "joins": 3,
+    "minutes": 2.43
+   },
+   {
+    "mode": "scene",
+    "repeat": 0,
+    "words": [
+     532,
+     165,
+     405,
+     269,
+     465,
+     209,
+     537,
+     200
+    ],
+    "distances": [
+     2.483,
+     null,
+     3.963,
+     null,
+     4.305,
+     null,
+     2.545,
+     null
+    ],
+    "joins": 0,
+    "minutes": 2.32
+   },
+   {
+    "mode": "chapter",
+    "repeat": 0,
+    "words": [
+     463,
+     385,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "distances": [
+     7.399,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "joins": 0,
+    "minutes": 1.51
+   },
+   {
+    "mode": "beat",
+    "repeat": 1,
+    "words": [
+     485,
+     462,
+     651,
+     383,
+     429,
+     475,
+     421,
+     443
+    ],
+    "distances": [
+     2.576,
+     2.832,
+     2.6,
+     null,
+     4.381,
+     2.983,
+     2.181,
+     2.108
+    ],
+    "joins": 5,
+    "minutes": 2.48
+   },
+   {
+    "mode": "scene",
+    "repeat": 1,
+    "words": [
+     431,
+     215,
+     504,
+     107,
+     480,
+     161,
+     510,
+     203
+    ],
+    "distances": [
+     3.218,
+     null,
+     3.405,
+     null,
+     2.887,
+     null,
+     2.058,
+     null
+    ],
+    "joins": 1,
+    "minutes": 2.3
+   },
+   {
+    "mode": "chapter",
+    "repeat": 1,
+    "words": [
+     469,
+     323,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "distances": [
+     2.048,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "joins": 0,
+    "minutes": 1.59
+   },
+   {
+    "mode": "beat",
+    "repeat": 2,
+    "words": [
+     407,
+     559,
+     444,
+     506,
+     350,
+     458,
+     424,
+     472
+    ],
+    "distances": [
+     2.42,
+     4.034,
+     3.514,
+     2.036,
+     null,
+     3.825,
+     4.738,
+     4.487
+    ],
+    "joins": 1,
+    "minutes": 2.4
+   },
+   {
+    "mode": "scene",
+    "repeat": 2,
+    "words": [
+     463,
+     237,
+     485,
+     226,
+     436,
+     280,
+     527,
+     196
+    ],
+    "distances": [
+     2.776,
+     null,
+     2.22,
+     null,
+     3.99,
+     null,
+     2.662,
+     null
+    ],
+    "joins": 2,
+    "minutes": 2.36
+   },
+   {
+    "mode": "chapter",
+    "repeat": 2,
+    "words": [
+     602,
+     150,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "distances": [
+     3.343,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "joins": 0,
+    "minutes": 1.65
+   }
+  ]
+ },
+ "part3_partial": [
+  {
+   "beat": 0,
+   "scored(fixes, distance)": [
+    [
+     2,
+     4.3924321581237535
+    ],
+    [
+     3,
+     2.372953038118372
+    ],
+    [
+     3,
+     6.068692827421585
+    ]
+   ]
+  },
+  {
+   "beat": 1,
+   "scored(fixes, distance)": [
+    [
+     2,
+     3.4153526662948286
+    ],
+    [
+     1,
+     3.5357936558973715
+    ],
+    [
+     1,
+     4.034544012254598
+    ]
+   ]
+  },
+  {
+   "beat": 2,
+   "scored(fixes, distance)": [
+    [
+     1,
+     2.8125295681964473
+    ],
+    [
+     2,
+     3.9995208683809227
+    ],
+    [
+     1,
+     9.0
+    ]
+   ]
+  },
+  {
+   "beat": 3,
+   "scored(fixes, distance)": [
+    [
+     2,
+     4.381891839210898
+    ],
+    [
+     1,
+     2.1989747452748083
+    ],
+    [
+     1,
+     3.5891583129173736
+    ]
+   ]
+  },
+  {
+   "beat": 4,
+   "scored(fixes, distance)": [
+    [
+     0,
+     9.0
+    ],
+    [
+     3,
+     1.946646209778109
+    ],
+    [
+     1,
+     9.0
+    ]
+   ]
+  },
+  {
+   "beat": 5,
+   "scored(fixes, distance)": [
+    [
+     1,
+     2.2775190573336292
+    ],
+    [
+     1,
+     9.0
+    ],
+    [
+     2,
+     3.135923054715498
+    ]
+   ]
+  },
+  {
+   "beat": 6,
+   "scored(fixes, distance)": [
+    [
+     2,
+     4.97873763612304
+    ],
+    [
+     3,
+     7.492194796899311
+    ],
+    [
+     1,
+     6.236635836570219
+    ]
+   ]
+  },
+  {
+   "beat": 7,
+   "scored(fixes, distance)": [
+    [
+     2,
+     3.129947287386265
+    ],
+    [
+     1,
+     3.7540777019576272
+    ],
+    [
+     3,
+     2.596454028868085
+    ]
+   ]
+  },
+  {
+   "beat": 8,
+   "scored(fixes, distance)": [
+    [
+     2,
+     6.940463516820726
+    ],
+    [
+     0,
+     9.0
+    ],
+    [
+     1,
+     2.897478212578087
+    ]
+   ]
+  },
+  {
+   "beat": 9,
+   "scored(fixes, distance)": [
+    [
+     0,
+     9.0
+    ],
+    [
+     1,
+     1.7480286834085328
+    ],
+    [
+     1,
+     2.5921600557448268
+    ]
+   ]
+  },
+  {
+   "beat": 10,
+   "scored(fixes, distance)": [
+    [
+     2,
+     3.1433941446691276
+    ],
+    [
+     0,
+     9.0
+    ],
+    [
+     2,
+     3.5685443303879545
+    ]
+   ]
+  },
+  {
+   "beat": 11,
+   "scored(fixes, distance)": [
+    [
+     4,
+     4.892097399763884
+    ],
+    [
+     0,
+     9.0
+    ],
+    [
+     4,
+     2.2581248974782886
+    ]
+   ]
+  },
+  {
+   "beat": 12,
+   "scored(fixes, distance)": [
+    [
+     0,
+     9.0
+    ],
+    [
+     2,
+     4.099147672701906
+    ],
+    [
+     1,
+     9.0
+    ]
+   ]
+  },
+  {
+   "beat": 13,
+   "scored(fixes, distance)": [
+    [
+     2,
+     2.3048429906309544
+    ],
+    [
+     2,
+     3.6526267383489013
+    ],
+    [
+     1,
+     4.61362780223671
+    ]
+   ]
+  },
+  {
+   "beat": 14,
+   "scored(fixes, distance)": [
+    [
+     2,
+     2.953511756022643
+    ],
+    [
+     1,
+     9.0
+    ],
+    [
+     1,
+     2.7946237430838745
+    ]
+   ]
+  },
+  {
+   "beat": 15,
+   "scored(fixes, distance)": [
+    [
+     2,
+     2.533130354737956
+    ],
+    [
+     3,
+     5.295264448178302
+    ],
+    [
+     0,
+     9.0
+    ]
+   ]
+  },
+  {
+   "beat": 16,
+   "scored(fixes, distance)": [
+    [
+     1,
+     2.1503614444280656
+    ],
+    [
+     1,
+     2.2968407836936477
+    ],
+    [
+     2,
+     1.9397450095330753
+    ]
+   ]
+  },
+  {
+   "beat": 17,
+   "scored(fixes, distance)": [
+    [
+     2,
+     2.476762008361679
+    ],
+    [
+     3,
+     2.96358050927546
+    ],
+    [
+     1,
+     2.6367152664750186
+    ]
+   ]
+  },
+  {
+   "beat": 18,
+   "scored(fixes, distance)": [
+    [
+     2,
+     4.063937077109099
+    ],
+    [
+     1,
+     2.862831945195537
+    ],
+    [
+     0,
+     9.0
+    ]
+   ]
+  }
+ ],
+ "part3_summary_of_19": {
+  "best_of_1": {
+   "fixes_mean": 1.63,
+   "distance_mean": 4.413
+  },
+  "best_of_2": {
+   "fixes_mean": 0.95,
+   "distance_mean": 5.225
+  },
+  "best_of_3": {
+   "fixes_mean": 0.63,
+   "distance_mean": 5.758
+  }
+ }
+}

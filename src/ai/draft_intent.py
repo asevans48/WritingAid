@@ -1,0 +1,98 @@
+"""A request to outline or draft a chapter, read from a chat message (piece A.24, 4 Dec).
+
+:func:`detect` is in ``chat_actions.detect_intent``'s family. It must
+name the act (outline, draft, write) and the target (chapter 7, the next
+chapter, this chapter, the rest of the story): "draft chapter 7", "write
+the next chapter for me", "outline chapter 3 with me". A question ("how
+do I outline a chapter?") is not one, nor a request the older paths
+already answer ("redo the outline for this chapter from the text").
+
+Returns ``{"kind": "draft", "target": "chapter_outline" | "chapter_draft"
+| "story_outline", "chapter": "7" | "next" | "this" | "<title>"}``. No Qt.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, Optional
+
+_NUM_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+              "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "first": 1,
+              "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
+              "eighth": 8, "ninth": 9, "tenth": 10}
+_UNIT = r"(?:chapter|part|episode|section)"
+_ACT = r"(?P<act>outline|draft|write|plan)"
+_POLITE = r"(?:(?:please|now|then|ok|okay|let'?s|let\s+us|help\s+me|i\s+want\s+to|i'?d\s+like\s+(?:you\s+)?to|" \
+          r"can\s+you|could\s+you|would\s+you|will\s+you|shall\s+we|we\s+should|go\s+ahead\s+and)[\s,]+)*"
+_TARGET = (r"(?P<target>(?:the\s+)?rest\s+of\s+the\s+(?:story|book|novel|plot)|"
+           r"(?:the\s+)?(?:next|following|coming)\s+" + _UNIT + r"|"
+           r"(?:this|the\s+current|the\s+open|my\s+current)\s+" + _UNIT + r"|"
+           + _UNIT + r"\s+(?P<num>\d{1,3}|[a-z]+)\b|"
+           r"(?:the\s+)?(?P<ord>first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+"
+           + _UNIT + r")")
+_REQUEST = re.compile(r"^\s*" + _POLITE + _ACT + r"\s+(?:out\s+)?(?:a\s+draft\s+of\s+|an?\s+outline\s+for\s+|"
+                      r"an?\s+outline\s+of\s+)?" + _TARGET
+                      + r"(?P<rest>.*)$", re.I | re.S)
+_QUESTION = re.compile(r"^\s*(?:how|what|why|when|where|which|who|should|is|are|do|does|did|"
+                       r"can\s+i|could\s+i|is\s+it)\b", re.I)
+_ABILITY = re.compile(r"^\s*(?:can|could)\s+you\s+(?:outline|draft|write|plan)\s+"
+                      r"(?:chapters|books|stories|novels|outlines|drafts)\b", re.I)
+_OLD_PATH = re.compile(r"\b(?:from|using|based\s+on)\s+(?:the\s+|its\s+|my\s+)?(?:text|prose|"
+                       r"plan|draft)\b", re.I)
+_NOT = re.compile(r"\b(?:don'?t|do\s+not|never|not\s+yet|no\s+need)\b", re.I)
+
+
+def detect(message: str) -> Optional[Dict[str, Any]]:
+    text = (message or "").strip()
+    if not text or len(text) > 300 or "\n" in text.strip():
+        return None
+    if _ABILITY.match(text) or _NOT.search(text):
+        return None
+    if _QUESTION.match(text) and not re.match(r"^\s*(?:can|could|would|will)\s+you\b", text, re.I):
+        return None
+    m = _REQUEST.match(text)
+    if not m:
+        return None
+    rest = m.group("rest") or ""
+    if re.match(r"\s*['’]s\b", rest) or re.match(r"(?i)\s*(?:summary|description|title|notes?)\b", rest):
+        return None                                  # "write chapter 7's summary"
+    if _OLD_PATH.search(rest):
+        return None
+    if re.search(r"\?\s*$", text) and re.search(r"(?i)\bhow\b", rest):
+        return None
+    act = m.group("act").lower()
+    target_words = m.group("target").lower()
+    if "rest of the" in target_words:
+        return {"kind": "draft", "target": "story_outline", "chapter": ""}
+    if m.group("num"):
+        n = m.group("num").lower()
+        if n.isdigit():
+            ref = n
+        elif n in _NUM_WORDS:
+            ref = str(_NUM_WORDS[n])
+        else:
+            return None
+    elif m.group("ord"):
+        ref = str(_NUM_WORDS[m.group("ord").lower()])
+    elif re.search(r"\b(?:next|following|coming)\b", target_words):
+        ref = "next"
+    else:
+        ref = "this"
+    target = "chapter_outline" if act in ("outline", "plan") else "chapter_draft"
+    return {"kind": "draft", "target": target, "chapter": ref}
+
+
+def chapter_for(project: Any, ref: str, open_chapter: Any = None) -> Any:
+    """The chapter ``ref`` names: a number, "this" (the open one), "next"
+    (the first after the open one, or the first with no text)."""
+    from src.ai import plan_changes
+    from src.data.drafted_text import _chapters
+    chapters = _chapters(project)
+    if ref == "this":
+        return open_chapter
+    if ref == "next":
+        if open_chapter is not None and open_chapter in chapters:
+            i = chapters.index(open_chapter)
+            return chapters[i + 1] if i + 1 < len(chapters) else None
+        return next((c for c in chapters if not (c.content or "").strip()), None)
+    return plan_changes.chapter_by_ref(project, ref)

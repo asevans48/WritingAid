@@ -100,11 +100,11 @@ RULES: List[Rule] = [
          "Write any tag or format exactly as shown.",
          "When the instructions give a tag or a format for your reply, write it exactly "
          "as shown: the app reads it, and a tag written differently is not run."),
-    Rule("only_what_is_asked", ("chat",),   # A.9: small models added a plot event to every scene
+    Rule("only_what_is_asked", ("chat", "interview"),   # A.9: small models added a plot event to every scene
          "Add nothing to the project unless the writer asks you to add or keep it.",
          "Add nothing to the project (no tag) unless the writer asks you to add, keep or "
          "change something; a scene, a description or an answer adds nothing."),
-    Rule("builds_on_the_conversation", ("chat", "writer"),   # 3 Dec: "update her page" used only the new fact
+    Rule("builds_on_the_conversation", ("chat", "writer", "interview"),   # 3 Dec: "update her page" used only the new fact
          "A follow-up builds on this conversation: when asked to update something you just "
          "reviewed or discussed, use what your earlier replies found as well as the new detail.",
          "Treat this conversation as one piece of work: each message builds on the ones "
@@ -112,6 +112,32 @@ RULES: List[Rule] = [
          "just reviewed or discussed, use what your earlier replies found or proposed as well "
          "as the new detail, unless the writer says to use only the new one; say in one line "
          "what you took from earlier."),
+    # A.21 (4 Dec): the drafting interview asks; it does not write.
+    Rule("own_words", ("interview", "ideas", "outline"),
+         "Use the project's own names and the writer's own words for their story.",
+         "Use the project's own names and the writer's own words for their story; when you "
+         "offer a choice, say what in the project it rests on (a page, a chapter, the plot)."),
+    Rule("asks_before_writing", ("interview",),
+         "Do not write the chapter or its outline until the app says the questions are done.",
+         "Do not write the chapter, a scene or its outline until the app says the questions "
+         "are done: ask, and offer choices that rest on the project, nothing more."),
+    # A.22 (4 Dec): an idea is the chat's offer, never the writer's plan.
+    Rule("ideas_are_offers", ("interview", "ideas", "outline"),
+         "An idea is an offer. Label it as yours. Never write an idea into the plan, the "
+         "outline or the prose unless the writer chose it.",
+         "An idea is an offer. Label it as yours. Never write an idea into the plan, the "
+         "outline or the prose unless the writer chose it; say what each rests on in the "
+         "project and list anything new it would add."),
+    # A.23 (4 Dec): a drafted chapter is written piece by piece.
+    Rule("only_this_beat", ("long_form",),
+         "Write this beat and stop where the outline ends it. Do not resolve what a later beat "
+         "resolves.",
+         "Write this beat and stop where the outline ends it. Do not resolve what a later beat "
+         "resolves, and do not deliver the payoff before its beat."),
+    Rule("holds_the_chapter", ("long_form",),
+         "Keep every fact, place, time and object as the chapter so far has them.",
+         "Keep every fact, place, time and object as the chapter so far has them: who is "
+         "present, who has gone, what each person knows and holds."),
     Rule("the_writers_voice", WRITING,
          "Keep the writer's voice, tense and point of view.",
          "Keep the writer's voice, tense and point of view; match the Prose Profile's "

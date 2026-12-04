@@ -950,20 +950,18 @@ def extract_write_tool_calls(response: str) -> List[Dict[str, Any]]:
     still surfaces (with empty ``params``) so the caller can warn the
     user instead of silently dropping it.
     """
-    found: List[Dict[str, Any]] = []
+    from src.ai.tool_registry import loads
+    found: List[tuple] = []
     for tool_name, rx in _WRITE_TOOL_RX.items():
         for m in rx.finditer(response):
-            raw_json = m.group(1)
-            try:
-                params = json.loads(raw_json)
-            except json.JSONDecodeError:
-                params = {}
-            found.append({
+            params = loads(m.group(1))         # A.11: forgiving, as other tags are read
+            found.append((m.start(), {
                 "tool": tool_name,
                 "params": params if isinstance(params, dict) else {},
                 "raw": m.group(0),
-            })
-    return found
+            }))
+    # A.11 (4 Dec): in the order written, so "the first" is the first.
+    return [d for _pos, d in sorted(found, key=lambda x: x[0])]
 
 
 def strip_write_tool_calls(response: str) -> str:
