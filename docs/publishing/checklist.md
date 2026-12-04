@@ -641,8 +641,35 @@ the dark theme at the next start.
     selected passage) now sends its house rules. They were written in A.6 but
     never sent.
   - Not measured: the chapter Critique reports (section 3 asks).
+- **Round 148** (3 December): **A.10, chats kept, sized and asked in the
+  chat**, as you asked.
+  - The chat's questions (make these changes; delete) are asked under the
+    reply, with two links, instead of in a pop-up. Nothing is changed
+    until you follow "Make the changes" or "Delete".
+  - Several chats per project: a row under the chat's header with the
+    chats, New, Delete (asked in the chat) and Compact. Clear now starts
+    a new chat and keeps the old one. The chats are kept beside the
+    project in `<project>.chats.json`, as you chose; the project file is
+    not touched, and nothing is written until you chat.
+  - The header shows the active chat's context in small green text, as
+    a ratio: for example 12,345 / 200,000.
+  - Near three quarters of the model's context the chat compacts by
+    itself; a chat compacted three times, or still too big, continues in
+    a new chat that starts from its summary.
+  - The chat panel has four more controls (the list and three buttons),
+    as you asked: the counts rise by that much on the screens that show
+    the chat.
+- **Round 149** (3 December): **the chat "losing" earlier messages.**
+  - Your chats file showed nothing was lost: the review of Katherine's
+    page was sent with your next message, using 13,495 of 232,000 tokens.
+    The model used only the new fact because nothing told it that a
+    follow-up builds on its earlier replies.
+  - A new house rule for the chat and Write mode says so: use what the
+    earlier replies found as well as the new detail, and say what was
+    taken from earlier.
+  - "Thinking..." is no longer saved as a message in a chat.
 
-Tests: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+Tests: 4,957 after round 149 (2 new in test_chat_sessions.py; checked 3 Dec on 4 workers, all passed). Before: 4,955 after round 148 (15 new in test_chat_sessions.py; test_chat_reach.py's pop-up test replaced by one for the question in the chat; test_chat_side_panel.py and test_panel_every_screen.py now expect the chat panel's 11 buttons, as agreed; checked 3 Dec on 4 workers, all passed). Before: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
 N.7's Outcome). Before: 4,629 after round 108.
@@ -1070,6 +1097,20 @@ the two lists now happen on the one Models page.)
       "write two lines where the lamp fails": it writes them, and
       nothing is added to the project. Then "add a character: Ilse, a
       pilot": it is added, with Undo.
+- [ ] (Round 149) Ask the chat what is missing from a character's page,
+      then give it one more detail and ask it to update the page: the
+      update uses the earlier answer too, and says what it took from it.
+- [ ] (Round 148) Ask the chat to merge two characters: the question
+      appears under the reply with "Make the changes · Leave them", and
+      nothing changes until you follow one. Then ask it to delete a
+      faction: "Delete · Keep it".
+- [ ] (Round 148) Chat a little, press New, chat again, then choose the
+      first chat in the list: its messages come back. Close and reopen
+      the project: both chats are there. Delete one: the chat asks first.
+- [ ] (Round 148) Watch the small green figure in the chat's header after
+      each reply (for example 3,200 / 32,768). On a long chat press
+      Compact: a grey line says how many messages were summarised and
+      the figure drops; every message is still on screen.
 - [ ] (Round 147) With British spelling and a do-not-write list set,
       open Improve on a selected passage: the critique quotes the passage word
       for word, and its rewrites keep your spelling and avoid the list.
@@ -1448,6 +1489,17 @@ the two lists now happen on the one Models page.)
       `src/ai/passage_critique.py` (one call line),
       `tests/test_prompt_bank.py`; the A.4 brief, this file and the
       README).
+- [ ] Commit round 148: A.10, chats kept, sized and asked in the chat
+      (`src/ai/chat_sessions.py`, `src/ui/chat_sessions_ui.py`,
+      `src/ui/chat_confirm.py`, `tests/test_chat_sessions.py`, the A.10
+      brief (new); `src/ui/reply_changes.py`, `src/ui/chat_reach_ui.py`,
+      `src/ui/chat_widget.py`, `src/ui/main_window.py` (call lines),
+      `tests/test_chat_reach.py`; this file and the README).
+- [ ] Commit round 149: a follow-up builds on the conversation
+      (`scripts/measure_followup.py` and its run (new);
+      `src/ai/house_rules.py`, `src/ui/chat_sessions_ui.py`,
+      `src/ui/chat_widget.py`, `tests/test_chat_sessions.py`; the A.10
+      brief and this file).
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -2023,6 +2075,7 @@ for any of them.
 - [x] [A.7](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) The context plan — built 3 Dec (round 144), for review
 - [x] [A.8](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) With no model — built 3 Dec (round 145), for review
 - [x] [A.9](pieces/174-A.4-the-ai-adapter-prompts-tools-rules-context-by-tier.md) Measured on each tier — the general chat measured 3 Dec (round 146); Rephrase, Write mode and the passage critique 3 Dec (round 147), for review
+- [x] [A.10](pieces/175-A.10-chats-kept-sized-and-asked-in-the-chat.md) Chats kept, sized and asked in the chat (asked for 3 Dec) — built 3 Dec (round 148), for review
 
 ## 6. Finished when
 

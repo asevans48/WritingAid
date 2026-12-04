@@ -2630,6 +2630,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             from src.ai import house_rules; system_prompt = f"{system_prompt}\n\n{'='*60}\n{house_rules.block('writer' if self.mode == 'writer' else 'chat', self.plan.tier, self.context.get('_project'))}"   # A.6: the house rules
             history = self.context.get('conversation_history') or []
             from src.ai import chat_fit; system_prompt, history = chat_fit.fit_history(llm, self.message, system_prompt, history, effective_max_tokens, "assistant")   # L.7
+            from src.ai import chat_sessions; self.usage = chat_sessions.measure(llm, self.message, system_prompt, history)   # 3 Dec: the green figure
             if uses_lookups:
                 from src.ai import manuscript_tools; manuscript_tools.set_part_chars(chat_room.part_chars(llm, effective_max_tokens))   # A.2
                 response, _lookup_log = run_with_lookups(
@@ -3887,6 +3888,7 @@ class MainWindow(QMainWindow):
             from src.ui import save_guard; save_guard.say(self)   # a screen that kept its last state
             # Remember this project for next startup
             self.ai_config.set_last_project_path(file_path)
+            from src.ui import chat_sessions_ui; chat_sessions_ui.saved(self, file_path)   # 3 Dec: the chats go beside it
         except Exception as e:
             QMessageBox.critical(
                 self,
@@ -6839,6 +6841,7 @@ class MainWindow(QMainWindow):
         # Prevent auto-save from triggering during UI population
         # (loading chapters fires chapter_switched signals)
         self._loading_project = True
+        from src.ui import chat_sessions_ui; chat_sessions_ui.attach(self)   # 3 Dec: the project's chats
 
         # Set project reference on manuscript editor for RAG
         self.manuscript_editor.set_project(self.current_project)
@@ -8341,6 +8344,7 @@ class MainWindow(QMainWindow):
         # Start background worker with mode
         self._chat_worker = ChatWorker(message, context, mode)
         self._chat_worker.finished.connect(self._on_chat_response)
+        from src.ui import chat_sessions_ui; self._chat_worker.finished.connect(lambda r, _s="": chat_sessions_ui.after_reply(self, r))   # 3 Dec: the figure, saving, compacting
         self._chat_worker.error.connect(self._on_chat_error)
         self._chat_worker.start()
 
@@ -14511,6 +14515,7 @@ class MainWindow(QMainWindow):
             self._flush_video_studio_autosave()
         except Exception as e:
             print(f"[shutdown] flush failed: {e}")
+        from src.ui import chat_sessions_ui; chat_sessions_ui.stop(self)   # 3 Dec: a compaction still running
         if self.current_project and not self._confirm_unsaved_changes():
             event.ignore()
         else:

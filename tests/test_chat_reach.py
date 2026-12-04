@@ -205,17 +205,32 @@ def test_a_delete_asks_first_and_no_keeps_it(app, monkeypatch):
     assert [f.name for f in p.worldbuilding.factions] == ["Harbour Guild", "Salt Court"]
 
 
-def test_the_question_defaults_to_cancel(app, monkeypatch):
-    from PyQt6.QtWidgets import QMessageBox
-    from src.ui import chat_reach_ui
-    seen = {}
-
-    def fake_exec(box):
-        seen["default"] = box.defaultButton() is box.button(QMessageBox.StandardButton.Cancel)
-        return QMessageBox.StandardButton.Cancel
-    monkeypatch.setattr(QMessageBox, "exec", fake_exec)
-    assert chat_reach_ui.ask(None, "Delete the faction “Salt Court”?") is False
-    assert seen["default"]
+def test_the_question_is_asked_in_the_chat_and_nothing_goes_until_delete(app, monkeypatch):
+    # 3 Dec: the question is under the reply, not in a pop-up
+    from src.ui import chat_confirm, chat_reach_ui
+    p = project()
+    s = stand(p)
+    monkeypatch.setattr(chat_confirm, "can_ask", lambda chat: True)
+    notes, _ = s._apply_chat_actions([("delete_element", {"element_type": "faction",
+                                                          "name": "Salt Court"})])
+    assert "waiting for your answer" in notes[0]
+    _settle(app)
+    question = s.chat_widget.links[-1]
+    assert "Delete the faction “Salt Court”?" in question and "Keep it" in question
+    assert [f.name for f in p.worldbuilding.factions] == ["Harbour Guild", "Salt Court"]
+    yes = question.split("href='")[1].split("'")[0]
+    assert yes.endswith(":yes") and chat_confirm.on_link(s.chat_widget, yes)
+    assert [f.name for f in p.worldbuilding.factions] == ["Harbour Guild"]
+    assert chat_confirm.on_link(s.chat_widget, yes)            # a second click does nothing more
+    assert s.chat_widget.said[-1] == "That has been answered already."
+    _undo_last(app, s)
+    assert [f.name for f in p.worldbuilding.factions] == ["Harbour Guild", "Salt Court"]
+    s._apply_chat_actions([("delete_element", {"element_type": "faction", "name": "Salt Court"})])
+    _settle(app)
+    no = s.chat_widget.links[-1].split("href='")[2].split("'")[0]
+    assert no.endswith(":no") and chat_confirm.on_link(s.chat_widget, no)
+    assert [f.name for f in p.worldbuilding.factions] == ["Harbour Guild", "Salt Court"]
+    assert "kept" in s.chat_widget.said[-1]
 
 
 # ── Not found ────────────────────────────────────────────────────────────

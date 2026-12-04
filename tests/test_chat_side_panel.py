@@ -614,7 +614,8 @@ def test_the_recorded_counts():
     base = json.loads((ROOT / "docs/publishing/screens_baseline.json").read_text())
     assert base["main_window"]["side_panel_tabs"] == 4
     assert base["main_window"]["sidebar_tabs"] == 0
-    assert base["screens"]["assistant"]["buttons"] == 8
+    assert base["screens"]["assistant"]["buttons"] == 11   # A.10 (3 Dec): New, Delete, Compact
+    assert "A.10" in base["_about"]
     assert "D.18" in base["_about"]
 
 

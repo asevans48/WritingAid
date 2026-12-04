@@ -17,9 +17,10 @@ them. It:
    that still cannot be read is not run and is listed under "Not
    changed" (before, it was only printed to the console while the reply
    said it had been added);
-2. asks once, listing the changes that need it (:func:`needs_asking`);
-   Cancel is the default; those the writer declines are not made and are
-   listed under "Not changed";
+2. asks once, listing the changes that need it (:func:`needs_asking`):
+   since 3 Dec in the chat, under the reply (``chat_confirm``), not in a
+   pop-up. They are held until "Make the changes" is followed, then made
+   with their own Undo; "Leave them", or no answer, changes nothing;
 3. keeps a copy of the characters, the world, the plot and the chapter
    list, makes the changes as before, and offers one **Undo** under the
    reply that puts all of them back (the chat's other actions keep their
@@ -31,7 +32,7 @@ from __future__ import annotations
 import copy
 import json
 import re
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 BLOCK = re.compile(r"<(?P<tag>create_\w+|merge_elements|enrich_element)>\s*(?P<body>.*?)\s*"
                    r"</(?P=tag)>", re.S | re.I)
@@ -109,23 +110,55 @@ def needs_asking(blocks: List[Tuple[str, Dict[str, Any]]],
     return ask_b, ask_a, words
 
 
-def ask(mw: Any, words: List[str], web: bool) -> bool:
-    """One question for all of them; Cancel is the default. Never asked
-    without an application (tests): then nothing big is made."""
-    from PyQt6.QtWidgets import QApplication, QMessageBox
-    if QApplication.instance() is None:
-        return False
-    box = QMessageBox(mw if hasattr(mw, "isVisible") else None)
-    box.setIcon(QMessageBox.Icon.Question)
-    box.setWindowTitle("Make these changes?")
-    lead = ("The chat read a web page, so it asks before changing anything. "
-            if web else "")
-    box.setText(lead + "The chat wants to:\n\n" + "\n".join(f"• {w}" for w in words))
-    box.setInformativeText("Undo under the reply puts them back while the project is open.")
-    box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel)
-    box.setDefaultButton(QMessageBox.StandardButton.Cancel)
-    box.button(QMessageBox.StandardButton.Yes).setText("Make the changes")
-    return box.exec() == QMessageBox.StandardButton.Yes
+def ask(mw: Any, words: List[str], web: bool) -> Optional[bool]:
+    """Whether to make them: None means "asked in the chat" (3 Dec: the
+    question goes under the reply, not in a pop-up; :func:`apply` holds
+    the changes until it is answered). Never asked without a chat on
+    screen (tests): then nothing big is made (False)."""
+    from src.ui import chat_confirm
+    return None if chat_confirm.can_ask(getattr(mw, "chat_widget", None)) else False
+
+
+def _lead(web: bool) -> str:
+    return (("The chat read a web page, so it asks before changing anything. " if web else "")
+            + "The chat wants to (Undo under the result puts it back while the project is open):")
+
+
+def _make_held(mw: Any, texts: List[str], actions: List[Tuple[str, Dict[str, Any]]]) -> str:
+    """The held changes, made once the writer says yes: as the reply would
+    have made them, with their own Undo."""
+    project = getattr(mw, "current_project", None)
+    if project is None:
+        return "No project is open; nothing was changed."
+    try:
+        from src.ui import chat_reach_ui
+        chat_reach_ui.keep_typing(mw)
+    except Exception as e:
+        print(f"[reply changes] typing: {e}")
+    snap = _snapshot(project)
+    _shown, created = mw._parse_and_create_elements("\n".join(texts)) if texts else ("", [])
+    notes, deferred = mw._apply_chat_actions(actions) if actions else ([], [])
+    if created or any(tag in CORE for tag, _d in actions):
+        try:
+            from src.ai.chat_reach import Change
+            from src.ui import chat_reach_ui
+            chat_reach_ui._offer_undo(mw, Change(note="These changes",
+                                                 undo=lambda: _restore(mw, project, snap),
+                                                 changed="world"))
+        except Exception as e:
+            print(f"[reply changes] no Undo offered: {e}")
+    if created:
+        try:
+            mw._refresh_project_widgets()
+        except Exception as e:
+            print(f"[reply changes] redraw: {e}")
+    for intent in deferred:
+        try:
+            mw._run_chat_intent(intent, "")
+        except Exception as e:
+            print(f"[reply changes] {intent}: {e}")
+    from src.ai import change_review
+    return change_review.under("Done.", created, list(notes))
 
 
 def _read_blocks(text: str) -> Tuple[str, List[Tuple[str, Dict[str, Any], str]], List[str]]:
@@ -194,11 +227,22 @@ def apply(mw: Any, text: str, actions: List[Tuple[str, Dict[str, Any]]]
     text, blocks, failed = _read_blocks(text)
     ask_b, ask_a, words = needs_asking([(t, d) for t, d, _r in blocks], list(actions or []), web)
     declined: List[str] = []
-    if words and not ask(mw, words, web):
+    answer = ask(mw, words, web) if words else True
+    if words and answer is not True:
+        held_texts = [blocks[i][2] for i in ask_b]
+        held_actions = [a for j, a in enumerate(actions or []) if j in set(ask_a)]
         for i in sorted(ask_b, reverse=True):
             text = text.replace(blocks[i][2], "", 1)
         actions = [a for j, a in enumerate(actions or []) if j not in set(ask_a)]
-        declined = [f"{w[0].upper()}{w[1:]}: you said no, so it was not done." for w in words]
+        if answer is False:
+            declined = [f"{w[0].upper()}{w[1:]}: you said no, so it was not done." for w in words]
+        else:                                    # asked in the chat: made on "Make the changes"
+            from src.ui import chat_confirm
+            chat_confirm.offer(mw.chat_widget, _lead(web), words,
+                               lambda: _make_held(mw, held_texts, held_actions),
+                               lambda: "Left as it was: " + "; ".join(words) + ".")
+            declined = [f"{w[0].upper()}{w[1:]}: waiting for your answer under this reply."
+                        for w in words]
     snap = _snapshot(project) if project is not None else None
     shown, created = mw._parse_and_create_elements(text)
     notes, deferred = mw._apply_chat_actions(actions)

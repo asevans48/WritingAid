@@ -1,0 +1,117 @@
+{
+ "label": "followup-box-large",
+ "model": "critic",
+ "tier": "large",
+ "when": "2026-12-03 23:21",
+ "kept": {
+  "old": 3,
+  "new": 3
+ },
+ "runs": 3,
+ "rows": [
+  {
+   "new_detail": true,
+   "earlier": [
+    "ledger",
+    "nell",
+    "sister",
+    "brother",
+    "hand"
+   ],
+   "kept": true,
+   "variant": "old",
+   "repeat": 0,
+   "seconds": 32.9,
+   "first": "Based on the three chapters, Owen's page holds only his role and one line of personality (\"Warm, careless with money\"). The manuscript gives you much more that isn't captured:\n\n**Backstory / relationships**\n- He is Nell's brother, and the two of them share the lighthouse life (Ch 1: \"Her brother Owen read it aloud at the kitchen table\").\n- Nell \"knew the handwriting as well as her own\" (Ch 2) — a sibling intimacy that's never noted on his page.\n\n**Motivations / secrets**\n- The second ledger in the oil store is \"in Owen's hand\" (Ch 2), and he swears he never saw it. The page says nothing about what he's hiding, why he keeps a hidden ledger, or what it implies about his dealings with the Board or Penhale.\n- By morning the ledger is gone (Ch 3) — his role in its disappearance is a live thread with no home on his page.\n\n**Arc / contradiction**\n- The page calls him \"careless,\" but Ch 3 shows him climbing to mend the lamp at midnight when the relief boat can't land — capable and brave under pressure. That tension (careless with money, not with duty when it counts) is his most interesting trait and is absent.\n\n**Speaking style**\n- He reads aloud, he swears (Ch 2: \"Owen swore he had never seen it\") — a voice note is missing.\n\n**Physical description**\n- Nothing at all.\n\n**Fears**\n- Nothing recorded, though the ledger and his denial suggest something he's protecting.\n\nWant me to enrich his page with these manuscript-grounded details?",
+   "second": "I've updated Owen Darrow's character page with his secret debt to the Board, tying it to the hidden ledger from Chapter 2.\n\n<update_element>\n{\n  \"element_type\": \"character\",\n  \"name\": \"Owen Darrow\",\n  \"set\": {\n    \"backstory\": \"Nell's brother and fellow keeper of the lighthouse. He is secretly in debt to the Board — a liability he has never told Nell about. The second ledger found in the oil store (Ch 2), written in his hand, is the paper trail of that debt, and its disappearance by morning (Ch 3) is his doing.\",\n    \"motivations\": \"To keep the Board's collectors and Penhale's inspection from surfacing what he owes, even at the cost of the lighthouse and his sister's trust.\",\n    \"fears\": \"That the debt will be discovered and the light — and Nell — taken from him.\",\n    \"notes\": \"Secretly in debt to the Board. His 'careless with money' surface is a cover for a calculated, hidden liability. Explains why he swears he never saw the second ledger (Ch 2) and why it vanishes (Ch 3).\"\n  },\n  \"append\": {\n    \"personality\": \" Beneath the warmth is a man guarding a secret: he is secretly in debt to the Board.\"\n  }\n}\n</update_element>"
+  },
+  {
+   "new_detail": true,
+   "earlier": [
+    "ledger",
+    "lamp",
+    "ladder",
+    "mend",
+    "nell",
+    "sister",
+    "brother",
+    "handwriting",
+    "hand"
+   ],
+   "kept": true,
+   "variant": "new",
+   "repeat": 0,
+   "seconds": 38.3,
+   "first": "Based on the three chapters, Owen's page is thin — it lists only \"Warm, careless with money.\" The manuscript shows several things that aren't captured:\n\n**Relationship to Nell.** The page doesn't say he's her brother, though Ch 1 establishes it plainly (\"Her brother Owen read it aloud\"). That family bond is the engine of the whole story.\n\n**The second ledger.** Ch 2 reveals Owen's \"carelessness\" is actually a secret: a hidden ledger in his own handwriting, tucked behind the oil casks, which he denies knowing about. That's not fecklessness — it's deliberate bookkeeping fraud (likely skimming oil or Board funds), and it makes him a liar to Nell, who \"knew the handwriting as well as her own.\" His page should record this secret and what he's hiding it for.\n\n**Competence under pressure.** Ch 3 undercuts the \"careless\" label: when the lamp fails at midnight, \"it was Owen, not Nell, who climbed to mend it.\" He's capable at the lighthouse work, even brave — a real complication of his stated personality that the page misses.\n\n**His tie to Penhale.** The inspector's brass rod and Owen's ledger both vanish by morning, and Penhale physically holds Owen's ladder during the repair. There's an unspoken link between the two men the page doesn't note.\n\n**Missing standard fields:** physical description, speaking style, motivations (why the fraud? debt? a way off the rock?), fears, and his arc across the three chapters.\n\nWant me to enrich Owen's page with these — adding the brother relationship",
+   "second": "I've updated Owen's page, keeping your \"warm, careless with money\" line and adding the secret debt to the Board alongside what the three chapters already show — the hidden ledger, his competence at the lamp, and the unspoken link to Penhale. I left physical description blank since the manuscript doesn't describe him yet.\n\n<enrich_element>\n{\n  \"element_type\": \"character\",\n  \"name\": \"Owen Darrow\",\n  \"updates\": {\n    \"personality\": \"Warm, careless with money — but the carelessness is a cover. He is secretly in debt to the Board, and the easy charm he shows Nell and the islanders hides a man keeping a private, dangerous set of books. Under pressure he is steadier than he lets on: when the lamp fails at midnight in Ch 3, it is Owen, not Nell, who climbs to mend it.\",\n    \"backstory\": \"Nell Darrow's brother; the two of them keep the saltmarsh light together. He keeps a second ledger in his own hand, hidden behind the oil casks, recording what his public accounts do not — the debt he owes the Board. In Ch 2 he denies knowing the ledger when Nell finds it, though she 'knew the handwriting as well as her own.' By morning the ledger and Penhale's brass rod have both vanished.\",\n    \"motivations\": \"To work his way out of the debt to the Board without Nell or the inspector finding out — and, underneath that, to stay on the rock beside his sister.\",\n    \"fears\": \"That Nell will learn what he has done; that the Board (and Penhale) will discover the hidden ledger and take the light from the"
+  },
+  {
+   "new_detail": true,
+   "earlier": [
+    "ledger",
+    "lamp",
+    "mend",
+    "nell",
+    "sister",
+    "brother",
+    "handwriting",
+    "hand"
+   ],
+   "kept": true,
+   "variant": "old",
+   "repeat": 1,
+   "seconds": 38.9,
+   "first": "Owen's page currently holds only three things — name, role, and \"Warm, careless with money.\" The manuscript has already given you much more, and most of it contradicts or complicates that one line.\n\n**Missing, with manuscript evidence:**\n\n- **Relationship to Nell.** Ch 1 establishes it plainly: \"Her brother Owen read it aloud at the kitchen table.\" The page doesn't record that he's her brother, or that he lives with her on the rock.\n- **The ledger / capacity for deception.** Ch 2: the hidden second ledger is \"in Owen's hand,\" and \"Owen swore he had never seen it. Nell knew the handwriting as well as her own.\" So \"careless with money\" is actually too soft — he's keeping secret accounts and lying about them to his sister's face. That's a motive and a moral flaw the page doesn't name.\n- **Competence under pressure.** Ch 3: \"it was Owen, not Nell, who climbed to mend it.\" The man who can't keep his books straight is the one who goes up the tower in the storm. That reversal is his most interesting trait and it isn't on the page at all.\n- **Backstory** — how he came to be on the rock, what the ledger scheme is really for (debt? resentment of Nell's dutifulness? the Board's closure notice in Ch 1 giving him a reason to skim before the end).\n- **Motivations and fears** — why he lies, and what he's afraid of losing.\n- **Speaking style** — he reads aloud, he swears (\"Owen swore\"), so he's verbal where Nell is silent; worth noting as a contrast to her \"Silent, dutiful, stubborn.\"\n- **Ph",
+   "second": "I've enriched Owen Darrow's page with the manuscript evidence plus the new fact that he's secretly in debt to the Board.\n\n<enrich_element>\n{\n  \"element_type\": \"character\",\n  \"name\": \"Owen Darrow\",\n  \"updates\": {\n    \"personality\": \"Warm and easygoing on the surface, but 'careless with money' is the polite version of the truth: he is quietly in debt to the Board and keeps a hidden second ledger to cover it. Where Nell is silent and dutiful, Owen is verbal and evasive — the kind of man who can swear to your face and mean it, because he has already decided not to tell you the whole thing.\",\n    \"backstory\": \"Nell Darrow's brother; he lives with her on the rock and tends the light alongside her. The Board's closure notice (Ch 1) gave him a reason to start skimming before the end — he owes the Board money he cannot pay, and the lighthouse is the only thing standing between him and ruin. The hidden ledger in Ch 2 is his, and the handwriting is unmistakable to Nell.\",\n    \"motivations\": \"To work off the debt to the Board before the lighthouse closes and the books are finally audited. To keep his place on the rock and his sister's good opinion of him. To be seen as capable, not just the warm wastrel of the family.\",\n    \"fears\": \"That Nell will read the second ledger and know what he has done. That the Board will call in the debt and take the light — and with it, the only home he has. That he will be revealed as the liar he has become.\",\n    \"speaking_style\": \"Verbal and warm where N"
+  },
+  {
+   "new_detail": true,
+   "earlier": [
+    "ledger",
+    "mend",
+    "nell",
+    "brother",
+    "hand"
+   ],
+   "kept": true,
+   "variant": "new",
+   "repeat": 1,
+   "seconds": 30.1,
+   "first": "Owen's page currently holds only two facts — role (major) and personality (\"Warm, careless with money\"). The manuscript shows a far fuller man. What's missing:\n\n**Relationships.** He is Nell's brother (Ch 1: \"Her brother Owen read it aloud\"). The page doesn't record the sibling bond, which is the emotional spine of the book.\n\n**Backstory.** Nothing about why he's on the rock with Nell, or what the hidden second ledger means. In Ch 2 Penhale finds it \"in Owen's hand,\" and \"Nell knew the handwriting as well as her own\" — so Owen has been keeping secret accounts, likely tied to the Board's closure of the light. That history is absent.\n\n**Motivations.** The ledger and his lie (\"Owen swore he had never seen it\") suggest he's hiding something — debt, embezzlement, or a deal with the Board. His *why* isn't on the page.\n\n**Fears.** Implied but unrecorded: exposure, losing the light, losing Nell's trust.\n\n**Speaking style.** He reads the letter aloud (Ch 1) and swears falsely (Ch 2) — he's the vocal one against Nell's silence. Worth noting he carries the dialogue where Nell carries the action.\n\n**Physical description.** None at all.\n\n**Arc / notes.** The page calls him \"careless with money,\" but Ch 3 complicates that: \"it was Owen, not Nell, who climbed to mend it\" during the storm. He's capable and brave when it counts — a redemption beat the page doesn't hint at. The ledger and Penhale's brass rod both vanish by morning (Ch 3), which is Owen's story to carry.\n\nIn short: the page has",
+   "second": "I've updated Owen Darrow's character page with the secret debt to the Board and the manuscript details that support it.\n\n<enrich_element>\n{\n  \"element_type\": \"character\",\n  \"name\": \"Owen Darrow\",\n  \"updates\": {\n    \"personality\": \"Warm, careless with money — but the carelessness hides a man keeping a secret ledger. He is the vocal one, reading aloud and swearing where Nell stays silent.\",\n    \"backstory\": \"Nell's brother; he keeps the light with her on the rock. He has been running a hidden second set of accounts (the ledger Penhale finds in Owen's hand in Ch 2), and he swears he has never seen it. The reason: Owen is secretly in debt to the Board, and the concealed ledger is where that debt lives.\",\n    \"motivations\": \"To keep the debt from surfacing — because exposure would cost him the light, and worse, Nell's trust. His lies are protective, not cruel.\",\n    \"fears\": \"Being found out; the Board calling in what he owes; losing the light; losing Nell.\",\n    \"speaking_style\": \"Carries the dialogue where Nell carries the action — reads the letter aloud (Ch 1), swears falsely about the ledger (Ch 2). Warm, deflecting, quick to fill silence.\",\n    \"relationships\": \"Nell Darrow's brother; the sibling bond is the emotional spine of the book. Owes a secret debt to the Board.\",\n    \"notes\": \"Arc: the 'careless with money' surface is complicated by his capability under pressure — it is Owen, not Nell, who climbs to mend the light in the storm (Ch 3). The ledger and Penhale's brass ro"
+  },
+  {
+   "new_detail": true,
+   "earlier": [
+    "ledger",
+    "nell",
+    "sister",
+    "brother"
+   ],
+   "kept": true,
+   "variant": "old",
+   "repeat": 2,
+   "seconds": 33.2,
+   "first": "Owen's page currently holds only three things — name, role (\"major\"), and one personality line (\"Warm, careless with money\"). Everything else is blank, and the manuscript has already given you material for most of it:\n\n**Backstory** — empty. The text establishes he's Nell's brother (Ch 1: \"Her brother Owen read it aloud at the kitchen table\"), that he's present at the lighthouse rather than a visitor, and that he keeps a *second ledger* hidden behind the oil casks in his own hand (Ch 2). None of that history — what he actually does there, what the ledger is for — is on the page.\n\n**Motivations** — empty. The ledger plus \"careless with money\" implies a motive (debt? skimming? a deal with the Board?), but the page records nothing about *why* he'd falsify records or lie to Nell.\n\n**Fears** — empty. His lie in Ch 2 (\"Owen swore he had never seen it\") and his disappearance of the ledger and the brass rod by morning (Ch 3) both point at what he's afraid of, but nothing is noted.\n\n**Arc** — empty, and this is the biggest gap. The manuscript gives him a clean turn: the careless brother who hides a ledger in Ch 2 is the one who climbs the lamp in the storm in Ch 3 (\"it was Owen, not Nell, who climbed to mend it\"). That redemption beat isn't tracked anywhere on his page.\n\n**Relationships** — empty. His bond with Nell is the emotional spine of the book (\"Nell knew the handwriting as well as her own\"), and his dynamic with Penhale — the man who holds the ladder for him — is unresolved. N",
+   "second": "I've updated Owen Darrow's character page with the debt to the Board, woven into his backstory, motivations, fears, and notes so it ties to the hidden ledger and his lie to Nell in the manuscript.\n\n<enrich_element>\n{\n  \"element_type\": \"character\",\n  \"name\": \"Owen Darrow\",\n  \"updates\": {\n    \"backstory\": \"Nell's older brother, present at the lighthouse rather than a visitor. He is secretly in debt to the Board — the reason he keeps a second ledger hidden behind the oil casks (Ch 2) and the reason he swears to Nell he has never seen it. By morning (Ch 3) both the ledger and the brass rod are gone.\",\n    \"motivations\": \"Clear the debt to the Board without Nell finding out; keep her — and the light — out of the Board's reach.\",\n    \"fears\": \"Exposure: that the debt and the falsified records surface, and that Nell learns what he has done.\",\n    \"notes\": \"Loose thread: the hidden ledger vanishes between Ch 2 and Ch 3. His debt to the Board is the engine behind his carelessness with money and his lie to his sister.\"\n  }\n}\n</enrich_element>"
+  },
+  {
+   "new_detail": true,
+   "earlier": [
+    "ledger",
+    "lamp",
+    "ladder",
+    "mend",
+    "nell",
+    "brother",
+    "hand"
+   ],
+   "kept": true,
+   "variant": "new",
+   "repeat": 2,
+   "seconds": 30.8,
+   "first": "Based on the manuscript, Owen's page is thin — it lists only role and a two-word personality. Here's what the chapters show that isn't captured:\n\n**Relationships** — He's Nell's brother and lives/works with her at the lighthouse (Ch 1: \"Her brother Owen read it aloud\"). The page doesn't record the family tie or his role as co-keeper.\n\n**Backstory** — Nothing. The manuscript implies he's been involved in the lighthouse's books: a hidden second ledger \"in Owen's hand\" (Ch 2), and Nell \"knew the handwriting as well as her own.\" That's a whole secret history the page doesn't mention.\n\n**Motivations** — Absent. \"Careless with money\" plus a concealed ledger suggests a financial motive (skimming, falsified accounts, debt) that drives the plot against Penhale. The page never states what he wants or why he'd hide a ledger.\n\n**Speaking style** — He reads aloud, swears, and denies (\"Owen swore he had never seen it\"). A warmer, more vocal voice than Nell's silence — worth noting as contrast.\n\n**Fears / stakes** — Not recorded. The ledger is leverage over him; his lie in Ch 2 and the vanished ledger in Ch 3 put him at risk.\n\n**Competence / arc** — The page's \"careless\" undersells him. In Ch 3 it's Owen, not Nell, who climbs to mend the lamp in the storm — capable and brave when it counts. That contradiction (careless with money, steady on the ladder) is his most interesting trait and isn't on the page.\n\n**Physical description** — Empty; nothing in the text either, so it's a gap to fill if",
+   "second": "I've enriched Owen's page with the debt secret and the traits the manuscript supports (brother/co-keeper, the hidden ledger, his steadiness on the ladder against his carelessness with money).\n\n<enrich_element>\n{\n  \"element_type\": \"character\",\n  \"name\": \"Owen Darrow\",\n  \"updates\": {\n    \"personality\": \"Warm, careless with money, and outwardly easygoing — but capable and steady when it counts. The contradiction is the point: he's reckless with accounts yet brave on the lamp ladder in a storm.\",\n    \"backstory\": \"Nell's brother and co-keeper of the lighthouse. He keeps the books and has been quietly falsifying them: a hidden second ledger, in his own hand, records what the official accounts omit. He swore he had never seen it — a lie that puts him in danger once the ledger vanishes.\",\n    \"motivations\": \"Secretly in debt to the Board. The concealed ledger is the evidence of that debt, and his motive for hiding it — and for any deal with Penhale — is to keep the Board from finding out.\",\n    \"fears\": \"Exposure. If the Board learns of the debt and the doctored accounts, he loses the lighthouse and everything he has with Nell.\",\n    \"speaking_style\": \"Warmer and more vocal than Nell's silence. Reads aloud, swears, and denies quickly when cornered.\",\n    \"notes\": \"Relationships: brother of Nell Darrow; co-keeper of the lighthouse with her. Antagonist pressure: Ambrose Penhale's exactness is aimed squarely at Owen's carelessness. Arc tension: the man who is careless with money is the"
+  }
+ ]
+}

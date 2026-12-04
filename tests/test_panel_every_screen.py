@@ -733,5 +733,6 @@ def test_the_harness_draws_the_panel_away_and_records_the_four_tabs():
     assert "D.20" in h.SCREENS["assistant"][1]
     base = json.loads((ROOT / "docs/publishing/screens_baseline.json").read_text())
     assert "D.20" in base["_about"] and "1 tab to 4" in base["_about"]
-    assert base["screens"]["assistant"]["buttons"] == 8
+    assert base["screens"]["assistant"]["buttons"] == 11   # A.10 (3 Dec): New, Delete, Compact
+    assert "A.10" in base["_about"]
     assert not any(name.startswith("panel_away") for name in base["screens"])

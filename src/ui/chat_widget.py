@@ -407,6 +407,7 @@ class ChatWidget(QWidget):
         header_layout.addWidget(self.remember_btn)
 
         layout.addWidget(self.header_frame)
+        from src.ui import chat_sessions_ui; chat_sessions_ui.install(self, header_layout, layout)   # 3 Dec: the chats, New, Delete, Compact, the green figure
 
         # Content container (collapsible)
         self.content_widget = QWidget()
@@ -1130,6 +1131,9 @@ class ChatWidget(QWidget):
                 self.rating_widget.setVisible(True)
 
         self.chat_history.append(formatted)
+        from src.ui import chat_sessions_ui     # 3 Dec: kept with the chat (not "Thinking...")
+        if hasattr(self, "_shown") and not chat_sessions_ui.is_placeholder(sender, message):
+            self._shown.append({"sender": sender, "text": message})
 
     def _markdown_to_html(self, text: str) -> str:
         """Convert markdown in AI responses to HTML for display."""
@@ -1241,6 +1245,9 @@ class ChatWidget(QWidget):
             return
         from src.ui import chat_reach_ui                   # A.1: Undo a chat change
         if chat_reach_ui.on_link(self, url.toString()):
+            return
+        from src.ui import chat_confirm                    # 3 Dec: questions asked in the chat
+        if chat_confirm.on_link(self, url.toString()):
             return
         from src.ai.text_links import parse_link
         target = parse_link(url.toString())
@@ -1542,7 +1549,15 @@ class ChatWidget(QWidget):
         )
 
     def _clear_conversation(self):
-        """Handle Clear button click — wipe display and notify MainWindow."""
+        """Handle Clear button click — wipe display and notify MainWindow.
+
+        3 Dec: with the project's chats, Clear starts a new chat and the
+        old one stays in the list (nothing is lost)."""
+        from src.ui import chat_sessions_ui
+        if chat_sessions_ui._host(self) is not None:
+            chat_sessions_ui._host_do(self, chat_sessions_ui.new_chat)
+            self.clear_requested.emit()
+            return
         self.chat_history.clear()
         self._current_conversation = []
         self.rating_widget.setVisible(False)

@@ -5,7 +5,9 @@ project: it first keeps the writer's typing (the Prose Profile's fields and
 the open chapter's Planner are written to the project before the chat
 changes them, so nothing typed is lost: rule 15), makes the change, redraws
 the screen that shows it, and puts an **Undo** link under the chat's
-reply. Removing asks the app's own question first; Cancel is the default.
+reply. Removing asks first: since 3 Dec in the chat, under the reply
+(``chat_confirm``: Delete or Keep it), not in a pop-up; nothing is removed
+until Delete is followed.
 
 ``run_chat`` answers a typed request; ``on_link`` follows ``reach:undo:N``.
 """
@@ -38,21 +40,24 @@ def _undos(mw: Any) -> List[Dict[str, Any]]:
     return mw._reach_undo
 
 
-def ask(mw: Any, words: str) -> bool:
-    """The app's own question; Cancel is the default (rule 15)."""
-    from PyQt6.QtWidgets import QApplication, QMessageBox
-    if QApplication.instance() is None:
-        return False
-    box = QMessageBox(mw if hasattr(mw, "isVisible") else None)
-    box.setIcon(QMessageBox.Icon.Question)
-    box.setWindowTitle("Delete?")
-    box.setText(words)
-    box.setInformativeText("It is taken out of the project. The chat's Undo puts it back "
-                           "while the project is open.")
-    box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel)
-    box.setDefaultButton(QMessageBox.StandardButton.Cancel)
-    box.button(QMessageBox.StandardButton.Yes).setText("Delete")
-    return box.exec() == QMessageBox.StandardButton.Yes
+def ask(mw: Any, words: str) -> Optional[bool]:
+    """Whether to delete (rule 15): None means "asked in the chat" (3 Dec:
+    under the reply, not in a pop-up; :func:`apply` holds the change until
+    it is answered). No chat on screen (tests): no (False)."""
+    from src.ui import chat_confirm
+    return None if chat_confirm.can_ask(_chat(mw)) else False
+
+
+def _do_held(mw: Any, ch: cr.Change) -> str:
+    """The held delete, made once the writer says yes."""
+    if getattr(mw, "current_project", None) is None:
+        return "No project is open; nothing was changed."
+    done = ch.do() if ch.do is not None else cr._nothing("")
+    if done.changed:
+        redraw(mw, done.changed)
+    if done.undo is not None:
+        _offer_undo(mw, done)
+    return _say_kind(mw, done.note)
 
 
 # ── The open chapter ─────────────────────────────────────────────────────
@@ -205,7 +210,18 @@ def apply(mw: Any, tag: str, data: Dict[str, Any]) -> str:
     _keep_typing(mw, KIND_OF.get(tag, ""))
     ch = change_for(mw, tag, data or {})
     if ch.ask:
-        if not ask(mw, _say_kind(mw, ch.ask)):
+        question = _say_kind(mw, ch.ask)
+        answer = ask(mw, question)
+        if answer is None:                       # asked in the chat (3 Dec)
+            from src.ui import chat_confirm
+            held = ch
+            chat_confirm.offer(_chat(mw), "The chat wants to (Undo puts it back while the "
+                               "project is open):", [question],
+                               lambda: _do_held(mw, held),
+                               lambda: _say_kind(mw, held.ask.rstrip("?") + ": no, kept."),
+                               yes="Delete", no="Keep it")
+            return _say_kind(mw, ch.ask.rstrip("?") + ": waiting for your answer under this reply.")
+        if not answer:
             return _say_kind(mw, ch.ask.rstrip("?") + ": no, kept.")
         ch = ch.do() if ch.do is not None else cr._nothing("")
     if ch.changed:

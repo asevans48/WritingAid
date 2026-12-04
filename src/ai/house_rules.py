@@ -104,6 +104,14 @@ RULES: List[Rule] = [
          "Add nothing to the project unless the writer asks you to add or keep it.",
          "Add nothing to the project (no tag) unless the writer asks you to add, keep or "
          "change something; a scene, a description or an answer adds nothing."),
+    Rule("builds_on_the_conversation", ("chat", "writer"),   # 3 Dec: "update her page" used only the new fact
+         "A follow-up builds on this conversation: when asked to update something you just "
+         "reviewed or discussed, use what your earlier replies found as well as the new detail.",
+         "Treat this conversation as one piece of work: each message builds on the ones "
+         "before. When the writer asks you to update, add to or rewrite something you have "
+         "just reviewed or discussed, use what your earlier replies found or proposed as well "
+         "as the new detail, unless the writer says to use only the new one; say in one line "
+         "what you took from earlier."),
     Rule("the_writers_voice", WRITING,
          "Keep the writer's voice, tense and point of view.",
          "Keep the writer's voice, tense and point of view; match the Prose Profile's "
