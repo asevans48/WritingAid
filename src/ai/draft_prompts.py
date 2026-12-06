@@ -79,7 +79,17 @@ JOIN_SMALL = """You mend one passage of a finished chapter that a careful reader
 Write the passage again, prose only."""
 
 
+#: A.37 (4 Dec): a plan the writer told in the chat, turned into the
+#: chapter's description and beats. Only what the writer said.
+TOLD_SMALL = """You turn a writer's own account of one chapter into its plan: a description and beats. You write no prose and invent nothing.
+Every beat comes from something the writer said, in the order told. No event, person, place or reason of your own. Names exactly as written. JSON only."""
+TOLD_LARGE = """You turn a writer's own account of one chapter into its plan for the Planner: a short description and the beats, one for each thing that happens, in the order the writer told them.
+The writer has decided what happens. Your work is to sort their words, not to improve them: add no event, person, place, motive or reason of your own; keep their names exactly as written, even where two names may be one person (the app asks them). Where they say what the reader does not know yet, keep it out of the beat's title and put it in "happens" as their note. JSON only, no commentary."""
+
+
 def register() -> None:
+    prompt_bank.register("plan.told", TOLD_SMALL,
+                         {model_tier.LARGE: TOLD_LARGE, model_tier.FRONTIER: TOLD_LARGE})
     prompt_bank.register("draft.interview", INTERVIEW_MID,
                          {model_tier.SMALL: INTERVIEW_SMALL, model_tier.LARGE: INTERVIEW_LARGE,
                           model_tier.FRONTIER: INTERVIEW_LARGE})

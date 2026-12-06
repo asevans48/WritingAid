@@ -83,10 +83,16 @@ def _as_list(v: Any) -> List[str]:
 # ── Which chapter ───────────────────────────────────────────────────────
 
 def _chapters(project: Any) -> List[Any]:
+    """The chapters of the manuscript that is open: a subproject's when
+    one is active (found 4 Dec: this read the main manuscript only, so in
+    a subproject "chapter 8" was never found)."""
     try:
-        return list(project.get_main_manuscript().chapters)
+        ms = project.get_manuscript_for(getattr(project, "active_subproject_id", None))
+        if ms is not None:
+            return list(ms.chapters)
     except Exception:
-        return list(getattr(getattr(project, "manuscript", None), "chapters", None) or [])
+        pass
+    return list(getattr(getattr(project, "manuscript", None), "chapters", None) or [])
 
 
 def chapter_by_ref(project: Any, ref: Any) -> Any:

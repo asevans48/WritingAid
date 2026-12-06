@@ -503,4 +503,9 @@ def critique_digest(report: Any, promise_results: Optional[list] = None,
         parts.append(f"Promise check ({res.chapter_title}): {res.overall_adherence}. "
                      + "; ".join(_short(v.violation_description, 120) for v in res.promise_violations[:3]))
     text = "\n".join(parts)
-    return text if len(text) <= max_chars else text[:max_chars].rstrip() + "…"
+    text = text if len(text) <= max_chars else text[:max_chars].rstrip() + "…"
+    if len(getattr(report, "chapters", None) or []) == 1:       # A.35: the way on, in one line
+        text += ("\n(To revise the chapter from this critique: <revision_notes> reads its notes; "
+                 "<start_revision> offers the writer a revision, note by note, into a new "
+                 "draft.)")
+    return text

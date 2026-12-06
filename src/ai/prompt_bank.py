@@ -114,6 +114,7 @@ TAGS (JSON fields in brackets; give the ones you know):
 <create_flora>{"name", "flora_type", "description", "habitat"}</create_flora>
 <create_fauna>{"name", "fauna_type", "description", "habitat", "behavior"}</create_fauna>
 <create_chapter>{"title", "description", "pov_character", "scene_list": [..]}</create_chapter>
+For a chapter that exists, never create_chapter: <update_chapter_plan>{"chapter": 8, "description", "replace_events" or "add_events": [{"text", "description"}]}</update_chapter_plan>
 <create_plot_event>{"title", "description", "stage": exposition|rising_action|climax|falling_action|resolution, "intensity": 0-100}</create_plot_event>
 <create_subplot>{"title", "description", "connection_to_main", "status": active|resolved}</create_subplot>
 <create_tension>{"title", "tension_type", "description", "stakes", "intensity": 0-100}</create_tension>
@@ -136,6 +137,7 @@ TAGS, each with every field it takes:
 <create_flora>{"name": "…", "flora_type": "tree|shrub|flower|grass|vine|fungus|crop|herb|medicinal|toxic|other", "description": "…", "habitat": "…", "edible": true, "medicinal_properties": "…", "toxicity": "…", "cultural_significance": "…"}</create_flora>
 <create_fauna>{"name": "…", "fauna_type": "mammal|bird|reptile|fish|insect|mythical_creature|predator|herbivore|other", "description": "…", "habitat": "…", "diet": "…", "behavior": "…", "danger_level": 50, "cultural_significance": "…"}</create_fauna>
 <create_chapter>{"title": "…", "description": "…", "pov_character": "…", "scene_list": ["opening: …", "middle: …", "close: …"], "characters_featured": ["…"], "locations": ["…"], "themes": ["…"], "tone": "…", "voice": "…", "pacing": "…", "timeline_position": "…"}</create_chapter>
+For a chapter that exists, never create_chapter: use <update_chapter_plan>{"chapter": 8, "description": "…", "replace_events": [{"text": "…", "description": "…"}]}</update_chapter_plan> (or "add_events" to add beats).
 <create_plot_event>{"title": "…", "description": "…", "stage": "exposition|rising_action|climax|falling_action|resolution", "act": 1, "intensity": 50, "related_characters": ["…"], "outcome": "…"}</create_plot_event>
 <create_subplot>{"title": "…", "description": "…", "connection_to_main": "…", "related_characters": ["…"], "status": "active|resolved|abandoned"}</create_subplot>
 <create_promise>{"promise_type": "tone|plot|genre|character", "title": "…", "description": "…", "related_characters": ["…"]}</create_promise>
@@ -155,7 +157,8 @@ GENERAL_MID = _CORE + "\n" + _TAGS_FULL
 #: A message that asks to add, keep or change something (A.9).
 _ASKS_TO_ADD = re.compile(
     r"\b(?:add|adding|create|creating|make|new|keep|save|store|record|note down|put|"
-    r"update|change|rename|merge|enrich|insert|include|track|log|register|introduce)\b",
+    r"update|change|rename|merge|enrich|insert|include|track|log|register|introduce|"
+    r"plan|outline|map out)\b",
     re.IGNORECASE)
 
 _NO_TAGS = """

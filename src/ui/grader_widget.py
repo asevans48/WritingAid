@@ -916,6 +916,7 @@ class GraderWidget(QWidget):
         self.export_btn.clicked.connect(self._export_critique)
         self.export_btn.setEnabled(False)
         export_layout.addWidget(self.export_btn)
+        from src.ui import revise_entry; revise_entry.button(self, export_layout)   # A.35
 
         results_layout.addLayout(export_layout)
         results_group.setLayout(results_layout)
@@ -1627,6 +1628,10 @@ class GraderWidget(QWidget):
                 result.progress = record(self.project, result)
             except Exception as e:
                 print(f"[critique-history] {e}")
+            try:                                                    # A.28: the notes kept
+                from src.ai import revise_notes; revise_notes.keep(self.project, result)
+            except Exception as e:                                  # noqa: BLE001
+                print(f"[revise notes] {e}")
         self._render_critique_report(result)
         self.save_critique_btn.setEnabled(True)
         self.export_btn.setEnabled(True)
@@ -1706,6 +1711,7 @@ class GraderWidget(QWidget):
         narrative is independently rateable.
         """
         self._clear_report_tabs()
+        from src.ui import revise_entry; revise_entry.refresh(self)   # A.35: one chapter's report
         # Rating state for the links inside the report tabs.
         self._section_uids: Dict[str, ReportSection] = {}
         self._section_uid_of: Dict[int, str] = {}

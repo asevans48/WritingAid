@@ -2587,6 +2587,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             uses_lookups = self.mode in lookup_modes
             uses_lookups, reading = chat_room.tools_for(self.message, self.mode, getattr(self, "_room", 1.0))   # A.2: the tools this message needs
             from src.ai import web_research; web = web_research.wanted(self.message); uses_lookups = uses_lookups or web; web_research.forget_pages()   # A.3: a page given, or research asked for
+            from src.ai import revise_tools; revising = revise_tools.wanted(self.message, self.mode); uses_lookups = uses_lookups or revising   # A.35: the revision's tools
             if uses_lookups:
                 from src.ai import tool_registry as _tr   # A.5: the documentation at the model's tier
                 system_prompt = (
@@ -2596,6 +2597,8 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                 system_prompt = f"{system_prompt}\n\n{'='*60}\n{chat_room.reading_block(llm, effective_max_tokens)}"   # A.2
             if web:
                 system_prompt = f"{system_prompt}\n\n{'='*60}\n{web_research.prompt_block(self.context.get('_project'))}"   # A.3
+            if revising:
+                system_prompt = f"{system_prompt}\n\n{'='*60}\n{revise_tools.doc(self.plan.tier)}"   # A.35
             # Edit-last-insertion tool docs — appended for writer +
             # chapter_focus so the model knows to emit
             # ``<edit_last_insertion>`` when the user asks to revise
@@ -2649,6 +2652,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             if adapter.llm_failed(response):
                 self.error.emit(adapter.failure_words(response))
                 return
+            self.last_finish = getattr(llm, "last_finish", "") or ""; self.reply_tokens = effective_max_tokens   # A.38: was the reply cut?
             self.finished.emit(response, system_prompt)
 
         except Exception as e:
@@ -7707,8 +7711,17 @@ class MainWindow(QMainWindow):
         if self._chat_worker and self._chat_worker.isRunning():
             self.chat_widget.add_message("Assistant", "Please wait, I'm still thinking...")
             return
+        from src.ui import plan_told_ui
+        if plan_told_ui.route(self, message, mode):   # A.37: a plan told in the chat goes in the chapter's plan
+            return
+        from src.ui import story_so_far_ui
+        if story_so_far_ui.route(self, message, mode):   # A.39: the story so far, seen and corrected
+            return
         from src.ui import draft_chat
         if draft_chat.route(self, message, mode):   # A.24: drafting a chapter with the writer, typed only
+            return
+        from src.ui import revise_chat
+        if revise_chat.route(self, message, mode):   # A.34: a chapter revised from its critique
             return
 
         # Explicit project actions ("give me an overall critique",
@@ -9799,6 +9812,7 @@ class MainWindow(QMainWindow):
                 self._compact_chat_history()
             if pending_msg:
                 self._propose_story_memory(pending_msg, display_response)
+            from src.ui import reply_room; reply_room.under(self, display_response, pending_msg)   # A.38: a cut reply said; prose offered to the chapter
             self._pending_chat_message = ""
 
             # If elements were created, show confirmation and refresh UI

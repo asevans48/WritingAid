@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-04",
+ "model": "critic",
+ "steps": [
+  {
+   "max_tokens": 200,
+   "thinking_off": false,
+   "seconds": 3.8,
+   "finish_reason": "length",
+   "completion_tokens": 200,
+   "reasoning_tokens": 26,
+   "words_shown": 149,
+   "thinking_words": 21,
+   "think_tag_in_text": false,
+   "ends": "rain. The keeper\u2019s cottage was below it,"
+  },
+  {
+   "max_tokens": 8000,
+   "thinking_off": false,
+   "seconds": 127.7,
+   "finish_reason": "length",
+   "completion_tokens": 8000,
+   "reasoning_tokens": 6825,
+   "words_shown": 989,
+   "thinking_words": 5238,
+   "think_tag_in_text": false,
+   "ends": "g was dented and had a number stamped on"
+  },
+  {
+   "max_tokens": 8000,
+   "thinking_off": true,
+   "seconds": 62.0,
+   "finish_reason": "stop",
+   "completion_tokens": 3835,
+   "reasoning_tokens": 0,
+   "words_shown": 3041,
+   "thinking_words": 0,
+   "think_tag_in_text": false,
+   "ends": "inally decided that he was the intruder."
+  }
+ ],
+ "models": [
+  {
+   "id": "critic",
+   "object": "model",
+   "created": 1677610602,
+   "owned_by": "openai",
+   "max_input_tokens": 200000,
+   "max_output_tokens": 32000
+  }
+ ]
+}

@@ -1,0 +1,1813 @@
+{
+ "date": "2026-12-04",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "table": [
+  {
+   "size": 150,
+   "versions": 26,
+   "untouched_mean": 0.91,
+   "share_changed_outside": 0.346,
+   "share_note_met": 0.962,
+   "toward_original_mean": -0.014,
+   "fixes_per_version": 0.38,
+   "best_fixes": {
+    "1": 0.38,
+    "2": 0.25,
+    "3": 0.25
+   },
+   "flow": {
+    "rhythm": 8
+   },
+   "seams": [
+    {
+     "kind": "restates",
+     "flow": [
+      {},
+      {},
+      {}
+     ]
+    },
+    {
+     "kind": "summary",
+     "flow": [
+      {
+       "rhythm": 1
+      },
+      {},
+      {}
+     ]
+    }
+   ],
+   "requests": 26,
+   "seconds": 182.7
+  },
+  {
+   "size": 450,
+   "versions": 29,
+   "untouched_mean": 0.945,
+   "share_changed_outside": 0.345,
+   "share_note_met": 0.897,
+   "toward_original_mean": -0.01,
+   "fixes_per_version": 0.97,
+   "best_fixes": {
+    "1": 0.88,
+    "2": 0.88,
+    "3": 0.88
+   },
+   "flow": {
+    "rhythm": 4
+   },
+   "seams": [
+    {
+     "kind": "restates",
+     "flow": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    },
+    {
+     "kind": "summary",
+     "flow": [
+      {},
+      {},
+      {}
+     ]
+    }
+   ],
+   "requests": 34,
+   "seconds": 469.4
+  },
+  {
+   "size": 900,
+   "versions": 29,
+   "untouched_mean": 0.947,
+   "share_changed_outside": 0.621,
+   "share_note_met": 0.897,
+   "toward_original_mean": -0.005,
+   "fixes_per_version": 0.62,
+   "best_fixes": {
+    "1": 0.62,
+    "2": 0.62,
+    "3": 0.62
+   },
+   "flow": {
+    "rhythm": 5
+   },
+   "seams": [
+    {
+     "kind": "restates",
+     "flow": [
+      {},
+      {},
+      {},
+      {}
+     ]
+    },
+    {
+     "kind": "summary",
+     "flow": [
+      {},
+      {},
+      {}
+     ]
+    }
+   ],
+   "requests": 30,
+   "seconds": 758.6
+  }
+ ],
+ "whole": {
+  "passages": 7,
+  "changed": 4,
+  "distance_before": 2.833,
+  "distance_after": 2.77,
+  "noise_halves": 0.184,
+  "joins_still_failing": [],
+  "requests": 25
+ },
+ "rows": [
+  {
+   "kind": "restates",
+   "seam": true,
+   "size": 150,
+   "passage_words": 206,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 206
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.012,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 205
+    },
+    {
+     "untouched": 0.667,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.075,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 174
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.012
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.012
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 22.8
+  },
+  {
+   "kind": "adverbs",
+   "seam": false,
+   "size": 150,
+   "passage_words": 147,
+   "versions": [
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 139
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 139
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 139
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 138
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 0.857,
+     "toward": -0.018
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 0.857,
+     "toward": -0.018
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 0.857,
+     "toward": -0.018
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (Only 86% of the sentences no note touched came back word for word.)",
+   "requests": 4,
+   "seconds": 25.8
+  },
+  {
+   "kind": "summary",
+   "seam": true,
+   "size": 150,
+   "passage_words": 129,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.043,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 137
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.043,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 139
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.133,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 145
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.043
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.043
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.043
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 18.6
+  },
+  {
+   "kind": "dialogue_tags",
+   "seam": false,
+   "size": 150,
+   "passage_words": 171,
+   "versions": [
+    {
+     "untouched": 0.714,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.031,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 164
+    },
+    {
+     "untouched": 0.429,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.031,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 161
+    },
+    {
+     "untouched": 0.714,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.046,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 161
+    },
+    {
+     "untouched": 0.714,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.046,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 161
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 0.714,
+     "toward": -0.031
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 0.714,
+     "toward": -0.031
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 0.714,
+     "toward": -0.031
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (Only 71% of the sentences no note touched came back word for word.)",
+   "requests": 4,
+   "seconds": 30.2
+  },
+  {
+   "kind": "stock_phrase",
+   "seam": false,
+   "size": 150,
+   "passage_words": 141,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 132
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 132
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 132
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 17.6
+  },
+  {
+   "kind": "tense",
+   "seam": false,
+   "size": 150,
+   "passage_words": 220,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.01,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 220
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.01,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 220
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.01,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 220
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.01
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.01
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.01
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 26.0
+  },
+  {
+   "kind": "repeated_word",
+   "seam": false,
+   "size": 150,
+   "passage_words": 165,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.014,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 165
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.014,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 161
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.014,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 162
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.014
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.014
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.014
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 22.1
+  },
+  {
+   "kind": "fact",
+   "seam": false,
+   "size": 150,
+   "passage_words": 132,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 130
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 130
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 130
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 19.6
+  },
+  {
+   "kind": "restates",
+   "seam": true,
+   "size": 450,
+   "passage_words": 436,
+   "versions": [
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": -0.004,
+     "fixes": 2,
+     "cannot": false,
+     "flow": {},
+     "words": 353
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": -0.004,
+     "fixes": 2,
+     "cannot": false,
+     "flow": {},
+     "words": 353
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": -0.004,
+     "fixes": 2,
+     "cannot": false,
+     "flow": {},
+     "words": 353
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.018,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 404
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 2,
+     "untouched": 0.857,
+     "toward": -0.004
+    },
+    "2": {
+     "fixes": 2,
+     "untouched": 0.857,
+     "toward": -0.004
+    },
+    "3": {
+     "fixes": 2,
+     "untouched": 0.857,
+     "toward": -0.004
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 4,
+   "seconds": 51.9
+  },
+  {
+   "kind": "adverbs",
+   "seam": false,
+   "size": 450,
+   "passage_words": 430,
+   "versions": [
+    {
+     "untouched": 0.917,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.013,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 422
+    },
+    {
+     "untouched": 0.917,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.013,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 422
+    },
+    {
+     "untouched": 0.583,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.012,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 216
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 0.917,
+     "toward": -0.013
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 0.917,
+     "toward": -0.013
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 0.917,
+     "toward": -0.013
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 36.7
+  },
+  {
+   "kind": "summary",
+   "seam": true,
+   "size": 450,
+   "passage_words": 415,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.069,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 430
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.047,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 430
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.058,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 434
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.069
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.069
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.069
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 45.6
+  },
+  {
+   "kind": "dialogue_tags",
+   "seam": false,
+   "size": 450,
+   "passage_words": 370,
+   "versions": [
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.022,
+     "fixes": 2,
+     "cannot": false,
+     "flow": {},
+     "words": 576
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.022,
+     "fixes": 2,
+     "cannot": false,
+     "flow": {},
+     "words": 575
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.007,
+     "fixes": 3,
+     "cannot": false,
+     "flow": {},
+     "words": 586
+    },
+    {
+     "untouched": 0.857,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.022,
+     "fixes": 2,
+     "cannot": false,
+     "flow": {},
+     "words": 576
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 2,
+     "untouched": 0.857,
+     "toward": -0.022
+    },
+    "2": {
+     "fixes": 2,
+     "untouched": 0.857,
+     "toward": -0.022
+    },
+    "3": {
+     "fixes": 2,
+     "untouched": 0.857,
+     "toward": -0.022
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (repeats text from before or after the passage; Only 86% of the sentences no note touched came back word for word.)",
+   "requests": 9,
+   "seconds": 103.7
+  },
+  {
+   "kind": "stock_phrase",
+   "seam": false,
+   "size": 450,
+   "passage_words": 365,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 356
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 356
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 356
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 356
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (retells “Here it is, lying before me as I write:”, which comes before the passage)",
+   "requests": 4,
+   "seconds": 52.9
+  },
+  {
+   "kind": "tense",
+   "seam": false,
+   "size": 450,
+   "passage_words": 416,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.006,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 416
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.006,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 416
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.006,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 416
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.006
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.006
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.006
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 43.7
+  },
+  {
+   "kind": "repeated_word",
+   "seam": false,
+   "size": 450,
+   "passage_words": 408,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.006,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 407
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.012,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 409
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.006,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 407
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.006,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 407
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": -0.006
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": -0.006
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": -0.006
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (retells ““Very well,” says I, “let us go to the Ferry.””, which comes before the passage)",
+   "requests": 4,
+   "seconds": 61.6
+  },
+  {
+   "kind": "fact",
+   "seam": false,
+   "size": 450,
+   "passage_words": 505,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 503
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 503
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 503
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 503
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (retells ““Very well,” says I, “let us go to the Ferry.””, which comes before the passage)",
+   "requests": 4,
+   "seconds": 73.3
+  },
+  {
+   "kind": "restates",
+   "seam": true,
+   "size": 900,
+   "passage_words": 767,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 767
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 767
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": false,
+     "met_why": "the passage the note names is still there word for word",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 767
+    },
+    {
+     "untouched": 0.935,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.011,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 734
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 4,
+   "seconds": 103.7
+  },
+  {
+   "kind": "adverbs",
+   "seam": false,
+   "size": 900,
+   "passage_words": 767,
+   "versions": [
+    {
+     "untouched": 0.71,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 471
+    },
+    {
+     "untouched": 0.71,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.012,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 471
+    },
+    {
+     "untouched": 0.71,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 471
+    },
+    {
+     "untouched": 0.935,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.008,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 760
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 0.71,
+     "toward": -0.018
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 0.71,
+     "toward": -0.018
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 0.71,
+     "toward": -0.018
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 5,
+   "seconds": 81.7
+  },
+  {
+   "kind": "summary",
+   "seam": true,
+   "size": 900,
+   "passage_words": 767,
+   "versions": [
+    {
+     "untouched": 0.935,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 779
+    },
+    {
+     "untouched": 0.935,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.021,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 775
+    },
+    {
+     "untouched": 0.935,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.011,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 778
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 0.935,
+     "toward": -0.018
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 0.935,
+     "toward": -0.018
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 0.935,
+     "toward": -0.018
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 78.7
+  },
+  {
+   "kind": "dialogue_tags",
+   "seam": false,
+   "size": 900,
+   "passage_words": 722,
+   "versions": [
+    {
+     "untouched": 0.973,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.004,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 716
+    },
+    {
+     "untouched": 0.919,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.012,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 712
+    },
+    {
+     "untouched": 0.973,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.008,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 713
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 0.973,
+     "toward": -0.004
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 0.973,
+     "toward": -0.004
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 0.973,
+     "toward": -0.004
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 78.0
+  },
+  {
+   "kind": "stock_phrase",
+   "seam": false,
+   "size": 900,
+   "passage_words": 786,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 777
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 777
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 777
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 777
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (retells “Here it is, lying before me as I write:”, which comes before the passage)",
+   "requests": 4,
+   "seconds": 110.7
+  },
+  {
+   "kind": "tense",
+   "seam": false,
+   "size": 900,
+   "passage_words": 827,
+   "versions": [
+    {
+     "untouched": 0.97,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.003,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 827
+    },
+    {
+     "untouched": 0.97,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.003,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 827
+    },
+    {
+     "untouched": 0.97,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.003,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 828
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.003,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 827
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 0.97,
+     "toward": 0.003
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 0.97,
+     "toward": 0.003
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 0.97,
+     "toward": 0.003
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (retells “Here it is, lying before me as I write:”, which comes before the passage)",
+   "requests": 4,
+   "seconds": 116.1
+  },
+  {
+   "kind": "repeated_word",
+   "seam": false,
+   "size": 900,
+   "passage_words": 720,
+   "versions": [
+    {
+     "untouched": 0.967,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.011,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 717
+    },
+    {
+     "untouched": 0.967,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.011,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 719
+    },
+    {
+     "untouched": 0.967,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.007,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 717
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 0.967,
+     "toward": -0.011
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 0.967,
+     "toward": -0.011
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 0.967,
+     "toward": -0.011
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 72.1
+  },
+  {
+   "kind": "fact",
+   "seam": false,
+   "size": 900,
+   "passage_words": 840,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 838
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 838
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 838
+    },
+    {
+     "untouched": 0.974,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 838
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 1,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": true,
+   "why": "every version failed a check (retells ““Very well,” says I, “let us go to the Ferry.””, which comes before the passage)",
+   "requests": 4,
+   "seconds": 117.6
+  }
+ ],
+ "chosen": {
+  "150-restates": "I sat by the fire and thought of my uncle; there was a great deal to think about, and I turned it over and over as I sat there considering it. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in fancy smell out his secrets one after another, and grow to be that man’s king and ruler. The warlock of Essendean, they say, had made a mirror in which men could read the future; it must have been of other stuff than burning coal; for in all the shapes and pictures that I sat and gazed at, there was never a ship, never a seaman with a hairy cap, never a big bludgeon for my silly head, or the least sign of all those tribulations that were ripe to fall on me.",
+  "150-adverbs": "",
+  "150-summary": "He murmured something about a jest, and that he liked a bit of fun; and then, seeing me smile, changed his tone, and assured me he would make all clear as soon as we had breakfasted. I saw by his face that he had no lie ready for me, though he was hard at work preparing one; and I think I was about to tell him so, when we were interrupted by a knocking at the door.\n\nBidding my uncle sit where he was, I went to open it. There stood a cabin-boy from a ship, Ransome by name; he was a lad in a coarse jacket, with a face red from the frost, and he danced a little hornpipe upon the step to shake off the cold.\n\n“What cheer, mate?” says he, with a cracked voice.",
+  "150-dialogue_tags": "",
+  "150-stock_phrase": "I stood awhile and thought. I was going to some place of shipping, which was doubtless populous, and where my uncle durst attempt no violence, and, indeed, even the society of the cabin-boy so far protected me. Once there, I believed I could force on the visit to the lawyer, even if my uncle were now insincere in proposing it; and, perhaps, in the bottom of my heart, I wished a nearer view of the sea and ships. You are to remember I had lived all my life in the inland hills, and just two days before had my first sight of the firth lying like a blue floor, and the sailed ships moving on the face of it, no bigger than toys. One thing with another, I made up my mind.",
+  "150-tense": "The wind, being in that cold quarter the north-west, blew nearly in our faces as we went. It was the month of June; the grass was all white with daisies, and the trees with blossom; but, to judge by our blue nails and aching wrists, the time might have been winter and the whiteness a December frost.\n\nUncle Ebenezer trudged in the ditch, jogging from side to side like an\nold ploughman coming home from work. He never said a word the whole\nway; and I was thrown for talk on the cabin-boy. He told me his name was\nRansome, and that he had followed the sea since he was nine, but could\nnot say how old he was, as he had lost his reckoning. He showed me\ntattoo marks, baring his breast in the teeth of the wind and in spite\nof my remonstrances, for I thought it was enough to kill him; he swore\nhorribly whenever he remembered, but more like a silly schoolboy than a\nman; and boasted of many wild and bad things that he had done: stealthy\nthefts, false accusations, ay, and even murder; but all with such a\ndearth of likelihood in the details, and such a weak and crazy swagger\nin the delivery, as disposed me rather to pity than to believe him.",
+  "150-repeated_word": "I asked him of the brig (which he declared was a mighty ship, the finest that sailed) and of Captain Hoseason, a man in whose praises he was equally loud. Heasyoasy (for so he still named the skipper) was a man of renown, by his account, that minded for nothing either in heaven or earth; one that, as people said, would “crack on all sail into the day of judgment;” rough, fierce, unscrupulous, and brutal; and all this my poor cabin-boy had taught himself to admire as something great and manly. He would only admit one flaw in his idol. “He ain’t no great seaman,” he admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I believe it! Why, look’ere;” and turning down his stocking he showed me a great, raw, red wound that made my blood run cold. “He done that--Mr. Shuan done it,” he said, with an air of pride.",
+  "150-fact": "“No,” said the poor moon-calf, changing his tune at once, “and so he’ll\nfind. See’ere;” and he showed me a great case-knife, which he told me\nwas stolen. “O,” says he, “let me see him try; I dare him to; I’ll do\nfor him! O, he ain’t the first!” And he confirmed it with a poor, silly,\nugly oath.\n\nI have never felt such pity for any one in this wide world as I felt for that half-witted creature, though I was but a lad myself, and it began to come over me that the brig _Covenant_ (for all her pious name) was little better than a hell upon the seas.\n\n“Have you no friends?” said I.\n\nHe said he had a father in some English seaport, I forget which.",
+  "450-restates": "Much rain fell in the night; and the next morning there blew a bitter\nwintry wind out of the north-west, driving scattered clouds. For all\nthat, and before the sun began to peep or the last of the stars had\nvanished, I made my way to the side of the burn, and had a plunge in a\ndeep whirling pool. All aglow from my bath, I sat down once more\nbeside the fire, which I replenished, and began gravely to consider my\nposition.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in\nfancy smell out his secrets one after another, and grow to be that man’s\nking and ruler. The warlock of Essendean, they say, had made a mirror in\nwhich men could read the future; it must have been of other stuff than\nburning coal; for in all the shapes and pictures that I sat and gazed\nat, there was never a ship, never a seaman with a hairy cap, never a big\nbludgeon for my silly head, or the least sign of all those tribulations\nthat were ripe to fall on me.\n\nBut I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nPresently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave the same to him, smiling broadly down upon him, from the very heights of my sufficiency. Soon we were quietly set to breakfast, exactly as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say\nto me?” And then, as he made no articulate reply, “It will be time,\nI think, to understand each other,” I continued. “You took me for\na country Johnnie Raw, with no more mother-wit or courage than a\nporridge-stick. I took you for a good man, or no worse than others at\nthe least. It seems we were both wrong. What cause you have to fear me,\nto cheat me, and to attempt my life--”",
+  "450-adverbs": "I sat by the fire and thought about my position, for there was a great deal to think about, and I turned it over and over as I sat there considering it. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in fancy smell out his secrets one after another, and grow to be that man’s king and ruler. The warlock of Essendean, they say, had made a mirror in which men could read the future; it must have been of other stuff than burning coal; for in all the shapes and pictures that I sat and gazed at, there was never a ship, never a seaman with a hairy cap, never a big bludgeon for my silly head, or the least sign of all those tribulations that were ripe to fall on me.\n\nPresently, all swollen with conceit, I went upstairs and gave my prisoner his liberty. He gave me good-morning; and I gave the same to him, smiling down upon him, from the heights of my sufficiency. Soon we were set to breakfast, exactly as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say to me?” And then, as he made no articulate reply, “It will be time, I think, to understand each other,” I continued. “You took me for a country Johnnie Raw, with no more mother-wit or courage than a porridge-stick. I took you for a good man, or no worse than others at the least. It seems we were both wrong. What cause you have to fear me, to cheat me, and to attempt my life--”\n\nHe murmured something about a jest, and that he liked a bit of fun; and then, seeing me smile, changed his tone, and assured me he would make all clear as soon as we had breakfasted. I saw by his face that he had no lie ready for me, though he was hard at work preparing one; and I think I was about to tell him so, when we were interrupted by a knocking at the door.",
+  "450-summary": "I sat there nursing my knee and smiling at the fire; and I saw myself in fancy smell out his secrets one after another, and grow to be that man’s king and ruler. The warlock of Essendean, they say, had made a mirror in which men could read the future; it must have been of other stuff than burning coal; for in all the shapes and pictures that I sat and gazed at, there was never a ship, never a seaman with a hairy cap, never a big bludgeon for my silly head, or the least sign of all those tribulations that were ripe to fall on me.\n\nPresently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave the same to him, smiling broadly down upon him, from the very heights of my sufficiency. Soon we were quietly set to breakfast, exactly as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say to me?” And then, as he made no articulate reply, “It will be time, I think, to understand each other,” I continued. “You took me for a country Johnnie Raw, with no more mother-wit or courage than a porridge-stick. I took you for a good man, or no worse than others at the least. It seems we were both wrong. What cause you have to fear me, to cheat me, and to attempt my life--”\n\nHe murmured something about a jest, and that he liked a bit of fun; and then, seeing me smile, changed his tone, and assured me he would make all clear as soon as we had breakfasted. I saw by his face that he had no lie ready for me, though he was hard at work preparing one; and I think I was about to tell him so, when we were interrupted by a knocking at the door.\n\nBidding my uncle sit where he was, I went to open it. There stood a cabin-boy from a ship, Ransome by name, his face reddened by the frost and his clothes damp with the morning mist. He danced a little on the step, shivering with the cold, yet his eyes held a strange mix of mirth and melancholy.\n\n“What cheer, mate?” says he, with a cracked voice.\n\nI asked him soberly to name his pleasure.\n\n“O, pleasure!” says he; and then began to sing:\n\n     “For it’s my delight, of a shiny night,\n     In the season of the year.”",
+  "450-dialogue_tags": "",
+  "450-stock_phrase": "",
+  "450-tense": "My uncle got into his hat and coat, and buckled an old rusty cutlass on; and then we trod the fire out, locked the door, and set forth upon our walk.\n\nThe wind, being in that cold quarter the north-west, blew nearly in our faces as we went. It was the month of June; the grass was all white with daisies, and the trees with blossom; but, to judge by our blue nails and aching wrists, the time might have been winter and the whiteness a December frost.\n\nUncle Ebenezer trudged in the ditch, jogging from side to side like an old ploughman coming home from work. He never said a word the whole way; and I was thrown for talk on the cabin-boy. He told me his name was Ransome, and that he had followed the sea since he was nine, but could not say how old he was, as he had lost his reckoning. He showed me tattoo marks, baring his breast in the teeth of the wind and in spite of my remonstrances, for I thought it was enough to kill him; he swore horribly whenever he remembered, but more like a silly schoolboy than a man; and boasted of many wild and bad things that he had done: stealthy thefts, false accusations, ay, and even murder; but all with such a dearth of likelihood in the details, and such a weak and crazy swagger in the delivery, as disposed me rather to pity than to believe him.\n\nI asked him of the brig (which he declared was a great ship, the finest that sailed) and of Captain Hoseason, a great man in whose praises he was equally loud. Heasyoasy (for so he still named the skipper) was a great man, by his account, that minded for nothing either in heaven or earth; one that, as people said, would “crack on all sail into the day of judgment;” rough, fierce, unscrupulous, and brutal; and all this my poor cabin-boy had taught himself to admire as something great and manly. He would only admit one flaw in his idol. “He ain’t no great seaman,” he admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I believe it! Why, look’ere;” and turning down his stocking he showed me a great, raw, red wound that made my blood run cold. “He done that--Mr. Shuan done it,” he said, with an air of pride.",
+  "450-repeated_word": "",
+  "450-fact": "",
+  "900-restates": "Much rain fell in the night; and the next morning there blew a bitter\nwintry wind out of the north-west, driving scattered clouds. For all\nthat, and before the sun began to peep or the last of the stars had\nvanished, I made my way to the side of the burn, and had a plunge in a\ndeep whirling pool. All aglow from my bath, I sat down once more\nbeside the fire, which I replenished, and began gravely to consider my\nposition.\n\nI had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. It would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in\nfancy smell out his secrets one after another, and grow to be that man’s\nking and ruler. The warlock of Essendean, they say, had made a mirror in\nwhich men could read the future; it must have been of other stuff than\nburning coal; for in all the shapes and pictures that I sat and gazed\nat, there was never a ship, never a seaman with a hairy cap, never a big\nbludgeon for my silly head, or the least sign of all those tribulations\nthat were ripe to fall on me.\n\nPresently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave the same to him, smiling broadly down upon him, from the very heights of my sufficiency. Soon we were quietly set to breakfast, exactly as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say\nto me?” And then, as he made no articulate reply, “It will be time,\nI think, to understand each other,” I continued. “You took me for\na country Johnnie Raw, with no more mother-wit or courage than a\nporridge-stick. I took you for a good man, or no worse than others at\nthe least. It seems we were both wrong. What cause you have to fear me,\nto cheat me, and to attempt my life--”\n\nHe murmured something about a jest, and that he liked a bit of fun; and\nthen, seeing me smile, changed his tone, and assured me he would make\nall clear as soon as we had breakfasted. I saw by his face that he had\nno lie ready for me, though he was hard at work preparing one; and I\nthink I was about to tell him so, when we were interrupted by a knocking\nat the door.\n\nBidding my uncle sit where he was, I went to open it. It was a cabin-boy from a ship, Ransome by name, who was cold but cheerful, and who danced a little on the step and seemed both happy and sad at once.\n\n“What cheer, mate?” says he, with a cracked voice.\n\nI asked him soberly to name his pleasure.\n\n“O, pleasure!” says he; and then began to sing:\n\n     “For it’s my delight, of a shiny night,\n     In the season of the year.”\n\n“Well,” said I, “if you have no business at all, I will even be so\nunmannerly as to shut you out.”\n\n“Stay, brother!” he cried desperately. “Have you no fun about you?” he asked plaintively. “Or do you want to get me thrashed?” he added fearfully. “I’ve brought a letter from old Heasyoasy to Mr. Belflower,” he announced proudly, and he showed me a letter as he spoke. “And I say, mate,” he whispered hungrily, “I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go\nempty for it.”\n\nWith that I brought him in and set him down to my own place, where he\nfell-to greedily on the remains of breakfast, winking to me between\nwhiles, and making many faces, which I think the poor soul considered\nmanly. Meanwhile, my uncle had read the letter and sat thinking; then,\nhe got to his feet with a great air of liveliness, and pulled\nme apart into the farthest corner of the room.",
+  "900-adverbs": "Much rain fell in the night; and the next morning there blew a bitter\nwintry wind out of the north-west, driving scattered clouds. For all\nthat, and before the sun began to peep or the last of the stars had\nvanished, I made my way to the side of the burn, and had a plunge in a\ndeep whirling pool. All aglow from my bath, I sat down once more\nbeside the fire, which I replenished, and began gravely to consider my\nposition.\n\nI sat by the fire and thought about my position, for there was a great deal to think about, and I turned it over and over as I sat there considering it. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in\nfancy smell out his secrets one after another, and grow to be that man’s\nking and ruler. The warlock of Essendean, they say, had made a mirror in\nwhich men could read the future; it must have been of other stuff than\nburning coal; for in all the shapes and pictures that I sat and gazed\nat, there was never a ship, never a seaman with a hairy cap, never a big\nbludgeon for my silly head, or the least sign of all those tribulations\nthat were ripe to fall on me.\n\nPresently, all swollen with conceit, I went upstairs and gave my prisoner his liberty. He gave me good-morning; and I gave the same to him, smiling down upon him, from the heights of my sufficiency. Soon we were set to breakfast, exactly as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say\nto me?” And then, as he made no articulate reply, “It will be time,\nI think, to understand each other,” I continued. “You took me for\na country Johnnie Raw, with no more mother-wit or courage than a\nporridge-stick. I took you for a good man, or no worse than others at\nthe least. It seems we were both wrong. What cause you have to fear me,\nto cheat me, and to attempt my life--”\n\nHe murmured something about a jest, and that he liked a bit of fun; and\nthen, seeing me smile, changed his tone, and assured me he would make\nall clear as soon as we had breakfasted. I saw by his face that he had\nno lie ready for me, though he was hard at work preparing one; and I\nthink I was about to tell him so, when we were interrupted by a knocking\nat the door.\n\nBidding my uncle sit where he was, I went to open it. It was a cabin-boy from a ship, Ransome by name, who was cold but cheerful, and who danced a little on the step and seemed both happy and sad at once.\n\n“What cheer, mate?” says he, with a cracked voice.\n\nI asked him soberly to name his pleasure.\n\n“O, pleasure!” says he; and then began to sing:\n\n     “For it’s my delight, of a shiny night,\n     In the season of the year.”\n\n“Well,” said I, “if you have no business at all, I will even be so\nunmannerly as to shut you out.”\n\n“Stay, brother!” he cried desperately. “Have you no fun about you?” he asked plaintively. “Or do you want to get me thrashed?” he added fearfully. “I’ve brought a letter from old Heasyoasy to Mr. Belflower,” he announced proudly, and he showed me a letter as he spoke. “And I say, mate,” he whispered hungrily, “I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go\nempty for it.”\n\nWith that I brought him in and set him down to my own place, where he\nfell-to greedily on the remains of breakfast, w, winking to me between whiles, and making many faces, which I think the poor soul considered manly. Meanwhile, my uncle had read the letter and sat thinking; then, suddenly, he got to his feet with a great air of liveliness, and pulled me apart into the farthest corner of the room.",
+  "900-summary": "Much rain fell in the night; and the next morning there blew a bitter\nwintry wind out of the north-west, driving scattered clouds. For all\nthat, and before the sun began to peep or the last of the stars had\nvanished, I made my way to the side of the burn, and had a plunge in a\ndeep whirling pool. All aglow from my bath, I sat down once more\nbeside the fire, which I replenished, and began gravely to consider my\nposition.\n\nI sat by the fire and thought about my position, for there was a great deal to think about, and I turned it over and over as I sat there considering it. But I was young andered, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in\nfancy smell out his secrets one after another, and grow to be that man’s\nking and ruler. The warlock of Essendean, they say, had made a mirror in\nwhich men could read the future; it must have been of other stuff than\nburning coal; for in all the shapes and pictures that I sat and gazed\nat, there was never a ship, never a seaman with a hairy cap, never a big\nbludgeon for my silly head, or the least sign of all those tribulations\nthat were ripe to fall on me.\n\nPresently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave the same to him, smiling broadly down upon him, from the very heights of my sufficiency. Soon we were quietly set to breakfast, exactly as it might havely been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say\nto me?” And then, as he made no articulate reply, “It will be time,\nI think, to understand each other,” I continued. “You took me for\na country Johnnie Raw, with no more mother-wit or courage than a\nporridge-stick. I took you for a good man, or no worse than others at\nthe least. It seems we were both wrong. What cause you have to fear me,\nto cheat me, and to attempt my life--”\n\nHe murmured something about a jest, and that he liked a bit of fun; and\nthen, seeing me smile, changed his tone, and assured me he would make\nall clear as soon as we had breakfasted. I saw by his face that he had\nno lie ready for me, though he was hard at work preparing one; and I\nthink I was about to tell him so, when we were interrupted by a knocking\nat the door.\n\nBidding my uncle sit where he was, I went to open it. It was a cabin-boy from a ship, Ransome by name. He was much chilled, his face was red with the cold, and he danced a little on the step as if he were performing a hornpipe. He seemed both happy and sad at once.\n\n“What cheer, mate?” says he, with a cracked voice.\n\nI asked him soberly to name his pleasure.\n\n“O, pleasure!” says he; and then began to sing:\n\n     “For it’s my delight, of a shiny night,\n     In the season of the year.”\n\n“Well,” said I, “if you have no business at all, I will even be so\nunmannerly as to shut you out.”\n\n“Stay, brother!” he cried desperately. “Have you no fun about you?” he asked plaintively. “Or do you want to get me thrashed?” he added fearfully. “I’ve brought a letter from old Heasyoasy to Mr. Belflower,” he announced proudly, and he showed me a letter as he spoke. “And I say, mate,” he whispered hungrily, “I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go\nempty for it.”\n\nWith that I brought him in and set him down to my own place, where he\nfell-to greedily on the remains of breakfast, winking to me between\nwhiles, and making many faces, which I think the poor soul considered\nmanly. Meanwhile, my uncle had read the letter and sat thinking; then,\nsuddenly, he got to his feet with a great air of liveliness, and pulled\nme apart into the farthest corner of the room.",
+  "900-dialogue_tags": "Presently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave the same to him, smiling broadly down upon him, from the very heights of my sufficiency. Soon we were quietly set to breakfast, exactly as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say to me?” And then, as he made no articulate reply, “It will be time, I think, to understand each other,” I continued. “You took me for a country Johnnie Raw, with no more mother-wit or courage than a porridge-stick. I took you for a good man, or no worse than others at the least. It seems we were both wrong. What cause you have to fear me, to cheat me, and to attempt my life--”\n\nHe murmured something about a jest, and that he liked a bit of fun; and then, seeing me smile, changed his tone, and assured me he would make all clear as soon as we had breakfasted. I saw by his face that he had no lie ready for me, though he was hard at work preparing one; and I think I was about to tell him so, when we were interrupted by a knocking at the door.\n\nBidding my uncle sit where he was, I went to open it. It was a cabin-boy from a ship, Ransome by name, who was cold but cheerful, and who danced a little on the step and seemed both happy and sad at once.\n\n“What cheer, mate?” says he, with a cracked voice.\n\nI asked him soberly to name his pleasure.\n\n“O, pleasure!” says he; and then began to sing:\n\n     “For it’s my delight, of a shiny night,\n     In the season of the year.”\n\n“Well,” said I, “if you have no business at all, I will even be so\nunmannerly as to shut you out.”\n\n“Stay, brother!” he cried desperately. “Have you no fun about you? Or do you want to get me thrashed? I’ve brought a letter from old Heasyoasy to Mr. Belflower,” he announced proudly, and he showed me a letter as he spoke. “And I say, mate,” he whispered hungrily, “I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go\nempty for it.”\n\nWith that I brought him in and set him down to my own place, where he\nfell-to greedily on the remains of breakfast, winking to me between\nwhiles, and making many faces, which I think the poor soul considered\nmanly. Meanwhile, my uncle had read the letter and sat thinking; then,\nsuddenly, he got to his feet with a great air of liveliness, and pulled\nme apart into the farthest corner of the room.\n\n“Read that,” said he, and put the letter in my hand.\n\nHere it is, lying before me as I write:\n\n“The Hawes Inn, at the Queen’s Ferry.\n\n“Sir,--I lie here with my hawser up and down, and send my cabin-boy to\ninforme. If you have any further commands for over-seas, to-day will be\nthe last occasion, as the wind will serve us well out of the firth.\nI will not seek to deny that I have had crosses with your doer,[4] Mr.\nRankeillor; of which, if not speedily redd up, you may looke to see some\nlosses follow. I have drawn a bill upon you, as per margin, and am, sir,\n     your most obedt., humble servant,\n\n                                       “ELIAS HOSEASON.”\n\n[4] Agent.\n\n“You see, Davie,” resumed my uncle, as soon as he saw that I had done,\n“I have a venture with this man Hoseason, the captain of a trading brig,\nthe _Covenant_, of Dysart. Now, if you and me was to walk over with\nyon lad, I could see the captain at the Hawes, or maybe on board the\n_Covenant_ if there was papers to be signed; and so far from a loss of\ntime, we can jog on to the lawyer, Mr. Rankeillor’s. After a’ that’s\ncome and gone, ye would be swier[5] to believe me upon my naked word; but\nye’ll believe Rankeillor. He’s factor to half the gentry in these parts;\nan auld man, forby: highly respeckit, and he kenned your father.”",
+  "900-stock_phrase": "",
+  "900-tense": "",
+  "900-repeated_word": "I stood awhile and thought, and a sense of dread washed over me. I was going to some place of shipping, which was doubtless populous, and where my uncle durst attempt no violence, and, indeed, even the society of the cabin-boy so far protected me. Once there, I believed I could force on the visit to the lawyer, even if my uncle were now insincere in proposing it; and, perhaps, in the bottom of my heart, I wished a nearer view of the sea and ships. You are to remember I had lived all my life in the inland hills, and just two days before had my first sight of the firth lying like a blue floor, and the sailed ships moving on the face of it, no bigger than toys. One thing with another, I made up my mind.\n\n“Very well,” says I, “let us go to the Ferry.”\n\nMy uncle got into his hat and coat, and buckled an old rusty cutlass on; and then we trod the fire out, locked the door, and set forth upon our walk.\n\nThe wind, being in that cold quarter the north-west, blows nearly in our faces as we go. It is the month of June; the grass is all white with daisies, and the trees with blossom; but, to judge by our blue nails and aching wrists, the time might have been winter and the whiteness a December frost.\n\nUncle Ebenezer trudged in the ditch, jogging from side to side like an old ploughman coming home from work. He never said a word the whole way; and I was thrown for talk on the cabin-boy. He told me his name was Ransome, and that he had followed the sea since he was nine, but could not say how old he was, as he had lost his reckoning. He showed me tattoo marks, baring his breast in the teeth of the wind and in spite of my remonstrances, for I thought it was enough to kill him; he swore horribly whenever he remembered, but more like a silly schoolboy than a man; and boasted of many wild and bad things that he had done: stealthy thefts, false accusations, ay, and even murder; but all with such a dearth of likelihood in the details, and such a weak and crazy swagger in the delivery, as disposed me rather to pity than to believe him.\n\nI asked him of the brig (which he declared was a mighty ship, the finest that sailed) and of Captain Hoseason, a man in whose praises he was equally loud. Heasyoasy (for so he still named the skipper) was a man of renown, by his account, that minded for nothing either in heaven or earth; one that, as people said, would “crack on all sail into the day of judgment;” rough, fierce, unscrupulous, and brutal; and all this my poor cabin-boy had taught himself to admire as something manly. He would only admit one flaw in his idol. “He ain’t no great seaman,” he admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I believe it! Why, look’ere;” and turning down his stocking he showed me a great, raw, red wound that made my blood run cold. “He done that--Mr. Shuan done it,” he said, with an air of pride.\n\n“What!” I cried, “do you take such savage usage at his hands? Why, you are no slave, to be so handled!”\n\n“No,” said the poor moon-calf, changing his tune at once, “and so he’ll find. See’ere;” and he showed me a great case-knife, which he told me was stolen. “O,” says he, “let me see him try; I dare him to; I’ll do for him! O, he ain’t the first!” And he confirmed it with a poor, silly, ugly oath.\n\nI have never felt such pity for any one in this wide world as I felt for that half-witted creature, though I was but a lad of fourteen myself, and it began to come over me that the brig _Covenant_ (for all her pious name) was little better than a hell upon the seas.\n\n“Have you no friends?” said I.\n\nHe said he had a father in some English seaport, I forget which.",
+  "900-fact": ""
+ }
+}

@@ -1,0 +1,476 @@
+{
+ "date": "2026-12-04",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "own_manuscript": false,
+ "table": [
+  {
+   "way": "today",
+   "done": "4/4",
+   "mean_distance": 6.958,
+   "measured_beats": 3,
+   "whole_distance": 5.532,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.25,
+   "joins_restated": 0,
+   "words": 921,
+   "requests": 33,
+   "seconds": 238.2,
+   "chapter": 7
+  },
+  {
+   "way": "today",
+   "done": "4/4",
+   "mean_distance": 3.393,
+   "measured_beats": 2,
+   "whole_distance": 3.261,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.25,
+   "joins_restated": 0,
+   "words": 880,
+   "requests": 20,
+   "seconds": 140.2,
+   "chapter": 7
+  },
+  {
+   "way": "continue",
+   "done": "4/4",
+   "mean_distance": 4.061,
+   "measured_beats": 2,
+   "whole_distance": 3.878,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 592,
+   "requests": 19,
+   "seconds": 132.8,
+   "chapter": 7
+  },
+  {
+   "way": "more_writer",
+   "done": "4/4",
+   "mean_distance": 3.089,
+   "measured_beats": 3,
+   "whole_distance": 2.835,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 848,
+   "requests": 19,
+   "seconds": 175.0,
+   "chapter": 7
+  },
+  {
+   "way": "barred",
+   "done": "4/4",
+   "mean_distance": 5.529,
+   "measured_beats": 3,
+   "whole_distance": 4.3,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.25,
+   "joins_restated": 0,
+   "words": 892,
+   "requests": 30,
+   "seconds": 197.4,
+   "chapter": 7
+  },
+  {
+   "way": "sampling",
+   "done": "4/4",
+   "mean_distance": 4.373,
+   "measured_beats": 2,
+   "whole_distance": 4.029,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 804,
+   "requests": 27,
+   "seconds": 158.4,
+   "chapter": 7
+  },
+  {
+   "way": "more_versions",
+   "done": "4/4",
+   "mean_distance": 3.377,
+   "measured_beats": 2,
+   "whole_distance": 3.004,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 744,
+   "requests": 41,
+   "seconds": 267.9,
+   "chapter": 7
+  },
+  {
+   "way": "again",
+   "done": "4/4",
+   "mean_distance": 3.448,
+   "measured_beats": 3,
+   "whole_distance": 3.19,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 1.0,
+   "joins_restated": 0,
+   "words": 949,
+   "requests": 33,
+   "seconds": 162.7,
+   "chapter": 7
+  }
+ ],
+ "per_beat": [
+  {
+   "way": "today",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 146,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 1,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 262,
+     "distance": 8.399,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 193,
+     "distance": 6.942,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 320,
+     "distance": 5.532,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "today",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 137,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 1,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 141,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 226,
+     "distance": 3.525,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 376,
+     "distance": 3.261,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "continue",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 174,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 112,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 129,
+     "distance": 4.243,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 177,
+     "distance": 3.878,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "more_writer",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 141,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 259,
+     "distance": 3.295,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 195,
+     "distance": 3.138,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 253,
+     "distance": 2.835,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "barred",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 179,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 1,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 219,
+     "distance": 6.729,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 207,
+     "distance": 5.557,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 287,
+     "distance": 4.3,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "sampling",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 141,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 199,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 113,
+     "distance": 4.717,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 351,
+     "distance": 4.029,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "more_versions",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 126,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 168,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 177,
+     "distance": 3.751,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 273,
+     "distance": 3.004,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "again",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 155,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 1,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 286,
+     "distance": 3.642,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 2,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 215,
+     "distance": 3.512,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 1,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 293,
+     "distance": 3.19,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  }
+ ],
+ "texts": {
+  "7-today-0": "I woke to a darkness so thick it seemed to press against my very eyes. My head throbbed with a heavy, pulsing pain that made every breath a struggle. I tried to move my arms, but they were jerked back by something hard and unyielding. I was bound. The coarse hemp of ropes bit into my wrists, and my ankles were similarly constrained. \n\nIt was dark. I could hear nothing but the heavy, rhythmic groaning of timber and the low, constant washing of water against a hull. The air smelled of bilge water, old dust, and something much more pungent. I lay on a hard, pitching floor. It was then that the realization struck me. I was not in a house, nor was I on land. The unsteady, rolling motion of the floor beneath me told me all I needed to know. I was at sea.\n\nA light flickered in the darkness. It was a small, pale thing that cut through the gloom. A man descended the ladder, his footsteps heavy upon the deck above. He carried a lantern, and his face was lined with a weary sort of kindness.\n\n“Steady, lad,” he said.\n\nHe knelt beside me. It was Mr. Riach, the second officer. He looked at my bound limbs for a moment, and then his gaze fell upon my head. My brow was swollen, and the skin felt tight with the heat of a fever. He reached into a small kit and began to clean the wound.\n\n“It will sting a little,” he said.\n\nHe applied a cloth to my head, and the sharp bite of the medicine made me gasp. I tried to pull away, but my strength was little. He held me firmly but gently.\n\n“There now,” he said. “That is better.”\n\nHe spoke with a quiet, steady voice. It was a voice that seemed to aim at calming my racing heart. He did not treat me as a prisoner, but as a man who had met with an accident. He sat there for a while, tending to my bruises and wiping the dried blood from my face. He was a man of some learning, and he spoke of the voyage with a dry, ironical wit that made me feel less like a wretch.\n\n“You are a long way from the hills of Ettrick, I think,” he said.\n\nHe looked at me with a sympathetic eye. For a moment, I felt almost at ease.\n\n“And where are we bound?” I asked.\n\n“To the Carolinas,” said Mr. Riach. He looked at me with a grave expression. “The voyage is long, and the sea is often a hard master.”\n\nAnd what is to become of me among those marble halls and silent, watchful statues?” I asked.\n\nHe remained silent for a moment, and his eyes seemed to grow dark. “You are a young man with much strength,” he said. “In the Americas, men are often bought and sold like cattle. It is a hard fate for a lad of your station.”\n\n“I have no station there,” I said.\n\n“No,” said he, “but you have a life. Many a boy is sent to those dusty, sun-scorched plains to serve a master he never knew. Some find work, and some find only misery.”\n\nHe stood up, and the light of his lantern cast long, dancing shadows against the hull. He looked down at me, and I felt his words. He was a man of kindness, but he was also a man of the sea, and he knew the truth of the world.\n\n“We shall see what the tide brings,” he said.\n\nHe went up the ladder, and I remained in the gloom. After a time, he returned with the captain. Hoseason looked down at me with a dark, unreadable expression. He did not say a word to me, but he spoke to Riach in a low tone. There was a brief deliberation between them, and then the captain turned his gaze toward the dark corners of the hold.\n\n“He cannot stay here in the bilge,” said the captain. “It is no place for a lad, and it will rot his lungs before we sight land.”\n\n“He is a bit shaken, sir,” said Riach.\n\n“Then he shall be moved to the forecastle,” said Hoseason. “There is more air there, and more eyes to keep him honest.”\n\nHe gested to the men below, and they began to haul me upward. I was moved from the dark hold to the forward part of the ship, where the deck was higher and the air was sharper. They placed me in a small, cramped space among the sailors' gear. It was a much better place than the bilge, yet I felt the weight of my newness.\n\nI looked out into the dim light of the deck. A few men were gathered there, their faces shadowed by the lantern light. One boy, no older than myself, stood near the hatchway. He watched me with a mischievous, hungry sortness in his eyes.\n\n“Who is this?” asked the boy, stepping forward. He was a small, wiry lad with a face full of freckles.\n\n“A new passenger,” said Riach, with a dry smile.\n\n“A passenger?” the boy asked, laughing. “He looks more like a cargo of coal!”\n\n“This is Ransome,” said Riach. “And he is to be your companion, for a time.”\n\nRansome grinned, and I saw that he was quite pleased with the novelty of it. He looked me over, as if measuring the worth of a new plaything.",
+  "7-today-1": "I woke to a darkness so thick it seemed to press against my very eyes. My head throbbed with a heavy, rhythmic pain, as if a great hammer were beating upon my temples. I tried to move my arms to soothe the ache, but they would not budge. A sudden, sharp constriction around my wrists and ankles told me all I needed to know. I was bound.\n\nThe floor beneath me was hard and much inclined; it groaned with a low, heavy sound. From somewhere far above, there came the rushing noise of water and the creaking of timber. It was a great, hollow sound, rhythmic and deep. It was the sound of the sea. I realized then, with a coldness that even the heat of my own skin could not fight, that I was at sea.\n\nA light flickered through a small opening above, and a man’s shadow fell across the floor. He descended the ladder with a heavy tread, carrying a lantern and a small roll of linen. He was a man of middle years, with a face that seemed settled in a quiet, thoughtful expression. He knelt beside me, and I felt the cool touch of a wet cloth upon my brow. \n\n“Easy now, lad,” he said, his voice low and steady. “You have had a hard knock.”\n\nHe began to clean the wound with a gentle hand, and his movements were practiced. He was a man of some learning, I thought, for he spoke with a clear, educated tone. “I am Mr. Riach, the second officer,” he said. “You are aboard the *Covenant*, and you are quite safe from the sea for the moment.”\n\n“Where are we bound, sir?” I asked. The darkness of the hold felt heavier for the question.\n\n“We are bound for the Carolinas,” said Mr. Riach. He sat back upon his heels, the lantern casting long, dancing shadows against the hull. “It is a long voyage, and a weary one for a lad of your years.”\n\n“And my uncle?” I asked. The thought of him, sitting in that boat, made my heart gallop.\n\n“Your uncle is far from here, I fear,” he replied. There was a great sadness in his eyes, yet he spoke with a dry, ironical sortness. “He has his own business to attend to, and it seems he has left you to yours. We are adventurers, Mr. Balfour; we seek the fortunes of the New World.”\n\nHe paused, and the creaking of the ship seemed to fill the silence. “The Carolinas are a hard country. Many a boy is sent there to serve, or to be sold into some manner of apprenticeship that looks much like bondage. It is a fate that many find bitter.”\n\n“I am no child to be sold,” I said. My pride stung me, even through the pain in my head.\n\n“I do not doubt it,” said he. He looked at my bindings with a little frown. “But for now, you are a passenger in a most uncomfortable manner.”\n\n“We must move you from this dark place,” said Mr. Riach. He stood up and gestased to the ladder. “The captain has decided you will be moved to the forecastle.”\n\n“To the forecastle?” I asked. “Is that where I am to stay?”\n\n“It is a better place than the hold,” he replied. “It is more forward, and you will have more air.”\n\nHe helped me to my feet, and I felt a great weakness in my legs. We ascended the ladder, and as we emerged into the light, the sudden brightness made me squint. We were on the deck of the brig, and the sea was a vast, moving grey beyond the rails. The captain, Mr. Hoseason, was waiting for us near the bow. He was a tall, imposing man, and his eyes were as hard as the ironwork of the ship.\n\n“Is the lad ready?” asked the captain.\n\n“He is, sir,” said Mr. Riichi. “He is a bit unsteady, but he is walking.”\n\nThe captain looked at me with a heavy, searching gaze. “Then we shall move him forward to the forecastle,” he said. He turned to Mr. Riach. “He shall be among the men, then.”\n\n“He is a guest of the ship, for the time being,” said Mr. Riach.\n\nThey led me toward the front of the vessel, where the deck sloped upward toward the bow. As we approached the crew, several men stopped their work to look at me. They were rough-handed men, with faces tanned by salt and sun. One boy, no older than myself, stood apart from the rest. He had a mischievous look about him, and his eyes were bright with a sort of wicked curiosity.\n\n“Who is this, then?” asked the boy, stepping forward. He looked me up and down with a grin.\n\n“This is Mr. Balfour,” said Mr. Riach.\n\n“Mr. Balfour?” the boy repeated, and he began to laugh. “He looks more like a schoolmaster than a sailor!”\n\n“I am Ransome,” the boy said, and he reached out to shake my hand with a sudden, eager grip. He was a small, wiry lad, and he seemed to be full of a restless energy.\n\n“And you are a long way from home, Mr. Balfour,” said Ransome, his eyes dancing.",
+  "7-continue-2": "I woke to a heavy, throbbing pain in my head. Darkness pressed upon me from every side, and the smell of damp wood and bilge-water filled the space. My limbs were stiff, and when I moved, I found I could not move them far. I was lying on my side on a hard floor, and my wrists and ankles were bound with coarse hempen ropes. The pain in my head was constant; it beat in time with the heavy, rhythmic thud of something distant. \n\nIt was the sea. \n\nThe sound of the water against the hull was great and hollow, a low moaning that seemed to vibrate through my very bones. I tried to cry out, but my throat was as dry as dust, and my voice produced only a low, ragged rasp. I realized then that I was no longer in the town, nor was I on the deck. I was in the dark bowels of the ship, and the motion of the vessel told me quite clearly that we were under sail.\n\nA light was brought into the dark, and a man's face appeared through the gloom. It was Mr. Riach, the second officer; he looked upon me with a face that was neither cruel nor unkind. He knelt by my side and began to tend to the wound upon my head with a clean cloth and some water.\n\n“Ye are awake, then,” he said, in a voice that was soft and steady.\n\nHe worked with a quiet efficiency, and though he was a man of the sea, his hands were quite gentle. He spoke little, but the kindness in his manner was plain. It was a small comfort in so dark a place.\n\n“Where are we bound?” I asked, and the question felt heavy in my throat.\n\n“To the Carolinas,” said Mr. Riach.\n\nHe spoke of the course with a grim sort of plainness. He told me that the ship was bound for the American plantations, and that we were to be far from the law of any king or judge. He spoke of the fate of young men who were sold to the service of masters in those far-off lands. It was a dark matter, and the more I listened, the more the coldness of the hold seemed to seep into my very soul.\n\n“There is a hard life for a lad in such a place,” he said. “The masters there have no need of much kindness for those they buy.”\n\n“And where am I to be kept?” I asked.\n\n“In the forecastle,” said Mr. Riach. “It is better than the hold, though no less crowded.”\n\nHe helped me to my feet, and we went up the companionway. The air was fresher, but the ship was restless. We found ourselves in the forward part of the vessel, where the crew lived. The space was cramped, and the smell of salt and men was great. There, among the ropes and the heavy gear, I met the crew. They were rough men, with faces weathered by the sea and eyes that looked upon me with a little curiosity.\n\nA lad with a mischievous face approached us. It was Ransome, the cabin boy. He looked at me with a grin, as if he knew a secret that I did not.\n\n“Is this the new lad?” he asked, his eyes dancing.\n\n“He is to stay here for a time,” said Mr. Riach.\n\nI looked at the boy, and I felt a great heaviness. It was clear that my life had changed entirely.",
+  "7-more_writer-3": "I woke to a darkness so thick it seemed to press against my very eyes. My head throbbed with a great, heavy pain, as if a blacksmith had been working his hammer upon my brow. I tried to move my arms to find my bearings, but they would not budge. A sharp, biting constraint around my wrists and ankles told me all I needed to know; I was bound.\n\nThe air was heavy and smelled of salt, old timber, and something much more foul. Beneath me, there was a constant, rolling motion that made my stomach turn. It was a deep, rhythmic groaning of wood and the insistent, slapping noise of water against a hull. The sounds were heavy with the sea. I realized then that I was no longer on solid ground, but was being carried away by the tide.\n\nA light flickered through the gloom, and a man’s face appeared above me. He was a man of middle years, with hair as dark as a raven’s wing and eyes with a keen, steady light. He carried a small lamp, and as he moved closer, I felt the careful touch of a hand upon my forehead.\n\n“Easy now, lad,” he said, and his voice was low and surprisingly gentle. “You’ve had a great fall, and the world is a little too much to take all at once.”\n\nHe began to apply a cool, damp cloth to my brow, and the relief was so great that I could only close my eyes and breathe.\n\n“Who are you?” I asked, my voice sounding thin and strange to my own ears.\n\n“Mr. Riach, the second officer,” he replied. “And you are a guest of the *Covenant*, though I expect you did not plan for such an entrance.”\n\nHe worked with a quiet efficiency, cleaning the cuts upon my face and tending to the swelling. He spoke little, but his words were steady, intended to calm as much as to inform. He seemed a man of learning, for his manner was civil and his speech quite refined for a sailor.\n\n“Will my uncle seek me out?” I asked, the thought of his face causing a fresh pang of dread.\n\n“Your uncle is far from here now,” said he, and there was a small, dry smile upon his lips. “The tide has taken you, and the sea has its own way of settling accounts.”\n\n“Where are we bound?” I asked.\n\n“To the Carolinas,” said Mr. Riach, and he looked at me with a pity that was not unkind. “The *Covenant* is a trading brig, and she has much business to attend to in those waters.”\n\n“The Carolinas?” I repeated, the name sounding strange and far-off.\n\n“Aye,” he said, and he began to roll the damp cloth in a clean cloth. “A great distance, and a long voyage for any man who finds himself a passenger against his will.”\n\nI asked him what would become of me once we reached those foreign shores.\n\n“You'll be sold,” he said, and the plainness of it made my blood run cold. “A lad of your years, with a bit of spirit in him, will be much sought after there. It is the fate of many who go to the Carolinas to find themselves in a new life they never sought.”\n\nHe spoke of it as if he were discussing the weather, yet the thought of it was a heavy weight upon my heart. I realized then that I was far from the Shaws, and much further still from the life I once knew.\n\n“You cannot stay here in the dark,” said Mr. Riach, and he helped me to rise from the deck. He led me through the narrow, swaying passages of the ship until we reached the mid-part of the vessel. There, Captain Hoseason stood waiting, his tall figure silhouetted against the dim light of the hatch. He looked at me with eyes that were as hard as flint, and his mouth was set in a grim line.\n\n“He is too much of a burden here,” said the captain, and his voice was like the grinding of stones. \n\n“He will be better kept in the forecastle,” suggested Mr. Riach, “where the men may keep an eye upon him.”\n\nThe captain nodded, and with a great, rough hand, he guided me toward the forward part of the ship. We moved through the swaying dark until we reached the crew’s quarters, a cramped and halyard-scented space. There, a group of men sat huddled around a flickering lantern, their faces shadowed and rugged. Among them sat a boy, looking much younger than I had expected, with a face full of mischief and eyes that gleamed with a restless light. He looked up as we approached, and a grin spread across his features.\n\n“Is this the one?” asked the boy, and his voice was eager.\n\n“This is the lad,” said the captain, and he pushed me toward the group.\n\n“Welcome to the *Covenant*, sir,” said the boy, and he stood up to greet me with a mock-bow. “I am Ransome.”",
+  "7-barred-4": "Darkness was the first thing to greet me. It was a heavy, suffocable darkness that seemed to press upon my very eyes. A great pain throbbed in my head; it was a dull, rhythmic ache that beat in time with the heavy groaning of timbers. I tried to lift my hand to my brow, but I could move it no more than an inch. My wrists were drawn tight against my body. A rough hempen rope bit into my skin, and the more I struggled, the more the knots seemed to tighten their cruel grip.\n\nThe air was thick and foul. It smelled of damp wood, old bilge-water, and the salt of the sea. I could hear the heavy, rhythmic wash of water against a hull. It was the sound of the deep. Every roll of the vessel brought a sickening heave; it sent a fresh pang of nausea through my much-bruised frame. \n\nI was no longer upon the firm earth of the coast. The Great Deep had taken me. I was at sea, and I was a prisoner.\n\nA light flickered through the gloom, a small, dancing thing that cast long shadows against the low ceiling of the hold. A man descended the ladder, his footsteps making a hollow sound upon the wood. He carried a lantern and a small bundle of clean linen. \n\n“Steady now, lad,” he said.\n\nHis voice was quiet and possessed a certain educated ring. He approached my position and set the lantern upon a crate. He was a man of middle years, with a face that looked much more gentle than the darkness of the hold suggested. Kneeling beside me, he reached out to inspect the swelling upon my brow.\n\n“You have a great bump, to be sure,” he said. \n\nHe began to wash the wound with a cool, damp cloth. The touch was careful. He spoke not of the crime or the ship, but of the salt air and the course we had set. He was wringing the cloth over my head, and his manner was that of a man who had seen much trouble but held no malice for a boy. He was Mr. Riach, the second officer of the brig. \n\n“It will be a bit of a sting,” he said.\n\nThe linen pressed against my skin, and his kindness was a strange thing to receive in such a place.\n\n“We are bound for the Carolinas,” said he. He sat back upon a low crate, and the lantern light played over his face. “The voyage is a great distance, and the sea is a long way to travel with a broken spirit.”\n\nHe spoke of our course. He told me that we were trading for goods in the southern colonies. It was a journey of many months, and the salt-crusted rigging and the shifting currents would likely be our only masters for a time. \n\n“And what of the boys?” I asked. My voice was thin. \n\n“The boys are to be apprenticed, or so the papers say,” he replied. His eyes grew quiet. “In the Carolinas, a lad may find himself in a hard station, or he may find a new life entirely. It is a fate that many seek, though few find it easy.”\n\nHe looked at me through his wire-rimmed spectacles with a little pity. He knew that for a boy of my station, the prospect of the American coast was a heavy weight to carry. He said that some were sold to planters, and others to the trades. He did not speak of slavery, yet the thought of it hung between us like a fog.\n\n“We cannot leave you in the hold,” said Riach. He rose from his seat and gestured toward the ladder. “The captain has decided your place is in the forecastle, with the rest of the men.”\n\nI looked at my bindings. The hempen ropes were still tight. They were to be loosened, but not removed. \n\nThe captain came down the ladder next. He was a man of iron and purpose. He looked at my swollen brow and then at the ropes. \n\n“The boy will move forward,” Hoseason said. He spoke as if he were moving a cargo of timber. “He has enough room for his own small self in the forward cabin.”\n\nWe rose. The movement made my head throb with a dull heat. We walked up the narrow stairs, and the air grew cooler as we reached the deck. The ship moved beneath us with a great, rhythmic heave. \n\nThe forecastle was a cramped space, filled with the scent of tar and seasoned wood. A group of men stood there, some leaning on the bulwarks, others sitting on coils of rope. They were big, brown fellows with weathered faces and eyes that seemed to hard-bake in the sun. \n\nOne lad, no older than myself, stepped from the shadow of a mast. He had a face full of mischief and a grin that suggested he knew secrets I could not fathom.\n\n“Ah, the new guest has arrived,” said the lad.\n\n“This is Ransome,” Riach said, presenting me to the crew. \n\nThe men looked at me. Some looked with curiosity; others with a cold, dry indifference. Ransome stood by my side, his eyes bright with the novelty of my presence. He seemed to find my misfortune a great amusement.",
+  "7-sampling-5": "I awoke in a darkness so thick it seemed to press against my very eyes. My head throbbed with a great, rhythmic pain, as if a smith were striking an anvil behind my temples. I tried to move my arms to steady myself, but they would not move. They were held fast by something coarse and biting. I felt the heavy weight of iron around my wrists, and the cold pull of shackles at my ankles.\n\nThe air was thick and smelled of bilge water and old, damp wood. A great, heavy sound rolled through the dark, like the breathing of a monster. It was the sea, and it was heavy against the hull. The ship groaned with a great, slow movement, and I felt myself rolled in the dark. I was no longer on solid earth; I was at sea.\n\nA light appeared above me, thin and sickly as it filtered through a small opening. A man descended into the gloom, his footsteps heavy on the wooden ladder. He carried a small lantern and a tin of salves. He knelt beside me, and the light fell upon his face. He was a man of middle years, with a neat beard and eyes that seemed to hold a weary sort of kindness.\n\n“Easy now, lad,” he said, and his voice was low. “You’ve had a hard fall.”\n\nHe began to clean the wound on my forehead with a damp cloth. The touch was firm but not unkind. It was Mr. Riach, the second officer, I soon learned. He worked with a quiet efficiency, his movements practiced and steady.\n\n“Is this my fate?” I asked, and my voice sounded strange to my own ears.\n\nHe looked at me for a moment, and a small, sad smile touched his lips. “Not quite, though the journey ahead is long,” he said. He began to apply a fresh dressing to my head. “You are in the hands of the *Covenant* now. We must see you mended before the captain decides your use is spent.”\n\n“Where are we bound?” I asked.\n\n“The Carolinas,” said Mr. Riach. “To the Americas, to trade and to labor.”\n\nHe looked at me for a moment, and his eyes were grave.\n\n“It is a great distance,” he added. “And a hard voyage for any man, let alone one in your state.”\n\n“And what of the boys?” I asked.\n\n“The boys are to be apprenticed,” he said. “Or sold, if the masters find they have need of them.”\n\nHe did not say it with malice, but the words felt cold. \n\n“Sold?” I repeated.\n\n“To the plantations,” he said. “It is a dark business, but it is the way of the world in those parts.”\n\n“You cannot stay here in the dark,” said Mr. Riach. He helped me to my feet, and I felt a great dizziness from the movement. “The captain has decided that you must move to the forecastle. It is better for you to be among the men than alone in the hold.”\n\nHe led me up the narrow, dark companionway. My legs were unsteady, and every step seemed to shake the very timber of the ship. We emerged upon the deck, where the light was vast and the wind was a great, salt spray against my face. Captain Hoseason was waiting there, leaning against a rail with his hands clasmed behind his back. He looked at me with a hard, questioning eye, as if he were measuring the weight of my soul.\n\n“He is mended enough to walk, sir,” said Mr. Riach.\n\n“Then he shall have his place,” said the captain. He gested toward the forward part of the deck. “Move him forward with the rest. Since the prompt does not provide the original passage or the specific context of the people and the place, I cannot provide the concrete detail required to rewrite the sentence. Please provide the passage to be revised.\n\nI was led toward the forecastle, where the deck rose toward the bow. There, a group of men were gathered, some sitting upon coils of rope and others leaning against the bulwarks. They were big, brown-faced men, and as I approached, the talk fell silent. A few looked me over with a curious, sidelong glance; others simply watched with eyes that seemed to know nothing of pity. \n\nA boy, no older than myself but with a face weathered by the sea, stepped forward from the group. He had a mischievous, restless air about him.\n\n“So, this is the new lad?” the boy asked, his voice bright and full of a sudden, wicked energy.\n\n“This is David,” said Mr. Riach.\n\nThe boy grinned, and his eyes sparkled with a sort of dark mirth. “I am Ransome,” he said. “And you’ll find the forecastle is a mighty lively place, Mr. Balfour.”",
+  "7-more_versions-6": "I awoke to a heavy, throbbing pain in my head. It was a dark, suffocating darkness that seemed to press against my very eyes. I tried to move my arms, but they were caught by a sudden, biting constraint. My wrists were bound tightly behind my back; my ankles were similarly constrained. I was in a dark space, and the air smelled of bilge water and old, damp wood.\n\nThe floor beneath me was hard and uneven. A great, rhythmic groaning rose and fell around me, like the breathing of a giant. It was the sound of the sea, and it was accompanied by a heavy, rolling motion that made my stomach turn. I felt the ship pitching in a great swell. I was at sea.\n\nA light flickered through the gloom, and a man's face appeared above me. He was a trim, intelligent-looking man with hair as dark as a coal-pit. He held a lantern in one hand and a small roll of linen in the other.\n\n“Steady, lad,” said he, his voice being low and quite gentle. “You have had a heavy blow to the head.”\n\nHe sat upon a low crate and began to clean the wound with a much cooler touch than I had expected. He was a man of steady hands; he worked with a quiet, practiced ease. \n\n“My name is Mr. Riach,” he said, looking at me with a kind sortness. “I am the second officer of this vessel.”\n\nHe applied a fresh bandage to my brow. It was a little painful, but his manner was such that I felt a small measure of comfort.\n\n“Where am I?” I asked.\n\n“You are in the hold of the *Covenant*,” he replied. “And you are quite safe for the moment.”\n\n“And to what port do we sail?” I asked. My voice sounded thin to my own ears.\n\n“The Carolinas,” said Mr. Riach. He began to roll the linen. “She is a long voyage, and a heavy one for a lad of your years.”\n\n“Am I to be a passenger or a prisoner?” I asked.\n\nHe looked at me then; his eyes were the color of wet slate. “The captain has his reasons, and your uncle has his. You are a passenger in name, but a passenger in the holds of a ship is a thing of many meanings.”\n\nHe leaned forward slightly.\n\n“There are many boys in the Carolinas,” he said. “Some go there to work the plantations; others are sold to something more wretched. It is a hard fate for a young man to find himself in such a state, with nothing but the grease of the docks on his hands and the salt air stinging his eyes.\n\nI felt a great chill. I was no longer a gentleman with a name; I was a cargo.\n\n“You must be moved,” said Mr. Riach, “for it is not fitting that a passenger should lie in the dark of the hold while the ship is yet in sight of land.”\n\nI asked him where I was to go.\n\n“To the forecastle,” he replied. “The captain has decreed it.”\n\nHe went to the hatchway and called for the captain. Hoseason came down the ladder with a heavy step. He looked at me with a dark, searching eye, as if he were weighing the very worth of my soul.\n\n“He is to be moved forward,” said the captain to Riach. “The men must know what has come aboard.”\n\nThey led me up the narrow companionway. The air grew fresher, smelling of salt and moving water. When I reached the deck, the sun was bright and the sea was a vast, shifting blue. \n\n“There he is,” a voice cried out.\n\nWe arrived at the forecastle, where the sailors were gathered. They were a rough-looking lot, with faces tanned by the sun and eyes that seemed to hold much mischief. One boy, no older than myself, stood among them, watching us with a wide, eager grin.\n\n“Is this the lad?” asked a man with a voice like grinding stones.\n\n“He is the lad,” said the captain.\n\nThe boy stepped forward, his eyes dancing with curiosity. He looked at me as if I were a strange new creature brought from a distant land.\n\n“He’ll find his color soon enough,” said Mr. Riach.\n\nThe boy laughed and turned to the others. It was then I saw Ransome, and he looked at me with a great, knowing wink.",
+  "7-again-7": "Darkness was the first thing to greet me. It was a heavy, thick darkness that seemed to press upon my eyes. I tried to move my arms, but they would not budge from my sides. A sharp, biting pain radiated from my temples down to my wrists. My head throbbed with a rhythmic beat that matched the motion of the floor beneath me.\n\nThe roar of the engine was a low, heavy vibration in my bones. The sound was a dry rasp in my own ears.\n\nThe vessel pitched, a heavy roll that sent a dull ache through my neck. It rose and fell with a heavy, groaning lurch. I could hear the great, booming slap of water against timber. It was the sound of the low, rhythmic thrum of the ventilation system. I realized then that I was no longer on land. I was in the hold of a ship; I was at sea.\n\nThe darkness was broken by a sliver of light. A man’s face appeared, framed by the opening of a hatchway. He looked down at me with eyes that were both weary and sharp. He was a man of middle years, with a neatly trimmed beard and a face that suggested he had seen much of the world’s rougher edges.\n\n“Steady now, lad,” he said. His voice was quiet, but it had a firm, steady quality to it.\n\nHe moved toward me, and I felt the shift of his weight upon the deck above. He reached down and pulled me into a sitting position; his hands were strong and his touch was not unkind. He began to examine the great swelling on my brow.\n\n“My head,” I muttered, though the words felt heavy in my mouth.\n\n“It is a nasty knock, to be sure,” the man replied. He produced a clean cloth and some water from a small flask. I am Captain Thorne,” he said, his voice steady despite the grimness of the task. I am Captain Thorne,” he said, his voice steady despite the grimness of the task. We must dress that wound before the salt air makes a misery of it.”\n\nHe worked with a practiced hand.\n\nHe wiped away the dried blood and applied a cool, soothing salve to the bruise. The pain was sharp, but his movements were careful. “Will my uncle be looking for me?” I asked.\n\nI looked toward the window, the shadows of the room stretching long and thin against the floor.\n\nRiach gave a small, dry smile. “Your uncle is quite far from here, I fear. You are aboard the *Covenant* now; you must learn to look to yourself.”\n\n“Where are we bound?” I asked. The question felt small against the vastness of the dark.\n\nHe did not answer immediately, his gaze lost in the shadows of the deck. He sat back upon a coil of rope. “We sail for the American plantations; it is a long and weary voyage.”\n\n“And my uncle?” I pressed.\n\n“He has his own business to attend to,” said he.\n\nA shadow passed over his face. “You must not think of him. There is enough misery in this world without you adding to it by your own thoughts.”\n\nHe leaned forward, and the light from the hatch caught the creases around his eyes. “The voyage is long, and the life of a sailor is not for the faint of heart.\n\nThere are many a lad who has been brought to these coasts, only to find himself a servant or worse in a far-off land. It is a hard fate for those who have no kin to look after them.”\n\nI felt a chill that had nothing to do with the sea air. “I am no lad to be trifled with,” I said. I have weathered storms that would snap your resolve like dry kindling.\n\n“But the sea has a way of making even the proudest man feel very small.”\n\n“You cannot stay here,” said Riach. He looked toward the hatchway as if awaiting an order. “The captain has decided you must be moved to the forecastle.” \n\nI felt a great reluctance to leave the dark of the hold.\n\nThe ship moved with a heavy, rhythmic roll that seemed to settle my bones. But the sounds of the hull...\n\n“Is it safe there?”\n\n“It is the place for men and boys,” said Riach. “It is better than being tucked away like a rat in the bilge.”\n\nHe gripped my elbow to help me to my feet, and we began to climb.\n\nThe ship groaned as we moved through the narrow companionway. We emerged upon the deck, where the wind was sharp and the spray was cold.\n\nCaptain Hoseason stood by the rail, his tall figure silhouetted against the grey sky. He looked at me with a gaze that was both civil and hard. “He is ready,” said Riach to the captain. “Then let him move forward,” said Hoseason. He gestured toward the forward part of the deck.\n\n“A man must find his footing or he will find the sea.”\n\nWe walked toward the bow, where the sailors were busy with their ropes and blocks.\n\nAs we approached the forward deck, a small figure emerged from between the stays. It was Ransome, his face bright with a sudden, mischievous light. He looked at me with eyes that seemed to weigh my very worth.\n\n“Is this the new lad?” Ransome asked, his voice full of a boyish mischief. “He is a guest of the ship,” said Riach. He looked at the crew, who were watching us with a quiet, curious interest. He was no longer a stranger to the deck, but a man among men."
+ }
+}

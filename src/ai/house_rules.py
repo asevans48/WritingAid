@@ -25,7 +25,7 @@ from typing import Any, Callable, List, Optional, Tuple
 from src.ai import model_tier
 
 WRITING = ("chat", "writer", "rephrase", "long_form", "passage")
-JUDGING = ("critique", "tests", "passage")
+JUDGING = ("critique", "tests", "passage", "revise_talk")
 
 
 @dataclass
@@ -86,8 +86,8 @@ RULES: List[Rule] = [
          "details, or a reader's name, in a reply, a search or anything written for "
          "export."),
     Rule("kind_words", ("*",), "", "", _kind_words),
-    Rule("spelling", WRITING, "", "", _spelling),
-    Rule("do_not_write", WRITING, "", "", _do_not_write),
+    Rule("spelling", WRITING + ("revise",), "", "", _spelling),
+    Rule("do_not_write", WRITING + ("revise",), "", "", _do_not_write),
     Rule("quote_exactly", JUDGING + ("chat",),
          "Quote the manuscript word for word, or not at all.",
          "When you quote the manuscript, quote it word for word and say which chapter; "
@@ -138,10 +138,45 @@ RULES: List[Rule] = [
          "Keep every fact, place, time and object as the chapter so far has them.",
          "Keep every fact, place, time and object as the chapter so far has them: who is "
          "present, who has gone, what each person knows and holds."),
-    Rule("the_writers_voice", WRITING,
+    Rule("the_writers_voice", WRITING + ("revise",),
          "Keep the writer's voice, tense and point of view.",
          "Keep the writer's voice, tense and point of view; match the Prose Profile's "
          "targets; never lecture the writer about their own style unless asked."),
+]
+
+# A.31 (4 Dec): a chapter revised from its critique, passage by passage.
+RULES += [
+    Rule("change_what_the_note_asks", ("revise",),
+         "Mend what the notes name and nothing else. A sentence no note touches comes back "
+         "word for word.",
+         "Mend what the notes name and nothing else. Every sentence no note touches comes "
+         "back word for word, punctuation included; do not polish, tighten or modernise it."),
+    Rule("keep_what_happens", ("revise",),
+         "Keep every event, fact, name, object and outcome, in the same order.",
+         "No event, fact, name, object, order of events or outcome changes unless a note "
+         "says so in the writer's words."),
+    Rule("nothing_invented", ("revise",),
+         "Add no new person, place, thing or fact. If a note cannot be met without one, "
+         "answer {\"cannot\": \"why\"}.",
+         "Add no new person, place, thing or fact. If a note cannot be met without one, "
+         "answer only {\"cannot\": \"why\"} and change nothing."),
+    Rule("the_writers_lines", ("revise",),
+         "A line marked as the writer's own stays word for word.",
+         "A line marked as the writer's own stays word for word, even when a note is about "
+         "its paragraph."),
+    Rule("no_larger_than_needed", ("revise",),
+         "Stay within a third of the passage's length unless a note asks for a cut.",
+         "Keep the passage within a third of its length, longer or shorter, unless a note "
+         "asks for a cut or for more."),
+    Rule("it_flows", ("revise",),
+         "The passage must read on from the text before it and into the text after it. You "
+         "may change the sentence next to a mend to make the join read naturally; never the "
+         "text outside the passage.",
+         "The passage must read as one piece with what comes before and after it: its first "
+         "sentence follows from the one before it, its last leads into the one after, and "
+         "nothing refers to something a change removed. To make a join read naturally you may "
+         "change the sentence next to a mend, inside the passage; never ask for the text "
+         "outside the passage to change."),
 ]
 
 #: Rules the app also checks in code, after the reply.

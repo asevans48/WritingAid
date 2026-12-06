@@ -751,6 +751,8 @@ class Report:
     passed: List[str] = field(default_factory=list)
     flat_left: List[Tuple[int, str]] = field(default_factory=list)
     requests: int = 0
+    continued: int = 0                  # A.38: continuations of cut beats
+    cut_back: int = 0
 
     @property
     def text(self) -> str:
@@ -763,6 +765,18 @@ class Report:
         n = len(self.text.split())
         lines = [f"Written: {n:,} words, {len(self.done)} of {self.beats} beats."
                  + (" Stopped before the end, as you asked." if self.stopped else "")]
+        if not self.stopped and len(self.done) < self.beats:      # A.38: never called done
+            have = {d.index for d in self.done}
+            missing = [str(k + 1) for k in range(self.beats) if k not in have]
+            lines.append(f"Not finished: beat{'s' if len(missing) > 1 else ''} "
+                         + ", ".join(missing) + " not written yet. Go on writing to finish it.")
+        if self.continued:
+            lines.append(f"The model stopped at its limit {self.continued} "
+                         f"time{'s' if self.continued != 1 else ''}; each beat was carried on "
+                         "from where it stopped.")
+        if self.cut_back:
+            lines.append(f"{self.cut_back} beat{'s' if self.cut_back != 1 else ''} still ran "
+                         "past the model's limit and end at the last whole sentence.")
         r = self.voice_ready
         if self.voice is not None:
             from src.ai import draft_voice as dv
@@ -829,15 +843,18 @@ class Engine:
                  book: Any = None, tier: str = "mid", local: bool = False,
                  piece: Optional[str] = None, versions: Optional[int] = None,
                  choose: Any = None, progress: Any = None, should_stop: Any = None,
-                 keep: Any = None, brief: Any = None, own: Any = None, lex: Any = None):
-        from src.ai import draft_voice as dv
+                 keep: Any = None, brief: Any = None, own: Any = None, lex: Any = None,
+                 way: Any = None, barred: Sequence[str] = ()):
+        from src.ai import draft_voice as dv, draft_way
         from src.ai.draft_brief import brief_for
         self.project, self.chapter, self.session = project, chapter, session
         self.llm, self.book, self.tier, self.local = llm, book, tier or "mid", local
         self.choose = choose
         self.app_chooses = choose is None
         self.piece = piece or ("beat" if not self.app_chooses else PIECE.get(self.tier, "beat"))
-        self.n_versions = versions or VERSIONS["local" if local else "server"]
+        self.way = way or draft_way.for_tier(tier or "mid")          # A.40: how this tier writes
+        self.n_versions = self.way.versions or versions or VERSIONS["local" if local else "server"]
+        self.barred: List[str] = list(barred)
         self.progress = progress or (lambda _m: None)
         self.should_stop = should_stop or (lambda: False)
         self.keep = keep or (lambda: None)
@@ -846,6 +863,8 @@ class Engine:
         self.lex = lex if lex is not None else dv.lexicon(self.own, project)
         self.beats: List[Dict[str, Any]] = list((session.outline or {}).get("beats") or [])
         self.requests = 0
+        self.continued = 0                  # A.38: continuations of cut beats
+        self.cut_back = 0                   # beats still cut, kept to their last whole sentence
         self.prompts: List[str] = []
         from src.ai.draft_running import Running
         self.running = (Running.from_dict(session.running) if (session.running or {}).get("done")
@@ -871,15 +890,57 @@ class Engine:
         system = draft_prompts.system(job, self.tier, self.project, task="long_form")
         self.prompts.append(prompt)
         self.requests += 1
+        from src.ai import model_room                       # A.38: sized to the model, never cut
+        max_tokens = model_room.fit(self.llm, prompt, system, max_tokens)
+        prose = model_room.writing_prose(self.llm) if job == "draft.beat" else None
+        if prose is not None:
+            prose.__enter__()
         try:
-            raw = self.llm.generate_text(prompt, system_prompt=system, temperature=temperature,
-                                         max_tokens=max_tokens) or ""
+            if job == "draft.beat" and self.way.name != "today":     # A.40
+                from src.ai import draft_ask
+                if self.way.barred and self.barred:
+                    prompt = prompt + draft_ask.barred_note(self.barred)
+                prior = self._redact(draft_ask.prior_pages(self.own.text, self.running.text)) \
+                    if self.way.frame == "continue" else ""
+                raw, _sent = draft_ask.ask(self.llm, prompt, system, self.way, prior=prior,
+                                           temperature=temperature, max_tokens=max_tokens)
+                raw = raw or ""
+            else:
+                raw = self.llm.generate_text(prompt, system_prompt=system,
+                                             temperature=temperature,
+                                             max_tokens=max_tokens) or ""
         except Exception as e:                              # noqa: BLE001
             print(f"[draft engine] {job}: {e}")
             return ""
+        finally:
+            if prose is not None:
+                prose.__exit__(None, None, None)
         if raw.startswith("Error generating text:"):
             return ""
+        if job == "draft.beat" and model_room.cut(raw, model_room.finish_of(self.llm), max_tokens):
+            with model_room.writing_prose(self.llm):
+                raw, rounds, still = model_room.carry_on(
+                    self.llm, prompt, system, raw, temperature=temperature,
+                    max_tokens=max_tokens, finish=model_room.finish_of(self.llm))
+            self.requests += rounds
+            self.continued += rounds
+            if still:
+                self.cut_back += 1
         return strip_meta_tokens(raw).strip()
+
+    def _judge_copy(self, v: "Version") -> None:
+        """A.40: a version that copies eight words or more of the writer's
+        text is quoting, not closer: ranked after every one that does not.
+        One holding barred words is ranked a little lower."""
+        from src.ai import draft_ask
+        runs = draft_ask.copied(v.text, self.own.text)
+        if runs:
+            v.failed.append("copied: " + runs[0][:80])
+            v.distance = (v.distance if v.distance == v.distance else 2.0) + 10.0
+        if self.way.barred and self.barred:
+            hits = draft_ask.barred_hits(v.text, self.barred)
+            if hits and v.distance == v.distance:
+                v.distance += 0.05 * hits
 
     def _beat(self, i: int) -> Any:
         from src.ai.draft_checks import Beat
@@ -905,7 +966,7 @@ class Engine:
         from src.ai import draft_ideas, draft_voice as dv
         first = self.beats[group[0]]
         people = sorted({p for k in group for p in self.beats[k].get("people") or []})
-        room = {"small": 3000, "mid": 6000}.get(self.tier, 10000)
+        room = {"small": 3000, "mid": 6000}.get(self.tier, 10000) * max(1, self.way.examples)
         parts = [dv.voice_brief(self.project, self.chapter, self.tier, room,
                                 pov=_s((self.session.answers_by_key() or {}).get("pov"))
                                 or _s(getattr(self.brief.planning, "pov_character", "")),
@@ -1043,7 +1104,8 @@ class Engine:
         for n in range(self.n_versions):
             if self.should_stop():
                 break
-            temp = TEMPERATURES[n % len(TEMPERATURES)]
+            temps = self.way.temps or TEMPERATURES
+            temp = temps[n % len(temps)]
             prompt = self.request(group, skip=n)
             words = sum(int(self.beats[k].get("words") or 400) for k in group)
             raw = self._ask(prompt, "draft.beat", temp, max(900, int(words * 3)))
@@ -1062,6 +1124,7 @@ class Engine:
                     continue
                 v = Version(text, self.check(k, text), self._distance(text), temp, n,
                             request=prompt_k)
+                self._judge_copy(v)                                         # A.40
                 out[k].append(self.revise(k, v))
         return out
 
@@ -1113,12 +1176,23 @@ class Engine:
                 sharpened = 0
                 if self.app_chooses:
                     text, sharpened = self.sharpen(k, text)
+                if self.app_chooses and self.way.again:                    # A.40
+                    from src.ai import draft_ask, draft_prompts
+                    system = draft_prompts.system("draft.beat", self.tier, self.project,
+                                                  task="long_form")
+                    text, asked = draft_ask.write_again(self.llm, text, self.own.text, system,
+                                                        barred=self.barred)
+                    self.requests += asked
                 start = min(vs, key=lambda v: v.rank())
                 if how != "app":
                     draft_habits.record(self.project, self.chapter.id, self.beats[k].get("text", ""),
                                         start.text, text)
                 left = self.check(k, text)
                 self.running.after(k, self.beats, text, self.names)
+                if self.way.barred:                                        # A.40
+                    from src.ai import draft_ask
+                    found = draft_ask.overused(self.running.text, self.own.text, self.names)
+                    self.barred = list(dict.fromkeys(list(self.barred) + found))[:30]
                 self.session.running = self.running.as_dict()
                 old = next((d for d in self.session.drafts if d.get("beat") == k), {})
                 rec = {x: y for x, y in old.items() if x != "editing"}   # the window's provenance
@@ -1140,6 +1214,7 @@ class Engine:
                 continue
             break
         rep.requests = self.requests
+        rep.continued, rep.cut_back = self.continued, self.cut_back
         if not rep.stopped and len(rep.done) == len(self.beats):
             self.chapter_pass(rep)
             self.session.go_to("review")

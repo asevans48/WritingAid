@@ -1239,6 +1239,7 @@ class ChapterEditor(QWidget):
         self.editor.setPlainText(self.chapter.content)
         from src.ui import source_links_ui; source_links_ui.attach(self)   # F.7: links follow the text
         from src.ui import transcript_ui; transcript_ui.attach(self)   # G.8: a transcript's ear checks
+        from src.ui import revise_review; revise_review.attach_editor(self)   # A.30: open changes drawn
         # Load chapter planning data (separate from content)
         planning_data = {
             'outline': self.chapter.planning.outline or self.chapter.plan,  # Fall back to legacy plan
@@ -2122,6 +2123,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
             # Insert sbs_container before the bottom toolbar (at index 2, after toolbar + title)
             # The layout is: toolbar(0), title_layout(1), editor_container(2), bottom_toolbar(3)
             editor_widget.layout().insertWidget(2, self._sbs_container)
+        from src.ui import revise_review; revise_review.dress(self, reference_revision_number)   # A.30: an AI draft's review
 
     def _toggle_reference_editable(self):
         """Toggle the older draft pane between read-only and editable."""
@@ -2224,6 +2226,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
             return
 
         self._side_by_side_mode = False
+        from src.ui import revise_review; revise_review.closing(self)   # A.30: the AI draft's words kept
 
         # Reparent editor + margin back to their original container
         if hasattr(self, '_sbs_original_editor_layout') and self._sbs_original_editor_layout:
@@ -2826,6 +2829,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         self.chapter.content = new_content
         self.chapter.word_count = len(new_content.split()) if new_content else 0
         from src.ui import source_links_ui; source_links_ui.settle(self)   # F.7: links take their words
+        from src.ui import revise_review; revise_review.settle(self)   # A.30: a revision's changes follow
 
         # Save planning data (separate from content)
         from src.ui import planner_outline; planner_outline.flush(self.planner_widget)   # D.17

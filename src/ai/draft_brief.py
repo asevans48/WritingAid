@@ -303,15 +303,11 @@ def brief_for(project: Any, chapter: Any, *, large: bool = False) -> Brief:
         w = last.split()
         parts["before"] = last if large else (("…" if len(w) > BEFORE_WORDS else "")
                                               + " ".join(w[-BEFORE_WORDS:]))
-        lines = []
-        try:
-            from src.ai import series_recap
-            for c, t in zip(earlier, texts):
-                s, _src = series_recap.summary_of(project, scope, c, t)
-                lines.append(f"{b.word().capitalize()} {c.number}, {_s(c.title)}: {s}")
+        try:                                   # A.39: kept summaries, fitted to the tier
+            from src.ai import story_so_far
+            parts["so_far"] = story_so_far.up_to(project, chapter, 12000 if large else 4000)
         except Exception as e:
             print(f"[draft brief] story so far: {e}")
-        parts["so_far"] = "\n".join(lines)
     if b.facts:
         parts["facts"] = "\n".join(
             f"- ({f.get('chapter', '')}) {_s(f.get('fact') or f.get('text') or f.get('quote'))}"

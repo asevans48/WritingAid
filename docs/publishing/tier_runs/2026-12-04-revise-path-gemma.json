@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-04",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "path": {
+  "found": {
+   "notes": 24,
+   "located": 11,
+   "planted_found": 5,
+   "planted_missed": [
+    "fact",
+    "repeated_word",
+    "summary"
+   ],
+   "not_planted": 4
+  },
+  "talk_rounds": 6,
+  "planned": 11,
+  "passages": 9,
+  "changed": 9,
+  "left": [],
+  "notes_met": 1.0,
+  "hands_off": 1.0,
+  "flow_per_revision": 0.11,
+  "flow": {
+   "rhythm": 1
+  },
+  "joins_named": 0,
+  "toward_original": -0.0064,
+  "voice_before": 2.833,
+  "voice_after": 3.556,
+  "share_changed": 0.111,
+  "requests": 27,
+  "minutes": 4.0
+ }
+}

@@ -1607,6 +1607,7 @@ class EnhancedTextEditor(QTextEdit):
 
     def set_highlights_visible(self, visible: bool) -> None:
         self.writing_highlighter.set_highlights_visible(visible)
+        from src.ui import revise_marks; revise_marks.visible_on(self, visible)   # A.30
 
     def highlights_visible(self) -> bool:
         return self.writing_highlighter.highlights_visible()

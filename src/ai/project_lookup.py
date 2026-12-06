@@ -78,6 +78,8 @@ _LOOKUP_TAGS = (
     # A.3 (2 Dec): web research (web_research)
     "fetch_page",
     "web_search",
+    # A.35 (4 Dec): a chapter's critique notes (revise_tools)
+    "revision_notes",
 )
 
 _LOOKUP_RX = {
@@ -723,6 +725,8 @@ from src.ai.manuscript_tools import HANDLERS as _READING   # noqa: E402  (A.2)
 _HANDLERS.update(_READING)
 from src.ai.web_research import HANDLERS as _WEB   # noqa: E402  (A.3)
 _HANDLERS.update(_WEB)
+from src.ai.revise_tools import HANDLERS as _REVISE   # noqa: E402  (A.35)
+_HANDLERS.update(_REVISE)
 
 
 # ── A.5: every tool in the registry (its documentation by tier) ──────────

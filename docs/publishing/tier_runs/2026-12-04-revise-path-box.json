@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-04",
+ "model": "critic",
+ "tier": "mid",
+ "path": {
+  "found": {
+   "notes": 22,
+   "located": 9,
+   "planted_found": 4,
+   "planted_missed": [
+    "adverbs",
+    "fact",
+    "summary",
+    "tense"
+   ],
+   "not_planted": 4
+  },
+  "talk_rounds": 6,
+  "planned": 9,
+  "passages": 7,
+  "changed": 6,
+  "left": [],
+  "notes_met": 1.0,
+  "hands_off": 1.0,
+  "flow_per_revision": 0.17,
+  "flow": {
+   "rhythm": 1
+  },
+  "joins_named": 0,
+  "toward_original": 0.0009,
+  "voice_before": 2.833,
+  "voice_after": 2.761,
+  "share_changed": 0.046,
+  "requests": 22,
+  "minutes": 2.4
+ }
+}

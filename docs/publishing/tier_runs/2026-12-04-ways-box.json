@@ -1,0 +1,468 @@
+{
+ "date": "2026-12-04",
+ "model": "critic",
+ "tier": "mid",
+ "own_manuscript": false,
+ "table": [
+  {
+   "way": "today",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 3.508,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 1135,
+   "requests": 23,
+   "seconds": 287.6,
+   "chapter": 7
+  },
+  {
+   "way": "today",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 3.054,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 946,
+   "requests": 23,
+   "seconds": 255.3,
+   "chapter": 7
+  },
+  {
+   "way": "continue",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 2.067,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 936,
+   "requests": 27,
+   "seconds": 309.6,
+   "chapter": 7
+  },
+  {
+   "way": "more_writer",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 2.939,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 750,
+   "requests": 26,
+   "seconds": 293.6,
+   "chapter": 7
+  },
+  {
+   "way": "barred",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 2.551,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 868,
+   "requests": 21,
+   "seconds": 212.8,
+   "chapter": 7
+  },
+  {
+   "way": "sampling",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 3.053,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 998,
+   "requests": 22,
+   "seconds": 278.0,
+   "chapter": 7
+  },
+  {
+   "way": "more_versions",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 3.601,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.0,
+   "joins_restated": 0,
+   "words": 1386,
+   "requests": 40,
+   "seconds": 536.6,
+   "chapter": 7
+  },
+  {
+   "way": "again",
+   "done": "4/4",
+   "mean_distance": NaN,
+   "whole_distance": 2.129,
+   "yours_or_close": 0,
+   "copied_runs": 0,
+   "fixes_per_beat": 0.5,
+   "joins_restated": 1,
+   "words": 1235,
+   "requests": 38,
+   "seconds": 284.2,
+   "chapter": 7
+  }
+ ],
+ "per_beat": [
+  {
+   "way": "today",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 106,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 384,
+     "distance": 4.066,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 159,
+     "distance": 3.408,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 486,
+     "distance": 3.508,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "today",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 99,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 193,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 282,
+     "distance": 2.861,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 372,
+     "distance": 3.054,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "continue",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 112,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 350,
+     "distance": 2.451,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 137,
+     "distance": 2.775,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 337,
+     "distance": 2.067,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "more_writer",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 160,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 288,
+     "distance": 2.804,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 265,
+     "distance": 3.049,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 37,
+     "distance": 2.939,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "barred",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 133,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 298,
+     "distance": 5.8,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 253,
+     "distance": 3.542,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 184,
+     "distance": 2.551,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "sampling",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 51,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 383,
+     "distance": 3.133,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 304,
+     "distance": 3.25,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 260,
+     "distance": 3.053,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "more_versions",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 294,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 307,
+     "distance": 4.101,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 394,
+     "distance": 3.825,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 391,
+     "distance": 3.601,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    }
+   ]
+  },
+  {
+   "way": "again",
+   "chapter": 7,
+   "beats": [
+    {
+     "beat": 1,
+     "words": 87,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 2,
+     "words": 238,
+     "distance": NaN,
+     "verdict": "too short to measure",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 3,
+     "words": 401,
+     "distance": 2.073,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 0,
+     "join": 0
+    },
+    {
+     "beat": 4,
+     "words": 509,
+     "distance": 2.129,
+     "verdict": "not yours",
+     "copied": 0,
+     "fixes": 2,
+     "join": 1
+    }
+   ]
+  }
+ ],
+ "texts": {
+  "7-today-0": "Darkness was the first thing.\n\nIt sat upon my eyes as thick as wool. I tried to move, and found my hands were bound. The ropes bit into my wrists and ankles.\n\nA dull pain throbbed behind my temples. My head was heavy. My mouth was dry.\n\nThen came the noise.\n\nThe sea was loud about me. It groaned and hissed. The ship rose, and fell, and groaned again. Timber creaked somewhere above my head.\n\nI lay still a little while, and listened.\n\nWe were not in the town. We were not upon the shore. I was aboard the Covenant, and the Covenant was at sea.\n\nA light appeared. It came down a companionway and made me blink.\n\n“Poor lad,” said a voice. “He has come to himself.”\n\nA man knelt by me. He had a small lantern in one hand and a towel in the other. His face was long and pale, and his eyes were quick and soft.\n\n“Do not struggle,” he said. “You are hurt.”\n\nI tried to sit up, but pain ran through my head like a knife. I fell back, and groaned.\n\n“Lay still,” said he. “That was a cruel blow.”\n\nHe set down the lantern and took off his coat. Then he put a hand behind my neck, and lifted me a little. The cloth was wet and cold; it made me shiver.\n\n“Mr. Riach,” said I.\n\n“Aye,” said he. “The second mate. You have been out a long while.”\n\nI looked around. The place was a hold, low and black, with coils of rope and casks about me. The ship moved under me; the sea was still loud.\n\n“Where am I?” said I.\n\n“Aboard the Covenant,” said he. “That you know, I think.”\n\n“Why am I bound?”\n\nHe did not answer at once. He pressed the cloth to my head, and I winced.\n\n“Easy,” said he. “You have a fine gash.”\n\n“Where is my uncle?”\n\n“Mr. Balfour has gone ashore,” said he.\n\nThe words struck me colder than the cloth.\n\n“Gone?” said I.\n\n“He was paid his price,” said Riach.\n\nI could not speak for a moment. The ship heaved; the lantern swung.\n\n“Paid?” said I.\n\n“Hush,” said he. “Do not raise yourself yet.”\n\n“I am David Balfour,” said I. “I have a right to know.”\n\nHe looked at me with pity, and something like anger too.\n\n“Aye,” said he. “You are David Balfour. I have heard of you.”\n\nHe dressed my head with steady hands. The wound was raw, and the water smarted, but he worked kindly.\n\n“Captain Hoseason will send for you,” he said.\n\n“What will he do with me?”\n\nRiach did not answer. He tied the bandage and sat back on his heels.\n\n“You are not well,” said he. “You should not think too hard.”\n\n“I am not mad,” said I.\n\n“No,” said he. “You are not mad. You are only a boy aboard a ship you did not choose.”\n\nRiach was quiet. The ship rolled; the casks groaned.\n\n“We are bound for the Carolinas,” he said.\n\nI stared at him. “The Carolinas?”\n\n“Aye,” said he. “And the trade is no new one.”\n\nMy mouth opened, but no words came.\n\n“Boys are sold there,” said Riach. “To work upon the plantations.”\n\nThe word “sold” struck me. “Sold,” I repeated.\n\nRiach looked away a little. “It is a hard thing,” said he.\n\n“I am not a slave,” I told him.\n\n“No,” said he. “Not yet.”\n\nThe lantern swung. A light moved across the black boards.\n\n“Boys are taken,” said Riach, “and boys are bought, and there is a market for both.”\n\nI thought of Ransome. I thought of Ebenezer.\n\n“Does the captain mean it?” I asked.\n\n“Captain Hoseason will do what pays,” said he.\n\nThere was a silence then.\n\n“Not all men,” said Riach at last.\n\nI looked at him.\n\n“Not all men,” he said again. “And some remember it.”\n\nThe next day Mr. Riach came down again. He brought no lantern, for a little light was stealing in through the grating overhead. The wound had settled, though my head still throbbed when I moved.\n\n“Can you stand?” said he.\n\nI tried, and found I could.\n\n“Then come,” said he. “I have spoken to the captain.”\n\nWe went up by the companionway. On deck the wind was keen, and the sea lay long and grey all round us. The ship was running with a fair bowline, and the sails stood full and taut. I had never seen a ship go so strongly, or so quietly except for the wind and water.\n\nCaptain Hoseason stood by the mainmast. He looked at me with no pleasure.\n\n“Mr. Riach,” said he, “I do not like this moving of a boy about the ship.”\n\n“Nor I to keep him there,” said Riach. “The hold is no place for a wounded lad. He may do below forward, if you will have him out of your cabin.”\n\nThe captain considered. His face was hard and weathered, and his eyes were steady.\n\n“Let him be put in the forecastle,” said he. But he is to keep himself to himself, nursing his pint at the far end of the bar where the lantern light barely reached. And you, Mr. Riach, will answer for him.”\n\n“I will answer for him,” said Riach.\n\nThey led me forward. The forecastle was a low, dark place, with a long table and forms, and the smell of tar and salt and men. The crew looked up at me as I came in. I counted them quickly, though my head made the numbers swim. There were broad, dark men, and lean men, and one with a red beard and a ring in his ear. They spoke little, their eyes busy with the chalk dust drifting over the maps.\n\nThen I saw Ransome.\n\nHe sat on a chest by the side, with his legs bent under him, looking very small and very knowing. When he saw me, his face changed. For a moment he looked almost glad. Then he put on a hard look, and gave a little cough.\n\n“Ah,” said he. “So you’re come up.”\n\nI had nothing to say. My pride was sore, and my head was worse.\n\n“Where’s your uncle?” said Ransome.\n\nI looked at him, and he shrank a little.\n\n“I see,” said he. “You’ll not be playing the fine gentleman now, eh?”\n\nNo one laughed. That perhaps was worse than laughter.\n\nRiach laid a hand on my shoulder.\n\n“Here you are,” said he. “You will keep to this place, and not make trouble. Do you understand?”\n\nI nodded.\n\nThe men went back to their work or their talk. I sat down on a form by the wall. Ransome did not come near me, but he kept looking at me out of the corner of his eye.",
+  "7-today-1": "I came to myself in the dark.\n\nIt was a black, wet dark; and I had no notion where I was. My head ached, and a smarting pain was in my wrists. I stirred; something bit into me; and then I knew I was bound.\n\nThe dark was not the still dark of a room. It moved under me, rising and falling. There was a creaking in timber, a running of water, and a dull thump of waves against a side. The smell of salt, of bilge, and of old rope came into my nose.\n\nI was at sea.\n\nLight came in above me, a small round light, and then a man’s face looked down. It was pale and thin, with a kindly look. I tried to cry out, but my tongue was dry.\n\n“Lie still, lad,” said he. “I’ll do you no harm.”\n\nHe was a tall man, with spectacles on his nose and a cap under a hat. His hands smelled of tar and soap. He cut the ropes from my wrists, and then felt my head.\n\n“Mr. Riach,” said he, as if telling his own name to keep it straight. “Second mate of the Covenant. I am a doctor too, in a manner.”\n\nHe poured a little cold water on my brow. The pain eased, and I could see better. The place was a hold, low and close, with casks and ropes around me.\n\n“You are David Balfour,” said he. “Aye, and a great scandal to me, that a boy should be served so.”\n\nHe dressed my head with cloth and a pin, and spoke to me as if I were a man.\n\n“The sea will take care of you now,” said he. “Do you take care of yourself.”\n\n“Where are we bound?” I asked.\n\n“South,” said Riach. “The Covenant is bound for the Carolina coast.”\n\nI knew the name. It was a far place, hot and empty, full of plantations and long roads through pine-woods.\n\n“Why should I go there?” said I.\n\nRiach made no answer for a while. I saw him look down, and then away.\n\n“Believe me, David,” said he at last, “that you are sold.”\n\nI laughed, for I thought it a joke.\n\n“Nay,” said he. “It is no laughing matter. There is a trade in boys, and a trade in servants, and a trade in poor souls whom no one asks. You are like to be sold in Carolina, to some planter who needs hands.”\n\nI could not speak. The ship rolled slowly under me, and the ropes creaked.\n\n“Can no one help me?” I managed to ask.\n\n“Some do,” said Riach. “I am one. I will be civil to you, and honest to you, and I will keep you from the captain’s cruelty as far as I can. But I am not master of the Covenant. Nor master of the sea.”\n\nI remembered the captain’s face, and the way he had looked back at my uncle.\n\n“Will he sell me?” said I.\n\nRiach gave a little shrug.\n\n“I believe so,” said he. “The captain and your uncle have some bargain in the matter.”\n\nI thought of Shaws, and of the room where I had first slept, and of the money I had been made to believe I might win.\n\n“I am David Balfour,” said I. “I am my uncle’s heir.”\n\nRiach looked at me a moment, and then said, very quietly: “Aye. So you were.”\n\nMr. Riach went aft. I heard his low voice, and the captain’s shorter reply. Then Riach came back to me.\n\n“Up you get,” said he. “You are to lie forward.”\n\n“Why?” said I.\n\n“Because I asked it,” said Riach. “A boy in the hold would catch a fever.”\n\nHe helped me to my feet. My head swam a little, but I could stand. He put a hand to my shoulder, and steered me up the hatchway, and out into the daylight.\n\nThe deck was strange to me. I had been aboard already, and yet I saw it now with different eyes. Every rope and timber seemed to look upon me with indifference. The sailors stared, and then looked away. They were rough men, brown-faced and busy; one had a knife in his belt, another a coil of rope over his shoulder. They spoke to one another in short words, and laughed often.\n\n“See here,” said Riach to a man at the mainmast, “I have taken the young count away from the bilge.”\n\nThe man looked at me as at a dog put in a clean place.\n\n“A good job for him,” said he.\n\n“Hoot,” said another, “he’s not yet made for Carolina.”\n\nRiach gave no answer. He led me forward to the forecastle, where some canvas was hung, and a small space was made like a place of rest. A blanket lay there, and a chest for a footstool, and near it, a little boy sat mending rope.\n\nThe boy started up when he saw us. He had a freckled face, and small bright eyes. He was dressed like a sailor, but too large for him, so that the sleeves hung over his hands.\n\n“Now,” said Riach, “this is your place. You will lie here, and do such work as they give you, and behave yourself.”\n\n“Who are you?” said the boy.\n\n“David Balfour,” said I.\n\n“Ransome,” said the boy, with a great bob of the head. “And what did they do to you?”\n\n“Nothing,” said I, for I was ashamed.\n\nRiach looked at me, and then at Ransome. “Take care of him,” said he to the boy.\n\nRansome nodded gravely. As soon as Riach was gone, he came nearer to me.",
+  "7-continue-2": "I came to myself in a place of darkness.\n\nMy head was sore behind. A dull ache ran down the back of my neck. I tried to lift my hands, and found them bound. The ropes were tight about my wrists.\n\nThere was a smell of tar and bilge-water. The boards were wet beneath me.\n\nThe ship moved.\n\nIt moved with a slow, long roll, and with a sound of water running along the sides. The noise was in my ears. It pressed upon me in the dark.\n\nI lay still, and listened.\n\nNo man spoke. No light came down. The ship rose and fell, and rose again.\n\nI was at sea.\n\nA door opened above me.\n\nAh,” said he, “you are come to yourself again,” leaning over the edge of the straw pallet where the damp blanket had slipped down to his ankles. That is well.”\n\nHe came down, carrying a small lantern. It showed a round, fair face, with spectacles on the nose and a kind of mild surprise in the eyes.\n\n“Lie still,” said he. “You have had a heavy knock.”\n\nI tried to sit up, but my head swam, and I fell back again.\n\n“Do not be making a fool of yourself,” he said. “There is no hurry.”\n\nHe set the lantern down, and felt of my head with a hand that was not unskillful.\n\n“Much blood,” said he. “But the sea air will do it good.”\n\nThe second officer dressed my head and spoke kindly.\n\nHe took a cloth from his pocket, and wetted it from a bottle he had brought with him. Then he laid it to the place behind my ear.\n\n“That will cool it,” said he. “And now let us see how you stand.”\n\nI would not lie down on the thin cot, and he let me try. The ship moved under me, and I caught at the ladder.\n\n“Steady,” said he. “You are on board the Covenant, and there is no need to be afraid.”\n\n“I am not afraid,” said I.\n\n“No?” said he. You have reason enough, if a boy may have any,” he said, looking at the boy’s muddy boots. But you shall not be beaten by it.”\n\nHe put his arm under mine, and held me up.\n\n“Mr. Riach,” said he. “Second mate. You may call me so, if you have the wit.”\n\nI told him my name.\n\n“David Balfour,” said he. “Aye, I have heard of you. Well, David, you have fallen into a bad hand, and there is no denying it.”\n\nHe let me sit down on a coil of rope, and looked at me with a sort of pity.\n\n“You have been used like a dog,” said he. “But I will do what I can for you.”\n\nHe sat down by me, taking the lantern between his knees. The flame made his spectacles shine like two green eyes.\n\n“Where are we bound?” said I.\n\n“The Carolinas,” said he.\n\nI looked at him to see if he were jesting. He was not jesting.\n\n“Hoseason is no fool,” he said. “He has found a cargo; and you are part of it.”\n\nI had heard of servants sold. I had not heard of boys.\n\n“Boys are bought in the plantations,” said Riach, “as men buy horses. They are cheap, and they are handy. Some die young. Some live to be old, and call it good luck.”\n\nThe lantern jerked with a longer swell. A coil of rope rattled, and the ship groaned.\n\n“You are not the first,” said he.\n\nI said nothing. There was nothing to say.\n\nThe door opened again.\n\n“Mr. Riach,” said the captain.\n\nMr. Riach stood up.\n\n“Here,” said he.\n\n“The boy cannot lie in the hold,” said Riach.\n\nThe captain said nothing.\n\n“He is near the water,” said Riach. “And near the bilge. I have dressed his head; but a sick boy has no business in a place like this.”\n\nThe captain looked at me.\n\nI looked at him.\n\n“He is my cargo,” said Hoseason.\n\n“He is a lad,” said Riach. “You will make a fool of yourself, and a corpse of him, before the Isle of Man.”\n\nThe captain spat into the dark.\n\n“Take him forward,” said he.\n\nMr. Riach gave me his hand.\n\nI took it, and rose with the ship.\n\nWe went up the hatchway.\n\nThe night air came upon me, and made me shiver.\n\nThe lamps were hung, and the deck was busy.\n\nMen passed with ropes; a block rattled; the sails struck above us.\n\nThe captain walked by, and did not look at me.\n\nMr. Riach led me to the forecastle, and set me down near a coil of cable.\n\n“Sit there,” said he.\n\nI sat.\n\nA boy came round from the galley, with a tin cup.\n\nHe had a red face, and a wet towel about his neck.\n\nHe stared at me.\n\n“Is that him?” said he.\n\n“Hush,” said Riach.\n\nThe boy’s eyes grew bigger.\n\n“Aye,” said he.\n\nMr. Riach gave him a push.\n\nThe boy ran off, and looked back once.\n\nSome of the men came near.\n\nThey were rough and brown, and smelled of tar and sweat.\n\nOne had a broken nose.\n\nAnother chewed tobacco, and did not chew it well.\n\nThey looked at me as if I were a coin.\n\nA tall man touched his cap.\n\n“Good-night, sir,” said he.\n\nI did not know what to answer.\n\nMr. Riach turned to me.\n\n“Try to sleep,” said he. “There is work to-morrow.”\n\nThe boy came back with a bowl of porridge.\n\nHe set it down, and grinned.\n\n“I am Ransome,” said he.",
+  "7-more_writer-3": "I came to myself in the dark.\n\nMy head was a drum; it beat and beat. There was a smarting on my scalp, and a wetness that ran down to my neck. I would have put my hand to it, but I could not move. My arms were bound behind me.\n\nI lay still. The dark was so thick I might have been blind.\n\nThen the floor moved under me.\n\nThe motion was slow, deep, and sure. It lifted me, and let me down again; and with it came a long, running sound, with a slap and a groan.\n\nThe sea.\n\nI knew it then; and all at once I knew where I was. I was in the hold of the Covenant.\n\nI tried to sit up, and my head swam. I let it fall back. The pain was no longer a flash; it was a dull, red ache, and the sea kept moving it about.\n\nI was at sea.\n\nA light came in over the side. I shut my eyes against it.\n\n“Easy, lad,” said a voice. “There’s no one here to hurt you.”\n\nI opened my eyes a little. A man stood above me with a lantern in one hand. His broad face was red and grave.\n\n“Mr. Riach,” said another man. “The second.”\n\nThe second officer set the lantern down. He had a cloth in his hand, and a little pot of something that smelled of vinegar.\n\n“Let me see,” he said.\n\nHe turned me on my side with great care. His fingers were gentle about my head.\n\n“A pretty mess,” he said. “But no skull broke, I hope.”\n\nHe washed the cut and dried it. Then he bound it with a clean cloth.\n\n“Who did this?” he asked.\n\nNo one answered.\n\n“I see,” said Mr. Riach.\n\nHe looked at the man who had brought him.\n\n“Go up,” he said. “And tell the captain I’m busy.”\n\nThe man went.\n\nMr. Riach sat down on a coil of rope, with his back to the light.\n\n“You are David Balfour,” he said.\n\nI said yes.\n\n“You have been badly used,” he said.\n\nI did not know what to answer.\n\n“Hold still,” he said. “This will smart.”\n\nHe cut them with a knife. My hands fell free, numb and white.\n\n“Rub them,” said Mr. Riach. “Gently.”\n\nI did as he told me.\n\n“I am no friend to this business,” he said. “I am a sober man, and I like it no better than you do.”\n\nThe ship rolled, and he steadied himself with one broad hand.\n\n“Can you stand?” he asked.\n\nI tried, and failed.\n\n“Stay down,” he said. “You have no need to play the hero yet.”\n\nMr. Riach sat where he was, and looked at me.\n\n“We are bound for Carolina,” he said.\n\nI thought he was making a jest.\n\n“Carolina?” said I.\n\n“Ay,” said he. “The brig’s for Carolina.”\n\nThe name was strange to me, and the thing behind it stranger. I sat with my hands in my lap, and felt the cold creeping up from the boards.\n\n“And what is there for me in Carolina?” I asked.\n\nMr. Riach turned his face aside. He was a long time before he spoke again, his eyes still fixed on the chipped enamel coffee pot.\n\n“Boys are sold there,” he said.\n\nI stared at him.\n\n“Sold?” said I.\n\n“Like horses,” said he.\n\nI could not speak. My heart went cold in my breast. I looked at the dark walls of the hold, and at the man’s red, grave face, and could not bring myself to believe it.\n\n“You are no slave,” I said.\n\n“No,” said he. “Nor likely to be made one. But there are lads of your size, and no friends to stand by them, that go off to the plantations and never see Scotland again.”\n\nI remembered the captain’s whisper at the boat-side. I remembered his fine questions, and his hand under my arm in the crowded lecture hall. It all came back to me now, and stood out plain.\n\n“They mean to sell me,” I said.\n\nMr. Riach did not answer at once.\n\n“I’ll do what I can,” he said.\n\nHe rose, and took up the lantern.\n\n“Rest where you are,” he said. “You are no better for moving.”\n\nPresent now: Mr. Riach.\n\nMr. Riach went to the captain and asked that I be moved forward. The captain agreed, and I was taken down to the forecastle. The crew were there, and Ransome was with them.",
+  "7-barred-4": "I came to myself in the dark.\n\nMy head was bound about with a cloth, and a dull pain knocked in it, and my arms were tied behind me, and my feet were tied as well.\n\nI lay on a hard place, with a little straw under me, and the smell of bilge-water was in my nose.\n\nThe ship was moving. I heard the water running along the sides of her, and the creaking of her timbers, and now and then a heavy sound overhead, as of men walking.\n\nI tried to sit up, and could not; and the motion of the place was so continual that I grew sick with the thought of it.\n\nThen I understood where I was. I was on board the Covenant, and the Covenant was at sea.\n\nA light came down, and a man’s face appeared over the side of the hatch. It was the second officer, Mr. Riach. He had a candle in one hand, and a cloth under his arm. “Lie still,” said he. I would have spoken, but my tongue was thick. He came down after me, and set the candle on a coil of rope. “Poor laddie,” said he, and there was a little kindness in it. He cut the cloth from my head, and looked at the wound. “Hoseason has a heavy hand,” said he. I said nothing.\n\nHe wet a rag at a bucket, and laid it on my brow. “That will smart,” said he. It did. He held it there with a steady hand. “You’ll be sore for a day or two,” said he. I asked him where I was. He looked at me as if I had asked a strange question. “On the sea,” said he. I felt sick again. Mr. Riach smiled a little, but not unkindly. “Aye,” said he. “You’ll be thinking of your uncle.” I said nothing.\n\n“Nae good to think of him,” said he. He tied a fresh cloth about my head, and drew it tight. “Can ye stand?” he asked. I tried, and failed. He took me under the arm, and helped me up from the bench. My legs shook under me. “Better sit down,” said he. I sat on a cask. He looked at me for a while, and scratched his cheek. “I’m sorry for you,” said he. I did not know what to make of that, standing there with the kitchen light buzzing over the sink. He was not the sort to say it easily, not with the same mouth that spent its evenings arguing over the price of hay.\n\n“You’re bound for Carolina,” said Mr. Riach.\n\nI heard him without understanding.\n\n“The brig is bound for Carolina,” said he. “There’s a cargo of boys down in the hold.”\n\n“The hold?” said I.\n\nHe nodded.\n\n“Boys,” said he. “Like yourself.”\n\nI remembered the dark below, the straw, the smell.\n\n“Sold,” said he, when I did not answer. “Sold on arrival, to planters.”\n\nThe ship groaned around us.\n\n“What?” said I.\n\n“Planters buy them,” said Mr. Riach. “Hard service, in the heat.”\n\nI sat on the cask.\n\n“Ransome?” said I.\n\n“Ransome is a cabin boy,” said he. “No more than that.”\n\n“No, sir.”\n\n“No?”\n\n“I saw him,” said I. “He was in the inn.”\n\nMr. Riach was silent a while.\n\n“He’s a child,” said I.\n\n“A child, ay,” said he. “And children go into the market here.”\n\nI said nothing.\n\nHe turned the candle over in his fingers.\n\n“Most are paid for with drink,” said he. “Or with money. Or with a lie.”\n\n“Who would do it?”\n\n“Men,” said he.\n\nHe drew the rag from the bucket again, and wrung it out.\n\n“The Carolina planters want strong backs,” said he. “Boys grow cheap.”\n\nThe light trembled.\n\n“And if they die?”\n\n“Then there’s another cargo,” said he.\n\nI heard the sea running along the sides of her.\n\n“You’ll be sick,” said Mr. Riach.\n\n“I’m not.”\n\n“You will be.”\n\nHe poured a little water from a flask, and held it to my mouth.\n\nI drank, and put my arm across my face.\n\nMr. Riach said nothing.\n\nMr. Riach set the flask away.\n\n“Come,” said he.\n\nI followed him up the ladder.\n\nThe deck was bright with morning.\n\nMen moved along the rail.\n\nRopes sang.\n\nThe sea was green and grey.\n\nMr. Riach walked with a sailor’s roll.\n\nI came after, sore and stumbling.\n\nCaptain Hoseason stood by the wheel.\n\nMr. Riach spoke to him low.\n\nThe captain frowned.\n\nHe turned his eyes on me.\n\n“Forecastle,” said he.\n\nMr. Riach nodded.\n\nHe took my arm.\n\nWe went forward.\n\nThe men drew back.\n\nThey were rough, and brown, and silent.\n\nOne spat.\n\nAnother laughed.\n\nA man with a red beard looked at me and then away.\n\nRansome sat on a coil of rope.\n\nHe had a cut on his cheek.\n\nHe saw me, and his face fell.\n\n“Ye,” said he.\n\n“I told ye not to come,” said I.\n\n“I didna come for you,” said he.\n\n“Nae,” said I.\n\nHe looked at the deck.\n\n“I was paid for,” said he.\n\n“Aye,” said Mr. Riach.\n\nRansome drew his knees up.\n\nThe captain’s voice came aft.\n\nMr. Riach left me there.\n\nThe men made room.",
+  "7-sampling-5": "I woke to pain, and a smell like bilge-water and old ropes. It was dark. I tried to raise my hand to my head, and found my wrists were bound together. The motion of a ship took hold of me. I understood where I was, and felt my blood turn cold.\n\nA light came down into the hold, and I shut my eyes against it.\n\n“Hillo,” said a voice. “There he is.”\n\nTwo hands lifted me, and a face looked close upon me, young, fair, and grave.\n\n“Mr. Riach,” said the same voice. “Second officer of the Covenant.”\n\nHe spoke as one reading a title out of a book.\n\nThe man set me down with care, and asked if I could hear him plain. I said I could. He then asked if I had a name. I told him David Balfour.\n\nHe nodded, though not as if the name did him good.\n\n“David,” said he, “your head is opened. Lie still.”\n\nThere was a pain in my scalp like a red-hot nail, and I began to understand that I had been struck down, and not merely fallen.\n\nHe cut the bandage from about my head with a small knife, and I felt the air come cold upon the rawness.\n\n“A great gash,” said he. “You are a lucky lad. One inch lower, and you had not been able to tell your name.”\n\nHe drew a cloth from his pocket, wetted it from a bottle, and washed the wound as gently as if he had been a nurse. I was too much dazed to make offence at being handled thus, and too sick to do aught but sit still.\n\n“Captain Hoseason,” said he, “is a man of a very decided mind.”\n\nI did not know what to make of that, for his tone was neither angry nor kindly, but something between.\n\n“Can you walk?” he asked.\n\nI tried and found I could stand with help, but I was so dizzy that the ship seemed to tilt up under me.\n\n“Better not,” said he.\n\nHe gave me a cup of water, and I drank greedily.\n\n“You are no thief,” said he. “You are too white, and too fine. But that is no matter here.”\n\nHe looked at my bonds, and spoke to someone in the dark. A key turned, and my wrists were free.\n\nI rubbed them and stood straight, as well as I could, for I was proud.\n\n“I thank you, sir,” said I.\n\nHe looked surprised, and then smiled a little.\n\n“You are welcome,” said he. “But keep your thanks for a better hour.”\n\nThe hold was still dark enough. Riach sat down on a coil of rope and bade me sit where I was. I did so, keeping my pride in my face.\n\n“Whither are we bound?” said I.\n\n“South,” said he. “For Carolina.”\n\nThe name came to me as a thing half remembered. I had heard it from the schoolmaster’s tongue, and from the lips of servants.\n\n“Are we to trade there?” said I.\n\n“We trade in many things,” said Riach. “Tobacco, rice, and such boys as are too light in the purse for a free passage.”\n\nI thought at first I had not heard him well.\n\n“What boys?” said I.\n\nHe looked at me, not unkindly.\n\n“Young hands, David; boys of a dozen or a score, with no name worth ransom, and no friend to make a stir. They are sold in the colonies, as you might sell a horse or a bale of wool. Some serve a term; some are made slaves for life. It is a dry trade, and a sure one.”\n\nI sat with my mouth open.\n\n“I am David Balfour,” said I.\n\n“So I was told,” said Riach.\n\n“I have an uncle.”\n\n“So was I.”\n\nHe spoke with a dry smile, but there was no mirth in it.\n\n“Uncles,” said he, “have been known to make a penny of nephews. It is not the first time a lad has been sold out of a clean house in a quiet town. The world is not so kind as you believe, David; and the law is often a thing to be bought, like any other commodity.”\n\nI looked away. The timbers of the hold groaned about us. Somewhere above, a block rattled.\n\n“Will you not tell my uncle?” said I.\n\n“I have told him once,” said Riach. “He did not wish to hear.”\n\nThe ladder led up into a glare of light. Riach went first, then the captain, then I. The deck had more life upon it. Men looked up from their work and let their hands rest. I saw faces sunburnt, blackened, and hard.\n\nRiach spoke to the captain. “The lad must forward,” said he. “He will not last in the hold.”\n\nHoseason made no answer at first. He watched the shore, where the town lay small and white.\n\n“Forward, sir,” said Riach.\n\nThe captain turned his head.\n\n“Forward, then,” said he.\n\nA man was called. He led me aft, and then forward, with Riach behind. The deck moved under my feet. I kept hold of a rope, and tried to look as if it were my own choice.\n\nThe forward part of the ship was crowded and noisy. A boy came near me. He had a thin face and a cocked hat too large for him.\n\n“This is your new messmate,” said the man.\n\n“I am Ransome,” said the boy.\n\nHe had a knife in his belt. He showed it, and then put it back.\n\n“I serve the cabin,” said he.\n\nI looked at him. He was no older than I was.\n\n“I am David Balfour,” said I.\n\nHe laughed. It was a small and hard laugh.\n\n“Balfour,” said he. “That is a name to sell.”\n\nRiach touched my arm.\n\n“Pay him no mind,” said he.\n\nThe boy’s eyes ran over me.\n\n“You have blood on your shirt,” said he.\n\nI looked down.\n\n“Aye,” said Riach. “And you have nothing else.”",
+  "7-more_versions-6": "I woke in a great pain, and in a darkness so thick I might have been blind. My head throbbed, and my teeth were set on edge with the taste of salt and old water. I would have moved my hand to the place where I had been struck; but I could not move it. I was bound.\n\nThe ropes were tight about me, and my wrists smarted where they had rubbed. I did not cry out, for I had no breath to spare. The air was close and foul, and smelled of bilge and tar. Above me, and all around, the ship groaned in her timbers. The sea ran over her with a long sound, now hissing, now slapping; and every now and then there came a dull, heavy knock, as though some one were beating a barrel in the dark.\n\nI lay still, and thought. It was no easy thing to think, for my head was full of fire, and the motion of the deck made my stomach turn. But I remembered the tackle, the deck, Hoseason’s arm under mine, my uncle in the boat, and the flash of fire. I remembered the cry I had raised, and how it had availed me nothing. I remembered the hands that pulled me back.\n\nThen I knew that I was at sea.\n\nI tried to call, but my voice came out only in a thin, cracked whisper. “Help,” said I. “Help!”\n\nNo one answered. The ship went on heaving and groaning. The ropes bit into my arms. I could see nothing, and hear nothing but the sea and the working of the vessel; and I understood that I was laid away in some hold, bound like a parcel, and carried whither I knew not.\n\nA step came slowly overhead. It paused, and a voice called down into the dark.\n\nI tried to answer. My voice failed me.\n\n“Help,” said I.\n\nThere was a light, and it hurt my eyes. A head appeared at the hatch, dark against the grey morning above. It was a man’s head, but small, and the face looked older than the boy’s mouth.\n\n“Keep quiet,” said the man. “I’ll come down.”\n\nHe came down into the hold with a lantern. It was Mr. Riach, the second officer. I knew him by his spectacles, and by the redness about his nose.\n\n“Poor lad,” said he, and his voice was kindly. “You have been used scurvily.”\n\nHe set down the lantern and looked at me. I could see nothing but his bent shadow, and the swing of the light against the planks.\n\n“Can you speak?” said he.\n\n“I can lie here,” said I.\n\nHe gave a short laugh. “Aye, you can do both.”\n\nI tried to lift my hands, and could not.\n\n“Stay still,” said he. “The blood’s gone out of them.”\n\nHe felt the place on my head, and I started at his touch.\n\n“Forgive me,” said he. “I must look at it.”\n\nHe found a cloth in his pocket, and wetted it from a can, and pressed it gently to my head. The cold water eased the pain, and made it worse, so that I shut my teeth hard.\n\n“Not much to be told,” said he. “A blow, and a hard one. But I think no bone is hurt.”\n\n“Where am I?” said I.\n\n“Aboard the brig Covenant,” said he. “And you must learn to call her your home.”\n\nI was glad of his speaking, for my heart was sore and bewildered.\n\n“Who did it?” said I.\n\n“Hush,” said he. “Ask me nothing till you are better.”\n\n“Bound for the Carolinas,” said Mr. Riach.\n\nThe words came slow and plain, as if he had weighed them.\n\n“I have no thought for the Carolinas,” said I.\n\n“No,” said he. “You have not. That’s why you are there.”\n\nHe wiped his cloth again, and laid it to my brow.\n\n“Ye are bound for the Carolinas,” he said, “and like enough to be sold.”\n\n“Sold?” said I.\n\n“Boys are sold,” said he. “And lads. And men, when they can be got.”\n\nI lay still, for my tongue was gone cold against the grit of the kitchen floor.\n\n“Not me,” said I at last.\n\nThe lantern swung a little, and his face came out of the dark, red about the nose and grave.\n\n“I’ll not be a slave,” said I.\n\n“Hush,” said he. “I’ll not have ye raise a cry that way. Ye’ll make the mate uneasy.”\n\n“I’ll raise it when I list,” said I.\n\nHe sighed, and looked away.\n\n“I have been sober three days,” said he, “and I would keep so. But I am loath to see a lad used like a sack of grain.”\n\nHe said no more, and I thought he was done.\n\nThen he spoke again, low.\n\n“The captain has his orders.”\n\n“Then let him read them to me,” said I.\n\n“He would not,” said Riach. “Nor you to him. Ye would both be angry.”\n\n“Let him be angry,” said I.\n\nHe gave a short laugh, but there was no mirth in it.\n\n“There’s many a lad bound for the Carolinas,” said he. “Some are sold for service, and some for worse. It is a poor trade, and a profitable one.”\n\n“I am no lad for a market,” said I.\n\n“No,” said he. “You are a young gentleman, perhaps. That will make it worse.”\n\nI tried to sit up, and pain ran through me like a blade.\n\n“Lie still,” said he.\n\n“I’ll lie nowhere,” said I.\n\nHe held me down by the shoulder, gently, but with a hand that would not be shaken off.\n\n“Ye will do as ye are told for a while,” said he. “And when ye are fit, I’ll do what I can.”\n\nI looked at him across the scarred kitchen table, and he met my eye.\n\n“Why?” said I.\n\nHe considered the question, and seemed to like it.\n\n“Because it is a damned business,” said he.\n\nMr. Riach went up. I heard his boots on the stairs, and then voices. One was his own, low; the other was Hoseason’s, short and hard. I could make out nothing but the sound of it, and the creak of the ship, and the sea going past the hull.\n\nPresently the second officer came down again.\n\n“You’ll be moved,” said he.\n\n“Forward?” said I.\n\n“Aye,” said he. “The forecastle. It’s better than the hold.”\n\nHe helped me sit up, and this time I could bear it. He took my arm, and I put my other hand to my head. We went up the stair together, and out into the air.\n\nIt was dark, and the ship was under sail. The wind was in the rigging, and the men were moving about the deck. I saw no one plainly, but I heard them, and smelled them, and felt the ropes pass near me.\n\nThe captain stood by the mainmast. He looked at me, and then at Riach.\n\n“He’s to be kept out of the way,” said Hoseason.\n\n“He has been kept out of the way,” said Riach. “That’s what has like to have killed him.”\n\nThe captain said nothing to that.\n\nRiach led me forward, and a man ran after us with a lantern. Its light made a little circle on the boards, and I saw boots, and rope, and a coil of line, and then a face.\n\nIt was Ransome.\n\nHe stared at me, and I stared at him. He looked smaller than I remembered, and dirtier, and more afraid.\n\n“Him?” said he.\n\n“Him,” said Riach.\n\nRansome began to laugh, but the laugh came out wrong.\n\n“Ye’ll not be running to your uncle now,” said he.\n\nI was too weary to answer. Riach pushed me gently toward the scuttle of the forecastle.\n\n“Get in,” said he.\n\nI went down the ladder into the forward room. It was low and close, and full of the smell of men and tar. A few faces turned to me in the glimmer. They were rough, and silent.\n\nOne of them spat.\n\n“Another,” said he.\n\nRiach stood over me.\n\n“You’ll lie here,” said he. “You’ll keep quiet. And you’ll do as you’re told.”\n\n“And if I don’t?” said I.\n\nHe looked down at me a moment.\n\n“Then the sea will do it for you,” said he.",
+  "7-again-7": "I woke to pain, and to a darkness that was not the dark of night, but the blackness of a closed place. My head throbbed, and my hands were bound before me. I moved my fingers, and felt the cords.\n\nThen I became aware of sounds. Water slapping, wood groaning, and a low, constant sound of wind and running sea. I was aboard a ship. The vessel heaved under me, and rolled, and gave a slow creak from end to end. Then I understood where I was.\n\nThere was light, and a face above me. It was lean and grave, with a small, deep scar near the eye, and the head was bald and shining.\n\n“Don’t stir, lad,” said Mr. There was light, and a face above me.\n\nHe sat down on a coil of rope, and held a lantern between his knees. The flame made his face yellow, and shifted on the wet planks. I saw I was in the hold, with a low beam above me, and casks and timber all around.\n\n“Not ask how you came here,” said he. “Only say you should have been ashore.”\n\nI tried to sit up, and a pain ran through my skull.\n\n“Lay still,” said he.\n\n“You’ll have a fine wound for a schoolmaster’s rod. The captain has a heavy hand, and no more mercy than a sea-gull.”\n\nHe took a cloth from his pocket, wetted it from a jug, and laid it on my brow. The cold eased me a little.\n\nAre you going to dress this, Riach?” said I. Riach?” said I.\n\n“Ay,” said he. “Second officer of the Covenant.\n\nYou may call me sir, if you’re for being stiff; but I am too tired for ceremony.”\n\n“You are not so far gone,” said he. “You may thank your young bones, and a hard skull.”\n\n“Will I be able to stand?” said I. Not for a while yet,” said I.\n\n“And not till then.”\n\nHe worked at my head without more talk, his fingers digging into the scalp beneath my matted hair. I could feel the cloth go cold and wet, and then a sharper sting as he touched the wound. I kept my lips shut. It would have shamed me to cry out before a man of the crew.\n\n“Lie still,” said Mr. Lieber ich, du sollst nicht. “You are doing well.”\n\nI asked how long I had been down there.\n\nHe thought a moment.\n\n“A good part of the day, and more.”\n\nThe ship gave a long roll, and the lantern swung. For a little while we both watched its shadow running on the casks.\n\n“Where are we bound?” said I. “South,” said he.\n\nI did not care to ask again, so I waited.\n\n“South for Carolina,” said Mr.\n\nSouth for Carolina,” said Mr.\n\nThe name meant little to me, except as a place far away, beyond the paper mills and the river that ran black with ink. I said so.\n\nHe gave a short laugh, not unkind. “Aye, you’re young for it.\n\nIt’s a new country, and wants hands. The planters want hands, and the captains want money.”\n\n“Planters?” said I. “Men with land, and tobacco, and not servants enough,” said he. He tied off the cloth at the back of my head, and sat back a little.\n\n“You’ll not be sold for a negro,” said he.\n\n“You’re white, and that’s your fortune.\n\nBut you may be sold for a term, like many another boy.\n\nSome go out for a few years, and some for longer than they bargain for.”\n\nI felt the coldness of the hold come into me more than before. “Sold?”\n\n“Bound out,” said he, more gently. “That’s the fairer word. They get you a master, and he gets you a master’s whip, and you get your living.\n\nSome come out of it with a trade, their hands already rough from the mill. Some never come out of it at all.”\n\nThe ship groaned again, and the lantern hissed a little.\n\n“Is that my case?” said I. I did not know what he meant, but I stood up. Riach looked at me under his heavy brow. “The captain may think so.”\n\n“I am David Balfour,” said I. “I have a right to be at Shaws.”\n\nHe did not answer at once.\n\n“Aye,” said he presently.\n\n“That’s what you think.”\n\nHe looked at me for a moment, then nodded. Riach stood and took up the lantern. “Come,” said he. “You’ll have to be moved.”\n\nI tried to rise, and the hold’s low steel beams turned over in my eyes.\n\nHe put a hand under my arm, and I was glad of it, though I said nothing. We came up by a hatchway, and the sea air struck me like a bucket of water. The ship was under way, and the men were busy about the rigging in the dark. Captain Hoseason stood by the mainmast, speaking to a seaman in a low voice.\n\nHe looked up when we came, and his face was hard and quiet. I had seen him stand so at the helm when the gale took the shrouds.\n\nRiach spoke to him short. “The lad will not do in the hold.”\n\nThe captain said nothing for a while. The ship moved under us, and the men passed with ropes in their hands.\n\n“He’s no cargo,” said Riach. The captain looked at me.\n\nI looked back at him across the oilcloth, and did not choose to be the first to turn my eyes.\n\n“Forecastle, then,” said he. That was all he said, and he went on with his work.\n\nHe said nothing more, and we did not speak again until we were on deck.\n\nRiach led me forward, and I followed as well as I could.\n\nMy head was sore, and my legs were not to be trusted; I would not be carried. The forecastle was a low place, with a small fire in a brazier and a smell of tar and wet wood. Some of the crew were sitting there, and they looked up when we came. They were rough men, with dark faces and hands stained with rope. One had a pipe, and another was mending a sail.\n\nThey watched me, and I could feel their eyes on me more than the pain in my skull. Riach sat down on a chest and signed to me to sit. I did so, and the warmth of the fire came on me, and made me feel both better and worse.\n\nA small face appeared at the edge of the light. It was Ransome.\n\nHe had been a cabin boy in the inn, and I had thought him a wicked little creature, full of bragging and lies. Now he looked pale and thin, and his eyes were quick, like a rat’s.\n\n“Och,” said he, “it’s you.”\n\nI did not answer at once. I was angry with him, and ashamed to show it.\n\n“You might have said something,” said I.\n\nHe shrugged, and looked away. “What would it have done?\n\nYe were never like to listen.”\n\nMr.\n\nRiach gave a short laugh. Ransome came nearer, and sat down on a coil of rope, and pulled his knees up. “Are you for Carolina?” said he.\n\n“I am David Balfour,” said I. “Aye,” said he, and there was no malice in it, only a kind of dull pity.\n\n“So was I.”"
+ }
+}

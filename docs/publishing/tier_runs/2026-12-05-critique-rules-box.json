@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-05",
+ "model": "critic",
+ "tier": "mid",
+ "rules_ab": {
+  "runs": [
+   {
+    "rules": false,
+    "notes": 24,
+    "located": 11,
+    "planted_found": 5,
+    "planted_missed": [
+     "adverbs",
+     "summary",
+     "tense"
+    ],
+    "not_planted": 4,
+    "seconds": 72.5
+   },
+   {
+    "rules": true,
+    "notes": 26,
+    "located": 13,
+    "planted_found": 6,
+    "planted_missed": [
+     "summary",
+     "tense"
+    ],
+    "not_planted": 4,
+    "seconds": 88.9
+   },
+   {
+    "rules": false,
+    "notes": 25,
+    "located": 11,
+    "planted_found": 4,
+    "planted_missed": [
+     "adverbs",
+     "fact",
+     "repeated_word",
+     "summary"
+    ],
+    "not_planted": 4,
+    "seconds": 78.8
+   },
+   {
+    "rules": true,
+    "notes": 19,
+    "located": 5,
+    "planted_found": 3,
+    "planted_missed": [
+     "dialogue_tags",
+     "repeated_word",
+     "stock_phrase",
+     "summary",
+     "tense"
+    ],
+    "not_planted": 2,
+    "seconds": 80.9
+   },
+   {
+    "rules": false,
+    "notes": 29,
+    "located": 15,
+    "planted_found": 5,
+    "planted_missed": [
+     "adverbs",
+     "summary",
+     "tense"
+    ],
+    "not_planted": 6,
+    "seconds": 77.4
+   },
+   {
+    "rules": true,
+    "notes": 23,
+    "located": 9,
+    "planted_found": 3,
+    "planted_missed": [
+     "adverbs",
+     "dialogue_tags",
+     "fact",
+     "stock_phrase",
+     "summary"
+    ],
+    "not_planted": 4,
+    "seconds": 75.6
+   }
+  ],
+  "without": {
+   "notes": 26.0,
+   "located": 12.33,
+   "planted_found": 4.67,
+   "not_planted": 4.67,
+   "seconds": 76.23
+  },
+  "with": {
+   "notes": 22.67,
+   "located": 9.0,
+   "planted_found": 4.0,
+   "not_planted": 3.33,
+   "seconds": 81.8
+  }
+ }
+}

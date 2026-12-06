@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-05",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "path": {
+  "found": {
+   "notes": 25,
+   "located": 12,
+   "planted_found": 4,
+   "planted_missed": [
+    "fact",
+    "repeated_word",
+    "stock_phrase",
+    "summary"
+   ],
+   "not_planted": 5
+  },
+  "talk_rounds": 7,
+  "planned": 12,
+  "passages": 5,
+  "changed": 4,
+  "left": [],
+  "notes_met": 1.0,
+  "hands_off": 1.0,
+  "flow_per_revision": 0.0,
+  "flow": {},
+  "joins_named": 0,
+  "toward_original": 0.0027,
+  "share_changed": 0.076,
+  "requests": 16,
+  "minutes": 3.7,
+  "changes": [
+   {
+    "notes": [
+     "Convert to active voice to increase the suddenness of the event; e.g., \"A knocking at the door inter"
+    ],
+    "old": "He murmured something about a jest, and that he liked a bit of fun; and\nthen, seeing me smile, changed his tone, and assured me he would make\nall clear as soon as we had breakfasted. I saw by his face that he had\nno lie ready for me, though he was hard at work preparing one; and I\nthink I was about to tell him so, when we were interrupted by a knocking\nat the door.",
+    "new": "He murmured something about a jest, and that he liked a bit of fun; and then, seeing me smile, changed his tone, and assured me he would make all clear as soon as we had breakfasted. I saw by his face that he had no lie ready for me, though he was hard at work preparing one; and I think I was about to tell him so, when a knocking at the door interrupted us."
+   },
+   {
+    "notes": [
+     "Cut the adverbs \"desperately\" and \"plaintively.\" The dialogue itself—the plea to \"stay\"—is enough to",
+     "Replace the \"announced proudly\" tag with a physical beat.",
+     "Sharpen voice."
+    ],
+    "old": "“Stay, brother!” he cried desperately. “Have you no fun about you?” he asked plaintively. “Or do you want to get me thrashed?” he added fearfully. “I’ve brought a letter from old Heasyoasy to Mr. Belflower,” he announced proudly, and he showed me a letter as he spoke. “And I say, mate,” he whispered hungrily, “I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go\nempty for it.”",
+    "new": "“Stay, brother!” he cried. “Have you no fun about you?” he asked. “Or do you want to get me thrashed?” he added fearfully. “I’ve brought a letter from old Heasyoasy to Mr. Belflower,” he said, tapping the paper against his palm. “And I say, mate,” he whispered hungrily, “I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go without it.”"
+   },
+   {
+    "notes": [
+     "Tighten the grammatical structure to ensure the \"wind\" feels like an active force rather than a pass",
+     "Break this into two sentences to increase the \"pulse\" of the dialogue-heavy section, preventing the "
+    ],
+    "old": "The wind, being in that cold quarter the north-west, blows nearly in our faces as we go. It is the month of June; the grass is all white with daisies, and the trees with blossom; but, to judge by our blue nails and aching wrists, the time might have been winter and the whiteness a December frost.\n\nUncle Ebenezer trudged in the ditch, jogging from side to side like an\nold ploughman coming home from work. He never said a word the whole\nway; and I was thrown for talk on the cabin-boy. He told me his name was\nRansome, and that he had followed the sea since he was nine, but could\nnot say how old he was, as he had lost his reckoning. He showed me\ntattoo marks, baring his breast in the teeth of the wind and in spite\nof my remonstrances, for I thought it was enough to kill him; he swore\nhorribly whenever he remembered, but more like a silly schoolboy than a\nman; and boasted of many wild and bad things that he had done: stealthy\nthefts, false accusations, ay, and even murder; but all with such a\ndearth of likelihood in the details, and such a weak and crazy swagger\nin the delivery, as disposed me rather to pity than to believe him.",
+    "new": "The wind, being in that cold north-west quarter, blew nearly in our faces as we went. It was the month of June; the grass was all white with daisies, and the trees with blossom; but, to judge by our blue nails and aching wrists, the time might have been winter and the whiteness a December frost.\n\nUncle Ebenezer trudged in the ditch, jogging from side to side like an old ploughman coming home from work. He never said a word the whole way; and I was thrown for talk on the cabin-boy. He told me his name was Ransome, and that he had followed the sea since he was nine. He could not say how old he was, for he had lost his reckoning. He showed me tattoo marks, baring his breast in the teeth of the wind and in spite of my remonstrances, for I thought it was enough to kill him; he swore horribly whenever he remembered, but more like a silly schoolboy than a man; and boasted of many wild and bad things that he had done: stealthy thefts, false accusations, ay, and even murder; but all with such a dearth of likelihood in the details, and such a weak and crazy swagger in the delivery, as disposed me rather to pity than to believe him."
+   },
+   {
+    "notes": [
+     "Redirect to subtext."
+    ],
+    "old": "“What!” I cried, “do you take such savage usage at his hands? Why, you\nare no slave, to be so handled!”",
+    "new": "“What!” I cried, staring at the raw red mark. “You are no slave, to be so handled!”"
+   }
+  ],
+  "voice_wrapped_before": 2.833,
+  "voice_wrapped_after": 4.509,
+  "voice_before": 0.55,
+  "voice_after": 0.545,
+  "voice_noise_halves": 0.137
+ },
+ "note_5_dec": "Run with the corrected prompts (5 Dec). voice_* re-measured with single line breaks read as spaces (revise_engine.flat): the voice measure ends a sentence at every line break, so the hard-wrapped chapter's unwrapped revisions read as moved away with no word changed. voice_wrapped_* are the figures as first measured."
+}

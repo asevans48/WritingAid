@@ -250,6 +250,8 @@ def apply(mw: Any, text: str, actions: List[Tuple[str, Dict[str, Any]]]
     worker = getattr(mw, "_chat_worker", None)
     web = bool(getattr(worker, "read_web", False))
     text = mend(text)
+    from src.ui import plan_told_ui; text = plan_told_ui.hold_chapter_json(mw, text)   # A.37
+    from src.ui import revise_tools_ui; text, revised = revise_tools_ui.take(mw, text)   # A.35: the revision's tags, asked first
     text, blocks, failed = _read_blocks(text)
     ask_b, ask_a, words = needs_asking([(t, d) for t, d, _r in blocks], list(actions or []), web,
                                        mw)
@@ -283,4 +285,4 @@ def apply(mw: Any, text: str, actions: List[Tuple[str, Dict[str, Any]]]
                                                  changed="world"))
         except Exception as e:
             print(f"[reply changes] no Undo offered: {e}")
-    return shown, created, list(notes) + failed + declined, deferred
+    return shown, created, list(notes) + failed + declined + revised, deferred

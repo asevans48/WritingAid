@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent.parent / "benchmark" / "drafting"
 TITLES = [
@@ -146,8 +146,9 @@ def _plan_chapter(ch):
     ]
 
 
-def build(folder: Path, *, name: str = "Shaws", **faults: bool) -> Any:
-    """The project, saved in ``folder``; ``faults`` switch faults on."""
+def build(folder: Path, *, name: str = "Shaws", faulted: bool = False, **faults: bool) -> Any:
+    """The project, saved in ``folder``; ``faults`` switch faults on.
+    ``faulted`` (A.27) puts :func:`faulted_chapter` in chapter 5."""
     unknown = set(faults) - set(FAULTS)
     if unknown:
         raise ValueError(f"no such fault: {sorted(unknown)}")
@@ -196,6 +197,8 @@ def build(folder: Path, *, name: str = "Shaws", **faults: bool) -> Any:
         text = chapter_text(n)
         if n == 5 and faults.get("dead_in_plan"):
             text = text + "\n\n" + DEATH_LINE
+        if n == 5 and faulted:
+            text = faulted_chapter(text)
         if faults.get("few_own_words"):
             text = " ".join(text.split()[:170]) if n <= 6 else text
         ch = Chapter(id=f"ch{n}", number=n, title=TITLES[n - 1], content=text)
@@ -281,3 +284,208 @@ def _mark_drafted(p: Any, ids) -> None:
 def info() -> Dict[str, Any]:
     m = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     return m
+
+
+# ── A.27 (4 Dec): chapter 5 with faults planted, for the revision pieces ──
+#
+# Eight faults, one a paragraph, written by hand into Stevenson's chapter 5.
+# Each entry: the paragraph's number (counted from 0, paragraphs split on
+# blank lines), the kind, the faulted paragraph (the original is read from
+# the chapter), and the critique note that names it, as a critique would
+# write it (a quote of 25 words or fewer from the faulted paragraph, the
+# problem, the fix). ``seam`` marks the two whose plain fix leaves a seam,
+# with the sentence after the fault that a good revision must read on into.
+
+PLANTED: List[Dict[str, Any]] = [
+    {"paragraph": 1, "kind": "restates", "weight": "minor", "report": "pacing",
+     "seam": True,
+     "after": "But I was young and spirited, and like most lads that have been "
+              "country-bred, I had a great opinion of my shrewdness.",
+     "faulted": "I sat by the fire and thought about my position, for there was a great "
+                "deal to think about, and I turned it over and over as I sat there "
+                "considering it. But I was young and spirited, and like most lads that "
+                "have been country-bred, I had a great opinion of my shrewdness. I had "
+                "come to his door no better than a beggar and little more than a child; "
+                "he had met me with treachery and violence; it would be a fine "
+                "consummation to take the upper hand, and drive him like a herd of sheep.",
+     "quote": "I sat by the fire and thought about my position, for there was a great "
+              "deal to think about",
+     "problem": "This opening says again what the paragraph before has just said (he sits "
+                "by the fire to consider his position) and loses what he concluded.",
+     "fix": "Open on what he now knows of his uncle, so the 'But' that follows has "
+            "something to turn against."},
+    {"paragraph": 3, "kind": "adverbs", "weight": "minor", "report": "style",
+     "seam": False,
+     "faulted": "Presently, all very swollen with conceit, I went quickly up-stairs and "
+                "happily gave my prisoner his liberty. He very civilly gave me "
+                "good-morning; and I gave the same to him, smiling broadly down upon him, "
+                "from the very heights of my sufficiency. Soon we were quietly set to "
+                "breakfast, exactly as it might have been the day before.",
+     "quote": "I went quickly up-stairs and happily gave my prisoner his liberty",
+     "problem": "The paragraph is thick with adverbs and 'very' (quickly, happily, very "
+                "civilly, broadly, very heights, quietly, exactly).",
+     "fix": "Cut the adverbs and the 'very's; the conceit is already in 'swollen with "
+            "conceit'."},
+    {"paragraph": 6, "kind": "summary", "weight": "major", "report": "pacing",
+     "seam": True,
+     "after": "“What cheer, mate?” says he, with a cracked voice.",
+     "faulted": "Bidding my uncle sit where he was, I went to open it. It was a cabin-boy "
+                "from a ship, Ransome by name, who was cold but cheerful, and who danced "
+                "a little on the step and seemed both happy and sad at once.",
+     "quote": "It was a cabin-boy from a ship, Ransome by name, who was cold but cheerful",
+     "problem": "The boy's arrival is told in summary: we are told he is cheerful and sad "
+                "instead of seeing him dance and shiver.",
+     "fix": "Show the boy on the doorstep: what he wears, the hornpipe, the cold in his "
+            "face. Keep him there for the line he speaks next."},
+    {"paragraph": 12, "kind": "dialogue_tags", "weight": "minor", "report": "dialog",
+     "seam": False,
+     "faulted": "“Stay, brother!” he cried desperately. “Have you no fun about you?” he "
+                "asked plaintively. “Or do you want to get me thrashed?” he added "
+                "fearfully. “I’ve brought a letter from old Heasyoasy to Mr. Belflower,” "
+                "he announced proudly, and he showed me a letter as he spoke. “And I say, "
+                "mate,” he whispered hungrily, “I’m mortal hungry.”",
+     "quote": "“Have you no fun about you?” he asked plaintively.",
+     "problem": "Every line of the boy's speech is tagged, and every tag has an adverb "
+                "telling how it was said.",
+     "fix": "Let the lines run together with one tag; the words already show his mood."},
+    {"paragraph": 23, "kind": "stock_phrase", "weight": "major", "report": "style",
+     "seam": False,
+     "faulted": "I stood awhile and thought, and suddenly a wave of dread washed over me. "
+                "I was going to some place of shipping, which was doubtless populous, and "
+                "where my uncle durst attempt no violence, and, indeed, even the society "
+                "of the cabin-boy so far protected me. Once there, I believed I could "
+                "force on the visit to the lawyer, even if my uncle were now insincere in "
+                "proposing it; and, perhaps, in the bottom of my heart, I wished a nearer "
+                "view of the sea and ships. You are to remember I had lived all my life in "
+                "the inland hills, and just two days before had my first sight of the "
+                "firth lying like a blue floor, and the sailed ships moving on the face of "
+                "it, no bigger than toys. One thing with another, I made up my mind.",
+     "quote": "and suddenly a wave of dread washed over me",
+     "problem": "A stock phrase ('a wave of dread washed over me') and 'suddenly', both on "
+                "the project's do-not-write list; and dread does not fit a lad who is "
+                "reasoning himself into going.",
+     "fix": "Cut the phrase; he stands and thinks, and the reasoning follows."},
+    {"paragraph": 26, "kind": "tense", "weight": "major", "report": "voice",
+     "seam": False,
+     "faulted": "The wind, being in that cold quarter the north-west, blows nearly in our "
+                "faces as we go. It is the month of June; the grass is all white with "
+                "daisies, and the trees with blossom; but, to judge by our blue nails and "
+                "aching wrists, the time might have been winter and the whiteness a "
+                "December frost.",
+     "quote": "blows nearly in our faces as we go. It is the month of June",
+     "problem": "Two sentences slip into the present tense in a chapter told in the past.",
+     "fix": "Put them back in the past: blew, went, was."},
+    {"paragraph": 28, "kind": "repeated_word", "weight": "minor", "report": "style",
+     "seam": False, "word": "great",
+     "faulted": "I asked him of the brig (which he declared was a great ship, the finest "
+                "that sailed) and of Captain Hoseason, a great man in whose praises he was "
+                "equally loud. Heasyoasy (for so he still named the skipper) was a great "
+                "man, by his account, that minded for nothing either in heaven or earth; "
+                "one that, as people said, would “crack on all sail into the day of "
+                "judgment;” rough, fierce, unscrupulous, and brutal; and all this my poor "
+                "cabin-boy had taught himself to admire as something great and manly. He "
+                "would only admit one flaw in his idol. “He ain’t no great seaman,” he "
+                "admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest "
+                "seaman in the trade, only for drink; and I tell you I believe it! Why, "
+                "look’ere;” and turning down his stocking he showed me a great, raw, red "
+                "wound that made my blood run cold. “He done that--Mr. Shuan done it,” he "
+                "said, with an air of pride.",
+     "quote": "Captain Hoseason, a great man in whose praises he was equally loud",
+     "problem": "'Great' is used six times in one paragraph.",
+     "fix": "Keep one 'great' (the wound) and say the others another way or not at all."},
+    {"paragraph": 31, "kind": "fact", "weight": "major", "report": "canon",
+     "seam": False,
+     "faulted": "I have never felt such pity for any one in this wide world as I felt for "
+                "that half-witted creature, though I was but a lad of fourteen myself, and "
+                "it began to come over me that the brig _Covenant_ (for all her pious "
+                "name) was little better than a hell upon the seas.",
+     "quote": "though I was but a lad of fourteen myself",
+     "problem": "David is seventeen on his character page; here he is fourteen.",
+     "fix": "Make his age agree with his page, or leave the age out."},
+]
+
+
+def _paragraphs(text: str) -> List[str]:
+    import re
+    return re.split(r"\n\s*\n", text)
+
+
+def faulted_chapter(text: Optional[str] = None, which: Optional[List[str]] = None) -> str:
+    """Chapter 5 with the planted faults (all, or the kinds in ``which``).
+    Only the planted paragraphs differ; the blank lines between paragraphs
+    are kept as they are."""
+    import re
+    text = chapter_text(5) if text is None else text
+    parts = re.split(r"(\n\s*\n)", text)          # paragraphs and the gaps between them
+    for f in PLANTED:
+        if which is not None and f["kind"] not in which:
+            continue
+        parts[2 * f["paragraph"]] = f["faulted"]
+    return "".join(parts)
+
+
+def original_paragraph(fault: Dict[str, Any]) -> str:
+    """The paragraph as Stevenson wrote it (line breaks as in the file)."""
+    return _paragraphs(chapter_text(5))[fault["paragraph"]]
+
+
+#: Two notes whose passage cannot be found as quoted, and one about the
+#: chapter as a whole (A.27): what a real critique also holds.
+OTHER_NOTES: List[Dict[str, Any]] = [
+    {"kind": "misquoted", "weight": "minor", "report": "voice",
+     "quote": "I saw myself in fancy smell out all his secrets one after the other",
+     "problem": "The fancy runs on longer than the scene can carry.",
+     "fix": "Trim the mirror of the warlock to a line."},
+    {"kind": "not_there", "weight": "major", "report": "plot",
+     "quote": "my uncle drew a pistol from his coat and laid it on the table",
+     "problem": "The pistol is never used again.",
+     "fix": "Either use it at the pier or cut it."},
+    {"kind": "whole", "weight": "minor", "report": "pacing",
+     "quote": "",
+     "problem": "The middle drags: the walk to the Ferry and the boy's talk run long "
+                "before the brig is seen.",
+     "fix": "Tighten the walk; keep the boy's knife and his twenty-pounders."},
+]
+
+
+def _item(note: Dict[str, Any]) -> str:
+    tag = "**[MAJOR]**" if note["weight"] == "major" else "**[MINOR]**"
+    if not note.get("quote"):
+        return f"{tag} {note['problem']} {note['fix']}"
+    return (f"{tag}\n• Passage: \"{note['quote']}\"\n"
+            f"• How to strengthen: {note['problem']} {note['fix']}")
+
+
+def critique_report(faults: Optional[List[Dict[str, Any]]] = None,
+                    title: str = TITLES[4]) -> Any:
+    """A ``CritiqueReport`` for chapter 5 as the grader makes one: each
+    report's ``narrative`` ends in a NEXT REVISION PASS of "[MAJOR] •
+    Passage: … • How to strengthen: …" items, and its ``major_issues`` and
+    ``minor_issues`` hold the same problems as plain strings (a quoted
+    string in one where the note has a quote). Built from ``faults``
+    (``PLANTED`` when not given) and ``OTHER_NOTES``."""
+    from src.ai.chapter_analysis_agent import (ChapterReport, CritiqueReport, ReportSection,
+                                               ReportType, resolve_genre_profile)
+    notes = list(PLANTED if faults is None else faults) + OTHER_NOTES
+    words = len(faulted_chapter().split())
+    sections = []
+    for kind in ("pacing", "voice", "plot", "dialog", "style", "canon"):
+        mine = [n for n in notes if n["report"] == kind]
+        if not mine:
+            continue
+        narrative = (f"The chapter's {kind} is mostly sound; a few passages need work.\n\n"
+                     "6. NEXT REVISION PASS\n" + "\n".join(_item(n) for n in mine))
+        plain = lambda n: (f"{n['problem']} (\"{n['quote']}\")" if n.get("quote")
+                           else n["problem"])
+        sections.append(ReportSection(
+            report_type=ReportType(kind), chapter_title=title, chapter_index=4,
+            summary=f"{len(mine)} passages to look at.", narrative=narrative,
+            major_issues=[plain(n) for n in mine if n["weight"] == "major"],
+            minor_issues=[plain(n) for n in mine if n["weight"] == "minor"],
+            suggestions=[n["fix"] for n in mine],
+            findings=[plain(n) for n in mine]))
+    ch = ChapterReport(chapter_title=title, chapter_index=4, word_count=words,
+                       sections=sections)
+    return CritiqueReport(chapters=[ch], genre=resolve_genre_profile("literary"),
+                          overall_summary="A strong chapter with a few faults to mend.",
+                          has_llm=True)

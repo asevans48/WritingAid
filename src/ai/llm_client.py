@@ -791,7 +791,9 @@ class LLMClient:
             try:
                 from mlx_lm import generate
                 from mlx_lm.sample_utils import make_sampler
-                sampler = make_sampler(temp=temperature)
+                sampling = getattr(self, "sampling", None) or {}   # A.40: only when a way sets it
+                sampler = make_sampler(temp=temperature, **{k: v for k, v in sampling.items()
+                                                            if k in ("top_p", "min_p", "top_k")})
                 response = generate(
                     self._mlx_model,
                     self._mlx_tokenizer,
@@ -883,6 +885,13 @@ class LLMClient:
         if history:
             messages.extend(history)
         messages.append({"role": "user", "content": prompt})
+        sampling = getattr(self, "sampling", None)        # A.40: only when a way sets it
+        if sampling:
+            data = model_server.chat_data(self.server_url, self.model, messages,
+                                          api_key=self.api_key, max_tokens=max_tokens,
+                                          temperature=temperature, extra=dict(sampling))
+            self.last_finish = model_server.finish_reason(data)
+            return model_server.reply_text(data)
         return model_server.chat(self.server_url, self.model, messages,
                                  api_key=self.api_key, max_tokens=max_tokens,
                                  temperature=temperature)

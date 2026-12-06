@@ -344,12 +344,14 @@ DOWN_KINDS = ("unreachable", "timeout", "dropped", "busy", "missing", "http")
 THINKING_OFF = {"chat_template_kwargs": {"enable_thinking": False}}
 
 
-def thinking_off_for(setup: Dict[str, Any], max_tokens: int) -> bool:
+def thinking_off_for(setup: Dict[str, Any], max_tokens: int, prose: bool = False) -> bool:
     """True when this question is asked with thinking off from the start:
     the setup's "Thinking can be turned off" for a short question, and for
-    every question with "Always off"."""
+    every question with "Always off". A.38 (4 Dec): also for a request
+    that writes prose (a drafted beat): the box spent 6,825 of 8,000 tokens
+    thinking and the prose was cut, where thinking off gave 3,041 words."""
     return bool(setup.get("thinking_off")) and (
-        bool(setup.get("always_off")) or int(max_tokens or 0) <= SHORT_TOKENS)
+        bool(setup.get("always_off")) or bool(prose) or int(max_tokens or 0) <= SHORT_TOKENS)
 
 
 def thinking_always_on(setup: Dict[str, Any]) -> bool:
@@ -470,6 +472,7 @@ class TaskServerClient(LLMClient):
         self._passed_over = ""                 # L.6: an online stand-in not used
         self.last_tries = 0                    # tries made for the last question
         self.last_route = ""                   # "completions" or "tasks"
+        self.last_finish = ""                  # A.38: the last reply's finish_reason
         # 8.1b: a job's client never stands in (the job waits for the server
         # instead) and says why its last question failed; a job keeps the
         # box's task numbers across a restart (``tasks_held``).
@@ -569,6 +572,7 @@ class TaskServerClient(LLMClient):
         at = self.server_url
         self.last_tries = 0
         self.last_failure = None
+        self.last_finish = ""
         args = (prompt, system_prompt, max_tokens, temperature, conversation_history, extra)
         key = self._key_now()
         with _lock:
@@ -715,7 +719,8 @@ class TaskServerClient(LLMClient):
         messages.extend(history or [])
         messages.append({"role": "user", "content": prompt})
         chars = sum(len(m.get("content") or "") for m in messages)
-        state = {"off": thinking_off_for(setup, max_tokens)}
+        state = {"off": thinking_off_for(setup, max_tokens,
+                                         prose=bool(getattr(self, "prose", False)))}
         # S.2: where the model thinks, the allowance includes room for it.
         allowance = int(max_tokens) + thinking_room(setup, state["off"])
 
@@ -759,6 +764,7 @@ class TaskServerClient(LLMClient):
             glue = "" if text.endswith((" ", "\n")) else " "
             text = (text + glue + more).strip()
         self.last_route = "completions"
+        self.last_finish = finish or ""        # A.38: "length" when the reply was cut
         return text
 
     def _tried(self, attempt, setup, first_limit, cancelled):
@@ -786,10 +792,23 @@ class TaskServerClient(LLMClient):
         from src.ai import model_server, server_profiles
         with _turn(at, cancelled):
             extra = THINKING_OFF if thinking_off else None
+            data = None
+            sampling = getattr(self, "sampling", None)      # A.40: only when a way sets it
+            if sampling:
+                try:
+                    data = model_server.chat_data(at, model, messages, api_key=key,
+                                                  max_tokens=allowance, temperature=temperature,
+                                                  timeout=limit,
+                                                  extra=dict(extra or {}, **sampling))
+                except model_server.ServerError as e:
+                    if e.kind != "bad":
+                        raise
+                    data = None                             # refused: asked as before
             try:
-                data = model_server.chat_data(at, model, messages, api_key=key,
-                                              max_tokens=allowance, temperature=temperature,
-                                              timeout=limit, extra=extra)
+                if data is None:
+                    data = model_server.chat_data(at, model, messages, api_key=key,
+                                                  max_tokens=allowance, temperature=temperature,
+                                                  timeout=limit, extra=extra)
             except model_server.ServerError as e:
                 if extra is None or e.kind != "bad":
                     raise

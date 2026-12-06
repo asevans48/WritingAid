@@ -42,8 +42,46 @@ _OLD_PATH = re.compile(r"\b(?:from|using|based\s+on)\s+(?:the\s+|its\s+|my\s+)?(
 _NOT = re.compile(r"\b(?:don'?t|do\s+not|never|not\s+yet|no\s+need)\b", re.I)
 
 
+_UNITS = ("chapter", "section", "episode")
+#: Real words a slip of "chapter" would be taken for.
+_REAL = {"charter", "chatter", "chapel", "chapters"}
+_TAIL = re.compile(r"(?i)^\s*(?:\d{1,3}|[a-z]+)?\s*(?:for\s+me|with\s+me|please|now|next)?"
+                   r"\s*[.!]?\s*$")
+
+
+def _one_slip(a: str, b: str) -> bool:
+    """``a`` is ``b`` with one letter wrong, missing, extra or two swapped."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        if len(diff) == 1:
+            return True
+        return (len(diff) == 2 and diff[1] == diff[0] + 1
+                and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = (a, b) if len(a) < len(b) else (b, a)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def mend_slip(message: str) -> str:
+    """A.38: "draft chaoter 8" read as "draft chapter 8": a word one slip
+    from the unit, right after the act, when only a number (and "for me",
+    "please") follows it."""
+    m = re.match(r"(?i)^(\s*" + _POLITE + _ACT + r"\s+(?:the\s+next\s+|this\s+|the\s+)?)"
+                 r"(?P<word>[a-z]+)(?P<tail>.*)$", message or "", re.S)
+    if not m:
+        return message
+    word = m.group("word").lower()
+    if word in _UNITS or word in _REAL or len(word) < 5 or not _TAIL.match(m.group("tail")):
+        return message
+    for unit in _UNITS:
+        if _one_slip(word, unit):
+            return m.group(1) + unit + m.group("tail")
+    return message
+
+
 def detect(message: str) -> Optional[Dict[str, Any]]:
-    text = (message or "").strip()
+    text = mend_slip((message or "").strip())
     if not text or len(text) > 300 or "\n" in text.strip():
         return None
     if _ABILITY.match(text) or _NOT.search(text):

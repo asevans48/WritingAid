@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-05",
+ "model": "critic",
+ "tier": "mid",
+ "path": {
+  "found": {
+   "notes": 21,
+   "located": 7,
+   "planted_found": 3,
+   "planted_missed": [
+    "adverbs",
+    "dialogue_tags",
+    "fact",
+    "summary",
+    "tense"
+   ],
+   "not_planted": 3
+  },
+  "talk_rounds": 6,
+  "planned": 7,
+  "passages": 5,
+  "changed": 4,
+  "left": [],
+  "notes_met": 1.0,
+  "hands_off": 1.0,
+  "flow_per_revision": 0.25,
+  "flow": {
+   "rhythm": 1
+  },
+  "joins_named": 0,
+  "toward_original": 0.0044,
+  "voice_before": 0.55,
+  "voice_after": 0.552,
+  "share_changed": 0.048,
+  "requests": 16,
+  "minutes": 2.4,
+  "changes": [
+   {
+    "notes": [
+     "Remove the second clause so the reflection begins with a cleaner beat and the scene moves faster int",
+     "Cut the repetition by keeping one concrete image of thinking and one implication of seriousness; let"
+    ],
+    "old": "I sat by the fire and thought about my position, for there was a great deal to think about, and I turned it over and over as I sat there considering it. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.",
+    "new": "I sat by the fire and thought about my position. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep."
+   },
+   {
+    "notes": [
+     "Replace the abstract cliché with a physical, place-specific sensation tied to wind, cold, or the sig"
+    ],
+    "old": "I stood awhile and thought, and suddenly a wave of dread washed over me. I was going to some place of shipping, which was doubtless populous, and where my uncle durst attempt no violence, and, indeed, even the society of the cabin-boy so far protected me. Once there, I believed I could force on the visit to the lawyer, even if my uncle were now insincere in proposing it; and, perhaps, in the bottom of my heart, I wished a nearer view of the sea and ships. You are to remember I had lived all my life in the inland hills, and just two days before had my first sight of the firth lying like a blue floor, and the sailed ships moving on the face of it, no bigger than toys. One thing with another, I made up my mind.",
+    "new": "I stood awhile and thought, and a cold shiver ran down my back. I was going to some place of shipping, which was doubtless populous, and where my uncle durst attempt no violence, and, indeed, even the society of the cabin-boy so far protected me. Once there, I believed I could force on the visit to the lawyer, even if my uncle were now insincere in proposing it; and, perhaps, in the bottom of my heart, I wished a nearer view of the sea and ships. You are to remember I had lived all my life in the inland hills, and just two days before had my first sight of the firth lying like a blue floor, and the sailed ships moving on the face of it, no bigger than toys. One thing with another, I made up my mind."
+   },
+   {
+    "notes": [
+     "Split this into two sentences so the captain’s menace and Ransome’s misplaced admiration register as"
+    ],
+    "old": "I asked him of the brig (which he declared was a great ship, the finest that sailed) and of Captain Hoseason, a great man in whose praises he was equally loud. Heasyoasy (for so he still named the skipper) was a great man, by his account, that minded for nothing either in heaven or earth; one that, as people said, would “crack on all sail into the day of judgment;” rough, fierce, unscrupulous, and brutal; and all this my poor cabin-boy had taught himself to admire as something great and manly. He would only admit one flaw in his idol. “He ain’t no great seaman,” he admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I believe it! Why, look’ere;” and turning down his stocking he showed me a great, raw, red wound that made my blood run cold. “He done that--Mr. Shuan done it,” he said, with an air of pride.",
+    "new": "I asked him of the brig (which he declared was a great ship, the finest that sailed) and of Captain Hoseason, a great man in whose praises he was equally loud. Heasyoasy (for so he still named the skipper) minded for nothing either in heaven or earth; one that, as people said, would “crack on all sail into the day of judgment.” Rough, fierce, unscrupulous, and brutal, he was a great man, by my poor cabin-boy’s account, and all this he had taught himself to admire as something great and manly. He would only admit one flaw in his idol. “He ain’t no great seaman,” he admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I believe it! Why, look’ere;” and turning down his stocking he showed me a great, raw, red wound that made my blood run cold. “He done that--Mr. Shuan done it,” he said, with an air of pride."
+   },
+   {
+    "notes": [
+     "Cut “from the bottom of my heart” and let “I pitied all poor souls that were condemned to sail in he"
+    ],
+    "old": "The town of Queensferry lies farther west, and the neighbourhood of the\ninn looked pretty lonely at that time of day, for the boat had just\ngone north with passengers. A skiff, however, lay beside the pier, with\nsome seamen sleeping on the thwarts; this, as Ransome told me, was the\nbrig’s boat waiting for the captain; and about half a mile off, and all\nalone in the anchorage, he showed me the _Covenant_ herself. There was\na sea-going bustle on board; yards were swinging into place; and as the\nwind blew from that quarter, I could hear the song of the sailors as\nthey pulled upon the ropes. After all I had listened to upon the way, I\nlooked at that ship with an extreme abhorrence; and from the bottom of\nmy heart I pitied all poor souls that were condemned to sail in her.",
+    "new": "The town of Queensferry lies farther west, and the neighbourhood of the\ninn looked pretty lonely at that time of day, for the boat had just\ngone north with passengers. A skiff, however, lay beside the pier, with\nsome seamen sleeping on the thwarts; this, as Ransome told me, was the\nbrig’s boat waiting for the captain; and about half a mile off, and all\nalone in the anchorage, he showed me the _Covenant_ herself. There was\na sea-going bustle on board; yards were swinging into place; and as the\nwind blew from that quarter, I could hear the song of the sailors as\nthey pulled upon the ropes. After all I had listened to upon the way, I\nlooked at that ship with an extreme abhorrence; and I pitied all poor\nsouls that were condemned to sail in her."
+   }
+  ]
+ }
+}

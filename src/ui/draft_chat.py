@@ -73,6 +73,7 @@ class Host:
     def open_beat_window(self, flow: "Flow", beat: int, versions: List[Any]) -> None: ...
     def land(self, chapter: Any, text: str) -> str: ...
     def word(self) -> str: return "chapter"
+    def open_and_empty(self, chapter: Any) -> bool: return False
 
 
 class Flow:
@@ -81,6 +82,8 @@ class Flow:
     def __init__(self, host: Host, store: Any, session: Any, chapter: Any):
         from src.ai import draft_interview
         from src.ai.draft_brief import brief_for
+        from src.ui import draft_replies
+        host = draft_replies.Recording(host)            # A.38: typed answers to the links
         self.host, self.store, self.session, self.chapter = host, store, session, chapter
         self.project = host.project
         self.plot = host.llm("plot")
@@ -472,6 +475,16 @@ class Flow:
         self.save()
         if not report.done or report.refused:
             return
+        if not report.stopped and len(report.done) < report.beats:     # A.38: not called done
+            self.host.links("", [("Go on writing", self._write_it),
+                                 ("Put what is written in the chapter", self._put),
+                                 ("Leave it", lambda: f"It is kept with this chat. Say “go on” "
+                                                      f"to finish {self.label} later.")])
+            self.awaiting = "report"
+            return
+        if self.host.open_and_empty(self.chapter):                    # A.38 (a): at once
+            self.host.say(self._put())
+            return
         opts = [("Put it in the chapter", self._put), ("Show it here first", self._show_here),
                 ("Leave it", lambda: f"It is kept with this chat. Say “go on” to put it in "
                                      f"{self.label} later.")]
@@ -585,7 +598,8 @@ class Flow:
         if self.awaiting == "answers":
             if _SIDE.match(t) and len(t.split()) > 3 and not re.search(
                     r"(?i)\b(?:you|ideas?|choose|suggest)\b", t):
-                self.host.say(f"(The session for {self.label} waits for your answers above.)")
+                self.host.say(f"I will answer that; {self.label} waits for your answers to "
+                              "its questions.")
                 return False
             self._answers(t)
             return True
@@ -611,14 +625,28 @@ class Flow:
             if go_ahead.is_go_ahead(t):
                 self.host.say(self._put())
                 return True
-        self.host.say(f"(The session for {self.label} waits; follow a link above, or say "
-                      "“stop”.)")
-        return False
+        from src.ui import draft_replies                  # A.38
+        picked = draft_replies.match(t, self.host.last)
+        if picked is not None:
+            words = picked[1]()
+            if words:
+                self.host.say(words)
+            return True
+        waiting = draft_replies.restate(self.label, self.host.last)
+        if _SIDE.match(t):                                 # a side question: answered as usual
+            self.host.say(waiting)
+            return False
+        self.host.say(waiting)
+        return True
 
     def resume(self) -> None:
         """Pick a stored session up where it was."""
         stage = self.session.stage
-        self.host.say(f"We were working on {self.label}: at the {stage}.")
+        where = {"known": "reading what I know of it", "blocks": "checking what could get in "
+                 "the way", "questions": "the questions", "ideas": "ideas",
+                 "outline": "the outline", "approval": "your go-ahead to write",
+                 "drafting": "the draft", "review": "the finished draft"}.get(stage, "the start")
+        self.host.say(f"We were working on {self.label}: {where}.")
         if stage in ("known", "blocks"):
             self.blocks()
         elif stage == "questions":
@@ -636,6 +664,8 @@ class Flow:
             self.host.links("The draft is written and not yet in the chapter.",
                             [("Put it in the chapter", self._resumed_put),
                              ("Stop", self._stop_link)])
+        else:
+            self.blocks()
 
     def _resumed_put(self) -> str:
         from src.ai import draft_engine
@@ -686,6 +716,16 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
     from src.ai import draft_intent
     intent = draft_intent.detect(message)
     store = _store(owner, host.project)
+    offered = _offers(owner).get(host.chat_id)          # A.38: "start" typed to Start · Not now
+    if intent is None and offered:
+        from src.ui import draft_replies
+        picked = draft_replies.match(message, offered)
+        if picked is not None:
+            _offers(owner).pop(host.chat_id, None)
+            words = picked[1]()
+            if words:
+                host.say(words)
+            return True
     if intent is None:
         waiting = next((s for s in store.sessions if s.chat_id == host.chat_id and s.open), None)
         from src.ai import go_ahead
@@ -706,6 +746,15 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
         host.say(f"I could not find that {host.word()}.")
         return True
     label = f"{host.word()} {getattr(chapter, 'number', '')}".strip()
+    try:                                                    # A.34: one session per chapter
+        from src.ui import revise_chat
+        left = revise_chat.pending_in(host.project, chapter.id)
+    except Exception:                                       # noqa: BLE001
+        left = 0
+    if left:
+        host.say(f"{label} has {left} revision change{'s' if left != 1 else ''} still to "
+                 "decide. Decide them first (say “what is left to accept?”), then ask again.")
+        return True
     existing = store.for_chapter(chapter.id)
 
     def start() -> str:
@@ -727,8 +776,19 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
     else:
         lead = (f"Work through {label} with you: what I know, what is missing, an outline, "
                 "then a draft?")
-    host.links(lead, [("Start", start), ("Not now", lambda: "Not now, then.")])
+    opts = [("Start", start), ("Not now", lambda: "Not now, then.")]
+    from src.ui import draft_replies
+    rec = draft_replies.Recording(host)
+    rec.links(lead, opts)
+    _offers(owner)[host.chat_id] = rec.last
     return True
+
+
+def _offers(owner: Any) -> Dict[str, Any]:
+    """A.38: the Start · Not now offer open in each chat, so it can be typed."""
+    if not hasattr(owner, "_draft_offers"):
+        owner._draft_offers = {}
+    return owner._draft_offers
 
 
 def _chapters(project: Any) -> List[Any]:
@@ -749,6 +809,8 @@ class WindowHost(Host):
             self.chat_id = ""
         ce = getattr(getattr(mw, "manuscript_editor", None), "current_chapter_editor", None)
         self.open_chapter = getattr(ce, "chapter", None)
+        if self.project is not None and not getattr(mw, "_story_project_path", ""):
+            mw._story_project_path = getattr(self.project, "project_path", "") or ""   # A.39
 
     def _chat(self):
         return getattr(self.mw, "chat_widget", None)
@@ -831,6 +893,16 @@ class WindowHost(Host):
         except Exception:
             return "chapter"
 
+    def open_and_empty(self, chapter: Any) -> bool:
+        """A.38 (a): the chapter is open in the editor and holds no text."""
+        ce = getattr(getattr(self.mw, "manuscript_editor", None), "current_chapter_editor", None)
+        if ce is None or getattr(ce, "chapter", None) is not chapter:
+            return False
+        try:
+            return not ce.editor.toPlainText().strip() and not (chapter.content or "").strip()
+        except Exception:
+            return False
+
 
 def _show_window(mw: Any, flow: Flow, beat: int, versions: List[Any]) -> None:
     from src.ai import beat_choice, draft_voice as dv
@@ -879,7 +951,18 @@ def route(mw: Any, message: str, mode: str = "general") -> bool:
 
 
 def saved_as(mw: Any, path: str) -> None:
-    """The project was saved under a new name: the session file goes along."""
+    """The project was saved under a new name: the session file goes along,
+    and since A.39 the story's summaries."""
+    _story_moved(getattr(mw, "_story_project_path", "") or "", path)
+    try:                                                    # A.29: the revisions go along
+        from src.ai import revise_session
+        revise_session.moved(getattr(mw, "_story_project_path", "") or "", path)
+        st = getattr(mw, "_revise_store", None)
+        if st is not None:
+            st.moved_to(path)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[draft chat] revising file not moved: {e}")
+    mw._story_project_path = path
     st = getattr(mw, "_draft_store", None)
     if st is not None:
         try:
@@ -892,3 +975,16 @@ def saved_as(mw: Any, path: str) -> None:
 def link_for_chat(mw: Any) -> Optional[Flow]:
     host = WindowHost(mw)
     return _flows(mw).get(host.chat_id)
+
+
+def _story_moved(old: str, new: str) -> None:
+    """A.39: ``<project>.story.json`` copied beside a project saved under a
+    new name; one already there is never written over."""
+    try:
+        from src.ai import story_so_far
+        src_, dst = story_so_far.path_for(old), story_so_far.path_for(new)
+        if src_ and dst and src_ != dst and src_.exists() and not dst.exists():
+            import shutil
+            shutil.copy2(src_, dst)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[draft chat] story summaries not moved: {e}")

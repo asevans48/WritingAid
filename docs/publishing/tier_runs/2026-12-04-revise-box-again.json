@@ -1,0 +1,565 @@
+{
+ "date": "2026-12-04",
+ "model": "critic",
+ "tier": "mid",
+ "table": [
+  {
+   "size": 150,
+   "versions": 24,
+   "untouched_mean": 0.971,
+   "share_changed_outside": 0.083,
+   "share_note_met": 0.958,
+   "toward_original_mean": -0.007,
+   "fixes_per_version": 0.17,
+   "best_fixes": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0
+   },
+   "flow": {
+    "rhythm": 6
+   },
+   "seams": [
+    {
+     "kind": "restates",
+     "flow": [
+      {},
+      {},
+      {}
+     ]
+    },
+    {
+     "kind": "summary",
+     "flow": [
+      {},
+      {},
+      {}
+     ]
+    }
+   ],
+   "requests": 24,
+   "seconds": 76.2
+  }
+ ],
+ "whole": null,
+ "rows": [
+  {
+   "kind": "restates",
+   "seam": true,
+   "size": 150,
+   "passage_words": 206,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.037,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 183
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.012,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 193
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.049,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 186
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.037
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.037
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.037
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 10.9
+  },
+  {
+   "kind": "adverbs",
+   "seam": false,
+   "size": 150,
+   "passage_words": 147,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 139
+    },
+    {
+     "untouched": 0.8,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": -0.018,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 136
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 139
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 8.7
+  },
+  {
+   "kind": "summary",
+   "seam": true,
+   "size": 150,
+   "passage_words": 129,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.138,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 147
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.015,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 134
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.105,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 150
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.138
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.138
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.138
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 9.6
+  },
+  {
+   "kind": "dialogue_tags",
+   "seam": false,
+   "size": 150,
+   "passage_words": 171,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 158
+    },
+    {
+     "untouched": 0.5,
+     "outside": true,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 156
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 158
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 9.7
+  },
+  {
+   "kind": "stock_phrase",
+   "seam": false,
+   "size": 150,
+   "passage_words": 141,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 132
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 132
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 132
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 7.9
+  },
+  {
+   "kind": "tense",
+   "seam": false,
+   "size": 150,
+   "passage_words": 220,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.01,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 220
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.01,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 220
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.01,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 220
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.01
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.01
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.01
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 11.4
+  },
+  {
+   "kind": "repeated_word",
+   "seam": false,
+   "size": 150,
+   "passage_words": 165,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": -0.014,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 163
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": false,
+     "met_why": "“great” is still used 6 times",
+     "toward": 0.0,
+     "fixes": 1,
+     "cannot": false,
+     "flow": {},
+     "words": 165
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {},
+     "words": 163
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.014
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.014
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": -0.014
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 9.8
+  },
+  {
+   "kind": "fact",
+   "seam": false,
+   "size": 150,
+   "passage_words": 132,
+   "versions": [
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 123
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 123
+    },
+    {
+     "untouched": 1.0,
+     "outside": false,
+     "met": true,
+     "met_why": "",
+     "toward": 0.0,
+     "fixes": 0,
+     "cannot": false,
+     "flow": {
+      "rhythm": 1
+     },
+     "words": 130
+    }
+   ],
+   "best": {
+    "1": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "2": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    },
+    "3": {
+     "fixes": 0,
+     "untouched": 1.0,
+     "toward": 0.0
+    }
+   },
+   "kept": false,
+   "why": "",
+   "requests": 3,
+   "seconds": 8.2
+  }
+ ],
+ "chosen": {
+  "150-restates": "I knew my uncle to be treacherous and violent. But I was young and spirited, and like most lads that have been country-bred, I had a great opinion of my shrewdness. I had come to his door no better than a beggar and little more than a child; he had met me with treachery and violence; it would be a fine consummation to take the upper hand, and drive him like a herd of sheep.\n\nI sat there nursing my knee and smiling at the fire; and I saw myself in\nfancy smell out his secrets one after another, and grow to be that man’s\nking and ruler. The warlock of Essendean, they say, had made a mirror in\nwhich men could read the future; it must have been of other stuff than\nburning coal; for in all the shapes and pictures that I sat and gazed\nat, there was never a ship, never a seaman with a hairy cap, never a big\nbludgeon for my silly head, or the least sign of all those tribulations\nthat were ripe to fall on me.",
+  "150-adverbs": "Presently, all very swollen with conceit, I went up-stairs and gave my prisoner his liberty. He gave me good-morning; and I gave the same to him, smiling down upon him from the heights of my sufficiency. Soon we were set to breakfast, as it might have been the day before.\n\n“Well, sir,” said I, with a jeering tone, “have you nothing more to say to me?” And then, as he made no articulate reply, “It will be time, I think, to understand each other,” I continued. “You took me for a country Johnnie Raw, with no more mother-wit or courage than a porridge-stick. I took you for a good man, or no worse than others at the least. It seems we were both wrong. What cause you have to fear me, to cheat me, and to attempt my life--”",
+  "150-summary": "He murmured something about a jest, and that he liked a bit of fun; and\nthen, seeing me smile, changed his tone, and assured me he would make\nall clear as soon as we had breakfasted. I saw by his face that he had\nno lie ready for me, though he was hard at work preparing one; and I\nthink I was about to tell him so, when we were interrupted by a knocking\nat the door.\n\nBidding my uncle sit where he was, I went to open it. A cabin-boy from a ship stood on the step, Ransome by name. He had a thin jacket, a red nose, and a cap pulled low over his ears; he danced a little hornpipe to keep the cold out of his legs, and smiled and shivered at the same time.\n\n“What cheer, mate?” says he, with a cracked voice.",
+  "150-dialogue_tags": "“Well,” said I, “if you have no business at all, I will even be so unmannerly as to shut you out.”\n\n“Stay, brother!” he cried. “Have you no fun about you? Or do you want to get me thrashed? I’ve brought a letter from old Heasyoasy to Mr. Belflower,” and he showed me a letter as he spoke. “And I say, mate, I’m mortal hungry.”\n\n“Well,” said I, “come into the house, and you shall have a bite if I go empty for it.”\n\nWith that I brought him in and set him down to my own place, where he fell-to greedily on the remains of breakfast, winking to me between whiles, and making many faces, which I think the poor soul considered manly. Meanwhile, my uncle had read the letter and sat thinking; then, suddenly, he got to his feet with a great air of liveliness, and pulled me apart into the farthest corner of the room.",
+  "150-stock_phrase": "I stood awhile and thought. I was going to some place of shipping, which was doubtless populous, and where my uncle durst attempt no violence, and, indeed, even the society of the cabin-boy so far protected me. Once there, I believed I could force on the visit to the lawyer, even if my uncle were now insincere in proposing it; and, perhaps, in the bottom of my heart, I wished a nearer view of the sea and ships. You are to remember I had lived all my life in the inland hills, and just two days before had my first sight of the firth lying like a blue floor, and the sailed ships moving on the face of it, no bigger than toys. One thing with another, I made up my mind.",
+  "150-tense": "The wind, being in that cold quarter the north-west, blew nearly in our faces as we went. It was the month of June; the grass was all white with daisies, and the trees with blossom; but, to judge by our blue nails and aching wrists, the time might have been winter and the whiteness a December frost.\n\nUncle Ebenezer trudged in the ditch, jogging from side to side like an\nold ploughman coming home from work. He never said a word the whole\nway; and I was thrown for talk on the cabin-boy. He told me his name was\nRansome, and that he had followed the sea since he was nine, but could\nnot say how old he was, as he had lost his reckoning. He showed me\ntattoo marks, baring his breast in the teeth of the wind and in spite\nof my remonstrances, for I thought it was enough to kill him; he swore\nhorribly whenever he remembered, but more like a silly schoolboy than a\nman; and boasted of many wild and bad things that he had done: stealthy\nthefts, false accusations, ay, and even murder; but all with such a\ndearth of likelihood in the details, and such a weak and crazy swagger\nin the delivery, as disposed me rather to pity than to believe him.",
+  "150-repeated_word": "I asked him of the brig (which he declared was a great ship, the finest that sailed) and of Captain Hoseason, a man in whose praises he was equally loud. Heasyoasy (for so he still named the skipper) was a man, by his account, that minded for nothing either in heaven or earth; one that, as people said, would “crack on all sail into the day of judgment;” rough, fierce, unscrupulous, and brutal; and all this my poor cabin-boy had taught himself to admire as something fine and manly. He would only admit one flaw in his idol. “He ain’t no fine seaman,” he admitted. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I believe it! Why, look’ere;” and turning down his stocking he showed me a great, raw, red wound that made my blood run cold. “He done that--Mr. Shuan done it,” he said, with an air of pride.",
+  "150-fact": "“No,” said the poor moon-calf, changing his tune at once, “and so he’ll find. See’ere;” and he showed me a great case-knife, which he told me was stolen. “O,” says he, “let me see him try; I dare him to; I’ll do for him! O, he ain’t the first!” And he confirmed it with a poor, silly, ugly oath.\n\nI have never felt such pity for any one in this wide world as I felt for that half-witted creature, and it began to come over me that the brig _Covenant_ (for all her pious name) was little better than a hell upon the seas.\n\n“Have you no friends?” said I.\n\nHe said he had a father in some English seaport, I forget which."
+ }
+}

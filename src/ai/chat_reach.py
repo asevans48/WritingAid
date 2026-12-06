@@ -238,10 +238,13 @@ def _studio(project: Any, make: bool = False) -> Any:
 
 
 def _chapter(project: Any, chapter_id: str) -> Any:
-    try:
-        chapters = project.get_main_manuscript().chapters
+    try:                       # any manuscript, the open one first (4 Dec)
+        hit = project.find_chapter_with_scope(chapter_id)[1]
+        if hit is not None:
+            return hit
     except Exception:
-        chapters = getattr(getattr(project, "manuscript", None), "chapters", None) or []
+        pass
+    chapters = getattr(getattr(project, "manuscript", None), "chapters", None) or []
     return next((c for c in chapters if c.id == chapter_id), None)
 
 
