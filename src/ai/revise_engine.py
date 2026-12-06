@@ -670,6 +670,16 @@ class Engine:
         text = self._ask(prompt, "revise.mend", 0.4, max(400, len(v.text.split()) * 2))
         return self.check(passage, text) if text else None
 
+    @staticmethod
+    def _twice(versions: List["Version"]) -> bool:
+        """The last version gives the same words as an earlier one (line
+        breaks and spacing aside). On a clear note Gemma 4 wrote the same
+        revision at 0.5, 0.7 and 0.9 in six cases of eight (A.46)."""
+        if len(versions) < 2:
+            return False
+        last = " ".join(flat(versions[-1].text).split())
+        return any(" ".join(flat(v.text).split()) == last for v in versions[:-1])
+
     def one(self, passage: Passage) -> Done:
         ok, why = self.session.may_revise() if self.session is not None else (True, "")
         if not ok:
@@ -684,6 +694,8 @@ class Engine:
             v = self.check(passage, text)
             v.temperature, v.request = TEMPERATURES[i % len(TEMPERATURES)], prompt
             versions.append(v)
+            if self._twice(versions):
+                break        # A.46 (b), agreed 5 Dec: two the same, a third would be too
         if not versions:
             return Done(passage, passage.text, True, "no version came back from the model")
         best = min(versions, key=lambda v: v.rank())

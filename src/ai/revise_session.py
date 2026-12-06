@@ -56,6 +56,7 @@ class Session:
     landed_hash: str = ""       # the text when the revision landed
     drafts: Dict[str, Any] = field(default_factory=dict)     # {revised: n, was_main: n}
     capture: Dict[str, Any] = field(default_factory=dict)    # A.36: each change's request, its rows
+    in_place: bool = False      # A.44: changes made in the open draft from the chat (written only when true)
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "Session":
@@ -63,7 +64,15 @@ class Session:
 
     @property
     def open(self) -> bool:
-        return self.stage in OPEN
+        """A revision from the critique still under way. A.44's in-place
+        changes are never one: no critique revision takes them over."""
+        return self.stage in OPEN and not self.in_place
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = asdict(self)
+        if not d.get("in_place"):
+            d.pop("in_place", None)             # an older file saves as it was
+        return d
 
     # ── Notes and changes as objects ───────────────────────────────────
 
@@ -167,7 +176,7 @@ class Sessions:
             return False
         if not self.sessions and not self.path.exists():
             return False
-        data = {"version": VERSION, "sessions": [asdict(s) for s in self.sessions]}
+        data = {"version": VERSION, "sessions": [s.to_dict() for s in self.sessions]}
         return bool(safe_store.save(self.path, data))
 
     def moved_to(self, project_path: str) -> None:

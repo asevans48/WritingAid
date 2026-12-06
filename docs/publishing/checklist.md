@@ -900,6 +900,72 @@ the dark theme at the next start.
     plan's "no place or point of view" note, joining a continued
     general reply into one bubble, adding beats to the chapter one at a
     time, and skipping drafting questions the summaries answer.
+- **Round 157** (6 December): **A.48 to A.53 planned, nothing built.**
+  You asked to bolster the prompts for specific genres in the critique,
+  in drafts and in outlines, from literature and scholarship, without
+  costing creativity. A survey of the code found that the critique
+  knows a genre only as sentence figures and one line, that it reads
+  only the first genre of two, and that drafting and outlining are
+  not told the genre at all. The plan is six pieces for Opus 5.5
+  (briefs 218 to 223, the design in
+  [217](pieces/217-A.48-what-a-genre-promises-in-the-prompts.md)): a
+  card for each of the eleven genres with its sources; **On purpose**
+  on Prose Profile for what you break deliberately; the critique, the
+  outline and the draft each given the card in its own way, always as
+  questions; and each measured with and without the card, and turned
+  off where it does worse. No code was changed and no test or model
+  was run for the plan. Seven questions are in section 3, each built
+  the recommended way unless you say otherwise. A.49 (a), one more
+  button on Prose Profile, you agreed the same day.
+- **Round 156** (5 December): **A.41 to A.46 built and measured**, by
+  Opus 5.5. The chat now works on a piece of the chapter that is open.
+  - **It knows what you mean.** Your selection, a quote, "paragraph 3",
+    "the ending", or a description ("the part where…"). It says which
+    passage it took, marks it in soft blue and keeps it for your next
+    messages. When it is not sure it asks, with up to three places.
+    On forty test requests it was never wrong while sure; it asked twice.
+  - **Rephrase, revise, or suggest.** Up to three versions, each
+    checked before you see it, under the reply with what changed. Or
+    suggestions, with nothing changed until you **Try** one.
+  - **Into the open draft.** **Use 1** puts the version into the
+    chapter in one Undo step, highlighted until you **Accept**, **Put
+    back** or **Rewrite…** (under the reply, or on a right-click). No
+    new draft and no new button. The chat's own proposed change does
+    the same when the chapter is open.
+  - **Kept and measured.** With data collection on, what you use and
+    don't use is kept as training data. Measured on Gemma 4 and the
+    server's model: no version touched words outside its passage.
+  - **Found on the way: Gemma 4 ignored every temperature** and wrote
+    each request at temperature 0, all through the app. Fixed (section
+    3, A.46 (a)). A rephrasing is no longer dropped for its passage's
+    own tense.
+  - Three new questions are in section 3 (A.46 (a) to (c)); A.45 (b)
+    is there from earlier in the round. All four answered the same day.
+  - **After your answers:** the temperature fix kept; a revision stops
+    asking once two versions give the same words; the publishing tab's
+    test crash fixed (a test fault, not the app's); and **A.47 planned
+    and built**: when the chat asks which passage you mean, the chat's
+    model's pick is listed first, marked "(the model's pick)". On Gemma
+    4 it put the right place first in both cases the rules asked about
+    (before, the right place was not among the three offered). On the
+    server's model it did not at first; asking the model to quote the
+    sentence it means, instead of a paragraph's first words, brought it
+    from 7 of 10 to **10 of 10** (Gemma too: 10 of 10).
+- **Round 155** (5 December): **A.41 to A.46 planned, nothing built.**
+  You asked for the chat to work on pieces of a chapter in the
+  existing draft: to know what to work on, and to make revisions,
+  suggestions and rephrasings. A survey of the code found that the
+  chat is never sent what you have selected, that a long chapter's
+  middle is left out of what the model reads, that nothing turns "where
+  Mara meets Tobin" into a place, and that the chat's one change tool
+  makes a whole new AI draft for one sentence. The plan is six pieces
+  for Opus 5.5 (briefs 210 to 215, the design in
+  [209](pieces/209-A.41-working-on-a-piece-of-a-chapter.md)): finding
+  the passage, keeping it in hand, the three kinds of work, the change
+  into the open draft with its highlight, the model's tools, and the
+  data kept and measured. No code was changed and no test or model
+  was run for the plan. Five questions are in section 3, each built
+  the recommended way unless you say otherwise.
 - **Round 154** (4 December): **A.27 to A.36 and A.40 built and
   measured**, by Opus 5.5.
   - **A chapter revised from its critique.** **Revise from this
@@ -951,10 +1017,32 @@ the dark theme at the next start.
     fault, three times now, always that test) is still not found: it
     did not come back in three replays of a worker's order or with the
     style sheet left set, and it was seen before round 154.
+    *5 Dec, the writer: "please fix the publishing tab crash." Fixed in
+    round 156: the faulthandler stack (kept from two full runs) put the
+    crash on the test's own line that reads the form's labels, right
+    after an app-wide flush of deferred deletes. That flush also deleted
+    widgets earlier tests on the same worker had left, and Python's
+    collector then freed one of them a second time (the kind of crash
+    conftest's D.19 note describes). The test now reads the form's
+    rows from its own grid and flushes nothing. Not reproduced alone
+    in 30 runs or in a 300-round stress, so it cannot be shown fixed by
+    a run; it did not come back in the two full runs since.*
   - Not done: twenty revised passages read by hand (section 3, A.32
     (a); you will read them later).
+  - **5 Dec, your report: a beat the chat added had no slider.** When
+    the chat wrote a beat as "Beat 4: The storm — climax", that whole
+    text became the beat's name; its card then showed "Beat 4: The
+    storm — climax — rising", matched none of the Planner's events, and
+    was drawn without the stage box and the **Position on arc** slider.
+    Now a beat the chat adds is named "The storm", and "climax" becomes
+    its stage unless the chat gave one. A card whose beat was already
+    saved that way matches again, so its slider comes back. Nothing is
+    rewritten in the project until you edit that plan. Still as before:
+    a beat the Planner has but the outline doesn't yet shows its stage
+    after its name ("The ledger — rising") until the plan is next
+    edited. That is how those cards have always been drawn.
 
-Tests: 5,408 after the 5 Dec optional items (1 new in test_revise_engine.py; test_revise_review.py now restores the app's style sheet). Checked 5 Dec on 4 workers: all passed. In the two runs before, test_whose_head.py's six-buttons test failed once (the style sheet, now fixed) and test_compilation_export.py's publishing-tab test crashed its worker once (the cause is not found). 5,407 after round 154 (138 new: 8 in test_faulted_chapter.py, 13 in test_revise_notes.py, 16 in test_revise_changes.py, 17 in test_revise_review.py, 23 in test_revise_engine.py, 13 in test_revise_talk.py, 13 in test_revise_chat.py, 16 in test_revise_tools.py, 10 in test_revise_capture.py, 9 in test_draft_way.py; test_revise_changes.py's cut and insert test now expects the space before the sentence to go with it). Checked 4 Dec on 4 workers: 5,404 passed and 3 failed, all three passing alone: test_compilation_export.py's test_the_publishing_tab_sets_the_word crashed its worker (a segmentation fault, seen once before this round); test_whose_head.py's six-buttons test and test_hook_opening.py's row test found the row's buttons not on one line (tops 2, 4 and 5 px) under load. Nothing this round touched those screens; the cause is not found. 5,269 after round 153. Before: 5,211 after the 4 Dec subproject mend (2 new in test_plan_changes_subproject.py); 5,209 after round 151 (252 new: 35 in test_write_mode_safe.py, 11 in test_drafting_project.py, 18 in test_draft_brief.py, 10 in test_draft_blocks.py, 18 in test_chat_saves_answers.py, 10 in test_drafted_text.py, 19 in test_draft_voice.py, 23 in test_draft_checks.py, 10 in test_draft_session.py, 24 in test_draft_interview.py, 21 in test_draft_outline.py, 22 in test_draft_engine.py, 9 in test_beat_window.py, 12 in test_draft_chat.py, 9 in test_draft_capture.py, 1 in test_measure_drafting.py; checked 4 Dec on 4 workers, all passed. In the run before, 4 failed and were fixed: the beat window's tint was a colour written by hand (2 guard tests), and two Write-mode tests found “write this chapter” taken by the drafting session). Before: 4,957 after round 149 (2 new in test_chat_sessions.py; checked 3 Dec on 4 workers, all passed). Before: 4,955 after round 148 (15 new in test_chat_sessions.py; test_chat_reach.py's pop-up test replaced by one for the question in the chat; test_chat_side_panel.py and test_panel_every_screen.py now expect the chat panel's 11 buttons, as agreed; checked 3 Dec on 4 workers, all passed). Before: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
+Tests: 5,594 after A.47 and the 5 Dec answers (27 new: 25 in test_passage_pick.py, 2 in test_revise_engine.py; test_revise_engine.py's every-version-fails test now counts three requests, not four; test_compilation_export.py's publishing-tab test reads the form's own rows; test_passage_hand.py runs with no chat model). Checked 5 Dec on 4 workers: all passed, as did the run before it (5,569). 5,567 after round 156 (157 new: 28 in test_passage_ref.py, 16 in test_passage_hand.py, 55 in test_passage_work.py, 21 in test_passage_changes.py, 21 in test_passage_tools.py, 13 in test_passage_capture.py, 3 in test_model_layer.py; test_revise_tools.py's documentation test now expects seven tools). Checked 5 Dec on 4 workers: all passed. 5,410 after the 5 Dec slider fix (2 new in test_outline_in_planner.py; checked 5 Dec on 4 workers, all passed). 5,408 after the 5 Dec optional items (1 new in test_revise_engine.py; test_revise_review.py now restores the app's style sheet). Checked 5 Dec on 4 workers: all passed. In the two runs before, test_whose_head.py's six-buttons test failed once (the style sheet, now fixed) and test_compilation_export.py's publishing-tab test crashed its worker once (the cause is not found). 5,407 after round 154 (138 new: 8 in test_faulted_chapter.py, 13 in test_revise_notes.py, 16 in test_revise_changes.py, 17 in test_revise_review.py, 23 in test_revise_engine.py, 13 in test_revise_talk.py, 13 in test_revise_chat.py, 16 in test_revise_tools.py, 10 in test_revise_capture.py, 9 in test_draft_way.py; test_revise_changes.py's cut and insert test now expects the space before the sentence to go with it). Checked 4 Dec on 4 workers: 5,404 passed and 3 failed, all three passing alone: test_compilation_export.py's test_the_publishing_tab_sets_the_word crashed its worker (a segmentation fault, seen once before this round); test_whose_head.py's six-buttons test and test_hook_opening.py's row test found the row's buttons not on one line (tops 2, 4 and 5 px) under load. Nothing this round touched those screens; the cause is not found. 5,269 after round 153. Before: 5,211 after the 4 Dec subproject mend (2 new in test_plan_changes_subproject.py); 5,209 after round 151 (252 new: 35 in test_write_mode_safe.py, 11 in test_drafting_project.py, 18 in test_draft_brief.py, 10 in test_draft_blocks.py, 18 in test_chat_saves_answers.py, 10 in test_drafted_text.py, 19 in test_draft_voice.py, 23 in test_draft_checks.py, 10 in test_draft_session.py, 24 in test_draft_interview.py, 21 in test_draft_outline.py, 22 in test_draft_engine.py, 9 in test_beat_window.py, 12 in test_draft_chat.py, 9 in test_draft_capture.py, 1 in test_measure_drafting.py; checked 4 Dec on 4 workers, all passed. In the run before, 4 failed and were fixed: the beat window's tint was a colour written by hand (2 guard tests), and two Write-mode tests found “write this chapter” taken by the drafting session). Before: 4,957 after round 149 (2 new in test_chat_sessions.py; checked 3 Dec on 4 workers, all passed). Before: 4,955 after round 148 (15 new in test_chat_sessions.py; test_chat_reach.py's pop-up test replaced by one for the question in the chat; test_chat_side_panel.py and test_panel_every_screen.py now expect the chat panel's 11 buttons, as agreed; checked 3 Dec on 4 workers, all passed). Before: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
 N.7's Outcome). Before: 4,629 after round 108.
@@ -1602,6 +1690,84 @@ the continuity read if set.
       bottom). The pairs from your own manuscript are outside the
       repository (the Outcome names the file).
 
+### The slider on a beat the chat adds (5 Dec, your report)
+- [ ] Ask the chat to add beats to the open chapter's plan ("add a
+      beat after Arrival: the storm, at the climax"). In Write ▸ Planner
+      ▸ Events every new card has its stage box and its **Position on
+      arc** slider, and the card's title is the beat's name alone, not
+      "Beat 4: The storm — climax".
+- [ ] A chapter where a card already had lost its slider: open it. The
+      slider is back.
+
+### Working on a piece of a chapter (A.41 to A.46, round 156)
+Set a model for Writing & rephrasing and one for Critique (Settings ▸
+AI models). Open a chapter in Write, with the chat open beside it.
+- [ ] Select a sentence or two and type "rephrase this" in the chat.
+      The chat says "Working on your selection of …" with a ↗ link, the
+      words get a soft blue mark, and "Rephrasing your selection…"
+      follows. Up to three versions come back under the reply, each with
+      its words struck through in red and the new ones in green, and
+      **Use 1 · Use 2 · Use 3 · None · Open in Improve…**. Your text has
+      not changed yet.
+- [ ] Click **Use 2**. The passage changes in the chapter and the new
+      words are highlighted. **Accept · Put back · Rewrite…** appear
+      under the reply. Press Ctrl+Z: your words come back and the
+      highlight goes. Ctrl+Shift+Z brings both back.
+- [ ] **Accept** keeps the words and the highlight goes. Do it again
+      and choose **Put back**: your words return in one step.
+- [ ] Right-click a highlighted change: **Accept**, **Put back** and
+      **Rewrite…** head the menu. Right-click anywhere else: they are not
+      there. **Rewrite…** opens the Improve window on the change, with
+      what you asked as its focus.
+- [ ] With nothing selected, put the cursor in a paragraph and type
+      "make this paragraph angrier". It takes that paragraph and runs a
+      revision (up to three versions, each checked). Then type
+      "shorter, please": the same paragraph, even if you typed above it
+      meanwhile.
+- [ ] Type "this paragraph" alone: the chat asks **Rephrase it · Revise
+      it · Suggestions**.
+- [ ] Type "what would you change here?". Nothing changes: you get what
+      works and the issues (marked as the model's reading) and **Try
+      1 · Try 2 · Try 3 · None**. **Try 1** shows that rewrite with **Make
+      the change · Leave it**.
+- [ ] Name a passage without selecting: "tighten paragraph 3", "rework
+      the ending", "tighten “some exact words”", "the part where … " (a
+      description). When the chat is not sure it asks with up to three
+      places and **None of these**; it never picks one by itself.
+- [ ] While it is working, type "stop": it stops after the request in
+      hand. "done" lets the passage go (the blue mark goes).
+- [ ] Ask for a rephrasing, type in the middle of that passage, then
+      click **Use 1**: "That passage has changed since; ask again", and
+      nothing changes.
+- [ ] Save, close the project and open it again: a change you have not
+      decided is still highlighted.
+- [ ] With an AI draft open beside the main one (a critique revision),
+      select words in the AI draft's pane and ask to rephrase them: the
+      change goes into that pane, the main draft untouched.
+- [ ] With no model set for Writing & rephrasing, "rephrase this" says
+      it needs one; "what would you change here?" with no Critique model
+      gives the app's own reading (the word scan and your sentence
+      length beside your own).
+- [ ] In the chat, ask the model to change a sentence of the open
+      chapter. It may propose it; **Make the change** puts it into the
+      open draft, highlighted, without making a new draft.
+- [ ] With data collection on (Training), rephrase a passage and click
+      **Use 1**, then **Accept**. The Training window's list has a row
+      for the version used, one for each version not used, and one for
+      the change accepted, all neutral. With collection off, none.
+- [ ] With Gemma 4 as a model, ask for the same rephrasing twice: the
+      versions differ between the two asks (before this round Gemma
+      gave the same words every time, whatever the temperature).
+- [ ] With a model set for the chat (Settings ▸ AI models, General),
+      type a description the chat is not sure of, such as "tighten the
+      part where my uncle gives me the letter". The chat says "Looking
+      for it…", then asks with up to three places, the first ending
+      "(the model's pick)". Nothing is taken until you click one. With no
+      chat model it asks at once, as before, with no model's pick.
+- [ ] Ask for a revision of a passage with a clear note: it may now send
+      two requests, not three, when the first two give the same words
+      (A.46 (b)); you still see every different version.
+
 **When you are happy**
 - [ ] Commit round 100: the design pass, planned (`docs/design/DESIGN.md`
       (new), with the mocks and the two older design files beside it;
@@ -1979,6 +2145,35 @@ the continuity read if set.
       `test_revise_engine.py` (one new), `test_revise_review.py` (its
       style sheet put back); the figures dated 2026-12-05 in `tier_runs/`; the
       Outcomes of A.32, A.36 and A.40.
+- [ ] Commit the 5 Dec slider fix: `src/ai/plan_changes.py`
+      (`bare_beat`), `src/ui/planner_outline.py` (`bare_title`), two new
+      tests in `tests/test_outline_in_planner.py`.
+- [ ] Commit round 155, the plan for A.41 to A.46: seven new files in
+      `docs/publishing/pieces/` (209 to 215), this file and the README.
+- [ ] Commit round 156, A.41 to A.46 built: new `src/ai/passage_ref.py`,
+      `passage_work.py`, `passage_tools.py`, `passage_capture.py`,
+      `src/ui/passage_hand.py`, `passage_chat.py`, `passage_changes.py`,
+      `scripts/measure_passage.py`, and tests `test_passage_ref.py`,
+      `test_passage_hand.py`, `test_passage_work.py`,
+      `test_passage_changes.py`, `test_passage_tools.py`,
+      `test_passage_capture.py`; changed `main_window.py` (call lines),
+      `write_menu.py` (one call line), `revise_session.py` (`in_place`),
+      `revise_tools.py`, `revise_tools_ui.py`, `revise_capture.py` (the
+      row's source), `project_lookup.py` (two tags),
+      `tests/drafting_project.py` (the forty requests),
+      `tests/test_revise_tools.py` (seven tools documented); the Gemma 4
+      temperature fix in `src/ai/llm_client.py`, `model_cache.py`,
+      `rephrasing_agent.py` and `field_synthesizer.py`, with three new
+      tests in `tests/test_model_layer.py`; after your answers the same
+      day, `src/ai/revise_engine.py` (`_twice`, A.46 (b)) with
+      `tests/test_revise_engine.py`, the publishing-tab crash
+      (`tests/test_compilation_export.py`), and A.47: new
+      `src/ai/passage_pick.py`, `tests/test_passage_pick.py`, brief 216,
+      `passage_hand.py`, `tests/test_passage_hand.py`; the figures
+      dated 2026-12-05 `passage-*` in `tier_runs/`; the Outcomes of 210
+      to 215, the design's *What has changed*, this file and the README.
+- [ ] Commit round 157, the plan for A.48 to A.53: seven new files in
+      `docs/publishing/pieces/` (217 to 223), this file and the README.
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -2465,6 +2660,7 @@ is ticked for you; untick or rewrite any answer you disagree with.
       4.0 with. Each run varies by 1 to 3, so neither way wins.
       Recommended now: leave the reports as they are, with no house
       rules.
+      *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
 - [ ] **A.11 (a): how it is reached.** Typed in the chat only ("draft
       chapter 7", "outline the next chapter with me"), confirmed with
       "Start · Not now". No button, and nothing on screen mentions it.
@@ -2722,7 +2918,104 @@ is ticked for you; untick or rewrite any answer you disagree with.
   makes no difference to you today. Recommended: mend it in its own
   small piece, with the fingerprints recomputed and the calibrations
   checked, if you ever import hard-wrapped text.
-
+  *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
+- [ ] **A.41 (a): a description that is not clear.** "Where Mara
+  meets Tobin" may fit two places. Recommended: the chat asks, with up
+  to three places to choose from, and never picks one by itself.
+  *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
+- [ ] **A.42 (a): Write mode sees the words it replaces.** Today,
+  with words selected, Write mode replaces them with the reply, but
+  the model is never shown them. Recommended: show it the selected
+  words. Nothing else in Write mode changes.
+  *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
+- [ ] **A.44 (a): where a passage's change goes.** Your words were
+  "within the existing draft". Recommended: into the draft that is
+  open, only after **Make the change**, in one Undo step, highlighted
+  until you accept it. A critique's whole-chapter revision still makes
+  a new AI draft (your answer of 4 Dec).
+  *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
+- [ ] **A.44 (b): how a highlighted change is decided.** Recommended:
+  **Accept · Put back · Rewrite…** under the reply and on a
+  right-click of the highlight; no new button on the Write screen. A
+  revision you made the main draft gains the same right-click (today
+  its highlights in the main editor have no Accept).
+  *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
+- [ ] **A.45 (a): the chat's own proposed change.** Since A.35 it
+  lands in an AI draft, making a new one for a single sentence.
+  Recommended: with no AI draft under review, it lands in the open
+  draft like any other passage change.
+  *5 Dec, the writer: "the recommendations are correct." Built as recommended.*
+- [ ] **A.45 (b): the chat's proposed change for a chapter that is not
+  open.** The plan said such a change should do nothing and ask you to
+  open the chapter. That would have taken away what A.35 did (a new AI
+  draft beside the main one, the main draft untouched), so it was kept:
+  for the chapter that is open, the change goes into the open draft;
+  for any other chapter, a new AI draft as before. Recommended: keep it
+  so. The other way is one line to change.
+  *5 Dec, the writer: "keep the recommendation for A.45 (b)." Kept as built.*
+- [ ] **A.46 (a): Gemma 4's temperature (fixed, please check).** Gemma
+  4 is loaded through mlx_vlm, which never read the temperature the app
+  passed, so every Gemma request in the app was written at temperature
+  0: the same words each time. Fixed this round; this changes every
+  task you run on Gemma (chat, drafting, revising, rephrasing), not only
+  passages. The earlier tier measurements on Gemma were all made at
+  temperature 0. Recommended: keep the fix, and remeasure a task on
+  Gemma only if one now seems worse to you.
+  *5 Dec, the writer: "please keep the temperature fix for gemma." Kept.*
+- [ ] **A.46 (b): a revision asks three times for one answer.** On a
+  passage with a clear note, Gemma gave word for word the same revision
+  to all three requests in six of eight cases, the server's model in
+  four. The app shows the one. Recommended: stop asking after two
+  requests give the same words (saves a request, never loses a
+  version); this changes A.31's engine, so it waits for your yes.
+  *5 Dec, the writer: "The A.46(b) recommendation is fine." Built the
+  same day: `revise_engine.Engine._twice`; the engine stops asking when
+  a version gives the same words as an earlier one (chapter revisions
+  too). Two new tests in test_revise_engine.py; the every-version-fails
+  test now counts three requests, not four.*
+- [ ] **A.46 (c): the model finding the passage you describe.** The
+  rules find a described passage in 8 of 10 while sure, and ask for the
+  other 2. Asked to find it, Gemma 4 was right in 10 of 10; the server's
+  model in 7, and quoted the paragraph next to the right one, sure of
+  itself, in 3. Recommended: keep the rules as the finder; when they
+  ask, a later piece could put the model's pick first among the places
+  offered, never take it by itself.
+  *5 Dec, the writer: "Why keep the app rules, I need more explanation?"
+  Explained in the chat the same day (a wrong pick changes words you
+  never meant, and a model is as sure when wrong; the rules work with no
+  model and give the same answer every time; ten requests are too few to
+  trust Gemma's 10 of 10). Then: "the recommendation is good there."
+  The rules stay the finder. Then: "plan and build it": A.47, built
+  the same day (brief 216).*
+- [ ] **A.48 (a): which genres get a card.** Recommended: all eleven
+  the app already knows (horror, gothic, romance, mystery, thriller,
+  science fiction, western, frontier, fantasy, adventure, literary).
+- [ ] **A.48 (b): your own cards.** Recommended: a file you put in
+  `~/.creativeos/genre_cards/` replaces a card or adds a genre; no
+  editor for cards on screen in this plan.
+- [ ] **A.48 (c): who checks the scholarship.** The cards are written
+  by the building session from named works (listed in the design).
+  A model can attribute an idea to the wrong author. Recommended: the
+  session lists every line it was not sure of, and you read each card
+  once before trusting it.
+- [ ] **A.49 (a): where "On purpose" lives, and one more button.**
+  Recommended: on Prose Profile under **Do not write**, the same chips
+  and field. That adds one **+ Add** button to the page, so its count
+  of buttons rises by one: **A.49 waits for your yes** (rule 13). If
+  no: **On purpose** lines are typed into the **Do not write** field
+  after the words "on purpose:", with no second button.
+  *6 Dec, the writer: "ill take the recommendation and tweak with
+  opus." Agreed: a second box under **Do not write** with its own
+  **+ Add**; Prose Profile's count of buttons may rise by one for it.*
+- [ ] **A.50 (a): projects you already have.** A project with a genre
+  set gets a critique that reads against the card from the day A.50
+  is built. Recommended: yes; each such note says which convention it
+  comes from, and the figures and bands do not change.
+- [ ] **A.51 (a): asking about a moment the genre usually owes.**
+  Recommended: once, when an outline is agreed, at most two, with
+  **Yes, on purpose · Add a beat · Leave it**.
+- [ ] **A.53 (a): other kinds.** Recommended: Novels only for now; a
+  podcast, a video series or a nonfiction piece gets no card.
 ## 4. For every piece from here on
 
 **The routine**
@@ -2855,6 +3148,21 @@ for any of them.
 - [x] [A.34](pieces/202-A.34-the-chat-ties-it-together.md) The chat ties it together (L; needs A.28 to A.33) — built 4 Dec (round 154), for review
 - [x] [A.35](pieces/203-A.35-the-tools-and-the-critiques-button.md) The tools and the Critique's button (M; needs A.34) — built 4 Dec (round 154), for review
 - [x] [A.36](pieces/204-A.36-kept-as-training-data-and-measured-on-each-tier.md) Kept as training data, and measured on each tier (M; needs A.34, A.35) — built and measured 4 Dec (round 154), for review
+
+**Working on a piece of a chapter** (asked for 5 Dec; in this order; the design they share is [209](pieces/209-A.41-working-on-a-piece-of-a-chapter.md)):
+- [x] [A.41](pieces/210-A.41-the-passage-the-writer-means.md) The passage the writer means (M; needs A.27, A.31)
+- [x] [A.42](pieces/211-A.42-the-passage-in-hand.md) The passage in hand: shown, kept, and given to the model (M; needs A.41)
+- [x] [A.43](pieces/212-A.43-rephrasings-revisions-and-suggestions-of-a-passage.md) Rephrasings, revisions and suggestions of a passage (L; needs A.41, A.42, A.31)
+- [x] [A.44](pieces/213-A.44-offered-under-the-reply-changed-in-the-open-draft.md) Offered under the reply, changed in the open draft (L; needs A.42, A.43, A.30)
+- [x] [A.45](pieces/214-A.45-the-models-tools-for-a-passage.md) The model's tools for a passage (S–M; needs A.44, A.35)
+- [x] [A.46](pieces/215-A.46-kept-as-training-data-and-measured-on-each-tier.md) Passage work kept as training data, and measured on each tier (M; needs A.43 to A.45, A.36)
+- [x] [A.47](pieces/216-A.47-the-models-pick-first-when-the-chat-asks.md) The model's pick first when the chat asks which passage (S; needs A.41, A.42, A.46)
+- [ ] [A.48](pieces/218-A.48-the-genre-cards.md) The genre cards (L; needs nothing)
+- [ ] [A.49](pieces/219-A.49-what-the-writer-does-on-purpose.md) What the writer does on purpose (M; needs A.48)
+- [ ] [A.50](pieces/220-A.50-the-critique-reads-against-the-card.md) The critique reads against the card (M; needs A.48, A.49)
+- [ ] [A.51](pieces/221-A.51-outlines-and-ideas-with-the-genres-shapes.md) Outlines and ideas, with the genre's shapes (M; needs A.48, A.49)
+- [ ] [A.52](pieces/222-A.52-drafting-with-a-light-touch-of-genre.md) Drafting, with a light touch of genre (S; needs A.48, A.49)
+- [ ] [A.53](pieces/223-A.53-measured-and-what-is-on.md) The genre cards measured, and what is on (M; needs A.50 to A.52)
 
 ## 6. Finished when
 

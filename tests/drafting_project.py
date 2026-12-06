@@ -489,3 +489,95 @@ def critique_report(faults: Optional[List[Dict[str, Any]]] = None,
     return CritiqueReport(chapters=[ch], genre=resolve_genre_profile("literary"),
                           overall_summary="A strong chapter with a few faults to mend.",
                           has_llm=True)
+
+
+# ── A.46 (5 Dec): forty requests about a piece of chapter 5 ──────────────
+#
+# Ten of each way the writer names a passage: a selection, a quote, a
+# place, a description. Each holds the message, what is selected (``sel``)
+# or where the cursor is (``at``) in the faulted chapter, and ``want``:
+# words the passage meant must hold. A request is right when the finder is
+# sure and its passage holds ``want``; asked when it offers places (right
+# among them or not); wrong when it is sure of a passage without ``want``.
+
+FINDING: List[Dict[str, Any]] = [
+    # a selection
+    {"id": "s1", "kind": "selection", "message": "tighten this", "sel": "a bitter\nwintry wind",
+     "want": "a bitter\nwintry wind"},
+    {"id": "s2", "kind": "selection", "message": "rephrase it",
+     "sel": "I sat there nursing my knee", "want": "nursing my knee"},
+    {"id": "s3", "kind": "selection", "message": "make this plainer",
+     "sel": "swollen with conceit", "want": "swollen with conceit"},
+    {"id": "s4", "kind": "selection", "message": "say it another way",
+     "sel": "He murmured something about a jest", "want": "about a jest"},
+    {"id": "s5", "kind": "selection", "message": "cut the adverbs here",
+     "sel": "he cried desperately", "want": "cried desperately"},
+    {"id": "s6", "kind": "selection", "message": "shorter, please",
+     "sel": "fell-to greedily on the remains of breakfast", "want": "greedily"},
+    {"id": "s7", "kind": "selection", "message": "rephrase this",
+     "sel": "buckled an old rusty cutlass on", "want": "rusty cutlass"},
+    {"id": "s8", "kind": "selection", "message": "is this working?",
+     "sel": "great, raw, red wound", "want": "red wound"},
+    {"id": "s9", "kind": "selection", "message": "tighten this",
+     "sel": "the brig _Covenant_ (for all her pious name)", "want": "pious name"},
+    {"id": "s10", "kind": "selection", "message": "make it sharper",
+     "sel": "busking the _Covenant_ for sea", "want": "busking"},
+    # a quote
+    {"id": "q1", "kind": "quote", "message": "tighten “a bitter wintry wind out of the "
+     "north-west”", "want": "north-west"},
+    {"id": "q2", "kind": "quote", "message": "rephrase \"I sat there nursing my knee and "
+     "smiling at the fire\"", "want": "nursing my knee"},
+    {"id": "q3", "kind": "quote", "message": "fix ‘what   CHEER, mate?’", "want": "What cheer"},
+    {"id": "q4", "kind": "quote", "message": "revise “he showed me a great case-knife”",
+     "want": "case-knife"},
+    {"id": "q5", "kind": "quote", "message": "make “the grass is all white with daisies” "
+     "past tense", "want": "daisies"},
+    {"id": "q6", "kind": "quote", "message": "cut “and suddenly a wave of dread washed over "
+     "me”", "want": "wave of dread"},
+    {"id": "q7", "kind": "quote", "message": "smooth out “He seemed to waken from a dream”",
+     "want": "waken from a dream"},
+    {"id": "q8", "kind": "quote", "message": "rework \"the neighbourhood of the inn looked "
+     "pretty lonely\"", "want": "pretty lonely"},
+    {"id": "q9", "kind": "quote", "message": "rephrase “He was a fine man, too”",
+     "want": "fine man, too"},
+    {"id": "q10", "kind": "quote", "message": "tighten “It was a cabin-boy from a ship, "
+     "Ransome by name”", "want": "Ransome by name"},
+    # a place
+    {"id": "p1", "kind": "place", "message": "make this paragraph tighter",
+     "at": "I stood awhile and thought", "want": "wave of dread"},
+    {"id": "p2", "kind": "place", "message": "tighten paragraph 4", "want":
+     "swollen with conceit"},
+    {"id": "p3", "kind": "place", "message": "fix the first paragraph", "want":
+     "Much rain fell"},
+    {"id": "p4", "kind": "place", "message": "rework the ending", "want": "busking"},
+    {"id": "p5", "kind": "place", "message": "look at the opening", "want": "Much rain fell"},
+    {"id": "p6", "kind": "place", "message": "the last paragraph drags", "want": "busking"},
+    {"id": "p7", "kind": "place", "message": "make the dialogue here sharper",
+     "at": "Have you no fun about you", "want": "Have you no fun"},
+    {"id": "p8", "kind": "place", "message": "paragraph 29 is slow", "want": "great ship"},
+    {"id": "p9", "kind": "place", "message": "rephrase this", "at": "I have never felt such "
+     "pity", "want": "half-witted"},
+    {"id": "p10", "kind": "place", "message": "this paragraph is too long",
+     "at": "I asked him what trade could be", "want": "what trade could be"},
+    # a description
+    {"id": "d1", "kind": "description", "message": "tighten where my uncle buckles on the "
+     "rusty cutlass", "want": "rusty cutlass"},
+    {"id": "d2", "kind": "description", "message": "rework the part where the cabin-boy sings "
+     "at the door", "want": "shiny night"},
+    {"id": "d3", "kind": "description", "message": "make the bit where he shows me the wound "
+     "on his leg sharper", "want": "red wound"},
+    {"id": "d4", "kind": "description", "message": "tighten where the boy shows me the "
+     "case-knife he stole", "want": "case-knife"},
+    {"id": "d5", "kind": "description", "message": "rework where we look down on the Ferry "
+     "and the Hope from the top of the hill", "want": "top of the hill"},
+    {"id": "d6", "kind": "description", "message": "sharpen where I tell my uncle nothing "
+     "will bring me on board the Covenant", "want": "bring me on board"},
+    {"id": "d7", "kind": "description", "message": "tighten where I set my prisoner at "
+     "liberty before breakfast", "want": "prisoner his liberty"},
+    {"id": "d8", "kind": "description", "message": "tighten the part where my uncle gives me "
+     "the letter from Hoseason", "want": "Read that"},       # A.47: "letter" was in many
+    {"id": "d9", "kind": "description", "message": "rework the part about the warlock of "
+     "Essendean and his mirror", "want": "warlock of Essendean"},
+    {"id": "d10", "kind": "description", "message": "make the paragraph where the skiff lies "
+     "beside the pier with seamen sleeping plainer", "want": "skiff"},
+]

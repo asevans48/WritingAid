@@ -1985,15 +1985,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
                     and not is_outline_mode):
                 content = self.context['current_chapter_content']
                 MAX_CHAPTER_CHARS = chat_room.chars(15000, getattr(self, "_room", 1.0))   # A.2
-                if len(content) <= MAX_CHAPTER_CHARS:
-                    chapter_emit.append(f"\n=== CURRENT CHAPTER CONTENT ===\n{content}")
-                else:
-                    half = MAX_CHAPTER_CHARS // 2
-                    chapter_emit.append(
-                        f"\n=== CURRENT CHAPTER CONTENT (abridged — chapter is very long) ==="
-                        f"\n{content[:half]}"
-                        f"\n\n…[middle of chapter omitted for length]…\n\n"
-                        f"{content[-half:]}")
+                from src.ui import passage_hand; chapter_emit.extend(passage_hand.chapter_section(self.context, content, MAX_CHAPTER_CHARS, getattr(getattr(self, "plan", None), "tier", "mid")))   # A.42: the passage in hand first; the chapter never cut where it is
 
             # WRITING COVERAGE STATUS — populated for writer mode
             # so the agent knows what's already on the page vs what
@@ -2587,7 +2579,7 @@ Cap at TWO ``<create_*>`` blocks per reply. Talk through your reasoning in prose
             uses_lookups = self.mode in lookup_modes
             uses_lookups, reading = chat_room.tools_for(self.message, self.mode, getattr(self, "_room", 1.0))   # A.2: the tools this message needs
             from src.ai import web_research; web = web_research.wanted(self.message); uses_lookups = uses_lookups or web; web_research.forget_pages()   # A.3: a page given, or research asked for
-            from src.ai import revise_tools; revising = revise_tools.wanted(self.message, self.mode); uses_lookups = uses_lookups or revising   # A.35: the revision's tools
+            from src.ai import revise_tools; revising = revise_tools.wanted(self.message, self.mode, self.context); uses_lookups = uses_lookups or revising   # A.35: the revision's tools
             if uses_lookups:
                 from src.ai import tool_registry as _tr   # A.5: the documentation at the model's tier
                 system_prompt = (
@@ -7711,6 +7703,9 @@ class MainWindow(QMainWindow):
         if self._chat_worker and self._chat_worker.isRunning():
             self.chat_widget.add_message("Assistant", "Please wait, I'm still thinking...")
             return
+        from src.ui import passage_hand
+        if passage_hand.at_send(self, message, mode):   # A.42: the passage the writer means (asked, or let go)
+            return
         from src.ui import plan_told_ui
         if plan_told_ui.route(self, message, mode):   # A.37: a plan told in the chat goes in the chapter's plan
             return
@@ -7722,6 +7717,9 @@ class MainWindow(QMainWindow):
             return
         from src.ui import revise_chat
         if revise_chat.route(self, message, mode):   # A.34: a chapter revised from its critique
+            return
+        from src.ui import passage_chat
+        if passage_chat.route(self, message, mode):   # A.44: rephrase, revise or suggest the passage in hand
             return
 
         # Explicit project actions ("give me an overall critique",
@@ -7767,6 +7765,7 @@ class MainWindow(QMainWindow):
                 context['cursor_position'] = cursor_pos
                 context['has_content_after'] = bool(text_after.strip())
 
+        passage_hand.add_to(self, context, mode, insert_mode)   # A.42: the passage in hand; Write mode, the words it replaces
         # Store insert mode for writer responses
         self._pending_insert_mode = insert_mode if mode == "writer" else ""
         self._pending_mode = mode

@@ -512,3 +512,50 @@ def test_the_harness_reports_outline_retired():
     assert h.SCREENS["outline"][0] == "retired" and "D.17" in h.RETIRED["outline"]
     assert "outline" not in ks.PAGES and "outline" not in ks.MORE_COUNTED
     assert h.SCREENS["planner_beats"][0] == "panel" and "planner_beats" in h.SWEEP_SCREENS
+
+
+# ── 5 Dec: a beat the chat adds keeps its stage and slider ─────────────
+
+def test_a_beat_the_chat_adds_has_its_stage_and_slider(app):
+    """The chat wrote "Beat 4: The storm — climax" as a beat's text; the
+    card showed "… — climax — rising", matched no event, and had no stage
+    box or slider. The text is now the title, the stage taken from it."""
+    from src.ai import chat_reach as cr
+    from src.ui import chat_reach_ui as cru, planner_outline
+    ed = _editor(app)
+    try:
+        ch = cr.update_chapter_plan(ed.chapter, {"add_events": [
+            {"text": "The ledger"}, {"text": "Beat 4: The storm — climax"},
+            {"text": "Beat 5: The quiet", "stage": "falling"}]})
+        assert ch.changed == "plan"
+        pl = ed.planner_widget
+        storm = next(e for e in ed.chapter.planning.events if e.text == "The storm")
+        assert storm.stage == "climax"
+        quiet = next(e for e in ed.chapter.planning.events if e.text == "The quiet")
+        assert quiet.stage == "falling"                   # a stage given outright wins
+        pl.set_planning_data(cru.planner_dict(ed.chapter))
+        planner_outline.load(ed)
+        app.processEvents()
+        cards = pl.outline_panel.cards()
+        assert len(cards) == 5
+        assert all(getattr(c, "arc_slider", None) is not None for c in cards)
+        assert cards[3].stage_combo.currentData() == "climax"
+    finally:
+        ed.close()
+
+
+def test_a_beat_saved_with_its_number_and_stage_in_the_text_still_has_its_slider(app):
+    from src.models.project import StoryEvent
+    from src.ui.planner_outline import bare_title
+    assert bare_title("Beat 4: Beat 4: The storm — climax — rising") == "The storm"
+    assert bare_title("Beat poetry — a reading") == "Beat poetry — a reading"
+    ch = _chapter()
+    ch.planning.events.append(StoryEvent(id="e3", text="Beat 3: The storm — climax",
+                                         stage="climax", arc_position=80))
+    ed = _editor(app, ch)
+    try:
+        cards = ed.planner_widget.outline_panel.cards()
+        assert len(cards) == 3
+        assert cards[2].arc_slider.value() == 80
+    finally:
+        ed.close()

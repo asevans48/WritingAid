@@ -424,3 +424,63 @@ def test_model_cache_never_blocks_on_its_own_lock(large_models):
     finally:
         release.set()
         thread.join()
+
+
+# ── mlx_vlm reads ``temperature`` (5 Dec, found measuring A.46) ──────
+
+def _vlm_fakes(monkeypatch):
+    """mlx_lm whose generate fails (as for Gemma 4), and an mlx_vlm whose
+    generate keeps the arguments it was given."""
+    import types
+    seen = {}
+    lm = types.ModuleType("mlx_lm")
+
+    def lm_generate(*a, **k):
+        raise ValueError("gemma4 is loaded by mlx_vlm")
+    lm.generate = lm_generate
+    su = types.ModuleType("mlx_lm.sample_utils")
+    su.make_sampler = lambda **k: ("sampler", k)
+    lm.sample_utils = su
+    vlm = types.ModuleType("mlx_vlm")
+
+    def vlm_generate(model, tok, prompt, **k):
+        seen.update(k)
+        return "words"
+    vlm.generate = vlm_generate
+    monkeypatch.setitem(sys.modules, "mlx_lm", lm)
+    monkeypatch.setitem(sys.modules, "mlx_lm.sample_utils", su)
+    monkeypatch.setitem(sys.modules, "mlx_vlm", vlm)
+    return seen
+
+
+def test_vlm_fallback_gets_the_temperature_asked_for(monkeypatch):
+    from src.ai import chat_template_fallbacks as ctf
+    from src.ai.llm_client import HuggingFaceConfig, LLMClient
+    seen = _vlm_fakes(monkeypatch)
+    monkeypatch.setattr(ctf, "apply_chat_template_safe", lambda *a, **k: "PROMPT")
+    c = LLMClient.__new__(LLMClient)
+    c._mlx_model, c._mlx_tokenizer = "m", "t"
+    c.hf_config = HuggingFaceConfig(model_id="m/gemma-4", use_local=True)
+    c.sampling = {"top_p": 0.85, "seed": 3}
+    assert c._generate_mlx_loaded("p", "sys", 20, 0.8) == "words"
+    assert seen["temperature"] == 0.8 and "temp" not in seen
+    assert seen["top_p"] == 0.85 and "seed" not in seen
+
+
+def test_vlm_fallback_with_no_sampling_way(monkeypatch):
+    from src.ai import chat_template_fallbacks as ctf
+    from src.ai.llm_client import HuggingFaceConfig, LLMClient
+    seen = _vlm_fakes(monkeypatch)
+    monkeypatch.setattr(ctf, "apply_chat_template_safe", lambda *a, **k: "PROMPT")
+    c = LLMClient.__new__(LLMClient)
+    c._mlx_model, c._mlx_tokenizer = "m", "t"
+    c.hf_config = HuggingFaceConfig(model_id="m/gemma-4", use_local=True)
+    assert c._generate_mlx_loaded("p", None, 20, 0.5) == "words"
+    assert seen == {"max_tokens": 20, "temperature": 0.5, "verbose": False}
+
+
+def test_model_cache_vlm_path_gets_the_temperature(monkeypatch):
+    from src.ai import model_cache
+    seen = _vlm_fakes(monkeypatch)
+    assert model_cache.mlx_generate("t", "m", "p", temperature=0.9, top_p=0.8) == "words"
+    assert seen["temperature"] == 0.9 and seen["top_p"] == 0.8 and "temp" not in seen

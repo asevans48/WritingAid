@@ -204,10 +204,10 @@ def test_make_main_with_no_ai_draft_says_so(tmp_path, monkeypatch):
 def test_a_small_models_documentation_is_the_one_line_form():
     small = rt.doc(model_tier.SMALL)
     lines = small.splitlines()[2:]
-    assert len(lines) == 5 and all(line.startswith("<") for line in lines)
-    assert "→" not in small
+    assert len(lines) == len(rt.ALL) == 7 and all(line.startswith("<") for line in lines)
+    assert "→" not in small                    # A.45 added passage_in_hand and find_passage
     large = rt.doc(model_tier.LARGE)
-    assert "never into the main draft" in large
+    assert "into the AI draft when one is under review" in large      # A.45: else the open draft
     assert all(tool_registry.REGISTRY[n].group == "revision" for n in rt.ALL)
     assert not tool_registry.REGISTRY["propose_change"].reads_only
     assert tool_registry.REGISTRY["revision_notes"].reads_only

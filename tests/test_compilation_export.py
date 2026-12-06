@@ -431,9 +431,15 @@ def test_the_publishing_tab_sets_the_word(app, tmp_path):
     edits[2].editingFinished.emit()
     assert ec.call_for(p, p.subprojects[1].id) == "Short Story"
     assert ec.call_for(p, p.subprojects[0].id) == "Novella"
-    from PyQt6.QtCore import QEvent
-    app.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
-    notes = [lab.text() for lab in form.findChildren(QLabel) if "5,000 words" in lab.text()]
+    # The rows the form holds now, read from its own grid. Not an app-wide
+    # flush of deferred deletes and findChildren: that flush also deleted
+    # widgets earlier tests on the worker had left, and the collector then
+    # freed one of them a second time (5 Dec: a segmentation fault on this
+    # line in three full runs, never alone; conftest's D.19 note).
+    blocks = [form._grid.itemAt(i).widget() for i in range(form._grid.count())]
+    notes = [lab.text() for b in blocks if b is not None for lab in b.findChildren(QLabel)
+             if "5,000 words" in lab.text()]
+    assert len(blocks) == 3
     assert notes and all("usually called" not in n for n in notes)
 
 

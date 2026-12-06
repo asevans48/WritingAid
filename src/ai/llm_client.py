@@ -787,11 +787,11 @@ class LLMClient:
         # Try mlx_lm.generate first, fall back to mlx_vlm.generate for
         # newer model architectures (gemma4, etc.)
         from src.ai.mlx_utils import MLX_GENERATE_LOCK
+        sampling = getattr(self, "sampling", None) or {}   # A.40: only when a way sets it
         with MLX_GENERATE_LOCK:
             try:
                 from mlx_lm import generate
                 from mlx_lm.sample_utils import make_sampler
-                sampling = getattr(self, "sampling", None) or {}   # A.40: only when a way sets it
                 sampler = make_sampler(temp=temperature, **{k: v for k, v in sampling.items()
                                                             if k in ("top_p", "min_p", "top_k")})
                 response = generate(
@@ -810,7 +810,8 @@ class LLMClient:
                     self._mlx_tokenizer,
                     full_prompt,
                     max_tokens=max_tokens,
-                    temp=temperature,
+                    temperature=temperature,   # mlx_vlm reads ``temperature``; ``temp`` was ignored (greedy)
+                    **{k: v for k, v in sampling.items() if k in ("top_p", "min_p", "top_k")},
                     verbose=False
                 )
 

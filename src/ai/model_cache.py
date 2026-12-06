@@ -513,7 +513,8 @@ def mlx_generate(tokenizer, model, prompt: str, *,
             text = _vlm_generate(
                 model, tokenizer, prompt,
                 max_tokens=max_tokens,
-                temp=temperature,
+                temperature=temperature,   # mlx_vlm reads ``temperature``, not ``temp``
+                top_p=top_p,
                 verbose=False)
     if not isinstance(text, str):
         text = getattr(text, "text", "") or str(text)

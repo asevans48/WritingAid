@@ -122,7 +122,8 @@ def settle(project: Any, session: Any, change: Any, how: Optional[str] = None, *
             _drop(db, rid)
         model_words = change.new                   # the model's words (a rewrite keeps them)
         info["row"] = db.log(info["request"], _redact(project, model_words),
-                             source_type="long_form", genre=_genre(project), project_path=pp,
+                             source_type=info.get("source") or "long_form",   # A.46: rephrase
+                             genre=_genre(project), project_path=pp,
                              accepted=(how == "accepted"), rating="neutral",
                              notes=_notes(kind="revision_change", how=how, **common))
         info["decided"] = how

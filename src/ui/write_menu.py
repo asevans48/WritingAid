@@ -53,6 +53,8 @@ def build(ce: Any, position) -> QMenu:
     # 1. The flagged word's fixes (the editor's own section).
     if hasattr(editor, "add_flag_section"):
         editor.add_flag_section(menu, position)
+    from src.ui import passage_changes      # A.44: on a highlighted change, Accept · Put back · Rewrite…
+    passage_changes.menu_for(ce, menu, position)
 
     # 2. Help with the selection, or with the sentence under the click.
     sentence = None if selected else _sentence_at(editor, position)

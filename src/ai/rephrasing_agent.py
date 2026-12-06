@@ -1379,7 +1379,7 @@ For each option, briefly explain what makes it different from the original."""
                         self._mlx_tokenizer,
                         prompt_text,
                         max_tokens=max_tokens,
-                        temp=0.7,
+                        temperature=0.7,
                         verbose=False
                     )
 

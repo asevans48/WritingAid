@@ -32,16 +32,26 @@ from src.ai.tool_registry import Tool
 
 READS = "revision_notes"
 TAGS = ("start_revision", "propose_change", "make_main_draft", "delete_old_draft")
-ALL = (READS,) + TAGS
+PASSAGE = ("passage_in_hand", "find_passage")          # A.45: reads only (passage_tools)
+ALL = (READS,) + PASSAGE + TAGS
 MOST_PROPOSED = 3                    # propose_change tags acted on in one reply
 
 _WANTED = re.compile(r"\b(?:critique|revis\w*|main draft|old draft|highlight\w*|the notes?)\b",
                      re.I)
 
 
-def wanted(message: str, mode: str) -> bool:
-    """Whether this message is offered the revision's tools."""
-    return mode != "writer" and bool(_WANTED.search(message or ""))
+def wanted(message: str, mode: str, context: Optional[Dict[str, Any]] = None) -> bool:
+    """Whether this message is offered the revision's tools: it is about
+    the critique, a revision or a draft; or (A.45) a passage is in hand, or
+    the message is about a piece of the chapter. Never in Write mode."""
+    if mode == "writer":
+        return False
+    if _WANTED.search(message or ""):
+        return True
+    if (context or {}).get("passage"):
+        return True
+    from src.ai import passage_ref
+    return passage_ref.about_a_piece(message or "")
 
 
 def _s(x: Any) -> str:
@@ -359,8 +369,9 @@ _FULL = {
                       "numbers to begin with.",
     "propose_change": "one change to one passage: \"quote\" the chapter's words exactly (once "
                       "in the chapter), \"new\" the words to put in their place, \"note\" why. "
-                      "Checked first; the writer is asked; it goes into the AI draft, "
-                      "highlighted, never into the main draft. At most three in a reply.",
+                      "Checked first; the writer is asked; it goes into the AI draft when one "
+                      "is under review, else into the open draft, highlighted until the writer "
+                      "accepts it. At most three in a reply.",
     "make_main_draft": "makes the reviewed AI draft the main draft (asked first; says how many "
                        "highlights are left; the old main draft is kept).",
     "delete_old_draft": "deletes the draft that was main before the revision (asked first; "
@@ -374,7 +385,7 @@ def _register() -> None:
         ("start_revision", {"chapter": "5"}, "offer to revise it from its critique (asked)",
          False),
         ("propose_change", {"chapter": "5", "quote": "exact words", "new": "new words",
-                            "note": "why"}, "one change, into the AI draft (asked)", False),
+                            "note": "why"}, "one change, highlighted (asked)", False),
         ("make_main_draft", {"chapter": "5"}, "the AI draft made main (asked)", False),
         ("delete_old_draft", {"chapter": "5"}, "delete the old main draft (asked)", False),
     ]
@@ -399,3 +410,5 @@ def doc(tier: str) -> str:
 
 
 HANDLERS = {READS: handle_revision_notes}
+from src.ai import passage_tools as _passage_tools   # noqa: E402  (A.45)
+HANDLERS.update(_passage_tools.HANDLERS)

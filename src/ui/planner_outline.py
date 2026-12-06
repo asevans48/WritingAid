@@ -61,12 +61,19 @@ _STAGE_SUFFIX = re.compile(r"^(.*?)\s+[—\-]\s+(\w+)\s*$")
 # ── Titles: when a beat and an event are the same row ──────────────────
 
 def bare_title(title: str) -> str:
-    """A beat's title as its event's text: no "Beat N:", no "— stage"."""
-    t = _PREFIX.sub("", (title or "").strip(), count=1).strip()
-    m = _STAGE_SUFFIX.match(t)
-    if m and m.group(2).lower() in STAGES:
-        t = m.group(1).rstrip()
-    return t.strip()
+    """A beat's title as its event's text: no "Beat N:", no "— stage".
+    Repeated ones go too (5 Dec): a beat the chat added as "Beat 4: The
+    storm — climax" was shown as "Beat 4: The storm — climax — rising",
+    matched no event, and its card had no stage or slider."""
+    t = (title or "").strip()
+    while True:
+        before = t
+        t = _PREFIX.sub("", t, count=1).strip()
+        m = _STAGE_SUFFIX.match(t)
+        if m and m.group(2).lower() in STAGES + ("rising_action", "falling_action"):
+            t = m.group(1).rstrip()
+        if t == before:
+            return t.strip()
 
 
 def norm_title(title: str) -> str:

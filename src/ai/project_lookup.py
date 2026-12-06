@@ -80,6 +80,9 @@ _LOOKUP_TAGS = (
     "web_search",
     # A.35 (4 Dec): a chapter's critique notes (revise_tools)
     "revision_notes",
+    # A.45 (5 Dec): the passage in hand, and finding one (passage_tools)
+    "passage_in_hand",
+    "find_passage",
 )
 
 _LOOKUP_RX = {

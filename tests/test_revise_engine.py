@@ -146,7 +146,7 @@ def test_when_every_version_fails_the_passage_is_left(tmp_path):
     rep = eng.run()
     assert rep.changed == [] and rep.text == ch.content
     assert "Left as it was" in rep.words()
-    assert eng.requests == 4                      # three versions and one mend
+    assert eng.requests == 3       # two versions the same, so no third (A.46 b), and one mend
 
 
 def test_notes_the_app_can_measure_are_checked_as_met():
@@ -355,3 +355,26 @@ def test_a_hard_wrapped_chapter_unwrapped_by_the_model_is_not_a_voice_change(tmp
     flat_all = re.sub(r"(?<!\n)\n(?!\n)", " ", text)
     assert dv.measure(re_.flat(text), re_.flat(own)).distance == pytest.approx(
         dv.measure(re_.flat(flat_all), re_.flat(own)).distance)
+
+
+def test_two_versions_the_same_end_the_asking(tmp_path):
+    """A.46 (b), agreed 5 Dec: when two requests give the same words, a
+    third is not sent; different words still get all three."""
+    from src.ai import revise_engine as re_
+    v = lambda t: re_.Version(t)
+    assert re_.Engine._twice([v("a b"), v("a\nb")])
+    assert not re_.Engine._twice([v("a b"), v("a c")])
+    assert re_.Engine._twice([v("a b"), v("a c"), v("a  b")])
+    assert not re_.Engine._twice([v("a b")])
+
+
+def test_different_versions_still_get_three_requests(tmp_path):
+    replies = iter(["Version one of the passage.", "Version two of the passage.",
+                    "Version three of the passage.", "a mend"])
+
+    class Varied(Good):
+        def generate_text(self, *a, **k):
+            return next(replies, "")
+    p, ch, s, st, eng, notes = _ready(tmp_path, kinds=["fourteen"], llm=Varied())
+    eng.run()
+    assert eng.requests >= 3

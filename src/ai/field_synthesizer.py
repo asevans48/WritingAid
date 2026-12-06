@@ -61,7 +61,7 @@ def _generate_with_cached_mlx(prompt: str, system_prompt: str,
                 from mlx_vlm import generate as vlm_generate
                 response = vlm_generate(
                     model, tokenizer, full_prompt,
-                    max_tokens=max_tokens, temp=temperature, verbose=False
+                    max_tokens=max_tokens, temperature=temperature, verbose=False
                 )
 
         if not isinstance(response, str):

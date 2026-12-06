@@ -69,6 +69,45 @@ def _land(mw: Any, chapter: Any, p: rt.Proposal) -> str:
     return out
 
 
+def _land_here(mw: Any, chapter: Any, p: rt.Proposal, label: str) -> str:
+    """A.45: with no AI draft under review, the change goes into the open
+    draft through A.44 (one Undo step, highlighted until decided)."""
+    from PyQt6.QtGui import QTextCursor
+    from src.ai import passage_ref as pr, passage_work as pw
+    from src.ai.passage_critique import py_to_qt_index
+    from src.ui import passage_changes, passage_chat
+    ce = _ce(mw)
+    if ce is None or getattr(ce, "chapter", None) is not chapter:
+        return f"Open {label} to make this change; nothing was changed."
+    if rt.ai_draft(getattr(mw, "current_project", None), chapter)[1]:
+        return _land(mw, chapter, p)                 # an AI draft came meanwhile: there
+    project = getattr(mw, "current_project", None)
+    text = ce.editor.toPlainText()
+    p = rt.check(project, chapter, text, rt.Proposal(p.data))     # against the words there now
+    if not p.ok:
+        return f"Not changed: {p.why}."
+    cur = QTextCursor(ce.editor.document())
+    cur.setPosition(py_to_qt_index(text, p.start))
+    cur.setPosition(py_to_qt_index(text, p.end), QTextCursor.MoveMode.KeepAnchor)
+    ref = pr.at(text, p.start, p.end, "quote")
+    q = " ".join(p.quote.split())
+    ref.label = f"“{q if len(q) <= 40 else q[:37] + '…'}”"
+    job = passage_chat.Job(ce=ce, editor=ce.editor, cursor=cur, chapter=chapter, project=project,
+                           ref=ref, label=ref.label, kind=pw.REVISE,
+                           words=p.note or p.words())
+    worker = getattr(mw, "_chat_worker", None)               # A.46: kept with its request
+    asked = str(getattr(worker, "message", "") or "")
+    job.request = ((f"The writer: {asked}\n\n" if asked else "") +
+                   f"=== THE PASSAGE ===\n{text[p.start:p.end]}\n\n"
+                   f"=== THE CHANGE PROPOSED ===\n{p.words()}")
+    llm = getattr(worker, "llm", None)
+    job.model = str(getattr(llm, "model_name", "") or "")
+    words, ids = passage_changes.make(mw, job, pw.Version(text=p.new))
+    if ids:
+        passage_changes._offer_decide(mw, job, ids)
+    return words
+
+
 def _make_main(mw: Any, chapter: Any) -> str:
     host = _host(mw)
     s, n = rt.ai_draft(host.project, chapter)
@@ -144,6 +183,21 @@ def _one(mw: Any, host: Any, tag: str, data: Dict[str, Any], proposed: int) -> s
         if proposed >= rt.MOST_PROPOSED:
             return f"Not offered: {p.words()} (at most {rt.MOST_PROPOSED} changes in a reply)."
         s, n = rt.ai_draft(project, chapter)
+        ce = _ce(mw)
+        if not n and ce is not None and getattr(ce, "chapter", None) is chapter:
+            # A.45: no AI draft under review and the chapter open: into the open draft.
+            # (Not open: a new AI draft, as A.35 did; the main draft untouched.)
+            rt.check(project, chapter, ce.editor.toPlainText(), p)
+            if not p.ok:
+                return f"Not offered: {p.words()}: {p.why}."
+            if not _asks(mw):
+                return f"Not changed: {p.words()} (there is no chat to ask in)."
+            _offer(mw, f"The chat proposes, in {label} (highlighted until you accept it; Undo "
+                       "takes it back):", p.words() + ("; " + "; ".join(p.notes)
+                                                       if p.notes else ""),
+                   lambda: _land_here(mw, chapter, p, label), "Make the change")
+            return (f"{p.words()[0].upper()}{p.words()[1:]}: waiting for your answer under "
+                    "this reply.")
         from src.ai import revise_draft
         target = (revise_draft.text_of(chapter, n, host.project_dir()) if n else None)
         rt.check(project, chapter, target if target is not None else

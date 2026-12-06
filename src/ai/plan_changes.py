@@ -30,6 +30,7 @@ Plot screens write. Every change is undone in one step by the caller's
 from __future__ import annotations
 
 import copy
+import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from uuid import uuid4
 
@@ -196,6 +197,27 @@ def _renumber(pl: Any) -> None:
         e.order = i
 
 
+_BEAT_NO = re.compile(r"^\s*beat\s+\d+\s*[:\-—–.]?\s*", re.IGNORECASE)
+_STAGE_END = re.compile(r"^(.*?)\s+[—–\-]\s+([A-Za-z_ ]+?)\s*$")
+
+
+def bare_beat(text: str) -> Tuple[str, str]:
+    """(the beat's title, a stage it named) from a model's beat text: no
+    "Beat 4:" before it and no "— climax" after it (5 Dec). Kept in the
+    text they made the card's title differ from its event's, and the card
+    lost its stage and its slider for the place on the arc."""
+    t, stage = _s(text), ""
+    while True:
+        before = t
+        t = _BEAT_NO.sub("", t, count=1).strip()
+        m = _STAGE_END.match(t)
+        if m and _stage(m.group(2), "") and m.group(1).strip():
+            stage = stage or _stage(m.group(2), "")
+            t = m.group(1).strip()
+        if t == before:
+            return t, stage
+
+
 def _add_events(pl: Any, items: Iterable[Any], done: List[str]) -> None:
     from src.models.project import StoryEvent
     for it in items or []:
@@ -203,11 +225,11 @@ def _add_events(pl: Any, items: Iterable[Any], done: List[str]) -> None:
             it = {"text": it}
         if not isinstance(it, dict):
             continue
-        text = _s(it.get("text") or it.get("title") or it.get("beat"))
+        text, named = bare_beat(it.get("text") or it.get("title") or it.get("beat"))
         if not text:
             continue
         ev = StoryEvent(id=uuid4().hex[:8], text=text, description=beat_description(it),
-                        stage=_stage(it.get("stage")),
+                        stage=_stage(it.get("stage") or named),
                         arc_position=_clamp(it.get("arc_position"), 50),
                         order=len(pl.events))
         after = it.get("after") or it.get("before")
