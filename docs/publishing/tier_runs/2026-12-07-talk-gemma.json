@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-07",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "most": 4,
+ "beats": [
+  {
+   "beat": 2,
+   "title": "Mr. Riach tends him",
+   "ready_at_turn": 4,
+   "change_read_as": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.9,
+     "read": true,
+     "question": "What is the power dynamic between the officer and the prisoner in this moment, and how does that tension manifest in the 'kindness' offered?",
+     "ready": false,
+     "settled": "",
+     "reading": null
+    },
+    {
+     "turn": 1,
+     "seconds": 3.1,
+     "read": true,
+     "question": "If the prisoner's only goal is to extract information, how does Riach's 'kindness' serve as a weapon or a barrier to that goal?",
+     "ready": false,
+     "settled": "The second officer dresses his head and speaks kindly. The prisoner wants to know his location and his captor.",
+     "reading": null
+    },
+    {
+     "turn": 2,
+     "seconds": 3.9,
+     "read": true,
+     "question": "If Riach's kindness is a mask for his guilt and a way to withhold information, how does the prisoner react to this 'kindness'—does he recognize it as a deflection, or does he mistake it for an opening?",
+     "ready": false,
+     "settled": "The second officer dresses the prisoner's head and speaks kindly. Riach's kindness is driven by guilt and alcohol; he uses his silence to withhold information from the prisoner's inquiries.",
+     "reading": null
+    },
+    {
+     "turn": 3,
+     "seconds": 4.0,
+     "read": true,
+     "question": "If Hoseason is visiting to gloat rather than to care for him, what is the prisoner's immediate realization about his own status in this new hierarchy?",
+     "ready": false,
+     "settled": "Riach does not tend to him. Hoseason visits instead, using amusement to reveal the prisoner's fate (being sold).",
+     "reading": {
+      "kind": "major",
+      "title": "Hoseason's visit",
+      "description": "Hoseason comes down to the hold, amused, and lets slip that the prisoner was sold."
+     }
+    },
+    {
+     "turn": 4,
+     "seconds": 3.3,
+     "read": true,
+     "question": "",
+     "ready": true,
+     "settled": "Riach is no longer tending to him. Hoseason visits instead, amused, to reveal the prisoner's status as being sold.",
+     "reading": null
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "title": "Moved to the forecastle",
+   "ready_at_turn": 4,
+   "change_read_as": "minor",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 2.6,
+     "read": true,
+     "question": "What changes for the protagonist by the end of this beat?",
+     "ready": false,
+     "settled": "",
+     "reading": null
+    },
+    {
+     "turn": 1,
+     "seconds": 2.9,
+     "read": true,
+     "question": "Whose want drives this move, and how does the transition from the hold to the forecastle serve to escalate the stakes for David?",
+     "ready": false,
+     "settled": "David is numb; the forecastle is worse than the hold, crowded and loud.",
+     "reading": null
+    },
+    {
+     "turn": 2,
+     "seconds": 3.6,
+     "read": true,
+     "question": "If the goal is to show David the brutality of the crew through Ransome, what is the specific, visceral realization David must face by the end of this beat to ensure this move wasn't just a change of scenery?",
+     "ready": false,
+     "settled": "David is moved to the forecastle; it is crowded and loud. Ransome shows him the brutality of the crew as if it were normal.",
+     "reading": null
+    },
+    {
+     "turn": 3,
+     "seconds": 5.0,
+     "read": true,
+     "question": "If David's move to the forecastle is driven by his own desire for escape, how does he reconcile the 'brutality' Ransome shows him with the hope of freedom he is seeking?",
+     "ready": false,
+     "settled": "David is numb; the forecastle is worse than the hold, crowded and loud. Ransome is a boy who boasts; he shows David the brutality as if it were normal. David asks to go forward to be near the deck and a chance of escape.",
+     "reading": {
+      "kind": "minor",
+      "title": "Moved to the forecastle",
+      "description": "Riach makes the captain move him forward; he meets the crew and Ransome.\nChange: Maybe the move should be David's own choice: he asks to go forward to be near the deck and a chance of escape."
+     }
+    },
+    {
+     "turn": 4,
+     "seconds": 5.3,
+     "read": true,
+     "question": "",
+     "ready": true,
+     "settled": "David's move to the forecastle is driven by his own desire for escape; Ransome shows him the brutality of the crew as if it were normal.",
+     "reading": null
+    }
+   ]
+  }
+ ],
+ "steps": 10,
+ "steps_read": 10,
+ "questions": 8,
+ "ending_in_a_question_mark": 8,
+ "challenging": 1,
+ "changes_read_where_there_were_none": 0,
+ "seconds_a_step": 3.8
+}

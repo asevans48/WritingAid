@@ -185,16 +185,28 @@ def plain(told: str) -> Plan:
     sents = _sentences(told)
     description_bits = [s for s in sents[:2]]
     groups: List[List[str]] = []
+    from src.ai import beat_arc
     for s in sents:
         if _OPENERS.match(s):
             continue
-        if groups and _CONTINUES.match(s):
+        # "He wakes up…", "Later…" start a beat of their own (6 Dec): glued
+        # to the climax they hid where the chapter falls away
+        if groups and _CONTINUES.match(s) and not beat_arc._AFTER.search(s):
             groups[-1].append(s)
         else:
             groups.append([s])
     beats = [{"text": _first_clause(g[0]), "description": " ".join(g), "who": "", "where": "",
               "outcome": ""} for g in groups if g]
-    return Plan(description=" ".join(description_bits), beats=beats, by="rules")
+    return arranged(Plan(description=" ".join(description_bits), beats=beats, by="rules"))
+
+
+def arranged(plan: Plan, told: str = "") -> Plan:
+    """The plan's beats in the order told (when ``told`` is given) and each
+    on its stage and place on the arc (``beat_arc``, 6 Dec)."""
+    from src.ai import beat_arc
+    beats = beat_arc.in_told_order(plan.beats, told) if told else list(plan.beats)
+    plan.beats = beat_arc.shape(beats)
+    return plan
 
 
 def prompt(told: str, chapter_label: str, known: Sequence[str] = (), story: str = "") -> str:
@@ -209,12 +221,20 @@ def prompt(told: str, chapter_label: str, known: Sequence[str] = (), story: str 
             'happens, in the writer\'s own words where they fit", '
             '"beats": [{"title": "a short title", "happens": "what happens, from the '
             'writer\'s words", "who": ["…"], "where": "…", "outcome": "what has changed by '
-            'the end of the beat"}]}\n\n'
-            "One beat for each thing that happens, in the order told. Use only what the "
-            "writer said: add no event, person, place or reason of your own. Names exactly "
-            "as the writer wrote them. Where the writer says what the reader does not know "
-            "yet, keep it out of the beat's title and put it in \"happens\" as the writer's "
-            "note.")
+            'the end of the beat", "stage": "exposition|rising|climax|falling|resolution"}]}\n\n'
+            "Go through the writer's words sentence by sentence, first to last: one beat for "
+            "each thing that happens, and the beats in the same order as the sentences they "
+            "come from. A sentence that explains rather than happens (what it means, what the "
+            "reader does not know yet) goes into the beat it explains, never a beat of its "
+            "own and never moved. Use only what the writer said: add no event, person, place "
+            "or reason of your own. Names exactly as the writer wrote them. Where the writer "
+            "says what the reader does not know yet, keep it out of the beat's title and put "
+            "it in \"happens\" as the writer's note.\n\n"
+            "Each beat's stage, in this order and never going back: exposition sets the "
+            "scene before the chapter's trouble starts (the opening beat at most); rising is "
+            "each step that raises the pressure; climax is the one beat where the pressure "
+            "peaks and the chapter turns (exactly one); falling is what follows straight from "
+            "the climax; resolution is where the chapter lands (its last beat).")
 
 
 def _names_in(text: str) -> List[str]:
@@ -229,7 +249,7 @@ def _names_in(text: str) -> List[str]:
 
 
 def _check(raw: Dict[str, Any], told: str) -> Plan:
-    from src.ai import draft_engine
+    from src.ai import beat_arc, draft_engine
     told_low = {w.lower().removesuffix("’s").removesuffix("'s") for w in _words(told)}
     plan = Plan(description=_s(raw.get("description")))
     for i, item in enumerate(raw.get("beats") or raw.get("events") or []):
@@ -249,7 +269,8 @@ def _check(raw: Dict[str, Any], told: str) -> Plan:
             continue
         plan.beats.append({"text": b["text"], "description": b["description"],
                            "who": ", ".join(b.get("people") or []), "where": b.get("place", ""),
-                           "outcome": b.get("outcome", "")})
+                           "outcome": b.get("outcome", ""),
+                           "stage": beat_arc.stage_of(item.get("stage"))})
     held = set()
     for b in plan.beats:
         held |= _content(" ".join(_s(v) for v in b.values()))
@@ -297,7 +318,7 @@ def read(llm: Any, told: str, chapter_label: str, *, private: Sequence[str] = ()
         return out
     if not plan.description:
         plan.description = plain(told).description
-    return plan
+    return arranged(plan, told)
 
 
 # ── Applied ──────────────────────────────────────────────────────────────
@@ -307,9 +328,12 @@ def data_for(chapter: Any, plan: Plan, how: str) -> Dict[str, Any]:
     pl = getattr(chapter, "planning", None)
     out: Dict[str, Any] = {"chapter_id": getattr(chapter, "id", "")}
     current = _s(getattr(pl, "description", ""))
-    if how == "add" and current:
-        if plan.description and plan.description not in current:
+    if how == "add":
+        # beats with no description were replaced, not added to (found 6 Dec)
+        if plan.description and current and plan.description not in current:
             out["append_description"] = plan.description
+        elif plan.description and not current:
+            out["description"] = plan.description
         out["add_events"] = list(plan.beats)
     else:
         if plan.description:
@@ -332,6 +356,10 @@ def reply(label: str, plan: Plan, done_words: str = "") -> str:
     if plan.by == "rules":
         lines.append("No model made this: I split your own words into beats.")
     lines += [f"{i}. {b['text']}" for i, b in enumerate(plan.beats, 1)]
+    from src.ai import beat_arc
+    arc = beat_arc.stages_line(plan.beats) if all(b.get("stage") for b in plan.beats) else None
+    if arc:
+        lines.append(f"On the arc: {arc}. Change any beat's stage in the Planner.")
     return "\n".join(lines)
 
 

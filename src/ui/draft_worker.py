@@ -92,5 +92,7 @@ def stop_all(mw: Any) -> None:
     mw._draft_closing = True
     for flow in (getattr(mw, "_draft_flows", None) or {}).values():
         flow.stopping = True
+    for writing in (getattr(mw, "_beat_runs", None) or {}).values():     # 6 Dec: beat by beat
+        writing.stopping = True
     for w in list(getattr(mw, "_draft_workers", None) or []):
         w.wait(10000)

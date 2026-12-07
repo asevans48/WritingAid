@@ -9,6 +9,9 @@ project that never uses them saves exactly as before (rule 11). No Qt.
   ``comparable_authors`` (text);
 * ``rules(pp)`` / ``set_rules(pp, rules)`` for ``avoid`` (a list of short
   rules, kept in order, no duplicates, no blanks);
+* ``purposes(pp)`` / ``set_purposes(pp, items)`` for ``on_purpose`` (A.49:
+  what the writer breaks in their genre on purpose; the same shape as
+  ``avoid``);
 * ``lines(pp)``: ``[(label, text)]`` of those that are set, for the
   prompts that already take the profile;
 * ``broken(pp, text)``: ``[(rule, count)]`` for rules a plain scan can
@@ -22,8 +25,9 @@ from typing import Any, List, Tuple
 
 TEXT_FIELDS = ("point_of_view", "comparable_authors")
 RULES = "avoid"
+ON_PURPOSE = "on_purpose"
 LABELS = {"point_of_view": "Point of view", "comparable_authors": "Comparable authors",
-          "avoid": "Do not write"}
+          "avoid": "Do not write", "on_purpose": "On purpose"}
 
 
 def _extra(pp: Any) -> dict:
@@ -49,14 +53,14 @@ def set_(pp: Any, name: str, value: str) -> None:
         extra.pop(name, None)
 
 
-def rules(pp: Any) -> List[str]:
+def _list(pp: Any, name: str) -> List[str]:
     if pp is None:
         return []
-    v = _extra(pp).get(RULES, [])
+    v = _extra(pp).get(name, [])
     return [str(x) for x in v if str(x).strip()] if isinstance(v, list) else []
 
 
-def set_rules(pp: Any, items: List[str]) -> None:
+def _set_list(pp: Any, name: str, items: List[str]) -> None:
     out: List[str] = []
     for x in items or []:
         x = str(x).strip()
@@ -64,15 +68,34 @@ def set_rules(pp: Any, items: List[str]) -> None:
             out.append(x)
     extra = _extra(pp)
     if out:
-        extra[RULES] = out
+        extra[name] = out
     else:
-        extra.pop(RULES, None)
+        extra.pop(name, None)
+
+
+def rules(pp: Any) -> List[str]:
+    return _list(pp, RULES)
+
+
+def set_rules(pp: Any, items: List[str]) -> None:
+    _set_list(pp, RULES, items)
+
+
+def purposes(pp: Any) -> List[str]:
+    """What the writer breaks in their genre on purpose (A.49)."""
+    return _list(pp, ON_PURPOSE)
+
+
+def set_purposes(pp: Any, items: List[str]) -> None:
+    _set_list(pp, ON_PURPOSE, items)
 
 
 def lines(pp: Any) -> List[Tuple[str, str]]:
     out = [(LABELS[n], get(pp, n)) for n in TEXT_FIELDS if get(pp, n)]
     if rules(pp):
         out.append((LABELS[RULES], "; ".join(rules(pp))))
+    if purposes(pp):
+        out.append((LABELS[ON_PURPOSE], "; ".join(purposes(pp))))
     return out
 
 

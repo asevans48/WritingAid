@@ -1,0 +1,247 @@
+{
+ "key": "literary",
+ "name": "Literary Fiction",
+ "aliases": [
+  "literary novel"
+ ],
+ "promise": "People rendered with depth, language that is itself part of the pleasure, and a book that leaves the reader seeing something more truly.",
+ "conventions": [
+  {
+   "id": "interiority",
+   "name": "Life from inside",
+   "usually": "Readers usually expect access to how characters think and feel, often through a narration that takes on a character's way of speaking.",
+   "question": "How close does the narration come to the characters' minds? Is that distance chosen, and kept?",
+   "words": [
+    "interior",
+    "thought",
+    "thoughts",
+    "consciousness",
+    "free indirect",
+    "mind"
+   ],
+   "departures": [
+    {
+     "work": "The Remains of the Day",
+     "author": "Kazuo Ishiguro",
+     "year": 1989,
+     "instead": "gives full access to a narrator's mind that hides from itself, so the reader learns what he will not say."
+    }
+   ],
+   "sources": [
+    "wood2008",
+    "booth1961"
+   ]
+  },
+  {
+   "id": "round_characters",
+   "name": "Characters who can surprise",
+   "usually": "Readers usually expect characters who can surprise the reader convincingly, rather than serve one purpose.",
+   "question": "Does any character surprise the reader convincingly? Which ones serve only one purpose, and is that enough?",
+   "words": [
+    "character",
+    "characters",
+    "flat",
+    "round",
+    "surprise",
+    "change"
+   ],
+   "departures": [
+    {
+     "work": "Lincoln in the Bardo",
+     "author": "George Saunders",
+     "year": 2017,
+     "instead": "builds much of the book from a chorus of brief voices, some of them deliberately single-minded."
+    }
+   ],
+   "sources": [
+    "forster1927"
+   ]
+  },
+  {
+   "id": "telling_order",
+   "name": "Time shaped by the telling",
+   "usually": "Readers usually expect the order and pace of telling to be chosen for meaning, not only to follow events.",
+   "question": "Why is the story told in this order and at this pace? What would change if it were told straight?",
+   "words": [
+    "time",
+    "order",
+    "flashback",
+    "memory",
+    "chronology",
+    "pace"
+   ],
+   "departures": [
+    {
+     "work": "Mrs Dalloway",
+     "author": "Virginia Woolf",
+     "year": 1925,
+     "instead": "holds the whole book to a single day, and lets the past arrive only through memory."
+    }
+   ],
+   "sources": [
+    "genette1972"
+   ]
+  },
+  {
+   "id": "earned_meaning",
+   "name": "Meaning the reader finds",
+   "usually": "Readers usually expect the book's meaning to emerge from what happens and how it is told, rather than to be stated.",
+   "question": "Where does the book say what it means instead of letting the reader find it?",
+   "words": [
+    "theme",
+    "meaning",
+    "moral",
+    "epiphany",
+    "message"
+   ],
+   "departures": [
+    {
+     "work": "The Life and Opinions of Tristram Shandy",
+     "author": "Laurence Sterne",
+     "year": 1759,
+     "instead": "talks to the reader constantly about its own telling, and makes the digression the meaning."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  },
+  {
+   "id": "open_ending",
+   "name": "An ending that stays open",
+   "usually": "Readers usually accept an ending that resolves a change in understanding more than a plot.",
+   "question": "What has changed in a character's understanding, or the reader's, by the end? Is anything left open on purpose?",
+   "part": "end",
+   "words": [
+    "ending",
+    "open",
+    "ambiguous",
+    "resolution",
+    "understanding"
+   ],
+   "departures": [
+    {
+     "work": "Atonement",
+     "author": "Ian McEwan",
+     "year": 2001,
+     "instead": "closes with a reveal that rewrites the whole book's events, as sharply plotted as any thriller."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  }
+ ],
+ "faults": [
+  "Description and reflection that do not move a character or the reader's understanding.",
+  "A narrator whose distance from the characters drifts without reason.",
+  "Meaning stated in the last pages rather than found.",
+  "Fine sentences that hide whether anything happens.",
+  "Secondary characters who exist only to reflect the protagonist."
+ ],
+ "shapes": [
+  {
+   "name": "The change of understanding",
+   "usual": true,
+   "beats": [
+    "a life in a settled state",
+    "a disturbance",
+    "the person resists what it shows",
+    "a moment of seeing",
+    "the life after, changed or not"
+   ],
+   "seen_in": "the novel of character"
+  },
+  {
+   "name": "The single day",
+   "usual": false,
+   "beats": [
+    "morning",
+    "errands and encounters",
+    "the past through memory",
+    "an evening gathering",
+    "a quiet ending"
+   ],
+   "seen_in": "Virginia Woolf, Mrs Dalloway (1925)"
+  },
+  {
+   "name": "The unreliable account",
+   "usual": false,
+   "beats": [
+    "a narrator's account",
+    "gaps the reader notices",
+    "the gaps widen",
+    "what the narrator could not see"
+   ],
+   "seen_in": "Kazuo Ishiguro, The Remains of the Day (1989)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "remember",
+    "memory",
+    "thinks",
+    "alone",
+    "walk"
+   ],
+   "line": "A reflective scene usually ties the thought to something seen or done in the present moment."
+  },
+  {
+   "words": [
+    "dinner",
+    "party",
+    "family",
+    "conversation",
+    "talk"
+   ],
+   "line": "A conversation usually carries what the people cannot say to each other beneath what they do say."
+  },
+  {
+   "words": [
+    "ending",
+    "last",
+    "leave",
+    "goodbye"
+   ],
+   "line": "A closing scene usually lets an image or a gesture carry the change rather than a statement of it."
+  }
+ ],
+ "short": "Literary fiction: the reader came for people rendered with depth, language that is part of the pleasure, and seeing something more truly. Readers usually expect life from inside (Wood, 2008; Booth, 1961), characters who can surprise (Forster, 1927), time shaped by the telling (Genette, 1972), meaning found rather than stated, and an ending that may stay open. Known departures: a narrator hiding from himself (Ishiguro, 1989); a single day (Woolf, 1925); the digression as the point (Sterne, 1759). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "booth1961",
+   "author": "Wayne C. Booth",
+   "title": "The Rhetoric of Fiction",
+   "year": 1961
+  },
+  {
+   "id": "genette1972",
+   "author": "Gérard Genette",
+   "title": "Narrative Discourse",
+   "year": 1972
+  },
+  {
+   "id": "wood2008",
+   "author": "James Wood",
+   "title": "How Fiction Works",
+   "year": 2008
+  },
+  {
+   "id": "forster1927",
+   "author": "E. M. Forster",
+   "title": "Aspects of the Novel",
+   "year": 1927
+  }
+ ],
+ "tensions": [
+  {
+   "with": "thriller",
+   "line": "Literary fiction usually lets meaning emerge slowly from inside the characters; thriller usually keeps pressure on every page. Where does this story let the pace drop, and is it paid back?"
+  },
+  {
+   "with": "mystery",
+   "line": "Literary fiction usually leaves understanding open; mystery usually closes on an answer. Which does this ending give?"
+  }
+ ]
+}

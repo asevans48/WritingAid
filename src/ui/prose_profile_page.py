@@ -103,11 +103,19 @@ class ChipRow(QLabel):
 
 class RulesBox(QWidget):
     """"Do not write": the writer's rules as chips with ✕, a field and
-    + Add. ``changed`` is called after any change."""
+    + Add. ``changed`` is called after any change. A.49: **On purpose** is
+    a second one, given its own words."""
 
-    def __init__(self, changed: Callable[[], None], parent=None):
+    PLACEHOLDER = "A word or rule to avoid (e.g. suddenly, no weather openings)"
+    TIP = ("Add this rule. Rules that are a word or a short phrase are looked for in the "
+           "chapter; every rule goes to the model with the profile.")
+    EMPTY = "No rules yet."
+
+    def __init__(self, changed: Callable[[], None], parent=None, placeholder: str = "",
+                 tip: str = "", empty: str = ""):
         super().__init__(parent)
         self.rules: List[str] = []
+        self._empty = empty or self.EMPTY
         self._changed = changed
         self._last_removed: Optional[tuple] = None
         lay = QVBoxLayout(self)
@@ -120,13 +128,11 @@ class RulesBox(QWidget):
         lay.addWidget(self.chips)
         row = QHBoxLayout()
         self.field = QLineEdit()
-        self.field.setPlaceholderText("A word or rule to avoid (e.g. suddenly, no weather openings)")
+        self.field.setPlaceholderText(placeholder or self.PLACEHOLDER)
         self.field.returnPressed.connect(self._add)
         row.addWidget(self.field, 1)
         self.add_btn = QPushButton("+ Add")
-        self.add_btn.setToolTip("Add this rule. Rules that are a word or a short phrase are "
-                                "looked for in the chapter; every rule goes to the model with "
-                                "the profile.")
+        self.add_btn.setToolTip(tip or self.TIP)
         self.add_btn.clicked.connect(self._add)
         row.addWidget(self.add_btn)
         lay.addLayout(row)
@@ -147,7 +153,8 @@ class RulesBox(QWidget):
         if self.rules:
             self.chips.setText(_chip_html(self.rules, "del", removable=True))
         else:
-            self.chips.setText(f"<span style='color:{_c('text-soft')}'>No rules yet.</span>")
+            self.chips.setText(f"<span style='color:{_c('text-soft')}'>"
+                               f"{html.escape(self._empty)}</span>")
 
     def _add(self) -> None:
         text = self.field.text().strip()
@@ -451,9 +458,12 @@ def build(widget: Any, header: Any, description: Any) -> Optional[Page]:
         rules_label = QLabel("Do not write")
         rules_label.setStyleSheet("font-weight: bold;")
         widget.rules_box = RulesBox(changed)
+        from src.ui import genre_line
+        widget.purpose_label, widget.purpose_box = genre_line.purpose_box(RulesBox, changed)
         for k, it in enumerate((authors_label, widget.authors_edit, rules_label,
-                                widget.rules_box)):
+                                widget.rules_box, widget.purpose_label, widget.purpose_box)):
             fl.insertWidget(at + k, it)
+        page.genre_line = genre_line.attach(widget, insert_after)          # A.49
         for e in (widget.genre_edit,):
             e.textChanged.connect(lambda *_: page.refresh_tiles())
 
@@ -545,9 +555,13 @@ def load(widget: Any, profile: Any) -> None:
     for edit in (widget.pov_edit, widget.authors_edit):
         edit.blockSignals(False)
     widget.rules_box.set_rules(px.rules(profile))
+    if getattr(widget, "purpose_box", None) is not None:
+        widget.purpose_box.set_rules(px.purposes(profile))
     page = getattr(widget, "page", None)
     if page is not None:
         page.refresh_tiles()
+        if getattr(page, "genre_line", None) is not None:
+            page.genre_line.refresh()
 
 
 def store(widget: Any, profile: Any) -> None:
@@ -556,3 +570,5 @@ def store(widget: Any, profile: Any) -> None:
     px.set_(profile, "point_of_view", widget.pov_edit.text())
     px.set_(profile, "comparable_authors", widget.authors_edit.text())
     px.set_rules(profile, widget.rules_box.rules)
+    if getattr(widget, "purpose_box", None) is not None:
+        px.set_purposes(profile, widget.purpose_box.rules)

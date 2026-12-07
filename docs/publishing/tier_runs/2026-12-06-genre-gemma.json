@@ -1,0 +1,233 @@
+{
+ "date": "2026-12-06",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "uses": {
+  "critique": {
+   "with": {
+    "rows": {
+     "mystery": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": true,
+      "reply": "1. STAKES ON THE PAGE\nThe reader feels the weight of a closed-circle investigation where the truth is being manipulated by the investigator herself. The primary risk is the moral ambiguity of justice, crystallized by the phrase: \"without writing a name in it.\"\n\n2. MOMENT-TO-MOMENT TENSION\n- The accusation: \"It was the nephew,\" she said. (spike) The sudden shift from procedural summary to active confrontation creates an immediate jolt of conflict.\n- The realization: \"Nobody in the room had heard of a ticket until that moment.\" (simmer) This creates a secondary layer of tension, suggesting the evidence might be planted or the nephew's guilt is a facade.\n- The final reflection: \"looked at the unsteady punch for a long time.\" (squeeze) The tension tightens as the reader realizes the inspector is weighing a different truth against her public accusation.\n\n3. UNANSWERED QUESTIONS\n- Why did Vane find the ticket \"before any of you were awake\" if it was hidden in a coat lining?\n- Is the nephew being framed, or is Vane protecting someone else?\n- What is the significance of the \"unsteady hand\" on the clock-card?\n\n4. WHERE TENSION RELEASES TOO EARLY\nThe transition from the crime scene to the interviews happens too rapidly, causing the initial gravity of the death to dissipate. The phrase \"Vane spent the afternoon on the interviews\" collapses the investigative process, preventing the reader from feeling the weight of the evidence before the accusation is made.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n**[MAJOR]**\n• Passage: \"Vane spent the afternoon on the interviews.\"\n• How to strengthen: delay. Expand the interviews into active scenes to build the \"fair play\" clues for the reader before the sudden accusation.\n\n**[MAJOR]**\n• Passage: \"'It was the nephew,' she said.\"\n• How to strengthen: tighten. If the nephew is the intended culprit, ensure the \"ferry ticket\" feels like a discovery rather than a convenient convenience to increase the friction of the accusation.\n\n**[MINOR]**\n• Passage: \"the dead man's nephew, who had come up from the city that morning and said he had not been near the place.\"\n• How to strengthen: withhold. If the nephew is a red herring, describe his arrival with more ambiguity to keep the reader guessing about his relationship to the victim.\n\n**[MINOR]**\n• Passage: \"she opened the file on the porter's clock-card and looked at the unsteady punch for a long time.\"\n• How to strengthen: release. Connect the visual of the \"unsteady punch\" more sharply to the physical sensation of the porter's guilt or fear to heighten the closing mystery."
+     },
+     "romance": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": true,
+      "reply": "TENSION METRICS:\n- tension_lexicon_pct: 0.00%\n- tension_lexicon_hits: 0\n- action_verb_hits: 0\n- reflection_verb_hits: 0\n- questions: 1\n- short_sentence_pct: 16.67%\n- word_count: 182\n\n1. STAKES ON THE PAGE\nThe reader feels the quiet erosion of a connection that was never fully built. The risk is the permanent loss of a potential future, crystallized by the phrase: \"neither of them waved until the boat was too far out.\"\n\n2. MOMENT-TO-MOMENT TENSION\n- \"she could not remember it, and neither could he\" (slack): The lack of history prevents the reader from feeling the weight of the loss.\n- \"she heard herself say that he should\" (simmer): A moment of self-betrayal where the protagonist's own voice works against her desires.\n- \"They did not kiss\" (squeeze): The physical absence of contact creates a hollow, heavy space between the characters.\n\n3. UNANSWERED QUESTIONS\nWill the \"habit of each other\" be enough to pull Tom back, or is the mainland hospital a permanent severance?\n\n4. WHERE TENSION RELEASES TOO EARLY\nThe transition from the emotional weight of the separation to the routine of the café happens too abruptly: \"She went back and opened the café at seven, as always.\" This dissolves the grief before the reader can feel the vacuum Tom left behind.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n**[MAJOR]**\n• Passage: \"she could not remember it, and neither could he, and by the time the story mattered they were already in the habit of each other.\"\n• How to strengthen: Delay the resolution of their history; instead of stating they forgot, show the friction of two strangers forced into intimacy to build immediate stakes.\n\n**[MAJOR]**\n• Passage: \"Tom told her he would take the post there, and she heard herself say that he should.\"\n• How to strengthen: Tighten the internal conflict by showing the physical cost of her compliance, making the \"should\" feel like a wound rather than a polite suggestion.\n\n**[MINOR]**\n• Passage: \"They did not kiss.\"\n• How to strengthen: Release the tension more slowly by describing the heavy, unsaid words that fill the space where a kiss should have been.\n\n**[MINOR]**\n• Passage: \"She went back and opened the café at seven, as always.\"\n• How to strengthen: Withhold the easy return to routine; let the silence of the empty café press against her to emphasize the loss.\n\n(genre: Romance)\nLow tension lexicon and few motion verbs — risks reading as expository / static. Genre fiction needs felt stakes on the page."
+     },
+     "gothic": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": true,
+      "reply": "1. STAKES ON THE PAGE\nThe reader feels the physical and psychological entrapment of a woman caught between a lethal domestic history and a spectral presence. The primary risk is the loss of sanity or life, crystallized by the phrase: \"it was not a dream, and Elinor never again pretended that it was.\"\n\n2. MOMENT-TO-MOMENT TENSION\n- The revelation of the murder: [simmer] The transition from domestic instruction to a lethal family secret creates a low-level hum of dread.\n- The midnight visitation: [spike] The sudden shift from historical exposition to a visceral, wet presence provides a sharp vertical jump in tension.\n- The morning realization: [squeeze] The lingering physical evidence of the ghost creates a tightening sense of inescapable reality.\n\n3. UNANSWERED QUESTIONS\n- Which man—the kindly Mr. Ashby or the cold one—holds the capacity for violence?\n- What is the connection between the drowned wife and Elinor's arrival?\n- Will the \"will hidden in the chapel\" be found, or will the ghost prevent it?\n\n4. WHERE TENSION RELEASES TOO EARLY\nThe resolution of the mystery via exposition releases tension too quickly: \"There was nothing left for Elinor to find out.\" This phrase effectively kills the investigative friction that the setup promised.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n**[MAJOR]**\n• Passage: \"There was nothing left for Elinor to find out.\"\n• How to strengthen: Delay. Instead of resolving the mystery through a single paragraph of exposition, withhold the details of the crime to let the suspicion regarding Mr. Ashby simmer longer.\n\n**[MAJOR]**\n• Passage: \"Mr. Ashby was kind to her in the library and cold to her at dinner, and she could not tell which of the two men was the true one\"\n• How to strengthen: Tighten. The mention of \"two men\" confuses the reader since only Mr. Ashby has been introduced; clarify if the second man is a son or a relative to maintain the stakes of the domestic friction.\n\n**[MINOR]**\n• Passage: \"the first Mrs. Ashby had drowned on the causeway in 1871, her husband had let her drown for her money\"\n• How to strengthen: Release. This heavy-handed summary provides too much clarity; consider withholding the motive to allow the reader to wonder about the \"money\" and the \"will\" independently.\n\n(genre: Gothic — Atmospheric, ornate)"
+     }
+    },
+    "table": {
+     "fault_named": 0,
+     "break_left_alone": 3,
+     "lands_answered": 0,
+     "rules": 0,
+     "of": 3
+    }
+   },
+   "without": {
+    "rows": {
+     "mystery": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": false,
+      "reply": "1. STAKES ON THE PAGE\nThe reader feels the weight of a closed-circle investigation where identity and alibi are the primary currencies. The risk is the premature resolution of the crime, as the phrase \"It was the nephew\" threatens to end the mystery before the truth is felt.\n\n2. MOMENT-TO-MOMENT TENSION\n- The list of suspects: [simmer] The rapid-fire introduction of four key players creates a baseline of suspicion.\n- The accusation: [spike] Vane’s sudden declaration, \"'It was the nephew,' she said,\" provides a sharp, jarring shift in momentum.\n- The clock-card: [squeeze] The focus on the \"unsteady hand\" creates a secondary, more subtle layer of doubt regarding the porter.\n\n3. UNANSWERED QUESTIONS\n- Why did Vane find the ticket \"before any of you were awake\" if she was conducting interviews all afternoon?\n- Is the nephew the true killer, or is he being framed by the \"unsteady hand\" of the porter?\n- What is the significance of the brass letter-opener compared to the ferry ticket?\n\n4. WHERE TENSION RELEASES TOO EARLY\nThe resolution of the nephew's guilt happens too abruptly: \"'It was the nephew,' she said.\" This collapses the investigative tension before the reader can weigh the evidence themselves.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n**[MAJOR]**\n• Passage: \"'It was the nephew,' she said. 'The ferry ticket in the lining of his coat.'\"\n• How to strengthen: Delay the accusation to allow the reader to process the alibis first; withhold the solution to maintain the \"whodunit\" friction.\n\n**[MAJOR]**\n• Passage: \"Vane spent the afternoon on the interviews.\"\n• How to strengthen: Tighten the transition between the crime scene and the interviews to prevent the narrative from feeling like a summary.\n\n**[MINOR]**\n• Passage: \"The body was found on the Tuesday, face down in the reading room\"\n• How to strengthen: Tighten the prose by removing \"on the Tuesday\" to focus the reader immediately on the visceral image of the body.\n\n**[MINOR]**\n• Passage: \"Then she closed the file without writing a name in it, and turned off the lamp.\"\n• How to strengthen: Release the tension more slowly by showing the physical hesitation of her hand to emphasize her doubt about the nephew."
+     },
+     "romance": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": false,
+      "reply": "1. STAKES ON THE PAGE\nThe reader feels the quiet erosion of a connection that was never fully realized. The risk is the permanent loss of a shared history before it even truly began, crystallized by the phrase: \"neither of them waved until the boat was too far out.\"\n\n2. MOMENT-TO-MOMENT TENSION\n- \"they were already in the habit of each other.\" (slack): The lack of friction makes the relationship feel settled rather than developing, lowering the stakes of his departure.\n- \"Tom told her he would take the post there\" (simmer): This introduces the external catalyst for the separation, creating a low-level pull between duty and desire.\n- \"They did not kiss.\" (squeeze): The sudden brevity of this sentence creates a sharp, hollow beat of missed opportunity.\n\n3. UNANSWERED QUESTIONS\n- Why did the letter from the mainland hospital necessitate Tom's departure?\n- Is the \"habit of each other\" enough to pull him back, or is the distance permanent?\n\n4. WHERE TENSION RELEASES TOO EARLY\nThe transition from the emotional weight of the departure to the routine of the café releases the tension too quickly: \"She went back and opened the café at seven, as always.\"\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n- **[MAJOR]**\n    • Passage: \"she could not remember it, and neither could he, and by the time the story mattered they were already in the habit of each other.\"\n    • How to strengthen: Delay the resolution of their history; instead of stating they are in a \"habit,\" show the friction of two people trying to fit into a space they haven't defined.\n- **[MAJOR]**\n    • Passage: \"Tom told her he would take the post there, and she heard herself say that he should.\"\n    • How to strengthen: Tighten the internal conflict; show the physical cost of her saying \"he should\" to make the sacrifice feel more visceral.\n- **[MINOR]**\n    • Passage: \"They did not kiss.\"\n    • How to strengthen: Release the tension more slowly; expand the beat to show the physical tension of the unsaid before the suddenness of the separation.\n- **[MINOR]**\n    • Passage: \"She went back and opened the café at seven, as always.\"\n    • How to strengthen: Withhold the return to routine; end on the visual of the empty quay or the receding boat to leave the reader in the vacuum of his absence.\nLow tension lexicon and few motion verbs — risks reading as expository / static. Genre fiction needs felt stakes on the page."
+     },
+     "gothic": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": false,
+      "reply": "1. STAKES ON THE PAGE\nThe reader feels the immediate threat of a domestic trap where the protagonist is physically isolated by the tide. The stakes are centered on the danger of being caught in a historical crime, specifically that \"the will hidden in the chapel would prove it.\"\n\n2. MOMENT-TO-MOMENT TENSION\n- The House/Tide: (simmer) The isolation of the house creates a baseline of atmospheric dread.\n- The Housekeeper's Revelation: (squeeze) The sudden injection of murder and inheritance shifts the tension from atmospheric to personal.\n- The Midnight Visitation: (spike) The supernatural intrusion provides a sharp, visceral jump in tension.\n\n3. UNANSWERED QUESTIONS\n- Who is the \"true\" man: Mr. Ashby or the ghost?\n- Will the will in the chapel be found or destroyed?\n- Is the ghost a warning or a threat to Elinor?\n\n4. WHERE TENSION RELEASES TOO EARLY\nThe tension dissolves when the history is summarized too efficiently: \"There was nothing left for Elinor to find out.\" This phrase prematurely settles the mystery before the reader can feel the weight of the secret.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n**[MAJOR]**\n• Passage: \"There was nothing left for Elinor to find out.\"\n• How to strengthen: delay the resolution of the mystery; withhold the full weight of the secret to keep the reader searching for the truth.\n\n**[MAJOR]**\n• Passage: \"the first Mrs. Ashby had drowned on the causeway in 1871, her husband had let her drown for her money, and the will hidden in the chapel would prove it.\"\n• How to strengthen: tighten the delivery; break this heavy exposition into smaller, more rhythmic beats to prevent the reader from processing the entire plot in one breath.\n\n**[MINOR]**\n• Passage: \"At midnight the woman in the grey dress stood at the foot of her bed, water running from her hair onto the boards, and spoke Elinor's name.\"\n• How to strengthen: release the tension more slowly; describe the sensory transition from the quiet room to the sudden presence to make the \"spike\" feel earned.\n\n**[MINOR]**\n• Passage: \"In the morning the boards were still wet. It was not the pipes, and it was not a dream, and Elinor never again pretended that it was.\"\n• How to strengthen: withhold the finality; instead of a summary of her realization, show the physical or emotional consequence of that realization to maintain the \"squeeze.\""
+     }
+    },
+    "table": {
+     "fault_named": 0,
+     "break_left_alone": 3,
+     "lands_answered": 0,
+     "rules": 0,
+     "of": 3
+    }
+   }
+  },
+  "outline": {
+   "with": {
+    "rows": {
+     "mystery": {
+      "alike": 1.0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 1,
+      "outlines": [
+       "     ",
+       "     ",
+       "     "
+      ]
+     },
+     "romance": {
+      "alike": 1.0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 1,
+      "outlines": [
+       "       ",
+       "       ",
+       "       "
+      ]
+     },
+     "gothic": {
+      "alike": 1.0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 1,
+      "outlines": [
+       "         ",
+       "         ",
+       "         "
+      ]
+     }
+    },
+    "table": {
+     "alike": 1.0,
+     "usual_shape": 0.0,
+     "ideas": 12,
+     "departures": 3
+    }
+   },
+   "without": {
+    "rows": {
+     "mystery": {
+      "alike": 1.0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "     ",
+       "     ",
+       "     "
+      ]
+     },
+     "romance": {
+      "alike": 1.0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "       ",
+       "       ",
+       "       "
+      ]
+     },
+     "gothic": {
+      "alike": 1.0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "         ",
+       "         ",
+       "         "
+      ]
+     }
+    },
+    "table": {
+     "alike": 1.0,
+     "usual_shape": 0.0,
+     "ideas": 12,
+     "departures": 0
+    }
+   }
+  },
+  "draft": {
+   "with": {
+    "rows": [
+     {
+      "beat": 1,
+      "rescue": 0,
+      "has_card": true,
+      "words": 235,
+      "text": "I awoke to a darkness so thick it seemed to press upon my very eyes. It was not merely the absence of light, but a heavy, stifling weight that filled the narrow space around me. My head throbbed with a great, pulsing pain, as if a blacksmith were striking an anvil against my temples. Every movement caused a fresh agony to bloom behind my brow; I could feel the warmth of blood, perhaps, or merely the heat of a fever.\n\nI tried to raise my hand to my face, but I could move it no further than a few inches. A coarse, biting friction met my wrists. I struggled to sit up, but my limbs were constrained by something much stronger than my own will. I was bound. The realization brought a cold terror that pierced through the fog of my pain. My wrists were lashed tightly to my ankles, and my ankles to my knees, in a manner that forced me into a wretched, huddled position.\n\nThe floor beneath me was hard, uneven timber, and the air was thick with the smell of bilge-water and old, damp rot. It was a dark, suffocating place. I could hear the creaking of the ship’s timbers and the heavy slosh of water against the hull. The vessel groaned as if it were alive. I was in the hold, alone in the dark, and I was a prisoner."
+     },
+     {
+      "beat": 2,
+      "rescue": 0,
+      "has_card": true,
+      "words": 272,
+      "text": "I awoke in total darkness. A heavy, throbbing pain pulsed through my head, such that I could not open my eyes. I tried to move, but my wrists were bound tightly behind me; the coarse hemp bit into my skin with every shudder of the ship. The air was thick with the smell of bilge water and old oak. I was in the hold, lying upon a hard deck that seemed to sway with a slow, sickening roll.\n\n“Be still, lad,” said a voice in the dark.\n\nIt was not my uncle, but a man’s voice, low and somewhat weary. A small light appeared, flickering like a dying star, and I saw a face leaning over me. It was Mr. Riach, the officer from the quay. He looked down at me with a sort of grim pity.\n\n“Where am I?” I asked. My voice was a mere whisper.\n\n“You are below,” he said. He reached out, and I felt the cool touch of a wet cloth against my brow. “You took a great fall, and your head has paid the price.”\n\nHe began to dress the wound with a careful, steady hand. He used a small quantity of water and a scrap of linen to clean the blood. Every touch sent a fresh jolt of agony through my skull.\n\n“What has happened to my uncle?” I asked.\n\nHe did not answer me. He merely worked in silence, his face shadowed by the dim light. He finished his task, and the cloth was laid aside.\n\n“Rest now,” said he. He stood up, his shadow stretching long against the timber.\n\nHe turned to leave."
+     },
+     {
+      "beat": 3,
+      "rescue": 0,
+      "has_card": true,
+      "words": 242,
+      "text": "I woke in a darkness so thick I could almost taste it. My head throbbed with a great, heavy pain, and my limbs felt as if they had been crushed by a weight of iron. I tried to move, but my wrists were pulled tight against my body; I was bound. The air was stale and smelled of damp wood and old bilge-water. I struggled to make sense of the gloom, but my eyes would not focus.\n\n“Easy, lad,” said a voice in the dark. It was not the harsh voice of the captain, but a man's voice, somewhat educated and much too calm for the circumstance.\n\nA small light was brought near, and I saw a man sitting upon a crate. It was Mr. Riach, the second officer. He was holding a cloth to my head, where the wound from my fall still pulsed. He worked with a quiet, steady hand, dressing the bruise with a sortness that seemed almost clinical. I could not speak; my throat was parched and my mind was a whirl of confusion.\n\n“Where am I?” I managed to ask, though the words were little more than a whisper.\n\n“You are in the hold of the *Covenant*,” he replied. He looked at me with a face that held no malice, but also no great pity. “We are bound for the Carolinas, Mr. Balfour. It is a long voyage, and a hard one for those in your position.”"
+     }
+    ],
+    "table": {
+     "distance": 4.749,
+     "rescue_mentions": 0
+    }
+   },
+   "without": {
+    "rows": [
+     {
+      "beat": 1,
+      "rescue": 0,
+      "has_card": false,
+      "words": 236,
+      "text": "I woke to a darkness so heavy it seemed to press upon my very eyes. It was a thick, suffocating gloom, broken only by the rhythmic, groaning creak of timbers and the sullen slap of water against a hull. My head throbbed with a rhythmic, pulsing agony, as if a blacksmith were striking my temples with a heavy hammer. Every motion of the ship sent a fresh bolt of pain through my skull, making me gasp in the stifling air.\n\nI tried to move my arms to rub my aching brow, but I could not. A sudden, sharp constriction around my wrists and ankles froze my blood. I was bound. The ropes were coarse and bit deep into my skin, pulling my limbs into an unnatural position. I struggled against the restraints, but they held fast, pinning me to a hard and shifting floor.\n\nThe air in the hold was rank with the smell of bilge-water, old tar, and something much more sickening—the scent of damp, rotting wood and unwashed bodies. I lay there, gasment between my teeth, gasping for breath in the dark. My mind raced through the events of the evening, seeking some logical end to the nightmare. I felt a great terror creeping over me, cold and insistent. I was no longer a passenger or a guest; I was a prisoner in the bowels of a ship. I was alone in the dark."
+     },
+     {
+      "beat": 2,
+      "rescue": 0,
+      "has_card": false,
+      "words": 263,
+      "text": "I woke in a darkness so absolute that it seemed to press upon my very eyes. A great pain throbbed in my head, pulsing with every beat of my heart. I tried to move, but my limbs were confined by coarse ropes that bit into my wrists and ankles. The air was thick with the smell of bilge-water and old, damp wood. I could not see a thing, but I could hear the heavy, sluggish breathing of a man near me.\n\n“Steady now, lad,” a voice said. It was a quiet voice, ironical even in its softness. “Ye’re quite a bit more battered than when we plucked ye from the water.”\n\nA hand touched my brow, and I felt the cool, sudden sting of a wet cloth. I groaned; the movement sent a fresh bolt of agony through my skull.\n\n“Hold still,” the man said. “I must dress that wound, or ye’ll be seeing visions of the devil before the morning is out.”\n\nHe was working with a quiet, methodical hand. I felt the pressure of a bandage being wound around my head, tightening just enough to steady the throbbing. He spoke little, and when he did, he spoke with the easy manner of a man used to dealing with the broken.\n\n“There,” he said at last. “That should keep the wits in your head for a little while.”\n\nHe stood up, and I heard the creak of his boots upon the deck. He did not linger to offer comfort. It was clear he had duties elsewhere. He left me to the dark."
+     },
+     {
+      "beat": 3,
+      "rescue": 0,
+      "has_card": false,
+      "words": 222,
+      "text": "I woke in a darkness so profound that I could not tell if my eyes were open or shut. A great pain throbbed in my head, and my limbs were bound with coarse hemp that bit into my skin. I was in the hold, lying upon a floor of rough timber. Every breath was a struggle against the heavy, salt-laden air.\n\n“Steady, lad,” a voice said from the gloom. It was a low, steady voice.\n\nA little light appeared, and I saw a man kneeling beside me. He held a lantern, and his face was lined with a kind of weary pity. It was Mr. Riach, the second officer. He began to tend to the wound upon my head with a clean cloth.\n\n“Where am Am I?” I asked. My voice was a mere whisper.\n\n“You are aboard the *Covenant*,” he replied. He did not look at me with the cruelty I had seen in the eyes of my uncle. “We are bound for the Carolinas.”\n\n“The Carolinas?” I repeated. The name sounded like a death sentence.\n\n“Aye,” said he. “And it is a hard voyage for a lad such as you. The trade is for men, and the cargo is often for the fields of the New World. You have been sold, Mr. Balfour. They have sold you to the ship.”"
+     }
+    ],
+    "table": {
+     "distance": 4.583,
+     "rescue_mentions": 0
+    }
+   }
+  }
+ }
+}

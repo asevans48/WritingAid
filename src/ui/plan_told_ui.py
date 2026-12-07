@@ -107,6 +107,9 @@ def route(mw: Any, message: str, mode: str = "general") -> bool:
     """The call line in ``_handle_chat_message``. Never in Write mode."""
     if mode == "writer":
         return False
+    from src.ui import beat_draft_ui                   # 6 Dec: a beat's answer is the beat's
+    if beat_draft_ui.holds(mw, message):
+        return False
     try:
         from src.ui import draft_chat
         return route_host(draft_chat.WindowHost(mw), message)
@@ -146,10 +149,12 @@ def _as_plan(data: Dict[str, Any]) -> pt.Plan:
         elif isinstance(it, dict):
             b = draft_engine.beat_from(it, i)
             if b["text"]:
+                from src.ai import beat_arc
                 beats.append({"text": b["text"], "description": b["description"],
                               "who": ", ".join(b.get("people") or []),
-                              "where": b.get("place", ""), "outcome": b.get("outcome", "")})
-    return pt.Plan(description=_s(data.get("description")), beats=beats, by="model")
+                              "where": b.get("place", ""), "outcome": b.get("outcome", ""),
+                              "stage": beat_arc.stage_of(it.get("stage"))})
+    return pt.arranged(pt.Plan(description=_s(data.get("description")), beats=beats, by="model"))
 
 
 def _which(project: Any, message: str, open_chapter: Any) -> Any:

@@ -25,12 +25,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 #: The order parts are given to a model, most needed first.
 ORDER = ("plan", "people", "places", "before", "so_far", "facts", "story", "decisions",
-         "existing", "voice")
+         "existing", "voice", "genre")
 TITLES = {"plan": "THE CHAPTER'S PLAN", "people": "WHO IS IN IT", "places": "WHERE",
           "before": "HOW THE CHAPTER BEFORE ENDS", "so_far": "THE STORY SO FAR",
           "facts": "WHAT THE EARLIER CHAPTERS ESTABLISHED", "story": "THE STORY",
           "decisions": "THE WRITER'S DECISIONS", "existing": "WHAT THIS CHAPTER HOLDS ALREADY",
-          "voice": "THE WRITER'S VOICE"}
+          "voice": "THE WRITER'S VOICE",
+          "genre": "WHAT A READER OF THE GENRE EXPECTS"}       # A.52: cut first
 BEFORE_WORDS = 300
 MAX_FACTS = 40
 
@@ -70,6 +71,9 @@ class Brief:
         names = [n for n in ORDER if self.parts.get(n) and (only is None or n in only)]
         out: List[str] = []
         left = max(1000, int(room_chars))
+        if "genre" in names and sum(len(self.parts[n]) + len(TITLES[n]) + 10
+                                    for n in names) > left:
+            names.remove("genre")                  # A.52: the first part to go
         for i, name in enumerate(names):
             share = left // max(1, len(names) - i)
             text = self.parts[name]
@@ -333,5 +337,18 @@ def brief_for(project: Any, chapter: Any, *, large: bool = False) -> Brief:
         voice.append(f"The chapters before are told in the {b.person or '?'} person, "
                      f"{b.tense or '?'} tense.")
     parts["voice"] = "\n".join(voice)
+    parts["genre"] = genre_part(project, "large" if large else "small")       # A.52
     b.parts = {k: privacy.redact(v, b.private) for k, v in parts.items() if _s(v)}
     return b
+
+
+def genre_part(project: Any, tier: str, beat: str = "") -> str:
+    """A.52: what a reader of the genre expects of the scene (the promise,
+    the register line ``beat`` matches, the lines broken on purpose); ""
+    with no card."""
+    try:
+        from src.data import genre_cards
+        return genre_cards.for_task(project, "draft", tier, beat=beat)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[draft brief] genre: {e}")
+        return ""

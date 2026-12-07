@@ -1,0 +1,273 @@
+{
+ "key": "romance",
+ "name": "Romance",
+ "aliases": [
+  "love story",
+  "romantic"
+ ],
+ "promise": "A love story at the centre of the book, two people becoming able to choose each other, and an ending that is emotionally satisfying and hopeful.",
+ "conventions": [
+  {
+   "id": "meeting",
+   "name": "The meeting",
+   "usually": "Readers usually expect to see the two lovers meet on the page, early, with something between them from the first scene.",
+   "question": "Where do the two first meet on the page, and what is already between them there?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "meet",
+    "meets",
+    "meeting",
+    "first sight",
+    "introduced",
+    "encounter"
+   ],
+   "departures": [
+    {
+     "work": "Persuasion",
+     "author": "Jane Austen",
+     "year": 1817,
+     "instead": "begins eight years after the lovers parted; their meeting is a memory, and the book is a second chance."
+    }
+   ],
+   "sources": [
+    "regis2003"
+   ]
+  },
+  {
+   "id": "barrier",
+   "name": "The barrier",
+   "usually": "Readers usually expect something that keeps the lovers apart, inside them or in their world, that the story works through rather than removes by luck.",
+   "question": "What keeps these two apart, and is it overcome by something they do?",
+   "words": [
+    "barrier",
+    "apart",
+    "obstacle",
+    "forbidden",
+    "pride",
+    "secret",
+    "misunderstanding"
+   ],
+   "departures": [
+    {
+     "work": "Romeo and Juliet",
+     "author": "William Shakespeare",
+     "year": 1597,
+     "instead": "lets the barrier of the feud win; the play is a tragedy that romances have answered ever since."
+    }
+   ],
+   "sources": [
+    "regis2003"
+   ]
+  },
+  {
+   "id": "ritual_death",
+   "name": "The point of ritual death",
+   "usually": "Readers usually expect a moment when the love seems lost for good, before it is won.",
+   "question": "Is there a moment when the reader believes the love is lost? Does it come from the barrier itself?",
+   "part": "end",
+   "words": [
+    "lost",
+    "all is lost",
+    "breakup",
+    "leaves",
+    "separation",
+    "dark moment"
+   ],
+   "departures": [
+    {
+     "work": "Pride and Prejudice",
+     "author": "Jane Austen",
+     "year": 1813,
+     "instead": "keeps the darkest moment quiet and social: a sister's elopement threatens the match through family disgrace, not through a quarrel between the lovers."
+    }
+   ],
+   "sources": [
+    "regis2003"
+   ]
+  },
+  {
+   "id": "declaration",
+   "name": "The declaration",
+   "usually": "Readers usually expect each lover to say, or show past doubt, what they feel.",
+   "question": "Does each of them declare what they feel, on the page?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "declaration",
+    "declares",
+    "confession",
+    "i love you",
+    "proposal",
+    "proposes"
+   ],
+   "departures": [
+    {
+     "work": "Persuasion",
+     "author": "Jane Austen",
+     "year": 1817,
+     "instead": "has the hero declare himself in a letter written while the heroine talks in the same room."
+    }
+   ],
+   "sources": [
+    "regis2003"
+   ]
+  },
+  {
+   "id": "hopeful_ending",
+   "name": "The hopeful ending",
+   "usually": "Readers of the genre usually expect the lovers together at the end, and hopeful about it.",
+   "question": "Does the ending give the reader the lovers together and hopeful? If not, what takes its place, and is the reader prepared for it?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "happy ending",
+    "ending",
+    "together",
+    "happily",
+    "hea",
+    "married",
+    "wedding",
+    "betrothal"
+   ],
+   "departures": [
+    {
+     "work": "Gone with the Wind",
+     "author": "Margaret Mitchell",
+     "year": 1936,
+     "instead": "ends with the hero walking out and the heroine resolving to win him back tomorrow."
+    },
+    {
+     "work": "Atonement",
+     "author": "Ian McEwan",
+     "year": 2001,
+     "instead": "gives the lovers their reunion and then reveals that the narrator invented it."
+    }
+   ],
+   "sources": [
+    "rwa",
+    "regis2003",
+    "radway1984"
+   ]
+  }
+ ],
+ "faults": [
+  "A barrier that a single honest conversation would remove.",
+  "One lover's change of heart happens off the page.",
+  "The love interest is described more than known.",
+  "The middle repeats attraction without moving the relationship.",
+  "An ending reached by luck rather than by what the lovers choose."
+ ],
+ "shapes": [
+  {
+   "name": "The courtship",
+   "usual": true,
+   "beats": [
+    "the world before",
+    "the meeting",
+    "attraction and the barrier",
+    "growing closer",
+    "the point of ritual death",
+    "recognition",
+    "declaration",
+    "together"
+   ],
+   "seen_in": "Pamela Regis's eight elements"
+  },
+  {
+   "name": "The second chance",
+   "usual": false,
+   "beats": [
+    "the lovers meet again after a parting",
+    "what parted them, slowly told",
+    "the old barrier, changed",
+    "a choice made differently this time"
+   ],
+   "seen_in": "Jane Austen, Persuasion (1817)"
+  },
+  {
+   "name": "The love story that does not end together",
+   "usual": false,
+   "beats": [
+    "the meeting",
+    "the love grows",
+    "the world wins",
+    "what the love leaves behind"
+   ],
+   "seen_in": "Ian McEwan, Atonement (2001)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "meet",
+    "meets",
+    "meeting",
+    "first"
+   ],
+   "line": "A first meeting usually gives the reader friction or charge between the two, not only description of one by the other."
+  },
+  {
+   "words": [
+    "argue",
+    "argument",
+    "quarrel",
+    "fight"
+   ],
+   "line": "A quarrel between the lovers usually reveals what each wants and fears beneath what is said."
+  },
+  {
+   "words": [
+    "kiss",
+    "touch",
+    "alone",
+    "together",
+    "night"
+   ],
+   "line": "A scene of closeness usually turns on a choice one of them makes, so the relationship changes by its end."
+  }
+ ],
+ "short": "Romance: the reader came for a central love story and an emotionally satisfying, hopeful ending. Readers usually expect the meeting on the page, a barrier the lovers work through, a moment when the love seems lost, each lover's declaration, and the two together at the end (Regis, 2003; Romance Writers of America). Known departures: a second chance years after parting (Austen, 1817); no reunion (Mitchell, 1936; McEwan, 2001). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "regis2003",
+   "author": "Pamela Regis",
+   "title": "A Natural History of the Romance Novel",
+   "year": 2003
+  },
+  {
+   "id": "radway1984",
+   "author": "Janice Radway",
+   "title": "Reading the Romance",
+   "year": 1984
+  },
+  {
+   "id": "rwa",
+   "author": "Romance Writers of America",
+   "title": "the association's definition of a romance novel",
+   "year": 2000
+  },
+  {
+   "id": "cawelti1976",
+   "author": "John G. Cawelti",
+   "title": "Adventure, Mystery, and Romance",
+   "year": 1976
+  },
+  {
+   "id": "vandine1928",
+   "author": "S. S. Van Dine",
+   "title": "Twenty Rules for Writing Detective Stories",
+   "year": 1928
+  }
+ ],
+ "tensions": [
+  {
+   "with": "mystery",
+   "line": "Romance puts the love story at the centre; the classic mystery's rules kept love out of the detective's way (Van Dine, 1928). Which story leads when they compete?"
+  },
+  {
+   "with": "western",
+   "line": "Romance usually ends with the two together; the western's hero usually rides away. Which ending does this story owe?"
+  }
+ ]
+}

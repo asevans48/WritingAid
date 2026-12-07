@@ -41,6 +41,8 @@ SUFFIX = ".chats.json"
 SUMMARY_MARK = "[Conversation summary"          # as the chat's own compaction writes it
 #: Compact when a request takes this share of the model's context.
 COMPACT_AT = 0.75
+#: 6 Dec (the writer): near the limit, a pop-up offers Compact now first.
+ASK_AT = 0.6
 #: After compacting, a chat whose turns still take this share continues in a new one.
 NEW_CHAT_AT = 0.35
 #: A chat compacted this many times continues in a new one.
@@ -286,6 +288,13 @@ def after_reply(chat: Chat) -> str:
     if chat.compactions >= MAX_COMPACTIONS:
         return "new"
     return "compact"
+
+
+def wants_asking(chat: Chat) -> bool:
+    """Between :data:`ASK_AT` and :data:`COMPACT_AT` of the model's
+    context: the pop-up offers to compact now (asked once per compaction;
+    the caller remembers, nothing is saved)."""
+    return bool(chat.room) and ASK_AT * chat.room <= chat.used < COMPACT_AT * chat.room
 
 
 def too_big_after(chat: Chat) -> bool:

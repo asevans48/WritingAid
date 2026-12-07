@@ -163,6 +163,15 @@ def from_report(report: Any, chapter_title: str, text: str = "") -> List[Note]:
                     n = _plain(it, "minor", source, "model" if it in from_model else "app")
                     n.fix = n.problem
                     notes.append(n)
+    if any("genre" in (n.problem + n.fix).lower() for n in notes):
+        from src.ai import genre_prompt                    # A.50: a convention's note
+        cards = None
+        for n in notes:
+            if "genre" in (n.problem + n.fix).lower():
+                if cards is None:
+                    from src.data import genre_cards
+                    cards = genre_cards.all_cards()
+                genre_prompt.mark_note(n, cards)
     if text:
         for n in notes:
             locate(n, text)

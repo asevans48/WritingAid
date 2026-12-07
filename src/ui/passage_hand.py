@@ -257,6 +257,9 @@ def at_send(mw: Any, message: str, mode: str) -> bool:
 def _at_send(mw: Any, message: str, mode: str) -> bool:
     if mode == "writer":
         return False
+    from src.ui import beat_draft_ui                   # 6 Dec: a beat's answer is the beat's
+    if beat_draft_ui.holds(mw, message):
+        return False
     answered = getattr(mw, "_passage_answered", None)
     if answered is not None and answered == message:       # a place was just picked
         mw._passage_answered = None

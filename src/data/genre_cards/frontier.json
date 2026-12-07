@@ -1,0 +1,252 @@
+{
+ "key": "frontier",
+ "name": "Frontier",
+ "aliases": [],
+ "promise": "People making a life in a hard new country, what the country gives them and what it takes, and the cost of settling it to those who were there first.",
+ "conventions": [
+  {
+   "id": "arrival",
+   "name": "Arrival in a new country",
+   "usually": "Readers usually expect the move into the new country, and the first sight of it, to set the book's terms.",
+   "question": "How does the new country first appear to the people arriving? What do they expect of it that it will not give?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "arrive",
+    "arrival",
+    "journey",
+    "wagon",
+    "claim",
+    "new country",
+    "first sight"
+   ],
+   "departures": [
+    {
+     "work": "My Ántonia",
+     "author": "Willa Cather",
+     "year": 1918,
+     "instead": "is told by a man looking back from the city, so the frontier is already a memory when the book begins."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  },
+  {
+   "id": "the_work",
+   "name": "Work and season",
+   "usually": "Readers usually expect the labour of making a home, ploughing, building, the turn of seasons, to carry the story's time.",
+   "question": "Does the work and the turn of seasons carry the book's time? Is the labour felt, or only mentioned?",
+   "words": [
+    "plough",
+    "plow",
+    "harvest",
+    "winter",
+    "season",
+    "build",
+    "work",
+    "homestead"
+   ],
+   "departures": [
+    {
+     "work": "To Build a Fire",
+     "author": "Jack London",
+     "year": 1908,
+     "instead": "narrows the frontier to one man, one day and one cold that he misjudges."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  },
+  {
+   "id": "land_takes",
+   "name": "What the land takes",
+   "usually": "Readers usually expect the land to exact a price: of the body, the mind or a family.",
+   "question": "What does the country take from these people? Does the book let the reader feel the price?",
+   "words": [
+    "loss",
+    "death",
+    "madness",
+    "drought",
+    "blizzard",
+    "price",
+    "cost"
+   ],
+   "departures": [
+    {
+     "work": "Giants in the Earth",
+     "author": "O. E. Rølvaag",
+     "year": 1925,
+     "instead": "lets the prairie break the mind of the settler's wife while her husband thrives, and kills him in a blizzard."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  },
+  {
+   "id": "who_was_there",
+   "name": "Those who were there first",
+   "usually": "Readers today usually expect the people already living on the land to be present as people, with their own stake and view.",
+   "question": "Are the people already on this land present as people with their own view, or only as threat or scenery?",
+   "words": [
+    "native",
+    "indigenous",
+    "tribe",
+    "captive",
+    "captivity",
+    "first people"
+   ],
+   "departures": [
+    {
+     "work": "Fools Crow",
+     "author": "James Welch",
+     "year": 1986,
+     "instead": "tells the settlement of the plains from inside a Blackfeet band, so the settlers are the strangers."
+    }
+   ],
+   "sources": [
+    "slotkin1973",
+    "rowlandson1682"
+   ]
+  },
+  {
+   "id": "myth_and_fact",
+   "name": "Myth set against the facts",
+   "usually": "Readers usually expect the hopeful story of the frontier, the garden in the wilderness, to be tested against what happened.",
+   "question": "What hope did these people bring, and how does the book weigh it against what happened?",
+   "part": "end",
+   "words": [
+    "dream",
+    "garden",
+    "hope",
+    "promise",
+    "myth"
+   ],
+   "departures": [
+    {
+     "work": "O Pioneers!",
+     "author": "Willa Cather",
+     "year": 1913,
+     "instead": "lets its heroine's faith in the land come true, and puts the tragedy in love instead."
+    }
+   ],
+   "sources": [
+    "smith1950",
+    "kolodny1984"
+   ]
+  }
+ ],
+ "faults": [
+  "Hardship listed rather than lived through.",
+  "The land the same in every season.",
+  "The people already there present only as danger.",
+  "Long passages of period detail that do not touch the characters.",
+  "A settler's success that costs nothing."
+ ],
+ "shapes": [
+  {
+   "name": "The settlement",
+   "usual": true,
+   "beats": [
+    "leaving the old place",
+    "the journey",
+    "first sight of the land",
+    "the first hard year",
+    "a loss",
+    "the place made home, or given up"
+   ],
+   "seen_in": "O. E. Rølvaag, Giants in the Earth (1925)"
+  },
+  {
+   "name": "The memory of the frontier",
+   "usual": false,
+   "beats": [
+    "the narrator, years later",
+    "childhood on the land",
+    "a person the land shaped",
+    "what remains"
+   ],
+   "seen_in": "Willa Cather, My Ántonia (1918)"
+  },
+  {
+   "name": "The other side of the line",
+   "usual": false,
+   "beats": [
+    "a people's life on its land",
+    "the settlers come",
+    "choices between war and survival",
+    "what is lost"
+   ],
+   "seen_in": "James Welch, Fools Crow (1986)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "work",
+    "field",
+    "harvest",
+    "build",
+    "plough",
+    "plow"
+   ],
+   "line": "A scene of work usually lets the body's effort and the season be felt in a few exact particulars."
+  },
+  {
+   "words": [
+    "winter",
+    "storm",
+    "blizzard",
+    "drought",
+    "night"
+   ],
+   "line": "A scene of hardship usually narrows to what one person can do against it."
+  },
+  {
+   "words": [
+    "neighbour",
+    "neighbor",
+    "visit",
+    "town",
+    "church",
+    "dance"
+   ],
+   "line": "A gathering usually shows how isolated the people are the rest of the time."
+  }
+ ],
+ "short": "Frontier: the reader came for people making a life in a hard new country, what it gives and takes, and the cost to those there first. Readers usually expect arrival that sets the terms, work and seasons carrying time, a price the land exacts (Kolodny, 1984), the people already there present as people, and the frontier myth weighed against facts (Smith, 1950). Known departures: the frontier as memory (Cather, 1918); told from inside a Blackfeet band (Welch, 1986). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "smith1950",
+   "author": "Henry Nash Smith",
+   "title": "Virgin Land",
+   "year": 1950
+  },
+  {
+   "id": "kolodny1984",
+   "author": "Annette Kolodny",
+   "title": "The Land Before Her",
+   "year": 1984
+  },
+  {
+   "id": "slotkin1973",
+   "author": "Richard Slotkin",
+   "title": "Regeneration Through Violence",
+   "year": 1973
+  },
+  {
+   "id": "rowlandson1682",
+   "author": "Mary Rowlandson",
+   "title": "The Sovereignty and Goodness of God",
+   "year": 1682
+  }
+ ],
+ "tensions": [
+  {
+   "with": "western",
+   "line": "Frontier stories usually stay with settling and the work of years; the western usually turns on one confrontation. Which is this story's centre?"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "key": "thriller",
+ "name": "Thriller",
+ "aliases": [
+  "noir"
+ ],
+ "promise": "Danger the reader can feel coming, a protagonist under growing pressure, and a confrontation where everything is at stake.",
+ "conventions": [
+  {
+   "id": "threat_early",
+   "name": "The threat early",
+   "usually": "Readers usually expect a threat or a conspiracy to make itself felt early, with stakes that grow from there.",
+   "question": "When does the reader first feel the danger, and do the stakes rise after that?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "threat",
+    "danger",
+    "conspiracy",
+    "plot",
+    "attack",
+    "warning"
+   ],
+   "departures": [
+    {
+     "work": "The Talented Mr. Ripley",
+     "author": "Patricia Highsmith",
+     "year": 1955,
+     "instead": "makes the threat the protagonist himself; the danger is that he will be caught."
+    }
+   ],
+   "sources": [
+    "palmer1978"
+   ]
+  },
+  {
+   "id": "suspense",
+   "name": "Suspense over surprise",
+   "usually": "Readers usually expect to know more of the danger than the characters do, so they wait for it; a surprise lasts a moment, suspense lasts a scene.",
+   "question": "Where does the reader know what the character does not? Is a surprise here worth more than the suspense it gives up?",
+   "words": [
+    "suspense",
+    "surprise",
+    "twist",
+    "bomb",
+    "ticking"
+   ],
+   "departures": [
+    {
+     "work": "Gone Girl",
+     "author": "Gillian Flynn",
+     "year": 2012,
+     "instead": "builds its first half on what the reader does not know, then turns the book with one surprise."
+    }
+   ],
+   "sources": [
+    "truffaut1966"
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "A clock",
+   "usually": "Readers usually expect time to be short, with a point after which the danger can no longer be stopped.",
+   "question": "Is there a deadline the reader knows of? Does time press harder as the book goes on?",
+   "words": [
+    "deadline",
+    "clock",
+    "time",
+    "countdown",
+    "before it"
+   ],
+   "departures": [
+    {
+     "work": "The Day of the Jackal",
+     "author": "Frederick Forsyth",
+     "year": 1971,
+     "instead": "races a clock to an outcome history has already decided; the suspense lies in how, not whether."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  },
+  {
+   "id": "hero_vs_conspiracy",
+   "name": "One person against a larger power",
+   "usually": "Readers usually expect a protagonist who acts alone or nearly so against something bigger and organised.",
+   "question": "What is the protagonist up against, and what makes them the one who has to act?",
+   "words": [
+    "alone",
+    "conspiracy",
+    "organisation",
+    "agency",
+    "system",
+    "hunted"
+   ],
+   "departures": [
+    {
+     "work": "The Spy Who Came in from the Cold",
+     "author": "John le Carré",
+     "year": 1963,
+     "instead": "makes the hero a pawn of his own side, and lets him die knowing it."
+    }
+   ],
+   "sources": [
+    "palmer1978"
+   ]
+  },
+  {
+   "id": "confrontation",
+   "name": "The confrontation",
+   "usually": "Readers usually expect the protagonist to face the danger directly near the end, at their most exposed.",
+   "question": "Does the protagonist face the danger themselves at the end? What do they risk there?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "confrontation",
+    "face",
+    "showdown",
+    "final",
+    "climax",
+    "fight"
+   ],
+   "departures": [
+    {
+     "work": "No Country for Old Men",
+     "author": "Cormac McCarthy",
+     "year": 2005,
+     "instead": "kills its apparent hero off the page before any confrontation, and lets the killer walk away."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  }
+ ],
+ "faults": [
+  "Danger that is told about but never felt in a scene.",
+  "A protagonist who survives by luck rather than choice.",
+  "Stakes that stay level for long stretches.",
+  "A villain whose plan only works because others act foolishly.",
+  "Explanation delivered in a block when the pressure should be rising."
+ ],
+ "shapes": [
+  {
+   "name": "The rising threat",
+   "usual": true,
+   "beats": [
+    "ordinary life and a first sign",
+    "the threat declared",
+    "the protagonist acts and fails",
+    "stakes rise, time shrinks",
+    "the confrontation",
+    "the cost"
+   ],
+   "seen_in": "the classic thriller"
+  },
+  {
+   "name": "The thriller from the wrong side",
+   "usual": false,
+   "beats": [
+    "the protagonist does wrong",
+    "the net begins to close",
+    "they adapt",
+    "escape, or the end of escape"
+   ],
+   "seen_in": "Patricia Highsmith, The Talented Mr. Ripley (1955)"
+  },
+  {
+   "name": "The pawn's story",
+   "usual": false,
+   "beats": [
+    "a mission",
+    "doubts about who is served",
+    "the mission was a deception",
+    "the choice that remains"
+   ],
+   "seen_in": "John le Carré, The Spy Who Came in from the Cold (1963)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "chase",
+    "run",
+    "escape",
+    "pursuit",
+    "hunted"
+   ],
+   "line": "A chase usually keeps the reader inside one body and one moment, with an obstacle at each turn."
+  },
+  {
+   "words": [
+    "wait",
+    "waiting",
+    "hide",
+    "hiding",
+    "watch",
+    "watching"
+   ],
+   "line": "A scene of waiting usually lets the reader see the danger the character cannot."
+  },
+  {
+   "words": [
+    "confront",
+    "confrontation",
+    "face",
+    "final",
+    "showdown"
+   ],
+   "line": "A confrontation usually costs the protagonist something they cannot get back."
+  }
+ ],
+ "short": "Thriller: the reader came for danger they feel coming, pressure that grows, and a confrontation with everything at stake. Readers usually expect an early threat, suspense (knowing more than the characters; Hitchcock in Truffaut, 1966), a clock, one person against a larger power (Palmer, 1978), and a direct confrontation. Known departures: the protagonist as the danger (Highsmith, 1955); the hero as a pawn who dies (le Carré, 1963); no confrontation at all (McCarthy, 2005). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "palmer1978",
+   "author": "Jerry Palmer",
+   "title": "Thrillers: Genesis and Structure of a Popular Genre",
+   "year": 1978
+  },
+  {
+   "id": "truffaut1966",
+   "author": "François Truffaut, with Alfred Hitchcock",
+   "title": "Hitchcock/Truffaut",
+   "year": 1966
+  },
+  {
+   "id": "todorov1966",
+   "author": "Tzvetan Todorov",
+   "title": "The Typology of Detective Fiction",
+   "year": 1966
+  }
+ ],
+ "tensions": [
+  {
+   "with": "mystery",
+   "line": "Thriller usually shows the danger so the reader can dread; mystery usually hides the answer so the reader can puzzle. Where does this story choose to show, and where to hide?"
+  }
+ ]
+}

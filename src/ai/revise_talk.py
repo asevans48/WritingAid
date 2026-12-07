@@ -61,6 +61,16 @@ class Answer:
     reply: str = ""               # the answer to a question
 
 
+def _named_only(note: rn.Note) -> bool:
+    """A.50: a note from a genre convention is taken only when the writer
+    names it, never in "do them all" or "the major ones"."""
+    try:
+        from src.ai import genre_prompt
+        return genre_prompt.asks_tick(note)
+    except Exception:                                       # noqa: BLE001
+        return False
+
+
 def is_reply(text: str) -> bool:
     """Whether ``text`` is one of the answers the talk reads (not a side
     question to the chat): "do all the major ones", "go on", "also …"."""
@@ -229,10 +239,11 @@ class Talk:
             return out
         if _ALL_MAJOR.search(reply):
             for n in self.open_notes():
-                if n.weight == "major" and n.found != "lost":
+                if n.weight == "major" and n.found != "lost" and not _named_only(n):
                     out.append(Answer(n.id, "taken", ""))
         elif _ALL.search(reply) and cur:
-            out += [Answer(n.id, "taken", "") for n in cur if n.found != "lost"]
+            out += [Answer(n.id, "taken", "") for n in cur
+                    if n.found != "lost" and not _named_only(n)]
         for m in re.finditer(r"\bleave (\d{1,2})(?: for me)?\b", reply, re.I):   # "leave 4 for me"
             n = self.by_id(nums.get(int(m.group(1)), ""))
             if n is not None:
@@ -254,7 +265,8 @@ class Talk:
                     else cur[0]
                 out.append(self._one(target, reply, llm))
             elif _YES.match(reply) and len(reply.split()) <= 3:
-                out += [Answer(n.id, "taken", "") for n in cur if n.found != "lost"]
+                out += [Answer(n.id, "taken", "") for n in cur
+                        if n.found != "lost" and (len(cur) == 1 or not _named_only(n))]
             elif _NO.match(reply):
                 out += [Answer(n.id, "refused", reply) for n in cur]
         if _SKIP_REST.search(reply):

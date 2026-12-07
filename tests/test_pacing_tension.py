@@ -504,8 +504,12 @@ def test_a_script_is_shown_in_seconds(app, tmp_path):
         ed.close()
 
 
-def test_the_links_say_where_without_a_main_window(app, tmp_path):
-    from src.ui import pace_card, tests_cards, tests_tab
+def test_the_links_say_where_without_a_main_window(app, tmp_path, monkeypatch):
+    from src.ui import analysis_menu, pace_card, tests_cards, tests_tab
+    # 7 Dec: on 4 workers a main window another test left open was found
+    # (``main_window_of`` looks among the top-level windows); this test is
+    # about none being there, so it says so
+    monkeypatch.setattr(analysis_menu, "main_window_of", lambda widget: None)
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:

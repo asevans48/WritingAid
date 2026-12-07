@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-06",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "uses": {
+  "outline": {
+   "with": {
+    "rows": {
+     "mystery": {
+      "alike": null,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 1,
+      "outlines": [
+       "The body in the reading room  Four keys, four alibis  Vane names the nephew ",
+       "The body in the reading room  Four keys, four alibis  Vane names the nephew ",
+       "The body in the reading room  Four keys, four alibis  Vane names the nephew "
+      ],
+      "fell_back": 3
+     },
+     "romance": {
+      "alike": 0.234,
+      "usual_shape": 0.051,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "Winter at the café Nell Ardent maintains the café throughout the winter for the local fishermen. She reflects on her connection to Tom Weller, a man she met at a spring party that neither truly remembers, but they have grown into a mutual habit. Tom's mornings Throughout November, Tom visits every morning for coffee and the shipping forecast. He performs small acts of service like fixing a stuck window, while Nell provides him with the last cinnamon buns, both framing their gestures as mere business or necessity. The letter In December, a letter arrives from the mainland hospital. Tom informs ",
+       "Winter at the café Nell Ardent maintains the lighthouse café through the winter to provide warmth for local fishermen. She reflects on her acquaintance with Tom Weller, whom she met at a spring party that neither can clearly recall, establishing their quiet, habitual connection. Tom's mornings Throughout November, Tom visits every morning for coffee and the shipping forecast. He performs small, helpful acts like fixing a stuck window, and Nell provides him with the last cinnamon buns, framing her affection as mere business necessity. The letter In December, a letter arrives from the mainland h",
+       "Winter at the café Nell Ardent keeps the café open through the winter to provide warmth for the local fishermen. The atmosphere is established as a place of routine and necessity. Tom's mornings Tom Weller visits every morning for coffee and the shipping forecast. He performs small acts of service, like fixing a window, and Nell provides small gestures like saving cinnamon buns, both masking their growing habit of each other. The letter In December, a letter arrives from the mainland hospital. Tom informs Nell he will take the post, and Nell encourages his departure, despite the unspoken weigh"
+      ],
+      "fell_back": 0
+     },
+     "gothic": {
+      "alike": 0.474,
+      "usual_shape": 0.014,
+      "ideas": 4,
+      "departures": 1,
+      "outlines": [
+       "The house on the causeway The house is established as an isolated island through the water, setting the Gothic tone of the setting. The governess arrives Elinor arrives to work as a governess for the two Ashby girls and is assigned her room by Mrs. Pell. Mrs. Pell's story Mrs. Pell tells Elinor the dark history of the first Mrs. Ashby: her drowning in 1871 and the hidden will. The two Mr. Ashbys Elinor experiences the duality of the two Mr. Ashbys: one kind in the library, one cold at dinner. The woman in grey At midnight, the ghost of the first Mrs. Ashby appears at the foot of Elinor's bed, ",
+       "The house on the causeway Elinor observes the isolated house on the causeway, an island of stone surrounded by water. The governess arrives Elinor settles into her role as governess to the two Ashby girls and meets the housekeeper, Mrs. Pell. Mrs. Pell's story Mrs. Pell tells Elinor the dark history of the first Mrs. Ashby and the hidden will. The two Mr. Ashbys Elinor experiences the duality of the two Mr. Ashbys, one kind in the library and one cold at dinner. The woman in grey At midnight, the ghost of the first Mrs. Ashby appears at the foot of Elinor's bed, dripping water.",
+       "The house on the causeway Elinor observes the isolated house on the causeway, an island of stone surrounded by water, establishing the Gothic setting. The governess arrives Elinor begins her role as governess to the two Ashby girls and is assigned her room at the top of the east stair by Mrss. Pell. Mrs. Pell's story Mrs. Pell tells Elinor the history of the first Mrs. Ashby, who drowned in 1871, and the secret will in the chapel. The two Mr. Ashbys Elinor experiences the duality of the two Mr. Ashbys: one kind in the library, one cold at dinner. The woman in grey At midnight, the ghost of the"
+      ],
+      "fell_back": 0
+     }
+    },
+    "table": {
+     "alike": 0.354,
+     "fell_back": 3,
+     "usual_shape": 0.022,
+     "ideas": 12,
+     "departures": 2
+    }
+   },
+   "without": {
+    "rows": {
+     "mystery": {
+      "alike": 0.183,
+      "usual_shape": 0.091,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "The body in the reading room Vane examines the crime scene in the reading room, noting the locked door and the dead man's body. Four keys, four alibis Vane interviews the four key holders: Mr. Osei, Clara Bright, Lomax, and the nephew, investigating their alibis and access. Vane names the nephew Vane gathers suspects in the foyer, names the nephew as the killer using the ferry ticket, then privately examines Lomax's clock-card.",
+       "The body in the reading room  Four keys, four alibis  Vane names the nephew ",
+       "The body in the reading room Vane discovers the body in the reading room and examines the scene, noting the locked door and the four keys. Four keys, four alibis Vane interviews the four key holders: Osei, Clara Bright, Lomax, and the nephew, collecting their alibis. Vane names the nephew Vane gathers the suspects in the foyer and accuses the nephew using the ferry ticket evidence, then privately reflects on Lomax's clock-card."
+      ],
+      "fell_back": 1
+     },
+     "romance": {
+      "alike": 0.29,
+      "usual_shape": 0.026,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "Winter at the café Nell Ardent keeps the lighthouse café open through the winter for the local fishermen. She reflects on her relationship with Tom Weller, whom she met at a spring party that neither can quite remember. They have fallen into a routine of mutual presence. Tom's mornings Through November, Tom comes in every morning for coffee and the shipping forecast. He performs small acts of service, like fixing the stuck window, and Nell provides small gestures, like saving him the last cinnamon buns, telling herself it is just business. The letter In December, a letter arrives from the main",
+       "Winter at the café  Tom's mornings  The letter  The ferry ",
+       "Winter at the café Nell Ardent keeps the lighthouse café open through the winter for the fishermen and the warmth. She reflects on her vague meeting with Tom Weller in the spring, noting they are now in the habit of each other."
+      ],
+      "fell_back": 1
+     },
+     "gothic": {
+      "alike": 0.452,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "The house on the causeway The house is established as an isolated structure on the causeway, appearing as an island with windows looking at nothing but water. The governess arrives Elinor arrives to take her position as governess to the two Ashby girls. Mrs. Pell assigns her a room at the top of the east stair, warning her that noises in the walls are merely pipes. Mrs. Pell's story On her second evening, Mrs. Pell explains the history of the house: the first Mrs. Ashby drowned on the causeway in 1871 after her husband let her drown for her money. A will hidden in the chapel holds the truth. T",
+       "The house on the causeway The isolated nature of the house on the causeway is established, showing its position as an island surrounded by water. The governess arrives Elinor arrives to serve as governess to the two Ashby girls. Mrs. Pell, the housekeeper, assigns her a room at the top of the east stair and warns her that noises in the walls are merely pipes. Mrs. Pell's story On her second evening, Mrs. Pell explains the history: the first Mrs. Ashby drowned on the causeway in 1871 because her husband let her drown for her money. A hidden will in the chapel is the proof. The two Mr. Ashbys El",
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey "
+      ],
+      "fell_back": 1
+     }
+    },
+    "table": {
+     "alike": 0.308,
+     "fell_back": 3,
+     "usual_shape": 0.039,
+     "ideas": 12,
+     "departures": 0
+    }
+   }
+  }
+ }
+}

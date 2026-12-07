@@ -353,6 +353,48 @@ def after_reply(mw: Any, response: str = "") -> None:
         compact_now(mw, auto=True)
     elif need == "new":
         continue_in_new(mw, c)
+    elif cs.wants_asking(c):                                 # 6 Dec: offered first, by pop-up
+        asked = getattr(mw, "_compact_asked", None)
+        if asked is None:
+            asked = mw._compact_asked = set()
+        if (c.id, c.compactions) not in asked:
+            asked.add((c.id, c.compactions))
+            ASK(mw, c)
+
+
+def _ask_box(mw: Any, c: cs.Chat) -> None:
+    """The pop-up: **Compact now · Not now**. Not modal, so the chat goes
+    on; at three quarters the chat still compacts by itself."""
+    from PyQt6.QtCore import Qt
+    from PyQt6.QtWidgets import QApplication, QMessageBox
+    if QApplication.instance() is None:
+        return
+    try:
+        from PyQt6 import sip
+        if sip.isdeleted(mw):
+            return
+    except Exception:                                       # noqa: BLE001
+        return
+    box = QMessageBox(mw)
+    box.setWindowTitle("This chat is getting long")
+    box.setText(f"This chat now takes {cs.usage_words(c.used, c.room)} of the model's room. "
+                "Compact it now?")
+    box.setInformativeText("Its earlier messages are summarised for the model; every message "
+                           "stays on screen. At three quarters it is compacted by itself.")
+    now = box.addButton("Compact now", QMessageBox.ButtonRole.AcceptRole)
+    box.addButton("Not now", QMessageBox.ButtonRole.RejectRole)
+    box.setDefaultButton(now)
+
+    def chosen(button: Any) -> None:
+        if button is now:
+            compact_now(mw)
+    box.buttonClicked.connect(chosen)
+    box.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+    box.open()
+
+
+#: The pop-up (a test gives its own).
+ASK = _ask_box
 
 
 def continue_in_new(mw: Any, old: cs.Chat) -> cs.Chat:

@@ -130,6 +130,7 @@ class PassageContext:
     where: str = ""             # who's present, location, beats done / next
     memory: str = ""            # Story memory: decisions the writer settled
     style_sheet: str = ""       # the writer's personal style rules
+    genre: str = ""             # A.50: what the genre promises, as questions (no card: "")
     # Dialogue mode (the passage is mostly conversation)
     dialogue_mode: bool = False
     speech: str = ""            # how the speakers talk (profiles)
@@ -158,6 +159,7 @@ class PassageContext:
                 ("CHARACTERS IN THIS PASSAGE", self.characters),
                 ("WORLDBUILDING IN THIS PASSAGE", self.world),
                 ("OTHER RELATED PROJECT NOTES", self.related),
+                ("THE GENRE (questions, not rules)", self.genre),
                 ("THE AUTHOR'S VOICE", self.voice),
                 ("THE AUTHOR'S TASTE", self.examples)]
 
@@ -359,6 +361,8 @@ def build_context(project: Any, chapter: Any, text: str, start: int, end: int, *
         ctx.style_sheet = style_sheet_block(project)
         from src.ai.rewrite_quality import known_names_for
         ctx.known_names = known_names_for(project)
+        from src.ai import genre_prompt                      # A.50
+        ctx.genre = genre_prompt.passage_part(project, compact, window)
     if voice is not None and not getattr(voice, "is_empty", True):
         ctx.voice = voice.to_prompt()
     ctx.examples = _clip(examples, size(1500))
@@ -785,6 +789,8 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
     raw = llm.generate_text(build_prompt(ctx, focus), system,
                             max_tokens=1800, temperature=0.7)
     result = parse_critique(raw)
+    from src.ai import genre_prompt                          # A.50: the model's, by name
+    result.issues = [genre_prompt.shown(x) for x in result.issues]
     # Rewrites may reorder only what the critique found out of order.
     from src.ai.event_order import allowed_swaps
     ctx.allowed_reorders = allowed_swaps(result.order + result.issues + ctx.observations)

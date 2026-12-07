@@ -50,11 +50,18 @@ _SUMMARY_RX = [
 ]
 
 
+_GENRE_RX = re.compile(
+    r"\bwhat\s+(?:does|do|would)\s+(?:the|my|this|a|an)?\s*(?:\w+\s+){0,2}?genres?\s+"
+    r"(?:usually\s+|normally\s+|typically\s+)?(?:owe|expect|promise|need)", re.I)
+
+
 def detect(message: str) -> Optional[Dict[str, str]]:
-    """``{"kind": "prose_profile", "depth": "summary"|"review"}`` or None."""
+    """``{"kind": "prose_profile", "depth": "summary"|"review"|"genre"}`` or None."""
     text = (message or "").strip()
     if not text or len(text) > 300 or _CHANGE.match(text):
         return None
+    if _GENRE_RX.search(text):                      # A.51: no model needed
+        return {"kind": "prose_profile", "depth": "genre"}
     if any(rx.search(text) for rx in _REVIEW_RX):
         return {"kind": "prose_profile", "depth": "review"}
     if any(rx.search(text) for rx in _SUMMARY_RX):

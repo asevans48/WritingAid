@@ -528,7 +528,8 @@ def plan_data(beats: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         out.append({"text": b.get("text"), "description": b.get("description"),
                     "stage": b.get("stage"), "who": ", ".join(b.get("people") or []),
                     "where": b.get("place") or "", "outcome": b.get("outcome") or ""})
-    return {"replace_events": out}
+    from src.ai import beat_arc                    # one climax, places in order (6 Dec)
+    return {"replace_events": beat_arc.shape(out)}
 
 
 def agree(session: Any, beats: Sequence[Dict[str, Any]]) -> None:
@@ -844,7 +845,9 @@ class Engine:
                  piece: Optional[str] = None, versions: Optional[int] = None,
                  choose: Any = None, progress: Any = None, should_stop: Any = None,
                  keep: Any = None, brief: Any = None, own: Any = None, lex: Any = None,
-                 way: Any = None, barred: Sequence[str] = ()):
+                 way: Any = None, barred: Sequence[str] = (),
+                 brief_parts: Sequence[str] = ("people", "places", "facts", "before"),
+                 extra: Any = None):
         from src.ai import draft_voice as dv, draft_way
         from src.ai.draft_brief import brief_for
         self.project, self.chapter, self.session = project, chapter, session
@@ -855,6 +858,10 @@ class Engine:
         self.way = way or draft_way.for_tier(tier or "mid")          # A.40: how this tier writes
         self.n_versions = self.way.versions or versions or VERSIONS["local" if local else "server"]
         self.barred: List[str] = list(barred)
+        # 6 Dec: a chapter written beat by beat (beat_draft) also asks for the
+        # story so far and the plot, and ``extra(group)`` adds parts (the world)
+        self.brief_parts = tuple(brief_parts)
+        self.extra = extra
         self.progress = progress or (lambda _m: None)
         self.should_stop = should_stop or (lambda: False)
         self.keep = keep or (lambda: None)
@@ -972,6 +979,15 @@ class Engine:
                                 or _s(getattr(self.brief.planning, "pov_character", "")),
                                 people=people, beat_text=_s(first.get("description")),
                                 own=self.own, lex=self.lex, skip=skip)]
+        from src.ai import draft_brief                  # A.52: after the voice, ≤ 60 words
+        genre = draft_brief.genre_part(self.project, self.tier,
+                                       " ".join(_s(self.beats[k].get("text")) + " "
+                                                + _s(self.beats[k].get("description"))
+                                                for k in group))
+        if genre:
+            from src.ai import privacy
+            parts.append(f"=== {draft_brief.TITLES['genre']} ===\n"
+                         + privacy.redact(genre, self.brief.private))
         marked = []
         for k, b in enumerate(self.beats):
             tag = "  <- WRITE THIS" if k in group else ""
@@ -983,8 +999,10 @@ class Engine:
         record = self.running.as_prompt()
         if record:
             parts.append("THE CHAPTER SO FAR:\n" + record)
-        only = ("people", "places", "facts", "before")
-        parts.append(self.brief.as_prompt(4000 if self.tier == "small" else 8000, only=only))
+        parts.append(self.brief.as_prompt(4000 if self.tier == "small" else 8000,
+                                          only=self.brief_parts))
+        if self.extra is not None:
+            parts += [p for p in self.extra(list(group)) if p]
         answers = {k: v for k, v in (self.session.answers_by_key() or {}).items()
                    if v and k not in ("own_lines",) and not k.startswith("idea_")}
         if answers:

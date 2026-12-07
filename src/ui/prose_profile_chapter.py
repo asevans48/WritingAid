@@ -174,6 +174,11 @@ def context_for(main_window) -> str:
 def run_chat(main_window, intent: dict, message: str) -> bool:
     """The chat's "prose profile" / "review my prose" (``prose_chat``)."""
     chat = main_window.chat_widget
+    if intent.get("depth") == "genre":                          # A.51: by rule, no model
+        from src.ui import genre_ask
+        chat.add_message("Assistant", genre_ask.owed_words(
+            getattr(main_window, "current_project", None)))
+        return True
     try:
         ce, snap = _current(main_window)
     except Exception as e:

@@ -326,6 +326,10 @@ class LongFormWriterAgent:
             pp_lines += [f"{label}: {text}" for label, text in prose_extras.lines(pp)]
             if pp_lines:
                 parts.append("PROJECT PROSE PROFILE:\n" + "\n".join(pp_lines))
+            from src.ai import draft_brief                    # A.52: no card, nothing
+            genre = draft_brief.genre_part(self.project, "small")
+            if genre:
+                parts.append(f"{draft_brief.TITLES['genre']}:\n{genre}")
 
         # Chapter
         ch_lines = [f"Chapter: {chapter.title}"]

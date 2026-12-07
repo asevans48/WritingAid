@@ -1,0 +1,267 @@
+{
+ "key": "gothic",
+ "name": "Gothic",
+ "aliases": [],
+ "promise": "A past that will not stay buried, a place that holds it, and a heroine or hero caught between what they suspect and what they can prove.",
+ "conventions": [
+  {
+   "id": "the_place",
+   "name": "A place with a past",
+   "usually": "Readers usually expect a house, an abbey or an estate that keeps secrets and seems to act on the people in it.",
+   "question": "What does the place hold, and how does it bear on the people in it?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "house",
+    "castle",
+    "abbey",
+    "manor",
+    "estate",
+    "ruin",
+    "place"
+   ],
+   "departures": [
+    {
+     "work": "Wuthering Heights",
+     "author": "Emily Brontë",
+     "year": 1847,
+     "instead": "puts its gothic in the moor and the weather as much as the house, and in a love that outlives death."
+    }
+   ],
+   "sources": [
+    "punter1980",
+    "craft"
+   ]
+  },
+  {
+   "id": "the_past_returns",
+   "name": "The past returns",
+   "usually": "Readers usually expect something buried, a crime, a marriage, a birth, to come back and demand to be known.",
+   "question": "What has been buried, and how does it return? Does it return through what the characters do, or only through discovery?",
+   "words": [
+    "secret",
+    "past",
+    "buried",
+    "returns",
+    "inheritance",
+    "ancestor",
+    "crime"
+   ],
+   "departures": [
+    {
+     "work": "Mexican Gothic",
+     "author": "Silvia Moreno-Garcia",
+     "year": 2020,
+     "instead": "turns the buried past into colonial and family exploitation, and makes the house's secret literally alive."
+    }
+   ],
+   "sources": [
+    "sedgwick1980",
+    "freud1919"
+   ]
+  },
+  {
+   "id": "the_unspeakable",
+   "name": "What cannot be said",
+   "usually": "Readers usually expect things that cannot be spoken: barriers to speech, letters hidden, truths half told.",
+   "question": "What can the characters not say, and what stops them? Does the telling itself hold something back?",
+   "words": [
+    "unspeakable",
+    "silence",
+    "letter",
+    "manuscript",
+    "hidden",
+    "forbidden"
+   ],
+   "departures": [
+    {
+     "work": "Wide Sargasso Sea",
+     "author": "Jean Rhys",
+     "year": 1966,
+     "instead": "gives the silenced woman in the attic of another gothic novel her own voice and history."
+    }
+   ],
+   "sources": [
+    "sedgwick1980"
+   ]
+  },
+  {
+   "id": "suspected_or_real",
+   "name": "Terror explained, or not",
+   "usually": "Readers of the gothic know two ways: the supernatural explained away at the end, or left real; they usually expect the book to choose one and keep faith with it.",
+   "question": "Is the supernatural here to be explained or accepted? Does the ending keep faith with what the book prepared?",
+   "part": "end",
+   "words": [
+    "supernatural",
+    "explained",
+    "ghost",
+    "imagined",
+    "real"
+   ],
+   "departures": [
+    {
+     "work": "Northanger Abbey",
+     "author": "Jane Austen",
+     "year": 1817,
+     "instead": "makes its heroine's gothic terrors a reader's fancy, and finds the real danger in ordinary greed."
+    },
+    {
+     "work": "The Turn of the Screw",
+     "author": "Henry James",
+     "year": 1898,
+     "instead": "keeps both readings open: real ghosts, or the governess's mind."
+    }
+   ],
+   "sources": [
+    "radcliffe1826",
+    "todorov1970"
+   ]
+  },
+  {
+   "id": "the_heroine",
+   "name": "A heroine in danger who investigates",
+   "usually": "Readers of the female gothic usually expect a young woman alone in the place, threatened and curious, whose curiosity drives the plot.",
+   "question": "Who is caught in the place, and does their curiosity drive the story, or only their fear?",
+   "words": [
+    "heroine",
+    "governess",
+    "bride",
+    "wife",
+    "alone",
+    "curiosity"
+   ],
+   "departures": [
+    {
+     "work": "Rebecca",
+     "author": "Daphne du Maurier",
+     "year": 1938,
+     "instead": "never names its heroine, and makes the threat a dead first wife and the heroine's own sense of not belonging."
+    }
+   ],
+   "sources": [
+    "moers1976"
+   ]
+  }
+ ],
+ "faults": [
+  "Atmosphere piled on in description while nothing happens.",
+  "A secret revealed by a found document with nothing earned.",
+  "Characters who stay in danger without a reason the reader accepts.",
+  "The past explained in one long speech.",
+  "Ornate language the rest of the book does not support."
+ ],
+ "shapes": [
+  {
+   "name": "The house and its secret",
+   "usual": true,
+   "beats": [
+    "arrival at the place",
+    "signs of a buried past",
+    "a prohibition",
+    "curiosity overcomes it",
+    "the secret",
+    "escape, or burial"
+   ],
+   "seen_in": "the novels of Ann Radcliffe"
+  },
+  {
+   "name": "The parody",
+   "usual": false,
+   "beats": [
+    "a reader of gothic novels",
+    "a real place imagined as gothic",
+    "the imagined secret proves false",
+    "a real, ordinary wrong"
+   ],
+   "seen_in": "Jane Austen, Northanger Abbey (1817)"
+  },
+  {
+   "name": "The silenced voice",
+   "usual": false,
+   "beats": [
+    "the figure the earlier story kept hidden",
+    "their history",
+    "how they came to the attic",
+    "the fire, seen from inside"
+   ],
+   "seen_in": "Jean Rhys, Wide Sargasso Sea (1966)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "arrive",
+    "arrives",
+    "house",
+    "door",
+    "first"
+   ],
+   "line": "Arriving at the place usually gives the reader one thing that seems out of order and is not explained."
+  },
+  {
+   "words": [
+    "room",
+    "locked",
+    "corridor",
+    "night",
+    "explore"
+   ],
+   "line": "Exploring the place usually puts the character's curiosity against a prohibition."
+  },
+  {
+   "words": [
+    "letter",
+    "portrait",
+    "discovery",
+    "find",
+    "finds"
+   ],
+   "line": "A discovery usually reveals part of the past and hides the rest."
+  }
+ ],
+ "short": "Gothic: the reader came for a past that will not stay buried, a place that holds it, and someone caught between suspicion and proof. Readers usually expect the place with a past, the past returning, things that cannot be said (Sedgwick, 1980), the supernatural explained or kept and the book keeping faith with its choice (Radcliffe, 1826), and often a curious heroine (Moers, 1976). Known departures: terrors as fancy (Austen, 1817); both readings open (James, 1898); the madwoman's own voice (Rhys, 1966). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "sedgwick1980",
+   "author": "Eve Kosofsky Sedgwick",
+   "title": "The Coherence of Gothic Conventions",
+   "year": 1980
+  },
+  {
+   "id": "punter1980",
+   "author": "David Punter",
+   "title": "The Literature of Terror",
+   "year": 1980
+  },
+  {
+   "id": "moers1976",
+   "author": "Ellen Moers",
+   "title": "Literary Women",
+   "year": 1976
+  },
+  {
+   "id": "radcliffe1826",
+   "author": "Ann Radcliffe",
+   "title": "On the Supernatural in Poetry",
+   "year": 1826
+  },
+  {
+   "id": "freud1919",
+   "author": "Sigmund Freud",
+   "title": "The Uncanny",
+   "year": 1919
+  },
+  {
+   "id": "todorov1970",
+   "author": "Tzvetan Todorov",
+   "title": "The Fantastic",
+   "year": 1970
+  }
+ ],
+ "tensions": [
+  {
+   "with": "romance",
+   "line": "Gothic usually keeps dread and a buried past to the end; romance usually ends together and hopeful. Gothic romances have done both (Jane Eyre, Rebecca). Which weighs more here?"
+  }
+ ]
+}

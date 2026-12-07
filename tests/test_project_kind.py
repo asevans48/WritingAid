@@ -66,13 +66,16 @@ def _editor(app, p):
 
 
 def _close(app, me):
-    from PyQt6.QtCore import QEvent
+    from PyQt6.QtCore import QEvent, QObject
     from src.ui import background
     me.close()
     me.deleteLater()
     background.wait_all(10000)
     app.processEvents()
-    app.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+    # Only this editor's deletes, deepest first: an app-wide flush reached
+    # another test's half-gone widget and crashed a worker (6 Dec).
+    for obj in reversed([me] + me.findChildren(QObject)):
+        app.sendPostedEvents(obj, QEvent.Type.DeferredDelete.value)
 
 
 def _shown(root):
@@ -358,7 +361,7 @@ def test_the_kind_row_in_the_prose_profile(app, tmp_path):
     app.processEvents()
     row = w.kind_row
     counts = screen_harness.count_widget(w)
-    assert counts["buttons"] == 1 and counts["sections"] == 1        # N.14: + Add (Do not write), asked for 2 Dec
+    assert counts["buttons"] == 2 and counts["sections"] == 1        # N.14: + Add (Do not write), asked for 2 Dec; A.49: + Add (On purpose), agreed 6 Dec
     assert row.kind_combo.currentData() == "novel" and row.true_box.isVisibleTo(w)
     assert row.words_label.text() == "Chapter · Novella · Main manuscript"
     seen = []

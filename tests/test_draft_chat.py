@@ -200,7 +200,7 @@ def test_a_side_question_is_answered_as_usual(tmp_path):
     p, ch = _project(tmp_path)
     owner, host = Owner(), Host(p)
     dc.route_host(owner, host, "draft chapter 7")
-    host.click("Start")
+    host.click("Talk it through first")         # 6 Dec: beats in the plan offer beat by beat
     while "Go on anyway" in host.labels() and not dc._flows(owner)[host.chat_id].awaiting:
         host.click("Go on anyway")
     flow = dc._flows(owner)[host.chat_id]
@@ -213,7 +213,7 @@ def test_resuming_after_the_app_closed(tmp_path):
     p, ch = _project(tmp_path)
     owner, host = Owner(), Host(p)
     dc.route_host(owner, host, "draft chapter 7")
-    host.click("Start")
+    host.click("Talk it through first")         # 6 Dec: beats in the plan offer beat by beat
     while "Go on anyway" in host.labels() and not dc._flows(owner)[host.chat_id].awaiting:
         host.click("Go on anyway")
     _answer_until_done(owner, host)
@@ -229,7 +229,7 @@ def test_stop_ends_the_session(tmp_path):
     p, ch = _project(tmp_path)
     owner, host = Owner(), Host(p)
     dc.route_host(owner, host, "draft chapter 7")
-    host.click("Start")
+    host.click("Talk it through first")         # 6 Dec: beats in the plan offer beat by beat
     assert dc.route_host(owner, host, "stop")
     assert "Stopped the session" in host.said[-1]
     assert not dc.route_host(owner, host, "hello there")

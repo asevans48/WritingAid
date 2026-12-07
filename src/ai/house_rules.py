@@ -219,7 +219,27 @@ def block(task: str, tier: str, project: Any = None) -> str:
     got = lines(task, tier, project)
     if not got:
         return ""
-    return "=== HOUSE RULES ===\n" + "\n".join(f"- {line}" for line in got)
+    out = "=== HOUSE RULES ===\n" + "\n".join(f"- {line}" for line in got)
+    if task == "chat":                     # A.51: the chat's story outline; no card, no change
+        out = _with_genre(out, tier, project)
+    elif task == "writer":                 # A.52: Write mode drafts: the short draft part
+        out = _with_genre(out, tier, project, use="draft")
+    return out
+
+
+def _with_genre(text: str, tier: str, project: Any, use: str = "outline") -> str:
+    try:
+        from src.data import genre_cards as gc
+        if project is None:
+            from src.models import project_kind as pk
+            project = pk.current()
+        part = gc.for_task(project, use, tier)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[genre] {e}")
+        return text
+    if part and use == "draft":
+        part = "=== WHAT A READER OF THE GENRE EXPECTS ===\n" + part
+    return f"{text}\n\n{part}" if part else text
 
 
 def with_rules(prompt: str, task: str, tier: str, project: Any = None) -> str:

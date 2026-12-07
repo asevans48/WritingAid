@@ -22,11 +22,22 @@ _NUM_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "s
               "eighth": 8, "ninth": 9, "tenth": 10}
 _UNIT = r"(?:chapter|part|episode|section)"
 _ACT = r"(?P<act>outline|draft|write|plan)"
+# "Given the outline", and since the writer's second report (6 Dec) "given
+# the chapter outline", "using the chapter's plan", "according to the
+# outline for this chapter", "with the beats in the planner".
+_PREFACE = (r"(?:given|using|from|following|with|based\s+on|according\s+to|working\s+from|"
+            r"going\s+by)\s+(?:the|my|its|this|our)\s+"
+            r"(?:(?:chapter(?:['’]s)?|planner(?:['’]s)?|planned)\s+)?"
+            r"(?:outline|plan|beats|notes|planner)"
+            r"(?:\s+(?:for|of|in)\s+(?:this|the|my)\s+(?:chapter|planner))?")
 _POLITE = r"(?:(?:please|now|then|ok|okay|let'?s|let\s+us|help\s+me|i\s+want\s+to|i'?d\s+like\s+(?:you\s+)?to|" \
-          r"can\s+you|could\s+you|would\s+you|will\s+you|shall\s+we|we\s+should|go\s+ahead\s+and)[\s,]+)*"
+          r"can\s+you|could\s+you|would\s+you|will\s+you|shall\s+we|we\s+should|go\s+ahead\s+and|" \
+          + _PREFACE + r")[\s,]+)*"
 _TARGET = (r"(?P<target>(?:the\s+)?rest\s+of\s+the\s+(?:story|book|novel|plot)|"
            r"(?:the\s+)?(?:next|following|coming)\s+" + _UNIT + r"|"
-           r"(?:this|the\s+current|the\s+open|my\s+current)\s+" + _UNIT + r"|"
+           r"(?:this|the\s+current|the\s+open|my\s+current|(?:the|this)\s+(?:whole|full|entire)|"
+           r"the(?=\s+" + _UNIT + r"\s*(?:$|[.!,]|\s+(?:for|from|using|with|based|beat|now|"
+           r"please|in\s+full))))\s+" + _UNIT + r"|"
            + _UNIT + r"\s+(?P<num>\d{1,3}|[a-z]+)\b|"
            r"(?:the\s+)?(?P<ord>first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+"
            + _UNIT + r")")
@@ -38,7 +49,7 @@ _QUESTION = re.compile(r"^\s*(?:how|what|why|when|where|which|who|should|is|are|
 _ABILITY = re.compile(r"^\s*(?:can|could)\s+you\s+(?:outline|draft|write|plan)\s+"
                       r"(?:chapters|books|stories|novels|outlines|drafts)\b", re.I)
 _OLD_PATH = re.compile(r"\b(?:from|using|based\s+on)\s+(?:the\s+|its\s+|my\s+)?(?:text|prose|"
-                       r"plan|draft)\b", re.I)
+                       r"plan|outline|beats|draft)\b", re.I)
 _NOT = re.compile(r"\b(?:don'?t|do\s+not|never|not\s+yet|no\s+need)\b", re.I)
 
 
@@ -90,15 +101,23 @@ def detect(message: str) -> Optional[Dict[str, Any]]:
         return None
     m = _REQUEST.match(text)
     if not m:
+        # "given the outline for this chapter, please write it": "it" is the
+        # chapter only after such an opening
+        if re.match(r"(?i)^\s*" + _PREFACE + r"[\s,]+" + _POLITE + r"(?:write|draft)\s+it\s*"
+                    r"(?:out|now|please|in\s+full)?\s*[.!]?\s*$", text):
+            out: Dict[str, Any] = {"kind": "draft", "target": "chapter_draft", "chapter": "this"}
+            return out
         return None
     rest = m.group("rest") or ""
     if re.match(r"\s*['’]s\b", rest) or re.match(r"(?i)\s*(?:summary|description|title|notes?)\b", rest):
         return None                                  # "write chapter 7's summary"
-    if _OLD_PATH.search(rest):
-        return None
+    act = m.group("act").lower()
+    old = _OLD_PATH.search(rest)
+    if old and not (act in ("write", "draft") and re.search(r"(?i)\b(?:plan|outline|beats)\b",
+                                                         old.group(0))):
+        return None                 # "write chapter 8 from the outline" is drafting (6 Dec)
     if re.search(r"\?\s*$", text) and re.search(r"(?i)\bhow\b", rest):
         return None
-    act = m.group("act").lower()
     target_words = m.group("target").lower()
     if "rest of the" in target_words:
         return {"kind": "draft", "target": "story_outline", "chapter": ""}
@@ -117,7 +136,10 @@ def detect(message: str) -> Optional[Dict[str, Any]]:
     else:
         ref = "this"
     target = "chapter_outline" if act in ("outline", "plan") else "chapter_draft"
-    return {"kind": "draft", "target": target, "chapter": ref}
+    out = {"kind": "draft", "target": target, "chapter": ref}
+    if re.search(r"(?i)\b(?:with|together\s+with)\s+me\b|\btogether\b", rest):
+        out["together"] = True          # 6 Dec: worked through together, not beat by beat
+    return out
 
 
 def chapter_for(project: Any, ref: str, open_chapter: Any = None) -> Any:

@@ -75,6 +75,13 @@ class Host:
     def word(self) -> str: return "chapter"
     def open_and_empty(self, chapter: Any) -> bool: return False
 
+    def on_ui(self, fn: Callable[[], None]) -> None:       # 6 Dec: beat by beat
+        fn()
+
+    def lander(self, chapter: Any, fresh: bool) -> Any:
+        from src.ai import beat_draft
+        return beat_draft.Lander(self.project, chapter, fresh=fresh)
+
 
 class Flow:
     """One drafting session in one chat."""
@@ -371,6 +378,11 @@ class Flow:
                                 dict(draft_engine.plan_data(out.beats), chapter_id=self.chapter.id))
         draft_engine.agree(self.session, out.beats)
         self.awaiting = ""
+        try:                                            # A.51: a moment the genre owes
+            from src.ui import genre_ask
+            genre_ask.after_outline(self)
+        except Exception as e:                          # noqa: BLE001
+            print(f"[draft chat] genre: {e}")
         if self.session.target == "chapter_outline":
             self.session.go_to("approval")
             self.session.stage = "done"
@@ -701,6 +713,9 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
     asks for one. True when the drafting flow took it."""
     if host.project is None:
         return False
+    from src.ui import beat_draft_ui                   # 6 Dec: "stop", "go on", "split beat 3"
+    if beat_draft_ui.route_open(owner, host, message):
+        return True
     flows = _flows(owner)
     flow = flows.get(host.chat_id)
     if flow is not None and flow.project is not host.project:      # another project is open
@@ -770,6 +785,9 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
         else:
             flow.begin()
         return ""
+    if intent["target"] == "chapter_draft" and not intent.get("together") and \
+            beat_draft_ui.offer(owner, host, chapter, start):
+        return True                                     # 6 Dec: the plan's beats, one at a time
     if intent["target"] == "chapter_outline":
         lead = (f"Work through {label} with you: what I know, what is missing, then an "
                 "outline?")
@@ -850,6 +868,18 @@ class WindowHost(Host):
         from src.ui import chat_reach_ui
         return chat_reach_ui.apply(self.mw, tag, data)
 
+    def profile_changed(self) -> None:
+        """A.51: On purpose gained a line from the chat: the screen shows it
+        and the project is marked changed."""
+        w = getattr(self.mw, "prose_profile_widget", None)
+        try:
+            if w is not None and self.project is not None:
+                from src.ui import prose_profile_page
+                prose_profile_page.load(w, self.project.prose_profile)
+            self.mw._on_content_changed()
+        except Exception as e:                              # noqa: BLE001
+            print(f"[draft chat] profile: {e}")
+
     def background(self, fn, done) -> None:
         from src.ui.draft_worker import run
         run(self.mw, fn, done)
@@ -885,6 +915,23 @@ class WindowHost(Host):
             pass
         return f"The draft is in {getattr(chapter, 'title', '') or 'the chapter'} as a new " \
                "revision; your text before it is kept."
+
+    def on_ui(self, fn) -> None:
+        from src.ui.draft_worker import on_ui
+        on_ui(self.mw, fn)
+
+    def lander(self, chapter: Any, fresh: bool) -> Any:
+        """6 Dec: where each beat goes: the open editor, or the chapter."""
+        ce = getattr(getattr(self.mw, "manuscript_editor", None), "current_chapter_editor", None)
+        from src.ui import beat_draft_ui
+        if ce is not None and getattr(ce, "chapter", None) is chapter:
+            return beat_draft_ui.EditorLander(self.mw, ce, chapter, fresh, self.project)
+        from pathlib import Path
+        from src.ai import beat_draft
+        pdir = Path(self.project.project_path).parent if getattr(self.project, "project_path",
+                                                                 "") else None
+        return beat_draft_ui.ChapterLander(self.mw, beat_draft.Lander(
+            self.project, chapter, fresh=fresh, project_dir=pdir))
 
     def word(self) -> str:
         try:

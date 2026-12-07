@@ -173,12 +173,13 @@ class Sessions:
     def __init__(self, project_path: str = ""):
         self.path = path_for(project_path)
         self.sessions: List[Session] = []
+        self.genre_asked: List[str] = []          # A.51: "card.convention" asked once
         self.unreadable = ""
         self.load()
 
     def load(self) -> None:
         from src.data import safe_store
-        self.sessions, self.unreadable = [], ""
+        self.sessions, self.unreadable, self.genre_asked = [], "", []
         if self.path is None or not self.path.exists():
             return
         data = safe_store.load(self.path, None, expect=dict)
@@ -188,15 +189,19 @@ class Sessions:
             return
         self.sessions = [Session.from_dict(s) for s in data.get("sessions", [])
                          if isinstance(s, dict)]
+        asked = data.get("genre_asked", [])
+        self.genre_asked = [str(x) for x in asked] if isinstance(asked, list) else []
 
     def save(self) -> bool:
         """Atomic. No file until there is a session to keep."""
         from src.data import safe_store
         if self.path is None:
             return False
-        if not self.sessions and not self.path.exists():
+        if not self.sessions and not self.genre_asked and not self.path.exists():
             return False
         data = {"version": VERSION, "sessions": [asdict(s) for s in self.sessions]}
+        if self.genre_asked:                     # A.51: only once something was asked
+            data["genre_asked"] = list(self.genre_asked)
         return bool(safe_store.save(self.path, data))
 
     def moved_to(self, project_path: str) -> None:

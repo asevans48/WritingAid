@@ -84,23 +84,10 @@ def norm_title(title: str) -> str:
 
 def events_markdown(events: List[Any], start: int = 1) -> str:
     """Events as outline markdown, one beat each (the main window's
-    ``_events_to_outline_markdown``, which now calls this)."""
-    lines = []
-    for i, ev in enumerate(events, start):
-        text = (getattr(ev, 'text', '') or '').strip()
-        if not text:
-            text = f"Beat {i}"
-        stage = (getattr(ev, 'stage', '') or '').strip()
-        heading = f"## [{'x' if getattr(ev, 'completed', False) else ' '}] Beat {i}: {text}"
-        if stage:
-            heading += f" — {stage}"
-        lines.append(heading)
-        desc = (getattr(ev, 'description', '') or '').strip()
-        if desc:
-            lines.append("")
-            lines.append(desc)
-        lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+    ``_events_to_outline_markdown``, which now calls this). Written in
+    ``plan_changes`` since 6 Dec, so a told plan's replace writes the same."""
+    from src.ai.plan_changes import outline_markdown
+    return outline_markdown(events, start)
 
 
 def outline_for(chapter: Any) -> str:

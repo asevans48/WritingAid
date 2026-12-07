@@ -140,7 +140,8 @@ def target(project: Any, open_chapter: Any, data: Dict[str, Any]) -> Tuple[Any, 
 # ── The chapter's plan ──────────────────────────────────────────────────
 
 def snapshot(pl: Any) -> Dict[str, Any]:
-    keys = ("description", "todos", "notes", "events", "subplot_notes") + TEXT_FIELDS + LIST_FIELDS
+    keys = ("description", "todos", "notes", "events", "subplot_notes", "outline") + TEXT_FIELDS \
+        + LIST_FIELDS
     return {k: copy.deepcopy(getattr(pl, k)) for k in keys if hasattr(pl, k)}
 
 
@@ -260,9 +261,36 @@ def _replace_events(pl: Any, items: Iterable[Any], done: List[str]) -> None:
         pl.events = old
         done.append("no beats to put in the plan")
         return
+    if hasattr(pl, "outline"):
+        # The Planner's cards are the saved outline first (planner_outline.
+        # outline_for): left as it was, the old beats came back ahead of the
+        # new ones (6 Dec, the writer's report). Replaced as the Planner's
+        # own replace does (main_window._handle_chapter_events_replaced).
+        pl.outline = outline_markdown(pl.events)
     done.append(f"the beats replaced by the outline ({len(pl.events)} "
                 f"{'beat' if len(pl.events) == 1 else 'beats'})" if old else
                 f"the outline's {len(pl.events)} beats added")
+
+
+def outline_markdown(events: List[Any], start: int = 1) -> str:
+    """Events as outline markdown, one beat each (``## [ ] Beat 1: title —
+    stage`` and its description), as the Planner writes it."""
+    lines = []
+    for i, ev in enumerate(events, start):
+        text = (getattr(ev, 'text', '') or '').strip()
+        if not text:
+            text = f"Beat {i}"
+        stage = (getattr(ev, 'stage', '') or '').strip()
+        heading = f"## [{'x' if getattr(ev, 'completed', False) else ' '}] Beat {i}: {text}"
+        if stage:
+            heading += f" — {stage}"
+        lines.append(heading)
+        desc = (getattr(ev, 'description', '') or '').strip()
+        if desc:
+            lines.append("")
+            lines.append(desc)
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def _clamp(v: Any, default: int) -> int:
@@ -275,6 +303,7 @@ def _clamp(v: Any, default: int) -> int:
 def _update_events(pl: Any, items: Any, done: List[str]) -> None:
     if isinstance(items, dict):
         items = [items]
+    mends: Dict[str, Tuple[Any, str, Optional[str]]] = {}
     for it in items or []:
         if not isinstance(it, dict):
             continue
@@ -289,6 +318,7 @@ def _update_events(pl: Any, items: Any, done: List[str]) -> None:
             if k in it and k not in sets:
                 sets[k] = it[k]
         new_text = it.get("rename") or sets.pop("text", None) or sets.pop("title", None)
+        old_title, old_desc = ev.text, ev.description or ""
         what = []
         if new_text and _s(new_text) != ev.text:
             ev.text = _s(new_text)
@@ -309,6 +339,86 @@ def _update_events(pl: Any, items: Any, done: List[str]) -> None:
             what.append("written" if ev.completed else "not written")
         if what:
             done.append(f"beat “{ev.text}”: " + ", ".join(what))
+            if "title" in what or "description" in what or "stage" in what:
+                mends[_outline_key(old_title)] = (
+                    ev, old_desc, ev.description if "description" in what else None)
+    if mends:
+        _mend_outline(pl, set(), mends)
+
+
+def _remove_events(pl: Any, refs: Any, done: List[str]) -> None:
+    """A.56 (7 Dec): beats taken out of the plan (the chat asks first), and
+    their cards out of the Planner's outline."""
+    refs = refs if isinstance(refs, (list, tuple)) else [refs]
+    gone = set()
+    for r in refs:
+        ev = _find_event(pl.events, r)
+        if ev is None:
+            done.append(f"no beat “{_s(r)}” found")
+            continue
+        pl.events = [e for e in pl.events if e is not ev]
+        gone.add(_outline_key(ev.text))
+        done.append(f"beat “{ev.text}” deleted")
+    if gone:
+        pl.events = sorted(pl.events, key=lambda e: e.order)
+        _renumber(pl)
+        _mend_outline(pl, gone, {})
+
+
+_OUTLINE_HEAD = re.compile(r"^##\s+(?:\[(?P<mark>[ xX])\]\s+)?(?P<title>.+?)\s*$")
+
+
+def _outline_key(title: str) -> str:
+    return bare_beat(title)[0].lower()
+
+
+def _mend_outline(pl: Any, gone: set, changed: Dict[str, Tuple[Any, str, Optional[str]]]) -> None:
+    """The Planner's saved outline kept in step with the events (A.56): a
+    deleted beat's section goes and the beats after it are numbered again;
+    a changed beat gets its new heading, and its new description where the
+    old one stood. Everything else the writer typed there is kept. (Left
+    as it was, a renamed beat showed twice and a deleted one stayed:
+    ``planner_outline.outline_for`` draws the outline first.)"""
+    text = getattr(pl, "outline", "") or ""
+    if not text.strip():
+        return
+    pre: List[str] = []
+    secs: List[List[Any]] = []
+    for ln in text.split("\n"):
+        if _OUTLINE_HEAD.match(ln):
+            secs.append([ln, []])
+        elif secs:
+            secs[-1][1].append(ln)
+        else:
+            pre.append(ln)
+    out, n = list(pre), 0
+    for head, body in secs:
+        m = _OUTLINE_HEAD.match(head)
+        key = _outline_key(m.group("title"))
+        if key in gone:
+            continue
+        n += 1
+        numbered = re.match(r"(?i)^beat\s+\d+\s*:", m.group("title"))
+        if key in changed:
+            ev, old_desc, new_desc = changed[key]
+            mark = (m.group("mark") or " ")
+            stage = _s(getattr(ev, "stage", ""))
+            head = (f"## [{mark}] " + (f"Beat {n}: " if numbered else "") + _s(ev.text)
+                    + (f" — {stage}" if stage else ""))
+            if new_desc is not None:
+                joined = "\n".join(body)
+                if old_desc.strip() and old_desc.strip() in joined:
+                    body = joined.replace(old_desc.strip(), new_desc.strip(), 1).split("\n")
+                else:
+                    lead = 0
+                    while lead < len(body) and not body[lead].strip():
+                        lead += 1
+                    body = [""] + new_desc.strip().split("\n") + [""] + body[lead:]
+        elif gone and numbered:
+            head = re.sub(r"(?i)(Beat\s+)\d+", lambda mm: f"{mm.group(1)}{n}", head, count=1)
+        out.append(head)
+        out.extend(body)
+    pl.outline = "\n".join(out)
 
 
 def _order_events(pl: Any, refs: Any, done: List[str]) -> None:
@@ -414,6 +524,8 @@ def apply_plan(pl: Any, data: Dict[str, Any], done: List[str]) -> None:
         _add_events(pl, data["add_events"], done)
     if data.get("update_event"):
         _update_events(pl, data["update_event"], done)
+    if data.get("remove_events"):                     # A.56: asked first, in the chat
+        _remove_events(pl, data["remove_events"], done)
     if data.get("order_events"):
         _order_events(pl, data["order_events"], done)
     if data.get("complete_events"):

@@ -1,0 +1,248 @@
+{
+ "key": "horror",
+ "name": "Horror",
+ "aliases": [],
+ "promise": "Fear the reader feels in their own body, a threat that will not stay explained, and an encounter with something that should not be.",
+ "conventions": [
+  {
+   "id": "onset",
+   "name": "The first sign",
+   "usually": "Readers usually expect an early sign that something is wrong, small enough to be doubted.",
+   "question": "What is the first sign of the threat, and can the characters still explain it away?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "sign",
+    "strange",
+    "wrong",
+    "first",
+    "noise",
+    "glimpse",
+    "onset"
+   ],
+   "departures": [
+    {
+     "work": "Frankenstein",
+     "author": "Mary Shelley",
+     "year": 1818,
+     "instead": "opens at the end of the chase, on the Arctic ice, and lets the creature give its own account."
+    }
+   ],
+   "sources": [
+    "carroll1990"
+   ]
+  },
+  {
+   "id": "denial",
+   "name": "Discovery and disbelief",
+   "usually": "Readers usually expect a stretch where someone knows the truth and others will not believe it, so the danger grows unchecked.",
+   "question": "Who knows, and who refuses to? Does the disbelief come from the characters, or from the plot's convenience?",
+   "words": [
+    "believe",
+    "disbelief",
+    "denial",
+    "proof",
+    "confirm",
+    "nobody"
+   ],
+   "departures": [
+    {
+     "work": "Rosemary's Baby",
+     "author": "Ira Levin",
+     "year": 1967,
+     "instead": "lets the heroine's suspicion be right while everyone she trusts is in on it; disbelief is the trap itself."
+    }
+   ],
+   "sources": [
+    "carroll1990"
+   ]
+  },
+  {
+   "id": "dread",
+   "name": "Dread before horror",
+   "usually": "Readers usually expect fear to build through atmosphere and anticipation before anything is shown in full.",
+   "question": "How much is shown, and when? Would the scene be more frightening if less were seen?",
+   "words": [
+    "dread",
+    "atmosphere",
+    "suspense",
+    "terror",
+    "shadow",
+    "unseen"
+   ],
+   "departures": [
+    {
+     "work": "The Haunting of Hill House",
+     "author": "Shirley Jackson",
+     "year": 1959,
+     "instead": "never settles whether the house or the heroine's mind is the source, and keeps the reader in dread to the end."
+    }
+   ],
+   "sources": [
+    "radcliffe1826",
+    "lovecraft1927"
+   ]
+  },
+  {
+   "id": "monster",
+   "name": "Something that should not be",
+   "usually": "Readers usually expect the threat to break the categories of the world: dead and alive, human and not, inside and out.",
+   "question": "What line does the threat cross that makes it wrong, not only dangerous?",
+   "words": [
+    "monster",
+    "creature",
+    "ghost",
+    "undead",
+    "thing",
+    "possessed"
+   ],
+   "departures": [
+    {
+     "work": "Let the Right One In",
+     "author": "John Ajvide Lindqvist",
+     "year": 2004,
+     "instead": "makes the monster the lonely boy's one friend, so the reader fears for her as much as of her."
+    },
+    {
+     "work": "Beloved",
+     "author": "Toni Morrison",
+     "year": 1987,
+     "instead": "makes its ghost a daughter and a history, mourned as well as feared."
+    }
+   ],
+   "sources": [
+    "carroll1990"
+   ]
+  },
+  {
+   "id": "confrontation",
+   "name": "The confrontation",
+   "usually": "Readers usually expect the threat to be faced near the end, with a cost, and often with something left unresolved.",
+   "question": "Is the threat faced, and at what cost? What remains afterwards for the reader to take away?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "confront",
+    "confrontation",
+    "destroy",
+    "face",
+    "final",
+    "escape"
+   ],
+   "departures": [
+    {
+     "work": "Rosemary's Baby",
+     "author": "Ira Levin",
+     "year": 1967,
+     "instead": "ends with the heroine accepting the child: the evil wins and she chooses to stay."
+    }
+   ],
+   "sources": [
+    "carroll1990"
+   ]
+  }
+ ],
+ "faults": [
+  "Shocks that arrive without the dread that would make them land.",
+  "Characters who act foolishly only so the threat can reach them.",
+  "The threat explained so completely that it stops being frightening.",
+  "Gore described at length in place of fear.",
+  "An ending that resets the world as if nothing happened."
+ ],
+ "shapes": [
+  {
+   "name": "The discovery plot",
+   "usual": true,
+   "beats": [
+    "onset: the first sign",
+    "discovery: someone knows",
+    "confirmation: others are convinced",
+    "confrontation"
+   ],
+   "seen_in": "Noël Carroll's complex discovery plot"
+  },
+  {
+   "name": "The haunted mind",
+   "usual": false,
+   "beats": [
+    "a sensitive person in a strange place",
+    "signs that may be the place or the mind",
+    "isolation grows",
+    "the reader is left unsure which it was"
+   ],
+   "seen_in": "Shirley Jackson, The Haunting of Hill House (1959)"
+  },
+  {
+   "name": "The monster's side",
+   "usual": false,
+   "beats": [
+    "the monster as a person",
+    "the world's cruelty to it",
+    "violence on both sides",
+    "who was the monster"
+   ],
+   "seen_in": "Mary Shelley, Frankenstein (1818)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "alone",
+    "night",
+    "dark",
+    "house",
+    "waiting",
+    "listen"
+   ],
+   "line": "A scene alone in the dark usually gives the reader sounds and absences more than sights."
+  },
+  {
+   "words": [
+    "see",
+    "sees",
+    "glimpse",
+    "appears",
+    "reveal",
+    "monster"
+   ],
+   "line": "The first sight of the threat usually shows a part, not the whole, and something wrong about it."
+  },
+  {
+   "words": [
+    "after",
+    "aftermath",
+    "morning",
+    "daylight",
+    "safe"
+   ],
+   "line": "A scene after the fear usually lets one detail show that it is not over."
+  }
+ ],
+ "short": "Horror: the reader came to feel fear, from a threat that will not stay explained. Readers usually expect a doubtful first sign, a stretch of disbelief, dread before anything is shown in full (Radcliffe, 1826; Lovecraft, 1927), a threat that breaks the world's categories (Carroll, 1990), and a confrontation with a cost. Known departures: the source left undecided (Jackson, 1959); the monster as the friend (Lindqvist, 2004); the evil wins (Levin, 1967). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "carroll1990",
+   "author": "Noël Carroll",
+   "title": "The Philosophy of Horror",
+   "year": 1990
+  },
+  {
+   "id": "radcliffe1826",
+   "author": "Ann Radcliffe",
+   "title": "On the Supernatural in Poetry",
+   "year": 1826
+  },
+  {
+   "id": "lovecraft1927",
+   "author": "H. P. Lovecraft",
+   "title": "Supernatural Horror in Literature",
+   "year": 1927
+  }
+ ],
+ "tensions": [
+  {
+   "with": "romance",
+   "line": "Horror usually leaves something unresolved; romance usually resolves the love. Does the love survive what the horror leaves behind?"
+  }
+ ]
+}

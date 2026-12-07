@@ -115,4 +115,23 @@ def system(job: str, tier: str, project=None, task: str = "interview") -> str:
     (``interview``, ``ideas`` or ``outline``)."""
     from src.ai import house_rules
     text = prompt_bank.get(job, tier)
+    if job in GENRE_JOBS and project is not None:      # A.51: no card, no change
+        text = _with_genre(text, job, tier, project)
     return house_rules.with_rules(text, task, tier, project)
+
+
+GENRE_JOBS = ("draft.payoff", "draft.ideas", "draft.outline")
+
+
+def _with_genre(text: str, job: str, tier: str, project) -> str:
+    try:
+        from src.data import genre_cards as gc
+        part = gc.for_task(project, "outline", tier)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[genre] {e}")
+        return text
+    if not part:
+        return text
+    if job == "draft.ideas":
+        part += "\n" + gc.IDEAS_DEPART
+    return f"{text}\n\n{part}"

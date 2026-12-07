@@ -1,0 +1,248 @@
+{
+ "key": "adventure",
+ "name": "Adventure",
+ "aliases": [
+  "swashbuckler"
+ ],
+ "promise": "A journey into danger, incident following incident, and the pleasure of seeing someone tested and come through.",
+ "conventions": [
+  {
+   "id": "call",
+   "name": "The call away",
+   "usually": "Readers usually expect the hero to be drawn out of ordinary life early, by a summons, a chance or a wrong.",
+   "question": "What draws the hero away from ordinary life, and how soon?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "call",
+    "summons",
+    "map",
+    "letter",
+    "leaves home",
+    "sets out",
+    "voyage"
+   ],
+   "departures": [
+    {
+     "work": "Don Quixote",
+     "author": "Miguel de Cervantes",
+     "year": 1605,
+     "instead": "has no call at all: an old man reads himself into adventure and sets out to find one."
+    }
+   ],
+   "sources": [
+    "campbell1949"
+   ]
+  },
+  {
+   "id": "incident",
+   "name": "Incident over reflection",
+   "usually": "Readers usually expect event to follow event, each a fresh danger or turn, with the pleasure in what happens next.",
+   "question": "Does each section bring a new incident or turn? Where does the forward movement slow, and is that slowing paid back?",
+   "words": [
+    "incident",
+    "danger",
+    "escape",
+    "storm",
+    "shipwreck",
+    "attack",
+    "pursuit"
+   ],
+   "departures": [
+    {
+     "work": "Moby-Dick",
+     "author": "Herman Melville",
+     "year": 1851,
+     "instead": "stops its whale hunt again and again for chapters on whales, ships and meaning."
+    }
+   ],
+   "sources": [
+    "stevenson1882"
+   ]
+  },
+  {
+   "id": "companions",
+   "name": "Companions and a rogue",
+   "usually": "Readers usually expect companions on the journey, and often an attractive rogue whose loyalty is in doubt.",
+   "question": "Who travels with the hero, and is anyone's loyalty in doubt?",
+   "words": [
+    "companion",
+    "companions",
+    "friend",
+    "rogue",
+    "crew",
+    "betray",
+    "loyalty"
+   ],
+   "departures": [
+    {
+     "work": "Robinson Crusoe",
+     "author": "Daniel Defoe",
+     "year": 1719,
+     "instead": "strands its hero alone for most of the book, with survival itself as the adventure."
+    }
+   ],
+   "sources": [
+    "craft"
+   ]
+  },
+  {
+   "id": "ordeal",
+   "name": "The great ordeal",
+   "usually": "Readers usually expect a greatest danger near the end, met by the hero's own courage or wit.",
+   "question": "What is the hero's greatest danger, and do they meet it by what they do?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "ordeal",
+    "battle",
+    "final",
+    "fight",
+    "rescue",
+    "treasure",
+    "escape"
+   ],
+   "departures": [
+    {
+     "work": "Heart of Darkness",
+     "author": "Joseph Conrad",
+     "year": 1899,
+     "instead": "makes the end of the journey a man, not a danger, and the ordeal what the narrator learns of empire."
+    }
+   ],
+   "sources": [
+    "campbell1949",
+    "green1979"
+   ]
+  },
+  {
+   "id": "return",
+   "name": "The return",
+   "usually": "Readers usually expect the hero to come home, changed by what they saw, with something gained.",
+   "question": "Does the hero return, and what have they brought back or lost?",
+   "part": "end",
+   "words": [
+    "return",
+    "home",
+    "back",
+    "homecoming"
+   ],
+   "departures": [
+    {
+     "work": "Treasure Island",
+     "author": "Robert Louis Stevenson",
+     "year": 1883,
+     "instead": "brings the boy home rich but haunted, and lets the rogue escape with part of the treasure."
+    }
+   ],
+   "sources": [
+    "campbell1949"
+   ]
+  }
+ ],
+ "faults": [
+  "Incidents that could happen in any order.",
+  "A hero rescued by others at the crucial moment.",
+  "Danger that is described but never threatens anyone the reader cares for.",
+  "Foreign places and peoples drawn as backdrop or menace.",
+  "Long journeys summarised where they should be lived."
+ ],
+ "shapes": [
+  {
+   "name": "Departure, ordeal and return",
+   "usual": true,
+   "beats": [
+    "ordinary life",
+    "the call",
+    "crossing into danger",
+    "companions and trials",
+    "the great ordeal",
+    "the reward",
+    "the return"
+   ],
+   "seen_in": "Joseph Campbell's monomyth"
+  },
+  {
+   "name": "The survival",
+   "usual": false,
+   "beats": [
+    "the wreck",
+    "alone with the place",
+    "making a life from nothing",
+    "rescue, or not"
+   ],
+   "seen_in": "Daniel Defoe, Robinson Crusoe (1719)"
+  },
+  {
+   "name": "The journey that undoes itself",
+   "usual": false,
+   "beats": [
+    "a voyage with a purpose",
+    "the purpose darkens",
+    "what is found at the end",
+    "the telling afterwards"
+   ],
+   "seen_in": "Joseph Conrad, Heart of Darkness (1899)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "storm",
+    "shipwreck",
+    "fight",
+    "attack",
+    "escape",
+    "chase"
+   ],
+   "line": "A scene of danger usually stays close to the hero's body and choices, one thing happening after another."
+  },
+  {
+   "words": [
+    "camp",
+    "night",
+    "rest",
+    "fire",
+    "talk"
+   ],
+   "line": "A pause on the journey usually lets companions reveal themselves, and plants a danger to come."
+  },
+  {
+   "words": [
+    "arrive",
+    "island",
+    "city",
+    "coast",
+    "new"
+   ],
+   "line": "Arriving somewhere new usually gives the reader wonder and a first hint of threat."
+  }
+ ],
+ "short": "Adventure: the reader came for a journey into danger, incident after incident, and someone tested who comes through. Readers usually expect an early call away, incident over reflection (Stevenson, 1882), companions and a rogue, a great ordeal met by the hero, and a return, changed (Campbell, 1949). Known departures: no call, only a reader's fancy (Cervantes, 1605); the hunt stopped for meditation (Melville, 1851); the journey's end a revelation about empire (Conrad, 1899; Green, 1979). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "campbell1949",
+   "author": "Joseph Campbell",
+   "title": "The Hero with a Thousand Faces",
+   "year": 1949
+  },
+  {
+   "id": "stevenson1882",
+   "author": "Robert Louis Stevenson",
+   "title": "A Gossip on Romance",
+   "year": 1882
+  },
+  {
+   "id": "green1979",
+   "author": "Martin Green",
+   "title": "Dreams of Adventure, Deeds of Empire",
+   "year": 1979
+  }
+ ],
+ "tensions": [
+  {
+   "with": "literary",
+   "line": "Adventure usually prizes incident; literary fiction usually prizes reflection. Where does this story stop for reflection, and does the incident resume?"
+  }
+ ]
+}

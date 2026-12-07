@@ -329,14 +329,21 @@ def _timeline(app, p):
     tl.show()
     pyr = p.story_planning.freytag_pyramid
     tl.set_events(pyr.events, pyr.num_acts, pyr.act_names)
-    _flush(app)
+    _flush(app, tl)
     return tl
 
 
-def _flush(app):
-    from PyQt6.QtCore import QEvent
+def _flush(app, widget):
+    """Deferred deletes of this widget and its children only: an app-wide
+    flush reaches other tests' half-gone widgets and crashed a worker
+    (6 Dec, as the publishing tab's did on 5 Dec)."""
+    from PyQt6.QtCore import QEvent, QObject
     app.processEvents()
-    app.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+    # Deepest first: findChildren lists a parent before its children, and a
+    # parent's delete takes its children, so going forwards would touch a
+    # child already gone (sip cannot tell for wrappers Qt made).
+    for obj in reversed([widget] + widget.findChildren(QObject)):
+        app.sendPostedEvents(obj, QEvent.Type.DeferredDelete.value)
 
 
 def _texts(w):
@@ -367,7 +374,7 @@ def test_the_timeline_shows_events_by_date_with_their_chapters_and_what_disagree
         from src.ui.plot import timeline_by_date as tb
         lab = tl.findChild(QLabel, "timelineOrder")
         lab.linkActivated.emit("act")
-        _flush(app)
+        _flush(app, tl)
         assert tb.order() == "act"
         visible = [b.text() for b in tl.findChildren(QPushButton) if not b.isHidden()]
         assert "↑" in visible and any(t.startswith("+ Add event to") for t in visible)

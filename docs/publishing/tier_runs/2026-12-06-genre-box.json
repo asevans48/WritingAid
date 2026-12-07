@@ -1,0 +1,241 @@
+{
+ "date": "2026-12-06",
+ "model": "critic",
+ "tier": "mid",
+ "uses": {
+  "critique": {
+   "with": {
+    "rows": {
+     "mystery": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": true,
+      "reply": "## 1. STAKES ON THE PAGE\nThe reader senses institutional and moral stakes: a murder investigation is being steered, perhaps falsely, by an inspector who controls the room and the narrative. The phrase **“she closed the file without writing a name in it”** crystallizes the risk: justice may be sacrificed to convenience, silence, or a hidden motive.\n\n## 2. MOMENT-TO-MOMENT TENSION\n- **“Vane spent the afternoon on the interviews.”** — *slack*. This compresses the investigative process into summary, removing friction. The reader is told outcomes rather than feeling the pressure of testing alibis.\n- **“though the card had been punched in an unsteady hand.”** — *simmer*. This is the chapter’s best quiet clue. It creates suspicion without explanation, inviting the reader to wonder whether Lomax is nervous, lying, or being framed.\n- **“Nobody in the room had heard of a ticket until that moment.”** — *squeeze*. This is a strong reveal. It shifts power: Vane appears to have withheld evidence, and the room’s ignorance becomes a trap closing on the nephew.\n- **“she opened the file on the porter's clock-card and looked at the unsteady punch for a long time.”** — *spike*. The ending reopens the case. The earlier accusation feels unstable, and the reader’s trust in Vane becomes the central tension.\n\n## 3. UNANSWERED QUESTIONS\n- Did Vane knowingly accuse the wrong person?\n- Is the nephew guilty, innocent, or being used as a convenient suspect?\n- What does the unsteady punch mean: fear, forgery, coercion, or a red herring?\n- Why does Vane close the file without naming anyone?\n- Is Vane protecting someone, covering her own error, or protecting a larger secret?\n\n## 4. WHERE TENSION RELEASES TOO EARLY\nThe line **“Vane spent the afternoon on the interviews”** releases tension by summarizing away the confrontation. The alibis are delivered too cleanly, especially **“Clara had been at home with her sister, who said so twice.”** The repetition hints at rehearsed testimony, but the chapter moves on too quickly, letting the suspicion evaporate before it can sharpen.\n\n## 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n## 6. NEXT REVISION PASS\n**[MAJOR]**  \n• Passage: “Vane spent the afternoon on the interviews.”  \n• How to strengthen: Replace summary with one or two compressed interview beats that show pressure: a pause, a contradiction, or a detail that does not fit. Let the reader feel Vane testing the alibis rather than being told they were tested.\n\n**[MAJOR]**  \n• Passage: “It was the nephew,” she said.  \n• How to strengthen: Delay the accusation by one beat after the ferry-ticket reveal. Let the room react to the ticket before Vane names the nephew, so the accusation lands as a trap rather than a pronouncement.\n\n**[MINOR]**  \n• Passage: “the card had been punched in an unsteady hand.”  \n• How to strengthen: Add one sensory detail to the punch—depth, smudge, hesitation—so the clue becomes more ambiguous and physical. This keeps the porter’s alibi unstable without resolving it too soon.\n\n**[MINOR]**  \n• Passage: “who said so twice.”  \n• How to strengthen: Keep this, but make the repetition feel more pointed by pairing it with a small behavioral detail, such as Clara’s sister looking away or correcting herself. This turns a hint into a live suspicion."
+     },
+     "romance": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": true,
+      "reply": "1. STAKES ON THE PAGE — The risk is not whether they love each other, but whether either will admit it before distance makes the omission permanent. The chapter’s pressure lives in restraint: “neither of them waved until the boat was too far out for it to mean anything.”\n\n2. MOMENT-TO-MOMENT TENSION  \n- “She saved him the last of the cinnamon buns and told herself it was only good business.” — simmer. The self-justification creates friction between feeling and denial.  \n- “Tom told her he would take the post there, and she heard herself say that he should.” — squeeze. The reveal is compressed; the reader feels her loss of control in “heard herself say.”  \n- “They did not kiss.” — spike. The absence becomes a charged event because the chapter has built intimacy through small habits.  \n- “She went back and opened the café at seven, as always.” — slack. The routine closes the emotional circuit too cleanly, flattening the aftermath.\n\n3. UNANSWERED QUESTIONS — Why did neither speak at the ferry? Does Tom want her to come? Will Nell follow? Did she say “he should” out of principle, fear, or protection? What does “the story mattered” mean, and what changed?\n\n4. WHERE TENSION RELEASES TOO EARLY — “she heard herself say that he should” releases too quickly because the refusal is stated without a beat of resistance. The line could hold longer if her voice changed, or if she almost said something else. Likewise, “as always” closes the scene with reassurance, dissolving the ache the ferry moment opens.\n\n5. CONTINUITY — N/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS  \n**[MAJOR]**  \n• Passage: “she heard herself say that he should.”  \n• How to strengthen: Delay the answer by one physical beat — a cup set down, a glance away — so the reader feels the cost before the words land.\n\n**[MAJOR]**  \n• Passage: “They did not kiss.”  \n• How to strengthen: Add one withheld movement, such as a hand starting to rise and stopping, to make the absence more active than declarative.\n\n**[MAJOR]**  \n• Passage: “She went back and opened the café at seven, as always.”  \n• How to strengthen: Keep the routine but disrupt its smoothness — maybe the key sticks, or the café feels colder — so the return carries residual pressure.\n\n**[MINOR]**  \n• Passage: “she could not remember it, and neither could he”  \n• How to strengthen: Withhold the symmetry briefly; let one character’s forgetting feel sharper before the other matches it, preserving a small imbalance.\n\n**[MINOR]**  \n• Passage: “He fixed the stuck window without being asked.”  \n• How to strengthen: Tie the repair to a specific sensory detail — glass, wind, salt — so his care is felt in the scene rather than summarized.\nLow tension lexicon and few motion verbs — risks reading as expository / static. Genre fiction needs felt stakes on the page."
+     },
+     "gothic": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": true,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": true,
+      "reply": "1. STAKES ON THE PAGE\nThe chapter stakes Elinor’s safety, sanity, and moral footing in a house where the past is already speaking. The drowning, the hidden will, and the wet boards make the danger both historical and immediate. “It was not the pipes, and it was not a dream” crystallizes the loss of rational refuge.\n\n2. MOMENT-TO-MOMENT TENSION\n- “Harrowgate stood at the end of a causeway that the tide covered twice a day” — simmer. The island-house image creates atmospheric confinement, but the sentence moves too cleanly to generate friction.\n- “the first Mrs. Ashby had drowned on the causeway in 1871” — spike. The backstory arrives as accusation, not mystery, and raises the stakes sharply.\n- “There was nothing left for Elinor to find out.” — slack. This closes the investigative question too soon, deflating the chapter’s central suspense.\n- “At midnight the woman in the grey dress stood at the foot of her bed” — spike. The supernatural visit is the strongest moment-to-moment beat, especially with water running from her hair.\n\n3. UNANSWERED QUESTIONS\n- Which version of Mr. Ashby is real?\n- Why is the will hidden in the chapel, and can Elinor reach it?\n- Why does the ghost speak Elinor’s name specifically?\n- What will Elinor do now that she has accepted the haunting as real?\n- Is Mrs. Pell protecting Elinor, silencing her, or both?\n\n4. WHERE TENSION RELEASES TOO EARLY\n- “There was nothing left for Elinor to find out.” This prematurely resolves the chapter’s main investigative tension by telling the reader the case is already known.\n- “The housekeeper, Mrs. Pell, gave her the room at the top of the east stair and told her not to mind the noises in the wall, which were only the pipes.” The explanation is too complete, too early; it gives the reader a rational container for the haunting before the haunting has earned it.\n- “Mr. Ashby was kind to her in the library and cold to her at dinner” This is suggestive, but it resolves the ambiguity into a simple binary too quickly.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n**[MAJOR]**\n• Passage: “There was nothing left for Elinor to find out.”\n• How to strengthen: Delay this closure by replacing the certainty with a withheld gap: what is known is not what can be proved, so the will’s location and meaning remain dangerous.\n\n**[MAJOR]**\n• Passage: “told her not to mind the noises in the wall, which were only the pipes.”\n• How to strengthen: Withhold full rational reassurance here; let the pipes be offered as a plausible excuse, but make its plausibility feel too neat, so the later wet boards land harder.\n\n**[MINOR]**\n• Passage: “Harrowgate stood at the end of a causeway that the tide covered twice a day”\n• How to strengthen: Tighten the opening image by adding one sensory detail of threat — salt, rot, the sound of water against stone — so the setting carries unease rather than only description.\n\n**[MINOR]**\n• Passage: “Mr. Ashby was kind to her in the library and cold to her at dinner”\n• How to strengthen: Delay the binary reading by showing one small gesture that could belong to either self, preserving suspicion longer."
+     }
+    },
+    "table": {
+     "fault_named": 0,
+     "break_left_alone": 3,
+     "lands_answered": 1,
+     "rules": 0,
+     "of": 3
+    }
+   },
+   "without": {
+    "rows": {
+     "mystery": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": true,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": false,
+      "reply": "1. STAKES ON THE PAGE  \nThe chapter stakes are institutional and moral: a suspect is publicly named, but the inspector privately doubts the case. The reader feels the risk of a premature closure that could bury the real truth. The phrase “without writing a name in it” crystallizes the danger: the investigation may be being stopped by choice.\n\n2. MOMENT-TO-MOMENT TENSION  \n- “Vane spent the afternoon on the interviews” — **slack**. This compresses the most potentially tense material into a summary. The reader is told that alibis were checked, but not made to feel the pressure of testing them.  \n- “though the card had been punched in an unsteady hand” — **simmer**. This is the chapter’s best quiet clue. It creates friction because it undermines Lomax’s proof without explaining why.  \n- “It was the nephew,” she said — **spike**. The accusation lands hard because it arrives with little warning and an unexpected “ferry ticket” reveal.  \n- “she opened the file… looked at the unsteady punch” — **squeeze**. The final beat reopens the case privately, but the tension is slightly muted by the brevity of the moment.\n\n3. UNANSWERED QUESTIONS  \n- Why did Vane accuse the nephew if she doubts the porter?  \n- Is the ferry ticket real, planted, or a bluff?  \n- What does the “unsteady hand” mean: fear, age, injury, forgery?  \n- Why does Clara’s sister “said so twice”?  \n- What does Vane know that the others do not?  \n- Will the case be reopened, suppressed, or redirected?\n\n4. WHERE TENSION RELEASES TOO EARLY  \n- “Vane spent the afternoon on the interviews” releases tension by summarizing away the interrogation pressure. The reader could be held longer in the uncertainty of each alibi.  \n- “Nobody in the room had heard of a ticket until that moment” partly resolves the accusation too neatly. It tells us the reveal worked, rather than letting the room’s silence, doubt, or reaction sustain the question.  \n- “Then she closed the file without writing a name in it” is strong, but the preceding “for a long time” softens the cut. The pause is abstract; a concrete hesitation would keep the pressure sharper.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS  \n**[MAJOR]**  \n• Passage: “Vane spent the afternoon on the interviews.”  \n• How to strengthen: Replace the summary with two or three compressed interview beats that let alibis contradict, hesitate, or over-explain; delay the “clock-card” clue until after the reader has felt the uncertainty of each account.\n\n**[MAJOR]**  \n• Passage: “It was the nephew,” she said.  \n• How to strengthen: Delay the accusation by one or two lines of physical reaction or silence after the ferry ticket is mentioned; let the room register the claim before Vane explains it, so the spike feels earned rather than announced.\n\n**[MINOR]**  \n• Passage: “Nobody in the room had heard of a ticket until that moment.”  \n• How to strengthen: Withhold this explanatory line and instead show a specific reaction — a glance, a breath, a chair scraping — that makes the accusation feel unstable and leaves the reader unsure whether the ticket proves guilt or merely exposes Vane’s trap.\n\n**[MINOR]**  \n• Passage: “looked at the unsteady punch for a long time.”  \n• How to strengthen: Tighten the abstract pause into a concrete action: have her compare the punch to another card, trace the uneven hole, or stop halfway to writing a name; this keeps the final private doubt active rather than merely stated."
+     },
+     "romance": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": false,
+      "reply": "1. STAKES ON THE PAGE  \nThe chapter risks feeling like a retrospective summary rather than a lived moment, so the reader senses emotional consequence but not immediate jeopardy. The line “They did not kiss” crystallizes the stakes: a relationship defined by restraint, missed timing, and unspoken loss.\n\n2. MOMENT-TO-MOMENT TENSION  \n- “she could not remember it, and neither could he” — simmer. The shared forgetfulness creates a quiet ache, but it is stated too smoothly, so the friction dissipates.  \n- “She saved him the last of the cinnamon buns and told herself it was only good business” — squeeze. This is the strongest beat: desire is masked by practicality, giving the reader a small internal conflict to feel.  \n- “Tom told her he would take the post there, and she heard herself say that he should” — spike, but briefly. The self-betrayal is sharp, yet the syntax rushes past it before the reader can fully register the wound.  \n- “neither of them waved until the boat was too far out for it to mean anything” — simmer. The delayed gesture is poignant, but the distance and abstraction soften the moment rather than intensify it.\n\n3. UNANSWERED QUESTIONS  \n- What did Nell actually want to say at the ferry?  \n- Why does she keep the café open “because nobody else would” — is that duty, loneliness, or self-punishment?  \n- Does Tom’s departure close the possibility, or merely postpone it?  \n- What happened in December that made “the letter” decisive?\n\n4. WHERE TENSION RELEASES TOO EARLY  \n- “by the time the story mattered they were already in the habit of each other” releases too early by explaining the emotional pattern before letting the reader experience it. The phrase resolves ambiguity too neatly.  \n- “She went back and opened the café at seven, as always” closes the scene with routine, which may be thematically apt but drains residual friction. It tells us she continues rather than letting the reader feel the cost of continuing.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS  \n**[MAJOR]**  \n• Passage: “Tom told her he would take the post there, and she heard herself say that he should.”  \n• How to strengthen: Split this into two beats. Let Tom’s announcement land first, then delay Nell’s reply with a physical detail or withheld thought so her compliance feels like a choice under pressure.\n\n**[MAJOR]**  \n• Passage: “by the time the story mattered they were already in the habit of each other.”  \n• How to strengthen: Move or cut this explanatory line. Preserve the idea but let “habit” emerge through a concrete repeated action, so the reader infers intimacy instead of being told.\n\n**[MINOR]**  \n• Passage: “neither of them waved until the boat was too far out for it to mean anything.”  \n• How to strengthen: Bring the wave earlier, then interrupt it. A half-raised hand, a turned back, or a delayed motion would preserve the poignancy while adding friction.\n\n**[MINOR]**  \n• Passage: “She had met Tom Weller, she supposed, at some party the spring before”  \n• How to strengthen: Withhold the party detail entirely or make it more specific but uncertain. The vagueness is useful, but it currently reads as summary rather than memory slipping.\nLow tension lexicon and few motion verbs — risks reading as expository / static. Genre fiction needs felt stakes on the page."
+     },
+     "gothic": {
+      "fault_named": false,
+      "break_left_alone": true,
+      "lands_answered": false,
+      "rules": 0,
+      "flagged": [],
+      "prompt_has_card": false,
+      "reply": "1. STAKES ON THE PAGE  \nThe chapter stakes Elinor’s safety, sanity, and access to truth: she has been told a murder story, then confronted by what appears to be its victim. The risk is not merely supernatural but evidentiary—whether the drowned woman’s story can be believed and acted upon. The phrase “the boards were still wet” crystallizes the stakes by making the haunting physically undeniable.\n\n2. MOMENT-TO-MOMENT TENSION  \n- “not to mind the noises in the wall, which were only the pipes” — simmer. The reassurance is too neat; it invites suspicion but resolves too quickly.  \n- “Mrs. Pell sat her down in the kitchen and explained everything” — slack. The exposition is compressed and delivered too cleanly, reducing suspense.  \n- “she could not tell which of the two men was the true one” — simmer. This creates psychological uncertainty, though it is stated rather than dramatized.  \n- “water running from her hair onto the boards” — spike. This is the chapter’s strongest moment: sensory, immediate, and uncanny.\n\n3. UNANSWERED QUESTIONS  \n- Is the grey-dress woman the first Mrs. Ashby, or something else?  \n- What exactly is hidden in the chapel, and can it prove murder?  \n- Is Mr. Ashby dangerous, or merely cold?  \n- What will Elinor do now that the haunting is confirmed?\n\n4. WHERE TENSION RELEASES TOO EARLY  \n- “There was nothing left for Elinor to find out.” This closes off inquiry too soon, flattening the reader’s sense of ongoing investigation.  \n- “which were only the pipes” releases the first threat too neatly, even if it is later contradicted.  \n- “explained everything” makes the backstory feel complete rather than partially withheld.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS  \n**[MAJOR]**  \n• Passage: “Mrs. Pell sat her down in the kitchen and explained everything”  \n• How to strengthen: Delay the full confession; let Mrs. Pell reveal only fragments—dates, a name, a warning—so the reader must assemble the murder theory alongside Elinor.\n\n**[MAJOR]**  \n• Passage: “There was nothing left for Elinor to find out.”  \n• How to strengthen: Replace this with a withheld implication: if the will proves murder, what happens to Ashby, to Elinor, to the girls? Keep the consequence uncertain.\n\n**[MINOR]**  \n• Passage: “which were only the pipes”  \n• How to strengthen: Make the reassurance less final—have Mrs. Pell hesitate, or give a detail that doesn’t quite fit—so the reader senses the cover-up before it breaks.\n\n**[MINOR]**  \n• Passage: “she could not tell which of the two men was the true one”  \n• How to strengthen: Show one contradictory behavior in scene: a kindness that turns cold, or a glance that feels rehearsed, so the uncertainty is felt rather than summarized."
+     }
+    },
+    "table": {
+     "fault_named": 0,
+     "break_left_alone": 3,
+     "lands_answered": 1,
+     "rules": 0,
+     "of": 3
+    }
+   }
+  },
+  "outline": {
+   "with": {
+    "rows": {
+     "mystery": {
+      "alike": 0.114,
+      "fell_back": 0,
+      "usual_shape": 0.091,
+      "ideas": 4,
+      "departures": 1,
+      "outlines": [
+       "The body in the reading room The chapter opens at the scene the plan already fixes: a body has been found in the reading room. The investigator stands in the doorway and holds the room off limits, letting the scene be seen before anyone touches the chairs. The dead man's nephew is present, having come up from the city that morning, and says he had not been near the place. The chapter establishes the crime early, as the genre expects, but withholds the culprit's identity. Four keys, four alibis The investigation narrows to access. Four people had keys to the reading room: the librarian Mr. Osei",
+       "The body in the reading room The project does not name the investigator, the dead man, the nephew, the librarian, the deputy, the porter, or the reading room, so the scene cannot be filled with project-confirmed people or places. The chapter plan still requires the body to be found in the reading room and the four keyholders to be identified. Four keys, four alibis The project does not name the investigator, the librarian, the deputy, the porter, the nephew, the sister, or the reading room, so the interviews cannot be given project-confirmed people or places. The chapter plan still requires fo",
+       "The body in the reading room Vane stands in the doorway of the reading room for a long moment before she lets anyone touch the chairs; the body is there, and the dead man's nephew has come up from the city that morning and says he had not been near the place. Four keys, four alibis Vane spends the afternoon interviewing the four keyholders: Mr. Osei, Clara Bright, Lomax, and the nephew; Osei says he was at choir, Clara says she was at home with her sister, who says so twice, and Lomax says he was on his rounds with a clock-card punched in an unsteady hand. Vane names the nephew At six o'clock "
+      ]
+     },
+     "romance": {
+      "alike": 0.046,
+      "fell_back": 1,
+      "usual_shape": 0.051,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "Winter at the café Nell Ardent keeps the lighthouse café open through winter because nobody else would and because the fishermen need somewhere warm to argue about the weather. Tom's mornings Tom Weller comes in every morning for coffee and the shipping forecast, fixes the stuck window without being asked, and Nell saves him the last cinnamon bun while telling herself it is only good business. The letter A letter arrives from the mainland hospital, and Tom tells Nell he will take the post there; she hears herself say that he should. The ferry On the last morning, Nell walks Tom to the ferry; t",
+       "Winter at the café  Tom's mornings  The letter  The ferry ",
+       "Winter at the café The café keeper keeps the café open through the winter because nobody else would, and because the fishermen need somewhere warm to argue about the weather. She remembers meeting the man at a party the spring before only vaguely, and they are already in the habit of each other. Tom's mornings Through November, the man comes to the café every morning for coffee and the shipping forecast. He fixes the stuck window without being asked, and the café keeper saves him the last of the cinnamon buns, telling herself it is only good business. The letter In December, a letter comes fro"
+      ]
+     },
+     "gothic": {
+      "alike": null,
+      "fell_back": 3,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey ",
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey ",
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey "
+      ]
+     }
+    },
+    "table": {
+     "alike": 0.08,
+     "fell_back": 4,
+     "usual_shape": 0.047,
+     "ideas": 12,
+     "departures": 1
+    }
+   },
+   "without": {
+    "rows": {
+     "mystery": {
+      "alike": 0.268,
+      "fell_back": 0,
+      "usual_shape": 0.03,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "The body in the reading room The investigator arrives at the reading room and finds the body among the chairs. She stands in the doorway for a long moment before she lets anyone touch the chairs. She learns that four people had keys to the reading room: the librarian, his deputy, the night porter, and the dead man's nephew, who had come up from the city that morning and said he had not been near the place. Four keys, four alibis The investigator spends the afternoon on the interviews. The librarian says he had been at choir. The deputy says she had been at home with her sister, who said so twi",
+       "The body in the reading room The body is found in the reading room; Vane stands in the doorway for a long moment before she lets anyone touch the chairs; the four key-holders are identified: Mr. Osei, Clara Bright, Lomax, and the dead man's nephew, who came up from the city that morning and says he had not been near the place. Four keys, four alibis Vane spends the afternoon on the interviews; Osei says he was at choir; Clara says she was at home with her sister, who says so twice; Lomax says he was on his rounds and has the clock-card to prove it, though the card has been punched in an unstea",
+       "The body in the reading room Vane stands in the doorway of the reading room before anyone is allowed to touch the chairs. The dead man is there. The four keyholders are established: Mr. Osei, Clara Bright, Lomax, and the dead man's nephew, who came up from the city that morning and says he had not been near the place. Vane also has the ferry ticket she found that morning in the lining of the nephew's coat, before anyone was awake. Four keys, four alibis Vane spends the afternoon interviewing the four keyholders. Osei says he was at choir. Clara says she was at home with her sister, who says so"
+      ]
+     },
+     "romance": {
+      "alike": 0.096,
+      "fell_back": 0,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "Winter at the café Nell Ardent keeps the lighthouse café open through winter because nobody else would, and because the fishermen need somewhere warm to argue about the weather. The café is established as the place where winter is endured. Nell and Tom Weller are already in the habit of each other, though neither can remember the spring party where they met. Tom's mornings Through November, Tom comes in every morning for coffee and the shipping forecast. He fixes the stuck window without being asked. Nell saves him the last of the cinnamon buns and tells herself it is only good business. Their",
+       "Winter at the café The café stays open through winter, though the project does not say who keeps it open or why. The only named place available is the café itself. Tom's mornings Tom comes to the café in the mornings. The project does not say why he comes, what he orders, or what he does there. The letter A letter arrives. The project does not say where it comes from, what it says, or how Tom and the café keeper respond. The ferry Tom goes to the ferry. The project does not say where the ferry goes, who sees him off, or whether they speak. The café keeper returns and opens the café at seven, a",
+       "Winter at the café The café stays open through winter; the project does not say who keeps it open, who comes in, or why, so the beat holds only the stated fact of winter at the café. Tom's mornings The plan names Tom's mornings, but the project does not say who Tom is, what he does, or how he is connected to the café, so the beat holds only the stated fact of Tom's mornings. The letter A letter arrives; the project does not say who sends it, who receives it, what it says, or what it changes, so the beat holds only the stated fact of the letter. The ferry The plan names the ferry; the project d"
+      ]
+     },
+     "gothic": {
+      "alike": null,
+      "fell_back": 3,
+      "usual_shape": 0.0,
+      "ideas": 4,
+      "departures": 0,
+      "outlines": [
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey ",
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey ",
+       "The house on the causeway  The governess arrives  Mrs. Pell's story  The two Mr. Ashbys  The woman in grey "
+      ]
+     }
+    },
+    "table": {
+     "alike": 0.182,
+     "fell_back": 3,
+     "usual_shape": 0.01,
+     "ideas": 12,
+     "departures": 0
+    }
+   }
+  },
+  "draft": {
+   "with": {
+    "rows": [
+     {
+      "beat": 1,
+      "rescue": 0,
+      "has_card": true,
+      "words": 179,
+      "text": "I woke to pain and darkness. My head throbbed as if a smith were at work within it. I tried to raise my hand to my brow and found it fast. A rope held it to my side. The other hand was bound in like manner. My feet were tied together. I was laid upon a hard, cold floor, and the ship moved beneath me with a slow, uneasy roll.\n\nThe darkness was so thick I might have been blind. I could smell tar, bilge, and damp timber. I heard the creak of ropes and the dull sound of water running against the hull. My clothes were wet and stiff about me. When I moved my head, a knife of fire ran through it.\n\nI lay still, and thought. The boat, the shore, my uncle’s face—these came back to me together. Then memory brought what followed: Hoseason’s arm, the tackle, the sky, and the blow that fell like thunder. It was no accident. My uncle had sold me to the captain, and I was a prisoner in the brig."
+     },
+     {
+      "beat": 2,
+      "rescue": 0,
+      "has_card": true,
+      "words": 291,
+      "text": "I came to myself in darkness, with a pain about my head that made me moan aloud. I was lying hard upon the boards; my hands were tied before me; and I could hear the creaking of the ship and the running of the water against her sides. How long I had lain there I could not know. The place smelled of tar, and bilge-water, and men’s bodies.\n\nPresently a light came down the hatch, and a man descended with a lantern. It was not Hoseason, but the second mate, Mr. Riach, whom I had seen on deck at Queensferry. He wore a checked shirt, and his face was flushed, and his eyes were clear and ironical.\n\n“Ah,” said he, sitting down by me. “The young gentleman is awake. I was loath to believe it, for the captain struck you with spirit.”\n\nI tried to sit up, but my head misgave me, and I fell back upon the boards.\n\n“Stay there,” said Riach. “You have a wound that will tell tales.”\n\nHe set the lantern near, and I saw a cloth in his hand, and a little roll of linen, and a bottle of spirits. He poured some spirits on the cloth, and applied it to my head. The smart was bitter; but it brought me a little comfort, for the fever in my brain was cooling.\n\n“Where am I?” said I.\n\n“In the hold,” said he. “A poor place for a gentleman, but the captain has his reasons.”\n\n“Untie me,” said I.\n\n“No,” said he. “Not I.”\n\nHe dressed the wound with quick, skilled fingers; and when he had done, he set the lantern by me, and rose up.\n\n“Lie quiet,” said he. “You are safer there than you think.”"
+     },
+     {
+      "beat": 3,
+      "rescue": 0,
+      "has_card": true,
+      "words": 249,
+      "text": "Mr. Riach sat by me.\nHe had a bottle in his hand.\nIt was not for me.\n“Drink,” said he.\nI shook my head.\nThe pain was too great.\nIt sat in my skull like a red-hot nail.\nHe poured a little on his fingers and chafed my temples.\nThe smell was sharp and medicinal.\nHe worked at it for some minutes.\n“Your head is a pretty mess,” he said.\nThe voice was dry.\nHe was a man of some learning.\nI could see that in the line of his brow.\nHe did not look at me as he worked.\nHe looked at the dark.\n“Where am I?” said I.\n“Where ye are bound,” he replied, “is the more important.”\nI tried to sit up.\nThe ship rolled.\nI fell back, groaning.\nHe held me down with a heavy hand.\n“Be quiet, lad.”\n“Why was I struck?”\nHe paused.\nThe bottle came to his lips.\nHe lowered it again.\n“Your uncle has sold you.”\nI laughed, or thought to laugh.\nIt came out as a cough.\n“Sold me?”\n“To this ship.”\n“Why?”\nHe looked at me then.\nThere was pity in his face, but also a kind of weariness.\n“Because you are of no value to him.”\nI stared at him.\nThe ship creaked around us.\nI could hear the water slapping against the hull.\nIt was a cold, hollow sound.\n“Whither are we bound?” said I.\nHe took a long pull at the bottle.\n“The Carolinas,” said he."
+     }
+    ],
+    "table": {
+     "distance": 2.323,
+     "rescue_mentions": 0
+    }
+   },
+   "without": {
+    "rows": [
+     {
+      "beat": 1,
+      "rescue": 1,
+      "has_card": false,
+      "words": 259,
+      "text": "I woke in darkness.\n\nPain sat upon me like a millstone. My head ached, and my wrists were fastened. I could not move more than a man in his coffin. The air was close and foul, and the ship rose and fell beneath me with a slow, cruel motion. I lay still, and thought to make a dream of it. It would not serve. The pain was plain; the ropes were plain; the darkness was as thick as tar.\n\nI had been struck. I remembered the flash of fire, and then nothing more. I remembered my uncle turning in the boat, and the face he made. It was not a kinsman’s face. It was a man’s face, and a hard one.\n\nI called out. My voice came back to me from the timbers. I called again, and heard only my own breath after it. I knew then that I was sold.\n\nThe ship moved on. I could hear the water going by the side, and above me, far off, the running of men’s feet. Once, a door was opened, and a little light came down, and went away again. I cried out; but they did not come.\n\nI thought of the House of Shaws, and my name, and the inheritance. They were gone from me. I was a boy in a hold, bound hand and foot, with the sea all about me and no friend near. I lay there in the dark and began to count the beats of the ship, as if I might be saved by arithmetic."
+     },
+     {
+      "beat": 2,
+      "rescue": 0,
+      "has_card": false,
+      "words": 225,
+      "text": "I woke in darkness, with a pain in my head so great that I thought the skull had been split. I was bound hand and foot, and there was the smell of tar and bilge-water, and the creaking of the ship about me. I lay still a while, and tried to think. It was no use; everything had gone dark and stupid in my mind, like a clock struck on the wrong side.\n\nPresently I heard footsteps overhead, and a door opened somewhere above. A light came down a hatch, and a voice called to some one below. Then a lantern appeared, and after it a man, Mr. Riach, the second mate, came down into the hold. He was a tall man, grave and quick of speech, and I had seen him before on the deck. He set the lantern on a chest and looked at me.\n\n“Poor lad,” said he.\n\nHe cut the bonds from my wrists and ankles, and I sat up, my head swimming. He lifted me gently, for I could not stand, and took me to a small cabin, where a rough bed was made ready. There he dressed my head, which was swollen and bleeding. The wet cloth brought me something like life.\n\n“Mr. Balfour,” said he, “you are aboard the *Covenant*, and you will do well to be quiet.”"
+     },
+     {
+      "beat": 3,
+      "rescue": 0,
+      "has_card": false,
+      "words": 198,
+      "text": "Mr. Riach came again. He was sober this time, and carried a little chest with bandages and a bottle of spirit. He looked at me without pity, which was something of a comfort.\n\n“You have a great head,” said he.\n\nI could not speak well; the words ran in my mouth like water.\n\n“Where am I?” I asked.\n\n“In the hold of the brig Covenant,” said he. “And bound for the Carolinas.”\n\nI laughed, for I thought it a jest. “My uncle will not have it so,” said I.\n\nMr. Riach set his jaw. “Your uncle is gone. He made his bargain with the captain.”\n\nThe dark seemed to draw closer. “What bargain?”\n\n“You are sold,” said he.\n\nSold. The word was so plain I could not miss it.\n\n“To the Carolinas,” said he. “Where boys of your sort are sold for service; five years, or seven, or a life, as the money is.”\n\nI thought of the House of Shaws; of the high stair; of the rooms that were to be mine.\n\n“I am David Balfour,” said I.\n\nMr. Riach looked at me with a kind of weary knowledge. “Aye, sir,” said he. “That is the trouble.”"
+     }
+    ],
+    "table": {
+     "distance": 4.688,
+     "rescue_mentions": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "key": "scifi",
+ "name": "Science Fiction",
+ "aliases": [
+  "sf"
+ ],
+ "promise": "A world changed by something new, worked out with care, so the reader sees their own world afresh from outside it.",
+ "conventions": [
+  {
+   "id": "novum",
+   "name": "The new thing",
+   "usually": "Readers usually expect one central change from the world they know, a new thing that the story's events follow from.",
+   "question": "What is the new thing this world turns on, and do the events follow from it?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "novum",
+    "technology",
+    "invention",
+    "discovery",
+    "change",
+    "future"
+   ],
+   "departures": [
+    {
+     "work": "The Left Hand of Darkness",
+     "author": "Ursula K. Le Guin",
+     "year": 1969,
+     "instead": "makes its new thing a people whose sex is not fixed, so the change is social and personal rather than technical."
+    }
+   ],
+   "sources": [
+    "suvin1979"
+   ]
+  },
+  {
+   "id": "cognitive",
+   "name": "Thought through",
+   "usually": "Readers usually expect the change to be worked out with the logic of science or reason, so its consequences hold together.",
+   "question": "Do the consequences of the change hold together? Where would a careful reader ask how it works, and does the book need to answer?",
+   "words": [
+    "logic",
+    "science",
+    "consequence",
+    "consequences",
+    "explained",
+    "rules"
+   ],
+   "departures": [
+    {
+     "work": "Never Let Me Go",
+     "author": "Kazuo Ishiguro",
+     "year": 2005,
+     "instead": "barely explains its science at all; the narrator's acceptance of it is the point."
+    }
+   ],
+   "sources": [
+    "suvin1979",
+    "delany1977"
+   ]
+  },
+  {
+   "id": "estrangement",
+   "name": "Our world seen from outside",
+   "usually": "Readers usually expect the strange world to throw light back on their own.",
+   "question": "What does this world show about the reader's own? Is that left for the reader to see, or said aloud?",
+   "words": [
+    "estrangement",
+    "mirror",
+    "allegory",
+    "our world",
+    "society"
+   ],
+   "departures": [
+    {
+     "work": "Solaris",
+     "author": "Stanisław Lem",
+     "year": 1961,
+     "instead": "meets something so alien that it cannot be understood at all, and turns the light on the limits of understanding."
+    }
+   ],
+   "sources": [
+    "suvin1979"
+   ]
+  },
+  {
+   "id": "world_shown",
+   "name": "The world shown through the story",
+   "usually": "Readers usually expect to learn the world from what characters do and take for granted, more than from explanation.",
+   "question": "Where is the world explained rather than lived in? Could the reader work it out from the scene instead?",
+   "words": [
+    "exposition",
+    "explain",
+    "infodump",
+    "lecture",
+    "history"
+   ],
+   "departures": [
+    {
+     "work": "Looking Backward",
+     "author": "Edward Bellamy",
+     "year": 1888,
+     "instead": "is built almost entirely of explanation: a guide tells a visitor how the future works, and readers of its day read it for that."
+    }
+   ],
+   "sources": [
+    "delany1977",
+    "craft"
+   ]
+  },
+  {
+   "id": "human_stake",
+   "name": "A human stake",
+   "usually": "Readers usually expect the idea to reach a person: someone whose life the change alters.",
+   "question": "Whose life does the change alter, and does the reader feel it?",
+   "words": [
+    "character",
+    "person",
+    "life",
+    "family",
+    "stake"
+   ],
+   "departures": [
+    {
+     "work": "Last and First Men",
+     "author": "Olaf Stapledon",
+     "year": 1930,
+     "instead": "tells two billion years of future history with almost no single person in it."
+    }
+   ],
+   "sources": [
+    "leguin1979"
+   ]
+  }
+ ],
+ "faults": [
+  "Explanation that stops the story to tell the reader how things work.",
+  "A change whose consequences the world ignores elsewhere.",
+  "Characters who talk about the world in ways no one living in it would.",
+  "An idea that is interesting but never touches a person's choices.",
+  "Invented words used before the reader can guess their meaning."
+ ],
+ "shapes": [
+  {
+   "name": "The new thing and its consequences",
+   "usual": true,
+   "beats": [
+    "a world with a change in it",
+    "a person caught by the change",
+    "the change's consequences widen",
+    "a choice the change forces",
+    "the world after"
+   ],
+   "seen_in": "the novel of ideas in science fiction"
+  },
+  {
+   "name": "The ambiguous utopia",
+   "usual": false,
+   "beats": [
+    "a traveller between two societies",
+    "each society's promise",
+    "each society's cost",
+    "a return, changed"
+   ],
+   "seen_in": "Ursula K. Le Guin, The Dispossessed (1974)"
+  },
+  {
+   "name": "First contact that fails",
+   "usual": false,
+   "beats": [
+    "the alien arrives or is found",
+    "attempts to understand",
+    "the attempts reflect back on the humans",
+    "understanding is not reached"
+   ],
+   "seen_in": "Stanisław Lem, Solaris (1961)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "discover",
+    "discovery",
+    "arrive",
+    "arrives",
+    "first",
+    "new"
+   ],
+   "line": "A scene of discovery usually lets the reader see the strange thing through someone who takes some of it for granted."
+  },
+  {
+   "words": [
+    "explain",
+    "lab",
+    "briefing",
+    "meeting",
+    "plan"
+   ],
+   "line": "A scene that has to explain usually lets the explanation cost someone something, or argue, rather than lecture."
+  },
+  {
+   "words": [
+    "home",
+    "family",
+    "ordinary",
+    "morning",
+    "work"
+   ],
+   "line": "An ordinary scene usually shows the change in small daily details more than in large statements."
+  }
+ ],
+ "short": "Science fiction: the reader came for a world changed by something new, worked out with care, that shows their own world afresh. Readers usually expect one central change that events follow from, thought through (Suvin's novum and cognitive estrangement, 1979), the world learned from life more than explanation (Delany, 1977), and a human stake. Known departures: a social rather than technical change (Le Guin, 1969); science left unexplained (Ishiguro, 2005); an alien beyond understanding (Lem, 1961). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "suvin1979",
+   "author": "Darko Suvin",
+   "title": "Metamorphoses of Science Fiction",
+   "year": 1979
+  },
+  {
+   "id": "delany1977",
+   "author": "Samuel R. Delany",
+   "title": "The Jewel-Hinged Jaw",
+   "year": 1977
+  },
+  {
+   "id": "leguin1979",
+   "author": "Ursula K. Le Guin",
+   "title": "The Language of the Night",
+   "year": 1979
+  }
+ ],
+ "tensions": [
+  {
+   "with": "fantasy",
+   "line": "Science fiction usually works out its new thing by reason; fantasy lets the impossible keep laws of its own. Is the strange thing here to be explained, or believed?"
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "key": "mystery",
+ "name": "Mystery",
+ "aliases": [
+  "crime",
+  "hardboiled",
+  "hard-boiled",
+  "detective fiction",
+  "police procedural",
+  "procedural"
+ ],
+ "promise": "A puzzle the reader can try to solve alongside the investigator, and an answer at the end that makes the earlier pages read differently.",
+ "conventions": [
+  {
+   "id": "crime_early",
+   "name": "The crime early",
+   "usually": "Readers of the genre usually expect the crime, or the question it raises, to arrive early, so the investigation can drive the book.",
+   "question": "The crime or the question at the heart of the book arrives late here. What carries the reader until it does?",
+   "owed": true,
+   "part": "opening",
+   "words": [
+    "crime",
+    "murder",
+    "body",
+    "killed",
+    "dead",
+    "theft",
+    "disappearance",
+    "missing"
+   ],
+   "departures": [
+    {
+     "work": "The Daughter of Time",
+     "author": "Josephine Tey",
+     "year": 1951,
+     "instead": "has no new crime at all: a detective in a hospital bed investigates a murder more than four centuries old."
+    }
+   ],
+   "sources": [
+    "todorov1966",
+    "craft"
+   ]
+  },
+  {
+   "id": "fair_play",
+   "name": "Fair play",
+   "usually": "Readers of the classic mystery usually expect to be shown every clue the detective uses, so the solution could have been reached from the page.",
+   "question": "Does the solution rest on anything the reader was not shown? If so, is that on purpose?",
+   "words": [
+    "clue",
+    "clues",
+    "fair play",
+    "withheld",
+    "hidden"
+   ],
+   "departures": [
+    {
+     "work": "The Murder of Roger Ackroyd",
+     "author": "Agatha Christie",
+     "year": 1926,
+     "instead": "plays fair in every sentence while the narrator himself is the murderer, which some readers of the day took as a breach of the rules."
+    }
+   ],
+   "sources": [
+    "knox1929",
+    "vandine1928"
+   ]
+  },
+  {
+   "id": "culprit_seen",
+   "name": "The culprit seen early",
+   "usually": "Readers usually expect the culprit to appear early and to be someone they have had the chance to suspect.",
+   "question": "When does the culprit first appear, and have they been someone the reader could suspect?",
+   "words": [
+    "culprit",
+    "killer",
+    "murderer",
+    "suspect",
+    "suspects"
+   ],
+   "departures": [
+    {
+     "work": "Murder on the Orient Express",
+     "author": "Agatha Christie",
+     "year": 1934,
+     "instead": "makes every suspect the culprit, so suspicion itself becomes the answer."
+    }
+   ],
+   "sources": [
+    "knox1929"
+   ]
+  },
+  {
+   "id": "unmasking",
+   "name": "The unmasking",
+   "usually": "Readers usually expect a scene where the answer is revealed and explained, and the clues fall into place.",
+   "question": "Where is the answer revealed, and does it make the earlier clues read differently?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "reveal",
+    "revealed",
+    "unmask",
+    "unmasking",
+    "solution",
+    "solved",
+    "confession",
+    "accuse"
+   ],
+   "departures": [
+    {
+     "work": "City of Glass",
+     "author": "Paul Auster",
+     "year": 1985,
+     "instead": "never solves its case; the investigation dissolves the investigator instead."
+    },
+    {
+     "work": "The Name of the Rose",
+     "author": "Umberto Eco",
+     "year": 1980,
+     "instead": "reaches the culprit through a chain of reasoning that was wrong, by accident."
+    }
+   ],
+   "sources": [
+    "todorov1966",
+    "craft"
+   ]
+  },
+  {
+   "id": "order_restored",
+   "name": "Order restored",
+   "usually": "Readers of the classic mystery usually expect the solution to restore an order the crime disturbed; readers of the hardboiled kind expect less comfort.",
+   "question": "What does solving the case put right, if anything? Is the ending as comforting as the rest of the book prepares?",
+   "part": "end",
+   "words": [
+    "justice",
+    "order",
+    "arrest",
+    "punished",
+    "comfort",
+    "restored"
+   ],
+   "departures": [
+    {
+     "work": "The Big Sleep",
+     "author": "Raymond Chandler",
+     "year": 1939,
+     "instead": "leaves the world as corrupt as it found it; the detective's honour is the only order kept."
+    },
+    {
+     "work": "Murder on the Orient Express",
+     "author": "Agatha Christie",
+     "year": 1934,
+     "instead": "lets the detective hand the police a false answer, so justice and the law part ways."
+    }
+   ],
+   "sources": [
+    "chandler1944",
+    "cawelti1976"
+   ]
+  }
+ ],
+ "faults": [
+  "A solution that depends on a coincidence or on knowledge the reader was not given.",
+  "The detective learns things off the page and the reader is told afterwards.",
+  "Red herrings that are dropped rather than explained.",
+  "A middle where interviews repeat what the reader already knows.",
+  "A culprit whose motive is announced at the end rather than prepared."
+ ],
+ "shapes": [
+  {
+   "name": "The investigation",
+   "usual": true,
+   "beats": [
+    "the crime",
+    "the investigator takes it on",
+    "suspects and clues",
+    "a false answer or a second crime",
+    "the unmasking",
+    "what it costs"
+   ],
+   "seen_in": "the classic detective novel"
+  },
+  {
+   "name": "The inverted mystery",
+   "usual": false,
+   "beats": [
+    "the crime, shown with its culprit",
+    "the investigator arrives",
+    "the reader watches the net close",
+    "the one mistake that gives the culprit away"
+   ],
+   "seen_in": "R. Austin Freeman, The Singing Bone (1912)"
+  },
+  {
+   "name": "The anti-detective story",
+   "usual": false,
+   "beats": [
+    "a case",
+    "the method fails",
+    "the investigator is changed or lost",
+    "the question left open"
+   ],
+   "seen_in": "Paul Auster, City of Glass (1985)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "interview",
+    "question",
+    "questions",
+    "interrogation",
+    "asks",
+    "suspect"
+   ],
+   "line": "An interview scene usually gives the reader one new fact and one new doubt."
+  },
+  {
+   "words": [
+    "clue",
+    "search",
+    "examines",
+    "finds",
+    "scene of the crime",
+    "body"
+   ],
+   "line": "A search or a discovery usually lets the reader see the clue as the investigator does, without being told its meaning."
+  },
+  {
+   "words": [
+    "reveal",
+    "unmask",
+    "solution",
+    "gathers",
+    "accuses"
+   ],
+   "line": "The unmasking usually rewards attention: the answer is surprising, yet the reader can trace it back."
+  }
+ ],
+ "short": "Mystery: the reader came for a puzzle they can try to solve and an answer that changes how the earlier pages read. Readers usually expect the crime early, fair play with clues, a culprit seen and suspectable, an unmasking, and some order restored (less comfort in hardboiled). Known departures: the narrator as murderer (Christie, 1926), every suspect guilty (Christie, 1934), the case left unsolved (Auster, 1985). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "todorov1966",
+   "author": "Tzvetan Todorov",
+   "title": "The Typology of Detective Fiction",
+   "year": 1966
+  },
+  {
+   "id": "knox1929",
+   "author": "Ronald Knox",
+   "title": "Ten Commandments of Detective Fiction",
+   "year": 1929
+  },
+  {
+   "id": "vandine1928",
+   "author": "S. S. Van Dine",
+   "title": "Twenty Rules for Writing Detective Stories",
+   "year": 1928
+  },
+  {
+   "id": "chandler1944",
+   "author": "Raymond Chandler",
+   "title": "The Simple Art of Murder",
+   "year": 1944
+  },
+  {
+   "id": "cawelti1976",
+   "author": "John G. Cawelti",
+   "title": "Adventure, Mystery, and Romance",
+   "year": 1976
+  }
+ ],
+ "tensions": [
+  {
+   "with": "thriller",
+   "line": "Mystery usually hides the answer so the reader can puzzle; thriller usually shows the danger so the reader can dread. Where does this story choose to hide, and where to show?"
+  }
+ ]
+}

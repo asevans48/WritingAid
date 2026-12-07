@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-07",
+ "model": "critic",
+ "tier": "mid",
+ "most": 4,
+ "beats": [
+  {
+   "beat": 2,
+   "title": "Mr. Riach tends him",
+   "ready_at_turn": 4,
+   "change_read_as": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 2.3,
+     "read": true,
+     "question": "What does Riach's kindness do to the protagonist's situation or choices by the end of this beat, rather than just softening the moment?",
+     "ready": false,
+     "settled": "Mr. Riach tends the protagonist's head wound and speaks kindly to him.",
+     "reading": null
+    },
+    {
+     "turn": 1,
+     "seconds": 2.1,
+     "read": true,
+     "question": "Does Riach answer that question, or does his kindness become a way of withholding it?",
+     "ready": false,
+     "settled": "Riach tends the protagonist's head wound and speaks kindly; the protagonist wants to know where he is and who did this to him.",
+     "reading": null
+    },
+    {
+     "turn": 2,
+     "seconds": 3.3,
+     "read": true,
+     "question": "If Riach is kind because he feels guilty, what does that guilt cost him in this scene—what does he almost say, or do, that tells the protagonist he is complicit but not wholly cruel?",
+     "ready": false,
+     "settled": "Riach tends the protagonist's head wound. His kindness comes from guilt and drink, not from wanting to help him understand what happened. He speaks kindly but withholds information about where the protagonist is or who attacked him.",
+     "reading": null
+    },
+    {
+     "turn": 3,
+     "seconds": 2.7,
+     "read": true,
+     "question": "If Hoseason lets slip that he was sold, what does he want from the protagonist in that moment—amusement, warning, leverage, or something else?",
+     "ready": false,
+     "settled": "Riach does not tend him; Hoseason comes down instead, amused, and reveals that he was sold.",
+     "reading": {
+      "kind": "major",
+      "title": "Hoseason Amused by His Captive",
+      "description": "Hoseason comes down to the hold, amused, and lets slip that he was sold."
+     }
+    },
+    {
+     "turn": 4,
+     "seconds": 2.5,
+     "read": true,
+     "question": "",
+     "ready": true,
+     "settled": "Riach does not tend him; Hoseason comes down instead, amused, and lets slip that the protagonist was sold. The protagonist wants to know where he is and who did this to him.",
+     "reading": null
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "title": "Moved to the forecastle",
+   "ready_at_turn": 4,
+   "change_read_as": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 2.5,
+     "read": true,
+     "question": "What does Riach’s intervention cost him, and what does it reveal about his motives?",
+     "ready": false,
+     "settled": "Riach intervenes to have the protagonist moved from the hold to the forecastle, where he meets the crew and Ransome.",
+     "reading": null
+    },
+    {
+     "turn": 1,
+     "seconds": 2.6,
+     "read": true,
+     "question": "If the forecastle is worse than the hold, why should the reader feel Riach’s intervention as a relief or a victory rather than a trap?",
+     "ready": false,
+     "settled": "David is numb; the forecastle is worse than the hold, crowded and loud.",
+     "reading": {
+      "kind": "minor",
+      "title": "Moved to the forecastle",
+      "description": "Riach makes the captain move him forward; he meets the crew and Ransome. The forecastle is worse than the hold, crowded and loud."
+     }
+    },
+    {
+     "turn": 2,
+     "seconds": 2.5,
+     "read": true,
+     "question": "If Ransome shows David the brutality as normal, what does David want from him in this scene: protection, information, distance, or something else?",
+     "ready": false,
+     "settled": "David is numb. The forecastle is worse than the hold: crowded and loud. Ransome is a boy who boasts and shows David the brutality as if it were normal.",
+     "reading": null
+    },
+    {
+     "turn": 3,
+     "seconds": 3.3,
+     "read": true,
+     "question": "If David chooses the forecastle for escape, what does he have to give up or risk by asking Riach to make that happen, and what does Riach do with that request?",
+     "ready": false,
+     "settled": "David is numb; the forecastle is crowded and loud, worse than the hold; Ransome is a boastful boy who shows David the brutality as normal; David asks to go forward to be near the deck and a chance of escape.",
+     "reading": {
+      "kind": "major",
+      "title": "David asks to go forward",
+      "description": "David asks to be moved to the forecastle to be near the deck and a chance of escape; Riach makes the captain move him forward; he meets the crew and Ransome."
+     }
+    },
+    {
+     "turn": 4,
+     "seconds": 2.9,
+     "read": true,
+     "question": "",
+     "ready": true,
+     "settled": "David chooses the forecastle for escape; Riach makes the captain move him forward; the forecastle is crowded, loud, and worse than the hold; Ransome is a boasting boy who shows David the brutality as normal; this is the chapter's last beat.",
+     "reading": null
+    }
+   ]
+  }
+ ],
+ "steps": 10,
+ "steps_read": 10,
+ "questions": 8,
+ "ending_in_a_question_mark": 8,
+ "challenging": 4,
+ "changes_read_where_there_were_none": 1,
+ "seconds_a_step": 2.7
+}

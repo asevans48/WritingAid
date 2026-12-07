@@ -135,6 +135,9 @@ class ProseProfileWidget(QWidget):
         self.checks_row.set_project(project)                  # F.2
         self.length_row.set_project(project)                  # F.3
         self.voice_row.set_project(project)                   # G.13
+        line = getattr(getattr(self, "page", None), "genre_line", None)
+        if line is not None:                                  # A.49: the kind decides
+            line.refresh()
 
     def load_data(self, profile: ProseProfile):
         """Load prose profile data into the widget."""

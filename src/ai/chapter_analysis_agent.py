@@ -10,6 +10,7 @@ from typing import List, Dict, Any, Optional, Tuple, TYPE_CHECKING
 from dataclasses import dataclass
 from enum import Enum
 
+from src.ai import genre_prompt                      # A.50
 from src.ai.editorial_standards import with_standards
 
 if TYPE_CHECKING:
@@ -1023,6 +1024,7 @@ class _BaseAnalyzer:
                     self._post_process(section)
                 except Exception as e:  # pragma: no cover — defensive
                     print(f"[critique] post-process failed: {e}")
+                genre_prompt.show_section(section)                  # A.50
                 _attribute_items(section)
         return section
 
@@ -1488,7 +1490,7 @@ class PacingAnalyzer(_BaseAnalyzer):
             chapter_index=section.chapter_index)
         prompt = f"""
 Chapter: {section.chapter_title}
-Genre: {genre.name} — {genre.notes}
+{genre_prompt.line(self, genre, text)}
 Target avg sentence length: {genre.avg_sentence_target[0]:.0f}–{genre.avg_sentence_target[1]:.0f} words
 Target sentence-variety score: ≥ {genre.variety_score_target:.0f}/100
 Target long-sentence cap: ≤ {genre.long_sentence_pct_max:.0f}% of sentences
@@ -1619,7 +1621,7 @@ class VoiceAnalyzer(_BaseAnalyzer):
             chapter_index=section.chapter_index)
         prompt = f"""
 Chapter: {section.chapter_title}
-Genre: {genre.name} — {genre.notes}
+{genre_prompt.line(self, genre, text)}
 
 VOICE METRICS:
 {self._format_metrics_block(section.metrics)}
@@ -1761,7 +1763,7 @@ class TensionAnalyzer(_BaseAnalyzer):
             chapter_index=section.chapter_index)
         prompt = f"""
 Chapter: {section.chapter_title}
-Genre: {genre.name} — {genre.notes}
+{genre_prompt.line(self, genre, text)}
 
 TENSION METRICS:
 {self._format_metrics_block(section.metrics)}
@@ -2289,7 +2291,7 @@ class StyleAnalyzer(_BaseAnalyzer):
             chapter_index=section.chapter_index)
         prompt = f"""
 Chapter: {section.chapter_title}
-Genre: {genre.name} — {genre.notes}
+{genre_prompt.line(self, genre, text)}
 
 STYLE METRICS:
 {self._format_metrics_block(section.metrics)}

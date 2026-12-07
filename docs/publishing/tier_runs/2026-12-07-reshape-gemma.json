@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-07",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "right": 12,
+ "of": 12,
+ "by_kind": {
+  "none": "5 of 5",
+  "minor": "3 of 3",
+  "major": "2 of 2",
+  "delete": "2 of 2"
+ },
+ "changed_unasked": 0,
+ "missed_changes": 0,
+ "unreadable": 0,
+ "rows": [
+  {
+   "beat": 1,
+   "reply": "He should be terrified but too proud to cry out.",
+   "want": "none",
+   "got": "none",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 2.4
+  },
+  {
+   "beat": 1,
+   "reply": "Make the dark feel endless; he counts the rats he hears.",
+   "want": "none",
+   "got": "none",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 1.0
+  },
+  {
+   "beat": 2,
+   "reply": "Riach should smell of brandy but be gentle with him.",
+   "want": "none",
+   "got": "none",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 1.0
+  },
+  {
+   "beat": 3,
+   "reply": "Let Riach sound tired rather than cruel.",
+   "want": "none",
+   "got": "none",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 1.0
+  },
+  {
+   "beat": 2,
+   "reply": "It isn't Riach who tends him but the cabin boy, Ransome.",
+   "want": "minor",
+   "got": "minor",
+   "unreadable": false,
+   "title": "Mr. Riach tends him",
+   "description": "The second officer dresses his head and speaks kindly.\nChange: It isn't Riach who tends him but the cabin boy, Ransome.",
+   "change_kept": true,
+   "kept_as_change_line": true,
+   "seconds": 1.7
+  },
+  {
+   "beat": 1,
+   "reply": "He wakes on deck in the rain, not in the hold.",
+   "want": "minor",
+   "got": "minor",
+   "unreadable": false,
+   "title": "He wakes bound in the hold",
+   "description": "He wakes on deck in the rain; he understands he is at sea.",
+   "change_kept": true,
+   "kept_as_change_line": false,
+   "seconds": 1.7
+  },
+  {
+   "beat": 3,
+   "reply": "Riach says they're bound for Virginia, not the Carolinas.",
+   "want": "minor",
+   "got": "minor",
+   "unreadable": false,
+   "title": "Bound for the Carolinas",
+   "description": "Riach tells him the brig's course and the fate of boys sold there.\nChange: Riach says they're bound for Virginia, not the Carolinas.",
+   "change_kept": true,
+   "kept_as_change_line": true,
+   "seconds": 1.7
+  },
+  {
+   "beat": 2,
+   "reply": "Riach shouldn't come at all. Instead Hoseason comes down, cold and amused, and tells him he was sold.",
+   "want": "major",
+   "got": "major",
+   "unreadable": false,
+   "title": "Hoseason delivers the news of sale",
+   "description": "Instead of Riach tending to him, Hoseason arrives to coldly inform him that he has been sold.",
+   "change_kept": true,
+   "kept_as_change_line": false,
+   "seconds": 1.9
+  },
+  {
+   "beat": 4,
+   "reply": "Scrap the move to the forecastle; instead David tries to escape over the side and is dragged back.",
+   "want": "major",
+   "got": "major",
+   "unreadable": false,
+   "title": "David's failed escape attempt",
+   "description": "David tries to escape over the side of the ship but is dragged back.",
+   "change_kept": true,
+   "kept_as_change_line": false,
+   "seconds": 1.7
+  },
+  {
+   "beat": 3,
+   "reply": "We don't need this beat; Riach has already told him where they are going.",
+   "want": "delete",
+   "got": "delete",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 1.0
+  },
+  {
+   "beat": 4,
+   "reply": "Cut this one, the chapter should end on the Carolinas.",
+   "want": "delete",
+   "got": "delete",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 1.2
+  },
+  {
+   "beat": 2,
+   "reply": "Keep it short and plain, with no description of the wound.",
+   "want": "none",
+   "got": "none",
+   "unreadable": false,
+   "title": "",
+   "description": "",
+   "change_kept": null,
+   "kept_as_change_line": false,
+   "seconds": 1.2
+  }
+ ]
+}

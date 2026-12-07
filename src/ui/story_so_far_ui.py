@@ -126,6 +126,9 @@ def route(mw: Any, message: str, mode: str = "general") -> bool:
     """The call line in ``_handle_chat_message``. Never in Write mode."""
     if mode == "writer":
         return False
+    from src.ui import beat_draft_ui                   # 6 Dec: a beat's answer is the beat's
+    if beat_draft_ui.holds(mw, message):
+        return False
     try:
         from src.ui import draft_chat
         return route_host(draft_chat.WindowHost(mw), message)

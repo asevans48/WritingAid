@@ -212,6 +212,8 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
         from src.ai.editorial_standards import with_standards
         from src.ai import context_budget
         system = with_standards(SYSTEM, compact)
+        from src.ai import genre_prompt                      # A.50: no card, no change
+        system = genre_prompt.join(system, project, llm, compact, mark=False)
         start = 9000 if compact else 24000
         whole = chapter_digest.outline(digests, 10 ** 9)
 

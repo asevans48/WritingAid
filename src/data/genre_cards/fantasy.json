@@ -1,0 +1,265 @@
+{
+ "key": "fantasy",
+ "name": "Fantasy",
+ "aliases": [
+  "sword and sorcery",
+  "epic fantasy",
+  "high fantasy",
+  "urban fantasy",
+  "fairy tale",
+  "fairy-tale"
+ ],
+ "promise": "A world, or a part of ours, where the impossible is real and has its own consistency, and a story that could only happen there.",
+ "conventions": [
+  {
+   "id": "secondary_world",
+   "name": "A world with its own laws",
+   "usually": "Readers usually expect the impossible to follow rules of its own, so that inside the story it is believed.",
+   "question": "Does the magic, or the impossible thing, keep to its own laws? Where might a reader stop believing?",
+   "words": [
+    "magic",
+    "rules",
+    "laws",
+    "world",
+    "system",
+    "secondary world"
+   ],
+   "departures": [
+    {
+     "work": "Jonathan Strange & Mr Norrell",
+     "author": "Susanna Clarke",
+     "year": 2004,
+     "instead": "keeps its magic half-understood even by its magicians, and documents it in footnotes like a history."
+    }
+   ],
+   "sources": [
+    "tolkien1947"
+   ]
+  },
+  {
+   "id": "entry",
+   "name": "How the reader enters",
+   "usually": "Readers usually expect a clear way in: a character who crosses into the strange, or a world presented as already whole, or the strange breaking into the ordinary.",
+   "question": "How does the reader enter the fantastic here: through a newcomer, from inside, or by intrusion? Is the telling consistent with that way in?",
+   "part": "opening",
+   "words": [
+    "portal",
+    "door",
+    "newcomer",
+    "intrusion",
+    "arrives",
+    "enters"
+   ],
+   "departures": [
+    {
+     "work": "Perdido Street Station",
+     "author": "China Miéville",
+     "year": 2000,
+     "instead": "drops the reader into a dense city with no guide and no explanation, the immersive way taken to its edge."
+    }
+   ],
+   "sources": [
+    "mendlesohn2008"
+   ]
+  },
+  {
+   "id": "wrongness",
+   "name": "Something wrong in the world",
+   "usually": "Readers usually expect a wrongness or a thinning in the world that the story sets out to heal or to face.",
+   "question": "What is wrong in this world, and does the story move toward healing it, or toward an honest failure to?",
+   "words": [
+    "wrong",
+    "darkness",
+    "curse",
+    "blight",
+    "fading",
+    "evil"
+   ],
+   "departures": [
+    {
+     "work": "Tehanu",
+     "author": "Ursula K. Le Guin",
+     "year": 1990,
+     "instead": "returns to its own earlier world to question the heroic magic that healed it."
+    }
+   ],
+   "sources": [
+    "clute1997"
+   ]
+  },
+  {
+   "id": "quest",
+   "name": "A journey or a task",
+   "usually": "Readers of epic fantasy usually expect a journey or task that grows in scale, often with companions.",
+   "question": "What is the task, and does its scale grow? If there is no quest, what drives the book instead?",
+   "words": [
+    "quest",
+    "journey",
+    "task",
+    "companions",
+    "mission",
+    "road"
+   ],
+   "departures": [
+    {
+     "work": "The Buried Giant",
+     "author": "Kazuo Ishiguro",
+     "year": 2015,
+     "instead": "sends an old couple on a quest through a mist of forgetting, where the danger is remembering."
+    },
+    {
+     "work": "A Game of Thrones",
+     "author": "George R. R. Martin",
+     "year": 1996,
+     "instead": "kills the character who seems to be its hero, and lets no single quest hold the book."
+    }
+   ],
+   "sources": [
+    "campbell1949",
+    "craft"
+   ]
+  },
+  {
+   "id": "consolation",
+   "name": "The sudden turn",
+   "usually": "Readers usually expect, after the worst, a turn toward good that the story has earned, without denying the loss along the way.",
+   "question": "Is there a turn toward good at the end? Is it earned, or does it cancel the losses the reader has felt?",
+   "owed": true,
+   "part": "end",
+   "words": [
+    "eucatastrophe",
+    "victory",
+    "turn",
+    "saved",
+    "healing",
+    "consolation"
+   ],
+   "departures": [
+    {
+     "work": "The Blade Itself",
+     "author": "Joe Abercrombie",
+     "year": 2006,
+     "instead": "and its sequels deny the turn: the victories are bought by worse men, and the reader is left with the cost."
+    }
+   ],
+   "sources": [
+    "tolkien1947"
+   ]
+  }
+ ],
+ "faults": [
+  "Magic that solves the problem it was never shown able to solve.",
+  "Many invented names before the reader has a reason to remember them.",
+  "History told in blocks before the story begins to move.",
+  "A chosen hero whose choices do not matter.",
+  "A world whose people think and talk like the reader's neighbours."
+ ],
+ "shapes": [
+  {
+   "name": "The quest",
+   "usual": true,
+   "beats": [
+    "the world and its wrongness",
+    "a call, refused or answered",
+    "companions and the road",
+    "a loss",
+    "the greatest ordeal",
+    "the turn",
+    "return, changed"
+   ],
+   "seen_in": "Joseph Campbell's monomyth and the epic fantasy it shaped"
+  },
+  {
+   "name": "The intrusion",
+   "usual": false,
+   "beats": [
+    "the ordinary world",
+    "the impossible breaks in",
+    "it is denied, then known",
+    "it is fought, bargained with or accepted"
+   ],
+   "seen_in": "Farah Mendlesohn's intrusion fantasy"
+  },
+  {
+   "name": "The fantasy of manners",
+   "usual": false,
+   "beats": [
+    "a society with magic in it",
+    "a rivalry or a duty",
+    "politics and rank",
+    "a choice between loyalty and self"
+   ],
+   "seen_in": "Susanna Clarke, Jonathan Strange & Mr Norrell (2004)"
+  }
+ ],
+ "register": [
+  {
+   "words": [
+    "magic",
+    "spell",
+    "power",
+    "casts"
+   ],
+   "line": "A scene of magic usually shows its cost or its limit as well as its wonder."
+  },
+  {
+   "words": [
+    "arrive",
+    "arrives",
+    "city",
+    "first",
+    "new",
+    "enter"
+   ],
+   "line": "Entering a new place usually gives the reader a few telling particulars rather than a survey."
+  },
+  {
+   "words": [
+    "battle",
+    "fight",
+    "war",
+    "army"
+   ],
+   "line": "A battle usually stays with what one person can see and lose."
+  }
+ ],
+ "short": "Fantasy: the reader came for an impossible world with its own consistency, and a story that could only happen there. Readers usually expect magic that keeps its own laws (Tolkien, 1947), a clear way in (Mendlesohn's portal, immersive and intrusion fantasies, 2008), a wrongness to heal (Clute, 1997), often a quest, and an earned turn toward good. Known departures: magic left half-understood (Clarke, 2004); the hero killed (Martin, 1996); no consoling turn (Abercrombie, 2006). Ask, do not enforce.",
+ "sources": [
+  {
+   "id": "tolkien1947",
+   "author": "J. R. R. Tolkien",
+   "title": "On Fairy-Stories",
+   "year": 1947
+  },
+  {
+   "id": "mendlesohn2008",
+   "author": "Farah Mendlesohn",
+   "title": "Rhetorics of Fantasy",
+   "year": 2008
+  },
+  {
+   "id": "clute1997",
+   "author": "John Clute and John Grant",
+   "title": "The Encyclopedia of Fantasy",
+   "year": 1997
+  },
+  {
+   "id": "attebery1992",
+   "author": "Brian Attebery",
+   "title": "Strategies of Fantasy",
+   "year": 1992
+  },
+  {
+   "id": "campbell1949",
+   "author": "Joseph Campbell",
+   "title": "The Hero with a Thousand Faces",
+   "year": 1949
+  }
+ ],
+ "tensions": [
+  {
+   "with": "scifi",
+   "line": "Fantasy lets the impossible keep laws of its own; science fiction usually works its new thing out by reason. Is the strange thing here to be believed, or explained?"
+  }
+ ]
+}
