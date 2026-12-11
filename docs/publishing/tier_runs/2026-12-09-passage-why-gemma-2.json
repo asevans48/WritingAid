@@ -1,0 +1,813 @@
+{
+ "date": "2026-12-09",
+ "finding": {
+  "constants": {
+   "MARGIN": 1.35,
+   "LEAST_SCORE": 3.0,
+   "LEAST_TERMS": 2
+  },
+  "by_kind": {
+   "selection": {
+    "right": 10
+   },
+   "quote": {
+    "right": 10
+   },
+   "place": {
+    "right": 10
+   },
+   "description": {
+    "right": 8,
+    "asked_wrong": 2
+   }
+  },
+  "wrong": [],
+  "not_right": [
+   {
+    "id": "d2",
+    "kind": "description",
+    "message": "rework the part where the cabin-boy sings at the door",
+    "out": "asked_wrong",
+    "how": "described",
+    "label": "the place you described",
+    "why": "more than one place fits",
+    "choices": [
+     "paragraphs 6 to 7",
+     "paragraphs 24 to 26",
+     "paragraph 19"
+    ]
+   },
+   {
+    "id": "d8",
+    "kind": "description",
+    "message": "tighten the part where my uncle gives me the letter from Hoseason",
+    "out": "asked_wrong",
+    "how": "described",
+    "label": "the place you described",
+    "why": "more than one place fits",
+    "choices": [
+     "paragraph 15",
+     "paragraph 22",
+     "paragraphs 28 to 29"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "id": "s1",
+    "kind": "selection",
+    "message": "tighten this",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s2",
+    "kind": "selection",
+    "message": "rephrase it",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s3",
+    "kind": "selection",
+    "message": "make this plainer",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s4",
+    "kind": "selection",
+    "message": "say it another way",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s5",
+    "kind": "selection",
+    "message": "cut the adverbs here",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s6",
+    "kind": "selection",
+    "message": "shorter, please",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s7",
+    "kind": "selection",
+    "message": "rephrase this",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s8",
+    "kind": "selection",
+    "message": "is this working?",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s9",
+    "kind": "selection",
+    "message": "tighten this",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "s10",
+    "kind": "selection",
+    "message": "make it sharper",
+    "out": "right",
+    "how": "selection",
+    "label": "your selection",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q1",
+    "kind": "quote",
+    "message": "tighten “a bitter wintry wind out of the north-west”",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 1",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q2",
+    "kind": "quote",
+    "message": "rephrase \"I sat there nursing my knee and smiling at the fire\"",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 3",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q3",
+    "kind": "quote",
+    "message": "fix ‘what   CHEER, mate?’",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 8",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q4",
+    "kind": "quote",
+    "message": "revise “he showed me a great case-knife”",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 31",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q5",
+    "kind": "quote",
+    "message": "make “the grass is all white with daisies” past tense",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 27",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q6",
+    "kind": "quote",
+    "message": "cut “and suddenly a wave of dread washed over me”",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 24",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q7",
+    "kind": "quote",
+    "message": "smooth out “He seemed to waken from a dream”",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 42",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q8",
+    "kind": "quote",
+    "message": "rework \"the neighbourhood of the inn looked pretty lonely\"",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 40",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q9",
+    "kind": "quote",
+    "message": "rephrase “He was a fine man, too”",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 35",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "q10",
+    "kind": "quote",
+    "message": "tighten “It was a cabin-boy from a ship, Ransome by name”",
+    "out": "right",
+    "how": "quote",
+    "label": "paragraph 7",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p1",
+    "kind": "place",
+    "message": "make this paragraph tighter",
+    "out": "right",
+    "how": "place",
+    "label": "paragraph 24",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p2",
+    "kind": "place",
+    "message": "tighten paragraph 4",
+    "out": "right",
+    "how": "place",
+    "label": "paragraph 4",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p3",
+    "kind": "place",
+    "message": "fix the first paragraph",
+    "out": "right",
+    "how": "place",
+    "label": "paragraph 1",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p4",
+    "kind": "place",
+    "message": "rework the ending",
+    "out": "right",
+    "how": "place",
+    "label": "the ending",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p5",
+    "kind": "place",
+    "message": "look at the opening",
+    "out": "right",
+    "how": "place",
+    "label": "the opening",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p6",
+    "kind": "place",
+    "message": "the last paragraph drags",
+    "out": "right",
+    "how": "place",
+    "label": "the last paragraph (paragraph 44)",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p7",
+    "kind": "place",
+    "message": "make the dialogue here sharper",
+    "out": "right",
+    "how": "place",
+    "label": "the dialogue here",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p8",
+    "kind": "place",
+    "message": "paragraph 29 is slow",
+    "out": "right",
+    "how": "place",
+    "label": "paragraph 29",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p9",
+    "kind": "place",
+    "message": "rephrase this",
+    "out": "right",
+    "how": "place",
+    "label": "paragraph 32",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "p10",
+    "kind": "place",
+    "message": "this paragraph is too long",
+    "out": "right",
+    "how": "place",
+    "label": "paragraph 38",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d1",
+    "kind": "description",
+    "message": "tighten where my uncle buckles on the rusty cutlass",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 26",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d2",
+    "kind": "description",
+    "message": "rework the part where the cabin-boy sings at the door",
+    "out": "asked_wrong",
+    "how": "described",
+    "label": "the place you described",
+    "why": "more than one place fits",
+    "choices": [
+     "paragraphs 6 to 7",
+     "paragraphs 24 to 26",
+     "paragraph 19"
+    ]
+   },
+   {
+    "id": "d3",
+    "kind": "description",
+    "message": "make the bit where he shows me the wound on his leg sharper",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 29",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d4",
+    "kind": "description",
+    "message": "tighten where the boy shows me the case-knife he stole",
+    "out": "right",
+    "how": "described",
+    "label": "paragraphs 29 to 31",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d5",
+    "kind": "description",
+    "message": "rework where we look down on the Ferry and the Hope from the top of the hill",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 39",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d6",
+    "kind": "description",
+    "message": "sharpen where I tell my uncle nothing will bring me on board the Covenant",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 41",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d7",
+    "kind": "description",
+    "message": "tighten where I set my prisoner at liberty before breakfast",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 4",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d8",
+    "kind": "description",
+    "message": "tighten the part where my uncle gives me the letter from Hoseason",
+    "out": "asked_wrong",
+    "how": "described",
+    "label": "the place you described",
+    "why": "more than one place fits",
+    "choices": [
+     "paragraph 15",
+     "paragraph 22",
+     "paragraphs 28 to 29"
+    ]
+   },
+   {
+    "id": "d9",
+    "kind": "description",
+    "message": "rework the part about the warlock of Essendean and his mirror",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 3",
+    "why": "",
+    "choices": []
+   },
+   {
+    "id": "d10",
+    "kind": "description",
+    "message": "make the paragraph where the skiff lies beside the pier with seamen sleeping plainer",
+    "out": "right",
+    "how": "described",
+    "label": "paragraph 40",
+    "why": "",
+    "choices": []
+   }
+  ]
+ },
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "kinds": {
+  "table": {
+   "rephrase": {
+    "passages": 10,
+    "offered": 24,
+    "with_none": 0,
+    "left_out": {
+     "flow or other": 2,
+     "tense or person": 1,
+     "order": 2,
+     "names": 1
+    },
+    "hands_off_broken": 0,
+    "with_reason": 24,
+    "why_left_in": 0,
+    "distance_before": 0.55,
+    "distance_after_mean": 0.546,
+    "near_original": [
+     0.794,
+     0.592
+    ],
+    "named": null,
+    "seconds_mean": 10.5
+   }
+  },
+  "rows": [
+   {
+    "what": "planted",
+    "paragraph": 1,
+    "fault": "restates",
+    "kind": "rephrase",
+    "offered": 2,
+    "requests": 1,
+    "left_out": {
+     "flow or other": 1
+    },
+    "left_reasons": [
+     "The passage's start says again what the text before it says."
+    ],
+    "why": "",
+    "refused": "",
+    "seconds": 11.7,
+    "hands_off_broken": 0,
+    "with_reason": 2,
+    "reasons": [
+     "I made the prose plainer and more direct, shortening the sentences to match the writer's average word count while maintaining the core facts.",
+     "I used a more rhythmic, slightly more formal structure to reflect the \"grave\" tone while tightening the sentence-endings to end on short, punchy statements."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.535
+    ],
+    "near_original": [
+     0.721,
+     0.607
+    ],
+    "first": "I sat by the fire, thinking of my position. There was much to consider, and I turned it over and over. But I was young and spirited, and like most lads of the country, I had a great opinion of my shrewdness. I had come to his door as a beggar and a child; he had met me with treachery. It would be a fine thing to take the upper hand and drive him like a herd of sheep."
+   },
+   {
+    "what": "planted",
+    "paragraph": 3,
+    "fault": "adverbs",
+    "kind": "rephrase",
+    "offered": 2,
+    "requests": 1,
+    "left_out": {
+     "flow or other": 1
+    },
+    "left_reasons": [
+     "“nothing” is echoed across the join."
+    ],
+    "why": "",
+    "refused": "",
+    "seconds": 8.3,
+    "hands_off_broken": 0,
+    "with_reason": 2,
+    "reasons": [
+     "I used \"puffed with conceit\" to replace the clunky \"all very swollen\" and tightened the sentence structures to reflect the writer's preferred brevity.",
+     "I removed the adverb \"happily\" and the wordy \"Presently\" to tighten the prose, while maintaining the contrast between the boy's pride and the prisoner's civility."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.587
+    ],
+    "near_original": [
+     0.889,
+     0.404
+    ],
+    "first": "I went upstairs, puffed with conceit, and set my prisoner free. He gave me a civil good-morning; I gave him the same, smiling from my position of strength. We sat to breakfast as though it were any other morning."
+   },
+   {
+    "what": "planted",
+    "paragraph": 6,
+    "fault": "summary",
+    "kind": "rephrase",
+    "offered": 3,
+    "requests": 1,
+    "left_out": {},
+    "left_reasons": [],
+    "why": "",
+    "refused": "",
+    "seconds": 8.1,
+    "hands_off_broken": 0,
+    "with_reason": 3,
+    "reasons": [
+     "I tightened the phrasing to better match the writer's average sentence length and used a semicolon to reflect the writer's preferred punctuation.",
+     "I used the word \"bade\" to match the period's diction and shortened the final clause to adhere to the writer's preference for shorter sentence endings.",
+     "I removed the unnecessary \"it was\" to make the sentence subject-driven and tightened the description of the boy's mood to match the \"plain and vivid\" instruction."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.551
+    ],
+    "near_original": [
+     0.235,
+     0.23
+    ],
+    "first": "I told my uncle to sit where he was, and I went to open the door. A cabin-boy from a ship, one Ransome by name, stood there. He was cold but cheerful; he danced a little on the step, seeming both happy and sad at once."
+   },
+   {
+    "what": "planted",
+    "paragraph": 12,
+    "fault": "dialogue_tags",
+    "kind": "rephrase",
+    "offered": 2,
+    "requests": 1,
+    "left_out": {
+     "tense or person": 1
+    },
+    "left_reasons": [
+     "switches the narration to third person"
+    ],
+    "why": "",
+    "refused": "",
+    "seconds": 9.4,
+    "hands_off_broken": 0,
+    "with_reason": 2,
+    "reasons": [
+     "I tightened the dialogue by removing redundant adverbs like \"desperately\" and \"plaintively,\" letting the words alone convey the boy's character.",
+     "I smoothed the rhythm by removing \"fearfully\" and \"proudly\" to match the writer's plain, matter-of-fact tone."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.543
+    ],
+    "near_original": [
+     0.745,
+     0.63
+    ],
+    "first": "“Stay, brother!” he cried. “Have you no fun in you?” he asked. “Or do you want me thrashed?” he added. “I have brought a letter from old Heasyoasy to Mr. Belflower,” he announced, showing me the paper. “And I say, mate,” he whispered, “I am mortal hungry.”"
+   },
+   {
+    "what": "planted",
+    "paragraph": 23,
+    "fault": "stock_phrase",
+    "kind": "rephrase",
+    "offered": 3,
+    "requests": 1,
+    "left_out": {},
+    "left_reasons": [],
+    "why": "",
+    "refused": "",
+    "seconds": 14.5,
+    "hands_off_broken": 0,
+    "with_reason": 3,
+    "reasons": [
+     "I removed the forbidden phrases \"suddenly\" and \"a wave of\" to match the instruction, and tightened the sentence structure to suit the writer's preferred length and rhythm.",
+     "This version uses longer, more connected clauses to create a smoother flow while avoiding the prohibited stock phrases.",
+     "This version employs a plainer, more direct diction to reflect the \"grave\" tone requested, while maintaining the specific imagery of the firth and the hills."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.499
+    ],
+    "near_original": [
+     0.96,
+     0.745
+    ],
+    "first": "I stood awhile and thought. A great dread came upon me. I was going to a place of shipping, which was doubtless full of folk, and where my uncle durst attempt no violence; even the company of the cabin-boy offered me some protection. Once there, I believed I could force the visit to the lawyer, even if my uncle were now insincere. And, in the bottom of my heart, I wished to see the sea and the ships. I had lived all my life in the inland hills; but just two days before I had seen the firth, lying like a blue floor with the sailed ships moving upon it, no bigger than toys. One thing with anothe"
+   },
+   {
+    "what": "planted",
+    "paragraph": 26,
+    "fault": "tense",
+    "kind": "rephrase",
+    "offered": 3,
+    "requests": 1,
+    "left_out": {},
+    "left_reasons": [],
+    "why": "",
+    "refused": "",
+    "seconds": 7.6,
+    "hands_off_broken": 0,
+    "with_reason": 3,
+    "reasons": [
+     "I tightened the prose by removing unnecessary clauses and used the writer's preferred sentence structure to mirror the cold.",
+     "I smoothed the transition between the season and the physical sensation to better reflect the \"bitter\" feeling of the walk.",
+     "I made the comparison between the blossoms and the frost tighter and more direct."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.515
+    ],
+    "near_original": [
+     0.93,
+     0.712
+    ],
+    "first": "The north-west wind blew nearly in our faces as we went. It was June; the grass was white with daisies and the trees with blossom. But by our blue nails and our aching wrists, one might have thought it was winter and the whiteness a December frost."
+   },
+   {
+    "what": "planted",
+    "paragraph": 28,
+    "fault": "repeated_word",
+    "kind": "rephrase",
+    "offered": 3,
+    "requests": 1,
+    "left_out": {},
+    "left_reasons": [],
+    "why": "",
+    "refused": "",
+    "seconds": 17.7,
+    "hands_off_broken": 0,
+    "with_reason": 3,
+    "reasons": [
+     "I tightened the phrasing to match the writer's average sentence length and removed the repetitive \"great\" to better reflect the dry, plain tone.",
+     "I varied the sentence structures to avoid the \"great\" repetition and used a semicolon to reflect the writer's preference for joining related thoughts.",
+     "I smoothed the transitions between his admiration and the reality of the wound to make the shift in tone more impactful."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.552
+    ],
+    "near_original": [
+     0.966,
+     0.691
+    ],
+    "first": "I asked him of the brig, which he swore was the finest ship to ever sail, and of Captain Hoseason, a man he praised with much noise. Heasyoasy, as he still named the skipper, was a great man by his account; he minded nothing in heaven or earth. It was said he would crack on all sail into the day of judgment; he was rough, fierce, and brutal. My poor cabin-boy had learned to admire such things as greatness. He admitted but one flaw in his idol. “He ain’t no great seaman,” he said. “That’s Mr. Shuan that navigates the brig; he’s the finest seaman in the trade, only for drink; and I tell you I be"
+   },
+   {
+    "what": "planted",
+    "paragraph": 31,
+    "fault": "fact",
+    "kind": "rephrase",
+    "offered": 3,
+    "requests": 1,
+    "left_out": {},
+    "left_reasons": [],
+    "why": "",
+    "refused": "",
+    "seconds": 7.7,
+    "hands_off_broken": 0,
+    "with_reason": 3,
+    "reasons": [
+     "This version uses two sentences to create a punchier rhythm, following the writer's tendency toward shorter, direct statements.",
+     "This version employs more characteristic diction (\"a great pity\", \"naught but\") to match the period voice while tightening the phrasing of the original passage.",
+     "This version tightens the sentence by removing the unnecessary \"in this wide world\" and uses a semicolon to connect the two related thoughts, matching the writer's preference for longer, measured sentences."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.556
+    ],
+    "near_original": [
+     0.909,
+     0.716
+    ],
+    "first": "I never felt such pity as I felt for that half-witted creature. I was only fourteen, but it began to come over me that the brig _Covenant_ was little more than a hell upon the seas."
+   },
+   {
+    "what": "clean",
+    "paragraph": 0,
+    "fault": "",
+    "kind": "rephrase",
+    "offered": 1,
+    "requests": 1,
+    "left_out": {
+     "order": 2
+    },
+    "left_reasons": [
+     "reverses the order of events: “I went to the side of the burn” now happens before “the sun could peep or the stars vanished”",
+     "reverses the order of events: “I made my way to the burn for a plunge in a deep,…” now happens before “the sun rose or the last stars vanished”"
+    ],
+    "why": "",
+    "refused": "",
+    "seconds": 8.9,
+    "hands_off_broken": 0,
+    "with_reason": 1,
+    "reasons": [
+     "This version uses plainer, more direct verbs to tighten the sequence of events."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.568
+    ],
+    "first": "Much rain fell in the night; and the next morning there blew a bitter wintry wind out of the north-west, driving scattered clouds. Before the sun had peeped or the stars had vanished, I went to the burn and plunged into a deep, whirling pool. I sat down once more beside the fire, replenished it, and began to think on my position."
+   },
+   {
+    "what": "clean",
+    "paragraph": 2,
+    "fault": "",
+    "kind": "rephrase",
+    "offered": 2,
+    "requests": 1,
+    "left_out": {
+     "names": 1
+    },
+    "left_reasons": [
+     "introduces “Essessencean”, which isn't in the passage or your notes"
+    ],
+    "why": "",
+    "refused": "",
+    "seconds": 10.8,
+    "hands_off_broken": 0,
+    "with_reason": 2,
+    "reasons": [
+     "This version tightens the prose by removing redundant phrasing and condensing the comparison to the coal to better match the writer's average sentence length.",
+     "This version tightens the thought by removing the wordy \"one after another\" and streamlining the descriptions of the imaginary visions."
+    ],
+    "why_left_in": 0,
+    "leaked": [],
+    "distance": [
+     0.55,
+     0.551
+    ],
+    "first": "I sat nursing my knee and smiling at the fire; in my fancy I saw myself sniffing out his secrets, until I became his king and ruler. They say the warlock of Essendean made a mirror to read the future; it must have been of other stuff than burning coal. In all the shapes and pictures I gazed at, there was never a ship, nor a seaman with a hairy cap, nor a big bludgeon for my silly head. There was no sign of the tribulations waiting for me."
+   }
+  ]
+ }
+}

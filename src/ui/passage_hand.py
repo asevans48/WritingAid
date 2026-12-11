@@ -285,7 +285,10 @@ def _at_send(mw: Any, message: str, mode: str) -> bool:
     text = editor.toPlainText()
     sel = _selection(editor, text)
     in_hand = hand.ref() if hand is not None else None
-    if not pr.about_a_piece(message, selection=sel is not None, in_hand=in_hand is not None):
+    from src.ui import draft_choice                   # A.61: "Revise it" was chosen
+    revising = sel is not None and draft_choice.revising(mw, draft_choice.active_chat(mw))
+    if not revising and not pr.about_a_piece(message, selection=sel is not None,
+                                             in_hand=in_hand is not None):
         return False
     project = getattr(ce, "project", None) or getattr(mw, "current_project", None)
     ref = pr.resolve(message, text, selection=sel, cursor=_cursor_at(editor, text),
@@ -301,6 +304,8 @@ def _at_send(mw: Any, message: str, mode: str) -> bool:
         return True
     if ref.how == "in_hand" and hand is not None:
         return False                                          # said when it was taken
+    if draft_choice.revising(mw, draft_choice.active_chat(mw)):
+        mw._draft_revise_message = message                    # A.61: taken now, to revise
     hold(mw, ce, ref, editor)
     _say(mw, announce(mw, ref, chapter))
     return False

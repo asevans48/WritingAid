@@ -387,6 +387,12 @@ class Flow:
             self.session.go_to("approval")
             self.session.stage = "done"
             self.save()
+            then = getattr(self, "then_write", None)
+            if then is not None:                        # A.61: planned to be written
+                self.host.say(words + f"\n\nThe outline for {self.label} is agreed, and its "
+                              "beats are in the Planner. Now the writing.")
+                then()
+                return ""
             return words + f"\n\nThe outline for {self.label} is agreed. That is all for this one."
         self.save()
         self.approval()
@@ -716,6 +722,9 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
     from src.ui import beat_draft_ui                   # 6 Dec: "stop", "go on", "split beat 3"
     if beat_draft_ui.route_open(owner, host, message):
         return True
+    from src.ui import draft_choice                     # A.61: the draft there, chosen for
+    if draft_choice.route_open(owner, host, message):
+        return True
     flows = _flows(owner)
     flow = flows.get(host.chat_id)
     if flow is not None and flow.project is not host.project:      # another project is open
@@ -752,11 +761,23 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
                 flow.resume()
                 return True
         return False
+    return handle_intent(owner, host, intent, store)
+
+
+def handle_intent(owner: Any, host: Host, intent: Dict[str, Any], store: Any = None,
+                  chapter: Any = None) -> bool:
+    """A drafting request read (typed, or A.61's **✍ Write a draft**)."""
+    from src.ui import beat_draft_ui
+    flows = _flows(owner)
+    if store is None:
+        store = _store(owner, host.project)
     if intent["target"] == "story_outline":
         host.say("Outlining the rest of the story with you is not built yet. I can work "
                  f"through one {host.word()} at a time: say “outline {host.word()} 8 with me”.")
         return True
-    chapter = draft_intent.chapter_for(host.project, intent["chapter"], host.open_chapter)
+    from src.ai import draft_intent
+    if chapter is None:
+        chapter = draft_intent.chapter_for(host.project, intent["chapter"], host.open_chapter)
     if chapter is None:
         host.say(f"I could not find that {host.word()}.")
         return True
@@ -770,6 +791,22 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
         host.say(f"{label} has {left} revision change{'s' if left != 1 else ''} still to "
                  "decide. Decide them first (say “what is left to accept?”), then ask again.")
         return True
+    if intent["target"] == "chapter_draft" and not intent.get("chosen"):
+        from src.ui import draft_choice                 # A.61: a draft there already
+
+        def proceed(held: str, keeps: List[tuple], old: str) -> Any:
+            go = dict(intent, chosen=held)
+            return _draft(owner, host, chapter, go, store, flows, held, keeps, old)
+        if draft_choice.offer(owner, host, chapter, intent.get("choice"), proceed):
+            return True
+    return _draft(owner, host, chapter, intent, store, flows)
+
+
+def _draft(owner: Any, host: Host, chapter: Any, intent: Dict[str, Any], store: Any,
+           flows: Dict[str, Any], held: Optional[str] = None,
+           keeps: Optional[List[tuple]] = None, old: str = "") -> bool:
+    from src.ui import beat_draft_ui
+    label = f"{host.word()} {getattr(chapter, 'number', '')}".strip()
     existing = store.for_chapter(chapter.id)
 
     def start() -> str:
@@ -786,8 +823,32 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
             flow.begin()
         return ""
     if intent["target"] == "chapter_draft" and not intent.get("together") and \
-            beat_draft_ui.offer(owner, host, chapter, start):
+            beat_draft_ui.offer(owner, host, chapter, start, held=held, keeps=keeps,
+                                old_text=old):
         return True                                     # 6 Dec: the plan's beats, one at a time
+    if intent["target"] == "chapter_draft" and not intent.get("together") and \
+            not beat_draft_ui.has_beats(chapter):
+        # A.61 (the writer, 8 Dec: "a chapter without beats triggers the planning in
+        # chat"): planned here first, then written beat by beat into the chapter
+        s = existing if existing is not None and existing.open else store.start(
+            host.project, chapter, target="chapter_outline", chat_id=host.chat_id)
+        s.chat_id, s.target = host.chat_id, "chapter_outline"
+        flow = Flow(host, store, s, chapter)
+        flows[host.chat_id] = flow
+
+        def then_write() -> None:
+            if beat_draft_ui.has_beats(chapter):
+                beat_draft_ui.offer(owner, host, chapter, start, held=held, keeps=keeps,
+                                    old_text=old)
+        flow.then_write = then_write
+        host.say(f"{label.capitalize()}'s plan has no beats yet, so we'll plan it here first. "
+                 f"When the outline is agreed, I'll write it beat by beat into the "
+                 f"{host.word()}" + (", with the pieces you kept." if keeps else "."))
+        if existing is not None and existing.open and existing.stage != "known":
+            flow.resume()
+        else:
+            flow.begin()
+        return True
     if intent["target"] == "chapter_outline":
         lead = (f"Work through {label} with you: what I know, what is missing, then an "
                 "outline?")
@@ -800,6 +861,20 @@ def route_host(owner: Any, host: Host, message: str) -> bool:
     rec.links(lead, opts)
     _offers(owner)[host.chat_id] = rec.last
     return True
+
+
+def ask_for_draft(mw: Any, chapter: Any) -> bool:
+    """A.61: **✍ Write a draft** on Write: the same as asking the chat to
+    write the open chapter."""
+    host = WindowHost(mw)
+    if host.project is None or chapter is None:
+        return False
+    try:
+        return handle_intent(mw, host, {"kind": "draft", "target": "chapter_draft",
+                                        "chapter": "this"}, chapter=chapter)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[draft chat] draft button: {e}")
+        return False
 
 
 def _offers(owner: Any) -> Dict[str, Any]:
@@ -832,6 +907,17 @@ class WindowHost(Host):
 
     def _chat(self):
         return getattr(self.mw, "chat_widget", None)
+
+    def editor_state(self):
+        """A.61: the open chapter's text, its selection and cursor, as the
+        passage in hand reads them."""
+        from src.ui import passage_hand as ph
+        ce = ph._chapter_editor(self.mw)
+        editor = ph._target(ce)
+        if editor is None:
+            return None
+        text = editor.toPlainText()
+        return text, ph._selection(editor, text), ph._cursor_at(editor, text)
 
     def _alive(self) -> bool:
         from src.ui import chat_confirm

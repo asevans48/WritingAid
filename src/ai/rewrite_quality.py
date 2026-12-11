@@ -307,11 +307,14 @@ def restated_sentences(text: str, earlier: str, *, threshold: float = 0.6,
     replaced), a sentence that's closer to the passage itself is fine —
     unless that passage sentence is itself a retelling."""
     earlier_sents = split_sentences(earlier)[-14:]
-    # A retelling often merges two neighbouring sentences into one.
-    earlier_sents += [f"{a} {b}" for a, b in zip(earlier_sents, earlier_sents[1:])]
-
     names = _capitalized(text, earlier, against)
     sim = lambda a, b: similarity(a, b, names)
+    # A retelling often merges two neighbouring sentences into one.
+    pairs = [f"{a} {b}" for a, b in zip(earlier_sents, earlier_sents[1:])]
+    # A short line ("I put in a work order.") has three words any later
+    # mention of the same thing shares; referring back to it isn't
+    # retelling it. Short lines still count inside a pair.
+    earlier_sents = [e for e in earlier_sents if len(content_words(e, names)) >= 4] + pairs
 
     def retells(sent):
         return max((sim(sent, e) for e in earlier_sents), default=0.0) >= threshold
@@ -389,7 +392,8 @@ def check_rewrite(original: str, candidate: str, *, voice: Any = None,
     else:
         retold = restated_sentences(candidate, before[-2500:], against=original)
         if retold:
-            check.serious.append(f"retells “{_short(retold[0][1])}”, which comes before the passage")
+            check.serious.append(f"retells “{_short(retold[0][1]).strip(_QUOTES)}”, "
+                                 "which comes before the passage")
         elif restated_sentences(candidate, after[:1500], against=original):
             check.serious.append("retells what comes after the passage")
 
@@ -458,6 +462,9 @@ def emotion_changes(original: str, candidate: str, reading: List[dict]) -> List[
         if note not in out:
             out.append(note)
     return out
+
+
+_QUOTES = "\"'“”‘’ "
 
 
 def _short(text: str, n: int = 70) -> str:

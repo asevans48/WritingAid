@@ -172,6 +172,7 @@ class Version:
     why: str = ""
     voice: float = float("nan")                         # lower is nearer the writer
     request: str = ""
+    reason: str = ""                                    # 9 Dec: the model's own why
 
 
 @dataclass
@@ -230,7 +231,9 @@ class _Guard:
 
 # ── Rephrase and revise: one path once written ────────────────────────
 
-_SPLIT = re.compile(r"^[\s=#*_]*version\s*\d+[\s:.)*_=]*$", re.I | re.M)
+# A stray character before the number ("VERSION \ufffd2", Gemma 4, 9 Dec) is
+# still a heading.
+_SPLIT = re.compile(r"^[\s=#*_]*version\s*[^\w\n]{0,3}\s*\d+[\s:.)*_=]*$", re.I | re.M)
 
 
 def split_versions(raw: str) -> List[str]:
@@ -261,13 +264,15 @@ def _its_own(eng: re_.Engine, passage: re_.Passage) -> set:
 def _shared(eng: re_.Engine, passage: re_.Passage, written: List[Tuple[str, Any, str]],
             res: Result, *, keep_its_own: bool = False) -> None:
     """``written``: (text, an engine Version already checked or None, its
-    request). Left out with the reason, or kept, ordered and given changes.
+    request[, the model's reason]). Left out with the reason, or kept, ordered and given changes.
     ``keep_its_own`` (a rephrasing): a fix the passage itself already has
     does not leave a version out; it stays among the version's notes."""
     kept: List[Tuple[re_.Version, str]] = []
     seen: List[str] = []
     own: Optional[set] = None
-    for text, v, request in written:
+    for item in written:
+        text, v, request = item[:3]
+        reason = item[3] if len(item) > 3 else getattr(v, "reason", "")
         if not (text or "").strip():
             continue
         if _same(text, passage.text):
@@ -289,18 +294,19 @@ def _shared(eng: re_.Engine, passage: re_.Passage, written: List[Tuple[str, Any,
             res.left_out.append(why)
             if not v.cannot:
                 res.dropped.append(Version(text=v.text, notes=[str(f) for f in v.findings],
-                                           why=why, voice=v.voice, request=request))
+                                           why=why, voice=v.voice, request=request,
+                                           reason=reason))
             continue
         seen.append(text)
-        kept.append((v, request))
+        kept.append((v, request, reason))
     kept.sort(key=lambda vr: (len(vr[0].findings),
                               vr[0].voice if vr[0].voice == vr[0].voice else 9.0))
-    for v, request in kept:
+    for v, request, reason in kept:
         res.versions.append(Version(
             text=v.text, changes=rc.between(passage.text, v.text),
             notes=[str(f) for f in v.findings], voice=v.voice, request=request,
             why=("A check noticed: " + "; ".join(str(f) for f in v.findings[:2]))
-            if v.findings else ""))
+            if v.findings else "", reason=reason))
     if res.versions and not res.request:
         res.request = res.versions[0].request
 
@@ -329,7 +335,8 @@ def _rephrase_request(eng: re_.Engine, passage: re_.Passage, words: str) -> str:
     parts.append("=== THE TEXT AFTER (do not change; write so the passage reads into "
                  "it) ===\n" + after.strip())
     parts.append("=== THE WRITER'S WORDS ===\n" + (words or "Say it another way.").strip())
-    parts.append(f"Write {VERSIONS} versions, each under its own \"=== VERSION n ===\" line.")
+    parts.append(f"Write {VERSIONS} versions, each under its own \"=== VERSION n ===\" line"
+                 + (", each ending with its WHY line." if eng.explain else "."))
     return eng._redact("\n\n".join(parts))
 
 
@@ -340,7 +347,10 @@ def _rephrase(eng: re_.Engine, passage: re_.Passage, words: str, res: Result,
     from src.ai import model_room
     from src.ai.output_sanitizer import strip_meta_tokens
     sysp = system(eng.tier, eng.project)
-    want = max(600, int(passage.words * 2.2 * VERSIONS))
+    if eng.explain:
+        from src.ai import change_reason
+        sysp += "\n\n" + change_reason.ASK_EACH
+    want = max(600, int(passage.words * 2.2 * VERSIONS)) + (120 * VERSIONS if eng.explain else 0)
     try:
         max_tokens = model_room.fit(eng.llm, request, sysp, want)
         with model_room.writing_prose(eng.llm):
@@ -354,7 +364,10 @@ def _rephrase(eng: re_.Engine, passage: re_.Passage, words: str, res: Result,
         raw = ""
     texts = split_versions(strip_meta_tokens(raw).strip())[:VERSIONS]
     progress("Checking each version…")
-    _shared(eng, passage, [(t, None, request) for t in texts], res, keep_its_own=True)
+    from src.ai import change_reason
+    written = [(t, None, request, reason) for chunk in texts
+               for t, reason in change_reason.split_all(chunk)][:VERSIONS]
+    _shared(eng, passage, written, res, keep_its_own=True)
     if not texts:
         res.why = "no version came back from the model"
 
@@ -372,7 +385,8 @@ def _revise(eng: re_.Engine, passage: re_.Passage, res: Result,
                 why = "; ".join(str(f) for f in v.fixes[:2])
                 res.left_out.append(why)
                 res.dropped.append(Version(text=v.text, notes=[str(f) for f in v.findings],
-                                           why=why, voice=v.voice, request=v.request))
+                                           why=why, voice=v.voice, request=v.request,
+                                           reason=v.reason))
         if res.versions == [] and done.versions and not res.request:
             res.request = done.versions[0].request
         return
@@ -500,6 +514,7 @@ def run(project: Any, chapter: Any, ref: Any, kind: str, words: str, *, llm: Any
     eng = re_.Engine(project, chapter, None, llm=guard, tier=tier, versions=VERSIONS,
                      progress=say, should_stop=stop)
     eng.text = text
+    eng.explain = True              # 9 Dec: each version comes with the model's why
     if kind == REPHRASE:
         note = rn.Note(problem="Say all of it another way: " + (words or "").strip(),
                        fix=words or "", weight="major", by="writer", state="taken",

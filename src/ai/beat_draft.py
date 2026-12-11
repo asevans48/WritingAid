@@ -328,18 +328,40 @@ class Run:
         self.known_before = known_before
         self.texts: Dict[int, str] = {}            # each beat as it went in
         self.private: List[str] = []               # filled with the engine's brief
+        self.keeps: Dict[str, List[str]] = {}      # A.61: kept passages, by beat id
+        self.placed: List[tuple] = []              # A.61: (beat, how) for each kept passage
 
     def reshape(self, beats: List[Dict[str, Any]]) -> None:
         """A.56: the plan's beats changed while being written (a later beat
         renamed, changed or deleted; those written already stay as they
         are). The run, its session and the engine read the new ones; an
         answer kept for a beat that moved is dropped."""
+        old_ids = [self._id(i) for i in range(len(self.beats))]
         self.beats = beats
         self.session.outline["beats"] = list(beats)
         written = max(self.texts) + 1 if self.texts else 0
+        if self.keeps:                       # A.61: a kept passage never lost with its beat
+            ids = [self._id(i) for i in range(len(beats))]
+            for kid in [k for k in self.keeps if k not in ids]:
+                at = old_ids.index(kid) if kid in old_ids else len(beats) - 1
+                to = min(max(at, written), len(beats) - 1)
+                if to >= 0:
+                    self.keeps.setdefault(ids[to], []).extend(self.keeps.pop(kid))
         self.answers = {k: v for k, v in self.answers.items() if k < written}
         if self._engine is not None:
             self._engine.beats = list(beats)
+
+    def _id(self, k: int) -> str:
+        b = self.beats[k] if 0 <= k < len(self.beats) else {}
+        return str(b.get("id") or f"beat {k + 1}")
+
+    def keep(self, by_beat: Dict[int, List[str]]) -> None:
+        """A.61: the writer's kept passages, by beat index now."""
+        for k, texts in by_beat.items():
+            self.keeps.setdefault(self._id(k), []).extend(texts)
+
+    def kept_in(self, k: int) -> List[str]:
+        return list(self.keeps.get(self._id(k)) or [])
 
     def engine(self) -> Any:
         if self._engine is None:
@@ -361,6 +383,10 @@ class Run:
                         from src.ai import privacy
                         out.append("THE WRITER'S ANSWERS FOR THIS BEAT:\n"
                                    + (privacy.redact(said, private) if private else said))
+                for k in group:                     # A.61: the writer's kept passages
+                    part = keep_part(self.kept_in(k), private)
+                    if part:
+                        out.append(part)
                 out.append(seam_part(self.beats, group[-1]))
                 return out
             eng = draft_engine.Engine(self.project, self.chapter, self.session, llm=self.llm,
@@ -420,6 +446,9 @@ class Run:
         if text and summary_ending(text):
             text = self._mend_ending(k, text)
         text = text.strip()
+        if self.kept_in(k):                               # A.61: word for word, at their place
+            text, how = put_keeps(text, self.kept_in(k))
+            self.placed += [(k, h) for h in how]
         if not text:
             return ""
         eng.running.after(k, self.beats, text, eng.names)
@@ -461,6 +490,144 @@ class Run:
 
 # ── Into a chapter that is not open in the editor ───────────────────────
 
+# ── A.61: pieces of the old draft kept word for word ────────────────────
+
+KEEP_HEAD = "THE WRITER KEEPS THESE PASSAGES WORD FOR WORD"
+_MARK = re.compile(r"\[\[\s*KEEP\s*(\d{1,2})\s*\]\]", re.I)
+
+
+def keep_part(passages: Sequence[str], private: Sequence[str] = ()) -> str:
+    """What a beat's request is told of the passages kept in it."""
+    if not passages:
+        return ""
+    lines = [f"{KEEP_HEAD} (from their earlier draft). They belong in this beat. Do not "
+             "write them yourself and do not change them: where each belongs, put its marker "
+             "on a line of its own ([[KEEP 1]], [[KEEP 2]] …), and write the rest of the beat "
+             "around it so it reads on from what comes before and into what comes after."]
+    for i, text in enumerate(passages, 1):
+        lines.append(f"[[KEEP {i}]]:\n{text.strip()}")
+    out = "\n\n".join(lines)
+    if private:
+        from src.ai import privacy
+        out = privacy.redact(out, private)
+    return out
+
+
+def _norm(text: str) -> str:
+    return " ".join((text or "").split()).lower()
+
+
+def put_keeps(text: str, passages: Sequence[str]) -> tuple:
+    """``text`` with each kept passage in at its marker, word for word; one
+    with no marker that the model wrote out anyway is left; one nowhere
+    goes at the end. Returns (text, how each was placed)."""
+    how: List[str] = []
+    for i, passage in enumerate(passages, 1):
+        passage = passage.strip()
+        marks = [m for m in _MARK.finditer(text) if int(m.group(1)) == i]
+        if marks:
+            m = marks[0]
+            text = text[:m.start()] + passage + text[m.end():]
+            how.append("placed")
+        elif _norm(passage) in _norm(text):
+            how.append("written in")
+        else:
+            text = text.rstrip() + "\n\n" + passage
+            how.append("at the end")
+    text = _MARK.sub("", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    return text, how
+
+
+def place_keeps(keeps: Sequence[tuple], old: str, beats: Sequence[Dict[str, Any]],
+                written: Optional[Sequence[str]] = None) -> Dict[int, List[str]]:
+    """Which beat each kept piece goes in: ``keeps`` are (text, where it
+    stood in ``old``, the beat the writer named or None). The writer's
+    beat first; else the beat whose text held it (``written``, when the
+    old draft was written beat by beat); else its place in the old draft."""
+    out: Dict[int, List[str]] = {}
+    n = max(1, len(beats))
+    for text, start, beat in keeps:
+        k = None
+        if beat is not None and 0 <= beat < n:
+            k = beat
+        elif written:
+            k = next((i for i, t in enumerate(written) if i < n and _norm(text) in _norm(t)),
+                     None)
+        if k is None:
+            frac = (start + len(text) / 2) / max(1, len(old))
+            k = min(n - 1, max(0, int(frac * n)))
+        out.setdefault(k, []).append(text)
+    return out
+
+
+# ── A.61 (8 Dec): what happens to the draft there ──────────────────────
+
+NEW, WIPE, REDO, AFTER = "new", "wipe", "redo", "after"
+
+
+def how_of(fresh: Any) -> str:
+    """A lander's ``fresh``: True (A.54's "start fresh") is a new draft."""
+    if isinstance(fresh, str) and fresh in (NEW, WIPE, REDO, AFTER):
+        return fresh
+    return NEW if fresh else AFTER
+
+
+def project_dir_of(project: Any) -> Any:
+    """The project's folder (a chapter's drafts are files in it), or None."""
+    from pathlib import Path
+    path = getattr(project, "project_path", "") or ""
+    return Path(path).parent if path else None
+
+
+def prepare(chapter: Any, how: str, project_dir: Any = None) -> None:
+    """The chapter made ready for a draft written over the text there.
+
+    * ``new``: the text there stays as its own draft (📄 Chapter ▾ ▸ View
+      drafts…) and a new draft is started and made the one in use, as the
+      tree's New draft does; the new text goes in the new one.
+    * ``redo``: a copy of the text there is saved among the drafts, and the
+      draft in use is written over.
+    * ``wipe``: the draft in use is written over, no copy (the writer was
+      asked first).
+
+    Before 8 Dec, "start fresh" saved the text as a revision that then
+    became the one in use, so saving wrote the new draft into it; with no
+    drafts before, the old text was lost. The draft in use is now always
+    one whose text is the chapter's own."""
+    from datetime import datetime
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    content = getattr(chapter, "content", "") or ""
+    html = getattr(chapter, "html_content", "") or ""
+    if how in (NEW, REDO) and content.strip():
+        if project_dir is not None and not getattr(chapter, "folder_path", ""):
+            try:                                       # a draft's file needs the folder now
+                chapter.folder_path = chapter._folder_name()
+                chapter.ensure_folder(project_dir)
+            except Exception as e:                      # noqa: BLE001
+                print(f"[beat draft] folder: {e}")
+        if not chapter.revisions:                      # the text there, as draft 1
+            chapter.add_revision(notes="Your draft", project_dir=project_dir)
+        elif project_dir is not None:                  # the draft in use holds the text now
+            chapter.save_active_revision_to_file(project_dir)
+        else:
+            for rev in chapter.revisions:
+                if rev.revision_number == chapter.active_revision_number:
+                    rev.content, rev.html_content = content, html
+                    rev.word_count = len(content.split())
+        in_use = chapter.active_revision_number
+        if how == NEW:
+            rev = chapter.add_revision(notes=f"New draft ({stamp}), written in the chat",
+                                       project_dir=None)     # its file: written at the save
+            rev.content, rev.html_content, rev.word_count = "", "", 0
+        else:
+            chapter.add_revision(notes=f"Before the redo ({stamp})", project_dir=project_dir)
+            chapter.active_revision_number = in_use
+    chapter.content = ""
+    if hasattr(chapter, "html_content"):
+        chapter.html_content = ""
+
+
 class Lander:
     """Each beat appended to ``chapter.content``. With ``fresh`` and text
     already there, that text is first kept as a revision. :meth:`undo`
@@ -469,7 +636,9 @@ class Lander:
     def __init__(self, project: Any, chapter: Any, *, fresh: bool = False,
                  project_dir: Any = None, model: str = ""):
         self.project, self.chapter, self.fresh = project, chapter, fresh
-        self.project_dir, self.model = project_dir, model
+        # A.61: a draft saved here must be written as its file, or a save loses it
+        self.project_dir = project_dir if project_dir is not None else project_dir_of(project)
+        self.model = model
         self.before = None
         self.added = 0
 
@@ -478,12 +647,9 @@ class Lander:
         if self.before is None:
             self.before = (ch.content, getattr(ch, "html_content", ""), len(ch.revisions),
                            ch.active_revision_number)
-            if self.fresh and (ch.content or "").strip():
-                from datetime import datetime
-                stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-                ch.add_revision(notes=f"Your text before the draft ({stamp})",
-                                project_dir=self.project_dir)
-                ch.content = ""
+            how = how_of(self.fresh)
+            if how != AFTER and (ch.content or "").strip():
+                prepare(ch, how, self.project_dir)     # A.61: never into the old draft
         base = (ch.content or "").rstrip()
         ch.content = (base + "\n\n" + text.strip()) if base else text.strip()
         if hasattr(ch, "html_content"):

@@ -15,6 +15,33 @@ needs before it starts; the plan's own files hold the detail.
 3. Finish as the brief's *When you finish* says, then stop. Do not start
    the next piece.
 
+**Phase J (planned 10 Dec): one project, its subprojects.** A session
+doing a J piece first reads
+[docs/publishing/subprojects.md](docs/publishing/subprojects.md) whole:
+the sidebar, the two new files beside a project, how a plot follows the
+open subproject, and the eleven rules every J piece follows. Start the
+phase with "Do J.1"; J.5, J.12 and J.13 touch stored data.
+
+**Phase T (planned 11 Dec): settings tuned as it writes.** A session
+doing a T piece first reads
+[docs/publishing/sampling_controller.md](docs/publishing/sampling_controller.md)
+whole. Its runs use invented prompts only, one request at a time, never
+alongside the tests; `gymnasium` goes in `requirements-dev.txt`, and
+nothing the app imports may import it. Start with "Do T.1"; the order
+is T.1, T.1b, T.1c, T.2, T.2b, T.3, T.5, T.4, the chat's reply first in
+each; a question about a reply's quality is only ever asked through
+`asking.may_ask`;
+T.6 (voice as a goal) after T.5 and X.13b.
+
+**Phase X (planned 11 Dec): the right context, for whatever model is
+picked.** A session doing an X piece first reads
+[docs/publishing/right_context.md](docs/publishing/right_context.md)
+whole: what the 11 Dec reading of every prompt found, the budget (the
+reply first), the one way in to the search, and the twelve rules every
+X piece follows. Invented text only. No piece may add to
+`fits_baseline.json` or lower the search's score. Start with "Do X.1";
+X.5 writes a new file beside a project.
+
 **The server is in this round** (29 Nov). The writer's box is on at
 `10.0.0.50` (or `acemagic-ai.local`): port 8000 `/tasks`, no key; port
 4000 a LiteLLM proxy (`/v1/chat/completions`, `/v1/models`), with the key

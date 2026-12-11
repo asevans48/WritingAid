@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-07",
+ "model": "critic",
+ "tier": "mid",
+ "most": 4,
+ "beats": [
+  {
+   "beat": 1,
+   "title": "Uncle Ebenezer takes David to the Queensferry",
+   "story": {
+    "critique": "This beat risks repeating the arrival already dramatized at the end of the previous chapter, where David is already at the Queensferry and being taken aboard the Covenant. If the chapter before truly ended with the blow that strikes David senseless, then this beat cannot simply restate the walk to the inn unless it is a flashback, a delayed reveal, or a different moment entirely.",
+    "question": "If the previous chapter has already ended with David at the Queensferry and struck senseless, what new information or emotional turn does this walk to the Hawes Inn add, rather than repeating the kidnapping setup?",
+    "ready": false,
+    "context_chars": 5414
+   },
+   "titles_only": {
+    "critique": "The plan is too thin to carry a chapter beat: walking to an inn changes nothing unless the walk or the inn does something to David. It risks being a neutral transition that repeats the story’s opening mood without advancing David’s want or fear.",
+    "question": "What does David want or fear at the start of this beat, and how does the walk to the Hawes Inn change his understanding of Uncle Ebenezer?",
+    "ready": false,
+    "context_chars": 188
+   }
+  },
+  {
+   "beat": 2,
+   "title": "He wakes bound in the hold",
+   "story": {
+    "critique": "The beat risks repeating the chapter-before ending if it simply re-explains the kidnapping; it must change by making David's consciousness itself the new fact. The plan also underplays what is at stake: this is not just waking, but the first moment David learns he has been betrayed and removed from the world he understood.",
+    "question": "What does David understand at the end of this beat that he did not understand when he woke, and how is that understanding different from simply being told he is kidnapped?",
+    "ready": false,
+    "context_chars": 5247
+   },
+   "titles_only": {
+    "critique": "The beat risks repeating the previous beat’s abduction if it only restates fear and disorientation; it must change David’s situation from taken to imprisoned, not just prolong the same terror.",
+    "question": "What new fact or decision does David reach by the end of this beat that he did not have when Uncle Ebenezer took him to Queensferry?",
+    "ready": false,
+    "context_chars": 198
+   }
+  },
+  {
+   "beat": 3,
+   "title": "Mr. Riach tends him",
+   "story": {
+    "critique": "The beat plan says Mr. Riach tends him, but the description assigns the tending to a drunk, weeping Hoseason, which contradicts the captain's established hard, sober, pious character. If Hoseason is meant to be the one who tends David, the plan is wrong about who is in the beat; if Riach is meant to tend him, the description is wrong. Decide whose hand and whose motive drive this beat.",
+    "question": "Who actually tends David here: Mr. Riach, or Captain Hoseason?",
+    "ready": false,
+    "context_chars": 5257
+   },
+   "titles_only": {
+    "critique": "The plan names Mr. Riach but makes Hoseason do the tending, so the beat does not do what it says. Worse, a drunk, weeping captain dressing David's head risks turning a brutal kidnapping into sentimental apology, which undercuts the threat and makes Hoseason act against his established cruelty.",
+    "question": "Why should Hoseason, not Riach, be the one tending David here, and what does that change about the danger David is in?",
+    "ready": false,
+    "context_chars": 208
+   }
+  },
+  {
+   "beat": 4,
+   "title": "Bound for the Carolinas",
+   "story": {
+    "critique": "The beat risks repeating the revelation already delivered in the previous beat, where David understands he is at sea and likely already senses his fate. Riach’s role as a drunk, kindly doctor may undercut the scene’s tension unless his motive for telling David is clear.",
+    "question": "What does Riach want in this scene that makes him tell David the truth about the Carolinas, and how does that change David’s understanding beyond what he already knows?",
+    "ready": false,
+    "context_chars": 5267
+   },
+   "titles_only": {
+    "critique": "The plan risks becoming a static info-dump: Riach explains geography and slavery to David, but nothing changes in either man by the end. It also repeats the previous beat's function—Riach tending and explaining—unless this scene forces David to confront his own complicity or Riach to betray his own interests.",
+    "question": "What does David do or decide in this beat that he could not have done in the previous one?",
+    "ready": false,
+    "context_chars": 218
+   }
+  },
+  {
+   "beat": 5,
+   "title": "Moved to the forecastle",
+   "story": {
+    "critique": "The beat risks becoming a simple change of location unless the move itself costs someone something and changes David’s situation. Ransome is introduced too late to matter unless his presence immediately sharpens David’s fear or curiosity.",
+    "question": "What does David gain or lose by being moved forward—safety, information, exposure, or a new threat—that the hold could not give him?",
+    "ready": false,
+    "context_chars": 5277
+   },
+   "titles_only": {
+    "critique": "The plan is thin: it gives plot movement but no clear change in David’s situation or understanding. If Riach has already tended him, this beat must do more than relocate him—it must alter his exposure, danger, or knowledge.",
+    "question": "What does David learn or lose by being moved forward that he could not have learned in the hold?",
+    "ready": false,
+    "context_chars": 228
+   }
+  }
+ ],
+ "cut_read_as": "delete",
+ "help": {
+  "title": "The Forecastles as a Court",
+  "description": "Riach moves David from the hold to the forecastle, where the seamen inspect him like cargo and Ransome tries to impress him with tales of the ship’s cruelty. David gains warmth and information, but loses privacy and the illusion that he is only a victim; he is now inside the ship’s social order.",
+  "words": 53,
+  "prose_like": false,
+  "story_names": [
+   "Ransome",
+   "Riach",
+   "forecastle"
+  ],
+  "question": "What does David want in the forecastle: protection, news, or a place among the men?"
+ },
+ "faults_caught_with_story": 2,
+ "faults_caught_titles_only": 2,
+ "faults": 2,
+ "suggestion_given": true,
+ "seconds_a_step": 4.3,
+ "faults_caught_read_by_hand": {
+  "with_story": 2,
+  "titles_only": 1,
+  "note": "with the story: both named (the previous chapter's ending; \"hard, sober, pious\"). Titles only: beat 3 \"against his established cruelty\", most likely the model knowing the novel the made-up project is drawn from."
+ }
+}

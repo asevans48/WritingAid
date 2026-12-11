@@ -253,7 +253,15 @@ def kinds(llm, p, ch, tier: str, kinds_wanted, clean: int) -> Dict[str, Any]:
                    "left_reasons": res.left_out[:6], "why": res.why, "refused": res.refused,
                    "seconds": secs,
                    "hands_off_broken": sum(1 for v in res.versions
-                                           if _outside(v.text, text, s, e))}
+                                           if _outside(v.text, text, s, e)),
+                   # 9 Dec: the model's reason for each version offered, and any
+                   # "WHY:" line that got into a version's text (must be nil).
+                   "with_reason": sum(1 for v in res.versions if getattr(v, "reason", "")),
+                   "reasons": [getattr(v, "reason", "") for v in res.versions],
+                   "why_left_in": sum(1 for v in res.versions
+                                      if re.search(r"^\W*(why|reason)\W*:", v.text, re.I | re.M)),
+                   "leaked": [v.text[-400:] for v in res.versions
+                              if re.search(r"^\W*(why|reason)\W*:", v.text, re.I | re.M)]}
             if res.versions:
                 first = res.versions[0].text
                 after = text[:s] + first + text[e:]
@@ -284,6 +292,8 @@ def kinds(llm, p, ch, tier: str, kinds_wanted, clean: int) -> Dict[str, Any]:
             "passages": len(mine), "offered": sum(r["offered"] for r in mine),
             "with_none": sum(1 for r in mine if not r["offered"]),
             "left_out": dict(left), "hands_off_broken": sum(r["hands_off_broken"] for r in mine),
+            "with_reason": sum(r.get("with_reason", 0) for r in mine),
+            "why_left_in": sum(r.get("why_left_in", 0) for r in mine),
             "distance_before": d[0][0] if d else None,
             "distance_after_mean": round(sum(x[1] for x in d) / len(d), 3) if d else None,
             "near_original": ([round(sum(x[0] for x in near) / len(near), 3),
@@ -306,11 +316,12 @@ class Fake:
                       r"TEXT AFTER", prompt or "", re.S)
         passage = m.group(1) if m else ""
         plain = re.sub(r"\bvery ", "", passage).replace("quickly ", "")
+        why = "\nWHY: cut the adverbs, as asked." if "WHY:" in sys_ else ""
         if "VERSION 1" in sys_:
-            return "\n\n".join(f"=== VERSION {i} ===\n{x}" for i, x in
+            return "\n\n".join(f"=== VERSION {i} ===\n{x}{why}" for i, x in
                                enumerate([plain, plain.replace(";", ","), passage], 1))
         if m:
-            return plain
+            return plain + why
         return ("WHAT WORKS\n- The voice holds.\n\nISSUES\n- Some adverbs.\n\n"
                 "Suggestion 1 (tightened):\nShort words here.\nWhy: fewer words.\n")
 

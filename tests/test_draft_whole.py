@@ -194,6 +194,9 @@ def test_the_finished_draft_goes_in_at_once_when_the_chapter_is_open_and_empty(t
 def _to_the_draft(owner, host):
     from test_draft_chat import _answer_until_done
     assert dc.route_host(owner, host, "draft chapter 7 with me")
+    if "New draft" in host.labels():               # A.61: a draft there is asked about first
+        host.click("New draft")
+        host.click("Start a new draft")
     host.click("Start")
     while "Go on anyway" in host.labels() and not dc._flows(owner)[host.chat_id].awaiting:
         host.click("Go on anyway")

@@ -48,6 +48,10 @@ LINKS_LONG = ("Split them", "Write as they are")
 LINKS_HELD = ("Write after it", "Start fresh", "Not now")
 LINKS_BEAT = ("Write it", "Write the rest without asking")
 LINKS_DELETE = ("Delete it", "Keep it")
+LINKS_PROPOSAL = ("Use it", "Not this")                 # A.60: the editor's version of a beat
+_USE = re.compile(r"(?i)^\s*(?:yes|yep|yeah|sure|ok(?:ay)?|use\s+(?:it|that)|take\s+it|"
+                  r"do\s+that|let'?s\s+(?:use\s+it|do\s+that))\s*[.!]?\s*$")
+_NOT = re.compile(r"(?i)^\s*(?:no|nope|not\s+(?:this|that)(?:\s+one)?|neither)\s*[.!]?\s*$")
 _WRITE_IT = re.compile(r"(?i)^\s*(?:ok(?:ay)?[,.]?\s*|right[,.]?\s*|good[,.]?\s*)?(?:(?:please\s+)?"
                        r"write\s+it(?:\s+now)?|go\s+ahead|that'?s\s+(?:all|enough)|enough\s+"
                        r"questions)\s*[.!]?\s*$")
@@ -118,6 +122,10 @@ class Writing:
         self.after_length: Optional[Callable[[], Any]] = None
         self.talk: Optional[Dict[str, Any]] = None   # A.57: {"k", "turns", "settled"}
         self._after_keep: Optional[Callable[[], Any]] = None
+        self.proposal: Any = None                 # A.60: (suggestion, step) awaiting Use it
+        self.held: Optional[str] = None           # A.61: "new", "wipe", "redo" or "after"
+        self.keeps: List[tuple] = []              # A.61: (text, where it stood, beat or None)
+        self.old_text = ""                        # A.61: the draft the kept pieces came from
 
     # ── The length ─────────────────────────────────────────────────
 
@@ -191,6 +199,8 @@ class Writing:
         text = (getattr(self.chapter, "content", "") or "").strip()
         if not text:
             return self.start(fresh=True)
+        if self.held in (bd.NEW, bd.WIPE, bd.REDO, bd.AFTER):   # A.61: chosen already
+            return self.start(fresh=self.held)
         words = len(text.split())
         lead = (f"{_label(self.host, self.chapter).capitalize()} already holds {words:,} "
                 f"words. Write the beats after them, or start fresh (your text is kept as a "
@@ -200,7 +210,7 @@ class Writing:
                                (LINKS_HELD[2], lambda: (self._drop(), "Not now, then.")[1])])
         return ""
 
-    def start(self, fresh: bool) -> str:
+    def start(self, fresh: Any) -> str:
         if self.llm is None:
             self._drop()
             return ("Writing needs a model: choose one for Writing in Settings. The plan's "
@@ -209,10 +219,14 @@ class Writing:
             return "The beats are being written already."
         self.lander = self.host.lander(self.chapter, fresh)
         _runs(self.owner)[self.host.chat_id] = self
-        known = "" if fresh else (getattr(self.chapter, "content", "") or "")
+        known = (getattr(self.chapter, "content", "") or "") if bd.how_of(fresh) == bd.AFTER else ""
         self.run = bd.Run(self.project, self.chapter, self.llm, tier=self.tier,
                           local=self.host.local(self.llm), beats=self.beats,
                           progress=self.host.progress, known_before=known)
+        if self.keeps:                                   # A.61: each kept piece to its beat
+            old = _written(self.owner).get(getattr(self.chapter, "id", ""), {})
+            self.run.keep(bd.place_keeps(self.keeps, self.old_text or known, self.beats,
+                                         written=old.get("texts")))
         self.ask_all = False
         self.ask(0)
         return ""
@@ -277,10 +291,14 @@ class Writing:
         plot = self.host.llm("plot")
         beat, n = dict(self.beats[k]), len(self.beats)
         turns = list(self.talk["turns"])
-        most = talk.most(self.host.tier(plot) if plot is not None else "mid")
-        context, private = self._context(), list(getattr(self.run, "private", []) or [])
+        tier = self.host.tier(plot) if plot is not None else "mid"
+        most = talk.most(tier)
+        run, beats, n_done = self.run, [dict(b) for b in self.beats], self.next
+        fallback = self._context()
 
         def work() -> Any:
+            context = _story(self.project, self.chapter, run, beats, k, n_done, tier) or fallback
+            private = list(getattr(run, "private", []) or [])
             return bt.step(plot, beat, k, n, context, turns, most=most, private=private)
 
         def done(st: Any) -> None:
@@ -300,6 +318,9 @@ class Writing:
             return
         if st.settled:
             self.talk["settled"] = st.settled
+        if st.proposal is not None:                        # A.60: asked for, offered
+            self._offer_proposal(k, st)
+            return
         r = st.reading
         if r is None or r.kind in ("none", "rename"):
             self._after_step(k, st)
@@ -330,18 +351,64 @@ class Writing:
         from src.ai import talk
         if self.talk is None or self.talk["k"] != k:
             return
-        if st.ready or not st.question:
+        first = not self.talk["turns"]
+        critique = _s(getattr(st, "critique", "")) if first else ""
+        question = st.question
+        if critique and (st.ready or not question):        # A.60: never written over it
+            question = "What would you like to do about that: change the beat, or write it?"
+        elif st.ready or not question:
             self._write_talked(k)
             return
-        first = not self.talk["turns"]
-        self.talk["turns"].append(talk.Turn("model", st.question))
+        self.talk["turns"].append(talk.Turn("model", (critique + " " if critique else "")
+                                            + question))
         self.awaiting, self.asking = "question", k
         n = len(self.beats)
-        lead = (f"Beat {k + 1} of {n}: “{_s(self.beats[k].get('text'))}”\n{st.question}\n"
-                "Answer, or press Write it when you are ready. You can also change the beat "
-                "or delete it." if first else f"Beat {k + 1}: {st.question}")
+        read = f"The model's read: {critique}\n" if critique else ""
+        lead = (f"Beat {k + 1} of {n}: “{_s(self.beats[k].get('text'))}”\n{read}{question}\n"
+                "Answer, or press Write it when you are ready. You can also change the beat, "
+                "delete it, or ask for help with it." if first else f"Beat {k + 1}: {question}")
         self.host.links(lead, [(LINKS_BEAT[0], lambda: self._write_now(k)),
                                (LINKS_BEAT[1], self.write_rest)])
+
+    # ── A.60: the editor's version of the beat, when asked ─────────
+
+    def _offer_proposal(self, k: int, st: Any) -> None:
+        from src.ai import beat_talk as bt, talk
+        p = st.proposal
+        self.proposal = (p, st)
+        self.awaiting, self.asking = "proposal", k
+        self.talk["turns"].append(talk.Turn("model", bt.proposal_turn(p)))
+        lead = (f"The model suggests for beat {k + 1}: “{p.title}”: {_s(p.description)}"
+                + (f"\n{st.question}" if st.question else ""))
+        self.host.links(lead, [(LINKS_PROPOSAL[0], lambda: self._use_proposal(k)),
+                               (LINKS_PROPOSAL[1], lambda: self._not_proposal(k))])
+
+    def _use_proposal(self, k: int) -> str:
+        from src.ai import talk
+        if self.awaiting != "proposal" or self.proposal is None or self.talk is None:
+            return ""
+        (p, st), self.proposal = self.proposal, None
+        self.awaiting = "question"
+        self.talk["turns"].append(talk.Turn("writer", "I take your suggestion."))
+        old = [dict(b) for b in self.beats]
+        data: Dict[str, Any] = {"id": self._event_ref(k), "description": p.description}
+        if p.title and p.title != _s(self.beats[k].get("text")):
+            data["rename"] = p.title
+        self._apply({"update_event": data}, k)
+        self.host.say(f"Beat {k + 1} is now “{_s(self.beats[k].get('text'))}”: "
+                      f"{_s(p.description)}")
+        self._length_then(old, lambda: self._after_step(k, st))
+        return ""
+
+    def _not_proposal(self, k: int) -> str:
+        from src.ai import talk
+        if self.awaiting != "proposal" or self.proposal is None or self.talk is None:
+            return ""
+        (_p, st), self.proposal = self.proposal, None
+        self.awaiting = "question"
+        self.talk["turns"].append(talk.Turn("writer", "Not that one."))
+        self._after_step(k, st)
+        return ""
 
     def _write_talked(self, k: int) -> str:
         from src.ai import beat_talk as bt
@@ -605,6 +672,14 @@ class Writing:
         if cut:
             lines.append(f"{cut} {'beat was' if cut == 1 else 'beats were'} still cut short "
                          "after carrying on, and ended at the last whole sentence.")
+        placed = list(getattr(self.run, "placed", []) or []) if self.run is not None else []
+        if placed:                                       # A.61
+            lines.append(f"The {len(placed)} {'piece' if len(placed) == 1 else 'pieces'} you "
+                         "kept are in, word for word.")
+            for k, how in placed:
+                if how == "at the end":
+                    lines.append(f"One kept piece is at the end of beat {k + 1}: the model "
+                                 "did not mark a place for it. Move it if it belongs elsewhere.")
         if n > 1:
             lines.append("Say “improve the transitions” to smooth where the beats meet.")
         _written(self.owner)[getattr(self.chapter, "id", "")] = {
@@ -634,7 +709,7 @@ class Writing:
             return True
         if _STOP.match(text):
             return True
-        if self.awaiting in ("relength", "deleting", "reading"):
+        if self.awaiting in ("relength", "deleting", "reading", "proposal"):
             return True
         if self.awaiting == "paused":
             from src.ai import beat_reshape as br
@@ -676,6 +751,16 @@ class Writing:
             self._keep()
             if _NO.match(text):
                 return True
+        if self.awaiting == "proposal" and not _STOP.match(text):       # A.60
+            k = self.asking
+            if _USE.match(text):
+                self._use_proposal(k)
+            elif _NOT.match(text):
+                self._not_proposal(k)
+            else:                                    # a reply to it: the talk goes on
+                self.proposal, self.awaiting = None, "question"
+                self.answer(k, text)
+            return True
         if self.awaiting == "reading":
             if _STOP.match(text):
                 self.awaiting = "paused"
@@ -688,7 +773,8 @@ class Writing:
             if self.running:
                 self.stopping = True
                 self.host.say("Stopping after the beat being written.")
-            elif self.awaiting == "question":
+            elif self.awaiting in ("question", "proposal"):
+                self.proposal = None
                 self.awaiting = "paused"
                 self._said_with_undo(f"Stopped before beat {self.next + 1} of {n}. Say “go on” "
                                      "to carry on.")
@@ -718,6 +804,23 @@ class Writing:
         return False
 
 
+def _story(project: Any, chapter: Any, run: Any, beats: List[Dict[str, Any]], k: int,
+           done: int, tier: str) -> str:
+    """A.60: what the talk about beat ``k`` knows of the story (in the
+    background: the run's brief is gathered once); "" when it cannot be
+    gathered (the talk then has the chapter's beats and last words)."""
+    try:
+        from src.ai import beat_context as bx
+        eng = run.engine() if run is not None else None
+        brief = getattr(eng, "brief", None)
+        written = getattr(getattr(eng, "running", None), "text", "") or ""
+        return bx.for_talk(project, chapter, beats, k, brief=brief, written=written, done=done,
+                           tier=tier, private=list(getattr(run, "private", []) or []))
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[beat draft] story context: {e}")
+        return ""
+
+
 def holds(mw: Any, message: str) -> bool:
     """6 Dec (the writer's report): a chapter being written beat by beat in
     the active chat takes the reply it waits for (an answer to a beat's
@@ -726,6 +829,9 @@ def holds(mw: Any, message: str) -> bool:
     so far. An answer such as "end on a line of dialogue" read to them as
     a passage, so the beat never had it and the next beats never wrote."""
     try:
+        from src.ui import draft_choice                 # A.61: the draft there, being chosen for
+        if draft_choice.holds(mw, message):
+            return True
         runs = getattr(mw, "_beat_runs", None) or {}
         if not runs:
             return False
@@ -867,11 +973,17 @@ def route_open(owner: Any, host: Any, message: str) -> bool:
     return typed(host, message)
 
 
-def offer(owner: Any, host: Any, chapter: Any, talk: Callable[[], str]) -> bool:
-    """A drafting request for a chapter whose plan has beats."""
+def offer(owner: Any, host: Any, chapter: Any, talk: Callable[[], str],
+          held: Optional[str] = None, keeps: Optional[List[tuple]] = None,
+          old_text: str = "") -> bool:
+    """A drafting request for a chapter whose plan has beats. A.61:
+    ``held`` ("new", "wipe", "redo" or "after") when the writer has chosen what happens
+    to the draft there; ``keeps``: the pieces of it to keep word for word."""
     if not has_beats(chapter):
         return False
-    Writing(owner, host, chapter).offer(talk)
+    w = Writing(owner, host, chapter)
+    w.held, w.keeps, w.old_text = held, list(keeps or []), old_text
+    w.offer(talk)
     return True
 
 
@@ -880,8 +992,11 @@ def offer(owner: Any, host: Any, chapter: Any, talk: Callable[[], str]) -> bool:
 class EditorLander:
     """Each beat into the open chapter's editor, through the cursor (so
     Ctrl+Z takes it back), the chapter saved to the model after each.
-    ``fresh`` with text there: the first beat replaces it, the writer's
-    text kept as a revision first (``writer_insert``'s replace)."""
+    ``fresh`` with text there: the first beat replaces it. A.61: ``fresh``
+    is how ("new": the text there stays as its own draft and a new one is
+    started; "redo": a copy is saved and the draft in use written over;
+    "wipe": written over, asked first; True is "new"), through
+    ``beat_draft.prepare``; Undo all takes the drafts it added away again."""
 
     def __init__(self, mw: Any, ce: Any, chapter: Any, fresh: bool, project: Any):
         self.mw, self.ce, self.chapter, self.fresh, self.project = mw, ce, chapter, fresh, project
@@ -889,6 +1004,7 @@ class EditorLander:
         self.before_html = ""
         self.replaced = False
         self.added = 0
+        self.drafts_before: Optional[tuple] = None   # (how many, the one in use)
 
     def _gone(self) -> bool:
         try:
@@ -909,15 +1025,37 @@ class EditorLander:
         from src.ui import writer_insert
         from src.data import drafted_text
         editor = self.ce.editor
+        from src.ai import beat_draft as bd
+        how = bd.how_of(self.fresh)
+        mode = "append_to_chapter"
         if self.start is None:
             self.before_html = editor.toHtml()
             have = editor.toPlainText().strip()
-            self.replaced = bool(self.fresh and have)
+            self.replaced = bool(how != bd.AFTER and have)
             self.start = 0 if self.replaced else len(editor.toPlainText())
-            mode = "replace_chapter" if self.replaced else "append_to_chapter"
-        else:
-            mode = "append_to_chapter"
-        writer_insert.insert(self.mw, self.ce, text.strip(), mode)
+            if self.replaced:                            # A.61: the drafts, then over it
+                try:
+                    self.ce.save_to_model()
+                except Exception as e:                      # noqa: BLE001
+                    print(f"[beat draft] typing not kept: {e}")
+                ch = self.chapter
+                self.drafts_before = (len(ch.revisions), ch.active_revision_number)
+                pdir = None
+                try:
+                    pdir = self.ce._get_project_dir()
+                except Exception:                           # noqa: BLE001
+                    pass
+                if pdir is None:
+                    pdir = bd.project_dir_of(self.project)
+                bd.prepare(ch, how, pdir)
+                from PyQt6.QtGui import QTextCursor
+                cur = editor.textCursor()
+                cur.select(QTextCursor.SelectionType.Document)
+                cur.insertText(text.strip())
+                editor.setTextCursor(cur)
+                mode = ""
+        if mode:
+            writer_insert.insert(self.mw, self.ce, text.strip(), mode)
         drafted_text.record(self.project, self.chapter.id, text, how="draft")
         self.added += 1
         try:
@@ -941,6 +1079,11 @@ class EditorLander:
         if self.replaced:
             cur.select(QTextCursor.SelectionType.Document)
             cur.insertHtml(self.before_html)
+            if self.drafts_before is not None:           # A.61: the drafts it added go
+                n, active = self.drafts_before
+                del self.chapter.revisions[n:]
+                self.chapter.active_revision_number = active
+                self.drafts_before = None
         else:
             cur.setPosition(min(self.start, len(editor.toPlainText())))
             cur.movePosition(QTextCursor.MoveOperation.End, QTextCursor.MoveMode.KeepAnchor)
@@ -952,9 +1095,7 @@ class EditorLander:
             self.mw._on_content_changed()
         except Exception as e:                              # noqa: BLE001
             print(f"[beat draft] undo saved: {e}")
-        return (f"{getattr(self.chapter, 'title', '') or 'The chapter'} is as it was"
-                + (" (your text before the draft is also kept as a revision)."
-                   if self.replaced else "."))
+        return f"{getattr(self.chapter, 'title', '') or 'The chapter'} is as it was."
 
     # A.55: the transitions smoothed in place (through the cursor: Ctrl+Z
     # takes them back too), and back

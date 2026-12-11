@@ -91,6 +91,40 @@ def mend_slip(message: str) -> str:
     return message
 
 
+# A.61 (8 Dec): a draft asked for again, or a new one: "redo the draft of
+# chapter 7", "rewrite this chapter", "write a new draft", "write a draft".
+_OF = (r"(?:\s+(?:of|for)\s+(?P<target>(?:this|the\s+current|the\s+open|my|the)\s+" + _UNIT
+       + r"|" + _UNIT + r"\s+(?P<num>\d{1,3}|[a-z]+)\b))?")
+_AGAIN = re.compile(
+    r"^\s*" + _POLITE + r"(?:"
+    r"(?P<redo>redo|rewrite|re-?draft|re-?write)\s+(?:(?:the|my|this)\s+)?draft" + _OF + r"|"
+    r"(?P<redo2>redo|rewrite|re-?draft|re-?write)\s+(?P<target2>(?:this|the\s+current|the\s+open|"
+    r"my|the)\s+" + _UNIT + r"|" + _UNIT + r"\s+(?P<num2>\d{1,3}|[a-z]+)\b)|"
+    r"(?:write|draft|start|make|do)\s+(?:(?:a|an|the)\s+(?P<new>new|fresh|another|second|clean)?|(?P<new2>another)\s*)"
+    r"\s*draft" + _OF.replace("target>", "target3>").replace("num>", "num3>") + r")"
+    r"\s*(?:for\s+me|now|please)?\s*[.!]?\s*$", re.I)
+
+
+def _again(text: str) -> Optional[Dict[str, Any]]:
+    m = _AGAIN.match(text)
+    if not m:
+        return None
+    num = m.group("num") or m.group("num2") or m.group("num3")
+    if num:
+        n = num.lower()
+        ref = n if n.isdigit() else (str(_NUM_WORDS[n]) if n in _NUM_WORDS else "")
+        if not ref:
+            return None
+    else:
+        ref = "this"
+    out: Dict[str, Any] = {"kind": "draft", "target": "chapter_draft", "chapter": ref}
+    if m.group("redo") or m.group("redo2"):
+        out["choice"] = "redo"
+    elif m.group("new") or m.group("new2"):
+        out["choice"] = "new"
+    return out
+
+
 def detect(message: str) -> Optional[Dict[str, Any]]:
     text = mend_slip((message or "").strip())
     if not text or len(text) > 300 or "\n" in text.strip():
@@ -99,6 +133,9 @@ def detect(message: str) -> Optional[Dict[str, Any]]:
         return None
     if _QUESTION.match(text) and not re.match(r"^\s*(?:can|could|would|will)\s+you\b", text, re.I):
         return None
+    again = _again(text)                              # A.61
+    if again is not None:
+        return again
     m = _REQUEST.match(text)
     if not m:
         # "given the outline for this chapter, please write it": "it" is the

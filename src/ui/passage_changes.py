@@ -96,7 +96,18 @@ def _version_block(k: int, v: Any, job: Any, head: str) -> str:
     if v.why:
         title += f" <span style='{soft}'>{html.escape(v.why)}</span>"
     title += "</p>"
-    return f"<div>{title}{changes_html(job.ref.text, v.text)}</div>"
+    return f"<div>{title}{_reason_html(v, head)}{changes_html(job.ref.text, v.text)}</div>"
+
+
+def _reason_html(v: Any, head: str) -> str:
+    """9 Dec: why the model made the change, in its own words, so it is
+    weighed and not taken blindly. Suggestions carry their own why."""
+    if head == "Suggestion":
+        return ""
+    reason = getattr(v, "reason", "") or ""
+    if reason:
+        return f"<p><i>The model's reason:</i> {html.escape(reason)}</p>"
+    return "<p><i>The model gave no reason for this one; weigh the changes below.</i></p>"
 
 
 def show(mw: Any, job: Any, res: Any) -> None:
@@ -110,11 +121,9 @@ def show(mw: Any, job: Any, res: Any) -> None:
                                 if res.reading else ""))
         return
     _capture("shown", job, res)
-    left = ""
-    if res.left_out:
-        n = len(res.left_out)
-        left = (f" I left out {n} version{'s' if n != 1 else ''}: "
-                + "; ".join(res.left_out[:3]) + ".")
+    from src.ui.left_out_words import left_out_line, lead_line
+    left = left_out_line(res.left_out)
+    left = f" {left}" if left else ""
     stopped = " You stopped it; what was done is here." if res.stopped else ""
     if res.kind == "suggest":
         said = res.said
@@ -141,10 +150,7 @@ def show(mw: Any, job: Any, res: Any) -> None:
              + left + stopped)
         return
     n = len(res.versions)
-    what = "ways to say" if res.kind == "rephrase" else "revisions of"
-    lead = (f"{n} {what} {job.label}" if n > 1 else
-            f"One {'way to say' if res.kind == 'rephrase' else 'revision of'} {job.label}")
-    _say(mw, lead + " (the model's; nothing is changed until you choose)." + left + stopped)
+    _say(mw, lead_line(n, res.kind, job.label) + left + stopped)
     _append(mw, "".join(_version_block(k, v, job, "Version")
                         for k, v in enumerate(res.versions)))
     chat_confirm.choices(chat, "", _answers(mw, job, res.versions, res), now=True)

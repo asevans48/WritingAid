@@ -103,12 +103,16 @@ def test_with_me_is_still_the_session_even_with_beats(tmp_path):
     assert [w for w, _f in host.offered[-1][1]] == ["Start", "Not now"]
 
 
-def test_a_chapter_with_no_beats_gets_the_session_offer_as_before(tmp_path):
+def test_a_chapter_with_no_beats_is_planned_in_the_chat_first(tmp_path):
+    # A.61 (the writer, 8 Dec): "a chapter without beats triggers the planning
+    # in chat" (was: the session's Start · Not now offer)
     p, ch = _project(tmp_path)
     ch.planning.events = []
     host = Host(p, open_chapter=ch)
-    assert dc.route_host(Owner(), host, "write the chapter")
-    assert [w for w, _f in host.offered[-1][1]] == ["Start", "Not now"]
+    owner = Owner()
+    assert dc.route_host(owner, host, "write the chapter")
+    assert any("plan it here first" in s for s in host.said)
+    assert dc._flows(owner)[host.chat_id].session.target == "chapter_outline"
 
 
 # ── Writing ──────────────────────────────────────────────────────────────
@@ -209,9 +213,11 @@ def test_a_chapter_with_text_asks_first_and_writes_after_it(tmp_path):
     host = Host(p, open_chapter=ch)
     owner = Owner()
     assert dc.route_host(owner, host, "write the chapter")
-    _rec(host)
-    assert [w for w, _f in host.offered[-1][1]] == list(bu.LINKS_HELD)
+    # A.61 (8 Dec): the draft there is asked about first, before the length
+    from src.ui import draft_choice
+    assert [w for w, _f in host.offered[-1][1]] == list(draft_choice.LINKS_CHOICE)
     host.click("Write after it")
+    _rec(host)
     host.click("Write the rest without asking")
     assert ch.content.startswith("The writer's own opening, kept.\n\n")
     assert len(ch.revisions) == 0
@@ -225,12 +231,13 @@ def test_start_fresh_keeps_the_writers_text_as_a_revision(tmp_path):
     host = Host(p, open_chapter=ch)
     owner = Owner()
     dc.route_host(owner, host, "write the chapter")
+    host.click("New draft")                        # A.61: was "Start fresh", after the length
+    host.click("Start a new draft")
     _rec(host)
-    host.click("Start fresh")
     host.click("Write the rest without asking")
     assert not ch.content.startswith("The writer's own opening")
     assert ch.revisions[0].content == "The writer's own opening, kept."
-    assert ch.revisions[0].notes.startswith("Your text before the draft")
+    assert ch.revisions[0].notes == "Your draft"   # A.61: its own draft; the new one in use
     host.click("Undo all")
     assert ch.content == "The writer's own opening, kept." and len(ch.revisions) == 0
 
@@ -393,9 +400,12 @@ def test_start_fresh_in_the_editor_keeps_the_writers_text_first(app, tmp_path):
     lander = bu.EditorLander(mw, ce, ch, True, p)
     lander.add("Beat one's prose.")
     assert ce.editor.toPlainText() == "Beat one's prose."
-    assert mw.snapshots == ["The writer's opening."]       # kept as a revision first
+    # A.61: the writer's text is its own draft, and the new one is in use
+    assert [r.content for r in ch.revisions] == ["The writer's opening.", ""]
+    assert ch.active_revision_number == 2
     lander.undo()
     assert ce.editor.toPlainText() == "The writer's opening."
+    assert not ch.revisions and ch.content == "The writer's opening."
     ce.editor.deleteLater()
 
 

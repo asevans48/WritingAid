@@ -457,6 +457,7 @@ def _build(ce: Any) -> Ribbon:
     plain(ce.draft_btn, 12, "3px 9px")
     describe(ce.draft_btn, "chapter")
     ribbon.rows[DRAFT].addWidget(ce.draft_btn)
+    from src.ui import draft_button; draft_button.install(ce, ribbon)   # A.61: ✍ Write a draft
 
     # Tests (C.1, the writer's request of 28 Nov): Emotion, Personality,
     # Voice ▾, Interview ▾ and the Model line.

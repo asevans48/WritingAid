@@ -390,6 +390,7 @@ class Version:
     temperature: float = 0.7
     cannot: str = ""
     request: str = ""
+    reason: str = ""                # the model's own reason (``explain``), as it gave it
 
     @property
     def fixes(self) -> List[Finding]:
@@ -494,6 +495,7 @@ class Engine:
         self.own_lines = list(own_lines)
         self.requests = 0
         self.prompts: List[str] = []
+        self.explain = False         # 9 Dec: the passage chat asks the model why (change_reason)
         from src.ai import privacy
         self.private = privacy.terms(project) if project is not None else []
         self.text = getattr(chapter, "content", "") or ""
@@ -577,13 +579,17 @@ class Engine:
         parts.append("=== THE TEXT AFTER (do not change; write so the passage reads into "
                      "it) ===\n" + after.strip())
         parts.append("=== THE NOTES ===\n" + "\n".join(notes))
-        parts.append("Reply with the revised passage only.")
+        parts.append("Reply with the revised passage, then its WHY line." if self.explain else
+                     "Reply with the revised passage only.")
         return self._redact("\n\n".join(parts))
 
     def _ask(self, prompt: str, job: str, temperature: float, want: int) -> str:
         from src.ai import model_room, revise_prompts
         from src.ai.output_sanitizer import strip_meta_tokens
         system = revise_prompts.system(job, self.tier, self.project, task="revise")
+        if self.explain and job in ("revise.passage", "revise.mend"):
+            from src.ai import change_reason
+            system += "\n\n" + change_reason.ASK
         prompt = self._redact(prompt)
         self.prompts.append(prompt)
         self.requests += 1
@@ -667,8 +673,20 @@ class Engine:
             return None
         prompt = (self.request(passage) + "\n\n=== YOUR REVISION ===\n" + v.text +
                   "\n\n=== WHAT THE CHECKS FOUND ===\n" + "\n".join("- " + str(f) for f in fixes))
-        text = self._ask(prompt, "revise.mend", 0.4, max(400, len(v.text.split()) * 2))
-        return self.check(passage, text) if text else None
+        text, reason = self._reason(self._ask(prompt, "revise.mend", 0.4,
+                                              max(400, len(v.text.split()) * 2)))
+        if not text:
+            return None
+        mended = self.check(passage, text)
+        mended.reason = reason
+        return mended
+
+    def _reason(self, text: str) -> Tuple[str, str]:
+        """(the version, the model's reason) when the model was asked why."""
+        if not self.explain or not text:
+            return text, ""
+        from src.ai import change_reason
+        return change_reason.split(text)
 
     @staticmethod
     def _twice(versions: List["Version"]) -> bool:
@@ -685,13 +703,15 @@ class Engine:
         if not ok:
             return Done(passage, passage.text, True, why)
         versions: List[Version] = []
-        want = max(500, int(passage.words * 2.2))
+        want = max(500, int(passage.words * 2.2)) + (120 if self.explain else 0)
         for i in range(self.versions):
             prompt = self.request(passage, i)
-            text = self._ask(prompt, "revise.passage", TEMPERATURES[i % len(TEMPERATURES)], want)
+            text, reason = self._reason(self._ask(prompt, "revise.passage",
+                                                  TEMPERATURES[i % len(TEMPERATURES)], want))
             if not text:
                 continue
             v = self.check(passage, text)
+            v.reason = reason
             v.temperature, v.request = TEMPERATURES[i % len(TEMPERATURES)], prompt
             versions.append(v)
             if self._twice(versions):

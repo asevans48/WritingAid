@@ -135,12 +135,27 @@ def test_rephrase_this_shows_three_versions_and_changes_nothing(made, app):
     before = ce.editor.toPlainText()
     _ask(mw, app, ce)
     assert mw.sent == [] and len(llm.prompts) == 1
-    assert any(s.startswith("3 ways to say your selection") for s in mw.chat_widget.said)
+    assert any(s.startswith("Here are three ways to say your selection") for s in mw.chat_widget.said)
     page = mw.chat_widget.chat_history.toHtml()
     assert page.count("Version") >= 3 and "line-through" in page
     _i, q = _last_question(mw)
     assert q["words"] == ["Use 1", "Use 2", "Use 3", "None", "Open in Improve…"]
     assert ce.editor.toPlainText() == before and not revise_marks.shown(ce.editor)
+
+
+def test_each_version_shows_the_models_reason_and_the_text_has_none(made, app):
+    """9 Dec: the chat says why each change was made, as the model's."""
+    mw, ce, ch, p, llm = made
+    llm.replies = [three(*(f"{v}\nWHY: Reason number {k + 1}, as you asked."
+                           for k, v in enumerate(V)))]
+    _ask(mw, app, ce)
+    page = mw.chat_widget.chat_history.toPlainText()
+    assert page.count("The model's reason:") == 3
+    assert all(f"Reason number {k}" in page for k in (1, 2, 3))
+    before = ce.editor.toPlainText()
+    _follow(mw, app, "Use 1")
+    assert "WHY" not in ce.editor.toPlainText() and "Reason number" not in ce.editor.toPlainText()
+    assert ce.editor.toPlainText() != before
 
 
 def test_use_2_is_one_undo_step_highlighted_and_undo_takes_it_back(made, app):

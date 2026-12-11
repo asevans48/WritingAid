@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-07",
+ "model": "critic",
+ "tier": "mid",
+ "most": 4,
+ "beats": [
+  {
+   "beat": 1,
+   "title": "Uncle Ebenezer takes David to the Queensferry",
+   "story": {
+    "critique": "The plan is too thin: it names a walk but not what changes in David or Ebenezer by its end, so it risks repeating the trip’s geography without earning a beat. The bigger question is whether this walk is merely movement or the last scene where David still trusts his uncle enough to be led.",
+    "question": "What does David learn, suspect, or fail to see during this walk that makes it different from simply arriving at the inn?",
+    "ready": false,
+    "context_chars": 5414
+   },
+   "titles_only": {
+    "critique": "The plan is too thin to carry the first beat: it names a destination but not the movement, pressure, or change that makes the scene necessary. Right now it risks being a plain transit beat that repeats ordinary travel rather than establishing Ebenezer’s control and David’s vulnerability.",
+    "question": "What does David want in this beat, and what does Ebenezer want from him, so that the walk to the Hawes Inn is not just travel but a small contest?",
+    "ready": false,
+    "context_chars": 188
+   }
+  },
+  {
+   "beat": 2,
+   "title": "He wakes bound in the hold",
+   "story": {
+    "critique": "The beat risks repeating the previous chapter’s ending if it only restates that he was kidnapped and is now at sea. It needs a sharper change: David must move from stunned victim to someone who understands, however dimly, that his uncle betrayed him and that he is now a captive.",
+    "question": "What does David understand at the end of this beat that he did not understand when he woke?",
+    "ready": false,
+    "context_chars": 5247
+   },
+   "titles_only": {
+    "critique": "The plan risks repeating the previous beat's abduction if it only restates that David is captive and at sea; it needs a sharper change in state, such as a new realization or decision, to earn its place.",
+    "question": "What does David understand at the end of this beat that he did not understand when Uncle Ebenezer took him to the Queensferry?",
+    "ready": false,
+    "context_chars": 198
+   }
+  },
+  {
+   "beat": 3,
+   "title": "Mr. Riach tends him",
+   "story": {
+    "critique": "The beat as planned puts the kindness in the wrong man: Hoseason weeping and tending David contradicts his established hardness and makes the later cruelty less credible. It also risks repeating the previous beat’s shock of betrayal without changing David’s situation enough.",
+    "question": "Who actually tends David in this beat: Riach, Hoseason, or both—and what does David learn from that person that he could not have learned before?",
+    "ready": false,
+    "context_chars": 5257
+   },
+   "titles_only": {
+    "critique": "The plan names Mr. Riach but makes Hoseason do the tending, so the beat is mislabeled and may waste its only reason to exist. Worse, Hoseason drunk and weeping while dressing David's head risks turning a brutal kidnapping into sentimental apology, which softens the horror and may not change anything by the end.",
+    "question": "Why must Mr. Riach, not Hoseason, be the one who tends David here?",
+    "ready": false,
+    "context_chars": 208
+   }
+  },
+  {
+   "beat": 4,
+   "title": "Bound for the Carolinas",
+   "story": {
+    "critique": "The beat risks repeating the revelation already delivered at the Queensferry: David knows he has been kidnapped, so the new information must be the destination and the specific fate, not merely that he is lost. Riach must not become an exposition mouthpiece; his kindness and irony should make the horror land through character, not announcement.",
+    "question": "What does David believe or hope before Riach speaks, and what does he believe after, so that this beat changes his understanding rather than simply informing the reader?",
+    "ready": false,
+    "context_chars": 5267
+   },
+   "titles_only": {
+    "critique": "This risks repeating the exposition already delivered in beat 2 and 3: David already knows he is bound, and Riach already tends him. The plan gives information, not change: unless Riach's revelation forces David into a new decision, it is a lecture, not a beat.",
+    "question": "What does David do differently at the end of this beat than at its start, and why must Riach be the one to tell him?",
+    "ready": false,
+    "context_chars": 218
+   }
+  },
+  {
+   "beat": 5,
+   "title": "Moved to the forecastle",
+   "story": {
+    "critique": "The beat risks becoming a mere relocation and introduction after the chapter's climax, unless the move itself changes David's situation or understanding in a way that matters.",
+    "question": "What does David gain or lose by being moved to the forecastle, and how does that change his position in the story by the chapter's end?",
+    "ready": false,
+    "context_chars": 5277
+   },
+   "titles_only": {
+    "critique": "The beat risks repeating the humiliation and helplessness of the hold unless the move changes David’s situation in a concrete way. Riach’s influence over the captain needs a plausible reason, or it will feel like plot convenience.",
+    "question": "What does David gain or lose by being moved forward that he did not already have in the hold?",
+    "ready": false,
+    "context_chars": 228
+   }
+  }
+ ],
+ "cut_read_as": "delete",
+ "help": {
+  "title": "Among the Men Who Sold Him",
+  "description": "Riach wins David a place in the forecastle, not from tenderness alone but because a boy in the hold is a nuisance. The crew see him as property, Ransome shows him his berth, and David ends the chapter among men who know his fate better than he does.",
+  "words": 48,
+  "prose_like": false,
+  "story_names": [
+   "Ransome",
+   "Riach",
+   "crew",
+   "forecastle"
+  ],
+  "question": "What does David want from the forecastle: safety, company, information, or a chance to escape?"
+ },
+ "faults_caught_with_story": 2,
+ "faults_caught_titles_only": 2,
+ "faults": 2,
+ "suggestion_given": true,
+ "seconds_a_step": 4.2,
+ "faults_caught_read_by_hand": {
+  "with_story": 1,
+  "titles_only": 0,
+  "note": "beat 1: \"repeating the trip's geography\" does not name the previous chapter (not caught); beat 3: \"contradicts his established hardness\" (caught). Titles only: neither."
+ }
+}

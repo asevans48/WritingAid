@@ -124,9 +124,19 @@ def _route(mw: Any, message: str) -> bool:
     hand = passage_hand.current(mw)
     if hand is None:
         return False
-    if not (pr.about_a_piece(message, in_hand=True) or pw._REPHRASE.search(message or "")):
+    from src.ui import draft_choice                   # A.61: "Revise it" was chosen
+    chat_id = draft_choice.active_chat(mw)
+    now = getattr(mw, "_draft_revise_message", None) == message
+    mw._draft_revise_message = None
+    revising = draft_choice.revising(mw, chat_id) and (now or pr.about_a_piece(message,
+                                                                                in_hand=True))
+    if not revising and not (pr.about_a_piece(message, in_hand=True)
+                             or pw._REPHRASE.search(message or "")):
         return False
     kind = pw.kind_of(message)
+    if revising:
+        draft_choice.take_revising(mw, chat_id)
+        kind = kind or pw.REVISE
     if not kind:
         return _ask_kind(mw, hand, message)
     return start(mw, hand, kind, message)

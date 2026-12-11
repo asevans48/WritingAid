@@ -274,3 +274,37 @@ def test_project_voice_tops_up_from_other_chapters(project):
     project.manuscript.chapters[0].content = "Other chapter words. " * 50
     sample = manuscript_sample(project, project.manuscript.chapters[1], TEXT, min_words=100)
     assert TEXT in sample and "Other chapter words" in sample
+
+
+# 9 Dec: a short line before the passage ("I put in a work order.") was
+# "retold" by every version that mentioned the work order again.
+
+_BEFORE_ORDER = ("The heater rattled all night. “I put in a work order.” "
+                 "Dana shrugged and went back to her coffee.")
+_PASSAGE_ORDER = ("Three days later the work order was still sitting in the tray, "
+                  "unread, and the radiator kept knocking.")
+
+
+def test_mentioning_a_short_line_again_is_not_retelling_it():
+    from src.ai.rewrite_quality import restated_sentences, check_rewrite
+    cand = ("By Thursday the work order I put in still sat untouched in the tray, "
+            "and the radiator knocked on.")
+    assert restated_sentences(cand, _BEFORE_ORDER, against=_PASSAGE_ORDER) == []
+    check = check_rewrite(_PASSAGE_ORDER, cand, before=_BEFORE_ORDER, avoid=[])
+    assert not any("retells" in p for p in check.serious), check.serious
+
+
+def test_a_real_retelling_of_a_longer_sentence_is_still_caught():
+    from src.ai.rewrite_quality import restated_sentences
+    before = "The old heater rattled and banged against the cold brick wall all night."
+    cand = "All night the old heater banged and rattled against the brick wall."
+    assert restated_sentences(cand, before, against=_PASSAGE_ORDER)
+
+
+def test_the_retelling_note_quotes_dialogue_once():
+    from src.ai.rewrite_quality import check_rewrite
+    before = "“The heater rattled and banged against the cold brick wall all night.”"
+    cand = "“All night the old heater banged and rattled against the brick wall.”"
+    check = check_rewrite(_PASSAGE_ORDER, cand, before=before, avoid=[])
+    notes = [p for p in check.serious if "retells" in p]
+    assert notes and "““" not in notes[0] and "””" not in notes[0], check.serious

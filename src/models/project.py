@@ -889,6 +889,14 @@ class Chapter(BaseModel):
         else:
             # Save active revision content to file
             self.save_active_revision_to_file(project_dir)
+            # A.61 (8 Dec): a draft made before the chapter had a folder holds its
+            # text in memory only; write it, or the next open finds it empty
+            for rev in self.revisions:
+                if rev.revision_number == self.active_revision_number or not rev.content:
+                    continue
+                path = project_dir / rev.file_path
+                if not path.exists():
+                    safe_store.write_text(path, rev.content)
 
         # Save chapter outline inside chapter folder. The outline panel
         # (and any AI-generated outline) writes to ``planning.outline``;

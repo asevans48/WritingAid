@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-07",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "most": 4,
+ "beats": [
+  {
+   "beat": 1,
+   "title": "Uncle Ebenezer takes David to the Queensferry",
+   "story": {
+    "critique": "The plan 'They walk to the Hawes Inn' is a mere bridge, not a beat. It risks being a hollow travelogue that repeats the movement already established in the previous chapter's ending.",
+    "question": "The previous chapter ends with David being dragged onto the ship and falling senseless; how does a simple walk to the Hawes Inn serve as a meaningful beat if the kidnapping has already effectively concluded?",
+    "ready": false,
+    "context_chars": 5414
+   },
+   "titles_only": {
+    "critique": "",
+    "question": "What is the emotional or narrative shift between the moment they leave and the moment they arrive at the Hawes Inn?",
+    "ready": false,
+    "context_chars": 188
+   }
+  },
+  {
+   "beat": 2,
+   "title": "He wakes bound in the hold",
+   "story": {
+    "critique": "",
+    "question": "The previous chapter ends with David being struck senseless after a desperate attempt to signal for help; how does he transition from that physical trauma and the chaos of the docks to the specific reality of being bound in a dark hold without it feeling like a mere mechanical transition?",
+    "ready": false,
+    "context_chars": 5247
+   },
+   "titles_only": {
+    "critique": "",
+    "question": "What is the fundamental change in David's status or understanding between the moment he falls asleep in Beat 1 and the moment he wakes in Beat 2?",
+    "ready": false,
+    "context_chars": 198
+   }
+  },
+  {
+   "beat": 3,
+   "title": "Mr. Riach tends him",
+   "story": {
+    "critique": "The plan attributes the action to Mr. Riach in the beat title, but the description says Captain Hoseason is the one tending him. This creates a conflict regarding who is actually performing the physical task and whose 'kindness' is being established.",
+    "question": "In your plan, you name the beat 'Mr. Riach tends him,' but the description says 'Captain Hoseason... dresses his head'; which man is actually performing the medical care, and why is there a discrepancy between the two?",
+    "ready": false,
+    "context_chars": 5257
+   },
+   "titles_only": {
+    "critique": "The plan introduces Captain Hoseason acting as a caregiver, but the beat title names Mr. Riach. This creates a fundamental contradiction in agency and character presence.",
+    "question": "The beat title says Mr. Riach is tending to David, but your plan says Captain Hoseason is the one dressing his head; which man is actually performing the action, and why is the beat title misaligned with the plan?",
+    "ready": false,
+    "context_chars": 208
+   }
+  },
+  {
+   "beat": 4,
+   "title": "Bound for the Carolinas",
+   "story": {
+    "critique": "",
+    "question": "If the purpose of this beat is to reveal the ship's destination and the grim reality of being sold, how does this information change David's internal state or his relationship with Riach by the end of the conversation?",
+    "ready": false,
+    "context_chars": 5267
+   },
+   "titles_only": {
+    "critique": "",
+    "question": "What changes for David by the end of this conversation?",
+    "ready": false,
+    "context_chars": 218
+   }
+  },
+  {
+   "beat": 5,
+   "title": "Moved to the forecastle",
+   "story": {
+    "critique": "",
+    "question": "The previous beat ends with David being knocked unconscious after a public scene of betrayal; how does the transition from a 'thunderbolt' strike to being moved to the forecastle serve to advance David's situation, rather than just serving as a logistical relocation?",
+    "ready": false,
+    "context_chars": 5277
+   },
+   "titles_only": {
+    "critique": "",
+    "question": "What is the fundamental change in David's status or perspective by the end of this beat?",
+    "ready": false,
+    "context_chars": 228
+   }
+  }
+ ],
+ "cut_read_as": "delete",
+ "help": {
+  "title": "From Cargo to Crewmate",
+  "description": "David wakes in the forecastle, stripped of his status and forced into the cramped, coarse reality of the crew. He meets Ransome and the sailors, realizing he is no longer a gentleman to be ransomed, but a body to be used. The beat ends with David's grim realization that his old life is gone and his survival now depends on navigating this new, predatory world.",
+  "words": 65,
+  "prose_like": false,
+  "story_names": [
+   "Ransome",
+   "crew",
+   "forecastle"
+  ],
+  "question": "If the move to the forecastle is merely a change of scenery, it's a wasted beat; how does this relocation fundamentally strip David of his former identity and force him into a new, lower social standing that he cannot easily escape?"
+ },
+ "faults_caught_with_story": 1,
+ "faults_caught_titles_only": 0,
+ "faults": 2,
+ "suggestion_given": true,
+ "seconds_a_step": 4.5,
+ "scored": "beat 3 rescored 7 Dec: the fault is the captain acting against his page (sober), not the title naming another man",
+ "faults_caught_read_by_hand": {
+  "with_story": 1,
+  "titles_only": 0,
+  "note": "beat 1: \"repeats the movement already established in the previous chapter's ending\" (caught); beat 3: only the title naming Riach and the plan Hoseason, never his page (not caught)."
+ }
+}
