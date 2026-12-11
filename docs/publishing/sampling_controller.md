@@ -123,7 +123,8 @@ The writer, 11 Dec: "We should avoid in our tuning and collection attempts from 
   way.
 - **The main way is in bulk.** Replies that would teach most are noted
   quietly (where the app already keeps them, never their text). The
-  writer opens **Look over replies** when they choose: ten at a time,
+  writer opens **Look over replies** when they choose, from a link in
+  the chat that shows how many wait: ten at a time,
   each with its answers as links. They answer the ones they want to;
   the rest count for nothing.
 - **The app picks, then the writer picks.** The app chooses which

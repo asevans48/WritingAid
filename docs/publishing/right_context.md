@@ -253,6 +253,10 @@ writer's own server only. Vectors are kept in the app's own data
 folder, by the text's hash and the model's name, never in a project.
 Combined with the word score by reciprocal rank fusion (k 60).
 
+**Whatever the gates decide,** X.6 computes and records the parts of
+each item's score, so X.5's record and X.8's learning work on
+whichever order is in use.
+
 **The gates:** X.6 and X.7 are switched on only if the test set's nDCG
 at 10 rises by at least 0.03 overall and falls for no task by more
 than 0.02. Otherwise the piece records the figures and leaves today's
@@ -267,20 +271,19 @@ learned…*), each reply that used the search keeps `Found.record()` in
 the app's own data folder: the task, the model's tier, each item's
 kind, rank and the numbers behind its score. **No text, no names.**
 
-**What the writer can say,** in the chat's existing Preview of what is
-sent and in the passage and world screens' existing context views:
+**What the writer can say,** in the chat's existing Preview, whose list
+of what the last reply was given becomes rows:
 
 - beside each found item, two small text links: **Useful** and **Not
   for this**;
-- one line under them: **Something missing? Find it…**, which opens the
-  project's existing search; the item picked is recorded as one that
-  should have been found.
+- one line under them: **Something missing? Find it…**, which opens a
+  field there to search the project's index; the item picked is
+  recorded as one that should have been found.
 
 These links are never a question: they are there when the writer opens
-a view, and nothing prompts for them. Where the app does ask about a
-reply, it asks seldom and mostly in bulk, through phase T's one gate
-and its **Look over replies** box (T.1b, T.1c), where a reply's found
-items can be marked too.
+the Preview, and nothing prompts for them. Where the app does ask
+about a reply, it asks seldom and mostly in bulk, through phase T's
+one gate and its **Look over replies** box (T.1b, T.1c).
 
 Quieter signals are recorded as weak ones (a fifth of the weight):
 the reply names the item; the model had to search for something itself;
@@ -292,8 +295,8 @@ place:**
 
 1. **At once, in this project.** *Not for this* keeps that item out of
    that task in this project; *Something missing* puts the picked item
-   first whenever the same names come up. Both are listed where they
-   were set, each with **Put back**. Kept beside the project in
+   first whenever the same names come up. Both are listed in the Preview, each
+   with **Put back**. Kept beside the project in
    `<project>.found.json`, written only when the writer marks
    something (rule 11).
 2. **Learned, for every project.** A Bayesian linear model, the same
@@ -309,7 +312,7 @@ place:**
 
 Levels 2 and 3 run **in shadow first** (what they would have done is
 recorded, nothing changes), are checked offline on held-out marks and
-on the test set (which must never fall), and are turned on by the
+on the test set (which must not fall by more than 0.01), and are turned on by the
 writer's word in Settings: **What the app finds: As built · Tuned from
 my use**. They go back to shadow by themselves if *Not for this* rises
 above the untuned rate.
@@ -331,7 +334,10 @@ One standard, taken from the prompts that already work:
 
 A prompt's wording is changed only with its measure run before and
 after (`scripts/measure_*.py`, `score_*.py`), on invented text, one
-request at a time, and kept only when no score falls. Where a task has
+request at a time, and kept only when no score falls. Replies are
+sampled, so the "before" is run three times and the widest gap
+between those runs is the measure's noise: only a move beyond it
+counts as a fall or a rise. Where a task has
 no measure, the piece builds a small one first.
 
 ### A personality and a voice (X.13b)
@@ -383,7 +389,8 @@ X9. **Private details never reach a model, a log or an export.** The
     app's logs hold no text.
 X10. **Files over 3,000 lines get call lines only** (rule 14):
      `main_window.py`, `manuscript_editor.py`,
-     `chapter_analysis_agent.py`, `rephrasing_agent.py`. New code goes
+     `chapter_analysis_agent.py`, `rephrasing_agent.py`,
+     `settings_dialog.py`, `plot/plot_manager.py`. New code goes
      in new, small modules.
 X11. **Words follow the kind of writing.**
 X12. **Feedback is off until ticked; tuning starts in shadow and is
@@ -420,8 +427,8 @@ X12. **Feedback is off until ticked; tuning starts in shadow and is
 | X.13b | Prompts that carry a personality and a voice | M | The box or Gemma 4, on invented characters |
 | X.14 | The phase's sweep | S | No |
 
-X.1 to X.3 come first. After them X.4 to X.8 (the search) and X.9 to
-X.11 (the fitting) are two independent runs and may be interleaved; the
-order above puts the search first because its feedback takes time to
-gather. X.7 may be left out (question X (b)). X.12 and X.13 come after
+X.1 to X.4 come first. After them X.5 to X.8 (the search) and X.9 to
+X.11 (the fitting) do not depend on each other and may be interleaved;
+the order above puts the search first because its feedback takes time
+to gather. X.7 may be left out (question X (b)). X.12 and X.13 come after
 the fitting of their area.

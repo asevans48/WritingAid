@@ -900,6 +900,13 @@ the dark theme at the next start.
     plan's "no place or point of view" note, joining a continued
     general reply into one bubble, adding beats to the chapter one at a
     time, and skipping drafting questions the summaries answer.
+- **Round 167, two more answers** (11 December): X (e), "the new file
+  is fine": your marks on what was found are kept beside the project.
+  T (q), "Look over replies should open from chat": it opens from a
+  link in the chat panel that shows how many wait, and only there; the
+  Settings button and the line in the chat every fortnight were taken
+  out of T.1c. And **These were all fine**, at half weight: "fine".
+  T (q) is fully answered. No app code changed.
 - **Round 167, your answers** (11 December): X (j) and T (o) taken as
   recommended, and: "We should avoid in our tuning and collection attempts from inundating users with prompts regarding the quality of output. we could do it in bulk and pick and choose appropriate responses."
   - **So the app asks seldom.** Every question about a reply's
@@ -910,13 +917,19 @@ the dark theme at the next start.
     teach most are noted quietly (never their text), and you open
     **Look over replies** when you choose, ten at a time, answering
     the ones you want to. **These were all fine** covers the rest in
-    one click. Interview answers and what the search found join the
-    same box later (T.6, X.5).
+    one click. Interview answers join the same box later (T.6).
   - **Made ready to build:** T.1b's limits and tests rewritten to
-    match; T.6, T.5 and X.5 point at the gate and the box; a second
-    reader went through the phase X and new phase T briefs against
-    the code, and what it found was mended (listed in each brief's
-    *What has changed*).
+    match; T.6 and T.5 point at the gate and the box.
+  - **A second reader checked the eighteen newest briefs against the
+    code** and found sixteen things a build session would have had to
+    guess at; all are mended in the briefs (each says so under *What
+    has changed*). The ones that change what you will see: your marks
+    on what was found are made in one place, the chat's Preview, not
+    in the world and passage screens, which show nothing of what they
+    send today; what the search found is not shown in Look over
+    replies, since it is not kept; the chat has no "write it again"
+    or Copy to learn from, so those two quiet signals were dropped;
+    the app never downloads a model for search by meaning itself.
   - One question added: T (q). T (l) is answered.
 - **Round 167, your question** (11 December): "would RL help with
   character inteviews and voice?" and "we should also help ensure that
@@ -2577,8 +2590,9 @@ give you is figures. Each list is what to look at once its piece is done.
 - [ ] **Delete what was learned…** asks first, then removes it.
 
 **T.1c Look over replies**
-- [ ] Chat for a while with the first tick on. Settings, beside the
-      ticks: **Look over replies…** with a count.
+- [ ] Chat for a while with the first tick on. The chat panel, in the
+      row with the chats' list, has **Look over replies (12)**. With
+      the tick off, or nothing waiting, it is not there.
 - [ ] Open it: up to ten replies, each with its answers. Answer two,
       leave the rest, press **Done**: only the two are recorded.
 - [ ] **These were all fine** marks the ones you had not answered.
@@ -2652,9 +2666,10 @@ done. X.1 and X.2 give you figures, not changes.
 **X.5 Your word on what was found**
 - [ ] Settings has one more tick, unticked. Unticked, nothing is
       different anywhere.
-- [ ] Tick it, ask the chat something, open Preview: each found item
-      has **Useful** and **Not for this**; under them **Something
-      missing? Find it…** opens the search.
+- [ ] Tick it, ask the chat something, open Preview: what the last
+      reply was given is a list; each item has **Useful** and **Not
+      for this**; under them **Something missing? Find it…** opens a
+      field to search your project.
 - [ ] Mark one item. A file `<project>.found.json` appears beside the
       project. Take the mark back: the entry goes.
 - [ ] **Delete what was learned…** asks first.
@@ -4399,10 +4414,12 @@ what they left open. The briefs are written to the recommendations.
   honest. Recommended: yes.
   *11 Dec, the writer: "T(o) recommenation works as well." Asked
   seldom, and mostly in Look over replies.*
-- [ ] **T (q): where Look over replies opens from** (T.1c): Settings,
-  beside the ticks, and one line in the chat a fortnight at most once
-  ten replies wait. And **These were all fine**, one click for the
-  rest, at half the worth of a single answer. Recommended: both.
+- [ ] **T (q): where Look over replies opens from** (T.1c).
+  *11 Dec, the writer: "Look over replies should open from chat." So:
+  a link in the chat panel with the count waiting, and nowhere else.*
+  *The same day, on **These were all fine** (one click for the rest,
+  at half the worth of a single answer): "the one click at half weight
+  is fine."*
 
 *T (e) and T (f) are added by T.3 and T.4, with their figures; T (p) by
 T.6.*
@@ -4416,12 +4433,14 @@ T.6.*
   today. A model for it would start Off, and only one on this computer
   or your own server would be offered, so your text stays on your
   machines. It finds an answer that shares no word with its question;
-  it holds a model in memory while it runs. Recommended: build it, Off
-  until you choose.
+  it holds a model in memory while it runs, and if no model for it is
+  on this computer or your server yet, it needs a download that only
+  you start. Recommended: build it, Off until you choose.
 - [ ] **X (c): two text links beside each found item** (**Useful**,
-  **Not for this**) and one line under them, in the views that already
-  list what was sent (X.5). Shown only with the tick on. Recommended:
-  yes.
+  **Not for this**) and one line under them, in the chat's Preview
+  (X.5). Shown only with the tick on. Recommended: yes. The world and
+  passage screens show nothing of what they send today and get
+  nothing here; say if you want that.
 - [ ] **X (d): its own tick,** "Tune what the app finds from my use",
   beside phase T's, rather than one tick for both (X.5). Recommended:
   its own: what the model is sent and how the model is set are two
@@ -4431,6 +4450,7 @@ T.6.*
   answer before X.5 is built.** Recommended: yes; the marks belong to
   the project and travel with it. The other choice is the app's own
   folder, where they would not follow a project to another computer.
+  *11 Dec, the writer: "the new file is fine."*
 - [ ] **X (f): the Worldbuilding chat uses the model set for
   Worldbuilding** (X.13). Today it uses the General chat's.
   Recommended: yes; with none set, nothing changes.
@@ -4639,7 +4659,7 @@ for any of them.
 - [ ] [T.3](pieces/248-T.3-explored-offline-and-the-per-reply-policy.md) Explored offline, and the per-reply policy (M; needs T.2b)
 - [ ] [T.5](pieces/250-T.5-in-the-app-shadow-then-on-where-it-won.md) In the app: shadow, then on where it won (M; needs T.1b, T.2b, T.3)
 - [ ] [T.4](pieces/249-T.4-the-per-segment-policy.md) The per-segment policy (M; needs T.3, T.5)
-- [ ] [T.6](pieces/268-T.6-voice-as-a-goal-the-interview-and-voice-matched-writing.md) Voice as a goal: the interview and voice-matched writing (M; needs T.5, T.2b, X.13b)
+- [ ] [T.6](pieces/268-T.6-voice-as-a-goal-the-interview-and-voice-matched-writing.md) Voice as a goal: the interview and voice-matched writing (M; needs T.5, T.2b, T.1c, X.13b)
 
 **Phase X. The right context, for whatever model is picked** (planned 11 Dec, round 167; [right_context.md](right_context.md); in this order; independent of phases J and T; X.7, X.12 and X.13 run a model, alone)
 - [ ] [X.1](pieces/253-X.1-the-sweep-every-tasks-request-at-every-size-of-model.md) The sweep: every task's request, at every size of model (M; needs nothing unbuilt)
@@ -4655,7 +4675,7 @@ for any of them.
 - [ ] [X.11](pieces/263-X.11-the-chat-the-plot-the-world-and-the-characters-fitted.md) The chat, the plot, the world and the characters, fitted (M; needs X.3, X.4)
 - [ ] [X.12](pieces/264-X.12-prompts-and-rules-drafting-and-revising.md) Prompts and rules: drafting and revising (M; needs X.9; the box or Gemma 4)
 - [ ] [X.13](pieces/265-X.13-prompts-and-rules-critique-checks-and-the-chat.md) Prompts and rules: critique, checks and the chat (M; needs X.10, X.11; the box or Gemma 4)
-- [ ] [X.13b](pieces/267-X.13b-prompts-that-carry-a-personality-and-a-voice.md) Prompts that carry a personality and a voice (M; needs X.11, X.12; the box or Gemma 4)
+- [ ] [X.13b](pieces/267-X.13b-prompts-that-carry-a-personality-and-a-voice.md) Prompts that carry a personality and a voice (M; needs X.11, X.12, X.13; the box or Gemma 4)
 - [ ] [X.14](pieces/266-X.14-the-phases-sweep.md) The phase's sweep (S; needs all of X; last)
 
 ## 6. Finished when

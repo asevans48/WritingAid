@@ -1244,7 +1244,7 @@ task does not beat today's fixed ones.
 
 86. [ ] [T.1](pieces/246-T.1-the-gauges-the-four-settings-and-the-log.md) The gauges, the four settings and the log (M; small probes on the box and Gemma 4): surprisal, repetition, length, latency and the existing verifiers as numbers; `repetition_penalty` reaches both engines; a log with no text; the chat's reply captured first; every task still writes at today's settings.
 86b. [ ] [T.1b](pieces/251-T.1b-the-switch-and-feedback-questions-in-the-chat.md) The switch, and feedback questions in the chat (M; no model): two ticks beside the data-collection ticks, off until ticked (**Tune the model's settings from my use**, the master, with Delete what was learned…; **Ask me about replies in the chat**); one quiet line under a chat reply (Good · Flat · Rambling · Repeats itself · Off the point · Not now), one a day at most through one gate for every such question, never a bad mark for no answer; what the writer does with a reply logged as a weak signal; no text stored.
-86c. [ ] [T.1c](pieces/269-T.1c-asked-seldom-answered-together-look-over-replies.md) Asked seldom, answered together: Look over replies (M; no model): replies worth a word are noted quietly, with no text; the writer opens **Look over replies** when they choose and answers the ones they want, ten at a time; the app picks where an answer teaches most; **These were all fine** for the rest; one line in the chat a fortnight at most.
+86c. [ ] [T.1c](pieces/269-T.1c-asked-seldom-answered-together-look-over-replies.md) Asked seldom, answered together: Look over replies (M; no model): replies worth a word are noted quietly, with no text; the writer opens **Look over replies** when they choose and answers the ones they want, ten at a time; the app picks where an answer teaches most; **These were all fine** for the rest; opened from a link in the chat that shows how many wait, and never announced under a reply.
 87. [ ] [T.2](pieces/247-T.2-the-environment.md) The environment (M; no model): a Gymnasium environment over a fake, a replay, the box and an MLX engine; a target level for each setting, moved one level a segment; the reward, the limiter and the shield; proved on the fake engine. Gymnasium for development only.
 87b. [ ] [T.2b](pieces/252-T.2b-the-per-reply-model-a-bayesian-linear-model-on-structured-features.md) The per-reply model: a Bayesian linear model on structured features (M; no model): each setting's level coded against today's, crossed with the task and with temperature; a Gaussian posterior updated one episode at a time; two heads (the rules, the writer's answers); an action is used only if it beats today at the low end of its interval; NumPy only, importable by the app; proved on the fake engine.
 88. [ ] [T.3](pieces/248-T.3-explored-offline-and-the-per-reply-policy.md) Explored offline, and the per-reply policy (M; **the box and Gemma 4, hours**): the chat's reply first; every level tried with its probability logged; T.2b's model fitted; boosted trees as an offline comparison; its value estimated offline with an interval, then a live A/B. **The stop point.**
@@ -1254,12 +1254,12 @@ task does not beat today's fixed ones.
 
 **The right context: phase X** (asked for 11 Dec; decision 36;
 [right_context.md](right_context.md), which every X session reads whole).
-Independent of phases J and T ("Do X.1"). X.1 to X.3 first; then the
-search (X.4 to X.8) and the fitting (X.9 to X.11) may be interleaved;
+Independent of phases J and T ("Do X.1"). X.1 to X.4 first; then the
+search (X.5 to X.8) and the fitting (X.9 to X.11) may be interleaved;
 the prompts (X.12, X.13) after the fitting of their area. Invented text
 only; X.7, X.12 and X.13 run a model, alone. **X.5 writes a new file
-beside a project** when the writer marks something: question X (e)
-first.
+beside a project** when the writer marks something (agreed 11 Dec,
+question X (e)).
 
 91. [ ] [X.1](pieces/253-X.1-the-sweep-every-tasks-request-at-every-size-of-model.md) The sweep: every task's request, at every size of model (M; no model): every task's request built on a large invented project and checked against models of six sizes; what fails today written down as a baseline no later piece may add to; a table of every task. Mends nothing.
 92. [ ] [X.2](pieces/254-X.2-the-searchs-test-set-and-its-plain-faults-mended.md) The search's test set, and its plain faults mended (M; no model): about eighty questions with the items that should be found, and today's score; then the plain faults mended (the search tool that looks under a name nothing carries; the reference library that cannot take a sentence; the gathering that stops at the first long item; a cut made in the wrong unit).
@@ -1621,7 +1621,7 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [ ] [T.3](pieces/248-T.3-explored-offline-and-the-per-reply-policy.md) Explored offline, and the per-reply policy (M; needs T.2b; the box and Gemma 4) — planned 11 Dec
 - [ ] [T.5](pieces/250-T.5-in-the-app-shadow-then-on-where-it-won.md) In the app: shadow, then on where it won (M; needs T.1b, T.2b, T.3) — planned 11 Dec
 - [ ] [T.4](pieces/249-T.4-the-per-segment-policy.md) The per-segment policy (M; needs T.3, T.5) — planned 11 Dec
-- [ ] [T.6](pieces/268-T.6-voice-as-a-goal-the-interview-and-voice-matched-writing.md) Voice as a goal: the interview and voice-matched writing (M; needs T.5, T.2b, X.13b) — planned 11 Dec (round 167)
+- [ ] [T.6](pieces/268-T.6-voice-as-a-goal-the-interview-and-voice-matched-writing.md) Voice as a goal: the interview and voice-matched writing (M; needs T.5, T.2b, T.1c, X.13b) — planned 11 Dec (round 167)
 
 **Phase X. The right context, for whatever model is picked** (asked for 11 Dec; decision 36; [right_context.md](right_context.md); in this order; independent of phases J and T)
 - [ ] [X.1](pieces/253-X.1-the-sweep-every-tasks-request-at-every-size-of-model.md) The sweep: every task's request, at every size of model (M; needs nothing unbuilt) — planned 11 Dec (round 167)
@@ -1637,7 +1637,7 @@ Work top to bottom within a group. A piece's file lists what it depends on.
 - [ ] [X.11](pieces/263-X.11-the-chat-the-plot-the-world-and-the-characters-fitted.md) The chat, the plot, the world and the characters, fitted (M; needs X.3, X.4) — planned 11 Dec (round 167)
 - [ ] [X.12](pieces/264-X.12-prompts-and-rules-drafting-and-revising.md) Prompts and rules: drafting and revising (M; needs X.9; the box or Gemma 4) — planned 11 Dec (round 167)
 - [ ] [X.13](pieces/265-X.13-prompts-and-rules-critique-checks-and-the-chat.md) Prompts and rules: critique, checks and the chat (M; needs X.10, X.11; the box or Gemma 4) — planned 11 Dec (round 167)
-- [ ] [X.13b](pieces/267-X.13b-prompts-that-carry-a-personality-and-a-voice.md) Prompts that carry a personality and a voice (M; needs X.11, X.12; the box or Gemma 4) — planned 11 Dec (round 167)
+- [ ] [X.13b](pieces/267-X.13b-prompts-that-carry-a-personality-and-a-voice.md) Prompts that carry a personality and a voice (M; needs X.11, X.12, X.13; the box or Gemma 4) — planned 11 Dec (round 167)
 - [ ] [X.14](pieces/266-X.14-the-phases-sweep.md) The phase's sweep (S; needs all of X; last) — planned 11 Dec (round 167)
 
 **Cut** (see [cut.md](cut.md)): 5.1, 5.2, U.4, U.5, 9.4, 10.1
