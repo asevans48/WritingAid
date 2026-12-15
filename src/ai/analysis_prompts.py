@@ -12,7 +12,14 @@ and returns text; nothing here calls a model.
 
 from __future__ import annotations
 
+import threading
 from typing import Any, Optional, Tuple
+
+
+#: X.10: set (per thread) by ``analysis_fit`` while it builds a prompt: the
+#: whole chapter goes in, and the fitting keeps its opening and close when
+#: the model cannot take it all (the note then says so, as before).
+_whole = threading.local()
 
 
 def chapter_sample(text: str) -> Optional[Tuple[str, str]]:
@@ -20,6 +27,8 @@ def chapter_sample(text: str) -> Optional[Tuple[str, str]]:
     if not (text or "").strip():
         return None
     word_count = len(text.split())
+    if getattr(_whole, "on", False):
+        return text, f"({word_count} words)"
     if word_count > 3000:
         words = text.split()
         sample = ' '.join(words[:1500]) + "\n\n[...]\n\n" + ' '.join(words[-500:])
@@ -98,6 +107,15 @@ def character_context(project: Any) -> str:
     if project is None or not getattr(project, "characters", None):
         return ""
 
+    # X.14: in a true story a person's notes are private (privacy.terms
+    # lists them whole, so the 150-character cut below slipped past the
+    # redaction): left out there, as no other request the sweep drives
+    # sends them. A Novel's cards are unchanged.
+    try:
+        from src.models import project_kind as pk
+        notes_private = pk.true_story(project)
+    except Exception:
+        notes_private = False
     parts = []
     for ch in project.characters:
         desc = [f"**{ch.name}** ({ch.character_type})"]
@@ -110,7 +128,7 @@ def character_context(project: Any) -> str:
         if ch.social_network:
             rels = ", ".join(f"{k}: {v}" for k, v in list(ch.social_network.items())[:5])
             desc.append(f"  Relationships: {rels}")
-        if ch.notes:
+        if ch.notes and not notes_private:
             desc.append(f"  Notes: {ch.notes[:150]}")
         parts.append("\n".join(desc))
 

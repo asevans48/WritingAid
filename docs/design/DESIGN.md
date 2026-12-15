@@ -312,7 +312,11 @@ screen, is in [Screens](#screens).
   **150% text scaling**; it is also checked at 1440 × 900 and 2560 × 1440.
   The mocks are drawn at 1100 to 1600 wide and scroll like web pages; where
   a mock does not fit, the 1024 × 600 arrangement in this file wins.
-- **Five top-level tabs,** and no new top-level tabs or screens.
+- **The main tabs on two lines** (decision 37, the writer's request of
+  11 Dec; five groups before it): the project's line (its name, then
+  Characters · World · Prose Profile · Visuals) over the open
+  subproject's (its name, then Write · Plot · Revise · Publish · Studio).
+  No new top-level tabs or screens beyond these.
 - **No new features.** The writer, 30 Nov: "we don't need to build any
   new features. we want to get close to the look and feel". A box a mock
   shows for something the app does not have is left out, and the boxes
@@ -524,17 +528,38 @@ side panels, 12 px inside cards and dialogs, 16 px inside group boxes.
 Buttons and fields are at least 28 px tall.
 
 **The window, top to bottom:** the system's own title bar and menu bar
-(File, Edit, View, Review, Export, Help); the five main tabs; the screen;
-the status line. The mocks draw the menus inside a custom title bar. That
+(File, Edit, View, Review, Export, Help); the main tabs on two lines; the
+screen; the status line.
+
+**The two lines of tabs** (decision 37):
+
+```
+ Teller County     Characters   World   Prose Profile   Visuals
+ Night Shift       Write   Plot   Revise   Publish   Studio
+```
+
+The first line is the project's: what every subproject shares. The second
+is the open subproject's, and follows it. Each starts with a name in the
+group-title face (`text`), both names one width (220 px at most, then
+elided) so the two lines' tabs start in one column; with one manuscript
+the second name is left blank. Only one line shows a chosen tab. The
+project's line is the main tabs' size with less height (7 px above, 8 px
+below the words). Right-click on either line: the screen in its own
+window, as before. The mocks draw the menus inside a custom title bar. That
 is not taken: on macOS the menu bar belongs to the system, and a
 hand-drawn title bar loses window snapping and full-screen behaviour.
 
 **Write, left to right:**
 
-1. **The chapters list** (240 px; hidden with "‹ Chapters"). A header card
-   with the project's name and, in mono, its size; Prev / Next; the tree,
-   with each row's word count right-aligned in mono; the selected row
-   filled violet; add and move buttons at the foot.
+1. **The chapters list** (240 px; hidden with "‹ Chapters"). The
+   project's title card (since J.1, in both themes): PROJECT in small
+   capitals, the project's name, its size in mono, and the links
+   Characters · World · Timeline · Encyclopedia; Prev / Next; the tree,
+   one row per subproject, each with its word count right-aligned in
+   mono and, only when the project mixes kinds, a kind chip; the open
+   subproject's row with a 3 px violet bar at its left; the selected row
+   filled violet; "＋ New subproject…" as the last row; add and move
+   buttons at the foot.
 2. **The text.** The ribbon (Home, Review, Insert, Draft, Tests) with its
    tools on the same row; the page; the status line in mono.
 3. **The side panel** (340 to 420 px on a wide window; today's share of the
@@ -678,6 +703,22 @@ does not do. A screen states only what is true.
   above a group of fields, or in `primary-text` above a screen title.
 - **Status chip.** 4 px corners, 10 px mono, the colour of what it names
   for its words and border, the same colour at 12% for its fill.
+- **Title card** (J.1). The chapters list's header card as the project's
+  title: the eyebrow PROJECT, the name (elides), the size line (wraps),
+  then the four links in `primary-text`, which wrap onto a second line;
+  under 200 px wide they give way to one plain button, "Project ▾". A
+  click on the card goes to World or Characters, whichever was used
+  last. While one of the project's screens (its line of tabs: Characters,
+  World, Prose Profile, Visuals) is in front the card is drawn as chosen:
+  a `primary` border and a 3 px `primary` bar at its left, and the open
+  subproject's row loses its bar. In Light the same parts, drawn
+  plainly.
+- **Kind chip** (J.1). A status chip in `primary` (`primary-tint` fill,
+  `primary` border, `primary-text` words; on a selected row
+  `primary-fill` and `on-primary`) between a subproject's name and its
+  count, only in a project of more than one kind. When the row is
+  narrow the name elides first (it keeps four letters), then the chip is
+  dropped (the kind stays in the tooltip); under 150 px the count goes.
 - **Stat tile.** A card holding one figure: a mono small-capitals label,
   the figure at 16 px, one line under it. Used where a screen already
   shows such figures (Prose Profile, Attributions, Publishing).
@@ -750,15 +791,15 @@ folder has `screen.png` and `code.html`).
 |---|---|---|---|
 | `write_unified_manuscript_chapter_navigator` | Write, with the side panel on Companion | The three-column frame; the chapters list's header card, mono counts and violet selected row, with the add and move buttons and the daily goal's bar at its foot; the ribbon as underlined tabs with tools at the right; the line above the page naming the part and the chapter, with the chapter's target where it has one; the page as a rounded panel with a 720 px column; Companion sections as cards with mono small-capitals bars; "Find the next fixes" full width; the segmented "This chapter · Whole book · Results"; the mono status line | "Project Bible" links; "Cloud Saved"; "Flow cadence", "Pacing Analysis", "Sensory Detail +"; "Pacing Rhythm" bars; "Ask Claude about this scene…"; the model name and avatar in the top bar; the drop capital |
 | `revise_critique_scorecard` | Revise ▸ Critique | The heading with its buttons at the right; the headline card; the stage ribbon as a chevron path in its own card; the scorecard card with cells as chips, the share bar and the dot legend; the hint line as its own strip; "Detailed critique" as one card with three numbered columns; the report card with its tabs and a centred empty state | "Diagnostic Engine" and "Awaiting deep LLM parse"; the invented report names and "Model persona" card; "Load previous report" |
-| `revise_prose_profile` | Revise ▸ Prose Profile | **Since N.14 (2 Dec, the writer asked for the mock's features):** four stat tiles (Target, Measured, On target as a count, Voice); Project and scope and Project Targets at the left, with suggestion chips and three new fields (Point of view, Comparable authors, Do not write as removable chips); at the right This chapter with a radar of its measures, "Against your voice" (the chapter beside the whole manuscript, the mock's Benchmark Proximity made honest) and "Notes on this chapter" (the mock's Live Heuristic Stream, from checks already run); both themes | "Adherence score" as a percentage (a count instead); a named author's match from a model (only from their own text, not built yet); "embedding vector", "cosine" and latency figures; "Sync Profile to Project Bible" |
+| `revise_prose_profile` | Prose Profile (the project's line) | **Since N.14 (2 Dec, the writer asked for the mock's features):** four stat tiles (Target, Measured, On target as a count, Voice); Project and scope and Project Targets at the left, with suggestion chips and three new fields (Point of view, Comparable authors, Do not write as removable chips); at the right This chapter with a radar of its measures, "Against your voice" (the chapter beside the whole manuscript, the mock's Benchmark Proximity made honest) and "Notes on this chapter" (the mock's Live Heuristic Stream, from checks already run); both themes | "Adherence score" as a percentage (a count instead); a named author's match from a model (only from their own text, not built yet); "embedding vector", "cosine" and latency figures; "Sync Profile to Project Bible" |
 | `revise_attributions_audit` | Revise ▸ Attributions | A row of stat tiles (how many, by kind and by state); the filter row as chips with counts; the list at the left as cards with a kind chip and a status chip, the chosen one bordered violet; the chosen one's detail at the right as a column of cards, with its passage quoted in a card | Copyright-office compliance tiles and guide; "Generate Publisher Statement"; the icon-only edit, bookmark and delete buttons; a green second main button |
-| `story_plot_freytag_s_pyramid` | Story ▸ Plot | The logline in a card at the top; the arc in a card with act washes and labelled points; the inner tabs as a row with counts; events as cards in two columns under an act heading, each with its chapter and state as chips; "Add" as the one main button at the head of the list | "Hero's Journey" and "Story Grid" views; "Tension +35%" figures; the "Arc symmetry" footer; "Export Beat Sheet"; placeholder "Insert…" cards |
-| `story_characters_codex` | Story ▸ Characters | The list at the left as a card of rows, each with a round picture or initials and the role under the name in mono, a search above it (never reading secrets or notes) and the count; Add as the main button under it with Remove and Strengthen side by side below; a header strip (name, role and arc chips, "in N of M chapters" once Across the book has counted, the page's actions at its right); a jump row to each card; the cards in the mock's order, each with its small tag (PORTRAIT, IDENTITY, PSYCHOLOGY…), the picture beside Upload and Generate, short pairs two across (N.16) | Nothing the page has is left out |
-| `story_worldbuilding_factions` | Story ▸ World | The Section dropdown kept (the writer, 2 Dec: no chips), each entry with its count; in the eleven list sections: the list at the left as cards (a tile with the picture or first letter, the name, a type chip, a line of description, one mono line of facts); the chosen element at the right to read: a header card with its picture, type, name, "Named N times in M chapters" (a link to the first) and up to four facts, Edit… opening today's editor, its description and relations (links that choose them) in a card, its picture large under (N.16) | Inner tabs; notes in the detail (private notes stay in the editor); Filters and sorts the screen does not have; "Check Canon"; "Spoiler secret" blocks (private notes are shown as they are today); the icon-only delete |
+| `story_plot_freytag_s_pyramid` | Plot (the subproject's line) | The logline in a card at the top; the arc in a card with act washes and labelled points; the inner tabs as a row with counts; events as cards in two columns under an act heading, each with its chapter and state as chips; "Add" as the one main button at the head of the list | "Hero's Journey" and "Story Grid" views; "Tension +35%" figures; the "Arc symmetry" footer; "Export Beat Sheet"; placeholder "Insert…" cards |
+| `story_characters_codex` | Characters (the project's line) | The list at the left as a card of rows, each with a round picture or initials and the role under the name in mono, a search above it (never reading secrets or notes) and the count; Add as the main button under it with Remove and Strengthen side by side below; a header strip (name, role and arc chips, "in N of M chapters" once Across the book has counted, the page's actions at its right); a jump row to each card; the cards in the mock's order, each with its small tag (PORTRAIT, IDENTITY, PSYCHOLOGY…), the picture beside Upload and Generate, short pairs two across (N.16) | Nothing the page has is left out |
+| `story_worldbuilding_factions` | World (the project's line) | The Section dropdown kept (the writer, 2 Dec: no chips), each entry with its count; in the eleven list sections: the list at the left as cards (a tile with the picture or first letter, the name, a type chip, a line of description, one mono line of facts); the chosen element at the right to read: a header card with its picture, type, name, "Named N times in M chapters" (a link to the first) and up to four facts, Edit… opening today's editor, its description and relations (links that choose them) in a card, its picture large under (N.16) | Inner tabs; notes in the detail (private notes stay in the editor); Filters and sorts the screen does not have; "Check Canon"; "Spoiler secret" blocks (private notes are shown as they are today); the icon-only delete |
 | `publish_agent_management_publishing` | Publish ▸ Publishing | The heading with the main button at the right; the list at the left as cards with a status chip and a line of what each holds; the chosen package at the right as a card whose items are rows with a state chip and small plain buttons, with the package's main action in a strip at its foot; the details below it as a card of fields in two columns | "Query Pipeline" conversion chart; "Direct Publishing & Distribution Routes" (KDP, B&N, IngramSpark come after the first working product, decision 7); BISAC pickers the screen does not have |
-| `studio_visuals_cover_art_generator` | Studio ▸ Visuals | Settings at the left as a column of cards with the main button at its foot; at the right the picture large in a card, the variations as a row of thumbnails under it with the chosen one bordered violet, and the recent pictures as a row of small cards below | "Narrative context injectors"; guidance and fidelity sliders the screen does not have; "Export 300 DPI" as a second coloured button |
+| `studio_visuals_cover_art_generator` | Visuals (the project's line) | Settings at the left as a column of cards with the main button at its foot; at the right the picture large in a card, the variations as a row of thumbnails under it with the chosen one bordered violet, and the recent pictures as a row of small cards below | "Narrative context injectors"; guidance and fidelity sliders the screen does not have; "Export 300 DPI" as a second coloured button |
 | `studio_video_studio` | Studio ▸ Video Studio | Two views, Studio first, Board (today's canvas) kept, switched at the tool card's left (N.15); in Studio: the preview at the top left with its controls under it; the prompt in a card below the preview; the inspector at the right as a column of cards with Generate video clip as the one main button and More ▾ holding the card's menu; the scenes as short cards in a strip across the foot, the chosen one bordered violet, the total time above; under 1200 px the inspector goes under the preview | "Canvas brushes", "Gen Variant", "Extend +4s", camera and fog figures; a second and third coloured button in the same view; the audio and beat lanes and the time ruler (not built yet) |
-| `studio_asset_library` | Studio ▸ Visuals, its gallery (not a new screen) | The gallery as a grid of picture cards, each with a kind chip on the picture and its name and source under it; the chosen picture at the right, large, with what the app knows about it in cards and its actions at the foot | The screen as a third Studio tab; its filters, sort, paging and batch actions; "Canon Locked", "Print Ready" and other invented states (question f) |
+| `studio_asset_library` | Visuals, its gallery (not a new screen) | The gallery as a grid of picture cards, each with a kind chip on the picture and its name and source under it; the chosen picture at the right, large, with what the app knows about it in cards and its actions at the foot | The screen as a third Studio tab; its filters, sort, paging and batch actions; "Canon Locked", "Print Ready" and other invented states (question f) |
 | `settings_configuration_modal` | Settings | The pages listed down a left rail in place of the tab row (question g); settings as rows in cards with the control at the right, short ones two to a row on a wide box; the button bar at the foot with Save as the main button | "Filter settings"; the invented pages and switches; "Test All Engines" and its status line; "PyQt Spec Legacy" |
 
 **Not drawn in any mock.** These take the parts and tokens above and keep
@@ -771,7 +812,7 @@ and Model Hub; the map builder; every export and import box; the launcher.
 
 | The mocks show | Here |
 |---|---|
-| Three different top bars | The system title bar and menu bar, then the five main tabs |
+| Three different top bars | The system title bar and menu bar, then the main tabs on two lines |
 | The chapters list on every screen, in two layouts | On every screen, in the first layout, when the window is 1280 px wide or more; on Write only below that (the writer's yes to question e, 30 Nov) |
 | Inner tabs as underlined words on some screens and filled pills on others | Underlined words everywhere |
 | The daily goal's bar in emerald on some screens and violet on others | Emerald |
@@ -799,15 +840,15 @@ the app has nothing for a box, the box is left out.
 
 ```
 ┌ chapters list 240 ┬──────────── the text ───────────────┬ side panel 340–420 ┐
-│ [project card]    │ ‹ Chapters   Home Review Insert Draft Tests   tools ···  │
+│ PROJECT           │ ‹ Chapters   Home Review Insert Draft Tests   tools ···  │
 │  name · size      ├──────────────────────────────────────┤ Planner Feedback  │
-│ ‹ Prev    Next ›  │ PART / Chapter title      target · % │ Companion Chat  ✕ │
-│ ▾ Part       2    │ ┌──────────── page ───────────────┐  │ chapter · words   │
-│  ● Chapter 1  67w │ │                                 │  │ [This chapter|    │
-│    Chapter 2   0w │ │    text column, 720 at most,    │  │  Whole book|      │
-│ ▸ Part       4    │ │    centred                      │  │  Results]         │
-│ ▸ Part       3    │ │                                 │  │ ┌ WHERE YOU LEFT ┐│
-│                   │ │                                 │  │ └────────────────┘│
+│  Characters·World │ PART / Chapter title      target · % │ Companion Chat  ✕ │
+│  Timeline·Encycl. │ ┌──────────── page ───────────────┐  │ chapter · words   │
+│ ‹ Prev    Next ›  │ │                                 │  │ [This chapter|    │
+│▌▾ Part [KIND]  2  │ │    text column, 720 at most,    │  │  Whole book|      │
+│  ● Chapter 1  67w │ │    centred                      │  │  Results]         │
+│ ▸ Part [KIND]  3  │ │                                 │  │ ┌ WHERE YOU LEFT ┐│
+│ ＋ New subproject…│ │                                 │  │ └────────────────┘│
 │                   │ └─────────────────────────────────┘  │ ┌ NEXT FIXES  3  ┐│
 │ [+ Chapter] [↑][↓]│                                      │ │ [Find the next ]││
 │ Daily goal ▬▬▬▬░░ │                                      │ └────────────────┘│
@@ -816,6 +857,11 @@ the app has nothing for a box, the box is left out.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+- Since J.1 the list's head is the project's title card (Components,
+  *Title card*), its rows are the subprojects, a kind chip shows only in
+  a project of more than one kind, and the open subproject's row has the
+  violet bar at its left. The card and rows are the same beside every
+  screen.
 - The add and move buttons sit at the foot of the chapters list, with the
   daily goal's bar under them when a goal is set (question n). Move up
   and Move down keep their words in the tooltip and as their accessible
@@ -847,7 +893,7 @@ the app has nothing for a box, the box is left out.
 │ │                    empty state, or the report                           │ │
 ```
 
-**Revise ▸ Prose Profile** and **Revise ▸ Attributions**
+**Prose Profile** (the project's line since decision 37) and **Revise ▸ Attributions**
 
 ```
 │ Title                                                    [buttons] [main] │
@@ -860,7 +906,7 @@ the app has nothing for a box, the box is left out.
 In Attributions the left column begins with the filter chips, and the
 chosen item's passage is quoted in the first card at the right.
 
-**Story ▸ Plot**
+**Plot** (the subproject's line; Story ▸ Plot before decision 37)
 
 ```
 │ Title                                                   [buttons] [main]  │
@@ -876,7 +922,7 @@ chosen item's passage is quoted in the first card at the right.
 │ ┌ event card ───────────────┐                                              │
 ```
 
-**Story ▸ Characters** and **Story ▸ World** (list and detail)
+**Characters** and **World** (the project's line; under Story before decision 37; list and detail)
 
 ```
 │ Title                                                          [button]  │
@@ -905,7 +951,7 @@ picture and comes first; the fact row is World's.
 │ └────────────────┘ ┌ details: fields in two columns ────────────────────┐ │
 ```
 
-**Studio ▸ Visuals**
+**Visuals** (the project's line since decision 37)
 
 ```
 │ Title                                                         [  main  ] │

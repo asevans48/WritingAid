@@ -65,8 +65,9 @@ def setups_prompt(earlier: Sequence[Dict[str, Any]], numbered: str, compact: boo
     most = SETUPS_MAX_COMPACT if compact else SETUPS_MAX
     limit = earlier_max(compact)
     types = ", ".join(TYPES[:-1]) + f" or {TYPES[-1]}"
-    parts = ["SETUPS FROM EARLIER CHAPTERS (numbered; not yet paid off as far as the book check "
-             "has read):",
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    parts = [_kind(None, "SETUPS FROM EARLIER CHAPTERS (numbered; not yet paid off as far as "
+                         "the book check has read):"),
              earlier_lines(list(earlier)[:limit]),
              "",
              "THE PASSAGE (paragraphs numbered):",
@@ -80,7 +81,7 @@ def setups_prompt(earlier: Sequence[Dict[str, Any]], numbered: str, compact: boo
              f"[<paragraph>] | {FULLY} or {PARTLY}",
              "If there are none, write SETUP: NONE and PAYOFF: NONE.",
              "Quote only words that are in the passage."]
-    return SETUPS_SYSTEM, "\n".join(parts)
+    return _kind(None, SETUPS_SYSTEM), "\n".join(parts)
 
 
 # ── Reading the answer ─────────────────────────────────────────────────

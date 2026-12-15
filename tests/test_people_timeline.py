@@ -444,8 +444,11 @@ def main_window(app, monkeypatch):
 
 
 def _story_names(win):
-    inner = win.screen_groups.groups["story"].inner
-    return [inner.tabText(i) for i in range(inner.count())]
+    """Plot's, Characters' and World's tab names (the old Story group's
+    screens; each a tab of its own since decision 37), on both lines."""
+    tabs, bar = win.tab_widget, win.screen_lines.bar
+    return ([tabs.tabText(i) for i in range(tabs.count())]
+            + [bar.tabText(i) for i in range(bar.count())])
 
 
 def test_the_tick_hides_and_brings_back_the_fiction_only_fields(app, main_window, tmp_path):

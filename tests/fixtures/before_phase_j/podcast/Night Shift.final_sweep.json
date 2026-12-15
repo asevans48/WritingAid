@@ -1,0 +1,22 @@
+{
+ "format_version": 1,
+ "manuscripts": {
+  "main": {
+   "sweeps": [
+    {
+     "id": "bc7d81c84af7",
+     "started": "2026-12-11 21:12",
+     "ended": "",
+     "changes": [
+      {
+       "chapter_id": "c1",
+       "before": "teh",
+       "after": "the",
+       "when": "2026-12-11 21:12"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

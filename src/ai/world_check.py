@@ -15,6 +15,10 @@ conversation should help rectify discrepancies." No Qt here.
   small request each (a record beside the passages that name it);
   ``prompt(item)`` and ``read_reply(text)`` → ``Finding`` or None. The
   model's verdicts are notes, shown as the model's (decision 3).
+* X.3 (finding B2): ``ask(llm, item)`` sends one item with the reply its
+  JSON needs (``request_budget``; it was 400 tokens, and a cut reply was
+  read as "no conflict") and says whether the reply could be read
+  (``readable``); the chat counts the ones that could not.
 * ``intended`` marks: ``load_marks`` / ``mark_intended`` keep "It's
   intended" in ``<project>.world_check.json`` (written only when used).
 
@@ -256,6 +260,46 @@ def read_reply(item: Dict[str, Any], reply: str, model_name: str = "") -> Option
                    record_fix=str(data.get("record_fix", "")).strip()[:400],
                    text_fix=str(data.get("text_fix", "")).strip()[:600],
                    by_model=model_name, weight=2)
+
+
+#: What one verdict must hold (X.3): a sentence of reason, the sentence
+#: quoted, a new value for the record and the sentence rewritten (about 250
+#: words at the most), and the JSON's own keys and marks.
+REPLY_WORDS = 250
+REPLY_FORMAT = 60
+
+
+def reply_tokens(llm: Any) -> int:
+    """The reply to ask for: what a verdict needs in this model's tokens,
+    held to its longest reply and half its context."""
+    from src.ai import request_budget as rb
+    return rb.plan(llm, "world check", rb.Reply(words=REPLY_WORDS,
+                                                format=REPLY_FORMAT)).reply_tokens
+
+
+def readable(reply: str) -> bool:
+    """True when ``reply`` holds a JSON verdict that can be read (a cut
+    reply cannot, and is never taken for "no conflict")."""
+    m = re.search(r"\{.*\}", reply or "", re.S)
+    if not m:
+        return False
+    try:
+        data = json.loads(m.group(0))
+    except ValueError:
+        return False
+    return isinstance(data, dict) and str(data.get("verdict", "")).strip().lower() in (
+        "consistent", "conflict", "explained")
+
+
+def ask(llm: Any, item: Dict[str, Any], model_name: str = "") -> Tuple[Optional[Finding], bool]:
+    """(the conflict, or None; whether the reply could be read) for one
+    item. A failed request raises, as the model client's error text."""
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    reply = llm.generate_text(prompt(item), _kind(None, SYSTEM), max_tokens=reply_tokens(llm),
+                              temperature=0.2) or ""
+    if reply.startswith("Error generating text:"):
+        raise RuntimeError(reply[len("Error generating text:"):].strip())
+    return read_reply(item, reply, model_name), readable(reply)
 
 
 # ── "It's intended" ─────────────────────────────────────────────────────

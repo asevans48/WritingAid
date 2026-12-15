@@ -471,6 +471,7 @@ def _send(chat: Any, question: str) -> None:
         render(chat)
         return
     st["said"] = ""
+    from src.ui import interview_voice; interview_voice.at_send(chat)   # T.6: the last answer's line goes
     turn: Dict[str, Any] = {"question": question, "ooc": cp.is_ooc(question)}
     chosen = ct.choice()                             # T2: once, now, by name only
     if chosen is None:
@@ -511,8 +512,10 @@ def _start(chat: Any, chosen: ct.Choice, turn: Dict[str, Any]) -> None:
             turn.update(failed=True, notice=ct.why_failed(chosen.name, tests_tab._Error(error),
                                                           unbuilt=unbuilt))
         else:
+            gen = res.pop("_generation", "")             # T.6: in memory only, never kept
             turn.update(res)
             _keep(chat)
+            from src.ui import interview_voice; interview_voice.after_answer(chat, turn, gen, project, interview)   # T.6: Did that sound like them?
         if _alive(chat):
             render(chat)
 
@@ -632,6 +635,10 @@ def on_link(chat: Any, href: str) -> bool:
     if not (href or "").startswith(LINK):
         return False
     try:
+        from src.ui import interview_voice                # T.6: Did that sound like them?
+        if interview_voice.on_link(chat, href):
+            render(chat)
+            return True
         _on_link(chat, href[len(LINK):])
     except Exception as e:
         print(f"[interview] {e}")
@@ -727,7 +734,8 @@ def preview(chat: Any, message: str) -> None:
         character = _character(chat)
         if character is None or st["interview"] is None:
             return
-        m = ci.material(st["project"], character, st["scope"], st["interview"]["point"])
+        m = ci.material(st["project"], character, st["scope"], st["interview"]["point"],
+                        about=ci.about_for(st["interview"]["turns"], message))
         ooc = cp.is_ooc(message)
         from src.ui.context_preview_dialog import show_context_preview
         show_context_preview(chat, title="Interview prompt",
@@ -816,7 +824,7 @@ def html(chat: Any) -> str:
     if character is None or st["interview"] is None:
         people = _people(chat, project)
         if not people:
-            out.append(f'<div style="color:{soft};">Add a character in Story ▸ Characters to '
+            out.append(f'<div style="color:{soft};">Add a character on the Characters tab to '
                        'interview them.</div>')
         else:
             out.append(f'<div style="color:{soft};">Choose who to interview: '
@@ -870,6 +878,7 @@ def html(chat: Any) -> str:
                         else _link(f"save:{i}", SAVE))
         acts.append(_link(f"copy:{i}", "Copied" if t.get("copied") else COPY))
         body += f'<div style="margin-top:3px;">{" · ".join(acts)}</div>'
+        from src.ui import interview_voice; body += interview_voice.html_under(chat, t)   # T.6
         out.append(_bubble(body))
     if st.get("said"):
         out.append(f'<div style="color:{soft}; margin-top:4px;">{escape(st["said"])}</div>')

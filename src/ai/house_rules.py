@@ -24,7 +24,14 @@ from typing import Any, Callable, List, Optional, Tuple
 
 from src.ai import model_tier
 
-WRITING = ("chat", "writer", "rephrase", "long_form", "passage")
+WRITING = ("chat", "writer", "rephrase", "long_form", "passage", "mend")
+#: X.12 (P3): tasks whose reply is prose only: told "do not invent story
+#: facts" alone, never "if the project does not say, say so".
+PROSE_ONLY = ("long_form", "revise", "rephrase", "mend")
+#: X.12 (P3): "do not invent story facts" for a prose-only task.
+PROSE_NO_INVENTING = ("Do not invent story facts.",
+                      "Do not invent story facts: names, events, relationships or details the "
+                      "project does not hold.")
 JUDGING = ("critique", "tests", "passage", "revise_talk")
 
 
@@ -42,6 +49,10 @@ def _kind_words(project: Any) -> str:
         from src.models import project_kind as pk
         if project is None or pk.unchanged(project):
             return ""
+        from src.ai import prompt_mends as pm
+        if pm.on("kind"):              # X.12: the line itself in the project's words
+            return (f"This project calls each part “{pk.word(project, 'chapter')}” and the "
+                    f"whole “{pk.word(project, 'manuscript')}”: use those words.")
         return (f"Call a chapter “{pk.word(project, 'chapter')}” and the manuscript "
                 f"“{pk.word(project, 'manuscript')}”, as this project does.")
     except Exception:
@@ -190,8 +201,9 @@ def applies(rule: Rule, task: str) -> bool:
     return "*" in rule.tasks or task in rule.tasks
 
 
-def lines(task: str, tier: str, project: Any = None) -> List[str]:
-    """The rules for one request, each as one line."""
+def lines(task: str, tier: str, project: Any = None, skip: Tuple[str, ...] = ()) -> List[str]:
+    """The rules for one request, each as one line. ``skip``: rules the
+    prompt itself already says (X.12: said once)."""
     if project is None:
         try:
             from src.models import project_kind as pk
@@ -200,8 +212,13 @@ def lines(task: str, tier: str, project: Any = None) -> List[str]:
             project = None
     small = tier in (model_tier.SMALL, model_tier.MID, model_tier.NONE, "")
     out: List[str] = []
+    from src.ai import prompt_mends as pm
+    prose = task in PROSE_ONLY and pm.on("prose_only")
     for r in RULES:
-        if not applies(r, task):
+        if not applies(r, task) or r.name in skip:
+            continue
+        if r.name == "no_inventing" and prose:
+            out.append(PROSE_NO_INVENTING[0 if small else 1])
             continue
         if r.needs is not None:
             words = r.needs(project)
@@ -214,9 +231,9 @@ def lines(task: str, tier: str, project: Any = None) -> List[str]:
     return out
 
 
-def block(task: str, tier: str, project: Any = None) -> str:
+def block(task: str, tier: str, project: Any = None, skip: Tuple[str, ...] = ()) -> str:
     """The HOUSE RULES block for one request ("" when no rule applies)."""
-    got = lines(task, tier, project)
+    got = lines(task, tier, project, skip)
     if not got:
         return ""
     out = "=== HOUSE RULES ===\n" + "\n".join(f"- {line}" for line in got)
@@ -242,11 +259,13 @@ def _with_genre(text: str, tier: str, project: Any, use: str = "outline") -> str
     return f"{text}\n\n{part}" if part else text
 
 
-def with_rules(prompt: str, task: str, tier: str, project: Any = None) -> str:
-    """``prompt`` with the house rules after it (once)."""
+def with_rules(prompt: str, task: str, tier: str, project: Any = None,
+               skip: Tuple[str, ...] = ()) -> str:
+    """``prompt`` with the house rules after it (once). ``skip``: rules the
+    prompt itself already says."""
     if "=== HOUSE RULES ===" in (prompt or ""):
         return prompt
-    rules = block(task, tier, project)
+    rules = block(task, tier, project, skip)
     return f"{prompt.rstrip()}\n\n{rules}" if rules else prompt
 
 

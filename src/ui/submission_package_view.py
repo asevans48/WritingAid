@@ -670,6 +670,8 @@ class PackageView(QWidget):
             return
         self._load_text()
         voice = result.get("voice") or ""             # G.13: which voice drafted it
+        if result.get("room"):                        # X.10: the model's reply was short
+            voice = " ".join(x for x in (voice, result["room"]) if x)
         if got["kept"]:
             self._show_status(store.document(project, scope, kind),
                               "New draft. Your earlier text is kept: More ▾ › Earlier versions."

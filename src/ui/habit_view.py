@@ -386,7 +386,7 @@ class HabitOption:
         form.addRow("Each day:", self.daily)
         form.addRow("Each week:", self.weekly)
         self.nudge = QCheckBox("Nudge me to move on when I've only been revising")
-        self.nudge.setToolTip("For a novel or novella still being drafted: after seven writing "
+        self.nudge.setToolTip("For a piece still being drafted: after seven writing "
                               "days of revising with almost no new words, the app asks once, "
                               "when you open a chapter, whether to move on.")
         self.nudge.setChecked(wh.nudge_state()["on"])

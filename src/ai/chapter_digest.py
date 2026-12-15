@@ -70,7 +70,8 @@ def build_prompt(chapter: Any, text: str, compact: bool = False,
     cap = cap or (MAX_WORDS_COMPACT if compact else MAX_WORDS)
     excerpt = " ".join(words[:cap]) if len(words) > cap else text
     title = getattr(chapter, "title", "") or "this chapter"
-    return f"CHAPTER ({title}):\n{excerpt}\n\n{ASK}"
+    from src.ai.chat_short import say as _kind   # X.13: the kind's words
+    return f"CHAPTER ({title}):\n{excerpt}\n\n{_kind(None, ASK)}"
 
 
 def _none(s: str) -> bool:
@@ -137,26 +138,33 @@ def read_chapter(llm: Any, chapter: Any, text: str, compact: bool = False) -> Di
         llm, lambda n: build_prompt(chapter, text, compact, cap=n), SYSTEM, start, reply_tokens,
         least=150,
         actual=len(text.split()))
-    reply = llm.generate_text(prompt, SYSTEM, max_tokens=reply_tokens, temperature=0.2) or ""
-    if reply.startswith("Error generating text:"):
-        raise RuntimeError(reply.split(":", 1)[1].strip())
+    from src.ai import check_room                 # X.10: a cut reply's last line is dropped
+    from src.ai.chat_short import say as _kind   # X.13: the kind's words
+    asked = check_room.ask(llm, prompt, _kind(None, SYSTEM), reply_tokens, temperature=0.2)
+    reply = asked.text
+    if asked.cut and "\n" in reply.strip():
+        reply = reply.strip().rsplit("\n", 1)[0]
     try:
         from src.ai.output_sanitizer import strip_meta_tokens
         reply = strip_meta_tokens(reply)
     except Exception:
         pass
+    total = len(text.split())
+    read = f"read the first {cap:,} of {total:,} words" if cap < total else ""
     found = parse(reply, text)
     if not found["scenes"]:
-        raise RuntimeError("the model's outline couldn't be read")
+        raise RuntimeError(check_room.with_line("the model's outline couldn't be read",
+                                                check_room.read_line(read), asked.line))
     found["model"] = str(getattr(llm, "model", "") or "")
     try:                                          # L.5: which reading a small model is given
         from src.ai import model_profile
         found["size"] = model_profile.size(llm)
     except Exception:
         pass
-    total = len(text.split())
-    if cap < min(start, total):
-        found["read"] = f"read the first {cap:,} of {total:,} words"
+    if read:                                      # X.10: also when the start cut it
+        found["read"] = read
+    if asked.line:
+        found["cut"] = asked.line
     return found
 
 

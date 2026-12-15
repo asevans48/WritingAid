@@ -2400,18 +2400,7 @@ class ChapterPlannerWidget(QWidget):
         if content and content.strip():
             content = content.strip()
             wc = len(content.split())
-            if len(content) > 6000:
-                # Head + tail keeps the chapter's opening + climax
-                # within budget without cutting either end.
-                head = content[:3000].rstrip()
-                tail = content[-2500:].lstrip()
-                content_for_prompt = (
-                    f"{head}\n\n"
-                    f"... [middle of chapter elided, "
-                    f"~{wc - 1000} words omitted] ...\n\n"
-                    f"{tail}")
-            else:
-                content_for_prompt = content
+            from src.ai import chat_parts; content_for_prompt = chat_parts.planner_prose(content)   # X.11: all of it; fitted to the model in _run_ai_request (was its first 3,000 and last 2,500 characters)
             bits.append(
                 f"Chapter prose (the actual text — use this as the "
                 f"primary signal for what happens in this chapter):\n"
@@ -3817,8 +3806,8 @@ Provide specific, constructive feedback."""
 
                 # Build full prompt with context (L.7: shortened only when
                 # it does not fit the Plot model's known context)
-                from src.ai import chat_fit, context_budget
-                full_context = chat_fit.fit_parts(context_parts, prompt, context_budget.task_model_room("plot"), 4000, "planner")
+                from src.ai import chat_parts
+                full_context = chat_parts.fit_planner(context_parts, prompt)   # X.11: to the model it goes to, the chapter last (was L.7's fit to the Plot model's room)
 
                 if full_context:
                     # Estimate token count (rough: 1 token ≈ 4 chars)

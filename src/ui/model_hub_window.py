@@ -3,14 +3,14 @@
 Three jobs:
 
   1. **Browse** every registered model: trained, built-in pretrained,
-     pinned. Filter by kind/family. Same source of truth as the
-     Training Studio and Writing Tool — wired through
+     pinned. Filter by kind/family. Same source of truth as
+     Dataset Curation and the Writing Tool — wired through
      ``src.data.model_registry``.
 
   2. **Load / unload** models, with LRU eviction enforced by
      ``src.ai.model_cache``. The Hub is the only surface that
-     directly drives the cache; the Training Studio test step and
-     Writing Tool agent suite go through the same cache transparently.
+     directly drives the cache; the Writing Tool agent suite goes
+     through the same cache transparently.
 
   3. **Test** any loaded model with a small set of agent prompts
      (rephrase / continue / outline / character-from-brief / chat).
@@ -319,6 +319,14 @@ class ModelHubWindow(QMainWindow):
         self.unload_btn.clicked.connect(self._on_unload_clicked)
         actions.addWidget(self.unload_btn)
         actions.addStretch()
+        # Decision 38: the dialog was a Training Studio button; here it
+        # sits beside the 🗑 Delete… that hides a built-in model.
+        self.hidden_btn = QPushButton("👁 Hidden models…")
+        self.hidden_btn.setToolTip(
+            "Hidden models…\nBring back a built-in model that 🗑 Delete… "
+            "hid, or hide several at once.")
+        self.hidden_btn.clicked.connect(self._open_hidden_models)
+        actions.addWidget(self.hidden_btn)
         self.delete_btn = QPushButton("🗑 Delete…")
         self.delete_btn.setStyleSheet(f"color: {PALETTE['error_ink']};")
         self.delete_btn.clicked.connect(self._on_delete_clicked)
@@ -573,9 +581,8 @@ class ModelHubWindow(QMainWindow):
             warning = (
                 f"Hide built-in model <b>{entry.display_name}</b>?\n\n"
                 f"This adds the model id to your exclusion list. "
-                f"It will disappear from every Training Studio / "
-                f"Writing Tool dropdown until you remove the "
-                f"exclusion via the Manage Built-in Models dialog.")
+                f"It will disappear from every dropdown until you "
+                f"bring it back with 👁 Hidden models….")
         mb = QMessageBox(self)
         mb.setIcon(QMessageBox.Icon.Warning)
         mb.setWindowTitle("Confirm")
@@ -611,6 +618,13 @@ class ModelHubWindow(QMainWindow):
         self._refresh_registry()
         self._populate_family_filter()
         self._refresh_loaded_panel()
+
+    def _open_hidden_models(self) -> None:
+        """The built-in models list (``BaseModelManagerDialog``)."""
+        from src.ui.model_picker_widget import BaseModelManagerDialog
+        dlg = BaseModelManagerDialog(self)
+        dlg.changed.connect(self._refresh_registry)
+        dlg.exec()
 
     # ── Test runner ──────────────────────────────────────
 

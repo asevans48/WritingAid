@@ -162,10 +162,15 @@ def synthesize_character_profile(
     response = None
     if llm_client:
         try:
+            from src.ai import character_fit   # X.11: the reply planned; the evidence fitted
+            sent, reply_tokens, _line = character_fit.small_request(
+                llm_client, "characters", character_fit.PROFILE_REPLY, system, prompt,
+                [(all_evidence, "the manuscript evidence"),
+                 (encyclopedia_reference[:400], "the encyclopedia")], 500)
             response = llm_client.generate_text(
-                prompt=prompt,
+                prompt=sent,
                 system_prompt=system,
-                max_tokens=500,
+                max_tokens=reply_tokens,
                 temperature=0.4,
                 task_type="character_profile"
             )
@@ -489,10 +494,16 @@ def _synthesize_with_llm(
         )
 
     try:
+        from src.ai import character_fit   # X.11: the reply planned; the evidence fitted
+        sent, reply_tokens, _line = character_fit.small_request(
+            llm_client, "worldbuilding", character_fit.FIELD_REPLY, system,
+            "\n\n".join(prompt_parts),
+            [((manuscript_evidence or "")[:1000], "the manuscript evidence"),
+             ((encyclopedia_reference or "")[:500], "the encyclopedia reference")], 200)
         result = llm_client.generate_text(
-            prompt="\n\n".join(prompt_parts),
+            prompt=sent,
             system_prompt=system,
-            max_tokens=200,
+            max_tokens=reply_tokens,
             temperature=0.5,
             task_type="field_synthesis"
         )

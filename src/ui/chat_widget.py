@@ -1249,6 +1249,9 @@ class ChatWidget(QWidget):
         from src.ui import chat_confirm                    # 3 Dec: questions asked in the chat
         if chat_confirm.on_link(self, url.toString()):
             return
+        from src.ui import reply_feedback                  # T.1b: How was this reply?
+        if reply_feedback.on_link(self, url.toString()):
+            return
         from src.ai.text_links import parse_link
         target = parse_link(url.toString())
         if target is not None:
@@ -1428,12 +1431,15 @@ class ChatWidget(QWidget):
         # Get current writer settings (POV)
         writer_settings = self.get_writer_settings()
 
+        from src.ui import found_rows; _reply = found_rows.rating_bits(self)   # X.5: the task's model and the reply's record (finding P9)
+
         # Build comprehensive metadata including style/voice parameters
         metadata = ConversationMetadata(
             project_name=self._project_name or "Unknown Project",
             task_type=self._current_mode.value,  # general, chapter_focus, writer
-            provider=settings.get("default_llm", "claude"),
-            model_name=self._ai_config.get_model(settings.get("default_llm", "claude")),
+            provider=_reply.get("provider") or settings.get("default_llm", "claude"),
+            model_name=_reply.get("model") or self._ai_config.get_model(settings.get("default_llm", "claude")),
+            found_record=_reply.get("record"),
             temperature=settings.get("temperature", 0.7),
             max_tokens=settings.get("max_tokens", 2000),
 
@@ -1464,6 +1470,7 @@ class ChatWidget(QWidget):
         # Rate it
         conversation.rating = rating
         conversation.rated_at = datetime.now()
+        found_rows.rated(self, rating.value)   # X.5: a quiet signal on what the reply was given
 
         # Save to store
         try:

@@ -124,6 +124,8 @@ def show(mw: Any, job: Any, res: Any) -> None:
     from src.ui.left_out_words import left_out_line, lead_line
     left = left_out_line(res.left_out)
     left = f" {left}" if left else ""
+    fitted = getattr(res, "fitted", "")                    # X.9: what the model was not given
+    left += f" {fitted}" if fitted else ""
     stopped = " You stopped it; what was done is here." if res.stopped else ""
     if res.kind == "suggest":
         said = res.said

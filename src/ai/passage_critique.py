@@ -388,8 +388,14 @@ def build_context(project: Any, chapter: Any, text: str, start: int, end: int, *
         speakers = dc.speakers_in(text[para_start:end], ctx.character_names)
         if project is not None and speakers:
             ctx.profiles = dc.speech_profiles(project, only=speakers)
-            ctx.speech = _clip("\n".join(p.to_prompt() for p in ctx.profiles.values()
-                                         if p.to_prompt()), size(1800))
+            from src.ai import prompt_mends as pm
+            if pm.on("voice_critique"):          # X.13b: lines from before, for this passage
+                from src.ai import voice_block as vb
+                ctx.speech = _clip(vb.speech_part(project, chapter, ctx.profiles, passage,
+                                                  exclude=passage), size(1800))
+            else:
+                ctx.speech = _clip("\n".join(p.to_prompt() for p in ctx.profiles.values()
+                                             if p.to_prompt()), size(1800))
             ctx.exchange = _clip(dc.exchange_context(project, chapter, speakers), size(1200))
         ctx.dialogue_notes = [str(i) for i in dc.dialogue_issues(
             text[para_start:end], ctx.character_names, profiles=ctx.profiles)
@@ -573,6 +579,9 @@ class PassageCritique:
     dialogue: List[str] = field(default_factory=list)   # dialogue craft
     suggestions: List[Suggestion] = field(default_factory=list)
     raw: str = ""
+    #: X.10: how the request was fitted, for the writer: story notes left out
+    #: to fit the model, a reply cut at its longest ([] when neither)
+    fit_notes: List[str] = field(default_factory=list)
 
     @property
     def empty(self) -> bool:
@@ -780,15 +789,20 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
     say = progress or (lambda _msg: None)
     say("Reading the passage against your story notes…")
     from src.ai.editorial_standards import with_standards
-    system = with_standards(SYSTEM_PROMPT)
+    from src.ai import check_prompts       # X.13: the rewrites are the options; the kind's words
+    system = check_prompts.without_one_option(with_standards(check_prompts.say(None, SYSTEM_PROMPT)))
     try:                                   # A.9 (b): the house rules, measured kept on each tier
         from src.ai import house_rules
         system = house_rules.with_rules(system, "passage", house_rules.tier_for(llm))
     except Exception:
         pass
-    raw = llm.generate_text(build_prompt(ctx, focus), system,
-                            max_tokens=1800, temperature=0.7)
+    from src.ai import passage_fit                 # X.10 (B14): the reply by the passage, fitted
+    asked = passage_fit.first(llm, ctx, focus, system)
+    raw = asked.raw
     result = parse_critique(raw)
+    if asked.cut:                                  # a cut rewrite is never read as a whole one
+        passage_fit.drop_cut(result)
+    result.fit_notes = asked.left_out
     from src.ai import genre_prompt                          # A.50: the model's, by name
     result.issues = [genre_prompt.shown(x) for x in result.issues]
     # Rewrites may reorder only what the critique found out of order.
@@ -797,10 +811,9 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
     wanted = NUM_SUGGESTIONS - len(result.suggestions)
     if wanted > 0 and not result.empty:
         say("Writing more suggestions…")
-        extra = parse_critique(llm.generate_text(
-            build_more_prompt(ctx, result.suggestions, wanted), SYSTEM_PROMPT,
-            max_tokens=1200, temperature=0.8))
-        result.suggestions += extra.suggestions[:wanted]
+        result.suggestions += passage_fit.more(llm, ctx, result.suggestions, wanted,
+                                               asked.one_each or asked.cut,
+                                               system=check_prompts.passage_system(system, SYSTEM_PROMPT))
     passage = " ".join(ctx.passage.split())
     result.suggestions = [s for s in result.suggestions
                           if " ".join(s.text.split()) != passage][:NUM_SUGGESTIONS + _shows(ctx)]
@@ -825,7 +838,7 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
             keep = [s for s, c in zip(result.suggestions, checks) if c.ok]
             slots = [i for i, c in enumerate(checks) if not c.ok]
             fresh = parse_critique(llm.generate_text(
-                build_fix_prompt(ctx, failed, keep, slots), SYSTEM_PROMPT,
+                build_fix_prompt(ctx, failed, keep, slots), check_prompts.passage_system(system, SYSTEM_PROMPT),
                 max_tokens=1200, temperature=0.8))
             fresh_checks = _check_all(ctx, fresh.suggestions, voice, focus)
             spare = sorted(zip(fresh.suggestions, fresh_checks), key=lambda sc: sc[1].rank())

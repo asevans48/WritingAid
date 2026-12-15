@@ -45,7 +45,11 @@ class Small:
     def generate_text(self, prompt, system_prompt="", max_tokens=0, conversation_history=None,
                       **kw):
         self.calls.append((prompt, system_prompt, max_tokens, conversation_history))
-        assert mr.tokens(prompt) + mr.tokens(system_prompt) + max_tokens <= self.context_tokens
+        # X.3: model_room now counts with context_budget, more carefully; the
+        # beat request's own fitting is X.9's, so the window here is still
+        # measured as it was (characters ÷ 4).
+        old = lambda t: len(t or "") // mr.CHARS_PER_TOKEN + 1   # noqa: E731
+        assert old(prompt) + old(system_prompt) + max_tokens <= self.context_tokens
         if conversation_history:
             if self.never_ends:
                 self.last_finish = "length"

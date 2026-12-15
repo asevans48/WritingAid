@@ -24,7 +24,10 @@ def _goal(project: Any):
 
 def kind_label(project: Any) -> str:
     try:
-        return "Novella" if _goal(project).kind == "novella" else "Novel"
+        if _goal(project).kind == "novella":
+            return "Novella"
+        from src.data import publishing_goal as pg      # J.2: a podcast subproject's label
+        return pg.call_word(project, getattr(project, "active_subproject_id", None))
     except Exception:
         return "Novel"
 

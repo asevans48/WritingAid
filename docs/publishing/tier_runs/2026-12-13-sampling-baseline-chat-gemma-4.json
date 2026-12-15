@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "groups": {
+  "chat|mlx|gemma-4": {
+   "task": "chat",
+   "engine": "mlx",
+   "model": "gemma-4",
+   "n": 150,
+   "hard_failures": 0,
+   "b": 0.9647,
+   "few": false,
+   "temperatures": [
+    0.7
+   ],
+   "band": [
+    0.3054,
+    0.4311
+   ],
+   "band_n": 150
+  }
+ },
+ "read": {
+  "steps": 150,
+  "skipped": 0,
+  "answers": 0,
+  "when": "2026-12-13 14:55"
+ }
+}

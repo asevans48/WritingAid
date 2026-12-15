@@ -3293,7 +3293,7 @@ class SettingsDialog(QDialog):
 
         intro = QLabel(
             "Pick a model for each writing-tool task. You can choose "
-            "from your <b>Trained models</b> (Training Studio), any "
+            "from your <b>Trained models</b>, any "
             "of your <b>Local pretrained models</b> (MLX or "
             "HuggingFace), or a <b>Cloud provider</b> (Claude / "
             "ChatGPT / Gemini). A row left on <b>(default)</b> uses "
@@ -3340,6 +3340,8 @@ class SettingsDialog(QDialog):
                 TASK_MODEL_LABELS.get(key, key).replace("&", "&&") + ":", combo)
             self._per_task_states[key] = state
         from src.ui import every_task_row; every_task_row.add(self, picker_form, cfg)   # L.8
+        from src.ui import task_room_line; task_room_line.add(self, picker_form)   # X.3: a line when a row's model is too small
+        from src.ui import meaning_row; meaning_row.add(self, picker_form, cfg)   # X.7: shown once its gate passed
         outer.addWidget(picker_box)
 
         # Memory & multi-model controls.
@@ -3480,6 +3482,7 @@ class SettingsDialog(QDialog):
         for key, state in self._per_task_states.items():
             updates[key] = read_task_combo_spec(state)
         from src.ui import every_task_row; every_task_row.keep_unused_out(updates, cfg)   # L.8
+        from src.ui import meaning_row; meaning_row.save(self, updates, cfg)   # X.7
         old_max = int(cfg.get("max_loaded_models", 2) or 2)
         old_pct = int(cfg.get("model_cache_ram_pct", 60) or 60)
         new_max = int(self._max_models_spin.value())

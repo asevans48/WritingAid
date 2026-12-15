@@ -1,0 +1,335 @@
+{
+ "arms": {
+  "policy": {
+   "hard_failure": 0.0,
+   "part:banned": 0.59375,
+   "part:facts": 1.0,
+   "part:names": 0.859375,
+   "part:plan": 0.7578125,
+   "part:prose": 1.0,
+   "part:repeats": 1.0,
+   "part:so_far": 1.0,
+   "part:voice": 0.828125,
+   "reward": 1.1798828125,
+   "reward:finished": 0.1,
+   "reward:hard_failure": 0.0,
+   "reward:length_band": 0.2,
+   "reward:verifier": 0.8798828125,
+   "score": 0.8798828125,
+   "seconds": 5.0793125,
+   "set": 0.83203125,
+   "tokens": 280.0,
+   "tokens_per_s": 57.34482812500001,
+   "replies": 128
+  },
+  "today": {
+   "hard_failure": 0.0,
+   "part:banned": 0.46875,
+   "part:facts": 1.0,
+   "part:names": 0.8984375,
+   "part:plan": 0.8671875,
+   "part:prose": 1.0,
+   "part:repeats": 1.0,
+   "part:so_far": 1.0,
+   "part:voice": 0.7109375,
+   "reward": 1.1681640625,
+   "reward:finished": 0.1,
+   "reward:hard_failure": 0.0,
+   "reward:length_band": 0.2,
+   "reward:verifier": 0.8681640625,
+   "score": 0.8681640625,
+   "seconds": 4.8660546875,
+   "set": 0.70703125,
+   "tokens": 281.9296875,
+   "tokens_per_s": 60.4800859375,
+   "replies": 128
+  },
+  "sampling": {
+   "hard_failure": 0.0,
+   "part:banned": 0.5,
+   "part:facts": 1.0,
+   "part:names": 0.921875,
+   "part:plan": 0.8203125,
+   "part:prose": 1.0,
+   "part:repeats": 1.0,
+   "part:so_far": 1.0,
+   "part:voice": 0.6875,
+   "reward": 1.1646484375,
+   "reward:finished": 0.1,
+   "reward:hard_failure": 0.0,
+   "reward:length_band": 0.19843750000000002,
+   "reward:verifier": 0.8662109375,
+   "score": 0.8662109375,
+   "seconds": 4.934953125,
+   "set": 0.7421875,
+   "tokens": 283.8984375,
+   "tokens_per_s": 59.94883593750001,
+   "replies": 128
+  }
+ },
+ "vs": {
+  "today": {
+   "part:so_far": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "reward:finished": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "reward:length_band": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "part:facts": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "reward": {
+    "value": 0.01171875,
+    "low": -0.013671875,
+    "high": 0.03515625,
+    "prompts": 16
+   },
+   "reward:hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "part:plan": {
+    "value": -0.109375,
+    "low": -0.203125,
+    "high": -0.0078125,
+    "prompts": 16
+   },
+   "part:voice": {
+    "value": 0.1171875,
+    "low": 0.03125,
+    "high": 0.2109375,
+    "prompts": 16
+   },
+   "set": {
+    "value": 0.125,
+    "low": 0.05859375,
+    "high": 0.18359375,
+    "prompts": 16
+   },
+   "hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "tokens": {
+    "value": -1.9296875,
+    "low": -7.313281249999998,
+    "high": 3.9539062499999957,
+    "prompts": 16
+   },
+   "part:banned": {
+    "value": 0.125,
+    "low": 0.0390625,
+    "high": 0.203125,
+    "prompts": 16
+   },
+   "seconds": {
+    "value": 0.2132578125000001,
+    "low": 0.10825800781250032,
+    "high": 0.3196994140624999,
+    "prompts": 16
+   },
+   "part:names": {
+    "value": -0.0390625,
+    "low": -0.1015625,
+    "high": 0.0234375,
+    "prompts": 16
+   },
+   "part:prose": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "tokens_per_s": {
+    "value": -3.135257812499998,
+    "low": -3.6639894531250006,
+    "high": -2.6181958984374964,
+    "prompts": 16
+   },
+   "part:repeats": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "score": {
+    "value": 0.01171875,
+    "low": -0.013671875,
+    "high": 0.03515625,
+    "prompts": 16
+   },
+   "reward:verifier": {
+    "value": 0.01171875,
+    "low": -0.013671875,
+    "high": 0.03515625,
+    "prompts": 16
+   }
+  },
+  "sampling": {
+   "part:so_far": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "reward:finished": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "reward:length_band": {
+    "value": 0.0015624999999999997,
+    "low": 0.0,
+    "high": 0.004687499999999999,
+    "prompts": 16
+   },
+   "part:facts": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "reward": {
+    "value": 0.015234375000000008,
+    "low": -0.009179687499999992,
+    "high": 0.037314453124999966,
+    "prompts": 16
+   },
+   "reward:hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "part:plan": {
+    "value": -0.0625,
+    "low": -0.15625,
+    "high": 0.03125,
+    "prompts": 16
+   },
+   "part:voice": {
+    "value": 0.140625,
+    "low": 0.0390625,
+    "high": 0.2421875,
+    "prompts": 16
+   },
+   "set": {
+    "value": 0.08984375,
+    "low": 0.03125,
+    "high": 0.1484375,
+    "prompts": 16
+   },
+   "hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "tokens": {
+    "value": -3.8984375,
+    "low": -8.211132812499999,
+    "high": 0.7191406249999979,
+    "prompts": 16
+   },
+   "part:banned": {
+    "value": 0.09375,
+    "low": -0.0078125,
+    "high": 0.2109375,
+    "prompts": 16
+   },
+   "seconds": {
+    "value": 0.1443593750000001,
+    "low": 0.06529687500000007,
+    "high": 0.22559570312500019,
+    "prompts": 16
+   },
+   "part:names": {
+    "value": -0.0625,
+    "low": -0.125,
+    "high": -0.0078125,
+    "prompts": 16
+   },
+   "part:prose": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "tokens_per_s": {
+    "value": -2.6040078125,
+    "low": -3.0340564453125,
+    "high": -2.192293554687499,
+    "prompts": 16
+   },
+   "part:repeats": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 16
+   },
+   "score": {
+    "value": 0.013671875,
+    "low": -0.0107421875,
+    "high": 0.037109375,
+    "prompts": 16
+   },
+   "reward:verifier": {
+    "value": 0.013671875,
+    "low": -0.0107421875,
+    "high": 0.037109375,
+    "prompts": 16
+   }
+  }
+ },
+ "passed_vs_today": false,
+ "better_vs_today": [
+  "part:voice",
+  "part:banned",
+  "set"
+ ],
+ "worse_vs_today": [
+  "part:plan"
+ ],
+ "slower_vs_today": false,
+ "passed_vs_sampling": false,
+ "better_vs_sampling": [
+  "part:voice",
+  "set"
+ ],
+ "worse_vs_sampling": [
+  "part:names"
+ ],
+ "slower_vs_sampling": false,
+ "passed": false,
+ "family": "beat",
+ "engine": "box",
+ "model": "fast",
+ "policy": "runs/sampling/fast-all/sampling_policy.npz",
+ "draws": 8,
+ "prompts": 16,
+ "stopped": "done",
+ "seconds": 1909.5,
+ "requests": 384,
+ "prompt_version": "t3-1",
+ "when": "2026-12-13 12:18"
+}

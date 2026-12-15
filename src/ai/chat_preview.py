@@ -16,6 +16,9 @@ def tier_for(mode: str) -> str:
     if adapter.ai_off():
         return model_tier.NONE
     task = {"writer": "rephrase", "chapter_focus": "plot"}.get(mode, "general")
+    if mode == "worldbuilding":                  # X.13: its own model when one is set
+        from src.ai import chat_short
+        task = chat_short.chat_task(mode)
     try:
         from src.config.creativeos_config import get_creativeos_config
         spec = (get_creativeos_config().resolve_task_model(task) or {}).get("spec") or {}
@@ -34,6 +37,7 @@ def tier_for(mode: str) -> str:
 
 
 def system(mode: str, context: Dict[str, Any]) -> str:
-    from src.ai import prompt_bank
-    return prompt_bank.chat_system(mode, tier_for(mode),
-                                   (context or {}).get("writer_output_mode") or "")
+    from src.ai import chat_short, prompt_bank
+    return chat_short.say((context or {}).get("_project"),     # X.13: in the kind's words
+                          prompt_bank.chat_system(mode, tier_for(mode),
+                                                  (context or {}).get("writer_output_mode") or ""))

@@ -1,0 +1,171 @@
+{
+ "part": "reports",
+ "switches": [
+  "anchor_once",
+  "true_figures"
+ ],
+ "size": "standard",
+ "before": [
+  25.0,
+  25.0,
+  24.0
+ ],
+ "after": [
+  24.0,
+  24.0,
+  22.0
+ ],
+ "noise": 1.0,
+ "falls": [
+  22.0
+ ],
+ "verdict": "no worse",
+ "rows": [
+  {
+   "format": true,
+   "rules": 14,
+   "score": 14,
+   "quotes": 14,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT — Your average sentence length sits inside the General Fiction target band, and your sentence variety is high, so the chapter is technically balanced. The dominant cadence, however, is clipped and summary-like, with many short declarative sentences moving events quickly rather than letting scenes breathe. For General Fiction, this reads as brisk outline energy rather than fully paced scene work.\n\n2. SCENE-BY-SCENE PACING —  \n- “Nell Darrow kept the Saltmarsh light for nine winters before the letter came.” — cruise. This suits the opening: it establishes routine, time, and inciting disruption in one controlled beat.  \n- “the Board would close the lighthouse at the spring tide.” — sprint. The clipped announcement fits the sudden professional and emotional threat.  \n- “He measured the lens, the stair, the oil store.” — cruise. The repeated object list gives the inspector’s intrusion a procedural rhythm that suits rising unease.  \n- “Owen swore he had never seen it.” — drift. The beat names betrayal but moves past it too fast for the moment’s relational weight.\n\n3. WHERE PACING WORKS —  \n- “nine winters before the letter came” compresses long history efficiently while still feeling atmospheric.  \n- “He measured the lens, the stair, the oil store.” uses repetition to create a ticking, inspection-like cadence.  \n- “By morning the second ledger was gone, and so was the brass rod.” lands as a clean hook, ending the chapter on disappearance rather than explanation.\n\n4. WHERE PACING SLIPS —  \n- “Owen swore he had never seen it.” The betrayal is stated but not given room to land; the sentence tells the conflict rather than letting the reader feel its impact.  \n- “When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it” compresses a crisis into a single summary beat, so the danger and character reversal pass too quickly.  \n- “The inspector arrived on the Thursday boat.” The arrival is functional but abrupt, giving Penhale’s intrusion little atmospheric weight before the next action begins.\n\n5. CONTINUITY — N/A — adjacent context unavailable. As chapter 1 of 3, the cadence efficiently establishes the inciting closure threat and traps the inspector on the rock, setting up rising action toward the midpoint. The disappearance of the ledger and rod gives a clear handoff to the next chapter’s investigation.\n\n6. NEXT REVISION PASS —  \n**[MAJOR]**  \n• Passage: “Owen swore he had never seen it.”  \n• How to strengthen: Let this beat occ",
+   "id": "pacing",
+   "after": false,
+   "repeat": 0,
+   "seconds": 55.1
+  },
+  {
+   "format": true,
+   "rules": 11,
+   "score": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT  \nYour cadence is brisk and highly varied, with an average sentence length of 12.4 words and a variety score of 91/100. The prose stays inside the General Fiction band, but the high short-sentence percentage gives it a clipped, compressed feel rather than a fully balanced rhythm.\n\n2. SCENE-BY-SCENE PACING  \n- “Nell Darrow kept the Saltmarsh light for nine winters before the letter came.” Cruise. This suits the opening: it establishes tenure and change in one controlled sweep.  \n- “She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.” Cruise. The ritual slows the moment and gives the lighthouse physical weight.  \n- “In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.” Sprint. The discovery is important, but the beat moves too fast for its plot significance.  \n- “By morning the second ledger was gone, and so was the brass rod.” Sprint. This suits the cliffhanger, though it risks feeling abrupt rather than ominous.\n\n3. WHERE PACING WORKS  \nThe opening sentence compresses nine winters efficiently without sounding rushed. The ninety-steps sequence gives the chapter a physical rhythm, letting the reader feel Nell’s routine before it is threatened. The final paired disappearance creates a clean chapter-end hook, consistent with a first chapter moving toward rising action.\n\n4. WHERE PACING SLIPS  \n- “Owen swore he had never seen it.” The denial arrives immediately after the ledger discovery, leaving little room for suspicion to settle. The slip is the compression between evidence and reaction.  \n- “When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.” The storm reversal is summarized rather than staged, so the moment’s emotional reversal is underplayed.  \n- “His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.” The inspector’s introduction is functional but flat, giving the reader little reason to feel his authority before he begins measuring.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable. As chapter 1 of 3, the compressed cadence establishes the lighthouse’s closure, the ledger, and the storm trap as forward momentum. The missing ledger and brass rod provide clear hooks for chapter 2’s aftermath.\n\n6. NEXT REVISION PASS  \n• Passage: \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"  \n• How to strengthen: Let the ledger’s d",
+   "id": "pacing",
+   "after": true,
+   "repeat": 0,
+   "seconds": 56.5
+  },
+  {
+   "format": true,
+   "rules": 11,
+   "score": 11,
+   "quotes": 12,
+   "misquotes": 1,
+   "reply": "1. VOICE FINGERPRINT  \nThe prose runs on clipped declaratives and object-led noticing: “folded twice and smelled of tar.” Its stance is restrained, maritime, and procedural, letting ledgers, lamps, and tools carry moral weight. It notices what is handled, hidden, or measured.\n\n2. WHAT THE VOICE DOES WELL  \nThe opening compresses time and character efficiently: “kept the Saltmarsh light for nine winters.”  \nObjects become character evidence: “brass measuring rod he would not let anyone touch.”  \nEmotion is shown through routine: “Nell said nothing. She climbed the ninety steps.”\n\n3. WHERE VOICE BLURS  \n“His name was Ambrose Penhale” reads like a generic introduction, dulling the otherwise object-led entrance.  \n“the storm came early” slips into weather-summary prose rather than saltmarsh-specific sensation.  \n“the Board would close the lighthouse at the spring tide” leans on bureaucratic abstraction and function-word glue, weakening the crisp ledger voice.\n\n4. CONSISTENCY WITH AUTHOR INTENT  \nNo author context is supplied beyond the genre note “balanced prose — varied rhythm, mixed dialog and narration.” Against that, the chapter drifts toward compressed chronicle, with little dialogue and little scene-level breath. If the parable-like compression is intended, it is coherent; if not, the voice may feel more summarized than inhabited.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable. The closing line, “the second ledger was gone,” is a clean hook that can carry into chapter 2’s rising action. The terse, object-led register should persist, while chapter 2 may need more scene-level breath.\n\n6. PRESCRIPTIVE NEXT PASS  \n**[MAJOR]** • Passage: \"It was folded twice and smelled of tar.\"  \n• How to strengthen: Convert the passive state into Nell’s tactile handling of the letter, keeping the short declarative cadence so the voice lands closer to restrained, sensory precision rather than neutral description.\n\n**[MAJOR]** • Passage: \"His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\"  \n• How to strengthen: Let Penhale enter through the rod’s action and Nell’s reaction instead of a name-tag sentence, sharpening the object-led voice and reducing generic introduction.\n\n**[MINOR]** • Passage: \"the storm came early.\"  \n• How to strengthen: Replace the generic weather summary with one marsh-specific sensory cue—tide, salt, wind, or lamp-light—so the rhythm stays terse but the diction becomes more local and textured.\n\n**[MINOR",
+   "id": "voice",
+   "after": false,
+   "repeat": 0,
+   "seconds": 54.0
+  },
+  {
+   "format": true,
+   "rules": 13,
+   "score": 13,
+   "quotes": 13,
+   "misquotes": 0,
+   "reply": "1. VOICE FINGERPRINT  \nThe prose moves by short declarative notices, logging weather, duty, and moral fact with equal calm. It notices hands and objects: \"smelled of tar\", \"trimmed the wick\". The stance is withheld, letting small gestures carry feeling.\n\n2. WHAT THE VOICE DOES WELL  \n- Time compression: \"kept the Saltmarsh light for nine winters\" establishes tenure without exposition.  \n- Procedural calm: \"climbed the ninety steps, trimmed the wick\" gives Nell competence through action.  \n- Object-led suspicion: \"a brass measuring rod he would not let anyone touch\" makes Penhale’s threat physical.\n\n3. WHERE VOICE BLURS  \n- Passive opening: \"It was folded twice and smelled of tar.\" The passive state dulls the tactile entry point.  \n- Sticky institutional phrasing: \"the Board would close the lighthouse at the spring tide.\" Abstract glue slows the sentence’s maritime crispness.  \n- Generic introduction: \"His name was Ambrose Penhale\" flattens a figure the prose otherwise introduces through objects and behavior.\n\n4. CONSISTENCY WITH AUTHOR INTENT  \nThe voice is spare and reportorial, closer to maritime log than fully balanced prose. It honors the genre’s mixed narration through terse action, but drifts toward summary because direct dialogue is absent and rhythm remains largely uniform.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable.\n\n6. PRESCRIPTIVE NEXT PASS  \n**[MAJOR]**  \n• Passage: \"It was folded twice and smelled of tar.\"  \n• How to strengthen: Make the letter’s handling active rather than passively described—let Nell or Owen perceive the fold through touch, sight, or action—so the opening lands closer to the tactile, procedural voice of \"trimmed the wick\".\n\n**[MAJOR]**  \n• Passage: \"the Board would close the lighthouse at the spring tide.\"  \n• How to strengthen: Shift the abstract institutional notice toward a concrete physical consequence—lamp, door, tide, or routine ending—so the sentence keeps its meaning but lands closer to the sparse, sensory maritime voice.\n\n**[MINOR]**  \n• Passage: \"His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\"  \n• How to strengthen: Let the brass rod introduce Penhale before the name, or let the name arrive through action or speech, so the rhythm stays closer to the clipped object-driven voice.\n\n**[MINOR]**  \n• Passage: \"Owen swore he had never seen it.\"  \n• How to strengthen: Convert one reported statement into brief direct dialogue at the table or oil store, keeping the d",
+   "id": "voice",
+   "after": true,
+   "repeat": 0,
+   "seconds": 50.8
+  },
+  {
+   "format": true,
+   "rules": 14,
+   "score": 14,
+   "quotes": 14,
+   "misquotes": 0,
+   "reply": "**1. RHYTHM SNAPSHOT**  \nYour cadence is brisk and declarative: the 12.4-word average, 46.7% short sentences, and 6.7% long sentences keep you inside the General Fiction band. The rhythm reads more like compressed synopsis than balanced scene, so the chapter moves quickly but rarely lets a moment breathe.\n\n**2. SCENE-BY-SCENE PACING**  \n- Beat: “kept the Saltmarsh light for nine winters” — **cruise**. It suits the opening because it establishes duration and stability before the letter disrupts them.  \n- Beat: “He measured the lens, the stair, the oil store.” — **sprint**. It suits Penhale’s administrative intrusion, but it compresses the inspection so tightly that he remains a function rather than a presence.  \n- Beat: “Nell knew the handwriting as well as her own.” — **drift**. This suits the moment because it gives the reader a brief emotional pause amid the procedural movement.  \n- Beat: “When the lamp failed at midnight” — **sprint**. It suits the crisis, but the storm and repair are announced more than experienced.\n\n**3. WHERE PACING WORKS**  \n“Nell said nothing.” gives you a clean held beat: the silence works because it interrupts the letter’s news and tells us her response without explanation.  \n“At the spring tide the storm came early.” propels the chapter toward the midpoint crisis while keeping the sentence short enough to feel urgent.  \n“By morning the second ledger was gone” creates a forward hook, because the disappearance arrives after enough procedural detail to make the reader want the next chapter’s explanation.\n\n**4. WHERE PACING SLIPS**  \n“She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.” compresses a ritual into one sentence, so the lamp’s steadiness passes too quickly to feel like a stabilizing beat.  \n“He measured the lens, the stair, the oil store.” turns Penhale’s inspection into a list, which keeps the chapter moving but prevents the intrusion from having scene weight.  \n“By morning the second ledger was gone, and so was the brass rod.” jumps over the discovery, so the mystery is reported rather than encountered.\n\n**5. CONTINUITY**  \nN/A — adjacent context unavailable. As chapter 1 of 3, its sprint-like compression points cleanly toward rising action and the midpoint crisis. The final disappearance sets up a next chapter that can slow down and investigate the ledger, the rod, and Owen’s role.\n\n**6. NEXT REVISION PASS**  \n**[MAJOR]**  \n• Passage: “She climbed the ninety steps, tri",
+   "id": "pacing",
+   "after": false,
+   "repeat": 1,
+   "seconds": 55.7
+  },
+  {
+   "format": true,
+   "rules": 14,
+   "score": 14,
+   "quotes": 14,
+   "misquotes": 0,
+   "reply": "## 1. RHYTHM SNAPSHOT\n\nYour chapter runs lean and clean, with an average sentence length of 12.4 words and a very high variety score of 90.6, so the prose already fits the General Fiction target for balanced, varied rhythm. The cadence is brisk, often clipped, and heavily event-driven, which gives the chapter a compressed, fable-like forward pull. For a first chapter of three, the pacing mostly works, but several key turns arrive so quickly that the reader may register plot faster than emotional consequence.\n\n## 2. SCENE-BY-SCENE PACING\n\n- **“kept the Saltmarsh light for nine winters”** — cadence: **cruise**.  \n  This suits the opening because it establishes duration, routine, and Nell’s rootedness before disruption.\n\n- **“the Board would close the lighthouse at the spring tide.”** — cadence: **sprint**.  \n  This suits the moment because the news lands abruptly, and the sentence’s plain declarative force mirrors institutional coldness.\n\n- **“found a second ledger, hidden behind the casks, in Owen's hand.”** — cadence: **sprint**.  \n  This suits the discovery beat, but it is so compressed that the betrayal risks becoming a plot switch rather than a felt turn.\n\n- **“By morning the second ledger was gone, and so was the brass rod.”** — cadence: **sprint**.  \n  This suits the chapter-end hook, but it also summarizes consequence rather than letting the aftermath breathe.\n\n## 3. WHERE PACING WORKS\n\nThe opening line does strong work: **“Nell Darrow kept the Saltmarsh light for nine winters before the letter came.”** It compresses years into a single steady rhythm, then breaks that rhythm with the letter, so the disruption feels structural rather than merely announced.\n\nThe short declarative beats give the chapter useful punctuation. **“Nell said nothing.”** and **“Owen swore he had never seen it.”** create hard stops after longer informational sentences, letting the reader feel silence and denial rather than just receiving them.\n\nThe lamp-failure sentence is one of the few places where a longer line earns its length: **“When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it”**. It carries the reversal in one motion, which suits the urgency of the storm and the surprise of Owen’s action.\n\n## 4. WHERE PACING SLIPS\n\n- **“The inspector arrived on the Thursday boat.”**  \n  The inspector’s arrival is introduced and then immediately absorbed into the ledger discovery. The chapter tells us Penhale is intrusive, but the pacing gives him too little ",
+   "id": "pacing",
+   "after": true,
+   "repeat": 1,
+   "seconds": 73.0
+  },
+  {
+   "format": true,
+   "rules": 11,
+   "score": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "1. VOICE FINGERPRINT — The prose is spare, declarative, and object-led, letting tools, ledgers, and weather carry implication. Its stance is restrained: emotion is withheld, then registered through action, as in “kept the Saltmarsh light for nine winters.” It notices what hands touch and what records are hidden.\n\n2. WHAT THE VOICE DOES WELL — The opening compresses years into a stable, maritime rhythm: “kept the Saltmarsh light for nine winters.” Character emerges through objects: “a brass measuring rod he would not let anyone touch” makes Penhale precise and possessive without explanation. Conflict stays understated and physical: “Owen swore he had never seen it” keeps the ledger’s threat implicit.\n\n3. WHERE VOICE BLURS — “the storm came early” is a generic weather beat, less textured than the tar, casks, and brass rod. “watched the grey water until the lamp was steady” leans on a familiar coastal image; “grey water” is broad compared with the chapter’s sharper objects. “By morning” is a plain transition that flattens the aftermath, moving the voice toward summary rather than scene.\n\n4. CONSISTENCY WITH AUTHOR INTENT — The stated intent is balanced prose with varied rhythm and mixed dialog and narration. This chapter drifts toward compressed synopsis: “The inspector arrived on the Thursday boat” reports rather than dramatizes, and the absence of spoken exchange keeps the rhythm uniformly declarative. The voice remains controlled, but its brevity edges toward bare plot summary.\n\n5. CONTINUITY — N/A — adjacent context unavailable. The PLOT ANCHOR places this as chapter 1 of 3 rising action, and its compressed, event-forward voice sets up escalation, but no prior or next chapter voice is supplied for comparison.\n\n6. PRESCRIPTIVE NEXT PASS —  \n[MAJOR] Passage: \"It was folded twice and smelled of tar.\"  \nHow to strengthen: Replace the passive “was folded” with an active handling beat that shows who touched the letter, while keeping the tar smell as the sensory anchor.\n\n[MAJOR] Passage: \"Penhale was trapped on the rock with them.\"  \nHow to strengthen: Convert “was trapped” into an active consequence of the storm or boat, letting the sea, tide, or boat act on Penhale so the crisis has more immediacy.\n\n[MINOR] Passage: \"Owen swore he had never seen it.\"  \nHow to strengthen: Cut the function-word glue around “he had” by making the denial shorter and more physical, or by tying it to an object gesture that keeps the terse rhythm.\n\n[MINOR] Passage: \"the storm came ea",
+   "id": "voice",
+   "after": false,
+   "repeat": 1,
+   "seconds": 50.3
+  },
+  {
+   "format": true,
+   "rules": 10,
+   "score": 10,
+   "quotes": 10,
+   "misquotes": 0,
+   "reply": "1. VOICE FINGERPRINT  \nThe prose keeps its distance through concrete, maritime nouns and clipped declaratives, letting objects carry suspicion: “brass measuring rod he would not let anyone touch.” Syntax favors simple actions in sequence, with emotion withheld behind tasks and ledgers. It notices what is touched, hidden, or steady rather than what is felt.\n\n2. WHAT THE VOICE DOES WELL  \n- “trimmed the wick” makes Nell’s competence visible without commentary.  \n- “he would not let anyone touch” gives Penhale’s authority through a small refusal.  \n- “Nell knew the handwriting as well as her own” ties betrayal to intimate recognition, not melodrama.\n\n3. WHERE VOICE BLURS  \n- “Nell said nothing” flattens a charged moment into stock restraint.  \n- “the storm came early” reads like a weather report rather than the chapter’s tactile, object-led menace.  \n- “By morning” summarizes away the aftermath that the voice has been building through objects.\n\n4. CONSISTENCY WITH AUTHOR INTENT  \nThe balanced, varied rhythm is mostly present, but the chapter leans heavily on narration and indirect speech, with no direct dialogue despite the stated mixed dialog and narration. The passive and sticky constructions also soften the otherwise spare, procedural stance.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable.\n\n6. PRESCRIPTIVE NEXT PASS  \n**[MAJOR]** • Passage: “It was folded twice and smelled of tar.”  \n• How to strengthen: Replace the passive “was folded” with an observed physical action that keeps the letter’s mystery, such as a verb of arrival or handling, to restore the chapter’s crisp, sensory immediacy.\n\n**[MAJOR]** • Passage: “Penhale was trapped on the rock with them.”  \n• How to strengthen: Make the storm, tide, or boat do the trapping, not the state of being trapped, so the sentence lands closer to the voice’s concrete, agent-driven menace.\n\n**[MINOR]** • Passage: “The inspector arrived on the Thursday boat.”  \n• How to strengthen: Let the boat or schedule perform the arrival, cutting function-word glue while keeping the dry, procedural cadence.\n\n**[MINOR]** • Passage: “In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.”  \n• How to strengthen: Reorder the sentence so the hidden ledger or Owen’s handwriting becomes the active evidence, reducing prepositional stickiness and sharpening the object-led suspense.",
+   "id": "voice",
+   "after": true,
+   "repeat": 1,
+   "seconds": 49.7
+  },
+  {
+   "format": true,
+   "rules": 15,
+   "score": 15,
+   "quotes": 15,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT  \nYour cadence is clean and controlled, with short declarative sentences giving the chapter a spare, maritime clarity. Against General Fiction’s balanced prose target, the rhythm is more compressed than varied, but the variety score shows it still avoids monotony. The pacing reads like a sequence of decisive moves rather than lingering scenes.\n\n2. SCENE-BY-SCENE PACING  \n- “Nell Darrow kept the Saltmarsh light” — drift. The opening establishes duration and isolation, which suits a chapter that begins with closure, though it risks feeling like summary rather than scene.  \n- “The inspector arrived on the Thursday boat.” — sprint. The blunt arrival line shifts the chapter from routine to intrusion, and the speed suits the threat.  \n- “In the oil store he found a second ledger” — sprint. The discovery accelerates the plot efficiently, matching the chapter’s rising action.  \n- “When the lamp failed at midnight” — cruise. The crisis is handled with controlled momentum, but the sentence gathers too many actions at once, slightly flattening the danger.\n\n3. WHERE PACING WORKS  \nThe short beat “Nell said nothing.” gives her restraint weight and lets the threat land without melodrama. The sequence “He measured the lens, the stair, the oil store.” uses parallelism to create a brisk procedural rhythm before the ledger discovery. The closing “By morning the second ledger was gone” compresses aftermath into a clean hook, preserving mystery while moving the chapter forward.\n\n4. WHERE PACING SLIPS  \n- “Her brother Owen read it aloud at the kitchen table” — the announcement is delivered efficiently, but the colon and clause arrangement flatten the emotional impact of the closure news.  \n- “Owen swore he had never seen it.” — the denial moves quickly, but it closes off suspicion too neatly, reducing the tension created by “Nell knew the handwriting as well as her own.”  \n- “When the lamp failed at midnight” — the sentence carries failure, repair, and character reversal together, which diffuses the midnight crisis slightly.\n\n5. CONTINUITY  \nAs chapter 1 of 3, this chapter’s cadence suits rising action toward a midpoint because it compresses setup, intrusion, and crisis into a compact forward motion. The final disappearance of the ledger and rod creates a clear seam into the next chapter, where the consequences of the storm and the missing evidence can expand. The pacing is lean enough to set up escalation, though it may need slightly more scene-level pressu",
+   "id": "pacing",
+   "after": false,
+   "repeat": 2,
+   "seconds": 54.4
+  },
+  {
+   "format": true,
+   "rules": 11,
+   "score": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT  \nYour chapter runs at an average sentence length of 12.40 words, inside the General Fiction band, with a variety score of 90.60 and 46.70% short sentences. That creates a clipped, tide-like cadence: mostly brisk, with occasional steadier sentences. Against balanced prose, it leans more sprint than cruise, which can feel efficient but may flatten the emotional swell expected in a rising-action opening.\n\n2. SCENE-BY-SCENE PACING  \n- “Nell Darrow kept the Saltmarsh light for nine winters before the letter came.” cadence: sprint. It suits the compressed opening, but it spends nine winters in one breath, so the reader receives history before attachment.  \n- “She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.” cadence: cruise. This suits the moment: the repeated actions slow the reader into Nell’s competence and the lighthouse routine.  \n- “He measured the lens, the stair, the oil store.” cadence: sprint. The clipped list suits Penhale’s mechanical intrusion and moves the plot toward the hidden ledger.  \n- “By morning the second ledger was gone, and so was the brass rod.” cadence: sprint. It creates a sharp hook, but it also compresses the aftermath so tightly that the mystery may feel announced rather than experienced.\n\n3. WHERE PACING WORKS  \nThe opening sentence establishes stakes quickly without overexplaining, which suits a chapter-one hook. The lighthouse-work sentence gives the chapter a physical center, letting the reader feel Nell’s steadiness before the threat arrives. The final sentence’s paired disappearance—ledger and brass rod—lands as a clean, forward-propelling hook.\n\n4. WHERE PACING SLIPS  \nThe issue with “Nell Darrow kept the Saltmarsh light for nine winters before the letter came” is that the opening sprint compresses too much backstory into the first beat, leaving little room for the reader to settle into the marsh before the letter disrupts it.  \nThe issue with “Owen swore he had never seen it” is that the ledger discovery moves quickly from suspicion to denial to knowledge, so Owen’s possible betrayal arrives before the reader has enough time to weigh his guilt.  \nThe issue with “By morning the second ledger was gone, and so was the brass rod” is that the chapter’s final beat resolves two mysteries in one sentence, which may make the ending feel abrupt rather than ominous.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable. The plot anchor places this as chapter 1 of 3,",
+   "id": "pacing",
+   "after": true,
+   "repeat": 2,
+   "seconds": 54.6
+  },
+  {
+   "format": true,
+   "rules": 9,
+   "score": 9,
+   "quotes": 12,
+   "misquotes": 3,
+   "reply": "1. VOICE FINGERPRINT  \nThe prose keeps a low tide: concrete nouns, short declaratives, and withheld feeling. It notices objects that carry moral weight—“a brass measuring rod he would not let anyone touch”—and lets procedure stand in for emotion. Syntax is clipped but not brittle, with repeated maritime markers (“spring tide”) creating a measured, salt-worn cadence.\n\n2. WHAT THE VOICE DOES WELL  \n- “kept the Saltmarsh light for nine winters” compresses history without sentiment.  \n- “smelled of tar” gives the letter a physical, maritime intrusion.  \n- “the second ledger was gone, and so was the brass rod” withholds explanation, leaving plot pressure in objects.\n\n3. WHERE VOICE BLURS  \n- “His name was Ambrose Penhale” uses a generic introduction formula, flattening Penhale before his rod can define him.  \n- “the Board would close the lighthouse at the spring tide” sounds administrative; the abstraction dulls the chapter’s otherwise tactile diction.  \n- “He measured the lens, the stair, the oil store” becomes inventory-like, losing Nell’s presence inside the inspection.\n\n4. CONSISTENCY WITH AUTHOR INTENT  \nFor General Fiction — Balanced prose — varied rhythm, mixed dialog and narration, the chapter leans heavily toward compressed narration rather than mixed dialogue. The readability grade 4.6 and 40% sticky sentences push the spare voice toward flatness, especially where function-word glue accumulates. The 20% passive rate also softens the otherwise brisk, object-centered stance.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable.\n\n6. PRESCRIPTIVE NEXT PASS  \n**[MAJOR]**  \n• Passage: “It was folded twice and smelled of tar.”  \n• How to strengthen: If the passive state is not intended, let the letter’s arrival carry the action—e.g. “came folded twice”—so the sentence keeps its terse rhythm while raising immediacy.\n\n**[MAJOR]**  \n• Passage: “Penhale was trapped on the rock with them.”  \n• How to strengthen: If the passive is not deliberate, make the storm or sea the agent—“the storm kept Penhale on the rock”—preserving entrapment while restoring active pressure.\n\n**[MAJOR]**  \n• Passage: “His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.”  \n• How to strengthen: Reduce function-word glue by compressing the second clause into a tighter attributive phrase—“a brass measuring rod no one could touch”—keeping Penhale’s possessiveness but sharpening cadence.\n\n**[MINOR]**  \n• Passage: “He measured the lens, the stair, the",
+   "id": "voice",
+   "after": false,
+   "repeat": 2,
+   "seconds": 53.9
+  },
+  {
+   "format": true,
+   "rules": 11,
+   "score": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "1. VOICE FINGERPRINT  \nThis prose keeps a keeper’s ledger-like restraint: short declaratives, maritime nouns, and emotion withheld behind tasks. It notices objects as evidence—tar, wick, lens, casks, brass rod—rather than explaining feeling. The rhythm is steady and procedural, as in \"trimmed the wick, and watched the grey water\".\n\n2. WHAT THE VOICE DOES WELL  \n- The opening compresses nine winters into one line without lyricizing: \"kept the Saltmarsh light for nine winters\".  \n- Penhale is characterized by a single stubborn object and refusal: \"he would not let anyone touch\".  \n- The closing disappearance stays clean and ominous, letting absence do the threat: \"the second ledger was gone, and so was the brass rod\".\n\n3. WHERE VOICE BLURS  \n- The beat \"Nell said nothing\" is a stock restraint marker; it tells the reader how to read her silence rather than letting the next task carry it.  \n- The phrase \"the grey water\" drifts toward generic sea description, flattening the otherwise precise saltmarsh texture.  \n- The introduction \"His name was Ambrose Penhale\" is administrative and generic compared with the sharper object-based characterization elsewhere.\n\n4. CONSISTENCY WITH AUTHOR INTENT  \nThe stated balanced prose is present in the varied rhythm and concrete narration, but the chapter leans more spare than the genre’s mixed dialog-and-narration expectation. The metrics show the voice also loosens into passive constructions and function-word glue, slightly blurring its otherwise crisp, watchful stance.\n\n5. CONTINUITY  \nN/A — adjacent context unavailable. The chapter’s own position as chapter 1 of 3, rising action toward midpoint, is internally supported by the compressed arrival of the inspector and the disappearance of evidence. The voice remains lean enough to carry rising pressure.\n\n6. PRESCRIPTIVE NEXT PASS  \n[MAJOR]  \n• Passage: \"It was folded twice and smelled of tar.\"  \n• How to strengthen: Let the letter’s materiality act through a hand or action rather than a passive state, so the tar smell lands as a sensory clue and the sentence regains the spare, tactile lighthouse-keeper cadence.\n\n[MAJOR]  \n• Passage: \"The relief boat could not land, and Penhale was trapped on the rock with them.\"  \n• How to strengthen: Shift “was trapped” from passive state to active weather or boat action, keeping the declarative rhythm but restoring immediacy to the storm’s pressure.\n\n[MINOR]  \n• Passage: \"His name was Ambrose Penhale and he carried a brass measuring rod he w",
+   "id": "voice",
+   "after": true,
+   "repeat": 2,
+   "seconds": 52.7
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 16:41"
+}

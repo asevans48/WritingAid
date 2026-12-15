@@ -1,0 +1,148 @@
+{
+ "critique: pacing|1000000/8192/large": [
+  [
+   "75a05f5a50e8b2c6a883427e846552df72f40c63a4963e9705fd66e55edcc52d",
+   "ee897427a422e4c15564561a4e0ca8d0533923ac748c737071362c1e4513c0b2",
+   900
+  ]
+ ],
+ "critique: pacing|131072/8192/large": [
+  [
+   "75a05f5a50e8b2c6a883427e846552df72f40c63a4963e9705fd66e55edcc52d",
+   "ee897427a422e4c15564561a4e0ca8d0533923ac748c737071362c1e4513c0b2",
+   900
+  ]
+ ],
+ "critique: pacing|32768/8192/mid": [
+  [
+   "a271c283103c49e55829b5149da47f9534d66d65adc8344b1b3814bef264962c",
+   "ee897427a422e4c15564561a4e0ca8d0533923ac748c737071362c1e4513c0b2",
+   900
+  ]
+ ],
+ "critique: plot|1000000/8192/large": [
+  [
+   "a0a50e425bb05a039bfd58b91d34a305d7bfc6f7c01014d2e4c178f476b2a104",
+   "e53c3c83e1fbb23e37c6882487eae6d1e3346da6fad4a96b51bebb50ee6254fd",
+   900
+  ]
+ ],
+ "critique: plot|131072/8192/large": [
+  [
+   "a0a50e425bb05a039bfd58b91d34a305d7bfc6f7c01014d2e4c178f476b2a104",
+   "e53c3c83e1fbb23e37c6882487eae6d1e3346da6fad4a96b51bebb50ee6254fd",
+   900
+  ]
+ ],
+ "critique: plot|32768/8192/mid": [
+  [
+   "62c05185e0a95a02ce1ee52e7b95c31991cc11e0c79e97d3dcd1f4df3b8849c4",
+   "e53c3c83e1fbb23e37c6882487eae6d1e3346da6fad4a96b51bebb50ee6254fd",
+   900
+  ]
+ ],
+ "critique: grammar|1000000/8192/large": [
+  [
+   "cfedb6ae291cd13ea52de910d53ea306f2b2201a7fdd6303c7b54f715560aef3",
+   "9d8a9bc37ed7ce840c578d1fdf8ab900b8e44ad3a64c9ed08a72f49a93c0ba1b",
+   900
+  ]
+ ],
+ "critique: grammar|131072/8192/large": [
+  [
+   "cfedb6ae291cd13ea52de910d53ea306f2b2201a7fdd6303c7b54f715560aef3",
+   "9d8a9bc37ed7ce840c578d1fdf8ab900b8e44ad3a64c9ed08a72f49a93c0ba1b",
+   900
+  ]
+ ],
+ "critique: grammar|32768/8192/mid": [
+  [
+   "4456bdd0400fafb4b7b92ef14344e59268322ce993c874fd1cb68659708342d1",
+   "9d8a9bc37ed7ce840c578d1fdf8ab900b8e44ad3a64c9ed08a72f49a93c0ba1b",
+   900
+  ]
+ ],
+ "world check|1000000/8192/large": [
+  [
+   "8322a67c6235bb1b44a058d78a911856ea735edb97d5b0cad0a13c8940cae0ad",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ],
+  [
+   "e5b13849400bd5adf51baeef95e9d3b705d3621b29bcbd97e112490e4fb3a0ad",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ],
+  [
+   "81820f6ea9b1ba968e14127c437732f36751e8d026fe7e42769ab319c26095d0",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ]
+ ],
+ "world check|131072/8192/large": [
+  [
+   "8322a67c6235bb1b44a058d78a911856ea735edb97d5b0cad0a13c8940cae0ad",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ],
+  [
+   "e5b13849400bd5adf51baeef95e9d3b705d3621b29bcbd97e112490e4fb3a0ad",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ],
+  [
+   "81820f6ea9b1ba968e14127c437732f36751e8d026fe7e42769ab319c26095d0",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ]
+ ],
+ "world check|32768/8192/mid": [
+  [
+   "8322a67c6235bb1b44a058d78a911856ea735edb97d5b0cad0a13c8940cae0ad",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ],
+  [
+   "e5b13849400bd5adf51baeef95e9d3b705d3621b29bcbd97e112490e4fb3a0ad",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ],
+  [
+   "81820f6ea9b1ba968e14127c437732f36751e8d026fe7e42769ab319c26095d0",
+   "f7e309aeda878e77c4589fd366db776d51ecc10ae0c93f5fb056ead37819b553",
+   400
+  ]
+ ],
+ "brief|True|40000": "2714c3bccbfb62bf6cb6a389c1cbcd95b135d2dcc1ba4eeadec41ec7a32661f5",
+ "brief|True|24000": "bb0883aca889239d71f5865dedaab87413ed3b02d8e431f2627295ff07673074",
+ "brief|True|9000": "ba7a6575e7fae6df38607e991d3afa3c31be3a6d8f3ab8c341162486e02d2670",
+ "brief|True|6000": "f211273c1b0fc027b04c4897b7868efbdfad85d174e167cd897ae432924e0200",
+ "brief|True|4000": "868f6ef633ce2e435498f13b20ec82ea55b7f604b3ac12b3968cc1820700145e",
+ "brief|True|parts": {
+  "plan": 2326,
+  "people": 2743,
+  "places": 1065,
+  "before": 9944,
+  "so_far": 2198,
+  "story": 10913,
+  "decisions": 364,
+  "existing": 1135,
+  "voice": 141
+ },
+ "brief|False|40000": "87e37026d5b91507f4574e0660cf19457afd460ecc4c4f65dca2d38894f7d015",
+ "brief|False|24000": "34dfcdd7fbc01339b1c5dd76da6cc9a8e58b46ccb1b2a893061fa03a3b0aff56",
+ "brief|False|9000": "2e4813aed2132916945e359503e4614d95dcedb70d0368b199405285fe0e9304",
+ "brief|False|6000": "650c3d137f5e5ed75e9c50c3a20b42a2165800565af58bd485d25e47c8e1bcd0",
+ "brief|False|4000": "aeb9e5032166664e8f5594d70e83d65a08ac8f057a4fd6dead01d4853862e128",
+ "brief|False|parts": {
+  "plan": 2326,
+  "people": 2743,
+  "places": 1065,
+  "before": 1630,
+  "so_far": 2198,
+  "story": 10913,
+  "decisions": 364,
+  "existing": 1135,
+  "voice": 141
+ }
+}

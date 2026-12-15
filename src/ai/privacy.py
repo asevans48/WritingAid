@@ -30,14 +30,26 @@ def terms(project: Any) -> List[str]:
         return []
 
 
+def _pattern(value: str) -> str:
+    """``value`` as a pattern whose spaces match any run of white space.
+    :func:`terms` gives each value with its white space made single spaces
+    (``private_terms``), while the text it is taken out of may keep a
+    note's line breaks: X.14 found a person's notes in a true story passing
+    the search's redaction that way."""
+    return r"\s+".join(re.escape(w) for w in (value or "").split())
+
+
 def carries(text: str, private: Iterable[str]) -> bool:
-    low = (text or "").lower()
-    return any(p.lower() in low for p in private)
+    low = " ".join((text or "").lower().split())
+    return any(" ".join(p.lower().split()) in low for p in private if (p or "").strip())
 
 
 def redact(text: str, private: Iterable[str]) -> str:
-    """``text`` with every private value replaced by :data:`MARK`."""
+    """``text`` with every private value replaced by :data:`MARK` (its white
+    space matched loosely, so a line break in the text does not hide it)."""
     out = text or ""
     for p in private:
-        out = re.sub(re.escape(p), MARK, out, flags=re.IGNORECASE)
+        pat = _pattern(p)
+        if pat:
+            out = re.sub(pat, MARK, out, flags=re.IGNORECASE)
     return out

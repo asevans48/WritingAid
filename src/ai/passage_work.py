@@ -59,11 +59,49 @@ def register() -> None:
 register()
 
 
-def system(tier: str, project: Any = None) -> str:
-    """The rephrase prompt for the tier with the rewriting house rules."""
-    from src.ai import house_rules
-    return house_rules.with_rules(prompt_bank.get("passage.rephrase", tier), "rephrase",
-                                  tier, project)
+#: X.12 (format last): the system's format line, by tier; with
+#: ``format_last`` the request says it once, last (:func:`format_text`).
+FORMAT_LINES = ('\nWrite each version under its own line "=== VERSION 1 ===", "=== VERSION 2 '
+                '===", "=== VERSION 3 ===", as plain paragraphs, nothing else.',
+                '\nWrite each version under its own line "=== VERSION 1 ===", "=== VERSION 2 '
+                '===", "=== VERSION 3 ===", as plain paragraphs. No commentary.')
+_WHY = ((", as plain paragraphs, nothing else.",
+         ", as plain paragraphs, each with its WHY line (asked for below)."),
+        (", as plain paragraphs. No commentary.",
+         ", as plain paragraphs, each with its WHY line (asked for below)."))
+
+
+def system(tier: str, project: Any = None, explain: bool = False) -> str:
+    """The rephrase prompt for the tier with the rewriting house rules.
+
+    X.12: with ``format_last`` the format is said in the request; with a
+    WHY line asked for, no "nothing else"; "invent nothing" once (the
+    prompt says it); in the project's words."""
+    from src.ai import house_rules, prompt_mends as pm
+    text = prompt_bank.get("passage.rephrase", tier)
+    if pm.on("format_last"):
+        for f in FORMAT_LINES:
+            text = text.replace(f, "")
+    elif explain and pm.on("why"):
+        for old, new in _WHY:
+            text = text.replace(old, new)
+    skip = ("no_inventing",) if pm.on("said_once") else ()
+    return pm.say(project, house_rules.with_rules(text, "rephrase", tier, project, skip=skip))
+
+
+def format_text(n: int, explain: bool) -> str:
+    """X.12: the versions' format, once, last, with an example that cannot
+    be sent back as an answer; before X.12 (the mend off) the short line."""
+    from src.ai import prompt_mends as pm
+    if not pm.on("format_last"):
+        return (f"Write {n} versions, each under its own \"=== VERSION n ===\" line"
+                + (", each ending with its WHY line." if explain else "."))
+    from src.ai import change_reason
+    why = "WHY: <what this version changed, and why>\n" if explain else ""
+    return (f"Write {n} versions, each under its own \"=== VERSION n ===\" line, as plain "
+            "paragraphs. " + (change_reason.ASK_EACH if explain else "Nothing else.")
+            + "\nThe shape (not the words):\n=== VERSION 1 ===\n<the passage, said another "
+            f"way>\n{why}=== VERSION 2 ===\n<…>")
 
 
 # ── The kind of work ──────────────────────────────────────────────────
@@ -189,6 +227,7 @@ class Result:
     stopped: bool = False
     requests: int = 0
     reading: List[str] = field(default_factory=list)    # suggest with no model: by rules
+    fitted: str = ""            # X.9: what was left out to fit the model, or asked apart
 
 
 # ── The guard every request goes through ──────────────────────────────
@@ -312,60 +351,121 @@ def _shared(eng: re_.Engine, passage: re_.Passage, written: List[Tuple[str, Any,
 
 
 def _rephrase_request(eng: re_.Engine, passage: re_.Passage, words: str) -> str:
-    from src.ai import draft_voice as dv
+    from src.ai import request_fit
+    return eng._redact(request_fit.text_of(_rephrase_parts(eng, passage, words)))
+
+
+def _rephrase_parts(eng: re_.Engine, passage: re_.Passage, words: str) -> List[Any]:
+    """X.9: the request as ranked parts: the passage, the writer's words and
+    the format never cut; the text before keeps its end and the text after
+    its start; the chapter's own paragraphs and the voice the wider story."""
+    from src.ai import context_budget as cb, draft_voice as dv, prompt_mends as pm
     large = eng.tier in ("large", "frontier")
     span = 3000 if large else 1200
     before = eng.text[max(0, passage.start - span):passage.start]
     after = eng.text[passage.end:passage.end + span]
-    parts = []
+    parts: List[Any] = []
     own = eng._this_chapters_own(passage)
     if own:
-        parts.append("=== THIS CHAPTER IN THE WRITER'S OWN WORDS (for the voice; never "
-                     "copy) ===\n" + "\n\n---\n\n".join(own))
+        head = pm.say(eng.project, "=== THIS CHAPTER IN THE WRITER'S OWN WORDS (for the "
+                                   "voice; never copy) ===\n")
+        parts.append(cb.Part("own words", head + "\n\n---\n\n".join(own), cb.WIDER,
+                             "the chapter's own paragraphs", head=head, keep="start"))
     try:
         vb = dv.voice_brief(eng.project, eng.chapter, eng.tier, 6000 if large else 2500,
                             own=eng.own())
     except Exception:                                       # noqa: BLE001
         vb = ""
     if vb:
-        parts.append("=== THE MANUSCRIPT'S VOICE ===\n" + vb)
-    parts.append("=== THE TEXT BEFORE (do not change; write so the passage reads on from "
-                 "it) ===\n" + before.strip())
-    parts.append("=== THE PASSAGE (rephrase this) ===\n" + passage.text.strip())
-    parts.append("=== THE TEXT AFTER (do not change; write so the passage reads into "
-                 "it) ===\n" + after.strip())
-    parts.append("=== THE WRITER'S WORDS ===\n" + (words or "Say it another way.").strip())
-    parts.append(f"Write {VERSIONS} versions, each under its own \"=== VERSION n ===\" line"
-                 + (", each ending with its WHY line." if eng.explain else "."))
-    return eng._redact("\n\n".join(parts))
+        head = pm.say(eng.project, "=== THE MANUSCRIPT'S VOICE ===\n")
+        parts.append(cb.Part("voice", head + vb, cb.WIDER, "the voice and its passages",
+                             head=head, keep="start"))
+    head = ("=== THE TEXT BEFORE (do not change; write so the passage reads on from "
+            "it) ===\n")
+    parts.append(cb.Part("before", head + before.strip(), cb.KNOWN, "the text before",
+                         head=head, keep="end"))
+    parts.append(cb.Part("passage", "=== THE PASSAGE (rephrase this) ===\n"
+                         + passage.text.strip()))
+    head = ("=== THE TEXT AFTER (do not change; write so the passage reads into "
+            "it) ===\n")
+    parts.append(cb.Part("after", head + after.strip(), cb.KNOWN, "the text after",
+                         head=head, keep="start"))
+    parts.append(cb.Part("words", "=== THE WRITER'S WORDS ===\n"
+                         + (words or "Say it another way.").strip()))
+    parts.append(cb.Part("format", format_text(VERSIONS, eng.explain)))
+    return parts
+
+
+def one_at_a_time(i: int, n: int) -> Any:
+    """X.9: the line that asks one request for one version only, when the
+    model's reply cannot hold them all."""
+    from src.ai import context_budget as cb
+    return cb.Part("this reply", f"THIS REPLY: write only version {i} of the {n}, under its "
+                   f"\"=== VERSION {i} ===\" line (the others are asked for in other "
+                   "replies).")
+
+
+def rephrase_reply(words: int, versions: int, explain: bool = False) -> Any:
+    """X.9 (B7): the reply the versions need: the passage's words once for
+    each, with their marker lines (and WHY lines when asked)."""
+    from src.ai import request_budget as rb
+    return rb.Reply(words=int(words) * versions,
+                    format=(12 + (120 if explain else 0)) * versions)
 
 
 def _rephrase(eng: re_.Engine, passage: re_.Passage, words: str, res: Result,
               progress: Callable[[str], None]) -> None:
     progress("Writing three ways to say it…")
-    request = _rephrase_request(eng, passage, words)
-    from src.ai import model_room
+    from src.ai import model_room, request_budget as rb, request_fit
     from src.ai.output_sanitizer import strip_meta_tokens
-    sysp = system(eng.tier, eng.project)
-    if eng.explain:
+    from src.ai import prompt_mends as pm
+    sysp = system(eng.tier, eng.project, eng.explain)
+    if eng.explain and not pm.on("format_last"):    # X.12: else the request's last line
         from src.ai import change_reason
         sysp += "\n\n" + change_reason.ASK_EACH
     want = max(600, int(passage.words * 2.2 * VERSIONS)) + (120 * VERSIONS if eng.explain else 0)
-    try:
-        max_tokens = model_room.fit(eng.llm, request, sysp, want)
-        with model_room.writing_prose(eng.llm):
-            raw = eng.llm.generate_text(request, system_prompt=sysp, temperature=0.8,
-                                        max_tokens=max_tokens) or ""
-    except Exception as e:                                  # noqa: BLE001
-        print(f"[passage work] rephrase: {e}")
-        raw = ""
-    eng.requests += 1
-    if raw.startswith("Error generating text:"):
-        raw = ""
-    texts = split_versions(strip_meta_tokens(raw).strip())[:VERSIONS]
+    parts = _rephrase_parts(eng, passage, words)
+    whole = rb.plan(eng.llm, "passage: rephrase",
+                    rephrase_reply(passage.words, VERSIONS, eng.explain))
+    if whole.enough:
+        asks = [(request_fit.shape(eng.llm, "passage: rephrase", rephrase_reply(
+            passage.words, VERSIONS, eng.explain), parts, system=sysp, want=want), 0.8)]
+    else:                                   # X.9: one version a request, said in the result
+        res.fitted = (f"The model's longest reply holds less than {VERSIONS} versions, so "
+                      "each was asked for in a reply of its own.")
+        asks = [(request_fit.shape(eng.llm, "passage: rephrase", rephrase_reply(
+            passage.words, 1, eng.explain), parts + [one_at_a_time(i, VERSIONS)],
+            system=sysp), t) for i, t in zip(range(1, VERSIONS + 1), (0.7, 0.8, 0.9))]
+    raw_all: List[Tuple[str, str]] = []
+    for n_ask, (shaped, temp) in enumerate(asks, 1):
+        request = eng._redact(shaped.prompt)
+        if shaped.line() and shaped.line() not in res.fitted:
+            res.fitted = (res.fitted + " " + shaped.line()).strip()
+        try:
+            max_tokens = model_room.fit(eng.llm, request, sysp, shaped.max_tokens)
+            from src.ai.sampling import controller as _tuned   # T.1 (c), T.5: the rephrasing's numbers, only while the log is allowed; today's settings unless it has a gate entry
+            from src.ai.sampling import voice_goal as _vg   # T.6: with the voice brief sent, the voiced family
+            _task, _voice = _vg.voiced("rephrase", eng.own()) if any(
+                getattr(x, "name", "") == "voice" for x in parts) else ("rephrase", {})
+            with model_room.writing_prose(eng.llm), _tuned.writing(
+                    _task, eng.llm, project=eng.project, temperature=temp, prompt=request,
+                    max_tokens=max_tokens, version=(n_ask, len(asks)),
+                    original=passage.text, **_voice) as _w:
+                raw = eng.llm.generate_text(request, system_prompt=sysp, temperature=_w.temperature,
+                                            max_tokens=max_tokens) or ""
+                _w.done(raw)
+        except Exception as e:                              # noqa: BLE001
+            print(f"[passage work] rephrase: {e}")
+            raw = ""
+        eng.requests += 1
+        if raw.startswith("Error generating text:"):
+            raw = ""
+        raw_all.append((raw, request))
+    texts = [(t, request) for raw, request in raw_all
+             for t in split_versions(strip_meta_tokens(raw).strip())][:VERSIONS]
     progress("Checking each version…")
     from src.ai import change_reason
-    written = [(t, None, request, reason) for chunk in texts
+    written = [(t, None, request, reason) for chunk, request in texts
                for t, reason in change_reason.split_all(chunk)][:VERSIONS]
     _shared(eng, passage, written, res, keep_its_own=True)
     if not texts:
@@ -391,6 +491,9 @@ def _revise(eng: re_.Engine, passage: re_.Passage, res: Result,
             res.request = done.versions[0].request
         return
     _shared(eng, passage, [(v.text, v, v.request) for v in done.versions], res)
+    if eng.fitted:
+        res.fitted = ("To fit the model, it was given less around the passage: "
+                      + "; ".join(eng.fitted) + ".")
     if not res.versions:
         res.why = done.why or "every version failed a check"
 

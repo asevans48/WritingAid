@@ -71,7 +71,7 @@ print(json.dumps({
 def test_nocturne_plot_matches_its_mock_and_keeps_every_tab():
     dark, light = _run(PLOT), _run(PLOT, theme="light")
     assert dark["tabs"] == light["tabs"] and len(dark["tabs"]) == 6
-    assert "Story" in dark["crumb"] and "Plot" in dark["crumb"] and not light["crumb"]
+    assert "Subproject" in dark["crumb"] and "Plot" in dark["crumb"] and not light["crumb"]
     assert dark["story_cards"] == 2 and light["story_cards"] == 0
     assert dark["cards"] == light["cards"] == 3
     assert dark["rows"] == 2 and light["rows"] == 3           # two across, as the mock
@@ -106,7 +106,7 @@ crumbs = [l.text() for l in w.findChildren(QLabel) if l.objectName() == "screenC
 print(json.dumps([any("background-color: white" in s for s in sheets), " ".join(crumbs)]))
 """)
     white, crumb = got
-    assert not white and "World" in crumb
+    assert not white and "World" in crumb and "Project" in crumb
 
 
 def test_the_swapped_files_hold_no_white_background():

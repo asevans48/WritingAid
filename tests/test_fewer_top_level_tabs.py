@@ -1,8 +1,9 @@
-"""D.4 Fewer top-level tabs: ten tabs become five groups, every screen is
+"""D.4 Fewer top-level tabs: ten tabs become grouped ones, every screen is
 still reached by its tab, its menu entry and its signal; one way to put a
 screen (or a group) in its own window; old tab numbers, settings and
 projects still open. The old ten tabs and their switch were retired in
-D.11: a settings file that asked for ten opens as the five groups."""
+D.11: a settings file that asked for ten opens as the groups. Since decision 37 (11 Dec) the groups are the
+subproject's five and the project's four (screen_lines puts them on two lines)."""
 
 import os
 import pwd
@@ -30,6 +31,11 @@ OLD = [("write", "manuscript_editor", "✍️ Write"), ("plot", "story_planning_
        ("video_studio", "video_studio_widget", "🎬 Video Studio"),
        ("publishing", "agent_manager", "📧 Publishing")]
 ATTR = {k: a for k, a, _ in OLD}
+# Since the writer's request of 11 Dec (decision 37): the subproject's five,
+# then the project's four (shown on a line of their own by screen_lines).
+SUB = ["✍️ Write", "📖 Plot", "📊 Revise", "📧 Publish", "🎬 Studio"]
+PROJECT = ["👥 Characters", "🌍 World", "🎯 Prose Profile", "🎨 Visuals"]
+TOP = SUB + PROJECT
 
 
 @pytest.fixture(scope="module")
@@ -74,17 +80,15 @@ def _close(win):
     win.deleteLater()
 
 
-# ── The five groups ───────────────────────────────────────────────────
+# ── The groups ─────────────────────────────────────────────────────
 
-def test_ten_tabs_become_five_groups_with_the_screens_unchanged_inside(app):
+def test_ten_tabs_become_the_subprojects_five_and_the_projects_four(app):
     win = _shell(app)
     groups = sg.install(win)
-    assert _labels(win.tab_widget) == ["✍️ Write", "📖 Story", "📊 Revise", "📧 Publish", "🎬 Studio"]
-    story, revise, studio = groups.groups["story"], groups.groups["revise"], groups.groups["studio"]
-    assert _labels(story.inner) == ["📖 Plot", "👥 Characters", "🌍 World"]       # names kept
-    assert _labels(revise.inner) == ["📊 Critique", "🎯 Prose Profile", "📚 Attributions"]
-    assert _labels(studio.inner) == ["🎨 Visuals", "🎬 Video Studio"]
-    assert set(groups.groups) == {"story", "revise", "studio"}   # Write, Publish: no inner bar
+    assert _labels(win.tab_widget) == TOP
+    revise = groups.groups["revise"]
+    assert _labels(revise.inner) == ["📊 Critique", "📚 Attributions"]          # names kept
+    assert set(groups.groups) == {"revise"}                     # the rest: no inner bar
     write_page = QTabWidget.widget(win.tab_widget, 0)
     assert not write_page.findChildren(QTabWidget)
     assert win.manuscript_editor.isVisibleTo(win)               # Write as it was, first
@@ -125,16 +129,13 @@ def test_an_unknown_old_number_is_nothing(app):
 def test_each_group_remembers_the_screen_last_used_in_it(app):
     win = _shell(app)
     sg.install(win)
-    sg.show(win, win.characters_widget)
-    sg.show(win, win.prose_profile_widget)
+    sg.show(win, win.attributions_tab)
     _close(win)
     again = _shell(app)                                          # the next start
     groups = sg.install(again)
     assert sg.current_screen(again) is again.manuscript_editor     # it still starts on Write
-    QTabWidget.setCurrentWidget(again.tab_widget, groups.groups["story"].slot)
-    assert sg.current_screen(again) is again.characters_widget
     QTabWidget.setCurrentWidget(again.tab_widget, groups.groups["revise"].slot)
-    assert sg.current_screen(again) is again.prose_profile_widget
+    assert sg.current_screen(again) is again.attributions_tab
     _close(again)
 
 
@@ -161,7 +162,7 @@ def test_a_single_screen_goes_out_and_back(app):
     assert unit.window is not None and win.characters_widget.window() is unit.window
     assert unit.window.windowTitle() == "Characters"
     assert sg.current_screen(win) is win.manuscript_editor     # Write, beside it
-    assert unit.slot.note.isVisibleTo(win) is False             # Story is not showing
+    assert unit.slot.note.isVisibleTo(win) is False             # Characters is not showing
     raised = []
     unit.raise_window = lambda: raised.append(True)
     sg.show(win, win.characters_widget)                         # choosing it raises it
@@ -178,20 +179,20 @@ def test_a_single_screen_goes_out_and_back(app):
 def test_a_whole_group_goes_out_and_a_screen_inside_it_too(app):
     win = _shell(app)
     groups = sg.install(win)
-    story = groups.groups["story"]
+    story = groups.groups["revise"]
     groups.detach(story)
-    assert story.window is not None and story.window.windowTitle() == "Story"
-    assert win.story_planning_widget.window() is story.window
-    assert win.worldbuilding_widget.window() is story.window
-    world = groups.screens["world"]
+    assert story.window is not None and story.window.windowTitle() == "Revise"
+    assert win.grader_widget.window() is story.window
+    assert win.attributions_tab.window() is story.window
+    world = groups.screens["attributions"]
     groups.detach(world)                                        # one screen out of the group
-    assert win.worldbuilding_widget.window() is world.window
-    sg.show(win, win.worldbuilding_widget)
-    assert sg.current_screen(win) is win.worldbuilding_widget
+    assert win.attributions_tab.window() is world.window
+    sg.show(win, win.attributions_tab)
+    assert sg.current_screen(win) is win.attributions_tab
     groups.bring_back(story)
-    assert win.story_planning_widget.window() is win
+    assert win.grader_widget.window() is win
     groups.bring_back(world)
-    assert win.worldbuilding_widget.window() is win
+    assert win.attributions_tab.window() is win
     _close(win)
 
 
@@ -202,20 +203,21 @@ def test_right_click_a_tab_offers_its_own_window_without_multi_window_mode(app, 
     menus = []
     monkeypatch.setattr(QMenu, "exec", lambda self, *a, **k: menus.append(self))
     bar = win.tab_widget.tabBar()
-    sg.tab_menu(win, bar.tabRect(1).center())                  # the Story group
-    assert [a.text() for a in menus[-1].actions()] == ["Open “Story” in Its Own Window"]
+    sg.tab_menu(win, bar.tabRect(2).center())                  # the Revise group
+    assert [a.text() for a in menus[-1].actions()] == ["Open “Revise” in Its Own Window"]
     menus[-1].actions()[0].trigger()
-    assert groups.groups["story"].is_out
-    inner = groups.groups["story"].inner
-    groups._inner_menu(inner, inner.tabBar().tabRect(1).center())   # Characters, inside it
+    assert groups.groups["revise"].is_out
+    inner = groups.groups["revise"].inner
+    groups._inner_menu(inner, inner.tabBar().tabRect(1).center())   # Attributions, inside it
     texts = [a.text() for a in menus[-1].actions()]
-    assert texts == ["Open “Characters” in Its Own Window", "Bring “Story” Back to the Main Window"]
+    assert texts == ["Open “Attributions” in Its Own Window",
+                     "Bring “Revise” Back to the Main Window"]
     menus[-1].actions()[1].trigger()
-    assert not groups.groups["story"].is_out
+    assert not groups.groups["revise"].is_out
     sg.tab_menu(win, bar.tabRect(0).center())                  # Write can go too
     assert [a.text() for a in menus[-1].actions()] == ["Open “Write” in Its Own Window"]
     sg.detach_tab(win, 4)                                       # Multi-Window's entry: Studio
-    assert groups.groups["studio"].is_out
+    assert groups.screens["video_studio"].is_out
     sg.bring_all_back(win)                                      # Multi-Window Mode switched off
     assert not any(u.is_out for u in groups.all_units())
     _close(win)
@@ -251,13 +253,13 @@ def test_the_critique_goes_out_by_either_entry_and_comes_back_the_same_way(app):
 # ── The old arrangement, retired (D.11) ──────────────────────────────
 
 @pytest.mark.parametrize("stored", ["ten", "groups", "something else"])
-def test_a_settings_file_that_asked_for_ten_tabs_opens_as_the_five_groups(app, stored):
+def test_a_settings_file_that_asked_for_ten_tabs_opens_as_the_groups(app, stored):
     """The Main tabs switch went in D.11. Its stored value is left in place,
     unread, so an older app still finds it; every screen is in its group."""
     sg._set(sg.ARRANGEMENT_KEY, stored)
     win = _shell(app)
     groups = sg.install(win)
-    assert len(_labels(win.tab_widget)) == 5
+    assert _labels(win.tab_widget) == TOP
     for key, attr, _ in OLD:
         sg.show(win, getattr(win, attr))
         assert sg.current_screen(win) is getattr(win, attr)
@@ -290,7 +292,7 @@ def test_settings_saved_before_the_piece_open_with_nothing_missing_and_no_prompt
     s.sync()
     win = _shell(app)
     groups = sg.install(win)
-    assert win.tab_widget.count() == 5                                  # no prompt, grouped
+    assert _labels(win.tab_widget) == TOP                               # no prompt, grouped
     groups.detach(groups.screens["critique"])
     window = groups.screens["critique"].window
     assert window is not None
@@ -344,14 +346,14 @@ def main_window(app, monkeypatch):
     QToolTip.setPalette(tips)
 
 
-def test_the_main_window_has_five_groups_and_every_entry_lands(app, main_window, tmp_path):
+def test_the_main_window_has_its_groups_and_every_entry_lands(app, main_window, tmp_path):
     import json
     from test_project_compat import _v1_project_dir
     from src.models.project import WriterProject
     win = main_window
-    assert win.tab_widget.count() == 5
-    assert [sg._plain_name(win.tab_widget.tabText(i)) for i in range(5)] == \
-        ["Write", "Story", "Revise", "Publish", "Studio"]
+    assert [sg._plain_name(t) for t in _labels(win.tab_widget)] == \
+        ["Write", "Plot", "Revise", "Publish", "Studio",
+         "Characters", "World", "Prose Profile", "Visuals"]
     d, path = _v1_project_dir()
     files = sorted(d.glob("chapters/*/*.md"))
     before = {f: f.read_bytes() for f in files}
@@ -398,13 +400,19 @@ def test_the_main_window_has_five_groups_and_every_entry_lands(app, main_window,
     # Right-click → own window, for a group and for a screen; Multi-Window off brings all back.
     for index in range(win.tab_widget.count()):
         win._detach_tab_to_new_window(index)
-    assert all(u.is_out for u in win.screen_groups.groups.values())
+    assert all(win.screen_groups._unit_for_page(QTabWidget.widget(win.tab_widget, i)).is_out
+               for i in range(win.tab_widget.count()))
     win._toggle_multi_window_mode(False)
     assert not any(u.is_out for u in win.screen_groups.all_units())
-    assert win.tab_widget.count() == 5                 # the five, always (D.11)
+    assert win.tab_widget.count() == 9                 # the nine, always (decision 37)
     # The project saves and reopens unchanged.
     win.current_project.save_project(str(path))
     again = WriterProject.load_project(str(path))
     assert {f: f.read_bytes() for f in files} == before
     assert len(again.manuscript.chapters) == len(win.current_project.manuscript.chapters)
+    # The Critique's scorecard reads the book in the background (it writes the
+    # readiness file): with every screen out and back one by one, it can still
+    # be at work here. No test leaves a worker running.
+    from src.ui import background
+    background.wait_all(10000)
     shutil.rmtree(d)

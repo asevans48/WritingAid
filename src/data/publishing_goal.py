@@ -108,7 +108,7 @@ def set_route(project: Any, scope: Optional[str], route: str) -> bool:
 class PublishingGoal:
     scope: Optional[str]
     manuscript: str                 # its name
-    kind: str                       # "novel" or "novella"
+    kind: str                       # "novel" or "novella" (a subproject of another kind: "novel", J.2)
     route: str
     route_label: str
     genre: str                      # canonical key, "" when none is known
@@ -160,6 +160,31 @@ def manuscripts(project: Any) -> List[Tuple[Optional[str], str, Any]]:
     return out
 
 
+def own_kind(project: Any, scope: Optional[str]) -> str:
+    """The kind of manuscript ``scope`` (J.2): "novel", "podcast", …"""
+    try:
+        from src.models import project_kind as pk
+        return pk.kind_of(project, scope)
+    except Exception:
+        return "novel"
+
+
+def call_word(project: Any, scope: Optional[str]) -> str:
+    """The word on a manuscript's title page by default: "Novella" for a
+    Novel-kind subproject, the kind's label for a subproject of another
+    kind ("Podcast", J.2), else "Novel" (as before)."""
+    try:
+        if publishing_goal(project, scope).kind == "novella":
+            return "Novella"
+        k = own_kind(project, scope)
+        if scope is not None and k != "novel":
+            from src.models import project_kind as pk
+            return pk.label(k)
+    except Exception:
+        pass
+    return "Novel"
+
+
 def publishing_goal(project: Any, scope: Optional[str] = None) -> PublishingGoal:
     """Genre, route and typical length for one manuscript, with defaults
     when nothing is set."""
@@ -169,9 +194,12 @@ def publishing_goal(project: Any, scope: Optional[str] = None) -> PublishingGoal
             name, ms = label, m
             break
     kind = "novel"
-    if scope is not None:
+    if scope is not None and own_kind(project, scope) == "novel":
         sp = project.get_subproject(scope) if hasattr(project, "get_subproject") else None
         kind = "novella" if (getattr(sp, "kind", "novella") or "novella") == "novella" else "novel"
+    # J.2: a subproject of another kind (a podcast in a novel) gets what a
+    # project of that kind gets: the lengths a Podcast project's manuscript
+    # has here, and its minutes or words beside the target (``runtime``).
     words = sum(len((getattr(ch, "content", "") or "").split())
                 for ch in (getattr(ms, "chapters", None) or []))
     route = route_for(project, scope)

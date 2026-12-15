@@ -729,8 +729,10 @@ class _StrengthenWorker(QThread):
                 from src.ai.enhanced_rag import EnhancedRAGSystem
                 from src.ai.semantic_search import SearchMethod
 
-                rag = EnhancedRAGSystem(project=self.project)
-                rag.rebuild_index()
+                from src.ai import retrieval
+                if retrieval.OLD_WAY:
+                    rag = EnhancedRAGSystem(project=self.project)
+                    rag.rebuild_index()
 
                 # Map each element type to its primary text field
                 primary_field = {
@@ -758,9 +760,13 @@ class _StrengthenWorker(QThread):
                             continue
 
                         query = f"{category.rstrip('s')} {name}"
-                        context = rag.get_context_for_ai(
-                            query, max_tokens=600, method=SearchMethod.HYBRID
-                        )
+                        if retrieval.OLD_WAY:
+                            context = rag.get_context_for_ai(
+                                query, max_tokens=600, method=SearchMethod.HYBRID
+                            )
+                        else:                   # X.4: one index; never the element's own card
+                            from src.ai.retrieval.sites import enrich_found
+                            context = enrich_found(self.project, category, elem)
                         if not context:
                             continue
 

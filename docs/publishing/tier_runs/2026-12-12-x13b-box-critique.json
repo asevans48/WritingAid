@@ -1,0 +1,790 @@
+{
+ "part": "critique",
+ "switches": [
+  "voice_critique"
+ ],
+ "rounds": {
+  "before": [
+   {
+    "n": 9,
+    "sure": 6,
+    "nearest": 0.833,
+    "nearest_all": 0.889,
+    "margin": 1.184,
+    "copied": 0.9474,
+    "words": 49.8
+   },
+   {
+    "n": 9,
+    "sure": 6,
+    "nearest": 0.833,
+    "nearest_all": 0.778,
+    "margin": 1.13,
+    "copied": 0.7103,
+    "words": 45.3
+   },
+   {
+    "n": 9,
+    "sure": 6,
+    "nearest": 1.0,
+    "nearest_all": 1.0,
+    "margin": 1.295,
+    "copied": 0.8009,
+    "words": 46.7
+   }
+  ],
+  "after": [
+   {
+    "n": 9,
+    "sure": 6,
+    "nearest": 1.0,
+    "nearest_all": 1.0,
+    "margin": 1.204,
+    "copied": 0.8773,
+    "words": 46.9
+   },
+   {
+    "n": 9,
+    "sure": 6,
+    "nearest": 1.0,
+    "nearest_all": 1.0,
+    "margin": 1.313,
+    "copied": 0.8055,
+    "words": 46.6
+   },
+   {
+    "n": 9,
+    "sure": 4,
+    "nearest": 1.0,
+    "nearest_all": 1.0,
+    "margin": 1.039,
+    "copied": 0.6835,
+    "words": 36.6
+   }
+  ]
+ },
+ "rows": [
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.724,
+     "copied": 1.0,
+     "words": 18,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.477,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 2.326,
+     "copied": 1.0,
+     "words": 85,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 1.405,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 1.822,
+     "copied": 0.619,
+     "words": 42,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 1.18,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Seal is broken. Someone read it.” Brann said.\n\n“A letter, sealed in crimson wax and smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger’s turbulent heart.” Ottoline said.\n\n“The seal has been disturbed, madam. I must conclude that it was read.” Hesketh said.\n\nBrann’s eyes did not leave the letter. “Seal is broken. Someone read it.”\n\nOttoline drew closer, as if the broken wax were a jewel. “A letter sealed in crimson wax, smelling faintly of bergamot, is the most thrilling object in all creation, a little paper door onto a stranger’s turbulent heart.”\n\nHesketh straightened. “The seal has been disturbed, madam. I am bound to conclude that the letter was read.”\n\nBrann looked at the letter, not at any of them. “Seal is broken. Someone read it.”\n\nOttoline’s gaze caught the wax. “A letter sealed in crimson, smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger’s turbulent heart.”\n\nHesketh’s voice went formal and cool. “The seal has been disturbed, madam. I must conclude that it was read.”",
+   "suggestions": 3,
+   "id": "crit1",
+   "after": false,
+   "repeat": 0,
+   "seconds": 54.2
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.678,
+     "copied": 1.0,
+     "words": 18,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.377,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.621,
+     "copied": 1.0,
+     "words": 88,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 8.308,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 1.433,
+     "copied": 0.5909,
+     "words": 44,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 3.937,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Seal is broken. Someone read it,” Brann said.\n\n“A letter, sealed in crimson wax and smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger's turbulent heart,” Ottoline said.\n\n“The seal has been disturbed, madam. I am therefore bound to conclude the letter was read,” Hesketh said.\n\nBrann said, “Seal is broken. Someone read it.”\n\nOttoline said, “A letter sealed in crimson wax, smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger's turbulent heart.”\n\nHesketh said, “The seal has been disturbed, madam, and I must conclude the letter was read.”\n\nBrann said, “Seal is broken. Someone read it.”\n\nOttoline said, “A letter sealed in crimson wax, smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger's turbulent heart.”\n\nHesketh said, “The seal has been disturbed, madam. I am bound to conclude it was read.”",
+   "suggestions": 3,
+   "id": "crit1",
+   "after": true,
+   "repeat": 0,
+   "seconds": 56.2
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.714,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.404,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 2.099,
+     "copied": 0.9205,
+     "words": 88,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.738,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.246,
+     "copied": 1.0,
+     "words": 51,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.877,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "Brann said, “Tracks go north. Then nothing.”\n\nOttoline said, “Poor Juniper, that sweet and temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother forbade me to read.”\n\nHesketh said, “The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o'clock.”\n\nBrann said, “Tracks go north. Then nothing.”\n\nOttoline said, “Poor Juniper, that sweet and temperamental creature, has vanished into the night. She has gone like a heroine in one of those lurid novels my mother so emphatically forbade me to read.”\n\nHesketh said, “The mare was certainly secured last evening, sir. I saw to the bolt myself at nine o'clock.”\n\nBrann said, “Tracks go north. Then nothing.”\n\nOttoline said, “Poor Juniper, that sweet and temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother so emphatically forbade me to read.”\n\nHesketh said, “The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o'clock.”",
+   "suggestions": 3,
+   "id": "crit2",
+   "after": false,
+   "repeat": 0,
+   "seconds": 57.6
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.686,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.374,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.699,
+     "copied": 0.7143,
+     "words": 77,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 7.227,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 0.916,
+     "copied": 1.0,
+     "words": 51,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 5.122,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Tracks go north. Then nothing,” Brann said.\n\n“Poor Juniper—that sweet, temperamental creature—has vanished into the night like a heroine in one of those lurid novels my mother forbade me to read,” Ottoline said.\n\n“The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o’clock,” Hesketh said.\n\nBrann looked at the ground. “Tracks go north. Then nothing.”\n\nOttoline’s voice rose. “Poor Juniper, that sweet and temperamental creature, vanished into the night like a heroine in one of those lurid novels my mother forbade me to read.”\n\nHesketh straightened. “The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o’clock.”\n\nBrann watched the track. “Tracks go north. Then nothing.”\n\n“Poor Juniper,” Ottoline said. “That sweet, temperamental creature, vanished into the night like a heroine in one of those lurid novels my mother forbade me to read.”\n\n“The mare was certainly secured last evening, sir,” Hesketh said. “I saw to the bolt myself at nine o’clock.”",
+   "suggestions": 3,
+   "id": "crit2",
+   "after": true,
+   "repeat": 0,
+   "seconds": 59.4
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.066,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.32,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.43,
+     "copied": 0.9875,
+     "words": 80,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 6.323,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": false,
+     "margin": -0.772,
+     "copied": 1.0,
+     "words": 54,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 5.444,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The levee broke at three,” Brann said.\n\n“The Sallow rose in the night with the stealth of a jealous lover, until the whole valley lay beneath a sheet of trembling pewter,” Ottoline said.\n\n“The levee was neglected for a decade, sir, and I warned the council of it on three occasions,” Hesketh said.\n\nBrann said, “The levee broke at three.”\n\nOttoline said, “The Sallow rose in the night with the stealth of a jealous lover, creeping upon the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nHesketh said, “The levee was neglected for a decade, sir, and I warned the council of it on three occasions.”\n\n“The levee broke at three,” Brann said, without looking away from the water.\n\nOttoline said, “The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nHesketh said, “The levee was neglected for a decade, sir, and I warned the council of it on three occasions.”",
+   "suggestions": 3,
+   "id": "crit4",
+   "after": false,
+   "repeat": 0,
+   "seconds": 58.3
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 1.368,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 1.909,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 2.018,
+     "copied": 0.9859,
+     "words": 71,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 1.04,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 0.417,
+     "copied": 0.6047,
+     "words": 43,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 3.261,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The levee broke at three.” Brann said.\n\n“The Sallow rose in the night, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.” Ottoline said.\n\n“The levee was neglected for a decade, sir, and I warned the council on three occasions.” Hesketh said.\n\n“The levee broke at three.” Brann said.\n\n“How the Sallow rose in the night, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.” Ottoline said.\n\n“The levee was neglected for a decade, sir.” Hesketh said. “I warned the council on three occasions.”\n\n“The levee broke at three.” Brann said.\n\n“The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.” Ottoline said.\n\n“Neglected for a decade, sir.” Hesketh said. “I warned the council on three occasions.”",
+   "suggestions": 3,
+   "id": "crit4",
+   "after": true,
+   "repeat": 0,
+   "seconds": 56.3
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.718,
+     "copied": 0.0,
+     "words": 11,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.416,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.442,
+     "copied": 0.4462,
+     "words": 65,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 3.852,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.202,
+     "copied": 0.5778,
+     "words": 45,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 0.867,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Seal broken. Not mine.” Brann said.\n\n“A letter, sealed in crimson wax and smelling faintly of bergamot, is surely a little paper door onto a stranger’s heart.” Ottoline said.\n\n“The seal has been disturbed, madam, and I am bound to conclude it was read.” Hesketh said.\n\nBrann looked at the wax. “Seal broken.”\n\nOttoline leaned closer. “Sealed in crimson wax, smelling faintly of bergamot, it is surely the most thrilling object in creation, a little paper door opening onto a stranger’s heart.”\n\nHesketh drew himself up. “The seal has been disturbed, madam, and I must conclude the letter was read.”\n\nBrann kept his eyes on the table. “Seal broken. Not my hand.”\n\nOttoline’s gaze lingered on the wax. “Crimson, and faintly of bergamot. It is a little door, is it not, opening onto a stranger’s heart?”\n\nHesketh folded his hands. “The seal has been disturbed, madam, and I am bound to conclude the letter was read.”",
+   "suggestions": 3,
+   "id": "crit1",
+   "after": false,
+   "repeat": 1,
+   "seconds": 55.8
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.568,
+     "copied": 0.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.559,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.793,
+     "copied": 1.0,
+     "words": 90,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.106,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.576,
+     "copied": 0.8936,
+     "words": 47,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.94,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Seal broken. Someone read it.” Brann said.\n\n“A letter, sealed in crimson wax and smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger's turbulent heart.” Ottoline said.\n\n“The seal has been disturbed, madam, and I am therefore bound to conclude that the letter was read.” Hesketh said.\n\n“Seal broken.” Brann said.\n\n“A letter, sealed in crimson wax and smelling faintly of bergamot, is surely the most thrilling object in all creation, a little paper door opening onto a stranger's turbulent heart.” Ottoline said.\n\n“Disturbed, madam,” Hesketh said. “I am therefore bound to conclude that it was read.”\n\n“The seal is broken,” Brann said, his voice flat with the certainty of a man who had seen enough tampered wax in twenty years. “Someone has read it.”\n\nOttoline did not look up from the table. “A letter, sealed in crimson wax and smelling faintly of bergamot, is surely the most thrilling object in all creation—a little paper door opening onto a stranger's turbulent heart.”\n\nHesketh leaned closer, his breath clouding slightly in the damp air. “The seal has been disturbed, madam. I am therefore bound to conclude that the letter was read.”",
+   "suggestions": 3,
+   "id": "crit1",
+   "after": true,
+   "repeat": 1,
+   "seconds": 60.3
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.708,
+     "copied": 0.7692,
+     "words": 13,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.388,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.755,
+     "copied": 0.9324,
+     "words": 74,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 4.873,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.246,
+     "copied": 1.0,
+     "words": 51,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.877,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Tracks go north. Then nothing.” Brann said.\n\n“Poor Juniper, that sweet and temperamental creature, has vanished like a heroine in one of those lurid novels my mother forbade.” Ottoline said.\n\n“The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o'clock.” Hesketh said.\n\nBrann watched the tracks. “North. Then nothing.”\n\n“Poor Juniper. That sweet and temperamental creature has vanished into the night, like a heroine in one of those lurid novels my mother so emphatically forbade.” Ottoline said.\n\nHesketh straightened. “The mare was certainly secured last evening, sir. I saw to the bolt myself at nine o'clock.”\n\nBrann watched the marks in the dust. “Tracks go north. Then nothing.”\n\n“Poor Juniper, that sweet and temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother forbade me to read.” Ottoline said.\n\n“The mare was certainly secured last evening, sir,” Hesketh said. “I saw to the bolt myself at nine o'clock.”",
+   "suggestions": 3,
+   "id": "crit2",
+   "after": false,
+   "repeat": 1,
+   "seconds": 56.9
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.715,
+     "copied": 0.7143,
+     "words": 14,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.407,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.582,
+     "copied": 0.75,
+     "words": 72,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.262,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.355,
+     "copied": 0.94,
+     "words": 50,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.155,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Tracks north. Then nothing.” Brann said.\n\n“Poor Juniper, that sweet, temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother forbade me.” Ottoline said.\n\n“The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o'clock.” Hesketh said.\n\n“Tracks go north.” Brann said. “Then nothing.”\n\nOttoline drew a breath over the open door. “Poor Juniper, that sweet, temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother forbade me.”\n\nHesketh lifted his chin. “The mare was secured last evening, sir; I saw to the bolt myself at nine o'clock.”\n\n“Tracks go north. Then nothing,” Brann said.\n\n“Poor Juniper, that sweet, temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother forbade me,” Ottoline said.\n\n“The mare was certainly secured last evening, sir; I saw to the bolt myself at nine o'clock,” Hesketh said.",
+   "suggestions": 3,
+   "id": "crit2",
+   "after": true,
+   "repeat": 1,
+   "seconds": 62.9
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -0.302,
+     "copied": 0.6667,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.817,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.675,
+     "copied": 1.0,
+     "words": 83,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 6.229,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": false,
+     "margin": -0.272,
+     "copied": 1.0,
+     "words": 51,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 4.618,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The levee broke at three,” Brann said.\n\n“The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the valley lay beneath a sheet of trembling pewter,” Ottoline said.\n\n“The levee was neglected for a decade, sir. I warned the council of it on three occasions,” Hesketh said.\n\n“At three, the levee broke,” Brann said.\n\n“The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter,” Ottoline said.\n\n“The levee was neglected for a decade, sir,” Hesketh said. “I warned the council of it on three occasions.”\n\nBrann said, “The levee broke at three.”\n\nOttoline said, “The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nHesketh said, “The levee was neglected for a decade, sir.” He did not look at Brann. “I warned the council of it on three occasions.”",
+   "suggestions": 3,
+   "id": "crit4",
+   "after": false,
+   "repeat": 1,
+   "seconds": 59.3
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 1.368,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 1.909,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 0.408,
+     "copied": 0.9516,
+     "words": 62,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.046,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 0.455,
+     "copied": 1.0,
+     "words": 54,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.706,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The levee broke at three.” Brann said.\n\n“The Sallow rose in the night, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.” Ottoline said.\n\n“The levee was neglected for a decade, sir, and I warned the council of it on three occasions.” Hesketh said.\n\nBrann said it without lifting his voice. “The levee broke at three.”\n\nOttoline turned to the water. “The Sallow rose in the night, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nHesketh drew himself straight. “The levee was neglected for a decade, sir, and I warned the council of it on three occasions.”\n\n“The levee broke at three.” Brann said.\n\nOttoline’s eyes went to the meadows. “The Sallow rose in the night, creeping over them until the whole valley lay beneath a sheet of trembling pewter.”\n\n“The levee was neglected for a decade, sir,” Hesketh said, “and I warned the council of it on three occasions.”",
+   "suggestions": 3,
+   "id": "crit4",
+   "after": true,
+   "repeat": 1,
+   "seconds": 58.2
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.717,
+     "copied": 0.7059,
+     "words": 17,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.418,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.229,
+     "copied": 0.9516,
+     "words": 62,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.103,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.135,
+     "copied": 0.84,
+     "words": 50,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.781,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Seal broken. Someone read it.” Brann said.\n\n“A letter, sealed in crimson wax and smelling faintly of bergamot, is a little paper door opening onto a stranger's heart.” Ottoline said.\n\n“The seal has been disturbed, madam. I am bound to conclude it was read.” Hesketh said.\n\n“Seal is broken. Someone read it.” Brann said.\n\nOttoline leaned nearer. “A letter sealed in crimson wax, smelling faintly of bergamot, is a little paper door opening onto a stranger's heart.”\n\nHesketh lifted his eyes from the table. “The seal has been disturbed, madam, and I am therefore bound to conclude that the letter was read.”\n\nBrann looked no further than the broken wax. “Seal is broken. Someone read it.”\n\nOttoline drew a breath as if the letter had opened a window onto another life. “A letter sealed in crimson wax and smelling faintly of bergamot is a little paper door opening onto a stranger's heart.”\n\nHesketh kept his voice carefully even. “The seal has been disturbed, madam, and I am therefore bound to conclude that the letter was read.”",
+   "suggestions": 3,
+   "id": "crit1",
+   "after": false,
+   "repeat": 2,
+   "seconds": 54.5
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.714,
+     "copied": 0.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.404,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.053,
+     "copied": 0.1277,
+     "words": 47,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.369,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 1.647,
+     "copied": 0.4615,
+     "words": 39,
+     "sure": false,
+     "taken_for": "Edmund Hesketh",
+     "distance": 1.626,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "Brann said, “Seal broken. Someone read it.”\n\nOttoline said, “A letter sealed in crimson wax, smelling of bergamot, is a little door onto a stranger’s heart.”\n\nHesketh said, “The seal has been disturbed, madam. I must conclude that it was read.”\n\nBrann’s eyes stayed on the wax. “Seal broken. Someone read it.”\n\nOttoline said, “Crimson wax, bergamot, a paper door onto a stranger’s heart—there is nothing more thrilling.”\n\nHesketh said, “The seal has been disturbed, madam. I must conclude that it was read.”\n\n“Seal broken. Someone read it.” Brann said.\n\n“Crimson wax, bergamot, a paper door onto a stranger’s heart,” Ottoline said. “There is nothing more thrilling.”\n\n“The seal has been disturbed, madam. I must conclude the letter was read.” Hesketh said.",
+   "suggestions": 3,
+   "id": "crit1",
+   "after": true,
+   "repeat": 2,
+   "seconds": 57.5
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.706,
+     "copied": 0.0,
+     "words": 9,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.386,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 2.533,
+     "copied": 0.9762,
+     "words": 84,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 1.318,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 1.38,
+     "copied": 0.8125,
+     "words": 48,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.06,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“North. Then nothing.” Brann said.\n\n“Poor Juniper, that sweet and temperamental creature, has vanished into the night like a heroine in one of those forbidden novels my mother so emphatically disliked.” Ottoline said.\n\n“The mare was secured last evening, sir; I saw to the bolt myself at nine o'clock.” Hesketh said.\n\nBrann looked along the road. “North. Then nothing.”\n\nOttoline’s voice rose above the wind. “Poor Juniper, that sweet and temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother so emphatically forbade me to read.”\n\n“The mare was secured last evening, sir,” Hesketh said. “I saw to the bolt myself at nine o'clock.”\n\nThe door swung again in the wind.\n\n“North,” Brann said. “Then nothing.”\n\n“Poor Juniper, that sweet and temperamental creature,” Ottoline said, “has vanished into the night like a heroine in one of those lurid novels my mother so emphatically forbade me to read.”\n\n“The mare was secured last evening, sir,” Hesketh said. “I saw to the bolt myself at nine o'clock.”",
+   "suggestions": 3,
+   "id": "crit2",
+   "after": false,
+   "repeat": 2,
+   "seconds": 59.6
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.714,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 2.404,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.73,
+     "copied": 0.75,
+     "words": 64,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.382,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 1.052,
+     "copied": 0.8125,
+     "words": 48,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.147,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Tracks go north. Then nothing.” Brann said.\n\n“Poor Juniper, that temperamental creature, has vanished into the night like a heroine in one of those lurid novels my mother forbade.” Ottoline said.\n\n“The mare was secured last evening, sir. I saw to the bolt myself at nine o’clock.” Hesketh said.\n\n“Tracks go north.” Brann said. “Then nothing.”\n\n“Poor Juniper, that temperamental creature, vanished into the night,” Ottoline said. “Like a heroine in one of those lurid novels my mother forbade.”\n\n“The mare was secured last evening, sir,” Hesketh said. “I saw to the bolt myself at nine o’clock.”\n\n“Tracks go north. Then nothing.” Brann said.\n\n“Poor Juniper, that temperamental creature,” Ottoline said. “Vanished into the night like a heroine in one of those lurid novels my mother forbade.”\n\n“The mare was secured last evening, sir,” Hesketh said. “I saw to the bolt myself at nine o’clock.”",
+   "suggestions": 3,
+   "id": "crit2",
+   "after": true,
+   "repeat": 2,
+   "seconds": 57.0
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 1.368,
+     "copied": 1.0,
+     "words": 15,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 1.909,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.011,
+     "copied": 1.0,
+     "words": 84,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.145,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 0.579,
+     "copied": 0.9216,
+     "words": 51,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.256,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.” Ottoline said.\n\n“The levee broke at three.” Brann said.\n\n“It was neglected for a decade, sir, and I warned the council on three occasions.” Hesketh said.\n\nOttoline said, “The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nBrann said, “The levee broke at three.”\n\nHesketh said, “The levee was neglected for a decade, sir, and I warned the council of it on three occasions.”\n\nThe water had a new sound now, broad and sliding, as though the whole meadow had become a river.\n\nOttoline said, “The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nBrann said, “The levee broke at three.”\n\nHesketh said, “The levee was neglected for a decade, sir, and I warned the council of it on three occasions.”",
+   "suggestions": 3,
+   "id": "crit4",
+   "after": false,
+   "repeat": 2,
+   "seconds": 55.6
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 1.368,
+     "copied": 1.0,
+     "words": 10,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 1.909,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": true,
+     "margin": 1.011,
+     "copied": 1.0,
+     "words": 56,
+     "sure": true,
+     "taken_for": "Ottoline Vasey",
+     "distance": 2.145,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 0.061,
+     "copied": 1.0,
+     "words": 35,
+     "sure": false,
+     "taken_for": "Edmund Hesketh",
+     "distance": 3.09,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The levee broke at three.” Brann said.\n\nOttoline’s voice rose with the water. “The Sallow rose in the night with the stealth of a jealous lover, creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\n“The levee was neglected for a decade, sir,” Hesketh said. “And I warned the council of it on three occasions.”\n\nBrann looked at the water. “The levee broke at three.”\n\n“The Sallow rose in the night with the stealth of a jealous lover,” Ottoline said, “creeping over the meadows until the whole valley lay beneath a sheet of trembling pewter.”\n\nHesketh’s chin lifted. “The levee was neglected for a decade, sir. I warned the council of it on three occasions.”",
+   "suggestions": 2,
+   "id": "crit4",
+   "after": true,
+   "repeat": 2,
+   "seconds": 57.7
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 18:22"
+}

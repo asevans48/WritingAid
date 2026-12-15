@@ -1173,6 +1173,8 @@ class CompanionController(QObject):
             note = ("Judged by the AI" + (f"; {len(review.cleared)} word-scan hits were fine."
                                          if review.cleared else ".")) if review.used_ai else \
                 "Word scan (no AI) — set up a local, server or cloud model for judgement."
+            if getattr(review, "note", ""):
+                note = f"{note} {review.note}"
             self.panel.set_overdescribed(review.flags, note if review.flags or review.used_ai
                                          else "")
 

@@ -374,24 +374,71 @@ def covers_words(report: Any, tier: str, words: int) -> str:
 
 def by_model(llm: Any, report_text: str, text: str, tier: str = "mid", *,
              private: Sequence[str] = (), project: Any = None) -> List[Note]:
-    """One request on the Critique model for the notes in a report the plain
+    """The Critique model's reading of the notes in a report the plain
     reading could not use. Its notes are the model's; a quote not in the
-    chapter is lost, never guessed."""
+    chapter is lost, never guessed.
+
+    X.9 (finding B13): the reply is sized by the notes the report holds; the
+    report is the words asked about and the chapter what the app knows
+    (its start kept), fitted to the model. A report too long for the model,
+    or holding more notes than one reply can carry, is read in pieces and
+    the notes joined. A request that fits is the same text as before."""
     if llm is None or not (report_text or "").strip():
         return []
-    from src.ai import privacy, revise_prompts, tool_registry
+    from src.ai import context_budget as cb, privacy, request_budget as rb, request_fit
+    from src.ai import revise_prompts, tool_registry
     read = READ.get(tier, 12000)
     chapter = " ".join((text or "").split()[:read])
-    prompt = ("THE CRITIQUE\n" + report_text.strip() + "\n\nTHE CHAPTER\n" + chapter +
-              "\n\nList the critique's notes as JSON.")
+    report = report_text.strip()
     if private:
-        prompt = privacy.redact(prompt, private)
-    try:
-        raw = llm.generate_text(prompt, system_prompt=revise_prompts.system(
-            "revise.notes", tier, project), temperature=0.2, max_tokens=1600) or ""
-    except Exception as e:                                  # noqa: BLE001
-        print(f"[revise notes] model: {e}")
-        return []
+        report, chapter = privacy.redact(report, private), privacy.redact(chapter, private)
+    system = revise_prompts.system("revise.notes", tier, project)
+    task = "revise: notes from a report"
+    budget = rb.plan(llm, task, notes_reply(report))
+    queue = [report]
+    if not budget.enough and budget.rounds > 1:          # more notes than one reply holds
+        queue = cb.pieces(report, max(cb.SPLIT_LEAST, cb.count(llm, report) // budget.rounds
+                                      + 1), llm) or [report]
+    out: List[Note] = []
+    asked = 0
+    while queue and asked < MOST_PIECES:
+        piece = queue.pop(0)
+        head = "THE CRITIQUE\n"
+        parts = [cb.Part("critique", head + piece, cb.WORDS, "the critique", head=head),
+                 cb.Part("chapter", "THE CHAPTER\n" + chapter, cb.KNOWN, "the chapter",
+                         head="THE CHAPTER\n", keep="start"),
+                 cb.Part("ask", "List the critique's notes as JSON.")]
+        shaped = request_fit.shape(llm, task, notes_reply(piece), parts, system=system,
+                                   want=1600, split=True)
+        if len(shaped.pieces) > 1:                      # the rest of this piece, next
+            rest = [x[len(head):] if x.startswith(head) else x for x in shaped.pieces[1:]]
+            queue = rest + queue
+        asked += 1
+        try:
+            raw = llm.generate_text(shaped.prompt, system_prompt=system, temperature=0.2,
+                                    max_tokens=shaped.max_tokens) or ""
+        except Exception as e:                              # noqa: BLE001
+            print(f"[revise notes] model: {e}")
+            continue
+        out += _read_notes(raw, text)
+    return merge(out) if asked > 1 else out
+
+
+MOST_PIECES = 12          #: X.9: a report is read in at most this many pieces
+PER_NOTE = 110            #: tokens: one note's JSON (problem, fix, quote, weight)
+_NOTE_LINE = re.compile(r"(?m)^\s*(?:[-*•]|\d+[.)]|\*\*\[|\[(?:MAJOR|MINOR))")
+
+
+def notes_reply(report: str) -> Any:
+    """X.9: the reply a report's notes need: one note a bullet, numbered
+    line or severity mark it holds (at least three)."""
+    from src.ai import request_budget as rb
+    n = max(3, len(_NOTE_LINE.findall(report or "")))
+    return rb.Reply(per_item=PER_NOTE, items=n, format=20)
+
+
+def _read_notes(raw: str, text: str) -> List[Note]:
+    from src.ai import tool_registry
     data = tool_registry.loads(raw) or {}
     items = data.get("notes") if isinstance(data, dict) else data
     out = []

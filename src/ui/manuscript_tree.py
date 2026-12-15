@@ -99,9 +99,10 @@ SCOPE = Qt.ItemDataRole.UserRole + 1
 CHAPTER = Qt.ItemDataRole.UserRole + 2
 MS, CH, NEW = "manuscript", "chapter", "new"
 
-NEW_NOVELLA = "＋ New novella…"
+from src.ui import subproject_words as _sw   # J.2: the words for a subproject, in one place
+NEW_NOVELLA = _sw.NEW                    # J.1: was "＋ New novella…"
 MOVE_TO = "Move to"
-MOVE_TO_NEW = "＋ A new novella…"
+MOVE_TO_NEW = _sw.MOVE_TO_NEW           # J.2: was "＋ A new novella…"
 NOTICE_MS = 30000
 RENAME = "Rename…"
 CHAPTER_WORD = "chapter"                 # decision 18: a Novel's word (F.1: shown through _say)
@@ -114,9 +115,9 @@ def _own_words(project: Any, scope: Optional[str]):
 
 
 def _say(text: str, project: Any = None) -> str:
-    """The text with the project's words (F.1); a Novel's is unchanged."""
-    from src.models.project_kind import say
-    return say(project, text)
+    """The text with the project's words (F.1), "novella" read as
+    "subproject" (J.2: ``subproject_words``)."""
+    return _sw.say(text, project)
 
 
 # ── Install (the call line in ``ManuscriptEditor._init_ui``) ────────────
@@ -218,7 +219,7 @@ def undo_note(n_drafts: int, novella: str = "", new: bool = False) -> str:
     own (``novella_content.holds``, D.14b). Chapters can always be moved back by hand (Move to ▸); a
     draft's manuscript cannot be changed by hand, so after Undo has gone
     the drafts stay with the novella."""
-    where = f"“{novella}”" if novella else "the new novella"
+    where = f"“{novella}”" if novella else "the new subproject"
     what = "the chapters and drafts" if n_drafts else "the chapters"
     seconds = NOTICE_MS // 1000
     text = (f"Undo, on the status bar for {seconds} seconds (until another message replaces "
@@ -245,7 +246,7 @@ def forget_last(manuscript_editor: Any) -> None:
 def _move_question(project: Any, novella: str, new: bool, after: str = "") -> str:
     main = project.get_main_manuscript()
     n_drafts = len(project.drafts_for_scope(None))
-    into = f"a new novella '{novella}'" if new else f"'{novella}'"
+    into = f"a new subproject '{novella}'" if new else f"'{novella}'"
     return (f"Move the main manuscript's {len(main.chapters)} chapter(s) and "
             f"{n_drafts} draft(s) into {into}?{after}\n\n"
             "The folders are moved, not copied, and the main manuscript will be empty "
@@ -507,13 +508,14 @@ class ManuscriptTree(QTreeWidget):
                     top = QTreeWidgetItem([name, str(len(rows))])
                     top.setData(0, KIND, MS)
                     top.setData(0, SCOPE, scope or "")
+                    from src.ui import project_title; project_title.mark_row(top, project, scope, is_active)  # J.1
                     top.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
                                  | Qt.ItemFlag.ItemIsDropEnabled)
                     top.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                     words = sum(getattr(c, "word_count", 0) or 0 for c in ms.chapters)
                     from src.data import runtime                 # F.4: spoken words, for a script
                     words = runtime.tree_words(project, ms.chapters, words)
-                    tip = _say(f"{'Main manuscript' if scope is None else (sp.kind.capitalize() if sp else 'Novella')}"
+                    tip = _say(f"{_sw.kind_word(project, scope)}"
                                f" — {len(ms.chapters)} chapter(s), {words:,} words", project)
                     from src.data import runtime                 # F.3: ", about 1 h 3 min" ("" for a Novel)
                     tip += runtime.tree_part(project, ms.chapters)
@@ -551,8 +553,9 @@ class ManuscriptTree(QTreeWidget):
                     top.setExpanded(is_active or scope in self._expanded)
                     if is_active and current is None:
                         current = top
+            from src.ui import subproject_groups_ui; subproject_groups_ui.arrange(self, project)  # J.4
             if project is not None and hasattr(project, "create_subproject"):
-                new = QTreeWidgetItem([_say(NEW_NOVELLA, project), ""])
+                new = QTreeWidgetItem([NEW_NOVELLA, ""])   # J.1: the project's words, not the open one's
                 new.setData(0, KIND, NEW)
                 new.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
                              | Qt.ItemFlag.ItemIsDropEnabled)
@@ -625,6 +628,8 @@ class ManuscriptTree(QTreeWidget):
         return out
 
     def _expanded_changed(self, item, expanded: bool) -> None:
+        if not self._building and item.data(0, KIND) == "group":   # J.4: a heading folded
+            from src.ui import subproject_groups_ui; subproject_groups_ui.folded(self, item, expanded)
         if self._building or item.data(0, KIND) != MS:
             return
         scope = item.data(0, SCOPE) or None
@@ -653,6 +658,8 @@ class ManuscriptTree(QTreeWidget):
                 self.open_chapter(scope, cid)
             elif kind == NEW:
                 self.me._create_subproject()
+            elif kind == "group":                # J.4: a heading folds
+                from src.ui import subproject_groups_ui; subproject_groups_ui.toggle(self, item)
         except Exception as e:                   # never escape a slot
             print(f"[manuscript tree] could not open: {e}")
 
@@ -698,6 +705,8 @@ class ManuscriptTree(QTreeWidget):
                 self.chapter_menu(scope, cid, global_pos)
             elif kind == NEW:
                 self.me._create_subproject()
+            elif kind == "group":                # J.4: a heading's own menu
+                from src.ui import subproject_groups_ui; subproject_groups_ui.group_menu_exec(self, item, global_pos)
         except Exception as e:
             print(f"[manuscript tree] menu failed: {e}")
 
@@ -722,7 +731,7 @@ class ManuscriptTree(QTreeWidget):
         from src.ai.continuity_analysis import has_cross_manuscript_content
         label = project.scope_label(scope)
         a = menu.addAction(_say(
-            f"🧐 Critique {'main manuscript' if scope is None else 'this novella'} “{label}”…",
+            f"🧐 Critique {'main manuscript' if scope is None else 'this subproject'} “{label}”…",
             project))
         actions[a] = lambda: me.manuscript_critique_requested.emit(scope or "", False)
         if scope is None and has_cross_manuscript_content(project):
@@ -740,7 +749,7 @@ class ManuscriptTree(QTreeWidget):
         chapter_video_ui.add_to_manuscript_menu(self, menu, scope)
         from src.ui import book_order_ui; book_order_ui.add_to_manuscript_menu(self, menu, scope, actions)  # G.16
         if scope is None and project.get_main_manuscript().chapters:
-            a = menu.addAction(_say("Turn main manuscript into a novella…", project))
+            a = menu.addAction(_say(_sw.TURN_MAIN, project))
             actions[a] = me._turn_main_into_novella
         if scope is not None:
             a = menu.addAction("Edit description…")
@@ -749,18 +758,19 @@ class ManuscriptTree(QTreeWidget):
             main = project.get_main_manuscript()
             if sp is not None and main.chapters:
                 a = menu.addAction(_say(
-                    f"Move main chapters into this novella ({len(main.chapters)})…", project))
+                    _sw.MOVE_MAIN.format(n=len(main.chapters)), project))
                 actions[a] = lambda: me._move_main_into_existing(scope)
             menu.addSeparator()
-            a = menu.addAction(_say("Drop novella and its content…", project))
+            a = menu.addAction(_say(_sw.DROP, project))
             actions[a] = lambda: me._delete_subproject(scope)
         if self.undo_available():                # D.14: until the next save
             menu.addSeparator()
             a = menu.addAction(_say(self.undo_menu_text(), project))
             actions[a] = self.undo_last
         menu.addSeparator()
+        from src.ui import subproject_groups_ui; subproject_groups_ui.add_to_row_menu(self, menu, scope)  # J.4
         from src.ui import transcript_ui; transcript_ui.add_to_manuscript_menu(self, menu, scope, actions)  # G.8
-        a = menu.addAction(_say(NEW_NOVELLA, project))
+        a = menu.addAction(NEW_NOVELLA)
         actions[a] = me._create_subproject
         return menu, actions
 
@@ -920,6 +930,9 @@ class ManuscriptTree(QTreeWidget):
         return Qt.DropAction.MoveAction | Qt.DropAction.CopyAction
 
     def dropEvent(self, event) -> None:
+        from src.ui import subproject_groups_ui          # J.4: a subproject row onto a heading
+        if subproject_groups_ui.drop(self, event):
+            return
         try:
             item = self.itemAt(event.position().toPoint())
             target = self.drop_target(item, self.dropIndicatorPosition())
@@ -940,6 +953,8 @@ class ManuscriptTree(QTreeWidget):
             return None
         P = QAbstractItemView.DropIndicatorPosition
         kind, scope, cid = self.where(item)
+        if kind == "group":                      # J.4: a heading holds no chapters
+            return None
         if kind == NEW:
             return ("new", None, None) if indicator == P.OnItem else None
         if kind == MS:
@@ -1096,7 +1111,7 @@ class ManuscriptTree(QTreeWidget):
             return False
         if me._active_draft is not None:
             return self.move_to(chapters, None)          # says why not
-        named = me._ask_novella_name_and_description(_say("New Novella", project))
+        named = me._ask_novella_name_and_description(_sw.NEW_TITLE)
         if named is None:
             return False
         me._flush_current_chapter()
@@ -1318,7 +1333,14 @@ class _TitleDelegate(QStyledItemDelegate):
         super().__init__(tree)
         self.tree = tree
 
+    def paint(self, painter, option, index) -> None:
+        from src.ui import project_title         # J.1: the kind chip, the open subproject's row
+        if not project_title.paint_row(self, painter, option, index):
+            super().paint(painter, option, index)
+
     def createEditor(self, parent, option, index):   # noqa: N802 — Qt's name
+        if index.data(KIND) == "group":          # J.4: a heading's name, in place
+            return QLineEdit(parent)
         if index.data(KIND) != CH:
             return None
         edit = QLineEdit(parent)
@@ -1326,11 +1348,23 @@ class _TitleDelegate(QStyledItemDelegate):
         return edit
 
     def setEditorData(self, editor, index) -> None:   # noqa: N802
+        if index.data(KIND) == "group":
+            from src.ui import subproject_groups_ui
+            editor.setText(subproject_groups_ui.editor_text(index))
+            editor.selectAll()
+            return
         chapter = self.tree.chapter_object(index.data(SCOPE) or None, index.data(CHAPTER))
         editor.setText(chapter.title if chapter is not None else "")
         editor.selectAll()
 
     def setModelData(self, editor, model, index) -> None:   # noqa: N802
+        if index.data(KIND) == "group":          # J.4
+            from src.ui import subproject_groups_ui
+            gid = index.data(subproject_groups_ui.GROUP_ID)
+            text = editor.text()
+            from PyQt6.QtCore import QTimer
+            QTimer.singleShot(0, lambda: subproject_groups_ui.rename(self.tree, gid, text))
+            return
         try:
             self.tree.rename_chapter(index.data(SCOPE) or None, index.data(CHAPTER),
                                      editor.text())

@@ -205,11 +205,12 @@ def enhance_text_for_speech(text: str, genre_key: str = "") -> str:
             "complete reformatted text only.\n\n"
             f"{text}"
         )
-        result = llm.generate_text(
-            prompt=prompt, system_prompt=system,
-            max_tokens=max(len(text) + 200, 2000),
-            temperature=0.2)
-        return result if result and result.strip() else text
+        # X.9: whole as before when it fits the model, else in pieces joined
+        from src.services import speech_pieces
+        return speech_pieces.enhance(
+            llm, text, prompt[:len(prompt) - len(text)], system, max(len(text) + 200, 2000),
+            lambda p, n: llm.generate_text(prompt=p, system_prompt=system, max_tokens=n,
+                                           temperature=0.2))
     except Exception as e:
         print(f"[TTS] enhance_text_for_speech failed: {e}")
         return text

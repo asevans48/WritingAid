@@ -404,7 +404,7 @@ class CritiqueWorker(QThread):
             report.overdescribed = self._overdescription(
                 llm, getattr(orchestrator, "writer_voice", None), progress_cb)
             if self.include_continuity and self.project is not None and not self.stop_requested:
-                progress_cb("Checking continuity across the novellas…")
+                progress_cb("Checking continuity across the subprojects…")   # J.2
                 from src.ai.continuity_analysis import ContinuityAnalyzer
                 section = ContinuityAnalyzer(self.project, llm, progress_cb).run()
                 words = sum(len((ch.content or "").split())
@@ -415,7 +415,7 @@ class CritiqueWorker(QThread):
                 report.overall_summary = (
                     (report.overall_summary.strip() + "\n\n" if self.chapters
                      and report.overall_summary else "")
-                    + f"**Continuity across novellas:** {section.summary}")
+                    + f"**Continuity across subprojects:** {section.summary}")   # J.2
             report.promise_results = []
             if self.include_promise_check and llm is not None and self.project is not None:
                 report.promise_results = self._run_promise_checks(llm, progress_cb)
@@ -455,6 +455,8 @@ class CritiqueWorker(QThread):
                 "cleared": len(review.cleared),
                 "flags": [f.to_dict() for f in review.flags],
             }
+            if getattr(review, "note", ""):       # X.10: only when not all was read
+                out[ch.get("title", "")]["note"] = review.note
         return out
 
     def _run_promise_checks(self, llm, progress_cb) -> list:
@@ -589,11 +591,11 @@ class GraderWidget(QWidget):
         manuscript_layout.addWidget(QLabel("Manuscript:"))
         self.manuscript_combo = QComboBox()
         self.manuscript_combo.setToolTip(
-            "The main manuscript or novella to critique. Follows the tab open "
+            "The main manuscript or subproject to critique. Follows the one open "
             "in Write; pick another to critique it without switching.")
         self.manuscript_combo.currentIndexChanged.connect(self._on_manuscript_chosen)
         manuscript_layout.addWidget(self.manuscript_combo, 1)
-        self.continuity_check = QCheckBox("Also check continuity across novellas")
+        self.continuity_check = QCheckBox("Also check continuity across subprojects")   # J.2
         self.continuity_check.setToolTip(
             "Compare characters, facts and timeline across every manuscript in the project.")
         manuscript_layout.addWidget(self.continuity_check)
@@ -656,14 +658,14 @@ class GraderWidget(QWidget):
         reports_outer.addLayout(genre_row)
 
         # Analysis model — any trained (e.g. a critique model from the
-        # Training Studio), local or cloud model. Stored as the
+        # training tool), local or cloud model. Stored as the
         # "Critique & analysis" task model so Settings stays in sync.
         model_row = QHBoxLayout()
         model_row.addWidget(QLabel("Analysis model:"))
         self.analysis_model_combo = QComboBox()
         self.analysis_model_combo.setToolTip(
             "Model used to write the reports. Pick a critique model you "
-            "trained in the Training Studio, any local MLX / HuggingFace "
+            "trained, any local MLX / HuggingFace "
             "model, or a cloud provider. Local models (e.g. Gemma) get "
             "compact, focused prompts automatically. Saved as the "
             "'Critique & analysis' task model in Settings.")
@@ -1193,8 +1195,8 @@ class GraderWidget(QWidget):
             continuity = (scope == "continuity" or active is None) and \
                 has_cross_manuscript_content(self.project)
             if scope == "continuity" and not continuity:
-                return ("Continuity across novellas needs at least two manuscripts "
-                        "(the main one or novellas) with text.")
+                return ("Continuity across subprojects needs at least two subprojects "
+                        "with text.")   # J.2
             types = ([] if scope == "continuity" else
                      [rt for rt in self.report_checkboxes
                       if rt.value in self.CHAT_MANUSCRIPT_REPORTS])
@@ -1256,7 +1258,7 @@ class GraderWidget(QWidget):
             what = (f"{len(chapters)} chapter(s) × {len(report_types)} report(s) "
                     f"(about {calls} model calls)" if chapters else "")
             if include_continuity:
-                what += (" plus " if what else "") + "continuity across the novellas"
+                what += (" plus " if what else "") + "continuity across the subprojects"   # J.2
             reply = QMessageBox.question(
                 self, "Critique manuscript",
                 f"Critique “{label}”: {what}.\n\nThis can take a while, especially with "
@@ -1467,6 +1469,9 @@ class GraderWidget(QWidget):
         """
         try:
             mw = self.window()
+            from src.ai import retrieval
+            if mw is not None and hasattr(mw, "_rag_system") and not retrieval.OLD_WAY:
+                from src.ai.retrieval import sites; return sites.critique(mw, scope)   # X.4: one way in; its own chapter held, nothing later
             if mw is not None and hasattr(mw, "_rag_top_chunks_per_type"):
                 return lambda query, source_types, hops=1: (
                     mw._rag_top_chunks_per_type(
@@ -1804,6 +1809,9 @@ class GraderWidget(QWidget):
                          f"<span style='color:{PALETTE['ink_faint']};font-weight:normal;font-size:11px'>"
                          f"({source}{f'; {cleared} cleared as fine' if cleared else ''})"
                          f"</span></h3>")
+            if entry.get("note"):
+                parts.append(f"<p style='color:{PALETTE['ink_soft']}'><i>"
+                             f"{_html.escape(entry['note'])}</i></p>")
             if not flags:
                 parts.append("<p><i>Nothing reads as overly descriptive.</i></p>")
                 continue
@@ -1992,7 +2000,8 @@ class GraderWidget(QWidget):
             f"{total_words:,} words</span></p>"
         )
         if getattr(report, "scope_label", ""):
-            lines.append(f"<p><b>Scope:</b> {self._escape_html(report.scope_label)}</p>")
+            from src.ui import subproject_words   # J.2: the words shown; the stored label is kept
+            lines.append(f"<p><b>Scope:</b> {self._escape_html(subproject_words.words(report.scope_label, self.project))}</p>")
         lines.append(
             f"<p style='color:{PALETTE['ink_soft']};'>"
             f"<em>{report.genre.notes}</em></p>")
@@ -2299,7 +2308,7 @@ class GraderWidget(QWidget):
                     places.append((shown, chapter.title))   # saved before a move
         if self._current_chapter_title:
             places.append((self._current_chapter_title, self._current_chapter_title))
-        places += [("Custom Text", "Custom Text"), ("Across novellas", "Across novellas")]
+        places += [("Custom Text", "Custom Text"), ("Across subprojects", "Across novellas")]   # J.2: the key is kept
         seen = set()
         for shown, ct in places:
             if ct in seen:

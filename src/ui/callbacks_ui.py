@@ -407,7 +407,7 @@ def ask(panel: Any) -> bool:
             _MODEL[key] = {"model": result["model"], "promises": result["promises"]}
             for k in [k for k in _SAID if k[:2] == key]:
                 _SAID.pop(k, None)
-            panel._said_status = ""
+            panel._said_status = getattr(result["promises"], "read", "") or ""   # X.10
         held_now = getattr(panel, "_said", None)
         if held_now and _key(held_now) == key:
             draw(panel)

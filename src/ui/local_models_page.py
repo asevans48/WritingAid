@@ -200,6 +200,9 @@ def install(dlg: Any, group: Any) -> None:
         dlg.tier_edits = {}
         dlg.limit_tier.currentIndexChanged.connect(lambda _i: _tier_edited(dlg))
         form.addRow("Tier:", dlg.limit_tier)
+        from src.ui import tuned_row                        # T.5: Settings while it writes
+        dlg.tuned_row = tuned_row.TunedRow(box)
+        form.addRow(tuned_row.LABEL, dlg.tuned_row)
         dlg.limit_note = QLabel("")
         dlg.limit_note.setWordWrap(True)
         form.addRow("", dlg.limit_note)
@@ -403,6 +406,7 @@ def selected(dlg: Any, row: int) -> bool:
     size = 0.0 if server else float(getattr(model, "size_gb", 0) or 0)
     dlg.limit_sizes[model.model_id] = size
     show_tier(dlg, model.model_id)                          # A.4
+    show_tuned(dlg, model)                                  # T.5
     pending = dlg.limit_edits.get(model.model_id)
     _set_spins(dlg, pending or model_limits.limits(model.model_id, size))
     _note(dlg, model.model_id)
@@ -487,6 +491,9 @@ def save(dlg: Any) -> List[str]:
         if model_limits.set_tier(key, tier):
             written.append(key)
     dlg.tier_edits = {}
+    row = getattr(dlg, "tuned_row", None)                    # T.5: only when changed
+    if row is not None:
+        written += [k for k in row.save() if k not in written]
     for key, lim in (getattr(dlg, "limit_edits", None) or {}).items():
         c, i, o = lim.get("context", 0), lim.get("input", 0), lim.get("output", 0)
         if c and o and o >= c:
@@ -613,6 +620,18 @@ def show_tier(dlg: Any, key: str) -> None:
     i = box.findData(want)
     box.setCurrentIndex(i if i >= 0 else 0)
     box.blockSignals(False)
+
+
+def show_tuned(dlg: Any, model: Any) -> None:
+    """T.5: the chosen model's "Settings while it writes" row (a server's
+    model by its name on the box, one on this computer by its id)."""
+    row = getattr(dlg, "tuned_row", None)
+    if row is None:
+        return
+    if isinstance(model, ServerModel):
+        row.show_model("box", model.model, model.model_id)
+    else:
+        row.show_model("mlx", model.model_id, model.model_id)
 
 
 def _tier_edited(dlg: Any) -> None:

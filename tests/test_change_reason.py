@@ -80,8 +80,9 @@ def test_a_revision_asks_why_and_keeps_the_reason_off_the_text(made):
                  "cut every adverb and every 'very' in this paragraph", llm=llm)
     assert res.versions, res.left_out
     assert all(v.reason == WHY and "WHY" not in v.text for v in res.versions)
-    assert all("WHY:" in s for s in llm.systems)
-    assert all("then its WHY line" in q for q in llm.prompts)
+    # X.12: the ask is the format's, said once and last in the request
+    assert all("WHY:" in s + q for s, q in zip(llm.systems, llm.prompts))
+    assert all("WHY:" in q.rsplit("\n\n", 1)[-1] for q in llm.prompts)
 
 
 def test_a_revision_without_a_why_still_comes(made):
@@ -100,7 +101,7 @@ def test_a_rephrasing_reads_a_why_under_each_version(made):
     assert len(res.versions) == 3, res.left_out
     assert sorted(v.reason for v in res.versions) == sorted(whys)
     assert all("WHY" not in v.text for v in res.versions)
-    assert "WHY:" in llm.systems[0] and "each ending with its WHY line" in llm.prompts[0]
+    assert "WHY:" in llm.prompts[0] and "WHY:" in llm.prompts[0].rsplit("=== THE WRITER", 1)[-1]
 
 
 def test_the_whole_chapter_revision_is_not_asked_why():
@@ -108,7 +109,9 @@ def test_the_whole_chapter_revision_is_not_asked_why():
     assert eng.explain is False
     passage = re_.Passage(0, 5, [], "Hello")
     eng.text = "Hello there."
-    assert eng.request(passage).endswith("Reply with the revised passage only.")
+    assert eng.request(passage).endswith(
+        "Reply with the revised passage only, as plain paragraphs, no commentary.")
+    assert "WHY" not in eng.request(passage)
 
 
 # ── On screen ─────────────────────────────────────────────────────────

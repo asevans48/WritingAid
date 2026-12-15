@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "groups": {
+  "chat|box|fast": {
+   "task": "chat",
+   "engine": "box",
+   "model": "fast",
+   "n": 360,
+   "hard_failures": 0,
+   "b": 0.9708,
+   "few": false,
+   "temperatures": [
+    0.7
+   ],
+   "band": [
+    0.4385,
+    0.6096
+   ],
+   "band_n": 359
+  }
+ },
+ "read": {
+  "steps": 360,
+  "skipped": 0,
+  "answers": 0,
+  "when": "2026-12-13 14:55"
+ }
+}

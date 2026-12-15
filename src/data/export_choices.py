@@ -55,7 +55,7 @@ def default_call(project: Any, scope: Optional[str]) -> str:
     """Today's word, before F.14: "Novella" for a novella, else "Novel"."""
     try:
         from src.data import publishing_goal as pg
-        return "Novella" if pg.publishing_goal(project, scope).kind == "novella" else "Novel"
+        return pg.call_word(project, scope)           # J.2: a podcast subproject's own word
     except Exception:
         return "Novel"
 

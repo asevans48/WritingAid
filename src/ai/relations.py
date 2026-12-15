@@ -292,13 +292,20 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, a: str, b: str
     from src.ai import model_profile
     text = (text or "").replace("\r\n", "\n")
     system, user, cap, compact = prompt_for(llm, project, chapter, text, a, b, index)
-    reply = llm.generate_text(prompt=user, system_prompt=system, max_tokens=REPLY,
-                              temperature=pr.cp.READING_TEMPERATURE,
-                              task_type="character_relation")
-    reply = reply if isinstance(reply, str) else str(reply or "")
-    if reply.startswith("Error generating text:"):
-        raise RuntimeError(reply.split(":", 1)[1].strip())
-    got = pr.parse_relation(reply, text, a, b, compact)
+    from src.ai import check_room                 # X.10: what was read, said on every path
+    read = f"read the parts that name them, of {len(text.split()):,} words" \
+        if cap < len(text) else ""
+    asked = check_room.ask(llm, user, system, REPLY, temperature=pr.cp.READING_TEMPERATURE,
+                           task_type="character_relation")
+    reply = asked.text
+    if asked.cut and "\n" in reply.strip():       # a cut last line is not a whole one
+        reply = reply.strip().rsplit("\n", 1)[0]
+    try:
+        got = pr.parse_relation(reply, text, a, b, compact)
+    except pr.cp.Unreadable as e:
+        raise pr.cp.Unreadable(check_room.with_line(
+            str(e), check_room.read_line(read),
+            asked.line or check_room.reply_line(llm, REPLY, user, system))) from e
     model = ct.model_name(llm)
     entry: Dict[str, Any] = {
         "kind": KIND, "by": ct.MODEL, "model": model, "short": ct.short_name(model),
@@ -313,8 +320,10 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, a: str, b: str
         entry["size"] = model_profile.size(llm)
     except Exception:
         pass
-    if cap < len(text):                          # rule L9: said when not all was read
-        entry["read"] = f"read the parts that name them, of {len(text.split()):,} words"
+    if read:                                     # rule L9: said when not all was read
+        entry["read"] = read
+    if asked.line:
+        entry["cut"] = asked.line
     return entry
 
 

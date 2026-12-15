@@ -25,6 +25,35 @@ class KnowledgeArticle:
 _DEFAULT_DB_PATH = Path.home() / ".writer_platform" / "knowledge.db"
 
 
+#: Words too common to say what an article is about (X.2). A question's
+#: own words ("how", "what", "did") are among them.
+STOP_WORDS = frozenset("""
+a about above after again against all am an and any are as at be because been
+before being below between both but by can could did do does doing done down
+during each either else ever few for from further get gets got had has have
+having he her here hers him his how i if in into is it its itself just let
+like made make many may me might more most much must my no nor not now of off
+on once only or other our out over own per please same shall she should so
+some such tell than that the their them then there these they this those
+through to too under until up upon us use used very was we were what when
+where whether which while who whom whose why will with within without would
+yes yet you your
+""".split())
+
+
+def distinctive_words(query: str) -> List[str]:
+    """The query's words worth searching for: letters and digits only
+    (an apostrophe's tail, as in "keeper's", dropped), lower case, stop
+    words and single letters out, each once, in order."""
+    import re
+    out: List[str] = []
+    for w in re.findall(r"[^\W_]+", (query or "").lower()):
+        if len(w) < 2 or w in STOP_WORDS or w in out:
+            continue
+        out.append(w)
+    return out
+
+
 class KnowledgeStore:
     """SQLite FTS5-backed knowledge store for external reference material.
 
@@ -100,44 +129,55 @@ class KnowledgeStore:
 
     def search(self, query: str, source: Optional[str] = None,
                max_results: int = 10) -> List[KnowledgeArticle]:
-        """Search articles using FTS5 full-text search."""
+        """Search articles using FTS5 full-text search.
+
+        X.2 (finding S2): the query is *any of* its distinctive words,
+        each quoted (so a question mark, an apostrophe or a hyphen
+        cannot break it), stop words dropped, best first by FTS5's own
+        BM25. Before, every word had to be in the article, and any
+        punctuation sent the search to the phrase fallback, so a question
+        written as a sentence found nothing. The phrase fallback (the
+        whole query matched as written) stays, last.
+        """
         conn = self._get_conn()
-
-        # Sanitize query for FTS5
-        safe_query = " ".join(
-            word for word in query.split() if word.strip()
-        )
-        if not safe_query:
+        words = distinctive_words(query)
+        if not words:
             return []
-
+        match = " OR ".join(f'"{w}"' for w in words)
+        where_source = " AND a.source = ?" if source else ""
+        args = (match, source, max_results) if source else (match, max_results)
+        rows: list = []
         try:
+            rows = conn.execute(f"""
+                SELECT a.title, a.content, a.source, a.category, a.url
+                FROM articles_fts f
+                JOIN articles a ON a.id = f.rowid
+                WHERE articles_fts MATCH ?{where_source}
+                ORDER BY bm25(articles_fts)
+                LIMIT ?
+            """, args).fetchall()
+        except sqlite3.OperationalError:
+            rows = []
+        if not rows:
+            # The phrase fallback: the query as written, anywhere.
+            phrase = " ".join(query.split())
+            like = f"%{phrase}%"
             if source:
                 rows = conn.execute("""
-                    SELECT a.title, a.content, a.source, a.category, a.url
-                    FROM articles_fts f
-                    JOIN articles a ON a.id = f.rowid
-                    WHERE articles_fts MATCH ? AND a.source = ?
-                    ORDER BY rank
+                    SELECT title, content, source, category, url
+                    FROM articles
+                    WHERE (title LIKE ? OR content LIKE ?) AND source = ?
+                    ORDER BY title
                     LIMIT ?
-                """, (safe_query, source, max_results)).fetchall()
+                """, (like, like, source, max_results)).fetchall()
             else:
                 rows = conn.execute("""
-                    SELECT a.title, a.content, a.source, a.category, a.url
-                    FROM articles_fts f
-                    JOIN articles a ON a.id = f.rowid
-                    WHERE articles_fts MATCH ?
-                    ORDER BY rank
+                    SELECT title, content, source, category, url
+                    FROM articles
+                    WHERE title LIKE ? OR content LIKE ?
+                    ORDER BY title
                     LIMIT ?
-                """, (safe_query, max_results)).fetchall()
-        except sqlite3.OperationalError:
-            # FTS query syntax error — fall back to LIKE
-            rows = conn.execute("""
-                SELECT title, content, source, category, url
-                FROM articles
-                WHERE title LIKE ? OR content LIKE ?
-                ORDER BY title
-                LIMIT ?
-            """, (f"%{safe_query}%", f"%{safe_query}%", max_results)).fetchall()
+                """, (like, like, max_results)).fetchall()
 
         return [
             KnowledgeArticle(

@@ -56,6 +56,13 @@ def _story_tab(mw: Any, project: Any) -> None:
             if outer >= 0:
                 members = [u.name for u in groups.screens.values() if groups.group_of(u) is group]
                 groups.tabs.setTabToolTip(outer, " · ".join(members))
+        else:                                    # a tab of its own (decision 37)
+            from PyQt6.QtWidgets import QTabWidget
+            i = groups.tabs.indexOf(unit.slot)
+            if i >= 0 and QTabWidget.tabText(groups.tabs, i) != label:
+                groups.tabs.setTabText(i, label)
+            from src.ui import screen_lines
+            screen_lines.retitle(mw, "characters", label, unit.name)
         if unit.window is not None:
             unit.window.setWindowTitle(unit.name)
     except Exception as e:

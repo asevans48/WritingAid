@@ -254,6 +254,7 @@ CALLERS = {
     "src/ai/voice_profiles.py", "src/ai/character_tests.py", "src/ai/reader_engagement.py",
     "src/ai/submission_package.py", "src/ai/chapter_analysis_agent.py",
     "src/ai/claims_report.py", "src/ai/series_recap.py", "src/ai/hook_opening.py",
+    "src/ai/report_fit.py",                         # X.10: the overall summary
     "src/ai/article_package.py", "src/ai/voice_profile.py", "src/ai/character_analysis.py",
     "src/ai/setups_payoffs.py", "src/ai/overdescription.py", "src/ai/callbacks.py",
     "src/ai/guest_questions.py", "src/ai/facts_check.py", "src/ai/media_package.py",

@@ -189,7 +189,7 @@ def build_task_picker_options(show_all: bool = False, keep: Optional[set] = None
     Settings ▸ Models lists them (N.18):
 
       1. Default: the main model in Models
-      2. Trained models from the Training Studio
+      2. Trained models (the trained-models registry)
       3. On this computer: the downloaded models
       4. Your servers: the model server, the saved servers
       5. Online: Claude, ChatGPT, Gemini, each with a key
@@ -225,7 +225,7 @@ def build_task_picker_options(show_all: bool = False, keep: Optional[set] = None
              if e.kind in (KIND_PRETRAINED_BUILTIN, KIND_PRETRAINED_PINNED)]
 
     if trained:
-        items.append(("── Trained (Training Studio) ──", None, True))
+        items.append(("── Trained ──", None, True))
         for e in trained:
             base = e.base_model or "?"
             items.append((
@@ -504,7 +504,7 @@ def open_custom_spec_dialog(state: Dict, parent: QWidget) -> None:
         "  • bare HF id   →  treated as local HF\n"
         "  • mlx:<id>      →  Apple-Silicon MLX model\n"
         "  • hf:<id>       →  HuggingFace transformer\n"
-        "  • trained:<n>   →  Training Studio name\n"
+        "  • trained:<n>   →  a trained model's name\n"
         "  • cloud:<prov>  →  cloud (claude / chatgpt / gemini / server)\n"
         "  • cloud:<prov>:<model>   →  cloud + explicit model\n"
         "  • server:<address>|<model>  →  this task's own server",

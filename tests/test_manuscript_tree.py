@@ -226,14 +226,15 @@ def _labels(menu):
 
 
 # The old tab menu's entries (``_show_subproject_tab_menu``, compared entry
-# for entry by D.10; the tab row and its menu went in D.11).
+# for entry by D.10; the tab row and its menu went in D.11). J.2 (11 Dec):
+# "novella" reads "subproject" in each.
 OLD_TAB_MENU = {
     "main": ["🧐 Critique main manuscript “Main Manuscript”…",
-             "🧐 Critique main project + continuity across novellas…",
-             "🔗 Check continuity across novellas…", "Rename…",
-             "Turn main manuscript into a novella…", mt.NEW_NOVELLA],
-    "novella": ["🧐 Critique this novella “The Fall”…", "Rename…", "Edit description…",
-                "Move main chapters into this novella (3)…", "Drop novella and its content…",
+             "🧐 Critique main project + continuity across subprojects…",
+             "🔗 Check continuity across subprojects…", "Rename…",
+             "Turn main manuscript into a subproject…", mt.NEW_NOVELLA],
+    "novella": ["🧐 Critique this subproject “The Fall”…", "Rename…", "Edit description…",
+                "Move main chapters into this subproject (3)…", "Drop subproject and its content…",
                 mt.NEW_NOVELLA],
 }
 

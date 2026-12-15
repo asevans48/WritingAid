@@ -168,7 +168,7 @@ def test_main_project_with_continuity(app, monkeypatch):
     _wait(g, done)
     report = done[0]
     assert [c.chapter_title for c in report.chapters] == ["Storm", "Across novellas"]
-    assert "Continuity across novellas" in report.overall_summary
+    assert "Continuity across subprojects" in report.overall_summary   # J.2
     tabs = [g.results_tabs.tabText(i) for i in range(g.results_tabs.count())]
     assert "Continuity" in tabs and "Characters" in tabs
     # Continuity-only run skips chapter reports.
@@ -202,8 +202,8 @@ def test_tab_right_click_and_review_menu_route_to_grader(app):
     MainWindow._populate_review_menu(win)
     labels = [a.text() for a in win.review_menu.actions()]
     assert "Critique Main Manuscript “The Pier”…" in labels
-    assert "Critique Main Project + Continuity Across Novellas…" in labels
-    assert "Check Continuity Across Novellas…" in labels
+    assert "Critique Main Project + Continuity Across Subprojects…" in labels   # J.2
+    assert "Check Continuity Across Subprojects…" in labels
     assert "Check Consistency (names, spellings, style)…" in labels
-    novellas = next(a.menu() for a in win.review_menu.actions() if a.text() == "Critique Novella")
+    novellas = next(a.menu() for a in win.review_menu.actions() if a.text() == "Critique Subproject")
     assert [a.text() for a in novellas.actions()] == ["“Northward”…", "“Traders”…"]

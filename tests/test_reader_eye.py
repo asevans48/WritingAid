@@ -132,6 +132,7 @@ def test_a_large_model_reads_the_whole_chapter_a_standard_one_the_companions_cut
     assert "[…]" in std.calls[0]["prompt"] and len(std.calls[0]["prompt"]) < 45000
     monkeypatch.setattr(model_profile, "is_large", lambda llm: True)
     big = Fake()
+    big.context_tokens = 131072          # X.3: an unknown context is sized by the careful figure
     e = re_.read_chapter(big, p, ch, long_text)
     assert "[…]" not in big.calls[0]["prompt"] and "THE END." in big.calls[0]["prompt"]
     assert "read" not in e

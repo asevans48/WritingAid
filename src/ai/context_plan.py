@@ -86,6 +86,21 @@ def room_scale(tier: str, scale: float) -> float:
     return scale
 
 
+def ceiling(llm: Any, amount_tokens: int, share: float = 0.5, reply_tokens: int = 0) -> int:
+    """X.3, the window decides how much (finding B10): the tier's amount
+    ``amount_tokens``, never more than ``share`` of the room the model's
+    window leaves for a prompt with a reply of ``reply_tokens``
+    (``context_budget.room``: its context, less the reply, thinking and a
+    tenth; the careful figure when not known). Never below 0. Callers move
+    to it in X.9 to X.11."""
+    try:
+        from src.ai import context_budget
+        room = context_budget.room(llm, int(reply_tokens or 0))
+        return max(0, min(int(amount_tokens or 0), int(room * share)))
+    except Exception:
+        return max(0, int(amount_tokens or 0))
+
+
 def excerpt_words(llm: Any, words: int) -> int:
     """The words of a chapter a critique report reads: as before, else
     the whole chapter (up to 12,000 words) for a large or frontier model,

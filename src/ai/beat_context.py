@@ -59,16 +59,35 @@ def genre_part(project: Any, tier: str) -> str:
         return ""
 
 
+def room_for(tier: str, llm: Any = None, reply_tokens: int = 700) -> int:
+    """X.9: the tier's characters (:data:`ROOM`), never more than half of
+    what ``llm``'s window leaves (``context_plan.ceiling``); the tier's
+    figure when no model is given."""
+    room = ROOM.get(tier, ROOM["mid"])
+    if llm is None:
+        return room
+    try:
+        from src.ai import context_plan
+        return max(ROOM["small"] // 2, min(room, 4 * context_plan.ceiling(
+            llm, room // 4 + 1, 0.5, reply_tokens)))
+    except Exception:
+        return room
+
+
 def for_talk(project: Any, chapter: Any, beats: Sequence[Dict[str, Any]], k: int, *,
              brief: Any = None, written: str = "", done: Optional[int] = None,
-             tier: str = "mid", private: Sequence[str] = ()) -> str:
+             tier: str = "mid", private: Sequence[str] = (), llm: Any = None) -> str:
     """The story context for the talk about beat ``k``. ``written``: the
     chapter's text so far; ``done``: how many beats are written (``k``
-    when not given)."""
+    when not given). ``llm``: the talk's model; its window holds the
+    tier's amount as a ceiling (X.9)."""
     tier = tier if tier in ROOM else "mid"
     private = list(private) or list(getattr(brief, "private", None) or [])
-    room = ROOM[tier]
-    out: List[str] = [beats_part(beats, k, k if done is None else done)]
+    room = room_for(tier, llm)
+    from src.ai import prompt_mends as pm                   # X.12: headings in its words
+    out: List[str] = [pm.say(project, "THE CHAPTER'S BEATS:\n")
+                      + beats_part(beats, k, k if done is None else done)
+                      [len("THE CHAPTER'S BEATS:\n"):]]
     beat = beats[k] if 0 <= k < len(beats) else {}
     world = ""
     try:
@@ -82,7 +101,8 @@ def for_talk(project: Any, chapter: Any, beats: Sequence[Dict[str, Any]], k: int
     tail = ""
     if words:
         n = TAIL[tier]
-        tail = ("THE CHAPTER SO FAR (as written) ENDS:\n" + ("…" if len(words) > n else "")
+        tail = (pm.say(project, "THE CHAPTER SO FAR (as written) ENDS:\n")
+                + ("…" if len(words) > n else "")
                 + " ".join(words[-n:]))
     fixed = sum(len(x) for x in (world, genre, tail))
     if brief is not None:
@@ -97,6 +117,50 @@ def for_talk(project: Any, chapter: Any, beats: Sequence[Dict[str, Any]], k: int
     out += [x for x in (world, tail) if x]
     if genre and sum(len(x) for x in out) + len(genre) <= room + 2000:
         out.append(genre)                                    # A.52: the genre goes first
+    text = "\n\n".join(out)
+    if private:
+        from src.ai import privacy
+        text = privacy.redact(text, private)
+    return text
+
+
+def for_revision(project: Any, chapter: Any, passage: str = "", *, brief: Any = None,
+                 tier: str = "mid", private: Sequence[str] = (), llm: Any = None) -> str:
+    """A.58: the story context for the talk about a critique note. The same
+    parts as :func:`for_talk` but for a whole chapter already written: the
+    drafting brief (gathered here when not given), the world the note's
+    passage names, and the genre as the Critique reads it; no beats and no
+    chapter tail (the note's passage is given with the note). Redacted."""
+    tier = tier if tier in ROOM else "mid"
+    if brief is None and project is not None and chapter is not None:
+        try:
+            from src.ai import draft_brief
+            brief = draft_brief.brief_for(project, chapter, large=tier in ("large", "frontier"))
+        except Exception as e:                              # noqa: BLE001
+            print(f"[beat context] revision brief: {e}")
+    private = list(private) or list(getattr(brief, "private", None) or [])
+    room = room_for(tier, llm)
+    world = ""
+    if passage.strip():
+        try:
+            from src.ai import beat_draft as bd
+            world = bd.world_part(project, passage, private)
+        except Exception as e:                              # noqa: BLE001
+            print(f"[beat context] world: {e}")
+    genre = genre_part(project, tier)
+    out: List[str] = []
+    if brief is not None:
+        try:
+            text = brief.as_prompt(max(1500, room - len(world) - len(genre)), only=PARTS)
+        except Exception as e:                              # noqa: BLE001
+            print(f"[beat context] brief: {e}")
+            text = ""
+        if text.strip():
+            out.append(text)
+    if world:
+        out.append(world)
+    if genre and sum(len(x) for x in out) + len(genre) <= room + 2000:
+        out.append(genre)
     text = "\n\n".join(out)
     if private:
         from src.ai import privacy

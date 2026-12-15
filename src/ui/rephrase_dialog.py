@@ -1161,12 +1161,6 @@ class RephraseDialog(QDialog):
         except Exception:
             pass
 
-        # Append thesaurus data to scene description so it reaches the agent
-        if thesaurus_hint:
-            scene_description = (
-                f"{scene_description}\n{thesaurus_hint}" if scene_description
-                else thesaurus_hint
-            )
 
         # Add RAG-based worldbuilding context if available. The base
         # context is retrieved once and reused; refinements add a
@@ -1179,11 +1173,11 @@ class RephraseDialog(QDialog):
             refinement["new_context"] = self._get_rag_for_refinement(refinement)
             if refinement["new_context"]:
                 print(f"📚 Refinement RAG: {len(refinement['new_context'])} chars of new context")
-        if rag_context:
-            scene_description = (
-                f"{scene_description}\nWORLDBUILDING CONTEXT:\n{rag_context}"
-                if scene_description else f"WORLDBUILDING CONTEXT:\n{rag_context}"
-            )
+        # The thesaurus entry and the found world context reach the agent with
+        # the scene; X.12 (P11): each under a heading of its own
+        from src.ai import rephrase_fit
+        scene_description = rephrase_fit.scene_and_found(scene_description, thesaurus_hint,
+                                                         rag_context or "")
 
         writer_voice = self._get_writer_voice()
         if writer_voice.has_measurements:
@@ -2425,6 +2419,10 @@ class RephraseDialog(QDialog):
         if not self.project:
             return None
         if self._rag is None:
+            from src.ai import retrieval
+            if not retrieval.OLD_WAY:
+                self._rag = retrieval.index.for_screen(self.project)   # X.4: the project's one index
+                return self._rag
             from src.ai.enhanced_rag import EnhancedRAGSystem
             rag = EnhancedRAGSystem(project=self.project)
             rag.rebuild_index()
@@ -2455,6 +2453,10 @@ class RephraseDialog(QDialog):
 
     def _get_rag_worldbuilding(self) -> str:
         """Use RAG to retrieve relevant worldbuilding context for the text."""
+        from src.ai import retrieval
+        if not retrieval.OLD_WAY and self.project:
+            from src.ai.retrieval.sites import rephrase_found
+            return rephrase_found(self)   # X.4: never its own chapter, nothing later; what went in is noted
         try:
             from src.ai.semantic_search import SearchMethod
             rag = self._get_rag()

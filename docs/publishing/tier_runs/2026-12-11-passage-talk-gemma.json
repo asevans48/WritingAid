@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-11",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "most": 4,
+ "passages": [
+  {
+   "fault": "A stock phrase ('a wave of dread washed over me') and 'suddenly', both on the project's do-not-write list; and dread does not fit a lad who is reasoning himself into going.",
+   "passage": "I stood awhile and thought, and suddenly a wave of dread washed over me. I was going to some place of shipping, which was doubtless populous, and where my uncle…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 6.1,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "In the passage, David's thoughts shift from a 'wave of dread' to a desire for a 'nearer view of the sea and ships'—is this sudden pivot from fear to curiosity a genuine character development, or is it merely a convenient way to move the plot toward the docks?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 4.3,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "If David is to 'reason his way' to this decision through pride rather than fear, why does the passage lead with a 'wave of dread' and describe him as being 'protected' by the presence of a cabin-boy?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "Two sentences slip into the present tense in a chapter told in the past.",
+   "passage": "The wind, being in that cold quarter the north-west, blows nearly in our faces as we go. It is the month of June; the grass is all white with daisies, and the t…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.1,
+     "read": true,
+     "critique": "The voice slips from the established tense; the narrative shifts from the past tense used in the previous sections to a present tense ('blows') that disrupts the flow of the story so far. The metaphor of 'blue nails' to indicate cold is physically confusing in the context of June.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "Why does the narrative shift from the past tense used in the rest of the story to the present tense in this passage?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 4.0,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "The transition from the decision to go to the Ferry to the physical walk feels disjointed: what is the purpose of this specific description of the weather and the landscape in relation to David's internal state or the plot's momentum?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "The paragraph is thick with adverbs and 'very' (quickly, happily, very civilly, broadly, very heights, quietly, exactly).",
+   "passage": "Presently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave th…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.9,
+     "read": true,
+     "critique": "The voice shifts from the gravity of a life-threatening encounter to a tone of smugness that feels unearned and inconsistent with the preceding tension. The transition from 'locking him in his room' to 'giving him liberty' lacks the necessary psychological bridge to explain how David's mood shifted so drastically.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "In the previous scene, David is 'full of righteous anger' and locks his uncle in his room to prevent him from escaping; what has changed in David's mind to make him suddenly 'swollen with conceit' and decide to release his prisoner so casually?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 4.0,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "In the previous scene, David is 'full of righteous anger' and locks him in his room; what has changed in David's mind to make him suddenly 'swollen with conceit' and decide to release his prisoner so casually?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "'Great' is used six times in one paragraph.",
+   "passage": "I asked him of the brig (which he declared was a great ship, the finest that sailed) and of Captain Hoseason, a great man in whose praises he was equally loud. …",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.7,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "The transition from the previous section describes Ransome as having a 'weak and crazy swagger' and a 'dearth of likelihood' in his stories, yet the passage describes him as being 'thrown for talk' and actively seeking David's attention with his stories and his wound; is Ransome's characterization shifting from a passive, pathetic figure to an active, attention-seeking one, or are these two descriptions of his 'swagger' at odds with one another?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 4.9,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "If Ransome's 'swagger' is meant to be weak and unlikely, why does the passage describe his admiration for the Captain as being 'great and manly'—is the problem that the prose is treating his own delusions as if they were reality, rather than as the 'half-witted' projections of a boy?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "The boy's arrival is told in summary: we are told he is cheerful and sad instead of seeing him dance and shiver.",
+   "passage": "Bidding my uncle sit where he was, I went to open it. It was a cabin-boy from a ship, Ransome by name, who was cold but cheerful, and who danced a little on the…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.0,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "In the preceding scene, David is 'full besides of righteous anger' and is locking his uncle in a room to ensure his safety; how does his sudden shift to being 'swollen with conceit' and 'smiling broadly' from the 'heights of my sufficiency' reconcile with the gravity of a man who was just nearly murdered?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 4.9,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "The transition from the previous scene—where David is 'full besides of righteous anger' and locks his uncle in a room—to this passage, where he is 'swollen with conceit' and 'smiling broadly,' is jarring; if the boy is lying to himself about his own safety, why does the prose describe his sudden shift in temperament as an expression of 'sufficiency' rather than a defense mechanism?",
+     "ready": false
+    }
+   ]
+  }
+ ],
+ "steps": 10,
+ "steps_read": 10,
+ "questions": 10,
+ "challenging": 5,
+ "critiques_on_first_step": 2,
+ "leave_said_of_a_faulted_passage": 0,
+ "elsewhere_said": 0,
+ "seconds_a_step": 5.0
+}

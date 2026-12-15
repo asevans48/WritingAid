@@ -82,6 +82,7 @@ def install(chat: Any, header_layout: Any, layout: Any) -> None:
         b.clicked.connect(lambda _=False, f=fn: _host_do(chat, f))
         setattr(chat, attr, b)
         row.addWidget(b)
+    from src.ui import look_over; look_over.install_link(chat, row)   # T.1c: Look over replies (n), hidden until one waits
     layout.addLayout(row)
 
 
@@ -243,13 +244,16 @@ def refresh(mw: Any) -> None:
     c = all_.active
     room = c.room or _room_for_mode(chat)
     chat.usage_label.setText(cs.usage_words(c.used, room))
+    from src.ui import look_over; look_over.update_link(mw)   # T.1c: the count waiting, only while tuning is on
 
 
 def _room_for_mode(chat: Any) -> int:
     try:
         from src.ai import context_budget as cb
         mode = chat.get_current_mode() if hasattr(chat, "get_current_mode") else "general"
-        return cb.task_context(_TASK_OF_MODE.get(mode, "general"))
+        from src.ai import chat_short                # X.13: the Worldbuilding model's, when set
+        return cb.task_context(chat_short.chat_task(mode) if mode == "worldbuilding"
+                               else _TASK_OF_MODE.get(mode, "general"))
     except Exception:
         return 0
 
@@ -421,11 +425,11 @@ def _summariser():
         return None
 
     def ask(prompt: str) -> str:
-        got = client.generate_text(prompt=prompt, system_prompt=
-                                   "You summarise conversations. Be concise and specific. "
-                                   "Use names and details.",
-                                   max_tokens=500, temperature=0.2, task_type="chat_compaction")
-        return got if isinstance(got, str) else ""
+        from src.ai import compact_fit   # X.11: in rounds when one request would not fit
+        return compact_fit.summarise(client, prompt,
+                                     "You summarise conversations. Be concise and specific. "
+                                     "Use names and details.",
+                                     500, temperature=0.2, task_type="chat_compaction")
     return ask
 
 

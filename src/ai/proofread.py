@@ -262,7 +262,9 @@ def proofread_text(llm: Any, text: str, *, compact: bool = False,
         for chunk in _chunks(todo, piece_words(llm, compact, names)):
             if stop is not None and stop():
                 break
-            reply = llm.generate_text(build_prompt("\n\n".join(chunk), names or []), SYSTEM,
+            from src.ai.chat_short import say as _kind   # X.13: the kind's words
+            reply = llm.generate_text(build_prompt("\n\n".join(chunk), names or []),
+                                      _kind(project, SYSTEM),
                                       max_tokens=700, temperature=0.0) or ""
             made += 1
             if reply.startswith("Error generating text:"):

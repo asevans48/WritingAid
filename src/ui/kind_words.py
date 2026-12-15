@@ -67,6 +67,8 @@ def active() -> bool:
 def _swap(obj: Any, key: str, get: Callable[[], str], put: Callable[[str], None]) -> None:
     """Show ``say(original)``; remember the original beside it."""
     try:
+        if obj.property("kind_words_skip") is True:   # J.2: words already said (``subproject_words.mark``)
+            return
         now = get() or ""
         shown = obj.property(SHOWN + key)
         src = obj.property(SRC + key) if shown is not None and shown == now else now

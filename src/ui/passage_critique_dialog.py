@@ -39,7 +39,12 @@ def _build_llm():
 
 
 def _project_search(project: Any):
-    """``query → text`` over the project's notes, or None."""
+    """``query → text`` over the project's notes, or None. Since X.4
+    through the one way in: the project's one index, the passage's own
+    chapter never found as its evidence, nothing later in the story."""
+    from src.ai import retrieval
+    if not retrieval.OLD_WAY:
+        return _found_search(project)
     try:
         from src.ai.enhanced_rag import EnhancedRAGSystem
         from src.ai.semantic_search import SearchMethod
@@ -50,6 +55,17 @@ def _project_search(project: Any):
     except Exception as e:
         print(f"[suggestions] project search unavailable: {e}")
         return None
+
+
+def _found_search(project: Any):
+    from src.ai import retrieval
+
+    def search(query: str) -> str:
+        cid = retrieval.chapter_of(project, query)
+        q = retrieval.build("passage_critique", selection=query, project=project)
+        return retrieval.find(project, "passage_critique", q, have=retrieval.Have.of(chapter_ids=[cid]),
+                              upto=cid or None).text()
+    return search
 
 
 class SuggestionWorker(QThread):
@@ -163,7 +179,9 @@ def discussion_html(result: PassageCritique) -> str:
             + section("What doesn't work", result.issues, f"{T['heading-bad']}", "✗")
             + section("Dialogue", getattr(result, "dialogue", []), f"{T['heading-dialogue']}", "💬")
             + section("Order and flow", result.order, f"{T['heading-flow']}", "⇅"))
-    return body or "<p><i>No discussion — see the suggestions below.</i></p>"
+    notes = "".join(f"<p><i>{html.escape(n)}</i></p>"              # X.10: how it was fitted
+                    for n in getattr(result, "fit_notes", None) or [])
+    return (body or "<p><i>No discussion — see the suggestions below.</i></p>") + notes
 
 
 def chat_context(ctx, result):

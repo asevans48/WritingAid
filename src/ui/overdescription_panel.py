@@ -207,6 +207,11 @@ class OverdescriptionPanel(QWidget):
 
     def _source_note(self) -> str:
         r = self.review
+        fit = f" {r.note}" if getattr(r, "note", "") else ""
+        return self._judged_note() + fit
+
+    def _judged_note(self) -> str:
+        r = self.review
         if r.used_ai:
             return (f" The AI judged {len(r.cleared)} other word-scan hit"
                     f"{'s' if len(r.cleared) != 1 else ''} fine." if r.cleared else "")

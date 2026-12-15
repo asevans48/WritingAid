@@ -97,7 +97,8 @@ mw.resize(1440, 900); mw.show(); app.processEvents()
 print(json.dumps([box is None, panel.styleSheet() == before, hasattr(me, "chapters_head"),
                   mw.main_splitter.count(), hasattr(me, "goal_foot")]))
 """, theme="light")
-    assert got == [True, True, False, 2, True]     # the daily target in Light too (2 Dec)
+    # the daily target in Light too (2 Dec); J.1 (10 Dec): the project's title card too
+    assert got == [True, True, True, 2, True]
 
 
 def test_the_head_card_shows_the_project_and_its_size_and_keeps_the_words():

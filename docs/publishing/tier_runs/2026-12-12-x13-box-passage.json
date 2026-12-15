@@ -1,0 +1,228 @@
+{
+ "part": "passage",
+ "switches": [
+  "one_option"
+ ],
+ "size": "standard",
+ "before": [
+  6.0,
+  5.0,
+  5.0
+ ],
+ "after": [
+  6.0,
+  6.0,
+  5.0
+ ],
+ "noise": 1.0,
+ "falls": [],
+ "verdict": "no worse",
+ "rows": [
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- “Nell said nothing” is a clean, characterful beat: it shows her silence without explaining it away.\n- The second sentence fits her “silent, dutiful, stubborn” traits: she answers the letter by doing the work.\n\nWHAT DOESN'T WORK:\n- “watched the grey water until the lamp was steady” is slightly loose: she watches the water, but the result belongs to the lamp. It is not wrong, but it could be tightened so the cause and effect sit closer together.\n- The two sentences are effective but a little flat: they tell the sequence cleanly, with little of Nell’s stubborn stillness in the rhythm.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: Changing “was steady” to “steadied” makes the lamp’s change feel like an event rather than a static description.\n\nSUGGESTION 2 (restructured):\nNell said nothing. She climbed the ninety steps and trimmed the wick. Then she watched the grey water until the lamp steadied.\nWHY: Splitting the work from the waiting gives the passage a steadier, more dutiful rhythm.\n\nSUGGESTION 3 (new focus):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched grey water until the lamp steadied.\nWHY: Dropping “the” before “grey water” makes the image feel more immediate and less framed, as if her attention is already moving outward.",
+   "id": "climb",
+   "after": false,
+   "repeat": 0,
+   "seconds": 81.1
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The passage is concise and in keeping with Nell’s “silent, dutiful” character: her refusal to speak is immediately followed by the work she does anyway.\n- “Ninety steps” and “trimmed the wick” are good, specific lighthouse details that ground the moment without over-explaining.\n\nWHAT DOESN'T WORK:\n- “watched the grey water until the lamp was steady” may be slightly unclear: it could read as though watching the water causes the lamp to steady, or that she is not watching the lamp she has just trimmed.\n- “Nell said nothing” is functional, but it tells rather than shows; if the surrounding voice allows, it could be made more physical without losing restraint.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: This keeps the original sequence and voice but replaces “was steady” with “steadied,” giving the sentence a cleaner, more active close.\n\nSUGGESTION 2 (restructured):\nNell gave no answer. Up the ninety steps she went, trimmed the wick, and watched the grey water until the lamp held steady.\nWHY: Changing the first sentence and the opening of the second gives the passage a slightly different rhythm while preserving Nell’s silence and dutiful action.\n\nSUGGESTION 3 (new focus):\nNell said nothing. Ninety steps up, she trimmed the wick and watched the grey water, waiting for the lamp to hold still.\nWHY: This narrows the focus onto the work and the lamp’s movement, making the moment feel more attentive without adding new facts.",
+   "id": "climb",
+   "after": true,
+   "repeat": 0,
+   "seconds": 86.3
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The passage is efficient and clean: arrival, inspector, measuring, discovery, all in a straight line that suits a measured voice.\n- The brass measuring rod is a good concrete detail. It shows Ambrose Penhale’s exactness and coldness without needing to explain it.\n\nWHAT DOESN'T WORK:\n- “in Owen's hand” is ambiguous. It can mean the ledger was physically in Owen’s hand, or that it was written in his handwriting. The next sentence, “Nell knew the handwriting as well as her own,” suggests the second meaning, so the wording may be doing too much work.\n- “the oil store” is repeated in [3] and [4]. This may be deliberate, but it creates a slight echo. If the repetition is meant to slow the reader before the discovery, keep it; if not, the sentence can be tightened without losing the place.\n\nORDER AND FLOW:\n- In order. The arrival, the carrying of the rod, the measuring and the discovery follow logically, and [4] leads cleanly into “Owen swore he had never seen it.”\n\nSUGGESTION 1 (tightened):\nThe inspector arrived on the Thursday boat. Ambrose Penhale carried a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store he found a second ledger, hidden behind the casks, written in Owen's hand.\nWHY: This keeps the original sequence but clarifies that the ledger was in Owen’s handwriting, not physically in his hand.\n\nSUGGESTION 2 (restructured):\nThe inspector came on the Thursday boat. Ambrose Penhale carried a brass measuring rod he would not let anyone touch, and he measured the lens, the stair, the oil store. Behind the casks in the oil store he found a second ledger, written in Owen's hand.\nWHY: This changes the rhythm by joining the rod and the measuring, then lets the discovery land in the final sentence.\n\nSUGGESTION 3 (new focus):\nThe inspector arrived on the Thursday boat with a brass measuring rod he would not let anyone touch. Ambrose Penhale measured the lens, the stair, the oil store, and in the",
+   "id": "store",
+   "after": false,
+   "repeat": 0,
+   "seconds": 88.2
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- [1] gives a clean, concrete anchor with “the Thursday boat,” which fits a world governed by arrivals and schedules.\n- [2] characterises Ambrose well through action: the brass measuring rod he “would not let anyone touch” makes his exactness and coldness felt without stating it outright.\n- [3] has a useful measured rhythm: “the lens, the stair, the oil store” enacts his methodical inspection.\n\nWHAT DOESN'T WORK:\n- [4] is ambiguous at the crucial moment: “in Owen's hand” could mean physically in Owen’s hand or in Owen’s handwriting. Because the ledger is “hidden behind the casks,” the physical reading becomes awkward, and the next sentence’s “handwriting” suggests the intended sense is handwriting.\n- [2] slightly tells where it could show: “His name was Ambrose Penhale” is functional, but the sentence could move more directly into the detail that makes him distinct.\n\nORDER AND FLOW:\n- In order. The arrival, carrying of the rod, measuring, and discovery happen in the correct sequence. The main flow issue is the ambiguity in [4], not the event order.\n\nSUGGESTION 1 (tightened):\nThe inspector arrived on the Thursday boat. His name was Ambrose Penhale, and he carried a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store he found a second ledger hidden behind the casks, its writing in Owen's hand.\nWHY: This keeps the original sequence while clarifying that “hand” refers to handwriting rather than Owen physically holding the ledger.\n\nSUGGESTION 2 (restructured):\nThe Thursday boat brought the inspector. Ambrose Penhale carried a brass measuring rod he would not let anyone touch, and he used it on the lens, the stair, the oil store. There, behind the casks, he found a second ledger written in Owen's hand.\nWHY: This rebuilds the rhythm by varying sentence openings and links the discovery more smoothly to the place already named.\n\nSUGGESTION 3 (new focus):\nThe inspector arrived on the Thursday boat wit",
+   "id": "store",
+   "after": true,
+   "repeat": 0,
+   "seconds": 86.0
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The sequence is clean and efficient: the early storm explains why the relief boat cannot land, which explains why Penhale is trapped, and the midnight lamp failure then gives Owen and Penhale a concrete action.\n- The phrase “Owen, not Nell” does quiet character work: it places Owen in the active role while leaving Nell present but outside the central action, which suits her silent, dutiful stubbornness.\n- “Penhale was trapped on the rock with them” gives the scene its pressure and sets up the following theft smoothly.\n\nWHAT DOESN'T WORK:\n- Sentence [2] uses “and” where a causal link might be clearer. If the relief boat’s failure to land is the reason Penhale remains trapped, a stronger connection would sharpen the logic.\n- Sentence [3] is slightly top-heavy: “it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder” asks the reader to hold an elliptical construction in mind. It is understandable, but the emphasis is a little blunt and the rhythm drags at the end.\n- “At the spring tide” may be intentional voice or dialect, but if not, “At spring tide” is the more natural phrasing.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nAt spring tide the storm came early. The relief boat could not land; Penhale was trapped on the rock with them. When the lamp failed at midnight, Owen, not Nell, climbed to mend it, and Penhale held the ladder.\nWHY: This keeps the author’s measured summary but removes small redundancies and clarifies the cause of Penhale being trapped.\n\nSUGGESTION 2 (restructured):\nSpring tide brought the storm early. The relief boat could not land, and Penhale was trapped on the rock with them. At midnight the lamp failed. Owen climbed to mend it, not Nell, while Penhale held the ladder.\nWHY: This changes the rhythm by splitting the final action into shorter beats and shifting the emphasis onto Owen’s movement and Penhale’s steadying presence.\n\nSUGGESTION 3 (new focus):\nThe storm came early with the spring tide. The",
+   "id": "storm",
+   "after": false,
+   "repeat": 0,
+   "seconds": 89.2
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The sequence moves cleanly from weather to consequence to midnight action: early storm, stranded Penhale, failed lamp.\n- “Owen, not Nell” is a useful character beat; it tells the reader an expectation has been overturned without explaining it.\n\nWHAT DOESN'T WORK:\n- “At the spring tide the storm came early” is a little abstract; “at” makes the tide a time stamp rather than a physical pressure, and it tells the reader the storm’s timing instead of letting the stranded boat show it.\n- Sentence [3] packs three surprises into one clause and then explains them (“it was Owen, not Nell”, “and Penhale who held”), so the key action—Owen climbing, Penhale steadying—reads like a summary rather than a moment. If the flatness is intentional, keep it; if not, consider letting the ladder and lamp carry the surprise.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nAt spring tide the storm came early. The relief boat could not land, and Penhale was trapped on the rock with them. When the lamp failed at midnight, Owen, not Nell, climbed to mend it, while Penhale held the ladder.\nWHY: This removes the explanatory cleft and lets the action run more directly.\n\nSUGGESTION 2 (restructured):\nThe storm came early with the spring tide. The relief boat could not land. Penhale was trapped on the rock with them. At midnight the lamp failed. Owen, not Nell, climbed to mend it; Penhale held the ladder.\nWHY: Splitting the sentences gives each fact its own beat and sharpens the sense of things closing in.\n\nSUGGESTION 3 (new focus):\nThe storm came early with the spring tide. The relief boat could not land, and Penhale was trapped on the rock with them. At midnight the lamp failed; Owen, not Nell, climbed to mend it, and Penhale held the ladder.\nWHY: This keeps the events intact but shifts the emphasis slightly to the moment of action, making the ladder-holding feel like a concrete, physical detail rather than an aside.",
+   "id": "storm",
+   "after": true,
+   "repeat": 0,
+   "seconds": 87.4
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- Sentence [1] “Nell said nothing.” is a clean, withheld beat after Owen reads the letter, and it fits Nell’s silent, dutiful stubbornness.\n- Sentence [2] “She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.” shows her response through work rather than explanation, which keeps the scene in her measured, practical world.\n\nWHAT DOESN'T WORK:\n- In [2], “watched the grey water until the lamp was steady” can read as if the water steadies the lamp, or as if she is watching the wrong thing. If the intent is that she watches the water while the flame settles, consider clarifying the timing; if the odd focus is deliberate, keep it.\n- The three actions in [2] — climbed, trimmed, watched — are given similar rhythmic weight, so the emotional silence can blur into routine. If you want the silence to feel more contained, you can tighten the beat so the work reads as pressure held in place.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nNell said nothing, climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: This keeps the original sequence and voice while tightening the second sentence so the silence and duty read as one controlled motion.\n\nSUGGESTION 2 (restructured):\nNo answer came from Nell. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: Starting with “No answer came from Nell” gives the silence a slightly different shape while preserving the same order and concrete work.\n\nSUGGESTION 3 (new focus):\nNell said nothing. The grey water lay below the ninety steps; she climbed, trimmed the wick, and watched it until the lamp steadied.\nWHY: This keeps the sequence but gives the moment a stronger visual thread through the grey water, making her waiting feel more present.",
+   "id": "climb",
+   "after": false,
+   "repeat": 1,
+   "seconds": 90.3
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The restraint fits Nell’s “silent, dutiful, stubborn” character: “Nell said nothing” lets her emotion register through absence rather than explanation.\n- The action sequence shows duty continuing in the face of bad news, which is quietly powerful and consistent with the lighthouse setting.\n- The rhythm is measured and plain, matching the scene’s tone without over-explaining the letter’s impact.\n\nWHAT DOESN'T WORK:\n- “watched the grey water until the lamp was steady” is slightly unclear as a cause-and-effect line: the lamp steadies because of the trimmed wick, not because she watches the water. The image is nice, but the logic is a little soft.\n- The passage is very close to merely listing actions; a small adjustment could make the stubbornness feel more embodied rather than reported.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: This keeps the same sequence but makes the lamp’s change feel active and slightly clearer.\n\nSUGGESTION 2 (restructured):\nNell made no answer. She climbed the ninety steps and trimmed the wick. Then she watched the grey water until the lamp was steady.\nWHY: Splitting the actions creates a slower, more deliberate rhythm and gives the final watch its own space.\n\nSUGGESTION 3 (new focus):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and kept her eyes on the grey water until the lamp burned steady.\nWHY: This focuses on Nell’s concentration, making the steadying lamp feel like something she is holding herself to rather than just observing.",
+   "id": "climb",
+   "after": true,
+   "repeat": 1,
+   "seconds": 86.7
+  },
+  {
+   "format": true,
+   "rules": false,
+   "calls": 2,
+   "misquoted": [
+    "written in Owen’s hand."
+   ],
+   "reply": "WHAT WORKS:\n- The plain, factual sentence rhythm suits the scene’s controlled mood, especially “The inspector arrived on the Thursday boat.”\n- The brass measuring rod gives Ambrose a sharp physical signature without needing explanation.\n- The ledger’s discovery lands cleanly before the next sentence, so “Owen swore…” follows naturally.\n\nWHAT DOESN'T WORK:\n- “in Owen’s hand” risks a momentary physical reading: a ledger “hidden behind the casks” can seem to be in Owen’s actual hand unless “hand” is understood as handwriting. If this is intended, keep it; if not, consider “written in Owen’s hand.”\n- “In the oil store” in [4] repeats the location from [3] just after “measured… the oil store.” The repetition is not wrong, but it slightly flattens the discovery.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nThe inspector arrived on the Thursday boat. His name was Ambrose Penhale, and he carried a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. Hidden behind the casks, he found a second ledger, in Owen’s hand.\nWHY: This keeps the sequence and voice while trimming the repeated “in the oil store” and letting the ledger appear more directly.\n\nSUGGESTION 2 (restructured):\nThe Thursday boat brought the inspector. Ambrose Penhale carried a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store, hidden behind the casks, he found a second ledger written in Owen’s hand.\nWHY: This changes the opening rhythm, separates Ambrose’s name and action more crisply, and clarifies “hand” as handwriting without adding new story facts.\n\nSUGGESTION 3 (new focus):\nThe inspector came on the Thursday boat with a brass measuring rod he would not let anyone touch. His name was Ambrose Penhale. He measured the lens, the stair, the oil store. Behind the casks in the oil store he found a second ledger, in Owen’s hand.\nWHY: This foregrounds the rod as the first sign of the inspector’s",
+   "id": "store",
+   "after": false,
+   "repeat": 1,
+   "seconds": 85.7
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The sequence is clean: arrival, equipment, measuring, discovery.\n- “a brass measuring rod he would not let anyone touch” gives Ambrose Penhale’s exactness and coldness without stating it outright.\n\nWHAT DOESN'T WORK:\n- “in Owen's hand” is ambiguous: it can read as the ledger being physically in Owen’s hand, though the next sentence makes clear it means handwriting.\n- “the oil store” repeated in [3] and [4] is functional but slightly clunky.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nThe inspector arrived on the Thursday boat. His name was Ambrose Penhale, and he carried a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. There, behind the casks, he found a second ledger, written in Owen's hand.\nWHY: This keeps the sequence intact while removing the repeated “oil store” and clarifying that “hand” means handwriting.\n\nSUGGESTION 2 (restructured):\nThe Thursday boat brought the inspector, Ambrose Penhale, and with him a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store, hidden behind the casks, he found a second ledger, written in Owen's hand.\nWHY: This changes the opening rhythm by folding the arrival and the measuring rod into one movement, while preserving the discovery exactly where it belongs.\n\nSUGGESTION 3 (new focus):\nA brass measuring rod came ashore on the Thursday boat with the inspector, Ambrose Penhale, and he would not let anyone touch it. He measured the lens, the stair, the oil store. In the oil store, hidden behind the casks, he found a second ledger, written in Owen's hand.\nWHY: This begins with the rod, sharpening Penhale’s exactness and making his discovery feel like the next careful step.",
+   "id": "store",
+   "after": true,
+   "repeat": 1,
+   "seconds": 85.4
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The passage moves quickly and efficiently: storm, trapped antagonist, failed lamp, ladder, all in a few clear beats.\n- “Owen, not Nell” is a useful character contrast: it quietly raises who does the risky thing and who does not, which suits the scene’s dynamics.\n- The sequence sets up the next sentence well: the trapped night and dark lamp work naturally into the morning loss of the ledger and brass rod.\n\nWHAT DOESN'T WORK:\n- “At the spring tide the storm came early” is slightly stiff and abstract. It tells the weather condition rather than letting the reader feel the tide and storm arriving.\n- “it was Owen, not Nell, who climbed to mend it” is a little explanatory. If the contrast is meant to show Owen taking the task Nell might have expected to take, keep it; if not, consider letting the action carry the contrast more directly.\n- “Penhale who held the ladder” can read as if Penhale held the ladder after Owen had already climbed. If the intention is simultaneous action, make that clearer.\n\nORDER AND FLOW:\n- In order. [1] causes [2], and [3] follows at midnight. The only slight flow issue is that [3] compresses two simultaneous actions — Owen climbing and Penhale holding the ladder — which can make Penhale’s holding seem to follow Owen’s climb.\n\nSUGGESTION 1 (tightened):\nThe storm came early with the spring tide. The relief boat could not land, and Penhale was trapped on the rock with them. At midnight the lamp failed; Owen, not Nell, climbed to mend it, while Penhale held the ladder.\nWHY: This keeps the original order and meaning while tightening the phrasing and clarifying that Penhale holds the ladder as Owen climbs.\n\nSUGGESTION 2 (restructured):\nSpring tide and storm came together, and the relief boat could not land. Penhale was trapped on the rock with them. At midnight the lamp failed. Owen climbed to mend it, not Nell; Penhale held the ladder.\nWHY: This breaks the passage into shorter beats, giving the trapped situation and the midnight lamp fai",
+   "id": "storm",
+   "after": false,
+   "repeat": 1,
+   "seconds": 87.7
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The sequence is clear: the storm arrives, the relief boat fails, Penhale is trapped, and the lamp failure leads to Owen climbing and Penhale holding the ladder.\n- “Owen, not Nell” is a useful character beat: it quietly hints at expectation, resentment, or a role reversal without spelling it out.\n\nWHAT DOESN'T WORK:\n- The passage is mostly summary. It tells us what happened rather than letting the reader feel the storm, the trap, or the midnight failure.\n- “At the spring tide the storm came early” is slightly awkward; “at” feels impersonal and “came early” could use a clearer sense of what it is early for.\n\nORDER AND FLOW:\n- In order. The events happen in a physically possible sequence, and the passage connects cleanly into “By morning the second ledger was gone…”\n\nSUGGESTION 1 (tightened):\nAt the spring tide the storm came early. The relief boat could not land, and Penhale was trapped on the rock with them. When the lamp failed at midnight, Owen, not Nell, climbed to mend it; Penhale held the ladder.\nWHY: This keeps the original order and voice but tightens the rhythm and gives the midnight action a cleaner beat.\n\nSUGGESTION 2 (restructured):\nThe spring tide brought the storm early. The relief boat could not land; Penhale was trapped on the rock with them. At midnight the lamp failed, and Owen—not Nell—climbed to mend it, while Penhale held the ladder.\nWHY: This restructures the opening and uses punctuation to make the trapped situation and the midnight action feel more connected.\n\nSUGGESTION 3 (new focus):\nThe storm came early with the spring tide. The relief boat could not land, and Penhale was trapped on the rock with them. At midnight the lamp failed; Owen, not Nell, climbed to mend it, and Penhale held the ladder in the dark.\nWHY: This keeps the events intact but adds a simple sensory detail that makes the midnight moment more immediate.",
+   "id": "storm",
+   "after": true,
+   "repeat": 1,
+   "seconds": 87.1
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- “Nell said nothing” is clean and consistent with Nell’s silent, dutiful, stubborn character.\n- “She climbed the ninety steps, trimmed the wick” shows her returning to duty without explanation, which suits the voice and the scene.\n\nWHAT DOESN'T WORK:\n- “watched the grey water until the lamp was steady” may blur the cause and effect: the wick trimming steadies the lamp, but Nell watches the water. If this is intended as avoidance or emotional distance, keep it; if not, consider making the lamp the thing she watches, or clarifying that the water is what holds her attention while the lamp steadies.\n- The passage is very flat after a major announcement. That flatness can be effective, but if you want more tension, a small sensory beat could make the restraint feel more charged without adding new facts.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: Replacing “was steady” with “steadied” gives the sentence a firmer ending and keeps the rhythm spare.\n\nSUGGESTION 2 (restructured):\nNell said nothing. Ninety steps up, she trimmed the wick, then watched the grey water until the lamp was steady.\nWHY: Moving “ninety steps up” into the second sentence changes the rhythm while preserving the sequence and the quiet, dutiful focus.\n\nSUGGESTION 3 (new focus):\nNell said nothing. Grey water below, ninety steps above, she climbed, trimmed the wick, and watched until the lamp was steady.\nWHY: Opening with the spatial contrast gives the moment a stronger physical focus without adding new facts.",
+   "id": "climb",
+   "after": false,
+   "repeat": 2,
+   "seconds": 87.4
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- “[1] Nell said nothing.” is spare and consistent with Nell’s silent, stubborn nature; it lets the letter land without overexplaining her reaction.\n- “[2] She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.” shows her dutifulness through action, and the plain, measured rhythm fits the voice of the passage.\n\nWHAT DOESN'T WORK:\n- “[2] …watched the grey water until the lamp was steady” is slightly ambiguous about what she is watching and what steadies; if the intent is that she checks the lamp’s light on the water, consider making that clearer.\n- “[2]” packs three actions into one sentence, which can flatten the moment a little; a small structural change could give each action more weight.\n\nORDER AND FLOW:\n- In order.\n\nSUGGESTION 1 (tightened):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp steadied.\nWHY: This keeps the original sequence and voice while removing a small redundancy and sharpening the ending.\n\nSUGGESTION 2 (restructured):\nNell said nothing, then climbed the ninety steps. She trimmed the wick and watched the grey water until the lamp steadied.\nWHY: Splitting the actions gives the silence more space and lets the routine unfold with a steadier beat.\n\nSUGGESTION 3 (new focus):\nNell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp’s light steadied.\nWHY: This keeps the same events but clarifies that she is watching the lamp’s light on the water, making the sensory focus more precise.",
+   "id": "climb",
+   "after": true,
+   "repeat": 2,
+   "seconds": 87.1
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- The sequence is clean and efficient: arrival, name and prop, inspection, discovery.\n- “he carried a brass measuring rod he would not let anyone touch” gives Ambrose Penhale’s exact, guarded nature without explaining it.\n- The final sentence ends on the right hook, leading naturally into “Owen swore he had never seen it.”\n\nWHAT DOESN'T WORK:\n- [2] tells the reader Penhale is possessive rather than letting the rod do the work: “he carried a brass measuring rod he would not let anyone touch.”\n- [4] has a small clarity snag: “hidden behind the casks, in Owen's hand” can be read as physically in Owen’s hand, when the next line suggests it means his handwriting.\n- The passage is clear but fairly flat; it reports events rather than letting the reader feel Penhale’s methodical intrusion.\n\nORDER AND FLOW:\n- In order. The events happen in the right sequence: arrival, carrying the rod, measuring, discovery.\n\nSUGGESTION 1 (tightened):\nThe inspector arrived on the Thursday boat. Ambrose Penhale carried a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\nWHY: This keeps the original sequence and meaning but trims the introduction of the name so the passage moves more directly.\n\nSUGGESTION 2 (restructured):\nThursday's boat brought the inspector, Ambrose Penhale, and with him a brass measuring rod he would not let anyone touch. He measured the lens, then the stair, then the oil store. In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\nWHY: This combines the arrival, name and prop into one opening sentence and gives the measurements a more deliberate rhythm.\n\nSUGGESTION 3 (new focus):\nThe inspector arrived on the Thursday boat with a brass measuring rod he would not let anyone touch. His name was Ambrose Penhale. He measured the lens, then the stair, then the oil store. In the oil store he found a second l",
+   "id": "store",
+   "after": false,
+   "repeat": 2,
+   "seconds": 88.1
+  },
+  {
+   "format": true,
+   "rules": false,
+   "calls": 2,
+   "misquoted": [
+    "written in Owen's hand,"
+   ],
+   "reply": "WHAT WORKS:\n- The passage moves quickly and economically from arrival to inspection to discovery, which suits the chapter’s measured pace.\n- The brass measuring rod is a good concrete detail for Ambrose Penhale: it makes his exactness, coldness and curiosity visible without explaining them.\n- The final reveal of the ledger “in Owen's hand” connects cleanly to the following lines about Owen’s denial and Nell’s recognition of the handwriting.\n\nWHAT DOESN'T WORK:\n- “in Owen's hand” is ambiguous in [4]. It can read as if the ledger is physically in Owen’s hand when found, which conflicts with “hidden behind the casks”; it likely means “written in Owen's hand,” but the sentence does not make that clear.\n- [2] is a little flat as a sentence of introduction. “His name was Ambrose Penhale and he carried…” tells the reader the name and object separately; the detail about the rod is stronger than the naming.\n- [3] works as a list, but it could be slightly sharper if the rhythm made the inspector’s routine feel more exact and more intrusive.\n\nORDER AND FLOW:\n- In order. The inspector arrives, carries the rod, measures the places, then finds the ledger. [4] is not out of sequence, but its phrase “in Owen's hand” can read as physically impossible because the ledger is hidden behind the casks.\n\nSUGGESTION 1 (tightened):\nThe inspector arrived on the Thursday boat, Ambrose Penhale, carrying a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store he found a second ledger hidden behind the casks, written in Owen's hand.\nWHY: This keeps the original sequence and voice while clarifying that “hand” means handwriting, not a ledger being held.\n\nSUGGESTION 2 (restructured):\nThe Thursday boat brought the inspector, Ambrose Penhale, and with him a brass measuring rod he would not let anyone touch. He measured the lens, the stair, the oil store. In the oil store he found a second ledger, hidden behind the casks, written in Owen's h",
+   "id": "store",
+   "after": true,
+   "repeat": 2,
+   "seconds": 87.8
+  },
+  {
+   "format": true,
+   "rules": false,
+   "calls": 2,
+   "misquoted": [
+    "With the spring tide"
+   ],
+   "reply": "WHAT WORKS:\n- The sequence is clear: early storm, trapped party, midnight lamp failure, then the climb.\n- The contrast in \"[3] When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it\" usefully emphasises that Owen, not Nell, does the climbing.\n\nWHAT DOESN'T WORK:\n- \"At the spring tide\" reads awkwardly; \"At spring tide\" or \"With the spring tide\" is smoother and keeps the same meaning.\n- \"[3] When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder\" is slightly overcompressed. The second half, \"and Penhale who held the ladder\", feels syntactically loose and less balanced than the Owen/Nell contrast.\n\nORDER AND FLOW:\n- In order. The storm and failed landing come before the midnight lamp failure, and the climb/held ladder follow the lamp failing.\n\nSUGGESTION 1 (tightened):\nAt spring tide the storm came early. The relief boat could not land, leaving Penhale trapped on the rock with them. When the lamp failed at midnight, Owen—not Nell—climbed to mend it, while Penhale held the ladder.\nWHY: This keeps the original sequence but trims the phrasing and makes the final action more balanced.\n\nSUGGESTION 2 (restructured):\nThe storm came early with the spring tide. The relief boat could not land. Penhale was trapped on the rock with them. At midnight the lamp failed. Owen, not Nell, climbed to mend it, and Penhale held the ladder.\nWHY: Breaking the passage into shorter sentences gives the events a steadier, more measured rhythm without changing the order.\n\nSUGGESTION 3 (new focus):\nAt spring tide the storm came early, and the relief boat could not land. Penhale was trapped on the rock with them. When the lamp failed at midnight, Owen—not Nell—climbed to mend it, and Penhale held the ladder.\nWHY: This keeps the same facts but gives the midnight moment a slightly clearer focus on the substitution of Owen for Nell.",
+   "id": "storm",
+   "after": false,
+   "repeat": 2,
+   "seconds": 86.3
+  },
+  {
+   "format": true,
+   "rules": true,
+   "calls": 2,
+   "misquoted": [],
+   "reply": "WHAT WORKS:\n- It compresses several plot essentials cleanly: the early storm, Penhale’s entrapment, the midnight lamp failure, Owen’s climb and Penhale’s involvement.\n- The contrast in \"[3] it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder\" quietly makes the three characters active: Owen moves, Nell is withheld or restrained, Penhale participates with precision.\n\nWHAT DOESN'T WORK:\n- \"[1] At the spring tide the storm came early\" has a slightly stiff opening. If “the spring tide” is meant as a local or seasonal event, keep it; if not, “At spring tide” may read more naturally.\n- \"[2] Penhale was trapped on the rock with them\" depends on “them” having a clear antecedent. If the preceding text has not just established who “them” refers to, this may blur the scene.\n\nORDER AND FLOW:\n- In order. [1]–[3] follow the listed events. [3] compresses the lamp failure, Owen’s climb and Penhale holding the ladder, but not in a physically impossible sequence.\n\nSUGGESTION 1 (tightened):\nAt spring tide the storm came early. The relief boat could not land, and Penhale was trapped on the rock with them. When the lamp failed at midnight, Owen, not Nell, climbed to mend it, and Penhale held the ladder.\nWHY: This keeps the sequence intact while trimming the rhythm and making the midnight action more immediate.\n\nSUGGESTION 2 (restructured):\nThe storm came early with the spring tide. The relief boat could not land. Penhale was trapped on the rock with them. At midnight the lamp failed. Owen, not Nell, climbed to mend it; Penhale held the ladder.\nWHY: Breaking the passage into shorter sentences gives the scene a colder, more exact pulse, which suits Penhale’s presence.\n\nSUGGESTION 3 (new focus):\nAt spring tide the storm came early. The relief boat could not land, and Penhale was trapped on the rock with them. At midnight the lamp failed, and the dark closed over them; Owen, not Nell, climbed to mend it, while Penhale held the ladder.\nWHY: This keeps the facts unch",
+   "id": "storm",
+   "after": true,
+   "repeat": 2,
+   "seconds": 87.2
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 15:40"
+}

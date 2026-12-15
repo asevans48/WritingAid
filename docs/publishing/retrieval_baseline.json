@@ -1,0 +1,58 @@
+{
+  "chat": {
+    "cases": 32,
+    "recall@5": 0.9219,
+    "mrr": 0.8397,
+    "ndcg@10": 0.7986,
+    "never": 0.0
+  },
+  "lookup": {
+    "cases": 11,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 0.9469,
+    "never": 0.0
+  },
+  "rephrase": {
+    "cases": 6,
+    "recall@5": 0.75,
+    "mrr": 0.8333,
+    "ndcg@10": 0.6417,
+    "never": 0.0
+  },
+  "world_word": {
+    "cases": 8,
+    "recall@5": 0.75,
+    "mrr": 0.6562,
+    "ndcg@10": 0.7063,
+    "never": 0.0
+  },
+  "beat": {
+    "cases": 6,
+    "recall@5": 0.9167,
+    "mrr": 1.0,
+    "ndcg@10": 0.8524,
+    "never": 0.0
+  },
+  "strengthen": {
+    "cases": 6,
+    "recall@5": 0.4167,
+    "mrr": 0.5,
+    "ndcg@10": 0.398,
+    "never": 0.0
+  },
+  "library": {
+    "cases": 12,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "never": 0.0
+  },
+  "overall": {
+    "cases": 81,
+    "recall@5": 0.8765,
+    "mrr": 0.8533,
+    "ndcg@10": 0.8022,
+    "never": 0.0
+  }
+}

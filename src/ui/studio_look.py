@@ -103,7 +103,7 @@ def visuals_page(widget: Any, header: Any, generator: Any, gallery: Any,
         return
     try:
         from src.ui.revise_look import _columns, heading
-        heading(header, None, crumb="Studio / Visuals")
+        heading(header, None, crumb="Project / Visuals")
         layout = generator.parentWidget().layout()
         at = layout.indexOf(generator)
         layout.removeWidget(generator)

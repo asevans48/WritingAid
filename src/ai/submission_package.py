@@ -465,7 +465,8 @@ def build_prompt(kind: str, f: Dict[str, Any], filled: str, voice: str = "",
         parts.append(voice[: (700 if compact else 2500)]
                      + "\n(Keep the author's word choice and mood; the tense and person "
                        "asked for below come first.)")
-    parts.append(ASK[kind] + "\nAnswer with the text only.")
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    parts.append(_kind(None, ASK[kind]) + "\nAnswer with the text only.")
     return "\n\n".join(parts)
 
 
@@ -482,7 +483,8 @@ def generate(llm: Any, prompt: str, max_tokens: int, system: str = "") -> str:
     waiting for any other feature that is generating with it. ``system``:
     another instruction than the submission package's (F.11's packages)."""
     def call():
-        return llm.generate_text(prompt, system or SYSTEM, max_tokens=max_tokens,
+        from src.ai.chat_short import say as _kind   # X.13: the kind's words
+        return llm.generate_text(prompt, system or _kind(None, SYSTEM), max_tokens=max_tokens,
                                  temperature=0.5) or ""
     from src.ai.model_profile import on_device
     if on_device(llm):                    # holds weights here (L.3), not "compact"
@@ -529,10 +531,14 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
     except Exception:
         pass
     prompt = build_prompt(kind, f, filled, voice, memory, compact)
-    reply = generate(llm, prompt, {"synopsis": 900, "query": 600, "blurb": 400,
-                                   "audience": 300}[kind])
+    asked = {"synopsis": 900, "query": 600, "blurb": 400, "audience": 300}[kind]
+    reply = generate(llm, prompt, asked)
+    room = _room_line(llm, kind, prompt, reply, asked)          # X.10
+    if room.get("carried"):
+        reply = room.pop("carried")
     if len(reply.split()) < 15:
-        raise RuntimeError("the model's draft was too short to use")
+        raise RuntimeError("the model's draft was too short to use"
+                           + (f" ({room['room']})" if room.get("room") else ""))
     if kind == "audience":            # the facts are the app's, never the model's
         comps = "\n".join(f"- {c}" for c in f["comps"]) or NO_COMPS
         where = "\n".join(f"- {x}" for x in lines)
@@ -549,7 +555,44 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
             fit = None
     from src.ai.format_voice import result_note                  # G.13: which voice
     return {"text": reply, "model": str(getattr(llm, "model", "") or "model"), "fit": fit,
-            **result_note(fit_voice)}
+            **result_note(fit_voice), **room}
+
+
+#: The words each draft is asked for in its prompt (X.10: the reply it needs).
+DRAFT_WORDS = {"synopsis": 550, "query": 350, "blurb": 200}
+
+
+def _room_line(llm: Any, kind: str, prompt: str, reply: str, asked: int) -> Dict[str, str]:
+    """X.10: when the model's longest reply is less than the draft needs, a
+    draft cut at that limit is carried on (``"carried"``: the whole text);
+    one still cut, or one that may have been held short, is said
+    (``"room"``). {} when the model has the room. Never raises."""
+    words = DRAFT_WORDS.get(kind)
+    if not words or not reply:
+        return {}
+    try:
+        from src.ai import check_room, model_room
+        from src.ai import request_budget as rb
+        need = rb.need(llm, rb.Reply(words=words))
+        got = check_room.held(llm, asked, prompt, SYSTEM)
+        if not got or got >= min(need, asked):     # the model gives what is asked
+            return {}
+        out: Dict[str, str] = {}
+        finish = model_room.finish_of(llm)
+        if finish == "length" or (not finish and model_room.looks_cut(reply)):
+            from src.ai.chat_short import say as _kind
+            text, _rounds, cut = model_room.carry_on(llm, prompt, _kind(None, SYSTEM), reply,
+                                                     temperature=0.5, max_tokens=got,
+                                                     finish=finish)
+            out["carried"] = text.strip()
+            if cut:
+                out["room"] = check_room.REPLY_CUT.format(got=got)
+            return out
+        out["room"] = check_room.REPLY_SHORT.format(got=got, asked=need)
+        return out
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[submission] room: {e}")
+        return {}
 
 
 # ── Comps the writer chose, and export ───────────────────────────────────

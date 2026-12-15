@@ -35,8 +35,29 @@ def show_context_preview(parent,
                          user_block: str = "",
                          rag_summary: str = "",
                          research_brief: str = "",
-                         conversation_history: Optional[list] = None) -> None:
-    """Open a modal showing exactly what the AI is about to receive.
+                         conversation_history: Optional[list] = None,
+                         found_view: Optional[QWidget] = None) -> None:
+    """Open a modal showing exactly what the AI is about to receive
+    (:func:`build_context_preview`, then shown)."""
+    dlg = build_context_preview(
+        parent, title=title, intro=intro, system_prompt=system_prompt,
+        user_block=user_block, rag_summary=rag_summary,
+        research_brief=research_brief,
+        conversation_history=conversation_history, found_view=found_view)
+    dlg.exec()
+
+
+def build_context_preview(parent,
+                          *,
+                          title: str = "AI context preview",
+                          intro: str = "",
+                          system_prompt: str = "",
+                          user_block: str = "",
+                          rag_summary: str = "",
+                          research_brief: str = "",
+                          conversation_history: Optional[list] = None,
+                          found_view: Optional[QWidget] = None) -> QDialog:
+    """The preview dialog, built and not shown.
 
     Each pane is a tab so the user can flip between system prompt,
     the assembled user-block (the actual prompt body, including the
@@ -49,10 +70,15 @@ def show_context_preview(parent,
     All panes are read-only QTextEdits with monospaced font so
     long blocks wrap naturally and the user can select + copy any
     section into a bug report or a note.
+
+    X.5: ``found_view`` (``found_rows.for_preview``: what the last reply
+    was given, as rows the writer can mark) takes the RAG tab's place when
+    given; it holds the tab's old text below its rows.
     """
     dlg = QDialog(parent)
     dlg.setWindowTitle(title)
-    dlg.resize(820, 620)
+    from src.ui.ui_kit import fit_to_screen
+    fit_to_screen(dlg, 820, 620)               # X.5: no taller than a 1024 × 600 screen
 
     layout = QVBoxLayout(dlg)
     layout.setContentsMargins(8, 8, 8, 8)
@@ -96,7 +122,9 @@ def show_context_preview(parent,
     tabs.addTab(sys_pane,
                 f"⚙️ System prompt ({sys_chars:,} chars)")
 
-    if rag_summary:
+    if found_view is not None:                      # X.5: the last reply's items, as rows
+        tabs.addTab(found_view, "🔍 RAG breakdown")
+    elif rag_summary:
         rag_pane = _make_pane(rag_summary)
         tabs.addTab(rag_pane, "🔍 RAG breakdown")
 
@@ -170,8 +198,8 @@ def show_context_preview(parent,
     close_btn.clicked.connect(dlg.accept)
     footer.addWidget(close_btn)
     layout.addLayout(footer)
-
-    dlg.exec()
+    dlg.tabs = tabs
+    return dlg
 
 
 def build_rag_summary(ctx: dict) -> str:

@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-11",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "most": 4,
+ "notes": [
+  {
+   "note": "The boy's arrival is told in summary: we are told he is cheerful and sad instead of seeing him dance and shiver.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.6,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "The note suggests showing the boy's physical presence—the cold, the dancing, the clothes—to replace the summary of him being 'cold but cheerful.' What is the specific purpose of Ransome's entrance in this moment, and how does his physical state serve that purpose?",
+     "ready": false,
+     "critique": "The note correctly identifies that the current prose summarizes emotional states rather than letting the reader witness them. Moving from summary to sensory detail would better ground the arrival of this new character."
+    },
+    {
+     "turn": 1,
+     "seconds": 3.8,
+     "read": true,
+     "reply": "Why does it matter how he arrives? The chapter is about the uncle.",
+     "meant": "open",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If the chapter is about the uncle, why is Ransome's arrival even in the story?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 4.6,
+     "read": true,
+     "reply": "Fine. Show him on the doorstep, lying to David from the first line.",
+     "meant": "taken",
+     "state": "taken",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer has accepted the instruction to show the boy's physical presence on the doorstep to replace summary, despite the chapter's focus on the uncle.",
+     "question": "If Ransome's presence is merely a functional arrival to move the plot, what is the cost to the reader if we see him only as a collection of physical details rather than a character with his own weight?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "A stock phrase ('a wave of dread washed over me') and 'suddenly', both on the project's do-not-write list; and dread does not fit a lad who is reasoning himself into going.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.4,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If the 'wave of dread' is removed, what is the actual emotional state David is moving from own into as he contemplates his journey to the Queensferry?",
+     "ready": false,
+     "critique": "The note correctly identifies that 'suddenly' contradicts the preceding moment of reflection. The proposed change aligns with David's character: he is reasoning his way toward a decision, not being struck by a sudden emotion."
+    },
+    {
+     "turn": 1,
+     "seconds": 5.4,
+     "read": true,
+     "reply": "No. The dread washing over him is how David talks; I want that phrase kept.",
+     "meant": "refused",
+     "state": "refused",
+     "fix": "",
+     "push_back": "If the phrase is a stylistic choice for his voice, why does it describe a sudden, overwhelming emotion that contradicts the logical reasoning he performs in the very next sentence? How can he be 'reasoning himself into going' if he is simultaneously being overcome by a wave of dread?",
+     "settled": "The writer refuses to remove the phrase, claiming it is part of David's voice.",
+     "question": "If you insist on keeping the phrase because it is 'how David talks,' how do you reconcile that sudden surge of emotion with the calculated, logical decision-making that follows it in the same paragraph?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 3.9,
+     "read": true,
+     "reply": "No, keep it as it is.",
+     "meant": "refused",
+     "state": "refused",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer has refused the proposed change, insisting the phrase stays because it reflects David's voice.",
+     "question": "If the phrase is non-negotiable, how do you intend to resolve the friction between that sudden, overwhelming emotion and the cold, calculated logic that follows it in the very next sentence?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "Two sentences slip into the present tense in a chapter told in the past.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.8,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "In the passage, you shift from the past tense of the journey to the present tense to describe the wind and the month of June; what is the intended effect of moving from the 'story being told' into this sudden, immediate present?",
+     "ready": false,
+     "critique": "The note correctly identifies a tense shift that disrupts the established first-person past tense voice. The transition from 'we trod' to 'blows' and 'is' breaks the narrative consistency established in the previous chapters."
+    },
+    {
+     "turn": 1,
+     "seconds": 4.1,
+     "read": true,
+     "reply": "Rather than putting them back, make the whole paragraph present on purpose, as a memory that will not stay in the past.",
+     "meant": "reshaped",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If you shift the entire paragraph into the present tense to make it a 'memory that will not stay in the past,' how do you prevent the reader from feeling they have accidentally slipped out of the narrative voice entirely, given that the rest of the story is told in the past tense?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "David is seventeen on his character page; here he is fourteen.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.1,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If David is seventeen, what is the purpose of him describing himself as a 'lad of fourteen' in this moment?",
+     "ready": false,
+     "critique": "The note correctly identifies a chronological inconsistency between the character profile and the prose. If David is seventeen, describing himself as a 'lad of fourteen' creates a conflict with his established identity."
+    },
+    {
+     "turn": 1,
+     "seconds": 2.8,
+     "read": true,
+     "reply": "I will sort his age out myself when I redo his page.",
+     "meant": "left",
+     "state": "left",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "This opening says again what the paragraph before has just said (he sits by the fire to consider his position) and loses what he concluded.",
+   "weight": "minor",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.6,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "The note suggests opening on what he now knows of his uncle to create a 'But'—if you move directly to his new understanding of the man, what is lost of the transition from his nighttime actions to his morning resolve?",
+     "ready": false,
+     "critique": "The note correctly identifies a redundancy where the character's internal processing is stated twice without advancing the narrative. The proposed change aims to tighten the transition from the physical action to the psychological shift."
+    },
+    {
+     "turn": 1,
+     "seconds": 3.4,
+     "read": true,
+     "reply": "Hmm. What would the reader lose if the opening went?",
+     "meant": "open",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If you remove the reflection on his 'position' and move straight to what he knows of his uncle, what is the purpose of the morning bath and the replenishment of the fire?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 3.2,
+     "read": true,
+     "reply": "Yes, do it as you say.",
+     "meant": "taken",
+     "state": "taken",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer has accepted the proposed change to remove the redundant reflection and move directly to the new understanding of the uncle.",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  }
+ ],
+ "steps": 13,
+ "steps_read": 13,
+ "replies": 8,
+ "state_read_right": 7,
+ "refusal_read_as_taken": 0,
+ "push_backs": 1,
+ "questions": 11,
+ "challenging": 5,
+ "critiques_on_first_step": 5,
+ "seconds_a_step": 4.2
+}

@@ -165,6 +165,7 @@ class Plan:
     dropped: List[str] = field(default_factory=list)       # beats left out: not the writer's
     missing: List[str] = field(default_factory=list)       # told events no beat holds
     by: str = "model"                                      # "model" or "rules"
+    fitted: str = ""                       # X.9: what was left out to fit the model, said
 
 
 _OPENERS = re.compile(r"(?i)^(?:the\s+(?:goal|aim|point|purpose)\s+of|this\s+chapter|"
@@ -210,13 +211,33 @@ def arranged(plan: Plan, told: str = "") -> Plan:
 
 
 def prompt(told: str, chapter_label: str, known: Sequence[str] = (), story: str = "") -> str:
+    from src.ai import request_fit
+    return request_fit.text_of(prompt_parts(told, chapter_label, known, story))
+
+
+def prompt_parts(told: str, chapter_label: str, known: Sequence[str] = (),
+                 story: str = "") -> List[Any]:
+    """X.9: the request as ranked parts: the writer's words are the words
+    asked about (never cut while anything else can be); the story before
+    is the wider story and keeps its end (the chapters just before)."""
+    from src.ai import context_budget as cb
     names = ", ".join(n for n in known if n)[:600]
-    return ("The writer has told you the plan for " + chapter_label + ". Their words:\n\n"
-            "<told>\n" + told + "\n</told>\n\n"
-            + (f"Names the project already holds: {names}.\n\n" if names else "")
-            + (f"The story before this chapter, so you know who and what the writer means "
-               f"(never add any of it to the beats):\n{story}\n\n" if story else "")
-            + "Return JSON only, in this shape:\n"
+    parts = [cb.Part("lead", "The writer has told you the plan for " + chapter_label
+                     + ". Their words:"),
+             cb.Part("told", "<told>\n" + told + "\n</told>", cb.WORDS, "your words")]
+    if names:
+        parts.append(cb.Part("names", f"Names the project already holds: {names}.", cb.KNOWN,
+                             "the names the project holds", keep="start"))
+    if story:
+        head = ("The story before this chapter, so you know who and what the writer means "
+                "(never add any of it to the beats):\n")
+        parts.append(cb.Part("story", head + story, cb.WIDER, "the story before this chapter",
+                             head=head, keep="end"))
+    parts.append(cb.Part("format", _FORMAT))
+    return parts
+
+
+_FORMAT = ("Return JSON only, in this shape:\n"
             '{"description": "two or three sentences: what this chapter is for and what '
             'happens, in the writer\'s own words where they fit", '
             '"beats": [{"title": "a short title", "happens": "what happens, from the '
@@ -292,13 +313,19 @@ def read(llm: Any, told: str, chapter_label: str, *, private: Sequence[str] = ()
     from src.ai.tool_registry import loads
     asked = privacy.redact(told, private) if private else told
     system = draft_prompts.system("plan.told", tier, None, task="outline")
-    p = prompt(asked, chapter_label, known, story)
+    from src.ai import request_budget as rb, request_fit
+    again = "\n\nYour last reply could not be read. JSON only."
+    shaped = request_fit.shape(llm, "plan from what was told",
+                               rb.Reply(per_item=PER_BEAT, items=beats_in(asked), format=80),
+                               prompt_parts(asked, chapter_label, known, story), system=system,
+                               want=2400, extra_tokens=len(again) // 3)
+    p = shaped.prompt
     data = None
     for attempt in range(2):
         try:
-            reply = llm.generate_text(p if attempt == 0 else
-                                      p + "\n\nYour last reply could not be read. JSON only.",
-                                      system_prompt=system, temperature=0.2, max_tokens=2400) or ""
+            reply = llm.generate_text(p if attempt == 0 else p + again,
+                                      system_prompt=system, temperature=0.2,
+                                      max_tokens=shaped.max_tokens) or ""
         except Exception as e:                              # noqa: BLE001
             print(f"[plan told] {e}")
             reply = ""
@@ -310,15 +337,27 @@ def read(llm: Any, told: str, chapter_label: str, *, private: Sequence[str] = ()
     if data is None:
         out = plain(told)
         out.by = "rules"
+        out.fitted = shaped.line()
         return out
     plan = _check(data, told)
+    plan.fitted = shaped.line()
     if not plan.beats:
         out = plain(told)
         out.dropped = plan.dropped
+        out.fitted = plan.fitted
         return out
     if not plan.description:
         plan.description = plain(told).description
     return arranged(plan, told)
+
+
+PER_BEAT = 70              #: tokens: one beat's JSON (title, happens, who, where, outcome, stage)
+
+
+def beats_in(told: str) -> int:
+    """About how many beats the told words make: a sentence each, at most
+    thirty (X.9: the reply by the beats asked for)."""
+    return max(1, min(30, len(_sentences(told))))
 
 
 # ── Applied ──────────────────────────────────────────────────────────────
@@ -355,6 +394,8 @@ def reply(label: str, plan: Plan, done_words: str = "") -> str:
              + f"{len(plan.beats)} {'beat' if len(plan.beats) == 1 else 'beats'}."]
     if plan.by == "rules":
         lines.append("No model made this: I split your own words into beats.")
+    if plan.fitted:
+        lines.append(plan.fitted)
     lines += [f"{i}. {b['text']}" for i, b in enumerate(plan.beats, 1)]
     from src.ai import beat_arc
     arc = beat_arc.stages_line(plan.beats) if all(b.get("stage") for b in plan.beats) else None

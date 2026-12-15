@@ -1,0 +1,190 @@
+{
+ "piece": "T.1",
+ "when": "2026-12-12",
+ "prompts": "invented only; one request at a time; no test suite running",
+ "key": "sent on stdin only (curl -H @- / a script reading stdin); never read, printed or searched",
+ "box": {
+  "route": "http://10.0.0.50:4000 (LiteLLM), model fast (halogen-qwen3.8-flash-next behind it), thinking off",
+  "seed": {
+   "repeats": false,
+   "found": "seed 7 at temperature 1.0 twice gave two different replies; seed 11 on /v1/completions twice also differed. The first token's log-probability was the same (-0.7034) both times."
+  },
+  "logprob_reported": {
+   "of": "the distribution after temperature and the penalties, before min_p/top_p/top_k cutting",
+   "first_token_Od": {
+    "T1.0": -0.7034,
+    "T0.3": -0.1296,
+    "T1.0 min_p 0.3": -0.7034,
+    "T1.0 top_p 0.5": -0.7034
+   },
+   "colour_top8_T1.0": [
+    [
+     "Blue",
+     -0.1089
+    ],
+    [
+     "Red",
+     -2.3349
+    ]
+   ],
+   "colour_top8_T0.3": [
+    [
+     "Blue",
+     -0.0006
+    ],
+    [
+     "Red",
+     -7.4204
+    ]
+   ],
+   "note": "Red−Blue gap 2.226 at T 1.0 and 7.42 at T 0.3 = 2.226/0.3: divided by temperature. Unchanged by min_p 0.3, top_p 0.5, top_k 2."
+  },
+  "settings_act": {
+   "counts_first_token_T2.0_20_each": {
+    "none": {
+     "Blue": 14,
+     "Red": 2,
+     "Blueprint": 1,
+     "Azure": 2,
+     "Green": 1
+    },
+    "min_p 0.3": {
+     "Blue": 15,
+     "Red": 5
+    },
+    "top_p 0.5": {
+     "Blue": 15,
+     "Red": 2,
+     "blue": 2,
+     "red": 1
+    },
+    "top_k 1": {
+     "Blue": 20
+    },
+    "top_p 0.1": {
+     "Blue": 20
+    },
+    "min_p 0.9": {
+     "Blue": 20
+    },
+    "none again": {
+     "Blue": 16,
+     "Red": 3,
+     "blue": 1
+    }
+   },
+   "min_p": "acts (the tail went at 0.3; all Blue at 0.9); applied after temperature",
+   "top_p": "acts (all Blue at 0.1); after temperature, so at T 2.0 0.5 keeps Blue and Red",
+   "repetition_penalty": "acts: 'apple' ×20 at T 0.3 broke at 2.0; at T 1.0 the repeated token's log-prob fell from about -0.0002 to about -0.01 at 1.3",
+   "frequency_penalty": "acts (1.5 stopped the list at 8)",
+   "presence_penalty": "1.5 did not stop the list",
+   "stands_in": "nothing needs to: repetition_penalty is taken by that name"
+  },
+  "logprobs_at_temperature_0": "refused (400): 'logprobs at temperature 0 covers the first generated token only'. So logprobs is never sent at temperature 0.",
+  "logprobs_speed_T0.7_150_tokens_5_each": {
+   "off_tok_s": [
+    58.568,
+    62.869,
+    66.961,
+    65.56,
+    60.406
+   ],
+   "on_tok_s": [
+    59.126,
+    61.548,
+    57.934,
+    62.086,
+    62.777
+   ],
+   "off_mean_sd": [
+    62.9,
+    3.5
+   ],
+   "on_mean_sd": [
+    60.7,
+    2.1
+   ],
+   "verdict": "within noise"
+  },
+  "logprobs_text": "not checkable by seed (seed does not repeat; temperature 0 refuses logprobs); lengths alike: off 121-150 tokens, on 131-139",
+  "carry_on": {
+   "found": true,
+   "how": "/v1/completions through the proxy, the prompt in the model's own template (ChatML, an empty think block for thinking off) ending in the reply so far, with drop_params: true (the proxy otherwise adds reasoning_effort, which the text route refuses)",
+   "example": "'…Odile climbed the' -> ' spiral staircase each evening…'; the next segment: prompt_n 1, cache_n 67",
+   "critic": "the same route works for critic (cache_n 68: the same backend)",
+   "chat_with_last_assistant_message": "not carried on (10 Dec)"
+  },
+  "timings": {
+   "plain": "every reply: prompt_n, predicted_n, prompt_ms, predicted_ms, predicted_per_second, cache_n, speculation (mtp drafter)",
+   "streamed": "on the last chunk (with finish_reason)"
+  }
+ },
+ "this_computer": {
+  "model": "mlx-community/gemma-4-26b-a4b-it-4bit via mlx_lm 0.31.3 (load 3.2 s, cached)",
+  "repetition_penalty_greedy_prose": {
+   "none": {
+    "distinct_share": 0.825,
+    "mean_lp": -0.2027
+   },
+   "1.1": {
+    "distinct_share": 0.787,
+    "mean_lp": -0.2287
+   },
+   "1.3": {
+    "distinct_share": 0.831,
+    "mean_lp": -0.2101
+   },
+   "verdict": "acts: the greedy text changes from the second sentence at 1.1 and 1.3; on a forced 'apple' list even 2.0 does not stop Gemma (its logit is far ahead)"
+  },
+  "sampler_on_a_known_distribution_400_each": {
+   "none": {
+    "0": 199,
+    "1": 118,
+    "2": 57,
+    "3": 26
+   },
+   "min_p 0.3": {
+    "0": 248,
+    "1": 152
+   },
+   "top_p 0.7": {
+    "0": 273,
+    "1": 127
+   },
+   "top_k 1": {
+    "0": 400
+   }
+  },
+  "gemma_first_token_counts": "Gemma 4 is too sure for counts: 'a colour' 20/20 Blue at T 2.0 and 'a number' 20/20 7 at T 1.0 under every setting",
+  "logprob_reported": "the model's own (after the logits processors, before temperature): the first token -0.375 at T 0.3 and at T 1.3",
+  "entropy": "true entropy from the full vector at every token: first token 0.742 nats; mean over 60 tokens 0.506 (T 0.3) and 0.442 (T 1.3)",
+  "new_sampler_from_a_token": "a sampler that switches after token 20 gives the same first 20 tokens as greedy and then differs: works in one generation, no new prefill",
+  "recording_speed_250_tokens": {
+   "plain_tok_s": [
+    46.9,
+    46.9,
+    46.8
+   ],
+   "recording_tok_s": [
+    46.8,
+    46.8,
+    46.7
+   ]
+  }
+ },
+ "live_capture": {
+  "box": {
+   "words": 119,
+   "surp_mean": 0.378805,
+   "verdict": 1.0,
+   "text_in_line": false
+  },
+  "gemma": {
+   "words": 149,
+   "surp_mean": 0.255312,
+   "ent_mean": 0.382228,
+   "verdict": 0.8,
+   "cut_at_tokens": 200
+  }
+ }
+}

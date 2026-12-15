@@ -58,7 +58,22 @@ class StrengthenElementWorker(QThread):
             try:
                 from src.config.ai_config import get_ai_config
                 kb_enabled = get_ai_config().get_settings().get("enable_knowledge_base", True)
-                if kb_enabled:
+                from src.ai import retrieval
+                if kb_enabled and not retrieval.OLD_WAY:
+                    # X.4: the project's one index; never the element's own card
+                    q = retrieval.build("strengthen", kind=self.element_type, name=name)
+                    own = f"{self.element_type}:{getattr(self.element, 'id', '')}"
+                    from src.ai.retrieval.sites import room_for   # X.11: its room from the budget
+                    rag_result = retrieval.find(self.project, "strengthen", q,
+                                                room_tokens=room_for("strengthen", None, "worldbuilding"),
+                                                have=retrieval.Have.of(item_ids=[own])).text(headings=False)
+                    if rag_result:
+                        useful = [l.strip() for l in rag_result.split('\n')
+                                  if l.strip() and not l.startswith('RELEVANT')
+                                  and l.strip() != '---'
+                                  and not (l.strip().startswith('[') and ']' in l)]
+                        encyclopedia_ref = " ".join(useful[:4])[:500]
+                elif kb_enabled:
                     from src.ai.enhanced_rag import EnhancedRAGSystem
                     from src.ai.semantic_search import SearchMethod
                     rag = EnhancedRAGSystem(project=self.project)

@@ -1,0 +1,287 @@
+{
+ "arms": {
+  "policy": {
+   "hard_failure": 0.0,
+   "part:answered": 1.0,
+   "part:finished": 0.9739583333333334,
+   "part:house_rules": 1.0,
+   "part:prose": 1.0,
+   "part:stock": 0.9348958333333334,
+   "reward": 1.1885416666666668,
+   "reward:finished": 0.09739583333333333,
+   "reward:hard_failure": 0.0,
+   "reward:length_band": 0.109375,
+   "reward:verifier": 0.9817708333333334,
+   "score": 0.9817708333333334,
+   "seconds": 6.232098958333332,
+   "set": 0.7630208333333334,
+   "tokens": 306.7864583333333,
+   "tokens_per_s": 51.049828125,
+   "replies": 192
+  },
+  "today": {
+   "hard_failure": 0.0,
+   "part:answered": 1.0,
+   "part:finished": 0.9635416666666666,
+   "part:house_rules": 1.0,
+   "part:prose": 1.0,
+   "part:stock": 0.8463541666666666,
+   "reward": 1.1427083333333334,
+   "reward:finished": 0.09635416666666669,
+   "reward:hard_failure": 0.0,
+   "reward:length_band": 0.08437500000000002,
+   "reward:verifier": 0.9619791666666666,
+   "score": 0.9619791666666666,
+   "seconds": 5.633031249999999,
+   "set": 0.7369791666666666,
+   "tokens": 318.71875,
+   "tokens_per_s": 58.54478125,
+   "replies": 192
+  },
+  "sampling": {
+   "hard_failure": 0.0,
+   "part:answered": 1.0,
+   "part:finished": 0.9635416666666666,
+   "part:house_rules": 1.0,
+   "part:prose": 1.0,
+   "part:stock": 0.9010416666666666,
+   "reward": 1.1578125000000001,
+   "reward:finished": 0.09635416666666667,
+   "reward:hard_failure": 0.0,
+   "reward:length_band": 0.08854166666666667,
+   "reward:verifier": 0.9729166666666668,
+   "score": 0.9729166666666668,
+   "seconds": 5.658348958333332,
+   "set": 0.7942708333333334,
+   "tokens": 316.25,
+   "tokens_per_s": 57.94316666666666,
+   "replies": 192
+  }
+ },
+ "vs": {
+  "today": {
+   "part:answered": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "reward": {
+    "value": 0.045833333333333344,
+    "low": 0.02498697916666665,
+    "high": 0.06614583333333336,
+    "prompts": 24
+   },
+   "part:house_rules": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "part:stock": {
+    "value": 0.08854166666666667,
+    "low": 0.041666666666666664,
+    "high": 0.1484375,
+    "prompts": 24
+   },
+   "reward:hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "tokens_per_s": {
+    "value": -7.494953124999999,
+    "low": -8.965678385416663,
+    "high": -5.968775520833332,
+    "prompts": 24
+   },
+   "hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "reward:finished": {
+    "value": 0.001041666666666667,
+    "low": -0.0010416666666666664,
+    "high": 0.0036458333333333343,
+    "prompts": 24
+   },
+   "score": {
+    "value": 0.019791666666666662,
+    "low": 0.00833333333333335,
+    "high": 0.03333333333333332,
+    "prompts": 24
+   },
+   "reward:verifier": {
+    "value": 0.019791666666666662,
+    "low": 0.00833333333333335,
+    "high": 0.03333333333333332,
+    "prompts": 24
+   },
+   "seconds": {
+    "value": 0.5990677083333334,
+    "low": 0.2575223958333333,
+    "high": 0.9753819010416669,
+    "prompts": 24
+   },
+   "reward:length_band": {
+    "value": 0.025000000000000005,
+    "low": 0.009375000000000001,
+    "high": 0.040625,
+    "prompts": 24
+   },
+   "part:finished": {
+    "value": 0.010416666666666666,
+    "low": -0.010416666666666666,
+    "high": 0.036458333333333336,
+    "prompts": 24
+   },
+   "set": {
+    "value": 0.026041666666666668,
+    "low": -0.020833333333333332,
+    "high": 0.07552083333333333,
+    "prompts": 24
+   },
+   "tokens": {
+    "value": -11.932291666666666,
+    "low": -27.64999999999999,
+    "high": 2.333854166666664,
+    "prompts": 24
+   },
+   "part:prose": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   }
+  },
+  "sampling": {
+   "part:answered": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "reward": {
+    "value": 0.03072916666666663,
+    "low": 0.009374999999999958,
+    "high": 0.052083333333333315,
+    "prompts": 24
+   },
+   "part:house_rules": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "part:stock": {
+    "value": 0.033854166666666664,
+    "low": -0.0078125,
+    "high": 0.07552083333333333,
+    "prompts": 24
+   },
+   "reward:hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "tokens_per_s": {
+    "value": -6.893338541666665,
+    "low": -8.407787499999998,
+    "high": -5.323945963541664,
+    "prompts": 24
+   },
+   "hard_failure": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   },
+   "reward:finished": {
+    "value": 0.0010416666666666675,
+    "low": -0.0015624999999999997,
+    "high": 0.004166666666666668,
+    "prompts": 24
+   },
+   "score": {
+    "value": 0.008854166666666668,
+    "low": -0.002083333333333335,
+    "high": 0.01979166666666667,
+    "prompts": 24
+   },
+   "reward:verifier": {
+    "value": 0.008854166666666668,
+    "low": -0.002083333333333335,
+    "high": 0.01979166666666667,
+    "prompts": 24
+   },
+   "seconds": {
+    "value": 0.5737500000000001,
+    "low": 0.35555026041666654,
+    "high": 0.8320707031250002,
+    "prompts": 24
+   },
+   "reward:length_band": {
+    "value": 0.020833333333333332,
+    "low": 0.005208333333333335,
+    "high": 0.036458333333333336,
+    "prompts": 24
+   },
+   "part:finished": {
+    "value": 0.010416666666666666,
+    "low": -0.015625,
+    "high": 0.041666666666666664,
+    "prompts": 24
+   },
+   "set": {
+    "value": -0.03125,
+    "low": -0.08072916666666667,
+    "high": 0.020833333333333332,
+    "prompts": 24
+   },
+   "tokens": {
+    "value": -9.463541666666666,
+    "low": -19.51171875,
+    "high": 1.1205729166666625,
+    "prompts": 24
+   },
+   "part:prose": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "prompts": 24
+   }
+  }
+ },
+ "passed_vs_today": true,
+ "better_vs_today": [
+  "reward",
+  "part:stock",
+  "reward:verifier",
+  "reward:length_band"
+ ],
+ "worse_vs_today": [],
+ "slower_vs_today": false,
+ "passed_vs_sampling": true,
+ "better_vs_sampling": [
+  "reward",
+  "reward:length_band"
+ ],
+ "worse_vs_sampling": [],
+ "slower_vs_sampling": false,
+ "passed": true,
+ "family": "chat",
+ "engine": "box",
+ "model": "fast",
+ "policy": "runs/sampling/chat-fast/sampling_policy.npz",
+ "draws": 8,
+ "prompts": 24,
+ "stopped": "done",
+ "seconds": 3368.6,
+ "requests": 576,
+ "prompt_version": "t3-1",
+ "when": "2026-12-13 06:25"
+}

@@ -1200,6 +1200,12 @@ def _gather_rag_context(
     """
     if rag_system is None or not query_text:
         return ""
+    from src.ai import retrieval
+    if not retrieval.OLD_WAY and getattr(rag_system, "project", None) is not None:
+        # X.4: one way in (the window's index, its query made for the task)
+        q = retrieval.build("director", message=query_text[:600], project=rag_system.project,
+                            rag=rag_system)
+        return retrieval.find(rag_system.project, "director", q, rag=rag_system).text()
     try:
         return rag_system.get_context_for_ai(
             query=query_text[:600],

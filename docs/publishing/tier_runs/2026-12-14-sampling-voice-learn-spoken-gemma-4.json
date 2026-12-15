@@ -1,0 +1,331 @@
+{
+ "family": "spoken",
+ "model": "gemma-4",
+ "prompt_version": "t6-1",
+ "explored": 400,
+ "today": 60,
+ "train": 292,
+ "eval": 108,
+ "lambda": 3.0,
+ "lambda_scores": {
+  "0.3": 210.4417194178976,
+  "1.0": 224.71104751884533,
+  "3.0": 239.08465399572492
+ },
+ "b": 0.9537,
+ "coverage": {
+  "temperature": [
+   82,
+   81,
+   84,
+   81,
+   72
+  ],
+  "top_p": [
+   115,
+   99,
+   92,
+   94
+  ],
+  "min_p": [
+   99,
+   102,
+   105,
+   94
+  ],
+  "repetition_penalty": [
+   100,
+   105,
+   96,
+   99
+  ]
+ },
+ "offline": {
+  "n": 108,
+  "prompts": 4,
+  "matched": {
+   "today": 0,
+   "policy": 0,
+   "sampling": 3
+  },
+  "values": {
+   "today": {
+    "ips": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "wis": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "dr": {
+     "value": 1.06501372091294,
+     "low": 1.0593391051995753,
+     "high": 1.072434120621902
+    },
+    "dm": {
+     "value": 1.06501372091294,
+     "low": 1.0593391051995753,
+     "high": 1.072434120621902
+    },
+    "pi": {
+     "value": 1.055576673868964,
+     "low": 0.5905635159214409,
+     "high": 1.667874182811284
+    },
+    "dr_pi": {
+     "value": 1.0694471240447232,
+     "low": 1.0352174554061717,
+     "high": 1.0998550478496902
+    },
+    "mean": {
+     "value": 1.0373378061014484,
+     "low": 1.0328845997275518,
+     "high": 1.046078697716982
+    }
+   },
+   "policy": {
+    "ips": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "wis": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "dr": {
+     "value": 1.06501372091294,
+     "low": 1.0593391051995753,
+     "high": 1.072434120621902
+    },
+    "dm": {
+     "value": 1.06501372091294,
+     "low": 1.0593391051995753,
+     "high": 1.072434120621902
+    },
+    "pi": {
+     "value": 1.055576673868964,
+     "low": 0.5905635159214409,
+     "high": 1.667874182811284
+    },
+    "dr_pi": {
+     "value": 1.0694471240447232,
+     "low": 1.0352174554061717,
+     "high": 1.0998550478496902
+    }
+   },
+   "sampling": {
+    "ips": {
+     "value": 4.94895843327255,
+     "low": 1.849708757981491,
+     "high": 8.41282571742138
+    },
+    "wis": {
+     "value": 1.0021640827376914,
+     "low": 0.9111911480710491,
+     "high": 1.1
+    },
+    "dr": {
+     "value": 0.8824230362766445,
+     "low": 0.5121773756076277,
+     "high": 1.1277975183170625
+    },
+    "dm": {
+     "value": 1.061879271692094,
+     "low": 1.0560755863829052,
+     "high": 1.0702757050250704
+    },
+    "pi": {
+     "value": 0.9156916107521731,
+     "low": 0.3455973121951407,
+     "high": 1.4257759831453074
+    },
+    "dr_pi": {
+     "value": 1.049437062816769,
+     "low": 1.0188015252132918,
+     "high": 1.0729667261989246
+    }
+   }
+  },
+  "differences": {
+   "policy": {
+    "ips": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "wis": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "dr": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "dm": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "pi": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "dr_pi": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "dr_vs_run": {
+     "value": 0.027675914811491564,
+     "low": 0.02556269866378331,
+     "high": 0.02937812076232227
+    },
+    "dr_pi_vs_run": {
+     "value": 0.03210931794327476,
+     "low": -5.48818961332298e-05,
+     "high": 0.06316090348800074
+    }
+   },
+   "sampling": {
+    "ips": {
+     "value": 4.94895843327255,
+     "low": 1.849708757981491,
+     "high": 8.41282571742138
+    },
+    "wis": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "dr": {
+     "value": -0.18259068463629546,
+     "low": -0.5465054286951038,
+     "high": 0.05626110298055953
+    },
+    "dm": {
+     "value": -0.0031344492208460473,
+     "low": -0.004393777440926172,
+     "high": -0.0021584155968314978
+    },
+    "pi": {
+     "value": -0.13988506311679094,
+     "low": -1.3190624974041145,
+     "high": 0.48052078909992535
+    },
+    "dr_pi": {
+     "value": -0.020010061227954123,
+     "low": -0.04327705696565132,
+     "high": 0.012690881361533846
+    },
+    "dr_vs_run": {
+     "value": -0.1549147698248039,
+     "low": -0.5206582062612674,
+     "high": 0.08420277272616739
+    },
+    "dr_pi_vs_run": {
+     "value": 0.012099256715320639,
+     "low": -0.0140340566556032,
+     "high": 0.03479443473751198
+    }
+   }
+  }
+ },
+ "passed_offline": false,
+ "chosen": {
+  "clipped (Brann Kell)": {
+   "settings": "today",
+   "levels": [
+    2,
+    3,
+    0,
+    0
+   ],
+   "gain": 0.0,
+   "spread": 0.0,
+   "temperature": 0.8
+  },
+  "florid (Ottoline Vasey)": {
+   "settings": "today",
+   "levels": [
+    2,
+    3,
+    0,
+    0
+   ],
+   "gain": 0.0,
+   "spread": 0.0,
+   "temperature": 0.8
+  },
+  "in between (Edmund Hesketh)": {
+   "settings": "today",
+   "levels": [
+    2,
+    3,
+    0,
+    0
+   ],
+   "gain": 0.0,
+   "spread": 0.0,
+   "temperature": 0.8
+  },
+  "slangy (Pip Larkin)": {
+   "settings": "today",
+   "levels": [
+    2,
+    3,
+    0,
+    0
+   ],
+   "gain": 0.0,
+   "spread": 0.0,
+   "temperature": 0.8
+  },
+  "evasive (Corvin Ashe)": {
+   "settings": "today",
+   "levels": [
+    2,
+    3,
+    0,
+    0
+   ],
+   "gain": 0.0,
+   "spread": 0.0,
+   "temperature": 0.8
+  },
+  "blunt (Marta Quill)": {
+   "settings": "today",
+   "levels": [
+    2,
+    3,
+    0,
+    0
+   ],
+   "gain": 0.0,
+   "spread": 0.0,
+   "temperature": 0.8
+  }
+ },
+ "actions_on_eval": {
+  "today": 108
+ },
+ "part_means": {
+  "answered": 1.0,
+  "facts": 0.9862,
+  "finished": 1.0,
+  "house_rules": 1.0,
+  "prose": 1.0,
+  "stock": 0.9775,
+  "voice": 0.7339
+ },
+ "voice_share_mean": 0.7339,
+ "report": "292 observations, \u03c3 0.129\n  kind=spoken                      +0.282 \u00b1 0.648\n  const                            +0.282 \u00b1 0.648\n  has_voice                        +0.282 \u00b1 0.648\n  task=spoken                      +0.282 \u00b1 0.648\n  voice:words_per_line_spread      +0.186 \u00b1 0.124\n  log_length                       -0.050 \u00b1 0.743\n  voice:exclaim_pct                -0.029 \u00b1 0.091\n  voice:words_per_line             -0.022 \u00b1 0.057\n  voice:question_pct               -0.021 \u00b1 0.023\n  top_p0.80\u00d7prompt                 +0.011 \u00b1 0.051\n  min_p0.05\u00d7rare_words_pct         +0.011 \u00b1 0.035\n  voice:rare_words_pct             -0.011 \u00b1 0.058\n  temp-0.15\u00d7words_per_line_spread  -0.011 \u00b1 0.054\n  rep1.10\u00d7words_per_line_spread    -0.011 \u00b1 0.055\n  temp+0.30\u00d7top_p0.80              +0.011 \u00b1 0.060",
+ "when": "2026-12-14 04:32"
+}

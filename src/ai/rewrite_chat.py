@@ -38,23 +38,35 @@ def _clip(text: str, n: int) -> str:
     return text if len(text) <= n else text[:n - 1] + "…"
 
 
-def build_chat_prompt(context: Sequence[Tuple[str, str]], passage: str,
-                      versions: Sequence[Tuple[str, str]], turns: Sequence[ChatTurn],
-                      message: str, rules: str = "") -> str:
-    parts = [f"=== {title} ===\n{body.strip()}" for title, body in context if body and body.strip()]
-    parts.append(f"=== THE AUTHOR'S PASSAGE ===\n{passage.strip()}")
+def build_chat_parts(context: Sequence[Tuple[str, str]], passage: str,
+                     versions: Sequence[Tuple[str, str]], turns: Sequence[ChatTurn],
+                     message: str, rules: str = "", first: int = 0) -> List[Any]:
+    """The turn's request as ranked parts (X.9, B13): the scene and the
+    other context may shorten (their openings kept), then the conversation
+    (its end kept); the passage, the versions, the message and the
+    instructions are never cut. ``first``: versions before it are left out
+    (the oldest first), each keeping its number."""
+    from src.ai.context_budget import KNOWN, NEVER, WIDER, Part
+    parts = [Part(f"context {i}", f"=== {title} ===\n{body.strip()}", WIDER, label=title,
+                  keep="start")
+             for i, (title, body) in enumerate(context) if body and body.strip()]
+    parts.append(Part("passage", f"=== THE AUTHOR'S PASSAGE ===\n{passage.strip()}", NEVER))
     if versions:
         shown = list(versions)[:MAX_VERSIONS_SHOWN]
-        parts.append("=== VERSIONS ON THE TABLE (the author refers to these by number) ===\n"
-                     + "\n\n".join(f"[{i}]{f' ({label})' if label else ''} {text.strip()}"
-                                   for i, (label, text) in enumerate(shown, 1)))
+        kept = [(i, v) for i, v in enumerate(shown, 1) if i > first]
+        if kept:
+            parts.append(Part(
+                "versions",
+                "=== VERSIONS ON THE TABLE (the author refers to these by number) ===\n"
+                + "\n\n".join(f"[{i}]{f' ({label})' if label else ''} {text.strip()}"
+                                for i, (label, text) in kept), NEVER))
     if turns:
         recent = list(turns)[-MAX_TURNS:]
-        parts.append("=== THE CONVERSATION SO FAR ===\n" + "\n".join(
+        parts.append(Part("conversation", "=== THE CONVERSATION SO FAR ===\n" + "\n".join(
             f"{'AUTHOR' if t.role == 'author' else 'EDITOR'}: {_clip(t.text, MAX_TURN_CHARS)}"
-            for t in recent))
-    parts.append(f"=== THE AUTHOR NOW SAYS ===\n{message.strip()}")
-    parts.append(
+            for t in recent), KNOWN, label="the conversation so far", keep="end"))
+    parts.append(Part("message", f"=== THE AUTHOR NOW SAYS ===\n{message.strip()}", NEVER))
+    parts.append(Part("format",
         "Reply as the editor, conversationally, in two to five sentences that answer exactly "
         "what the author said. Refer to versions by their number. If the author asks for a "
         "change, new wording or another option — or a new version is the clearest answer — "
@@ -63,8 +75,40 @@ def build_chat_prompt(context: Sequence[Tuple[str, str]], passage: str,
         "WHY: <one sentence>\n\n"
         "If they only asked a question or wanted your opinion, just answer — no versions. "
         "Build on what the author has said throughout the conversation."
-        + (f"\n\n{rules.strip()}" if rules.strip() else ""))
-    return "\n\n".join(parts)
+        + (f"\n\n{rules.strip()}" if rules.strip() else ""), NEVER))
+    return parts
+
+
+def build_chat_prompt(context: Sequence[Tuple[str, str]], passage: str,
+                      versions: Sequence[Tuple[str, str]], turns: Sequence[ChatTurn],
+                      message: str, rules: str = "") -> str:
+    from src.ai.request_fit import text_of
+    return text_of(build_chat_parts(context, passage, versions, turns, message, rules))
+
+
+WANT = 1500                 # the reply asked for before X.9
+
+
+def fitted_prompt(llm: Any, system: str, context: Sequence[Tuple[str, str]], passage: str,
+                  versions: Sequence[Tuple[str, str]], turns: Sequence[ChatTurn],
+                  message: str, rules: str = "") -> Tuple[str, int]:
+    """(the prompt, the reply to ask for), fitted to ``llm`` (X.9). The same
+    prompt and 1,500 when it fits; else the context and the conversation
+    shorten, then the oldest versions are left out, the newest kept."""
+    from src.ai import request_budget as rb
+    from src.ai.request_fit import shape
+    reply = rb.Reply(words=len((passage or "").split()) + 100, format=40)
+    shown = min(len(versions or []), MAX_VERSIONS_SHOWN)
+    shaped = None
+    for first in range(0, max(1, shown)):
+        shaped = shape(llm, "rephrase: chat turn", reply,
+                       build_chat_parts(context, passage, versions, turns, message, rules, first),
+                       system=system, want=WANT)
+        if shaped.fits:
+            if first:
+                print(f"[chat] versions 1 to {first} left out to fit the model")
+            break
+    return shaped.prompt, shaped.max_tokens
 
 
 def parse_chat_reply(raw: str) -> ChatResult:
@@ -88,8 +132,9 @@ def chat_turn(llm: Any, *, system: str, context: Sequence[Tuple[str, str]], pass
     """One exchange. ``check(versions)`` returns a ``RewriteCheck`` per
     version (and may tidy them in place); versions with serious problems
     get one retry, and each keeps its notes."""
-    prompt = build_chat_prompt(context, passage, versions, turns, message, rules)
-    result = parse_chat_reply(llm.generate_text(prompt, system, max_tokens=1500,
+    prompt, tokens = fitted_prompt(llm, system, context, passage, versions, turns, message,
+                                   rules)
+    result = parse_chat_reply(llm.generate_text(prompt, system, max_tokens=tokens,
                                                 temperature=0.7))
     if not result.versions or check is None:
         if not result.reply and not result.versions:

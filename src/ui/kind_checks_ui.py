@@ -77,7 +77,7 @@ def off_note(project: Any) -> str:
         return ""
     n = len(off)
     return (f"{n} check{'s are' if n != 1 else ' is'} off for this project "
-            "(Revise ▸ Prose Profile ▸ Checks).")
+            "(Prose Profile ▸ Checks).")
 
 
 def reapply_style(main_window: Any) -> None:

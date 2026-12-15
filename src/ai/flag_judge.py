@@ -86,7 +86,9 @@ def remember(found: Dict[str, Tuple[bool, str]]) -> None:
 
 
 def build_prompt(category: str, items: List[Dict[str, Any]], context: str = "") -> str:
+    from src.ai import check_prompts
     question, yes, no = _QUESTIONS[category]
+    question = check_prompts.say(None, question)              # X.13: the kind's words
     lines = []
     for n, item in enumerate(items, 1):
         detail = f" — {item['detail']}" if item.get("detail") else ""
@@ -95,8 +97,8 @@ def build_prompt(category: str, items: List[Dict[str, Any]], context: str = "") 
         lines.append(f"{n}. “{item['text']}”{detail}: {quotes}")
     return ((f"{context.strip()}\n\n" if context.strip() else "")
             + question + "\n\n" + "\n".join(lines) + "\n\n"
-            + f"Answer one line per item, in order, nothing else:\n1. {yes} — <why, under 12 words>"
-              f"\n2. {no} — <why, under 12 words>")
+            + "Answer one line per item, in order, nothing else:\n"
+            + check_prompts.judge_answer_line(yes, no, 12))   # X.13 (P10): not an answer to copy
 
 
 def parse(category: str, reply: str, items: List[Dict[str, Any]]) -> Dict[str, Tuple[bool, str]]:
@@ -120,7 +122,8 @@ def judge(llm: Any, category: str, items: List[Dict[str, Any]], context: str = "
     for start in range(0, len(todo), BATCH):
         batch = todo[start:start + BATCH]
         try:
-            reply = llm.generate_text(build_prompt(category, batch, context), SYSTEM,
+            from src.ai.chat_short import say as _kind      # X.13: the kind's words
+            reply = llm.generate_text(build_prompt(category, batch, context), _kind(None, SYSTEM),
                                       max_tokens=40 + 26 * len(batch), temperature=0.2)
         except Exception as e:
             print(f"[flags] {category} review failed: {e}")

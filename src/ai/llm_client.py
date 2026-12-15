@@ -37,15 +37,10 @@ if TYPE_CHECKING:
 
 # Registry of *local* LLMClient instances currently holding model weights
 # in RAM. Stored as weak refs so a client can still be garbage collected
-# normally — we only use the registry to find live instances when the
-# Training Studio needs to free RAM. Cloud clients (Claude/ChatGPT/etc.)
+# normally — the registry finds live instances when RAM must be freed
+# (``unload_all_local_clients``). Cloud clients (Claude/ChatGPT/etc.)
 # never register here; their "weight" is a network connection.
 _LIVE_LOCAL_CLIENTS: "weakref.WeakSet[LLMClient]" = weakref.WeakSet()
-
-
-def list_loaded_local_clients() -> List["LLMClient"]:
-    """Return live local LLMClient instances that still hold weights."""
-    return [c for c in _LIVE_LOCAL_CLIENTS if c.has_loaded_local_model()]
 
 
 # One loaded Hugging Face pipeline shared across LLMClient instances.
@@ -573,6 +568,8 @@ class LLMClient:
                                       continue_if_truncated=continue_if_truncated,
                                       max_continuations=max_continuations)
 
+        from src.ai.sampling import capture as _capture; _capture.new_call()   # T.1: a recorded reply is the last call's passes (nothing while not recording)
+
         # Track messages for conversation logging
         if self.enable_conversation_logging:
             if system_prompt and not self._current_messages:
@@ -788,20 +785,29 @@ class LLMClient:
         # newer model architectures (gemma4, etc.)
         from src.ai.mlx_utils import MLX_GENERATE_LOCK
         sampling = getattr(self, "sampling", None) or {}   # A.40: only when a way sets it
+        from src.ai.sampling import capture as _capture   # T.1
         with MLX_GENERATE_LOCK:
             try:
                 from mlx_lm import generate
                 from mlx_lm.sample_utils import make_sampler
                 sampler = make_sampler(temp=temperature, **{k: v for k, v in sampling.items()
                                                             if k in ("top_p", "min_p", "top_k")})
-                response = generate(
-                    self._mlx_model,
-                    self._mlx_tokenizer,
-                    prompt=full_prompt,
-                    max_tokens=max_tokens,
-                    sampler=sampler,
-                    verbose=False
-                )
+                _extra = _capture.mlx_kwargs(sampling)   # T.1: repetition_penalty as a logits processor; {} when unset
+                from src.ai.sampling import segments as _segments; _plan = _segments.current()   # T.4: None unless a gate entry has "segments" for this model
+                if _plan is not None:   # T.4: in segments, the policy between them; the rest at today's settings if it fails part-way
+                    response = _segments.run_mlx(_plan, self._mlx_model, self._mlx_tokenizer, full_prompt, max_tokens, model_id=mlx_model_id, fallback=lambda p, n: generate(self._mlx_model, self._mlx_tokenizer, prompt=p, max_tokens=n, sampler=make_sampler(temp=_plan.base_temperature), verbose=False))
+                elif _capture.active() is not None:   # T.1: recording: the same text, read token by token
+                    response = _capture.mlx_generate(self._mlx_model, self._mlx_tokenizer, full_prompt, max_tokens, sampler, _extra)
+                else:
+                    response = generate(
+                        self._mlx_model,
+                        self._mlx_tokenizer,
+                        prompt=full_prompt,
+                        max_tokens=max_tokens,
+                        sampler=sampler,
+                        verbose=False,
+                        **_extra
+                    )
             except Exception:
                 # Model was likely loaded via mlx_vlm — use its generate
                 from mlx_vlm import generate as vlm_generate
@@ -811,7 +817,7 @@ class LLMClient:
                     full_prompt,
                     max_tokens=max_tokens,
                     temperature=temperature,   # mlx_vlm reads ``temperature``; ``temp`` was ignored (greedy)
-                    **{k: v for k, v in sampling.items() if k in ("top_p", "min_p", "top_k")},
+                    **{k: v for k, v in sampling.items() if k in ("top_p", "min_p", "top_k", "repetition_penalty")},   # T.1: and the penalty
                     verbose=False
                 )
 
@@ -887,10 +893,19 @@ class LLMClient:
             messages.extend(history)
         messages.append({"role": "user", "content": prompt})
         sampling = getattr(self, "sampling", None)        # A.40: only when a way sets it
-        if sampling:
-            data = model_server.chat_data(self.server_url, self.model, messages,
-                                          api_key=self.api_key, max_tokens=max_tokens,
-                                          temperature=temperature, extra=dict(sampling))
+        from src.ai.sampling import capture as _capture; _logp = _capture.request_extra(temperature)   # T.1: logprobs only while recording
+        if sampling or _logp:
+            try:
+                data = model_server.chat_data(self.server_url, self.model, messages,
+                                              api_key=self.api_key, max_tokens=max_tokens,
+                                              temperature=temperature, extra=dict(sampling or {}, **_logp))
+            except model_server.ServerError as e:   # T.1: a server that refuses logprobs is asked as before
+                if not _logp or e.kind != "bad":
+                    raise
+                data = model_server.chat_data(self.server_url, self.model, messages,
+                                              api_key=self.api_key, max_tokens=max_tokens,
+                                              temperature=temperature, extra=dict(sampling or {}) or None)
+            _capture.note_reply(data)
             self.last_finish = model_server.finish_reason(data)
             return model_server.reply_text(data)
         return model_server.chat(self.server_url, self.model, messages,

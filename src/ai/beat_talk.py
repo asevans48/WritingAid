@@ -78,16 +78,42 @@ PROPOSE = ("The writer asks you to help develop this beat. Give your version of 
 
 def prompt_for(beat: Dict[str, Any], k: int, n: int, context: str,
                turns: Sequence[talk.Turn], *, most: int, help: bool = False) -> str:
+    from src.ai import request_fit
+    return request_fit.text_of(parts_for(beat, k, n, context, turns, most=most, help=help))
+
+
+def parts_for(beat: Dict[str, Any], k: int, n: int, context: str,
+              turns: Sequence[talk.Turn], *, most: int, help: bool = False,
+              short: str = "", project: Any = None) -> List[Any]:
+    """X.9: the request as ranked parts: the stance, the beat and the
+    format never cut; the conversation keeps its latest turns; the story
+    context is the wider story.
+
+    X.12: ``short`` (the first turn on a small model, P12): that format
+    line in place of the full one, with no reading of a reply asked; the
+    app's own words in the project's words (``project``: else the open
+    one)."""
+    from src.ai import context_budget as cb, prompt_mends as pm
     last_is_writer = bool(turns) and turns[-1].who == "writer"
     first = not turns
-    parts = [talk.STANCE]
+    short = short if first and not help else ""
+    parts: List[Any] = [talk.STANCE]
     if context.strip():
-        parts.append(context.strip())
+        parts.append(talk.context_part(context))
     parts.append(f"THE BEAT TO WRITE ({k + 1} of {n}): {_s(beat.get('text'))}\n"
                  f"THE PLAN FOR IT:\n{(beat.get('description') or '').strip()}")
     if k == n - 1:
-        parts.append("(This is the chapter's last beat: how the chapter ends belongs to it.)")
-    parts.append("THE CONVERSATION SO FAR:\n" + talk.render(turns))
+        parts.append(pm.say(project, "(This is the chapter's last beat: how the chapter ends "
+                                     "belongs to it.)"))
+    parts.append(talk.conversation_part(turns))
+    if short:
+        parts.append(
+            f"You have asked {talk.asked(turns)} of at most {most} questions about this beat. "
+            "Ask one question at a time, or say you are ready when you know enough to write it "
+            "well (or the writer wants it written). You never write the prose here; never write "
+            "the prose in your reply.\n" + pm.say(project, CRITIQUE) + "\n" + short)
+        return [p if isinstance(p, cb.Part) else cb.Part(f"said {i}", p)
+                for i, p in enumerate(parts)]
     parts.append(
         f"You have asked {talk.asked(turns)} of at most {most} questions about this beat. "
         "Ask one question at a time, or say you are ready when you know enough to write it "
@@ -104,24 +130,27 @@ def prompt_for(beat: Dict[str, Any], k: int, n: int, context: str,
            if last_is_writer and not help else
            "" if help else "There is no reply from the writer yet: change is none.\n")
         + (PROPOSE + "\n" if help else "")
-        + (CRITIQUE + "\n" if first else "")
+        + (pm.say(project, CRITIQUE) + "\n" if first else "")
         + 'Return JSON only: {"change": "none|minor|major|delete", "title": "", '
           '"description": "", "settled": "what the writer has decided for this beat, short '
           'notes", '
         + ('"critique": "", ' if first else "")
         + ('"proposal_title": "", "proposal_description": "", ' if help else "")
         + '"ready": false, "question": "your next question, or empty when ready"}')
-    return "\n\n".join(parts)
+    return [p if isinstance(p, cb.Part) else cb.Part(f"said {i}", p) for i, p in enumerate(parts)]
 
 
 def step(llm: Any, beat: Dict[str, Any], k: int, n: int, context: str,
-         turns: Sequence[talk.Turn], *, most: int, private: Sequence[str] = ()) -> Optional[Step]:
+         turns: Sequence[talk.Turn], *, most: int, private: Sequence[str] = (),
+         project: Any = None) -> Optional[Step]:
     """The next step of the talk, or None (no model, or a reply that is not
     a step)."""
+    from src.ai import beat_prompts
     help = bool(turns) and turns[-1].who == "writer" and asks_help(turns[-1].text)
-    prompt = prompt_for(beat, k, n, context, turns, most=most, help=help)
-    data = talk.ask_json(llm, prompt, "You are the writer's editor, talking about one beat "
-                         "of their chapter before it is written.", private=private)
+    prompt = parts_for(beat, k, n, context, turns, most=most, help=help,
+                       short=beat_prompts.first_turn(llm), project=project)
+    data = talk.ask_json(llm, prompt, beat_prompts.system("beat.talk", llm, project),
+                         private=private, task="beat talk")
     if data is None or not ("ready" in data or "question" in data):
         return None
     q = talk.question_of(data)

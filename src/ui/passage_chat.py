@@ -163,8 +163,21 @@ def _ask_kind(mw: Any, hand: Any, message: str) -> bool:
     return True
 
 
-def start(mw: Any, hand: Any, kind: str, words: str) -> bool:
-    """Run the work on ``hand``'s passage; the result is shown when it lands."""
+def _talk_llm(mw: Any) -> Any:
+    """A.59: the model that talks a passage through before it is revised:
+    the Critique model (rule 2); None when none is set (no talk)."""
+    from src.ui import revise_chat
+    try:
+        return revise_chat.WindowHost(mw).llm("critique")
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[passage] talk model: {e}")
+        return None
+
+
+def start(mw: Any, hand: Any, kind: str, words: str, talked: bool = False) -> bool:
+    """Run the work on ``hand``'s passage; the result is shown when it lands.
+    A.59: Revise and Suggestions are talked through first (``talked`` once
+    they have been, or when the writer said to just do it)."""
     from PyQt6.QtGui import QTextCursor
     ce = _ce(mw)
     ref = hand.ref()
@@ -172,6 +185,13 @@ def start(mw: Any, hand: Any, kind: str, words: str) -> bool:
         return False
     chapter = getattr(ce, "chapter", None)
     project = getattr(ce, "project", None) or getattr(mw, "current_project", None)
+    if not talked and kind in (pw.REVISE, pw.SUGGEST):
+        from src.ai import passage_talk
+        talker = None if passage_talk.JUST.search(words or "") else _talk_llm(mw)
+        if talker is not None:
+            from src.ui import passage_talk_ui
+            return passage_talk_ui.begin(mw, hand, kind, words, talker, project=project,
+                                         chapter=chapter, tier=_tier(talker))
     job = Job(ce=ce, editor=hand.editor, cursor=QTextCursor(hand.cursor), chapter=chapter,
               project=project, ref=ref, label=hand.label, kind=kind, words=words)
     text = hand.editor.toPlainText()

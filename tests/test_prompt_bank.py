@@ -45,7 +45,9 @@ def test_the_chats_prompts_by_tier_and_write_modes(chat_prompts):
     assert pb.chat_system("general", mt.MID) == pb.GENERAL_MID
     assert pb.chat_system("general", mt.LARGE) == prompts["general"]
     assert pb.chat_system("general", mt.FRONTIER) == prompts["general"]
-    assert pb.chat_system("plot", mt.SMALL) == prompts["plot"]        # its own, unchanged
+    assert pb.chat_system("plot", mt.MID) == prompts["plot"]          # its own, unchanged
+    from src.ai import chat_short                                     # X.13: a small model's
+    assert pb.chat_system("plot", mt.SMALL) == chat_short.short("chat.plot")   # short one
     assert pb.chat_system("writer", mt.MID) == writer
     assert pb.chat_system("writer", mt.MID, "outline") == outline
 
@@ -97,7 +99,9 @@ def test_the_kinds_words_for_another_kind(tmp_path):
     from scripts import kind_samples as ks
     pod = ks.build("podcast", tmp_path / "pod")
     got = hr.lines("chat", mt.MID, pod)
-    assert any(line.startswith("Call a chapter “episode”") for line in got)
+    # X.12: the line says the project's words without the Novel's ("chapter")
+    assert any(line.startswith("This project calls each part “episode”") for line in got)
+    assert not any("chapter" in line for line in got)
     assert hr.with_rules("Prompt.", "chat", mt.MID, pod).count("=== HOUSE RULES ===") == 1
     once = hr.with_rules("Prompt.", "chat", mt.MID, pod)
     assert hr.with_rules(once, "chat", mt.MID, pod) == once

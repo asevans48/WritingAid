@@ -435,8 +435,8 @@ def test_the_harness_reports_a_screen_wider_than_its_share(app):
 def test_the_dialogs_pass_the_harness_at_the_small_size(tmp_path):
     h = _harness()
     names = ["world_event_editor", "world_place_editor", "star_system_editor", "army_editor",
-             "import_guide", "json_import", "launcher", "model_hub", "modal_cost",
-             "local_corpus"]
+             "import_guide", "json_import", "launcher", "model_hub",
+             "local_corpus"]           # modal_cost: retired with training (decision 38)
     report = h.run(names, tmp_path, sizes=[(1024, 600, 1.0)])["1024x600"]
     for name in names:
         info = report["screens"][name]

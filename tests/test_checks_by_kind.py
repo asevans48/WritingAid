@@ -218,7 +218,7 @@ def test_a_novel_writer_can_switch_a_check_off_and_back(tmp_path):
     assert "pov_slips" not in _names(report)
     from src.ui import kind_checks_ui
     assert kind_checks_ui.off_note(p) == ("1 check is off for this project "
-                                          "(Revise ▸ Prose Profile ▸ Checks).")
+                                          "(Prose Profile ▸ Checks).")
     # Its stored results are kept, and back on it shows again.
     from src.data import readiness_state as rs
     assert "pov_slips" in rs.stored_chapter(p, None, "c1")["results"]

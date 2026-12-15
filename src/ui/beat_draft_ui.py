@@ -297,7 +297,8 @@ class Writing:
         fallback = self._context()
 
         def work() -> Any:
-            context = _story(self.project, self.chapter, run, beats, k, n_done, tier) or fallback
+            context = _story(self.project, self.chapter, run, beats, k, n_done, tier,
+                             plot) or fallback
             private = list(getattr(run, "private", []) or [])
             return bt.step(plot, beat, k, n, context, turns, most=most, private=private)
 
@@ -805,20 +806,50 @@ class Writing:
 
 
 def _story(project: Any, chapter: Any, run: Any, beats: List[Dict[str, Any]], k: int,
-           done: int, tier: str) -> str:
+           done: int, tier: str, llm: Any = None) -> str:
     """A.60: what the talk about beat ``k`` knows of the story (in the
     background: the run's brief is gathered once); "" when it cannot be
-    gathered (the talk then has the chapter's beats and last words)."""
+    gathered (the talk then has the chapter's beats and last words).
+    X.9 (P12): the brief is gathered for the talk's own model (the plot
+    model's tier) when it differs from the writing model's, once a run;
+    ``llm``'s window holds the amount."""
     try:
         from src.ai import beat_context as bx
         eng = run.engine() if run is not None else None
-        brief = getattr(eng, "brief", None)
+        brief = _talk_brief(project, chapter, run, eng, tier)
         written = getattr(getattr(eng, "running", None), "text", "") or ""
         return bx.for_talk(project, chapter, beats, k, brief=brief, written=written, done=done,
-                           tier=tier, private=list(getattr(run, "private", []) or []))
+                           tier=tier, private=list(getattr(run, "private", []) or []),
+                           llm=llm)
     except Exception as e:                                  # noqa: BLE001
         print(f"[beat draft] story context: {e}")
         return ""
+
+
+_BIG = ("large", "frontier")
+
+
+def _talk_brief(project: Any, chapter: Any, run: Any, eng: Any, tier: str) -> Any:
+    """The drafting brief for the beat talk's tier: the run's own when the
+    writing model's tier gathers the same size; else gathered once for
+    the talk's and kept on the run."""
+    brief = getattr(eng, "brief", None)
+    if brief is None or (tier in _BIG) == (getattr(eng, "tier", "mid") in _BIG):
+        return brief
+    kept = getattr(run, "_talk_brief", None)
+    if kept is not None:
+        return kept
+    try:
+        from src.ai import draft_brief
+        got = draft_brief.brief_for(project, chapter, large=tier in _BIG)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[beat draft] talk brief: {e}")
+        return brief
+    try:
+        run._talk_brief = got
+    except Exception:
+        pass
+    return got
 
 
 def holds(mw: Any, message: str) -> bool:

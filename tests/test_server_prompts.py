@@ -124,8 +124,11 @@ def _sent_words(prompt, head="CHAPTER (Chapter 1):\n"):
 @pytest.mark.parametrize("shape,compact", [
     ("online", False), ("on device", True), ("server never set up", False),
     ("server set up as Standard", False), ("server set up as Compact", True)])
-def test_the_story_read_sends_what_it_sent_before(shape, compact):
-    """Rule 11: every model but a large one gets the old prompt, byte for byte."""
+def test_the_story_read_sends_what_it_sent_before(shape, compact, monkeypatch):
+    """Rule 11: every model but a large one gets the old prompt, byte for byte
+    (X.13's two requests on a small model switched off: tests/test_x13_prompts.py)."""
+    from src.ai import prompt_mends
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | {"story_split"})
     p, ch = _project()
     if shape == "server set up as Standard":
         llm = _server("standard")
@@ -143,9 +146,15 @@ def test_the_story_read_sends_what_it_sent_before(shape, compact):
     assert found["_read_words"] == cap
 
 
+#: X.3: a context that is not known is now sized by the careful figure
+#: (32,768 for a large model), and these numbered words ("w1234") count about
+#: six tokens each, so the large model here has its context set.
+KNOWN_LARGE = 262144
+
+
 def test_a_large_model_reads_the_whole_chapter():
     p, ch = _project()
-    llm = _server("large")
+    llm = _server("large", context=KNOWN_LARGE)
     found = story_read.read_chapter(llm, p, ch, ch.content)
     sent = _sent_words(llm.sent[0][0])
     assert sent.endswith("Mara swam across the harbour.")
@@ -167,7 +176,7 @@ def test_a_large_model_with_a_small_known_context_reads_less_and_fits():
 def test_a_chapter_longer_than_the_whole_chapter_figure_is_cut_there():
     p, ch = _project()
     ch.content = _chapter_text(mp.WHOLE_CHAPTER + 2000)
-    llm = _server("large")
+    llm = _server("large", context=KNOWN_LARGE)
     found = story_read.read_chapter(llm, p, ch, ch.content)
     assert found["_read_words"] == mp.WHOLE_CHAPTER
     assert "Mara swam" not in llm.sent[0][0]
@@ -191,7 +200,7 @@ def test_the_digest_reads_the_whole_chapter_only_for_a_large_model():
     assert online.sent[0][0] == chapter_digest.build_prompt(
         Chapter(id="c1", number=1, title="Chapter 1"), text, False)       # as before
     assert "Mara swam" not in online.sent[0][0]
-    big = _server("large")
+    big = _server("large", context=KNOWN_LARGE)
     got = _digest(big, text)
     assert "Mara swam across the harbour." in big.sent[0][0]
     assert "read" not in got                                              # nothing left out
@@ -213,7 +222,8 @@ def test_a_large_models_outline_has_room_for_more_scenes():
 def test_tension_reads_the_whole_chapter_only_for_a_large_model():
     text = _chapter_text()
     ch = Chapter(id="c1", number=1, title="Chapter 1")
-    for llm, whole in ((Rec(LLMProvider.CLAUDE, "claude-sonnet"), False), (_server("large"), True)):
+    for llm, whole in ((Rec(LLMProvider.CLAUDE, "claude-sonnet"), False),
+                       (_server("large", context=KNOWN_LARGE), True)):
         llm.reply = "TENSION | 1 | 3 | why"
         try:
             scene_tension.rate_chapter(llm, ch, text)

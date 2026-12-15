@@ -110,7 +110,7 @@ def world_part(project: Any, text: str, private: Sequence[str] = ()) -> str:
 
 # ── How a beat begins and ends ──────────────────────────────────────────
 
-def seam_part(beats: Sequence[Dict[str, Any]], k: int) -> str:
+def seam_part(beats: Sequence[Dict[str, Any]], k: int, project: Any = None) -> str:
     """What the request says about the beat's first and last lines."""
     n = len(beats)
     if k == 0:
@@ -131,7 +131,8 @@ def seam_part(beats: Sequence[Dict[str, Any]], k: int) -> str:
         end = ("End where this beat's moment ends, on an action, a line of dialogue or an "
                f"image, so the next beat (“{nxt}”) can begin from it. No summary, no moral, "
                "nothing about what is to come, and do not begin the next beat.")
-    return "HOW THIS BEAT BEGINS AND ENDS:\n" + begin + "\n" + end
+    from src.ai import prompt_mends as pm                     # X.12: in the project's words
+    return pm.say(project, "HOW THIS BEAT BEGINS AND ENDS:\n" + begin + "\n" + end)
 
 
 _ABBR = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|St|Mt|Capt|Col|Gen|Lt|Sgt|Rev|Prof|Jr|Sr)|"
@@ -387,7 +388,7 @@ class Run:
                     part = keep_part(self.kept_in(k), private)
                     if part:
                         out.append(part)
-                out.append(seam_part(self.beats, group[-1]))
+                out.append(seam_part(self.beats, group[-1], self.project))
                 return out
             eng = draft_engine.Engine(self.project, self.chapter, self.session, llm=self.llm,
                                       tier=self.tier, local=self.local, piece="beat",
@@ -411,7 +412,8 @@ class Run:
                   "Write this last paragraph again so the beat ends on an action, a line of "
                   "dialogue or an image: no summary, no moral, nothing about what is to come. "
                   "Keep what happens in it. Write the paragraph only.")
-        new = eng._ask(prompt, "draft.revise", 0.5, max(400, len(last.split()) * 3)).strip()
+        from src.ai import prompt_mends as pm
+        new = eng._ask(prompt, pm.ending_job(), 0.5, max(400, len(last.split()) * 3)).strip()
         if new and not summary_ending(new) and len(new.split()) <= len(last.split()) * 2 + 40:
             paras[-1] = new
             return "\n\n".join(paras)

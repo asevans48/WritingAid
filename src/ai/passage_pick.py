@@ -99,22 +99,39 @@ def ask(llm: Any, text: str, message: str, project: Any = None) -> Optional[pr.R
 
     def clean(s: str) -> str:
         return privacy.redact(s, private) if private else s
-    prompt = (f"=== THE CHAPTER ===\n{clean(text)}\n\n=== THE WRITER SAYS ===\n"
-              f"{clean(message)}\n\nFIND:")
-    if not _fits(llm, prompt):
+    def prompt_of(chapter: str) -> str:
+        return (f"=== THE CHAPTER ===\n{chapter}\n\n=== THE WRITER SAYS ===\n"
+                f"{clean(message)}\n\nFIND:")
+    prompt = prompt_of(clean(text))
+    # X.9: a chapter too long for the model is read in pieces (before, it was
+    # never asked); a request that fits is sent as before
+    from src.ai import context_budget as cb, request_budget as rb
+    budget = rb.plan(llm, "passage pick", rb.Reply(tokens=REPLY))
+    if budget.fits(prompt, SYSTEM):
+        chapters = [clean(text)]
+    else:
+        fixed = cb.count_messages(llm, prompt_of(""), SYSTEM) + 8
+        chapters = cb.pieces(clean(text), max(cb.SPLIT_LEAST, budget.room - fixed), llm)
+    spans = []
+    for chapter in chapters[:MOST_PIECES]:
+        try:
+            reply = llm.generate_text(prompt_of(chapter), system_prompt=SYSTEM,
+                                      temperature=0.0, max_tokens=REPLY) or ""
+        except Exception as e:                              # noqa: BLE001
+            print(f"[passage pick] {e}")
+            return None
+        if reply.startswith("Error generating text:"):
+            return None
+        span = place(reply, text)
+        if span is not None and span not in spans:
+            spans.append(span)
+    if len(spans) != 1:                 # none, or two pieces each hold one: not sure
         return None
-    try:
-        reply = llm.generate_text(prompt, system_prompt=SYSTEM, temperature=0.0,
-                                  max_tokens=160) or ""
-    except Exception as e:                                  # noqa: BLE001
-        print(f"[passage pick] {e}")
-        return None
-    if reply.startswith("Error generating text:"):
-        return None
-    span = place(reply, text)
-    if span is None:
-        return None
-    return pr.at(text, span[0], span[1], "described")
+    return pr.at(text, spans[0][0], spans[0][1], "described")
+
+
+REPLY = 160               #: the quote asked for, in tokens
+MOST_PIECES = 12          #: X.9: a chapter is read in at most this many pieces
 
 
 def _overlaps(a: pr.Ref, b: pr.Ref) -> bool:

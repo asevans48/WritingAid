@@ -61,7 +61,7 @@ PLURAL = {"horror": "horror novels", "gothic": "gothic novels", "romance": "roma
           "western": "westerns", "frontier": "frontier novels", "fantasy": "fantasy novels",
           "adventure": "adventure novels", "literary": "literary novels"}
 
-SOURCE = ("public-domain books downloaded in the Training Studio (Project Gutenberg), "
+SOURCE = ("public-domain books downloaded in Dataset Curation (Project Gutenberg), "
           "measured with the app's own checks")
 
 # CONLIT (sentence length only). Its avg_sentence_length is tokens per sentence,

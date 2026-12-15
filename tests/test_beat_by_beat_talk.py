@@ -236,6 +236,8 @@ def test_a_summary_ending_is_mended_or_cut(tmp_path):
             if "THE LAST PARAGRAPH" in prompt:
                 self.prompts.append(prompt)
                 return "Riach set the lantern down and did not look at him."
+            if "Rewrite this one sentence" in prompt:      # X.12: sharpen has its own
+                return ""                                   # system; it changes nothing here
             return super().generate_text(prompt, system_prompt, **kw)
     p, ch = _project(tmp_path)
     run = bd.Run(p, ch, Summing(), tier="mid")

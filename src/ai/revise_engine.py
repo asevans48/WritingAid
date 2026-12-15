@@ -429,6 +429,7 @@ class Report:
     stopped: bool = False
     requests: int = 0
     word: str = "chapter"
+    fitted: List[str] = field(default_factory=list)   # X.9: left out to fit the model
 
     @property
     def changed(self) -> List[Done]:
@@ -461,6 +462,10 @@ class Report:
         if self.left:
             lines.append("Left for you: " + "; ".join(f"“{n.problem}” ({why})"
                                                       for n, why in self.left))
+        if self.fitted:
+            lines.append("To fit the model, some passages were revised with less around them: "
+                         + "; ".join(self.fitted) + ". A model with more room for Writing, in "
+                         "Settings ▸ Task Routing, is given all of it.")
         if self.voice_before is not None and self.voice_after is not None:
             vb, va = self.voice_before.distance, self.voice_after.distance
             if vb == vb and va == va:
@@ -500,6 +505,7 @@ class Engine:
         self.private = privacy.terms(project) if project is not None else []
         self.text = getattr(chapter, "content", "") or ""
         self._own = None
+        self.fitted: List[str] = []         # X.9: what was left out to fit the model
 
     # ── What a request holds ─────────────────────────────────────────
 
@@ -526,38 +532,76 @@ class Engine:
                                                               passage.end + 1500])]
         return far[:n]
 
-    def request(self, passage: Passage, version: int = 0) -> str:
-        from src.ai import draft_voice as dv
+    def want(self, passage: Passage) -> int:
+        """The reply a revision of ``passage`` needs (as before X.9)."""
+        return max(500, int(passage.words * 2.2)) + (120 if self.explain else 0)
+
+    def request(self, passage: Passage, version: int = 0, *, want: int = 0,
+                job: str = "revise.passage", more: Sequence[Any] = ()) -> str:
+        """The request for ``passage``, fitted to the model with its reply
+        first (X.9): the passage, the notes, the writer's own lines and the
+        format never cut; the text before keeps its end and the text after
+        its start; the plan what the app knows; the story so far (its end),
+        the chapter's own paragraphs and the voice the wider story. A request
+        that fits is the same text as before."""
+        from src.ai import context_budget as cb, request_budget as rb, request_fit
+        parts = self.request_parts(passage, version) + list(more)
+        from src.ai import revise_prompts
+        last = revise_prompts.format_part(job, self.explain)
+        if last:                                # X.12: the format once, last
+            parts = [p for p in parts if getattr(p, "name", "") != "format"] \
+                + [cb.Part("format", last)]
+        want = int(want or self.want(passage))
+        if self.llm is None:
+            return self._redact(request_fit.text_of(parts))
+        shaped = request_fit.shape(self.llm, "revise: chapter", rb.Reply(tokens=want), parts,
+                                   system=self._system(job), want=want)
+        if shaped.changed:
+            for words in shaped.left_out + ([shaped.read] if shaped.read else []):
+                if words not in self.fitted:
+                    self.fitted.append(words)
+        return self._redact(shaped.prompt)
+
+    def request_parts(self, passage: Passage, version: int = 0) -> List[Any]:
+        from src.ai import context_budget as cb, draft_voice as dv, prompt_mends as pm
         large = self.tier in ("large", "frontier")
         span = 3000 if large else 1200
         before = self.text[max(0, passage.start - span):passage.start]
         after = self.text[passage.end:passage.end + span]
-        parts = []
+        parts: List[Any] = []
         try:
             from src.ai import story_so_far
             so_far = story_so_far.up_to(self.project, self.chapter, 4000 if large else 1500)
         except Exception:                                   # noqa: BLE001
             so_far = ""
         if so_far:
-            parts.append("=== THE STORY SO FAR ===\n" + so_far)
+            head = "=== THE STORY SO FAR ===\n"
+            parts.append(cb.Part("story so far", head + so_far, cb.WIDER, "the story so far",
+                                 head=head, keep="end"))
         try:
             from src.ai import draft_brief
             plan_part = draft_brief._plan_part(self.chapter)
         except Exception:                                   # noqa: BLE001
             plan_part = ""
         if plan_part:
-            parts.append("=== THIS CHAPTER'S PLAN ===\n" + plan_part)
+            head = pm.say(self.project, "=== THIS CHAPTER'S PLAN ===\n")
+            parts.append(cb.Part("plan", head + plan_part, cb.KNOWN, "the chapter's plan",
+                                 head=head, keep="start"))
         own = self._this_chapters_own(passage)
         if own:
-            parts.append("=== THIS CHAPTER IN THE WRITER'S OWN WORDS (for the voice; never "
-                         "copy) ===\n" + "\n\n---\n\n".join(own))
+            head = pm.say(self.project, "=== THIS CHAPTER IN THE WRITER'S OWN WORDS (for the "
+                                        "voice; never copy) ===\n")
+            parts.append(cb.Part("own words", head + "\n\n---\n\n".join(own), cb.WIDER,
+                                 "the chapter's own paragraphs", head=head, keep="start"))
         try:
             vb = dv.voice_brief(self.project, self.chapter, self.tier,
                                 6000 if large else 2500, own=self.own(), skip=version)
         except Exception:                                   # noqa: BLE001
             vb = ""
         if vb:
-            parts.append("=== THE MANUSCRIPT'S VOICE ===\n" + vb)
+            head = pm.say(self.project, "=== THE MANUSCRIPT'S VOICE ===\n")
+            parts.append(cb.Part("voice", head + vb, cb.WIDER, "the voice and its passages",
+                                 head=head, keep="start"))
         notes = []
         for n in passage.notes:
             line = f"- {n.problem}"
@@ -571,33 +615,55 @@ class Engine:
         if self.own_lines:
             mine = [x for x in self.own_lines if _k(x) in _k(passage.text)]
             if mine:
-                parts.append("=== THE WRITER'S OWN LINES (keep word for word) ===\n" +
-                             "\n".join(mine))
-        parts.append("=== THE TEXT BEFORE (do not change; write so the passage reads on from "
-                     "it) ===\n" + before.strip())
-        parts.append("=== THE PASSAGE (revise this) ===\n" + passage.text.strip())
-        parts.append("=== THE TEXT AFTER (do not change; write so the passage reads into "
-                     "it) ===\n" + after.strip())
-        parts.append("=== THE NOTES ===\n" + "\n".join(notes))
-        parts.append("Reply with the revised passage, then its WHY line." if self.explain else
-                     "Reply with the revised passage only.")
-        return self._redact("\n\n".join(parts))
+                parts.append(cb.Part("own lines", "=== THE WRITER'S OWN LINES (keep word for "
+                                     "word) ===\n" + "\n".join(mine)))
+        head = ("=== THE TEXT BEFORE (do not change; write so the passage reads on from "
+                "it) ===\n")
+        parts.append(cb.Part("before", head + before.strip(), cb.KNOWN, "the text before",
+                             head=head, keep="end"))
+        parts.append(cb.Part("passage", "=== THE PASSAGE (revise this) ===\n"
+                             + passage.text.strip()))
+        head = ("=== THE TEXT AFTER (do not change; write so the passage reads into "
+                "it) ===\n")
+        parts.append(cb.Part("after", head + after.strip(), cb.KNOWN, "the text after",
+                             head=head, keep="start"))
+        parts.append(cb.Part("notes", "=== THE NOTES ===\n" + "\n".join(notes)))
+        parts.append(cb.Part("format", "Reply with the revised passage, then its WHY line."
+                             if self.explain else "Reply with the revised passage only."))
+        return parts
 
-    def _ask(self, prompt: str, job: str, temperature: float, want: int) -> str:
-        from src.ai import model_room, revise_prompts
-        from src.ai.output_sanitizer import strip_meta_tokens
-        system = revise_prompts.system(job, self.tier, self.project, task="revise")
-        if self.explain and job in ("revise.passage", "revise.mend"):
+    def _system(self, job: str) -> str:
+        from src.ai import prompt_mends as pm, revise_prompts
+        system = revise_prompts.system(job, self.tier, self.project, task="revise",
+                                       explain=self.explain)
+        if self.explain and job in ("revise.passage", "revise.mend") \
+                and not pm.on("format_last"):    # X.12: else the request's last line asks it
             from src.ai import change_reason
             system += "\n\n" + change_reason.ASK
+        return system
+
+    def _ask(self, prompt: str, job: str, temperature: float, want: int) -> str:
+        from src.ai import model_room
+        from src.ai.output_sanitizer import strip_meta_tokens
+        system = self._system(job)
         prompt = self._redact(prompt)
         self.prompts.append(prompt)
         self.requests += 1
         max_tokens = model_room.fit(self.llm, prompt, system, want)
         try:
             with model_room.writing_prose(self.llm):
-                raw = self.llm.generate_text(prompt, system_prompt=system,
-                                             temperature=temperature, max_tokens=max_tokens) or ""
+                from src.ai.sampling import controller as _tuned   # T.1 (c), T.5: a revision's numbers, only while the log is allowed; today's settings unless it has a gate entry
+                from src.ai.sampling import voice_goal as _vg   # T.6: a revision in the writer's voice is the voiced family
+                _task, _voice = _vg.voiced("revise", self.own()) \
+                    if job in ("revise.passage", "revise.mend") else (job, {})
+                with _tuned.writing(_task,
+                                    self.llm, project=self.project, temperature=temperature,
+                                    prompt=prompt, max_tokens=max_tokens,
+                                    original=getattr(self, "_passage_text", ""), **_voice) as _w:
+                    raw = self.llm.generate_text(prompt, system_prompt=system,
+                                                 temperature=_w.temperature,
+                                                 max_tokens=max_tokens) or ""
+                    _w.done(raw)
                 if model_room.cut(raw, model_room.finish_of(self.llm), max_tokens):
                     raw, rounds, _still = model_room.carry_on(
                         self.llm, prompt, system, raw, temperature=temperature,
@@ -671,10 +737,13 @@ class Engine:
         fixes = [f for f in v.fixes if f.kind != "rewrite" or "voice" not in f.text.lower()]
         if not fixes or v.cannot:
             return None
-        prompt = (self.request(passage) + "\n\n=== YOUR REVISION ===\n" + v.text +
-                  "\n\n=== WHAT THE CHECKS FOUND ===\n" + "\n".join("- " + str(f) for f in fixes))
-        text, reason = self._reason(self._ask(prompt, "revise.mend", 0.4,
-                                              max(400, len(v.text.split()) * 2)))
+        from src.ai import context_budget as cb
+        want = max(400, len(v.text.split()) * 2)
+        more = [cb.Part("revision", "=== YOUR REVISION ===\n" + v.text),
+                cb.Part("found", "=== WHAT THE CHECKS FOUND ===\n"
+                        + "\n".join("- " + str(f) for f in fixes))]
+        prompt = self.request(passage, want=want, job="revise.mend", more=more)
+        text, reason = self._reason(self._ask(prompt, "revise.mend", 0.4, want))
         if not text:
             return None
         mended = self.check(passage, text)
@@ -703,9 +772,10 @@ class Engine:
         if not ok:
             return Done(passage, passage.text, True, why)
         versions: List[Version] = []
-        want = max(500, int(passage.words * 2.2)) + (120 if self.explain else 0)
+        want = self.want(passage)
+        self._passage_text = passage.text                    # T.5: what a version's numbers are checked against
         for i in range(self.versions):
-            prompt = self.request(passage, i)
+            prompt = self.request(passage, i, want=want)
             text, reason = self._reason(self._ask(prompt, "revise.passage",
                                                   TEMPERATURES[i % len(TEMPERATURES)], want))
             if not text:
@@ -768,6 +838,7 @@ class Engine:
         rep.text = self._assemble(rep.done)
         self._joins(rep)
         rep.requests = self.requests
+        rep.fitted = list(self.fitted)
         try:
             own = flat(self.own().text)
             rep.voice_before = dv.measure(flat(self.text), own)
@@ -813,6 +884,8 @@ class Engine:
                       "\n\n=== THE TWO SENTENCES (rewrite only these) ===\n" + two +
                       "\n\n=== THE TEXT AFTER ===\n" + (d.new[b:] + after)[:1200] +
                       "\n\n=== WHAT READS BADLY ===\n" + "\n".join("- " + str(f) for f in bad))
+            from src.ai import prompt_mends as pm
+            prompt += pm.format_line("\n\nReply with the two sentences only.")
             new_two = self._ask(prompt, "revise.join", 0.4, 300)
             if new_two:
                 trial = d.new[:a] + new_two + d.new[b:]

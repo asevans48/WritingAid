@@ -58,13 +58,14 @@ def _editor(mw: Any) -> Any:
     return getattr(getattr(mw, "manuscript_editor", None), "current_chapter_editor", None)
 
 
-def _put(mw: Any, text: str, how: str) -> str:
+def _put(mw: Any, text: str, how: str, gen: str = "") -> str:
     ce = _editor(mw)
     chapter = getattr(ce, "chapter", None)
     if ce is None or chapter is None:
         return f"No {_word(mw)} is open, so nothing was put in."
     from src.ui import writer_insert
     writer_insert.insert(mw, ce, text, how)
+    from src.ui import reply_feedback; reply_feedback.signal(mw, "put_in", gen)   # T.1b, by name only
     where = {"insert_at_cursor": "at the cursor", "append_to_chapter": "at the end",
              "replace_chapter": "in place of its text"}[how]
     return (f"Put in {getattr(chapter, 'title', '') or 'the ' + _word(mw)}, {where}. The text "
@@ -85,10 +86,11 @@ def under(mw: Any, text: str, message: str = "") -> None:
         body = text or ""
         cut = model_room.cut(body, finish) if finish else (
             model_room.looks_cut(body) and bool(prose_of(body + ".")))
+        gen = str(getattr(worker, "generation_id", "") or "")   # T.1b: the reply's episode
         if cut:
             mode = getattr(mw, "_pending_mode", "") or "general"
             chat_confirm.choices(chat, "This reply was cut off at the model's limit.",
-                                 [("Go on", lambda: _go_on(mw, mode))])
+                                 [("Go on", lambda: _go_on(mw, mode, gen))])
         prose = prose_of(body if not cut else model_room.last_whole(body)[0] or body)
         ce = _editor(mw)
         chapter = getattr(ce, "chapter", None)
@@ -97,16 +99,17 @@ def under(mw: Any, text: str, message: str = "") -> None:
 
             def where() -> str:
                 chat_confirm.choices(chat, f"Where in {label}?", [
-                    ("At the cursor", lambda: _put(mw, prose, "insert_at_cursor")),
-                    ("At the end", lambda: _put(mw, prose, "append_to_chapter")),
-                    ("In place of the text", lambda: _put(mw, prose, "replace_chapter"))])
+                    ("At the cursor", lambda: _put(mw, prose, "insert_at_cursor", gen)),
+                    ("At the end", lambda: _put(mw, prose, "append_to_chapter", gen)),
+                    ("In place of the text", lambda: _put(mw, prose, "replace_chapter", gen))])
                 return ""
             chat_confirm.choices(chat, "", [(f"Put it in {label}…", where)])
     except Exception as e:                                  # noqa: BLE001
         print(f"[reply room] {e}")
 
 
-def _go_on(mw: Any, mode: str) -> str:
+def _go_on(mw: Any, mode: str, gen: str = "") -> str:
+    from src.ui import reply_feedback; reply_feedback.signal(mw, "go_on", gen)   # T.1b, by name only
     try:
         mw._handle_chat_message(GO_ON, mode)
     except Exception as e:                                  # noqa: BLE001

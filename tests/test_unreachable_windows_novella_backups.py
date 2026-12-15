@@ -182,10 +182,10 @@ def test_the_questions_say_what_undo_covers(app, tmp_path):
         "Undo, on the status bar for 30 seconds (until another message replaces it), puts the "
         "chapters back. " + UNTIL_SAVED + " After that you can still move the chapters back "
         "(right-click ▸ Move to).")
-    assert mt.undo_note(2, new=True).endswith("but the drafts stay with the new novella.")
+    assert mt.undo_note(2, new=True).endswith("but the drafts stay with the new subproject.")  # J.2
     p = _project(tmp_path)
     assert mt.turn_main_question(p, "Novella 1") == (
-        "Move the main manuscript's 3 chapter(s) and 1 draft(s) into a new novella "
+        "Move the main manuscript's 3 chapter(s) and 1 draft(s) into a new subproject "  # J.2
         "'Novella 1'?\n\nThe folders are moved, not copied, and the main manuscript will "
         "be empty afterwards. " + UNDO_WITH_DRAFTS)
     assert mt.NOTICE_MS == 30000                       # the 30 seconds the words promise
@@ -204,11 +204,11 @@ def test_turn_main_into_a_novella_moves_by_rename_with_its_drafts_and_undo(
     from src.ui import manuscript_tree as mt
     expected = mt.turn_main_question(p, "Novella 1")
     menu, actions = w.manuscript_tree.manuscript_menu(None)
-    act = next(a for a in actions if a.text() == "Turn main manuscript into a novella…")
+    act = next(a for a in actions if a.text() == "Turn main manuscript into a subproject…")  # J.2
     actions[act]()                                      # the same entry, the same place
     app.processEvents()
     question = [b for b in answer["boxes"] if b[0] == "question"]
-    assert question == [("question", "Turn into novella", expected)]
+    assert question == [("question", "Turn into subproject", expected)]  # J.2
     assert expected.endswith(UNDO_WITH_DRAFTS)
     sp = next(s for s in p.subprojects if s.name == "Novella 1")
     assert _ids(p, None) == [] and _ids(p, sp.id) == ["m1", "m2", "m3"]

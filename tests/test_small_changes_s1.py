@@ -114,7 +114,7 @@ def test_2_the_library_opens_its_log_on_download(app, db, monkeypatch):
     assert not dlg.log_box.isVisibleTo(dlg)
     dlg.log_heading.download_started()
     assert dlg.log_box.isVisibleTo(dlg)
-    src = (ROOT / "src/ui/training_tool_window.py").read_text()
+    src = (ROOT / "src/ui/dataset_curation_window.py").read_text()
     start = src.index("    def _download_checked(self):")
     body = src[start:src.index("\n    def ", start + 10)]
     assert "self.log_heading.download_started()" in body

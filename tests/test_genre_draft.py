@@ -26,6 +26,16 @@ def every_use_on(monkeypatch):
     monkeypatch.setattr(gc, "OFF", ())
 
 
+@pytest.fixture(autouse=True)
+def prompts_as_stored(monkeypatch):
+    """The stored copies are the requests before X.12, which moved the
+    format last and said each thing once (``test_x12_prompts`` proves
+    those changes): the genre's part is compared on the requests as they
+    were."""
+    from src.ai import prompt_mends
+    monkeypatch.setattr(prompt_mends, "OLD_WAY", True)
+
+
 
 @pytest.fixture(autouse=True)
 def none_of_mine(tmp_path, monkeypatch):
@@ -40,12 +50,26 @@ def _project(genre, purposes=()):
     return p
 
 
+_BEFORE_PART = re.compile(r"(=== HOW THE CHAPTER BEFORE ENDS ===\n)(.*?)(?=\n\n=== |\n\nBEAT \d|\Z)", re.S)
+
+
+def _cut_before(m):
+    """X.3 (finding B3): when the chapter before is cut to its share it now
+    keeps how it ends, not how it begins; a cut one is left out on both
+    sides (``test_request_budget`` proves the rest of the brief unchanged)."""
+    body = m.group(2)
+    if body.startswith("…") or body.endswith("…"):
+        return m.group(1) + "<cut to its share>"
+    return m.group(0)
+
+
 def _same(d):
     """The voice brief's "Your comparisons come from …" line needs WordNet,
     which a bare process with a scratch HOME (where the fixture was made)
     does not find and pytest does; it has nothing to do with genre, so it
     is left out on both sides."""
-    return {k: "\n".join(x for x in v.split("\n") if not x.startswith("Your comparisons"))
+    return {k: _BEFORE_PART.sub(_cut_before, "\n".join(
+        x for x in v.split("\n") if not x.startswith("Your comparisons")))
             for k, v in d.items()}
 
 

@@ -513,6 +513,11 @@ def length_note(project: Any, scope: Optional[str], goal: Any = None) -> str:
     if goal is None:
         from src.data.publishing_goal import publishing_goal
         goal = publishing_goal(project, scope)
+    with pk.as_manuscript(project, scope):      # J.2: that manuscript's kind, not the open one's
+        return _length_note(project, scope, goal)
+
+
+def _length_note(project: Any, scope: Optional[str], goal: Any) -> str:
     if not applies(project):
         return goal.length_note
     chapters = []

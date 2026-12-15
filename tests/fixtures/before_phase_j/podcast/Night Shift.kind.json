@@ -1,0 +1,26 @@
+{
+ "format_version": 1,
+ "series": {
+  "chapters": {
+   "c1": {
+    "status": "published",
+    "link": "https://example.com/night-shift/cold-case",
+    "date": "2026-11-20"
+   }
+  }
+ },
+ "pace": 160,
+ "targets": {
+  "minutes": {
+   "chapter": [
+    18,
+    25
+   ]
+  }
+ },
+ "chapter_videos": {
+  "c2": [
+   "scene_197d49a590"
+  ]
+ }
+}

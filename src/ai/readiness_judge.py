@@ -158,6 +158,28 @@ def parse(reply: str, count: int) -> Dict[int, Tuple[bool, str]]:
     return out
 
 
+PER_REPLY, PER_ITEM = 40, 24     # the reply asked: a little, and a line an item
+
+
+def rounds(llm: Any, stage: str, cands: List[Dict], context: str = "",
+           compact: bool = False) -> List[Tuple[int, List[Dict]]]:
+    """(first index, items) for each request (X.10): all in one when the
+    model's reply holds a line for each, as before; else as many a request
+    as its reply holds, so no verdict is cut off."""
+    try:
+        from src.ai import check_room
+        asked = PER_REPLY + PER_ITEM * len(cands)
+        got = check_room.held(llm, asked, build_prompt(stage, cands, context, compact), SYSTEM)
+    except Exception:                                       # noqa: BLE001
+        return [(0, cands)]
+    if not got or got >= asked:
+        return [(0, cands)]
+    most = max(4, (got - PER_REPLY) // PER_ITEM)
+    count = -(-len(cands) // most)
+    size = -(-len(cands) // count)                  # even rounds
+    return [(i, cands[i:i + size]) for i in range(0, len(cands), size)]
+
+
 def judge_stage(llm: Any, stage: str, stage_results, text: str, context: str = "",
                 compact: bool = False) -> int:
     """Judge one stage's candidates in place; returns how many were judged
@@ -165,16 +187,19 @@ def judge_stage(llm: Any, stage: str, stage_results, text: str, context: str = "
     cands = candidates(stage_results, text, MAX_ITEMS_COMPACT if compact else MAX_ITEMS)
     if not cands:
         return 0
-    try:
-        reply = llm.generate_text(build_prompt(stage, cands, context, compact), SYSTEM,
-                                  max_tokens=40 + 24 * len(cands), temperature=0.2)
-    except Exception as e:
-        print(f"[readiness] model judging failed ({stage}): {e}")
-        return 0
-    if (reply or "").startswith("Error generating text:"):
-        print(f"[readiness] model judging failed ({stage}): {reply[:160]}")
-        return 0
-    verdicts = parse(reply, len(cands))
+    verdicts: Dict[int, Tuple[bool, str]] = {}
+    for at, group in rounds(llm, stage, cands, context, compact):
+        try:
+            reply = llm.generate_text(build_prompt(stage, group, context, compact), SYSTEM,
+                                      max_tokens=PER_REPLY + PER_ITEM * len(group),
+                                      temperature=0.2)
+        except Exception as e:
+            print(f"[readiness] model judging failed ({stage}): {e}")
+            return 0
+        if (reply or "").startswith("Error generating text:"):
+            print(f"[readiness] model judging failed ({stage}): {reply[:160]}")
+            return 0
+        verdicts.update({at + n: v for n, v in parse(reply, len(group)).items()})
     if not verdicts:
         return 0
     fine = sum(1 for real, _ in verdicts.values() if not real)

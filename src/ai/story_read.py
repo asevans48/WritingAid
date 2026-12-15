@@ -165,8 +165,9 @@ def sections(project: Any, chapter: Any, text: str, book: Any = None,
         parts.append((PREVIOUS, "HOW THE PREVIOUS CHAPTER ENDED:\n…" + ending))
     title = getattr(chapter, "title", "") or "this chapter"
     parts.append((HERE, f"CHAPTER ({title}):\n{excerpt}"))
-    parts.append(("", RUBRIC))
-    parts.append(("",
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    parts.append(("", _kind(project, RUBRIC)))
+    parts.append(("", _kind(project,
         f"Answer with at most {MAX_FINDINGS} lines, one per problem, in exactly these forms, "
         "or the single word NONE. Copy quoted words exactly from the text above.\n"
         "CHARACTER | \"the words in the chapter, 5 to 25 of them\" | \"the earlier words, "
@@ -174,8 +175,8 @@ def sections(project: Any, chapter: Any, text: str, book: Any = None,
         "JUMP | TIME or CAUSE or CHARACTER | \"the words where the jump lands\" | what the "
         "text does not bridge, under 20 words\n"
         "CONTINUITY | \"the words in the chapter\" | \"the earlier words they "
-        "contradict\" | what differs, under 20 words"))
-    parts.append(("", FACTS_ASK))
+        "contradict\" | what differs, under 20 words")))
+    parts.append(("", _kind(project, FACTS_ASK)))
     return parts
 
 
@@ -322,6 +323,38 @@ def _large(llm: Any) -> bool:
         return False
 
 
+# ── Two jobs apart on a small model (X.13) ───────────────────────────
+
+#: The facts asked alone (the findings are asked first, in their own request).
+FACTS_ALONE_LEAD = "On separate lines, list"
+FINDINGS_TOKENS, FACTS_TOKENS = 1100, 600
+
+
+def apart() -> bool:
+    """A small model is asked for the findings and the facts in two requests
+    (``prompt_mends`` ``story_split``); mid and above in one, as before."""
+    from src.ai import prompt_mends
+    return prompt_mends.on("story_split")
+
+
+def _ask_apart(llm: Any, parts: List[tuple], system: str) -> str:
+    """The findings (the material, the rubric and their format), then the
+    facts (the material and the facts' format alone); the two replies
+    joined for :func:`parse`. A failed facts request leaves the findings."""
+    facts_ask = parts[-1][1]
+    material = [t for src, t in parts[:-1] if src]
+    findings = "\n\n".join(t for _, t in parts[:-1])
+    first = llm.generate_text(findings, system, max_tokens=FINDINGS_TOKENS, temperature=0.2) or ""
+    if first.startswith("Error generating text:"):
+        return first
+    alone = facts_ask.replace("Then, on separate lines, list", FACTS_ALONE_LEAD, 1)
+    second = llm.generate_text("\n\n".join(material + [alone]), system,
+                               max_tokens=FACTS_TOKENS, temperature=0.2) or ""
+    if second.startswith("Error generating text:"):
+        second = ""
+    return first.rstrip() + "\n" + second
+
+
 def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = None,
                  compact: bool = False, ledger: Optional[List[Dict[str, Any]]] = None,
                  other: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
@@ -343,7 +376,12 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = No
     else:
         parts = sections(project, chapter, text, book, compact, ledger, other)
     prompt = "\n\n".join(t for _, t in parts)
-    reply = llm.generate_text(prompt, SYSTEM, max_tokens=1100, temperature=0.2) or ""
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    system = _kind(project, SYSTEM)
+    if compact and apart():
+        reply = _ask_apart(llm, parts, system)       # X.13: a small model, two jobs apart
+    else:
+        reply = llm.generate_text(prompt, system, max_tokens=1100, temperature=0.2) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     try:

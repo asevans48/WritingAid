@@ -271,8 +271,9 @@ def judge_notes(llm: Any, paragraphs: Dict[int, str], notes: List[Note],
         cached = _JUDGE_CACHE.get(key)
     if cached is None:
         try:
+            from src.ai import companion_fit   # X.11: the reply planned
             reply = llm.generate_text(judge_prompt(paragraphs, notes, context), JUDGE_SYSTEM,
-                                      max_tokens=240, temperature=0.2)
+                                      max_tokens=companion_fit.judge_reply(llm), temperature=0.2)
         except Exception as e:
             print(f"[companion] judge failed: {e}")
             return notes
@@ -380,13 +381,19 @@ def parse_reader(reply: str) -> ReaderReport:
 
 
 def reader_pass(llm: Any, project: Any, chapter: Any, text: str, compact: bool = False) -> ReaderReport:
-    limit = 14000 if compact else 40000
-    body = text if len(text) <= limit else text[:limit // 2] + "\n[…]\n" + text[-limit // 2:]
     from src.ai.story_memory import prompt_block
-    reply = llm.generate_text(reader_prompt(body, getattr(chapter, "title", ""),
-                                            prompt_block(project, text, limit=5)),
-                              READER_SYSTEM, max_tokens=700, temperature=0.4)
+    from src.ai import check_room, companion_fit   # X.11: the chapter whole when it fits, said when not
+    prompt, max_tokens, read = companion_fit.reader_request(
+        llm, text, getattr(chapter, "title", ""), prompt_block(project, text, limit=5), compact,
+        READER_SYSTEM)
+    asked = check_room.ask(llm, prompt, READER_SYSTEM, max_tokens, temperature=0.4)
+    reply = asked.text
+    if asked.cut and "\n" in reply.strip():           # a cut last line is not a whole one
+        reply = reply.strip().rsplit("\n", 1)[0]
     report = parse_reader(reply)
+    line = companion_fit.reader_line(llm, read, asked, prompt, READER_SYSTEM)
+    if line:
+        report.overall = check_room.with_line(report.overall, line).strip()
     # Quotes the model invented can't be jumped to; keep the note, drop the quote.
     report.dips = [(q if q and q.lower() in text.lower() else "", w) for q, w in report.dips]
     report.hooks = [(q if q and q.lower() in text.lower() else "", w) for q, w in report.hooks]

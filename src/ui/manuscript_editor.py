@@ -829,7 +829,10 @@ class ChapterEditor(QWidget):
             question = (
                 getattr(self, '_planner_pending_question', '')
                 or '').strip()
-            if (mw is not None
+            from src.ai import retrieval
+            if mw is not None and getattr(mw, '_rag_initialized', False) and question and not retrieval.OLD_WAY:
+                from src.ai.retrieval import sites; sites.planner(mw, question, context)   # X.4: the four searches as one
+            elif (mw is not None
                     and getattr(mw, '_rag_initialized', False)
                     and question
                     and hasattr(mw, '_rag_top_chunks_per_type')):
@@ -973,9 +976,10 @@ class ChapterEditor(QWidget):
                 # widget's own continuation loop catches anything
                 # that still cuts off, but starting wider means
                 # most replies land complete in one round.
+                from src.ai import chat_parts   # X.11: 4,000 as before when it fits, else what the reply needs
                 return plot_override.generate_text(
                     prompt, "",
-                    max_tokens=4000, temperature=0.7,
+                    max_tokens=chat_parts.planner_reply(plot_override, prompt), temperature=0.7,
                     continue_if_truncated=True)
             except Exception as e:
                 print(f"⚠️  Plot-task model failed: {e}; falling back")
@@ -2916,6 +2920,12 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         self._update_word_count()
 
 
+def _subproject_words():
+    """J.2: the words for a subproject (``src/ui/subproject_words.py``)."""
+    from src.ui import subproject_words
+    return subproject_words
+
+
 class ManuscriptEditor(QWidget):
     """Main manuscript editor with chapter navigation."""
 
@@ -4253,7 +4263,8 @@ class ManuscriptEditor(QWidget):
             QMessageBox.warning(self, "No Project",
                                 "Please create or load a project first.")
             return
-        named = self._ask_novella_name_and_description("New Novella", offer_kind=True)
+        from src.ui import subproject_words as sw        # J.2: "subproject", in one place
+        named = self._ask_novella_name_and_description(sw.NEW_TITLE, offer_kind=True)
         if named is None:
             return
         name, description = named
@@ -4270,13 +4281,13 @@ class ManuscriptEditor(QWidget):
             box.setText(
                 f"<b>Move the main manuscript's {len(main.chapters)} chapter(s) "
                 f"into '{name}'?</b>")
-            box.setInformativeText(
+            box.setInformativeText(sw.say(
                 "Move: every chapter — prose, revisions, plans, notes and "
                 f"annotations — plus {n_drafts} draft(s) moves to the new "
                 "novella's tab, and the main tab starts empty.\n\n"
                 "Keep: the chapters stay in the main tab and the novella "
                 "starts empty.\n\nWorldbuilding, characters and plot planning "
-                "are shared either way.")
+                "are shared either way.", self.project))   # J.2
             from src.ui import manuscript_tree
             box.setInformativeText(box.informativeText() + "\n\nIf you move them: "
                                    + manuscript_tree.undo_note(n_drafts, name, new=True))
@@ -4315,8 +4326,8 @@ class ManuscriptEditor(QWidget):
         existing.add((self.project.get_main_manuscript().title or "").lower())
         name = default or self.project.next_subproject_name()
         while True:
-            label = ("Name the novella. It gets its own chapters; worldbuilding,\n"
-                     "characters and plot planning are shared with the project.")
+            from src.ui import subproject_words as sw    # J.2
+            label = sw.say(sw.NAME_LABEL, self.project)
             if offer_kind:
                 from src.ui import manuscript_kind_ui
                 name, ok = manuscript_kind_ui.ask_name(self, title, label, name)
@@ -4349,14 +4360,14 @@ class ManuscriptEditor(QWidget):
             notify.empty(self, "Nothing to Move",
                                     "The main manuscript has no chapters.")
             return False
-        named = self._ask_novella_name_and_description(
-            "Turn Main Manuscript into a Novella")
+        from src.ui import subproject_words as sw        # J.2
+        named = self._ask_novella_name_and_description(sw.TURN_MAIN_TITLE)
         if named is None:
             return False
         name, description = named
         from src.ui import manuscript_tree
         reply = QMessageBox.question(
-            self, "Turn into novella", manuscript_tree.turn_main_question(self.project, name),
+            self, sw.TURN_INTO, manuscript_tree.turn_main_question(self.project, name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No)
         if reply != QMessageBox.StandardButton.Yes:
@@ -4434,7 +4445,7 @@ class ManuscriptEditor(QWidget):
         if sp is None:
             return
         text, ok = QInputDialog.getMultiLineText(
-            self, "Novella Description", f"Description of '{sp.name}':",
+            self, _subproject_words().DESCRIPTION_TITLE, f"Description of '{sp.name}':",  # J.2
             sp.description)
         if ok and text.strip() != sp.description:
             sp.description = text.strip()
@@ -4451,10 +4462,11 @@ class ManuscriptEditor(QWidget):
         from src.ui import adapted_from_ui; dropped = [c.id for c in sp.manuscript.chapters]  # G.19
         from PyQt6.QtWidgets import QDialogButtonBox
         dlg = QDialog(self)
-        dlg.setWindowTitle("Drop Novella")
+        from src.ui import subproject_words as sw        # J.2
+        dlg.setWindowTitle(sw.DROP_TITLE)
         v = QVBoxLayout(dlg)
         v.addWidget(QLabel(
-            f"<b>Drop the novella '{sp.name}' and its content?</b><br><br>"
+            f"<b>Drop the subproject '{sp.name}' and its content?</b><br><br>"
             f"This removes its {n_ch} chapter(s) and {n_drafts} draft(s) from "
             f"the project. Shared worldbuilding, characters and plot planning "
             f"are not affected.<br><br>By default its files are moved to "
@@ -4465,7 +4477,7 @@ class ManuscriptEditor(QWidget):
         v.addWidget(erase_cb)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
                               | QDialogButtonBox.StandardButton.Cancel)
-        bb.button(QDialogButtonBox.StandardButton.Ok).setText("Drop Novella")
+        bb.button(QDialogButtonBox.StandardButton.Ok).setText(sw.DROP_TITLE)
         bb.accepted.connect(dlg.accept)
         bb.rejected.connect(dlg.reject)
         v.addWidget(bb)
@@ -4481,7 +4493,7 @@ class ManuscriptEditor(QWidget):
                 project_file=self.project.project_path or None)
         except Exception as e:
             QMessageBox.critical(self, "Drop Failed",
-                                 f"Could not remove the novella's files:\n{e}")
+                                 f"Could not remove the subproject's files:\n{e}")
             return
         for cid in dropped: adapted_from_ui.forget_deleted(self.project, cid)  # G.19: as Delete
         self._last_chapter_by_scope.pop(sp_id, None)
@@ -4495,16 +4507,15 @@ class ManuscriptEditor(QWidget):
         if not self.project.subprojects and main.chapters:
             from src.ui import manuscript_tree
             reply = QMessageBox.question(
-                self, "Turn into novella?",
+                self, sw.TURN_INTO + "?", sw.say(
                 f"There are no novellas now. Turn the main manuscript's "
                 f"{len(main.chapters)} chapter(s) into a novella?\n\n"
                 + manuscript_tree.undo_note(len(self.project.drafts_for_scope(None)),
-                                            new=True),
+                                            new=True), self.project),   # J.2
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No)
             if reply == QMessageBox.StandardButton.Yes:
-                named = self._ask_novella_name_and_description(
-                    "Turn Main Manuscript into a Novella")
+                named = self._ask_novella_name_and_description(sw.TURN_MAIN_TITLE)
                 if named is not None:
                     self._create_novella_from_main(*named)
 
@@ -5124,13 +5135,18 @@ class SimilaritySearchDialog(QDialog):
 
     def _run_search(self):
         """Run the similarity search."""
+        from src.ai.retrieval import marks; marks.searched(self.project)   # X.5: a quiet signal when it follows a chat reply
         try:
             from src.ai.enhanced_rag import EnhancedRAGSystem
             from src.ai.semantic_search import SearchMethod
 
             # Initialize RAG system
-            self.rag_system = EnhancedRAGSystem(self.project)
-            self.rag_system.rebuild_index()
+            from src.ai import retrieval
+            if not retrieval.OLD_WAY:
+                self.rag_system = retrieval.index.for_screen(self.project)   # X.4: the project's one index
+            else:
+                self.rag_system = EnhancedRAGSystem(self.project)
+                self.rag_system.rebuild_index()
 
             # Find similar content
             results = self.rag_system.find_similar(
@@ -5323,8 +5339,12 @@ class AdvancedSearchDialog(QDialog):
         try:
             from src.ai.enhanced_rag import EnhancedRAGSystem
 
-            self.rag_system = EnhancedRAGSystem(self.project)
-            self.rag_system.rebuild_index()
+            from src.ai import retrieval
+            if not retrieval.OLD_WAY:
+                self.rag_system = retrieval.index.for_screen(self.project)   # X.4: the project's one index
+            else:
+                self.rag_system = EnhancedRAGSystem(self.project)
+                self.rag_system.rebuild_index()
 
             # Show stats
             stats = self.rag_system.get_stats()
@@ -5341,6 +5361,7 @@ class AdvancedSearchDialog(QDialog):
         query = self.search_input.toPlainText().strip()
         if not query:
             return
+        from src.ai.retrieval import marks; marks.searched(self.project)   # X.5: a quiet signal when it follows a chat reply
 
         if not self.rag_system:
             self.results_text.setPlainText("Search system not initialized.")

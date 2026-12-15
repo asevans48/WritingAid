@@ -130,10 +130,11 @@ def test_old_settings_and_layout_open_cleanly_in_the_main_window(app, main_windo
     from test_project_compat import _v1_project_dir
     from src.ui import screen_groups as sg, ui_kit
     win, old, boxes = main_window
-    # Five groups, whatever was stored; Story opens on the screen last used.
-    assert win.tab_widget.count() == 5
-    assert [sg._plain_name(win.tab_widget.tabText(i)) for i in range(5)] == \
-        ["Write", "Story", "Revise", "Publish", "Studio"]
+    # The groups, whatever was stored (two lines since decision 37).
+    assert win.tab_widget.count() == 9
+    assert [sg._plain_name(win.tab_widget.tabText(i)) for i in range(9)] == \
+        ["Write", "Plot", "Revise", "Publish", "Studio",
+         "Characters", "World", "Prose Profile", "Visuals"]
     sg.show(win, win.story_planning_widget)
     win.screen_groups.detach(win.screen_groups.screens["plot"])        # its old place
     assert win.story_planning_widget.window() is win.screen_groups.screens["plot"].window
@@ -264,7 +265,7 @@ def test_the_entry_is_where_it_was_and_calls_the_same_method(app, tmp_path, answ
     fall = p.subprojects[0].id
     menu, actions = w.manuscript_tree.manuscript_menu(fall)
     texts = [a.text() for a in menu.actions() if not a.isSeparator()]
-    assert "Move main chapters into this novella (3)…" in texts
+    assert "Move main chapters into this subproject (3)…" in texts   # J.2
     called = []
     monkeypatch.setattr(w, "_move_main_into_existing", lambda s: called.append(s))
     act = next(a for a in actions if a.text().startswith("Move main chapters"))

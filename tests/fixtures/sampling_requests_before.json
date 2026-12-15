@@ -1,0 +1,23 @@
+{
+ "server": [
+  "{\"messages\": [{\"role\": \"system\", \"content\": \"You help a writer.\"}, {\"role\": \"user\", \"content\": \"Earlier.\"}, {\"role\": \"assistant\", \"content\": \"Yes.\"}, {\"role\": \"user\", \"content\": \"Tell me about Odile.\"}], \"max_tokens\": 300, \"temperature\": 0.7, \"stream\": false, \"model\": \"fast\"}",
+  "{\"messages\": [{\"role\": \"system\", \"content\": \"You help a writer.\"}, {\"role\": \"user\", \"content\": \"Tell me about Odile.\"}], \"max_tokens\": 300, \"temperature\": 0.7, \"stream\": false, \"model\": \"fast\", \"top_p\": 0.95, \"min_p\": 0.05}",
+  "{\"messages\": [{\"role\": \"user\", \"content\": \"Tell me about Odile.\"}], \"max_tokens\": 300, \"temperature\": 0.7, \"stream\": false, \"model\": \"fast\", \"chat_template_kwargs\": {\"enable_thinking\": false}}",
+  "{\"messages\": [{\"role\": \"user\", \"content\": \"Tell me about Odile.\"}], \"max_tokens\": 300, \"temperature\": 0.7, \"stream\": false, \"model\": \"fast\"}"
+ ],
+ "mlx": [
+  {
+   "generate": {
+    "prompt": "PROMPT",
+    "max_tokens": 20,
+    "sampler": [
+     "sampler",
+     {
+      "temp": 0.8
+     }
+    ],
+    "verbose": false
+   }
+  }
+ ]
+}

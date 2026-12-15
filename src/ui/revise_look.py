@@ -621,14 +621,14 @@ def setup_columns(section: Any, groups: List[Any]) -> None:
 
 
 def prose_page(widget: Any, header: Any, description: Any) -> None:
-    """Prose Profile as the mock (Nocturne, N.8b): "Revise / Prose Profile"
+    """Prose Profile as the mock (Nocturne, N.8b): "Project / Prose Profile"
     over the title; Project Targets (tone, style, voice, genre, notes) at
     the left, about 58%; at the right a card with the Kind, Checks, Length
     and Voice rows, and under it "This chapter" when a chapter is open;
     stacked under 1200 px. Every row and field is the one it was."""
     if not _on():
         return
-    heading(header, description, crumb="Revise / Prose Profile")
+    heading(header, description, crumb="Project / Prose Profile")
     try:
         from PyQt6.QtWidgets import QVBoxLayout
         from src.ui.ui_kit import card

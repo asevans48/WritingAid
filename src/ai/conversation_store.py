@@ -74,6 +74,10 @@ class ConversationMetadata(BaseModel):
     # Additional context tags
     tags: List[str] = Field(default_factory=list)
 
+    # X.5: the chat reply's record of what it was given (an id only; the
+    # record itself names no item and holds no text)
+    found_record: Optional[str] = None
+
 
 class RatedConversation(BaseModel):
     """A complete conversation with rating and metadata for fine-tuning."""

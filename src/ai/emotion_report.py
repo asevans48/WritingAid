@@ -177,15 +177,75 @@ def model_arc(llm: Any, project: Any, chapter: Any, text: str) -> Dict[str, Any]
     compact = ct.is_compact(llm)
     chosen = cp.arc_characters(chars, _pov(chapter), compact)
     names = [c.name for c in chosen]
-    system, user = cp.arc_prompt(cp.cards(chosen, compact), ct.known(project, chapter, names),
-                                 [text[a:b] for a, b in scenes], compact)
-    reply = _ask(llm, system, user)
-    got = cp.parse_arc(reply, text, scenes, names, compact)
+    cards, known = cp.cards(chosen, compact), ct.known(project, chapter, names)
+    bodies = [text[a:b] for a, b in scenes]
+    if OLD_WAY:
+        system, user = cp.arc_prompt(cards, known, bodies, compact)
+        reply, read, line = _ask(llm, system, user), "", ""
+    else:
+        system, user, read = _fitted(llm, cards, known, bodies, compact)
+        from src.ai import check_room
+        p = cp.PROMPTS["arc"]
+        asked = check_room.ask(llm, user, system, p.max_tokens, temperature=p.temperature,
+                               task_type="character_arc")
+        reply, line = asked.text, asked.line
+        if asked.cut and "\n" in reply.strip():   # a cut last line is not a whole one
+            reply = reply.strip().rsplit("\n", 1)[0]
+    try:
+        got = cp.parse_arc(reply, text, scenes, names, compact)
+    except cp.Unreadable as e:
+        from src.ai import check_room
+        raise cp.Unreadable(check_room.with_line(
+            str(e), check_room.read_line(read),
+            line or check_room.reply_line(llm, cp.PROMPTS["arc"].max_tokens, user,
+                                          system))) from e
     res = _result(ct.MODEL, project, chapter, text, scenes, model=ct.model_name(llm),
                   items=got["beats"], issues=got["issues"], dropped=got["dropped"],
                   compact=compact)
+    if read:
+        res["read"] = read
+    if line:
+        res["cut"] = line
     res["_call"] = (system, user, reply)
     return res
+
+
+#: X2: the request before X.10 (every scene whole; refused by a small model).
+OLD_WAY = False
+
+
+def _keep_ends(body: str, n: int) -> str:
+    """A scene's opening two thirds and close third of ``n`` words."""
+    words = (body or "").split()
+    if len(words) <= n:
+        return " ".join(words)
+    head = max(1, (n * 2) // 3)
+    return " ".join(words[:head]) + " … " + " ".join(words[-(n - head):]) if n > head else \
+        " ".join(words[:head]) + " …"
+
+
+def _fitted(llm: Any, cards: str, known: str, bodies: List[str], compact: bool):
+    """(system, user, what was read) for the arc, fitted to the model (X.10,
+    B12): when the chapter does not fit, every scene keeps its opening and
+    its close, so each scene still has its beats; a request that fits is
+    sent as before."""
+    from src.ai import context_budget
+    whole = max((len(b.split()) for b in bodies), default=0)
+    longest = min(whole, cp.ARC_SCENE_WORDS) if compact else whole
+    system = cp.arc_prompt(cards, known, bodies, compact)[0]
+    p = cp.PROMPTS["arc"]
+    user, cap = context_budget.shrink_size(
+        llm, lambda n: cp.arc_prompt(cards, known, [_keep_ends(b, n) if n < longest else b
+                                                    for b in bodies], compact)[1],
+        system, longest, p.max_tokens, least=60)
+    read = ""
+    cap = min(cap, longest)
+    if cap < whole:                      # the compact form's 600 words a scene, too
+        total = sum(len(b.split()) for b in bodies)
+        sent = sum(min(len(b.split()), cap) for b in bodies)
+        read = (f"read each scene's opening and close, {sent:,} of the text's "
+                f"{total:,} words")
+    return system, user, read
 
 
 def character_llm(llm: Any) -> Any:
@@ -323,6 +383,10 @@ def fill(section: ReportSection, project: Any, res: Dict[str, Any]) -> None:
             lines.append(f"- {it['name']}, scene {it['scene']}: {_q(it['quote'])} "
                          f"(the word “{it['word']}”)")
             section.findings.append(told_text(it))
+    if res.get("read") or res.get("cut"):          # X.10: what the model was given
+        from src.ai import check_room
+        lines += ["", "_" + " ".join(x for x in (check_room.read_line(res.get("read", "")),
+                                                 res.get("cut", "")) if x) + "_"]
     section.narrative = "\n".join(lines).strip()
     _summarise(section, res, order, beats, short)
 

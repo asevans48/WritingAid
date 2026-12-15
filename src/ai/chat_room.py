@@ -104,6 +104,11 @@ def reading_block(llm: Any, reply_tokens: int = 0) -> str:
     room, known = room_tokens(llm, reply_tokens)
     words = (room * 3 // 4) if known and room else BASE_ROOM * 3 // 4
     part_words = part_chars(llm, reply_tokens) // 6
+    from src.ai.chat_short import say            # X.13: the kind's words (never the tags' names)
+    return say(None, _reading_block(words, part_words))
+
+
+def _reading_block(words: int, part_words: int) -> str:
     return f"""=== READING TOOLS: the whole manuscript ===
 <manuscript_map>{{}}</manuscript_map>
   → Every chapter in order: number, title, words, point of view, one line on it. Start here for any question about more than one chapter.

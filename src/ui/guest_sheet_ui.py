@@ -267,7 +267,7 @@ class GuestSheetPart(QWidget):
         row = QHBoxLayout()
         self.guests_btn = QToolButton()
         self.guests_btn.setText("Guests ▾")
-        self.guests_btn.setToolTip("Guests: choose who is on, from Story ▸ People or "
+        self.guests_btn.setToolTip("Guests: choose who is on, from People or "
                                    "Characters")
         self.guests_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         ui_kit.plain(self.guests_btn, size=12, pad="4px 10px")
@@ -309,7 +309,7 @@ class GuestSheetPart(QWidget):
             shown = [l for l in sheet.preamble if l.strip()]
             if not sheet.guests:
                 shown = shown or [f"No guest chosen yet: choose them with Guests ▾, from "
-                                  f"Story ▸ {gs.people_word(project)}."]
+                                  f"{gs.people_word(project)}."]
             self.empty.setText("\n".join(shown))
             self.empty.setVisible(bool(shown))
         finally:
@@ -344,7 +344,7 @@ class GuestSheetPart(QWidget):
         everyone = gs.people(project) if project is not None else []
         on = set(gs._key(n) for n in self.sheet().names())
         if not everyone:
-            a = self.guests_menu.addAction(f"No one in Story ▸ {gs.people_word(project)} yet")
+            a = self.guests_menu.addAction(f"No one in {gs.people_word(project)} yet")
             a.setEnabled(False)
             return
         for c in everyone:

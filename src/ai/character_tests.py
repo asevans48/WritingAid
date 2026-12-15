@@ -700,13 +700,22 @@ def model_test(llm: Any, project: Any, character: Any, chapter: Any = None,
                emotion: str = "", situation: str = "") -> Dict[str, Any]:
     """Prompt 3: three lines in their voice (the model's, never the book's)."""
     compact = is_compact(llm)
-    lines = their_lines(project, character.name,
-                        n=cp.LINES_COMPACT if compact else cp.LINES_FULL)
-    prof = profiles(project).get(character.name)
     said = cp.situation_line(emotion, situation)
-    system, user = cp.test_prompt(character.name, cp.card(character, compact), lines,
-                                  voice_reading(prof), known(project, chapter, [character.name]),
-                                  said, compact)
+    from src.ai import prompt_mends as pm
+    if pm.on("voice_tests"):                     # X.13b: on the voice block
+        from src.ai import voice_block as vb
+        scope, point = vb.point_of(project, chapter)
+        block = vb.build(project, character, scope=scope, point=point, about=said,
+                         compact=compact)
+        system, user = vb.test_prompt(character, block, known(project, chapter,
+                                                              [character.name]), said, compact)
+    else:
+        lines = their_lines(project, character.name,
+                            n=cp.LINES_COMPACT if compact else cp.LINES_FULL)
+        prof = profiles(project).get(character.name)
+        system, user = cp.test_prompt(character.name, cp.card(character, compact), lines,
+                                      voice_reading(prof),
+                                      known(project, chapter, [character.name]), said, compact)
     got = cp.parse_test(_ask(llm, TEST, system, user))
     about = f"{character.name}: {cp.emotion_of(emotion) if emotion and not situation else 'a situation'}"
     return result(TEST, MODEL, None, chapter, model=model_name(llm),

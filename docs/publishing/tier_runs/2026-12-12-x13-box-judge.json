@@ -1,0 +1,96 @@
+{
+ "part": "judge",
+ "switches": [
+  "judge_example"
+ ],
+ "size": "standard",
+ "before": [
+  55.0,
+  50.0,
+  50.0
+ ],
+ "after": [
+  49.0,
+  47.0,
+  47.0
+ ],
+ "noise": 5.0,
+ "falls": [],
+ "verdict": "no worse",
+ "rows": [
+  {
+   "format": true,
+   "rules": 55,
+   "read": 71,
+   "items": 71,
+   "score": 55,
+   "reply": "",
+   "id": "style",
+   "after": false,
+   "repeat": 0,
+   "seconds": 108.4
+  },
+  {
+   "format": true,
+   "rules": 49,
+   "read": 71,
+   "items": 71,
+   "score": 49,
+   "reply": "",
+   "id": "style",
+   "after": true,
+   "repeat": 0,
+   "seconds": 112.7
+  },
+  {
+   "format": true,
+   "rules": 50,
+   "read": 71,
+   "items": 71,
+   "score": 50,
+   "reply": "",
+   "id": "style",
+   "after": false,
+   "repeat": 1,
+   "seconds": 113.3
+  },
+  {
+   "format": true,
+   "rules": 47,
+   "read": 71,
+   "items": 71,
+   "score": 47,
+   "reply": "",
+   "id": "style",
+   "after": true,
+   "repeat": 1,
+   "seconds": 114.4
+  },
+  {
+   "format": true,
+   "rules": 50,
+   "read": 71,
+   "items": 71,
+   "score": 50,
+   "reply": "",
+   "id": "style",
+   "after": false,
+   "repeat": 2,
+   "seconds": 111.1
+  },
+  {
+   "format": true,
+   "rules": 47,
+   "read": 71,
+   "items": 71,
+   "score": 47,
+   "reply": "",
+   "id": "style",
+   "after": true,
+   "repeat": 2,
+   "seconds": 113.3
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 14:48"
+}

@@ -450,18 +450,33 @@ def _instructions(own_text: str) -> List[str]:
     return lines
 
 
-def _speech(project: Any, people: Sequence[str], own_text: str) -> List[str]:
+def _speech(project: Any, people: Sequence[str], own_text: str, about: str = "") -> List[str]:
+    from src.ai import prompt_mends as pm
+    chosen = None
+    if pm.on("voice_speech") and people:         # X.13b (V6): the most characteristic
+        try:
+            from src.ai import voice_block as vb
+            chosen = vb.speaker_lines(project, people, own_text, about)
+        except Exception:
+            chosen = None
     out = []
     try:
         from src.ai.dialogue_craft import lines_by_speaker
-        said = lines_by_speaker(own_text, tuple(people)) if people else {}
+        names = tuple(people)
+        if pm.on("speech_names") and people:      # X.13b: attributed against every name
+            names = tuple(c.name for c in getattr(project, "characters", []) or []
+                          if getattr(c, "name", "")) + tuple(
+                p for p in people if p not in {c.name for c in
+                                               getattr(project, "characters", []) or []})
+        said = lines_by_speaker(own_text, names) if people and chosen is None else {}
     except Exception:
         said = {}
     for name in people:
         rec = next((c for c in getattr(project, "characters", []) or []
                     if _s(c.name).lower() == _s(name).lower()), None)
         style = _s(getattr(rec, "speaking_style", "")) if rec is not None else ""
-        lines = [q for q in said.get(name, []) if 3 <= _count(q) <= 30][:2]
+        lines = chosen.get(name, []) if chosen is not None else \
+            [q for q in said.get(name, []) if 3 <= _count(q) <= 30][:2]
         if style or lines:
             bit = f"{name}: " + (style or "")
             if lines:
@@ -482,15 +497,17 @@ def voice_brief(project: Any, chapter: Any, tier: str = "mid", room: int = 6000,
     from src.data import prose_extras as px
     own = own if own is not None else own_before(project, chapter)
     own_text = own.text
+    from src.ai import prompt_mends as pm
     parts: List[Tuple[str, str]] = []
     inst = _instructions(own_text)
     if inst:
-        parts.append(("THE WRITER'S VOICE (measured from their own chapters)",
+        parts.append((pm.say(project, "THE WRITER'S VOICE (measured from their own chapters)"),
                       "\n".join("- " + x for x in inst)))
     person, tense = person_and_tense(own_text[-20000:])
     if person or tense:
-        parts.append(("PERSON AND TENSE", f"Write in the {person or 'same'} person, "
-                                          f"{tense or 'same'} tense, as the chapters before."))
+        parts.append(("PERSON AND TENSE", pm.say(project, f"Write in the {person or 'same'} "
+                                                          f"person, {tense or 'same'} tense, as "
+                                                          "the chapters before.")))
     pp = getattr(project, "prose_profile", None)
     prof = []
     if pp is not None:
@@ -499,7 +516,7 @@ def voice_brief(project: Any, chapter: Any, tier: str = "mid", room: int = 6000,
             if v:
                 prof.append(f"{k.capitalize()}: {v}")
         rules = px.rules(pp)
-        if rules:
+        if rules and not pm.on("said_once"):   # X.12: the house rules carry the list
             prof.append("Never write: " + "; ".join(rules))
         notes = _s(getattr(pp, "notes", ""))
         if notes:
@@ -521,7 +538,7 @@ def voice_brief(project: Any, chapter: Any, tier: str = "mid", room: int = 6000,
     short = lex.short()
     if short:
         parts.append(("WHAT IS DISTINCTIVE (material to draw on, not a list to tick)", short))
-    speech = _speech(project, people, own_text)
+    speech = _speech(project, people, own_text, beat_text)
     if speech:
         parts.append(("HOW THE PEOPLE SPEAK", "\n".join(speech)))
     n = _EXAMPLES.get(tier, 4)
@@ -534,7 +551,14 @@ def voice_brief(project: Any, chapter: Any, tier: str = "mid", room: int = 6000,
         if len("\n\n".join(shown + [ex])) > left:
             break
         shown.append(ex)
-    if shown:
+    if shown and pm.on("voice_order"):              # X.13b: measures, passages, then rules
+        lead = sum(1 for t, _b in parts if t.startswith(("THE WRITER'S VOICE", "PERSON AND")))
+        first = "\n\n".join(f"{t}:\n{b}" for t, b in parts[:lead])
+        rest = "\n\n".join(f"{t}:\n{b}" for t, b in parts[lead:])
+        passages_part = ("PASSAGES THE WRITER WROTE (for the voice only: never copy a line or "
+                         "an event from them):\n" + "\n\n---\n\n".join(shown))
+        head = "\n\n".join(x for x in (first, passages_part, rest) if x)
+    elif shown:
         head += ("\n\nPASSAGES THE WRITER WROTE (for the voice only: never copy a line or "
                  "an event from them):\n" + "\n\n---\n\n".join(shown))
     terms = privacy.terms(project) if project is not None else []

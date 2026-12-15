@@ -222,6 +222,7 @@ def add_goal_foot(manuscript_editor: Any) -> Optional[GoalFoot]:
 def dress_chapters(manuscript_editor: Any) -> None:
     """The editor's call line, once its chapters list is built."""
     if not theme.is_nocturne():
+        _project_title(manuscript_editor)         # J.1: the project as the title, in both
         add_goal_foot(manuscript_editor)          # the daily target, asked for in both (2 Dec)
         _follow_saves(manuscript_editor)
         return
@@ -234,14 +235,7 @@ def dress_chapters(manuscript_editor: Any) -> None:
         panel.setStyleSheet(
             f"QWidget#chaptersPanel {{ background: {T['panel']};"
             f" border-right: 1px solid {T['border-subtle']}; }}")
-        first = lay.itemAt(0).widget() if lay.count() else None   # "Chapters", in its kind's word
-        label = first if isinstance(first, QLabel) else None
-        if label is not None:
-            at = lay.indexOf(label)
-            lay.removeWidget(label)
-            head = ChaptersHead(label, me)
-            lay.insertWidget(max(at, 0), head)
-            me.chapters_head = head
+        _project_title(me)                        # J.1: the project as the title (was ChaptersHead)
         total = getattr(me, "total_word_count_label", None)     # "Total: …", a figure
         if total is not None:
             fonts.give(total, "metric", f"color: {COLORS['ink_faint']};")
@@ -256,6 +250,18 @@ def dress_chapters(manuscript_editor: Any) -> None:
             changed.connect(lambda *_: refresh(me))
     except Exception as e:                       # never break the Write tab
         print(f"[write frame] chapters: {e}")
+
+
+def _project_title(me: Any) -> None:
+    """J.1: the card at the top of the chapters list is the project's title
+    (``project_title``), in place of the first label ("Chapters", kept)."""
+    try:
+        lay = me.left_panel.layout()
+        first = lay.itemAt(0).widget() if lay.count() else None
+        from src.ui import project_title
+        project_title.install(me, first if isinstance(first, QLabel) else None)
+    except Exception as e:                       # never break the Write tab
+        print(f"[write frame] project title: {e}")
 
 
 def refresh(manuscript_editor: Any) -> None:

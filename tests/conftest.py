@@ -13,41 +13,20 @@ def _keep_qsettings_out_of_the_writers_preferences() -> None:
     ``~/Library/Preferences`` whatever HOME says, so tests were changing the
     writer's own window and chat layout (found 30 Nov, when four parallel
     workers fought over one file). Every test process gets its own scratch
-    folder of INI files instead; the app itself is unchanged."""
-    from PyQt6 import QtCore
-
-    real = QtCore.QSettings
-    if getattr(real, "_writingaid_scratch", False):
-        return
+    folder of INI files instead; the app itself is unchanged. Since 12 Dec
+    the folder is also put in the environment, so a test's child process
+    (``python -c …``, which never loads this file) is redirected too when
+    it imports ``src`` (``src/utils/scratch_settings.py``)."""
+    import sys
+    root = str(Path(__file__).resolve().parent.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    # Each process its own folder (parallel workers must not share one),
+    # named before ``src`` is imported so its own hook takes this one.
     folder = tempfile.mkdtemp(prefix="writingaid-qsettings-")
-    real.setPath(real.Format.IniFormat, real.Scope.UserScope, folder)
-    real.setPath(real.Format.IniFormat, real.Scope.SystemScope, folder)
-    real.setDefaultFormat(real.Format.IniFormat)
-    Format, Scope = real.Format, real.Scope
-
-    class ScratchSettings(real):
-        _writingaid_scratch = True
-
-        def __init__(self, *args, **kwargs):
-            if (len(args) >= 1 and isinstance(args[0], str)
-                    and not (len(args) >= 2 and isinstance(args[1], Format))):
-                # (organization, application=…, parent=…)
-                org = args[0]
-                app = args[1] if len(args) >= 2 and isinstance(args[1], str) \
-                    else kwargs.pop("application", "")
-                rest = [a for a in args[2:] if not isinstance(a, str)] if len(args) > 2 else []
-                if len(args) == 2 and not isinstance(args[1], str):
-                    rest = [args[1]]
-                super().__init__(Format.IniFormat, Scope.UserScope, org, app, *rest, **kwargs)
-            elif len(args) >= 1 and isinstance(args[0], Scope):
-                # (scope, organization, application=…, parent=…)
-                super().__init__(Format.IniFormat, *args, **kwargs)
-            elif len(args) >= 1 and isinstance(args[0], Format) and args[0] == Format.NativeFormat:
-                super().__init__(Format.IniFormat, *args[1:], **kwargs)
-            else:
-                super().__init__(*args, **kwargs)   # a file name, or the default (INI)
-
-    QtCore.QSettings = ScratchSettings
+    os.environ["WRITINGAID_SCRATCH_SETTINGS"] = folder
+    from src.utils import scratch_settings
+    scratch_settings.apply(folder)
 
 
 _keep_qsettings_out_of_the_writers_preferences()
@@ -420,6 +399,99 @@ def _isolated_writing_habit(tmp_path, monkeypatch):
 
     store = _Settings()
     monkeypatch.setattr(wh, "_config", lambda: store)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_found_marks(tmp_path, monkeypatch):
+    """X.5: the app's log of what was found goes to a temporary file, and
+    its tick to a throwaway settings store (off), never the writer's
+    ``~/.creativeos``. No reply is carried from one test to the next."""
+    import src.ai.retrieval.marks as fm
+    monkeypatch.setattr(fm, "log_path", lambda: tmp_path / "found_log.jsonl")
+
+    class _Settings(dict):
+        def get(self, key, default=None):
+            return dict.get(self, key, default)
+
+        def set(self, key, value):
+            self[key] = value
+
+        def update(self, *a, **kw):
+            dict.update(self, *a, **kw)
+
+    store = _Settings()
+    monkeypatch.setattr(fm, "_config", lambda: store)
+    fm._reset_for_tests()
+    import src.ai.retrieval.tune as tn       # X.8: nothing learned carried between tests
+    tn._reset_for_tests()
+    yield
+    fm._reset_for_tests()
+    tn._reset_for_tests()
+
+
+@pytest.fixture(autouse=True)
+def _isolated_sampling_log(tmp_path, monkeypatch):
+    """T.1: the sampling log (and the baseline beside it) go to a temporary
+    folder, never the writer's ``~/.creativeos``; the log is off unless a
+    test turns it on, and no recording is carried between tests. T.1b:
+    the two ticks (off) and the question's limits likewise."""
+    import src.ai.sampling.log as slog
+    from src.ai.sampling import capture as scap
+    monkeypatch.setattr(slog, "log_path", lambda: tmp_path / "sampling" / "sampling_log.jsonl")
+    monkeypatch.setattr(slog, "_FORCED", None)
+    # T.1b: the two ticks in a throwaway settings store (off), and the
+    # question's limits in a temporary file, from a fresh session.
+    from src.ai.sampling import switches as ssw
+    import src.ai.asking as asking
+
+    class _Settings(dict):
+        def get(self, key, default=None):
+            return dict.get(self, key, default)
+
+        def set(self, key, value):
+            self[key] = value
+
+        def update(self, *a, **kw):
+            dict.update(self, *a, **kw)
+
+    store = _Settings()
+    monkeypatch.setattr(ssw, "_config", lambda: store)
+    monkeypatch.setattr(asking, "state_path", lambda: tmp_path / "sampling" / "asking.json")
+    asking._reset_for_tests()
+    scap.stop()
+    from src.ai.sampling import controller as sctl      # T.5: no learner, live model or answer carried
+    sctl._reset_for_tests()
+    yield
+    scap.stop()
+    sctl._reset_for_tests()
+    asking._reset_for_tests()
+
+
+@pytest.fixture(autouse=True)
+def _isolated_meaning(tmp_path, monkeypatch):
+    """X.7: finding by meaning is Off (a throwaway settings store), its
+    vectors go to a temporary folder, never the writer's ``~/.creativeos``,
+    and no embedder, index or background run is carried between tests."""
+    import src.ai.retrieval.meaning as mn
+    monkeypatch.setattr(mn, "store_root", lambda: tmp_path / "meaning")
+    monkeypatch.setattr(mn, "hub_root", lambda: tmp_path / "hf_hub")
+
+    class _Settings(dict):
+        def get(self, key, default=None):
+            return dict.get(self, key, default)
+
+        def set(self, key, value):
+            self[key] = value
+
+        def update(self, *a, **kw):
+            dict.update(self, *a, **kw)
+
+    store = _Settings()
+    monkeypatch.setattr(mn, "_config", lambda: store)
+    mn._reset_for_tests()
+    monkeypatch.setattr(mn, "SYNC", False)
+    yield
+    mn._reset_for_tests()
 
 
 @pytest.fixture(autouse=True)

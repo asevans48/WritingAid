@@ -445,6 +445,12 @@ class Part:
     outline: Optional[str] = None
     turns: Optional[List[Dict[str, Any]]] = None
     head: str = ""                    # kept before the items (a heading line)
+    #: X.3: which end of ``text`` to keep when it must be shortened:
+    #: ``"start"``, ``"end"`` (the chapter before: how it ends) or
+    #: ``"ends"`` (both, as the words asked about are kept today). ""
+    #: is today's behaviour: the words asked about keep both ends; any
+    #: other part is replaced by its outline or left out whole.
+    keep: str = ""
 
 
 @dataclass
@@ -518,6 +524,62 @@ def ends(text: str, keep_tokens: int, llm: Any = None) -> Tuple[str, str]:
     marker = f"\n\n[… {gap:,} words left out here to fit the model …]\n\n"
     said = (f"read the first {kept_first:,} and last {kept_last:,} of {total:,} words")
     return head.rstrip() + marker + tail.lstrip(), said
+
+
+KEEP_LEAST = 40           #: tokens: a part shortened to less than this is left out
+
+
+def _sentence_runs(text: str) -> List[str]:
+    from src.ai import found_cut
+    return found_cut.sentences(text)
+
+
+def keep_within(text: str, keep_tokens: int, llm: Any = None, keep: str = "start"
+                ) -> Tuple[str, str]:
+    """(``text`` within ``keep_tokens``, keeping ``keep``'s end in whole
+    sentences, the words that say so). ``"ends"`` is :func:`ends`. The
+    text as it was, and "", when the whole fits; ("", "left out") when
+    not even one sentence fits."""
+    if count(llm, text) <= keep_tokens:
+        return text, ""
+    if keep == "ends":
+        return ends(text, keep_tokens, llm)
+    runs = _sentence_runs(text)
+    if keep == "end":
+        runs = runs[::-1]
+    total = _words(text)
+    marker_cost = 16                         # the line marking the gap
+    budget = max(0, keep_tokens - marker_cost)
+    kept: List[str] = []
+    used = 0
+    for r in runs:                           # summed, then checked once as a whole
+        n = count(llm, r)
+        if used + n > budget:
+            break
+        kept.append(r)
+        used += n
+    if keep == "end":
+        kept = kept[::-1]
+    body = "".join(kept).strip()
+    while kept and count(llm, body) > budget:
+        kept = kept[1:] if keep == "end" else kept[:-1]
+        body = "".join(kept).strip()
+    if not body:
+        return "", "left out"
+    n = _words(body)
+    gap = f"[… {total - n:,} words left out here to fit the model …]"
+    if keep == "end":
+        return gap + "\n\n" + body, f"read the last {n:,} of {total:,} words"
+    return body + "\n\n" + gap, f"read the first {n:,} of {total:,} words"
+
+
+def _shorten(p: "Part", keep_tokens: int, llm: Any) -> Tuple[str, str]:
+    """``p``'s text within ``keep_tokens`` by its ``keep``, its ``head`` (a
+    heading line it starts with) kept whole."""
+    head = p.head if p.head and p.text.startswith(p.head) else ""
+    short, said = keep_within(p.text[len(head):], keep_tokens - count(llm, head), llm,
+                              p.keep or "start")
+    return (head + short if short else ""), said
 
 
 def pieces(text: str, piece_tokens: int, llm: Any = None) -> List[str]:
@@ -603,6 +665,13 @@ def fit(parts: Sequence[Part], room_tokens: int, llm: Any = None, *, joiner: str
                 count(llm, p.outline) < count(llm, p.text):
             p.text = p.outline
             note(p, "its outline sent in place of the text")
+        if total() > limit and p.keep and p.text:            # X.3: its own end kept
+            left = limit - (total() - count(llm, p.text))
+            if left >= KEEP_LEAST:
+                short, _said = _shorten(p, left, llm)
+                if short:
+                    p.text = short
+                    note(p, _KEPT_WORDS.get(p.keep, "shortened"))
         if total() > limit:
             p.text = ""
             note(p, "left out")
@@ -619,8 +688,11 @@ def fit(parts: Sequence[Part], room_tokens: int, llm: Any = None, *, joiner: str
             if len(kept) < len(items):
                 note(p, f"{len(kept)} of {len(items)} kept, the most relevant")
         elif p.text:
-            p.text = ""
-            note(p, "left out")
+            left = limit - (total() - count(llm, p.text))
+            short = _shorten(p, left, llm)[0] \
+                if p.keep and left >= KEEP_LEAST else ""          # X.3: its own end kept
+            p.text = short
+            note(p, _KEPT_WORDS.get(p.keep, "shortened") if short else "left out")
     # rank 2: the words asked about, last
     for p in [q for q in parts if q.rank == WORDS]:
         if total() <= limit:
@@ -634,11 +706,33 @@ def fit(parts: Sequence[Part], room_tokens: int, llm: Any = None, *, joiner: str
                 p.text = out.pieces[0]
                 continue
         if keep > 40:
-            p.text, out.read = ends(p.text, keep, llm)
+            if p.keep in ("start", "end"):                     # X.3
+                p.text, out.read = _shorten(p, keep, llm)
+            else:
+                p.text, out.read = ends(p.text, keep, llm)
+    # X.11: two words parts (the section asked about and its chapter), each
+    # too big for one alone to make room: share what is left between them,
+    # by size. Only reached where the request would otherwise not fit.
+    words = [q for q in parts if q.rank == WORDS]
+    if len(words) > 1 and total() > limit:
+        sizes = [count(llm, q.text) for q in words]
+        others = total() - sum(sizes)
+        room_w = max(0, limit - others - 8 * len(words))
+        for q, n in zip(words, sizes):
+            keep = room_w * n // max(1, sum(sizes))
+            if keep > 40 and n > keep:
+                if q.keep in ("start", "end"):
+                    q.text, out.read = _shorten(q, keep, llm)
+                else:
+                    q.text, out.read = ends(q.text, keep, llm)
     out.text = _join(parts, joiner)
     out.tokens = total()
     out.fits = out.tokens <= limit
     return out
+
+
+_KEPT_WORDS = {"start": "its opening kept", "end": "its end kept",
+               "ends": "its opening and close kept"}
 
 
 # ── A chat ───────────────────────────────────────────────────────────
@@ -892,7 +986,8 @@ def take_note() -> Dict[str, Any]:
 
 # ── Numbered paragraphs (the Tests tab's readings) ───────────────────
 
-_NUMBERED = re.compile(r"^\[(\d+)\] ", re.M)
+#: "[1] …" and (X.3, finding B12) "[scene 1] …"
+_NUMBERED = re.compile(r"^\[(?:scene )?(\d+)\] ", re.M)
 
 
 def _numbered_run(text: str) -> Tuple[int, int]:
@@ -920,15 +1015,13 @@ def _numbered_run(text: str) -> Tuple[int, int]:
 def fit_numbered(llm: Any, system: str, user: str, max_tokens: int) -> Tuple[str, str]:
     """(the user prompt to send, how the passage was read: "" when whole).
 
-    For a request that does not fit the model's known context, the longest
-    run of numbered paragraphs ("[1] …") in ``user`` is kept by its opening
-    and close, the paragraphs keeping their numbers so the answer maps back,
-    with one line saying how many were left out. Everything else in the
-    prompt (the instructions, the format) is untouched. A request that fits,
-    or a model whose context is not known, is sent as it was."""
-    ctx, _source, known = context_of(llm)
-    if not known:
-        return user, ""
+    For a request that does not fit the model's context, the longest run of
+    numbered paragraphs ("[1] …", or "[scene 1] …") in ``user`` is kept by
+    its opening and close, the paragraphs keeping their numbers so the
+    answer maps back, with one line saying how many were left out.
+    Everything else in the prompt (the instructions, the format) is
+    untouched. A request that fits is sent as it was. A context that is not
+    known is sized by the careful figure (X.3; before, nothing was done)."""
     limit = room(llm, max_tokens)
     used = count_messages(llm, user, system, None)
     if used <= limit:
@@ -937,7 +1030,8 @@ def fit_numbered(llm: Any, system: str, user: str, max_tokens: int) -> Tuple[str
     if b <= a:
         return user, ""
     block = user[a:b]
-    paras = [p.rstrip("\n") for p in re.split(r"(?m)^(?=\[\d+\] )", block) if p.strip()]
+    paras = [p.rstrip("\n") for p in re.split(r"(?m)^(?=\[(?:scene )?\d+\] )", block)
+             if p.strip()]
     keep = max(0, count(llm, block) - (used - limit))
     head_budget, tail_budget = (keep * 3) // 4, keep // 4
     head, tail = [], []
@@ -972,14 +1066,13 @@ def fit_numbered(llm: Any, system: str, user: str, max_tokens: int) -> Tuple[str
 def shrink_size(llm: Any, build: Callable[[int], str], system: Optional[str], start: int,
                 reply_tokens: int, least: int = 500,
                 actual: Optional[int] = None) -> Tuple[str, int]:
-    """(prompt, size): ``build(start)`` when it fits the model's known
-    context (or the context is not known), else built again at a smaller
-    size (characters, words, items: whatever ``build`` takes) until it fits
-    or reaches ``least``. ``actual`` is the part's whole size, when smaller
-    than ``start`` (the shrinking starts from what is really there)."""
+    """(prompt, size): ``build(start)`` when it fits the model's context,
+    else built again at a smaller size (characters, words, items: whatever
+    ``build`` takes) until it fits or reaches ``least``. ``actual`` is the
+    part's whole size, when smaller than ``start`` (the shrinking starts
+    from what is really there). A context that is not known is sized by
+    the careful figure (X.3; before, nothing was done)."""
     prompt = build(start)
-    if not context_of(llm)[2]:
-        return prompt, start
     limit = room(llm, reply_tokens)
     size = min(start, actual) if actual else start
     for _ in range(8):

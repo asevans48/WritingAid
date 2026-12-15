@@ -170,14 +170,51 @@ PROMPT = ("Summarise this chapter of the writer's story in three to five sentenc
           "Plain sentences only, no heading.")
 
 
+#: X.10: a summary's reply, and the most parts one chapter is read in.
+REPLY_WANT, MOST_PARTS = 400, 24
+SYSTEM = "You summarise a writer's chapter for their own notes. You never invent."
+
+
+def _parts(llm: Any, text: str, label: str) -> List[str]:
+    """The chapter in parts of :data:`PART_CHARS` as before, or smaller ones
+    when that does not fit the model (X.10: sized to the room, each ending
+    at a paragraph where it can), so every part is read whole."""
+    size = PART_CHARS
+    try:
+        from src.ai import context_budget as cb
+        limit = cb.room(llm, REPLY_WANT)
+        probe = text[:size]
+        used = cb.count_messages(llm, f"{label} (part 99 of 99):\n\n<chapter>\n{probe}\n"
+                                 f"</chapter>\n\n{PROMPT}", SYSTEM, None)
+        if limit and used > limit and len(probe) > 0:
+            fixed = cb.count_messages(llm, f"{label} (part 99 of 99):\n\n<chapter>\n\n"
+                                      f"</chapter>\n\n{PROMPT}", SYSTEM, None)
+            per_char = max(1e-6, (used - fixed) / len(probe))
+            size = max(1000, int((limit - fixed) / per_char * 0.9))
+            size = max(size, -(-len(text) // MOST_PARTS))
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[story so far] sizing: {e}")
+    if size >= PART_CHARS:
+        return [text[i:i + PART_CHARS] for i in range(0, len(text), PART_CHARS)] or [text]
+    parts, at = [], 0
+    while at < len(text):
+        end = min(len(text), at + size)
+        if end < len(text):
+            nl = text.rfind("\n", at + size // 2, end)
+            end = nl + 1 if nl > 0 else end
+        parts.append(text[at:end])
+        at = end
+    return parts or [text]
+
+
 def _ask(llm: Any, text: str, label: str, private: Sequence[str]) -> str:
     from src.ai import model_room, privacy
     body = privacy.redact(text, private) if private else text
     prompt = f"{label}:\n\n<chapter>\n{body}\n</chapter>\n\n{PROMPT}"
-    system = "You summarise a writer's chapter for their own notes. You never invent."
+    system = SYSTEM
     try:
         out = llm.generate_text(prompt, system_prompt=system, temperature=0.2,
-                                max_tokens=model_room.fit(llm, prompt, system, 400)) or ""
+                                max_tokens=model_room.fit(llm, prompt, system, REPLY_WANT)) or ""
     except Exception as e:                                  # noqa: BLE001
         print(f"[story so far] {e}")
         return ""
@@ -211,7 +248,7 @@ def summary(project: Any, chapter: Any, llm: Any = None, store: Optional[Store] 
     if llm is not None and _s(text):
         from src.ai import privacy
         private = privacy.terms(project)
-        parts = [text[i:i + PART_CHARS] for i in range(0, len(text), PART_CHARS)] or [text]
+        parts = _parts(llm, text, label)
         got = [_ask(llm, p, label + (f" (part {k} of {len(parts)})" if len(parts) > 1 else ""),
                     private) for k, p in enumerate(parts, 1)]
         made = " ".join(g for g in got if g)

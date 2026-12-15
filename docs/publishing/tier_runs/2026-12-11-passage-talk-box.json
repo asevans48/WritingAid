@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-11",
+ "model": "critic",
+ "tier": "mid",
+ "most": 4,
+ "passages": [
+  {
+   "fault": "A stock phrase ('a wave of dread washed over me') and 'suddenly', both on the project's do-not-write list; and dread does not fit a lad who is reasoning himself into going.",
+   "passage": "I stood awhile and thought, and suddenly a wave of dread washed over me. I was going to some place of shipping, which was doubtless populous, and where my uncle…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.2,
+     "read": true,
+     "critique": "The passage is too explanatory and passive: David talks himself into going rather than being driven by a clear want or fear. It also underplays the danger he has just survived, so the decision feels soft and slightly out of character for a proud, quick-to-offend young man.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "",
+     "ready": true
+    }
+   ]
+  },
+  {
+   "fault": "Two sentences slip into the present tense in a chapter told in the past.",
+   "passage": "The wind, being in that cold quarter the north-west, blows nearly in our faces as we go. It is the month of June; the grass is all white with daisies, and the t…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.0,
+     "read": true,
+     "critique": "The passage is a brief scenic transition, but it risks being decorative: the weather and June/winter contrast do not yet change anything in the scene or reveal David’s state beyond a general discomfort. It may be too static between the uncle’s proposal and the walk’s emotional tension.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "What does this two-sentence passage change in the reader’s understanding of David, his uncle, or the danger they are walking into—beyond the fact that it is cold?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 3.3,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "The tense slip is acknowledged; the passage needs to be revised into past tense and judged for whether it earns its place.",
+     "question": "If the tense is fixed, what is this description doing that the next paragraph does not already do: does it deepen David’s discomfort, sharpen the contrast between June beauty and their misery, or merely repeat the cold?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "The paragraph is thick with adverbs and 'very' (quickly, happily, very civilly, broadly, very heights, quietly, exactly).",
+   "passage": "Presently, all very swollen with conceit, I went quickly up-stairs and happily gave my prisoner his liberty. He very civilly gave me good-morning; and I gave th…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.8,
+     "read": true,
+     "critique": "The passage repeats the previous paragraph’s idea of David’s swollen self-confidence instead of advancing the scene, and its summary of releasing Ebenezer and breakfasting together drains the tension that the next paragraph needs.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "What does this passage actually change in the scene, if David’s state of mind and the fact that they are now at breakfast were already established just before it?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 3.6,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "The writer wants the passage brisk and wants David to be pleased with himself.",
+     "question": "If the passage is meant to be brisk, why does it spend its movement on the same beat twice—David releasing Ebenezer and then sitting down to breakfast—when the scene’s real turn is David’s sudden, foolish confidence? What is the one action or image that would make that confidence land without repeating the fire-side fantasy just before it?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "'Great' is used six times in one paragraph.",
+   "passage": "I asked him of the brig (which he declared was a great ship, the finest that sailed) and of Captain Hoseason, a great man in whose praises he was equally loud. …",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.1,
+     "read": true,
+     "critique": "The passage mostly works as characterisation of Ransome, but it risks becoming a static catalogue of his boasts and injuries rather than a beat that changes David’s understanding of the brig or his own danger. The strongest fault is that the scene may be over-explained: Ransome’s ‘great man’ worship and the knife threat already do the work, so the passage should be trimmed or sharpened to make David’s pity and fear land with more force.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "What do you want this passage to change in David by its end: does it make him pity Ransome, fear the ship, or begin to see that his uncle’s household and this brig are part of the same moral world?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 3.1,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "The writer wants the wound to be the passage's main emphasis.",
+     "question": "If the wound is to carry the passage, what does it prove beyond Ransome's brutality: that David is now in danger, that Ransome is too damaged to be saved, or that the ship's violence is already inside him?",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "fault": "The boy's arrival is told in summary: we are told he is cheerful and sad instead of seeing him dance and shiver.",
+   "passage": "Bidding my uncle sit where he was, I went to open it. It was a cabin-boy from a ship, Ransome by name, who was cold but cheerful, and who danced a little on the…",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.7,
+     "read": true,
+     "critique": "The cabin-boy is introduced as a flat, generic figure—'cold but cheerful,' 'happy and sad at once'—rather than as a specific, vivid character who earns his entrance. The passage does not yet make clear why this interruption matters or how it changes David’s position.",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "",
+     "question": "What does this interruption do to David’s situation that the scene cannot do without?",
+     "ready": false
+    },
+    {
+     "turn": 1,
+     "seconds": 2.8,
+     "read": true,
+     "critique": "",
+     "leave": "",
+     "elsewhere": "",
+     "settled": "The writer wants the cabin-boy to seem cheerful while lying.",
+     "question": "If the boy is lying, what does David not yet know that this interruption is meant to change in him or in the scene?",
+     "ready": false
+    }
+   ]
+  }
+ ],
+ "steps": 9,
+ "steps_read": 9,
+ "questions": 8,
+ "challenging": 2,
+ "critiques_on_first_step": 5,
+ "leave_said_of_a_faulted_passage": 0,
+ "elsewhere_said": 0,
+ "seconds_a_step": 3.8
+}

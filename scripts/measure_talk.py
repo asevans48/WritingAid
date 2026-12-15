@@ -132,6 +132,9 @@ def main(argv: List[str]) -> int:
             print("The model could not be built.")
             return 2
         tier = args.tier or model_tier.tier_of(llm)
+        if args.tier:                    # X.12: the model is that tier for the prompts too
+            from src.ai import model_limits                 # (a choice kept in the scratch home)
+            model_limits.set_tier(model_tier.key_of(llm), args.tier)
         out: Dict[str, Any] = {"date": time.strftime("%Y-%m-%d"), "model": args.box or args.model,
                                "tier": tier}
         out.update(measure(llm, tier, work))

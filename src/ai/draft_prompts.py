@@ -110,14 +110,45 @@ def register() -> None:
 register()
 
 
+#: X.12 (P3): Sharpen's and Mend ending's own system lines: the sentence
+#: or the paragraph, never "the whole passage again".
+SHARPEN_SMALL = """You rewrite one sentence of a writer's draft so it belongs to their story, in the writer's voice. Keep what it says; change only that sentence."""
+
+ENDING_SMALL = """You write the last paragraph of one beat of a writer's chapter again, in the writer's voice, so the beat ends well. Keep what happens in it; change only that paragraph."""
+
+#: X.12 (format last): the sentences that said a reply's format in the
+#: system prompt; with ``format_last`` each request says it once, last.
+FORMATS = {
+    "draft.beat": "\nWrite prose only: no title, no heading, no notes, no summary before or after.",
+    "draft.revise": "\nWrite the whole passage again, prose only.",
+    "draft.join": "\nWrite the passage again, prose only.",
+}
+
+
+def register() -> None:
+    prompt_bank.register("draft.sharpen", SHARPEN_SMALL)                      # X.12
+    prompt_bank.register("draft.ending", ENDING_SMALL)
+
+
+register()
+
+
 def system(job: str, tier: str, project=None, task: str = "interview") -> str:
     """The job's prompt for the tier, with the house rules of ``task``
-    (``interview``, ``ideas`` or ``outline``)."""
-    from src.ai import house_rules
+    (``interview``, ``ideas`` or ``outline``).
+
+    X.12: the beat's form follows the kind (``prompt_mends.beat_system``);
+    with ``format_last`` a prose job's format is said in its request, not
+    here; every word in the project's words (a Novel's unchanged)."""
+    from src.ai import house_rules, prompt_mends as pm
     text = prompt_bank.get(job, tier)
+    if job in FORMATS and pm.on("format_last"):
+        text = text.replace(FORMATS[job], "")
+    if job == "draft.beat":
+        text = pm.beat_system(text, project)
     if job in GENRE_JOBS and project is not None:      # A.51: no card, no change
         text = _with_genre(text, job, tier, project)
-    return house_rules.with_rules(text, task, tier, project)
+    return pm.say(project, house_rules.with_rules(text, task, tier, project))
 
 
 GENRE_JOBS = ("draft.payoff", "draft.ideas", "draft.outline")

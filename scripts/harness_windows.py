@@ -121,14 +121,6 @@ def _wav(folder: Path) -> Path:
     return path
 
 
-def _assessment():
-    from src.ai.training_insights import TrainingAssessment
-    return TrainingAssessment(verdict="good_fit", train_curve=[(i, 2.0 - i / 60) for i in range(60)],
-                              eval_curve=[(i, 2.1 - i / 70) for i in range(0, 60, 10)],
-                              initial_train_loss=2.0, final_train_loss=1.0, best_eval_loss=1.25,
-                              best_eval_step=50, final_eval_loss=1.27, total_steps=60)
-
-
 # ── The windows ────────────────────────────────────────────────────────
 # name: (where it is in the app, factory(project, folder) -> window)
 
@@ -155,7 +147,7 @@ def _names(project, folder):
 
 VS = "src.ui.video_studio."
 WB = "src.ui.worldbuilding."
-TT = "src.ui.training_tool_window"
+TT = "src.ui.dataset_curation_window"     # the Training Studio until decision 38
 
 WINDOWS: Dict[str, Tuple[str, Callable]] = {
     # Video Studio
@@ -216,59 +208,48 @@ WINDOWS: Dict[str, Tuple[str, Callable]] = {
     "vs_group_preview": ("Video Studio ▸ a group's ▶ Preview video",
                          _w(VS + "group_preview_window", "GroupPreviewWindow",
                             lambda p, f: f / "group.mp4", LONG)),
-    # Training Studio and Model Hub
-    "tt_window": ("Training Studio (the whole window)", _w(TT, "TrainingToolWindow")),
-    "tt_trained_models": ("Training Studio ▸ Trained models", _w(TT, "_TrainedModelsDialog")),
-    "tt_genre_scope": ("Training Studio ▸ Fix data ▸ Apply genre scope",
+    # Dataset Curation (the Training Studio until decision 38) and Model Hub
+    "tt_window": ("Dataset Curation (the whole window)", _w(TT, "TrainingToolWindow")),
+    "tt_genre_scope": ("Dataset Curation ▸ Fix data ▸ Apply genre scope",
                        _w(TT, "_GenreScopeApplyDialog", lambda p, f: _db(f),
                           initial_genres=["gothic"])),
-    "tt_prompt_fit": ("Training Studio ▸ Fix data ▸ Audit prompt fit",
+    "tt_prompt_fit": ("Dataset Curation ▸ Fix data ▸ Audit prompt fit",
                       _w(TT, "_PromptFitAuditDialog", lambda p, f: _db(f))),
-    "tt_variability": ("Training Studio ▸ Fix data ▸ Prune near-duplicates",
+    "tt_variability": ("Dataset Curation ▸ Fix data ▸ Prune near-duplicates",
                        _w(TT, "_VariabilityPruneDialog", lambda p, f: _db(f))),
-    "tt_quality": ("Training Studio ▸ the corpus quality check before a run",
+    "tt_quality": ("Dataset Curation ▸ the corpus quality check before a run",
                    lambda p, f: _quality_dialog(f)),
-    "tt_scrubber": ("Training Studio ▸ Fix data ▸ Scrub rows",
+    "tt_scrubber": ("Dataset Curation ▸ Fix data ▸ Scrub rows",
                     _w(TT, "_RowScrubberDialog", lambda p, f: _db(f))),
-    "tt_browser": ("Training Studio ▸ Browse rows…",
+    "tt_browser": ("Dataset Curation ▸ Browse rows…",
                    _w(TT, "_CorpusBrowserDialog", lambda p, f: _db(f))),
-    "tt_filter": ("Training Studio ▸ Choose collections",
+    "tt_filter": ("Dataset Curation ▸ Choose collections",
                   _w(TT, "_CorpusFilterDialog", lambda p, f: _db(f))),
-    "tt_upload": ("Training Studio ▸ Add data ▸ Upload local writing",
+    "tt_upload": ("Dataset Curation ▸ Add data ▸ Upload local writing",
                   _w(TT, "_UploadCorpusDialog", lambda p, f: _db(f))),
-    "tt_pacing": ("Training Studio ▸ Pacing pairs",
+    "tt_pacing": ("Dataset Curation ▸ Pacing pairs",
                   _w(TT, "_PacingPairsDialog", lambda p, f: _db(f))),
-    "tt_rephrase_pairs": ("Training Studio ▸ Rephrase pairs",
+    "tt_rephrase_pairs": ("Dataset Curation ▸ Rephrase pairs",
                           _w(TT, "_RephrasePairsDialog", lambda p, f: _db(f))),
-    "tt_modal_confirm": ("Training Studio ▸ Train on Modal: confirm",
-                         _w(TT, "_ModalConfirmDialog", base_model="Qwen/Qwen2.5-7B-Instruct",
-                            base_size_b=7.0, n_rows=1200, epochs=3, use_qlora=True,
-                            intent="voice")),
-    "tt_modal_credentials": ("Training Studio ▸ Modal sign-in", _w(TT, "_ModalCredentialsDialog")),
-    "tt_add_data": ("Training Studio ▸ Add data (three choices)",
+    "tt_add_data": ("Dataset Curation ▸ Add data (three choices)",
                     lambda p, f: _tile_dialog()),
-    "tt_fix_data": ("Training Studio ▸ Fix data (the choices)", lambda p, f: _fix_dialog()),
-    "tt_smart_download": ("Training Studio ▸ Smart download",
+    "tt_fix_data": ("Dataset Curation ▸ Fix data (the choices)", lambda p, f: _fix_dialog()),
+    "tt_smart_download": ("Dataset Curation ▸ Smart download",
                           _w(TT, "_SmartDownloadDialog", db_path=lambda p, f: _db(f),
                              intent="voice", genres=["gothic"], tones=["dark"])),
-    "tt_library": ("Training Studio ▸ Add data ▸ Open the corpus library",
+    "tt_library": ("Dataset Curation ▸ Add data ▸ Open the corpus library",
                    _w(TT, "_CorpusLibraryDialog", lambda p, f: _db(f), intent="voice",
                       genres=["gothic"], tones=[])),
-    "tt_add_corpus": ("Training Studio ▸ Library ▸ Add a corpus", _w(TT, "_AddCorpusDialog")),
-    "tt_presets": ("Training Studio ▸ Manage presets", _w(TT, "_ManagePresetsDialog")),
-    "tt_project_import": ("Training Studio ▸ Add data ▸ Import from a Writer project",
+    "tt_add_corpus": ("Dataset Curation ▸ Library ▸ Add a corpus", _w(TT, "_AddCorpusDialog")),
+    "tt_presets": ("Dataset Curation ▸ Manage presets", _w(TT, "_ManagePresetsDialog")),
+    "tt_project_import": ("Dataset Curation ▸ Add data ▸ Import from a Writer project",
                           _w(TT, "_ProjectImportDialog", lambda p, f: _db(f))),
-    "tt_report": ("Training Studio ▸ Training report",
-                  _w("src.ui.training_insights_widgets", "TrainingReportDialog",
-                     lambda p, f: _assessment(), dataset={"rows": 1200, "tasks": ["rephrase"]},
-                     settings={"epochs": 3, "lr": 2e-4})),
-    "tt_drift": ("Training Studio ▸ Check a model for drift", lambda p, f: _drift_dialog(f)),
     "hub_test_history": ("Model Hub ▸ a model's test history",
                          _w("src.ui.test_history_widgets", "TestHistoryDialog", "sample-model")),
     "hub_row_edit": ("Model Hub ▸ test history ▸ edit a test", lambda p, f: _row_edit()),
-    "base_models": ("Settings ▸ Models ▸ Manage base models",
+    "base_models": ("Model Hub ▸ 👁 Hidden models…",
                     _w("src.ui.model_picker_widget", "BaseModelManagerDialog")),
-    "checkpoint_manifest": ("Training Studio ▸ Checkpoint manifest",
+    "checkpoint_manifest": ("Write ▸ a chapter's checkpoint (paragraph review)",
                             _w("src.ui.checkpoint_manifest_dialog", "CheckpointManifestDialog",
                                PROSE, source_label="Chapter 1", genre="gothic")),
     # Write and its tools
@@ -332,7 +313,7 @@ WINDOWS: Dict[str, Tuple[str, Callable]] = {
     "w_llm_package": ("File ▸ Import an AI package",
                       _w("src.ui.llm_package_dialog", "LLMPackageImportDialog",
                          lambda p, f: f, _p)),
-    "w_new_voice_group": ("Training Studio ▸ Browse rows ▸ by voice ▸ New group",
+    "w_new_voice_group": ("Dataset Curation ▸ Browse rows ▸ by voice ▸ New group",
                           _w("src.ui.voice_groups_view", "NewGroupDialog",
                              {"a": {"label": "Teller County", "character_name": ""},
                               "b": {"label": "Born in Blood", "character_name": ""},
@@ -441,7 +422,7 @@ def _install_dialog():
 
 def _quality_dialog(folder: Path):
     import json
-    from src.ui.training_tool_window import _CorpusQualityDialog
+    from src.ui.dataset_curation_window import _CorpusQualityDialog
     path = folder / "dataset.jsonl"
     path.write_text("\n".join(json.dumps({"instruction": "Rewrite.", "input": PROSE,
                                           "output": PROSE.upper()}) for _ in range(20)))
@@ -461,14 +442,14 @@ _TILES = [("upload", "📚", "Upload local writing",
 
 
 def _tile_dialog():
-    from src.ui.training_tool_window import _ChoiceTileDialog
+    from src.ui.dataset_curation_window import _ChoiceTileDialog
     return _ChoiceTileDialog(window_title="Add training data",
                              intro="Where should the new training data come from? Pick a "
                                    "source and the matching tool opens.", tiles=_TILES)
 
 
 def _fix_dialog():
-    from src.ui.training_tool_window import _FixDataPickerDialog
+    from src.ui.dataset_curation_window import _FixDataPickerDialog
     tiles = [(k, i, t, d) for k, i, t, d in _TILES] + [
         ("audit_fit", "🎯", "Audit prompt fit (cluster review)",
          "Group rows by source_type × shape, cluster each bucket, and surface outlier "
@@ -476,20 +457,6 @@ def _fix_dialog():
         ("rebuild", "♻", "Rebuild catalog downloads",
          "Drop every row that came through the catalog downloader so you can re-download.")]
     return _FixDataPickerDialog(tiles=tiles, current_genres=["gothic"])
-
-
-def _drift_dialog(folder: Path):
-    from src.ai.model_drift import DataFingerprint
-    from src.ui.model_drift_dialog import ModelDriftDialog
-    jsonl = folder / "dataset.jsonl"
-    if not jsonl.exists():
-        jsonl.write_text('{"instruction": "Rewrite.", "input": "a", "output": "b"}\n')
-    return ModelDriftDialog(model_name="sample-voice-model", model_dir=folder / "model",
-                            base_model="Qwen/Qwen2.5-7B-Instruct",
-                            baseline=DataFingerprint(n_rows=1200, n_unique=1100),
-                            current_jsonl=jsonl, current_tasks=["rephrase"],
-                            current_recipe={"epochs": 3}, baseline_loss=1.2,
-                            on_continue=lambda: None, on_retrain=lambda fp: None)
 
 
 def _row_edit():

@@ -59,8 +59,9 @@ def test_a_podcast_gives_todays_prompts():
     p = _project()
     pk.set_kind(p, "podcast")
     for job, task in JOBS:
+        # X.12: in the podcast's own words ("episode" for "chapter")
         assert draft_prompts.system(job, "large", p, task=task) == \
-            _today(job, "large", task, p)
+            pk.say(p, _today(job, "large", task, p))
 
 
 def test_the_chats_rules_are_unchanged_with_no_genre():

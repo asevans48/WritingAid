@@ -148,27 +148,77 @@ def sheet_facts(character: Any) -> List[Dict[str, Any]]:
 
 
 def material(project: Any, character: Any, scope: Optional[str], point: str,
-             compact: bool = False) -> Dict[str, Any]:
+             compact: bool = False, about: str = "") -> Dict[str, Any]:
     """What prompt 5 is given: the card, their lines, how they sound, what
-    they know by the point (only by then)."""
+    they know by the point (only by then). X.13b: with ``voice_upto`` the
+    lines and the reading come only from up to the point; with
+    ``voice_block`` the voice block for the question ``about``
+    (``m["block"]``)."""
+    from src.ai import prompt_mends as pm
     name = character.name
-    lines = ct.their_lines(project, name, n=cp.LINES_COMPACT if compact else cp.LINES_FULL)
-    reading = ct.voice_reading(ct.profiles(project).get(name))
+    n = cp.LINES_COMPACT if compact else cp.LINES_FULL
+    block = None
+    if pm.on("voice_block"):
+        from src.ai import voice_block as vb
+        block = vb.build(project, character, scope=scope, point=point, about=about,
+                         compact=compact, n=vb.LINES_SHORT if compact else n)
+        lines, reading = list(block.lines), block.sound_text()
+    elif pm.on("voice_upto") and point and point != END:
+        lines, reading = _lines_upto(project, character, scope, point, n)
+    else:
+        lines = ct.their_lines(project, name, n=n)
+        reading = ct.voice_reading(ct.profiles(project).get(name))
     facts = known_facts(project, scope, point)
     try:                         # C.9: only what they were there for, or were told
         from src.ai import who_knows
         facts = who_knows.known_to(project, name, facts)
     except Exception as e:
         print(f"[interview] who was there not read: {e}")
-    return {"name": name, "point": point_words(project, scope, point),
-            "card": cp.card_text(character, compact) or "(no notes yet)",
-            "lines": lines, "voice": reading,
-            "known": cp.interview_known(facts, name, compact), "compact": compact}
+    out = {"name": name, "point": point_words(project, scope, point),
+           "card": cp.card_text(character, compact) or "(no notes yet)",
+           "lines": lines, "voice": reading,
+           "known": cp.interview_known(facts, name, compact), "compact": compact}
+    if block is not None:
+        out["block"] = block
+    return out
+
+
+def _lines_upto(project: Any, character: Any, scope: Optional[str], point: str,
+                n: int) -> Tuple[List[str], str]:
+    """V1 alone (``voice_upto`` on, ``voice_block`` off): today's spread of
+    lines and reading, from the chapters up to the point only."""
+    from src.ai import dialogue_craft as dc
+    from src.ai import voice_block as vb
+    chapters = vb.readable_chapters(project, scope, point)
+    found = vb.lines_upto(project, [character.name], scope, point, chapters)
+    lines = cp.spread([l for _k, l in found.get(character.name, [])], n)
+    try:
+        prof = dc.speech_profiles(project, texts=[t for _k, t in chapters]).get(character.name)
+    except Exception:
+        prof = None
+    return lines, ct.voice_reading(prof)
 
 
 def system_for(m: Dict[str, Any], ooc: bool = False) -> str:
+    if m.get("block") is not None:
+        from src.ai import voice_block as vb
+        build_vb = vb.interview_ooc_system if ooc else vb.interview_system
+        return build_vb(m["name"], m["point"], vb.interview_parts(m["block"], you=not ooc),
+                        m["known"])
     build = cp.interview_ooc_system if ooc else cp.interview_system
     return build(m["name"], m["point"], m["card"], m["lines"], m["voice"], m["known"])
+
+
+def about_for(turns: Sequence[Dict[str, Any]], question: str) -> str:
+    """What the lines are chosen for: the question, or for an OOC: question
+    the last question asked in character (so it is shown what that answer
+    was shown)."""
+    if not cp.is_ooc(question):
+        return question
+    for t in reversed(list(turns or [])):
+        if t.get("answer") and not t.get("ooc") and not t.get("failed"):
+            return t.get("question", "")
+    return ""
 
 
 def history_for(turns: Sequence[Dict[str, Any]], ooc: bool) -> List[Dict[str, str]]:
@@ -191,29 +241,52 @@ def ask(llm: Any, project: Any, character: Any, scope: Optional[str], point: str
     """One answer (on the worker thread). Raises ``cp.Unreadable`` or what
     the model raises; a model's "Error generating text" is raised too."""
     compact = ct.is_compact(llm)
-    m = material(project, character, scope, point, compact)
+    m = material(project, character, scope, point, compact, about=about_for(turns, question))
     ooc = cp.is_ooc(question)
     p = cp.PROMPTS["interview"]
     asked = cp.ooc_question(question) if ooc else question
     from src.ai import chat_fit                 # L.7: shortened only when it does not fit
     system, history = chat_fit.fit_history(llm, asked, system_for(m, ooc), history_for(turns, ooc),
                                            p.max_tokens, "interview")
-    reply = llm.generate_text(prompt=asked,
-                              system_prompt=system, max_tokens=p.max_tokens,
-                              temperature=p.temperature, task_type="character_interview",
-                              conversation_history=history)
-    reply = reply if isinstance(reply, str) else str(reply or "")
-    if reply.startswith(FAILED):
-        raise RuntimeError(reply[len(FAILED):].strip() or "no answer")
-    answer = cp.parse_interview(reply, character.name)
+    if ooc:
+        reply = llm.generate_text(prompt=asked,
+                                  system_prompt=system, max_tokens=p.max_tokens,
+                                  temperature=p.temperature, task_type="character_interview",
+                                  conversation_history=history)
+        answer, against, generation = _answer(reply, character), [], ""
+    else:
+        from src.ai.sampling import controller as _tuned   # T.6: an answer in their voice: today's settings unless the writer's tick is on and its entry is
+        from src.ai.sampling import voice_goal as _vg
+        with _tuned.writing("spoken", llm, project=project, temperature=p.temperature,
+                            prompt=asked, max_tokens=p.max_tokens, kind="spoken",
+                            voice=lambda: _vg.spoken_target(project, character, scope,
+                                                            point)) as _w:
+            reply = llm.generate_text(prompt=asked,
+                                      system_prompt=system, max_tokens=p.max_tokens,
+                                      temperature=_w.temperature,
+                                      task_type="character_interview",
+                                      conversation_history=history)
+            answer = _answer(reply, character)
+            against = check(project, character, scope, point, answer)
+            _w.done(answer, against=len(against))
+        generation = _w.generation
     model = ct.model_name(llm)
     out = {"question": question, "answer": answer, "ooc": ooc, "model": model,
            "short": ct.short_name(model), "date": _now(), "compact": compact,
-           "against": [] if ooc else check(project, character, scope, point, answer)}
+           "against": against}
+    if generation:                              # T.6: only while logged; never kept with the turn
+        out["_generation"] = generation
     fitted = chat_fit.take_lines("interview")
     if fitted:                                  # L.7: only when the request was shortened
         out["fitted"] = " ".join(fitted)
     return out
+
+
+def _answer(reply: Any, character: Any) -> str:
+    reply = reply if isinstance(reply, str) else str(reply or "")
+    if reply.startswith(FAILED):
+        raise RuntimeError(reply[len(FAILED):].strip() or "no answer")
+    return cp.parse_interview(reply, character.name)
 
 
 def check(project: Any, character: Any, scope: Optional[str], point: str,

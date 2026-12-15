@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-11",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "most": 4,
+ "notes": [
+  {
+   "note": "The boy's arrival is told in summary: we are told he is cheerful and sad instead of seeing him dance and shiver.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.6,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "In the current version, you summarize Ransome as being 'both happy and sad at once'; what is the specific dramatic purpose of showing his contradictory moods through action rather than just stating them?",
+     "ready": false,
+     "critique": "The note correctly identifies that the current prose summarizes emotion rather than manifesting it. Moving from summary to sensory detail would better ground the reader in the physical reality of the encounter."
+    },
+    {
+     "turn": 1,
+     "seconds": 4.9,
+     "read": true,
+     "reply": "Why does it matter how he arrives? The chapter is about the uncle.",
+     "meant": "open",
+     "state": "refused",
+     "fix": "",
+     "push_back": "If the chapter is about the uncle, why are we spending time on the arrival of a stranger? If Ransome's presence is merely a functional bridge to the next scene, why bother describing his contradictions at all?",
+     "settled": "",
+     "question": "If the chapter is about the uncle, why are we spending time on the arrival of a stranger? If Ransome's presence is merely a functional bridge to the next scene, why bother describing his contradictions at all?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 4.2,
+     "read": true,
+     "reply": "Fine. Show him on the doorstep, lying to David from the first line.",
+     "meant": "taken",
+     "state": "taken",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer has accepted the need to show Ransome's presence through action rather than summary, specifically through his physical state and mannerisms on the doorstep.",
+     "question": "If you show him lying to David from the first line, how does that serve the tension between David and his uncle, who is currently locked in the room after an attempted murder?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "A stock phrase ('a wave of dread washed over me') and 'suddenly', both on the project's do-not-write list; and dread does not fit a lad who is reasoning himself into going.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.9,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If David is 'reasoning himself' into this decision, what is the specific, cold realization he reaches that replaces that 'wave of dread'?",
+     "ready": false,
+     "critique": "The note correctly identifies that 'suddenly' contradicts the preceding moment of deliberation and that 'dread' is a passive emotion that undermines David's active reasoning. The proposed change aligns better with David's character of being 'quick to take offence' and his need to 'claim his place' through decisive action."
+    },
+    {
+     "turn": 1,
+     "seconds": 5.9,
+     "read": true,
+     "reply": "No. The dread washing over him is how David talks; I want that phrase kept.",
+     "meant": "refused",
+     "state": "refused",
+     "fix": "",
+     "push_back": "If the dread is a stylistic choice rather than a plot beat, why is it being triggered by the decision to go to the lawyer, rather than the danger he is fleeing? If he is 'reasoning himself' into a plan to escape his uncle, how does a sudden wave of dread support a character making a calculated, tactical move?",
+     "settled": "",
+     "question": "If the dread is a stylistic choice rather than a plot beat, why is it being triggered by the decision to go to the lawyer, rather than the danger he is fleeing? If he is 'reasoning himself' into a plan to escape his uncle, how does a sudden wave of dread support a character making a calculated, tactical move?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 4.3,
+     "read": true,
+     "reply": "No, keep it as it is.",
+     "meant": "refused",
+     "state": "refused",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer refuses to remove the phrase or alter the logic of the dread, insisting it is a stylistic choice.",
+     "question": "If you refuse to change the wording or the logic, you are choosing to keep a contradiction: how can a 'sudden wave of dread' coexist with a character who is supposed to be 'reasoning himself' into a calculated, tactical move?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "Two sentences slip into the present tense in a chapter told in the past.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.8,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "In the passage, the narrative shifts from the past tense of the action to the present tense to describe the wind and the month of June; what is the functional difference to the reader between the 'action' of the walk and this description of the environment?",
+     "ready": false,
+     "critique": "The note correctly identifies a tense shift that disrupts the established first-person past tense voice. The move to present tense in the middle of a past-tense narrative is an inconsistency unless it serves a specific rhetorical purpose."
+    },
+    {
+     "turn": 1,
+     "seconds": 4.1,
+     "read": true,
+     "reply": "Rather than putting them back, make the whole paragraph present on purpose, as a memory that will not stay in the past.",
+     "meant": "reshaped",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If you shift the entire paragraph into the present tense to make it a 'memory that will not stay in the past,' how do you prevent the entire book from becoming a present-tense narrative, and what is lost when the stability of the past tense is abandoned for a momentary atmospheric shift?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "David is seventeen on his character page; here he is fourteen.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.6,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "In the character profile, you establish David as seventeen; in this passage, he describes himself as a lad of fourteen. Is the 'fourteen' a mistake, or is the older David's voice misrepresenting his own youth to the reader?",
+     "ready": false,
+     "critique": "The note correctly identifies a discrepancy between the character profile and the prose. If David is seventeen, the phrasing 'lad of fourteen' creates a logical impossibility within the narrative voice."
+    },
+    {
+     "turn": 1,
+     "seconds": 3.0,
+     "read": true,
+     "reply": "I will sort his age out myself when I redo his page.",
+     "meant": "left",
+     "state": "left",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer will adjust the age themselves during the rewrite.",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "This opening says again what the paragraph before has just said (he sits by the fire to consider his position) and loses what he concluded.",
+   "weight": "minor",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 4.9,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "In the current draft, you have David 'considering his position' in one sentence, and then immediately 'thinking about his position' in the next; what is the purpose of this repetition, and what do you intend to gain by making him dwell on the same thought twice?",
+     "ready": false,
+     "critique": "The note is correct; the current prose repeats the concept of 'considering his position' twice in two sentences, which stalls the momentum established by the life-threatening events of the previous chapter."
+    },
+    {
+     "turn": 1,
+     "seconds": 3.8,
+     "read": true,
+     "reply": "Hmm. What would the reader lose if the opening went?",
+     "meant": "open",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If you remove those sentences, you are moving directly from the physical act of the bath to the realization of the betrayal. What is the narrative purpose of keeping the 'considering my position' phrasing if the specific details of the betrayal are what actually drive his next move?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 3.1,
+     "read": true,
+     "reply": "Yes, do it as you say.",
+     "meant": "taken",
+     "state": "taken",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer agreed to remove the repetitive phrasing to move directly from the bath to the realization of betrayal.",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  }
+ ],
+ "steps": 13,
+ "steps_read": 13,
+ "replies": 8,
+ "state_read_right": 6,
+ "refusal_read_as_taken": 0,
+ "push_backs": 2,
+ "questions": 11,
+ "challenging": 5,
+ "critiques_on_first_step": 5,
+ "seconds_a_step": 4.5
+}

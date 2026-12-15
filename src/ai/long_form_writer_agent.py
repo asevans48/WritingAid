@@ -89,6 +89,7 @@ class ChapterWritingPlan:
     answers: Dict[str, str] = field(default_factory=dict)
     running_synopsis: str = ""  # rolling summary of what's been written
     user_instructions: str = ""  # the original natural-language ask
+    fitted: str = ""  # X.9: what the model was not given, or could not reply with, said
 
 
 # ── Helpers ──────────────────────────────────────────────────────────
@@ -192,6 +193,14 @@ Produce an UPDATED running synopsis that:
 Output the updated synopsis as plain text. No headers, no commentary."""
 
 
+def _register() -> None:
+    from src.ai import lf_fit                              # X.12: in the prompt bank
+    lf_fit.register(PLAN_SYSTEM_PROMPT, EXECUTE_SYSTEM_PROMPT)
+
+
+_register()
+
+
 class LongFormWriterAgent:
     """Plans and executes long-form chapter writing for small local models."""
 
@@ -246,8 +255,6 @@ class LongFormWriterAgent:
             ChapterWritingPlan, possibly with ``questions`` populated for
             the user to answer before execute_plan runs.
         """
-        plan_prompt = self._build_plan_prompt(
-            chapter, instructions, mode, existing_text, target_points)
         # Pre-flight lookup loop — let the planner fetch character /
         # subplot / worldbuilding specifics before producing the plan
         # so plot-point briefs are concrete instead of generic. Falls
@@ -255,20 +262,29 @@ class LongFormWriterAgent:
         # lookup tags.
         from src.ai.project_lookup import (
             run_with_lookups, LOOKUP_TOOLS_PROMPT_BLOCK)
-        sys_prompt = (
-            f"{PLAN_SYSTEM_PROMPT}\n\n{'=' * 60}\n"
-            f"{LOOKUP_TOOLS_PROMPT_BLOCK}")
+        from src.ai import lf_fit                         # X.12: the bank and the rules
+        sys_prompt = lf_fit.system("plan", PLAN_SYSTEM_PROMPT, self.primary_llm, self.project,
+                                   LOOKUP_TOOLS_PROMPT_BLOCK)
+        # X.9: the plan's reply by its beats, the prompt fitted to the model
+        # with the lookup instructions counted (they ride in the system
+        # prompt); said when the model's longest reply is shorter than a plan
+        from src.ai import lf_fit
+        shaped = lf_fit.plan_request(self.primary_llm, self._plan_blocks(
+            chapter, instructions, mode, existing_text, target_points), sys_prompt,
+            lf_fit.points_wanted(chapter, target_points))
         response, _ = run_with_lookups(
             llm=self.primary_llm,
-            prompt=plan_prompt,
+            prompt=shaped.prompt,
             system_prompt=sys_prompt,
             project=self.project,
             rag_search=self.rag_provider,
-            max_tokens=2000,
+            max_tokens=shaped.max_tokens,
             temperature=0.4,
             max_lookup_rounds=2,
+            continue_if_truncated=not shaped.budget.enough,
         )
         plan = self._parse_plan_response(response, chapter, instructions)
+        plan.fitted = lf_fit.plan_line(shaped)
         return plan
 
     def _build_plan_prompt(
@@ -279,7 +295,19 @@ class LongFormWriterAgent:
         existing_text: str,
         target_points: int,
     ) -> str:
-        """Assemble the prompt for the plan phase.
+        """The plan phase's prompt (its blocks joined)."""
+        return "\n\n".join(self._plan_blocks(chapter, instructions, mode, existing_text,
+                                               target_points))
+
+    def _plan_blocks(
+        self,
+        chapter: 'Chapter',
+        instructions: str,
+        mode: WritingMode,
+        existing_text: str,
+        target_points: int,
+    ) -> List[str]:
+        """Assemble the prompt for the plan phase, block by block.
 
         Includes:
         - Project-level prose profile (if set)
@@ -475,7 +503,7 @@ class LongFormWriterAgent:
             '}\n\n'
             'Return ONLY the wrapped JSON. No prose, no commentary.')
 
-        return "\n\n".join(parts)
+        return parts
 
     def _parse_plan_response(
         self,
@@ -678,7 +706,8 @@ class LongFormWriterAgent:
         if point_index < 0 or point_index >= len(plan.plot_points):
             return ("", "") if return_prompt else ""
         point = plan.plot_points[point_index]
-        prompt = self._build_execute_prompt(plan, point, point_index, prior_text)
+        from src.ai import lf_fit                         # X.9: fitted, the reply first
+        blocks = self._execute_blocks(plan, point, point_index, prior_text)
         # Per-beat lookup loop — the writer can pull in just-in-time
         # character voice / subplot status / worldbuilding detail it
         # needs for THIS beat. The LOOKUP_TOOLS_PROMPT_BLOCK is
@@ -686,16 +715,18 @@ class LongFormWriterAgent:
         # the tools exist + the protocol.
         from src.ai.project_lookup import (
             run_with_lookups, LOOKUP_TOOLS_PROMPT_BLOCK)
-        sys_prompt = (
-            f"{EXECUTE_SYSTEM_PROMPT}\n\n{'=' * 60}\n"
-            f"{LOOKUP_TOOLS_PROMPT_BLOCK}")
+        sys_prompt = lf_fit.system("execute", EXECUTE_SYSTEM_PROMPT, self.primary_llm,
+                                   self.project, LOOKUP_TOOLS_PROMPT_BLOCK)    # X.12
+        shaped = lf_fit.beat_request(self.primary_llm, blocks, sys_prompt,
+                                     int(point.target_words * 2.2))   # ≈ 2.2× words
+        prompt = shaped.prompt
         response, _ = run_with_lookups(
             llm=self.primary_llm,
             prompt=prompt,
             system_prompt=sys_prompt,
             project=self.project,
             rag_search=self.rag_provider,
-            max_tokens=int(point.target_words * 2.2),  # ≈ 2.2× words
+            max_tokens=shaped.max_tokens,
             temperature=0.7,
             max_lookup_rounds=2,
         )
@@ -711,7 +742,17 @@ class LongFormWriterAgent:
         point_index: int,
         prior_text: str,
     ) -> str:
-        """Assemble the per-beat execution prompt."""
+        """The per-beat execution prompt (its blocks joined)."""
+        return "\n\n".join(self._execute_blocks(plan, point, point_index, prior_text))
+
+    def _execute_blocks(
+        self,
+        plan: ChapterWritingPlan,
+        point: WritingPlotPoint,
+        point_index: int,
+        prior_text: str,
+    ) -> List[str]:
+        """Assemble the per-beat execution prompt, block by block."""
         parts = []
 
         # Chapter-level constraints (small, repeated each call so small
@@ -803,7 +844,7 @@ class LongFormWriterAgent:
             "Now write the prose for THIS beat. Output prose only — "
             "no labels, no commentary, no XML tags.")
 
-        return "\n\n".join(parts)
+        return parts
 
     def _build_focused_context(
         self,
@@ -827,11 +868,12 @@ class LongFormWriterAgent:
             query = " ".join(p for p in query_parts if p)[:1200]
             if query.strip():
                 try:
-                    return self.rag_provider(
-                        query,
+                    from src.ai import lf_fit          # X.9: its room from the budget
+                    return lf_fit.found(
+                        self.rag_provider, query,
                         ["character", "subplot", "place", "faction",
                          "culture", "encyclopedia"],
-                    ) or ""
+                        self.primary_llm) or ""
                 except Exception as e:
                     print(f"[long_form] RAG failed: {e}")
         # Fallback: flat lookup of focal-character profiles

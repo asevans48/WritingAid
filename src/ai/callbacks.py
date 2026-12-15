@@ -671,9 +671,13 @@ _PART_CHARS, _PART_CHARS_LOCAL = 5000, 1800
 _MAX_PARTS, _MAX_PARTS_LOCAL = 8, 4
 
 
-def build_prompt(parts: List[Part], now: str, what: str, local: bool = False) -> str:
-    """The earlier parts (oldest first) and this one; one line per open promise."""
-    cap = _PART_CHARS_LOCAL if local else _PART_CHARS
+def build_prompt(parts: List[Part], now: str, what: str, local: bool = False,
+                 cap: Optional[int] = -1) -> str:
+    """The earlier parts (oldest first) and this one; one line per open promise.
+    ``cap``: the characters of each part (-1: the old 5,000 or 1,800; None:
+    whole, X.10, fitted to the model by ``promises_fit``)."""
+    if cap == -1:
+        cap = _PART_CHARS_LOCAL if local else _PART_CHARS
     chosen = sorted(parts, key=lambda p: p.rank)[-(_MAX_PARTS_LOCAL if local else _MAX_PARTS):]
     blocks = [f"PART {i} ({p.short}):\n{p.text[:cap]}" for i, p in enumerate(chosen, 1)]
     return ("Below are the earlier " + what + " of a series, oldest first, then the one being "
@@ -733,11 +737,19 @@ def ask_model(llm: Any, project: Any, said: SaidBefore, now: str) -> List[Promis
     local = sp._is_local(llm)
     with pk.as_manuscript(project, said.scope):
         what = pk.word(project, "chapter", plural=True)
-    reply = sp.generate(llm, build_prompt(series, now, what, local), MAX_TOKENS, system=SYSTEM)
+    from src.ai import promises_fit                # X.10 (B5): each part's opening and close
+    if promises_fit.OLD_WAY:
+        prompt, chosen, read, tokens = build_prompt(series, now, what, local), series, "", \
+            MAX_TOKENS
+    else:
+        prompt, chosen, read, tokens = promises_fit.fit(llm, series, now, what, local)
+    from src.ai import check_room
+    reply = sp.generate(llm, prompt, tokens, system=SYSTEM)
     name = answer_scores.model_name(llm) or "model"
-    found = parse_reply(reply, series, local)
+    found = parse_reply(reply, chosen, local)
     if not found and "NONE" not in reply.upper():
-        raise RuntimeError("the model's reply could not be read")
+        raise RuntimeError(check_room.with_line("the model's reply could not be read",
+                                                check_room.read_line(read)))
     for p in found:
         p.model = name
-    return found
+    return promises_fit.Found(found, read=check_room.read_line(read))

@@ -35,6 +35,38 @@ TITLES = {"plan": "THE CHAPTER'S PLAN", "people": "WHO IS IN IT", "places": "WHE
 BEFORE_WORDS = 300
 MAX_FACTS = 40
 
+#: X.3: each part's rank for ``context_budget.fit`` (1 never cut … 4 the
+#: wider story) and which end it keeps when shortened.
+RANKS = {"plan": 2, "people": 3, "places": 3, "facts": 3, "decisions": 3, "voice": 3,
+         "before": 4, "so_far": 4, "story": 4, "existing": 4, "genre": 4}
+KEEP = {"before": "end", "plan": "start", "so_far": "start", "story": "start",
+        "existing": "start", "people": "start", "places": "start", "decisions": "start",
+        "voice": "start", "genre": "start"}
+
+
+def _cut(part: Any, text: str, share: int) -> Tuple[str, int]:
+    """(``text`` within ``share`` characters by the part's own end, the
+    characters the cut before X.3 took): the end kept for "how the chapter
+    before ends", the most relevant facts kept (in their order), else its
+    start kept, as before X.3."""
+    old = text[:max(0, share - 1)].rsplit(" ", 1)[0] + "…"
+    if part.keep == "end":
+        tail = text[-max(1, len(old) - 1):]
+        if " " in tail and not text.startswith(tail):
+            tail = tail.split(" ", 1)[1]
+        return "…" + tail.lstrip(), len(old)
+    if part.items:
+        kept, used = set(), 0
+        for line in part.items:
+            if used + len(line) + 1 > share:
+                continue
+            kept.add(line)
+            used += len(line) + 1
+        lines = [x for x in text.split("\n") if x in kept]
+        if lines:
+            return "\n".join(lines), len(old)
+    return old, len(old)
+
 
 @dataclass
 class Brief:
@@ -65,23 +97,89 @@ class Brief:
         except Exception:
             return "chapter"
 
+    def as_parts(self, only: Optional[Tuple[str, ...]] = None,
+                 room_chars: Optional[int] = None) -> List[Any]:
+        """X.3: the parts as ranked ``context_budget.Part``s, in :data:`ORDER`,
+        each under its heading: the plan the words asked about; the people,
+        places, facts, decisions and voice what the app knows (the facts as
+        items, the most relevant first); the rest the wider story, with "how
+        the chapter before ends" keeping its end (finding B3).
+
+        X.9: with ``room_chars``, each part is first cut to its share as
+        :meth:`as_prompt` cuts it (the tier's figure, kept as a ceiling), so
+        the parts joined are :meth:`as_prompt`'s text, byte for byte."""
+        if room_chars is not None:
+            return self._shared(only, room_chars)
+        from src.ai import context_budget as cb
+        out = []
+        for name in ORDER:
+            text = self.parts.get(name)
+            if not text or (only is not None and name not in only):
+                continue
+            head = f"=== {self.title(name)} ===\n"
+            part = cb.Part(name, head + text, RANKS.get(name, cb.WIDER),
+                           TITLES[name].lower(), head=head, keep=KEEP.get(name, ""))
+            if name == "facts":
+                part.items = self.facts_by_relevance()
+            out.append(part)
+        return out
+
+    def facts_by_relevance(self) -> List[str]:
+        """The facts part's lines, those naming someone or somewhere in this
+        chapter first, then the rest; the latest first within each."""
+        lines = [x for x in (self.parts.get("facts") or "").split("\n") if x.strip()]
+        names = set()
+        for n in [getattr(c, "name", "") for c in self.people + self.places] \
+                + self.named_people + self.named_places:
+            n = _s(n).lower()
+            if n:
+                names.add(n)
+                names.add(n.split()[0])
+        names = {n for n in names if len(n) >= 3}
+
+        def named(line: str) -> bool:
+            low = line.lower()
+            return any(n in low for n in names)
+        latest = lines[::-1]
+        return [x for x in latest if named(x)] + [x for x in latest if not named(x)]
+
+    def title(self, name: str) -> str:
+        """A part's heading in the project's words (X.12; a Novel's as before)."""
+        from src.ai import prompt_mends as pm
+        return pm.say(self.project, TITLES[name])
+
     def as_prompt(self, room_chars: int = 24000, only: Optional[Tuple[str, ...]] = None) -> str:
         """The parts as one block, in :data:`ORDER`, each cut to its share of
-        ``room_chars`` (a part's unused share goes to the ones after)."""
-        names = [n for n in ORDER if self.parts.get(n) and (only is None or n in only)]
-        out: List[str] = []
+        ``room_chars`` (a part's unused share goes to the ones after). Since
+        X.3 a part is cut by its own end (:meth:`as_parts`): the chapter
+        before keeps how it ends, the facts keep the most relevant. A brief
+        that fits reads exactly as before."""
+        return "\n\n".join(p.text for p in self._shared(only, room_chars))
+
+    def _shared(self, only: Optional[Tuple[str, ...]], room_chars: int) -> List[Any]:
+        """The parts, each cut to its share of ``room_chars`` (a part's
+        unused share goes to the ones after); the facts' items those kept."""
+        parts = {p.name: p for p in self.as_parts(only)}
+        names = [n for n in ORDER if n in parts]
+        out: List[Any] = []
         left = max(1000, int(room_chars))
         if "genre" in names and sum(len(self.parts[n]) + len(TITLES[n]) + 10
                                     for n in names) > left:
             names.remove("genre")                  # A.52: the first part to go
         for i, name in enumerate(names):
             share = left // max(1, len(names) - i)
+            part = parts[name]
             text = self.parts[name]
+            spent = len(text)
             if len(text) > share:
-                text = text[:max(0, share - 1)].rsplit(" ", 1)[0] + "…"
-            out.append(f"=== {TITLES[name]} ===\n{text}")
-            left -= len(text)
-        return "\n\n".join(out)
+                text, spent = _cut(part, text, share)
+                if part.items:
+                    kept = set(text.split("\n"))
+                    part.items = [x for x in part.items if x in kept]
+            part.text = f"=== {self.title(name)} ===\n{text}"
+            out.append(part)
+            left -= spent              # as before X.3, so the parts after keep their shares
+        return out
 
     def as_words(self) -> str:
         """What the chat tells the writer it knows."""

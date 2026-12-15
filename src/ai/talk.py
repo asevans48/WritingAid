@@ -61,11 +61,41 @@ def writer_words(turns: Sequence[Turn]) -> List[str]:
     return [t.text.strip() for t in turns if t.who == "writer" and t.text.strip()]
 
 
-def ask_json(llm: Any, prompt: str, system: str, *, private: Sequence[str] = (),
-             want: int = 700) -> Optional[Dict[str, Any]]:
-    """One step of the talk as a dict, or None (no model, no reply, no JSON)."""
+def conversation_part(turns: Sequence[Turn]) -> Any:
+    """X.9: the conversation as a part that keeps its latest turns."""
+    from src.ai import context_budget as cb
+    head = "THE CONVERSATION SO FAR:\n"
+    return cb.Part("conversation", head + render(turns), cb.KNOWN,
+                   "the earlier turns of the talk", head=head, keep="end")
+
+
+def context_part(context: str) -> Any:
+    """X.9: the story context as the wider story, its start kept."""
+    from src.ai import context_budget as cb
+    return cb.Part("context", context.strip(), cb.WIDER, "the story context", keep="start")
+
+
+def ask_json(llm: Any, prompt: Any, system: str, *, private: Sequence[str] = (),
+             want: int = 700, task: str = "talk") -> Optional[Dict[str, Any]]:
+    """One step of the talk as a dict, or None (no model, no reply, no JSON).
+
+    X.9: ``prompt`` may be ranked ``context_budget.Part``\ s: they are fitted
+    to the model with the reply first (``request_fit``); a request that
+    fits is the same text as before."""
     if llm is None:
         return None
+    if not isinstance(prompt, str):
+        from src.ai import context_budget as cb, privacy, request_budget as rb, request_fit
+        parts = [cb.Part(**vars(p)) for p in prompt]
+        if private:
+            for p in parts:
+                p.text = privacy.redact(p.text, private)
+                p.head = privacy.redact(p.head, private) if p.head else p.head
+            system = privacy.redact(system, private)
+            private = ()
+        shaped = request_fit.shape(llm, task, rb.Reply(tokens=want), parts, system=system,
+                                   want=want)
+        prompt, want = shaped.prompt, shaped.max_tokens
     if private:
         from src.ai import privacy
         prompt = privacy.redact(prompt, private)

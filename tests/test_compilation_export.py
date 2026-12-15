@@ -456,6 +456,7 @@ def test_a_podcast_offers_its_own_words(app, tmp_path):
     assert w.call() == "Show"
     assert ec.call_for(p, None) == "Novel"             # the title page as F.1 left it
     comp = w.choice().manuscript
-    assert [part.call for part in comp.parts] == ["Novel", "Novella", "Novella"]
+    # J.2 (11 Dec): a podcast's subprojects are called by their kind, not "Novella"
+    assert [part.call for part in comp.parts] == ["Novel", "Podcast", "Podcast"]
     pk.set_kind(p, "novel")
     assert ec.options(p) == list(ec.CALLS)

@@ -160,20 +160,43 @@ def template(project: Any, scope: Optional[str]) -> str:
 
 # ── With a model ─────────────────────────────────────────────────────────
 
+#: X.2: the recap's text before X.10 kept the oldest books and cut the latest.
+OLD_WAY = False
+#: Said when the oldest books were shortened (X.10, item 9).
+SHORTENED = ("To fit, the model was given the later chapters whole and the oldest ones "
+             "shortened.")
+
+
+def latest_kept(text: str, cap: int) -> str:
+    """``text`` (oldest first) within ``cap`` characters: unchanged when it
+    fits; else the oldest lines are shortened first (X.10: before, the
+    latest were cut), so the book just before this one is kept whole."""
+    if len(text) <= cap or OLD_WAY:
+        return text[:cap]
+    tail = text[-(cap - 2):]
+    nl = tail.find("\n")
+    if 0 <= nl < len(tail) // 3:
+        tail = tail[nl + 1:]
+    return "…\n" + tail
+
+
 def build_prompt(project: Any, scope: Optional[str], filled: str, voice: str = "",
                  memory: str = "", outline: str = "", compact: bool = False) -> str:
-    parts = ["THE EARLIER BOOKS, chapter by chapter (the author's summaries; [brackets] mark "
-             "what they haven't written down):\n" + filled[: (3000 if compact else 9000)]]
+    from src.ai.chat_short import say as _k        # X.13: the kind's words
+    _kind = lambda t: _k(project, t, book="manuscript")   # noqa: E731
+    parts = [_kind("THE EARLIER BOOKS, chapter by chapter (the author's summaries; [brackets] "
+                   "mark what they haven't written down):") + "\n"
+             + latest_kept(filled, 3000 if compact else 9000)]
     if outline:
-        parts.append("THE MODEL'S EARLIER OUTLINE OF THOSE CHAPTERS (scenes, in order):\n"
-                     + outline[: (1500 if compact else 6000)])
+        parts.append(_kind("THE MODEL'S EARLIER OUTLINE OF THOSE CHAPTERS (scenes, in order):") + "\n"
+                     + latest_kept(outline, 1500 if compact else 6000))
     if memory:
         parts.append(memory[: (600 if compact else 2000)])
     if voice:
         parts.append(voice[: (700 if compact else 2500)]
                      + "\n(Keep the author's word choice and mood; the tense asked for below "
                        "comes first.)")
-    parts.append(ASK)
+    parts.append(_kind(ASK))
     return "\n\n".join(parts)
 
 
@@ -210,7 +233,10 @@ def draft(llm: Any, project: Any, scope: Optional[str]) -> Dict[str, Any]:
         pass
     prompt = build_prompt(project, scope, filled, voice_text, memory, "\n\n".join(outlines),
                           compact)
-    reply = sp.generate(llm, prompt, 900, system=SYSTEM)
+    shortened = not OLD_WAY and (len(filled) > (3000 if compact else 9000)
+                                 or len("\n\n".join(outlines)) > (1500 if compact else 6000))
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    reply = sp.generate(llm, prompt, 900, system=_kind(project, SYSTEM, book="manuscript"))
     if len(reply.split()) < 30:
         raise RuntimeError("the model's recap was too short to use")
     fit = None
@@ -225,4 +251,5 @@ def draft(llm: Any, project: Any, scope: Optional[str]) -> Dict[str, Any]:
                                                                  or "model"),
             "fit": fit,
             "voice": ("A draft by the model, from your summaries: read it against the "
-                      "books before you use it." + (f" {note}" if note else ""))}
+                      "books before you use it." + (f" {note}" if note else "")),
+            **({"room": SHORTENED} if shortened else {})}

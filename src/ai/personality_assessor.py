@@ -99,21 +99,32 @@ def assess_personality(
     else:
         text_sample = chapter_content
 
+    lead = list(prompt_parts)
     prompt_parts.append(f"CHAPTER {chapter_number}: {chapter_title}\n\n{text_sample}")
 
     prompt = "\n\n".join(prompt_parts)
+    # X.11: the whole chapter when the model's room allows, else its opening
+    # and close, and the reply planned first; the snapshot says what was read.
+    from src.ai import character_fit
+    prompt, max_tokens, read_line = character_fit.snapshot_request(
+        llm_client, system_prompt, lead, f"CHAPTER {chapter_number}: {chapter_title}",
+        chapter_content, prompt)
 
     try:
         response = llm_client.generate_text(
             prompt=prompt,
             system_prompt=system_prompt,
-            max_tokens=1500,
+            max_tokens=max_tokens,
             temperature=0.5,
             task_type="personality_assessment"
         )
+        if isinstance(response, str) and response.startswith("Error generating text:"):
+            raise RuntimeError(character_fit.with_read(response.split(":", 1)[1].strip(),
+                                                       read_line))
 
         # Parse the response
         snapshot = _parse_assessment(response, chapter_id, chapter_number, chapter_title)
+        snapshot.ai_assessment = character_fit.with_read(snapshot.ai_assessment, read_line)
         return snapshot
 
     except Exception as e:

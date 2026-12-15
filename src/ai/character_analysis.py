@@ -162,7 +162,7 @@ def _texts(project: Any, overrides: Optional[Dict[str, str]] = None):
 
 def _scan(text: str, variants: Dict[str, List[str]], names: Tuple[str, ...]) -> Dict[str, Any]:
     """Mentions and attributed lines for one chapter, cached on its text."""
-    key = (_hash(text), tuple(sorted((k, tuple(v)) for k, v in variants.items())))
+    key = (_hash(text), tuple(sorted((k, tuple(v)) for k, v in variants.items())), tuple(names))
     cached = _SCAN_CACHE.get(key)
     if cached is not None:
         return cached
@@ -436,7 +436,10 @@ def describe_arc(project: Any, character: Any, llm: Any,
     prompt = arc_prompt(project, character, compact=compact, texts=texts)
     if prompt is None:
         return f"{name} is not named in any chapter yet, so there is no arc to describe."
-    reply = llm.generate_text(prompt, ARC_SYSTEM, max_tokens=500, temperature=0.3) or ""
+    from src.ai import chat_parts       # X.11: 500 as before when it fits, else what is left
+    reply = llm.generate_text(prompt, ARC_SYSTEM, temperature=0.3,
+                              max_tokens=chat_parts.held_reply(llm, chat_parts.ARC_REPLY, 500,
+                                                               prompt, ARC_SYSTEM)) or ""
     if not isinstance(reply, str):
         reply = str(reply)
     if reply.startswith("Error generating text:"):

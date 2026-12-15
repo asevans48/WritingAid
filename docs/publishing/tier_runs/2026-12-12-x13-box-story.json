@@ -1,0 +1,117 @@
+{
+ "part": "story",
+ "switches": [
+  "story_split"
+ ],
+ "size": "compact",
+ "before": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "after": [
+  2.0,
+  1.0,
+  3.0
+ ],
+ "noise": 0.0,
+ "falls": [
+  2.0,
+  1.0
+ ],
+ "verdict": "fell",
+ "rows": [
+  {
+   "format": true,
+   "rules": 3,
+   "score": 3,
+   "caught": 3,
+   "missed": 0,
+   "false": 0,
+   "facts": 66,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": false,
+   "repeat": 0,
+   "seconds": 309.6
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "caught": 3,
+   "missed": 0,
+   "false": 1,
+   "facts": 65,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": true,
+   "repeat": 0,
+   "seconds": 470.4
+  },
+  {
+   "format": true,
+   "rules": 3,
+   "score": 3,
+   "caught": 3,
+   "missed": 0,
+   "false": 0,
+   "facts": 67,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": false,
+   "repeat": 1,
+   "seconds": 320.8
+  },
+  {
+   "format": true,
+   "rules": 1,
+   "score": 1,
+   "caught": 3,
+   "missed": 0,
+   "false": 2,
+   "facts": 69,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": true,
+   "repeat": 1,
+   "seconds": 463.0
+  },
+  {
+   "format": true,
+   "rules": 3,
+   "score": 3,
+   "caught": 3,
+   "missed": 0,
+   "false": 0,
+   "facts": 69,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": false,
+   "repeat": 2,
+   "seconds": 291.5
+  },
+  {
+   "format": true,
+   "rules": 3,
+   "score": 3,
+   "caught": 3,
+   "missed": 0,
+   "false": 0,
+   "facts": 71,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": true,
+   "repeat": 2,
+   "seconds": 465.0
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 16:18"
+}

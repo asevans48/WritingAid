@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "project_name": "Night Shift",
+  "subproject": {
+    "id": "3a42b04d",
+    "name": "The Fall",
+    "description": "",
+    "kind": "novella",
+    "manuscript": {
+      "title": "The Fall",
+      "author": "",
+      "chapters": [
+        {
+          "id": "f1",
+          "number": 1,
+          "title": "Low Tide",
+          "content": "",
+          "html_content": "",
+          "file_path": "subprojects/3a42b04d/chapters/chapter_001/revision_001.md",
+          "folder_path": "subprojects/3a42b04d/chapters/chapter_001",
+          "active_revision_number": 1,
+          "plan": "",
+          "plan_file_path": null,
+          "planning": {
+            "outline": "",
+            "events": [],
+            "description": "",
+            "todos": [],
+            "notes": [],
+            "subplot_notes": [],
+            "feedback": {
+              "entries": []
+            },
+            "scene_list": [],
+            "characters_featured": [],
+            "locations": [],
+            "themes": [],
+            "pov_character": "",
+            "timeline_position": "",
+            "tone": "",
+            "voice": "",
+            "style": "",
+            "pacing": ""
+          },
+          "revisions": [
+            {
+              "revision_number": 1,
+              "content": "",
+              "html_content": "",
+              "file_path": "subprojects/3a42b04d/chapters/chapter_001/revision_001.md",
+              "timestamp": "2026-12-11T21:12:04.545914",
+              "notes": "Initial",
+              "word_count": 78,
+              "parent_revision_number": null,
+              "label": "",
+              "is_original": false
+            }
+          ],
+          "annotations": [],
+          "notes": "",
+          "word_count": 0,
+          "folder_root": "subprojects/3a42b04d/chapters",
+          "created_at": "2026-12-11T21:12:04.544958",
+          "updated_at": "2026-12-11T21:12:04.544958"
+        }
+      ],
+      "total_word_count": 0,
+      "folder_root": "subprojects/3a42b04d/chapters",
+      "created_at": "2026-12-11T21:12:04.544954",
+      "updated_at": "2026-12-11T21:12:04.544954"
+    },
+    "created_at": "2026-12-11T21:12:04.544952",
+    "updated_at": "2026-12-11T21:12:04.544952"
+  },
+  "draft_ids": []
+}

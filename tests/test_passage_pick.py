@@ -126,12 +126,19 @@ def test_private_terms_are_not_in_the_prompt(made, monkeypatch):
     assert "Hoseason" not in llm.prompts[0] and "Ransome" not in llm.prompts[0]
 
 
-def test_a_chapter_beyond_the_models_room_is_not_sent(made, monkeypatch):
-    from src.ai import model_room
+def test_a_chapter_beyond_the_models_room_is_read_in_pieces(made):
+    """X.9 (round 184): before, a chapter beyond the model's room was not
+    sent at all (this test's old form). Now it is read in pieces, each
+    within the room, and the one place found is the pick."""
+    from src.ai import context_budget as cb
     p, ch, t = made
-    monkeypatch.setattr(model_room, "room", lambda llm: model_room.Room(2000, 500, True))
     llm = Fake(LETTER)
-    assert pp.ask(llm, t, D8, p) is None and llm.prompts == []
+    llm.context_tokens, llm.model = 2000, "fake"
+    ref = pp.ask(llm, t, D8, p)
+    assert len(llm.prompts) > 1
+    assert all(cb.count_messages(llm, q, pp.SYSTEM) + pp.REPLY <= 2000 - 200
+               for q in llm.prompts)
+    assert ref is not None and ref.text.startswith(LETTER)
 
 
 # ── Ordering ──────────────────────────────────────────────────────────

@@ -96,6 +96,15 @@ class ContinuityAnalyzer:
                "book against its record and each other. Be specific and brief; quote the "
                "passages. Follow the answer format exactly.")
 
+    def _system(self) -> str:
+        """The system prompt in the kind's words (X.13; a Novel's unchanged)."""
+        from src.ai.chat_short import say
+        return say(self.project, self._SYSTEM, book="manuscript")
+
+    def _say(self, text: str) -> str:
+        from src.ai.chat_short import say
+        return say(self.project, text, book="manuscript")
+
     def __init__(self, project: Any, llm: Any = None,
                  progress_cb: Optional[Callable[[str], None]] = None):
         self.project = project
@@ -224,10 +233,10 @@ class ContinuityAnalyzer:
         from src.ai.chapter_analysis_agent import _first_answer
         try:
             try:
-                out = self.llm.generate_text(prompt, self._SYSTEM, max_tokens=max_tokens,
+                out = self.llm.generate_text(prompt, self._system(), max_tokens=max_tokens,
                                              temperature=0.3 if self.compact else 0.4)
             except TypeError:
-                out = self.llm.generate_text(prompt, self._SYSTEM)
+                out = self.llm.generate_text(prompt, self._system())
         except Exception as e:
             section.minor_issues.append(f"(model call failed — {label}: {e})")
             return ""
@@ -239,7 +248,7 @@ class ContinuityAnalyzer:
         out = _first_answer(out)
         section.calls.append({"id": f"c{len(section.calls) + 1}", "label": label,
                               "kind": "focused" if self.compact else "report",
-                              "system": self._SYSTEM, "prompt": prompt, "output": out})
+                              "system": self._system(), "prompt": prompt, "output": out})
         return out
 
     def _narrate(self, section) -> None:
@@ -261,21 +270,22 @@ class ContinuityAnalyzer:
                     parts.append(f"[BOOK: {b['label']}]\n{ev}")
             prompt = (
                 f"RECORD (the author's canon):\n{record_text}\n\n"
-                f"HOW {name.upper()} APPEARS IN EACH BOOK (books in story order):\n\n"
-                + "\n\n".join(parts) +
+                + self._say(f"HOW {name.upper()} APPEARS IN EACH BOOK (books in story order):\n\n")
+                + "\n\n".join(parts) + self._say(
                 "\n\nDoes the presentation stay consistent from book to book (facts, "
                 "status, relationships, abilities, appearance, allegiance)? Reply with ONLY "
                 "lines in this format:\n"
                 f"[CONSISTENT] {name} — <what stays consistent, with a short quote>\n"
                 f"[CONFLICT] {name} — <book A> vs <book B>: <the contradiction, quoting both>\n"
                 f"[EVOLVES] {name} — <a change between books that the text explains>\n"
-                "Write [CONFLICT] none if there is no contradiction.\n\n"
+                "Write [CONFLICT] none if there is no contradiction.\n\n") +
+                self._say(
                 "FORMAT EXAMPLE (made-up, not from these books):\n"
                 "[CONSISTENT] Pell Quorry — still fears heights in both books (\"he kept "
                 "from the parapet\")\n"
                 "[CONFLICT] Pell Quorry — Book One vs Book Two: \"his left hand was lost at "
-                "Varn\" vs \"he drew with his left hand\"\n\n"
-                f"Answer for {name} only:")
+                "Varn\" vs \"he drew with his left hand\"\n\n")
+                + f"Answer for {name} only:")
             # parse_tagged_lines normalises synonyms: CONSISTENT → ON TRACK,
             # CONFLICT / CONTRADICTION → DIFFERS.
             tags = parse_tagged_lines(self._ask(section, name, prompt, 450))
@@ -291,8 +301,10 @@ class ContinuityAnalyzer:
             desc = (getattr(sp, "description", "") or "") if sp else ""
             ms = self.project.get_manuscript_for(b["scope"])
             plan = []
+            read = _read_digests(self.project, b["scope"], ms.chapters)   # X.10 (B16)
             for ch in ms.chapters:
                 d = (getattr(getattr(ch, "planning", None), "description", "") or "").strip()
+                d = d or read.get(ch.id, "")
                 plan.append(f"  - {ch.title}" + (f": {d[:160]}" if d else ""))
             words = b["text"].split()
             digests.append(
@@ -300,14 +312,14 @@ class ContinuityAnalyzer:
                 + "\nChapters:\n" + "\n".join(plan[:30])
                 + f"\nOpening: {' '.join(words[:120])}\nEnding: {' '.join(words[-150:])}")
         prompt = (
-            "These books are set in the same world, in story order:\n\n"
-            + "\n\n".join(digests) +
+            self._say("These books are set in the same world, in story order:\n\n")
+            + "\n\n".join(digests) + self._say(
             "\n\nCheck continuity ACROSS the books. Reply with ONLY lines in this format:\n"
             "[TIMELINE] <an order / timing problem between books>\n"
             "[THREAD] <a thread opened in one book and dropped or unresolved later>\n"
             "[CONTRADICTION] <a fact one book states that another contradicts>\n"
             "[RECOMMEND] <one concrete fix, naming the book and chapter>\n"
-            "Write a tag followed by none if there's nothing for it.")
+            "Write a tag followed by none if there's nothing for it."))
         tags = parse_tagged_lines(self._ask(section, "timeline & threads", prompt,
                                             500 if self.compact else 800))
         timeline = _clean_items(tags.get("TIMELINE", []))
@@ -343,3 +355,35 @@ class ContinuityAnalyzer:
                 f"Checked the {limit} most-shared elements; not checked: "
                 + ", ".join(skipped[:8]) + ("…" if len(skipped) > 8 else "") + ".")
         section.narrative = "\n\n".join(blocks)
+
+
+def _read_digests(project, scope, chapters) -> dict:
+    """{chapter id: what happens in it} from the model's outline (the chapter
+    digests) or the story so far, where they exist and are of the text as it
+    is (X.10, B16: before, a chapter with no plan line said nothing). Read
+    only; {} on any error."""
+    out = {}
+    try:
+        from src.ai import adaptation, chapter_digest
+        texts = {ch.id: adaptation.text_of(project, ch) for ch in chapters}
+        digests = chapter_digest.Digests(project, scope, list(chapters), texts)
+        for ch in chapters:
+            d = digests.get(ch, texts[ch.id])
+            what = [str(x.get("what", "")).strip() for x in (d or {}).get("scenes", []) or []
+                    if isinstance(x, dict) and str(x.get("what", "")).strip()]
+            if what:
+                out[ch.id] = "; ".join(what)
+    except Exception:
+        pass
+    try:
+        from src.ai import story_so_far
+        store = story_so_far.store_for(project)
+        for ch in chapters:
+            if ch.id in out:
+                continue
+            e = store.get(ch.id)
+            if e is not None and not e.stale(ch) and (e.summary or "").strip():
+                out[ch.id] = e.summary.strip()
+    except Exception:
+        pass
+    return out

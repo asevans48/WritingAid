@@ -201,9 +201,9 @@ def _model_name(llm: Any) -> str:
 def read_voice(llm: Any, sample: str, voice: Any = None,
                compact: bool = False) -> Optional[Dict[str, Any]]:
     """Ask the model for a reading; None when it gives nothing usable."""
+    prompt, tokens, read = _fitted(llm, sample, voice, 350 if compact else 500)
     try:
-        response = llm.generate_text(build_prompt(sample, voice), SYSTEM_PROMPT,
-                                     max_tokens=350 if compact else 500,
+        response = llm.generate_text(prompt, SYSTEM_PROMPT, max_tokens=tokens,
                                      temperature=0.3)
     except Exception as e:
         print(f"[voice] AI reading failed: {e}")
@@ -214,8 +214,51 @@ def read_voice(llm: Any, sample: str, voice: Any = None,
         return None
     reading = parse_reading(response)
     if not (reading["voice"] or reading["style"]):
+        if read:                  # X.10: the writer is told what the model was given
+            raise Unreadable(f"the model's reading couldn't be read. {read}")
         return None
+    if read:
+        reading["read"] = read
     return reading
+
+
+class Unreadable(RuntimeError):
+    """A fitted reading (part of the sample) gave nothing usable (X.10)."""
+
+
+#: X.10: the reply a reading takes (two or three sentences of voice, one or
+#: two of style, a few habits).
+READING_WORDS = 250
+
+
+def _fitted(llm: Any, sample: str, voice: Any, want: int):
+    """(prompt, max_tokens, what was read) for the reading, fitted to the
+    model (X.10): the measured numbers shrink first, then the sample loses
+    its last paragraphs; a request that fits is sent as before."""
+    prompt = build_prompt(sample, voice)
+    try:
+        from src.ai import check_room
+        from src.ai import context_budget as cb
+        from src.ai import request_budget as rb
+        head = prompt[:prompt.find("SAMPLES OF THE AUTHOR'S NARRATION:")]
+        spans = [check_room.Span(head.rstrip("\n"), cb.KNOWN, keep="start",
+                                 label="the measured voice")] if head.strip() else []
+        paras = sample.split("\n\n")
+        spans.append(check_room.Span(sample, cb.WORDS, keep="start", label="the sample",
+                                     items=paras, joiner="\n\n"))
+        shaped = check_room.fit_prompt(llm, "voice reading", rb.Reply(words=READING_WORDS),
+                                       prompt, spans, system=SYSTEM_PROMPT, want=want)
+        if not shaped.changed or not shaped.fits:
+            return prompt, (shaped.max_tokens if shaped.fits else want), ""
+        total = len(_words(sample))
+        sent = sum(len(_words(p)) for p in paras if p and p in shaped.prompt)
+        read = (f"Read from {sent:,} of the sample's {total:,} words, to fit the model; a "
+                "model with more room, in Settings ▸ Task Routing, reads it all."
+                if sent < total else "")
+        return shaped.prompt, shaped.max_tokens, read
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[voice] fitting: {e}")
+        return prompt, want, ""
 
 
 # ── Attaching it to the measured voice ─────────────────────────────────
@@ -228,6 +271,7 @@ def apply(voice: Any, entry: Optional[Dict[str, Any]]) -> Any:
     voice.ai_style = str(entry.get("style", "") or "")
     voice.ai_habits = [str(h) for h in (entry.get("habits") or []) if h][:MAX_HABITS]
     voice.ai_model = str(entry.get("model", "") or "")
+    voice.ai_read = str(entry.get("read", "") or "")       # X.10: from part of the sample
     return voice
 
 
@@ -261,7 +305,11 @@ def ensure(voice: Any, project: Any, scope: Optional[str], llm: Any,
             return apply(voice, entry)
         if progress:
             progress("Reading your style and voice…")
-        reading = read_voice(llm, sample, voice, compact)
+        try:
+            reading = read_voice(llm, sample, voice, compact)
+        except Unreadable as e:
+            print(f"[voice] {e}")
+            reading = None
         if reading is None:
             return apply(voice, entry)           # an older reading beats none
         reading.update(sample=key, model=_model_name(llm),
@@ -303,6 +351,8 @@ def note_on_section(voice: Any, section: Any) -> None:
     head = ""
     if has_reading:
         reading = " ".join(x for x in (voice.ai_voice, voice.ai_style) if x)
-        head = f"Your voice, as the model reads it: {reading}\n\n"
+        read = getattr(voice, "ai_read", "")
+        head = f"Your voice, as the model reads it: {reading}" + (f" ({read})" if read else "") \
+            + "\n\n"
     section.summary = (head + (f"{which}\n\n" if which else "")
                        + (section.summary or "")).strip()

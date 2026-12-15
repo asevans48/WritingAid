@@ -102,7 +102,7 @@ class ScorecardWidget(QWidget):
         title.setStyleSheet(f"font-size: 15px; font-weight: bold; color: {PALETTE['ink']};")
         top.addWidget(title)
         self.manuscript_combo = QComboBox()
-        self.manuscript_combo.setToolTip("The main manuscript or a novella: each has its own "
+        self.manuscript_combo.setToolTip("The main manuscript or a subproject: each has its own "
                                          "scorecard and its own figure.")
         self.manuscript_combo.currentIndexChanged.connect(self._on_manuscript)
         # U.3a: a long manuscript or novella name is cut short, not the window widened

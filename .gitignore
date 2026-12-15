@@ -64,3 +64,5 @@ ai_config.json
 
 # Auth
 .writingaid_box_auth
+# Sampling runs (T.3): invented text and logs, kept on this machine; figures go to docs/publishing/tier_runs
+runs/

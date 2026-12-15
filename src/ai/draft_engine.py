@@ -331,16 +331,35 @@ def check_outline(beats: Sequence[Dict[str, Any]], brief: Any, session: Any) -> 
     return out
 
 
+def fitted_note(left_out: Sequence[str]) -> str:
+    """X.9: the line that says what a beat's request was given less of to
+    fit the model."""
+    return ("To fit the model, some beats were written with less of the material: "
+            + "; ".join(left_out) + ". A model with more room for Writing, in Settings ▸ "
+            "Task Routing, is given all of it.")
+
+
 # ── Making it ──────────────────────────────────────────────────────────
 
 def _prompt(brief: Any, session: Any, plan: List[Dict[str, Any]], failures: Sequence[Finding],
             change: str = "", current: Optional[List[Dict[str, Any]]] = None) -> str:
-    from src.ai import draft_ideas
+    from src.ai import request_fit
+    return request_fit.text_of(_prompt_parts(brief, session, plan, failures, change, current))
+
+
+def _prompt_parts(brief: Any, session: Any, plan: List[Dict[str, Any]],
+                  failures: Sequence[Finding], change: str = "",
+                  current: Optional[List[Dict[str, Any]]] = None) -> List[Any]:
+    """X.9: the outline's request as ranked parts: the brief's own parts
+    (cut to the 9,000 characters it had, as a ceiling); everything the
+    writer said, the plan's beats, the failures and the length never cut."""
+    from src.ai import context_budget as cb, draft_ideas
     answers = session.answers_by_key() if session is not None else {}
     payoff = {k: v for k, v in (getattr(session, "payoff", None) or {}).items()
               if v and k != "agreed"}
     want = _length(session) or DEFAULT_WORDS
-    parts = [brief.as_prompt(9000)]
+    shared = brief.as_parts(None, 9000)
+    parts: List[Any] = shared if shared else [""]
     parts.append("THE WRITER'S ANSWERS:\n" + "\n".join(f"{k}: {v}" for k, v in answers.items()
                                                       if v and not k.startswith("idea_")))
     if payoff:
@@ -362,21 +381,80 @@ def _prompt(brief: Any, session: Any, plan: List[Dict[str, Any]], failures: Sequ
         parts.append("WHAT FAILED LAST TIME (mend each):\n" + "\n".join(
             f"- {f.words}" for f in failures))
     parts.append(f"LENGTH WANTED: about {want:,} words in all.")
-    return "\n\n".join(parts)
+    return [p if isinstance(p, cb.Part) else cb.Part(f"said {i}", p)
+            for i, p in enumerate(parts)]
 
 
-def _ask(llm: Any, prompt: str, tier: str, project: Any) -> List[Dict[str, Any]]:
-    from src.ai import draft_prompts, tool_registry
+OUTLINE_REPLY = 2400          #: the outline's reply before X.9 (B14), kept as a ceiling below
+
+
+def _ask(llm: Any, prompt: str, tier: str, project: Any,
+         max_tokens: int = OUTLINE_REPLY) -> List[Dict[str, Any]]:
+    return _ask_raw(llm, prompt, tier, project, max_tokens)[0]
+
+
+def _ask_raw(llm: Any, prompt: str, tier: str, project: Any,
+             max_tokens: int = OUTLINE_REPLY) -> Tuple[List[Dict[str, Any]], bool]:
+    """(the beats, whether the reply was cut). A cut reply is never parsed
+    as whole (X.9): it gives no beats."""
+    from src.ai import draft_fit, draft_prompts, model_room, tool_registry
     try:
         raw = llm.generate_text(prompt, system_prompt=draft_prompts.system(
-            "draft.outline", tier, project, task="outline"), temperature=0.5, max_tokens=2400)
+            "draft.outline", tier, project, task="outline"), temperature=0.5,
+            max_tokens=max_tokens)
     except Exception as e:                                  # noqa: BLE001
         print(f"[draft outline] model: {e}")
-        return []
+        return [], False
+    if draft_fit.json_cut(raw or "", model_room.finish_of(llm), max_tokens):
+        return [], True
     data = tool_registry.loads(raw or "") or {}
     items = data.get("beats") if isinstance(data, dict) else data
     return [beat_from(it, i) for i, it in enumerate(items or []) if isinstance(it, dict)
-            and _s(it.get("title") or it.get("text"))]
+            and _s(it.get("title") or it.get("text"))], False
+
+
+def _ask_fitted(llm: Any, brief: Any, session: Any, plan: List[Dict[str, Any]],
+                failures: Sequence[Finding], change: str, current: Optional[List[Dict[str, Any]]],
+                tier: str, project: Any) -> Tuple[List[Dict[str, Any]], str]:
+    """X.9: the outline asked with the reply its beats need (B14), its
+    request fitted to the model; in rounds of beats, joined, when one reply
+    cannot hold them; a cut reply asked once more, then said. Returns
+    (the beats, a sentence for the writer or "")."""
+    from src.ai import draft_fit, draft_prompts, request_fit
+    parts = _prompt_parts(brief, session, plan, failures, change, current)
+    n = draft_fit.beats_wanted(current or plan, _length(session) or DEFAULT_WORDS)
+    system = draft_prompts.system("draft.outline", tier, project, task="outline")
+    rounds = draft_fit.rounds_of(llm, n)
+    if len(rounds) == 1:
+        shaped = request_fit.shape(llm, "draft: outline", draft_fit.outline_reply(n), parts,
+                                   system=system, want=OUTLINE_REPLY)
+        give = shaped.max_tokens
+        beats, cut = _ask_raw(llm, shaped.prompt, tier, project, give)
+        if cut:
+            beats, cut = _ask_raw(llm, shaped.prompt, tier, project, give)
+        said = shaped.line()
+        if cut:
+            said = (said + " " if said else "") + draft_fit.CUT_OUTLINE
+        return beats, said.strip()
+    joined: List[Dict[str, Any]] = []
+    said = ""
+    for r in rounds:
+        extra = draft_fit.round_part(r, n, joined)
+        shaped = request_fit.shape(llm, "draft: outline", draft_fit.outline_reply(len(r)),
+                                   parts + [extra], system=system)
+        beats, cut = _ask_raw(llm, shaped.prompt, tier, project, shaped.max_tokens)
+        if cut:
+            beats, cut = _ask_raw(llm, shaped.prompt, tier, project, shaped.max_tokens)
+        said = said or shaped.line()
+        if cut or not beats:
+            said = (said + " " if said else "") + (draft_fit.CUT_OUTLINE if cut else
+                                                   draft_fit.SHORT_OUTLINE)
+            break
+        joined += beats[:len(r)]
+    for i, b in enumerate(joined):                   # each round numbers its own from 1
+        if re.fullmatch(r"o\d+", b.get("id") or ""):
+            b["id"] = f"o{i + 1}"
+    return joined, said.strip()
 
 
 def _plain(brief: Any, session: Any, plan: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[str]]:
@@ -433,18 +511,21 @@ def outline(llm: Any, brief: Any, session: Any, *, tier: str = "mid", change: st
     project = getattr(brief, "project", None)
     want = _length(session) or DEFAULT_WORDS
     proposed: List[str] = []
+    said = ""
     if llm is None:
         beats, proposed = _plain(brief, session, current or plan)
         if change:
             beats = apply_change(beats, change) or beats
     else:
-        beats = _ask(llm, _prompt(brief, session, plan, (), change, current), tier, project)
+        beats, said = _ask_fitted(llm, brief, session, plan, (), change, current, tier, project)
         if not beats:
             beats, proposed = _plain(brief, session, current or plan)
     _spread_words(beats, want)
     found = check_outline(beats, brief, session)
     if found and llm is not None:
-        again = _ask(llm, _prompt(brief, session, plan, found, change, beats), tier, project)
+        again, said2 = _ask_fitted(llm, brief, session, plan, found, change, beats, tier,
+                                   project)
+        said = said or said2
         if again:
             _spread_words(again, want)
             found2 = check_outline(again, brief, session)
@@ -463,7 +544,7 @@ def outline(llm: Any, brief: Any, session: Any, *, tier: str = "mid", change: st
             gone = [p["text"] for p in plan if p["text"] not in kept]
             found.append(Finding("kept", "The outline drops beats your plan has: "
                                          + "; ".join(f"“{g}”" for g in gone) + ". Keep them?"))
-    return Outline(beats, found, from_plan=from_plan, proposed=proposed)
+    return Outline(beats, found, from_plan=from_plan, proposed=proposed, said=said)
 
 
 # ── The writer's changes, in code where they are plain ─────────────────
@@ -873,6 +954,7 @@ class Engine:
         self.continued = 0                  # A.38: continuations of cut beats
         self.cut_back = 0                   # beats still cut, kept to their last whole sentence
         self.prompts: List[str] = []
+        self.fitted: List[str] = []         # X.9: what was left out to fit the model
         from src.ai.draft_running import Running
         self.running = (Running.from_dict(session.running) if (session.running or {}).get("done")
                         else Running.start(self.beats))
@@ -894,7 +976,8 @@ class Engine:
         from src.ai import draft_prompts
         from src.ai.output_sanitizer import strip_meta_tokens
         prompt = self._redact(prompt)
-        system = draft_prompts.system(job, self.tier, self.project, task="long_form")
+        from src.ai import prompt_mends as pm
+        system = draft_prompts.system(job, self.tier, self.project, task=pm.draft_task(job))
         self.prompts.append(prompt)
         self.requests += 1
         from src.ai import model_room                       # A.38: sized to the model, never cut
@@ -903,19 +986,26 @@ class Engine:
         if prose is not None:
             prose.__enter__()
         try:
-            if job == "draft.beat" and self.way.name != "today":     # A.40
-                from src.ai import draft_ask
-                if self.way.barred and self.barred:
-                    prompt = prompt + draft_ask.barred_note(self.barred)
-                prior = self._redact(draft_ask.prior_pages(self.own.text, self.running.text)) \
-                    if self.way.frame == "continue" else ""
-                raw, _sent = draft_ask.ask(self.llm, prompt, system, self.way, prior=prior,
-                                           temperature=temperature, max_tokens=max_tokens)
-                raw = raw or ""
-            else:
-                raw = self.llm.generate_text(prompt, system_prompt=system,
-                                             temperature=temperature,
-                                             max_tokens=max_tokens) or ""
+            from src.ai.sampling import controller as _tuned   # T.1 (c), T.5: a beat's numbers, only while the log is allowed; today's settings unless it has a gate entry
+            from src.ai.sampling import voice_goal as _vg   # T.6: a beat in the writer's voice is the voiced family
+            _task, _voice = _vg.voiced("beat", self.own) if job == "draft.beat" else (job, {})
+            with _tuned.writing(_task, self.llm,
+                                project=self.project, temperature=temperature, prompt=prompt,
+                                max_tokens=max_tokens, names=self.names, **_voice) as _w:
+                if job == "draft.beat" and self.way.name != "today":     # A.40
+                    from src.ai import draft_ask
+                    if self.way.barred and self.barred:
+                        prompt = prompt + draft_ask.barred_note(self.barred)
+                    prior = self._redact(draft_ask.prior_pages(self.own.text, self.running.text)) \
+                        if self.way.frame == "continue" else ""
+                    raw, _sent = draft_ask.ask(self.llm, prompt, system, self.way, prior=prior,
+                                               temperature=_w.temperature, max_tokens=max_tokens)
+                    raw = raw or ""
+                else:
+                    raw = self.llm.generate_text(prompt, system_prompt=system,
+                                                 temperature=_w.temperature,
+                                                 max_tokens=max_tokens) or ""
+                _w.done(raw)
         except Exception as e:                              # noqa: BLE001
             print(f"[draft engine] {job}: {e}")
             return ""
@@ -965,20 +1055,60 @@ class Engine:
 
     # ── The request ─────────────────────────────────────────────────
 
+    def want(self, group: Sequence[int]) -> int:
+        """The reply the beats in ``group`` need (before X.9 the literal
+        ``max(900, words × 3)``; kept, as the need, through the budget)."""
+        words = sum(int(self.beats[k].get("words") or 400) for k in group)
+        return max(900, int(words * 3))
+
     def request(self, group: Sequence[int], skip: int = 0) -> str:
         """The request for the beats in ``group``: the voice brief, the whole
         outline with these beats marked, the payoff, the chapter so far, the
         part of the brief they need, the answers and ideas taken, the
-        writer's own lines word for word, the last words, the state to leave."""
+        writer's own lines word for word, the last words, the state to leave.
+
+        X.9: fitted to the model with the reply it needs first
+        (``request_fit``); a request that fits is the same text as before."""
+        from src.ai import draft_fit, request_fit
+        parts = self.request_parts(group, skip)
+        extra = 0
+        if self.way.name != "today" and self.llm is not None:     # A.40's frames
+            from src.ai import context_budget as cb, draft_ask
+            if self.way.barred and self.barred:
+                extra += cb.count(self.llm, draft_ask.barred_note(self.barred))
+            if self.way.frame == "continue":
+                extra += cb.count(self.llm, draft_ask.prior_pages(self.own.text,
+                                                                  self.running.text))
+        from src.ai import draft_prompts
+        shaped = request_fit.shape(self.llm, "draft: beat", draft_fit.beat_reply(self.want(group)),
+                                   parts, want=self.want(group), extra_tokens=extra,
+                                   system=draft_prompts.system("draft.beat", self.tier,
+                                                               self.project, task="long_form")
+                                   if self.llm is not None else "")
+        if shaped.changed:
+            for words in shaped.left_out:
+                if words not in self.fitted:
+                    self.fitted.append(words)
+        return shaped.prompt
+
+    def request_parts(self, group: Sequence[int], skip: int = 0) -> List[Any]:
+        """The request's parts, ranked (X.9): the instructions, the payoff,
+        the writer's answers, ideas and own lines and the beat line never
+        cut; the text so far keeps its end and is cut last; the outline may
+        fall to the beats around this one; the voice, the record and the
+        brief are what the app knows; the genre and the chapter before the
+        wider story."""
+        from src.ai import context_budget as cb, draft_fit
         from src.ai import draft_ideas, draft_voice as dv
         first = self.beats[group[0]]
         people = sorted({p for k in group for p in self.beats[k].get("people") or []})
         room = {"small": 3000, "mid": 6000}.get(self.tier, 10000) * max(1, self.way.examples)
-        parts = [dv.voice_brief(self.project, self.chapter, self.tier, room,
-                                pov=_s((self.session.answers_by_key() or {}).get("pov"))
-                                or _s(getattr(self.brief.planning, "pov_character", "")),
-                                people=people, beat_text=_s(first.get("description")),
-                                own=self.own, lex=self.lex, skip=skip)]
+        parts = [cb.Part("voice", dv.voice_brief(
+            self.project, self.chapter, self.tier, room,
+            pov=_s((self.session.answers_by_key() or {}).get("pov"))
+            or _s(getattr(self.brief.planning, "pov_character", "")),
+            people=people, beat_text=_s(first.get("description")), own=self.own, lex=self.lex,
+            skip=skip), cb.KNOWN, "the writer's voice and passages", keep="start")]
         from src.ai import draft_brief                  # A.52: after the voice, ≤ 60 words
         genre = draft_brief.genre_part(self.project, self.tier,
                                        " ".join(_s(self.beats[k].get("text")) + " "
@@ -986,45 +1116,64 @@ class Engine:
                                                 for k in group))
         if genre:
             from src.ai import privacy
-            parts.append(f"=== {draft_brief.TITLES['genre']} ===\n"
-                         + privacy.redact(genre, self.brief.private))
+            parts.append(cb.Part("genre", f"=== {draft_brief.TITLES['genre']} ===\n"
+                                 + privacy.redact(genre, self.brief.private), cb.WIDER,
+                                 "what a reader of the genre expects", keep="start"))
+        from src.ai import prompt_mends as pm
+        once = pm.on("said_once")              # X.12 (P4): the beat's description once
         marked = []
         for k, b in enumerate(self.beats):
+            if once and k in group:
+                marked.append(f"{k + 1}. {b.get('text', '')}  <- WRITE THIS (BEAT {k + 1} "
+                              "below)")
+                continue
             tag = "  <- WRITE THIS" if k in group else ""
             marked.append(f"{k + 1}. {b.get('text', '')}: {b.get('description', '')}{tag}")
-        parts.append("THE OUTLINE:\n" + "\n".join(marked))
+        parts.append(cb.Part("outline", "THE OUTLINE:\n" + "\n".join(marked), cb.WIDER,
+                             "the whole outline", outline=draft_fit.outline_around(
+                                 marked, group)))
         pay = {k: v for k, v in (self.session.payoff or {}).items() if v and k != "agreed"}
         if pay:
-            parts.append("THE PAYOFF:\n" + "\n".join(f"{k}: {v}" for k, v in pay.items()))
+            parts.append(cb.Part("payoff", "THE PAYOFF:\n" + "\n".join(
+                f"{k}: {v}" for k, v in pay.items())))
         record = self.running.as_prompt()
         if record:
-            parts.append("THE CHAPTER SO FAR:\n" + record)
-        parts.append(self.brief.as_prompt(4000 if self.tier == "small" else 8000,
-                                          only=self.brief_parts))
+            head = pm.say(self.project, "THE CHAPTER SO FAR:\n")
+            parts.append(cb.Part("record", head + record, cb.KNOWN, "the record of the "
+                                 "chapter so far", head=head, keep="end"))
+        for p in self.brief.as_parts(self.brief_parts,
+                                     4000 if self.tier == "small" else 8000):
+            if p.rank == cb.WORDS:                 # the plan is known here, not asked about
+                p.rank, p.keep = cb.KNOWN, p.keep or "start"
+            if once and p.name == "plan":          # X.12: the outline holds the beats
+                p.text = pm.plan_without_beats(p.text)
+            parts.append(p)
         if self.extra is not None:
-            parts += [p for p in self.extra(list(group)) if p]
+            parts += draft_fit.extra_parts([p for p in self.extra(list(group)) if p])
         answers = {k: v for k, v in (self.session.answers_by_key() or {}).items()
                    if v and k not in ("own_lines",) and not k.startswith("idea_")}
         if answers:
-            parts.append("THE WRITER'S ANSWERS:\n" + "\n".join(f"{k}: {v}"
-                                                              for k, v in answers.items()))
+            parts.append(cb.Part("answers", "THE WRITER'S ANSWERS:\n" + "\n".join(
+                f"{k}: {v}" for k, v in answers.items())))
         took = draft_ideas.taken(self.session)
         if took:
-            parts.append("IDEAS THE WRITER TOOK:\n" + "\n".join(f"- {_s(i.get('text'))}"
-                                                               for i in took))
+            parts.append(cb.Part("ideas", "IDEAS THE WRITER TOOK:\n" + "\n".join(
+                f"- {_s(i.get('text'))}" for i in took)))
         own_lines = []
         for k in group:
             for line in (self.session.lines or {}).get(self.beats[k].get("id", ""), []):
                 own_lines.append(f"(beat {k + 1}) {line}")
         if own_lines:
-            parts.append("THE WRITER'S OWN LINES (put each in word for word):\n"
-                         + "\n".join(own_lines))
+            parts.append(cb.Part("own lines", "THE WRITER'S OWN LINES (put each in word for "
+                                 "word):\n" + "\n".join(own_lines)))
         if self.running.text:
             n = LAST_WORDS.get(self.tier, 600)
             words = self.running.text.split()
             last = " ".join(words[-n:])
-            parts.append(("THE CHAPTER SO FAR, AS WRITTEN:\n" if len(words) <= n
-                          else "THE LAST WORDS WRITTEN:\n…") + last)
+            head = pm.say(self.project, "THE CHAPTER SO FAR, AS WRITTEN:\n") \
+                if len(words) <= n else "THE LAST WORDS WRITTEN:\n…"
+            parts.append(cb.Part("so far", head + last, cb.WORDS, "the text so far",
+                                 head=head, keep="end"))
         for k in group:
             b = self.beats[k]
             leave = _s(b.get("end") or b.get("outcome"))
@@ -1038,14 +1187,19 @@ class Engine:
                 line += f" About {words} words."
             if leave:
                 line += f" It leaves: {leave}"
-            parts.append(line)
+            parts.append(cb.Part(f"beat {k + 1}", line))
+        what = pm.what_is_written(self.project)
+        only = (f", as {what} only (no title, heading, notes or summary before or after)"
+                if pm.on("format_last") else "")       # X.12: the format once, last
         if len(group) > 1:
-            parts.append("Write these beats in order. Begin each with its marker on a line of "
-                         "its own (" + ", ".join(f"[[beat {k + 1}]]" for k in group)
-                         + "), then its prose.")
+            parts.append(cb.Part("format", f"Write these beats in order{only}. Begin each with "
+                                 "its marker on a line of its own (" + ", ".join(
+                                     f"[[beat {k + 1}]]" for k in group) + "), then its "
+                                 + ("prose." if what == "prose" else "text.")))
         else:
-            parts.append(f"Write beat {group[0] + 1} now, and stop where it ends.")
-        return "\n\n".join(p for p in parts if p)
+            parts.append(cb.Part("format", f"Write beat {group[0] + 1} now{only}, and stop "
+                                 "where it ends."))
+        return [p for p in parts if p.text]
 
     # ── Checking and revising one beat ──────────────────────────────
 
@@ -1069,9 +1223,12 @@ class Engine:
             if not fx:
                 break
             listed = "\n".join(f"- {f.words}" for f in fx)
+            from src.ai import prompt_mends as pm
+            last = pm.format_line("\n\nWrite the whole passage again, "
+                                  f"{pm.what_is_written(self.project)} only.")
             prompt = (f"THE BEAT: {self.beats[i].get('text', '')}. "
                       f"{self.beats[i].get('description', '')}\n\nWHAT TO MEND:\n{listed}\n\n"
-                      f"THE PASSAGE:\n{cur.text}")
+                      f"THE PASSAGE:\n{cur.text}{last}")
             # Room for the whole passage again: A.25's server run cut one off.
             text = self._ask(prompt, "draft.revise", 0.5,
                              max(1600, int(len(cur.text.split()) * 3)))
@@ -1098,7 +1255,8 @@ class Engine:
                       f"detail of {', '.join(b.get('people') or []) or 'the people'} or "
                       f"{b.get('place') or 'the place'}. Keep what it says.\n\n"
                       f"THE SENTENCE: {f.sentence}\n\nWrite the sentence only.")
-            new = self._ask(prompt, "draft.revise", 0.6, 160).strip().strip('"“”')
+            from src.ai import prompt_mends as pm
+            new = self._ask(prompt, pm.sharpen_job(), 0.6, 160).strip().strip('"“”')
             if not new or "\n" in new.strip():
                 continue
             terms = draft_checks._story_terms(self.brief)
@@ -1233,6 +1391,8 @@ class Engine:
             break
         rep.requests = self.requests
         rep.continued, rep.cut_back = self.continued, self.cut_back
+        if self.fitted:                                             # X.9: said, never silent
+            rep.chapter_notes.append(fitted_note(self.fitted))
         if not rep.stopped and len(rep.done) == len(self.beats):
             self.chapter_pass(rep)
             self.session.go_to("review")
@@ -1290,7 +1450,11 @@ class Engine:
         para = next((p for p in paras if quote[:40] in " ".join(p.split())), None)
         if para is None:
             return
-        prompt = (f"THE NOTE: {_s(f.get('why'))}\nTHE LINE: “{quote}”\n\nTHE PASSAGE:\n{para}")
+        from src.ai import prompt_mends as pm
+        last = pm.format_line("\n\nWrite the passage again, "
+                              f"{pm.what_is_written(self.project)} only.")
+        prompt = (f"THE NOTE: {_s(f.get('why'))}\nTHE LINE: “{quote}”\n\nTHE PASSAGE:\n{para}"
+                  f"{last}")
         new = self._ask(prompt, "draft.join", 0.4, 900)
         if not new:
             return

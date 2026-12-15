@@ -639,27 +639,14 @@ def _handle_search_project(params: Dict[str, Any],
     if not rag_search:
         return ("(search_project: project search index isn't "
                 "available — RAG provider not wired)")
-    # Map UI categories → RAG source types. ``encyclopedia`` is
-    # deliberately NOT in this map — the model must use the
-    # dedicated ``<lookup_encyclopedia>`` tool to fetch real-world
-    # reference data, so project searches never bleed encyclopedia
-    # hits into the story material.
-    cat_map = {
-        "character": "character",
-        "characters": "character",
-        "worldbuilding": "worldbuilding",
-        "world": "worldbuilding",
-        "subplot": "subplot",
-        "subplots": "subplot",
-        "chapter": "chapter",
-        "chapters": "chapter",
-        "place": "place",
-        "places": "place",
-        "faction": "faction",
-        "factions": "faction",
-        "culture": "culture",
-        "cultures": "culture",
-    }
+    # Map the model's categories to the index's real kinds (X.2, S1:
+    # "chapter" named no kind, "worldbuilding" only the free-text
+    # sections). ``encyclopedia`` is deliberately NOT a project
+    # category: the model must use the dedicated
+    # ``<lookup_encyclopedia>`` tool to fetch real-world reference data,
+    # so project searches never bleed encyclopedia hits into the story
+    # material.
+    from src.ai import search_kinds
     if cats:
         # If the caller asked for "encyclopedia", redirect them with
         # a clear soft-fail message so the next round can use the
@@ -670,11 +657,9 @@ def _handle_search_project(params: Dict[str, Any],
             return ("(search_project: encyclopedia / real-world "
                     "reference is NOT a project category. Use "
                     "<lookup_encyclopedia> for that.)")
-        source_types = list({cat_map.get(c.lower(), c.lower())
-                              for c in cats})
+        source_types = search_kinds.kinds_for(cats)
     else:
-        source_types = ["character", "worldbuilding",
-                        "subplot", "chapter"]
+        source_types = list(search_kinds.PROJECT)   # every project kind
     try:
         result = rag_search(query, source_types)
     except Exception as e:

@@ -268,15 +268,17 @@ def main():
             show_windowed(window, launcher)
             open_tools[tool_id] = window
         elif tool_id == "training":
-            from src.ui.training_tool_window import TrainingToolWindow
-            window = TrainingToolWindow()
+            # Dataset Curation (decision 38) keeps the tool id "training",
+            # so a saved launcher layout still opens it.
+            from src.ui.dataset_curation_window import DatasetCurationWindow
+            window = DatasetCurationWindow()
             show_windowed(window, launcher)
             open_tools[tool_id] = window
         elif tool_id == "model_hub":
             # Local Models Hub — single OS-level surface for browsing,
             # loading, testing, and deleting every registered model.
-            # Shares the process-wide LRU cache with the Training
-            # Studio test runner and the Writing Tool agent suite.
+            # Shares the process-wide LRU cache with the Writing Tool
+            # agent suite.
             from src.ui.model_hub_window import ModelHubWindow
             window = ModelHubWindow()
             show_windowed(window, launcher)

@@ -1,0 +1,582 @@
+{
+ "part": "speech",
+ "switches": [
+  "voice_speech"
+ ],
+ "rounds": {
+  "before": [
+   {
+    "n": 6,
+    "sure": 6,
+    "nearest": 0.333,
+    "nearest_all": 0.333,
+    "margin": -0.623,
+    "copied": 0.0,
+    "words": 89.2
+   },
+   {
+    "n": 6,
+    "sure": 4,
+    "nearest": 0.25,
+    "nearest_all": 0.333,
+    "margin": -0.915,
+    "copied": 0.0,
+    "words": 59.2
+   },
+   {
+    "n": 6,
+    "sure": 5,
+    "nearest": 0.4,
+    "nearest_all": 0.5,
+    "margin": -0.477,
+    "copied": 0.0105,
+    "words": 66.3
+   }
+  ],
+  "after": [
+   {
+    "n": 6,
+    "sure": 6,
+    "nearest": 0.333,
+    "nearest_all": 0.333,
+    "margin": -1.106,
+    "copied": 0.0296,
+    "words": 98.8
+   },
+   {
+    "n": 5,
+    "sure": 4,
+    "nearest": 0.5,
+    "nearest_all": 0.4,
+    "margin": -0.864,
+    "copied": 0.0,
+    "words": 62.8
+   },
+   {
+    "n": 6,
+    "sure": 6,
+    "nearest": 0.333,
+    "nearest_all": 0.333,
+    "margin": -0.846,
+    "copied": 0.0,
+    "words": 106.7
+   }
+  ]
+ },
+ "rows": [
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.833,
+     "copied": 0.0,
+     "words": 81,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.128,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": false,
+     "margin": -0.646,
+     "copied": 0.0,
+     "words": 103,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 3.198,
+     "name": "Marta Quill"
+    }
+   ],
+   "answer": "“Who let him through?” Marta said.\n\nBrann stood at the gate.\n\n“Gate stayed shut.” Brann said.\n\n“You watched the path.” Marta said.\n\n“No one passed.” Brann said.\n\n“Then how?” Marta said.\n\n“He appeared.” Brann said.\n\n“Men do not appear.” Marta said.\n\n“Not fair men.” Marta said.\n\nBrann shook his head.\n\n“No fair man.” Brann said.\n\n“Then who?” Marta said.\n\n“Stranger.” Brann said.\n\n“You saw him.” Marta said.\n\n“I saw boots.” Brann said.\n\n“Boots? That is your answer?” Marta said.\n\n“Boots came through.” Brann said.\n\n“Through the gate?” Marta said.\n\n“Gate was shut.” Brann said.\n\n“Then over it.” Marta said.\n\n“Maybe.” Brann said.\n\n“Maybe is not an answer.” Marta said.\n\nBrann looked away.\n\n“You let him.” Brann said.\n\n“Me?” Marta said.\n\n“You were here.” Brann said.\n\n“I was here.” Marta said.\n\n“Not with the gate.” Marta said.\n\n“You left it.” Brann said.\n\n“I left it shut.” Marta said.\n\n“Shut enough.” Brann said.\n\n“Enough for a stranger?” Marta said.\n\n“Enough for you.” Brann said.\n\nMarta stepped closer.\n\n“Do not blame me.” Marta said.\n\n“I blame no one.” Brann said.\n\n“You just did.” Marta said.\n\n“I stated facts.” Brann said.\n\n“Facts? You saw nothing.” Marta said.\n\n“I saw him.” Brann said.\n\n“You saw a man.” Marta said.\n\n“I saw a threat.” Brann said.\n\n“He asked for water.” Marta said.\n\n“Strangers ask for water.” Brann said.\n\n“Then let him drink.” Marta said.\n\n“Not at the gate.” Brann said.\n\n“Why not?” Marta said.\n\n“Gate is mine.” Brann said.\n\n“Mine too.” Marta said.\n\n“Not now.” Brann said.\n\n“You are a fool.” Marta said.\n\n“You let him.” Brann said.\n\n“I did not.” Marta said.\n\n“He is gone.” Brann said.\n\n“Good. Let him go.” Marta said.\n\n“Not so easy.” Brann said.\n\n“Nothing is easy with you.” Marta said.\n\nBrann touched the gate.\n\n“Stranger came.” Brann said.\n\n“Stranger left.” Marta said.\n\n“Stranger will return.” Brann said.\n\n“Then we will see.” Marta said.\n\n“Then you will answer.” Brann said.",
+   "id": "beat0",
+   "after": false,
+   "repeat": 0,
+   "seconds": 39.1
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.976,
+     "copied": 0.0,
+     "words": 193,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 1.841,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": false,
+     "margin": -0.753,
+     "copied": 0.0,
+     "words": 189,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 3.024,
+     "name": "Marta Quill"
+    }
+   ],
+   "answer": "“Marta. Look.” Brann said.\n\n“You left it.” Marta said.\n\n“I did not.” Brann said.\n\n“The latch is broken.” Marta said.\n\n“You broke it.” Brann said.\n\n“He came at noon.” Marta said.\n\n“You saw him.” Brann said.\n\n“I saw him pass.” Marta said.\n\n“You let him pass.” Brann said.\n\n“I did not.” Marta said.\n\n“The gate stood open.” Brann said.\n\n“It stood open before me.” Marta said.\n\n“You touched it.” Brann said.\n\n“I touched nothing.” Marta said.\n\n“The sand is wet.” Brann said.\n\n“The rain did that.” Marta said.\n\n“Marta. Answer.” Brann said.\n\n“I answer true.” Marta said.\n\n“You let him through.” Brann said.\n\n“I did not.” Marta said.\n\n“You say it too fast.” Brann said.\n\n“I say it once.” Marta said.\n\n“The stranger went by.” Brann said.\n\n“He went by me.” Marta said.\n\n“You saw his face.” Brann said.\n\n“I saw his coat.” Marta said.\n\n“Describe it.” Brann said.\n\n“Grey. Wet.” Marta said.\n\n“Grey suits him.” Brann said.\n\n“Do not call me liar.” Marta said.\n\n“I call you witness.” Brann said.\n\n“You call me fool.” Marta said.\n\n“The gate matters.” Brann said.\n\n“The gate failed.” Marta said.\n\n“You failed it.” Brann said.\n\n“I held it shut.” Marta said.\n\n“The latch is gone.” Brann said.\n\n“It broke before me.” Marta said.\n\n“You touched it.” Brann said.\n\n“I swear I did not.” Marta said.\n\n“Look at the mud.” Brann said.\n\n“The mud tells nothing.” Marta said.\n\n“The mud shows two boots.” Brann said.\n\n“One pair is yours.” Marta said.\n\n“Mine stayed by the wall.” Brann said.\n\n“Then he came alone.” Marta said.\n\n“He came through here.” Brann said.\n\n“Through the gate.” Marta said.\n\n“The gate you left.” Brann said.\n\n“The gate you saw.” Marta said.\n\n“I saw him pass.” Brann said.\n\n“I saw him pass.” Marta said.\n\n“You passed him.” Brann said.\n\n“I did not stop him.” Marta said.\n\n“That is letting him.” Brann said.\n\n“That is fear.” Marta said.\n\n“Fear lets him.” Brann said.\n\n“Then fear did it.” Marta said.\n\n“You fear him.” Brann said.\n\n“I fear nothing.” Marta said.\n\n“You fear me.” Brann said.\n\n“I do not.” Marta said.\n\n“The stranger is gone.” Brann said.\n\n“He is gone.” Marta said.\n\n“The gate is shut.” Brann said.\n\n“It is shut now.” Marta said.\n\n“By me.” Brann said.\n\n“By us.” Marta said.\n\n“No. By me.” Brann said.\n\n“You say it flat.” Marta said.\n\n“I say it true.” Brann said.\n\n“You say it cruel.” Marta said.\n\n“I say it once.” Brann said.\n\n“Marta. The stranger.” Brann said.\n\n“He is gone.” Marta said.\n\n“Gone by noon.” Brann said.\n\n“Gone by noon.” Marta said.\n\n“The church bell rang.” Brann said.\n\n“I heard it.” Marta said.\n\n“You heard him?” Brann said.\n\n“I heard the bell.” Marta said.\n\n“The stranger wore silver.” Brann said.\n\n“I saw no silver.” Marta said.\n\n“You saw the coat.” Brann said.\n\n“I saw the coat.” Marta said.\n\n“You saw the gate.” Brann said.\n\n“I saw the gate.” Marta said.\n\n“You opened it.” Brann said.\n\n“I did not.” Marta said.\n\n“You say no too often.” Brann said.\n\n“I say no true.” Marta said.\n\n“Marta. The water.” Brann said.\n\n“The water is high.” Marta said.\n\n“He came by water.” Brann said.\n\n“He came by road.” Marta said.\n\n“The road is gone.” Brann said.\n\n“The gate remains.” Marta said.\n\n“The gate is your fault.” Brann said.\n\n“The gate is ours.” Marta said.\n\n“Ours is not enough.” Brann said.\n\n“Ours is true.” Marta said.\n\n“The stranger is gone.” Brann said.\n\n“He is gone.” Marta said.\n\n“You let him.” Brann said.\n\n“I let nothing.” Marta said.\n\n“You are rough.” Brann said",
+   "id": "beat0",
+   "after": true,
+   "repeat": 0,
+   "seconds": 44.1
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -2.611,
+     "copied": 0.0,
+     "words": 67,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 4.959,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": false,
+     "margin": -0.786,
+     "copied": 0.0,
+     "words": 68,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.516,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The letter is not ours.” Hesketh said.\n“Read it.” Ottoline said.\n“No.” Hesketh said.\n“Pour the tea.” Ottoline said.\nHe lifted the silver pot.\nThe cup shook.\nThe letter lay by sugar.\n\n“Curiosity is a vice.” Hesketh said.\n“Curiosity is a candle.” Ottoline said.\n“A candle burns.” Hesketh said.\n“Then let it burn.” Ottoline said.\nShe touched the letter.\nHe moved his hand.\nThe cup rang.\n\n“Madam, that is not your letter.” Hesketh said.\n“Sir, it is a letter.” Ottoline said.\n“That is not the same thing.” Hesketh said.\n“Read the seal.” Ottoline said.\nHe read the seal.\nIt was a broken crest.\nThe rain tapped glass.\n\n“A broken seal is a wound.” Ottoline said.\n“A sealed letter is a trust.” Hesketh said.\n“Trust can rot.” Ottoline said.\n“Not mine.” Hesketh said.\nHe set the letter down.\nThe tea steamed.\nThe room grew cold.\n\n“Read it once.” Ottoline said.\n“No.” Hesketh said.\n“Once.” Ottoline said.\n“No.” Hesketh said.\nHe poured her tea.\nShe did not drink.\nThe letter waited.\n\n“Sir, you are too correct.” Ottoline said.\n“Madam, you are too bold.” Hesketh said.\n“Boldness finds things.” Ottoline said.\n“Correctness keeps them.” Hesketh said.\nShe smiled at him.\nHe looked away.\nThe rain kept time.\n\n“Open it.” Ottoline said.\n“I will not.” Hesketh said.\n“Why?” Ottoline said.\n“Because it is not ours.” Hesketh said.\n“Ours?” Ottoline said.\n“Not mine.” Hesketh said.\nThe sugar bowl sat between them.\n\n“Then I shall read it.” Ottoline said.\n“No.” Hesketh said.\n“Watch me.” Ottoline said.\n“I must object.” Hesketh said.\nShe lifted the letter.\nHe did not stop her.\nThe paper rustled.\n\n“The name is unknown.” Ottoline said.\n“Then leave it.” Hesketh said.\n“It smells of smoke.” Ottoline said.\n“Smoke is not proof.” Hesketh said.\nHe frowned at the page.\nThe fire popped.\nThe clock ticked.\n\n“Read the name.” Hesketh said.\n“I cannot.” Ottoline said.\n“Why?” Hesketh said.\n“The ink is wet.” Ottoline said.\nHe drew the letter back.\nHis hand was pale.\nThe tea was cold.",
+   "id": "beat1",
+   "after": false,
+   "repeat": 0,
+   "seconds": 37.7
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -3.001,
+     "copied": 0.0,
+     "words": 58,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 3.986,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": false,
+     "margin": -1.371,
+     "copied": 0.0,
+     "words": 66,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.982,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The tea has cooled,” Hesketh said.\n“It has cooled,” Ottoline said.\n“The letter waits.” Hesketh said.\n“Let it wait.” Ottoline said.\n“No.” Hesketh said.\n\n“Read it not,” Hesketh said.\n“Why?” Ottoline said.\n“It is not ours.” Hesketh said.\n“Ours is a poor word.” Ottoline said.\n“Keep your hands off it.” Hesketh said.\n\nThe envelope sat between them.\n“Open it gently.” Ottoline said.\n“No.” Hesketh said.\n“Curiosity is a candle.” Ottoline said.\n“Curiosity is a fire.” Hesketh said.\n\n“Madam, the seal is fair.” Hesketh said.\n“Fair seals hide foul ground.” Ottoline said.\n“You read too far.” Hesketh said.\n“Far is the only distance.” Ottoline said.\n“Stop there.” Hesketh said.\n\nThe cup touched the saucer.\n“Sir, you are afraid.” Ottoline said.\n“I am careful.” Hesketh said.\n“Care is fear in a waistcoat.” Ottoline said.\n“Care is a duty.” Hesketh said.\n“Yours is a cage.” Ottoline said.\n\n“Do not touch it.” Hesketh said.\n“It may be a warning.” Ottoline said.\n“It may be none of ours.” Hesketh said.\n“Nothing is none of us.” Ottoline said.\n“That is a mad answer.” Hesketh said.\n\nOttoline lifted the letter.\n“Set it down.” Hesketh said.\n“Hush.” Ottoline said.\n“The tea has gone cold.” Hesketh said.\n“The night is not.” Ottoline said.",
+   "id": "beat1",
+   "after": true,
+   "repeat": 0,
+   "seconds": 34.5
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -2.117,
+     "copied": 0.0,
+     "words": 117,
+     "sure": true,
+     "taken_for": "Marta Quill",
+     "distance": 3.788,
+     "name": "Pip Larkin"
+    },
+    {
+     "nearest": true,
+     "margin": 1.587,
+     "copied": 0.0,
+     "words": 99,
+     "sure": true,
+     "taken_for": "Corvin Ashe",
+     "distance": 1.818,
+     "name": "Corvin Ashe"
+    }
+   ],
+   "answer": "Pip sat by the church wall. He watched the water.\n\n“Where do you go at night?” Pip said.\n\nCorvin said nothing. He read the river.\n\n“Blimey, come on, sir. You vanish every night.” Pip said.\n\n“The night? Why would I go out at night?” Corvin said.\n\n“Because I saw you by the weir. I did, I swear.” Pip said.\n\n“Did you? Were you watching me?” Corvin said.\n\n“Course I was. You go off like a ghost.” Pip said.\n\n“A ghost? Do ghosts need boots?” Corvin said.\n\n“Don't play me. It's gone eleven. You're off again.” Pip said.\n\n“Have you counted the hour? Why would I care?” Corvin said.\n\nPip spat in the water.\n\n“Corvin, answer me. You know I can read your face.” Pip said.\n\n“Can you? Then read this.” Corvin said.\n\n“No. Not fair. You won't say.” Pip said.\n\n“Why would I tell you where I go?” Corvin said.\n\n“Because I'm your friend. I'd risk the levee for you.” Pip said.\n\n“Would you? Would you risk the church too?” Corvin said.\n\nPip turned away.\n\n“I'd risk the whole bloody ground for you.” Pip said.\n\n“The ground? What has the ground done?” Corvin said.\n\n“Don't be clever. Where do you go?” Pip said.\n\n“Does it matter? The water is rising.” Corvin said.\n\n“Stop it! Where do you go at night?” Pip said.\n\n“Where the smoke is. Is that enough?” Corvin said.\n\nPip stared.\n\n“Where? By the fair?” Pip said.\n\n“Was it the fair? No.” Corvin said.\n\n“Then say. Say it, sir.” Pip said.\n\n“Why would I say it?” Corvin said.\n\nPip kicked a stone.\n\n“You're driving me mad.” Pip said.\n\n“Am I? Are you mad?” Corvin said.\n\nPip laughed.\n\n“Yeah. You are mad.” Pip said.\n\nCorvin stood.\n\n“Go home. The night is gone.” Corvin said.\n\nPip grabbed his sleeve.\n\n“Not until you answer. Where do you go?” Pip said.\n\n“Why would I answer you now?” Corvin said.\n\nHe pulled free.\n\nCorvin walked to the church. Pip watched.",
+   "id": "beat2",
+   "after": false,
+   "repeat": 0,
+   "seconds": 34.3
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -2.984,
+     "copied": 0.0,
+     "words": 42,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 4.281,
+     "name": "Pip Larkin"
+    },
+    {
+     "nearest": true,
+     "margin": 0.499,
+     "copied": 0.1778,
+     "words": 45,
+     "sure": true,
+     "taken_for": "Corvin Ashe",
+     "distance": 2.138,
+     "name": "Corvin Ashe"
+    }
+   ],
+   "answer": "“Where do you go at night?” Pip said.\nCorvin read the water.\n“Where were you?” Corvin said.\nPip kicked sand.\n“Not me. You.”\nCorvin looked at the fair.\n“Night after night.”\nPip spat.\n“Gone at dusk.”\nCorvin said nothing.\n“Back at dawn.”\nCorvin touched the church rope.\n“Does it signify?” Corvin said.\nPip laughed short.\n“Does it signify?”\nCorvin read his hands.\n“Perhaps I bought ribbons.”\nPip shook his head.\n“Bought ribbons? At the weir?”\nCorvin looked away.\n“Perhaps I did not.”\nPip cursed.\n“Don't dodge me.”\nCorvin said nothing.\n“Where was Ferrand last night?” Corvin said.\nPip wiped smoke from his sleeve.\n“Don't turn it.”\nCorvin looked at the silver ground.\n“Would you tell me?” Corvin said.\nPip tapped his boot.\n“I would.”\nCorvin shook his head.\n“No answer tonight.”\nPip growled.\n“Why not?”\nCorvin read the water.\n“Where were you?” Corvin said.\nPip kicked a stone.\n“Here. There. Anywhere.”\nCorvin looked at the levee.\n“Anywhere is an answer.”\nPip cursed again.\n“Yours isn't.”\nCorvin said nothing.\n“Night after night.” Pip said.\nCorvin looked at the church.\n“Night after night.” Corvin said.\nPip leaned close.\n“Tell me straight.”\nCorvin touched the rope.\n“Would you?” Corvin said.\nPip pulled his collar.\n“Yes.”\nCorvin looked at the silver water.\n“No.”",
+   "id": "beat2",
+   "after": true,
+   "repeat": 0,
+   "seconds": 34.3
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 1.365,
+     "copied": 0.0,
+     "words": 92,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 1.391,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": false,
+     "margin": -1.705,
+     "copied": 0.0,
+     "words": 84,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.652,
+     "name": "Marta Quill"
+    }
+   ],
+   "answer": "“Who let him through?” Brann said.\n“The gate was shut.” Marta said.\n“You held the latch.” Brann said.\n“I held it once.” Marta said.\n“Once was enough.” Brann said.\n\n“He came from the weir.” Brann said.\n“The weir is far.” Marta said.\n“He knew the ground.” Brann said.\n“Everyone knew the fair.” Marta said.\n“The fair is gone.” Brann said.\n\n“The stranger walked past me.” Marta said.\n“Past you, not me.” Brann said.\n“I was with the sacks.” Marta said.\n“The sacks are here.” Brann said.\n“They were elsewhere.” Marta said.\n\n“You left the gate open.” Brann said.\n“The latch was broken.” Marta said.\n“I fixed that latch.” Brann said.\n“You fixed it badly.” Marta said.\n“Read the gate now.” Brann said.\n\n“I read it twice.” Marta said.\n“The stranger is gone.” Brann said.\n“Gone is good.” Marta said.\n“Not for the church.” Brann said.\n“The water rose.” Marta said.\n\n“Night came early.” Brann said.\n“Smoke came too.” Marta said.\n“Answer me, madam.” Brann said.\n“I have no answer.” Marta said.\n“Then let it lie.” Brann said.\n\n“I will not lie.” Marta said.\n“Then say it plain.” Brann said.\n“I did not let him.” Marta said.\n“You did not stop him.” Brann said.\n“Stop a madman?” Marta said.\n\n“He was not mad.” Brann said.\n“He had no name.” Marta said.\n“Names do not save.” Brann said.\n“The silver was safe.” Marta said.\n“The silver was mine.” Brann said.\n\n“You guard the ground.” Marta said.\n“I guard the fair.” Brann said.\n“The fair is mud.” Marta said.\n“Mud holds the truth.” Brann said.\n“Truth drowns.” Marta said.",
+   "id": "beat0",
+   "after": false,
+   "repeat": 1,
+   "seconds": 33.4
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.797,
+     "copied": 0.0,
+     "words": 69,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 1.905,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": false,
+     "margin": -0.861,
+     "copied": 0.0,
+     "words": 64,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.909,
+     "name": "Marta Quill"
+    }
+   ],
+   "answer": "“You opened the gate.” Brann said.\n\nMarta leaned on her rake.\n\n“No, I did not.” Marta said.\n\n“You let him through.” Brann said.\n\n“He had a pass.” Marta said.\n\n“The pass was false.” Brann said.\n\n“It looked fair.” Marta said.\n\n“It looked like nothing.” Brann said.\n\n“You stood there.” Marta said.\n\n“I stood at the weir.” Brann said.\n\n“You saw him come.” Marta said.\n\n“I saw a man.” Brann said.\n\n“I saw a stranger.” Marta said.\n\n“He carried a sack.” Brann said.\n\n“The sack held silver.” Marta said.\n\n“You counted it?” Brann said.\n\n“I did not count.” Marta said.\n\n“You watched him pass.” Brann said.\n\n“I watched your gate.” Marta said.\n\n“My gate was barred.” Brann said.\n\n“Barred gates open.” Marta said.\n\n“Only by key.” Brann said.\n\n“Or by lie.” Marta said.\n\n“You spoke to him.” Brann said.\n\n“He spoke first.” Marta said.\n\n“What did he want?” Brann said.\n\n“The fair.” Marta said.\n\n“The fair is closed.” Brann said.\n\n“He did not care.” Marta said.\n\n“You let him care.” Brann said.\n\n“I stopped him at the post.” Marta said.\n\n“Stopped him?” Brann said.\n\n“I did.” Marta said.\n\n“Then who passed?” Brann said.\n\n“You did.” Marta said.\n\n“Not me.” Brann said.\n\n“Not me.” Marta said.\n\nThe gate swung wide.\n\nRain struck the sandbags.\n\n“Find the stranger.” Brann said.\n\n“Find your key.” Marta said.",
+   "id": "beat0",
+   "after": true,
+   "repeat": 1,
+   "seconds": 36.5
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -3.09,
+     "copied": 0.0,
+     "words": 29,
+     "sure": false,
+     "taken_for": "Brann Kell",
+     "distance": 5.726,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 1.771,
+     "copied": 0.0,
+     "words": 31,
+     "sure": false,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.184,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The letter waits.” Hesketh said.\n\nOttoline tapped the silver tray. Tea steamed. Hesketh turned away. Ottoline smiled.\n\n“No.” Hesketh said.\n\n“Read it.” Ottoline said.\n\nHesketh straightened. His collar tightened. He looked at the letter. He looked at Ottoline. He looked away.\n\n“It is not ours.” Hesketh said.\n\n“Only read it.” Ottoline said.\n\nOttoline lifted her cup. Tea sloshed. Hesketh noticed. He frowned. He said nothing.\n\n“No.” Hesketh said.\n\n“Why?” Ottoline said.\n\n“Read it.” Ottoline said.\n\nHesketh lifted the letter. He held it low. He did not open it. He turned it once. He looked at Ottoline.\n\n“Madam.” Hesketh said.\n\n“Read it.” Ottoline said.\n\n“The water rose.” Hesketh said.\n\n“Last night.” Ottoline said.\n\n“Read it.” Ottoline said.\n\nOttoline set down her cup. The saucer clicked. Hesketh flinched. Ottoline watched him. She waited.\n\n“No.” Hesketh said.\n\n“Why?” Ottoline said.\n\n“Not ours.” Hesketh said.\n\nOttoline reached for the letter. Hesketh drew back. His face reddened. Ottoline laughed.\n\n“Sir.” Hesketh said.\n\n“Ottoline.” she said.\n\n“Madam.” Hesketh said.\n\n“Read it.” Ottoline said.\n\nHesketh held the letter to his chest. He breathed slowly. He looked at the door. He looked at Ottoline. He looked at the letter.\n\n“No.” Hesketh said.\n\n“Why?” Ottoline said.\n\n“Not ours.” Hesketh said.\n\n“Read it.” Ottoline said.\n\nOttoline poured more tea. The cup overflowed. Hesketh stepped back. Ottoline wiped the tray. She did not hurry.\n\n“No.” Hesketh said.\n\n“Why?” Ottoline said.\n\n“Not ours.” Hesketh said.\n\n“Read it.” Ottoline said.\n\nHesketh set the letter down. He smoothed it. He folded it once. He looked at Ottoline. He looked at the church.\n\n“No.” Hesketh said.\n\n“Why?” Ottoline said.\n\n“Not ours.” Hesketh said.\n\n“Read it.” Ottoline said.\n\nOttoline took the letter. Hesketh did not stop her. She turned it over. She looked at the seal. She looked at Hesketh.\n\n“No.” Hesketh said.\n\n“Why?” Ottoline said.\n\n“Not ours.” Hesketh said.\n\n“Read it.” Ottoline said.\n\nOttoline broke the seal. Hesketh closed his eyes. The tea cooled. The letter waited. Ottoline read.",
+   "id": "beat1",
+   "after": false,
+   "repeat": 1,
+   "seconds": 39.8
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -2.692,
+     "copied": 0.0,
+     "words": 86,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 4.597,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.315,
+     "copied": 0.0,
+     "words": 77,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.467,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“The tea is gone cold.” Ottoline said.\n\n“Madam, the letter is not ours.” Hesketh said.\n\n“The seal is broken.” Ottoline said.\n\n“Then it is lost.” Hesketh said.\n\n“Lost to whom?” Ottoline said.\n\n“Read it.” Ottoline said.\n\n“No.” Hesketh said.\n\n“The ink is blue.” Ottoline said.\n\n“The hand is not yours.” Hesketh said.\n\n“Not yet.” Ottoline said.\n\n“The ground is wet.” Hesketh said.\n\n“Outside. Here.” Ottoline said.\n\n“The church has bells.” Hesketh said.\n\n“Bells do not read.” Ottoline said.\n\n“Madam.” Hesketh said.\n\n“The envelope leans in my hand like a pale moth with a secret.” Ottoline said.\n\n“Madam, I am bound to refuse.” Hesketh said.\n\n“Refuse me.” Ottoline said.\n\n“I refuse the letter.” Hesketh said.\n\n“The water rose at the weir.” Ottoline said.\n\n“Sir, this is not the weir.” Hesketh said.\n\n“No. It is tea.” Ottoline said.\n\n“Then let us drink.” Hesketh said.\n\n“Open it.” Ottoline said.\n\n“No, madam.” Hesketh said.\n\n“You fear the answer.” Ottoline said.\n\n“I fear the truth.” Hesketh said.\n\n“The truth is silver.” Ottoline said.\n\n“Silver tarnishes, sir.” Hesketh said.\n\n“Ottoline. Please.” Hesketh said.\n\n“Name me once, sir.” Ottoline said.\n\n“Madam.” Hesketh said.\n\n“The letter is mine.” Ottoline said.\n\n“It is not yours.” Hesketh said.\n\n“Then hold it.” Ottoline said.\n\n“I hold the seal.” Hesketh said.\n\n“The seal is gone.” Ottoline said.\n\n“Then I hold the answer.” Hesketh said.\n\n“Give it me.” Ottoline said.\n\n“No, madam.” Hesketh said.\n\nThe tea steamed.\n\n“You are cruel.” Ottoline said.\n\n“I am correct.” Hesketh said.\n\n“Correct is not kind.” Ottoline said.\n\n“No, madam.” Hesketh said.",
+   "id": "beat1",
+   "after": true,
+   "repeat": 1,
+   "seconds": 34.9
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -2.605,
+     "copied": 0.0,
+     "words": 70,
+     "sure": true,
+     "taken_for": "Corvin Ashe",
+     "distance": 4.574,
+     "name": "Pip Larkin"
+    },
+    {
+     "nearest": false,
+     "margin": -1.226,
+     "copied": 0.0,
+     "words": 49,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.804,
+     "name": "Corvin Ashe"
+    }
+   ],
+   "answer": "“Where do you go at night?” Pip said.  \nHe waited by the church.  \nCorvin came from the ground.  \nHis boots were wet.  \n“Not you.” Corvin said.\n\n“I ask.” Pip said.  \n“You answer.” Corvin said.  \n“No.” Pip said.  \n“No.” Corvin said.  \n“Why?” Pip said.\n\n“The weir?” Corvin said.  \n“Why would I go to the fair?” Pip said.  \n“I didn't ask.” Pip said.  \n“You think.” Corvin said.\n\nPip laughed. “A secret, sir?” Pip said.  \n“A dead man's.” Corvin said.  \n“Gone?” Pip said.  \n“Gone.” Corvin said.\n\nThe water was silver.  \n“You read too much.” Pip said.  \n“I read the night.” Corvin said.  \n“The church?” Pip said.  \n“The church.” Corvin said.\n\n“You smell smoke.” Pip said.  \n“Old smoke.” Corvin said.  \n“From the fair?” Pip said.  \n“No.” Corvin said.\n\nPip grinned. “Blimey, you're tight.” Pip said.  \n“I am careful.” Corvin said.  \n“Careful.” Pip said.  \n“Yes.” Corvin said.  \n“No.” Pip said.\n\nCorvin looked away.  \n“Night is not yours.” Corvin said.  \n“Night is everyone's.” Pip said.  \n“Not this night.” Corvin said.\n\nPip spat. “Coward.” Pip said.  \n“Coward?” Corvin said.  \n“Yes.” Pip said.  \n“Why?” Corvin said.\n\nPip shrugged. “Fair's a waste of money. Always was.” Pip said.  \n“Then go.” Corvin said.  \n“Where do you go?” Pip said.  \n“Where I go.” Corvin said.\n\nThe bell rang once.  \n“The church.” Pip said.  \n“Not now.” Corvin said.  \n“Why?” Pip said.  \n“You know.” Corvin said.\n\nPip whistled. “I know nothing.” Pip said.  \n“Good.” Corvin said.  \n“Answer.” Pip said.  \n“No.” Corvin said.\n\nThe ground was black.  \n“You won't say.” Pip said.  \n“No.” Corvin said.  \n“Not a word?” Pip said.  \n“Not one.” Corvin said.",
+   "id": "beat2",
+   "after": false,
+   "repeat": 1,
+   "seconds": 36.5
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -3.88,
+     "copied": 0.0,
+     "words": 18,
+     "sure": false,
+     "taken_for": "Corvin Ashe",
+     "distance": 5.944,
+     "name": "Pip Larkin"
+    }
+   ],
+   "answer": "“Where do you go at night?” Pip said.\nCorvin looked at the water.\nPip said nothing.\nCorvin said nothing.\nThe water moved.\nCorvin said nothing.\n“Where do you go?” Pip said.\nCorvin looked at the weir.\nPip said nothing.\nCorvin said nothing.\nThe water moved.\nCorvin said nothing.\n“Where do you go?” Pip said.\nCorvin looked at the church.\nPip said nothing.\nCorvin said nothing.\nThe water moved.\nCorvin said nothing.\n“Where do you go?” Pip said.\nCorvin looked at the ground.\nPip said nothing.\nCorvin said nothing.\nThe water moved.\nCorvin said nothing.",
+   "id": "beat2",
+   "after": true,
+   "repeat": 1,
+   "seconds": 31.2
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 1.329,
+     "copied": 0.0,
+     "words": 60,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 1.382,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": false,
+     "margin": -1.356,
+     "copied": 0.0,
+     "words": 73,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.641,
+     "name": "Marta Quill"
+    }
+   ],
+   "answer": "“You let him through.” Brann said.\n\n“I did not.” Marta said.\n\n“The gate was open.” Brann said.\n\n“It was open. Always is.” Marta said.\n\n“You saw him.” Brann said.\n\n“I saw a fool in a clean coat.” Marta said.\n\n“He went to the church.” Brann said.\n\n“I do not watch every rat.” Marta said.\n\n“You held the latch.” Brann said.\n\n“I held a pie. It was gone.” Marta said.\n\n“The stranger paid you.” Brann said.\n\n“He paid nothing.” Marta said.\n\n“Your mouth moved.” Brann said.\n\n“I was chewing.” Marta said.\n\n“Read the mud.” Brann said.\n\n“I read boots. His were new.” Marta said.\n\n“New boots at the fair?” Brann said.\n\n“No one buys new boots here.” Marta said.\n\n“You opened the gate.” Brann said.\n\n“No. You nodded. I saw you nod.” Marta said.\n\n“I nodded at the weather.” Brann said.\n\n“You nodded at him.” Marta said.\n\n“He had a silver token.” Brann said.\n\n“Then ask him.” Marta said.\n\n“He is gone.” Brann said.\n\n“Like your manners.” Marta said.\n\n“The ground is wet.” Brann said.\n\n“The water is rising. You know it.” Marta said.\n\n“Then we go in.” Brann said.\n\n“After you.” Marta said.",
+   "id": "beat0",
+   "after": false,
+   "repeat": 2,
+   "seconds": 35.1
+  },
+  {
+   "speakers": [
+    {
+     "nearest": true,
+     "margin": 0.998,
+     "copied": 0.0,
+     "words": 75,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 1.833,
+     "name": "Brann Kell"
+    },
+    {
+     "nearest": false,
+     "margin": -0.778,
+     "copied": 0.0,
+     "words": 96,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 2.945,
+     "name": "Marta Quill"
+    }
+   ],
+   "answer": "“The gate was open.” Brann said.\n\n“I did not open it.” Marta said.\n\n“You stood here.” Brann said.\n\n“I asked him to stop.” Marta said.\n\n“He passed you.” Brann said.\n\n“I asked his name.” Marta said.\n\n“He gave none.” Brann said.\n\n“Then stop him.” Brann said.\n\n“I did stop him.” Marta said.\n\n“He pushed past.” Marta said.\n\n“You let him go.” Brann said.\n\n“I did not.” Marta said.\n\n“You let him pass.” Brann said.\n\n“I spoke first.” Marta said.\n\n“You spoke wrong.” Brann said.\n\n“I asked fair.” Marta said.\n\n“He looked frightened.” Marta said.\n\n“Frightened men lie.” Brann said.\n\n“He had mud on his boots.” Marta said.\n\n“So did you.” Marta said.\n\nBrann looked down. “Not this mud.”\n\n“You cannot count mud.” Marta said.\n\n“The gate was latched.” Brann said.\n\n“I unfastened it.” Marta said.\n\n“To speak.” Marta said.\n\n“To bar it.” Brann said.\n\n“You moved it.” Brann said.\n\n“I moved it back.” Marta said.\n\n“Did you?” Brann said.\n\n“I did.” Marta said.\n\n“The stranger walked free.” Brann said.\n\n“Because you were not here.” Marta said.\n\n“I was near.” Brann said.\n\n“Near is not at the gate.” Marta said.\n\n“You let him through.” Brann said.\n\n“I let him speak.” Marta said.\n\n“Same thing.” Brann said.\n\n“No. Not same.” Marta said.\n\n“The lock is broken.” Marta said.\n\n“I fixed it.” Brann said.\n\n“You fixed it yesterday.” Marta said.\n\n“It held.” Brann said.\n\n“Not for him.” Marta said.\n\n“He was a stranger.” Brann said.\n\n“You were a stranger once.” Marta said.\n\n“Not here.” Brann said.\n\n“Not then.” Marta said.\n\nThe gate swung. “There.” Brann said.\n\n“Wind.” Marta said.\n\n“Wind did not latch it.” Brann said.\n\n“I did.” Marta said.",
+   "id": "beat0",
+   "after": true,
+   "repeat": 2,
+   "seconds": 36.9
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -2.678,
+     "copied": 0.0,
+     "words": 40,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 4.619,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 2.139,
+     "copied": 0.0,
+     "words": 39,
+     "sure": false,
+     "taken_for": "Edmund Hesketh",
+     "distance": 2.11,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Read it.” Ottoline said.\n“No, madam.” Hesketh said.\n“The seal is broken.” Ottoline said.\n“Still, it is not ours.” Hesketh said.\nTea cooled in the cup.\n\n“Curiosity is not a crime, sir.” Ottoline said.\n“Duty is not a feast.” Hesketh said.\n“Duty is a cold meal.” Ottoline said.\n“I prefer a cold meal.” Hesketh said.\nThe letter lay between them.\n\n“Shall we read one line?” Ottoline said.\n“No line, madam.” Hesketh said.\n“One line is fair.” Ottoline said.\n“Fair is a matter of ground.” Hesketh said.\nRain touched the window.\n\nThe cup shook.\n“Your hand trembles, madam.” Hesketh said.\n“The letter trembles.” Ottoline said.\n“It is paper.” Hesketh said.\n“Paper can burn.” Ottoline said.\nThe fire crackled.\n\n“Read it for me.” Ottoline said.\n“No, madam.” Hesketh said.\n“You are a coward.” Ottoline said.\n“I am a clerk.” Hesketh said.\nThe letter stayed shut.",
+   "id": "beat1",
+   "after": false,
+   "repeat": 2,
+   "seconds": 34.0
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -3.122,
+     "copied": 0.0,
+     "words": 115,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 4.958,
+     "name": "Ottoline Vasey"
+    },
+    {
+     "nearest": true,
+     "margin": 0.797,
+     "copied": 0.0,
+     "words": 128,
+     "sure": true,
+     "taken_for": "Edmund Hesketh",
+     "distance": 1.464,
+     "name": "Edmund Hesketh"
+    }
+   ],
+   "answer": "“Pour the tea.” Ottoline said.\n\n“Certainly, madam.” Hesketh said.\n\nThe cup rang on the saucer. The steam rose. The letter sat between them. Its seal was red. Its edge was torn.\n\n“Read it, Hesketh.” Ottoline said.\n\n“No, madam. I cannot.” Hesketh said.\n\n“It is not yours.” Hesketh said.\n\n“It is not mine.” Ottoline said.\n\n“Then it is not ours.” Hesketh said.\n\n“Nothing here is ours.” Ottoline said.\n\n“The night is.” Hesketh said.\n\n“The church bell is.” Ottoline said.\n\n“The letter is not.” Hesketh said.\n\n“The letter is a wound.” Ottoline said.\n\n“A wound should be dressed by a physician, madam.” Hesketh said.\n\n“Or read by a friend.” Ottoline said.\n\n“Or left upon the table.” Hesketh said.\n\nOttoline lifted the cup. The silver tray caught the lamp. Her voice lowered.\n\n“Suppose it names the guilty.” Ottoline said.\n\n“Suppose it names the innocent.” Hesketh said.\n\n“Suppose the answer is gone.” Ottoline said.\n\n“Then we shall keep our hands clean.” Hesketh said.\n\n“Clean hands make cold rooms.” Ottoline said.\n\n“Clean hands keep a man’s honour.” Hesketh said.\n\n“Honour does not warm tea.” Ottoline said.\n\n“Honour warms the ground we stand on.” Hesketh said.\n\n“The ground is wet.” Ottoline said.\n\n“The water came from the weir.” Hesketh said.\n\n“The water came from the night.” Ottoline said.\n\n“Let it come.” Hesketh said.\n\n“Let it stay.” Ottoline said.\n\nHesketh folded his hands. His face was pale. The letter did not move.\n\n“You would read it.” Hesketh said.\n\n“I would know it.” Ottoline said.\n\n“Knowledge is not justice.” Hesketh said.\n\n“Justice is not kind.” Ottoline said.\n\n“Kindness is not silence.” Hesketh said.\n\n“Silence is not peace.” Ottoline said.\n\n“Peace is not a letter.” Hesketh said.\n\n“No. It is a room.” Ottoline said.\n\n“A room with tea.” Hesketh said.\n\n“A room with a door.” Ottoline said.\n\n“A door with a lock.” Hesketh said.\n\n“A lock with a key.” Ottoline said.\n\nHesketh looked at the letter. The lamp flickered. The saucer trembled.\n\n“Madam, I must object.” Hesketh said.\n\n“Object, then.” Ottoline said.\n\n“I object to curiosity.” Hesketh said.\n\n“I object to fear.” Ottoline said.\n\n“Fear is prudent.” Hesketh said.\n\n“Prudence is a cloak.” Ottoline said.\n\n“Cloaks are worn by gentlemen.” Hesketh said.\n\n“Gentlemen sit by cold fires.” Ottoline said.\n\n“Gentlemen keep their seals unbroken.” Hesketh said.\n\n“Gentlemen are dull.” Ottoline said.\n\n“Dull men survive.” Hesketh said.\n\n“Dull men pour tea badly.” Ottoline said.\n\nHesketh straightened his cuffs. The tea was hot. The letter was still.\n\n“Then I shall pour it again.” Hesketh said.\n\n“Do that.” Ottoline said.\n\nThe pot lifted. The water fell. The cup filled. The room breathed.\n\n“No reading.” Hesketh said.\n\n“No reading.” Ottoline said.",
+   "id": "beat1",
+   "after": true,
+   "repeat": 2,
+   "seconds": 41.7
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -3.079,
+     "copied": 0.0,
+     "words": 91,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 4.304,
+     "name": "Pip Larkin"
+    },
+    {
+     "nearest": true,
+     "margin": 0.786,
+     "copied": 0.0632,
+     "words": 95,
+     "sure": true,
+     "taken_for": "Corvin Ashe",
+     "distance": 1.811,
+     "name": "Corvin Ashe"
+    }
+   ],
+   "answer": "“Corvin. Where do you go at night?” Pip said.\n“You ask many questions.” Corvin said.\n“Blimey, don't I ask good ones?” Pip said.\n“Good? What makes a question good?” Corvin said.\n“You vanish after the fair closes.” Pip said.\n“The fair? I attend the fair.” Corvin said.\n“You attend the weir at night.” Pip said.\n“The weir? Why would I go to the weir?” Corvin said.\n“Smoke came from the church ground.” Pip said.\n“Smoke? Did you see it?” Corvin said.\n“I saw silver on the water.” Pip said.\n“Silver? Whose silver?” Corvin said.\n“Yours. Maybe.” Pip said.\n“Maybe is not an answer.” Corvin said.\n“Answer me then.” Pip said.\n“Why should I?” Corvin said.\n“Because you won't look at the church.” Pip said.\n“The church? I look at it enough.” Corvin said.\n“You look at the water.” Pip said.\n“The water is honest.” Corvin said.\n\n“Corvin, you're gone every night.” Pip said.\n“Gone? I am here now.” Corvin said.\n“Here is not there.” Pip said.\n“Where is there?” Corvin said.\n“You know where.” Pip said.\n“I do not.” Corvin said.\n“Liar.” Pip said.\n“Call me that again.” Corvin said.\n“Corvin, tell me.” Pip said.\n“Tell you what?” Corvin said.\n“Where you go.” Pip said.\n“Do you want the truth?” Corvin said.\n“Fair's a waste of money.” Pip said.\n“Fair? We are not at the fair.” Corvin said.\n“Night is the fair.” Pip said.\n“Night is only night.” Corvin said.\n“Not with you.” Pip said.\n“Not with me.” Corvin said.\n“Where do you go?” Pip said.\n“Where the water goes.” Corvin said.\n“Answer that?” Pip said.\n“I answered.” Corvin said.",
+   "id": "beat2",
+   "after": false,
+   "repeat": 2,
+   "seconds": 34.4
+  },
+  {
+   "speakers": [
+    {
+     "nearest": false,
+     "margin": -1.674,
+     "copied": 0.0,
+     "words": 112,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 4.256,
+     "name": "Pip Larkin"
+    },
+    {
+     "nearest": false,
+     "margin": -1.295,
+     "copied": 0.0,
+     "words": 114,
+     "sure": true,
+     "taken_for": "Brann Kell",
+     "distance": 3.124,
+     "name": "Corvin Ashe"
+    }
+   ],
+   "answer": "“You go where at night?” Pip said.\n“I go where I please.” Corvin said.\n“You answer me. Where?” Pip said.\n“I answer nothing. You ask.” Corvin said.\n“Night comes. You go.” Pip said.\n“I go. You see.” Corvin said.\n“Where do you go at the weir?” Pip said.\n“The weir is water. You know.” Corvin said.\n“I know smoke. I know gone.” Pip said.\n“You know little. You guess.” Corvin said.\n“You guess with me. Where?” Pip said.\n“I guess with no one. You guess.” Corvin said.\n“Bloody hell, Corvin. Tell me.” Pip said.\n“I tell you nothing. You ask.” Corvin said.\n“Do you go to the church?” Pip said.\n“The church is ground. You stand there.” Corvin said.\n“Do you go to the fair?” Pip said.\n“The fair is silver. You see it.” Corvin said.\n“Do you go to the levee?” Pip said.\n“The levee is water. You know it.” Corvin said.\n“I know you. You hide.” Pip said.\n“I hide. You read.” Corvin said.\n“I read your face. It lies.” Pip said.\n“My face is mine. You look.” Corvin said.\n“Night is not yours. Tell me.” Pip said.\n“Night is not mine. You ask.” Corvin said.\n“You say nothing. I ask fair.” Pip said.\n“You ask fair. I say nothing.” Corvin said.\n“Where were you last night?” Pip said.\n“Where were you last night?” Corvin said.\n“I was at the church. You?” Pip said.\n“The church is gone. You saw.” Corvin said.\n“I saw water. I saw smoke.” Pip said.\n“You saw much. You say little.” Corvin said.\n“I say enough. You go.” Pip said.\n“I go. You follow.” Corvin said.\n“I follow. You turn.” Pip said.\n“You turn. I stop.” Corvin said.\n“I stop. You run.” Pip said.\n“You run. I watch.” Corvin said.\n“I watch you. You vanish.” Pip said.\n“I vanish. You ask.” Corvin said.",
+   "id": "beat2",
+   "after": true,
+   "repeat": 2,
+   "seconds": 37.7
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 18:05"
+}

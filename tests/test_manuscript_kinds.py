@@ -339,7 +339,8 @@ def test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them(app, tmp
     tree.rebuild()
     tips = _tips(tree)
     assert tips[0].startswith("Main manuscript — 2 chapter(s)")
-    assert tips[1].startswith("Season — 1 episode(s)") and "Podcast: its own kind" in tips[1]
+    assert tips[1].startswith("Subproject — 1 episode(s)")  # J.2: was "Season"
+    assert "Podcast: its own kind" in tips[1]
     before = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
     for _ in range(2):
         me.switch_subproject(sid)
@@ -352,7 +353,8 @@ def test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them(app, tmp
     assert [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())] == before
     menu, _actions = tree.manuscript_menu(sid)
     texts = [a.text() for a in menu.actions() if not a.isSeparator()]
-    assert any("Critique this season" in t for t in texts)  # its own words, though the novel is open
+    # J.2 (11 Dec): "subproject" in the sidebar's menus for every kind (was "Critique this season")
+    assert any("Critique this subproject" in t for t in texts)
     _close(app, me)
 
 

@@ -111,12 +111,21 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str) -> Dict[str, A
     prompt, cap = context_budget.shrink_size(      # L.7: fewer only when it would not fit
         llm, lambda n: companion.reader_prompt(_cut(text, n), title, memory), system,
         start, REPLY, least=3000, actual=len(text))
-    reply = llm.generate_text(prompt, system, max_tokens=REPLY, temperature=0.4) or ""
-    if reply.startswith("Error generating text:"):
-        raise RuntimeError(reply.split(":", 1)[1].strip())
+    from src.ai import check_room                 # X.10: what was read, said on every path
+    read = ""
+    if cap < len(text):
+        words = len(text.split())
+        half = len(text[:cap // 2].split())
+        read = f"read the first {half:,} and last {half:,} of {words:,} words"
+    asked = check_room.ask(llm, prompt, system, REPLY, temperature=0.4)
+    reply = asked.text
+    if asked.cut and "\n" in reply.strip():       # a cut last line is not a whole one
+        reply = reply.strip().rsplit("\n", 1)[0]
     report = companion.parse_reader(reply)
     if not (report.hooks or report.dips or report.beats or report.overall):
-        raise RuntimeError("the model's reading couldn't be read")
+        raise RuntimeError(check_room.with_line(
+            "the model's reading couldn't be read", check_room.read_line(read),
+            asked.line or check_room.reply_line(llm, REPLY, prompt, system)))
     entry: Dict[str, Any] = {
         "hooks": [dict(_place(text, q), why=w[:200]) for q, w in report.hooks if w or q],
         "dips": [dict(_place(text, q), why=w[:200]) for q, w in report.dips if w or q],
@@ -130,10 +139,10 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str) -> Dict[str, A
         entry["size"] = model_profile.size(llm)
     except Exception:
         pass
-    if cap < len(text):                          # rule L9: said when not all was read
-        words = len(text.split())
-        half = len(text[:cap // 2].split())
-        entry["read"] = (f"read the first {half:,} and last {half:,} of {words:,} words")
+    if read:                                     # rule L9: said when not all was read
+        entry["read"] = read
+    if asked.line:
+        entry["cut"] = asked.line
     return entry
 
 

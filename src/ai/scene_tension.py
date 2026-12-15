@@ -66,6 +66,11 @@ def ask(scenes: int) -> str:
             f"Begin your answer with: TENSION | 1 |")
 
 
+def _kind(project: Any, text: str) -> str:
+    from src.ai.chat_short import say                # X.13: the kind's words
+    return say(project, text)
+
+
 def build_prompt(chapter: Any, text: str, spans: Sequence[Tuple[int, int]],
                  compact: bool = False, cap: Optional[int] = None) -> str:
     """The chapter with its scenes numbered; a long chapter is cut evenly,
@@ -80,7 +85,7 @@ def build_prompt(chapter: Any, text: str, spans: Sequence[Tuple[int, int]],
         parts.append(f"[SCENE {n}]\n{body}")
     title = getattr(chapter, "title", "") or "this chapter"
     return f"CHAPTER ({title}), {len(spans)} scene{'s' if len(spans) != 1 else ''}:\n\n" \
-           + "\n\n".join(parts) + f"\n\n{ask(len(spans))}"
+           + "\n\n".join(parts) + f"\n\n{_kind(None, ask(len(spans)))}"
 
 
 _LINE = re.compile(r"^\W*TENSION\W*\|\s*(?:scene\s*)?(\d+)\s*\|\s*([1-5])\b[^|]*(?:\|(.*))?$",
@@ -154,11 +159,13 @@ def rate_chapter(llm: Any, chapter: Any, text: str, compact: bool = False,
     from src.ai import context_budget          # L.7: fewer words only when they don't fit
     from src.ai.model_profile import chapter_words   # 8.3: the whole chapter when large
     allow = 120 + 40 * len(spans)
-    prompt, _cap = context_budget.shrink_size(
+    total = sum(len(text[s:e].split()) for s, e in spans)
+    prompt, cap = context_budget.shrink_size(
         llm, lambda n: build_prompt(chapter, text, spans, compact, cap=n), SYSTEM,
         chapter_words(llm, compact, MAX_WORDS_COMPACT, MAX_WORDS), allow, least=40 * len(spans),
-        actual=sum(len(text[s:e].split()) for s, e in spans))
-    reply = llm.generate_text(prompt, SYSTEM, max_tokens=allow, temperature=temperature) or ""
+        actual=total)
+    reply = llm.generate_text(prompt, _kind(None, SYSTEM), max_tokens=allow,
+                              temperature=temperature) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     try:
@@ -173,6 +180,10 @@ def rate_chapter(llm: Any, chapter: Any, text: str, compact: bool = False,
     if marks:
         found["marks"] = sorted(int(m) for m in marks)    # 7.4: the split it was made for
     found["model"] = model_id(llm)
+    if cap < total:                       # X.10: said, and kept with the ratings
+        from src.ai import check_room
+        found["read"] = check_room.read_line(
+            f"read the opening of each scene, {cap:,} of the text's {total:,} words")
     return found
 
 

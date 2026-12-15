@@ -158,7 +158,7 @@ def _fallback_brief(writing_request: str, ctx: dict) -> str:
 
 
 def _assemble_research_user_block(writing_request: str,
-                                    ctx: dict) -> str:
+                                    ctx: dict, pieces: bool = False):
     """Build the user-block sent to the research LLM.
 
     Includes everything the librarian needs to name the right items —
@@ -240,6 +240,8 @@ def _assemble_research_user_block(writing_request: str,
     parts.append(
         "\nProduce the structured brief now using the format in "
         "your instructions.")
+    if pieces:                     # X.11: the pieces, for research_fit
+        return parts
     return "\n".join(parts)
 
 
@@ -290,12 +292,19 @@ class ResearchAgent:
         # themes on demand when the context dump is sparse. Falls
         # through to a plain ``generate_text`` when the model emits
         # no lookup tags.
+        line = ""
         try:
             from src.ai.project_lookup import (
                 run_with_lookups, LOOKUP_TOOLS_PROMPT_BLOCK)
+            from src.ai import research_fit   # X.11: the reply first, the slices as parts, the tools by tier
             sys_prompt = (
                 f"{_RESEARCH_SYSTEM}\n\n{'=' * 60}\n"
-                f"{LOOKUP_TOOLS_PROMPT_BLOCK}")
+                f"{research_fit.lookup_block(research_fit.tier_of(client), LOOKUP_TOOLS_PROMPT_BLOCK)}")
+            user_block, fitted_tokens, line = research_fit.request(
+                client, _assemble_research_user_block(writing_request, ctx, pieces=True),
+                sys_prompt)
+            if max_tokens == 700:
+                max_tokens = fitted_tokens
             brief, _log = run_with_lookups(
                 llm=client,
                 prompt=user_block,
@@ -334,4 +343,5 @@ class ResearchAgent:
         cleaned = strip_meta_tokens(brief or "").strip()
         if not cleaned:
             return _fallback_brief(writing_request, ctx)
-        return cleaned
+        from src.ai import research_fit
+        return research_fit.with_line(cleaned, line)

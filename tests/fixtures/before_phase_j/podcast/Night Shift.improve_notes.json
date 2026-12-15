@@ -1,0 +1,21 @@
+{
+ "format_version": 1,
+ "manuscripts": {
+  "main": {
+   "chapters": {
+    "c1": {
+     "notes": [
+      {
+       "tab": "suggestions",
+       "notes": [
+        "Tighten the open."
+       ],
+       "id": "8e14091a4b96",
+       "dismissed": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

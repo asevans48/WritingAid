@@ -159,21 +159,21 @@ class CreativeOSSettingsDialog(QDialog):
             self.local_quant.setCurrentIndex(idx)
         local_form.addRow("Quantization:", self.local_quant)
 
-        # Locally-trained models registered by the Training Studio
+        # Locally-trained models in the trained-models registry
         try:
             from src.config.creativeos_config import load_trained_models
             trained = load_trained_models()
         except Exception:
             trained = []
         if trained:
-            local_form.addRow(QLabel("<b>Trained models</b> (from Training Studio):"))
+            local_form.addRow(QLabel("<b>Trained models</b> (from your training tool):"))
             self.trained_combo = QComboBox()
             self.trained_combo.addItem("(none — use Model ID above)", "")
             for m in trained:
                 label = f"{m.get('name','?')} — base: {m.get('base_model','?')}"
                 self.trained_combo.addItem(label, m.get("path", ""))
             self.trained_combo.setToolTip(
-                "Pick a model trained locally via the Training Studio. "
+                "Pick a model you trained locally. "
                 "Selecting one overrides Model ID at app launch.")
             self.trained_combo.currentIndexChanged.connect(
                 self._on_trained_picked)
@@ -225,7 +225,7 @@ class CreativeOSSettingsDialog(QDialog):
         # (display label, kind_value)
         source_kinds = [
             ("(default — use global)", ""),
-            ("Trained model (Training Studio)", "trained"),
+            ("Trained model", "trained"),
             ("Local HuggingFace", "hf"),
             ("Local MLX (Apple Silicon)", "mlx"),
             ("Cloud provider", "cloud"),
@@ -329,9 +329,9 @@ class CreativeOSSettingsDialog(QDialog):
 
         intro = QLabel(
             "When enabled, accepted rephrase suggestions are stored locally "
-            "in <code>~/.creativeos/rephrase_history.db</code>. The Model "
-            "Training Studio uses this database to fine-tune a model on "
-            "your writing voice. Nothing is sent off your machine.")
+            "in <code>~/.creativeos/rephrase_history.db</code>. Dataset "
+            "Curation turns this database into training and validation "
+            "sets in your writing voice. Nothing is sent off your machine.")
         intro.setWordWrap(True)
         intro.setStyleSheet(f"color: {COLORS['ink_faint']}; padding: 6px;")
         data_form.addRow(intro)
@@ -369,11 +369,13 @@ class CreativeOSSettingsDialog(QDialog):
             "‘+ Add to project’ on, and every plot-AI reply you "
             "rate Excellent or Good, is captured as a "
             "(question, answer) training pair in the rephrase "
-            "database. The Model Training Studio picks them up "
-            "next time you fine-tune. OFF = nothing is recorded.")
+            "database. Dataset Curation picks them up the "
+            "next time you export a set. OFF = nothing is recorded.")
         data_form.addRow(self.collect_plot_cb)
+        from src.ui import tuning_settings; tuning_settings.add(self, data_form)   # T.1b: Tune the model's settings, Ask me about replies
+        from src.ui import found_settings; found_settings.add(self, data_form)   # X.5: Tune what the app finds from my use
 
-        # Show current count + a quick "Open Training Studio" link
+        # Show the current count
         try:
             from src.data.rephrase_database import get_rephrase_database
             n = get_rephrase_database().count()
@@ -465,6 +467,8 @@ class CreativeOSSettingsDialog(QDialog):
         )
         for key, row in self.task_rows.items():
             updates[key] = self._read_task_row_spec(row)
+        from src.ui import found_settings; found_settings.save(self, updates)   # X.5
+        from src.ui import tuning_settings; tuning_settings.save(self, updates)   # T.1b
         updates[shared_settings.MARK] = True         # Write and the launcher are one (2 Dec)
         # Memory & multi-model controls.
         old_max = int(self.config.get("max_loaded_models", 2) or 2)

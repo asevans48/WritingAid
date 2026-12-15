@@ -91,30 +91,35 @@ def keeps(old: str, new: str) -> bool:
     return 0.6 * a <= b <= 1.6 * a + 10
 
 
-def prompt_for(seam: Seam, context: str = "") -> str:
+def prompt_for(seam: Seam, context: str = "", project: Any = None) -> str:
+    from src.ai import prompt_mends as pm
+    what = pm.what_is_written(project)
     return ((context + "\n\n" if context else "")
-            + "Two paragraphs where one beat of a chapter ends and the next begins. Make the "
-              "move from one to the other read as one piece of prose: the second follows from "
+            + pm.say(project, "Two paragraphs where one beat of a chapter ends and the next "
+                              "begins. Make the "
+              "move from one to the other read as one piece of " + what + ": the second "
+              "follows from "
               "the first, with no recap, no jump the reader cannot follow, and no summing up "
-              "at the end of the first.\n\n"
+              "at the end of the first.\n\n")
             + f"THE JOIN:\n{seam.text}\n\n"
             + "Write the join again: the same two paragraphs (or one, if they read better as "
               "one), keeping every event, every name and every line of dialogue word for "
-              "word; change as little as you need. Write the prose only.")
+              f"word; change as little as you need. Write the {what} only.")
 
 
-def smooth(llm: Any, seam: Seam, context: str = "", private: Sequence[str] = ()) -> Optional[str]:
+def smooth(llm: Any, seam: Seam, context: str = "", private: Sequence[str] = (),
+           project: Any = None) -> Optional[str]:
     """The join written again, or None (no model, or the answer lost
     something)."""
     if llm is None:
         return None
-    p = prompt_for(seam, context)
+    from src.ai import beat_prompts
+    p = prompt_for(seam, context, project)
     if private:
         from src.ai import privacy
         p = privacy.redact(p, private)
     try:
-        new = llm.generate_text(p, system_prompt="You join two passages of a writer's chapter "
-                                "so they read as one, changing as little as you can.",
+        new = llm.generate_text(p, system_prompt=beat_prompts.system("beat.seams", llm, project),
                                 temperature=0.4,
                                 max_tokens=max(400, len(seam.text.split()) * 3)) or ""
     except Exception as e:                                  # noqa: BLE001

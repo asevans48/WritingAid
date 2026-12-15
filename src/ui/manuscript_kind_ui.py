@@ -60,7 +60,7 @@ def add_kind_menu(tree: Any, menu: QMenu, scope: Optional[str]) -> QMenu:
         act.setChecked((mine or "") == k)
         act.setEnabled(saved)
         act.setToolTip(UNSAVED_TIP if not saved else (
-            "Use the project's kind (Revise ▸ Prose Profile ▸ Kind)." if not k else pk.about(k)))
+            "Use the project's kind (Prose Profile ▸ Kind)." if not k else pk.about(k)))
         act.triggered.connect(lambda _c=False, kk=k: choose(tree, scope, kk or None))
         group.addAction(act)
         sub.addAction(act)
@@ -142,38 +142,79 @@ def redraw_after(me: Any, open_kind_before: str) -> None:
             print(f"[manuscript kind] words not redrawn: {e}")
 
 
-# ── ＋ New novella…: the kind beside the name ──────────────────────────
+# ── ＋ New subproject…: the kind, then the name (G.1, J.2) ─────────────
 
 class NameAndKind(QDialog):
-    """The name box of ＋ New novella…, with the kind in a list beside it."""
+    """The new-subproject box (G.1; J.2): its kind first, then its name.
+    The kind is the project's until changed; the name offered follows the
+    kind ("Novella 2" for a Novel, "Podcast 1" for a podcast) until the
+    writer types one of their own. One coloured button, **Create**."""
 
     def __init__(self, parent: Any, title: str, label: str, text: str, project: Any):
         super().__init__(parent)
+        from src.ui import subproject_words as sw
+        self._project = project
         self.setWindowTitle(title)
         lay = QVBoxLayout(self)
         prompt = QLabel(label)
         prompt.setWordWrap(True)
         lay.addWidget(prompt)
         row = QHBoxLayout()
-        self.name_edit = QLineEdit(text or "")
-        self.name_edit.selectAll()
-        row.addWidget(self.name_edit, 1)
+        row.addWidget(QLabel(sw.KIND_LABEL))
         self.kind_combo = QComboBox()
         base = pk.kind_of(project, pk.PROJECT)
         for k in pk.ORDER:
             self.kind_combo.addItem(pk.label(k), k)
         self.kind_combo.setCurrentIndex(max(0, self.kind_combo.findData(base)))
-        self.kind_combo.setToolTip("Its kind: the project's to start with. It can be changed "
-                                   "later (right-click it in the manuscript tree ▸ Kind).")
-        self.kind_combo.setVisible(pk.can_have_own(project))
-        row.addWidget(self.kind_combo)
+        saved = pk.can_have_own(project)
+        self.kind_combo.setEnabled(saved)
+        self.kind_combo.setToolTip(
+            "Its kind: the project's to start with. It can be changed later (right-click "
+            "it in the list ▸ Kind)." if saved else sw.UNSAVED)
+        sw.mark(self.kind_combo)
+        row.addWidget(self.kind_combo, 1)
         lay.addLayout(row)
+        self.unsaved_note = QLabel(sw.UNSAVED)
+        self.unsaved_note.setWordWrap(True)
+        sw.mark(self.unsaved_note)
+        self.unsaved_note.setVisible(not saved)
+        lay.addWidget(self.unsaved_note)
+        self.name_edit = QLineEdit(text or "")
+        # The name offered for the kind (a Novel's "Novella N" stays as given).
+        self._offered = text or ""
+        if (text or "") == sw.offered_name(project, pk.NOVEL) and base != pk.NOVEL:
+            self._offered = sw.offered_name(project, base)
+            self.name_edit.setText(self._offered)
+        self.name_edit.selectAll()
+        lay.addWidget(self.name_edit)
+        self.kind_combo.currentIndexChanged.connect(self._kind_changed)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
                                    | QDialogButtonBox.StandardButton.Cancel)
+        self.create_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
+        self.create_button.setText(sw.CREATE)
+        sw.mark(self.create_button)
+        try:
+            from src.ui.ui_kit import make_main
+            make_main(self.create_button)
+        except Exception as e:                   # the look never stops the box
+            print(f"[manuscript kind] {e}")
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         lay.addWidget(buttons)
+        self.name_edit.setFocus()
         self.resize(420, self.sizeHint().height())
+
+    def _kind_changed(self, _i: int = 0) -> None:
+        """A name the writer typed is kept; the offered one follows the kind."""
+        try:
+            from src.ui import subproject_words as sw
+            if self.name_edit.text().strip() != self._offered.strip():
+                return
+            self._offered = sw.offered_name(self._project, self.kind()) or self._offered
+            self.name_edit.setText(self._offered)
+            self.name_edit.selectAll()
+        except Exception as e:                   # never escape a slot
+            print(f"[manuscript kind] {e}")
 
     def kind(self) -> str:
         return self.kind_combo.currentData()

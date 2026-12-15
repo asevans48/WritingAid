@@ -258,14 +258,13 @@ def test_each_kind_shows_its_words_on_write_the_tree_the_menus_and_an_export(app
         tree = me.manuscript_tree
         tree.rebuild()
         texts = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
-        assert texts[-1] == pk.say(p, "＋ New novella…")
-        assert texts[-1] == ("＋ New novella…" if kind == "novel"
-                             else f"＋ New {pk.word(p, 'novella')}…")
+        # J.1 (10 Dec): the add row is in the project's words, whatever is open
+        assert texts[-1] == "＋ New subproject…"
         assert f"chapter(s)" in tree.topLevelItem(0).toolTip(0) if kind == "novel" else \
             f"{pk.word(p, 'chapter')}(s)" in tree.topLevelItem(0).toolTip(0)
         menu, _acts = tree.manuscript_menu(None)
         entries = [a.text() for a in menu.actions() if not a.isSeparator()]
-        assert pk.say(p, "Turn main manuscript into a novella…") in entries
+        assert pk.say(p, "Turn main manuscript into a subproject…") in entries   # J.2
         # The chapter's own menu (built in the editor) as it opens.
         m = QMenu()
         m.addAction("Delete Chapter")
@@ -509,7 +508,7 @@ def test_the_main_window_follows_the_kind_and_changing_it_back(app, main_window,
     me = win.manuscript_editor
     tree = me.manuscript_tree
     texts = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
-    assert texts[-1] == "＋ New season…"
+    assert texts[-1] == "＋ New subproject…"                  # J.1: the project's words
     assert "Episodes" in _shown(me)
     row = win.prose_profile_widget.kind_row
     assert row.kind_combo.currentData() == "podcast"
@@ -520,7 +519,7 @@ def test_the_main_window_follows_the_kind_and_changing_it_back(app, main_window,
     assert "Chapters" in _shown(me) and "Episodes" not in _shown(me)
     assert "(Podcast)" not in win.windowTitle()
     texts = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
-    assert texts[-1] == "＋ New novella…"
+    assert texts[-1] == "＋ New subproject…"                    # J.1: the project's words
     # File ▸ New Project: the kind chosen in the box.
     from src.ui import new_project_box
     monkeypatch.setattr(new_project_box, "ask", lambda parent=None: ("Valley Water", "journalism"))

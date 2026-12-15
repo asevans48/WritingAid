@@ -49,15 +49,13 @@ def _red(widget):
 
 
 def test_each_training_studio_step_has_one_coloured_button(app, db):
+    # Decision 38 (12 Dec): training left for its own tool; the window is
+    # Dataset Curation, one page, still opened by its old name.
     from src.ui.training_tool_window import TrainingToolWindow
     w = TrainingToolWindow()
-    pages = [w.stack.widget(i) for i in range(w.stack.count())]
-    assert _coloured(pages[0]) == ["➕ Add Data…"]          # Build Recipe and Fix Data are plain
-    assert _coloured(pages[1]) == []
-    assert _coloured(pages[2]) == ["▶ Start Training"]      # Train on Modal is plain
-    assert _red(pages[2]) == ["⏹ Cancel Modal run"]         # stops a paid run: stays red
-    # The rating panel above it (💾 Save test, also in the Model Hub) is plain.
-    assert _coloured(pages[3]) == ["✓ Done — Save & Close"]
+    assert w.stack.count() == 1
+    assert _coloured(w.stack.widget(0)) == ["➕ Add Data…"]   # Build Recipe, Fix Data, Export plain
+    assert _red(w.stack.widget(0)) == []
     w.deleteLater()
 
 

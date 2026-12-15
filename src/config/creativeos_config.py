@@ -351,12 +351,18 @@ def default_tools() -> List[CreativeOSTool]:
         ),
         CreativeOSTool(
             id="training",
-            name="Model Training Studio",
-            description="Fine-tune a model on your collected rephrase data.",
+            # Dataset Curation (decision 38): the id stays "training" so
+            # older settings and launcher layouts still find it.
+            name="Dataset Curation",
+            description=("Gather, curate, split and export training and "
+                         "validation sets from your writing and other "
+                         "sources."),
             icon="🎓",
             available=True,
-            keywords=["train", "training", "fine-tune", "finetune", "lora",
-                      "transfer", "learning", "model", "custom"],
+            keywords=["dataset", "curation", "corpus", "export", "train",
+                      "training", "validation", "fine-tune", "finetune",
+                      "lora", "transfer", "learning", "huggingface", "dvc",
+                      "model", "custom"],
         ),
         CreativeOSTool(
             id="model_hub",

@@ -42,6 +42,18 @@ X piece follows. Invented text only. No piece may add to
 `fits_baseline.json` or lower the search's score. Start with "Do X.1";
 X.5 writes a new file beside a project.
 
+**Phase B (planned 12 Dec): a Studio for each subproject.** A session
+doing a B piece first reads
+[docs/publishing/subproject_studios.md](docs/publishing/subproject_studios.md)
+whole: every card stays in the project file, which Studio a card is in,
+the one new file beside a project, the twelve dangers and the thirteen
+rules every B piece follows. No piece adds a field inside a Studio
+model, and none moves, copies over or renames a file under
+`<project>_video_studio`. No test runs ffmpeg or a video backend. Start
+with "Do B.1"; B.1 and B.5 touch stored data, and a new subproject's
+Studio is not tried on a real project until B.2 is built. B.9 waits for
+J.7 and J.10; B.10 runs models, alone, on invented text.
+
 **The server is in this round** (29 Nov). The writer's box is on at
 `10.0.0.50` (or `acemagic-ai.local`): port 8000 `/tasks`, no key; port
 4000 a LiteLLM proxy (`/v1/chat/completions`, `/v1/models`), with the key

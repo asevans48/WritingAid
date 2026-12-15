@@ -184,27 +184,23 @@ def loose_threads(ctx: CheckContext) -> CheckOutput:
     setups = [(ch, s) for ch, s in setups if ch.id != last]     # the last chapter's can't be paid yet
     if not setups:
         return CheckOutput(measure=0.0, message="No setups were recorded to follow.")
-    setups = setups[:40]
-    listing = "\n".join(f"{n}. [{chapter_digest.title_of(ch)}] {s['what']}"
-                        for n, (ch, s) in enumerate(setups, 1))
-    prompt = (f"OUTLINE OF THE BOOK:\n{chapter_digest.outline(digests, 14000)}\n\n"
-              f"SETUPS, with the chapter each appears in:\n{listing}\n\n"
-              "Which of these setups does the rest of the outline never pay off, answer or "
-              "return to? A setup that is paid off, even partly, is not listed. One line "
-              "each, or the single word NONE:\n"
-              "number | what a reader is left waiting for, under 20 words")
-    reply = ctx.llm.generate_text(prompt, THREADS_SYSTEM, max_tokens=500, temperature=0.1) or ""
-    if reply.startswith("Error generating text:"):
-        raise RuntimeError(reply.split(":", 1)[1].strip())
-    try:
-        from src.ai.output_sanitizer import strip_meta_tokens
-        reply = strip_meta_tokens(reply)
-    except Exception:
-        pass
-    hits = parse_threads(reply, len(setups))
-    if hits is None:
-        snippet = " ".join(reply.split())[:160]
-        raise RuntimeError(f"the model's answer couldn't be read: “{snippet}”")
+    from src.ai import threads_fit                # X.10 (B4): every setup, the book's end kept
+    if threads_fit.OLD_WAY:
+        setups = setups[:40]
+        listing = "\n".join(f"{n}. [{chapter_digest.title_of(ch)}] {s['what']}"
+                            for n, (ch, s) in enumerate(setups, 1))
+        reply = ctx.llm.generate_text(
+            threads_fit.prompt(chapter_digest.outline(digests, 14000), listing), THREADS_SYSTEM,
+            max_tokens=500, temperature=0.1) or ""
+        if reply.startswith("Error generating text:"):
+            raise RuntimeError(reply.split(":", 1)[1].strip())
+        hits = parse_threads(reply, len(setups))
+        if hits is None:
+            snippet = " ".join(reply.split())[:160]
+            raise RuntimeError(f"the model's answer couldn't be read: “{snippet}”")
+        read = ""
+    else:
+        hits, read = threads_fit.ask(ctx.llm, current, setups, THREADS_SYSTEM, parse_threads)
     items, seen = [], set()
     for number, why in hits:
         n = int(number)
@@ -223,7 +219,8 @@ def loose_threads(ctx: CheckContext) -> CheckOutput:
     partial = "" if len(current) == len(ctx.book.chapters) else \
         f" From {len(current)} of {len(ctx.book.chapters)} chapters outlined."
     return CheckOutput(items=items, measure=float(len(items)),
-                       message=f"{len(setups)} setups followed." + partial)
+                       message=f"{len(setups)} setups followed." + partial
+                       + (f" {read}" if read else ""))
 
 
 @check(name="character_threads", stage="scene", label="Characters who drop out",

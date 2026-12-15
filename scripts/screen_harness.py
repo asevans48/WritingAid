@@ -44,6 +44,10 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.utils.scratch_settings import for_script as _scratch  # noqa: E402
+_scratch()   # never the writer's own preferences (12 Dec)
 BASELINE = ROOT / "docs" / "publishing" / "screens_baseline.json"
 
 SIZES = [(1024, 600, 1.0), (1440, 900, 1.0), (2560, 1440, 1.0), (1440, 900, 1.5)]
@@ -72,7 +76,8 @@ SCREENS = {
     "outline": ("retired", "Sidebar: Chapter Outline (retired in D.17)"),
     "companion_goal": ("panel", "Companion with writing goals set and a sample record (H.1)"),
     "habit": ("dialog", "Your writing record: the 12-week window, with a sample record (H.1)"),
-    "main_tabs": ("tabs", "Main window's top-level tabs: the five groups, Story open (D.4)"),
+    "main_tabs": ("tabs", "Main window's top-level tabs on two lines: the project's, then "
+                          "the subproject's; Characters open (D.4, decision 37)"),
     "main_tabs_ten": ("retired", "The same with the old ten tabs (retired in D.11)"),
     "critique_analysis": ("report", "Critique: Analyze ▾ ▸ Prose run as a report, with a sample reply (D.5)"),
     "critique_analysis_nomodel": ("report", "Critique: Analyze ▾ ▸ Writing hints with no model (D.5)"),
@@ -132,10 +137,8 @@ DIALOG_SCREENS = {
                     "Import AI-Generated Data"),
     "launcher": ("src.ui.creative_os_launcher", "CreativeOSLauncher", "The CreativeOS launcher"),
     "model_hub": ("src.ui.model_hub_window", "ModelHubWindow", "Local Models Hub"),
-    "modal_cost": ("src.ui.training_tool_window", "_ModalCostDialog",
-                   "Training Studio: Modal cost and pricing"),
-    "local_corpus": ("src.ui.training_tool_window", "_AddLocalCorpusDialog",
-                     "Training Studio: Add Local Corpus"),
+    "local_corpus": ("src.ui.dataset_curation_window", "_AddLocalCorpusDialog",
+                     "Dataset Curation: Add Local Corpus"),
 }
 for _name, (_m, _c, _what) in DIALOG_SCREENS.items():
     SCREENS[_name] = ("dialog", f"{_what}, opened empty (U.3b)")
@@ -175,6 +178,16 @@ import harness_main_buttons  # noqa: E402  (D.8: one coloured button a screen)
 WINDOW_SCREENS = harness_windows.WINDOWS
 for _name, (_where, _make) in WINDOW_SCREENS.items():
     SCREENS[_name] = ("dialog", f"{_where} (sample; U.3b, second session)")
+# Decision 38 (12 Dec): model training left for its own tool; the Training
+# Studio is Dataset Curation. These went with training (see RETIRED).
+for _name, _what in {
+        "modal_cost": "Training Studio: Modal cost and pricing",
+        "tt_trained_models": "Training Studio ▸ Trained models",
+        "tt_modal_confirm": "Training Studio ▸ Train on Modal: confirm",
+        "tt_modal_credentials": "Training Studio ▸ Modal sign-in",
+        "tt_report": "Training Studio ▸ Training report",
+        "tt_drift": "Training Studio ▸ Check a model for drift"}.items():
+    SCREENS[_name] = ("retired", f"{_what} (retired by decision 38)")
 # Added by 9.1: the final sweep under way (Write with the Companion's card at
 # copyedit, on a three-chapter sample, no model) and the Critique's record
 # of what a sweep changed (a sample record). Drawn, not counted ("write",
@@ -514,6 +527,12 @@ V6_SCREENS["task_server_size"] = ("dialog", "The “A server…” box at a mode
 # model…, the Hugging Face key). Drawn, not counted.
 V6_SCREENS["settings_models"] = ("dialog", "Settings on Models: one list, local, server and "
                                            "online (N.18)")
+# Added by X.3: Settings on Per-Task Models with Critique & analysis on a
+# server model of 4,096 tokens (in memory): the line under its row saying
+# it is too small. Drawn, not counted.
+V6_SCREENS["settings_task_room"] = ("dialog", "Settings on Per-Task Models, Critique & "
+                                              "analysis on a 4,096-token model: the line "
+                                              "under its row (X.3)")
 SCREENS.update(V6_SCREENS)
 VOICE_SCREENS = VOICE_SCREENS + tuple(V6_SCREENS)
 # Added by F.15: every main screen for a sample of each new kind, with the
@@ -655,6 +674,18 @@ SCREENS.update(reader_eye_screens.SCREENS)
 import harness_relations as relation_screens  # noqa: E402
 
 SCREENS.update(relation_screens.SCREENS)
+# Added by X.5: the chat's Preview with what the last reply was given, as rows
+# to mark, and Settings' Data Collection tab (``harness_found``). Drawn, not
+# counted.
+import harness_found as found_screens  # noqa: E402
+
+SCREENS.update(found_screens.SCREENS)
+import harness_feedback as feedback_screens  # noqa: E402  (T.1b: the chat's question, the two ticks; drawn, not counted)
+
+SCREENS.update(feedback_screens.SCREENS)
+import harness_tuned as tuned_screens  # noqa: E402  (T.5: Settings while it writes, in two setup boxes; drawn, not counted)
+
+SCREENS.update(tuned_screens.SCREENS)
 # The side panel's tabs, by the widget each is (D.6 retired the Style tab,
 # so numbers would shift; the widgets do not).
 PANELS = {"planner": lambda ed: ed.planner_widget,
@@ -670,6 +701,17 @@ RETIRED = {"style": "D.6: its list is the Companion's next-fix card (✓ Checks 
            "outline": "D.17: the sidebar's Chapter Outline tab went; its beats are Write ▸ "
                       "Planner ▸ Events (drawn as planner, and planner_beats with a sample "
                       "outline)"}
+_TRAINING_GONE = ("decision 38: model training moved to its own tool; the Training Studio "
+                  "is Dataset Curation")
+RETIRED.update({
+    "modal_cost": _TRAINING_GONE + " (Train on Modal went with training)",
+    "tt_trained_models": _TRAINING_GONE + "; 🗑 Manage trained models… opens the Local "
+                         "Models Hub (drawn as model_hub)",
+    "tt_modal_confirm": _TRAINING_GONE + " (Train on Modal went with training)",
+    "tt_modal_credentials": _TRAINING_GONE + " (Train on Modal went with training)",
+    "tt_report": _TRAINING_GONE + " (the report described a training run)",
+    "tt_drift": _TRAINING_GONE + " (drift is checked before retraining)",
+})
 
 # How menu items are counted (decision 11, 24 Nov 2026). A menu whose items
 # are one closely related group counts as ONE entry: a list of words, one
@@ -1148,6 +1190,12 @@ def _build(name: str, project):
         return reader_eye_screens.build(sys.modules[__name__], name)
     if name in relation_screens.SCREENS:         # C.10
         return relation_screens.build(sys.modules[__name__], name)
+    if name in found_screens.SCREENS:            # X.5
+        return found_screens.build(sys.modules[__name__], name)
+    if name in feedback_screens.SCREENS:         # T.1b
+        return feedback_screens.build(sys.modules[__name__], name)
+    if name in tuned_screens.SCREENS:            # T.5
+        return tuned_screens.build(sys.modules[__name__], name)
     kind = SCREENS[name][0]
     if name in IMPROVE_SCREENS:
         return _improve(project, IMPROVE_SCREENS[name])
@@ -1170,7 +1218,8 @@ def _build(name: str, project):
     if name in TAB_SCREENS:
         win = _main_tabs(project)
         _show_full(win)
-        return win, win.tab_widget
+        lines = getattr(win, "screen_lines", None)      # decision 37: both lines drawn
+        return win, (lines.holder if lines is not None else win.tab_widget)
     if kind == "panel":
         ed = _chapter_editor(project)
         panel = PANELS[name](ed)
@@ -1393,14 +1442,14 @@ def _voice_screen(name: str, project):
     V.6's screens: the same with voice profiles, Settings' task models and
     the server box (``_v6_screen``)."""
     if name in ("settings_task_models", "task_server_box", "settings_keys", "task_server_key",
-                "task_server_size", "settings_models"):
+                "task_server_size", "settings_models", "settings_task_room"):
         return _v6_screen(name)
     import random
     from src.data import rephrase_database as rd
     from src.data import ratings_privacy, voice_groups_store as vgs
     from src.ai import voice_groups as vg
     from src.data import voice_ratings as vr
-    from src.ui.training_tool_window import _CorpusBrowserDialog
+    from src.ui.dataset_curation_window import _CorpusBrowserDialog
     folder = Path(tempfile.mkdtemp(prefix="voice_ratings_"))
     rd.DEFAULT_DB_PATH = folder / "rephrase_history.db"
     vgs.groups_path = lambda: folder / "voice_groups.json"
@@ -1466,6 +1515,15 @@ def _v6_screen(name: str):
     from src.config.creativeos_config import get_creativeos_config
     spec = "server:http://192.168.1.50:8080/v1|qwen3.5-122b"
     get_creativeos_config().settings["model_for_voice"] = spec     # in memory, never saved
+    if name == "settings_task_room":              # X.3: a 4,096-token model on Critique
+        small = "server:http://192.168.1.50:8080/v1|tiny-4k"
+        cfg = get_creativeos_config()
+        cfg.settings["model_for_critique"] = small                  # in memory, never saved
+        from src.ai import model_limits
+        every = dict(cfg.settings.get(model_limits.SETTING) or {})
+        every[model_limits.server_key("http://192.168.1.50:8080/v1", "tiny-4k")] = {
+            "context": 4096}
+        cfg.settings[model_limits.SETTING] = every                  # in memory, never saved
     if name == "task_server_box":
         from src.ui.task_server_dialog import TaskServerDialog
         dlg = TaskServerDialog("Voice profiling", spec)
@@ -2565,13 +2623,15 @@ def _main_tabs(project, placeholders: bool = False):
     win.tab_widget = QTabWidget()
     win.tab_widget.setDocumentMode(True)
     win.tab_widget.setMovable(True)
-    win.setCentralWidget(win.tab_widget)
+    win.current_project = project
     for key, attr in sg.OLD_TABS:
         page = QWidget() if placeholders else _page(key, project)
         setattr(win, attr, page)
         win.tab_widget.addTab(page, labels[key])
     sg.install(win)
-    sg.show(win, win.characters_widget)              # a group's inner tabs, drawn
+    from src.ui import screen_lines                  # decision 37: two lines
+    win.setCentralWidget(screen_lines.install(win) or win.tab_widget)
+    sg.show(win, win.characters_widget)              # a project's screen: line 1 chosen
     return win
 
 
@@ -2934,6 +2994,9 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
                 or name in chapters_away_screens.SCREENS \
                 or name in job_screens.SCREENS or name in reader_eye_screens.SCREENS \
                 or name in relation_screens.SCREENS \
+                or name in found_screens.SCREENS \
+                or name in feedback_screens.SCREENS \
+                or name in tuned_screens.SCREENS \
                 or name in HOOK_SCREENS:                # G.19: F.6's, drawn, not counted
             continue                                    # not in the 0.2 baseline
         if name in TAB_SCREENS:

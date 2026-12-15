@@ -1,0 +1,5 @@
+# For development only: the sampling environment, its tests and the
+# training scripts (phase T). The app never imports these.
+#   venv/bin/pip install -r requirements-dev.txt
+-r requirements.txt
+gymnasium>=1.0,<2    # src/ai/sampling/env.py only (1.4.0 when T.2 was built)

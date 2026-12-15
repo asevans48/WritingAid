@@ -181,6 +181,45 @@ def ask_model(llm: Any, sentences: Sequence[str], compact: bool = False) -> Dict
     return out
 
 
+#: X.10: the sentences are asked about in rounds of ``MAX_SENTENCES`` (20 on
+#: a small model), at most this many, so a long piece is read to its end.
+MOST_ROUNDS = 12
+
+
+def ask_all(llm: Any, sentences: Sequence[str], compact: bool = False) -> Dict[str, Any]:
+    """``ask_model`` over every sentence, a round at a time (before X.10 only
+    the first 40, or 20, were asked about, silently). Picks are numbered in
+    ``sentences``; ``read`` says how many were asked about and in how many
+    requests. The first round's request is kept as ``prompt`` (the rated
+    rows)."""
+    limit = MAX_SENTENCES_LOCAL if compact else MAX_SENTENCES
+    picks: List[int] = []
+    why: Dict[int, str] = {}
+    first: Dict[str, Any] = {}
+    asked = 0
+    rounds = 0
+    for start in range(0, len(sentences), limit):
+        if rounds >= MOST_ROUNDS:
+            break
+        part = list(sentences[start:start + limit])
+        got = ask_model(llm, part, compact)
+        rounds += 1
+        asked += len(part)
+        if not first:
+            first = got
+        for i in got["picks"]:
+            picks.append(start + i)
+            why[start + i] = got["why"].get(i, "")
+    out = {"picks": picks, "why": why, "prompt": first.get("prompt", ""),
+           "system": first.get("system", SYSTEM), "reply": first.get("reply", "")}
+    total = len(sentences)
+    out["read"] = (f"The model read the {asked:,} sentences the scan did not flag"
+                   + (f" (of {total:,}; the rest were left out)" if asked < total else "")
+                   + (f", in {rounds} requests" if rounds > 1 else "")
+                   + ", not all of the text.")
+    return out
+
+
 # ── The report's text ──────────────────────────────────────────────────
 
 def _quote(entry: Dict[str, Any]) -> str:
@@ -289,6 +328,7 @@ class ClaimsAnalyzer(_BaseAnalyzer):
         chapter = self._find_chapter(chapter_title)
         found = claims(self.project, chapter, text)
         model = None
+        pieces, verdict = [], {}
         if llm is not None:
             self.compact = is_local_llm(llm)
             self._section = section
@@ -296,7 +336,7 @@ class ClaimsAnalyzer(_BaseAnalyzer):
                 links = cf.stored_links(self.project, chapter) if chapter is not None else []
                 pieces = plain_pieces(self.project, text, links)
                 if pieces:
-                    verdict = ask_model(llm, [p[2] for p in pieces], self.compact)
+                    verdict = ask_all(llm, [p[2] for p in pieces], self.compact)   # X.10: every sentence
                     section.prompt, section.system_prompt = verdict["prompt"], verdict["system"]
                     self._record_call("Claims in plain sentences", "report", verdict["system"],
                                       verdict["prompt"], verdict["reply"])
@@ -311,6 +351,8 @@ class ClaimsAnalyzer(_BaseAnalyzer):
         if llm is None:
             section.findings.append("No model is set up, so this is the scan alone. With a "
                                     "model, it also looks for claims in plain sentences.")
+        if model is not None and verdict.get("read"):
+            section.narrative += f"\n\n_{verdict['read']}_"      # X.10: what the model read
         if chapter is not None:
             section.narrative = link_quotes(section.narrative, chapter, text)
         return section

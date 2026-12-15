@@ -135,14 +135,15 @@ def build_prompt(outline: str, found: List[Dict[str, Any]], titles: Dict[str, st
             example = f" For example: “{x['text'][:80]}” — {x['reason'][:120]}"
         lines.append(f"- {f['label']} ({f['element']}): {f['total']}"
                      + (f" in {where}." if where else ".") + example)
-    aim = (f"The author is writing {genre or 'a novel'}"
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    aim = (f"The author is writing {genre or _kind(None, 'a novel')}"
            + (", to send to agents." if route == "agent" else
               ", to publish themselves." if route == "self" else "."))
     return (
-        f"{aim}\n\nTHE BOOK'S OUTLINE, chapter by chapter ([point of view] what happens → "
-        f"what it changes):\n{outline}\n\n"
+        f"{aim}\n\n" + _kind(None, "THE BOOK'S OUTLINE, chapter by chapter ([point of view] "
+                                   "what happens → what it changes):") + f"\n{outline}\n\n"
         "WHAT THE CHECKS FOUND:\n" + ("\n".join(lines) or "- nothing that needs work") + "\n\n"
-        "Write the manuscript evaluation as these lines only.\n"
+        + _kind(None, "Write the manuscript evaluation as these lines only.\n"
         "Two or three, for what the book does well:\n"
         "WORKS | what works, under 25 words | the chapter that shows it best\n"
         f"Three to {MAX_ISSUES}, the most important first, the big picture (plot, structure, "
@@ -151,7 +152,7 @@ def build_prompt(outline: str, found: List[Dict[str, Any]], titles: Dict[str, st
         "chapters that show it, by their exact titles, separated by ; | its effect on a "
         "reader, under 25 words | one option for the author, under 30 words\n"
         "One or two, for what you could not judge from an outline:\n"
-        "CANNOT | what, under 20 words")
+        "CANNOT | what, under 20 words"))
 
 
 def _chapters(field: str, titles: Dict[str, str]) -> List[str]:
@@ -186,6 +187,11 @@ def parse(reply: str, titles: Dict[str, str]) -> Dict[str, Any]:
     return {"works": works[:3], "issues": issues[:MAX_ISSUES], "cannot": cannot[:3]}
 
 
+#: The reply a whole letter takes (X.10): what works, up to the issues with
+#: their options, what the model cannot judge; about 700 words.
+LETTER_NEED = 950
+
+
 def write(llm: Any, project: Any, scope: Optional[str], report: Any,
           texts: Optional[Dict[str, str]] = None, save: bool = True) -> Dict[str, Any]:
     """The letter for one manuscript. With no model, or no chapter outlined
@@ -211,7 +217,8 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
             pass
         from src.ai.editorial_standards import with_standards
         from src.ai import context_budget
-        system = with_standards(SYSTEM, compact)
+        from src.ai.chat_short import say as _kind   # X.13: the kind's words
+        system = with_standards(_kind(project, SYSTEM), compact)
         from src.ai import genre_prompt                      # A.50: no card, no change
         system = genre_prompt.join(system, project, llm, compact, mark=False)
         start = 9000 if compact else 24000
@@ -224,9 +231,15 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
         # letter's request would not fit the model's known context.
         prompt, sent_chars = context_budget.shrink_size(llm, build, system, start, 1100,
                                                           actual=len(whole))
-        reply = llm.generate_text(prompt, system, max_tokens=1100, temperature=0.3) or ""
-        if reply.startswith("Error generating text:"):
-            raise RuntimeError(reply.split(":", 1)[1].strip())
+        from src.ai import check_room                       # X.10: a cut letter is said
+        asked = check_room.ask(llm, prompt, system, 1100, temperature=0.3, need=LETTER_NEED)
+        reply = asked.text
+        if asked.cut:                         # the last line may be half an issue
+            reply = reply[:reply.rfind("\n")] if "\n" in reply else reply
+        elif asked.max_tokens < LETTER_NEED and not re.search(r"^\W*CANNOT\W*\|", reply,
+                                                               re.I | re.M):
+            # a short reply that never reached the letter's last part
+            asked.line = check_room.REPLY_SHORT.format(got=asked.max_tokens, asked=LETTER_NEED)
         try:
             from src.ai.output_sanitizer import strip_meta_tokens
             reply = strip_meta_tokens(reply)
@@ -234,12 +247,15 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
             pass
         parsed = parse(reply, titles)
         if not parsed["issues"] and not parsed["works"]:
-            raise RuntimeError("the model's letter couldn't be read")
+            raise RuntimeError(check_room.with_line("the model's letter couldn't be read",
+                                                    asked.line))
         letter = dict(parsed, made_at=time.strftime("%Y-%m-%d"),
                       model=str(getattr(llm, "model", "") or "model"), from_scan=False,
                       note="" if outlined == len(book.chapters) else
                       f"Written from {outlined} of {len(book.chapters)} chapters: the others "
                       "haven't been outlined since they changed.")
+        if asked.line:
+            letter["note"] = " ".join(x for x in (letter["note"], asked.line) if x)
         if sent_chars < min(start, len(whole)):              # L.7: said when shortened
             letter["note"] = " ".join(x for x in (
                 letter["note"], f"The model was sent the first {sent_chars:,} of "

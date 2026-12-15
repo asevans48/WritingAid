@@ -741,7 +741,7 @@ For each option, briefly explain what makes it different from the original."""
         self._mlx_model = None
         self._mlx_tokenizer = None
         self._mlx_model_id = None
-        from src.ai import house_rules; self.REPHRASE_SYSTEM = house_rules.with_rules(type(self).REPHRASE_SYSTEM, "rephrase", house_rules.tier_for(llm_client, use_local_model), project)   # A.6
+        from src.ai import house_rules, prompt_mends; self.REPHRASE_SYSTEM = prompt_mends.say(project, house_rules.with_rules(type(self).REPHRASE_SYSTEM, "rephrase", house_rules.tier_for(llm_client, use_local_model), project))   # A.6; X.12: in the project's words
 
     def _get_huggingface_token(self) -> Optional[str]:
         """Get HuggingFace token from secure storage, config, or environment.
@@ -1557,11 +1557,12 @@ For each option, briefly explain what makes it different from the original."""
                     formatted_prompt = messages[0]['content']
 
                 # Tokenize directly
+                from src.ai.rephrase_fit import input_room   # X.9: the model's own room
                 inputs = self._local_tokenizer(
                     formatted_prompt,
                     return_tensors="pt",
                     truncation=True,
-                    max_length=2048
+                    max_length=input_room(self, max_tokens)
                 )["input_ids"]
                 print(f"[OK] Prompt tokenized (shape: {inputs.shape}, tokens: {inputs.shape[1]})")
 
@@ -1585,7 +1586,8 @@ For each option, briefly explain what makes it different from the original."""
                 print(f"[OK] Tensors moved to {device}")
 
             # Limit input length to prevent excessive memory/computation
-            max_input_length = 2048
+            from src.ai.rephrase_fit import input_room   # X.9: the model's own room, not 2,048
+            max_input_length = input_room(self, max_tokens)
             if inputs.shape[1] > max_input_length:
                 print(f"⚠ Warning: Input too long ({inputs.shape[1]} tokens), truncating to {max_input_length}")
                 inputs = inputs[:, -max_input_length:]
@@ -3279,7 +3281,7 @@ For each option, briefly explain what makes it different from the original."""
         if scene_description or surrounding_before or surrounding_after:
             scene_parts = []
             if scene_description:
-                scene_parts.append(f"Scene: {scene_description}")
+                from src.ai import rephrase_fit; scene_parts.append(rephrase_fit.scene_line(scene_description))   # X.12 (P11)
             if surrounding_before or surrounding_after:
                 scene_parts.append("Surrounding text from the document (for context only — do NOT rephrase this):")
                 if surrounding_before:
@@ -3366,20 +3368,10 @@ Format your response as:
             )
 
         def _call_model(p: str, temperature: float = 0.7) -> str:
-            if self.use_local_model:
-                print("[DEBUG] About to call _generate_local()")
-                print(f"[DEBUG] Prompt length: {len(p)} chars")
-                out = self._generate_local(p, max_tokens=800)
-                print("[DEBUG] _generate_local() returned successfully")
-                return out
-            if not self.llm:
+            if not self.use_local_model and not self.llm:
                 raise ValueError("No LLM client configured. Enable local model or provide LLM client.")
-            return self.llm.generate_text(
-                p,
-                self.REPHRASE_SYSTEM,
-                max_tokens=800,
-                temperature=temperature,
-            )
+            from src.ai import rephrase_fit   # X.9 (B7): the reply by the options; the guard on device
+            return rephrase_fit.ask(self, p, styles, text, temperature, self.REPHRASE_SYSTEM)
 
         if self.use_local_model:
             model_used = "local-phi-3"

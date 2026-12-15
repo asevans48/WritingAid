@@ -237,6 +237,17 @@ def speech_profiles(project: Any, text: str = "", only: Optional[Iterable[str]] 
     return out
 
 
+def feature_distance(a: Sequence[float], b: Sequence[float],
+                     scale: Optional[Sequence[float]] = None) -> float:
+    """The distance between two voices' measures: the straight-line
+    distance, each measure divided by its ``scale`` when one is given
+    (X.13b lifted it out of ``line_fit``, unchanged there;
+    ``voice_fit`` applies it to eight measures)."""
+    if scale is None:
+        return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+    return sum(((x - y) / (s or 1.0)) ** 2 for x, y, s in zip(a, b, scale)) ** 0.5
+
+
 def line_fit(line: str, speaker: str, profiles: Dict[str, SpeechProfile]) -> str:
     """A note when ``line`` reads unlike ``speaker`` and more like someone
     else measured in the book; "" when it fits or we can't tell."""
@@ -246,7 +257,7 @@ def line_fit(line: str, speaker: str, profiles: Dict[str, SpeechProfile]) -> str
     probe = _measure(speaker, [line]).features()
 
     def distance(p: SpeechProfile) -> float:
-        return sum((a - b) ** 2 for a, b in zip(probe, p.features())) ** 0.5
+        return feature_distance(probe, p.features())
 
     others = [p for n, p in profiles.items() if n != speaker and p.measured]
     if not others:

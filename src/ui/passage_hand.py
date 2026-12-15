@@ -260,6 +260,9 @@ def _at_send(mw: Any, message: str, mode: str) -> bool:
     from src.ui import beat_draft_ui                   # 6 Dec: a beat's answer is the beat's
     if beat_draft_ui.holds(mw, message):
         return False
+    from src.ui import passage_talk_ui                 # A.59: a passage's talk takes its answers
+    if passage_talk_ui.takes(mw, message):
+        return True
     answered = getattr(mw, "_passage_answered", None)
     if answered is not None and answered == message:       # a place was just picked
         mw._passage_answered = None

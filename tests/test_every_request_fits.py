@@ -541,7 +541,9 @@ def test_the_digest_and_tension_send_the_same_text_with_room_and_say_when_cut():
     got = chapter_digest.read_chapter(good, ch, text)
     assert got["read"].startswith("read the first") and got["read"].endswith("of 9,002 words")
     plain = chapter_digest.read_chapter(Rec(LLMProvider.CLAUDE, "m", reply=good.reply), ch, text)
-    assert "read" not in plain
+    # X.10: the digest's own starting cut is said too (before, only a cut
+    # below it was)
+    assert plain["read"].startswith("read the first") and plain["read"].endswith("of 9,002 words")
 
 
 def test_the_letter_sends_the_same_outline_with_room_and_says_when_shortened(tmp_path):
@@ -573,7 +575,9 @@ def test_the_letter_sends_the_same_outline_with_room_and_says_when_shortened(tmp
 
 def test_plots_assistant_sends_the_same_history_with_room(monkeypatch):
     from src.ui.plot import plot_manager as pm
-    from src.ai import task_llm
+    from src.ai import task_llm, prompt_mends
+    # the full prompt (X.13's short one leaves this history room: tests/test_x13_prompts.py)
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | {"plot_short"})
     turns = _turns(10)
     for make in (lambda: Rec(LLMProvider.CLAUDE, "m"), lambda: Sized(AMPLE, LLMProvider.CLAUDE)):
         llm = make()

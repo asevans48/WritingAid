@@ -54,8 +54,70 @@ def register() -> None:
 register()
 
 
-def system(job: str, tier: str, project=None, task: str = "notes") -> str:
+#: X.12 (format last): the sentences that said a reply's format in the
+#: system prompt, by job; with ``format_last`` the request says it, last.
+FORMATS = {
+    "revise.passage": ("\nReply with the revised passage only, as plain paragraphs. If a note "
+                       "cannot be met without inventing something, reply only {\"cannot\": "
+                       "\"why\"}.",
+                       "\nReply with the revised passage only, as plain paragraphs, no "
+                       "commentary. If a note cannot be met without inventing a person, place, "
+                       "thing or fact, reply only {\"cannot\": \"why\"}."),
+    "revise.mend": (" Reply with the corrected passage only.",),
+    "revise.join": (" Reply with the two sentences only.",),
+}
+#: X.12 (said once): "cannot" is in the house rules of ``revise``
+#: (``nothing_invented``), so the system does not say it again.
+_CANNOT = (" If a note cannot be met without inventing something, reply only "
+           "{\"cannot\": \"why\"}.",
+           " If a note cannot be met without inventing a person, place, thing or fact, reply "
+           "only {\"cannot\": \"why\"}.")
+#: X.12 (P3): where a WHY line is asked for, the system says so in place of
+#: "passage only, no commentary" (when the format is not moved to the request).
+_WHY = (("Reply with the revised passage only, as plain paragraphs, no commentary.",
+         "Reply with the revised passage as plain paragraphs, then its WHY line (asked for "
+         "below)."),
+        ("Reply with the revised passage only, as plain paragraphs.",
+         "Reply with the revised passage as plain paragraphs, then its WHY line (asked for "
+         "below)."),
+        ("Reply with the corrected passage only.",
+         "Reply with the corrected passage, then its WHY line (asked for below)."))
+
+
+def system(job: str, tier: str, project=None, task: str = "notes", explain: bool = False) -> str:
     """The job's prompt for the tier, with the house rules of ``task``
-    (``"revise"`` for the passage, mend and join requests)."""
-    from src.ai import house_rules
-    return house_rules.with_rules(prompt_bank.get(job, tier), task, tier, project)
+    (``"revise"`` for the passage, mend and join requests).
+
+    X.12: with ``format_last`` the reply's format is said in the request;
+    "cannot" and "invent nothing" once; with ``explain`` (a WHY line asked
+    for) no "passage only, no commentary"; in the project's words."""
+    from src.ai import house_rules, prompt_mends as pm
+    text = prompt_bank.get(job, tier)
+    skip: tuple = ()
+    if job in FORMATS and pm.on("format_last"):
+        for f in FORMATS[job]:
+            text = text.replace(f, "")
+    else:
+        if job == "revise.passage" and pm.on("said_once"):
+            for c in _CANNOT:
+                text = text.replace(c, "")
+        if explain and pm.on("why"):
+            for old, new in _WHY:
+                text = text.replace(old, new)
+    if task == "revise" and pm.on("said_once"):
+        skip = ("no_inventing",)          # ``nothing_invented`` says it for this task
+    return pm.say(project, house_rules.with_rules(text, task, tier, project, skip=skip))
+
+
+def format_part(job: str, explain: bool) -> str:
+    """X.12 (format last): the request's last line for ``job``; "" when the
+    system prompt says the format (the mend off)."""
+    from src.ai import change_reason, prompt_mends as pm
+    if not pm.on("format_last"):
+        return ""
+    noun = {"revise.passage": "revised passage", "revise.mend": "corrected passage"}.get(job)
+    if noun is None:
+        return ""
+    if explain:
+        return f"Reply with the {noun} as plain paragraphs. " + change_reason.ASK
+    return f"Reply with the {noun} only, as plain paragraphs, no commentary."

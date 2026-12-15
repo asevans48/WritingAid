@@ -16,7 +16,7 @@ saves from the window, and checks the copy is unchanged
 The files kept beside the project (``<project>.kind.json``,
 ``.sources.json``, ``.submission.json``, ``.final_sweep.json``,
 ``.improve_notes.json``, ``.readers.json``, ``.readiness.json``, ``.private.json``,
-``.jobs.json``) are read, loaded as the app
+``.jobs.json``, ``.found.json``) are read, loaded as the app
 loads them, and must come through open and save unchanged; the
 ``<project>_video_studio`` folder is listed (never read) and must be left
 as it was. A project of any kind (Novel, Video series, Podcast, Editorial
@@ -302,6 +302,8 @@ SIDE_FILES = (
     ("private", "private.json (Keep this project on my own machines, L.6)"),
     ("jobs", "jobs.json (the book check's jobs, L.5's read for the Tests tab, P.7's "
              "reader's eye and C.10's relationship reads: how each stands, 8.1b)"),
+    ("subprojects", "subprojects.json (the sidebar's groups of subprojects, J.4)"),
+    ("found", "found.json (the writer's marks on what the search found, X.5)"),
 )
 
 
@@ -330,12 +332,26 @@ def _side_loader(name: str):
     if name == "jobs":
         from src.data import job_store
         return job_store.load
+    if name == "subprojects":
+        from src.data import subproject_store
+        return subproject_store.load
+    if name == "found":                                      # X.5
+        from src.ai.retrieval import marks
+        return marks.project
     from src.data import readiness_state
     return readiness_state.load
 
 
 def _side_summary(name: str, data: Dict[str, Any]) -> str:
     """Keys and counts only: no value a writer typed is printed."""
+    if name == "found":                                      # X.5: counts only, no items
+        nf = data.get("not_for") if isinstance(data.get("not_for"), list) else []
+        sf = data.get("should_find") if isinstance(data.get("should_find"), list) else []
+        return f"{len(nf)} not for a task, {len(sf)} that should have been found"
+    if name == "subprojects":                                # J.4
+        items = data.get("groups") if isinstance(data.get("groups"), list) else []
+        return f"{len(items)} group(s)" + "".join(
+            f", {k}" for k in sorted(data) if k not in ("version", "groups"))
     if name == "sources":
         items = data.get("sources") if isinstance(data.get("sources"), list) else []
         return f"{len(items)} source(s)"
@@ -680,7 +696,8 @@ def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
             problems.append(f"{about.split(' ')[0]} is not a JSON object")
             continue
         try:
-            newer = int(raw.get("format_version", 1)) > 1
+            newer = int(raw.get("format_version", raw.get("version", 1) if name == "subprojects"
+                                else 1)) > 1
         except (TypeError, ValueError):
             newer = True
         try:

@@ -193,15 +193,16 @@ class _Analysis(_BaseAnalyzer):
     missing = ""        # said when ``prompt`` returns None (nothing to check against)
 
     def _ask(self, text, section, llm) -> None:
-        prompt = self.prompt(text)
-        if prompt is None:
+        from src.ai import analysis_fit
+        from src.ai.editorial_standards import with_standards
+        section.system_prompt = with_standards(self.system, self.compact)
+        narrative = analysis_fit.ask(self, text, section, llm)   # X.10: fitted to the model
+        if narrative is None:
             section.summary = self.missing
             return
-        from src.ai.editorial_standards import with_standards
-        section.prompt = prompt
-        section.system_prompt = with_standards(self.system, self.compact)
-        section.narrative = self._generate(llm, prompt, self.system, self.max_tokens)
-        self._record_call("Full report", "report", self.system, prompt, section.narrative)
+        section.narrative = narrative
+        self._record_call("Full report", "report", self.system, section.prompt,
+                          section.narrative)
         section.summary = _first_line(section.narrative)
 
 

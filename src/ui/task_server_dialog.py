@@ -270,6 +270,9 @@ class TaskServerDialog(QDialog):
         self.speed.setWordWrap(True)
         self.speed.setStyleSheet(ui_kit.text_style("ink_faint", 11))
         form.addRow("Speed:", self.speed)
+        from src.ui import tuned_row                # T.5: Settings while it writes, Fixed · Tuned
+        self.tuned_row = tuned_row.TunedRow(self)
+        form.addRow(tuned_row.LABEL, self.tuned_row)
         lay.addWidget(self.setup)
         for w in (self.thinking_off, self.always_off):
             w.toggled.connect(self._setup_changed)
@@ -356,6 +359,8 @@ class TaskServerDialog(QDialog):
         for w in widgets:
             w.blockSignals(False)
         self.speed.setText(speed_words(s))
+        from src.ai.sampling import model_setup     # T.5: the model's row
+        self.tuned_row.show_model("box", name, model_setup.server_key(self.url.text().strip(), name))
         self._showing = name
         self._say_automatic()
         self.setup.show()
@@ -611,6 +616,7 @@ class TaskServerDialog(QDialog):
         if self._dirty:                        # L.2: the models' setup, only when changed
             from src.ai import server_profiles
             server_profiles.save(self.url.text().strip(), self.profile())
+        self.tuned_row.save()                  # T.5: Settings while it writes, only when changed
         from src.ai import task_model
         task_model.forget()                    # a fresh try, rebuilt with the new details
         self.accept()

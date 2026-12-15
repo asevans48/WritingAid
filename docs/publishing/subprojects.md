@@ -160,6 +160,19 @@ no screen is built again, the World and Characters screens are not
 touched at all (the same widgets, the same selection, the same scroll
 place), and each screen that follows the subproject redraws once.
 
+*11 Dec (J.4b, decision 37): the main tabs now follow this table, on two
+lines: the project's (its name, then Characters · World · Prose Profile
+· Visuals) over the open subproject's (its name, then Write · Plot ·
+Revise · Publish · Studio). "Story ▸ Plot" and "Story ▸ World" in this
+file now mean the Plot tab and the World tab.*
+
+*12 Dec (phase B planned, decision 39): the Video Studio moves to the
+right-hand column. From B.1 each subproject can have a Studio of its
+own (its cards, the lines between them, its decks and its look);
+character references stay the project's. The design is in
+[subproject_studios.md](subproject_studios.md). Until B.1 is built the
+table above is as the app is.*
+
 ## Stored: two new files, written only when used
 
 Both are named the R.7 way (`state_files.own_path`), read and written

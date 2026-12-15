@@ -1,6 +1,6 @@
 """Enhanced RAG system with semantic search and comprehensive worldbuilding support."""
 
-from typing import List, Dict, Optional, Any, Set, Tuple, TYPE_CHECKING
+from typing import Callable, List, Dict, Optional, Any, Set, Tuple, TYPE_CHECKING
 from dataclasses import dataclass
 import contextlib
 import threading
@@ -84,7 +84,43 @@ class EnhancedRAGSystem:
         """
         self.search_engine.clear()
         self._chapter_scope_by_id = {}
+        self._run_indexers()
+        self._build_graph()
 
+    def refresh_index(self) -> None:
+        """Bring the index up to date without clearing it first (piece
+        X.4). Each item is indexed again; ``index_document`` skips an item
+        whose text is unchanged, and an item the project no longer gives
+        is removed. When any item changed, the knowledge graph is built
+        again, as in :meth:`rebuild_index` (its co-occurrence scoring is
+        most of a rebuild's time); when none did, it is kept. The result
+        is the same index a rebuild gives (``tests/test_retrieval_way_in.py``)."""
+        engine = self.search_engine
+        seen: Set[str] = set()
+        changed = [False]
+        plain = engine.index_document
+        hashes = engine._document_hashes
+
+        def _noting(chunk, compute_embedding=False):
+            seen.add(chunk.id)
+            before = hashes.get(chunk.id)
+            plain(chunk, compute_embedding)
+            if hashes.get(chunk.id) != before:
+                changed[0] = True
+        engine.index_document = _noting
+        try:
+            self._chapter_scope_by_id = {}
+            self._run_indexers()
+        finally:
+            del engine.index_document
+        for doc_id in [d for d in engine.tfidf_index.documents if d not in seen]:
+            engine.remove_document(doc_id)
+            changed[0] = True
+        if changed[0] or not self._indexed:
+            self._build_graph()
+
+    def _run_indexers(self) -> None:
+        """Every indexer, each on its own (rebuild and refresh)."""
         indexers = [
             self._index_worldbuilding_text,
             self._index_factions,
@@ -123,6 +159,9 @@ class EnhancedRAGSystem:
             except Exception as e:
                 print(f"RAG chapter indexer failed: {e}")
 
+    def _build_graph(self) -> None:
+        """The knowledge graph and its co-occurrence tiers, from the
+        project and the indexed items (rebuild and refresh)."""
         # Build the knowledge graph alongside the search index. Walks
         # the same Pydantic objects but extracts explicit relationships
         # (allies, controls, social_tie, etc.) so retrieved entities
@@ -1126,6 +1165,7 @@ Related Characters: {', '.join(chars) if chars else 'All'}
         hops: int = 1,
         second_hop_decay: float = 0.7,
         max_second_hop_per_intermediate: int = 1,
+        searcher: Optional[Callable[..., List[ContextResult]]] = None,
     ) -> List[ContextResult]:
         """Search + multi-hop graph expansion with query-relevance scoring.
 
@@ -1163,8 +1203,13 @@ Related Characters: {', '.join(chars) if chars else 'All'}
         already in the primary set or already promoted earlier in the
         same call (a 2-hop candidate reachable via two bridges keeps
         only the best-scoring path).
+
+        ``searcher`` (X.6): a callable taking ``search``'s arguments that
+        scores in its place (the retrieval's own scoring); None keeps
+        :meth:`search`.
         """
-        primary = self.search(
+        search = searcher or self.search
+        primary = search(
             query=query, method=method, top_k=top_k,
             source_types=source_types)
         if not primary:
@@ -1181,7 +1226,7 @@ Related Characters: {', '.join(chars) if chars else 'All'}
         # graph neighbors may be of a different type than the user's
         # original filter (e.g., a character connected to a faction).
         pool_size = max(top_k * candidate_pool_factor, len(primary) + 20)
-        pool = self.search(
+        pool = search(
             query=query, method=method,
             top_k=pool_size, source_types=None)
         score_map: Dict[Tuple[str, str], ContextResult] = {
@@ -1403,6 +1448,7 @@ Related Characters: {', '.join(chars) if chars else 'All'}
         expand_graph: bool = True,
         expand_neighbors: bool = False,
         max_neighbors_per_seed: int = 2,
+        llm: Any = None,
     ) -> str:
         """Get formatted context for AI chat.
 
@@ -1430,6 +1476,14 @@ Related Characters: {', '.join(chars) if chars else 'All'}
             expand_graph: Annotate retrieved entities with their graph edges
             expand_neighbors: Promote query-relevant graph neighbors into context
             max_neighbors_per_seed: Cap when expand_neighbors is on
+            llm: The model the context is for, to count its tokens
+                (``context_budget.count``); this system's own client,
+                else the careful estimate, when not given (X.2)
+
+        Since X.2 (finding S3) tokens are counted, not characters ÷ 4,
+        and an item too long for what is left is trimmed to whole
+        sentences or skipped while the gathering goes on: one long item
+        at the top no longer returns nothing.
 
         Returns:
             Formatted context string for AI prompt
@@ -1442,9 +1496,9 @@ Related Characters: {', '.join(chars) if chars else 'All'}
         else:
             results = self.search(query, method, top_k=10)
 
-        context_parts = []
-        current_tokens = 0
-        chars_per_token = 4
+        from src.ai import found_cut
+        counter = llm if llm is not None else self.llm_client
+        found = []
 
         for result in results:
             relations_line = ""
@@ -1461,19 +1515,14 @@ Related Characters: {', '.join(chars) if chars else 'All'}
                 via_label = self._format_promoted_via_label(meta)
                 if via_label:
                     header += f"  ({via_label})"
-            block = f"{header}]\n{result.content}\n"
-            if relations_line:
-                block += f"Relationships: {relations_line}\n"
-            content_tokens = len(block) // chars_per_token
-            if current_tokens + content_tokens > max_tokens:
-                break
-            context_parts.append(block)
-            current_tokens += content_tokens
+            tail = "\n" + (f"Relationships: {relations_line}\n" if relations_line else "")
+            found.append((f"{header}]\n", result.content, tail))
+        context_parts, current_tokens = found_cut.gather(found, max_tokens, counter)
 
         # Search the external knowledge store (Wikipedia, Britannica, etc.)
         remaining_tokens = max_tokens - current_tokens
         if remaining_tokens > 200:
-            kb_parts = self._search_knowledge_store(query, remaining_tokens)
+            kb_parts = self._search_knowledge_store(query, remaining_tokens, llm=counter)
             if kb_parts:
                 context_parts.extend(kb_parts)
 
@@ -1533,10 +1582,13 @@ Related Characters: {', '.join(chars) if chars else 'All'}
             include_incoming=True,
         )
 
-    def _search_knowledge_store(self, query: str, max_tokens: int) -> list:
+    def _search_knowledge_store(self, query: str, max_tokens: int, llm: Any = None) -> list:
         """Search the external knowledge store for relevant articles.
 
         Respects the enable_knowledge_base setting. Returns empty if disabled.
+        Since X.2 (S3) each article is a snippet of whole sentences, tokens
+        are counted, and one that does not fit is trimmed or skipped while
+        the rest are tried.
         """
         try:
             # Check if knowledge base is enabled in settings
@@ -1555,22 +1607,13 @@ Related Characters: {', '.join(chars) if chars else 'All'}
             if not articles:
                 return []
 
-            parts = []
-            current_tokens = 0
-            chars_per_token = 4
-
-            for article in articles:
-                # Truncate long articles to a useful snippet
-                content = article.content[:1500]
-                content_tokens = len(content) // chars_per_token
-                if current_tokens + content_tokens > max_tokens:
-                    break
-                source_label = article.source.upper()
-                parts.append(
-                    f"[{source_label}: {article.title}]\n{content}\n"
-                )
-                current_tokens += content_tokens
-
+            from src.ai import found_cut
+            # Long articles become a useful snippet: whole sentences
+            # within 1,500 characters.
+            found = [(f"[{article.source.upper()}: {article.title}]\n",
+                      found_cut.within_chars(article.content, 1500), "\n")
+                     for article in articles]
+            parts, _used = found_cut.gather(found, max_tokens, llm)
             return parts
         except Exception:
             return []

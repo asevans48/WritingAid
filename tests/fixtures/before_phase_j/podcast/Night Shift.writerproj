@@ -1,0 +1,578 @@
+{
+  "schema_version": 2,
+  "name": "Night Shift",
+  "description": "",
+  "project_path": "/var/folders/4_/x5h6mbnx62b27j0b_wntktxw0000gn/T/before-j-m51y23n8/podcast/Night Shift.writerproj",
+  "worldbuilding": {
+    "mythology": "",
+    "planets": "",
+    "climate": "",
+    "history": "",
+    "politics": "",
+    "military": "",
+    "economy": "",
+    "power_hierarchy": "",
+    "custom_sections": {},
+    "mythology_elements": {},
+    "planets_elements": {},
+    "climate_elements": {},
+    "history_elements": {},
+    "politics_elements": {},
+    "military_elements": {},
+    "economy_elements": {},
+    "power_hierarchy_elements": {},
+    "factions": [],
+    "myths": [],
+    "places": [],
+    "climate_presets": [],
+    "technologies": [],
+    "flora": [],
+    "fauna": [],
+    "stars": [],
+    "star_systems": [],
+    "cultures": [],
+    "armies": [],
+    "economies": [],
+    "maps": [],
+    "historical_events": [],
+    "hierarchies": [],
+    "political_systems": [],
+    "government_systems": [],
+    "justice_systems": [],
+    "service_systems": [],
+    "magic_systems": [],
+    "custom_encyclopedia": []
+  },
+  "characters": [
+    {
+      "id": "walt",
+      "name": "Walt Ober",
+      "character_type": "supporting",
+      "image_path": null,
+      "personality": "",
+      "backstory": "",
+      "physical_description": "",
+      "social_network": {},
+      "notes": "",
+      "personality_traits": [],
+      "motivations": "",
+      "fears": "",
+      "speaking_style": "",
+      "emotional_baseline": "",
+      "want": "",
+      "need": "",
+      "lie_they_believe": "",
+      "ghost": "",
+      "character_arc": "",
+      "moral_code": "",
+      "worldview": "",
+      "secret": "",
+      "contradictions": "",
+      "defining_relationship": "",
+      "quirks": "",
+      "love_interests": [],
+      "personality_arc": [],
+      "created_at": "2026-12-11T21:12:04.544966",
+      "updated_at": "2026-12-11T21:12:04.544966"
+    },
+    {
+      "id": "host",
+      "name": "Host",
+      "character_type": "minor",
+      "image_path": null,
+      "personality": "",
+      "backstory": "",
+      "physical_description": "",
+      "social_network": {},
+      "notes": "",
+      "personality_traits": [],
+      "motivations": "",
+      "fears": "",
+      "speaking_style": "",
+      "emotional_baseline": "",
+      "want": "",
+      "need": "",
+      "lie_they_believe": "",
+      "ghost": "",
+      "character_arc": "",
+      "moral_code": "",
+      "worldview": "",
+      "secret": "",
+      "contradictions": "",
+      "defining_relationship": "",
+      "quirks": "",
+      "love_interests": [],
+      "personality_arc": [],
+      "created_at": "2026-12-11T21:12:04.544968",
+      "updated_at": "2026-12-11T21:12:04.544968"
+    }
+  ],
+  "story_planning": {
+    "freytag_pyramid": {
+      "exposition": "",
+      "rising_action": "",
+      "climax": "",
+      "falling_action": "",
+      "resolution": "",
+      "num_acts": 3,
+      "act_names": [
+        "Act I",
+        "Act II",
+        "Act III"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "title": "The pier is sold",
+          "description": "The council signs at night.",
+          "outcome": "",
+          "stage": "exposition",
+          "act": 1,
+          "intensity": 50,
+          "sort_order": 0,
+          "related_characters": [],
+          "related_subplots": [
+            "s1"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "e2",
+          "title": "The audit is found",
+          "description": "Mara finds the 2025 audit in the harbour office.",
+          "outcome": "",
+          "stage": "rising_action",
+          "act": 1,
+          "intensity": 50,
+          "sort_order": 0,
+          "related_characters": [],
+          "related_subplots": [],
+          "notes": ""
+        },
+        {
+          "id": "e3",
+          "title": "The lanterns burn",
+          "description": "The night the harbour lanterns burn down.",
+          "outcome": "Walt is blamed.",
+          "stage": "climax",
+          "act": 1,
+          "intensity": 50,
+          "sort_order": 0,
+          "related_characters": [],
+          "related_subplots": [],
+          "notes": ""
+        }
+      ]
+    },
+    "main_plot": "A keeper's daughter learns who sold the pier, and what it cost the town.",
+    "subplots": [
+      {
+        "id": "s1",
+        "title": "Walt's debt",
+        "description": "Walt owes the buyer money.",
+        "connection_to_main": "",
+        "related_characters": [],
+        "events": [
+          {
+            "id": "s1e1",
+            "title": "Walt is paid off",
+            "description": "",
+            "outcome": "",
+            "stage": "rising_action",
+            "act": 1,
+            "intensity": 50,
+            "sort_order": 0,
+            "related_characters": [],
+            "related_subplots": [],
+            "notes": ""
+          }
+        ],
+        "status": "active"
+      },
+      {
+        "id": "s2",
+        "title": "The lighthouse letters",
+        "description": "Letters from Mara's mother turn up one by one.",
+        "connection_to_main": "",
+        "related_characters": [],
+        "events": [],
+        "status": "active"
+      }
+    ],
+    "themes": [],
+    "promises": [
+      {
+        "id": "pr1",
+        "promise_type": "plot",
+        "title": "Who sold the pier is known by the end",
+        "description": "",
+        "related_characters": [],
+        "created_at": "2026-12-11T21:12:04.556162"
+      },
+      {
+        "id": "pr2",
+        "promise_type": "tone",
+        "title": "Cold, wet and quiet",
+        "description": "",
+        "related_characters": [],
+        "created_at": "2026-12-11T21:12:04.556163"
+      }
+    ],
+    "tensions": [],
+    "theme_details": []
+  },
+  "manuscript": {
+    "title": "Night Shift",
+    "author": "",
+    "chapters": [
+      {
+        "id": "c1",
+        "number": 1,
+        "title": "Cold Case",
+        "content": "",
+        "html_content": "",
+        "file_path": "chapters/chapter_001/revision_001.md",
+        "folder_path": "chapters/chapter_001",
+        "active_revision_number": 1,
+        "plan": "",
+        "plan_file_path": null,
+        "planning": {
+          "outline": "",
+          "events": [],
+          "description": "",
+          "todos": [],
+          "notes": [],
+          "subplot_notes": [
+            {
+              "id": "n0",
+              "title": "Walt's debt",
+              "content": "Walt avoids the buyer.",
+              "subplot_id": "s1",
+              "status": "active",
+              "collapsed": false
+            }
+          ],
+          "feedback": {
+            "entries": []
+          },
+          "scene_list": [],
+          "characters_featured": [],
+          "locations": [],
+          "themes": [],
+          "pov_character": "",
+          "timeline_position": "",
+          "tone": "",
+          "voice": "",
+          "style": "",
+          "pacing": ""
+        },
+        "revisions": [
+          {
+            "revision_number": 1,
+            "content": "",
+            "html_content": "",
+            "file_path": "chapters/chapter_001/revision_001.md",
+            "timestamp": "2026-12-11T21:12:04.545090",
+            "notes": "Initial",
+            "word_count": 78,
+            "parent_revision_number": null,
+            "label": "",
+            "is_original": false
+          }
+        ],
+        "annotations": [],
+        "notes": "",
+        "word_count": 0,
+        "folder_root": "chapters",
+        "created_at": "2026-12-11T21:12:04.544928",
+        "updated_at": "2026-12-11T21:12:04.544928"
+      },
+      {
+        "id": "c2",
+        "number": 2,
+        "title": "Episode 12: The Night the Harbour Lanterns Burned Down",
+        "content": "",
+        "html_content": "",
+        "file_path": "chapters/chapter_002/revision_001.md",
+        "folder_path": "chapters/chapter_002",
+        "active_revision_number": 1,
+        "plan": "",
+        "plan_file_path": null,
+        "planning": {
+          "outline": "",
+          "events": [],
+          "description": "",
+          "todos": [],
+          "notes": [],
+          "subplot_notes": [
+            {
+              "id": "n1",
+              "title": "Walt's debt",
+              "content": "Walt avoids the buyer.",
+              "subplot_id": "s1",
+              "status": "active",
+              "collapsed": false
+            }
+          ],
+          "feedback": {
+            "entries": []
+          },
+          "scene_list": [],
+          "characters_featured": [],
+          "locations": [],
+          "themes": [],
+          "pov_character": "",
+          "timeline_position": "",
+          "tone": "",
+          "voice": "",
+          "style": "",
+          "pacing": ""
+        },
+        "revisions": [
+          {
+            "revision_number": 1,
+            "content": "",
+            "html_content": "",
+            "file_path": "chapters/chapter_002/revision_001.md",
+            "timestamp": "2026-12-11T21:12:04.545384",
+            "notes": "Initial",
+            "word_count": 78,
+            "parent_revision_number": null,
+            "label": "",
+            "is_original": false
+          }
+        ],
+        "annotations": [],
+        "notes": "",
+        "word_count": 0,
+        "folder_root": "chapters",
+        "created_at": "2026-12-11T21:12:04.544934",
+        "updated_at": "2026-12-11T21:12:04.544934"
+      },
+      {
+        "id": "c3",
+        "number": 3,
+        "title": "Ash Road",
+        "content": "",
+        "html_content": "",
+        "file_path": "chapters/chapter_003/revision_001.md",
+        "folder_path": "chapters/chapter_003",
+        "active_revision_number": 1,
+        "plan": "",
+        "plan_file_path": null,
+        "planning": {
+          "outline": "",
+          "events": [],
+          "description": "",
+          "todos": [],
+          "notes": [],
+          "subplot_notes": [
+            {
+              "id": "n2",
+              "title": "Walt's debt",
+              "content": "Walt avoids the buyer.",
+              "subplot_id": "s1",
+              "status": "active",
+              "collapsed": false
+            }
+          ],
+          "feedback": {
+            "entries": []
+          },
+          "scene_list": [],
+          "characters_featured": [],
+          "locations": [],
+          "themes": [],
+          "pov_character": "",
+          "timeline_position": "",
+          "tone": "",
+          "voice": "",
+          "style": "",
+          "pacing": ""
+        },
+        "revisions": [
+          {
+            "revision_number": 1,
+            "content": "",
+            "html_content": "",
+            "file_path": "chapters/chapter_003/revision_001.md",
+            "timestamp": "2026-12-11T21:12:04.545580",
+            "notes": "Initial",
+            "word_count": 78,
+            "parent_revision_number": null,
+            "label": "",
+            "is_original": false
+          }
+        ],
+        "annotations": [],
+        "notes": "",
+        "word_count": 0,
+        "folder_root": "chapters",
+        "created_at": "2026-12-11T21:12:04.544939",
+        "updated_at": "2026-12-11T21:12:04.544939"
+      }
+    ],
+    "total_word_count": 0,
+    "folder_root": "chapters",
+    "created_at": "2026-12-11T21:12:04.544792",
+    "updated_at": "2026-12-11T21:12:04.544792"
+  },
+  "generated_images": [],
+  "agent_contacts": [],
+  "dictionary": {
+    "words": [],
+    "definitions": {}
+  },
+  "story_memory": [],
+  "style_sheet": [],
+  "drafts": [],
+  "prose_profile": {
+    "tone": "",
+    "style": "",
+    "voice": "",
+    "genre": "",
+    "notes": ""
+  },
+  "ai_summary": {
+    "plot_summary": "",
+    "character_summary": "",
+    "worldbuilding_summary": "",
+    "themes_summary": "",
+    "last_updated": "2026-12-11T21:12:04.544807",
+    "source_hash": ""
+  },
+  "video_studio": {
+    "scenes": [
+      {
+        "id": "scene_197d49a590",
+        "name": "Trailer",
+        "description": "",
+        "prompt": "",
+        "chapter_id": "c2",
+        "chapter_number": 2,
+        "character_refs": [],
+        "clips": [
+          {
+            "id": "clip_587af7450d",
+            "file_path": "/var/folders/4_/x5h6mbnx62b27j0b_wntktxw0000gn/T/before-j-m51y23n8/podcast/Night Shift_video_studio/scenes/scene_197d49a590/upload_001_20261211_211204.mp4",
+            "backend": "upload",
+            "prompt_at_generation": "Uploaded by writer: Night Shift trailer, the long cut.mp4",
+            "duration_seconds": 0.0,
+            "seed": null,
+            "created_at": "2026-12-11T21:12:04.554055",
+            "sidecar_path": "",
+            "is_placeholder": false,
+            "clip_type": "video",
+            "notes": ""
+          }
+        ],
+        "favorite_clip_id": "clip_587af7450d",
+        "grid_col": 0,
+        "grid_row": 0,
+        "target_duration_seconds": null,
+        "image_display_seconds": 4.0,
+        "actions": [],
+        "mode": "video",
+        "source_prose": "",
+        "character_details": "",
+        "setting_details": "",
+        "additional_instructions": "",
+        "narration": null,
+        "voiceover_segments": [],
+        "video_audio_mismatch": "trim",
+        "created_at": "2026-12-11T21:12:04.553741",
+        "updated_at": "2026-12-11T21:12:04.554061"
+      }
+    ],
+    "hops": [],
+    "chapter_decks": [],
+    "slide_decks": [],
+    "video_editor_sessions": [],
+    "character_references": [],
+    "backend_preference": "",
+    "grid_cols": 6,
+    "grid_rows": 8,
+    "default_duration_seconds": 8.0,
+    "style_preset": "",
+    "style_description": "",
+    "use_ai_prompt_refinement": true,
+    "active_chapter_id": ""
+  },
+  "subprojects": [
+    {
+      "id": "3a42b04d",
+      "name": "The Fall",
+      "description": "",
+      "kind": "novella",
+      "manuscript": {
+        "title": "The Fall",
+        "author": "",
+        "chapters": [
+          {
+            "id": "f1",
+            "number": 1,
+            "title": "Low Tide",
+            "content": "",
+            "html_content": "",
+            "file_path": "subprojects/3a42b04d/chapters/chapter_001/revision_001.md",
+            "folder_path": "subprojects/3a42b04d/chapters/chapter_001",
+            "active_revision_number": 1,
+            "plan": "",
+            "plan_file_path": null,
+            "planning": {
+              "outline": "",
+              "events": [],
+              "description": "",
+              "todos": [],
+              "notes": [],
+              "subplot_notes": [],
+              "feedback": {
+                "entries": []
+              },
+              "scene_list": [],
+              "characters_featured": [],
+              "locations": [],
+              "themes": [],
+              "pov_character": "",
+              "timeline_position": "",
+              "tone": "",
+              "voice": "",
+              "style": "",
+              "pacing": ""
+            },
+            "revisions": [
+              {
+                "revision_number": 1,
+                "content": "",
+                "html_content": "",
+                "file_path": "subprojects/3a42b04d/chapters/chapter_001/revision_001.md",
+                "timestamp": "2026-12-11T21:12:04.545914",
+                "notes": "Initial",
+                "word_count": 78,
+                "parent_revision_number": null,
+                "label": "",
+                "is_original": false
+              }
+            ],
+            "annotations": [],
+            "notes": "",
+            "word_count": 0,
+            "folder_root": "subprojects/3a42b04d/chapters",
+            "created_at": "2026-12-11T21:12:04.544958",
+            "updated_at": "2026-12-11T21:12:04.544958"
+          }
+        ],
+        "total_word_count": 0,
+        "folder_root": "subprojects/3a42b04d/chapters",
+        "created_at": "2026-12-11T21:12:04.544954",
+        "updated_at": "2026-12-11T21:12:04.544954"
+      },
+      "created_at": "2026-12-11T21:12:04.544952",
+      "updated_at": "2026-12-11T21:12:04.544952"
+    }
+  ],
+  "active_subproject_id": null,
+  "created_at": "2026-12-11T21:12:04.544808",
+  "updated_at": "2026-12-11T21:12:04.556170",
+  "project_kind": "podcast"
+}

@@ -118,7 +118,8 @@ def minor_description(plan: str, reply: str, rewritten: str, title: str = "") ->
     return (plan + "\n" if plan else "") + "Change: " + reply.strip()
 
 
-def _prompt(beat: Dict[str, Any], k: int, answer: str) -> str:
+def _prompt(beat: Dict[str, Any], k: int, answer: str, project: Any = None) -> str:
+    from src.ai import prompt_mends as pm
     return (f"THE BEAT ({k + 1}): {_s(beat.get('text'))}\n\n"
             f"THE PLAN FOR IT:\n{(beat.get('description') or '').strip()}\n\n"
             f"THE WRITER'S REPLY (to a question about this beat, before it is written):\n"
@@ -131,25 +132,27 @@ def _prompt(beat: Dict[str, Any], k: int, answer: str) -> str:
             "and everything else kept, its Who/Where/Outcome lines too.\n"
             "- major: the reply makes it a different event. Give a new short title (at most "
             "eight words) and a description of the new event.\n"
-            "- delete: the reply says this beat should not be in the chapter.\n"
+            + pm.say(project, "- delete: the reply says this beat should not be in the "
+                              "chapter.\n") +
             "When unsure, none.\n"
             'Return JSON only: {"change": "none|minor|major|delete", "title": "…", '
             '"description": "…"}')
 
 
 def read(llm: Any, beat: Dict[str, Any], k: int, answer: str, *,
-         private: Sequence[str] = ()) -> Optional[Reshape]:
+         private: Sequence[str] = (), project: Any = None) -> Optional[Reshape]:
     """The Plot model's reading of the writer's reply; None with no model
     or a reply it cannot read (the reply is then only an answer)."""
     if llm is None or not _s(answer):
         return None
-    prompt = _prompt(beat, k, answer)
+    prompt = _prompt(beat, k, answer, project)
     if private:
         from src.ai import privacy
         prompt = privacy.redact(prompt, private)
     try:
-        reply = llm.generate_text(prompt, system_prompt="You read a writer's reply about one "
-                                  "beat of their chapter's plan.",
+        from src.ai import beat_prompts
+        reply = llm.generate_text(prompt, system_prompt=beat_prompts.system(
+                                      "beat.reshape", llm, project),
                                   temperature=0.1, max_tokens=600) or ""
     except Exception as e:                                  # noqa: BLE001
         print(f"[beat reshape] {e}")

@@ -552,6 +552,36 @@ def set_tier(key: str, tier: str) -> bool:
         return False
 
 
+def set_fields(key: str, **fields: Any) -> bool:
+    """Keep other fields of a model's setup beside its limits (T.5: the
+    settings while it writes, ``sampling``, ``sampling_on``,
+    ``sampling_back``). ``None`` takes a field away. Written only when
+    something changes; the rest of the entry is kept."""
+    if not key:
+        return False
+    try:
+        cfg = _config()
+        every = copy.deepcopy(_all())
+        entry = dict(every.get(key) or {}) if isinstance(every.get(key), dict) else {}
+        before = dict(entry)
+        for f, v in fields.items():
+            if v is None:
+                entry.pop(f, None)
+            else:
+                entry[f] = copy.deepcopy(v)
+        if entry == before:
+            return True
+        if entry:
+            every[key] = entry
+        else:
+            every.pop(key, None)
+        cfg.set(SETTING, every)
+        return True
+    except Exception as e:
+        print(f"[model limits] not saved: {type(e).__name__}")
+        return False
+
+
 def forget(key: str) -> bool:
     every = copy.deepcopy(_all())
     if key not in every:

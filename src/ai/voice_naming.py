@@ -261,6 +261,20 @@ def _on_device(llm) -> bool:
         return False
 
 
+#: X.10: the "most alike" answer (a pair's number) was a literal 12 tokens;
+#: now a need the budget plans (and can add a thinking model's room to).
+MOST_ALIKE_TOKENS = 12
+
+
+def most_alike_tokens(llm) -> int:
+    try:
+        from src.ai import request_budget as rb
+        return max(MOST_ALIKE_TOKENS, rb.plan(llm, "voice naming",
+                                              rb.Reply(tokens=MOST_ALIKE_TOKENS)).reply_tokens)
+    except Exception:                                       # noqa: BLE001
+        return MOST_ALIKE_TOKENS
+
+
 def ask(llm, prompt: str, max_tokens: int = 80, wait: float = BUSY_WAIT) -> str:
     """One short call. An on-device model is used only while no other
     feature is generating with it (waits up to ``wait`` seconds, then
@@ -545,8 +559,8 @@ def name_groups(db=None, llm=None, *, wait: float = BUSY_WAIT) -> Dict[str, Any]
                     t = sample(gid)
                     shown[gid] = (vg.display_name(state["groups"][gid]), t[0] if t else "")
                 try:
-                    reply = ask(llm, most_alike_prompt(shown, cands, compact), max_tokens=12,
-                                wait=wait)
+                    reply = ask(llm, most_alike_prompt(shown, cands, compact),
+                                max_tokens=most_alike_tokens(llm), wait=wait)
                     asked += 1
                     i = parse_pair(reply, len(cands))
                 except Busy:

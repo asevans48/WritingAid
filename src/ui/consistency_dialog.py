@@ -43,7 +43,7 @@ class ConsistencyDialog(QDialog):
         self.scope = QComboBox()
         self.scope.addItem("This manuscript", "manuscript")
         if has_novellas:
-            self.scope.addItem("Whole project (main + novellas)", "project")
+            self.scope.addItem("Whole project (every subproject)", "project")
         self.scope.currentIndexChanged.connect(lambda _i: self.run())
         top.addWidget(self.scope)
         top.addStretch()

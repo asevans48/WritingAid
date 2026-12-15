@@ -56,8 +56,20 @@ def room(llm: Any) -> Room:
         return Room(0, 0, False)
 
 
-def tokens(text: str) -> int:
-    return len(text or "") // CHARS_PER_TOKEN + 1
+def tokens(text: str, llm: Any = None) -> int:
+    """Tokens in ``text``, by the one counter (X.3, finding B11):
+    ``context_budget.count`` (the model's own tokenizer when it is loaded).
+    Without a tokenizer, never fewer than the characters ÷ 4 it was before,
+    so a reply asked for here can only become more careful."""
+    old = len(text or "") // CHARS_PER_TOKEN + 1
+    try:
+        from src.ai import context_budget as cb
+        n = cb.count(llm, text or "")
+        if cb._loaded_tokenizer(llm) is not None:
+            return n + 1
+        return max(old, n)
+    except Exception:
+        return old
 
 
 def fit(llm: Any, prompt: str, system: Optional[str] = "", want: int = 2000,
@@ -72,7 +84,7 @@ def fit(llm: Any, prompt: str, system: Optional[str] = "", want: int = 2000,
     if r.reply:
         out = min(out, r.reply)
     if r.known and r.context:
-        left = r.context - tokens(prompt) - tokens(system or "") - r.context // 10
+        left = r.context - tokens(prompt, llm) - tokens(system or "", llm) - r.context // 10
         out = min(out, left)
     return max(LEAST, out)
 
@@ -96,7 +108,7 @@ def cut(text: str, finish: str = "", max_tokens: int = 0) -> bool:
         return False
     if finish:
         return finish == "length"
-    if max_tokens and tokens(text) < 0.8 * max_tokens:
+    if max_tokens and len(text) // CHARS_PER_TOKEN + 1 < 0.8 * max_tokens:   # as before X.3
         return False
     return looks_cut(text)
 

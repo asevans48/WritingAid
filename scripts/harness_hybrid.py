@@ -18,6 +18,8 @@ counted (rule 13: a Novel's Write and Prose Profile are counted as
 * ``hybrid_profile_voice`` (G.13): the same Prose Profile scrolled to the
   Voice row: which voice (Written · Novel, Spoken · Podcast, Video series)
   and Read for (a speaker), with what the voice was read from.
+* ``hybrid_groups`` (J.4): Write with the novel open and the podcast and
+  the video series under one group's heading, "Night Shift".
 """
 
 from __future__ import annotations
@@ -44,6 +46,8 @@ SCREENS: Dict[str, Tuple[str, str]] = {
                                      "name (G.1)"),
     "hybrid_profile_voice": ("page", "Prose Profile with the podcast season open, at the "
                                      "Voice row: which voice and whose lines (G.13)"),
+    "hybrid_groups": ("page", "Write in a hybrid project with the podcast and the video "
+                              "series under one group's heading (J.4)"),
 }
 
 
@@ -61,10 +65,10 @@ def build(h: Any, name: str):
     pk.set_current(p)
     kind_words.install_filter()
     if name == "hybrid_new_novella":
+        from src.ui import subproject_words as sw          # J.2: the box as the editor opens it
         from src.ui.manuscript_kind_ui import NameAndKind
-        dlg = NameAndKind(None, "New Novella", "Name the novella. It gets its own chapters; "
-                          "worldbuilding,\ncharacters and plot planning are shared with the "
-                          "project.", p.next_subproject_name(), p)
+        dlg = NameAndKind(None, sw.NEW_TITLE, sw.say(sw.NAME_LABEL, p),
+                          p.next_subproject_name(), p)
         dlg.show()
         return dlg, dlg
     if name in ("hybrid_profile_podcast", "hybrid_profile_voice"):
@@ -80,9 +84,14 @@ def build(h: Any, name: str):
             for area in w.findChildren(QScrollArea):
                 area.ensureWidgetVisible(w.voice_row)
         return w, w
+    if name == "hybrid_groups":                    # J.4: one group over two subprojects
+        from src.data import subproject_store
+        gid = subproject_store.new_group(p, "Night Shift")
+        for sp in p.subprojects:
+            subproject_store.put(p, sp.id, gid)
     w = h._page("write", p)
     h._show_full(w)
-    if name != "hybrid_write_novel":
+    if name not in ("hybrid_write_novel", "hybrid_groups"):
         from PyQt6.QtCore import QEvent
         from PyQt6.QtWidgets import QApplication
         QApplication.processEvents()              # the novel's chapter opened, as a writer sees it

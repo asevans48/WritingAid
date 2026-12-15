@@ -877,8 +877,9 @@ ALLOWED = {
     # images, video, speech: not writing tasks
     "src/ai/image_generation_agent.py",
     "src/ui/export_audio_dialog.py", "src/services/tts_service.py",
-    # the Training Studio, the Model Builder and its corpus: not writing tasks
-    "src/ui/training_tool_window.py", "src/ai/model_builder_agent.py",
+    # Dataset Curation (the Training Studio until decision 38), the Model
+    # Builder and its corpus: not writing tasks
+    "src/ui/dataset_curation_window.py", "src/ai/model_builder_agent.py",
     "src/data/corpus_adapters.py",
 }
 

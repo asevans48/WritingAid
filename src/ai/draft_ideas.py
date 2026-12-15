@@ -173,6 +173,16 @@ def _brief_text(brief: Any) -> str:
         return ""
 
 
+def _brief_parts(brief: Any, room_chars: int) -> List[Any]:
+    """X.9: the brief's parts, each within its share of ``room_chars``."""
+    try:
+        return list(brief.as_parts(None, room_chars))
+    except Exception:
+        from src.ai import context_budget as cb
+        text = _brief_text(brief)[:room_chars]
+        return [cb.Part("brief", text, cb.KNOWN, "the brief", keep="start")] if text else []
+
+
 def _story_text(project: Any) -> str:
     """What the project already uses: plot, plans and chapter text (for WORN)."""
     sp = getattr(project, "story_planning", None)
@@ -348,19 +358,27 @@ def for_chapter(llm: Any, brief: Any, session: Any = None, *, tier: str = "mid",
     offered = _offered(session)
     answers = session.answers_by_key() if session is not None else {}
     payoff = getattr(session, "payoff", None) or {}
-    prompt = (_brief_text(brief)[:9000]
-              + "\n\nTHE WRITER'S ANSWERS:\n" + "\n".join(f"{k}: {v}" for k, v in answers.items() if v)
-              + ("\n\nTHE PAYOFF:\n" + "\n".join(f"{k}: {v}" for k, v in payoff.items()
-                                                 if v and k != "agreed") if payoff else "")
-              + "\n\nKINDS (one idea of each kind you use, no kind twice):\n"
-              + "\n".join(f"{k}: {v}" for k, v in KINDS.items())
-              + ("\n\nALREADY OFFERED (do not repeat):\n" + "\n".join(offered) if offered else "")
-              + (f"\n\nMORE LIKE THIS ONE: {like.text}" if like is not None else "")
-              + f"\n\nOffer {n} ideas.")
+    rest = ("THE WRITER'S ANSWERS:\n" + "\n".join(f"{k}: {v}" for k, v in answers.items() if v)
+            + ("\n\nTHE PAYOFF:\n" + "\n".join(f"{k}: {v}" for k, v in payoff.items()
+                                               if v and k != "agreed") if payoff else "")
+            + "\n\nKINDS (one idea of each kind you use, no kind twice):\n"
+            + "\n".join(f"{k}: {v}" for k, v in KINDS.items())
+            + ("\n\nALREADY OFFERED (do not repeat):\n" + "\n".join(offered) if offered else "")
+            + (f"\n\nMORE LIKE THIS ONE: {like.text}" if like is not None else "")
+            + f"\n\nOffer {n} ideas.")
+    from src.ai import context_budget as cb, draft_fit, request_fit
+    system = draft_prompts.system("draft.ideas", tier, getattr(brief, "project", None),
+                                  task="ideas")
+    # X.9: the brief as parts, each kept to its share of the 9,000 characters
+    # it had (before, its first 9,000 characters: a long plan left no room
+    # for the story so far or the facts); then fitted to the model
+    parts = _brief_parts(brief, 9000) + [cb.Part("asked", rest)]
+    shaped = request_fit.shape(llm, "draft: ideas for the chapter", draft_fit.ideas_reply(n),
+                               parts, system=system, want=1200)
+    prompt = shaped.prompt
     try:
-        raw = llm.generate_text(prompt, system_prompt=draft_prompts.system("draft.ideas", tier,
-                                getattr(brief, "project", None), task="ideas"),
-                                temperature=0.8, max_tokens=1200)
+        raw = llm.generate_text(prompt, system_prompt=system, temperature=0.8,
+                                max_tokens=shaped.max_tokens)
     except Exception as e:                                  # noqa: BLE001
         print(f"[draft ideas] model: {e}")
         return Offer([], said="The model did not answer; no ideas this time.")
@@ -528,14 +546,23 @@ def for_story(project: Any, chapter: Any, llm: Any = None, session: Any = None, 
     ideas = [Idea(text=f.words, kind="story", rests_on=f.rests_on, serves=f.serves,
                   scope="story", finding=f.words) for f in found]
     if llm is not None:
-        from src.ai import draft_prompts
-        prompt = ((_brief_text(brief)[:6000] + "\n\n") if brief is not None else "") + \
-            "WHAT THE APP FOUND:\n" + "\n".join(f"{i + 1}. {f.words}" for i, f in enumerate(found)) + \
+        from src.ai import context_budget as cb, draft_fit, draft_prompts, request_fit
+        asked = "WHAT THE APP FOUND:\n" + "\n".join(f"{i + 1}. {f.words}"
+                                                    for i, f in enumerate(found)) + \
             ("\n\nFor each, one idea for what could be done about it in or after this chapter. "
              'Reply {"ideas": [{"finding": <its number>, "text": "...", "adds": []}]}')
+        # X.9: the brief as parts within the 6,000 characters it had (before,
+        # its first 6,000), fitted to the model
+        parts = (_brief_parts(brief, 6000) if brief is not None else []) + \
+            [cb.Part("asked", asked)]
+        system = draft_prompts.system("draft.ideas", tier, project, task="ideas")
+        shaped = request_fit.shape(llm, "draft: ideas for the story",
+                                   draft_fit.ideas_reply(len(found)), parts, system=system,
+                                   want=700)
+        prompt = shaped.prompt
         try:
-            raw = llm.generate_text(prompt, system_prompt=draft_prompts.system(
-                "draft.ideas", tier, project, task="ideas"), temperature=0.7, max_tokens=700)
+            raw = llm.generate_text(prompt, system_prompt=system, temperature=0.7,
+                                    max_tokens=shaped.max_tokens)
             from src.ai import tool_registry
             data = tool_registry.loads(raw or "") or {}
             for it in data.get("ideas") or []:

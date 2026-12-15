@@ -432,3 +432,55 @@ X.11 (the fitting) do not depend on each other and may be interleaved;
 the order above puts the search first because its feedback takes time
 to gather. X.7 may be left out (question X (b)). X.12 and X.13 come after
 the fitting of their area.
+
+## The findings, after the phase (X.14, 14 December)
+
+Each finding of the three tables above, gone through after X.1 to X.13b.
+"Mended" names the piece; "partly" and "not" say why. Checked against the
+code and the pieces' Outcomes on 14 Dec; the sweep and the search's test
+set prove the sizes and the finding.
+
+| | | By | What is left |
+|---|---|---|---|
+| S1 | Mended | X.2 | |
+| S2 | Mended | X.2 | |
+| S3 | Mended | X.2, X.4 | |
+| S4 | Mended | X.2, X.11 | |
+| S5 | Mended | X.4 | The critique's query is still the chapter's first 800 words, used to find that chapter and reduced to its names and distinctive words |
+| S6 | Partly | X.4 | The open chapter and the thing asked about are never found again; a card the chat's CHARACTERS block already holds can still come back as found context |
+| S7 | Mended | X.4, X.6 | |
+| S8 | Mended | X.4 | The six screens' own indexes stay behind `retrieval.OLD_WAY`, for comparison only |
+| S9 | Mended | X.6 | |
+| S10 | Mended | X.4 | The chat may still read the whole story, as it is asked to |
+| S11 | Partly | X.5 | What was found for a chat reply is recorded and can be marked; World, character and research replies still have no rating |
+| S12 | Mended | X.4, X.14 | X.14 planted private values in a true story: a person's notes reached the Analyze character check (left out now) and the search (a line break hid them from the redaction; mended in `privacy.redact`) |
+| B1 | Mended | X.3 | |
+| B2 | Mended | X.3 | |
+| B3 | Mended | X.3 | |
+| B4 | Mended | X.10 | |
+| B5 | Mended | X.10 | Each earlier part whole or by its ends, not by its outline (the answer quotes the part's words) |
+| B6 | Mended | X.9 | |
+| B7 | Partly | X.9 | The Rephrase window on a 4,096-token model is still refused, with a plain sentence: its prompt is one f-string in a file over 3,000 lines (X.12 (e)) |
+| B8 | Mended | X.11, X.13 | |
+| B9 | Mended | X.11, X.13 | |
+| B10 | Mended | X.9, X.11 | The tier still says how much is wanted; the window now holds it (the request is fitted, and a Large model on a small window is given the shorter wording) |
+| B11 | Mended | X.3 | |
+| B12 | Mended | X.3, X.10 | |
+| B13 | Mended | X.9 | |
+| B14 | Mended | X.9, X.10 | |
+| B15 | Mended | X.10 | |
+| B16 | Mended | X.10 | |
+| B17 | Mended | X.10 | |
+| B18 | Mended | X.11 | |
+| P1 | Mended | X.12 | |
+| P2 | Partly | X.12, X.13 | Sent for a Podcast, 73 of 118 tasks still say a Novel's word somewhere in their own lines, mostly the Critique, Analyze and Tests tabs' "fiction editor" and the app's own labels ("Position: chapter 7 of 30"); listed task by task in [task_table.md](task_table.md) |
+| P3 | Mended | X.12 | |
+| P4 | Mended | X.12, X.13 | The genre is said once in each prompt already, so it was left |
+| P5 | Mended | X.13 | |
+| P6 | Mended | X.12 | |
+| P7 | Mended | X.13 | |
+| P8 | Mended | X.13 | |
+| P9 | Partly | X.5, X.13 | The Worldbuilding chat and the rating follow the task's model; the flag judges stay on the Writing model (question X (g)) |
+| P10 | Partly | X.13 | The verdict is asked at 0.3; the judges' new answer line was measured and put back (X.13 (a)) |
+| P11 | Mended | X.12 | |
+| P12 | Mended | X.9, X.12 | |

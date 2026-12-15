@@ -6,7 +6,7 @@ allowed: a screen's own buttons may move within it, a breadcrumb made of
 the app's names, empty-state cards; no new feature, button or figure
 tiles). Every function does nothing in Light: Light is today's app.
 
-* ``plot_page(story_planning, header, explanation)``: "Story / Plot" over
+* ``plot_page(story_planning, header, explanation)``: "Subproject / Plot" over
   the title; the Main Plot Summary and Freytag's Pyramid sections as
   cards; Plot's six inner tabs as a row of pills on a card.
 * ``act_colour(i)``: an act's colour (violet, emerald, rose, amber, cyan,
@@ -15,13 +15,15 @@ tiles). Every function does nothing in Light: Light is today's app.
   ``columns(width)``: the timeline's act headings ("● ACT I" with its
   count in the figures face), its event cards, the dashed add card, and
   two cards across on a wide screen.
-* ``characters_page(widget, list_label)``: "Story" over a screen title
+* ``characters_page(widget, list_label)``: "Project" over a screen title
   made of the list's own label; ``RoleDelegate``: each name with its role
   (the character's type) under it in the figures face.
-* ``world_page(widget, title, subtitle, strengthen)``: "Story / World"
+* ``world_page(widget, title, subtitle, strengthen)``: "Project / World"
   over the title, its line under it, Strengthen World at the right.
 
-Nothing here is stored; no word changes but the breadcrumbs.
+Nothing here is stored; no word changes but the breadcrumbs. (The
+breadcrumbs name the line of tabs a screen is on since decision 37: Plot
+the subproject's, Characters and World the project's.)
 """
 
 from __future__ import annotations
@@ -88,7 +90,7 @@ def plot_page(story_planning: Any, header: Any, explanation: Any) -> None:
         return
     try:
         from src.ui.revise_look import heading
-        heading(header, explanation, crumb="Story / Plot")
+        heading(header, explanation, crumb="Subproject / Plot")   # decision 37
         from src.ui.plot.plot_manager import CollapsibleSection
         sections = [getattr(story_planning, "_main_plot_section", None)]
         pm = getattr(story_planning, "plot_manager", None)
@@ -247,7 +249,7 @@ def characters_page(widget: Any, list_label: Any) -> None:
         return
     try:
         from src.ui.revise_look import heading
-        heading(list_label, None, crumb="Story")
+        heading(list_label, None, crumb="Project")   # its line of tabs (decision 37)
 
         def role_of(char_id):
             for c in getattr(widget, "characters", []) or []:
@@ -268,7 +270,7 @@ def world_page(widget: Any, title: Any, subtitle: Any, strengthen: Any) -> None:
         return
     try:
         from src.ui.revise_look import heading
-        heading(title, subtitle, crumb="Story / World", actions=[strengthen])
+        heading(title, subtitle, crumb="Project / World", actions=[strengthen])
         stack = getattr(widget, "stack", None)
         if stack is not None:                    # the sections off the window's edge
             stack.setContentsMargins(16, 4, 16, 12)

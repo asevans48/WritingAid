@@ -546,7 +546,7 @@ QCheckBox:disabled, QRadioButton:disabled {{
 
 /* Tab bars sit on the surface under them: no strip of their own. macOS
    draws a grey base under a tab bar (most of all a document-mode one, as
-   the main window's Write · Story · Revise · Publish · Studio) unless
+   the main window's two lines of tabs, decision 37) unless
    the bar is told not to; drawBase off and no fill or edge here. */
 QTabBar {{
     qproperty-drawBase: 0;

@@ -170,15 +170,29 @@ class Interview:
 
     def _worded(self, llm: Any, qs: List[Question]) -> Optional[List[Question]]:
         """The model words the round's questions; choices must name what they rest on."""
-        from src.ai import draft_prompts, tool_registry
-        prompt = (self.brief.as_prompt(6000) + "\n\nOPEN QUESTIONS (gap key: the question):\n"
-                  + "\n".join(f"{q.key}: {q.ask}" for q in qs)
-                  + "\n\nANSWERS SO FAR:\n" + "\n".join(
-                      f"{k}: {v}" for k, v in self.answers.items() if v) + "\n")
+        from src.ai import context_budget as cb, draft_fit, draft_prompts, request_fit
+        from src.ai import tool_registry
+        asked = ("OPEN QUESTIONS (gap key: the question):\n"
+                 + "\n".join(f"{q.key}: {q.ask}" for q in qs)
+                 + "\n\nANSWERS SO FAR:\n" + "\n".join(
+                     f"{k}: {v}" for k, v in self.answers.items() if v) + "\n")
+        # X.9: the brief as parts (each within its share of 6,000 characters,
+        # as before), so the story so far and the facts stay when the plan is
+        # long; then fitted to the model
         try:
-            raw = llm.generate_text(prompt, system_prompt=draft_prompts.system(
-                "draft.interview", self.tier, getattr(self.brief, "project", None)),
-                temperature=0.4, max_tokens=900)
+            parts = list(self.brief.as_parts(None, 6000))
+        except Exception:
+            parts = [cb.Part("brief", self.brief.as_prompt(6000), cb.KNOWN, "the brief",
+                             keep="start")]
+        parts.append(cb.Part("asked", asked))
+        system = draft_prompts.system("draft.interview", self.tier,
+                                      getattr(self.brief, "project", None))
+        shaped = request_fit.shape(llm, "draft: interview", draft_fit.interview_reply(len(qs)),
+                                   parts, system=system, want=900)
+        prompt = shaped.prompt
+        try:
+            raw = llm.generate_text(prompt, system_prompt=system, temperature=0.4,
+                                    max_tokens=shaped.max_tokens)
         except Exception as e:                          # noqa: BLE001
             print(f"[draft interview] model: {e}")
             return None

@@ -23,9 +23,10 @@ back. No Qt.
   already has a chapter with its id, the moved chapter gets a new one, and
   what refers to it is updated (below). Undo gives the old id back.
 * **The Studio's cards follow it** (the fix after F.0). The Video Studio
-  lists only the main manuscript's chapters, so a card's, chapter deck's
-  or slide deck's ``chapter_id`` (and the Studio's chosen chapter) always
-  means a main-manuscript chapter. After an id clash, those are pointed at
+  lists the open manuscript's chapters (J.3 corrected this note, which
+  said "only the main manuscript's"); its cards, chapter decks and slide
+  decks are kept by ``chapter_id`` and were made, until G.1, almost always
+  for main-manuscript chapters. After an id clash, those are pointed at
   the new id when the moved chapter came from the main manuscript; when it
   came from a novella they are left alone (they mean the chapter that
   stays). Folders on disk are not renamed: a deck keeps its own

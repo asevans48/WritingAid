@@ -1,0 +1,490 @@
+{
+ "part": "writer",
+ "switches": [
+  "voice_order"
+ ],
+ "rounds": {
+  "before": [
+   {
+    "n": 6,
+    "measured": 6,
+    "distance": 3.065,
+    "yours": 0,
+    "band": 0.45
+   },
+   {
+    "n": 6,
+    "measured": 4,
+    "distance": 3.022,
+    "yours": 0,
+    "band": 0.282
+   },
+   {
+    "n": 6,
+    "measured": 3,
+    "distance": 3.129,
+    "yours": 0,
+    "band": 0.216
+   }
+  ],
+  "after": [
+   {
+    "n": 6,
+    "measured": 6,
+    "distance": 3.261,
+    "yours": 0,
+    "band": 0.402
+   },
+   {
+    "n": 6,
+    "measured": 3,
+    "distance": 3.332,
+    "yours": 0,
+    "band": 0.184
+   },
+   {
+    "n": 6,
+    "measured": 4,
+    "distance": 2.422,
+    "yours": 0,
+    "band": 0.38
+   }
+  ]
+ },
+ "rows": [
+  {
+   "distance": 4.375,
+   "sure": true,
+   "yours": false,
+   "words": 452,
+   "answer": "Agnes came home late, later than she had meant to be away, and the lane had gone from grey to black before she saw the house waiting behind its bare hedge. She had walked the long way, past the mill and the closed chapel and the field where the flood had left its thin mud, because she was not ready to be indoors with her own thoughts, and because the cold helped them keep their distance.\n\nShe expected the door to be barred, as Thomas kept it after dark; he was careful with locks, and he told her often enough that care was a kind of love. Instead the latch lifted without protest under her hand, and the door swung inward upon a hall lit only by the faint, greenish light from the street lamp beyond the window. She stood there for a long moment, listening to the house breathe around her, and she thought that she had come home into the wrong evening.\n\nNothing had been disturbed, and that was what frightened her. Her coat hung in its usual place, and the clock in the hall was keeping time with a patience she did not trust. On the table in the kitchen there was a letter, folded once and propped against the salt cellar, and she knew at once that it had been left there for her, because Thomas never left anything for her by accident.\n\nShe did not sit down at first. She closed the door behind her and set her hand flat against it, as if she could still feel the unlocked latch in the wood, and then she went to the range and made tea with movements so precise they seemed borrowed. The light from the lamp made a long, pale square on the floor, and it moved across the table legs and up the edge of the letter, and she watched it as a person watches a fire that may yet be saved.\n\nThe letter was in Thomas's careful schoolboy hand, and it said only that he had gone to the village to wait for a reply, and that he would return before morning, and that he had left the door open because he could not bear to lock her out. She read it twice, and then she sat down at the table and put both hands flat on the paper, as though to keep it from moving. She thought of all the questions she might have asked, and she found that none of them were needed; the house had already told her enough, in its silence and its unlocked door and the small, cold cup of tea she had made without remembering to boil the water.",
+   "band": 0.274,
+   "id": "w00",
+   "after": false,
+   "repeat": 0,
+   "seconds": 35.1
+  },
+  {
+   "distance": 3.333,
+   "sure": true,
+   "yours": false,
+   "words": 437,
+   "answer": "She came home late, after the last bus had gone and the lane had settled into a darkness that seemed thicker than usual; the moon was behind cloud, and the house stood ahead of her with its windows dark, except for a thin square of light above the porch where the transom had once been mended with a piece of glass too small for the frame. The lane was wet, and her feet made no sound in the mud, and she thought of all the nights she had come back to that door with her hands full of rain and her mind full of reasons, none of which had ever seemed sufficient.\n\nShe tried the latch before she reached for her key, and the door gave without resistance, swinging inward on a hinge that had complained for years and now, for some reason, did not complain at all. A smell of cold ash and damp wool came out of the hall, and the table stood in the kitchen beyond, bare except for a cup and a letter, and the light from the street lamp outside fell across it in a long, pale strip that did not reach the chair where someone had been sitting.\n\nShe called no one, because she had learned that names, in that house, were often enough to bring a silence that was worse than any answer; she stood there with her hat in her hand and thought how a door left open is a kind of speech, and how it says things that cannot be made orderly later, over tea, or in the morning, or in the careful way one tells a small truth in order to cover a larger one. The kitchen was empty, but the chair was warm, or seemed warm, and the letter on the table had not been opened, and she knew at once, without knowing why, that it had been left there for her.\n\nShe sat down and did not touch the letter, because she thought that if she did not touch it it might remain, for a little longer, whatever it was before it became a thing that must be answered; the light from the window moved slowly across the table and found her hand and stayed there, patient as a witness. Outside, the wind rose and fell, and the garden gate knocked once against the post, and she understood that some doors are not unlocked by accident, and some are not unlocked by malice, and that the truth of a house is often found in the hours when it is left standing open to the night.",
+   "band": 0.36,
+   "id": "w00",
+   "after": true,
+   "repeat": 0,
+   "seconds": 38.5
+  },
+  {
+   "distance": 2.441,
+   "sure": true,
+   "yours": false,
+   "words": 435,
+   "answer": "She came to the market without meaning to, because the footpath from the mill had flooded and the only way home lay past the stalls, where the fishmongers were hosing their slabs and the cabbages lay in damp green heaps under the light from the awnings. It had been three months since she and Hugh had quarrelled in the kitchen, and she had not expected to meet him among the turnips, yet there he was, buying a coil of rope with his hat pulled low, and when he looked up she thought his face had grown older in the time since she had last seen it.\n\nShe did not turn away. He had paid for the rope and was turning toward the cheese stalls when he saw her, and for a moment neither of them moved; then he put his hand to his hat, as if he meant to speak, and she shook her head, because she knew that anything he said would make the afternoon worse, and that even silence, here in the crowd, might be more than either of them could bear. The market went on around them, calling and weighing and haggling, and she felt the noise close in like weather.\n\nHe came nearer, and she saw that his coat was wet at the shoulder, and that he had not shaved, and that he carried a small parcel wrapped in brown paper, which he held against his chest as though it were something that could be taken from him. She thought of the letter he had not written, and of the table at home where her mother had set the bread, and of all the ordinary hours that had been spoiled by a single careless sentence; she had wanted him to come to her, and she had wanted him to leave her, and she did not know which she wanted more.\n\nThe light shifted under the awning, and a boy ran past with a basket of eggs, and Hugh stopped within an arm's length and looked at her with an expression that was neither apology nor accusation; she told herself she would not soften, and then she looked at the parcel in his hands and saw her own name written on it in his careful, schoolboy hand. She did not take it; she only said nothing, because words had failed her before, and he set it on the table by the flower stall, between the marigolds and the small pots of herbs, and when she looked up again he was gone, leaving the parcel and the crowd and the long afternoon behind.",
+   "band": 0.492,
+   "id": "w01",
+   "after": false,
+   "repeat": 0,
+   "seconds": 35.7
+  },
+  {
+   "distance": 5.19,
+   "sure": true,
+   "yours": false,
+   "words": 518,
+   "answer": "Elspeth watched the market come to the square in the usual way, without apology, the stalls set in uneven rows and the light from the sky falling on them as if it could not decide whether to warm them or expose them. She moved along the fish tables with her basket held low, telling herself that a market was only a market and that the world could not be expected to rearrange itself around her shame, and that old wounds had a way of bleeding in public.\n\nHe was at the apple stall, near the end, with his hat in his hand and the look of a man who had been standing in the same place long enough to be suspected of waiting for someone in particular. They had not seen one another since the argument in the kitchen, when words had been taken out and used like tools, and neither had ever said plainly which of them had started it that morning, in front of the table. Elspeth felt the old anger rise in her throat, and then, without warning, it turned into something softer and more difficult to carry, because she thought of how he had stood in the doorway after telling her he would go.\n\nA woman with a basket of eggs passed between them and almost touched her sleeve, and the market went on around the two of them as if it had been built to spare no one and to notice everyone. He looked at her then, not with triumph and not with apology, but with the tired patience of a man who has been rehearsing a speech and has forgotten the first line. She put her hand on the handle of her basket and found that her fingers were trembling, and she hoped he would not see it, and she hoped, with a shame that came close to pain, that he would.\n\nHe came a little nearer, stopping where the light from the awning fell across his face and left the rest of him in shade. She thought that he had grown thinner, and that the coat he wore was the one she had brushed only last month, and that a quarrel could make a familiar object strange without taking anything from it. She did not speak, and he did not speak, and the sound of the market filled the space between them, full of haggling and wheels and the low, ordinary persistence of life.\n\nShe took a letter from her pocket, creased and soft from handling, and laid it on the edge of the apple table, where he could see it without her having to give it into his hand. He looked at the letter and then at her, and she saw his jaw move, and then he gave a small nod, not enough to be pardon and not enough to be refusal. She turned toward the lane, leaving the basket where it was, and after a moment he followed, walking a little behind her, as people do when they have not yet learned how to be beside one another again.",
+   "band": 0.231,
+   "id": "w01",
+   "after": true,
+   "repeat": 0,
+   "seconds": 40.7
+  },
+  {
+   "distance": 3.458,
+   "sure": true,
+   "yours": false,
+   "words": 460,
+   "answer": "Tom came home late.\nThe gate was open.\nHe stopped the truck.\nHe sat for a minute.\nThe engine ticked.\n\nHe looked at the house.\nThe front door was unlocked.\nHe knew he had locked it.\nHe thought about the mud.\nHe thought about the tyre marks.\n\n\"Tom?\"\nA voice came from the porch.\nIt was Nell.\nShe stood in the dark.\nShe did not move.\n\n\"You're late,\" she said.\nHe got out of the truck.\nHe looked at her face.\nShe looked at the gate.\nHe said nothing.\n\n\"The door was open,\" Nell said.\nTom looked at the path.\nThere were mud marks on it.\nThey went to the door.\nThey stopped there.\n\n\"Did you come out?\" he said.\nNell shook her head.\nShe held her phone tight.\nShe did not say anything.\nTom pushed the door.\n\nThe hallway was dark.\nIt smelled of cold tea.\nTom watched the stairs.\nHe waited.\nNothing moved.\n\n\"Someone came,\" Nell said.\nTom looked at the kitchen.\nA chair was pulled out.\nThe table was bare.\nHe thought about the crate.\n\n\"Who knows about that?\" he said.\nNell looked at him.\nShe did not answer.\nTom opened the shed door.\nHe stepped inside.\n\nThe shed was cold.\nA crate sat by the wall.\nIt was not the crate.\nTom looked at it.\nHe looked slowly.\n\n\"Is it there?\" Nell said.\nTom did not turn.\nHe looked at the floor.\nThere were marks there.\nWide marks.\n\n\"No,\" he said.\nNell came in.\nShe looked at the marks.\nShe looked at the door.\nShe did not speak.\n\n\"Did you hear it?\" he said.\nNell shook her head.\nShe thought about the gate.\nShe thought about the house.\nShe looked at Tom.\n\n\"Someone went out,\" she said.\nTom looked at the yard.\nThe truck sat there.\nA dog barked once.\nThen it stopped.\n\n\"Did you lock it?\" he said.\nNell looked down.\nShe did not answer.\nTom watched the gate.\nHe thought about the phone.\n\n\"Who called you?\" he said.\nNell looked at him.\nShe held up the phone.\nIt was dead.\nShe put it away.\n\n\"Nobody called me,\" Nell said.\nTom looked at the shed.\nHe looked at the marks.\nHe looked at the gate.\nHe stood still.\n\n\"Did you say it?\" he said.\nNell shook her head.\nShe looked at the dark.\nShe did not move.\nTom watched her.\n\n\"Then who knows?\" he said.\nNell said nothing.\nShe looked at the shed.\nShe looked at the truck.\nShe looked at him.\n\n\"Nobody,\" she said.\nTom looked at her.\nHe looked at the gate.\nHe looked at the house.\nHe sat on the step.\n\nNell sat beside him.\nShe did not touch him.\nThe yard was quiet.\nThe gate stood open.\nThe night was long.",
+   "band": 0.347,
+   "id": "w10",
+   "after": false,
+   "repeat": 0,
+   "seconds": 46.7
+  },
+  {
+   "distance": 1.875,
+   "sure": true,
+   "yours": false,
+   "words": 546,
+   "answer": "The light was off. Nora stopped the truck. The gate was open. She thought about that. She sat for a while.\n\n\"Who is there?\" she said. The house did not answer. She looked at the door. It stood a crack. The lock was dead.\n\nShe pushed the door. It moved without sound. The hall smelled of smoke. The clock had stopped. It showed half past nine.\n\n\"Hello?\" she said. No one came. She looked down the hall. A door stood open. The kitchen light was on.\n\nShe walked to the kitchen. A cup sat on the table. The tea was cold. Her name was on a note. She did not read it.\n\n\"Who left this?\" she said. She looked at the floor. Mud marked the tiles. The marks led outside. She watched them go.\n\nShe went to the window. The yard was dark. The truck stood in the rain. Tyre marks crossed the mud. They led to the gate.\n\n\"Stay where you are,\" she said. The front room was quiet. She took the torch from her coat. The beam cut the dark. Nothing moved.\n\n\"Come out,\" she said. Her voice was low. The house held still. She thought about the shed. The crate was gone.\n\nShe heard a step. It came from the hall. She turned fast. The torch shook in her hand.\n\n\"Who is it?\" she said. A man stood by the door. He wore a long coat. His hands were empty.\n\n\"You left the gate open,\" he said. Nora looked at the mud. \"I did not,\" she said.\n\nThe man stepped closer. The light caught his face. She knew it. She had seen it once before.\n\n\"Why are you here?\" she said. He did not answer. He looked past her. He looked at the note.\n\n\"Give it to me,\" he said. Nora put the note in her coat. She did not move. The man looked at the door.\n\n\"Give it,\" he said. She looked at his hands. They were not empty. One hand held a key. The key was small and old.\n\n\"That is not yours,\" she said. The man smiled. It was a thin smile. He put the key in his pocket.\n\n\"Wait,\" she said. The man turned. She took one step. The floor made a sound. The man stopped.\n\n\"Who sent you?\" she said. He did not answer. He looked at the window. The rain came harder. The glass shook in the frame.\n\n\"You should not be here,\" he said. Nora looked at the marks. They led to the gate. They led to the road.\n\n\"Where is the crate?\" she said. The man did not answer. He walked to the door. He opened it. The rain came in.\n\n\"Where is it?\" she said. He looked back. The light made his face grey. \"Gone,\" he said.\n\nThe door shut. Nora stood in the hall. The torch went out. She thought about the gate. She thought about the truck.\n\nShe went to the phone. She dialled a number. It rang a long time. Nobody answered. She let it ring.\n\nThe clock had stopped. The tea was cold. The note was in her coat. She did not read it.\n\nShe sat down. The chair made a sound. She watched the door. She watched the key.",
+   "band": 0.64,
+   "id": "w10",
+   "after": true,
+   "repeat": 0,
+   "seconds": 48.0
+  },
+  {
+   "distance": 1.371,
+   "sure": true,
+   "yours": false,
+   "words": 582,
+   "answer": "“Still selling apples?” Nora said.\n\nSam looked at the crate. He did not know what to say. The market gate was open.\n\nHe watched her walk past. She wore a green coat. Her boots were clean. He thought about the mud.\n\n“We need to talk,” Nora said.\n\nSam turned to her. His hands stayed on the crate. The apples did not move.\n\n“You took the truck,” she said.\n\nHe remembered the yard. He remembered the tyre marks. He remembered the shed.\n\nHe had not meant to lie. He looked at the ground. A long silence came. The market noise moved.\n\n“It was not about money,” Nora said.\n\nSam looked at her. He saw the old anger. It sat behind her eyes.\n\nHe thought about the gate. He thought about the keys. He thought about her face. He said nothing.\n\n“You could have called,” she said.\n\nA man passed with a trolley. It rattled. Sam watched it go.\n\nHe had not called. The phone sat in his truck. His truck was parked by the gate. The mud was dry there.\n\n“I did not want to fight,” she said.\n\nSam looked at the crate again. The apples were red. The crate was old.\n\nHe remembered the night. He remembered the mud on her coat. He remembered the marks. He remembered them well.\n\n“It was your choice,” Nora said.\n\nSam nodded once. His jaw was tight. The stall cloth moved.\n\nThe market grew louder. A bell rang. Someone called a name. Sam stood still.\n\n“Are you done?” Nora said.\n\nHe looked at the shed. He looked at the yard. He looked at her.\n\nHe wanted to say yes. He wanted to say no. He wanted to go. He did nothing.\n\n“Then buy an apple,” she said.\n\nSam took one. He paid. The coin was cold.\n\nNora put the apple in her bag. She looked at his hands. They were dirty.\n\n“You still work,” she said.\n\n“Someone has to,” Sam said.\n\nThe words came out flat. He did not take them back.\n\nShe looked at the truck. The mud on it was old. He had not washed it. He never washed it.\n\n“I heard you sold the yard,” she said.\n\n“Not yet,” Sam said.\n\n“Who wants it?”\n\n“Lee.”\n\nHer face changed. She looked away. The market moved around them. People carried bags and boxes. A dog barked near the gate.\n\n“You should not sell to him,” she said.\n\n“I know.”\n\n“Then do not.”\n\nSam looked at the crate. He thought about the money. He thought about the tyre marks. He thought about the shed.\n\n“I need time,” he said.\n\n“You said that before.”\n\nHe did not answer. She was right. He had said it before. He had said many things before.\n\nThe light moved over the stalls. It was late. The market was thinning.\n\n“I am not here to fight,” Nora said.\n\n“I know.”\n\n“Then say something true.”\n\nHe looked at her. Her eyes were tired. He felt a long pull. It was not love. It was worse.\n\n“I miss you,” he said.\n\nThe words stayed between them. She did not move. He did not move.\n\nA woman asked for change. Nora paid. She took the coin. She looked at Sam.\n\n“Call me,” she said.\n\nSam looked at the gate. He looked at the truck. He looked at her.\n\n“I will,” he said.\n\nHe did not know if it was true. She did not know either. The market moved on. The apples stayed in the crate.",
+   "band": 0.875,
+   "id": "w11",
+   "after": false,
+   "repeat": 0,
+   "seconds": 48.2
+  },
+  {
+   "distance": 2.809,
+   "sure": true,
+   "yours": false,
+   "words": 475,
+   "answer": "Ruth saw him at the market. She stopped. He stood by a crate of apples. He looked thin.\n\n\"You are here,\" she said.\n\nHe looked at her. \"I am here.\"\n\nShe looked away. \"I did not expect this.\"\n\nHe said nothing.\n\nThe market was loud. People passed with bags and boxes. A van backed up. It left marks in the mud.\n\n\"Did you come alone?\" she said.\n\nHe looked at the apples. \"Yes.\"\n\n\"Where is your truck?\"\n\n\"By the shed.\"\n\nShe looked at the gate. \"You should not be here.\"\n\nHe looked at her. \"You should not be here either.\"\n\nShe thought about the phone. She thought about the night. She had shouted. He had left. The door had not closed. It had stayed open.\n\n\"I did not come to fight,\" she said.\n\nHe looked at the ground. \"I know.\"\n\n\"Do you?\"\n\n\"I do.\"\n\nHe moved a bag of onions. He looked tired. She thought about his hands. They had held her before. They had held the key. They had held the door.\n\n\"Your mother asks about you,\" he said.\n\nShe looked at him. \"You spoke to her.\"\n\n\"I had to.\"\n\n\"Why?\"\n\n\"He asked.\"\n\nShe looked at the crate. She looked at the apples. She thought about the shed. She thought about the mud. She thought about the gate.\n\n\"I did not mean it,\" she said.\n\nHe looked up. \"You did.\"\n\nShe looked at the ground. \"Not all of it.\"\n\nHe said nothing. A woman pushed past with a trolley. The trolley rattled. It stopped at a stall. It stayed there.\n\n\"Where have you been?\" he said.\n\n\"Here and there.\"\n\n\"Where?\"\n\n\"I cannot say.\"\n\nHe looked at her. \"You cannot say?\"\n\n\"No.\"\n\nHe looked at the truck. It sat by the shed. The mud was deep. The tyre marks were wide. He looked at them for a while.\n\n\"Did you drive?\" she said.\n\n\"Yes.\"\n\n\"Alone?\"\n\n\"Yes.\"\n\nShe looked away. \"You should not have come.\"\n\nHe looked at the apples. \"I know.\"\n\nShe looked at him. \"You do not know.\"\n\nHe said nothing.\n\nShe thought about the yard. She thought about the gate. She thought about the truck. She thought about the mud. She thought about the marks.\n\n\"I miss you,\" he said.\n\nShe looked at him. She said nothing.\n\n\"I miss the quiet,\" he said.\n\nShe looked away. \"It was not quiet.\"\n\n\"It was quiet after you left.\"\n\nShe looked at the crate. She looked at the apples. She looked at his hands. They were empty. They had been empty before. They had held her before. They had held the key.\n\n\"I cannot go back,\" she said.\n\nHe looked at her. \"Can you try?\"\n\nShe looked at the gate. \"I do not know.\"\n\nHe looked at the truck. \"I will wait.\"\n\nShe looked at him. \"Do not.\"\n\nHe looked at the ground. \"I will wait.\"",
+   "band": 0.427,
+   "id": "w11",
+   "after": true,
+   "repeat": 0,
+   "seconds": 47.0
+  },
+  {
+   "distance": 3.546,
+   "sure": true,
+   "yours": false,
+   "words": 548,
+   "answer": "The woman comes home late. The street is quiet. Her shoes make a small sound on the wet pavement. She passes the corner shop and the dark bus stop. The air is cold. She pulls her coat tighter.\n\nShe sees the hallway light first. It is on. She does not remember leaving it on. She stops at the bottom step and looks up. The window above is dark. The light only comes from the stairwell door. She stands there a moment. Her hand is on her bag.\n\nThe front door is not shut. It stands a little open. A thin gap shows the dark hall inside. She looks up and down the street. No one moves. She thinks of the time she lost her keys and left the door propped with a shoe. That was months ago. This is different.\n\nShe reaches for the handle. The metal is cold. She pushes it with her shoulder. The door moves without sound. The hall is dark except for the stairwell light. She waits for her eyes to adjust. She can hear the refrigerator in the kitchen. It hums like a small animal.\n\nShe does not call out. She steps inside and closes the door. The lock turns behind her. The sound is too loud. She stands in the dark and listens. Nothing moves. The coat rack throws a long shadow. A bag sits on the floor by the stairs. She did not leave it there.\n\nShe goes to the kitchen. The light is on there. The kettle is dry. A glass sits on the counter. It is empty. She remembers washing it. She remembers the time she put it away. She touches the inside of the glass. It is warm.\n\nThen she hears a floorboard above. It is a small sound. She stands still. Her breath goes out slow. She looks at the window over the sink. The glass shows her face and the dark behind it. She looks at the stairs. She thinks of the knife in the drawer. She thinks of the way she used to run down them.\n\nShe goes to the drawer. Her fingers find the handle. She pulls it open. The knife is there. The spoon is there. The bag from below is not in the drawer. She closes it. She turns toward the hall. The door to the living room is open. It was always shut.\n\nShe does not know what she expects. She stands in the kitchen a long time. The clock on the wall counts the minutes. The window shows the street behind her. She sees her own face and the dark street beyond it. She sees a shadow move in the glass. She turns.\n\nThe hall is empty. The stairs go up into shadow. She thinks of the bedroom. She thinks of the door at the top. She remembers the time she locked it and the time she did not. Her hand is still on the drawer. The knife is in it. She takes it out. The weight is small.\n\nThen she hears breathing. It comes from above. It is slow and even. She looks at the stairs. She stands in the dark with the knife in her hand. The street outside moves on. The clock counts. She begins to climb.",
+   "band": 0.338,
+   "id": "w20",
+   "after": false,
+   "repeat": 0,
+   "seconds": 40.4
+  },
+  {
+   "distance": 3.239,
+   "sure": true,
+   "yours": false,
+   "words": 453,
+   "answer": "The street is quiet when the woman turns onto it. She has walked it a hundred times. The lamps make small pools on the wet pavement. Her bag is heavy on one shoulder. She thinks about the kettle and the bed and the long drive home.\n\nThe house looks the same. The curtains are closed. The bin is out. The porch light is on, which is strange. She stops at the path and stands there. The lock on the front door is not set.\n\nShe puts her hand on the handle. It gives. She waits for the cold air to move past her. It does not. The hall is warm and dark. The smell is old paper and dust and something faintly sweet.\n\nShe remembers leaving it shut. She remembers the key in the lock. She remembers the way the bolt slid home under her palm. She thinks about the time she left the window open and found the kitchen full of rain.\n\nShe does not call out. She stands where she is and listens. The refrigerator hums. A pipe knocks once. Somewhere above the floor boards shift as if someone has changed their weight.\n\nThe woman moves forward. Her shoes are too loud. She touches the wall and finds the switch. The light comes on in pieces. The coat hook is empty. Her scarf is not where it should be.\n\nOn the table is a cup. There is a ring of tea at the bottom. It is not her cup. She looks at it for a long time. She tries to remember who was here.\n\nShe thinks about the office, the late train, the man at the station who watched her too long. She thinks about the path from the gate. There are no marks in the mud. There is no sound in the house.\n\nShe goes to the window and pulls back the curtain. The street is empty. A cat crosses the road. The lamp flickers once. She watches the place where the cat went and feels less safe than before.\n\nThe woman returns to the hall. The door is still open. She can hear the street outside now, thin and far. She reaches for the handle and stops. Her hand is shaking. She has never minded this door before.\n\nShe looks up the stairs. The first step is dark. The second step has a scratch she made moving a chair. The third step is missing its paint. She knows every way the house can be.\n\nStill, she takes out her phone. She holds it like a weight. She does not know who to call. She stands in the small square of light and waits for the house to explain itself.",
+   "band": 0.37,
+   "id": "w20",
+   "after": true,
+   "repeat": 0,
+   "seconds": 36.7
+  },
+  {
+   "distance": 3.198,
+   "sure": true,
+   "yours": false,
+   "words": 415,
+   "answer": "The woman stands by a crate of apples. The man comes from the other side. She sees him first. He sees her a second later. His face changes. Hers does not.\n\nShe has been here five minutes. She came for lemons and bread. The market is loud with people who have no idea. She turns a lemon in her hand. The skin is rough. The time feels long.\n\nHe stops near a stall of eggs. He looks at her. She looks at the apples. The last thing she remembers is his coat on the floor. The last thing he remembers is the door. Both facts are true. Neither one is enough.\n\nShe wants to leave. Her basket is light. Her shoes are wet from the rain. She could put the lemon down and walk the way she came. Her feet do not move.\n\nHe steps closer. He holds a bag of oranges. The bag is too full. It looks like a thing he chose badly. She knows that look. She has seen it in her own hand.\n\nHe puts the oranges down. He straightens his cuffs. The way he does this is old. She remembers it from a kitchen with yellow tiles. He reaches for a pear. He puts it back.\n\nShe thinks about the hotel. She thinks about the train. She thinks about the words that came after the door. She does not think about the long way back. The man beside her is not the same man. She is not the same woman.\n\nHe looks at the window of the bakery. She looks at the window too. For one second they stand in the same line of sight. The baker wipes the glass. The street behind it is empty.\n\nA child runs between them with a red balloon. She watches the balloon rise. He watches her watch it. The moment is small. It is also too large.\n\nShe picks up a lemon. It is cold. He buys a newspaper from the next stall. The paper is old. The time is almost noon. They both know they have to go.\n\nShe moves first. She passes him without stopping. The market noise closes behind her. She hears him step aside. The way he does this is careful. It is not apology. It is not enough.\n\nShe reaches the corner. She looks back once. The market is full of backs and bags. She sees his coat for a second. It is not him. She walks on.",
+   "band": 0.375,
+   "id": "w21",
+   "after": false,
+   "repeat": 0,
+   "seconds": 38.7
+  },
+  {
+   "distance": 3.121,
+   "sure": true,
+   "yours": false,
+   "words": 429,
+   "answer": "The market fills slowly. The fishmonger lays out ice. The woman at the cheese stand wipes her hands. Nora sees her first. She is buying bread.\n\nHer coat is the old green one. It has a tear at the cuff. Nora remembers mending it. She remembers the way the thread knotted twice. She puts an apple back on the pile.\n\nPeter is behind the woman. He has a paper bag and dill. He looks thinner. His face is careful. He has not seen her yet.\n\nShe could leave. The time she has spent learning how to leave is long. Her feet do not move. She stands by the apples. The skin of the apple is cold.\n\nPeter sees her. He stops. The dill swings against his bag. He looks like a man at a window. He waits for weather to change.\n\nThe market moves around them. A trolley rattles. Someone calls a name. Nora puts the apple back again. The woman at the cheese stand watches and then looks away.\n\nPeter comes closer. He does not speak. He stops one step too near. Nora smells soap and cold air. She remembers that smell on a pillow.\n\nShe remembers the kitchen. She remembers the bowl on the floor. She remembers the way neither of them moved when water reached the door. Peter looks at her hands. He looks at the apple.\n\nHe breathes out. The breath is long. His shoulders drop. Nora waits for the words they always use. They are not there.\n\nThere is only the noise of the market. There is cold in her fingers. She remembers the last night. She remembers the way he folded towels and put them in his bag. She remembers how quiet he was.\n\nPeter puts the dill on the apple stand. It is a small gesture. It does not fix anything. He moves it back. His hand stays on the green stems.\n\nNora nods. She does not know what it means. He nods too. The cheese woman cuts a wedge and wraps it in paper. The time passes.\n\nThe light moves across wet stones. Peter reaches into his pocket. He takes out a coin and sets it beside the apple. It is not enough. It is not meant to be.\n\nNora sees the ring on his finger. She has seen it before. It is not hers. Her bag hits her hip. She turns away.\n\nThe market is long and full of voices. She does not look back. Behind her she hears him move one step. Then he stops. She hears it anyway.",
+   "band": 0.385,
+   "id": "w21",
+   "after": true,
+   "repeat": 0,
+   "seconds": 40.1
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 371,
+   "answer": "She came home late, after the last cart had passed and the lane had gone soft with rain, and the house stood dark against the hedge as though it had been waiting for her without meaning to. The gate, which she had left latched, swung wide enough to admit a hand, and she stopped in the mud with her bag against her hip and listened for a sound that did not come. Margaret thought of the fire gone out, of the kettle cold, of the door standing open for no reason she could bear to name, and she crossed the yard as if the delay itself might answer her.\n\nThe light from the street lamp fell across the table in a pale strip, touching the teapot and the edge of a letter that had not been there in the morning. She lifted the letter with one hand and turned it toward the window, where the envelope bore no postmark and no name that she recognized; the paper was thick and white, and it seemed to hold the room still around her. She thought that someone had come and gone, and that the house had accepted this intrusion too easily, and that the quiet beyond the kitchen door was not the quiet of an empty house but of one holding its breath.\n\nShe did not open the letter at once, because there are moments when the knowing is easier than the reading, and she set it down beside the lamp and looked along the hall toward the stairs. The stairs were dark. The door was open. She went to the sideboard and found the key where it had always been, and she thought that this, more than the open door, told her that something had been left behind on purpose.\n\nThe letter lay where she had placed it, but the lamp had gone lower, and the strip of light had moved along the table until it rested on the words she had not read. Margaret stood without touching it, and the house seemed to wait with her, not kindly and not cruelly, but with the long patience of places that have seen many arrivals and have learned not to ask questions aloud.",
+   "band": 0.0,
+   "id": "w00",
+   "after": false,
+   "repeat": 1,
+   "seconds": 43.5
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 391,
+   "answer": "Arthur came home late, after the lane had emptied and the last cart had gone, and he found the front door unlocked, which was not his custom and not his brother’s. The handle turned in his hand without resistance; he stood a moment under the eaves and listened to the house breathing behind its boards, and he thought that some small thing must have happened, a latch slipped, a word half told, some ordinary accident that had no meaning. The light from the kitchen was too thin to fill the room, and it made the table look like a place where someone had been waiting and had then changed their mind.\n\nHe set his hat on the hall stand and went in. There was no letter on the table, only a cup rinsed and turned to dry, and this unsettled him more than a note would have; a letter could be held and turned over, could be believed or disbelieved, but an empty cup told her nothing and told him enough. He thought of the unlocked door again, and then he did not think of it, because the house had too many rooms for suspicion and not enough proof for fear.\n\nHis brother was not in the kitchen or the parlour, and the silence had the quality of a room where someone has just been speaking. Arthur went upstairs, where the boards took his weight as if they had been expecting him, and he tried each door with a careful hand; the bedroom was cold, the bed made, the window open a finger’s width, and the curtain moved once and was still. He closed it, and the latch clicked, and the sound seemed too final for so slight a thing.\n\nHe returned to the table and sat down in the dark, because the kitchen light had gone out without calling him. He had come home late many times before, and had found the door locked, and had been glad of it, because a locked door was a promise kept; the unlocked door was not danger exactly, but it was a question asked without a voice. He looked at the cup, and the clock in the hall struck the hour, and he understood that he would wait until morning, or until whatever had been left undone came to the door and knocked.",
+   "band": 0.0,
+   "id": "w00",
+   "after": true,
+   "repeat": 1,
+   "seconds": 37.9
+  },
+  {
+   "distance": 3.439,
+   "sure": true,
+   "yours": false,
+   "words": 516,
+   "answer": "The market came to the square on a wet Thursday, its stalls set out without ceremony along the stones, and Clara, who had told herself that she would pass through only to buy eggs, found her feet turning toward the apple table where she had not meant to go. The light was thin and grey, the kind that made everything look older than it was, and it fell on the wet awnings and on the hand of the man beside the pears, who was sorting fruit with a patience she remembered from better mornings. She thought first that it was not him, because her body had begun to make a refusal before her mind could overrule it; then he lifted his face, and the market, with its carts and shouting and smell of wet wool, became a place with only two people standing in it, though neither moved toward the other, and neither turned away.\n\nHe had told her, without raising his voice, that she had made a household into a museum, and she had answered him with a word she had not meant to use, which had come out like a stone dropped into a well. A letter had arrived from his sister that morning, and he had left it on the table with its flap already opened, as if the news inside were something he could not carry alone; she had read it twice, and the kindness of it had made her anger smaller and her shame larger, until she could not tell which was which. She had not followed him when he went out, and he had not asked her to follow, and the house had settled around them both like snow after a storm.\n\nNow he put a pear back among the others and looked at her with an expression she had seen before, when he was trying to remember whether he had done wrong or merely been misunderstood. Clara held her basket tighter, because her hand wanted something to do, and she thought that she might say something about the letter, or about the cold, or about the long silence that had grown between them like a wall built from small stones. The market moved around them, and a boy ran past with a fish wrapped in paper, and the light shifted from the pears to the table and then to his face, and still neither of them spoke.\n\nHe came a step nearer, not enough to touch her, and she saw that he had carried a folded paper in his coat pocket and had put it back without giving it to her; perhaps it was a letter for her, perhaps it was only a list of things he meant to say. She thought of the house, and of the table, and of the long evening ahead, and she found that she was tired of being right. The rain began again, lightly, on the awnings, and Clara lifted her basket, and he lifted the pear he had chosen, and they went out of the market together, without speaking, and without leaving.",
+   "band": 0.349,
+   "id": "w01",
+   "after": false,
+   "repeat": 1,
+   "seconds": 39.7
+  },
+  {
+   "distance": 2.789,
+   "sure": true,
+   "yours": false,
+   "words": 410,
+   "answer": "Clara came to the market because the house had become too careful, and because she thought that a crowd might make the silence less personal; the light was thin and white, and the stalls ran down the lane like a sentence she could not bring herself to finish. She had not seen Julian since the night at the table, when he had told her that she kept the truth like a stone in her hand, and she had told him that he kept his own in a locked drawer, where it would do no good to anyone.\n\nHe came to the same market, without any sign of having chosen it, and stood by a crate of apples while a woman weighed flour into a paper bag; she thought that the world had become a smaller room than she had wished, and she turned toward the fishmonger, as if a small change of direction might be enough. She turned away. He was still there when she looked back, and a letter lay in his coat pocket, one she had seen him write and not send, and the light touched the corner of it like a hand withdrawn.\n\nHe followed, not closely, and at the edge of the market he stopped by the table where old linen was sold; Clara saw that his hand rested on the edge as if he were steadying himself against a ship. She remembered the quarrel, and the smallness of it, and the long way home, and she thought that anger is a thing that goes stale quickly if it is not fed. She took a folded scarf from the table and held it in her hand, and she thought that a person can be forgiven for things he has not yet done, if the future looks tired enough.\n\nHe did not move. Clara looked at the apples, at the pale flour, at the market going on around them without asking either of them to be brave; she thought of all the things she might say, and she found that none of them would do, because they were either too hard or too soft, and because he had heard them already in her face. She put the scarf back on the table, and when she looked up he had taken the letter from his pocket and set it beside it, not offering it, not asking her to read it, only letting it lie there in the light.",
+   "band": 0.43,
+   "id": "w01",
+   "after": true,
+   "repeat": 1,
+   "seconds": 40.4
+  },
+  {
+   "distance": 1.955,
+   "sure": true,
+   "yours": false,
+   "words": 402,
+   "answer": "Dan came home late. The gate was open. He stopped the truck. He sat for a minute. The engine ticked.\n\nHe looked at the house. The kitchen light was on. It was usually off. He thought about the gate. He thought about the mud on his boots.\n\nHe got out. The yard was wet. There were marks near the step. They were wide marks. They were not his. He looked at them for a long time.\n\nThe front door was unlocked. He stood and watched it. The door was shut. That was wrong. He knew his own hands. He checked it twice.\n\nHe pushed it open. The hall was warm. The coat peg was empty. Kath's coat was there. He looked at it. He looked at the floor.\n\n\"Kath,\" he said.\n\nNo one answered. He walked through the hall. The kitchen door was shut. He opened it. The kettle was on. The cup was full. It was still hot.\n\nHe stood there. He thought about the yard. He thought about the shed. He thought about the crate. He did not want to know.\n\nThe back door was open. He went out. The yard was dark. The forklift was gone. The tyre marks went in and out. They were in the mud.\n\nHe watched the dark. A dog barked. It stopped. He felt the cold. He did not move.\n\nHis phone rang. He looked at it. It was Kath. He took it.\n\n\"Where are you?\" he said.\n\n\"Home,\" she said.\n\n\"I'm here.\"\n\n\"The door was locked.\"\n\n\"It wasn't.\"\n\nSilence. Then she spoke. \"Did you look in the shed?\"\n\n\"No.\"\n\n\"Go and look.\"\n\nHe hung up. He went back in. He took the torch. He walked to the long shed. The door was shut. He tried it. It opened.\n\nThe light showed the floor. The dust was disturbed. There was a space. He looked at it. He knew what had been there.\n\nHe stood in the shed. The space was clean. The mud was on the edge. He looked at the marks. They were wide. They were not his.\n\nHe went back to the house. Kath's coat was still there. The cup was still hot. He sat at the table. He put his hands flat. They were steady.\n\nHe thought about the gate. He thought about the truck. He thought about the names. It was not a long list. He did not like it.",
+   "band": 0.614,
+   "id": "w10",
+   "after": false,
+   "repeat": 1,
+   "seconds": 37.3
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 312,
+   "answer": "She came home at ten.  \nThe gate was shut.  \nShe stopped the truck.  \nThe yard was dark.  \nShe sat for a minute.  \n\nThe house door was open.  \nShe looked at it.  \nA light was on inside.  \nIt was not her light.  \nShe did not move.  \n\n\"Who is there?\" she called.  \nNo one answered.  \nShe got out.  \nThe mud was wet.  \nIt made no sound.  \n\nShe went up the path.  \nThe door leaned wide.  \nShe stood at the edge.  \nShe watched the hall.  \nNothing moved.  \n\n\"You are late,\" a voice said.  \nShe turned fast.  \nTom sat on the stairs.  \nHe had a bag.  \nHe looked tired.  \n\n\"What are you doing here?\" she said.  \nHe looked at his hands.  \n\"I needed to sleep,\" he said.  \nShe did not ask.  \nShe shut the door.  \n\n\"You should not be here,\" she said.  \nHe said nothing.  \nThe hall was cold.  \nShe saw mud on the floor.  \nWide marks led inside.  \n\nShe looked at the marks.  \nThey were not hers.  \nThey were not his.  \nShe thought about the gate.  \nShe thought about the truck.  \n\n\"Who let you in?\" she said.  \nHe shook his head.  \n\"I did not,\" he said.  \nShe looked at his boots.  \nThe mud matched.  \n\nShe sat on the bench.  \nHe stayed on the stairs.  \nThe light buzzed.  \nShe watched the door.  \nShe did not blink.  \n\n\"You are scared,\" he said.  \nShe did not answer.  \nHe pulled off a boot.  \nWater came out of it.  \nShe looked away.  \n\n\"What is out there?\" he said.  \nShe thought about the yard.  \nShe thought about the marks.  \nShe did not say it.  \nThe house felt small.  \n\nShe stood up.  \nShe went to the window.  \nThe gate was shut.  \nThe truck was there.  \nThe shed was dark.  \n\n\"Someone came,\" she said.  \nHe looked at her.  \n\"I know,\" he said.  \nHe put his head in his hands.  \nShe watched the gate.",
+   "band": 0.0,
+   "id": "w10",
+   "after": true,
+   "repeat": 1,
+   "seconds": 42.8
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 340,
+   "answer": "Dan saw her at the market. She stood by a crate of apples. He looked away. He thought about the yard.\n\n\"Why are you here?\" she said. \"You know I do not come.\"\n\n\"I shop,\" Dan said. \"You know that.\"\n\nHe did not know. He had come for nails. The truck was parked at the gate. Its tyre marks were in the mud.\n\nShe looked at his hands. They were empty. He looked at her basket. It held bread and onions. Neither moved.\n\n\"I heard you sold the shed,\" she said. \"Kath told me.\"\n\n\"Word travels.\"\n\n\"Did you?\"\n\n\"I did.\"\n\nHe remembered the night they quarrelled. The gate had been open. The truck had been gone. She had waited in the yard.\n\n\"Kath says you are fine,\" she said. \"She says you eat.\"\n\n\"Kath talks too much.\"\n\n\"She worries.\"\n\n\"You worry.\"\n\nShe looked at the apples. A bruise marked one. He thought about the crate. It had sat in the long shed.\n\n\"I need the key,\" she said. \"You have it.\"\n\n\"There is no key.\"\n\n\"You kept it.\"\n\n\"I kept nothing.\"\n\nA man pushed a trolley past. It rattled. Dan watched it go. The marks on the ground looked like hers.\n\n\"Lee paid you,\" she said. \"Did he?\"\n\n\"Who told you?\"\n\n\"Nobody.\"\n\n\"Then why ask?\"\n\nShe had no answer. She picked up an apple. She turned it in her hand. She put it back.\n\n\"Are you angry?\" he said. \"Tell me.\"\n\n\"No.\"\n\n\"Then why did you come?\"\n\n\"I saw your truck.\"\n\nHe looked at the gate. He thought about the mud. He thought about the shed. He did not like what was left.\n\n\"I have to go,\" she said. \"I have bread.\"\n\n\"Okay.\"\n\nShe lifted the basket. It was heavy. He should have helped. He sat on the crate. His legs felt tired.\n\n\"Dan,\" she said. \"Do not come back.\"\n\nHe looked up.\n\n\"Leave the yard alone.\"\n\nHe said nothing. She walked away. He watched the marks fade in the mud. The market went on. The truck waited. He stayed.",
+   "band": 0.0,
+   "id": "w11",
+   "after": false,
+   "repeat": 1,
+   "seconds": 42.1
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 359,
+   "answer": "The market was crowded. Mara saw him at a fruit stall. He had a bag. She almost turned away. But he looked up.\n\n\"You are here,\" he said.\n\n\"I am here,\" she said.\n\nHe set down a crate. He watched her. She watched him.\n\nThe stall had apples. Mara picked one up. She put it down. Tom held the bag. He did not leave.\n\n\"We need to talk,\" he said.\n\n\"We talked enough,\" she said.\n\nHe moved aside. She stayed. People passed between them.\n\nA man called prices. A dog sat by shoes. Mara looked at Tom's hands. They were empty now. He rubbed one thumb.\n\n\"You should not be here,\" she said.\n\n\"You should not be here,\" he said.\n\nHe looked at the crate. She looked at the mud. It was near his boots.\n\nTom had a coat. Mara had a scarf. The day was grey. The market was loud. She felt small.\n\n\"I came to the market,\" he said.\n\n\"To the market,\" she said.\n\nHe nodded. She nodded. Neither moved.\n\nA woman sold fish. The smell came over. Mara turned her face. Tom looked at her. He looked away.\n\n\"You said it was over,\" she said.\n\n\"I said that,\" he said.\n\nHe touched the bag. She touched the scarf. The stall bell rang.\n\nThey stood close now. Not too close. The crowd moved. Mara saw the gate. The market gate was open.\n\n\"Do you want coffee?\" he said.\n\n\"No,\" she said.\n\nHe waited. She waited. A child ran by.\n\nTom had changed. His hair was short. Mara had changed. Her voice was lower. They both knew it.\n\n\"I did not mean it,\" he said.\n\n\"You meant it,\" she said.\n\nHe looked at the ground. She looked at him. The apples were red.\n\nA man moved a crate. It scraped the yard. Mara heard it. Tom heard it. The noise was sharp.\n\n\"I will go,\" she said.\n\nHe did not stop her. She picked up a bag. He stayed at the stall. He watched her go.\n\nMara passed the gate. The street was wet. She did not look back. Tom stood in the market. He did not follow.",
+   "band": 0.0,
+   "id": "w11",
+   "after": true,
+   "repeat": 1,
+   "seconds": 39.5
+  },
+  {
+   "distance": 3.784,
+   "sure": true,
+   "yours": false,
+   "words": 448,
+   "answer": "Home. The street is quiet. She finds the door unlocked. The key hangs in her coat. She remembers checking it this morning. She remembers the way it stuck. She remembers the way the woman in the hall said she would fix it.\n\nThe hallway is dark. She stands there with her bag in her hand. The coat rack is wrong. A bag is under the table. Her shoes are not where she left them. She does not move.\n\nShe listens. The building breathes. Pipes knock. A floorboard settles above her. The smell of smoke is faint. She thinks of the kitchen. She thinks of the stove. She thinks of the time she left the window open.\n\nShe moves. Her hand finds the light. The switch makes a click. The kitchen is empty. The window is shut. The stove is cold. A chair is pulled away from the table. The table is bare.\n\nShe stands in the doorway. She counts the rooms. The bedroom door is closed. The bathroom door is open. The spare room is dark. She checks the wardrobe. She checks under the bed. Nothing moves.\n\nThe table has a paper. She recognizes the envelope. Her name is on it. The writing is careful. She does not touch it. She looks at the clock. It is past one. She has been gone for a long time.\n\nThe window has a streetlight in it. A fox crosses below. She watches it. It stops under the lamp. It looks up. She looks back. The glass is cold. Her breath marks it.\n\nShe picks up the envelope. Her hand shakes. She does not remember shaking like this. She opens it. The paper is plain. It holds a line of numbers. A time. A street. A name she knows.\n\nShe puts the paper down. She goes to the door. She locks it. She puts the chain on. She leans her back against it. The hallway is still. Her heart is loud. She waits.\n\nShe does not know who left the envelope. She knows the way it was left. She knows the way the door stood open. She remembers the woman with the key. She remembers the man at the office. She remembers the long corridor. She remembers the way her voice failed.\n\nThe clock moves. She stands in the hall. The light makes a small pool. Her shadow lies across the floor. She thinks about calling someone. She does not call. She watches the door.\n\nThe night passes. The dark thins. The first bus moves below. The fox returns. She sits at the table. The paper waits. She folds it once. She puts it in her pocket. She does not sleep.",
+   "band": 0.317,
+   "id": "w20",
+   "after": false,
+   "repeat": 1,
+   "seconds": 39.7
+  },
+  {
+   "distance": 3.936,
+   "sure": true,
+   "yours": false,
+   "words": 472,
+   "answer": "She leaves the station late. The street is empty under the lamps. She walks the way she always walks. Her bag is heavy on her shoulder. The time is past eleven, and the air is cold.\n\nThe road home is long and quiet. She passes the closed shop. She passes the woman with the dog. The dog looks at her. She looks away, and the dog keeps watching her.\n\nHer street comes into view. The house stands at the end. One window is dark. One window is lit. She slows near the gate, where the paint is peeling.\n\nThe front door is open. A little light spills onto the step. She stops. Her hand finds her keys. She does not use them, and the keys bite her palm.\n\nThe step creaks under her shoe. The hallway smells of dust and rain. Her coat hangs where she left it. Her shoes stand by the door, one on top of the other. The small hall feels too still, and the light from the kitchen is too yellow.\n\nShe remembers locking the door. She remembers the key turning twice. She remembers the bolt sliding home. The kitchen door is open. The kettle sits on the counter, full and waiting.\n\nShe moves down the hall. The floorboard near the cupboard gives a long sound. Her heart keeps time with it. She listens for a voice. The house listens back, holding its breath.\n\nThe back window is open. The curtain lifts and falls. The curtain lifts again. She crosses to it and closes it, and the latch clicks with a thin sound.\n\nThe fridge hums. A cup waits by the sink. A spoon lies across it. She touches the cup. It is cold. Nothing else has been moved.\n\nShe checks the bedroom. The bed is made. The window is shut. The chair stands in the corner. Her coat is folded over the back of it. The room has the air of a room left too long.\n\nShe returns to the kitchen. The door still stands open. She pushes it almost shut. A shadow shifts on the wall. She turns quickly. The clock on the shelf ticks once. The clock ticks again.\n\nThe hallway is dark. The front door is still unlocked. She locks it. She puts the chain across. She stands with her back against it. The house settles around her.\n\nShe thinks about the time she left the window open. She thinks about the rain on the sill. She thinks about the way she forgot, again and again, to notice the small things. The cold cup. The open door. The dark house that waits.\n\nShe turns off the kitchen light. The street lamp puts a long square on the floor. She stands inside it. Her shadow bends against the wall. The night is not over yet.",
+   "band": 0.305,
+   "id": "w20",
+   "after": true,
+   "repeat": 1,
+   "seconds": 43.7
+  },
+  {
+   "distance": 2.908,
+   "sure": true,
+   "yours": false,
+   "words": 649,
+   "answer": "The market opens in the way it always does, with crates and wet cardboard and the smell of fish under the lights. She comes for tomatoes and leaves with a paper bag she does not need. She has come here for a long time. She knows the stalls by sound. The man with the radio. The woman who counts change by mouth.\n\nHe sees her first. He stands by the apple table with two coins in his hand. The coins feel warm. He remembers the kitchen, the plates, the thing he said in the doorway. He does not want to be seen. He looks at the apples and sees none of them.\n\nShe sees him then. Her feet stop on the wet ground. For a moment she thinks he is a shape made from memory. Then he turns a little and the line of his shoulders is the line she knows. The market moves around them. Someone pushes a trolley past. A gull takes a piece of bread and goes.\n\nHe puts the coins on the table and walks away. He does not know why. He only knows the air between them has narrowed. He had meant to be calm. He had rehearsed calm in the mirror that morning. It has gone.\n\nShe follows. She does not choose it. Her body chooses it before her mind can make a reason. He is at the fish stall. He is looking at the ice. She stands behind him and waits. The time is too short and too long. She can smell the cold salt and the oil from the fryer.\n\nHe turns. He looks at her. His face has the old careful look. She remembers the way he used that look when he was trying not to lose his temper. She used to call it his closed door. She does not call it that now.\n\nThey stand there. A man asks if they are buying. Both say no. The man goes. The silence comes back.\n\nHe says nothing. There is nothing safe enough to say. The last words between them still lie in the market with them. They are not new. They are only older. They have had time to grow teeth.\n\nShe looks at his hands. They are empty. He used to fill his hands with work. He fixed the shelf. He washed the dishes. He made the window stick shut after the rain. She remembers the way his hands looked on the wood. She remembers the way they did not touch her for months.\n\nHe sees her looking and puts his hands in his pockets. The movement is small. She knows it. It is the movement of a man who wants to hide something he cannot name.\n\nShe could leave. She has left before. She has left a room and then stood in the car park and looked at the steering wheel until the engine cooled. She could do that again. The market is full of exits.\n\nHe does not move. He stands as if the ground has hold of him. He thinks she will go. He hopes she will go. He hopes she will not.\n\nShe takes the tomato from her bag and sets it on the ice at the fish stall. It is a strange thing to do. It is also a true thing. She cannot say the true thing here. She can only move one small object from one place to another.\n\nHe looks at the tomato. Then he looks at her. His face changes in a way that is not forgiveness. It is not peace. It is the first minute after a door is opened.\n\nA woman calls the price of mackerel. The sound is ordinary. They stand inside it. The market goes on around them. Time is there, but it is not the same time as before. It waits. It is enough for now.",
+   "band": 0.413,
+   "id": "w21",
+   "after": false,
+   "repeat": 1,
+   "seconds": 39.6
+  },
+  {
+   "distance": 3.27,
+   "sure": true,
+   "yours": false,
+   "words": 484,
+   "answer": "She sees him first. The market is full of people. The smell of coffee and wet paper rises. She stands by a table of pears. Her hand stops over one. It is a long time since she saw him.\n\nHe is carrying a bag. His coat is the grey one. She remembers the way he turned his collar up. He does not see her. She thinks of the kitchen. The last argument comes back.\n\nThe market moves around them. A woman calls prices. A child drags a toy across the stones. She looks at the pears. She does not move. If she turns, he might think she is afraid.\n\nHe stops at the flowers. She watches his hands. They look steady. She remembers his hands on the table. The way he said enough. She thought then that she could not breathe.\n\nHe buys a bunch of roses. She almost laughs. He never liked roses. He carries them like a thing he has to do. She thinks of the time they were young. The way he put a flower behind her ear.\n\nHe turns then. Their eyes meet. The market goes on. A van reverses. Someone drops a crate. She feels her face become still.\n\nShe has practised this. She has gone through it at night. She has made a voice for herself. It sounds calm. It sounds like a woman who has slept. She is not sure she believes it.\n\nHe comes closer. She stands straight. Her shoes hurt. She had left early to have time. Now there is no time at all. She thinks about the window in her room.\n\nHe stops a few feet away. His face is tired. She sees the new line by his mouth. He looks older. She looks at the roses. She looks at him.\n\nHe opens his mouth. She waits. The words she practised are gone. She thinks about the night he left. She thinks about the door. She thinks about how none of that is useful.\n\nA woman pushes past with a trolley. The sound breaks the air. He shifts his weight. She sees his eyes move to the pears. He looks back at her. He says nothing.\n\nShe looks away. The stall has oranges now. She did not notice them before. She thinks about the time he waited outside her mother's house. The way he stood in the rain.\n\nHe moves his hand. He puts it in his pocket. He does not touch her. She is glad. She is sorry. Both things sit in her chest. They do not mix.\n\nHe nods. It is a small movement. She nods back. He moves past her. She smells soap and cold air. She stands there for a long time.\n\nThe market goes on. The pears remain untouched. A woman asks if she wants one. She shakes her head. She looks down the street. His coat is gone.",
+   "band": 0.367,
+   "id": "w21",
+   "after": true,
+   "repeat": 1,
+   "seconds": 42.2
+  },
+  {
+   "distance": 4.148,
+   "sure": true,
+   "yours": false,
+   "words": 576,
+   "answer": "Agnes came home late, after the last cart had gone up the lane and the dogs in the farm had settled to sleep, and she found the front door standing open, without a lamp burning in the hall or a word to say why it had been left so. She stood in the cold with her hand on the latch and thought, first, that the wind had done it, and then, that Thomas would never have left it so, and that someone had been inside before her.\n\nThe light from the street lay across the floor and found the table bare, where she had left her needle and a folded cloth, and now only a letter rested there, propped against the salt cellar as if it had been meant to be seen at once. She did not touch it; she closed the door with her shoulder and listened to the house settle around her, the clock above the coals ticking as if it had been waiting for an answer it did not expect.\n\nA fire had been lit in the kitchen, though not by Thomas, whose hands were clumsy with matches and whose patience with small flames had never been a thing to praise; the grate had been swept, and the kettle stood warm, and a cup had been set out, and beside it lay a spoon and a folded note. She knew, before she read it, that it had been left by a woman who had been taught to make apology with service, and she thought, without anger, that she had seen that look in her mother’s face, the look of one who has told her own heart too much.\n\nThe letter was from her sister, who had come in the afternoon and had found the house empty and the door unlatched, and had written that she would not stay where she was not wanted, and had left the fire and the cup as if they could make good for the years between them. She read it twice at the table, and then carried it to the window, where the lane was black and the mist had risen from the water, and she thought that there are some apologies that arrive too late to be refused, and some that arrive so late that they cannot be accepted at all.\n\nThomas came home near eleven, with his coat wet at the shoulders and his face grey from the cold, and he stopped when he saw her sitting at the table with the letter in her hand. She said nothing, and he did not ask her to speak, but went to the fire and warmed his hands as if he had found it by chance, and she watched the light move over his knuckles and thought that he had grown old in the months she had not been looking at him.\n\nWhen at last he turned to her, she told him that their sister had been there, and that the door had been left open, and that the letter had been set where anyone would see it, and he sat down heavily, as a man sits when he has expected a blow and has received only a truth. The clock in the hall struck the hour, and the kettle gave a soft sound, and Agnes rose to pour the tea, because it was easier to make tea than to say what had been kept for so long.",
+   "band": 0.289,
+   "id": "w00",
+   "after": false,
+   "repeat": 2,
+   "seconds": 45.7
+  },
+  {
+   "distance": 2.064,
+   "sure": true,
+   "yours": false,
+   "words": 567,
+   "answer": "Marian came home late, along the lane where the hedges leaned and the air smelled of wet grass; the lamp in her hand swung in a small, tired circle, and the light touched the gate, the path, the lower window, and found nothing familiar in them. She had expected the house to be dark, and it was dark, and the door stood open a hand’s width, without a crack, as if it had been opened by someone who meant to be seen.\n\nShe stood there long enough to feel the cold in her shoulders, and she thought of the latch, which she had fastened that morning with her own hand, and of the quiet inside the house, where the table would be bare and the chairs would be waiting for no one. The kitchen light was not on, and yet the hall breathed a little, a soft movement near the stairs, as though someone had been there and had only just left; she told herself that it was the wind, and then she told herself again, in a voice that did not sound like hers.\n\nShe pushed the door with the toe of her boot, and it swung inward without sound, and the smell of the house came out to meet her, damp wool and cold ash and something else, faint and sweet, that she could not name. She had not meant to cry, and she did not, though her eyes filled in the way they did when she was a child and had to listen to adult voices from behind a door.\n\nA letter lay on the table, and she did not touch it; the paper was folded once, and her name was written on it in a hand she knew, though for a moment she could not say whose it was. She sat down, and the chair made its usual complaint, and the lamp threw her shadow against the wall, long and thin, like a person trying to leave the room; she thought that she could wait until morning, and she knew that she could not.\n\nThe clock in the kitchen struck one, and then it struck again, and each stroke came into the room with the patience of a visitor who had nowhere else to go; Marian listened to it, and to the stairs, and to the quiet beyond the stairs. Nothing came down. She picked up the letter, and the paper trembled in her hand, and she saw that it had been written in haste, the words crowded together as if they were trying to escape.\n\nShe read it twice, and the second time the letters blurred, and she had to set it down on the table and look at her own hands as if they belonged to someone else; she thought that she had been afraid for a long time, and that fear had worn grooves in her, the way water wears a stone. The house did not move, and the fire had gone out in the grate, and the light from the lamp made a small, pale island on the cloth, leaving the corners of the room to the dark.\n\nShe rose, and went to the door, and closed it, and turned the key; the sound was ordinary, and yet it seemed to carry through the house like a word told her, and after it there was no breath at all.",
+   "band": 0.582,
+   "id": "w00",
+   "after": true,
+   "repeat": 2,
+   "seconds": 45.6
+  },
+  {
+   "distance": 1.826,
+   "sure": true,
+   "yours": false,
+   "words": 460,
+   "answer": "The market came into the street early, with creaking carts and the smell of wet wool and apples, and Clara, who had told herself she would only buy salt and onions, found herself standing before a table of dried herbs as if some old hand had placed her there. She saw him at once. He was sorting rosemary with his thumb and forefinger, and for a moment she thought the world had made a mistake in bringing them together; she had not seen him since the night he had told her that love was a form of debt, and that he meant to pay it.\n\nThe light came through the market roof in pale slats, and it touched the apples and the brass scales and the back of his neck, and he looked up without seeing her at first; then he did see her, and his hand stopped on the rosemary, and he straightened as if he had been called by name. She had rehearsed a dozen ways to pass him without showing anything, and now she could think of none of them; the market moved around them, women with baskets, boys with eggs, a dog asleep under a crate, and all of it seemed to wait.\n\nHe had aged in a way she had not expected, not in his face but in the care he took with small things, and she remembered how he used to break bread with one hand and scatter crumbs without noticing; she had loved him for that carelessness, and had hated him for it later, when the rooms were cold and the bills came and he could not look at her long enough to know what she was thinking. A letter lay in his coat pocket, folded and opened and folded again, and she knew, without knowing how, that it concerned her; he had always been worse at hiding anything than at saying it.\n\nShe turned away then, and went to the fish stalls, and bought a mackerel she did not need, and paid with hands that were not quite steady; behind her she heard the soft movement of his coming, and then he was beside her, close enough that she could smell the rosemary on his fingers, and close enough that she did not need to look at him to know he was waiting. She thought of the words she had kept since that night, sharp and polished like stones in a pocket, and she found that she did not want to use them; the market noise came back, and the light moved from the table to her hands, and she let him walk with her, without speaking, as if silence were something they had both been given and could not yet spend.",
+   "band": 0.657,
+   "id": "w01",
+   "after": false,
+   "repeat": 2,
+   "seconds": 38.8
+  },
+  {
+   "distance": 2.685,
+   "sure": true,
+   "yours": false,
+   "words": 428,
+   "answer": "She had not meant to go to the market, and yet she came, as if the quarrel had worn a path in her feet. The rain had stopped, but the air held wet, and the light lay flat on the wet stones and the baskets of chard and the hands of the women who counted their pennies. She moved between the stalls without looking, and still she saw him at once, standing by a heap of apples with a coin in his hand, as though he had been waiting for the world to arrange this meeting and had been surprised when it did.\n\nHe looked older, or she looked less; she thought it might be the same thing. They had not spoken since the night she told him that some wounds are kept clean only by distance, and he had gone without taking his coat, which she had told herself was a small thing, and which had grown in her mind into a monument of his cruelty. The market went on around them; a woman lifted a bundle of herbs, a boy chased a dog between the legs of the crowd, and the sound of haggling rose and fell like water over stones.\n\nHe saw her then, and he did not turn away, and that was worse than if he had. She thought of all the words she had rehearsed, and found them useless, soft and hard at once, and she knew that none of them would tell him what she had needed him to understand. He came toward her, and she held her basket tight in her hand, and the handle bit into her palm; she had wanted to be calm, and she had wanted to be unkind, and now she wanted only that he should stop walking before she did something foolish.\n\nHe stopped a little short of her, and looked at her, and then at the ground, and then at the apples he had not bought. She thought he would speak, and he did not; the light moved along the wet wood of the stall, and she saw that his face was tired, and that he had not slept, and that the quarrel had kept him as it kept her. She lifted her chin, and he reached into his coat and laid a small paper parcel on the edge of the stall, between them, without touching her; she thought of the letter he had not sent, and of the apology he had not made, and of the long road that lay before them either way.",
+   "band": 0.447,
+   "id": "w01",
+   "after": true,
+   "repeat": 2,
+   "seconds": 35.2
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 252,
+   "answer": "Dan. Kath stood by the gate. He looked at her. The truck idled.\n\nHe killed the engine. Mud clung to the tyres. He thought about the marks. He did not speak.\n\nYour door was open. She said. He looked past her. The hall light was on. He saw the mud.\n\nHe opened the door. It swung without sound. He stood there. Kath watched him.\n\nDid you lock it. He said. She shook her head. They both looked at the hall. Nobody answered.\n\nHe stepped inside. The floor was cold. A coat hung wrong. He thought about the yard.\n\nI left it shut. Kath said. He looked at her. Her face was pale. He believed her.\n\nHe went to the kitchen. The kettle was dry. A chair sat by the table. He looked at the marks.\n\nSomeone came in. She said. He did not answer. He checked the back door. It was locked.\n\nHe went upstairs. The bedroom was neat. The window was shut. He stood by the bed.\n\nNothing gone. He called. Kath came up. She looked at the wardrobe. It was empty.\n\nHe thought about the crate. He thought about Lee. The tyre marks were wide. They were not his.\n\nWho has keys. He said. Kath sat on the bed. She looked at her hands. She said nothing.\n\nHe went back down. The gate was open. He shut it and locked it. He stood in the yard.\n\nStay here. He said. Kath nodded. He watched the dark. The truck sat cold.",
+   "band": 0.0,
+   "id": "w10",
+   "after": false,
+   "repeat": 2,
+   "seconds": 36.1
+  },
+  {
+   "distance": 1.303,
+   "sure": true,
+   "yours": false,
+   "words": 510,
+   "answer": "Dan came home late. His truck turned onto the street. The road was wet. He saw the porch light on. He did not remember leaving it on.\n\nHe parked by the kerb. The gate was shut. He looked at the front door. It stood a little open. The light inside moved across the wall.\n\n\"Kath,\" he said.\n\nNo answer came. He took his keys. He did not use them. He thought about the latch. It stuck in winter.\n\nHe crossed the path. Mud marked his boots. He stopped at the door. He pushed it with his hand. It swung inward without a sound.\n\nHe went in. The hall was warm. His coat hung from the hook. Kath's bag was not there. He looked at the kitchen. The kettle was off. A cup sat on the table. It was full.\n\n\"Kath,\" he said again.\n\nSilence held the rooms. He heard the fridge hum. He checked the back door. It was locked. The window catch was fastened. He thought about the front latch. It had not broken.\n\nHe went into the living room. The chair was pushed from the wall. A book lay open on the floor. Dan stood over it. He did not pick it up. He did not want to know.\n\nHe saw the marks. They were small and dark. They ran from the table to the rug. He looked at them for a long time. He did not bend down.\n\nHe went to the window. The street was empty. His truck sat under the light. The gate was shut. Nobody stood on the pavement.\n\nHe thought about calling. He did not pick up the phone. He looked at the marks again. He looked at the open door. He closed it and locked it.\n\nHe sat on the stairs. He watched the hall. The light moved. It came from the kitchen. He thought about the cup. It was full. It was warm.\n\nThe clock on the wall said ten. Dan sat and watched the door. He heard a car turn in. It slowed. It stopped.\n\n\"Dan,\" Kath said through the glass.\n\nHe did not move at once. He looked at the marks. He looked at the window. Then he stood up.\n\n\"Kath,\" he said.\n\nShe came in with her coat wet. She looked at his face. She looked at the floor. She did not ask what was wrong.\n\n\"You locked it,\" she said.\n\n\"It was open.\"\n\nShe put her bag down. She looked at the cup. She did not drink from it. She put it in the sink and poured water on it.\n\n\"I left it locked,\" she said.\n\nDan looked at the door. The lock was whole. He looked at the marks. He did not say what he had thought.\n\nKath sat at the table. She put her hands flat on the wood. She looked at him.\n\n\"Who came?\" she said.\n\nDan did not answer. He looked at the hall. The light moved again. It was only the streetlight. He sat down across from her. He watched the door.",
+   "band": 0.921,
+   "id": "w10",
+   "after": true,
+   "repeat": 2,
+   "seconds": 39.4
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 239,
+   "answer": "\"Didn't expect you.\"\n\nDan looked at her. She looked at the oranges. The market was busy. A boy ran past with a crate.\n\nHe had not seen her since the yard. The mud had been on his boots. He thought about the gate. He thought about the truck.\n\n\"You came alone?\" she said.\n\nHe nodded. A woman weighed tomatoes. The scales clicked.\n\nShe had a coat too thin for the cold. Her hands were red. He wanted to look away. He did not.\n\n\"I didn't mean it,\" he said.\n\nShe looked at him for a long time. A van stopped at the gate. Its tyres were muddy.\n\n\"You did mean it,\" she said.\n\nHe had no answer. The market noise went on. A dog barked.\n\nShe picked up an apple. She put it down. He watched the apple. He watched her hand.\n\n\"Are we still there?\" she said.\n\nHe did not know. He sat on a low wall. She stood by the stall.\n\nThe sun moved behind a cloud. The cold came back. He thought about the shed. He thought about the marks.\n\n\"I can leave,\" he said.\n\nShe turned. Her face was not soft. \"That's all you offer.\"\n\nHe looked at the mud on her boots. It was the yard's mud. He said nothing. She paid for the apple.\n\nShe bit into it. She walked off. He sat there a long time. The market went on without him.",
+   "band": 0.0,
+   "id": "w11",
+   "after": false,
+   "repeat": 2,
+   "seconds": 38.2
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 396,
+   "answer": "The market was wet. Mara stood by a crate of apples. She watched a man lift a sack from a van.\n\n\"Hello.\"\n\nShe turned. Ben stood behind her. He held a bag of bread. His coat was old. It had been raining.\n\n\"You are here,\" she said.\n\n\"I live nearby.\"\n\nShe looked away. He did not move. A woman called from a fish stall. The voice was flat.\n\n\"You did not write,\" she said.\n\n\"You did not call.\"\n\nShe had not wanted him to see her. She had wanted to be in a city. She had wanted to be far from the yard. He had wanted her to stay.\n\nThey stood. They did not speak. A boy ran past with an orange. He dropped it. It rolled to Ben's boot.\n\nHe looked at it. He did not pick it up.\n\n\"Are you well?\" he said.\n\n\"Yes.\"\n\nShe was not. Her hands were in her pockets. She had left her gloves at home. The wind came off the road. It moved the plastic sheet over the apples.\n\n\"I heard you sold the truck,\" she said.\n\n\"I did.\"\n\n\"Did you get enough?\"\n\n\"Enough.\"\n\nHe put the bread in his pocket. He rubbed his thumb over the bag. It was a habit. She remembered it. She had hated it. She had liked it.\n\nThe man from the van looked at them. He did not ask anything. He had seen people meet and part. He moved a crate. It scraped the ground.\n\n\"Will you eat?\" he said.\n\n\"No.\"\n\n\"I can wait.\"\n\n\"You can.\"\n\nShe looked at the apples. They were red. Some had brown marks. She picked one. She put it in her bag.\n\nHe watched her. His face was tired. He had a line of mud on his boot. It was the same mud from the old yard. She knew it. She did not say anything.\n\n\"I am sorry,\" he said.\n\nShe looked at him. The market moved around them. A woman counted coins. A child cried. A dog sat by a shoe stall.\n\n\"For what?\" she said.\n\n\"For all of it.\"\n\nShe thought about the gate. She thought about the night he left. She thought about the phone that did not ring.\n\n\"It is late,\" she said.\n\n\"Yes.\"\n\nShe walked away. He did not follow. She heard his boots in the mud. They stopped. Then they did not.",
+   "band": 0.0,
+   "id": "w11",
+   "after": true,
+   "repeat": 2,
+   "seconds": 39.7
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 378,
+   "answer": "She comes home late. The street is empty. The windows of the houses are dark. She walks the long way past the closed shop. Her shoes make a small sound on the wet pavement.\n\nAt the end of the street she stops. Her building stands with its front door open. A thin line of light falls out. She remembers locking it. She remembers the key in her coat.\n\nThe woman stands on the step. She does not move. The light from the doorway is warm. The house behind it is not her house. She thinks of the time she left the window open.\n\nShe steps inside. The hall lamp is off. The door to the flat is open. The coat hook holds her coat. Her bag is not on it.\n\nShe listens. The fridge hums. A room beyond gives off light. She moves toward it. Her hand finds the wall.\n\nThe door is open. The kitchen light is on. The table is bare. Her cup sits in the sink. The water in it is still.\n\nShe turns around. The bedroom door is closed. She pushes it with her shoulder. The bed is made. The window is shut.\n\nShe checks the bathroom. She checks the small room. Nothing is moved. Nothing is gone. The place keeps its shape.\n\nThen she sees the note. It lies under a glass. She does not touch it. She reads it from the door. The words are small.\n\nIt is her handwriting. The note says she is sorry. The note says she went out. The note says she will be back. She does not remember writing it.\n\nShe stands in the doorway. The clock in the hall strikes twelve. The light from the kitchen hums. She looks at the door. She looks at the window.\n\nShe remembers the long way home. She remembers the shop window. She remembers a woman in the street. The woman stood too still. She thinks of the time she heard footsteps.\n\nShe goes back to the note. Her hand shakes a little. She lifts the glass. The paper is dry. The ink is old.\n\nShe puts the note in her pocket. She closes the window. She locks the door. She stands in the hall. The house waits with her.",
+   "band": 0.0,
+   "id": "w20",
+   "after": false,
+   "repeat": 2,
+   "seconds": 36.4
+  },
+  {
+   "distance": null,
+   "sure": false,
+   "yours": false,
+   "words": 359,
+   "answer": "She comes home late. The street is quiet. Her key is in her pocket. She feels it there. She stops at the door.\n\nThe door is not locked. It stands open an inch. The light inside is off. She thinks about the hallway. She thinks about the stairs.\n\nShe does not go in. She stands on the step. Her coat is thin. The cold finds the gap at her neck. She looks at the window above the door. It is dark.\n\nShe remembers the time she left it open. It was morning. She was tired. The bag was by the door. She had checked it twice. She had stood there a long time before leaving.\n\nShe pushes the door with one finger. It moves. The hinge makes no sound. She hates that sound. She listens for the building. The building is quiet.\n\nShe steps inside. The hall is dark. Her shoes make a soft mark on the floor. She does not switch the light on. She stands by the table. Her hand finds the back of a chair. She waits.\n\nThe coat is not on the hook. The chair is not pulled out. The window in the front room is open a little. The curtain moves. She remembers the latch is broken. She remembers leaving it shut.\n\nShe goes to the kitchen. The kettle is dry. The cup is clean. She thinks about the time she came home and found the cup clean. She had been gone four days. She had left it in the sink.\n\nShe goes back to the door. She closes it. She locks it. She turns the bolt. The lock is stiff. It sticks. It gives. She leans on the door. Her breath is long and slow.\n\nShe looks at the hall. Nothing has moved. Nothing has moved, and that is the way it is. She thinks about sleep. She thinks about the window. She thinks about the latch. She thinks about the time before the latch broke.\n\nShe sits on the bottom stair. The wood is cold. She does not go up. She watches the door. She watches the dark. She waits for morning.",
+   "band": 0.0,
+   "id": "w20",
+   "after": true,
+   "repeat": 2,
+   "seconds": 38.5
+  },
+  {
+   "distance": 3.414,
+   "sure": true,
+   "yours": false,
+   "words": 416,
+   "answer": "The market opens early. She comes for tomatoes and forgets the time. The stalls are wet. The light is grey. She stands by the fruit and remembers.\n\nHe is at the fish stall. She sees him first. He stands with a paper bag in his hand. His coat is thin. She looks away and then looks back.\n\nHe turns and finds her eyes. The market goes on around them. A woman calls out a price. A child cries near the bread. The noise is ordinary and strange.\n\nHe nods. She nods back. The way he nods is careful. The way she nods is worse. Time slows down for her.\n\nShe wants him to leave. She wants him to stay. The argument comes back in pieces. The kitchen. The raised voice. The way he turned his face away.\n\nHe steps closer. She stays where she is. He stops a little too far away. He looks at the apples. She looks at the window of the butcher shop.\n\nThe glass is smeared. There is a long silence. It is not a peaceful silence. It is the kind of silence that has weight. She feels it in her throat.\n\nHe says nothing. She says nothing. The quarrel is still there. It sits between them like a box on the ground. She remembers the words she used.\n\nHe remembers them too. She can see it in his face. The lines around his mouth are deep. His hands stay at his sides. She thinks about the way he used to hold her bag.\n\nA woman pushes past with a trolley. The moment breaks. He shifts his weight. She touches her sleeve. He looks at her then.\n\nHis face is open and afraid. She feels something move in her. It is not forgiveness. It is not love. It is the memory of both.\n\nHe reaches into his pocket and puts something on the fruit crate. A key. Her key. He has carried it for a long time. She looks at the key.\n\nShe looks at him. The market noise comes back. The light shifts on the wet stones. She takes the key. Her fingers touch the wood.\n\nHis fingers pull away. She walks to the bus stop. He stands by the fish. She does not look back. She knows he watches her.\n\nShe keeps the key in her palm. The metal is warm. The way it fits her hand is wrong. The way it fits her hand is right. She walks on.",
+   "band": 0.352,
+   "id": "w21",
+   "after": false,
+   "repeat": 2,
+   "seconds": 43.8
+  },
+  {
+   "distance": 3.635,
+   "sure": true,
+   "yours": false,
+   "words": 471,
+   "answer": "He sees her at the fish stall. She wears the green coat. He stops. The crowd moves around him. A woman calls for change.\n\nHe thinks of this meeting. He does not think it happens here. The market smells of ice. The crates stand in wet rows. She looks at the fish.\n\nHe could go. The way is open. The way is not open. He remembers the kitchen. The cup on the floor.\n\nShe turns. Her face changes. She comes closer. She does not smile. He stands by the fish. The ice slips under his shoe.\n\nShe reaches the apples. She stands beside him. The distance is small. It is a long way. He remembers the last time.\n\nHe remembers the way she spoke. He remembers his own silence. He has remembered her face. He has remembered the kitchen. The market noise returns.\n\nA man lifts a crate. The oranges are bright. She looks at them. He looks at her hands. Her nails are short.\n\nHe wants to ask if she is cold. He does not ask. The time passes. It is a small time. It is a long time.\n\nThe fish seller waits. He wipes his hands. He looks from one to the other. He knows this look. He has seen it before.\n\nShe picks up an apple. She turns it. She puts it down. She picks up another. She puts it down again.\n\nHe watches the way she does it. She is deciding. She is not deciding. He thinks she leaves. He thinks she stays.\n\nHe thinks he speaks. His mouth is dry. The market sounds go on. A child cries near bread. The sound is far. It is near.\n\nShe looks at him. He looks at her. The market window is high. It is grey with rain. Light falls on her shoulder.\n\nShe moves to the exit. He moves with her. They stand at the edge. The rain is thin. It makes the ground dark.\n\nShe looks at the street. He looks at the street. He remembers the shut door. He remembers the step. He remembers not knocking.\n\nShe takes a breath. She looks at her bag. She looks at him. He waits. The crowd passes.\n\nA woman passes with a basket. A man passes with a dog. The dog stops at her shoe. She bends down. The dog sniffs.\n\nShe stands up. He does not touch her. He does not ask her to stay. He knows she is not ready. He knows he is not ready.\n\nThe market goes on. The fish melt. The apples roll in their crate. She turns to go. He steps back.\n\nShe goes. He watches the way she goes. The green coat is lost. He stands by the apples. The market is loud.\n\nThe market is empty. He waits a little longer.",
+   "band": 0.33,
+   "id": "w21",
+   "after": true,
+   "repeat": 2,
+   "seconds": 46.1
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 18:46"
+}

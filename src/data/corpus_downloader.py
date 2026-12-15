@@ -1,7 +1,8 @@
 """Coordinator: download a corpus, run its adapter, log passages to
 the unified learning database as ``corpus`` rows.
 
-Downloads are explicit user actions in the Training Studio. We never
+Downloads are explicit user actions in Dataset Curation (the Training
+Studio until decision 38). We never
 auto-download. License checking happens before the network call —
 entries that aren't on the safelist are rejected unless the user has
 already attested to permission via the registry's ``user-attested``
@@ -168,6 +169,11 @@ def ingest(entry: CorpusEntry, *,
 
     db = db or get_rephrase_database()
     CORPUS_DIR.mkdir(parents=True, exist_ok=True)
+
+    # ── DVC, git, buckets, rows files (decision 38) ─────────
+    from src.data import dataset_sources
+    if entry.format in dataset_sources.FORMATS:
+        return _ingest_source(entry, db, force=force, progress=progress, log=log)
 
     # ── HuggingFace dataset path ────────────────────────────
     if entry.format == "hf_dataset":
@@ -449,3 +455,51 @@ def ingest(entry: CorpusEntry, *,
         passages_logged=n_logged,
         db_path=db.db_path,
     )
+
+
+def _ingest_source(entry: CorpusEntry, db: RephraseDatabase, *, force: bool,
+                   progress, log) -> IngestResult:
+    """A ``dataset_sources`` entry: fetch it, read its rows and texts,
+    log them as one collection (``corpus_id=``), routed by purpose the
+    way a Hugging Face dataset is."""
+    from src.data import dataset_sources
+    try:
+        local = dataset_sources.fetch(entry.format, entry.url, CORPUS_DIR / entry.id,
+                                      force=force, log=log, on_progress=progress)
+        found = dataset_sources.read(local)      # a set is taken whole: no row cap
+    except dataset_sources.SourceError as e:
+        raise RuntimeError(str(e))
+    for why in found.skipped:
+        log(f"  skipped {why}")
+    pairs = list(found.pairs)
+    for _label, text in found.texts:
+        pairs.extend(dataset_sources.text_pairs(text))
+    log(f"  found {len(found.pairs)} row pair(s) and {len(found.texts)} text(s)")
+    notes = (f"corpus_id={entry.id} license={entry.license} "
+             f"author={entry.author or 'local'} source={entry.format}:{entry.url} "
+             f"purpose={entry.purpose} medium={entry.medium}")
+    genre = ",".join(entry.tags[:3])
+    purpose = (entry.purpose or "").lower()
+    progress(0, len(pairs), "writing pairs to DB")
+    n = 0
+    for prompt, completion in pairs:
+        common = dict(prompt=prompt, completion=completion, notes=notes, genre=genre)
+        if purpose == "plot":
+            db.log_plot(**common)
+        elif purpose == "character":
+            db.log_character(character_name=entry.author, **common)
+        elif purpose == "worldbuilding":
+            db.log_worldbuilding(**common)
+        else:
+            db.log_corpus_pair(title=entry.name, character_name=entry.author, **common)
+        n += 1
+        if n % 200 == 0:
+            progress(n, len(pairs), "writing pairs to DB")
+    progress(n, len(pairs), "writing pairs to DB")
+    log(f"  logged {n} corpus pairs to learning DB")
+    size = 0
+    if local.is_file():
+        size = local.stat().st_size
+    return IngestResult(entry=entry, bytes_downloaded=size,
+                        passages_found=len(pairs), passages_logged=n,
+                        db_path=db.db_path)

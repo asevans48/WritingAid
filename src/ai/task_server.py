@@ -566,6 +566,7 @@ class TaskServerClient(LLMClient):
                                       conversation_history=conversation_history,
                                       continue_if_truncated=continue_if_truncated,
                                       max_continuations=max_continuations)
+        from src.ai.sampling import capture as _capture; _capture.new_call()   # T.1: nothing while not recording
         extra = {}
         if continue_if_truncated:
             extra = {"continue_if_truncated": True, "max_continuations": max_continuations}
@@ -794,12 +795,13 @@ class TaskServerClient(LLMClient):
             extra = THINKING_OFF if thinking_off else None
             data = None
             sampling = getattr(self, "sampling", None)      # A.40: only when a way sets it
-            if sampling:
+            from src.ai.sampling import capture as _capture; _logp = _capture.request_extra(temperature)   # T.1: logprobs only while recording
+            if sampling or _logp:
                 try:
                     data = model_server.chat_data(at, model, messages, api_key=key,
                                                   max_tokens=allowance, temperature=temperature,
                                                   timeout=limit,
-                                                  extra=dict(extra or {}, **sampling))
+                                                  extra=dict(extra or {}, **(sampling or {}), **_logp))
                 except model_server.ServerError as e:
                     if e.kind != "bad":
                         raise
@@ -818,6 +820,7 @@ class TaskServerClient(LLMClient):
                 data = model_server.chat_data(at, model, messages, api_key=key,
                                               max_tokens=allowance, temperature=temperature,
                                               timeout=limit)
+        _capture.note_reply(data)                           # T.1: nothing while not recording
         if isinstance(data, dict) and data.get("truncated") is True:
             # L.7: the server cut the prompt and said so only in its figures:
             # what it read is the most this model takes.

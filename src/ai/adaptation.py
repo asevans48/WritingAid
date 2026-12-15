@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, List, Optional, Sequence, Tuple
 
@@ -458,17 +458,30 @@ def form_line(project: Any, scope: Optional[str], first: bool) -> str:
     return text.format(first=ARTICLE_FIRST if first else "")
 
 
+def limit_of(compact: bool) -> int:
+    """The characters of a source scene one request is given (before X.9
+    the scene was cut there; since X.9 a longer scene is adapted in pieces
+    of at most this, :func:`scene_pieces`)."""
+    return 2500 if compact else 9000
+
+
 def build_prompt(project: Any, scope: Optional[str], brief: SceneBrief, index: int,
-                 total: int, words: int, voice: str = "", compact: bool = False) -> str:
+                 total: int, words: int, voice: str = "", compact: bool = False,
+                 piece: Tuple[int, int] = (1, 1)) -> str:
     """The request for one section: the source scene, the form, the
-    length, the voice, and the rule to keep every fact."""
+    length, the voice, and the rule to keep every fact. ``piece``: (k, n)
+    when the scene is adapted in n pieces (X.9), this the k-th."""
     source_kind = pk.label(kind_at(project, _chapter(project, brief.source_id)[0]))
     to_kind = pk.label(kind_at(project, scope))
-    limit = 2500 if compact else 9000
+    limit = limit_of(compact)
     text = brief.text if len(brief.text) <= limit else (
         brief.text[:limit].rsplit(" ", 1)[0] + " …")
-    parts = [f"Adapt this scene of a {source_kind} into part of a {to_kind} "
-             f"{part_word(project, scope)}: section {index} of {total}.",
+    lead = (f"Adapt this scene of a {source_kind} into part of a {to_kind} "
+            f"{part_word(project, scope)}: section {index} of {total}.")
+    if piece[1] > 1:
+        lead += (f" The scene is long, so it comes in {piece[1]} pieces: this is piece "
+                 f"{piece[0]}; adapt this piece only, going on from the one before.")
+    parts = [lead,
              "THE FORM: " + form_line(project, scope, index == 1),
              f"THE SOURCE ({brief.heading.split(':')[0]}):\n{text}"]
     if brief.people:
@@ -555,23 +568,68 @@ def draft(llm: Any, project: Any, scope: Optional[str], chapter_ids: Sequence[st
             break
         if task is not None and hasattr(task, "report"):
             task.report(f"Section {i} of {len(briefs)}…")
-        prompt = build_prompt(project, scope, b, i, len(briefs), words, voice_text, compact)
-        try:
-            reply = sp.generate(llm, prompt, min(3000, max(300, words * 2)), system=SYSTEM)
-        except Exception:
-            if not out:
-                raise
+        # X.9 (B6): a scene too long for one request is adapted in pieces and
+        # joined, never cut and silently dropped
+        pieces = scene_pieces(llm, project, scope, b, i, len(briefs), words, voice_text,
+                              compact)
+        texts: List[str] = []
+        missing: List[str] = []
+        for k, (piece, piece_words) in enumerate(pieces, 1):
+            one = replace(b, text=piece)
+            prompt = build_prompt(project, scope, one, i, len(briefs), piece_words, voice_text,
+                                  compact, piece=(k, len(pieces)))
+            try:
+                reply = sp.generate(llm, prompt, min(3000, max(300, piece_words * 2)),
+                                    system=SYSTEM)
+            except Exception:
+                if not out and not texts:
+                    raise
+                reply = ""
+            text, gone = parse_reply(reply)
+            if not text.strip():
+                if not out and not texts:
+                    raise RuntimeError("the model's reply was empty")
+                if texts:
+                    missing.append(f"the rest of scene {b.scene} of “{b.source_title}” (the "
+                                   f"model gave nothing for piece {k} of {len(pieces)})")
+                break
+            texts.append(text.strip())
+            missing += gone
+        if not texts:
             break
-        text, missing = parse_reply(reply)
-        if not text.strip():
-            if not out:
-                raise RuntimeError("the model's reply was empty")
-            break
-        sec = Section(index=i, heading=b.heading, text=text, not_placed=missing)
+        sec = Section(index=i, heading=b.heading, text="\n\n".join(texts), not_placed=missing)
         out.append(sec)
         if send is not None:
             send(sec)
     return out
+
+
+def scene_pieces(llm: Any, project: Any, scope: Optional[str], brief: SceneBrief, index: int,
+                 total: int, words: int, voice: str = "", compact: bool = False
+                 ) -> List[Tuple[str, int]]:
+    """X.9: the scene's text in pieces one request each can take whole, and
+    each piece's share of the words wanted: one piece, the scene as it is,
+    when it fits (the request then reads as before). A piece is at most
+    :func:`limit_of` characters and fits what the model's window leaves
+    after the instructions and the reply."""
+    from src.ai import context_budget as cb, request_budget as rb
+    text = brief.text
+    limit = limit_of(compact)
+    reply = min(3000, max(300, words * 2))
+    room = rb.plan(llm, "adaptation", rb.Reply(tokens=reply)).room if llm is not None else 0
+    fixed = cb.count_messages(llm, build_prompt(project, scope, replace(brief, text=""), index,
+                                                total, words, voice, compact), SYSTEM)
+    can = max(cb.SPLIT_LEAST, room - fixed) if room else 0
+    if len(text) <= limit and (not can or cb.count(llm, text) <= can):
+        return [(text, words)]
+    size = min(can or limit, int(limit / 3.2))           # tokens: within the characters too
+    chunks = cb.pieces(text, max(cb.SPLIT_LEAST // 2, size), llm)
+    chunks = [c for c in chunks if c.strip()] or [text]
+    while any(len(c) > limit for c in chunks) and size > cb.SPLIT_LEAST // 2:
+        size = int(size * 0.8)
+        chunks = [c for c in cb.pieces(text, size, llm) if c.strip()]
+    total_chars = sum(len(c) for c in chunks) or 1
+    return [(c, max(40, round(words * len(c) / total_chars))) for c in chunks]
 
 
 def joined(project: Any, scope: Optional[str], sections: Sequence[Section]) -> str:

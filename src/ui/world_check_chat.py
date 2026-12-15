@@ -201,9 +201,9 @@ def _start_model(mw: Any, project: Any, chapters: List[Any], llm: Any) -> None:
             if job["stop"]:
                 break
             try:
-                reply = llm.generate_text(wc.prompt(item), wc.SYSTEM, max_tokens=400,
-                                          temperature=0.2) or ""
-                f = wc.read_reply(item, reply, name)
+                f, read = wc.ask(llm, item, name)                 # X.3: sized; unread said
+                if not read:
+                    job["unread"] = job.get("unread", 0) + 1
                 if f is not None and f.key not in marks:
                     job["found"].append(f)
             except Exception as e:
@@ -235,6 +235,11 @@ def _start_model(mw: Any, project: Any, chapters: List[Any], llm: Any) -> None:
                    f"{n} conflict{'s' if n != 1 else ''}" + (", shown above." if n else "."))
             if errs:
                 end += f" {len(errs)} request(s) did not answer."
+            unread = job.get("unread", 0)
+            if unread:
+                end += (f" {unread} answer{'s' if unread != 1 else ''} could not be read, so "
+                        f"{'those records were' if unread != 1 else 'that record was'} not "
+                        "checked (not taken as agreeing).")
             _say(mw, end)
     timer.timeout.connect(tick)
     timer.start(300)

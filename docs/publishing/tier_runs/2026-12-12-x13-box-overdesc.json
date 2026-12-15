@@ -1,0 +1,288 @@
+{
+ "part": "overdesc",
+ "switches": [
+  "overdesc_temp"
+ ],
+ "size": "standard",
+ "before": [
+  4.0,
+  4.0,
+  4.0
+ ],
+ "after": [
+  4.0,
+  4.0,
+  5.0
+ ],
+ "noise": 0.0,
+ "falls": [],
+ "verdict": "no worse",
+ "rows": [
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 2,
+   "reply": "",
+   "id": "adverbs-that-carry-meaning",
+   "after": false,
+   "repeat": 0,
+   "seconds": 41.0
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 2,
+   "reply": "",
+   "id": "adverbs-that-carry-meaning",
+   "after": true,
+   "repeat": 0,
+   "seconds": 40.6
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "intensifiers-in-narration",
+   "after": false,
+   "repeat": 0,
+   "seconds": 39.6
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "intensifiers-in-narration",
+   "after": true,
+   "repeat": 0,
+   "seconds": 43.6
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 1,
+   "reply": "",
+   "id": "clumsy-long-sentence",
+   "after": false,
+   "repeat": 0,
+   "seconds": 39.0
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 1,
+   "reply": "",
+   "id": "clumsy-long-sentence",
+   "after": true,
+   "repeat": 0,
+   "seconds": 34.7
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "overly-descriptive",
+   "after": false,
+   "repeat": 0,
+   "seconds": 37.2
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "overly-descriptive",
+   "after": true,
+   "repeat": 0,
+   "seconds": 40.1
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 2,
+   "reply": "",
+   "id": "adverbs-that-carry-meaning",
+   "after": false,
+   "repeat": 1,
+   "seconds": 39.9
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 2,
+   "reply": "",
+   "id": "adverbs-that-carry-meaning",
+   "after": true,
+   "repeat": 1,
+   "seconds": 38.0
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "intensifiers-in-narration",
+   "after": false,
+   "repeat": 1,
+   "seconds": 42.5
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "intensifiers-in-narration",
+   "after": true,
+   "repeat": 1,
+   "seconds": 32.2
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 1,
+   "reply": "",
+   "id": "clumsy-long-sentence",
+   "after": false,
+   "repeat": 1,
+   "seconds": 32.8
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 1,
+   "reply": "",
+   "id": "clumsy-long-sentence",
+   "after": true,
+   "repeat": 1,
+   "seconds": 36.8
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "overly-descriptive",
+   "after": false,
+   "repeat": 1,
+   "seconds": 25.9
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "overly-descriptive",
+   "after": true,
+   "repeat": 1,
+   "seconds": 25.1
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 2,
+   "reply": "",
+   "id": "adverbs-that-carry-meaning",
+   "after": false,
+   "repeat": 2,
+   "seconds": 41.9
+  },
+  {
+   "format": true,
+   "rules": 1,
+   "score": 1,
+   "wrong": 1,
+   "reply": "",
+   "id": "adverbs-that-carry-meaning",
+   "after": true,
+   "repeat": 2,
+   "seconds": 39.5
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "intensifiers-in-narration",
+   "after": false,
+   "repeat": 2,
+   "seconds": 42.2
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "intensifiers-in-narration",
+   "after": true,
+   "repeat": 2,
+   "seconds": 40.4
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 1,
+   "reply": "",
+   "id": "clumsy-long-sentence",
+   "after": false,
+   "repeat": 2,
+   "seconds": 29.3
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "wrong": 1,
+   "reply": "",
+   "id": "clumsy-long-sentence",
+   "after": true,
+   "repeat": 2,
+   "seconds": 40.6
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "overly-descriptive",
+   "after": false,
+   "repeat": 2,
+   "seconds": 40.4
+  },
+  {
+   "format": true,
+   "rules": 2,
+   "score": 2,
+   "wrong": 0,
+   "reply": "",
+   "id": "overly-descriptive",
+   "after": true,
+   "repeat": 2,
+   "seconds": 41.8
+  }
+ ],
+ "model": "critic",
+ "when": "2026-12-12 15:03"
+}

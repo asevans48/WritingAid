@@ -1,13 +1,14 @@
-"""Five top-level tabs instead of ten, and one way to put a screen in its
-own window (piece D.4, settled decisions 10 and 11).
+"""Grouped top-level tabs, and one way to put a screen in its own window
+(piece D.4, settled decisions 10 and 11; two lines since decision 37).
 
-The ten screens are grouped:
+The ten screens are grouped, on two lines (``screen_lines``):
 
-    Write    · Write
-    Story    · Plot, Characters, World
-    Revise   · Critique, Prose Profile, Attributions
-    Publish  · Publishing
-    Studio   · Visuals, Video Studio
+    the subproject's:  Write · Plot · Revise (Critique, Attributions)
+                       · Publish · Studio (Video Studio)
+    the project's:     Characters · World · Prose Profile · Visuals
+
+(D.4 to 11 Dec: Write · Story (Plot, Characters, World) · Revise (Critique,
+Prose Profile, Attributions) · Publish · Studio (Visuals, Video Studio).)
 
 A group with one screen shows no inner tab bar, so Write and Publish look as
 they did. Screens keep their names inside their group, and each group
@@ -60,13 +61,22 @@ OLD_TABS: Tuple[Tuple[str, str], ...] = (
     ("publishing", "agent_manager"),
 )
 
-# The five groups (decision 11): (key, label, screens in order).
+# The groups: (key, label, screens in order). Decision 11 made five; the
+# writer's request of 11 Dec (decision 37) put them on two lines: the open
+# subproject's first (the main window's tab bar), then the project's, which
+# ``screen_lines`` shows on a line of their own above. The Story group is
+# gone as a group (Plot, Characters and World each have a tab); Prose
+# Profile left Revise and Visuals left Studio for the project's line.
 GROUPS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
     ("write", "✍️ Write", ("write",)),
-    ("story", "📖 Story", ("plot", "characters", "world")),
-    ("revise", "📊 Revise", ("critique", "prose_profile", "attributions")),
+    ("plot", "📖 Plot", ("plot",)),
+    ("revise", "📊 Revise", ("critique", "attributions")),
     ("publish", "📧 Publish", ("publishing",)),
-    ("studio", "🎬 Studio", ("visuals", "video_studio")),
+    ("studio", "🎬 Studio", ("video_studio",)),
+    ("characters", "👥 Characters", ("characters",)),
+    ("world", "🌍 World", ("world",)),
+    ("prose_profile", "🎯 Prose Profile", ("prose_profile",)),
+    ("visuals", "🎨 Visuals", ("visuals",)),
 )
 
 # Written by the retired Main tabs switch (D.4); left in place, unread (D.11).
@@ -226,7 +236,7 @@ class Groups:
     # ── Building ─────────────────────────────────────────────────────
 
     def build(self) -> None:
-        """Lay the tabs out as the five groups."""
+        """Lay the tabs out as the groups."""
         self._building = True
         blocked = self.tabs.blockSignals(True)
         try:

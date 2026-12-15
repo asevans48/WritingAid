@@ -340,7 +340,7 @@ def model_prompt(project: Any, text: str, promises: List[dict], compact: bool = 
             + (f"THE LAST {hr.ENDING_SECONDS} SECONDS:\n{ending}\n\n" if ending else "")
             + (f"THE STORY'S PROMISES (from the writer's plan):\n{listed}\n\n" if listed else "")
             + "Answer exactly these three lines, nothing else:\n"
-            f"HOOK: YES or NO — <would a {who} keep going after the first 30 seconds, and "
+            f"HOOK: YES or NO — <would a {who} keep going after the first {hr.OPENING_SECONDS} seconds, and "
             "why? under 20 words>\n"
             f"PROMISE: <what the opening promises the {who}, under 15 words, or NONE>\n"
             "KEPT: YES, PARTLY or NO — <does the ending keep that promise? under 20 words>")

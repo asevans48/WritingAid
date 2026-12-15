@@ -14,7 +14,7 @@ without an explicit user click in the UI.
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
+from dataclasses import asdict, fields
 from pathlib import Path
 from typing import List
 
@@ -36,22 +36,36 @@ def _load_user_entries() -> List[CorpusEntry]:
     out: List[CorpusEntry] = []
     for item in raw if isinstance(raw, list) else []:
         try:
-            out.append(CorpusEntry(
-                id=item.get("id", ""),
-                name=item.get("name", ""),
-                description=item.get("description", ""),
-                url=item.get("url", ""),
-                license=item.get("license", "user-attested"),
-                license_url=item.get("license_url", ""),
-                format=item.get("format", "txt"),
-                author=item.get("author", ""),
-                tags=list(item.get("tags", []) or []),
-                size_hint_kb=int(item.get("size_hint_kb", 0)),
-                source_page=item.get("source_page", ""),
-            ))
+            out.append(_entry_from(item))
         except Exception:
             continue
     return out
+
+
+def _entry_from(item: dict) -> CorpusEntry:
+    """One saved entry. Every field ``_save_user_entries`` writes is read
+    back (decision 38: before, purpose, medium and the hf_* settings were
+    dropped on reading, so a custom Hugging Face entry lost its split and
+    columns); a field the file lacks keeps its default."""
+    known = {f.name: f for f in fields(CorpusEntry)}
+    kw = {}
+    for name, f in known.items():
+        if name not in item:
+            continue
+        value = item[name]
+        if f.type in ("int", int):
+            value = int(value or 0)
+        elif name == "tags":
+            value = list(value or [])
+        elif f.type in ("str", str):
+            value = "" if value is None else str(value)
+        kw[name] = value
+    kw.setdefault("id", "")
+    kw.setdefault("name", "")
+    kw.setdefault("description", "")
+    kw.setdefault("url", "")
+    kw.setdefault("license", "user-attested")
+    return CorpusEntry(**kw)
 
 
 def _save_user_entries(entries: List[CorpusEntry]) -> bool:

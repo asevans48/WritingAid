@@ -262,10 +262,13 @@ class _ThesaurusPipelineWorker(QThread):
             "the emotional beat of the scene, and this world."
         )
 
+        from src.ai import chat_parts   # X.11: the reply by its 5-8 items, 1,500 when it fits
         response = self.llm.generate_text(
             prompt="\n\n".join(prompt_parts),
             system_prompt=system_prompt,
-            max_tokens=1500, temperature=0.8,
+            max_tokens=chat_parts.held_reply(self.llm, chat_parts.WORLD_WORD_REPLY, 1500,
+                                              "\n\n".join(prompt_parts), system_prompt),
+            temperature=0.8,
             task_type="world_word"
         )
 
@@ -547,6 +550,9 @@ class WorldWordDialog(QDialog):
 
     def _get_rag_worldbuilding(self) -> str:
         """Use the RAG system to retrieve relevant worldbuilding context."""
+        from src.ai import retrieval
+        if not retrieval.OLD_WAY:
+            return self._found_worldbuilding()
         try:
             from src.ai.enhanced_rag import EnhancedRAGSystem
             from src.ai.semantic_search import SearchMethod
@@ -567,6 +573,23 @@ class WorldWordDialog(QDialog):
                 method=SearchMethod.HYBRID
             )
             return context if context else ""
+        except Exception:
+            return ""
+
+    def _found_worldbuilding(self) -> str:
+        """X.4: the word, the rest of its sentence, the project's one index;
+        never its own chapter, nothing later in the story."""
+        try:
+            from src.ai import retrieval
+            q = retrieval.build("world_word", selection=self.selected_text,
+                                around=(self.surrounding_before or "", self.surrounding_after or ""),
+                                project=self.project)
+            cid = getattr(self.chapter, "id", "") if self.chapter is not None else ""
+            from src.ai.retrieval.sites import room_for   # X.11: its room from the budget
+            return retrieval.find(self.project, "world_word", q,
+                                  room_tokens=room_for("world_word", getattr(self, "llm", None)),
+                                  have=retrieval.Have.of(chapter_ids=[cid]),
+                                  upto=cid or None).text()
         except Exception:
             return ""
 

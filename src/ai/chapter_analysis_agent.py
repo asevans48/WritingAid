@@ -292,6 +292,8 @@ For each issue you find:
         Returns:
             PromiseCheckResult with violations and inconsistencies
         """
+        from src.ai import promise_fit   # X.10: the chapter whole when it fits, fitted when not
+        from src.ai import check_prompts   # X.13: no code comment, no emoji (P7)
         # Format promises for the prompt
         promises_text = self._format_promises(promises)
         characters_text = self._format_characters(characters)
@@ -308,7 +310,7 @@ CHARACTER PROFILES:
 
 CHAPTER TO ANALYZE: {chapter_title}
 ---
-{chapter_content[:6000]}  # Truncate if too long
+{promise_fit.chapter(chapter_content)}{check_prompts.promise_comment()}
 ---
 
 Analyze this chapter for:
@@ -342,14 +344,7 @@ If no issues are found in a category, explicitly state "No issues found."
 """
 
         llm = llm_override if llm_override is not None else self.llm
-        response = llm.generate_text(
-            prompt,
-            self.PROMISE_CHECK_SYSTEM,
-            max_tokens=2000,
-            temperature=0.3
-        )
-
-        return self._parse_check_result(response, chapter_title)
+        return promise_fit.check(self, llm, prompt, chapter_title, chapter_content, characters_text, characters, plot_outline, previous_chapters_summary)   # X.10
 
     def _format_promises(self, promises: List[Dict[str, Any]]) -> str:
         """Format promises for the prompt."""
@@ -357,15 +352,10 @@ If no issues are found in a category, explicitly state "No issues found."
             return "No explicit promises defined."
 
         lines = []
-        type_labels = {
-            "tone": "🎭 TONE",
-            "plot": "📖 PLOT",
-            "genre": "📚 GENRE",
-            "character": "👤 CHARACTER"
-        }
+        from src.ai import check_prompts; type_labels, other = check_prompts.promise_labels()   # X.13: words, not emoji (P7)
 
         for p in promises:
-            label = type_labels.get(p.get("promise_type", ""), "📝")
+            label = type_labels.get(p.get("promise_type", ""), other)
             lines.append(f"{label}: {p.get('title', 'Untitled')}")
             if p.get("description"):
                 lines.append(f"   {p.get('description')}")
@@ -1056,9 +1046,9 @@ class _BaseAnalyzer:
         # save the real (prompt, narrative) pair for training.
         section.prompt = prompt
         section.system_prompt = system_prompt = with_standards(system_prompt, self.compact)
-        section.narrative = self._generate(llm, prompt, system_prompt,
-                                           self.max_tokens)
-        self._record_call("Full report", "report", system_prompt, prompt,
+        from src.ai import check_prompts; section.prompt, section.system_prompt = prompt, system_prompt = check_prompts.report(self, prompt, system_prompt)   # X.13: the anchor rule once (P4); the kind's words
+        from src.ai import report_room; section.narrative = report_room.narrate(self, llm, prompt, system_prompt)   # X.3: the reply its words need (B1)
+        self._record_call("Full report", "report", system_prompt, section.prompt,   # X.10: as sent
                           section.narrative)
 
     def _generate(self, llm, prompt: str, system_prompt: str,
@@ -1096,13 +1086,7 @@ class _BaseAnalyzer:
 
     def _excerpt(self, text: str, words: int = 2500) -> str:
         """Chapter excerpt sized for the model's context window."""
-        limit = min(words, 1200) if self.compact else words
-        from src.ai import context_plan; limit = context_plan.excerpt_words(getattr(self, "_llm", None), limit)   # A.7: the whole chapter on large and frontier
-        tokens = text.split()
-        clipped = " ".join(tokens[:limit])
-        if len(tokens) > limit:
-            clipped += f"\n[… excerpt ends; chapter continues for {len(tokens) - limit} more words]"
-        return clipped
+        from src.ai import report_fit; return report_fit.excerpt(self, text, words)   # X.10: the whole chapter; fitted with the request, said when cut
 
     def _post_process(self, section: ReportSection) -> None:
         """Hook run after the narrative arrives (e.g. parse tagged lines)."""
@@ -1211,15 +1195,7 @@ class _BaseAnalyzer:
         if surround_block:
             parts.append(surround_block)
 
-        ms_cap, rag_cap = (500, 800) if self.compact else (1200, 1500)
-        if manuscript_context:
-            parts.append(
-                "MANUSCRIPT CONTEXT:\n" + _truncate(manuscript_context, ms_cap))
-        if rag_context:
-            parts.append(
-                "RELEVANT BACKGROUND (from RAG):\n"
-                + _truncate(rag_context, rag_cap))
-        return "\n\n".join(parts)
+        from src.ai import report_fit; return report_fit.context_block(self, parts, manuscript_context, rag_context)   # X.10: as parts (B17)
 
     def _format_plot_anchor_block(self, chapter_index: int) -> str:
         """Render dramatic-arc context: where this chapter sits in
@@ -2884,6 +2860,7 @@ class _CanonAnalyzerMixin:
         if self.compact:
             prompts = self._narrate_focused(text, section, llm)
             section.prompt = "\n\n---\n\n".join(prompts)
+            from src.ai import report_fit; section.narrative = report_fit.append(section.narrative, report_fit.COMPACT_LINE)   # X.10: said
             self._focused_done = True
             return
         super()._narrate(text, section, genre, manuscript_context,
@@ -3968,45 +3945,4 @@ class CritiqueOrchestrator:
 
     def _build_overall_summary(self, report: CritiqueReport) -> str:
         """LLM-narrative rollup across all analyzed chapters."""
-        chapter_blocks = []
-        for c in report.chapters[:8]:  # cap to keep prompt bounded
-            sec_lines = []
-            for s in c.sections:
-                summary = (s.summary or "").strip()
-                if summary:
-                    sec_lines.append(
-                        f"  - [{s.report_type.value}] {summary}")
-                for issue in (s.major_issues or [])[:2]:
-                    sec_lines.append(f"      ! {_truncate(issue, 160)}")
-            chapter_blocks.append(
-                f"Chapter: {c.chapter_title} ({c.word_count:,} words)\n"
-                + ("\n".join(sec_lines) if sec_lines else "  (no sections)"))
-        body = "\n\n".join(chapter_blocks)
-        prompt = f"""
-A multi-chapter critique was run with these per-section summaries.
-Genre profile: {report.genre.name} — {report.genre.notes}
-
-{body}
-
-Write a single overall summary (3-5 short paragraphs) that:
-- Names the manuscript-level pattern across these chapters.
-- Calls out cross-chapter strengths.
-- Flags cross-chapter risks (recurring weaknesses, drift).
-- Recommends a prioritized revision pass.
-Be specific; do not generalize beyond the data above.
-""".strip()
-        system = ("You are a senior developmental editor producing a "
-                  "manuscript-level rollup of per-chapter critiques.")
-        self._overall_prompt, self._overall_system = prompt, system
-        try:
-            summary = self.primary_llm.generate_text(
-                prompt,
-                system,
-                max_tokens=900,
-                temperature=0.3 if is_local_llm(self.primary_llm) else 0.5,
-            ).strip()
-            if summary.startswith("Error generating text:"):
-                raise RuntimeError(summary[len("Error generating text:"):].strip())
-            return summary
-        except Exception as e:
-            return f"(overall summary unavailable: {e})"
+        from src.ai import report_fit; return report_fit.overall(self, report)   # X.10: every chapter, fitted

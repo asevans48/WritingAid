@@ -83,6 +83,7 @@ class Review:
     cleared: List[Flag] = field(default_factory=list)   # scan hits the model judged fine
     used_ai: bool = False
     error: str = ""                                     # why the model wasn't used
+    note: str = ""            # X.10: what the model read, when not all of it
 
 
 # ── Cues ─────────────────────────────────────────────────────────────
@@ -607,16 +608,21 @@ def review_passage(llm: Any, ctx: Any, voice: Any = None, *,
     flags = [by_index[i] for i in sorted(by_index)]
     numbers = {k: i + 1 for k, i in enumerate(sorted(by_index))}
     say("Looking for overly descriptive statements…")
+    from src.ai import overdesc_fit
+    sent = overdesc_fit.passage(llm, ctx, build_passage_prompt(ctx, sentences, flags, numbers,
+                                                               compact=compact),
+                                sentences, max(len(flags), 3), SYSTEM_PROMPT)
     try:
-        raw = llm.generate_text(build_passage_prompt(ctx, sentences, flags, numbers,
-                                                     compact=compact),
-                                SYSTEM_PROMPT, max_tokens=1400, temperature=0.7)
-        judgements = parse_judgements(raw)
+        from src.ai import check_prompts   # X.13 (P10): 0.3, as the chapter's; the kind's words
+        asked = overdesc_fit.ask(llm, sent, check_prompts.say(None, SYSTEM_PROMPT),
+                                 check_prompts.overdesc_temperature())
+        judgements = parse_judgements(overdesc_fit.whole_blocks(asked.text, asked.cut))
     except Exception as e:
         print(f"[overdescription] model review failed: {e}")
-        return Review(scanned, error=str(e))
+        return Review(scanned, error=str(e), note=sent.note)
+    note = overdesc_fit.note_of(sent, asked.cut, asked.max_tokens)
     if not judgements:
-        return Review(scanned, error="the model's reply couldn't be read")
+        return Review(scanned, error="the model's reply couldn't be read", note=note)
     shown, cleared = _merge(by_index, judgements, spans, passage)
     names = list(getattr(ctx, "known_names", []) or [])
     notes = ctx.notes_text() if hasattr(ctx, "notes_text") else ""
@@ -624,7 +630,7 @@ def review_passage(llm: Any, ctx: Any, voice: Any = None, *,
         _check_expansions(f, voice=voice, known_names=names,
                           before=getattr(ctx, "before", "") + passage[:f.start],
                           after=passage[f.end:] + getattr(ctx, "after", ""), notes=notes)
-    return Review(shown, cleared, used_ai=True)
+    return Review(shown, cleared, used_ai=True, note=note)
 
 
 def expand_more(llm: Any, ctx: Any, flag: Flag, voice: Any = None, note: str = "") -> List[Expansion]:
@@ -682,23 +688,28 @@ def review_chapter(text: str, llm: Any = None, voice: Any = None, *,
     sentences = [text[s:e] for s, e in spans]
     voice_text = voice.to_critique_prompt() if voice is not None and hasattr(
         voice, "to_critique_prompt") else ""
-    excerpt = "" if compact else text[:12000]
+    from src.ai import overdesc_fit
+    excerpt = overdesc_fit.excerpt(text, compact)
     if not judged and not excerpt:
         return Review([], used_ai=True)
+    sent = overdesc_fit.chapter(llm, build_chapter_prompt(
+        sentences, [i + 1 for i in sorted(judged)], voice_text, excerpt), excerpt,
+        len(judged) + (3 if excerpt else 0), SYSTEM_PROMPT)
     try:
-        raw = llm.generate_text(build_chapter_prompt(sentences, [i + 1 for i in sorted(judged)],
-                                                     voice_text, excerpt),
-                                SYSTEM_PROMPT, max_tokens=1200, temperature=0.3)
-        judgements = parse_judgements(raw)
+        from src.ai.chat_short import say as _kind   # X.13: the kind's words
+        asked = overdesc_fit.ask(llm, sent, _kind(None, SYSTEM_PROMPT), 0.3)
+        judgements = parse_judgements(overdesc_fit.whole_blocks(asked.text, asked.cut))
     except Exception as e:
         print(f"[overdescription] chapter review failed: {e}")
-        return Review(_strongest(scanned, limit), error=str(e))
+        return Review(_strongest(scanned, limit), error=str(e), note=sent.note)
+    note = overdesc_fit.note_of(sent, asked.cut, asked.max_tokens)
     if not judgements:
-        return Review(_strongest(scanned, limit), error="the model's reply couldn't be read")
+        return Review(_strongest(scanned, limit), error="the model's reply couldn't be read",
+                      note=note)
     shown, cleared = _merge(judged, judgements, spans, text)
     rest = [f for i, f in by_index.items() if i not in set(top)]
     ordered = sorted(shown, key=lambda f: (f.verdict != "over", -f.score)) + _strongest(rest, limit)
-    return Review(ordered[:limit], cleared, used_ai=True)
+    return Review(ordered[:limit], cleared, used_ai=True, note=note)
 
 
 def _strongest(flags: Sequence[Flag], limit: int) -> List[Flag]:

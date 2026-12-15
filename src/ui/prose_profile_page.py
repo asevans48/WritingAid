@@ -369,7 +369,7 @@ class Page(QObject):
             "Your whole manuscript</td></tr>" + "".join(rows) + "</table>"
             f"<p style='color:{_c('text-soft')}'>Your own voice is the book you have written: "
             "a chapter far from it is worth a look. A named author is compared only from their "
-            "text in the Training Studio's library (not yet offered here).</p>"))
+            "text in Dataset Curation's library (not yet offered here).</p>"))
         self._refit(self.voice_card_body)
 
 
@@ -396,7 +396,7 @@ def build(widget: Any, header: Any, description: Any) -> Optional[Page]:
     try:
         from src.ui import ui_parts
         from src.ui.revise_look import _columns, heading
-        heading(header, description, crumb="Revise / Prose Profile")
+        heading(header, description, crumb="Project / Prose Profile")
         page = Page(widget)
         widget.page = page
         layout = widget.content_layout

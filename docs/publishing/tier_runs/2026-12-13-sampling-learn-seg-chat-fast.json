@@ -1,0 +1,555 @@
+{
+ "run": "seg-chat-fast",
+ "family": "chat",
+ "engine": "box",
+ "model": "fast",
+ "episodes": 3000,
+ "train_episodes": 2227,
+ "eval_episodes": 773,
+ "train_moves": 13149,
+ "eval_moves": 4475,
+ "kappa": 1.0,
+ "fqi": {
+  "iterations": 46,
+  "sigma2": 0.01,
+  "gamma": 0.97,
+  "n_min": 20
+ },
+ "offline": {
+  "episodes": 773,
+  "prompts": 24,
+  "steps": 5248,
+  "fqe": {
+   "reward": {
+    "policy": {
+     "value": 1.194046419072893,
+     "low": 1.15082071890593,
+     "high": 1.230479906664564
+    },
+    "held": {
+     "value": 1.2011942021900746,
+     "low": 1.157763975249973,
+     "high": 1.2383706948981703
+    },
+    "today": {
+     "value": 1.1518648080519658,
+     "low": 1.0921339910067984,
+     "high": 1.2010592291909088
+    },
+    "policy-held": {
+     "value": -0.007147783117181561,
+     "low": -0.019018585568722303,
+     "high": 0.0022005900775045996
+    },
+    "policy-today": {
+     "value": 0.04218161102092721,
+     "low": -0.01039878988406281,
+     "high": 0.10337933397947152
+    }
+   },
+   "shielded": {
+    "policy": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "held": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "today": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "policy-held": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "policy-today": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "moves": {
+    "policy": {
+     "value": 0.3174547527878053,
+     "low": 0.16617217955545815,
+     "high": 0.47407570492042284
+    },
+    "held": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "today": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "policy-held": {
+     "value": 0.3174547527878053,
+     "low": 0.16617217955545815,
+     "high": 0.47407570492042284
+    },
+    "policy-today": {
+     "value": 0.3174547527878053,
+     "low": 0.16617217955545815,
+     "high": 0.47407570492042284
+    }
+   },
+   "reversals": {
+    "policy": {
+     "value": 0.24201324193129076,
+     "low": 0.0775138509042877,
+     "high": 0.3917297914248318
+    },
+    "held": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "today": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "policy-held": {
+     "value": 0.24201324193129076,
+     "low": 0.0775138509042877,
+     "high": 0.3917297914248318
+    },
+    "policy-today": {
+     "value": 0.24201324193129076,
+     "low": 0.0775138509042877,
+     "high": 0.3917297914248318
+    }
+   },
+   "steps": {
+    "policy": {
+     "value": 6.4794578022522,
+     "low": 5.729147945789902,
+     "high": 7.421133758860699
+    },
+    "held": {
+     "value": 6.445420808278501,
+     "low": 5.715220106961043,
+     "high": 7.382234302662226
+    },
+    "today": {
+     "value": 8.007418759336522,
+     "low": 6.802503653576641,
+     "high": 9.138509112501492
+    },
+    "policy-held": {
+     "value": 0.034036993973698415,
+     "low": -0.16909061804854714,
+     "high": 0.23576560536451344
+    },
+    "policy-today": {
+     "value": -1.5279609570843222,
+     "low": -2.805804896286006,
+     "high": -0.4466035264195758
+    }
+   }
+  },
+  "pdwis": {
+   "reward": {
+    "policy": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    }
+   },
+   "shielded": {
+    "policy": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    }
+   },
+   "moves": {
+    "policy": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    }
+   },
+   "reversals": {
+    "policy": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    }
+   },
+   "steps": {
+    "policy": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-held": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    },
+    "policy-today": {
+     "value": NaN,
+     "low": NaN,
+     "high": NaN
+    }
+   }
+  }
+ },
+ "gate": {
+  "beats_held": false,
+  "reversals_ok": true,
+  "shield_ok": true,
+  "reward_vs_held": {
+   "value": -0.007147783117181561,
+   "low": -0.019018585568722303,
+   "high": 0.0022005900775045996
+  },
+  "reversals": 0.24201324193129076,
+  "shield_policy": 0.0,
+  "shield_today": 0.0,
+  "passed": false
+ },
+ "pdwis_ess": {
+  "policy": 0.0,
+  "held": 0.0,
+  "today": 0.0
+ },
+ "parts": {
+  "check:answered": {
+   "policy": 0.9991187726636316,
+   "held": 0.9991733747917995,
+   "today": 0.9898678187454525
+  },
+  "check:finished": {
+   "policy": 0.9991187726636316,
+   "held": 0.9991733747917995,
+   "today": 0.9898678187454525
+  },
+  "check:house_rules": {
+   "policy": 0.9991187726636316,
+   "held": 0.9991733747917995,
+   "today": 0.9898678187454525
+  },
+  "check:prose": {
+   "policy": 0.9991187726636316,
+   "held": 0.9991733747917995,
+   "today": 0.9898678187454525
+  },
+  "check:stock": {
+   "policy": 0.9228572330396816,
+   "held": 0.9127756756034837,
+   "today": 0.842524715931537
+  },
+  "part:finished": {
+   "policy": 0.09991252603867565,
+   "held": 0.09991886278070217,
+   "today": 0.09898078205322858
+  },
+  "part:hard_failure": {
+   "policy": 0.0,
+   "held": 0.0,
+   "today": 0.0
+  },
+  "part:latency": {
+   "policy": -0.003240294833367365,
+   "held": -0.0030887499006057952,
+   "today": 0.00045979811872849565
+  },
+  "part:length_band": {
+   "policy": 0.13323400117686224,
+   "held": 0.14311097077358437,
+   "today": 0.09692811816594712
+  },
+  "part:moves": {
+   "policy": -0.0063487817903509925,
+   "held": -5.411179807662821e-05,
+   "today": -8.872034770222581e-05
+  },
+  "part:potential": {
+   "policy": -0.001274037160291024,
+   "held": -0.008202991309709196,
+   "today": 0.0004560159360173703
+  },
+  "part:reversals": {
+   "policy": -0.012099891204202568,
+   "held": -0.01238411490041915,
+   "today": -0.005268268287781668
+  },
+  "part:shield": {
+   "policy": 0.0,
+   "held": 0.0,
+   "today": 0.0
+  },
+  "part:verifier": {
+   "policy": 0.9838664647388615,
+   "held": 0.9818938105898167,
+   "today": 0.960399437854247
+  },
+  "score": {
+   "policy": 0.9838664647388615,
+   "held": 0.9818938105898167,
+   "today": 0.960399437854247
+  }
+ },
+ "policy_moves": {
+  "held_states": 4335,
+  "states": 4475,
+  "by_setting": {
+   "temperature:down": 140
+  },
+  "moving_states_by_kappa": {
+   "0.0": 641,
+   "0.5": 370,
+   "1.0": 140,
+   "2.0": 0,
+   "4.0": 0
+  }
+ },
+ "additivity": {
+  "additive": 0.1830352078688147,
+  "pairs": 0.18314297245454367,
+  "additive-pairs": {
+   "value": -0.0001077645857289678,
+   "low": -0.00030593894581894867,
+   "high": 5.801282708705945e-05
+  },
+  "adds_up": true
+ },
+ "kappa0": {
+  "reward": {
+   "policy": {
+    "value": 1.1864548453664452,
+    "low": 1.142016537410601,
+    "high": 1.2191588749182471
+   },
+   "held": {
+    "value": 1.2011942021900746,
+    "low": 1.1592511461809092,
+    "high": 1.231940459797459
+   },
+   "today": {
+    "value": 1.1518648080519658,
+    "low": 1.1005592281549574,
+    "high": 1.200835348874455
+   },
+   "policy-held": {
+    "value": -0.014739356823629368,
+    "low": -0.033473885150093835,
+    "high": -0.0013070077791538489
+   }
+  },
+  "shielded": {
+   "policy": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "held": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "today": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "policy-held": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "moves": {
+   "policy": {
+    "value": 0.7462645399556393,
+    "low": 0.4512818854633698,
+    "high": 1.0320141652400097
+   },
+   "held": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "today": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "policy-held": {
+    "value": 0.7462645399556393,
+    "low": 0.4512818854633698,
+    "high": 1.0320141652400097
+   }
+  },
+  "reversals": {
+   "policy": {
+    "value": 0.20682622166686457,
+    "low": 0.037639331553669886,
+    "high": 0.349292750104626
+   },
+   "held": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "today": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "policy-held": {
+    "value": 0.20682622166686457,
+    "low": 0.037639331553669886,
+    "high": 0.349292750104626
+   }
+  }
+ },
+ "iql": {
+  "run": true,
+  "seeds": {
+   "0": {
+    "iql_minus_linear": {
+     "value": -0.11756436090596467,
+     "low": -0.13665084932962196,
+     "high": -0.08918477356655426
+    },
+    "losses": {
+     "v": 0.0007331509841606021,
+     "q": 0.0026657478883862495,
+     "pi": 1.4927754402160645
+    }
+   },
+   "1": {
+    "iql_minus_linear": {
+     "value": -0.12863292123113856,
+     "low": -0.149280650109217,
+     "high": -0.09960613563289426
+    },
+    "losses": {
+     "v": 0.0007341648451983929,
+     "q": 0.002440737560391426,
+     "pi": 1.6038761138916016
+    }
+   },
+   "2": {
+    "iql_minus_linear": {
+     "value": -0.12326080667979289,
+     "low": -0.14299438549026594,
+     "high": -0.09553900166781387
+    },
+    "losses": {
+     "v": 0.0006968218949623406,
+     "q": 0.0029817605391144753,
+     "pi": 1.6289194822311401
+    }
+   }
+  },
+  "steps_in_data": 13149,
+  "threshold": 30000,
+  "better_on_all_seeds": false,
+  "kept": false
+ },
+ "seq_version": 1,
+ "kept": "linear",
+ "when": "2026-12-13 22:26"
+}

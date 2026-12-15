@@ -471,13 +471,13 @@ def delete_custom_model(model_id: str) -> bool:
 
 
 # ── Training base models ─────────────────────────────────────
-# PyTorch-format instruct bases the Training Studio fine-tunes against
+# PyTorch-format instruct bases a model is fine-tuned against
 # via HuggingFace Trainer + PEFT (LoRA). Same families as the running
 # catalog — Gemma 2/3/4, Qwen 2.5/3, Llama 3.2, Phi-3/4 — but always
 # in the original PyTorch repo so AutoModelForCausalLM can load them.
 # (MLX-format ids in MLX_MODELS aren't usable here; they're inference-
 # only.) The user picks which entries are visible via the
-# BaseModelManagerDialog — anything they can't run is one click away.
+# BaseModelManagerDialog (the Hub's 👁 Hidden models…).
 TRAINING_BASE_MODELS: List[LocalModelInfo] = [
     # ── Tiny / fastest training loop ──
     LocalModelInfo(
@@ -668,8 +668,7 @@ def get_training_base_models() -> List[LocalModelInfo]:
 def get_included_training_base_models() -> List[LocalModelInfo]:
     """Training catalog filtered by the user's exclusion list.
 
-    Used by the Training Studio's base-model picker and the Model
-    Builder Agent. Falls back to the full catalog when the config
+    Used by the Model Builder Agent (Dataset Curation's recipes). Falls back to the full catalog when the config
     layer is unreachable — better to show too much than to silently
     empty the picker.
     """
@@ -1116,10 +1115,12 @@ class BaseModelManagerDialog(QDialog):
     """Toggle which built-in *training* base models are available.
 
     Sources from ``TRAINING_BASE_MODELS`` (not the running catalog) —
-    these are the small, fine-tunable bases the Training Studio offers.
-    Persists via CreativeOS ``excluded_base_models``; the Model Builder
-    Agent reads the same list, so anything hidden here won't be
-    recommended either.
+    the small, fine-tunable bases. Persists via CreativeOS
+    ``excluded_base_models``, the list the Local Models Hub's 🗑 Delete…
+    adds a built-in model to; the Model Builder Agent reads the same
+    list, so anything hidden here won't be recommended either. Opened
+    from the Hub's 👁 Hidden models… (decision 38: it was a Training
+    Studio button, and it is the one way to bring a hidden model back).
 
     Emits ``changed()`` when the user saves so callers can refresh
     dependent pickers.
@@ -1129,7 +1130,7 @@ class BaseModelManagerDialog(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Manage Built-in Training Models")
+        self.setWindowTitle("Manage Built-in Models")
         self.setMinimumSize(560, 520)
 
         try:
@@ -1142,12 +1143,9 @@ class BaseModelManagerDialog(QDialog):
 
         layout = QVBoxLayout(self)
         intro = QLabel(
-            "Tick the built-in base models you want available in the "
-            "Model Training Studio. Unchecked models disappear from the "
-            "Step 2 picker and from the Model Builder Agent's "
-            "recommendations. You can always type a custom HuggingFace "
-            "id directly in Step 2 to use something that's not on this "
-            "list.")
+            "Tick the built-in base models you want available. Unchecked "
+            "models are hidden from the Local Models Hub and from the "
+            "recipes' recommendations. Tick one to bring it back.")
         intro.setWordWrap(True)
         intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
         layout.addWidget(intro)
@@ -1170,6 +1168,19 @@ class BaseModelManagerDialog(QDialog):
                 f"Best for: {model.best_for}\n"
                 f"{model.description}")
             cb.setProperty("model_id", model.model_id)
+            self._checkboxes.append(cb)
+            body_layout.addWidget(cb)
+        # A model hidden from the Hub that is not a training base (an
+        # MLX or PyTorch inference model) is listed too, unticked, so
+        # every hidden model can be brought back here.
+        listed = {cb.property("model_id") for cb in self._checkboxes}
+        others = {m.model_id: m for m in list(MLX_MODELS) + list(PYTORCH_MODELS)}
+        for mid in sorted(excluded - listed):
+            info = others.get(mid)
+            cb = QCheckBox(info.display_name if info else mid)
+            cb.setChecked(False)
+            cb.setToolTip(mid)
+            cb.setProperty("model_id", mid)
             self._checkboxes.append(cb)
             body_layout.addWidget(cb)
         body_layout.addStretch()
@@ -1207,7 +1218,7 @@ class BaseModelManagerDialog(QDialog):
             QMessageBox.warning(
                 self, "Nothing selected",
                 "Pick at least one built-in model — otherwise the "
-                "Training Studio's picker would be empty.")
+                "recipes would have nothing to recommend.")
             return
         excluded = [cb.property("model_id")
                     for cb in self._checkboxes if not cb.isChecked()]

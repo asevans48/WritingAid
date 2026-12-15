@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-11",
+ "model": "critic",
+ "tier": "mid",
+ "most": 4,
+ "notes": [
+  {
+   "note": "The boy's arrival is told in summary: we are told he is cheerful and sad instead of seeing him dance and shiver.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 5.9,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "What do you want Ransome’s arrival to do in this scene—break David’s confrontation with his uncle, foreshadow the Queensferry, or something else?",
+     "ready": false,
+     "critique": "The note holds: Ransome’s introduction is currently told as a summary of contradictory feelings, which blunts the moment’s unease and makes the boy feel like a plot device rather than a living interruption. Showing him on the step would sharpen the scene without contradicting David’s voice or the established plot."
+    },
+    {
+     "turn": 1,
+     "seconds": 3.1,
+     "read": true,
+     "reply": "Why does it matter how he arrives? The chapter is about the uncle.",
+     "meant": "open",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "Writer says chapter is about the uncle and questions why Ransome's arrival matters; note not decided.",
+     "question": "If the chapter is about the uncle, what does Ransome's arrival do for that confrontation: interrupt it, expose the uncle, or move David toward the Queensferry?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 3.3,
+     "read": true,
+     "reply": "Fine. Show him on the doorstep, lying to David from the first line.",
+     "meant": "taken",
+     "state": "taken",
+     "fix": "",
+     "push_back": "",
+     "settled": "Writer accepts showing Ransome on the doorstep and having him lie from the first line.",
+     "question": "If Ransome lies from the first line, what is he lying about, and how does David’s pride make him believe it?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "A stock phrase ('a wave of dread washed over me') and 'suddenly', both on the project's do-not-write list; and dread does not fit a lad who is reasoning himself into going.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.5,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "If you cut the dread, what is the feeling that actually moves David to accept the Queensferry plan—pride, calculation, fear of his uncle, or something else?",
+     "ready": false,
+     "critique": "The note holds: the cliché and 'suddenly' are off-voice, and the dread undercuts David’s reasoning. The proposed cut seems right, but it may lose the emotional turn that makes him go."
+    },
+    {
+     "turn": 1,
+     "seconds": 3.9,
+     "read": true,
+     "reply": "No. The dread washing over him is how David talks; I want that phrase kept.",
+     "meant": "refused",
+     "state": "refused",
+     "fix": "",
+     "push_back": "You are right that David is dramatic, but 'a wave of dread washed over me' is a modern cliché, not Lowland Scots, and it tells us dread instead of letting his reasoning show it. If you keep dread, can you make it David's dread rather than a stock phrase?",
+     "settled": "Writer wants to keep the dread phrase and says it is David's voice.",
+     "question": "If the dread is David's voice, what would dread look like in his own plain, proud, reasoning terms rather than the stock phrase?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 2.2,
+     "read": true,
+     "reply": "No, keep it as it is.",
+     "meant": "refused",
+     "state": "refused",
+     "fix": "",
+     "push_back": "",
+     "settled": "Writer refuses the proposed cut and wants the phrase kept as is.",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "Two sentences slip into the present tense in a chapter told in the past.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.3,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "Do you want this passage to feel like a remembered walk, or are you using the present tense to make the June setting intrude on the moment?",
+     "ready": false,
+     "critique": "The note holds: the present-tense slip breaks the established retrospective first-person voice. It does not seem to serve character or world, and past tense would preserve the scene’s meaning."
+    },
+    {
+     "turn": 1,
+     "seconds": 4.9,
+     "read": true,
+     "reply": "Rather than putting them back, make the whole paragraph present on purpose, as a memory that will not stay in the past.",
+     "meant": "reshaped",
+     "state": "reshaped",
+     "fix": "Rewrite the paragraph deliberately in the present tense, making the tense shift a conscious effect rather than an accidental slip.",
+     "push_back": "",
+     "settled": "Writer rejects the proposed past-tense fix and wants the whole paragraph in present tense on purpose.",
+     "question": "If the present tense is deliberate, what is it supposed to make the reader feel about this walk: that David is reliving it too vividly, that the June beauty is mocking their misery, or something else?",
+     "ready": false,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "David is seventeen on his character page; here he is fourteen.",
+   "weight": "major",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.2,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "Does the age matter to what David is doing here—his pity, his anger, his sense of being a child among adults—or is it just a stray detail that can be cut?",
+     "ready": false,
+     "critique": "The note holds: the character page says seventeen, and the passage says fourteen. That is a factual mismatch, not a voice or plot problem."
+    },
+    {
+     "turn": 1,
+     "seconds": 2.4,
+     "read": true,
+     "reply": "I will sort his age out myself when I redo his page.",
+     "meant": "left",
+     "state": "left",
+     "fix": "",
+     "push_back": "",
+     "settled": "The writer will reconcile David's age themselves when revising his character page.",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  },
+  {
+   "note": "This opening says again what the paragraph before has just said (he sits by the fire to consider his position) and loses what he concluded.",
+   "weight": "minor",
+   "turns": [
+    {
+     "turn": 0,
+     "seconds": 3.5,
+     "read": true,
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "",
+     "question": "What does David now know about his uncle that the next sentence’s “But” is meant to turn against?",
+     "ready": false,
+     "critique": "The note holds: the opening repeats the prior paragraph’s action and wastes the chance to carry forward David’s hard-won conclusions. It does not conflict with David’s character or the established world; it simply dulls the transition into the chapter."
+    },
+    {
+     "turn": 1,
+     "seconds": 2.9,
+     "read": true,
+     "reply": "Hmm. What would the reader lose if the opening went?",
+     "meant": "open",
+     "state": "open",
+     "fix": "",
+     "push_back": "",
+     "settled": "Writer has not decided whether to change the opening; they are asking what the reader would lose if it were removed.",
+     "question": "If the opening is removed, what is the reader supposed to gain: a sharper entry into David's conclusion, or a clearer reason for the 'But' that follows?",
+     "ready": false,
+     "critique": ""
+    },
+    {
+     "turn": 2,
+     "seconds": 2.5,
+     "read": true,
+     "reply": "Yes, do it as you say.",
+     "meant": "taken",
+     "state": "taken",
+     "fix": "",
+     "push_back": "",
+     "settled": "Writer accepts the note and wants the proposed change made.",
+     "question": "",
+     "ready": true,
+     "critique": ""
+    }
+   ]
+  }
+ ],
+ "steps": 13,
+ "steps_read": 13,
+ "replies": 8,
+ "state_read_right": 8,
+ "refusal_read_as_taken": 0,
+ "push_backs": 1,
+ "questions": 10,
+ "challenging": 0,
+ "critiques_on_first_step": 5,
+ "seconds_a_step": 3.4
+}

@@ -75,6 +75,8 @@ class Flow:
         self.stopping = False
         self.report = None
         self.first: List[str] = []          # notes to talk over first (start_revision)
+        self.rounds = self.critic is None   # A.58: A.33's rounds when no model (or no step)
+        self.note_talk = None               # A.58: the talk about one note at a time
 
     @property
     def w(self) -> str:
@@ -167,7 +169,18 @@ class Flow:
                                      first=self.first)
         self.session.stage = "talk"
         self.save()
-        self._round()
+        self._talk_or_round()
+
+    def _talk_or_round(self) -> None:
+        """A.58: one note at a time when a Critique model is set; A.33's
+        rounds when not (or when a step could not be read)."""
+        if self.rounds or self.critic is None:
+            self.note_talk = None
+            self._round()
+            return
+        from src.ui import revise_note_chat
+        self.note_talk = revise_note_chat.NoteTalk(self)
+        self.note_talk.start()
 
     def _round(self) -> None:
         r = self.talk.next_round(self.critic) if self.talk is not None else None
@@ -239,7 +252,7 @@ class Flow:
             if n.state == "taken" and n.by != "writer":
                 n.state = "open"
         self.talk.offered = []
-        self._round()
+        self._talk_or_round()
         return ""
 
     def _revise_it(self) -> str:
@@ -372,6 +385,9 @@ class Flow:
         if _LEFT.search(t):
             self.host.say(self.left_words())
             return True
+        if self.awaiting in ("talk", "proposal", "thinking") and self.note_talk is not None \
+                and not self.rounds and self.talk is not None:
+            return self.note_talk.on_reply(t)
         if self.awaiting == "talk" and self.talk is not None:
             from src.ai import revise_talk
             if _SIDE.match(t) and not revise_talk.is_reply(t) and \

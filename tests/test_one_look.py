@@ -37,8 +37,10 @@ CLEANED = [
     # the Video Studio's editors (not card_editor_dialog, group_editor_dialog,
     # slide_canvas or group_timeline_widget: their colours are slide content or the
     # dark timeline's drawing).
-    "src/ui/training_tool_window.py", "src/ui/training_insights_widgets.py",
-    "src/ui/checkpoint_manifest_dialog.py", "src/ui/model_drift_dialog.py",
+    # Decision 38 (12 Dec): the Training Studio is Dataset Curation; its
+    # drift dialog went with training.
+    "src/ui/dataset_curation_window.py", "src/ui/training_insights_widgets.py",
+    "src/ui/checkpoint_manifest_dialog.py",
     "src/ui/test_history_widgets.py", "src/ui/model_hub_window.py",
     "src/ui/model_picker_widget.py", "src/ui/chat_widget.py", "src/ui/revision_dialog.py",
     "src/ui/fold_log.py",

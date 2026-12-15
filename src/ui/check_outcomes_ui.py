@@ -141,7 +141,7 @@ def on_link(queue: Any, href: str) -> None:
             from src.data import kind_checks
             kind_checks.set_on(project, check, False)
             message = (f"{label} is switched off for this book. Tick it again in "
-                       "Revise ▸ Prose Profile ▸ Checks.")
+                       "Prose Profile ▸ Checks.")
             gone = lambda e: e.check == check   # noqa: E731
         queue.extra = [e for e in queue.extra if not gone(e)]
         queue.entries = [e for e in queue.entries if not gone(e)]
