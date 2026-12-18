@@ -82,6 +82,18 @@ a difference of one or two as noise, not as a change.
 | Sidebar: AI Assistant | 8 | 0 | 0 | 0 |
 | Sidebar: Chapter Outline | 1 | 0 | 0 | 0 |
 
+*16 Dec (B.11): the Video Studio now shows the open subproject's Studio
+(phase B). These 0.2 figures are history; the counts the harness checks
+are in `screens_baseline.json`. In a Novel with one subproject nothing was
+added. With more than one subproject the Studio may show one quiet line
+above both views (the offer of a video series (B.6), "1 linked card is no
+longer in …" (B.8) or "… shares …'s Studio. Give it a Studio of its own…"
+(B.3), one at a time in that order) and one button, **Bring in…** (B.7;
+under More ▾ where the row is narrow), recorded at 14 buttons under the
+baseline's hybrid `kinds` entries (decision 39). Linked cards add a group
+to the strip and a box to the Board's side panel only where something is
+linked. In a Video series the Studio's tab is second (B.3).*
+
 ## Right-click menus in the Write tab
 
 | Where | Top-level entries | Items in all |

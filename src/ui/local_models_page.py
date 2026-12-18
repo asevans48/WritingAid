@@ -99,6 +99,8 @@ def in_use(dlg: Any = None) -> Set[str]:
         from src.config.creativeos_config import get_creativeos_config, parse_task_model_spec
         cfg = get_creativeos_config()
         for k, v in dict(cfg.settings).items():
+            if k == "model_for_meaning":         # X.7b: an embedding model, never a writing one
+                continue
             if k.startswith("model_for_") and isinstance(v, str) and v:
                 got = parse_task_model_spec(v)
                 if got.get("model_id"):
@@ -130,6 +132,12 @@ def rows(show_all: bool = False, dlg: Any = None,
                             description="", ram_required="Unknown", best_for="")
              for mid, gb in sorted(on_disk.items())
              if mid not in known and _platform_fits(mid)]
+    try:                                         # X.7b: its files win, however it was added
+        from src.ai.retrieval.embedding_models import not_embedding
+        keep = set(not_embedding([m.model_id for m in extra]))
+        extra = [m for m in extra if m.model_id in keep]
+    except Exception as e:
+        print(f"[local models] embedding models not told apart: {e}")
     models = listed + extra
     out = [(m, True) for m in models if m.model_id in on_disk] + \
           [(m, False) for m in models if m.model_id not in on_disk]

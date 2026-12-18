@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "plots": {
+  "c813eea4": {
+   "shared": false,
+   "plot": {
+    "freytag_pyramid": {
+     "exposition": "",
+     "rising_action": "",
+     "climax": "",
+     "falling_action": "",
+     "resolution": "",
+     "num_acts": 3,
+     "act_names": [
+      "Act I",
+      "Act II",
+      "Act III"
+     ],
+     "events": []
+    },
+    "main_plot": "",
+    "subplots": [],
+    "themes": [],
+    "promises": [],
+    "tensions": [],
+    "theme_details": []
+   }
+  },
+  "8f435532": {
+   "shared": false,
+   "plot": {
+    "freytag_pyramid": {
+     "exposition": "",
+     "rising_action": "",
+     "climax": "",
+     "falling_action": "",
+     "resolution": "",
+     "num_acts": 3,
+     "act_names": [
+      "Act I",
+      "Act II",
+      "Act III"
+     ],
+     "events": []
+    },
+    "main_plot": "",
+    "subplots": [],
+    "themes": [],
+    "promises": [],
+    "tensions": [],
+    "theme_details": []
+   }
+  },
+  "de8f27d6": {
+   "shared": false,
+   "plot": {
+    "freytag_pyramid": {
+     "exposition": "",
+     "rising_action": "",
+     "climax": "",
+     "falling_action": "",
+     "resolution": "",
+     "num_acts": 3,
+     "act_names": [
+      "Act I",
+      "Act II",
+      "Act III"
+     ],
+     "events": []
+    },
+    "main_plot": "",
+    "subplots": [],
+    "themes": [],
+    "promises": [],
+    "tensions": [],
+    "theme_details": []
+   }
+  }
+ }
+}

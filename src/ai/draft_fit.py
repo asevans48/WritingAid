@@ -54,7 +54,9 @@ def outline_around(marked: Sequence[str], group: Sequence[int], around: int = AR
 
 _EXTRA = (("THE WORLD, AS THIS BEAT NAMES IT", cb.KNOWN, "the world this beat names"),
           ("THE WRITER'S ANSWERS FOR THIS BEAT", cb.NEVER, "the writer's answers"),
-          ("HOW THIS BEAT BEGINS AND ENDS", cb.NEVER, "how the beat begins and ends"))
+          ("HOW THIS BEAT BEGINS AND ENDS", cb.NEVER, "how the beat begins and ends"),
+          ("From other subprojects of this project", cb.WIDER,
+           "what the other subprojects hold"))                                  # J.11
 
 
 def extra_parts(blocks: Sequence[str]) -> List[cb.Part]:

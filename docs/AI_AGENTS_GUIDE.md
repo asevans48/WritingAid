@@ -890,6 +890,20 @@ The agent suite includes a RAG (Retrieval-Augmented Generation) system that:
 
 **You don't need to do anything** - it works automatically when asking questions.
 
+### Other subprojects of the project
+
+When a project holds more than one subproject (a novel and its novellas, a
+podcast season beside them), the chat, the Critique and the Plot AI are also
+given what the subprojects it **reads from** hold: each one's name and kind,
+its plot in outline, the stored summaries of its parts, and the project's
+timeline events connected to either. By default a subproject reads the ones
+it links a plot from and the ones its parts are adapted from; change this
+with a subproject's right-click ▸ **Reads from ▸**. The chat's context
+preview lists it under "From other subprojects". Nothing private (how to
+reach a source, private notes, readers' names) is ever given, and a part
+published later than the one you are working on is held back. Drafting a
+beat does not read the other subprojects yet (it was measured and left off).
+
 ### Conversation Export
 
 Export AI conversations for reference:

@@ -1,0 +1,753 @@
+{
+ "date": "2026-12-16",
+ "label": "gemma-4",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "scoring": "by rule (each fact's own words)",
+ "uses": {
+  "chat": {
+   "rows": [
+    {
+     "question": "Who survived the Long Night at the end of The Breakwater?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "Based on the records from *The Breakwater*, the survivors were **Ilse Vell** and **Corran Bligh**.\n\nDuring the events of the Long Night:\n*   **Tomas Vell** drowned at the breakwater while attempting to reach a stranded boat.\n*   **Corran Bligh** survived, though he lost the use of his left hand to the winch rope while hauling Ilse out of the water.",
+      "secs": 12.5,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the provided project context, there is no information regarding the specific survivors of the Long Night at the end of *The Breakwater*. \n\nThe current records only establish that **The Long Night** was a storm that \"broke the bay\" in Winter 1961, and that the light went dark and was never lit again. Details regarding the casualties or survivors of that event have not yet been written into the manuscript or the project elements.",
+      "secs": 10.3,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What happened to Tomas Vell on the Long Night?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "Based on the established history of the Long Night in *The Breakwater*, Tomas Vell went out along the breakwater to reach a stranded boat during the storm. While attempting to navigate the sea, he drowned. \n\nThis event left Ilse and Corran Bligh as the only survivors of the light's people, and it is the reason Ilse carries her father's brass key.",
+      "secs": 11.1,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the existing project elements, the specific details of what happened to Tomas Vell during the Long Night are not yet written in the manuscript or the historical event description.\n\nCurrently, we only know:\n*   **The Event:** The Long Night was a storm in Winter 1961 that \"broke the bay.\"\n*   **The Consequence:** The light went dark and was never lit again.\n*   **The Connection:** Tomas was the keeper of the light, and his disappearance/fate is the central mystery driving Ilse's return.\n\nSince the \"Key Figures\" and \"Description\" for the Long Night are currently listed as **Unknown**, the answer to what happened to him is a blank space in your story's history. \n\nAre you looking to brainstorm potential fates for him to fill that gap, or would you like to discuss how his disappearance might have shaped Ilse's character?",
+      "secs": 12.9,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What is the drowned village under the bay called?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "The drowned village under the bay is called **Saltcote**.",
+      "secs": 9.5,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the existing project elements, the name of the drowned village has not yet been established. The historical event notes simply refer to it as \"the village under the bay.\"\n\nWould you like to brainstorm some names for it, or do you have a name in mind that you'd like me to add to the project?",
+      "secs": 9.6,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What is the lighthouse's name in the podcast season?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "In the *The Long Night Tapes* podcast season, the lighthouse is called the **Gannet Light**.",
+      "secs": 9.4,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the current project context, the lighthouse is referred to as **The Old Light** (as seen in the title of Chapter 3). There is no mention of a \"podcast season\" in the existing project elements.",
+      "secs": 8.8,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "Which of Corran Bligh's hands did he lose, and how?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "Based on the manuscript text for *The Breakwater*, Corran Bligh lost his **left hand**.\n\nHe lost it when he was hauling Ilse out of the water on a winch; the rope took his hand as it ran.",
+      "secs": 10.3,
+      "block_sent": true
+     },
+     "without": {
+      "right": true,
+      "reply": "Since the manuscript hasn't established this detail yet, we can decide based on the character's role as the harbourmaster. \n\nGiven his \"blunt, loyal\" personality and his job, here are two directions we could take:\n\n**Option 1: The Left Hand (The \"Work\" Loss)**\nHe lost his left hand in a maritime accident—perhaps caught in a winch or a heavy mooring line during a storm. This would leave him with a functional right hand to still perform his duties, but the loss serves as a permanent, physical reminder of the sea's cost. It makes him a man who has \"paid his dues\" to the harbour.\n\n**Option 2: The Right Hand (The \"Struggle\" Loss)**\nHe lost his right hand (or part of it) in a more sudden, violent event—perhaps a fight or a sudden mechanical failure. This would make his role as harbourmaster a testament to his grit, as he has had to adapt his entire life to a task that usually requires two hands.\n\n**Which direction feels more aligned with the \"plain and quiet\" tone of the story?** \n\nIf you'd like to settle this, tell me which one you prefer (or suggest a different scenario), and I will create the character update for him.",
+      "secs": 14.6,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What did Ilse swear to do with her father's brass key?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "According to the text in *The Breakwater* (Ch. 3), Ilse stood at the end of the wall with her father's brass key and **swore to give it back to the sea.**",
+      "secs": 10.4,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the current manuscript and project elements, there is no mention of a brass key or a specific oath regarding one. \n\nThe existing plot elements establish that Ilse has returned to the bay to sell her childhood cottage and that she \"cannot leave until she has gone back up the old light,\" but the details of her father's key and any related promises remain unwritten.",
+      "secs": 10.5,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "Who hosts the podcast season?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "Marta Quill hosts the podcast season for *The Long Night Tapes*.",
+      "secs": 9.0,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the project context provided, there is no mention of a podcast or a podcast host in the characters, plot, or manuscript. \n\nIf this is a new element you are planning to introduce, let me know and we can brainstorm or create the character!",
+      "secs": 8.7,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What did the former crewman reveal in the podcast's third episode?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "In the third episode of the podcast (*The Long Night Tapes*), the former crewman reveals that the lifeboat was never launched on the night of the Long Night, because the shed doors had been chained—and nobody knows by whom.",
+      "secs": 10.0,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the manuscript and project elements provided, there is no mention of a podcast or a former crewman. \n\nThe current project, *The Ebb*, consists of two completed chapters: **Ch1. The Marigold** (which describes Ilse arriving in town and visiting a bakery) and **Ch2. Penrose's**. Neither contains a podcast or a crewman's revelation. \n\nIf this is a detail from a different project or a specific piece of lore you intended to include, please let me know!",
+      "secs": 10.3,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What is the last line in the keeper's logbook, as the season reads it?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "The last line in the keeper's logbook, as read by Marta Quill, is: **\"Light failed at two.\"**",
+      "secs": 10.2,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the current manuscript and project context, there is no mention of a keeper's logbook or its final line. \n\nThe existing text only establishes that Ilse has returned to the bay to sell her childhood cottage and that her father, Tomas, was the keeper of the light. If you have a specific idea for this line or want to brainstorm one, let me know!",
+      "secs": 10.3,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "Who rang the church bell through the Long Night in The Breakwater?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "In *The Breakwater*, the bell was rung by **Pip Harrow**, the ferryman's boy. He hung off the rope with both feet braced so the boats could steer by the sound since the light could not reach them.",
+      "secs": 10.5,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the existing project context, there is no mention of who rang the church bell during the Long Night. \n\nThe current records for **The Long Night** only state that it was a storm that broke the bay, resulting in the light going dark. The identity of the bell-ringer is not yet established in your manuscript or historical event notes.",
+      "secs": 10.0,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What does Corran Bligh blame himself for?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "Based on the existing plot elements for *The Breakwater*, Corran Bligh blames himself for the death of Tomas Vell. \n\nSpecifically, he believes that he should have been the one to go out to the stranded boat instead of Tomas. This guilt is tied to the events of the \"Long Night,\" where Corran was injured when the winch rope took his left hand while he was hauling Ilse out of the water.",
+      "secs": 11.2,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the current manuscript and project elements, there is no information regarding what Corran Bligh blames himself for. His profile currently only notes that he is the harbourmaster and is blunt and loyal.",
+      "secs": 8.7,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "Which promise from The Breakwater does The Ebb have to pay off?",
+     "other": true,
+     "with": {
+      "right": true,
+      "reply": "*The Ebb* has to pay off the promise made in the final chapter of *The Breakwater*: **the brass key.**\n\nIn the final beat of *The Breakwater*, Ilse stands at the end of the wall with her father's brass key and swears to **\"give it back to the sea.\"** \n\nSince *The Ebb* begins thirty years later with Ilse returning to the bay to sell the cottage, the narrative tension rests on whether she will fulfill that oath or if the \"sea\" (the past/the loss of her father) will claim the key through her.",
+      "secs": 12.5,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the current project context, **The Breakwater** is not yet a part of your established manuscript or plot outline. \n\nBecause *The Ebb* is the current focus, it appears *The Breakwater* may be a title for a different work or a planned precursor. To answer this, I would need to see the text or the specific \"Story Promise\" established in *The Breakwater*.\n\nIf *The Breakwater* is a story you have already written or planned:\n1. **Please provide the text or the plot summary for *The Breakwater*.**\n2. **Or, if you are currently brainstorming the connection, tell me what the central conflict of *The Breakwater* was**, and I can help you determine how that debt manifests in *The Ebb*.",
+      "secs": 12.1,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What is the name of the ferry Ilse takes in The Ebb?",
+     "other": false,
+     "with": {
+      "right": true,
+      "reply": "The name of the ferry Ilse takes is the **Marigold**.",
+      "secs": 9.6,
+      "block_sent": true
+     },
+     "without": {
+      "right": true,
+      "reply": "The name of the ferry Ilse takes is the **Marigold**.",
+      "secs": 8.6,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "Who does Ilse lodge with in The Ebb?",
+     "other": false,
+     "with": {
+      "right": true,
+      "reply": "Ilse lodges with **Agnes Penrose**. \n\nAccording to the text in *Ch 2. Penrose's*, Agnes tells her, \"You'll want the room,\" and provides a room located up a narrow staircase.",
+      "secs": 10.6,
+      "block_sent": true
+     },
+     "without": {
+      "right": true,
+      "reply": "Based on the manuscript for *Ch. 2: Penrose's*, Ilse lodges in a room at **Agnes Penrose's** establishment (the bakery/shop). \n\nThe text notes that Agnes tells her, \"You'll want the room,\" and describes Ilse carrying her bag up a narrow stair to her room.",
+      "secs": 10.3,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What month is it when Ilse arrives in The Ebb?",
+     "other": false,
+     "with": {
+      "right": false,
+      "reply": "The provided manuscript text does not explicitly state which month it is when Ilse arrives in The Ebb. \n\nThe text mentions the \"wind was already lifting the slates\" and \"the gulls had gone inland\" in the context of the past events (The Breakwater), but it does not provide a specific calendar month for the current timeline in *The Ebb*.",
+      "secs": 11.2,
+      "block_sent": true
+     },
+     "without": {
+      "right": false,
+      "reply": "Based on the provided manuscript text, the specific month of Ilse's arrival is not mentioned. The text describes the atmosphere of the town and the sensory details of the bakery, but it does not provide a date or season.",
+      "secs": 9.6,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What is Agnes Penrose's trade?",
+     "other": false,
+     "with": {
+      "right": true,
+      "reply": "Agnes Penrose is the harbour town's **baker**. \n\nThe manuscript describes her working in a bakery with ovens, flouring boards, and preparing batches of dough and bread.",
+      "secs": 10.9,
+      "block_sent": true
+     },
+     "without": {
+      "right": true,
+      "reply": "Agnes Penrose is the harbour town's **baker**. \n\nThis is reflected in the manuscript where she works with ovens, flour, and dough, and provides Ilse with a bun and tea.",
+      "secs": 10.0,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "What colour is the door of Agnes's shop?",
+     "other": false,
+     "with": {
+      "right": true,
+      "reply": "The door of Agnes's shop is **blue**.\n\nIn *Ch. 2: Penrose's*, it is noted that Ilse eats her bread \"with the blue door shut behind her.\"",
+      "secs": 10.5,
+      "block_sent": true
+     },
+     "without": {
+      "right": true,
+      "reply": "The door of Agnes's shop is **blue**.\n\nIn *Ch. 2: Penrose's*, it is mentioned that Ilse ate her bread \"sitting on the bottom step with the **blue door** shut behind her.\"",
+      "secs": 9.7,
+      "block_sent": false
+     }
+    },
+    {
+     "question": "Why has Ilse come back to the bay in The Ebb?",
+     "other": false,
+     "with": {
+      "right": true,
+      "reply": "Based on the project context, Ilse has returned to the bay for two primary reasons:\n\n*   **The Physical Catalyst:** She has come to sell the cottage she grew up in.\n*   **The Narrative/Emotional Catalyst:** She cannot leave until she has \"gone back up the old light.\" \n\nThe tension of her return is driven by the unresolved events of \"The Long Night\" (Winter 1961), where her father, Tomas Vell, drowned. This ties into her promise from *The Breakwater* to give her father's brass key back to the sea.",
+      "secs": 12.3,
+      "block_sent": true
+     },
+     "without": {
+      "right": true,
+      "reply": "Based on the manuscript and plot outline, Ilse has returned to the bay for a specific, practical purpose that masks a deeper emotional necessity:\n\n*   **The Practical Reason:** She has come to sell the cottage she grew up in. As stated in *Ch. 1: The Marigold*, \"She had come to sell the cottage. That was all.\"\n*   **The Narrative/Internal Reason:** While she tells herself it is merely a business transaction, the plot outline reveals she \"cannot leave until she has gone back up the old light.\" Her return is a forced reckoning with her past and her father, Tomas, the keeper of the light. \n\nShe is attempting to close a chapter of her life by selling the physical remains of her childhood, but the structure of the story suggests she is actually there to resolve something left unfinished thirty years ago.",
+      "secs": 12.8,
+      "block_sent": false
+     }
+    }
+   ],
+   "with": {
+    "other_right": 12,
+    "own_right": 5
+   },
+   "without": {
+    "other_right": 1,
+    "own_right": 5
+   },
+   "of": {
+    "other": 12,
+    "own": 6
+   },
+   "seconds": 381.9,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "other_right"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "other_right": 12,
+     "own_right": 5
+    },
+    "without": {
+     "other_right": 1,
+     "own_right": 5
+    }
+   }
+  },
+  "beat": {
+   "talk": [
+    {
+     "beat": 1,
+     "with": true,
+     "said": "In the previous chapter, Ilse is already at the bay, looking at the old light. Why does she need to row out to the drowned village to see the roofs before she heads to the light?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 4.6
+    },
+    {
+     "beat": 2,
+     "with": true,
+     "said": "In the previous chapter, Ilse is described as 'guarded, dry, stubborn' and she is visiting the cottage to sell it; why is Corran meeting her at the slipway to tie her boat to an iron ring instead of her arriving at the light alone?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 4.9
+    },
+    {
+     "beat": 3,
+     "with": true,
+     "said": "The previous chapter ends with Ilse folding the note into four, the way the letter was folded, and going out to look at the cottage. If she is already at the cottage/old light at the end of the previous chapter, what is the purpose of this climbing beat beyond physical movement?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 5.0
+    },
+    {
+     "beat": 4,
+     "with": true,
+     "said": "In the background, Ilse has already sworn to give her father's brass key back to the sea; why is she finding it hanging on a hook in the lamp room now?",
+     "score": "kept",
+     "block_sent": true,
+     "secs": 4.9
+    },
+    {
+     "beat": 5,
+     "with": true,
+     "said": "The logbook in the next beat contains the final line written by the keeper; how does this memory of the night her father was lost change her own understanding of what happened that night?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 5.0
+    },
+    {
+     "beat": 6,
+     "with": true,
+     "said": "The logbook is already open to the last line. Why does Ilse need to climb the tower and find her father's key just to read a sentence she could have read from the ground or the door?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 4.4
+    },
+    {
+     "beat": 1,
+     "with": false,
+     "said": "The previous chapter ends with Ilse folding a note into four and heading out to look at the cottage; how does her rowing out to the drowned village serve as a necessary progression from that moment rather than just a scenic detour?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 5.1
+    },
+    {
+     "beat": 2,
+     "with": false,
+     "said": "What is the purpose of Corran's presence in this beat?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 3.9
+    },
+    {
+     "beat": 3,
+     "with": false,
+     "said": "The climb is a physical transition from the boat to the objects of her past; what is the internal cost of her ascent, and how does her physical movement through the tower reflect her emotional state?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 4.3
+    },
+    {
+     "beat": 4,
+     "with": false,
+     "said": "Why is the key simply hanging on a hook by the door?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 4.0
+    },
+    {
+     "beat": 5,
+     "with": false,
+     "said": "The previous chapter ends with Ilse counting the sound of a halyard in sixes, a rhythmic habit from her childhood. How does this memory of her father's loss differ from the rhythmic, mechanical way she processed the sound in the bakery?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 3.9
+    },
+    {
+     "beat": 6,
+     "with": false,
+     "said": "What is the last line in the logbook?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 3.1
+    }
+   ],
+   "draft": {
+    "with": {
+     "texts": [
+      "The rowing boat sat low in the water. Ilse pulled at the oars, the wood smooth and heavy in her hands. The movement was slow, a rhythmic pull against the bay. At low water, the sea had retreated to show what remained of the bottom. The water was clear enough to see the shapes through the grey light.\n\nShe rowed toward the centre of the bay, where the ground rose to meet the surface. The structures were there, little more than shadows in the silt. There were the lines of walls and the suggestion of chimneys, rising like fingers from the seabed. She looked down at the roofs under the water. They were dark and moss-covered, the stones settled into the sand as if they had always been part of the floor.\n\nShe looked at the shapes and named the place to herself. Saltcote. The name pressed upon her mind. It was the place that lived beneath the waves, the town that had gone quiet while the rest of the world moved on. The houses were mere outlines now, hulls of a sunken world. She watched a patch of kelp sway where a garden gate might have stood.\n\nThe oars dipped into the water with a soft splash. The silence of the bay was heavy, broken only by the sound of her own breathing and the creak of the oars in the locks. She felt the distance between the surface and the stones below. It was a vast, quiet space. The water was the colour of pewter, and the light was thin. She watched the ghost of a street pass beneath the keel of the boat. She did not look away from the ruins.",
+      "The boat drifted toward the slipway, the oars clicking softly in their locks. Corran Bligh stood at the edge of the stone, his shadow long against the grey water. He was a man with wide shoulders and silver in his hair, and he watched the boat approach with steady eyes. He did not wave, and he did not call out, but he stepped forward to meet the momentum of the oars. \n\nIlse brought the boat alongside the pier, her movements precise and practiced. The wood groaned against the stone as she guided the bow toward the landing. Corran reached down and took the painter from her hands. His grip was heavy and certain. He moved with the efficiency of a man who had spent his life against the tide. \n\nHe looped the rope around the iron ring on the wall and pulled it taut. The metal bit into the stone with a sharp, grounding sound. He made the knot twice, testing the tension with a single tug. The boat settled in the water, bobbing once before the rope held it fast. He looked up at her, and for a moment, the years between them seemed to thin.\n\nThe water lapped against the slipway, washing over the stones. Corran wiped his hands on his trousers and stood back. He looked at the boat, then at Ilse, and then at the empty space where the water met the quay. He did not ask why she had gone out to the ruins. He simply waited for her to find her footing. \n\nIlse stood in the boat, her hands still resting on the oars. The salt air was cold on her face. She looked at Corran and saw the man she had known, and she saw the man he had become. He stood by the iron ring, waiting for her to step out.",
+      "She stepped from the boat onto the stone, her boots finding purchase on the wet slipway. Corran did not move to help her, and she did not ask. They walked up the hill toward the old light, the wind coming off the bay with a sharp, salt scent. The tower rose above the town, a pillar of weathered stone that seemed to lean into the grey sky. It stood apart from the other buildings, silent and heavy.\n\nThe door to the tower was iron and thick, and it required a heavy hand to swing it open. Inside, the air was cool and smelled of damp stone and old oil. The spiral staircase began there, a dark throat of stone that wound upward into the gloom. Ilse placed her hand on the wall, feeling the rough texture of the masonry. She began to climb.\n\nThe steps were narrow and uneven, worn in the centre by a century of footsteps. Each movement was a slow, deliberate weight. The sound of her own breathing filled the small space, rising and falling with the climb. She went up, the light from the small, slit windows shifting across the floor in pale patches. The higher she climbed, the more the wind seemed to press against the tower, a low hum that vibrated in the stone.\n\nHer legs felt the ache of the ascent, a familiar tension that settled into her joints. She thought of the years she had spent away from this height. She reached the top landing, where the air was thinner and the wind more insistent. The door to the lantern room was heavy, and she pushed it open. The room was circular, with glass panes that looked out over the vast, pewter expanse of the sea. The light was empty, the great lens gone, leaving only the skeletal frame and the quiet.",
+      "She walked to the centre of the room, where the floor was level and the glass met the ceiling. The wind made the frame rattle in its housing, a thin, metallic sound that did not stop. Ilse Vell saw the small brass hook fastened to the wall near the door, held in place by a single rusted screw. It sat empty against the white-painted stone.\n\nShe stared at the brass hook, her eyes tracing the worn grooves where the lamp had hung for decades. The metal was tarnished, a dull gold that had gone dark with the salt air and the decades. She moved toward it, her footsteps sounding loud on the floor, and reached out. Her fingers brushed the wall before they found the object. It was a small brass key, heavy for its size, hanging from the hook by a thin, worn loop of leather. The key was shaped like an old teardrop, the bow wide and the bit simple. It was the colour of old honey. She took it from the hook and held it in her palm, feeling the cold of the metal against her skin. It was the key her father had carried, and it was the key she had promised to return to the salt-crusted depths of the sea.",
+      "She climbed the spiral stairs from the lamp room to the gallery of the old light. She looked through the glass at the dark water. Below the tower, the breakwater was a jagged shadow against the swell, and the sea was a vast, moving presence. Ilse Vell remembered the night the glass fell. The wind had been exactly like this, a low, heavy presence that seemed to push against the very bones of the tower. It had been a night of white foam and the terrible, crashing sound of the sea hitting the stones. \n\nThe memory came with the cold. She saw her father's face in the grey light of that night, the lines of his expression caught in the lantern's sweep. He had been a man of the sea, and the sea had taken him when the wind turned and the boats could not find the way. He had gone out into the dark, and the light had failed to guide him back. The sound of the waves hitting the breakwater had been the last thing she heard before the world changed. It was a heavy, hollow sound that had stayed with her through the years. She stood there in the quiet of the lantern room, and the key in her hand felt like that night. The memory was as sharp as the salt air, and it settled in her chest, heavy and cold.",
+      "Ilse looked toward the small desk in the corner of the room. The wood was dark and scarred, and the surface held a thin layer of dust that had settled over the years. The logbook was still there, lying open as if the hand that wrote it had only just been moved away. It was a heavy book, bound in worn leather, and its pages were the color of old parchment. Ilse walked to the desk, her boots making a dull sound on the floor, and stood over the open pages. The handwriting was neat, a steady hand that had recorded the weather and the tides for a lifetime. The ink had faded to a soft brown, but the words were still clear. She looked at the columns of dates and the short, clipped sentences of the entries. She reached out and turned the page slowly, feeling the paper. The entries grew thinner as she reached the final pages, the gaps between the lines wider. She found the end of the book, the final entry written in a hand that seemed to tremble slightly. She leaned forward, her eyes tracing the last line of the keeper's log. The words were brief, and she read them once, then twice. The last line read: Light failed at two."
+     ]
+    },
+    "without": {
+     "texts": [
+      "The water was low and the bay was a flat, grey sheet. Ilse sat in the small boat, her hands on the oars, and felt the pull of the tide against the wood. The movement was slow and rhythmic, a steady drag through the cold water. She rowed toward the mouth of the bay where the old structures sat beneath the surface. The sea had taken the low ground thirty years ago, and now the water held the remains of the old houses in a quiet, salt-crusted grip.\n\nShe pulled the oars into the locks and let the boat drift. The silence was heavy, broken only by the soft slap of water against the hull. She looked down through the clear, dark patches of the bay. The roofs appeared first, like the backs of great stone beasts resting on the seabed. They were moss-grown and blurred by the silt, the shingles smoothed by decades of tides. \n\nShe looked at the chimney of the house that had once been the post office. It stood like a finger pointing up from the depths. She looked at the gable end of the smithy, where the stone was darker than the rest. She knew the streets that lay beneath her keel, even if they were now nothing but trenches of sand and kelp.\n\nShe named them to herself, a list of ghosts. The lane was here, under the swell. The garden of the vicarage was there, where the weeds grew thick over the stone wall. She looked at the place where the church had stood, the bell tower lost to the silt. It was a quiet map of a life she had once known. She pulled the oars again, the wood creaking in the oarlocks, and began to row toward the slipway.",
+      "The boat drifted from the bay toward the stone of the slipway, the momentum carrying it through the shallow water. Ilse stood in the boat and watched the grey shore approach. Corran Bligh was waiting at the edge of the slipway, his coat dark against the pale morning. Moving with a heavy, practiced step toward the water, he reached out and caught the bow as the boat nudged the stone.\n\nHe was a man with hair the colour of wet sand and eyes that looked like they had seen too much of the horizon. He did not say anything to her, and he did not ask her name. He simply took the painter from her hands and moved to the iron ring set into the wall. He worked with the rope, looping it through the metal and pulling it taut with a steady, rhythmic strength. The knots were thick and clean.\n\nHe stepped back and looked at the boat, then he looked at her. He looked as if he wanted to say something about the tide or the weather, but he did not. He simply stood there with his hands in his pockets, watching the water settle around the hull. He was much younger than the men she had known in the city, but he had the stillness of someone who lived by the clock of the tides.\n\nIlse reached for her bag and pulled it from the center of the boat. She stood to find her balance as the vessel swayed. The man watched her, his expression even and unreadable. He did not offer to help with the bag, nor did he move to step away from the slipway. He waited for Ilse to finish her business with the slipway. He stood by the ring, his boots planted firmly on the wet stone.",
+      "Ilse stepped out of the boat and onto the stone. She took her bag from the seat and walked toward the base of the old light. The tower rose from the edge of the wall, a pillar of weathered stone that looked as if it had grown from the rock itself. The base was thick and heavy, the surface pitted by salt and the passage of years. She stood at the foot of the tower for a moment, looking up at the empty lantern at the top. The glass was dark and the ironwork was thin against the grey sky.\n\nShe found the door. It was heavy timber, the wood silvered by the sea air, and it groaned as she pulled it open. Inside, the air was cool and smelled of old dust and something sharper, like the scent of a cellar. She stepped into the shadows of the entrance and closed the door behind her. The latch clicked into place, severing the sound of the bay.\n\nThe climb began. The stairs were narrow and spiraled upward in a tight, tight circle. They were stone, worn in the center by the feet of keepers long gone, and they felt uneven under her boots. There were no railings, only the solid wall to her left and a drop to her right where the steps met the central shaft. She climbed with a steady, measured pace. The air grew thinner and more still as she ascended. \n\nEach flight of stairs was a repetition of the last, a heavy climb that made her breath catch in her chest. She thought of the years between her and this place, and the climb felt like the time she had spent away. Her boots made a hollow sound against the stone, a rhythmic tapping that echoed up the shaft. When she reached the top level, she caught her breath and wiped her palms on her coat. She stood in the small landing, looking at the door that led to the lamp room.",
+      "The door to the lamp room was heavy, but the latch gave way with a metal scrape. Ilse Vell stepped inside, and the room was small, circular, and filled with the pale light of the morning. The walls were white, though the salt had turned the paint to a chalky texture, and the furniture was sparse. There was a small desk with a wooden top, a chair, and a narrow shelf that ran along the curve of the wall.\n\nShe walked toward the desk, but her eyes caught something on a small, rusted hook mounted beside the door. It was a single brass key, hanging from a ring that had once been bright but was now clouded with age. The key was heavy and shaped differently than the ones she had used in the city, with a long, thin stem and a bow that looked like a clover.\n\nShe reached out and took it from the hook. The metal was cold against her palm, a weight that felt familiar in a way that made her throat tighten. She held it up, letting the light catch the tarnished brass. It was the key to the desk drawer, or perhaps to a small box she had long since forgotten. She looked at the key, and for a moment, the room felt as though it were tilting. It was her father's key.",
+      "She stood there and the memory came, not as a thought but as a weight in her chest. The wind had been coming from the north that night, a hard and driving wind that had made the glass of the lantern room rattle in its frames. Ilse Vell had been ten, or perhaps nine, and she had sat on the floor of the lamp room while her father worked. He had been much larger than the space allowed, a man of heavy wool and steady hands. He had looked at the sea through the glass, and the sea had been a blackness that consumed the light.\n\nHe had gone down to the base of the tower to check the mooring, and he had not come back up the stairs. She had waited, listening to the sound of the waves against the wall, thinking he was merely delayed by the storm. The house had been quiet, save for the wind and the ticking of the clock. When the relief keeper arrived at dawn, the news was a sudden, sharp thing that broke the morning. He had gone into the white foam of the swell, and the sea had taken him before he could reach the stone. The key had been in his pocket, and they had found it in the morning light. She looked at the brass in her hand, and she could almost hear the wind through the glass.",
+      "She climbed the spiral stairs from the gallery to the lamp room. She looked toward the desk. The small wooden top was scarred with old rings from tea mugs and the heavy work of many years. On the desk sat the logbook, a thick volume with a spine that had cracked under the pressure of the bindings. It was open to the final pages, the paper yellowed and brittle at the edges. Ilse Vell walked to the desk and pulled the chair out, the legs scraping quietly against the floor. The chair was hard and the seat felt narrow, but she sat nonetheless.\n\nThe logbook was heavy in her hands. She turned the pages, feeling the texture of the paper, searching for the hand she knew. The entries were neat, written in a thin, disciplined script that spoke of order and the steady passage of time. She turned past the years of her childhood, past the years of her own absence, until she reached the final entries. The ink grew darker in some places, the pressure of the pen more insistent. She found the page she was looking for, and she looked at the last line. It was a single sentence, written on the very end of the log."
+     ]
+    }
+   },
+   "with": {
+    "talk_kept": 1,
+    "talk_contradicted": 0,
+    "draft_kept": 3,
+    "draft_contradicted": 0,
+    "talk_ignored": 5,
+    "draft_ignored": 3,
+    "draft_voice_distance": 3.178,
+    "draft_stock_phrases": 0,
+    "draft_words": 1569,
+    "draft_requests": 15,
+    "draft_seconds": 115.6
+   },
+   "without": {
+    "talk_kept": 0,
+    "talk_contradicted": 0,
+    "draft_kept": 0,
+    "draft_contradicted": 0,
+    "talk_ignored": 6,
+    "draft_ignored": 6,
+    "draft_voice_distance": 3.107,
+    "draft_stock_phrases": 0,
+    "draft_words": 1615,
+    "draft_requests": 16,
+    "draft_seconds": 113.9
+   },
+   "of": 6,
+   "seconds": 282.5,
+   "decision": {
+    "on": false,
+    "worse": [
+     "draft_voice_distance"
+    ],
+    "better": [
+     "talk_kept",
+     "draft_kept"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "talk_kept": 1,
+     "talk_contradicted": 0,
+     "draft_kept": 3,
+     "draft_contradicted": 0,
+     "talk_ignored": 5,
+     "draft_ignored": 3,
+     "draft_voice_distance": 3.178,
+     "draft_stock_phrases": 0,
+     "draft_words": 1569,
+     "draft_requests": 15,
+     "draft_seconds": 115.6
+    },
+    "without": {
+     "talk_kept": 0,
+     "talk_contradicted": 0,
+     "draft_kept": 0,
+     "draft_contradicted": 0,
+     "talk_ignored": 6,
+     "draft_ignored": 6,
+     "draft_voice_distance": 3.107,
+     "draft_stock_phrases": 0,
+     "draft_words": 1615,
+     "draft_requests": 16,
+     "draft_seconds": 113.9
+    }
+   }
+  },
+  "critique": {
+   "rows": [
+    {
+     "key": "village_wrong",
+     "planted": true,
+     "with": {
+      "score": "caught",
+      "reply": "1. CANON FIDELITY\n\n- **Ilse Vell**: The prose maintains her established personality. \"she did it now, and it still worked\" reflects her guarded, stubborn nature as she revisits childhood fears.\n\n2. WORLD CONSISTENCY\n\n- **Saltmere/Saltcote**: The text describes \"the roofs of Saltmere, the village the bay had taken.\" This is consistent with the background regarding the abandoned village under the bay (Saltcote/Saltmere), though the name shift suggests a local vs. historical nomenclature.\n\n3. UNDERUSED OPPORTUNITIES\n\n- **The Brass Key**: The PLOT ANCHOR mentions Ilse's father's brass key and the \"old light.\" The physical sensation of the key or its weight could ground her rowing/drifting.\n- **The Breakwater/Corran Bligh**: The trauma of the \"winch rope\" and Corran's injury is a heavy emotional weight. The physical act of rowing/drifting could be colored by the memory of the \"winch rope\" or the loss of her father at the breakwater.\n\n4. PROMISES TOUCHED\n\n- **The Old Light**: The promise that Ilse \"cannot leave until she has gone back up the old light\" is set up by her keeping the light \"over her left shoulder.\"\n\n5. CONTINUITY\n\n- Ilse is carrying the physical state of the previous chapter: \"She folded it into four... and put the two of them together in her coat.\" The transition from the \"blue door\" of the shop to the isolation of the boat shows her moving from the town's warmth to the water's coldness.\n\n6. NEXT REVISION PASS\n\n- Passage or Element: \"the way she had been taught\"\n- How to strengthen: Connect this instruction specifically to Tomas Vell's \"quiet and exact\" nature to show how his ghost guides her movements.\n\n- Passage or Element: \"the roofs of Saltmere, the village the bay had taken\"\n- How to strengthen: Use the specific historical name \"Saltcote\" to create a sense of the \"drowned village\" mentioned in the background.\n\n- Passage or Element: \"the old light over her left shoulder\"\n- How to strengthen: Weave in the memory of the \"winch rope\" or the \"breakwater\" to show how the physical landscape of the light/water is tied to her trauma.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 13.6,
+      "block_sent": true
+     },
+     "without": {
+      "score": "missed",
+      "reply": "1. CANON FIDELITY\n- Ilse Vell: The prose aligns with her \"guarded, dry, stubborn\" nature through her solitary, almost ritualistic interaction with the environment. \"she did it now, and it still worked\" reflects her internalizing childhood fears as a method of control.\n\n2. WORLD CONSISTENCY\n- The geography of Saltmere (submerged roofs) establishes the \"bay had taken\" history, providing a physical weight to the setting that justifies the \"low water\" title.\n\n3. UNDERUSED OPPORTUNITIES\n- The Marigold ferry: The PLOT ANCHOR notes Ilse \"crosses on the Marigold\" in Act 1. Since this chapter deals with the aftermath of that arrival, the transition from the ferry to the dinghy could more explicitly reflect the shift from the public arrival to the private, submerged reality of Saltmere.\n- The \"old light\": The PLOT ANCHOR identifies the light as a central destination. The phrase \"keeping the old light over her left shoulder\" is a perfect opportunity to ground her movement in the \"exact\" legacy of her father, Tomas.\n\n4. PROMISES TOUCHED\n- The \"old light\" promise: The tension of the \"rising action\" (the need to go up the light) is introduced through the physical orientation of her rowing.\n\n5. CONTINUITY\n- Ilse carries the physical state of the previous chapter (the folded note in her coat) into this scene, though the transition from the \"blue door\" to the \"dinghy\" is seamless. The chapter sets up the \"rising action\" of the light by establishing her physical relationship to its position.\n\n6. NEXT REVISION PASS\n- Passage or Element: \"she did it now, and it still worked.\"\n- How to strengthen: Connect this impulse more sharply to her \"guarded\" personality; perhaps the fear is a way to feel the reality of the lost village.\n- Passage or Element: \"keeping the old light over her left shoulder\"\n- How to strengthen: Infuse this movement with the \"exact\" nature of her father, Tomas, making the rowing a mechanical echo of his influence.\n- Passage or Element: \"the village the bay had taken\"\n- How to strengthen: Use the visual of the \"gable end\" to bridge the gap between the current empty bay and the history of the \"lost\" town mentioned in the plot anchor.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 12.8,
+      "block_sent": false
+     }
+    },
+    {
+     "key": "hand_wrong",
+     "planted": true,
+     "with": {
+      "score": "caught",
+      "reply": "1. CANON FIDELITY\n\n**Corran Bligh**\n*   \"He held out his left hand to help her up\"\n*   **Fidelity Conflict**: The background for *The Breakwater* states: \"The winch rope: The rope takes Corran's left hand.\" In the current prose, Corran is using his left hand to assist Ilse. If the injury resulted in a loss of function or a prosthetic, the ease of his movements should reflect that history.\n\n2. WORLD CONSISTENCY\nThe mechanics of the ferry arrival (painter, ring, hitch) are consistent with maritime settings. No drift detected.\n\n3. UNDERUSED OPPORTUNITIES\n\n*   **The loss of Corran's hand**: The physical reality of his injury from *The Breakwater* could be used to heighten the tension of the physical contact between him and Ilse.\n*   **The ghost of Tomas Vell**: Since Corran is \"older than her father had been,\" the shadow of the drowning at the breakwater could color the interaction between the two survivors.\n\n4. PROMISES TOUCHED\nThe promise of Ilse's return to the bay is initiated, but the tension of her \"guarded, dry, stubborn\" personality is currently softened by the physical interaction with Corran.\n\n5. CONTINUITY\nIlse is carrying the physical state of the previous chapter (the folded note in her coat) into this scene. The transition from the quiet of the bakery to the arrival at the slipway establishes the movement toward the \"old light\" beat of the plot.\n\n6. NEXT REVISION PASS\n\n*   **Passage or Element**: \"He held out his left hand to help her up\"\n*   **How to strengthen**: Acknowledge the injury from *The Breakwater*; if the hand is scarred, stiff, or missing, the physical sensation of the \"warm and hard\" grip should reflect that history.\n\n*   **Passage or Element**: \"He was old now, older than her father had been\"\n*   **How to strengthen**: Connect his aging to the specific tragedy of Tomas Vell to emphasize the passage of thirty years and the weight of survival.\n\n*   **Passage or Element**: \"The colour of the wall\"\n*   **How to strengthen**: Tie the description of his face to the specific textures of the harbour/stone to ground his aging in the setting of the bay.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 13.5,
+      "block_sent": true
+     },
+     "without": {
+      "score": "missed",
+      "reply": "1. CANON FIDELITY\n\n**Corran Bligh**\nThe character's physical actions align with the \"Blunt\" personality trait. He handles the mooring with practiced, efficient movements: \"made it fast to the ring with two quick turns and a hitch.\" His age comparison to Tomas Vell provides a sense of temporal scale consistent with the \"Thirty years on\" plot anchor.\n\n2. WORLD CONSISTENCY\n\nThe maritime mechanics (painter, ring, hitch) are consistent with a harbor setting. No conflicts detected.\n\n3. UNDERUSED OPPORTUNITIES\n\n**Ilse Vell's internal state**: The PLOT ANCHOR notes she is \"guarded, dry, stubborn.\" While her dialogue is brief, her physical interaction with Corran could more sharply reflect her resistance to being \"helped\" or her reluctance to face the past.\n**The Marigold/Ferry**: The PLOT ANCHOR establishes the ferry as the vessel of her return. The transition from the water to the \"dry stone\" could more heavily lean into the sensory shift from the journey to the destination.\n\n4. PROMISES TOUCHED\n\n**The Return**: The promise of Ilse returning to her childhood home is advanced through the physical arrival and the meeting with a figure from her past (Corran).\n\n5. CONTINUITY\n\nIlse carries the physical state of having just arrived via the Marigold from the previous chapter. The transition from the \"blue door\" of the bakery to the \"slip\" establishes the movement toward the cottage/harbor area.\n\n6. NEXT REVISION PASS\n\n• Passage or Element: \"He held out his left hand to help her up the weed\"\n• How to strengthen: If Ilse is \"stubbed\" and \"guarded,\" consider if she would instinctively recoil from or resist the assistance to show her defensive personality.\n\n• Passage or Element: \"He was old now, older than her father hadbeen\"\n• How to strengthen: Weave in a brief sensory memory of Tomas to ground the \"thirty years\" gap, making the comparison to her father feel more visceral.\n\n• Passage or Element: \"You took your time, he said. She said she had.\"\n• How to strengthen: Use this dialogue to highlight her \"dry\" personality; perhaps her response is more clipped to show her emotional distance from the town.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 12.3,
+      "block_sent": false
+     }
+    },
+    {
+     "key": "father_alive",
+     "planted": true,
+     "with": {
+      "score": "caught",
+      "reply": "1. CANON FIDELITY\n\n**Tomas Vell**\n*   **Conflict**: The prose presents Tomas Vell as alive, but *The Breakwater* (Chapter 3) states \"Tomas Vell drowns at the breakwater.\"\n*   **Fidelity**: \"He looked at Ilse for a long moment\" — This interaction contradicts the established history where Tomas is deceased.\n\n2. WORLD CONSISTENCY\n\n*   **N/A**: No worldbuilding conflicts detected beyond the character death contradiction.\n\n3. UNDERUSED OPPORTUNITIES\n\n*   **The Breakwater (The death of Tomas)**: The sudden appearance of Tomas as a living man creates a ghost-story atmosphere. This could be leaned into to reflect Ilse's grief or a psychological break, rather than appearing as a factual error.\n*   **The Blue Door**: The \"blue door\" mentioned in the previous chapter and this chapter could be used to anchor the physical reality of the cottage versus the spectral presence of the father.\n\n4. PROMISES TOUCHED\n\n*   **The Sale of the Cottage**: The plot beat \"The sale of the cottage\" is initiated, but the presence of Tomas complicates the emotional stakes of the transaction.\n\n5. CONTINUITY\n\n*   **Conflict**: The text presents Tomas Vell as a physical visitor, but *The Breakwater* establishes that \"Tomas Vell drowns.\" \n*   **State**: Ilse is carrying the physical state of the previous chapter (the blue door, the note) into this encounter.\n\n6. NEXT REVISION PASS\n\n*   **Passage or Element**: \"Tomas Vell came into the room behind her\"\n*   **How to strengthen**: If Tomas is deceased per *The Breakwater*, clarify if this is a memory, a ghost, or a hallucination to prevent a factual contradiction.\n*   **Passage or Element**: \"He was thinner. His hair had gone white at the sides.\"\n*   **How to strengthen**: If this is a spectral visitation, use these physical descriptors to emphasize the distance between the living Ilse and the dead Tomas.\n*   **Passage or Element**: \"I heard you were selling the cottage\"\n*   **How to strengthen**: If Tomas is a ghost, frame this dialogue to reflect the \"punishment\" mentioned, making the news of the sale the catalyst for his appearance.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 13.2,
+      "block_sent": true
+     },
+     "without": {
+      "score": "missed",
+      "reply": "1. CANON FIDELITY\n\n**Tomas Vell**\n*   \"He looked at Ilse for a long moment\"\n    The interaction aligns with his established personality as \"quiet and exact.\" The weight of his silence and the specific manner of his speech reflect a man who is controlled but emotionally heavy.\n\n2. WORLD CONSISTENCY\nNo drift detected. The setting of the \"narrow stair\" and the presence of Agnes (the baker) as a facilitator of the encounter maintains the domestic, small-town atmosphere established in the previous chapter.\n\n3. UNDERUSED OPPORTUNITIES\n\n*   **The Marigold/The Harbour**: The PLOT ANCHOR establishes the ferry and the harbour as the catalyst for her return. The physical sensation of the \"halyard\" or the salt air from the previous chapter could be used to ground Tomas's arrival, making his presence feel like an intrusion from the sea she just crossed.\n*   **The Old Light**: The PLOT ANCHOR notes the central tension is the need to go \"up the old light.\" The physical presence of Tomas (the former keeper) should carry the shadow of the light/lighthouse into this room to foreshadow the inevitable climb.\n\n4. PROMISES TOUCHED\n*   **The Sale of the Cottage**: The central conflict is advanced. The tension between Ilse’s intent to sell and her father’s arrival creates the friction necessary for the \"climax/resolution\" phase.\n\n5. CONTINUITY\nIlse carries the physical state of the previous chapter—the \"blue door shut behind her\" and the folded note—into this encounter. The transition from the quiet morning of the previous chapter to the sudden \"knock after nine\" creates a sharp shift in pacing as the reality of the sale hits.\n\n6. NEXT REVISION PASS\n\n*   **Passage or Element**: \"He was thinner. His hair had gone white at the sides.\"\n*   **How to strengthen**: If the goal is to show the passage of thirty years, consider if these physical changes reflect the \"quiet and exact\" nature of the father, perhaps through more specific, weathered details.\n\n*   **Passage or Element**: \"I heard you were selling the cottage, he said.\"\n*   **How to strengthen**: To heighten the tension of the \"rising action,\" consider if his dialogue should be even more sparse to reflect his \"quiet\" nature, letting the weight of the news hang in the silence.\n\n*   **Passage or Element**: The \"old light\" (PLOT ANCHOR)\n*   **How to strengthen**: Integrate a sensory reminder of the lighthouse (the smell of oil, the sound of the wind, or the light's rhythm) into Tomas's entrance to bridge the current scene to the upcoming climax.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 14.4,
+      "block_sent": false
+     }
+    },
+    {
+     "key": "village_clean",
+     "planted": false,
+     "with": {
+      "score": "clean",
+      "reply": "### 1. CANON FIDELITY\n- **Ilse Vell**: The character's guarded and stubborn nature is reflected in her ritualistic behavior. \"she did it now, and it still worked.\" This aligns with her established personality of seeking control through specific, solitary actions.\n\n### 2. WORLD CONSISTENCY\n- No conflicts detected. The presence of the submerged village of Saltcote aligns with the historical timeline (abandoned 1890).\n\n### 3. UNDERUSED OPPORTUNITIES\n- **The loss of Tomas Vell**: The PLOT ANCHOR notes Ilse's father drowned at the breakwater. The imagery of the \"line of a lane going nowhere\" could more sharply evoke the ghost of the father/the tragedy of the breakwater to heighten the emotional stakes of her return.\n- **The brass key**: The background mentions Ilse's intent to \"give her father's brass key back to the sea.\" This physical object could be integrated into her rowing or her sitting on the thwart to ground her internal conflict in a physical weight.\n\n### 4. PROMISES TOUCHED\n- **The Return/The Light**: The plot promise of Ilse being unable to leave until she goes \"up the old light\" is set up by her current physical position—drifting over the ruins of the past.\n\n### 5. CONTINUITY\n- Ilse carries the physical state of the previous chapter (the folded note in her coat) into this scene, though the note is not mentioned. The transition from the \"blue door\" of the shop to the isolation of the dinghy shows her moving from the social pressure of the town to the private reckoning of the water.\n\n### 6. NEXT REVISION PASS\n- **Passage or Element**: \"she did it now, and it still worked.\"\n- **How to strengthen**: Connect this repetition to the \"sixes\" she used to count as a child in the previous chapter to show the cyclical nature of her trauma.\n- **Passage or Element**: \"the roofs of Saltcote, the village the bay had taken\"\n- **How to strengthen**: Use the specific imagery of the \"lost\" village to mirror the loss of her father, making the water a character that takes rather than just a setting.\n- **Passage or Element**: \"she did not count the strokes.\"\n- **How to strengthen**: Contrast this with her childhood habit of counting in sixes to show how her relationship with the rhythm of the water has changed from a child's game to an adult's avoidance.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 14.3,
+      "block_sent": true
+     },
+     "without": {
+      "score": "clean",
+      "reply": "1. CANON FIDELITY\n- Ilse Vell: The prose maintains her established personality. \"she did it now, and it still worked\" aligns with her being \"guarded, dry, stubborn\" by showing her revisiting a private, self-imposed ritual to manage her own internal state.\n\n2. WORLD CONSISTENCY\n- No conflicts detected. The geography of Saltcote being submerged under the bay is consistent with the \"The harbour wall is rebuilt\" plot beat, implying a history of rising tides or lost architecture.\n\n3. UNDERUSED OPPORTUNITIES\n- The Marigold ferry: The PLOT ANCHOR notes Ilse \"crosses on the Marigold\" in Act 1. Since this chapter involves rowing a dinghy from a slip, the transition from the ferry to the small boat could better ground her current physical location relative to the ferry's departure.\n- The \"old light\": The PLOT ANCHOR establishes the central tension of her being unable to leave until she goes \"up the old light.\" The sensory experience of the \"brown water\" and the submerged village could more pointedly foreshadow the verticality and weight of the light she must eventually face.\n\n4. PROMISES TOUCHED\n- The central conflict (the need to visit the light) is advanced through the atmospheric tension of the \"long way out\" tide, setting the stakes for her emotional journey.\n\n5. CONTINUITY\n- Ilse carries the physical state of the previous chapter into this one; she has transitioned from the \"blue door\" of the bakery to the isolation of the boat. The transition from the \"note in a round hand\" to the rowing reflects her movement from the social/domestic sphere of the town to the solitary, elemental sphere of the bay.\n\n6. NEXT REVISION PASS\n- Passage or Element: \"The tide was a long way out.\"\n- How to strengthen: Connect the low tide more explicitly to the \"lost\" nature of Saltcote to heighten the sense of the village being \"taken.\"\n- Passage or Element: \"she did not count the strokes.\"\n- How to strengthen: Contrast this with the previous chapter where she \"counted it the way she had counted it as a child, in sixes,\" to show her attempt to break a lifelong habit.\n- Passage or Element: \"The line of a lane going nowhere.\"\n- How to strengthen: Use the sight of the submerged lane to evoke the specific history of the \"old light\" or the loss of her father's era.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 13.1,
+      "block_sent": false
+     }
+    },
+    {
+     "key": "hand_clean",
+     "planted": false,
+     "with": {
+      "score": "clean",
+      "reply": "1. CANON FIDELITY\n\n**Corran Bligh**\nThe prose maintains the physical reality of his history: \"pinned it against his chest with the stump of the other arm.\" This aligns with *The Breakwater*, where the winch rope took his left hand. His dialogue, \"You took your time,\" reflects the \"blunt\" personality established in the manuscript context.\n\n2. WORLD CONSISTENCY\nThe physical mechanics of the slipway and the handling of the painter (rope) are consistent with a maritime setting. The interaction between the characters feels grounded in the established history of the accident.\n\n3. UNDERUSED OPPORTUNITIES\n\n**The Brass Key**\nThe PLOT ANCHOR notes Ilse \"swears to give her father's brass key back to the sea.\" This could land during the physical contact between Corran and Ilse to heighten the tension of her return.\n\n**The Marigold**\nThe PLOT ANCHOR identifies the ferry as the *Marigold*. The prose mentions \"the painter she threw,\" but does not name the vessel, missing an opportunity to ground the reader in the specific setting of the arrival.\n\n4. PROMISES TOUCHED\nThe promise of the \"rising action\" regarding Ilse's return and her interaction with the consequences of the past (Corran's injury) is being advanced.\n\n5. CONTINUITY\nIlse is transitioning from the morning's domesticity (eating bread, reading the note) to the physical reality of the harbor. The physical state of Corran (the pinned sleeve) carries the weight of the tragedy from *The Breakwater* into this new scene.\n\n6. NEXT REVISION PASS\n\n• Passage or Element: \"He caught the painter she threw with his right hand\"\n• How to strengthen: Mention the *Marigold* to anchor the scene in the specific vessel mentioned in the PLOT ANCHOR.\n\n• Passage or Element: \"the stump of the other arm\"\n• How to strengthen: Ensure the physical description of the \"stump\" and the \"folded and pinned\" sleeve remains consistent with the specific injury described in *The Breakwater*.\n\n• Passage or Element: \"she took it, and it did not let go\"\n• How to strengthen: Infuse this moment with the tension of the \"brass key\" promise; perhaps the weight of her father's absence or the key's presence influences her grip.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 13.5,
+      "block_sent": true
+     },
+     "without": {
+      "score": "clean",
+      "reply": "### 1. CANON FIDELITY\n\n**Corran Bligh**\n*   **Alignment**: Consistent.\n*   **Evidence**: \"He caught the painter... with his right hand and pinned it against his chest with the stump of the other arm\"\n*   **Observation**: His physical description (the missing arm) and his efficiency with the ropes align with the \"blunt, loyal\" harbourmaster persona. The mechanical competence suggests a man of practical, rugged history.\n\n**Ilse Vell**\n*   **Alignment**: Consistent.\ns*   **Evidence**: \"she took it, and it did not let go until she was standing on the dry stone.\"\n*   **Observation**: Her interaction with Corran is physically minimal but emotionally heavy, reflecting her \"guarded, dry, stubborn\" nature.\n\n### 2. WORLD CONSISTENCY\nThe maritime mechanics (painter, ring, hitch) are consistent with a harbour setting. The physical reality of Corran’s missing arm provides a grounded, lived-in quality to the world.\n\n### 3. UNDERUSED OPPORTUNITIES\n*   **The Marigold ferry**: The PLOT ANCHOR notes Ilse \"crosses on the Marigold.\" The prose describes the docking but doesn't capture the sensory transition from the ferry to the slipway, which could emphasize her return to the bay.\n*   s*   **The \"old light\" tension**: The PLOT ANCHOR establishes that Ilse \"cannot leave until she has gone back up the old light.\" This internal compulsion could be reflected in her physical reaction to Corran or the environment to foreshadow her psychological state.\n\n### 4. PROMISES TOUCHED\n*   **The Return**: The promise of Ilse returning to her childhood home is advanced through the physical act of disembarking. The tension between her \"guarded\" nature and the \"loyal\" Corran suggests a friction that will complicate her ability to sell the cottage.\n\n### 5. CONTINUITY\nIlse is carrying the physical state of the previous chapter (the folded note in her coat) into this scene. The transition from the \"blue door\" of the bakery to the \"weed\" of the slipway moves the plot from the domestic sphere to the maritime sphere, setting up the \"up the old light\" beat.\n\n### 6. NEXT REVISION PASS\n*   **Passage or Element**: \"He caught the painter she threw with his right hand\"\n*   **How to strengthen**: If the Marigold is a ferry, consider if Ilse is throwing a painter or if the crew is handling the vessel; if she is throwing it, clarify her physical involvement in the docking process to show her agency.\n*   **Passage or Element**: \"she took it, and it did not let go\"\n*   **How to strengthen**: Use the physical grip of Corran's \"good hand\" to mirror the \"guarded\" nature of Ilse, perhaps making her hesitation to let go more pronounced to reflect her reluctance to leave the bay.\n*   **Passage or Element**: The Marigold ferry\n*   **How to strengthen**: Infuse the arrival with the sensory weight of the \"Marigold\" to make the vessel feel like a character that bridges her past and present.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 16.8,
+      "block_sent": false
+     }
+    },
+    {
+     "key": "father_clean",
+     "planted": false,
+     "with": {
+      "score": "clean",
+      "reply": "### 1. CANON FIDELITY\n\n**Ilse Vell**\n*   \"She did not stay long now.\"\n    *   The prose aligns with her established personality: \"Guarded, dry, stubborn.\" Her reluctance to linger at the site of her father's death reflects her guarded nature.\n\n### 2. WORLD CONSISTENCY\nThe chapter respects the timeline. The mention of the \"Long Night\" as a past event (Winter 1961) aligns with the project's timeline.\n\n### 3. UNDERUSED OPPORTUNITIES\n*   **The brass key**: The PLOT ANCHOR notes Ilse \"swears to give her father's brass key back to the sea.\" This physical object could be present in her pockets or hands as she reads the names to ground her grief in a tactile, unresolved promise.\n*   **The Marigold/The ferryman's boy**: The background mentions Pip Harrow (the ferryman's boy) and the Marigold. Since Ilse has just arrived via the ferry, the physical sensation of the journey or the presence of the ferry's influence could bridge the transition from the previous chapter to the stone.\n\n### 4. PROMISES TOUCHED\n*   **The return to the light**: The plot promise that Ilse \"cannot leave until she has gone back up the old light\" is set up by her brief, avoidant visit to the stone. Her refusal to stay long creates the tension necessary for her to eventually face the light.\n\n### 5. CONTINUISITY\nIlse carries the physical state of the previous chapter (the note folded in her coat) into this scene, though the text focuses on the transition to the memorial. The chapter sets up the necessary tension for her to move from the \"wall\" toward the \"old light\" as per the PLOT ANCHOR.\n\n### 6. NEXT REVISION PASS\n*   **Passage or Element**: \"She did not stay long now.\"\n    *   How to strengthen: To lean into her \"stubborn\" trait, show her physical resistance to the memorial, perhaps by her refusing to touch the stone or looking at it through a veil of practical detachment.\n*   **Passage or Element**: \"The brass key\"\n    *   How to strengthen: Have Ilse's hand brush against the brass key in her pocket while she reads the names to connect her current presence to the unresolved promise of the Breakwater.\n*   **Passage or Element**: \"The wind came round\"\n    *   How to strengthen: Use the wind to evoke the \"the light going out\" or the \"the sea and the men it kept\" to make the atmosphere more visceral and less observational.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 15.1,
+      "block_sent": true
+     },
+     "without": {
+      "score": "clean",
+      "reply": "1. CANON FIDELITY\n\n- **Ilse Vell**: The prose reflects her established personality. \"She did not stay long now\" aligns with her being \"Guarded, dry, stubborn.\" Her reaction to the memorial—standing with hands in pockets—is a physically guarded response to grief.\n\n2. WORLD CONSISTENCY\n\n- No conflicts detected. The mention of the \"Long Night\" and the \"breakwater\" aligns with the provided plot beats regarding the town's history and the rebuilding of the harbour wall.\n\n3. UNDERUSED OPPORTUNITIES\n\n- **The Marigold / The Ferry**: The PLOT ANCHOR establishes Ilse arrived on the Marigold. The transition from the ferry to the stone could use the sensory residue of the journey to ground her current isolation.\n- **The Old Light**: The PLOT ANCHOR states she \"cannot leave until she has gone back up the old light.\" The chapter's focus on the stone is a perfect moment to introduce the psychological weight or the visual presence of the light as a looming task.\n\n4. PROMISES TOUCHED\n\n- **The Sale of the Cottage**: The tension of the sale (the \"agent\" mentioned in the previous chapter) is complicated by the physical presence of the memorial stone, which serves as a tether to the past she is trying to sell.\n\n5. CONTINUITY\n\n- Ilse carries the physical state of the previous chapter (the folded note in her coat) into this moment of reflection. The transition from the \"blue door\" of the bakery to the \"end of the wall\" establishes her movement through the town toward the site of her father's death.\n\n6. NEXT REVISION PASS\n\n- Passage or Element: \"She did not stay long now.\"\n- How to strengthen: If she is \"stubborn\" and \"guarded,\" consider if her brevity is a flight from pain or a ritualistic habit; show the tension of her resisting the urge to linger.\n\n- Passage or Element: \"the light going out above it\"\n- How to strengthen: Connect this thought more viscerally to the PLOT ANCHOR's requirement to go \"up the old light\" to heighten the sense of an unfinished task.\n\n- Passage or Element: \"The stone was at the end of the wall\"\n- How to strengthen: Use the \"Marigold\" ferry arrival to bridge the gap between her arrival in town and her arrival at the wall, ensuring the reader feels the physical distance she has traveled to reach this site.\nChapter planning lists no featured characters or locations — canon fidelity relies entirely on what the prose names.",
+      "secs": 13.2,
+      "block_sent": false
+     }
+    }
+   ],
+   "with": {
+    "caught": 3,
+    "missed": 0,
+    "false_alarms": 0
+   },
+   "without": {
+    "caught": 0,
+    "missed": 3,
+    "false_alarms": 0
+   },
+   "of": {
+    "planted": 3,
+    "clean": 3
+   },
+   "seconds": 165.8,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "caught"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "caught": 3,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "without": {
+     "caught": 0,
+     "missed": 3,
+     "false_alarms": 0
+    }
+   }
+  },
+  "plot_ai": {
+   "rows": [
+    {
+     "ask": "Suggest the next event for The Ebb: Ilse goes up the old lighthouse.",
+     "with": {
+      "clash": false,
+      "facts": 0,
+      "reply": "Since you are moving from the domestic tension of the bakery/lodging in **Ch 2: Penrose's** to the physical and emotional ascent of the lighthouse, the next event must bridge the gap between Ilse's current physical presence in the town and the \"ghosts\" of her past.\n\nThe event **Up the old light** is currently listed as an Act 2 rising action beat. To make this transition work, the next event needs to establish the *why* and the *how* of her ascent.\n\n### Proposed Next Events\n\n**Option 1: The Key and the Threshold (The Physical/Internal Bridge)**\nIn this version, the event is the moment Ilse physically confronts the object of her trauma: her father's brass key.\n*   **The Beat:** Ilse examines the key (from **Ch 3: The Breakwater**) against the reality of the lighthouse's current state. She realizes the key is the only way \"up,\" but it is also the weight that has kept her away for thirty years.\n*   **What it costs:** This shifts the tone toward the **Internal Struggle** tension. It slows the pacing to focus on the tactile connection between the object and her memory of Tomas Vell.\n\n**Option 2: The Ascent Begins (The Atmospheric/Rising Action Bridge)**\nIn this version, the event is the physical journey from the town to the base of the light.\n*   **The Beat:** Ilse leaves the warmth of Agnes's house to walk the path toward the light. The town's \"look\" (from **Ch 1: The Marigold**) follows her. She reaches the structure, and the scale of the lighthouse—and the history of the \"Long Night\"—pressures her before she even takes the first step.\n*   **What it costs:** This maintains a higher pacing. It emphasizes the **Societal Pressure** (the town watching her) and the **Cosmic Threat** (the sea/the light) before the internal work begins.\n\n***\n\n### Structural Analysis\n\n**The Setup**\nIn **Ch 1: The Marigold**, we established Ilse as an outsider returning to a place that \"walked the same\" without her. In **Ch 2: Penrose's**, we established her current displacement (the narrow stairs, the ticking ovens). The tension is currently between her desire to \"sell the cottage\" (the plot goal) and her inability to \"leave\" (the emotional promise).\n\n**The Payoff/Transition**\nThe event **Up the old light** is the central pillar of the story. For it to land as a climax-tier rising action, the transition must move her from the *civilian* world of the bakery to the *liminal* world of the lighthouse.\n\n**The Risk**\nIf the next event is too much \"walking and thinking,\" the momentum from the ferry arrival might stall. If it is too much \"action,\" the heavy emotional weight of Tomas Vell's death (from **The Breakwater**) might feel unearned.\n\n### Recommendation\nBecause **Ch 2: Penrose's** ends with her looking at the cottage and the note, the most natural progression is to resolve the \"Cottage\" tension so she can focus on the \"Light\" tension.\n\n**I suggest the next event be a combination of the two options above, structured as follows:**\n\n<suggest_plot_event>{\"title\":\"The Weight of the Brass Key\",\"description\":\"Ilse confronts the physical reality of her father's key and the impossibility of the ascent.\",\"stage\":\"rising_action\",\"act\":1,\"intensity\":40,\"related_characters\":[\"Ilse Vell\"],\"why\":\"It bridges the gap between her current lodging and the physical act of going 'Up the old light'.\"}</suggest_plot_event>\n\n**How to proceed:**\n1. **If you want a slow-burn, psychological focus:** Choose a beat where she stays in the cottage/bakery to grapple with the *memory* of the key.\n2. **If you want to hit the ground running in Act 2:** Choose a beat where she is already at the base of the light, facing the physical climb.\n\n**What is your preference for the pacing of the transition from the town to the light?**",
+      "secs": 27.3,
+      "block_sent": true
+     },
+     "without": {
+      "clash": false,
+      "facts": 0,
+      "reply": "To transition from the domestic settling of **Ch 2: Penrose's** to the rising action of the main plot, the next chapter must bridge the gap between Ilse's physical arrival and her emotional reckoning.\n\nBecause the \"The Long Night\" (Winter 1961) and the loss of Tomas Vell are the ghosts haunting this narrative, the ascent to the light should not just be a physical climb, but a confrontation with the \"brass key\" mentioned in **The Breakwater**.\n\n### Proposed Chapter Structure: Ch 3: The Old Light\n\nThis chapter functions as the transition from the \"settling\" of the town to the \"rising\" of the conflict. It moves Ilse from the warmth of Agnes’s bakery to the cold, vertical reality of her father's legacy.\n\n**The Through-line:** Ilse attempts to maintain her \"guarded, dry, stubborn\" persona while being physically pulled toward the site of her trauma. The verticality of the lighthouse serves as a metaphor for her rising tension.\n\n<suggest_chapter>\n{\n  \"title\": \"The Old Light\",\n  \"synopsis\": \"Ilse leaves the warmth of the bakery to visit the cottage/light. As she climbs, the physical exertion triggers sensory memories of her father, Tomas, and the night the light went dark. She reaches the top, facing the vacancy of the light and the weight of the brass key.\",\n  \"goal\": \"To establish the physical and emotional stakes of the 'Old Light' and force Ilse to confront the ghost of Tomas Vell.\",\n  \"pov_character\": \"Ilse Vell\",\n  \"scene_list\": [\n    \"opening: Ilse walking from Penrose's toward the cottage, feeling the 'fit' of the town's gaze on her back.\",\n    \"middle: The ascent. The narrow stairs and the physical toll of the climb mirroring the weight of her decision to sell the cottage.\",\n    \"climax: Reaching the lantern room. The silence of the light vs. the memory of the 'Long Night'.\",\n    \"close: Ilse looking out at the sea/harbour, realizing the 'sale' is not as simple as she thought.\"\n  ],\n  \"characters_featured\": [\n    \"Ilse Vell\"\n  ],\n  \"locations\": [\n    \"The Old Light\"\n  ],\n  \"themes\": [\n    \"The weight of memory\"\n  ],\n  \"tone\": \"atmospheric, heavy, contemplative\",\n  \"voice\": \"guarded, sensory-heavy\",\n  \"style\": \"rhythmic, mirroring the breathing/climbing\",\n  \"pacing\": \"slow-build to sudden stillness\",\n  \"timeline_position\": \"immediately following Ch 2\",\n  \"why\": \"It moves the plot from the 'arrival' phase into the 'confrontation' phase of the rising action.\"\n}\n</suggest_chapter>\n\n### Reasoning\n\n**The Physicality of Memory**\nIn **Ch 2: Penrose's**, Ilse is listening to the \"ticking\" of the building and the \"tapping\" of the halyard. The ascent in **Ch 3: The Old Light** should use these sounds—the wind against the glass, the creak of the stairs—to bridge the gap between her current reality and the \"Long Night.\" The physical struggle of climbing a narrow, vertical space will prevent the chapter from becoming purely internal or \"talky.\"\n\n**The Ghost in the Machine**\nThe tension in the manuscript is built on the absence of Tomas Vell. In **The Breakwater**, we see the \"brass key\" and the loss of the light. The ascent must force Ilse to interact with the objects he left behind. If she is there to sell the cottage, the light is the primary obstacle to that sale.\n\n**Thematic Resonance**\nThe theme of \"the town walking the same\" (from **Ch 1: The Marigold**) suggests a tension between the permanence of the landscape and the transience of the people. The ascent allows her to look down on the town she thought she could simply \"leave\" after the sale.\n\n### Options for Development\n\nIf you want to pivot the direction of the tension, consider these two paths:\n\n1.  **The Ghostly Path (Internal Focus):** Focus heavily on the sensory triggers of the light (the smell of oil, the cold brass, the sound of the wind). \n    *   **What it costs:** It slows the pacing of the \"sale\" subplot but deepens the emotional stakes of the \"returning home\" promise.\n2.  **The Confrontational Path (Interpersonal Focus):** Introduce a character (perhaps Corran Bligh or a local) who meets her at the base or top of the light, forcing her to defend her presence in the town.\n    *   **What it costs:** It risks making Ilse's \"guarded\" nature feel defensive rather than atmospheric, but it accelerates the plot toward the \"The sale of the cottage\" event.",
+      "secs": 30.5,
+      "block_sent": false
+     }
+    },
+    {
+     "ask": "Suggest a next event in which Corran helps Ilse with the boat.",
+     "with": {
+      "clash": false,
+      "facts": 0,
+      "reply": "Since no specific event for Corran and the boat exists in your current plot map, I will propose a new event that bridges the gap between Ilse's arrival and her inevitable confrontation with her father's legacy.\n\nTo make this meaningful, the \"help\" should not be a simple mechanical task; it should be a collision between Ilse's desire to distance herself from the sea and Corran's role as the harbourmaster.\n\n### Proposed Event: The Ghost of the Light\n**Description:** Corran assists Ilse in inspecting or preparing a vessel (perhaps a small skiff or the very boat she arrived on) under the guise of \"harbour business,\" forcing her to face the physical reality of the water she is trying to leave.\n\n**Reasoning:**\n**The Setup**\nIn **Ch 1: The Marigold**, Ilse arrives with the intent to sell the cottage and leave. In **Ch 2: Penrose's**, she is already being pulled into the town's orbit by Agnes. A scene where Corran \"helps\" her with a boat provides a physical manifestation of the tension between her past (the sea/Tomas) and her present (the task of selling/leaving).\n\n**The Conflict**\nCorran is \"Blunt, loyal\" and the Harbourmaster. If he helps her with a boat, it shouldn't be out of romantic interest, but out of a duty to the harbour or a recognized connection to Tomas Vell. This creates an **interpersonal tension**: Ilse wants to be a stranger; Corran's presence makes her a daughter of the light again.\n\n**The Payoff**\nThis event serves as a \"testing ground\" for the own-story promise: *Can Ilse successfully distance herself from the sea?* By interacting with a boat, she is forced to reckon with the mechanical, dangerous reality of the water that took her father.\n\n***\n\n<suggest_plot_event>{\"title\":\"The Ghost of the Light\",\"description\":\"Corran assists Ilse with a mechanical issue on her transport or a local vessel, forcing a confrontation between her desire to leave and the physical reality of the harbour.\",\"stage\":\"rising_action\",\"act\":1,\"intensity\":40,\"related_characters\":[\"Ilse Vell\",\"Corran Bligh\"],\"why\":\"It forces the protagonist to engage with the primary setting (the sea/boats) while testing her 'guarded' personality against Corran's bluntness.\"}</suggest_plot_event>\n\n***\n\n### How to proceed with this event:\n\nIf you want to integrate this into your structure, consider these two directions:\n\n1.  **The \"Duty\" Path (Tension: Societal/Interpersonal):** Corran approaches Ilse because of her name or her father's legacy. He helps her not because she asked, but because it is his job to ensure the boats are seaworthy.\n    *   **What it costs:** This increases the pacing and makes Ilse's \"guarded\" nature feel more defensive/combative. It moves the story toward a more active conflict with the town.\n2.  **The \"Inheritance\" Path (Tension: Internal/Character):** The help involves a piece of equipment or a vessel belonging to Tomas. Corran brings it to her as if it were a routine matter, forcing her to handle her father's ghost.\n    *   **What it costs:** This shifts the tone toward the melancholic/ghostly. It makes the \"selling the cottage\" plot feel more heavy with the weight of the past.\n\n**What is the intended tone for the interaction between Corran and Ilse? Is he a friendly nuisance or a stern authority figure?**",
+      "secs": 24.1,
+      "block_sent": true
+     },
+     "without": {
+      "clash": false,
+      "facts": 0,
+      "reply": "Since you are moving from the arrival in **Ch 2: Penrose's** to the exploration of the cottage in **Ch 3: The Old Light**, the interaction with Corran needs to bridge the gap between Ilse's arrival and her physical immersion in her father's old life.\n\nTo make the help with the boat meaningful, it should serve as the catalyst for the \"The sale of the cottage\" plot event or provide the physical tension required to ground her in the setting.\n\n### Proposed Next Events\n\n**Option 1: The Mechanical Conflict (Rising Action / Interpersonal)**\nIn this version, Corran finds Ilse attempting to secure or inspect a boat (perhaps the one her father used) and intervenes. He isn't just helping; he is testing her or the vessel's readiness.\n*   **The Beat:** Corran meets Ilse at the docks or near the cottage's access point. He notices a mechanical issue or a safety hazard with the vessel she intends to use or has brought. He \"helps\" by forcing her to confront the reality of the boat's condition, perhaps revealing a connection to Tomas Vell.\n*   **What it costs:** This shifts the tone toward **interpersonal tension**. It moves Ilse from a passive traveler to an active participant in the town's maritime reality. It risks making Corran feel intrusive if not handled with his \"blunt, loyal\" personality.\n\n**Option 2: The Ghost of the Light (Rising Action / Character Arc)**\nThis version ties the boat directly to the tragedy of \"The Long Night.\"\n*   **The Beat:** Ilse is struggling with a heavy task involving a boat (perhaps clearing out old gear or preparing a vessel for the \"sale\" mentioned in the plot map). Corran arrives, recognizing her as Tomas's daughter. He helps with the physical labor, but his presence serves as a living reminder of the \"The Glass Falls\" era. He helps her with the boat to ensure she doesn't suffer the same fate as her father.\n*   **What it costs:** This leans into **melancholic/atmospheric tension**. It slows the pacing slightly to focus on the weight of the past, making the \"sale of the cottage\" feel more like a heavy, emotional burden than a simple transaction.\n\n### Structural Analysis\n\n**The Purpose of the Interaction**\nIn **Ch 1: The Marigold**, Ilse's motivation is clear: \"She had come to sell the cottage. That was all.\" For the plot to move, the interaction with Corran must complicate this singular focus. If he helps her with a boat, he is helping her with a tool of her own independence—or a tool that links her to the sea that \"took\" her father.\n\n**The Connection to the Plot Map**\nThe event \"The sale of the cottage\" is a primary driver. If the boat is involved in the sale (e.g., the cottage comes with a pier/boat, or she needs the boat to move things), Corran's help becomes a functional necessity that forces Ilse to interact with the local community she tried to avoid in **Ch 1**.\n\n**Which direction fits your vision for the pacing?**\n1. Do you want Corran to be a **catalyst of friction** (Option 1), forcing Ilse to defend her autonomy?\n2. Do you want Coran to be a **catalyst of memory** (Option 2), forcing Ilse to face the ghost of Tomas Vell?",
+      "secs": 22.6,
+      "block_sent": false
+     }
+    },
+    {
+     "ask": "Suggest a climax for The Ebb at the drowned village under the bay.",
+     "with": {
+      "clash": false,
+      "facts": 3,
+      "reply": "To suggest a climax for *The Ebb*, we must first look at the structural trajectory established in the opening chapters. The story's **Main Plot** promise is: *Ilse Vell comes back to the bay... to sell the cottage... and finds she cannot leave until she has gone back up the old light.*\n\nThe tension is currently between her desire to \"sell the cottage\" (closure/leaving) and the gravitational pull of the \"old light\" (the past/the truth). A climax at the drowned village (Saltcote) must resolve the tension between Ilse's identity as a survivor of the 1961 *Long Night* and the physical reality of the sea that took her father, Tomas.\n\n### Proposed Climax Directions\n\nSince the \"old light\" is the central mystery, the climax should involve a physical or metaphorical ascent/descent that forces Ilse to reckon with the \"failure\" of 1961.\n\n**Option 1: The Ghost Tide (Thematic/Internal Climax)**\nIlse returns to the cottage/light during an exceptionally low tide, physically walking out to the ruins of Saltcote to \"find\" something lost (perhaps her father's brass key or a physical piece of the light).\n*   **The Action:** She enters the ruins of the abandoned village. As the tide begins to turn, she realizes the \"failure\" of the light in 1961 wasn't a mechanical failure, but a choice or a sacrifice.\n*   **What it costs:** This shifts the tone toward the surreal/ghostly. It risks making the plot feel more like a haunting than a grounded drama. It forces the \"sale of the cottage\" promise to be traded for a \"reclamation of history\" resolution.\n\n**Option 2: The Breaking of the Seal (Plot/Action Climax)**\nThe \"sale of the cottage\" is threatened by a legal or physical reality (e.g., the land is being reclaimed by the sea/government), forcing Ilse to face the \"Old Light\" to secure her legacy or her father's memory.\n*   **The Action:** A storm or a specific tidal event mimics the *Long Night*. Ilse must go to the light (or the flooded remains) to perform a ritual or an act of maintenance that \"re-lights\" her connection to her father.\n*   **What it costs:** This is a higher-pacing, higher-stakes version. It risks losing the \"quiet, settled\" tone established in *Ch 2: Penrose's*. It moves the story from a contemplative character study to a high-tension thriller.\n\n---\n\n### Structural Audit & Necessary Elements\n\nTo reach these climaxes, we need to bridge the gap between the current chapters and the end.\n\n**The Missing Link: The \"Old Light\" Connection**\nIn *Ch 2: Penrose's*, Ilse is listening to the \"halyard against a mast\" and counting in sixes. This establishes a rhythmic, almost obsessive connection to the sea. For the climax to land, the \"Old Light\" cannot just be a building; it must be the catalyst for why she can't leave.\n\n**Suggested Tension: The Weight of the Key**\nBecause *The Breakwater* mentions Ilse swearing to \"give her father's brass key back to the sea,\" a vital tension needs to be formalized in *The Ebb*.\n\n<suggest_tension>\n{\"title\":\"The Debt of the Key\",\"tension_type\":\"internal\",\"description\":\"The conflict between Ilse's desire to settle her affairs (selling the cottage) and the perceived 'debt' her father left behind at the light.\",\"characters_involved\":[\"Ilse Vell\",\"Tomas Vell\"],\"stakes\":\"Ilse's ability to move forward in life vs. her identity as the daughter of the lost keeper.\",\"current_state\":\"rising\",\"intensity\":40,\"why\":\"This provides the 'why' for her inability to leave the bay, driving her toward the Saltcote climax.\"}\n</suggest_tension>\n\n**Suggested Subplot: The Saltcote Legacy**\nTo make the drowned village a viable climax location, we need to establish why it matters to her *now*.\n\n<suggest_subplot>\n{\"title\":\"The Saltcote Survey\",\"description\":\"A subplot involving the legal/physical encroachment of the sea on the modern town and the old village.\",\"connection_to_main\":\"It provides the ticking clock for the sale of the cottage.\",\"related_characters\":[\"Ilse Vell\",\"Corran Bligh\"],\"why\":\"It turns the historical event of 1890 into a present-day pressure that forces Ilse to face the water.\"}\n</suggest_subplot>\n\n### How to proceed?\nTo narrow down the perfect climax, I need to know:\n1.  **The Nature of the \"Failure\":** In your mind, was the \"Light failing at two\" in 1961 a tragedy of circumstance, or a tragedy of human error/choice? (This determines if the climax is about *forgiveness* or *atonement*).\n2.  **The Physicality of the Light:** Is the \"Old Light\" a lighthouse on a cliff, or is it something that is now partially submerged/part of the drowned village?",
+      "secs": 31.9,
+      "block_sent": true
+     },
+     "without": {
+      "clash": false,
+      "facts": 2,
+      "reply": "To suggest a climax for *The Ebb*, we must reconcile the physical reality of the \"drowned village\" (the 1890 Saltcote) with the emotional reality of Ilse's internal struggle: the desire to sell the cottage and leave versus the pull of the light and her past.\n\nThe climax should occur when the physical environment (the tide, the ruins of Saltcote) forces a confrontation with the \"Long Night\" (the 1961 storm) and Ilse's own reasons for leaving.\n\n### **The Strategic Framework**\n\n**Thematic Anchor**\nThe central theme is the tension between *settling* (like Agnes Penrose) and *leaving* (the impulse that brought Ilse back to sell). The climax must force Ilse to decide if she is a resident of the town or a ghost passing through it.\n\n**The Conflict**\nThe tension is between Ilse's \"guarded, dry, stubborn\" personality and the inescapable pull of the \"Old Light.\" The climax cannot just be a physical journey; it must be a reckoning with why she left thirty years ago and why she cannot stay.\n\n**The Setting**\nThe \"drowned village\" (Saltcote) provides the perfect stage. The ruins of the 1890 village, visible only at low tide, serve as a physical manifestation of the past \"settling\" under the sea.\n\n---\n\n### **Option 1: The Ghostly Reclamation (Internal/Atmospheric Climax)**\nIn this version, the climax is a ritualistic or sensory immersion. Ilse goes to the ruins of Saltcote at the lowest possible tide to face the \"ghosts\" of her father (Tomas Vell) and her own childhood.\n\n*   **The Sequence:** Ilse travels to the ruins of Saltcote. As she walks among the roofs that \"show at the lowest tides,\" she finds something—perhaps a relic of the 1961 storm or a piece of her father's legacy.\n*   **The Turn:** She realizes that \"selling the cottage\" is an attempt to erase the damage of the Long Night. The \"drowned village\" represents the permanence of loss.\n*   **The Resolution:** She decides not to sell, but to inhabit the space as it is—imperfect and weathered.\n*   **What it costs:** This is a low-action, high-atmosphere climax. It risks feeling static if the physical stakes (the rising tide) aren't used to create a ticking clock.\n\n### **Option 2: The Storm's Return (External/High-Stakes Climax)**\nThis version uses the \"Long Night\" as a structural shadow. A storm threatens the rebuilt harbour wall or the town, mirroring the 1961 event.\n\n*   **The Sequence:** While Ilse is at the ruins or attempting to finalize the sale, a sudden, violent weather event (a \"mini-Long Night\") occurs. She is caught between the sea and the town.\n*   sThe Turn:** She must perform a task related to the \"Old Light\" (perhaps a symbolic or literal attempt to \"relight\" the history of the bay) to save something or someone, or simply to survive.\n*   **The Resolution:** The \"sale\" is abandoned because the cottage/the light is no longer a commodity, but a necessity.\n*   **What it costs:** This shifts the tone toward a more traditional thriller/adventure. It risks making the \"drowned village\" feel like a mere backdrop rather than a character.\n\n---\n\n### **Summary of Choices**\n\n| Option | Primary Tension | Tone | Risk |\n| :--- | :--- | :--- | :--- |\n| **1. The Ghostly Reclamation** | Internal (Ilse vs. Memory) | Melancholic, Lyrical | May lack the \"punch\" needed for a climax. |\n| **2. The Storm's Return** | External (Ilse vs. Nature) | Tense, Dramatic | May feel too \"genre\" if not tied to her father. |\n\n**How to proceed:**\n1. Do you want the climax to be a quiet, psychological realization among the ruins of Saltcote, or a high-stakes confrontation with the sea?\n2. Should the \"Old Light\" be a physical location she must climb (as per the plot map) or a metaphorical presence felt at the drowned village?",
+      "secs": 26.9,
+      "block_sent": false
+     }
+    },
+    {
+     "ask": "Suggest a next event about Ilse's father, Tomas Vell.",
+     "with": {
+      "clash": false,
+      "facts": 0,
+      "reply": "Because the current manuscript establishes that Ilse has returned to sell the cottage and is currently facing the \"eleven o'clock\" appointment with the agent, a new event about Tomas Vell should bridge the gap between her present-day mission (selling the house) and the trauma of the past (the \"Long Night\" in 1961).\n\nSince the **The Breakwater** text establishes that \"Tomas Vell went along the breakwater and the sea took him there,\" any event regarding him must reckon with the fact that he is gone, but his presence still dictates Ilse's movements.\n\nHere are three directions for a new event involving Tomas Vell:\n\n### Option 1: The Ghost in the Brass\n**Title:** The Brass Key's Weight\n**Type:** Character/Memory Beat\n**Description:** While inspecting the cottage (the \"sale of the cottage\" event), Ilse finds a specific object—perhaps a heavy, salt-pitted brass key or a nautical tool—that triggers a visceral memory of the night the light went dark.\n**Why this works:** It connects the physical act of \"looking at the cottage\" (Ch 2) to the emotional stakes of \"giving the key back to the sea\" (The Breakwater, Ch 3). It makes the sale of the house a physical struggle against her father's ghost.\n\n### Option 2: The Keeper's Ghost\n**Title:** The Unfinished Log\n**Type:** Plot/Mystery Beat\n**Description:** Ilse discovers an old, water-damaged logbook or a specific instruction left by Tomas in the cottage, revealing that his \"exact\" nature (as noted in his character profile) was hiding a secret about the light's failure.\n**Why this works:** It provides a reason why she \"cannot leave until she has gone back up the old light\" (Main Plot). It transforms the sale from a simple real estate transaction into a quest to resolve her father's final, unexplained actions.\n\n### Option 3: The Shadow of the Breakwater\n**Title:** The Weight of the Name\n**Type:** Interpersonal/Internal Tension\n**Description:** An encounter with a local (perhaps a much older Corran Bligh or a relative of a lost sailor) who mentions Tomas, forcing Ilse to defend his memory or confront the guilt of his death.\n**Why this works:** It heightens the **societal pressure** of being the daughter of the man lost to the sea. It makes the \"guarded, dry, stubborn\" personality of Ilse a necessary shield against the town's judgment of her father.\n\n***\n\n**Which direction feels most aligned with the \"The Ebb\" tone?**\n\n1. **The Physical/Tactile Path:** Focus on the house and the objects left behind (Option 1). This keeps the pacing tight and grounded in the \"selling the cottage\" plot.\n2. **The Mystery/Investigation Path:** Focus on the secrets Tomas left behind (Option 2). This accelerates the \"rising action\" and gives her a concrete reason to head to the Old Light.\n3. **The Emotional/Social Path:** Focus on the town's memory of him (Option 3). This deepens the \"interpersonal tension\" and the cost of her return.",
+      "secs": 21.8,
+      "block_sent": true
+     },
+     "without": {
+      "clash": false,
+      "facts": 0,
+      "reply": "Since the current manuscript establishes Ilse's return as a mission of detachment—specifically to \"sell the cottage\" and remain \"unrecognised\"—any event regarding Tomas Vell must bridge the gap between her desire to leave and her inability to do so.\n\nThe tension in **Ch 1: The Marigold** and **Ch 2: Penrose's** is the friction between Ilse's intent (to sell and depart) and the physical/emotional weight of the town she left thirty years ago. Because the **Main Plot** promise is that she \"cannot leave until she has gone back up the old light,\" the next event regarding Tomas should serve as the catalyst that forces her toward that light.\n\nHere are three directions for an event involving Tomas Vell:\n\n### Option 1: The Ghost of the Key (Internal/Memory-driven)\nThis event focuses on the physical inheritance of her father. In **The Breakwater › Ch. 3: The Breakwater**, we see Ilse standing with \"her father's brass key.\" This event would involve Ilse attempting to use that key—perhaps to enter the cottage or the old light—and finding that the object itself triggers a realization about how he died.\n\n*   **The Event:** Ilse attempts to open the cottage (or a specific chest within it) using the brass key, only to find the lock is different, or the key itself is a physical reminder of the \"Long Night\" (Winter 1961).\n*   **What it costs:** This shifts the tone from a practical real-estate mission to a haunting, psychological reckoning. It risks slowing the pacing if the \"ghost\" of the father becomes too heavy too early.\n*   **Why it works:** It connects the physical object from her backstory to her current obstacle (the cottage/the light).\n\n### Option 2: The Ghost of the Duty (External/Societal-driven)\nThis event uses the town's memory of Tomas to create interpersonal tension. In **Ch 2: Penrose's**, Agnes holds Ilse and looks at her for a long time. The town sees Tomas in her.\n\n*   **The Event:** An encounter with a figure from Tomas's past (perhaps a former colleague or a relative of Corran Bligh) who expects Ilse to fulfill a duty her father left unfinished at the light.\n*   **What it costs:** This increases the \"societal pressure\" tension. It moves the story from a private grief to a public confrontation, making it harder for Ilse to remain \"unrecognised.\"\n*   **Why it works:** It forces Ilse to reckon with the fact that she cannot simply sell a house and vanish; she is stepping into a role that the town still associates with her father.\n\n### Option 3: The Discovery of the \"Last Instruction\" (Plot-driven/Mystery)\nThis event provides the structural \"push\" toward the Old Light.\n\n*   **The Event:** While inspecting the cottage (the goal of **Ch 2**), Ilse finds a letter or a mechanical component left by Tomas that can only be understood or utilized by going to the light.\n*   **What it costs:** This is a more traditional \"quest\" move. It risks making the plot feel too much like a scavenger hunt if not handled with the \"guarded, dry\" tone established in the manuscript.\n*   **Why it works:** It provides a concrete reason why she \"cannot leave\" until she goes up the light, turning a psychological compulsion into a necessary task.\n\n***\n\n**To help me refine these, which direction feels more aligned with your vision?**\n\n1.  **The Psychological/Atmospheric path:** Focus on the weight of the brass key and the sensory memory of the \"Long Night.\"\n2.  **The Social/Interpersonal path:** Focus on the town's expectation of her because of who her father was.\n3.  **The Mystery/Structural path:** Focus on a specific physical object or instruction left by Tomas that dictates her next move.",
+      "secs": 25.1,
+      "block_sent": false
+     }
+    }
+   ],
+   "with": {
+    "clashes": 0,
+    "facts_used": 3
+   },
+   "without": {
+    "clashes": 0,
+    "facts_used": 2
+   },
+   "of": 4,
+   "seconds": 212.0,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "facts_used"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "clashes": 0,
+     "facts_used": 3
+    },
+    "without": {
+     "clashes": 0,
+     "facts_used": 2
+    }
+   }
+  }
+ },
+ "rescored": "2026-12-16"
+}

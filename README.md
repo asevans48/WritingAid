@@ -14,6 +14,8 @@ A comprehensive desktop application for writers to organize, develop, and enhanc
 - **Word Count Tracking**: Automatic word count for chapters and entire manuscript
 - **Multiple Export Formats**: Export to DOCX, PDF, EPUB, Markdown, and more
 - **Version Control**: Track revisions and compare different versions of your chapters
+- **Subprojects**: A project holds several pieces of writing, each of its own kind (a novel, novellas, a podcast season, a video series…), listed under the project's title in the sidebar and gathered under group headings if you like. Characters, World and its timeline are the project's; each subproject can keep a plot of its own, bring in all or part of another's plot (linked, never copied), connect it to the project's timeline, show another subproject beside the one you write (read-only), and choose which other subprojects its AI reads. **File → Add a Project as a Subproject…** copies another project in, with a preview first; that project's own files are never changed
+- **Video Studio**: Plan a video as scene cards on a board, joined into a story order, with clips, stills, narration and slide decks for each part. Each subproject can have a Studio of its own (a video series shows it second in its tabs); a Studio can read another subproject's text, copy or link its cards, and a Studio already full of cards can be turned into a video series of its own, with a preview first and nothing moved on disk
 
 ### 🌍 Comprehensive Worldbuilding
 Create and manage every aspect of your fictional world:

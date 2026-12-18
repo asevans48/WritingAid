@@ -405,6 +405,7 @@ class SceneEditorDialog(QDialog):
             "chapter's prose + project characters / worldbuilding.")
         self._ai_extract_actions_btn.clicked.connect(
             self._on_ai_extract_actions)
+        from src.ai import studio_context; studio_context.tip(self._ai_extract_actions_btn, "actions", self._project, card=self._scene)  # B.9: named while on
         self._ai_extract_actions_btn.setEnabled(
             self._llm_provider is not None)
         actions_btn_row.addWidget(self._add_action_btn)
@@ -451,6 +452,7 @@ class SceneEditorDialog(QDialog):
             self._ai_button.setToolTip(
                 "No LLM is configured — set one up in Settings to "
                 "enable AI rewrites.")
+        studio_context.tip(self._ai_button, "rewrite", self._project, card=self._scene)  # B.9: named while on
         ai_row.addWidget(self._ai_instruction, stretch=1)
         ai_row.addWidget(self._ai_button)
         layout.addLayout(ai_row)
@@ -1213,7 +1215,12 @@ class SceneEditorDialog(QDialog):
         # the writer's freshest scene context (especially the prompt
         # and description boxes the highlighter grounds against).
         self._commit_form_to_scene()
-        chapters = self._chapters_in_project()
+        # B.4: this Studio's parts, then Adapted from, then each other
+        # subproject's (a one-subproject project: today's list).
+        from src.ui.video_studio import part_choices
+        choices = part_choices.for_card(self._project, None, self._scene)
+        chapters = (part_choices.parts_of(choices) if self._project is not None
+                    else self._chapters_in_project())
         if not chapters:
             QMessageBox.information(
                 self, "No chapters",
@@ -1225,10 +1232,12 @@ class SceneEditorDialog(QDialog):
         )
         dlg = ChapterTextPickerDialog(
             chapters=chapters,
-            initial_chapter_id=self._scene.chapter_id,
+            initial_chapter_id=part_choices.initial_for(
+                self._project, self._scene),
             scene=self._scene,
             llm_provider=self._llm_provider,
             parent=self,
+            choices=choices if self._project is not None else None,
         )
         if dlg.exec() != QDialog.DialogCode.Accepted:
             return
@@ -1256,6 +1265,13 @@ class SceneEditorDialog(QDialog):
         # current anchor, update the anchor so future "Pull from
         # chapter" calls land there by default.
         new_chapter_id = dlg.selected_chapter_id()
+        # B.4: a part of another subproject is noted as the card's
+        # source (the card stays tied where it is); its own part
+        # forgets the note.
+        from src.data import studio_sources
+        if new_chapter_id and studio_sources.chosen(
+                self._project, self._scene, new_chapter_id, None):
+            return
         if new_chapter_id and new_chapter_id != self._scene.chapter_id:
             self._scene.chapter_id = new_chapter_id
 
@@ -1284,6 +1300,7 @@ class SceneEditorDialog(QDialog):
         import sys
         ext = ".aiff" if sys.platform == "darwin" else ".wav"
         out = out_dir / f"narration_{backend.name}{ext}"
+        from src.data import studio_cards; out = studio_cards.own_before_change(self._project, self._scene, out, fresh=True)   # B.7
         req = TTSRequest(
             text=text, output_path=out,
             scene_name=self._scene.name,
@@ -1323,6 +1340,7 @@ class SceneEditorDialog(QDialog):
         out_dir = self._scene_audio_dir()
         out_dir.mkdir(parents=True, exist_ok=True)
         dest = out_dir / f"narration_imported{src.suffix.lower()}"
+        from src.data import studio_cards; dest = studio_cards.own_before_change(self._project, self._scene, dest, fresh=True)   # B.7
         try:
             _shutil.copy2(src, dest)
         except Exception as e:
@@ -1520,16 +1538,9 @@ class SceneEditorDialog(QDialog):
                 "extraction.")
             return
         # Pull chapter prose for grounding.
-        chapter_text = ""
-        if (self._project is not None
-                and self._scene.chapter_id):
-            ms = getattr(self._project, "manuscript", None)
-            chapters = getattr(ms, "chapters", []) if ms else []
-            for ch in chapters or []:
-                if getattr(ch, "id", "") == self._scene.chapter_id:
-                    chapter_text = (
-                        getattr(ch, "content", "") or "")
-                    break
+        # B.4: the card's text, from whichever subproject it reads.
+        from src.data import studio_sources
+        chapter_text = studio_sources.text_for(self._project, self._scene)
         from src.video_studio.ai_director import (
             extract_actions_from_scene,
         )
@@ -1720,7 +1731,8 @@ class SceneEditorDialog(QDialog):
         super().done(result)
         self._pending_removals.finish(
             result == QDialog.DialogCode.Accepted,
-            getattr(self._project, "video_studio", None))
+            getattr(self._project, "video_studio", None),
+            self._project)                              # B.2: kept if any Studio names it
 
     def closeEvent(self, event) -> None:
         """Window-X / OS-quit — commit form changes first."""
@@ -1747,8 +1759,11 @@ class AISceneGenerationDialog(QDialog):
         default_duration: float = 8.0,
         project: Optional[Any] = None,
         parent: Optional[QWidget] = None,
+        choices: Optional[List[Any]] = None,
     ):
         super().__init__(parent)
+        # B.4: grouped (``part_choices.ai_fill_list``); None: as before.
+        self._choices = choices
         self.setWindowTitle("Generate Scenes from Chapter")
         self.setModal(True)
         self.resize(540, 360)
@@ -1771,11 +1786,16 @@ class AISceneGenerationDialog(QDialog):
         layout.addWidget(intro)
         form = QFormLayout()
         self._chapter_combo = QComboBox()
-        for ch in self._chapters:
-            num = getattr(ch, "number", 0)
-            title = getattr(ch, "title", "") or "(untitled)"
-            label = f"Ch. {num}: {title}" if num else title
-            self._chapter_combo.addItem(label, ch)
+        if self._choices is not None:
+            from src.ui.video_studio import part_choices
+            part_choices.fill(
+                self._chapter_combo, self._choices, data="chapter")
+        else:
+            for ch in self._chapters:
+                num = getattr(ch, "number", 0)
+                title = getattr(ch, "title", "") or "(untitled)"
+                label = f"Ch. {num}: {title}" if num else title
+                self._chapter_combo.addItem(label, ch)
         # Re-check planned beats whenever the chapter changes so the
         # status hint + count spinner reflect what's in scope.
         self._chapter_combo.currentIndexChanged.connect(

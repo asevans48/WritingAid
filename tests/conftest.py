@@ -495,6 +495,19 @@ def _isolated_meaning(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _isolated_embedding_models(tmp_path, monkeypatch):
+    """X.7b: the writer's list of embedding models is a temporary file, and
+    nothing asks Hugging Face (what kind a model is, its files)."""
+    import src.ai.retrieval.embedding_models as em
+    monkeypatch.setattr(em, "own_path", lambda: tmp_path / "creativeos" / em.FILE)
+    monkeypatch.setattr(em, "about_kind", lambda model_id, timeout=8: "")
+    monkeypatch.setattr(em, "_repo_files", lambda model_id: None)
+    em._reset_for_tests()
+    yield
+    em._reset_for_tests()
+
+
+@pytest.fixture(autouse=True)
 def _no_languagetool_ngram_data(tmp_path, monkeypatch):
     """LanguageTool's n-gram data (P.6) sits beside the shared LanguageTool
     program in the real cache. Tests never use it: they start with none, in

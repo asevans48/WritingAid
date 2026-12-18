@@ -3698,8 +3698,8 @@ class CritiqueOrchestrator:
         # just PlotAnalyzer) so the shared context block can include
         # the PLOT ANCHOR and SURROUNDING CHAPTERS sub-blocks. Both
         # are optional — analyzers gracefully omit them when missing.
-        sp = (getattr(self.project, "story_planning", None)
-              if self.project else None)
+        sp = getattr(self, "plot_override", None) or (getattr(self.project, "story_planning", None)
+                                                      if self.project else None)   # J.6
         ms = self.manuscript_override or (getattr(self.project, "manuscript", None)
                                           if self.project else None)
         if cls is PlotAnalyzer:

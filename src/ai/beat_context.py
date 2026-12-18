@@ -114,7 +114,8 @@ def for_talk(project: Any, chapter: Any, beats: Sequence[Dict[str, Any]], k: int
             text = ""
         if text.strip():
             out.append(text)
-    out += [x for x in (world, tail) if x]
+    from src.ai import subproject_uses as su; sub = su.text_for("beat", project, chapter, llm=llm, tier=tier)   # J.11: the other subprojects, when on
+    out += [x for x in (world, sub, tail) if x]
     if genre and sum(len(x) for x in out) + len(genre) <= room + 2000:
         out.append(genre)                                    # A.52: the genre goes first
     text = "\n\n".join(out)
@@ -159,6 +160,7 @@ def for_revision(project: Any, chapter: Any, passage: str = "", *, brief: Any = 
             out.append(text)
     if world:
         out.append(world)
+    from src.ai import subproject_uses as su; out += [x for x in [su.text_for("beat", project, chapter, llm=llm, tier=tier)] if x]   # J.11: the other subprojects, when on
     if genre and sum(len(x) for x in out) + len(genre) <= room + 2000:
         out.append(genre)
     text = "\n\n".join(out)

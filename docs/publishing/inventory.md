@@ -83,6 +83,48 @@ Readiness works per manuscript, so these are the calls to use:
 - **Find a chapter anywhere:** `project.find_chapter_with_scope(chapter_id)` →
   `(scope, chapter)`.
 
+## Subprojects (phase J, rounds 170 to 212)
+
+On screen every manuscript is a **subproject** (the words:
+`src/ui/subproject_words.py`, `say(text, project)`); nothing stored was
+renamed. Each call below works with no model and no Qt unless it says so.
+
+| Need | Call |
+|---|---|
+| The sidebar's title card and rows | `src/ui/project_title.py` (`ProjectTitle`, `size_line`, `mark_row`, `paint_row`) |
+| What follows a switch | `src/ui/subproject_switch.py` (`FOLLOWERS`, `about_to_switch`, `switched`) |
+| Groups (headings) | `subproject_store.groups(project)`, `members`, `group_of`, `new_group`, `put` in `src/data/subproject_store.py`; on screen `src/ui/subproject_groups_ui.py` |
+| The side file `<project>.subprojects.json` | `subproject_store.load`, `change(project, fn)` (whole file read and written back; unknown keys kept) |
+| A subproject's plot | `subproject_plots.plot_of(project, scope)`, `state` ("first", "shares", "own"), `give_own`, `share_again` in `src/models/subproject_plots.py`; stored in `<project>.plots.json` by `src/data/plot_store.py`. **In memory `project.story_planning` is the open subproject's plot; on disk `story_planning` is always the first's.** |
+| A plot as a reader should see it (linked items included) | `plot_reading.plot_for(project, scope)`, `plot_here(project)` (inside `as_manuscript`), `own_plot` (no links) in `src/models/plot_reading.py`; `plot_links.with_linked(project, scope)` |
+| Linked plots | `plot_links.links`, `link_all`, `link_items`, `unlink`, `linked` (read live from the owner), `gone`, `borrowers` in `src/data/plot_links.py`; on screen `src/ui/plot_links_ui.py` (Bring in ▸) |
+| The project's timeline, connected | `timeline_links.of_event`, `for_scope`, `for_plot_item`, `connect`, `disconnect`, `for_model` in `src/data/timeline_links.py`; on screen `src/ui/timeline_links_ui.py` (Appears in, On the project's timeline) |
+| Beside, read-only | `beside_window.show_part(mw, scope, chapter_id)`, `show_plot(mw, scope)` in `src/ui/beside_window.py` (Qt) |
+| What a model reads from the others | `subproject_context.reads_from(project, scope)`, `defaults`, `set_reads`, `block(project, scope, llm=…)` in `src/ai/subproject_context.py`; the uses (`ON`: chat, critique, Plot AI on; the beat off) in `src/ai/subproject_uses.py`; on screen `src/ui/reads_from_ui.py` |
+| Add a project as a subproject | `project_add.read(path, target)`, `plan`, `apply`, `undo` in `src/data/project_add.py`; people and world `project_add_world.offer`, `apply` in `src/data/project_add_world.py`; on screen `src/ui/project_add_ui.py` |
+| World's data without losing what the screen does not show | `project_add_world.keep_unshown(gathered, current)` (used by every save since J.14: `save_guard`) |
+
+## Studios (phase B, rounds 213 to 222)
+
+Each subproject can have a Studio of its own (subproject_studios.md).
+**In memory `project.video_studio` is the open subproject's Studio; on
+disk `video_studio` holds every card of every Studio** (the merge), and
+`<project>.studios.json` says which Studio a card is in. No Qt unless it
+says so; no model unless it says so.
+
+| Need | Call |
+|---|---|
+| Which Studio, and every card in every Studio | `subproject_studios.state(project, scope)` ("first", "shares", "own"), `of`, `every` (the shared one once, under `"main"`), `all_cards`, `find_card(project, card_id)` → `(scope, card)`, `scope_of`, `studio_for_part`, `still_used_anywhere(path, project)` in `src/models/subproject_studios.py` |
+| Give a subproject its own Studio, or share again | `subproject_studios.give_own`, `share_again`, `resplit`; with its Undo on screen `src/ui/studio_own_ui.py` (`give_own(mw)`, `snapshot`, `put_back`) |
+| The side file `<project>.studios.json` | `studio_store.load`, `change(project, fn)` (whole file; unknown keys kept), `summary`, `problems` (the safety check's proof) in `src/data/studio_store.py` |
+| A card's text, from any subproject | `studio_sources.text_for(project, card)`, `part_for`, `note`, `chosen` in `src/data/studio_sources.py`; the grouped lists `src/ui/video_studio/part_choices.py` (Qt) |
+| A video series from the shared Studio's cards | `studio_series.candidates`, `plan(project, ticked, name)`, `make`, `undo` in `src/data/studio_series.py`; the offer and its box `src/ui/studio_series_ui.py` (Qt) |
+| Cards copied in | `studio_cards.copy_in(project, from_scope, card_ids, to_scope, part_id)`, `undo`, `copied_from`, `own_before_change(project, card, path, fresh=…)` (call it before writing a card's file) in `src/data/studio_cards.py`; Bring in… `src/ui/video_studio/bring_in_ui.py` (Qt) |
+| Cards linked | `studio_links.link`, `unlink`, `linked(project, scope)` (copies, read from the owner), `gone`, `summary` in `src/data/studio_links.py`; on screen `src/ui/video_studio/linked_cards_ui.py` (Qt) |
+| Deleting a card and its files | `studio_follow.delete_card(sw, studio, scene)` in `src/ui/studio_follow.py`: a file goes only when no card in any Studio names it |
+| The Studio's place in the tabs | `studio_place.apply(main_window)` in `src/ui/studio_place.py` (Qt): second in a Video series, last otherwise |
+| What the Studio's models read from the others | `studio_context.build(project, scope, card=…, llm=…)`, `into`, `shown`; the uses by tier in `studio_context.ON` (`src/ai/studio_context.py`) |
+
 ## Editor flags for a chapter that is not open
 
 The editor's flags (spelling, grammar, overuse, repeated phrases and style)

@@ -37,6 +37,20 @@ def _studio_ids(studio):
             studio.active_chapter_id)
 
 
+def _saved_studio(q):
+    """B.1: what the project file holds under ``video_studio`` (every card of
+    every Studio). The Fall, made with ``create_subproject``, has a Studio of
+    its own, so a card that follows a chapter into it is in that Studio."""
+    return VideoStudio(**q.model_dump(mode="json")["video_studio"])
+
+
+def _all(p):
+    """B.2: every card of every Studio, as the project file holds them. A
+    card follows its chapter into The Fall's own Studio at once (danger 11),
+    so the shared Studio alone no longer holds it after the move."""
+    return _saved_studio(p)
+
+
 def _clash(p, path, fall):
     p.get_manuscript_for(fall).chapters[0].id = "m2"   # same id as main's "The Pier"
     p.save_project(str(path))
@@ -51,19 +65,19 @@ def test_after_a_clash_the_studio_follows_a_chapter_leaving_main(saved):
     r = cm.move_chapters(p, [(None, "m2")], fall, project_file=str(path))
     new = r.moved[0].chapter_id
     assert new != "m2"
-    scenes, decks, slides, active = _studio_ids(studio)
+    scenes, decks, slides, active = _studio_ids(_all(p))
     assert scenes == {"s_pier": new, "s_storm": "m1", "s_loose": None}
     assert decks == [new] and slides == [new] and active == new
-    assert studio.slide_decks[0].working_dir == "/kept/slide_decks/m2"   # no folder moved
+    assert _all(p).slide_decks[0].working_dir == "/kept/slide_decks/m2"   # no folder moved
     q = WriterProject.load_project(str(path))                            # and it is saved
-    assert _studio_ids(q.video_studio) == (scenes, decks, slides, active)
+    assert _studio_ids(_saved_studio(q)) == (scenes, decks, slides, active)
 
     cm.undo(p, r, project_file=str(path))
     assert _ids(p, None) == ["m1", "m2", "m3"]
-    assert _studio_ids(studio) == ({"s_pier": "m2", "s_storm": "m1", "s_loose": None},
-                                   ["m2"], ["m2"], "m2")
+    assert _studio_ids(_all(p)) == ({"s_pier": "m2", "s_storm": "m1", "s_loose": None},
+                                    ["m2"], ["m2"], "m2")
     q = WriterProject.load_project(str(path))
-    assert _studio_ids(q.video_studio) == _studio_ids(studio)
+    assert _studio_ids(_saved_studio(q)) == _studio_ids(_all(p))
 
 
 def test_a_chapter_from_a_novella_leaves_the_studio_alone(saved):
@@ -82,7 +96,7 @@ def test_without_a_clash_nothing_in_the_studio_changes(saved):
     before = _studio_ids(studio)
     r = cm.move_chapters(p, [(None, "m2")], fall, project_file=str(path))
     assert r.moved[0].chapter_id == "m2" and r.refs == []
-    assert _studio_ids(studio) == before
+    assert _studio_ids(_all(p)) == before
 
 
 def test_a_failed_move_puts_the_studio_ids_back(saved, monkeypatch):
@@ -101,7 +115,7 @@ def test_a_failed_move_puts_the_studio_ids_back(saved, monkeypatch):
     monkeypatch.setattr(WriterProject, "save_project", save)
     with pytest.raises(cm.ChapterMoveError, match="disk full"):
         cm.move_chapters(p, [(None, "m2")], fall, project_file=str(path))
-    assert _studio_ids(studio) == before
+    assert _studio_ids(_all(p)) == before
 
 
 def test_a_project_without_a_studio_moves_as_before(saved):

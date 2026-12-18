@@ -115,6 +115,12 @@ def add(hub: Any) -> None:
         if add_server(hub, value):
             hub.pin_input.clear()
         return
+    from src.ui import embedding_hub                      # X.7b: an embedding model's own list
+    embedding_hub.add(hub, value, lambda: pin(hub, value))
+
+
+def pin(hub: Any, value: str) -> None:
+    """Pin a HuggingFace id to the list (as Pin did)."""
     from src.data.model_registry import register_pretrained_id
     try:
         register_pretrained_id(value)
@@ -216,6 +222,7 @@ def mark_on_disk(hub: Any) -> None:
     col = getattr(hub, "COL_ON_DISK", None)
     if col is None:
         return
+    from src.ui import embedding_hub; embedding_hub.add_rows(hub)   # X.7b: Search by meaning's
     from PyQt6.QtCore import Qt
     for i in range(hub.registry_tree.topLevelItemCount()):
         item = hub.registry_tree.topLevelItem(i)

@@ -45,9 +45,16 @@ def still_used(path: str, studio: Any) -> bool:
         data = studio.model_dump()
     except Exception:
         return True
+    return names_path(data, path)
+
+
+def names_path(data: Any, path: str, by_name: bool = True) -> bool:
+    """Whether ``data`` (a Studio's dump, or any part of one) names
+    ``path``: the same string or the same file; with ``by_name``, also a
+    file of the same name anywhere (a moved project)."""
     name = Path(path).name
     for s in _strings(data):
-        if s and (s == path or (name and Path(s).name == name) or (
+        if s and (s == path or (by_name and name and Path(s).name == name) or (
                 ("/" in s or "\\" in s) and _same(s, path))):
             return True
     return False
@@ -69,10 +76,12 @@ class PendingRemovals:
         for img in images or []:
             self.add(getattr(img, "file_path", ""), getattr(img, "sidecar_path", ""))
 
-    def finish(self, kept: bool, studio: Any) -> Tuple[List[str], List[str]]:
+    def finish(self, kept: bool, studio: Any, project: Any = None) -> Tuple[List[str], List[str]]:
         """The editor closed. With the change ``kept``, delete each noted
         file nothing else uses; returns (deleted, kept on disk). Never
-        raises; called once (the list is emptied)."""
+        raises; called once (the list is emptied). With ``project`` (B.2),
+        a file any Studio of the project names is kept, not only
+        ``studio``'s."""
         paths, self.paths = self.paths, []
         removed: List[str] = []
         left: List[str] = []
@@ -83,7 +92,7 @@ class PendingRemovals:
                 f = Path(p)
                 if not f.exists():
                     continue
-                if still_used(p, studio):
+                if still_used(p, studio) or (project is not None and _anywhere(p, project)):
                     left.append(p)
                     continue
                 f.unlink()
@@ -92,3 +101,8 @@ class PendingRemovals:
                 print(f"[video studio] could not delete {p}: {e}")
                 left.append(p)
         return removed, left
+
+
+def _anywhere(path: str, project: Any) -> bool:
+    from src.models import subproject_studios
+    return subproject_studios.still_used_anywhere(path, project)

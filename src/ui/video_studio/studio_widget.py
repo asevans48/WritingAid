@@ -156,13 +156,15 @@ class VideoStudioWidget(QWidget):
                 getattr(studio, "active_chapter_id", "")
                 if studio is not None else "") or ""
             idx = self._chapter_combo.findData(target)
+            keep = False
             if idx < 0:
                 # Saved chapter no longer exists — collapse to
                 # the All-chapters view and clear the stale id so
                 # the next mutation doesn't keep re-writing a
                 # dangling reference.
                 idx = 0
-                if studio is not None:
+                from src.ui import studio_follow; keep = studio_follow.keeps_part(self._project, target)  # B.2: another subproject's part is kept
+                if studio is not None and not keep:
                     studio.active_chapter_id = ""
             self._chapter_combo.setCurrentIndex(idx)
         finally:
@@ -171,7 +173,11 @@ class VideoStudioWidget(QWidget):
         # AFTER signals are re-enabled so the canvas redraws
         # using the saved chapter — this is the path that gives
         # the writer "I come back to where I left off."
-        self._on_chapter_filter_changed()
+        self._keeping_part = keep                      # B.2
+        try:
+            self._on_chapter_filter_changed()
+        finally:
+            self._keeping_part = False
 
     def _on_chapter_filter_changed(self, *_args) -> None:
         """Combo → canvas filter → persist + emit save signal."""
@@ -186,7 +192,7 @@ class VideoStudioWidget(QWidget):
         studio = self._studio()
         if studio is not None:
             prior = getattr(studio, "active_chapter_id", "")
-            if prior != chapter_id:
+            if prior != chapter_id and not (getattr(self, "_keeping_part", False) and not chapter_id):  # B.2
                 studio.active_chapter_id = chapter_id
                 # contentChanged so the autosave timer picks up
                 # the new selection — and the writer comes back
@@ -218,7 +224,8 @@ class VideoStudioWidget(QWidget):
         studio = self._studio()
         if studio is None:
             return ""
-        return getattr(studio, "active_chapter_id", "") or ""
+        cid = getattr(studio, "active_chapter_id", "") or ""
+        return cid if not cid or self._chapter_combo.findData(cid) >= 0 else ""   # B.2: kept, not shown
 
     def set_llm_provider(self, provider: Callable[[], Any]) -> None:
         """Inject a callable returning a configured LLMClient.
@@ -1123,19 +1130,9 @@ class VideoStudioWidget(QWidget):
             # forever — 30 most recent deletions is plenty.
             self._orphaned_hops_memory = (
                 self._orphaned_hops_memory[-30:])
-        # Clean clip files first; ignore failures so a deleted-on-
-        # disk clip doesn't block the scene removal.
-        for c in s.clips:
-            for path_str in (c.file_path, c.sidecar_path):
-                if not path_str:
-                    continue
-                try:
-                    p = Path(path_str)
-                    if p.exists():
-                        p.unlink()
-                except Exception as e:
-                    print(f"[video_studio] clip cleanup: {e}")
-        studio.delete_scene(scene_id)
+        # B.2: the card goes, then each clip file no card in any
+        # Studio still names (danger 7); failures keep the file.
+        from src.ui import studio_follow; studio_follow.delete_card(self, studio, s)
         self._canvas.refresh_all()
         self.contentChanged.emit()
 
@@ -1334,16 +1331,7 @@ class VideoStudioWidget(QWidget):
     def _find_chapter_for_scene(self, scene: Scene):
         if self._project is None:
             return None
-        if not scene.chapter_id:
-            return None
-        ms = getattr(self._project, "manuscript", None)
-        chapters = getattr(ms, "chapters", None) if ms else None
-        if not chapters:
-            return None
-        for ch in chapters:
-            if getattr(ch, "id", "") == scene.chapter_id:
-                return ch
-        return None
+        from src.data import studio_sources; return studio_sources.part_for(self._project, scene)[1]  # B.4: the part it reads, in any subproject
 
     # ------------------------------------------------------------------
     # AI fill from chapter
@@ -1354,8 +1342,7 @@ class VideoStudioWidget(QWidget):
                 self, "No project",
                 "Open or create a project first.")
             return
-        ms = getattr(self._project, "manuscript", None)
-        chapters = list(getattr(ms, "chapters", []) or []) if ms else []
+        from src.ui.video_studio import part_choices; chapters, choices = part_choices.ai_fill_list(self._project)  # B.4: every subproject's parts
         if not chapters:
             notify.empty(
                 self, "No chapters",
@@ -1368,7 +1355,7 @@ class VideoStudioWidget(QWidget):
             chapters, default_count=6,
             default_duration=default_dur,
             project=self._project,
-            parent=self)
+            parent=self, choices=choices)
         if dlg.exec() != QDialog.DialogCode.Accepted:
             return
         chapter = dlg.selected_chapter()
@@ -1395,6 +1382,7 @@ class VideoStudioWidget(QWidget):
             self._update_status(
                 f"Generating {count} scene(s) from "
                 f"'{getattr(chapter, 'title', 'chapter')}'…")
+        from src.ai import studio_context; studio_context.say(self._status_label, "ai_fill", self._project, chapter=chapter)  # B.9: named while on
         scenes = generate_scenes_for_chapter(
             chapter=chapter,
             project=self._project,
@@ -1418,6 +1406,7 @@ class VideoStudioWidget(QWidget):
             sc.grid_col = i % cols
             sc.grid_row = i // cols
             studio.add_scene(sc)
+        part_choices.after_fill(self._project, chapter, scenes)  # B.4: another subproject's part: noted, in the open Studio
         if auto_link:
             auto_link_scenes_into_sequence(studio, scenes)
         self._canvas.refresh_all()
@@ -1461,6 +1450,7 @@ class VideoStudioWidget(QWidget):
         clip_count = len(scene.clips)
         out_path = out_dir / (
             f"clip_{clip_count + 1:03d}_{backend.name}.mp4")
+        from src.data import studio_cards; out_path = studio_cards.own_before_change(self._project, scene, out_path, fresh=True)   # B.7: never over another card's file
 
         # Gather grounding data for the request.
         char_refs_payload = []
@@ -1720,6 +1710,7 @@ class VideoStudioWidget(QWidget):
         clip_count = len(scene.clips)
         out_path = out_dir / (
             f"still_{clip_count + 1:03d}_{backend.name}.png")
+        from src.data import studio_cards; out_path = studio_cards.own_before_change(self._project, scene, out_path, fresh=True)   # B.7: never over another card's file
 
         char_refs_payload = []
         for ref_name in scene.character_refs:
@@ -1869,14 +1860,17 @@ class VideoStudioWidget(QWidget):
                 f"({incoming}).\n\nContinue?")
             if reply != QMessageBox.StandardButton.Yes:
                 return
+        from src.data import studio_load; copies = studio_load.prepare(self._project, loaded)  # B.11 (b)
         # Atomic-ish swap: assign onto the project; the canvas
         # rebuilds from the new state.
         self._project.video_studio = loaded
         self._canvas.load_studio(loaded)
+        studio_load.settle(self._project, copies)  # B.11 (b): pins and "copied"
         self.contentChanged.emit()
         self._update_status(
             f"Loaded {len(loaded.scenes)} scene(s), "
-            f"{len(loaded.hops)} hop(s) from {Path(path).name}.")
+            f"{len(loaded.hops)} hop(s) from {Path(path).name}."
+            + studio_load.line(copies))
 
     def _clear_board(self) -> None:
         """Drop every scene + hop on the board. Character references
@@ -2205,6 +2199,7 @@ class VideoStudioWidget(QWidget):
         idx = sum(
             1 for c in scene.clips if c.clip_type == "slideshow") + 1
         out_path = out_dir / f"slideshow_{idx:03d}.mp4"
+        from src.data import studio_cards; out_path = studio_cards.own_before_change(self._project, scene, out_path, fresh=True)   # B.7: never over another card's file
         self._update_status(
             f"Stitching {len(clip_paths)} slide(s) for "
             f"'{scene.name}'…")
@@ -2691,6 +2686,7 @@ class VideoStudioWidget(QWidget):
         out_dir.mkdir(parents=True, exist_ok=True)
         idx = len(action.images) + 1
         out_path = out_dir / f"slide_{idx:03d}_{backend.name}.png"
+        from src.data import studio_cards; out_path = studio_cards.own_before_change(self._project, scene, out_path, fresh=True)   # B.7: never over another card's file
         # Structured composition lives in ``_compose_action_prompt``
         # so the action editor's '✨ Preview AI-refined' button
         # sees the same source string the renderer does. Optional
@@ -3194,14 +3190,16 @@ class VideoStudioWidget(QWidget):
                 f"{exc}")
         from src.ui.video_studio.slide_editor_dialog import (
             SlideEditorDialog)
+        from src.ui import studio_follow; chapters_at_open, scenes_at_open = studio_follow.kept_providers(self)  # B.2
         dlg = SlideEditorDialog(
             deck,
-            chapters_provider=self._chapters_snapshot_for_reading,
+            chapters_provider=chapters_at_open,
             save_chapter_text=self._save_chapter_text,
             open_in_writer=self._jump_to_writer,
-            scenes_provider=self._scenes_snapshot_for_reading,
+            scenes_provider=scenes_at_open,
             llm_provider=self._llm_provider,
             parent=self)
+        from src.ai import studio_context; studio_context.attach_slides(dlg, self._project, deck)  # B.9
         # Non-modal show so the floating chapter prose window
         # remains interactive — a modal slide editor would block
         # input to every other window in the app. Hold a
@@ -3702,12 +3700,12 @@ class VideoStudioWidget(QWidget):
             self._studio_root_dir() / "video_editor_takes"
             / video_path.stem)
         working_dir.mkdir(parents=True, exist_ok=True)
+        from src.ui import studio_follow; chapters_at_open = studio_follow.kept_providers(self)[0]  # B.2
         try:
             editor = VideoEditorDialog(
                 source_path=video_path,
                 working_dir=working_dir,
-                chapters_provider=(
-                    self._chapters_snapshot_for_reading),
+                chapters_provider=chapters_at_open,  # B.2: the parts at open
                 save_chapter_text=self._save_chapter_text,
                 open_in_writer=self._jump_to_writer,
                 load_session=self._load_video_editor_session,
@@ -3865,10 +3863,8 @@ class VideoStudioWidget(QWidget):
         project = self._project
         if project is None or not chapter_id:
             return False
-        manuscript = getattr(project, "manuscript", None)
-        if manuscript is None:
-            return False
-        for ch in getattr(manuscript, "chapters", []) or []:
+        from src.ui import studio_follow; found = studio_follow.find_chapter(project, chapter_id)  # B.2: in any subproject
+        for ch in [found] if found is not None else []:
             if getattr(ch, "id", "") == chapter_id:
                 try:
                     ch.content = new_text
@@ -3922,9 +3918,11 @@ class VideoStudioWidget(QWidget):
         """Emitted from the slim editor's 📝 Open in writer
         button. Lets the main window route the writer to the
         correct chapter."""
+        from src.ui.video_studio import part_choices
+        if part_choices.open_owner(self, chapter_id): return  # B.4: another subproject's part: switch to it first
         self.jumpToWriterRequested.emit(chapter_id or "")
 
-    def _scenes_snapshot_for_reading(self):
+    def _scenes_snapshot_for_reading(self, studio=None):
         """Return the live list of scenes for read-only walks
         (e.g. the group editor's "Sync favorites from actions"
         button needs to enumerate every action's favorite image
@@ -3932,13 +3930,13 @@ class VideoStudioWidget(QWidget):
         attached. The list is the LIVE one — callers should
         only read, never mutate, because mutations bypass the
         studio's own dirty / autosave plumbing."""
-        studio = self._studio()
+        studio = studio if studio is not None else self._studio()   # B.2: the one at open
         if studio is None:
             return []
         return list(
             getattr(studio, "scenes", []) or [])
 
-    def _chapters_snapshot_for_reading(self):
+    def _chapters_snapshot_for_reading(self, manuscript=None):
         """Flatten the project's chapters into a list of
         ``(chapter_id, label, text)`` triples suitable for the
         floating ChapterProseWindow. Tolerates different shapes
@@ -3948,7 +3946,8 @@ class VideoStudioWidget(QWidget):
         project = self._project
         if project is None:
             return []
-        manuscript = getattr(project, "manuscript", None)
+        if manuscript is None:                       # B.2: else the one at open
+            manuscript = getattr(project, "manuscript", None)
         if manuscript is None:
             return []
         out = []

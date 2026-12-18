@@ -243,6 +243,7 @@ class CreativeOSSettingsDialog(QDialog):
             task_form.addRow(
                 TASK_MODEL_LABELS.get(key, key).replace("&", "&&") + ":", row_widget)
             self.task_rows[key] = row_state
+        from src.ui import meaning_row; meaning_row.add(self, task_form, self.config)   # X.7b: Search by meaning
 
         # Memory & multi-model controls — sit on the same tab as
         # the per-task pickers because the cap directly governs
@@ -467,6 +468,7 @@ class CreativeOSSettingsDialog(QDialog):
         )
         for key, row in self.task_rows.items():
             updates[key] = self._read_task_row_spec(row)
+        from src.ui import meaning_row; meaning_row.save(self, updates, self.config)   # X.7b
         from src.ui import found_settings; found_settings.save(self, updates)   # X.5
         from src.ui import tuning_settings; tuning_settings.save(self, updates)   # T.1b
         updates[shared_settings.MARK] = True         # Write and the launcher are one (2 Dec)

@@ -95,6 +95,7 @@ class MoveResult:
     made_dirs: List[str] = field(default_factory=list)
     state_files: List[Tuple[str, Optional[bytes], Optional[bytes]]] = field(default_factory=list)
     refs: List[Tuple[Any, str, str, str]] = field(default_factory=list)  # (object, field, old, new)
+    pins: Dict[str, str] = field(default_factory=dict)   # B.2: Studio pins dropped (card id → subproject)
 
     @property
     def renamed(self) -> List[Moved]:
@@ -290,23 +291,48 @@ def _retarget_studio(project: Any, renamed: List[Tuple[str, str]]
                      ) -> List[Tuple[Any, str, str, str]]:
     """After an id clash: point the Studio's cards, chapter decks, slide
     decks and chosen chapter at the moved chapter's new id. ``renamed`` holds
-    only chapters that left the main manuscript (see the module notes)."""
-    studio = getattr(project, "video_studio", None)
-    if studio is None or not renamed:
+    only chapters that left the main manuscript (see the module notes).
+    B.2: every Studio's (a subproject's own included)."""
+    if not renamed:
+        return []
+    studios = _studios(project)
+    if not studios:
         return []
     ids = dict(renamed)
     changed = []
-    for name in ("scenes", "chapter_decks", "slide_decks"):
-        for obj in getattr(studio, name, []) or []:
-            old = getattr(obj, "chapter_id", None)
-            if old and old in ids:
-                obj.chapter_id = ids[old]
-                changed.append((obj, "chapter_id", old, ids[old]))
-    old = getattr(studio, "active_chapter_id", "") or ""
-    if old in ids:
-        studio.active_chapter_id = ids[old]
-        changed.append((studio, "active_chapter_id", old, ids[old]))
+    for studio in studios:
+        for name in ("scenes", "chapter_decks", "slide_decks"):
+            for obj in getattr(studio, name, []) or []:
+                old = getattr(obj, "chapter_id", None)
+                if old and old in ids:
+                    obj.chapter_id = ids[old]
+                    changed.append((obj, "chapter_id", old, ids[old]))
+        old = getattr(studio, "active_chapter_id", "") or ""
+        if old in ids:
+            studio.active_chapter_id = ids[old]
+            changed.append((studio, "active_chapter_id", old, ids[old]))
     return changed
+
+
+def _studios(project: Any) -> List[Any]:
+    try:
+        from src.models import subproject_studios
+        return [st for _scope, st in subproject_studios.every(project)]
+    except Exception:
+        st = getattr(project, "video_studio", None)
+        return [st] if st is not None else []
+
+
+def _follow(project: Any, chapter_ids: List[str],
+            put_back: Optional[Dict[str, str]] = None) -> Dict[str, str]:
+    """B.2 (danger 11): the Studios split again, so the moved parts' cards
+    are in their new subproject's Studio (or the shared one)."""
+    try:
+        from src.models import subproject_studios
+        return subproject_studios.follow_parts(project, chapter_ids, put_back)
+    except Exception as e:
+        print(f"[chapter move] the Studios could not be split again: {e}")
+        return {}
 
 
 def _move_videos(project: Any, result: MoveResult) -> None:
@@ -395,6 +421,23 @@ def _move_adapted(project: Any, renamed: List[Tuple[str, str]], result: MoveResu
         return
     if done is False:
         raise ChapterMoveError("the Adapted from links in the kind file could not be saved")
+    _record(result, path, before)
+
+
+def _move_sources(project: Any, renamed: List[Tuple[str, str]], result: MoveResult) -> None:
+    """After an id clash: the cards whose text is noted as the part's (B.4,
+    ``"sources"`` in ``studios.json``) name its new id, the file's bytes
+    before and after recorded for a rollback and Undo."""
+    from src.data import studio_sources, studio_store
+    path = studio_store.path(project)
+    before = _read_bytes(path) if path is not None else None
+    if before is None:
+        return
+    done = studio_sources.follow_chapters(project, renamed)
+    if done is None:
+        return
+    if done is False:
+        raise ChapterMoveError("the Studio's notes of where a card's text is could not be saved")
     _record(result, path, before)
 
 
@@ -516,6 +559,8 @@ def move_chapters(project: Any, chapters: Sequence[Tuple[Optional[str], str]],
     totals = {s: project.get_manuscript_for(s).total_word_count for s in scopes}
     journal: List[Tuple[Path, Path]] = []
 
+    followed: List[bool] = []
+
     def rollback() -> None:
         for src, dst in reversed(journal):
             try:
@@ -543,6 +588,8 @@ def move_chapters(project: Any, chapters: Sequence[Tuple[Optional[str], str]],
                 _put_bytes(Path(path), before)
             except Exception as e:
                 print(f"[chapter move] could not put back {path}: {e}")
+        if followed:                              # B.2: the cards back with their parts
+            _follow(project, [c.id for c in moving] + list(new_id.values()), result.pins)
 
     try:
         # ── Disk: through temporary names, then into place ──
@@ -598,6 +645,8 @@ def move_chapters(project: Any, chapters: Sequence[Tuple[Optional[str], str]],
         project._normalize_manuscript_roots()
         result.refs = _retarget_refs(project, renamed_titled, clashing)
         result.refs += _retarget_studio(project, from_main)
+        result.pins = _follow(project, [m.chapter_id for m in result.moved])   # B.2
+        followed.append(True)
 
         # ── What is kept beside the project ──
         _move_state(project, moves, renamed, result)
@@ -606,6 +655,7 @@ def move_chapters(project: Any, chapters: Sequence[Tuple[Optional[str], str]],
             _move_timeline(project, renamed, result)     # F.9: the timeline's chapters follow
             _move_series(project, renamed, result)       # F.13: a part's status follows
             _move_adapted(project, renamed, result)      # G.2: its Adapted from links follow
+            _move_sources(project, renamed, result)      # B.4: the cards reading it follow
             _move_transcripts(project, renamed, result)  # G.8: a transcript stays one
         if from_main:
             _move_videos(project, result)        # F.10: kind.json's chapter videos follow
@@ -642,6 +692,8 @@ def undo(project: Any, result: MoveResult, *,
             for obj, attr, old, new in result.refs:
                 if getattr(obj, attr, None) == new:
                     setattr(obj, attr, old)
+    _follow(project, [m.original_id for m in result.moved] +           # B.2: and the
+            [m.chapter_id for m in result.moved], result.pins)           # pins put back
     project_dir = Path(project_file).parent if project_file else None
     if project_dir:
         for name, kept in reversed(result.set_aside):
@@ -662,6 +714,6 @@ def undo(project: Any, result: MoveResult, *,
                 _put_bytes(Path(path), before)
             except Exception as e:
                 print(f"[chapter move] could not put back {path}: {e}")
-    if project_file and result.refs:
+    if project_file and (result.refs or result.pins):
         project.save_project(project_file)
     return back

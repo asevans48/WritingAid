@@ -19,8 +19,9 @@ them breaks.
   otherwise once, the next time they are shown (``_later``).
 * **What must not move:** Characters, World (every section,
   History & Timeline and the Encyclopedia among them), the Visuals
-  gallery, Settings and the Plot (the project's until J.6). None is in the
-  list; no screen, tab or panel is built on a switch.
+  gallery and Settings. None is in the list; no screen, tab or panel is
+  built on a switch. Since J.6 the Plot screen follows (``plot``, lazy) and
+  Visuals' plot beats too (``picture_plot``): each subproject has a plot.
 
 The kind redraw (``manuscript_kind_ui._switched``) and the chapters list's
 own redraw stay where they are, connected to the same signal.
@@ -46,9 +47,13 @@ def _attributions(mw: Any) -> None:
 
 
 def _video_studio(mw: Any) -> None:
-    populate = getattr(getattr(mw, "video_studio_widget", None), "_populate_chapter_combo", None)
-    if populate is not None:
-        populate()
+    from src.ui import studio_follow
+    studio_follow.switched(mw)                       # B.2: the open subproject's Studio
+
+
+def _studio_place(mw: Any) -> None:
+    from src.ui import studio_own_ui
+    studio_own_ui.follow(mw)                         # B.3: Studio second in a series; its line
 
 
 def _outline(mw: Any) -> None:
@@ -120,6 +125,20 @@ def _chapter_panel(mw: Any) -> Any:
     return getattr(getattr(mw, "prose_profile_widget", None), "chapter_panel", None)
 
 
+def _plot_screen(mw: Any) -> Any:
+    return getattr(mw, "story_planning_widget", None)
+
+
+def _plot(mw: Any) -> None:
+    from src.ui import subproject_plot_ui
+    subproject_plot_ui.follow(mw)                    # J.6: the open subproject's plot
+
+
+def _picture_plot(mw: Any) -> None:
+    from src.ui import subproject_plot_ui
+    subproject_plot_ui.follow_pictures(mw)           # J.6: Visuals' "Lookup plot beat…"
+
+
 def _prose_chapter(mw: Any) -> None:
     panel = _chapter_panel(mw)
     if panel is not None:
@@ -169,6 +188,7 @@ def _when_shown(name: str, getter: Callable[[Any], Any],
 FOLLOWERS: List[Tuple[str, Callable[[Any], None]]] = [
     ("attributions", _attributions),
     ("video_studio", _video_studio),
+    ("studio_place", _studio_place),                                    # B.3
     ("outline", _outline),
     ("critique", _critique),
     ("search_scope", _search_scope),
@@ -177,6 +197,8 @@ FOLLOWERS: List[Tuple[str, Callable[[Any], None]]] = [
     ("publish_package", _when_shown("publish_package", _package_view, _package)),
     ("publish_route", _when_shown("publish_route", _route_form, _route)),
     ("prose_chapter", _when_shown("prose_chapter", _chapter_panel, _prose_chapter)),
+    ("plot", _when_shown("plot", _plot_screen, _plot)),                # J.6
+    ("picture_plot", _picture_plot),                                    # J.6
     ("status_line", _status_line),
 ]
 
@@ -201,22 +223,30 @@ def about_to_switch(mw: Any) -> None:
             panel.load_chapter(None, None, None)
         except Exception as e:
             print(f"[subprojects] outline flush failed: {e}")
-    mw._auto_save_project()
+    from src.ui import subproject_plot_ui; subproject_plot_ui.before_switch(mw)   # J.6: a changed Plot screen into its own plot
+    flush = getattr(mw, "_flush_video_studio_autosave", None)   # B.2: the Studio's waiting save too (danger 3)
+    (flush or mw._auto_save_project)()
 
 
 def switched(mw: Any) -> None:
     """Point every screen that is the subproject's at the newly open one,
     then save which one is open so the project reopens on it."""
-    if not _project(mw):
-        return
-    for name, fn in list(FOLLOWERS):
-        _run(mw, name, fn)
-    mw._auto_save_project()
+    from src.ui import subproject_plot_ui
+    try:
+        if not _project(mw):
+            return
+        for name, fn in list(FOLLOWERS):
+            _run(mw, name, fn)
+        mw._auto_save_project()
+    finally:
+        subproject_plot_ui.switch_done(mw)           # J.6
 
 
 def changed(mw: Any) -> None:
     """A subproject was made, renamed or dropped: persist it."""
     mw.grader_widget.refresh_manuscripts()
     from src.ui import screen_lines; screen_lines.refresh(mw)   # a renamed one's name
+    from src.ui import subproject_plot_ui; subproject_plot_ui.refresh_line(mw)   # J.6: whose plot
+    from src.ui import studio_own_ui; studio_own_ui.follow(mw)   # B.3: whose Studio, the tab's place
     mw._on_content_changed()
     mw._auto_save_project()

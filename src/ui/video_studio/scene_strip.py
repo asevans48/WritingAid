@@ -116,6 +116,19 @@ def thumb(path: str, w: int, h: int) -> Optional[QPixmap]:
     return pm
 
 
+def _end_tip(widget: Any, fn: Any, scene: Any) -> None:
+    """End the card's tooltip with ``fn(scene)`` (B.7's "Copied from The
+    Storm"); unchanged when it says nothing."""
+    if fn is None:
+        return
+    try:
+        line = fn(scene) or ""
+    except Exception:                                         # noqa: BLE001
+        line = ""
+    if line:
+        widget.setToolTip(f"{widget.toolTip()}\n\n{line}".strip())
+
+
 class SceneChip(QWidget):
     clicked = pyqtSignal(str)
     doubleClicked = pyqtSignal(str)
@@ -139,8 +152,7 @@ class SceneChip(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         r = QRectF(self.rect()).adjusted(1, 1, -1, -1)
-        edge = _c("primary") if self.chosen else _c("border")
-        p.setPen(QPen(QColor(edge), 2 if self.chosen else 1))
+        p.setPen(self.edge_pen())
         p.setBrush(QColor(_c("card")))
         p.drawRoundedRect(r, 8, 8)
         pic = QRectF(8, 8, CARD_W - 16, 52)
@@ -192,6 +204,11 @@ class SceneChip(QWidget):
                            int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
                            "file missing")
         p.end()
+
+    def edge_pen(self) -> QPen:
+        """The card's edge (a linked card's is dashed, B.8)."""
+        edge = _c("primary") if self.chosen else _c("border")
+        return QPen(QColor(edge), 2 if self.chosen else 1)
 
     def mousePressEvent(self, e):                             # noqa: N802 (Qt)
         if e.button() == Qt.MouseButton.LeftButton:
@@ -339,6 +356,7 @@ class SceneStrip(QWidget):
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
 
     def refresh(self, studio: Any, chapter_id: str = "") -> None:
+        self.linked = {}                                         # B.8: id → (owner, card)
         lay = self.row.lay
         while lay.count():
             w = lay.takeAt(0).widget()
@@ -349,6 +367,7 @@ class SceneStrip(QWidget):
         total = 0.0
         for s in self.scenes:
             chip = SceneChip(s)
+            _end_tip(chip, getattr(self, "card_tip", None), s)   # B.7: "Copied from …"
             chip.chosen = s.id == self.chosen_id
             chip.clicked.connect(self.choose)
             chip.doubleClicked.connect(self.editRequested.emit)
@@ -358,10 +377,14 @@ class SceneStrip(QWidget):
         add = AddChip()
         add.clicked.connect(self.addRequested.emit)
         lay.addWidget(add)
+        groups = getattr(self, "linked_groups", None)            # B.8: "From The Storm"
+        if groups is not None:
+            groups(self, lay)
         lay.addStretch(1)
         n = len(self.scenes)
         self.total.setText(f"{n} scene{'s' if n != 1 else ''} · {clock(total)}")
-        if self.chosen_id and not any(s.id == self.chosen_id for s in self.scenes):
+        if self.chosen_id and not any(s.id == self.chosen_id for s in self.scenes) \
+                and self.chosen_id not in (getattr(self, "linked", None) or {}):
             self.chosen_id = ""
         self._lanes()
 
@@ -370,7 +393,7 @@ class SceneStrip(QWidget):
         out = []
         for i in range(self.row.lay.count()):
             w = self.row.lay.itemAt(i).widget()
-            if isinstance(w, SceneChip) and not w.isHidden():
+            if isinstance(w, SceneChip) and not w.isHidden() and not getattr(w, "linked", False):
                 out.append((w.scene, float(w.x()), float(w.width())))
         return out
 

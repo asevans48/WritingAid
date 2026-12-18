@@ -1,6 +1,6 @@
 """Project model - Root level encapsulating all writer work."""
 
-from typing import List, Dict, Optional, Tuple, Union
+from typing import Any, List, Dict, Optional, Tuple, Union
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
 from datetime import datetime
 from pathlib import Path
@@ -1357,11 +1357,31 @@ class WriterProject(BaseModel):
     _upgrade_backup_done: bool = PrivateAttr(default=False)
     # Folders a completed move/drop couldn't remove (shown to the user).
     _cleanup_leftovers: List[str] = PrivateAttr(default_factory=list)
+    # J.5: a plot for each subproject (src/models/subproject_plots.py).
+    # ``story_planning`` is the open subproject's plot; on disk it is
+    # always the first subproject's, the others' are in <project>.plots.json.
+    _first_plot: Optional[StoryPlanning] = PrivateAttr(default=None)
+    _own_plots: Dict[str, StoryPlanning] = PrivateAttr(default_factory=dict)
+    _plot_shared: Dict[str, bool] = PrivateAttr(default_factory=dict)
+    _plot_holder: Optional[str] = PrivateAttr(default=None)
+    _plots_newer: bool = PrivateAttr(default=False)
+    # B.1: a Studio for each subproject (src/models/subproject_studios.py).
+    # ``video_studio`` is the open subproject's Studio; on disk it holds
+    # every card of every Studio (the merge); <project>.studios.json says
+    # which subproject a card belongs to and each own Studio's look.
+    _studios: Optional[Dict[str, Any]] = PrivateAttr(default=None)
+    _shared_studio: Optional[Any] = PrivateAttr(default=None)
+    _studio_holder: Optional[str] = PrivateAttr(default=None)
+    _studio_entries: Optional[Dict[str, Any]] = PrivateAttr(default=None)
+    _loose_hops: Optional[List[Any]] = PrivateAttr(default=None)
+    _studios_newer: bool = PrivateAttr(default=False)
 
     def model_post_init(self, __context) -> None:
         # ``manuscript`` arrives as the main manuscript (canonical form);
         # re-apply the saved active subproject, if it still exists.
         self._main_manuscript = self.manuscript
+        self._first_plot, self._plot_holder = self.story_planning, None   # J.5
+        from src.models import subproject_studios; subproject_studios._ensure(self)   # B.1
         target = self.active_subproject_id
         self.active_subproject_id = None
         self._normalize_manuscript_roots()
@@ -1519,6 +1539,8 @@ class WriterProject(BaseModel):
             self.manuscript = sp.manuscript
         self.active_subproject_id = subproject_id
         self._normalize_manuscript_roots()
+        from src.models import subproject_plots; subproject_plots.swap(self, subproject_id)   # J.5
+        from src.models import subproject_studios; subproject_studios.swap(self, subproject_id)   # B.1
         return True
 
     def create_subproject(self, name: str, description: str = "",
@@ -1535,6 +1557,8 @@ class WriterProject(BaseModel):
                                    author=self._main_manuscript.author,
                                    folder_root=sp.chapters_root)
         self.subprojects.append(sp)
+        from src.models import subproject_plots; subproject_plots.give_own(self, sp.id)   # J.5: its own, empty
+        from src.models import subproject_studios; subproject_studios.give_own(self, sp.id)   # B.1: its own, empty
         return sp
 
     def rename_subproject(self, subproject_id: Optional[str], name: str) -> bool:
@@ -1578,6 +1602,7 @@ class WriterProject(BaseModel):
             self.activate_subproject(None)
         self.subprojects = [s for s in self.subprojects if s.id != subproject_id]
         self.drafts = [d for d in self.drafts if d.subproject_id != subproject_id]
+        from src.models import subproject_studios; subproject_studios.resplit(self)   # B.1: its cards to the shared
         if project_file:
             try:
                 self.save_project(project_file)
@@ -1585,6 +1610,7 @@ class WriterProject(BaseModel):
                 # Nothing on disk changed — put the subproject back.
                 self.subprojects, self.drafts = before_subprojects, before_drafts
                 self._normalize_manuscript_roots()
+                subproject_studios.resplit(self)   # B.1: its Studio back
                 if was_active:
                     self.activate_subproject(subproject_id)
                 raise
@@ -1795,6 +1821,12 @@ class WriterProject(BaseModel):
                            if k in ('mode', 'by_alias', 'exclude_unset', 'exclude_defaults',
                                     'exclude_none', 'round_trip', 'warnings')}
             data['manuscript'] = main.model_dump(**passthrough)
+        from src.models import subproject_plots   # J.5: the first subproject's plot
+        subproject_plots.canonical(self, data, {k: v for k, v in kwargs.items() if k in (
+            'mode', 'by_alias', 'exclude_unset', 'exclude_defaults', 'exclude_none',
+            'round_trip', 'warnings')})
+        from src.models import subproject_studios   # B.1: every card of every Studio
+        subproject_studios.merge_into(self, data, kwargs)
         return data
 
     def model_dump_json(self, *, indent: Optional[int] = None, **kwargs) -> str:
@@ -2046,6 +2078,8 @@ class WriterProject(BaseModel):
             # Legacy: save everything in one file
             with open(file_path, 'w', encoding='utf-8') as f:
                 json.dump(self.model_dump(mode='json'), f, indent=2, default=str)
+        from src.data import plot_store; plot_store.save(self, file_path)   # J.5: own plots
+        from src.data import studio_store; studio_store.save(self, file_path)   # B.1: own Studios
 
         self.project_path = file_path
 
@@ -2094,6 +2128,10 @@ class WriterProject(BaseModel):
                            "project_name": self.name,
                            "subproject": sp_dict,
                            "draft_ids": drafts_by_scope.get(sp_id, [])}
+                from src.data import plot_store   # J.5: the plot's recovery copy
+                payload.update(plot_store.sidecar_part(self, sp_id, folder / SUBPROJECT_SIDECAR))
+                from src.data import studio_store   # B.1: the Studio's recovery copy
+                payload.update(studio_store.sidecar_part(self, sp_id, folder / SUBPROJECT_SIDECAR))
                 fd, tmp = tempfile.mkstemp(dir=str(folder), suffix='.json.tmp')
                 with os.fdopen(fd, 'w', encoding='utf-8') as f:
                     json.dump(payload, f, indent=2, default=str)
@@ -2130,6 +2168,8 @@ class WriterProject(BaseModel):
                 continue
             self.subprojects.append(sp)
             known.add(sp_id)
+            from src.data import plot_store; plot_store.recover_one(self, sp_id, payload)   # J.5
+            from src.data import studio_store; studio_store.recover_one(self, sp_id, payload)   # B.1
             # Drafts survive an older-app save but lose their scope.
             for d in self.drafts:
                 if d.id in set(payload.get("draft_ids") or []) and d.subproject_id is None:
@@ -2175,6 +2215,8 @@ class WriterProject(BaseModel):
             print(f"  Recovered subproject(s) missing from the project file: "
                   f"{', '.join(recovered)}")
             needs_save = True
+        from src.data import plot_store; plot_store.load_into(project)   # J.5: own plots
+        from src.data import studio_store; studio_store.load_into(project)   # B.1: own Studios
 
         # Load chapter content and migrate to folder-based format if needed,
         # for the main manuscript and every subproject.

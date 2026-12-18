@@ -179,6 +179,7 @@ def context_block(analyzer: Any, parts: List[str], manuscript_context: str,
             pieces.append(check_room.Span(p, cb.KNOWN, keep="start", label=_name(p)))
         elif p.startswith("SURROUNDING CHAPTERS:"):
             pieces.append(check_room.Span(p, cb.WIDER, keep="ends", label="the chapters around it"))
+    from src.ai import subproject_uses; manuscript_context, others = subproject_uses.split_critique(manuscript_context)   # J.11
     if manuscript_context:
         items = manuscript_items(analyzer, manuscript_context)
         if items:
@@ -187,6 +188,10 @@ def context_block(analyzer: Any, parts: List[str], manuscript_context: str,
             parts.append(block)
             pieces.append(check_room.Span(block, cb.KNOWN, label="the manuscript context",
                                           items=items, head=head))
+    if others:                                           # J.11: whole, shortened by its end
+        parts.append(others)
+        pieces.append(check_room.Span(others, cb.WIDER, keep="start",
+                                      label="what the other subprojects hold"))
     if rag_context:
         cap = FOUND_MOST[0] if getattr(analyzer, "compact", False) else FOUND_MOST[1]
         from src.ai.chapter_analysis_agent import _truncate

@@ -57,6 +57,172 @@ ACROSS = "continuity across subprojects"
 MAIN = "Main manuscript"                          # the first subproject's fallback name
 SKIP = "kind_words_skip"                          # the kind filter's own mark
 
+# J.6: whose plot the Plot screen shows ({name}: the open subproject;
+# {first}: the first subproject; {events}: "7 events").
+PLOT_FIRST = "{first}'s plot"
+PLOT_SHARES = "{name} shares {first}'s plot."
+PLOT_OWN = "{name}'s own plot."
+PLOT_GIVE = "Give it a plot of its own…"
+PLOT_SHARE_AGAIN = "Share {first}'s again…"
+PLOT_GIVE_TITLE = "A plot of its own"
+PLOT_GIVE_ASK = ("{name} will start with an empty plot of its own. {first}'s plot stays "
+                 "as it is, in {first}. You can share it again at any time.")
+PLOT_GIVE_BACK = ("{name}'s own plot ({events}) comes back. {first}'s plot stays as it is, "
+                  "in {first}. You can share it again at any time.")
+PLOT_GIVE_YES = "Give it its own"
+PLOT_SHARE_TITLE = "Share the plot again"
+PLOT_SHARE_ASK = "{name}'s own plot ({events}) is kept and comes back if you give it its own again."
+PLOT_SHARE_YES = "Share {first}'s plot"
+PLOT_GIVEN = "{name} has a plot of its own."
+PLOT_SHARED = "{name} shares {first}'s plot again; its own plot is kept."
+PLOT_ADDED_TO = "Added to {name}'s plot."
+PLOT_GONE_TITLE = "Where it was asked for has gone"
+PLOT_GONE_ASK = ("This was asked for in {name}, which is no longer in the project, so it has "
+                 "no plot here to go to. Add it to the open plot ({open}'s), or discard it?")
+PLOT_GONE_ADD = "Add to the open plot"
+PLOT_GONE_DISCARD = "Discard"
+PLOT_GONE_DROPPED = "Not added: it was asked for in {name}, which is no longer in the project."
+
+
+def events_word(n: int) -> str:
+    return f"{n} event{'' if n == 1 else 's'}"
+
+
+# J.7: linked plots ({owner}: whose plot it is; {name}: the subproject
+# bringing it in; {first}: the first subproject).
+PLOT_GIVE_ASK_LINKED = ("{name} will start with an empty plot of its own that brings in the "
+                        "whole of {first}'s plot as a link, so everything it shows now is still "
+                        "shown. {first}'s plot stays as it is, in {first}. You can share it "
+                        "again at any time.")
+LINK_BRING_IN = "Bring in ▸"
+LINK_BRING_IN_TIP = ("Bring in another subproject's plot: all of it, or the parts you tick. "
+                     "They stay theirs and change when theirs change.")
+LINK_NONE = "No other subproject has a plot of its own"
+LINK_UNSAVED = "Save the project first to bring in another subproject's plot."
+LINK_SHARES = ("{name} shares {first}'s plot, so it cannot bring in another. Give it a plot "
+               "of its own first.")
+LINK_BOX_TITLE = "Bring in from {owner}"
+LINK_WHOLE = "The whole plot"
+LINK_CHOSEN = "Chosen parts"
+LINK_SAY = ("These stay {owner}'s. They are shown in {name}'s plot and change when {owner}'s "
+            "change. You can remove the link at any time; nothing is deleted.")
+LINK_YES = "Bring in"
+LINK_FIND = "Find…"
+LINK_EVENTS = "Events"
+LINK_SUBPLOTS = "Subplots"
+LINK_PROMISES = "Promises"
+LINK_EMPTY = "{owner}'s plot has no events, subplots or promises yet."
+LINK_FROM = "From {owner}"
+LINK_OPEN = "Open in {owner}"
+LINK_OPEN_TIP = "Open in {owner}: goes to {owner}'s plot with this chosen. It is edited there."
+LINK_BESIDE = "Show beside"
+LINK_BESIDE_TIP = ("Show beside: opens {owner}'s plot read-only in a window beside your work, "
+                   "at this one.")          # J.9: built
+LINK_REMOVE = "Remove the link"
+LINK_REMOVE_ONE_TIP = "Remove the link to this one. Nothing is deleted: it stays in {owner}."
+LINK_REMOVE_ALL_TIP = ("Remove the link to the whole of {owner}'s plot. Nothing is deleted: "
+                       "it stays in {owner}.")
+LINK_CHIP_TIP = "Linked from {owner}: it stays {owner}'s and is edited there."
+LINK_GONE = "{count} no longer in {owner}"
+LINK_NOT_HERE = "{owner} is no longer here"
+LINK_BROUGHT_ALL = "{name} brings in the whole of {owner}'s plot."
+LINK_BROUGHT_SOME = "{name} brings in {count} from {owner}."
+LINK_REMOVED = "Link to {owner}'s plot removed; nothing was deleted."
+LINK_DROP_NOTE = "{name} brings in {count} from this plot."
+
+
+def items_word(n: int) -> str:
+    return f"{n} item{'' if n == 1 else 's'}"
+
+
+def gone_words(gone: dict) -> str:
+    """"1 linked event is" / "2 linked items are": the head of LINK_GONE."""
+    n = sum(len(v) for v in gone.values())
+    kinds = [k for k, v in gone.items() if v]
+    word = {"events": "event", "subplots": "subplot", "promises": "promise"}.get(
+        kinds[0], "item") if len(kinds) == 1 else "item"
+    return f"{n} linked {word}{'' if n == 1 else 's'} {'is' if n == 1 else 'are'}"
+
+
+# J.8: the project's timeline (World ▸ History & Timeline). Always called
+# "the project's timeline", never "the timeline" alone (F.9's timeline by
+# date is the plot's).
+TL_APPEARS = "Appears in:"
+TL_APPEARS_NONE = "No subproject yet."
+TL_CHANGE = "Change… ▾"
+TL_CHANGE_TIP = ("Change where it appears: tick a subproject, or the plot events and subplots "
+                 "in it. Kept when you save this box.")
+TL_UNSAVED = "Save the project first to connect the project's timeline to its subprojects."
+TL_SHARES = "Shares {first}'s plot: its events are listed under {first}."
+TL_NO_PLOT = "No plot events or subplots yet."
+TL_SUBPLOT = "Subplot: {title}"
+TL_FILTER = "Subproject:"
+TL_ALL = "All"
+TL_LIST_TIP = "Appears in: {names}"
+TL_ON = "On the project's timeline:"
+TL_ON_NONE = "Not on the project's timeline yet."
+TL_CONNECT = "Connect… ▾"
+TL_CONNECT_TIP = "Connect this to an event on the project's timeline (World ▸ History & Timeline)."
+TL_CONNECT_NONE = "The project's timeline has no events yet"
+TL_ADD = "Add to the project's timeline"
+TL_ADD_TIP = ("Add to the project's timeline: makes an event in World ▸ History & Timeline from "
+              "this one's title, description and outcome, and connects the two. The date is "
+              "left for you. They are not kept in step afterwards.")
+TL_WILL_ADD = "“{title}” will be added to the project's timeline when you save this box."
+TL_GO_TIP = "Saves this box and goes to the event in World ▸ History & Timeline."
+TL_ADDED = "Added “{title}” to the project's timeline"
+TL_UNDO_KEPT = ("“{title}” was changed on the project's timeline since it was added, so it was "
+                "kept.")
+TL_UNDO_GONE = "“{title}” is no longer on the project's timeline."
+TL_UNDONE = "“{title}” was taken off the project's timeline."
+
+
+def tl_remove_note(events: int, subplots: int, subprojects: int) -> str:
+    """The sentence a delete adds: "Connected to 3 plot events in 2
+    subprojects. They are not deleted." Empty with no connection."""
+    if not subprojects:
+        return ""
+    where = f"{subprojects} subproject{'' if subprojects == 1 else 's'}"
+    parts = []
+    if events:
+        parts.append(f"{events} plot event{'' if events == 1 else 's'}")
+    if subplots:
+        parts.append(f"{subplots} subplot{'' if subplots == 1 else 's'}")
+    if parts:
+        return f"Connected to {' and '.join(parts)} in {where}. They are not deleted."
+    return f"Appears in {where}. Nothing in them is deleted."
+
+
+# J.9: the Beside window ({name}: the subproject shown; {what}: "Plot" or a
+# part's label). "chapter" in these is said in the shown subproject's kind.
+BESIDE_TITLE = "Beside: {name} ▸ {what}"
+BESIDE_EMPTY_TITLE = "Beside"
+BESIDE_PLOT = "Plot"
+BESIDE_SHOW = "Show beside"
+BESIDE_SHOW_TIP = ("Show beside: opens this read-only in a window of its own, so you can read "
+                   "it while you write without switching to it.")
+BESIDE_SHOW_PLOT = "Show its plot beside"
+BESIDE_OPEN_FULL = "Open it and show every entry…"
+BESIDE_OPEN = "Open in {name}"
+BESIDE_OPEN_TIP = "Open in {name}: switches to {name} and goes to this, to change it there."
+BESIDE_WHO_TIP = "Which subproject to read from"
+BESIDE_WHAT_TIP = "What to show: its plot, or one of its chapters"
+BESIDE_PLAN = "Plan"
+BESIDE_NO_PLAN = "No plan yet: no outline and no beats."
+BESIDE_OUTLINE = "Outline"
+BESIDE_BEATS = "Beats"
+BESIDE_EMPTY_PART = "Nothing is written in this chapter yet."
+BESIDE_PART_GONE = "“{title}” is no longer in {name}."
+BESIDE_PART_MOVED = "“{title}” is no longer in {name}: it is in {other} now."
+BESIDE_SUB_GONE = "{name} is no longer in the project."
+BESIDE_SUMMARY = "Summary"
+BESIDE_EVENTS = "Events"
+BESIDE_SUBPLOTS = "Subplots"
+BESIDE_PROMISES = "Promises"
+BESIDE_OUTCOME = "Outcome:"
+BESIDE_EMPTY_PLOT = "{name}'s plot has no summary, events, subplots or promises yet."
+BESIDE_SAY = "Read only: nothing here can be changed."
+
 # ── say ────────────────────────────────────────────────────────────────
 
 _NOVELLA = re.compile(r"\b(?P<w>novellas?)\b", re.IGNORECASE)

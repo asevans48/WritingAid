@@ -359,6 +359,12 @@ def get_available_models() -> List[LocalModelInfo]:
         m for m in load_custom_models()
         if m.model_id not in seen
     ]
+    try:                                   # X.7b: an embedding model never writes
+        from src.ai.retrieval.embedding_models import not_embedding
+        keep = set(not_embedding([m.model_id for m in extras]))
+        extras = [m for m in extras if m.model_id in keep]
+    except Exception as e:
+        print(f"[models] embedding models not told apart: {e}")
     return base + extras
 
 
@@ -700,8 +706,10 @@ class ModelDownloadWorker(QThread):
 
     def __init__(self, model_id: str,
                  trust_remote_code: bool = False,
-                 hf_token: Optional[str] = None):
+                 hf_token: Optional[str] = None,
+                 patterns: Optional[List[str]] = None):
         super().__init__()
+        self.patterns = patterns          # X.7b: an embedding model's files only
         self.model_id = model_id
         self.trust_remote_code = trust_remote_code
         self.hf_token = hf_token
@@ -734,14 +742,19 @@ class ModelDownloadWorker(QThread):
 
             self.progress.emit("Downloading model files…", 25)
 
-            cache_dir = snapshot_download(
-                repo_id=self.model_id,
-                allow_patterns=["*.json", "*.safetensors", "*.bin",
-                                "*.model", "*.txt", "*.py"],
-                ignore_patterns=["*.gguf", "*.ggml", "*.h5", "*.ot",
-                                 "*.msgpack"],
-                token=self.hf_token if self.hf_token else None,
-            )
+            if self.patterns:                    # X.7b: only what is read
+                cache_dir = snapshot_download(
+                    repo_id=self.model_id, allow_patterns=list(self.patterns),
+                    token=self.hf_token if self.hf_token else None)
+            else:
+                cache_dir = snapshot_download(
+                    repo_id=self.model_id,
+                    allow_patterns=["*.json", "*.safetensors", "*.bin",
+                                    "*.model", "*.txt", "*.py"],
+                    ignore_patterns=["*.gguf", "*.ggml", "*.h5", "*.ot",
+                                     "*.msgpack"],
+                    token=self.hf_token if self.hf_token else None,
+                )
 
             if self._cancelled:
                 self.finished.emit(False, "Download cancelled")

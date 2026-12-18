@@ -21,7 +21,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.video_studio.slide_agent import (
-    build_agent_system_prompt, run_agent_turn,
+    build_agent_system_prompt, run_agent_turn, with_background,
 )
 from src.ui.ui_kit import PALETTE  # one look (D.8)
 
@@ -30,11 +30,13 @@ class _AgentWorker(QThread):
     finished = pyqtSignal(str)
     error = pyqtSignal(str)
 
-    def __init__(self, llm_provider, prompt: str, system_prompt: str):
+    def __init__(self, llm_provider, prompt: str, system_prompt: str,
+                 background=None):
         super().__init__()
         self._llm_provider = llm_provider
         self._prompt = prompt
         self._system = system_prompt
+        self._background = background      # B.9: the Studio's background
 
     def run(self):
         try:
@@ -43,10 +45,12 @@ class _AgentWorker(QThread):
                 self.error.emit(
                     "No LLM configured. Set up a model in Settings.")
                 return
+            system = with_background(
+                self._system, self._prompt, llm, self._background)  # B.9
             # Low temperature → the model sticks to the tool format.
             resp = llm.generate_text(
                 prompt=self._prompt,
-                system_prompt=self._system,
+                system_prompt=system,
                 temperature=0.2,
                 max_tokens=1200,
             )
@@ -73,8 +77,14 @@ class SlideAgentPanel(QFrame):
         self._llm_provider = llm_provider
         self._history: List[dict] = []
         self._worker: Optional[_AgentWorker] = None
+        self._background = None            # B.9 (studio_context.attach_slides)
         self._build_ui()
         self._update_enabled()
+
+    def set_background(self, background) -> None:
+        """B.9: what the Studio gives the assistant's model as background
+        (``studio_context.SlidesBackground``; its use off: nothing)."""
+        self._background = background
 
     def set_llm_provider(self, provider) -> None:
         self._llm_provider = provider
@@ -127,6 +137,9 @@ class SlideAgentPanel(QFrame):
         self._input.clear()
         self._send_btn.setEnabled(False)
         self._status.setText("Thinking…")
+        line = self._background.line() if self._background is not None else ""
+        if line:                           # B.9: said only while its use is on
+            self._status.setText(f"Thinking… · {line}")
         # Rebuild the system prompt from the LIVE deck each turn so the
         # model sees current slide / group numbers.
         system = build_agent_system_prompt(self._deck)
@@ -139,7 +152,7 @@ class SlideAgentPanel(QFrame):
         self._history.append({"role": "user", "content": text})
         prompt = (hist + f"\nUser: {text}").strip() if hist else text
         self._worker = _AgentWorker(
-            self._llm_provider, prompt, system)
+            self._llm_provider, prompt, system, self._background)
         self._worker.finished.connect(self._on_response)
         self._worker.error.connect(self._on_error)
         self._worker.start()

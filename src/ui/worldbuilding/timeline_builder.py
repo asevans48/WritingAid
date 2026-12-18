@@ -215,6 +215,8 @@ class HistoricalEventEditorDialog(QDialog):
         self.location_edit = QLineEdit()
         self.location_edit.setPlaceholderText("Where did this event occur?")
         basic_layout.addRow("Location:", self.location_edit)
+        from src.ui import timeline_links_ui      # J.8: Appears in (the project's timeline)
+        timeline_links_ui._safe(timeline_links_ui.appears_row, self, basic_layout)
 
         content_layout.addWidget(basic_group)
 
@@ -309,12 +311,15 @@ class HistoricalEventEditorDialog(QDialog):
         if not name:
             QMessageBox.warning(self, "Validation Error", "Event name is required.")
             return
+        from src.ui import timeline_links_ui      # J.8: what was ticked under Appears in
+        timeline_links_ui._safe(timeline_links_ui.commit_event, self)
 
         self.accept()
 
     def get_event(self) -> HistoricalEvent:
         """Get event from form data."""
-        event_id = self.event.id if self.event else str(uuid.uuid4())
+        from src.ui import timeline_links_ui      # J.8: the id its connections were made under
+        event_id = self.event.id if self.event else timeline_links_ui.new_id(self)
 
         try:
             timestamp = int(self.timestamp_edit.text()) if self.timestamp_edit.text().strip() else None
@@ -376,6 +381,8 @@ class TimelineBuilderWidget(QWidget):
         ])
         self.filter_sort.filter_changed.connect(self._update_list)
         layout.addWidget(self.filter_sort)
+        from src.ui import timeline_links_ui      # J.8: chips, Subproject: All ▾
+        timeline_links_ui._safe(timeline_links_ui.attach_list, self)
 
         # Toolbar
         toolbar = QToolBar()
@@ -437,6 +444,8 @@ class TimelineBuilderWidget(QWidget):
             get_sort_value,
             get_type
         )
+        from src.ui import timeline_links_ui      # J.8: the Subproject filter
+        filtered_events = timeline_links_ui.drawn(self, filtered_events)
 
         for event in filtered_events:
             display_text = f"{event.name}"
@@ -447,16 +456,21 @@ class TimelineBuilderWidget(QWidget):
             item = QListWidgetItem(display_text)
             item.setData(Qt.ItemDataRole.UserRole, event.id)
             self.event_list.addItem(item)
+        timeline_links_ui._safe(timeline_links_ui.mark_list, self)   # J.8: the chips
 
     def _add_event(self):
         """Add new event via popup dialog."""
         dialog = HistoricalEventEditorDialog(parent=self)
         if dialog.exec() == QDialog.DialogCode.Accepted:
-            event = dialog.get_event()
-            self.events.append(event)
-            self._update_list()
-            self._update_timeline()
-            self.content_changed.emit()
+            self.add_event(dialog.get_event())
+
+    def add_event(self, event: HistoricalEvent):
+        """Add an event as Add Event does (J.8: Add to the project's
+        timeline comes this way too)."""
+        self.events.append(event)
+        self._update_list()
+        self._update_timeline()
+        self.content_changed.emit()
 
     def _edit_event(self):
         """Edit selected event via popup dialog."""
@@ -492,10 +506,12 @@ class TimelineBuilderWidget(QWidget):
         event = next((e for e in self.events if e.id == event_id), None)
 
         if event:
+            from src.ui import timeline_links_ui      # J.8: says what it is connected to
+            note = timeline_links_ui._safe(timeline_links_ui.remove_note, self, event_id) or ""
             reply = QMessageBox.question(
                 self,
                 "Confirm Removal",
-                f"Remove event '{event.name}'?",
+                f"Remove event '{event.name}'?{note}",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
             )
 
@@ -507,7 +523,8 @@ class TimelineBuilderWidget(QWidget):
 
     def _update_timeline(self):
         """Update timeline visualization."""
-        self.timeline_viz.set_events(self.events)
+        from src.ui import timeline_links_ui      # J.8: what the Subproject filter leaves
+        self.timeline_viz.set_events(timeline_links_ui.drawn(self, self.events))
 
     def _ai_generate(self):
         """AI generate event."""

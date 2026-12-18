@@ -264,6 +264,8 @@ CALLERS = {
     "src/ai/cold_read.py", "src/ai/readiness_checks/editor.py",
     "src/ai/readiness_checks/opening.py",
     "src/ai/relations.py",                                                            # C.10
+    "src/ai/subproject_context.py",                                                   # J.10
+    "src/ai/studio_context.py",                                                      # B.9 (J.10's _compact)
 }
 
 

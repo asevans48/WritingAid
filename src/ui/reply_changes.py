@@ -150,7 +150,8 @@ def _lead(web: bool) -> str:
             + "The chat wants to (Undo under the result puts it back while the project is open):")
 
 
-def _make_held(mw: Any, texts: List[str], actions: List[Tuple[str, Dict[str, Any]]]) -> str:
+def _make_held(mw: Any, texts: List[str], actions: List[Tuple[str, Dict[str, Any]]],
+               scope: Any = None) -> str:
     """The held changes, made once the writer says yes: as the reply would
     have made them, with their own Undo."""
     project = getattr(mw, "current_project", None)
@@ -161,9 +162,13 @@ def _make_held(mw: Any, texts: List[str], actions: List[Tuple[str, Dict[str, Any
         chat_reach_ui.keep_typing(mw)
     except Exception as e:
         print(f"[reply changes] typing: {e}")
-    snap = _snapshot(project)
-    _shown, created = mw._parse_and_create_elements("\n".join(texts)) if texts else ("", [])
-    notes, deferred = mw._apply_chat_actions(actions) if actions else ([], [])
+    from src.ui import subproject_plot_ui as spu          # J.6: into the plot it was asked for
+    scope = spu.UNSET if scope is None else scope
+    text, actions, way = spu.sort_out(mw, scope, "\n".join(texts), actions)
+    with spu.landing(mw, scope, way):
+        snap = _snapshot(project)
+        _shown, created = mw._parse_and_create_elements(text) if text else ("", [])
+        notes, deferred = mw._apply_chat_actions(actions) if actions else ([], [])
     if created or any(tag in CORE for tag, _d in actions):
         try:
             from src.ai.chat_reach import Change
@@ -213,6 +218,7 @@ def _snapshot(project: Any) -> Dict[str, Any]:
     snap = {"characters": copy.deepcopy(project.characters),
             "worldbuilding": copy.deepcopy(project.worldbuilding),
             "story_planning": copy.deepcopy(project.story_planning)}
+    from src.ui import subproject_plot_ui; snap["plot_scope"] = subproject_plot_ui.holder_of(project)   # J.6
     try:
         snap["chapters"] = list(project.manuscript.chapters)
     except Exception:
@@ -223,13 +229,11 @@ def _snapshot(project: Any) -> Dict[str, Any]:
 def _restore(mw: Any, project: Any, snap: Dict[str, Any]) -> str:
     project.characters = snap["characters"]
     project.worldbuilding = snap["worldbuilding"]
-    project.story_planning = snap["story_planning"]
-    sp = getattr(mw, "story_planning_widget", None)
-    if sp is not None:
-        try:
-            sp.load_data(project.story_planning)
-        except Exception as e:
-            print(f"[reply changes] plot not redrawn: {e}")
+    try:                                         # J.6: back into the plot it was taken from
+        from src.ui import subproject_plot_ui as spu
+        spu.put_back(mw, snap.get("plot_scope", spu.UNSET), snap["story_planning"])
+    except Exception as e:
+        print(f"[reply changes] plot not redrawn: {e}")
     chapters = snap.get("chapters")
     if chapters is not None and list(project.manuscript.chapters) != chapters:
         project.manuscript.chapters = list(chapters)
@@ -250,6 +254,9 @@ def apply(mw: Any, text: str, actions: List[Tuple[str, Dict[str, Any]]]
     worker = getattr(mw, "_chat_worker", None)
     web = bool(getattr(worker, "read_web", False))
     text = mend(text)
+    from src.ui import subproject_plot_ui as spu          # J.6: asked in a subproject now gone?
+    scope = spu.asked(worker)
+    text, actions, way = spu.sort_out(mw, scope, text, list(actions or []))
     from src.ui import plan_told_ui; text = plan_told_ui.hold_chapter_json(mw, text)   # A.37
     from src.ui import revise_tools_ui; text, revised = revise_tools_ui.take(mw, text)   # A.35: the revision's tags, asked first
     text, blocks, failed = _read_blocks(text)
@@ -268,13 +275,14 @@ def apply(mw: Any, text: str, actions: List[Tuple[str, Dict[str, Any]]]
         else:                                    # asked in the chat: made on "Make the changes"
             from src.ui import chat_confirm
             chat_confirm.offer(mw.chat_widget, _lead(web), words,
-                               lambda: _make_held(mw, held_texts, held_actions),
+                               lambda: _make_held(mw, held_texts, held_actions, scope),
                                lambda: "Left as it was: " + "; ".join(words) + ".")
             declined = [f"{w[0].upper()}{w[1:]}: waiting for your answer under this reply."
                         for w in words]
-    snap = _snapshot(project) if project is not None else None
-    shown, created = mw._parse_and_create_elements(text)
-    notes, deferred = mw._apply_chat_actions(actions)
+    with spu.landing(mw, scope, way):                     # J.6: into the plot it was asked for
+        snap = _snapshot(project) if project is not None else None
+        shown, created = mw._parse_and_create_elements(text)
+        notes, deferred = mw._apply_chat_actions(actions)
     changed = bool(created) or any(tag in CORE for tag, _d in (actions or []))
     if changed and snap is not None:
         try:

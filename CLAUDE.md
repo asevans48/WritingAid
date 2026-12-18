@@ -54,6 +54,63 @@ with "Do B.1"; B.1 and B.5 touch stored data, and a new subproject's
 Studio is not tried on a real project until B.2 is built. B.9 waits for
 J.7 and J.10; B.10 runs models, alone, on invented text.
 
+**Phase E (planned 15 Dec): one list, one page, one panel.** After
+J.14, on a branch the writer makes. A session doing an E piece first
+runs `git branch --show-current` and stops if it is not the branch
+named in
+[docs/publishing/simple_layout.md](docs/publishing/simple_layout.md),
+then reads that file whole: the list as the way to every screen, one
+line of tools, the panel with Preview, the seventeen dangers and the
+twelve rules every E piece follows. **There is no second layout** (the
+writer: "we don't need a classic view"): a piece draws the same parts
+differently and never builds a second set; what it stops drawing stays
+built and hidden until E.12; every line of
+`tests/data/layout_capabilities.json` keeps a passing test; a test of
+the old drawing that has to change is listed in the Outcome with what
+it now proves. Nothing is stored in a project; no model. Start with
+"Do E.1 on branch …"; E.10 waits for a yes to E (c), E.12 for the
+part 4 gate. Rounds on the branch are headed "Round E-1", "Round E-2".
+
+**Phase Z (planned 17 Dec): articles, op-eds and papers.** After E.8,
+in the new frame, on the branch that holds phase E (or the main line
+once it is merged). A session doing a Z piece first checks E.8 is
+ticked and runs `git branch --show-current`, stops if either is
+wrong, then reads
+[docs/publishing/articles_and_papers.md](docs/publishing/articles_and_papers.md)
+whole: a form for each part, what Journalism gains, the sixth kind
+(Academic writing), where each thing goes in the new frame, the
+sixteen dangers and the thirteen rules every Z piece follows. **Never
+made up:** a model drafts only from the writer's outline cards, and
+the app lists, with no model and no setting to turn it off, what in a
+draft is not in them; a draft never adds a source. **The sources file
+is never put in a prompt,** and an interview is never sent or
+exported. No new tab, screen or row; a Novel is untouched. Z.5 and
+Z.15 run models, alone, on invented text; a prompt changed follows
+`right_context.md` (nothing added to `fits_baseline.json`). Z.1, Z.9,
+Z.11 and Z.12 touch stored data; Z.9 adds a file beside a project.
+Start with "Do Z.1". Rounds are headed "Round Z-1", "Round Z-2" while
+the branch is open.
+
+**Phase SP (planned 18 Dec): speed.** On the main line before phase
+E's branch is made, or where the writer says. A session doing an SP
+piece first runs `git branch --show-current` (the answer goes in its
+Outcome), then reads
+[docs/publishing/speed.md](docs/publishing/speed.md) whole: what was
+measured on 18 Dec and how, where each wait goes in the code, the
+target for each figure, the thirteen dangers and the twelve rules
+every SP piece follows. **Measured before and after** with
+`scripts/measure_speed.py` (SP.1 builds it), the median of five runs
+on the same invented sample, with no tests, harness or model running;
+both figures go in the Outcome and `speed_baseline.json`. **Nothing
+looks, reads or is stored differently;** no write is dropped, put off
+or moved; work put off is finished before anything needs it; no
+`gc.collect()` is removed; tests count and never time; a target
+missed is said and the piece is `[~]`. One cause a piece: anything
+else found is written under *Found while building* in speed.md and
+left. No model. Start with "Do SP.1"; the order is SP.1, SP.2, SP.3,
+SP.4, SP.5, SP.6, SP.7, SP.8 (the sweep, which can be asked for again
+after phases E and Z).
+
 **The server is in this round** (29 Nov). The writer's box is on at
 `10.0.0.50` (or `acemagic-ai.local`): port 8000 `/tasks`, no key; port
 4000 a LiteLLM proxy (`/v1/chat/completions`, `/v1/models`), with the key

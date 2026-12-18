@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "project_name": "Night Shift",
+  "subproject": {
+    "id": "de8f27d6",
+    "name": "Harbour Talk",
+    "description": "",
+    "kind": "novella",
+    "manuscript": {
+      "title": "Harbour Talk",
+      "author": "",
+      "chapters": [
+        {
+          "id": "e1",
+          "number": 1,
+          "title": "Low Tide",
+          "content": "",
+          "html_content": "",
+          "file_path": "subprojects/de8f27d6/chapters/chapter_001/revision_001.md",
+          "folder_path": "subprojects/de8f27d6/chapters/chapter_001",
+          "active_revision_number": 1,
+          "plan": "",
+          "plan_file_path": null,
+          "planning": {
+            "outline": "",
+            "events": [],
+            "description": "",
+            "todos": [],
+            "notes": [],
+            "subplot_notes": [],
+            "feedback": {
+              "entries": []
+            },
+            "scene_list": [],
+            "characters_featured": [],
+            "locations": [],
+            "themes": [],
+            "pov_character": "",
+            "timeline_position": "",
+            "tone": "",
+            "voice": "",
+            "style": "",
+            "pacing": ""
+          },
+          "revisions": [
+            {
+              "revision_number": 1,
+              "content": "",
+              "html_content": "",
+              "file_path": "subprojects/de8f27d6/chapters/chapter_001/revision_001.md",
+              "timestamp": "2026-12-16T10:24:07.785053",
+              "notes": "Initial",
+              "word_count": 78,
+              "parent_revision_number": null,
+              "label": "",
+              "is_original": false
+            }
+          ],
+          "annotations": [],
+          "notes": "",
+          "word_count": 0,
+          "folder_root": "subprojects/de8f27d6/chapters",
+          "created_at": "2026-12-16T10:24:07.783212",
+          "updated_at": "2026-12-16T10:24:07.783212"
+        },
+        {
+          "id": "e2",
+          "number": 2,
+          "title": "The Call",
+          "content": "",
+          "html_content": "",
+          "file_path": "subprojects/de8f27d6/chapters/chapter_002/revision_001.md",
+          "folder_path": "subprojects/de8f27d6/chapters/chapter_002",
+          "active_revision_number": 1,
+          "plan": "",
+          "plan_file_path": null,
+          "planning": {
+            "outline": "",
+            "events": [],
+            "description": "",
+            "todos": [],
+            "notes": [],
+            "subplot_notes": [],
+            "feedback": {
+              "entries": []
+            },
+            "scene_list": [],
+            "characters_featured": [],
+            "locations": [],
+            "themes": [],
+            "pov_character": "",
+            "timeline_position": "",
+            "tone": "",
+            "voice": "",
+            "style": "",
+            "pacing": ""
+          },
+          "revisions": [
+            {
+              "revision_number": 1,
+              "content": "",
+              "html_content": "",
+              "file_path": "subprojects/de8f27d6/chapters/chapter_002/revision_001.md",
+              "timestamp": "2026-12-16T10:24:07.785248",
+              "notes": "Initial",
+              "word_count": 78,
+              "parent_revision_number": null,
+              "label": "",
+              "is_original": false
+            }
+          ],
+          "annotations": [],
+          "notes": "",
+          "word_count": 0,
+          "folder_root": "subprojects/de8f27d6/chapters",
+          "created_at": "2026-12-16T10:24:07.783216",
+          "updated_at": "2026-12-16T10:24:07.783216"
+        }
+      ],
+      "total_word_count": 0,
+      "folder_root": "subprojects/de8f27d6/chapters",
+      "created_at": "2026-12-16T10:24:07.783201",
+      "updated_at": "2026-12-16T10:24:07.783201"
+    },
+    "created_at": "2026-12-16T10:24:07.783199",
+    "updated_at": "2026-12-16T10:24:07.783199"
+  },
+  "draft_ids": [],
+  "plot_shared": false,
+  "plot": {
+    "freytag_pyramid": {
+      "exposition": "",
+      "rising_action": "",
+      "climax": "",
+      "falling_action": "",
+      "resolution": "",
+      "num_acts": 3,
+      "act_names": [
+        "Act I",
+        "Act II",
+        "Act III"
+      ],
+      "events": []
+    },
+    "main_plot": "",
+    "subplots": [],
+    "themes": [],
+    "promises": [],
+    "tensions": [],
+    "theme_details": []
+  }
+}

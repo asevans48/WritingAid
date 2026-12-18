@@ -512,6 +512,9 @@ class ModelHubWindow(QMainWindow):
         self._set_status(f"Pinned {hf_id} — added to registry.")
 
     def _on_load_clicked(self) -> None:
+        from src.ui import embedding_hub
+        if embedding_hub.refuse_load(self):                 # X.7b
+            return
         entry = self._selected_entry()
         if entry is None:
             QMessageBox.information(
@@ -542,6 +545,9 @@ class ModelHubWindow(QMainWindow):
         self.load_btn.setEnabled(True)
 
     def _on_unload_clicked(self) -> None:
+        from src.ui import embedding_hub
+        if embedding_hub.refuse_load(self):                 # X.7b
+            return
         entry = self._selected_entry()
         if entry is None:
             return
@@ -560,6 +566,9 @@ class ModelHubWindow(QMainWindow):
         self._refresh_loaded_panel()
 
     def _on_delete_clicked(self) -> None:
+        from src.ui import embedding_hub
+        if embedding_hub.delete(self):                      # X.7b: its files, after asking
+            return
         entry = self._selected_entry()
         if entry is None:
             return
@@ -636,6 +645,9 @@ class ModelHubWindow(QMainWindow):
         self.test_input.setPlainText(sample)
 
     def _on_run_test_clicked(self) -> None:
+        from src.ui import embedding_hub
+        if embedding_hub.test(self):                        # X.7b: never a chat test
+            return
         entry = self._selected_entry()
         if entry is None:
             QMessageBox.information(
@@ -714,6 +726,7 @@ class ModelHubWindow(QMainWindow):
         # selected — a kind-specific delete tooltip helps users
         # understand what each kind's "delete" actually does.
         entry = self._selected_entry()
+        from src.ui import embedding_hub; embedding_hub.selected(self)   # X.7b
         if entry is None:
             self.delete_btn.setToolTip("Pick a model first")
             return

@@ -508,6 +508,81 @@ the first's.
 Each part ends with a gate the writer passes before the next starts
 ([checklist.md](checklist.md), section 2).
 
+## As built (B.11, 16 December)
+
+The sweep read this file against what B.1 to B.10 built. Where they
+differ, the code is as below; the Outcome of each piece has the detail.
+`tests/test_phase_b_sweep.py` runs every action below against a
+comparison of the project's folder.
+
+- **Held and stored (B.1).** A Studio's look is every field of
+  `VideoStudio` that is not a list, so it includes the backend last
+  picked (`backend_preference`). `"cards"` names only a card whose part
+  does not say where it is (an own Studio's card tied to no part of
+  it). `studios.json` is written only when the project has an entry or
+  the file is already there, and not rewritten when nothing changed. A
+  file from a newer app is read and never written. A line whose cards
+  are in two Studios is held aside (`_loose_hops`) and written back.
+- **Missing or unreadable (B.1; seen by B.11).** With `studios.json`
+  missing, the recovery copies are used and the writer is told so at
+  every open until the next save writes the file again. With it
+  unreadable, `safe_store` sets it aside and says so, and the recovery
+  copies are used and said too: **two notices** for one open, not one
+  (question B.11 (a)). The set-aside file is never saved over.
+- **Every reader (B.2).** `studio_follow` points the board, strip and
+  inspector at the open Studio on a switch (built once, loaded again).
+  The part last worked on is kept when it is another subproject's (the
+  list shows All). A checkpoint restored points the Studio at the
+  project read again; the rest of the window is not refreshed (question
+  B.2 (a)). A project's own video (▶ Add a video… on the project) goes
+  into the open Studio (question B.2 (b)).
+- **The tabs (B.3).** The Studio's tab is moved with `moveTab`, only
+  when the line is in one of the two known orders (a line the writer
+  dragged is left alone until the next start), and not while the Studio
+  is in its own window. There is no breadcrumb on the Studio in
+  Nocturne; the status line names whose Studio it is (question B.3 (d)).
+  An Undo of **Give it its own** after a save leaves the entry with
+  `"own": false`.
+- **A card's text (B.4).** The slide agent and the chat's reach read no
+  card's text, so they were left as they were. The slim chapter editor
+  in the slide, video and group editors lists another subproject's part
+  a card reads, read-only, with **Open in The Storm**.
+- **The series (B.5, B.6).** Decks are noted in `"sources"` too. A part
+  whose only card is its own video (F.10) is not offered. The offer's
+  entry is also at the end of More ▾ and of the Board's +; after a
+  partial make the line offers the unticked parts again (question B.6
+  (d)). The make's Undo lasts until the writer's own save. **After an
+  Undo following a save, `studios.json` keeps an empty `"cards": {}`
+  where it had none** (found by B.11; read as no pins; nothing lost).
+- **Copy (B.7).** Decks are not copied (question B.7 (b)). Six places
+  that write a card's file at a counted or fixed name call
+  `studio_cards.own_before_change(…, fresh=True)`; no editor changes a
+  card's own file in place today, so the copy-on-change branch has no
+  caller yet (it is tested). Bring in… is a button where the row has
+  room, else an entry under More ▾.
+- **Link (B.8).** `"card_links"` is keyed by Studio (`"main"` or an own
+  Studio's id), so a sharing subproject's link is the shared Studio's.
+  The deck editor gains **＋ Card…** where its Studio links cards. A
+  linked card shows whatever part the filter shows. Show beside for a
+  card is not built (question B.8 (c)).
+- **What models read (B.9, B.10).** J.10's default rule gained three
+  sources (cards linked, cards copied, cards' text), so the chat, the
+  Critique and the Plot AI also read those subprojects (question B.9
+  (b)). Measured, then on: the rewrite, the actions and the slide agent
+  on both tiers; AI fill only for a model on this computer
+  (`studio_context.ON`).
+- **The safety check (B.11)** counts the side file's links, copies,
+  sources and a hidden offer (counts only, no names).
+- **Load storyboard across Studios (B.11 (b), fixed 17 Dec).** A board
+  saved from one Studio and loaded into another: each card another
+  Studio still holds comes in as a copy with new ids (B.7's
+  `fresh_copy`), noted under `"copied"`, tied to no part when its part
+  is another Studio's, and pinned where it lands; the board's lines and
+  decks follow the new ids. A deck another Studio holds is left out when
+  its part is that Studio's (the file still has it). The status line
+  says so. A board loaded back into its own Studio, and every project
+  with one Studio, load exactly as before (`src/data/studio_load.py`).
+
 ## Found while planning, and not in these pieces
 
 Each is in the checklist's section 3 with a recommendation.

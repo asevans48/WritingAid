@@ -128,7 +128,7 @@ def keep_typing(mw: Any) -> None:
     if (sp is not None and project is not None
             and not (isinstance(sp, sip.simplewrapper) and sip.isdeleted(sp))):
         try:
-            project.story_planning = sp.get_data()
+            from src.ui import subproject_plot_ui; subproject_plot_ui.read_back(mw)   # J.6: only into the plot it shows
         except Exception as e:                    # keep what the project holds
             print(f"[chat reach] story typing: {e}")
 
@@ -174,9 +174,7 @@ def redraw(mw: Any, kind: str) -> None:
         elif kind == "world":
             mw._refresh_project_widgets()
         elif kind == "story":                            # A.15: promises, tensions, themes
-            sp = getattr(mw, "story_planning_widget", None)
-            if sp is not None:
-                sp.load_data(project.story_planning)
+            from src.ui import subproject_plot_ui; subproject_plot_ui.show_open(mw)   # J.6
     except Exception as e:
         print(f"[chat reach] redraw {kind}: {e}")
     try:

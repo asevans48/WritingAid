@@ -450,6 +450,7 @@ def _ask_plot_ai(question: str, history: list, ctx: dict) -> str:
         except Exception as e:
             return f"Couldn't initialise an AI client: {e}"
 
+    from src.ai import subproject_uses; full_prompt = subproject_uses.into_plot_ai(full_prompt, ctx, llm)   # J.11: the other subprojects, when on
     from src.ai import chat_parts     # X.11: every block fitted, the chapter last, the reply first
     from src.ai import chat_short; system = chat_short.plot_system(llm, ctx.get('_project'))   # X.13: a small model's short prompt; the kind's words
     full_prompt, history, reply_tokens = chat_parts.fit_plot(llm, full_prompt, system, history, 1500)
@@ -592,6 +593,8 @@ class SubplotEditor(QDialog):
         self.characters_edit.setPlaceholderText("Character names (one per line)")
         self.characters_edit.setMaximumHeight(80)
         form_layout.addRow("Related Characters:", self.characters_edit)
+        from src.ui import timeline_links_ui      # J.8: On the project's timeline
+        timeline_links_ui._safe(timeline_links_ui.plot_row, self, form_layout, "subplot")
 
         # Set form widget to scroll area
         scroll_area.setWidget(form_widget)
@@ -629,6 +632,8 @@ class SubplotEditor(QDialog):
 
         char_text = self.characters_edit.toPlainText().strip()
         self.subplot.related_characters = [c.strip() for c in char_text.split("\n") if c.strip()]
+        from src.ui import timeline_links_ui      # J.8: connected, or added, on Save
+        timeline_links_ui._safe(timeline_links_ui.commit_plot, self)
 
         self.accept()
 
@@ -769,6 +774,7 @@ class PlotManagerWidget(QWidget):
         tabs.currentChanged.connect(self._on_plot_tab_changed)
 
         layout.addWidget(tabs)
+        self._links_layout = layout          # J.7: the linked plots' groups go after the tabs
 
         # Set content widget to scroll area and add to main layout
         scroll_area.setWidget(content_widget)
@@ -806,6 +812,7 @@ class PlotManagerWidget(QWidget):
         toolbar.addWidget(add_btn)
         toolbar.addStretch()
         layout.addLayout(toolbar)
+        self._events_toolbar = toolbar       # J.7: Bring in ▸ goes beside Add Event
 
         # Timeline view — replaces the old flat QListWidget. Mutations
         # are routed back to the existing handlers via signals so the
@@ -1703,6 +1710,7 @@ class PlotManagerWidget(QWidget):
         self._ai_append_transient("Thinking…", color=PALETTE['ink_faint'])
         self._ai_busy = True
         self._ai_ask_btn.setEnabled(False)
+        self._ai_asked_scope = self._scope_now() if callable(getattr(self, "_scope_now", None)) else getattr(self, "_ai_asked_scope", None)   # J.6
 
         # Compact older turns before sending so a long session
         # doesn't blow the model's context window. The compactor is

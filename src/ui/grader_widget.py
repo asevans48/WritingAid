@@ -354,6 +354,8 @@ class CritiqueWorker(QThread):
             if llm is None and not self.force_dashboard:
                 self.progress.emit(
                     "No LLM configured — running dashboard mode.")
+            if self.chapters and "scope" in self.chapters[0]:   # J.11: the other subprojects, when on
+                from src.ai import subproject_uses; self.manuscript_context = subproject_uses.for_critique(self.project, self.chapters[0]["scope"], self.manuscript_context, llm, self.chapters)
             orchestrator = CritiqueOrchestrator(
                 primary_llm=llm,
                 project=self._project_proxy(),
@@ -365,6 +367,7 @@ class CritiqueWorker(QThread):
                 self.progress.emit(msg)
 
             orchestrator.manuscript_override = self.manuscript_override
+            orchestrator.plot_override = self.story_planning      # J.6: the critiqued manuscript's plot
             if self.chapters:
                 from src.ai.writer_voice import project_voice
                 orchestrator.writer_voice = project_voice(          # G.13: the scope's voice
@@ -416,6 +419,8 @@ class CritiqueWorker(QThread):
                     (report.overall_summary.strip() + "\n\n" if self.chapters
                      and report.overall_summary else "")
                     + f"**Continuity across subprojects:** {section.summary}")   # J.2
+            if self.chapters and "scope" in self.chapters[0]:   # J.11: a note resting on another subproject goes with the continuity notes
+                from src.ai import subproject_uses; subproject_uses.route_notes(report, self.project, self.chapters[0]["scope"]) if subproject_uses.sc.HEADING in (self.manuscript_context or "") else None
             report.promise_results = []
             if self.include_promise_check and llm is not None and self.project is not None:
                 report.promise_results = self._run_promise_checks(llm, progress_cb)
@@ -1075,7 +1080,7 @@ class GraderWidget(QWidget):
         context_parts = []
         chapter_synopsis = ""
 
-        sp = self.project.story_planning
+        from src.models import plot_reading; sp = plot_reading.plot_of_manuscript(self.project, manuscript, marked=True)   # J.6, J.7
         if sp.main_plot:
             context_parts.append(f"Main Plot: {sp.main_plot[:400]}")
         if sp.themes:
@@ -1563,8 +1568,9 @@ class GraderWidget(QWidget):
         self.status_label.setVisible(True)
         self.status_label.setText("Starting critique…")
 
-        story_planning = (
-            self.project.story_planning if self.project else None)
+        from src.models import plot_reading               # J.6: the critiqued manuscript's plot
+        story_planning = ((plot_reading.plot_for(self.project, scope_id, marked=True) if in_manuscript
+                           else self.project.story_planning) if self.project else None)   # J.7: linked, marked
 
         self._worker = CritiqueWorker(
             chapters=chapters,

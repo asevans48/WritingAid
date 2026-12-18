@@ -408,6 +408,7 @@ class ChatWorker(QThread):
                 f"characters, locations, or worldbuilding facts; "
                 f"those come from PROJECT ELEMENTS above):\n"
                 f"{found_cut.keep_whole(self.context['reference_context'], rag_context_tokens)}")   # X.2 (S4): at an item's edge
+        if self.context.get('subproject_block'): story_parts.append(f"\n{self.context['subproject_block']}")   # J.10: after the project's own material
 
         # The chapter-section assembly that follows mutates ``parts``.
         # In chapter-focused modes we want chapter-first ordering, so
@@ -1794,6 +1795,7 @@ class MainWindow(QMainWindow):
         save_as_action.setShortcut(QKeySequence.StandardKey.SaveAs)
         save_as_action.triggered.connect(self._save_project_as)
         file_menu.addAction(save_as_action)
+        from src.ui import project_add_ui; project_add_ui.add_to_file_menu(self, file_menu)   # J.12
 
         file_menu.addSeparator()
 
@@ -2208,8 +2210,10 @@ class MainWindow(QMainWindow):
             self._build_plot_ai_context)
         # And the suggestion-create callback so "+ Add to project"
         # cards in the AI tab actually create elements.
+        from src.ui import subproject_plot_ui; subproject_plot_ui.install(self)   # J.6: whose plot, what the screen holds
+        from src.ui import studio_own_ui; studio_own_ui.install(self)   # B.3: Studio second in a series; a Studio of its own
         self.story_planning_widget.set_ai_create_callback(
-            self._create_from_plot_ai_suggestion)
+            lambda kind, data: subproject_plot_ui.card_add(self, kind, data))   # J.6: lands where it was asked
 
         # Connect annotation changes to update attributions tab
         self.manuscript_editor.annotations_changed.connect(self._on_annotations_changed)
@@ -2470,11 +2474,8 @@ class MainWindow(QMainWindow):
             if path:
                 from src.models.project import WriterProject
                 self.current_project = WriterProject.load_project(path)
-                # Re-render whatever the writing tool surfaces from
-                # the project. Best-effort — if the refresh hook
-                # isn't there we leave a status-bar nudge instead.
-                if hasattr(self, "_refresh_after_project_load"):
-                    self._refresh_after_project_load()
+                from src.ui import studio_follow; studio_follow.after_restore(self)   # B.2: the Studios as restored
+                self._load_project_into_ui()   # B.2 (a): every screen shows the restored project, as opening it does
                 self.statusBar().showMessage(
                     "Project restored from checkpoint", 5000)
         except Exception as e:
@@ -2500,6 +2501,7 @@ class MainWindow(QMainWindow):
             from src.ui import chat_sessions_ui; chat_sessions_ui.saved(self, file_path)   # 3 Dec: the chats go beside it
             from src.ui import draft_chat; draft_chat.saved_as(self, file_path)   # A.24: the drafting session too
             from src.ai import draft_capture; draft_capture.pick_up(self.current_project)   # A.26: your revisions of drafted beats
+            from src.ui import beside_window; beside_window.saved(self)   # J.9: Beside shows what is there now
         except Exception as e:
             QMessageBox.critical(
                 self,
@@ -2580,6 +2582,7 @@ class MainWindow(QMainWindow):
                     f"{title_name(self.current_project)}")
             except Exception:
                 pass
+            from src.ui import beside_window; beside_window.saved(self)   # J.9
         finally:
             self._autosave_in_flight = False
             if getattr(self, "_autosave_pending", False):
@@ -5283,6 +5286,7 @@ class MainWindow(QMainWindow):
         # Prevent auto-save from triggering during UI population
         # (loading chapters fires chapter_switched signals)
         self._loading_project = True
+        from src.ui import beside_window; beside_window.close_for(self)   # J.9: Beside closes with the project
         from src.ui import chat_sessions_ui; chat_sessions_ui.attach(self)   # 3 Dec: the project's chats
         from src.ui import writer_state; writer_state.reset(self)   # A.11: no Write mode progress carried from the last project
 
@@ -5293,7 +5297,7 @@ class MainWindow(QMainWindow):
         self.worldbuilding_widget.load_data(self.current_project.worldbuilding)
         self.characters_widget.set_project(self.current_project)
         self.characters_widget.load_data(self.current_project.characters)
-        self.story_planning_widget.load_data(self.current_project.story_planning)
+        from src.ui import subproject_plot_ui; subproject_plot_ui.load(self)   # J.6: the open subproject's plot, noted
         # Push character names into the plot widget so the Tension /
         # Plot Event editors (which let the user pick which characters
         # are involved) can populate their multi-select lists from
@@ -6813,6 +6817,7 @@ class MainWindow(QMainWindow):
 
         # Start background worker with mode
         self._chat_worker = ChatWorker(message, context, mode)
+        from src.ui import subproject_plot_ui; subproject_plot_ui.stamp(self, self._chat_worker)   # J.6: its plot changes land here
         self._chat_worker.finished.connect(self._on_chat_response)
         from src.ui import chat_sessions_ui; self._chat_worker.finished.connect(lambda r, _s="": chat_sessions_ui.after_reply(self, r))   # 3 Dec: the figure, saving, compacting
         from src.ui import found_rows; self._chat_worker.finished.connect(lambda r, _s="": found_rows.after_reply(self, r))   # X.5: what the reply was given, for the Preview and the log
@@ -7258,6 +7263,7 @@ class MainWindow(QMainWindow):
         # Worldbuilding chat reads every manuscript; all other chat modes
         # target the manuscript in focus (see _apply_rag_scope).
         self._rag_all_manuscripts = (mode == "worldbuilding")
+        from src.ai import subproject_context; subproject_context.chat_search(self, mode)   # J.10: the chat's search also reads what the open subproject Reads from
 
         if not self.current_project:
             return context
@@ -7641,7 +7647,7 @@ class MainWindow(QMainWindow):
         # ``plot_map`` is still set as an aggregate fallback for
         # surfaces that read it as a single string.
         if mode == "plot" and hasattr(project, 'story_planning') and project.story_planning:
-            sp = project.story_planning
+            from src.models import plot_reading; sp = plot_reading.plot_here(project, marked=True)   # J.7: with what it links
             map_parts = []
             fp = sp.freytag_pyramid
             if fp:
@@ -8071,6 +8077,7 @@ class MainWindow(QMainWindow):
                     context['previous_chapters_summary'] = (
                         "\n".join(summary_lines))
 
+        from src.ai import subproject_context; subproject_context.for_chat(self, context, mode, _cp)   # J.10: what the other subprojects hold, when it reads one
         return context
 
     def _build_plot_ai_context(self, question: str = "") -> dict:
@@ -8097,6 +8104,7 @@ class MainWindow(QMainWindow):
         except Exception as e:
             print(f"[plot-ai] context build failed: {e}")
             base = {}
+        from src.ai import subproject_uses; subproject_uses.mark_plot_ai(self, base)   # J.11: what the Plot AI may read of the other subprojects
         # _build_chat_context already provides ``chapter_excerpts`` for
         # plot mode; we just need a fuller manuscript index than the
         # 20-chapter cap the chat path uses, since the plot tab is the
@@ -11346,7 +11354,7 @@ class MainWindow(QMainWindow):
         """
         from datetime import datetime
         from src.models.project import PlotEvent
-        sp = self.current_project.story_planning
+        from src.ui import subproject_plot_ui; sp = subproject_plot_ui.open_plot(self)   # J.6: the chapter's own subproject's plot
         if sp is None or sp.freytag_pyramid is None:
             return
 
@@ -11413,8 +11421,7 @@ class MainWindow(QMainWindow):
         the user sees the new element appear immediately."""
         try:
             if hasattr(self, 'story_planning_widget'):
-                self.story_planning_widget.load_data(
-                    self.current_project.story_planning)
+                from src.ui import subproject_plot_ui; subproject_plot_ui.show_open(self)   # J.6
         except Exception as e:
             print(f"[creation] story_planning refresh failed: {e}")
 

@@ -104,7 +104,7 @@ class Card(QFrame):
     chips, a line under it, the one button that applies. A click chooses
     it."""
 
-    MARKS = {"local": "◆", "saved": "⇄", "server": "⇄", "online": "☁"}
+    MARKS = {"local": "◆", "saved": "⇄", "server": "⇄", "online": "☁", "embedding": "≈"}
 
     def __init__(self, entry: Dict[str, Any], on_pick: Callable[[Dict[str, Any]], None],
                  button: Optional[QPushButton] = None, parent=None):
@@ -241,6 +241,8 @@ def entries(controls: Any) -> List[Dict[str, Any]]:
                        "line": f"{name}, from {maker}" + (f" · {uses}" if uses else ""),
                        "main": kind == "online" and main_id == key})
     every = here + servers + online + later
+    from src.ui import embedding_cards
+    every += embedding_cards.entries(controls)       # X.7b: Search by meaning's models
     for e in every:
         if e["main"]:
             e["chips"] = [MAIN] + e["chips"]
@@ -251,6 +253,9 @@ def button_for(entry: Dict[str, Any]) -> str:
     """The one button a card carries ("" for none)."""
     if entry["main"]:
         return ""
+    if entry["kind"] == "embedding":                 # X.7b: never Use as main model
+        from src.ui import embedding_cards
+        return embedding_cards.button_for(entry)
     if entry["kind"] == "local" and not entry.get("here"):
         return "Download"
     if entry["kind"] == "online" and not entry.get("given"):
@@ -261,6 +266,8 @@ def button_for(entry: Dict[str, Any]) -> str:
 def can_remove(entry: Dict[str, Any]) -> bool:
     if entry["main"]:
         return False
+    if entry["kind"] == "embedding":
+        return bool(entry.get("own"))
     if entry["kind"] == "online":
         return bool(entry.get("given"))
     return entry["kind"] == "saved" or bool(entry.get("own"))
@@ -375,6 +382,9 @@ class ModelsPage:
         dl.setSpacing(6)
         dl.addWidget(h.model_details_label)       # what it is, and its limits (L.9)
         dl.addWidget(h.limits_box)
+        from src.ui import embedding_cards               # X.7b: an embedding model's card
+        self.embedding_box = embedding_cards.Details(self)
+        dl.addWidget(self.embedding_box)
         self.online_box = QWidget()
         form = QFormLayout(self.online_box)
         form.setContentsMargins(0, 0, 0, 0)
@@ -441,6 +451,9 @@ class ModelsPage:
             if words:
                 b = QPushButton(words)
                 b.setToolTip(f"{words.rstrip('…')}: {e['name']}.")
+                if e["kind"] == "embedding":
+                    from src.ui import embedding_cards
+                    b.setToolTip(embedding_cards.tip(words, e))
                 b.clicked.connect(lambda _c=False, ent=e: self.act(ent))
             card = Card(e, self.pick, b)
             self.list_box.addWidget(card)
@@ -449,6 +462,7 @@ class ModelsPage:
         if self.chosen is not None:
             again = next((c.entry for c in self.cards if c.entry["id"] == self.chosen["id"]), None)
         self.pick(again, quiet=True)
+        from src.ui import embedding_cards; embedding_cards.follow(self)   # X.7b
 
     def pick(self, entry: Optional[Dict[str, Any]], quiet: bool = False) -> None:
         """Choose a card: it is lit, and its settings open under it."""
@@ -471,6 +485,7 @@ class ModelsPage:
             _select_row(h, entry["id"])              # its description and limits (L.9)
         h.model_details_label.setVisible(kind in ("local", "saved"))
         h.limits_box.setVisible(kind in ("local", "saved"))
+        self.embedding_box.show_entry(entry)          # X.7b: no token boxes for it
         self.online_box.setVisible(kind == "online")
         if self.server_box is not None:
             self.server_box.setVisible(kind == "server")
@@ -518,6 +533,14 @@ class ModelsPage:
     def act(self, entry: Dict[str, Any]) -> None:
         """A card's own button."""
         words = button_for(entry)
+        if entry["kind"] == "embedding":                 # X.7b
+            from src.ui import embedding_cards
+            if words == "Download":
+                self.pick(entry)
+                embedding_cards.download(self, entry)
+            elif words == embedding_cards.USE:
+                embedding_cards.use(self, entry)
+            return
         if words == "Download":
             self.download(entry)
         elif words == "Add its key…":
@@ -536,7 +559,7 @@ class ModelsPage:
 
     def make_main(self, entry: Optional[Dict[str, Any]]) -> bool:
         c = self.c
-        if not entry or entry["main"]:
+        if not entry or entry["main"] or entry["kind"] == "embedding":   # X.7b: it cannot write
             return False
         kind = entry["kind"]
         if kind == "local":
@@ -566,6 +589,9 @@ class ModelsPage:
         from src.ui import local_models_page as lmp
         if not entry or not can_remove(entry):
             return False
+        if entry["kind"] == "embedding":                 # X.7b: its files stay
+            from src.ui import embedding_cards
+            return embedding_cards.remove(self, entry)
         if entry["kind"] == "online":
             if not lmp.ask(_parent(self.c), f"Clear the key for {entry['name']}? It is gone "
                            "when you save."):
@@ -594,6 +620,16 @@ class ModelsPage:
             self.c.set_online_key(got["key"], got.get("secret", ""))
             self.c.set_online_model(got["key"], got.get("model", ""))
             self.refresh()
+        elif got.get("kind") == "embedding":             # X.7b: its list, then the download
+            from src.ui import embedding_cards
+            self.refresh()
+            card = next((c.entry for c in self.cards
+                         if c.entry["id"] == f"embedding:{got['key']}"), None)
+            self.pick(card)
+            if card is not None and not card.get("here") and \
+                    not getattr(self.host, "no_download", False):
+                embedding_cards.download(self, card)
+            return got
         else:
             lmp.add(self.host, box)              # a Hugging Face model is then downloaded
         self.refresh()
@@ -664,6 +700,11 @@ def build_write(dlg: Any, model_settings: QWidget, api_keys: QWidget,
             group.setVisible(False)
     _fold_in(page, [("Model Settings", _inner(model_settings)), ("API Keys", _inner(api_keys)),
                     ("Local Models", old)])
+    try:                                         # X.7b: no download left running
+        from src.ui import embedding_cards
+        dlg.finished.connect(lambda *_: embedding_cards.stop_download(page))
+    except Exception:
+        pass
     return page
 
 
@@ -697,6 +738,8 @@ def build_launcher(dlg: Any, tabs: Any, cloud_tab: QWidget,
     tabs.currentChanged.connect(to_tab)
     try:
         dlg.finished.connect(lambda *_: controls.host.stop())    # no download left running
+        from src.ui import embedding_cards
+        dlg.finished.connect(lambda *_: embedding_cards.stop_download(page))   # X.7b
         from src.ui import local_models_page                     # A.4: its limits and tiers kept on Save
         dlg.accepted.connect(lambda: local_models_page.save(controls.host))
     except Exception:

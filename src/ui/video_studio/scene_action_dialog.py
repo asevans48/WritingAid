@@ -583,7 +583,8 @@ class SceneActionDialog(QDialog):
         super().done(result)
         self._pending_removals.finish(
             result == QDialog.DialogCode.Accepted,
-            getattr(self._project, "video_studio", None))
+            getattr(self._project, "video_studio", None),
+            self._project)                              # B.2: kept if any Studio names it
 
     def closeEvent(self, event) -> None:
         """Window-X / OS-quit — commit before closing."""

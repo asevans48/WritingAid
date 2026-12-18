@@ -155,6 +155,29 @@ planned: thinking-on requests took 30 to 140 s each. To keep to it,
 (5 tests, 2 samples each), and thinking on everywhere with 2 samples a
 test (thinking off had 6).
 
+## 6. The other subprojects' block (J.11, 16 December)
+
+What a model is given from the other subprojects of a project (J.10's
+block), asked with it and without on an invented three-subproject project
+(`scripts/measure_subproject_context.py`; the figures and every reply in
+`tier_runs/2026-12-16-subproject-context-*.json`; the piece's Outcome has
+the whole table). With the block / without; the critique and the beat
+with their mended asks:
+
+| | Box critic | Box fast | Gemma 4 | On? |
+|---|---|---|---|---|
+| Chat: another subproject's answer (of 12) | 12 / 1 | 12 / 0 | 12 / 1 | on |
+| Chat: its own answer (of 6) | 5 / 5 | 5 / 5 | 5 / 5 | |
+| Critique: contradiction caught (of 3) | 3 / 0 | 3 / 0 | 3 / 0 | on |
+| Critique: false alarms (of 3) | 0 / 0 | 0 / 0 | 0 / 0 | |
+| Plot AI: clashes (of 4) / facts used | 0, 5 / 0, 2 | 0, 13 / 0, 6 | 0, 3 / 0, 2 | on |
+| Beat: facts kept, talk and draft (of 12) | 5 / 0 | 6 / 0 | 4 / 0 | off |
+| Beat draft: voice distance | 1.99 / 2.36 | 1.23 / 1.19 | 3.18 / 3.11 | |
+
+Scored by rule on each fact's words, corrected once by reading every
+reply. One run a model, three chapters a side: a reply more or less moves
+a figure by a third.
+
 ## What this does and doesn't show
 
 - The samples are small: 2 to 6 a test, so one answer moves a figure a lot.

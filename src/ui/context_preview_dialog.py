@@ -232,6 +232,10 @@ def build_rag_summary(ctx: dict) -> str:
         sections.append(
             f"=== Mixed RAG (cross-type, encyclopedia included) "
             f"===\n{mixed}")
+    from src.ai import subproject_context      # J.10: what the other subprojects gave
+    given = subproject_context.preview_lines(ctx)
+    if given:
+        sections.append(given)
     if not sections:
         return ""
     return "\n\n".join(sections)

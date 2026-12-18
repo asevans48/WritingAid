@@ -125,6 +125,7 @@ class ChapterProseWindow(QDialog):
                 if cid == initial_chapter_id:
                     self._chapter_combo.setCurrentIndex(i)
                     break
+            self._open_on_source(initial_chapter_id)
         if parent is not None and avail is not None:
             try:
                 pgeom = parent.frameGeometry()
@@ -229,6 +230,16 @@ class ChapterProseWindow(QDialog):
             self._on_open_in_writer is not None)
         bottom_row.addWidget(self._open_writer_btn)
         v.addLayout(bottom_row)
+        # B.4: a part of another subproject is read here, not changed.
+        self._writer_words = (self._open_writer_btn.text(),
+                              self._open_writer_btn.toolTip())
+        self._theirs_label = QLabel("")
+        self._theirs_label.setWordWrap(True)
+        self._theirs_label.setVisible(False)
+        from src.ui import subproject_words   # names as the writer gave them: the kind filter leaves them
+        subproject_words.mark(self._theirs_label)
+        subproject_words.mark(self._open_writer_btn)
+        v.insertWidget(v.indexOf(self._text_view), self._theirs_label)
 
         # Cmd+S on macOS, Ctrl+S elsewhere — the standard
         # save shortcut. ``QKeySequence.StandardKey.Save`` picks
@@ -269,7 +280,44 @@ class ChapterProseWindow(QDialog):
             text or "(This chapter has no prose yet.)")
         self._text_view.blockSignals(False)
         self._dirty_chapter_id = None
+        self._show_whose()
         self._refresh_status()
+
+    # B.4 ── another subproject's text: read-only, Open in The Storm ──
+    def _theirs(self, idx: Optional[int] = None) -> str:
+        """The owner's name when the row at ``idx`` (the shown one) is a
+        part of another subproject; "" for the editor's own."""
+        idx = self._chapter_combo.currentIndex() if idx is None else idx
+        if idx < 0 or idx >= len(self._chapters):
+            return ""
+        return getattr(self._chapters[idx], "owner", "") or ""
+
+    def _show_whose(self) -> None:
+        idx = self._chapter_combo.currentIndex()
+        theirs = self._theirs(idx)
+        self._text_view.setReadOnly(self._on_save is None or bool(theirs))
+        self._save_btn.setEnabled(not theirs)
+        if theirs:
+            line, button, tip = getattr(self._chapters[idx], "words", None) or (
+                theirs, self._writer_words[0], self._writer_words[1])
+            self._theirs_label.setText(line)
+            self._open_writer_btn.setText(button)
+            self._open_writer_btn.setToolTip(tip)
+        else:
+            self._open_writer_btn.setText(self._writer_words[0])
+            self._open_writer_btn.setToolTip(self._writer_words[1])
+        self._theirs_label.setVisible(bool(theirs))
+
+    def _open_on_source(self, own_id: str) -> None:
+        """Opened on an own part with no text whose cards read a part of
+        another subproject: show that part."""
+        idx = self._chapter_combo.currentIndex()
+        if 0 <= idx < len(self._chapters) and (self._chapters[idx][2] or "").strip():
+            return
+        for i, row in enumerate(self._chapters):
+            if own_id in (getattr(row, "stands_for", ()) or ()):
+                self._chapter_combo.setCurrentIndex(i)
+                return
 
     def _on_chapter_changed(self, _index: int) -> None:
         # Flush any pending edits on the OLD chapter before
@@ -304,7 +352,7 @@ class ChapterProseWindow(QDialog):
     # Edit + save
     # ------------------------------------------------------------------
     def _on_text_changed(self) -> None:
-        if self._on_save is None:
+        if self._on_save is None or self._theirs():
             return
         # Mark the currently-visible chapter dirty. Save is
         # MANUAL — writers hit Cmd+S / Ctrl+S or the 💾 Save
@@ -326,6 +374,9 @@ class ChapterProseWindow(QDialog):
             return True
         cid = self._dirty_chapter_id
         if not cid:
+            return True
+        if any(r[0] == cid and getattr(r, "owner", "") for r in self._chapters):
+            self._dirty_chapter_id = None    # B.4: another subproject's text is never written here
             return True
         text = self._text_view.toPlainText()
         try:
@@ -351,7 +402,7 @@ class ChapterProseWindow(QDialog):
         return ok
 
     def _on_save_clicked(self) -> None:
-        if self._on_save is None:
+        if self._on_save is None or self._theirs():
             return
         # Force the dirty flag onto the currently-visible
         # chapter — even if the writer hasn't typed since the

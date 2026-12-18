@@ -31,8 +31,11 @@ writer's machines).
   putting the parts on each item (:data:`PART_KEYS`).
 
 **The gate** (:data:`GATE_PASSED`): as X.6's, against the word order in
-use (``scripts/measure_retrieval.py --meaning SPEC``). Until it passes
-the Settings row is not shown (``src/ui/meaning_row.py``).
+use (``scripts/measure_retrieval.py --meaning SPEC``). It failed with
+``bge-small-en-v1.5`` (15 Dec, :data:`MEASURED`); the Settings row is
+shown all the same (the writer's word, X.7b) and stays Off until chosen
+(``src/ui/meaning_row.py``). Which models are embedding models, and which
+the loader runs right: ``embedding_models``.
 
 With the setting Off nothing here loads a model, imports ``torch`` or
 ``transformers``, or writes a file. No Qt here.
@@ -57,11 +60,39 @@ import numpy as np
 SETTING = "model_for_meaning"
 
 #: The test set's verdict on finding by meaning (the gate, as X.6's). False:
-#: not measured with a real embedding model yet (X.7's Outcome says why).
+#: measured on 15 Dec 2026 (X.7b's step 0) with ``BAAI/bge-small-en-v1.5``
+#: and the gate failed (0.802 with words alone, 0.700 fused; the chat fell
+#: 0.127). It stays the writer's choice, Off until chosen.
 GATE_PASSED = False
 #: True: show the Settings row even though the gate has not passed (the
-#: writer's own word; question X.7 (a)).
-SHOW_ROW = False
+#: writer's own word; question X.7 (a)). Since X.7b the row is always shown.
+SHOW_ROW = True
+
+#: What the measure found, by the setting's value: the model, overall nDCG
+#: at 10 with words alone and fused with meaning, and the gate's verdict.
+#: Written by a session that runs ``scripts/measure_retrieval.py --meaning``.
+MEASURED: Dict[str, Dict[str, Any]] = {
+    "hf:BAAI/bge-small-en-v1.5": {"model": "BAAI/bge-small-en-v1.5", "words": 0.802,
+                                  "fused": 0.700, "passed": False, "date": "2026-12-15"},
+}
+
+
+def measured_line(spec: str) -> str:
+    """What the measure found for this choice, in a sentence ("" for Off)."""
+    spec = (spec or "").strip()
+    if not spec:
+        return ""
+    got = MEASURED.get(spec)
+    if not got:
+        return "Not measured on the app's test set."
+    words, fused = float(got["words"]), float(got["fused"])
+    if fused - words > 0.005:
+        return (f"On the app's test set it found more than words alone: "
+                f"{words:.2f} to {fused:.2f}.")
+    if words - fused > 0.005:
+        return (f"On the app's test set it found less than words alone: "
+                f"{words:.2f} to {fused:.2f}.")
+    return "On the app's test set it found no more than words alone."
 
 K = 60                   #: reciprocal rank fusion's constant
 BATCH = 16               #: texts a request

@@ -4361,7 +4361,7 @@ class ManuscriptEditor(QWidget):
                                     "The main manuscript has no chapters.")
             return False
         from src.ui import subproject_words as sw        # J.2
-        named = self._ask_novella_name_and_description(sw.TURN_MAIN_TITLE)
+        named = self._ask_novella_name_and_description(sw.say(sw.TURN_MAIN_TITLE, self.project))
         if named is None:
             return False
         name, description = named
@@ -4459,7 +4459,7 @@ class ManuscriptEditor(QWidget):
             return
         n_ch = len(sp.manuscript.chapters)
         n_drafts = len(self.project.drafts_for_scope(sp_id))
-        from src.ui import adapted_from_ui; dropped = [c.id for c in sp.manuscript.chapters]  # G.19
+        from src.ui import adapted_from_ui, plot_links_ui; dropped = [c.id for c in sp.manuscript.chapters]  # G.19, J.7
         from PyQt6.QtWidgets import QDialogButtonBox
         dlg = QDialog(self)
         from src.ui import subproject_words as sw        # J.2
@@ -4472,7 +4472,8 @@ class ManuscriptEditor(QWidget):
             f"are not affected.<br><br>By default its files are moved to "
             f"<code>subprojects/_deleted/</code> in the project folder so they "
             f"can be recovered by hand."
-            + adapted_from_ui.html_note(self.project, [c.id for c in sp.manuscript.chapters])))
+            + adapted_from_ui.html_note(self.project, [c.id for c in sp.manuscript.chapters])
+            + plot_links_ui.drop_note(self.project, sp_id)))   # J.7: who brings in from it
         erase_cb = QCheckBox("Erase its files permanently (cannot be undone)")
         v.addWidget(erase_cb)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
@@ -4515,7 +4516,7 @@ class ManuscriptEditor(QWidget):
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No)
             if reply == QMessageBox.StandardButton.Yes:
-                named = self._ask_novella_name_and_description(sw.TURN_MAIN_TITLE)
+                named = self._ask_novella_name_and_description(sw.say(sw.TURN_MAIN_TITLE, self.project))
                 if named is not None:
                     self._create_novella_from_main(*named)
 

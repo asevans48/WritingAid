@@ -159,8 +159,9 @@ def make(project: Any, chapter: Any, lines: Sequence[Line], *, text: str = "",
                 done.append(f"{len(line.data)} facts kept")
         elif line.key == "threads":
             from src.models.project import SubplotNote
+            from src.models import plot_reading       # J.7: a linked subplot can be named
             subs = {(_s(s.title)).lower(): s for s in
-                    getattr(project.story_planning, "subplots", None) or []}
+                    getattr(plot_reading.plot_here(project), "subplots", None) or []}
             for name in line.data:
                 sp = subs.get(name.lower())
                 chapter.planning.subplot_notes.append(SubplotNote(

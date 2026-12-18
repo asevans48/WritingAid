@@ -432,7 +432,7 @@ class Book:
         return sum(len(t.split()) for t in self.texts.values())
 
     def planning_hash(self) -> str:
-        sp = getattr(self.project, "story_planning", None)
+        from src.models import plot_reading; sp = plot_reading.plot_for(self.project, self.scope)   # J.6: this manuscript's plot
         try:
             blob = sp.model_dump_json() if hasattr(sp, "model_dump_json") else repr(sp)
         except Exception:
@@ -598,7 +598,7 @@ class BookContext(CheckContext):
                          llm=llm, scanner=scanner, book=book)
         self.chapter_reports = chapter_reports
         self.words = book.words()
-        self.planning = getattr(project, "story_planning", None)
+        from src.models import plot_reading; self.planning = plot_reading.plot_for(project, scope)   # J.6
 
 
 # ── Running checks ─────────────────────────────────────────────────────

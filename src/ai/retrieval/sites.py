@@ -58,6 +58,17 @@ def _scope(rag: Any) -> Any:
     return getattr(rag, "chapter_scope_filter", None)
 
 
+def _chat_scope(w: Any, rag: Any) -> Any:
+    """J.10: the chat's scope: the open subproject's, and what it *Reads
+    from* (``subproject_context.chat_search`` keeps those on the window);
+    the window's filter as it is when it reads nothing (or reads all)."""
+    base = _scope(rag)
+    extra = getattr(w, "_chat_reads", None)
+    if base is None or not extra:
+        return base
+    return set(base) | set(extra)
+
+
 def _turns(w: Any) -> list:
     return list(getattr(w, "_chat_history", None) or [])
 
@@ -76,7 +87,7 @@ def chat_found(w: Any, message: str, max_tokens: int, expand_neighbors: bool = F
         return ""
     project = w.current_project
     q = build("chat", message=message, turns=_turns(w), project=project, rag=rag)
-    f = gather.find(project, "chat", q, max_tokens, None, _held(w), _scope(rag), None,
+    f = gather.find(project, "chat", q, max_tokens, None, _held(w), _chat_scope(w, rag), None,
                     neighbours=expand_neighbors, hops=hops, rag=rag)
     _keep(w, f)
     return f.text()
@@ -94,7 +105,7 @@ def chat_reference(w: Any, message: str, max_tokens: int) -> str:
 
 
 def _grouped(w: Any, task: str, message: str, scale: Callable[[int], int],
-             context: Dict[str, Any], held: Optional[Have] = None) -> Any:
+             context: Dict[str, Any], held: Optional[Have] = None, chat: bool = False) -> Any:
     rag = _ready(w)
     if rag is None or not message:
         return None
@@ -103,7 +114,8 @@ def _grouped(w: Any, task: str, message: str, scale: Callable[[int], int],
     chars = row.notes["chars"]
     room = tasks.chars_as_tokens(sum(scale(c) for c in chars.values()))
     q = build(task, message=message, turns=_turns(w), project=project, rag=rag)
-    f = gather.find(project, task, q, room, None, held, _scope(rag), None, rag=rag)
+    f = gather.find(project, task, q, room, None, held,
+                    _chat_scope(w, rag) if chat else _scope(rag), None, rag=rag)
     for g in row.groups:
         text = f.text(group=g.key)
         if text:
@@ -132,7 +144,7 @@ def join_found(w: Any, context: Dict[str, Any], f: Any) -> None:
 def chat_plot(w: Any, message: str, scale: Callable[[int], int], context: Dict[str, Any]) -> None:
     """The Plot chat's four searches (characters, the world, subplots,
     passages) as one, each into its own key of ``context``."""
-    f = _grouped(w, "chat_plot", message, scale, context, _held(w))
+    f = _grouped(w, "chat_plot", message, scale, context, _held(w), chat=True)
     from src.ai import chat_parts
     if not chat_parts.OLD_WAY:
         join_found(w, context, f)
@@ -148,7 +160,7 @@ def planner(mw: Any, question: str, context: Dict[str, Any]) -> None:
 def lookup(w: Any) -> Callable[..., str]:
     """The chat's search tool's search: ``(query, kinds) -> str``."""
     rag = getattr(w, "_rag_system", None)
-    return gather.provider(w.current_project, "lookup", rag=rag, scope=_scope(rag))
+    return gather.provider(w.current_project, "lookup", rag=rag, scope=_chat_scope(w, rag))
 
 
 def beat(w: Any, chapter: Any) -> Callable[..., str]:

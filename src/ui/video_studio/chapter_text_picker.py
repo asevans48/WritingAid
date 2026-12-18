@@ -56,9 +56,16 @@ class ChapterTextPickerDialog(QDialog):
         scene: Optional[Any] = None,
         llm_provider: Optional[Callable[[], Any]] = None,
         parent: Optional[QWidget] = None,
+        choices: Optional[List[Any]] = None,
     ):
         super().__init__(parent)
         self._chapters = list(chapters)
+        # B.4: the grouped list (``part_choices.for_card``): this Studio's
+        # parts, Adapted from, each other subproject. Headings cannot be
+        # chosen. None: the plain list, as before.
+        self._choices = list(choices) if choices is not None else None
+        self._rows: List[Any] = []          # the part at each row (None: a heading)
+        self._row_scopes: List[Optional[str]] = []
         self._initial_chapter_id = initial_chapter_id
         # Optional scene + LLM enable the auto-highlight + summary
         # path. When either is None, the dialog runs in legacy
@@ -72,7 +79,7 @@ class ChapterTextPickerDialog(QDialog):
         # was picked + let them accept it directly without
         # re-selecting in the text editor.
         self._ai_highlight_text = ""
-        self.setWindowTitle("Pull narration text from chapter")
+        self.setWindowTitle(_say("Pull narration text from chapter"))
         self.setModal(True)
         self._build_ui()
         from src.ui.ui_kit import fit_to_screen, wrap_details   # U.3b: opens within
@@ -104,23 +111,32 @@ class ChapterTextPickerDialog(QDialog):
     # ------------------------------------------------------------------
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(
+        layout.addWidget(QLabel(_say(
             "Pick a chapter, then highlight the passage you want "
             "as narration. Click <b>Use selection</b> to copy just "
             "the highlighted text, or <b>Use entire chapter</b> "
-            "for the whole prose."))
+            "for the whole prose.")))
 
         # Chapter dropdown
         row = QHBoxLayout()
-        row.addWidget(QLabel("Chapter:"))
+        row.addWidget(QLabel(_say("Chapter:")))
         self._chapter_combo = QComboBox()
-        for ch in self._chapters:
-            num = getattr(ch, "number", 0)
-            title = getattr(ch, "title", "") or "(untitled)"
-            label = f"Ch. {num}: {title}" if num else title
-            wc = len((getattr(ch, "content", "") or "").split())
-            label += f"  ·  {wc:,} words"
-            self._chapter_combo.addItem(label, getattr(ch, "id", ""))
+        if self._choices is not None:
+            from src.ui.video_studio import part_choices
+            self._rows = part_choices.fill(
+                self._chapter_combo, self._choices, suffix=_words_suffix)
+            # B.4: each subproject's parts are named in its own words
+            self._chapter_combo.setProperty("kind_words_meant", True)
+            self._row_scopes = [None if c.heading else c.scope
+                                for c in self._choices]
+        else:
+            for ch in self._chapters:
+                num = getattr(ch, "number", 0)
+                title = getattr(ch, "title", "") or "(untitled)"
+                label = f"Ch. {num}: {title}" if num else title
+                label += _words_suffix(ch)
+                self._chapter_combo.addItem(label, getattr(ch, "id", ""))
+            self._rows = list(self._chapters)
         self._chapter_combo.currentIndexChanged.connect(
             self._on_chapter_changed)
         row.addWidget(self._chapter_combo, stretch=1)
@@ -145,6 +161,9 @@ class ChapterTextPickerDialog(QDialog):
         self._status_label = QLabel("")
         self._status_label.setStyleSheet(f"color: {PALETTE['ink_soft']};")
         self._status_label.setWordWrap(True)
+        if self._choices is not None:      # B.4: said here, in each part's own words
+            from src.ui import subproject_words
+            subproject_words.mark(self._status_label)
         layout.addWidget(self._status_label)
 
         # The chapter prose. Read-only with selection enabled.
@@ -172,7 +191,7 @@ class ChapterTextPickerDialog(QDialog):
         self._use_ai_btn.setEnabled(False)
         self._use_ai_btn.setVisible(ai_available)
         btn_row.addWidget(self._use_ai_btn)
-        self._use_all_btn = QPushButton("Use entire chapter")
+        self._use_all_btn = QPushButton(_say("Use entire chapter"))
         self._use_all_btn.clicked.connect(self._on_use_all)
         btn_row.addWidget(self._use_all_btn)
         btn_row.addStretch()
@@ -195,19 +214,20 @@ class ChapterTextPickerDialog(QDialog):
         self._on_chapter_changed(self._chapter_combo.currentIndex())
 
     def _on_chapter_changed(self, index: int) -> None:
-        if index < 0 or index >= len(self._chapters):
+        if (index < 0 or index >= len(self._rows)
+                or self._rows[index] is None):
             self._text.clear()
             return
-        ch = self._chapters[index]
+        ch = self._rows[index]
         content = getattr(ch, "content", "") or ""
         self._text.setPlainText(content)
         self._clear_ai_highlight_state()
         wc = len(content.split())
         if self._scene is not None and self._llm_provider is not None:
-            self._status_label.setText(
-                f"Chapter has {wc:,} words. Click "
+            self._status_label.setText(self._say_for(index,
+                f"Chapter has {wc:,} words.") + _say(" Click "
                 f"<b>AI: find scene</b> to auto-highlight the "
-                f"passage, or select text yourself.")
+                f"passage, or select text yourself."))
             self._status_label.setTextFormat(
                 self._status_label.textFormat())
             # Kick off the AI highlight automatically — saves the
@@ -215,10 +235,26 @@ class ChapterTextPickerDialog(QDialog):
             # only, they ignore it and select.
             self._run_ai_highlight()
         else:
-            self._status_label.setText(
-                f"Chapter has {wc:,} words. Select text and click "
-                f"'Use selection', or click 'Use entire chapter'.")
+            self._status_label.setText(self._say_for(index,
+                f"Chapter has {wc:,} words.") + _say(" Select text and click "
+                f"'Use selection', or click 'Use entire chapter'."))
         self._use_selection_btn.setEnabled(False)
+
+    def _say_for(self, index: int, text: str) -> str:
+        """``text`` in the words of the subproject the shown part is in."""
+        scope = (self._row_scopes[index]
+                 if 0 <= index < len(self._row_scopes) else None)
+        # another subproject's part is named in its own words (B.4)
+        self._status_label.setProperty("kind_words_meant", bool(scope))
+        if not scope:
+            return _say(text)
+        try:
+            from src.models import project_kind as pk
+            p = pk.current()
+            with pk.as_manuscript(p, None if scope == "main" else scope):
+                return pk.say(p, text)
+        except Exception:
+            return _say(text)
 
     def _clear_ai_highlight_state(self) -> None:
         """Drop the previous chapter's highlight + cached suggestion."""
@@ -390,6 +426,20 @@ class ChapterTextPickerDialog(QDialog):
         QApplication.processEvents()
         self._selected_text_summary = self._maybe_summarize(text)
         self.accept()
+
+
+def _say(text: str) -> str:
+    """``text`` in the open subproject's words (a Novel's: unchanged)."""
+    try:
+        from src.models import project_kind as pk
+        return pk.say(None, text)
+    except Exception:
+        return text
+
+
+def _words_suffix(ch: Any) -> str:
+    wc = len((getattr(ch, "content", "") or "").split())
+    return f"  ·  {wc:,} words"
 
 
 # ---------------------------------------------------------------------

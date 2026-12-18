@@ -116,6 +116,7 @@ def generate_scenes_for_chapter(
                 plot_context=plot_context,
                 character_context=char_context,
                 settings_context=settings_context,
+                project=project, chapter=chapter,   # B.9: the Studio's background
             )
             if enriched:
                 return _finalize_scenes(
@@ -138,6 +139,7 @@ def generate_scenes_for_chapter(
             plot_context=plot_context,
             character_context=char_context,
             settings_context=settings_context,
+            project=project, chapter=chapter,   # B.9: the Studio's background
         )
         if scenes:
             return _finalize_scenes(
@@ -310,6 +312,8 @@ def _llm_enrich_planned_beats(
     plot_context: str,
     character_context: str,
     settings_context: str = "",
+    project: Any = None,
+    chapter: Any = None,
 ) -> List[dict]:
     """Ask the LLM to flesh out each planned beat with description,
     visual prompt, and character_refs — without inventing new beats
@@ -387,6 +391,7 @@ Output schema (JSON):
   ]
 }}
 """.strip()
+    from src.ai import studio_context; user_prompt = studio_context.into("ai_fill", user_prompt, system_prompt, project=project, chapter=chapter, llm=llm, max_tokens=2400, before="CHAPTER PROSE (first")  # B.9
     try:
         raw = llm.generate_text(
             user_prompt, system_prompt,
@@ -487,6 +492,9 @@ def extract_actions_from_scene(
     # Prefer the user-curated prose excerpt over the chapter dump
     # when present — that's the writer's intent crystallized.
     source_prose = (getattr(scene, "source_prose", "") or "").strip()
+    if not source_prose and not (chapter_text or "").strip() and project is not None:
+        chapter_text = _card_text(project, scene)        # B.4: the part the card reads
+    from src.ai import studio_context; chapter_text = studio_context.card_text("actions", project, scene, chapter_text, llm)  # B.9: G.12 while on
     grounding_prose = source_prose or chapter_text or ""
 
     plot_context = _summarize_plot_context(
@@ -495,17 +503,7 @@ def extract_actions_from_scene(
         project, focus_names=scene_chars)
     settings_context = ""
     # Pull settings from any chapter linked to this scene.
-    chapter_obj = None
-    if project is not None:
-        chapter_id = getattr(scene, "chapter_id", "")
-        if chapter_id:
-            manuscript = getattr(project, "manuscript", None)
-            chapters = (getattr(manuscript, "chapters", [])
-                        if manuscript else [])
-            for ch in chapters or []:
-                if getattr(ch, "id", "") == chapter_id:
-                    chapter_obj = ch
-                    break
+    chapter_obj = _card_part(project, scene)    # B.4: the part it reads, in any subproject
     if chapter_obj is not None:
         settings_context = _summarize_settings(project, chapter_obj)
 
@@ -577,6 +575,7 @@ Output schema (JSON):
   ]
 }}
 """.strip()
+    user_prompt = studio_context.into("actions", user_prompt, system_prompt, project=project, card=scene, llm=llm, max_tokens=1800, before="PROSE (grounding")  # B.9
     try:
         raw = llm.generate_text(
             user_prompt, system_prompt,
@@ -663,17 +662,7 @@ def enrich_action_with_graphrag(
     scene_chars = list(getattr(scene, "character_refs", []) or [])
 
     # Lookup the linked chapter for setting context.
-    chapter_obj = None
-    if project is not None:
-        chapter_id = getattr(scene, "chapter_id", "")
-        if chapter_id:
-            manuscript = getattr(project, "manuscript", None)
-            chapters = (getattr(manuscript, "chapters", [])
-                        if manuscript else [])
-            for ch in chapters or []:
-                if getattr(ch, "id", "") == chapter_id:
-                    chapter_obj = ch
-                    break
+    chapter_obj = _card_part(project, scene)    # B.4: the part it reads, in any subproject
 
     # Focus character summarizer on whichever refs we've got — the
     # action's own list takes priority, falling back to scene refs
@@ -935,6 +924,7 @@ def rewrite_scene(
     """
     if llm is None:
         return scene
+    from src.ai import studio_context; chapter = studio_context.checked("rewrite", project, scene, chapter, llm)  # B.9: G.12 while on
     chapter_text = (
         (getattr(chapter, "content", "") or "") if chapter else "")
     rag_context = _gather_rag_context(chapter_text, rag_system)
@@ -972,6 +962,7 @@ RAG CONTEXT (graph-aware project lookup):
 
 Return JSON only.
 """.strip()
+    user_prompt = studio_context.into("rewrite", user_prompt, system_prompt, project=project, card=scene, llm=llm, max_tokens=600, before="Return JSON only.")  # B.9
     try:
         raw = llm.generate_text(
             user_prompt, system_prompt,
@@ -1001,6 +992,25 @@ Return JSON only.
     return scene
 
 
+def _card_part(project: Optional[Any], scene: Any) -> Optional[Any]:
+    """The part a card reads, in any subproject (B.4,
+    ``studio_sources.part_for``); None without a project."""
+    if project is None:
+        return None
+    try:
+        from src.data import studio_sources
+        return studio_sources.part_for(project, scene)[1]
+    except Exception as e:
+        print(f"[ai_director] card's part not found: {e}")
+        return None
+
+
+def _card_text(project: Optional[Any], scene: Any) -> str:
+    """The text of the part a card reads (B.4)."""
+    ch = _card_part(project, scene)
+    return (getattr(ch, "content", "") or "") if ch is not None else ""
+
+
 def auto_link_scenes_into_sequence(
     studio: VideoStudio,
     scenes: List[Scene],
@@ -1026,6 +1036,8 @@ def _llm_generate_scenes(
     plot_context: str,
     character_context: str,
     settings_context: str = "",
+    project: Any = None,
+    chapter: Any = None,
 ) -> List[dict]:
     system_prompt = (
         "You are a video-storyboard director. Given a chapter and "
@@ -1094,6 +1106,7 @@ Output schema (JSON):
   ]
 }}
 """.strip()
+    from src.ai import studio_context; user_prompt = studio_context.into("ai_fill", user_prompt, system_prompt, project=project, chapter=chapter, llm=llm, max_tokens=2200, before="CHAPTER PROSE (first")  # B.9
     try:
         raw = llm.generate_text(
             user_prompt, system_prompt,
@@ -1430,16 +1443,42 @@ def _summarize_settings(
 # add commentary before the actual JSON.
 # ---------------------------------------------------------------------
 _JSON_OBJECT_RE = re.compile(r"\{[\s\S]*\}")
+# B.10 (b): Gemma 4 sometimes starts a key's line with a stray mark: a
+# list dash (``- "name": …``) or a letter or two (``s     "character_refs":``).
+# No valid JSON has a raw line that starts so before a key (a newline inside
+# a string is always escaped), so the mark is dropped and the reply read
+# again. It also writes a second, fuller block after a first ("Wait, I only
+# gave 3 scenes…"): the last fenced block that reads is taken.
+_STRAY_KEY_RE = re.compile(r'(^|\n)([ \t]*)(?:-|[A-Za-z]{1,3})[ \t]+(?="[^"\n]*"[ \t]*:)')
+_FENCED_RE = re.compile(r"```[a-zA-Z]*\n([\s\S]*?)\n?```")
 
 
 def _safe_parse_json_object(raw: str) -> Optional[dict]:
     if not raw:
         return None
     text = raw.strip()
+    blocks = _FENCED_RE.findall(text)
     # Strip ```json ``` fences if the model wrapped its output.
     if text.startswith("```"):
         text = re.sub(r"^```[a-zA-Z]*\n?", "", text)
         text = re.sub(r"\n?```$", "", text)
+    found = _parse_mended(text)
+    if found is None and len(blocks) > 1:
+        for block in reversed(blocks):
+            found = _parse_mended(block.strip())
+            if found is not None:
+                break
+    return found
+
+
+def _parse_mended(text: str) -> Optional[dict]:
+    found = _parse_object(text)
+    if found is None and _STRAY_KEY_RE.search(text):
+        found = _parse_object(_STRAY_KEY_RE.sub(r"\1\2", text))
+    return found
+
+
+def _parse_object(text: str) -> Optional[dict]:
     try:
         return json.loads(text)
     except Exception:

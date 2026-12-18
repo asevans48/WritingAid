@@ -134,10 +134,10 @@ class StudioView(QWidget):
 
     def refresh(self) -> None:
         st = self.studio()
-        chapter = getattr(st, "active_chapter_id", "") if st is not None else ""
+        chapter = self.sw._active_chapter_id() if st is not None else ""   # B.2: as the list shows
         self.strip.chosen_id = self.chosen
         self.strip.refresh(st, chapter or "")
-        ids = [s.id for s in self.strip.scenes]
+        ids = [s.id for s in self.strip.scenes] + list(getattr(self.strip, "linked", None) or {})
         if self.chosen not in ids:
             self.chosen = ids[0] if ids else ""
         self._show(self.chosen, force=True)
@@ -146,10 +146,15 @@ class StudioView(QWidget):
         st = self.studio()
         scene = st.get_scene(scene_id) if (st is not None and scene_id) else None
         title = self._chapter_title(scene) if scene is not None else ""
+        from src.ui.video_studio import linked_cards_ui
+        owner = None
+        if scene is None and scene_id:                           # B.8: a linked card
+            owner, scene, title = linked_cards_ui.lookup(self, scene_id)
         self.preview.show_scene(scene, title, clip)
         if force or self.prompt.scene is not scene:
             self.prompt.show_scene(scene)
         self.inspector.show_scene(scene, title, getattr(self.sw, "_project", None))
+        linked_cards_ui.read_only(self, scene, owner)            # B.8: read-only, tools off
         for i in range(self.strip.row.lay.count()):
             w = self.strip.row.lay.itemAt(i).widget()
             if hasattr(w, "chosen") and hasattr(w, "scene_id"):
@@ -193,11 +198,17 @@ class StudioView(QWidget):
     def _show_clip(self, scene_id: str, clip_id: str) -> None:
         st = self.studio()
         scene = st.get_scene(scene_id) if st is not None else None
+        if scene is None:                                        # B.8: a linked card
+            from src.ui.video_studio import linked_cards_ui
+            scene = linked_cards_ui.lookup(self, scene_id)[1]
         clip = next((c for c in (getattr(scene, "clips", None) or []) if c.id == clip_id), None)
         self.preview.show_scene(scene, self._chapter_title(scene), clip)
 
     # ── Actions ────────────────────────────────────────────────────────
     def _menu(self, scene_id: str, pos) -> None:
+        from src.ui.video_studio import linked_cards_ui
+        if linked_cards_ui.menu(self, scene_id, pos):            # B.8: a linked card's own
+            return
         menu = self.sw._canvas.card_menu(scene_id, self)
         if menu is not None:
             menu.exec(pos)

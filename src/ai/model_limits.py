@@ -150,6 +150,8 @@ def in_use_ids() -> set:
         from src.config.creativeos_config import get_creativeos_config, parse_task_model_spec
         cfg = get_creativeos_config()
         for k, v in dict(cfg.settings).items():
+            if k == "model_for_meaning":         # X.7b: an embedding model, never a writing one
+                continue
             if k.startswith("model_for_") and isinstance(v, str) and v:
                 mid = parse_task_model_spec(v).get("model_id")
                 if mid:

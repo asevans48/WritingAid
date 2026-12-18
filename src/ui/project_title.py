@@ -431,7 +431,8 @@ class ProjectTitle(QFrame):
 
     def context_menu(self):
         """What is about the whole project: New subproject…, the project
-        critique and the continuity check (also on the first row's menu)."""
+        critique and the continuity check (also on the first row's menu),
+        New group… (J.4) and Add a project as a subproject… (J.12)."""
         me, project = self.me, getattr(self.me, "project", None)
         menu = QMenu(self)
         actions: Dict[Any, Any] = {}
@@ -454,6 +455,11 @@ class ProjectTitle(QFrame):
             subproject_groups_ui.add_to_title_menu(me, menu, actions)
         except Exception as e:                   # noqa: BLE001
             print(f"[project title] groups: {e}")
+        try:                                     # J.12: Add a project as a subproject…
+            from src.ui import project_add_ui
+            project_add_ui.add_to_title_menu(me, menu, actions)
+        except Exception as e:                   # noqa: BLE001
+            print(f"[project title] add a project: {e}")
         return menu, actions
 
     def contextMenuEvent(self, event):           # noqa: N802 (Qt)

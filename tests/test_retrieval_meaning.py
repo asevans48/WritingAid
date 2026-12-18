@@ -443,13 +443,17 @@ def _form():
     return w, form
 
 
-def test_the_row_is_not_shown_until_its_gate_passed():
+def test_the_row_is_always_shown_and_off_until_chosen():
+    """X.7b (the writer, 15 Dec): the row is always there, Off at the start,
+    and Settings saved with nothing chosen writes nothing (it was hidden
+    until the gate passed: X.7)."""
     w, form = _form()
     dialog = NS()
     from src.ui import meaning_row
-    assert not meaning.GATE_PASSED          # not measured on a real model (the Outcome)
-    assert meaning_row.add(dialog, form, _Cfg()) is None
-    assert form.rowCount() == 0
+    assert not meaning.GATE_PASSED          # measured 15 Dec: the gate failed (MEASURED)
+    combo = meaning_row.add(dialog, form, _Cfg())
+    assert combo is not None and form.rowCount() == 1
+    assert combo.currentData() == ""
     updates = {}
     meaning_row.save(dialog, updates, _Cfg())
     assert updates == {}
@@ -460,6 +464,9 @@ def test_the_row_offers_off_this_computer_and_the_writers_server_only(monkeypatc
     from src.ai import server_profiles
     monkeypatch.setattr(meaning, "SHOW_ROW", True)
     monkeypatch.setattr(meaning, "local_models", lambda: ["invented/mini-embed"])
+    snap = tmp_path / "hf_hub" / "models--invented--mini-embed" / "snapshots" / "abc"
+    snap.mkdir(parents=True)                       # X.7b: offered only once its files say
+    (snap / "modules.json").write_text("[]")       # the app's loader runs it right
     monkeypatch.setattr(server_profiles, "_all", lambda: {
         "http://10.0.0.9:4000/v1": {"route": "completions", "listed": ["embed-small"]}})
     monkeypatch.setattr(server_profiles, "models_of",

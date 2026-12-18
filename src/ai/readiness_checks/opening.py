@@ -130,7 +130,8 @@ def backstory(ctx: CheckContext) -> CheckOutput:
 def _first_plan_event(project):
     order = {"exposition": 0, "rising_action": 1, "climax": 2, "falling_action": 3,
              "resolution": 4}
-    events = list(getattr(getattr(getattr(project, "story_planning", None),
+    from src.models import plot_reading                     # J.6: the checked manuscript's plot
+    events = list(getattr(getattr(plot_reading.plot_here(project),
                                   "freytag_pyramid", None), "events", None) or [])
     if not events:
         return None

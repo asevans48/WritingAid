@@ -268,9 +268,16 @@ def list_models(*, kinds: Optional[List[str]] = None,
         downloaded_only: only return models present in the local HF
             cache (or, for trained, with an existing on-disk path).
     """
+    pinned = _read_pinned()
+    try:                                   # X.7b: an embedding model is never a writing model
+        from src.ai.retrieval.embedding_models import not_embedding
+        keep = set(not_embedding([e.id for e in pinned]))
+        pinned = [e for e in pinned if e.id in keep]
+    except Exception as e:
+        print(f"[model registry] embedding models not told apart: {e}")
     entries = (_read_trained_models()
                + _read_builtin_pretrained()
-               + _read_pinned())
+               + pinned)
     if kinds is not None:
         kinds_set = set(kinds)
         entries = [e for e in entries if e.kind in kinds_set]

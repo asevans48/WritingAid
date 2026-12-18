@@ -96,17 +96,60 @@ def _studio(project: Any):
     return getattr(project, "video_studio", None) if project is not None else None
 
 
+def _studios(project: Any) -> List[Any]:
+    """Every Studio of the project (B.2: a card may be in a subproject's
+    own Studio while another subproject is open)."""
+    if project is None:
+        return []
+    try:
+        from src.models import subproject_studios
+        return [st for _scope, st in subproject_studios.every(project)]
+    except Exception:                            # not a WriterProject: the one it has
+        st = _studio(project)
+        return [st] if st is not None else []
+
+
+def _scene(studios: List[Any], card_id: str) -> Any:
+    """The card ``card_id`` in any of ``studios``, or None."""
+    for st in studios:
+        s = st.get_scene(card_id)
+        if s is not None:
+            return s
+    return None
+
+
+def _home(project: Any, chapter: Any = None, scope: Optional[str] = None,
+          manuscript: bool = False) -> Any:
+    """The Studio a new video card goes into (B.2): a part's goes where the
+    part's cards are; a manuscript's into its subproject's; the project's
+    own into the open one, as before (the writer added it there). None
+    where the open one is not there yet."""
+    if chapter is None and not manuscript:
+        return _studio(project)
+    try:
+        from src.models import subproject_studios as sps
+        if chapter is not None:
+            st = sps.studio_for_part(project, getattr(chapter, "id", None))
+        else:
+            st = sps.of(project, scope)
+        return st if st is not None else sps.ensure_shared(project)
+    except Exception:                            # not a WriterProject
+        return _studio(project)
+
+
 def _tidy(project: Any, chapters: Dict[str, List[str]], own: List[str]):
     """The record put right: each card under its card's chapter now, cards
-    the Studio no longer has left out. Without a Studio, kept as it is."""
-    studio = _studio(project)
-    if studio is None:
+    no Studio has left out (B.2: every Studio is looked in, so a note is
+    dropped only when no Studio has the card). Without a Studio, kept as
+    it is."""
+    studios = _studios(project)
+    if not studios:
         return chapters, own
     out: Dict[str, List[str]] = {}
     own_out: List[str] = []
     for cid, ids in chapters.items():
         for i in ids:
-            s = studio.get_scene(i)
+            s = _scene(studios, i)
             if s is None:
                 continue
             key = s.chapter_id or ""
@@ -114,7 +157,7 @@ def _tidy(project: Any, chapters: Dict[str, List[str]], own: List[str]):
             if i not in target:
                 target.append(i)
     for i in own:
-        s = studio.get_scene(i)
+        s = _scene(studios, i)
         if s is None:
             continue
         if s.chapter_id:
@@ -176,15 +219,15 @@ def record_manuscript(project: Any, card_id: str, scope: Optional[str]) -> bool:
     over. True when it is in the file."""
     from src.data import runtime
     key = _ms_key(scope)
-    studio = _studio(project)
+    studios = _studios(project)
 
     def change(data):
         by = data.get(MANUSCRIPT_KEY)
         if by is not None and not isinstance(by, dict):
             return                               # not ours to overwrite
         by = dict(by or {})
-        if studio is not None:
-            by = {k: [i for i in v if isinstance(i, str) and studio.get_scene(i) is not None]
+        if studios:
+            by = {k: [i for i in v if isinstance(i, str) and _scene(studios, i) is not None]
                   for k, v in by.items() if isinstance(v, list)}
         lst = by.setdefault(key, [])
         if card_id not in lst:
@@ -197,11 +240,11 @@ def record_manuscript(project: Any, card_id: str, scope: Optional[str]) -> bool:
 def manuscript_cards(project: Any, scope: Optional[str]) -> List[Any]:
     """A manuscript's own video cards in the Studio (a deleted card is not
     among them), in the order they were added."""
-    studio = _studio(project)
-    if studio is None:
+    studios = _studios(project)
+    if not studios:
         return []
     ids = _stored_manuscripts(project).get(_ms_key(scope), [])
-    return [s for s in (studio.get_scene(i) for i in ids) if s is not None]
+    return [s for s in (_scene(studios, i) for i in ids) if s is not None]
 
 
 def listed(project: Any) -> List[str]:
@@ -223,12 +266,12 @@ def is_video_card(project: Any, card_id: str) -> bool:
 def cards(project: Any, chapter_id: str) -> List[Any]:
     """The chapter's video cards in the Studio, in the order they were
     added (a deleted card is not among them)."""
-    studio = _studio(project)
-    if studio is None or not chapter_id:
+    studios = _studios(project)
+    if not studios or not chapter_id:
         return []
     out = []
     for i in listed(project):
-        s = studio.get_scene(i)
+        s = _scene(studios, i)
         if s is not None and (s.chapter_id or "") == chapter_id and s not in out:
             out.append(s)
     return out
@@ -236,25 +279,25 @@ def cards(project: Any, chapter_id: str) -> List[Any]:
 
 def own_cards(project: Any) -> List[Any]:
     """The project's own video cards (no chapter)."""
-    studio = _studio(project)
-    if studio is None:
+    studios = _studios(project)
+    if not studios:
         return []
     _chapters, own = _stored(project)
-    return [s for s in (studio.get_scene(i) for i in own) if s is not None and not s.chapter_id]
+    return [s for s in (_scene(studios, i) for i in own) if s is not None and not s.chapter_id]
 
 
 def marks(project: Any) -> Dict[str, int]:
     """Chapter id → how many video cards it has (for the tree's ▶). Empty
     for a project with no chapter videos, so nothing is drawn."""
-    studio = _studio(project)
-    if studio is None:
+    studios = _studios(project)
+    if not studios:
         return {}
     ids = listed(project)
     if not ids:
         return {}
     out: Dict[str, int] = {}
     for i in ids:
-        s = studio.get_scene(i)
+        s = _scene(studios, i)
         if s is not None and s.chapter_id:
             out[s.chapter_id] = out.get(s.chapter_id, 0) + 1
     return out
@@ -395,7 +438,7 @@ def add_video(project: Any, src: Path, chapter: Any = None, *, root: Optional[Pa
     root = root or studio_root(project)
     if root is None:
         raise VideoError("Save the project first, so the video can be kept beside it.")
-    studio = _studio(project)
+    studio = _home(project, chapter, scope, manuscript and chapter is None)
     if studio is None:
         studio = VideoStudio()
         project.video_studio = studio
@@ -424,7 +467,12 @@ def chapter_scenes(project: Any, chapter_id: str) -> List[Any]:
     """The chapter's cards in the Studio's deck order (hops, then the
     grid), as the Studio's own chapter export takes them."""
     from src.video_studio.deck_export import collect_chapter_scenes
-    return collect_chapter_scenes(_studio(project), chapter_id)
+    try:                                         # B.2: the part's own Studio
+        from src.models import subproject_studios
+        studio = subproject_studios.studio_for_part(project, chapter_id)
+    except Exception:
+        studio = _studio(project)
+    return collect_chapter_scenes(studio, chapter_id)
 
 
 def add_missing_segments(deck: Any, scenes: List[Any]) -> int:

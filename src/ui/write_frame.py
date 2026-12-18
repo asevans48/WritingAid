@@ -24,7 +24,7 @@ from datetime import date
 from typing import Any, Optional, Tuple
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QProgressBar, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QProgressBar, QVBoxLayout
 
 from src.ui import fonts, theme
 from src.ui.styles import COLORS, T
@@ -86,43 +86,6 @@ def goal_figures(today: Optional[date] = None) -> Optional[Tuple[int, int, str]]
 
 
 # ── The chapters list ────────────────────────────────────────────────────
-
-class ChaptersHead(QWidget):
-    """The card at the top of the chapters list."""
-
-    def __init__(self, label: QLabel, manuscript_editor: Any, parent=None):
-        super().__init__(parent)
-        self.me = manuscript_editor
-        self.setObjectName("chaptersHead")
-        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        self.setStyleSheet(
-            f"QWidget#chaptersHead {{ background: {T['card']}; border: 1px solid {T['border']};"
-            f" border-radius: {T['radius-lg']}px; }}")
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(10, 8, 10, 8)
-        lay.setSpacing(2)
-        self.label = label                       # "Chapters", the words it always had
-        fonts.give(label, "eyebrow", f"color: {T['text-soft']}; background: transparent;"
-                                     " padding: 0;")
-        lay.addWidget(label)
-        from src.ui.ui_kit import ElidedLabel          # titles shorten with "…", never widen
-        self.name = ElidedLabel()
-        fonts.give(self.name, "group-title", f"color: {T['text']}; background: transparent;")
-        lay.addWidget(self.name)
-        self.size = ElidedLabel()
-        fonts.give(self.size, "metric", f"color: {T['text-soft']}; background: transparent;")
-        lay.addWidget(self.size)
-        self.refresh()
-
-    def refresh(self) -> None:
-        project = getattr(self.me, "project", None)
-        name = getattr(project, "name", "") or ""
-        self.name.setText(name)
-        self.name.setToolTip(name)
-        self.name.setVisible(bool(name))
-        self.size.setText(size_line(project) if project is not None else "")
-        self.size.setVisible(project is not None)
-
 
 class GoalFoot(QFrame):
     """The daily target's card at the foot of the chapters list, as the

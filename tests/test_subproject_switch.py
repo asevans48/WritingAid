@@ -124,7 +124,9 @@ def test_a_switch_builds_nothing_and_keeps_the_screen_in_front(app, main_window,
     for kind in ("podcast", "video_series", "novel"):
         _switch(app, win, scopes[kind])
         assert pk.kind_of(p) == kind
-        assert _screens(win) == screens
+        # B.3: in a Video series the Studio's tab moves second (moved, not
+        # built), so the same pages are compared, not their order.
+        assert sorted(_screens(win)) == sorted(screens)
         assert sg.current_screen(win) is front
 
 
@@ -164,7 +166,7 @@ def test_each_follower_runs_once_a_switch_and_not_for_the_same_one(app, main_win
     names = [name for name, _fn in ss.FOLLOWERS]
     for needed in ("attributions", "video_studio", "outline", "critique", "search_scope",
                    "title_card", "status_line", "publish_package", "publish_route",
-                   "prose_chapter"):
+                   "prose_chapter", "plot", "picture_plot"):       # J.6: the plot follows
         assert needed in names, needed
     ss.calls.clear()
     _switch(app, win, scopes["podcast"])

@@ -299,7 +299,7 @@ def open_card(mw: Any, sw: Any, card_id: str, added: bool = False) -> bool:
     studio = sw._studio()
     scene = studio.get_scene(card_id) if studio is not None else None
     if scene is None:
-        return False
+        return _elsewhere(mw, sw, card_id)
     if mw is not None:
         try:
             from src.ui import screen_groups
@@ -335,12 +335,46 @@ def open_card(mw: Any, sw: Any, card_id: str, added: bool = False) -> bool:
     return True
 
 
+def _part_studio(project: Any, chapter_id: str) -> Any:
+    if project is None:
+        return None
+    try:
+        from src.models import subproject_studios
+        return subproject_studios.studio_for_part(project, chapter_id)
+    except Exception:
+        return getattr(project, "video_studio", None)
+
+
+def _elsewhere(mw: Any, sw: Any, card_id: str) -> bool:
+    """B.2: the card is in another subproject's Studio. The Studio is shown
+    with a line saying where; nothing is switched under the writer."""
+    project = getattr(sw, "_project", None)
+    try:
+        from src.models import subproject_studios as sps
+        scope, card = sps.find_card(project, card_id) if project is not None else (None, None)
+    except Exception:
+        scope, card = None, None
+    if card is None:
+        return False
+    sp = project.get_subproject(scope) if scope not in (None, "main") else None
+    name = sp.name if sp is not None else (project.get_main_manuscript().title or "")
+    if mw is not None:
+        try:
+            from src.ui import screen_groups
+            screen_groups.show(mw, sw)
+        except Exception as e:
+            print(f"[chapter video] could not show the Studio: {e}")
+    sw._update_status(f"“{card.name or 'The video'}” is in {name}'s Studio: open {name} "
+                      "to see it there.")
+    return True
+
+
 def open_deck_editor(parent: Any, project: Any, chapter_id: str, label: str,
                      sw: Any = None) -> Optional[Any]:
     """The chapter-deck editor on the chapter's cards. Returns the dialog
     after it closes (None when there was nothing to open)."""
     from src.ui import notify
-    studio = getattr(project, "video_studio", None) if project is not None else None
+    studio = _part_studio(project, chapter_id)     # B.2: the part's own Studio
     root = cv.studio_root(project)
     if root is None:
         notify.empty(parent, "Save the project first",
@@ -359,6 +393,8 @@ def open_deck_editor(parent: Any, project: Any, chapter_id: str, label: str,
     deck = next((d for d in studio.chapter_decks if d.chapter_id == chapter_id), None)
     if deck is not None:
         changed |= cv.add_missing_segments(deck, scenes) > 0
+    from src.ui.video_studio import linked_cards_ui
+    scenes = scenes + linked_cards_ui.deck_cards(project, studio, deck, scenes)   # B.8: linked segments
     from src.ui.video_studio.chapter_deck_editor import ChapterDeckEditorDialog
     holder: dict = {}
 
@@ -382,6 +418,7 @@ def open_deck_editor(parent: Any, project: Any, chapter_id: str, label: str,
                                   root / "chapter_decks" / chapter_id, on_export,
                                   parent=parent)
     holder["dlg"] = dlg
+    linked_cards_ui.deck_tools(dlg, project, studio)   # B.8: "＋ Card…" where this Studio links cards
     dlg.exec()
     holder.pop("dlg", None)
     if sw is None:

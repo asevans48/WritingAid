@@ -16,7 +16,7 @@ saves from the window, and checks the copy is unchanged
 The files kept beside the project (``<project>.kind.json``,
 ``.sources.json``, ``.submission.json``, ``.final_sweep.json``,
 ``.improve_notes.json``, ``.readers.json``, ``.readiness.json``, ``.private.json``,
-``.jobs.json``, ``.found.json``) are read, loaded as the app
+``.jobs.json``, ``.found.json``, ``.plots.json``, ``.studios.json``) are read, loaded as the app
 loads them, and must come through open and save unchanged; the
 ``<project>_video_studio`` folder is listed (never read) and must be left
 as it was. A project of any kind (Novel, Video series, Podcast, Editorial
@@ -113,6 +113,15 @@ def describe(project) -> Dict[str, Any]:
     skip = {"manuscript", "subprojects", "updated_at", "project_path", "schema_version"}
     out["sections"] = {k: _h(v) for k, v in dump.items() if k not in skip}
     out["subprojects"] = [sp.get("name") for sp in dump.get("subprojects", [])]
+    from src.models import subproject_plots                  # J.5: each own plot
+    for sid, held in sorted(subproject_plots.entries(project).items()):
+        if held["plot"] is not None:
+            out["sections"][f"plot of {sid}"] = _h([held["shared"],
+                                                    held["plot"].model_dump(mode="json")])
+    from src.models import subproject_studios                # B.1: which card is in which Studio
+    for scope, st in subproject_studios.every(project):
+        if scope != "main":
+            out["sections"][f"Studio of {scope}"] = _h(sorted(c.id for c in st.scenes))
     return out
 
 
@@ -256,6 +265,7 @@ def check(project_file: Path, screens: bool = False) -> bool:
         for line in side_lines:
             print(f"  {line}")
         problems += side_problems
+        problems += _studios_check(again, raw_after)         # B.1
 
         # 7. The main screens open on the copy, and the window saves it
         #    unchanged (in its own process, with a scratch home folder).
@@ -304,6 +314,8 @@ SIDE_FILES = (
              "reader's eye and C.10's relationship reads: how each stands, 8.1b)"),
     ("subprojects", "subprojects.json (the sidebar's groups of subprojects, J.4)"),
     ("found", "found.json (the writer's marks on what the search found, X.5)"),
+    ("plots", "plots.json (each subproject's own plot, J.5)"),
+    ("studios", "studios.json (each subproject's own Studio: which cards, its look; B.1)"),
 )
 
 
@@ -338,6 +350,12 @@ def _side_loader(name: str):
     if name == "found":                                      # X.5
         from src.ai.retrieval import marks
         return marks.project
+    if name == "plots":                                      # J.5
+        from src.data import plot_store
+        return plot_store.load
+    if name == "studios":                                    # B.1
+        from src.data import studio_store
+        return studio_store.load
     from src.data import readiness_state
     return readiness_state.load
 
@@ -348,10 +366,34 @@ def _side_summary(name: str, data: Dict[str, Any]) -> str:
         nf = data.get("not_for") if isinstance(data.get("not_for"), list) else []
         sf = data.get("should_find") if isinstance(data.get("should_find"), list) else []
         return f"{len(nf)} not for a task, {len(sf)} that should have been found"
+    if name == "plots":                                      # J.5: counts only
+        from src.data import plot_store
+        return plot_store.summary(data)
+    if name == "studios":                                    # B.1: counts only
+        from src.data import studio_links, studio_store
+        out = [studio_store.summary(data), studio_links.summary(data)]   # B.8's links (B.11)
+        for key, words in (("copied", "copied card(s)"),               # B.7 (B.11)
+                           ("sources", "card(s) reading another part")):  # B.4 (B.11)
+            if isinstance(data.get(key), dict) and data[key]:
+                out.append(f"{len(data[key])} {words}")
+        if isinstance(data.get("offer"), dict) and data["offer"].get("hidden") is True:
+            out.append("the video series offer hidden")                  # B.6 (B.11)
+        return ", ".join(x for x in out if x)
     if name == "subprojects":                                # J.4
         items = data.get("groups") if isinstance(data.get("groups"), list) else []
-        return f"{len(items)} group(s)" + "".join(
-            f", {k}" for k in sorted(data) if k not in ("version", "groups"))
+        from src.data import plot_links                      # J.7: counts only
+        links = plot_links.summary(data)
+        from src.data import timeline_links                  # J.8: counts only
+        joins = timeline_links.summary(data)
+        added = data.get("added") if isinstance(data.get("added"), list) else []   # J.12
+        reads = data.get("reads") if isinstance(data.get("reads"), dict) else {}  # J.10 (J.14)
+        changed = sum(1 for v in reads.values() if isinstance(v, dict) and (v.get("on") or v.get("off")))
+        return f"{len(items)} group(s)" + (f", {links}" if links else "") + (
+            f", {joins}" if joins else "") + (
+            f", Reads from changed in {changed} subproject(s)" if changed else "") + (
+            f", {len(added)} project(s) added" if added else "") + "".join(
+            f", {k}" for k in sorted(data)
+            if k not in ("version", "groups", "plot_links", "timeline", "added", "reads"))
     if name == "sources":
         items = data.get("sources") if isinstance(data.get("sources"), list) else []
         return f"{len(items)} source(s)"
@@ -675,6 +717,21 @@ def _emotion_line(project) -> str:
     return "Critique: the Emotion report is ticked" if on else ""
 
 
+def _studios_check(project, raw_project: Dict[str, Any]) -> List[str]:
+    """B.1: every card in exactly one Studio, and the merge holds as many
+    cards, lines and decks as the project file. Counts only."""
+    from src.data import studio_store
+    from src.models import subproject_studios
+    held = subproject_studios.every(project)
+    if not held:
+        return []
+    found = studio_store.problems(project, raw_project)
+    own = sum(1 for scope, _st in held if scope != "main")
+    print(f"  Studios: {len(held)} ({own} of their own)"
+          + ("; every card in one Studio" if not found else ""))
+    return found
+
+
 def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
                      after_save: Dict[str, Tuple[int, str]], work: Path) -> Tuple[List[str], List[str]]:
     """(lines to print, problems) for the side files of ``project`` (on the
@@ -696,7 +753,7 @@ def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
             problems.append(f"{about.split(' ')[0]} is not a JSON object")
             continue
         try:
-            newer = int(raw.get("format_version", raw.get("version", 1) if name == "subprojects"
+            newer = int(raw.get("format_version", raw.get("version", 1) if name in ("subprojects", "plots", "studios")
                                 else 1)) > 1
         except (TypeError, ValueError):
             newer = True

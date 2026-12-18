@@ -72,9 +72,11 @@ class _EventCard(QFrame):
         can_move_up: bool,
         can_move_down: bool,
         parent: Optional[QWidget] = None,
+        actions: bool = True,
     ):
         super().__init__(parent)
         self.event_id = event.id
+        self._actions = actions                          # J.7: False for a linked card (read only)
         self.setObjectName("plotEventCard")
         self.setFrameShape(QFrame.Shape.StyledPanel)
         self.setStyleSheet(
@@ -112,10 +114,12 @@ class _EventCard(QFrame):
             f"background-color: {PALETTE['ink']}; color: {_tc('on-primary')}; "
             "border-radius: 14px; font-weight: 600;")
         outer.addWidget(badge, 0, Qt.AlignmentFlag.AlignTop)
+        self.badge = badge
 
         # Body column
         body = QVBoxLayout()
         body.setSpacing(4)
+        self.body = body                                 # J.7: a linked card adds its own row
 
         # Title row: title + stage chip
         title_row = QHBoxLayout()
@@ -161,6 +165,10 @@ class _EventCard(QFrame):
             desc_label.setStyleSheet(
                 f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             body.addWidget(desc_label)
+
+        if not self._actions:                            # J.7: no Edit, no ↑ ↓, no Delete
+            outer.addLayout(body, stretch=1)
+            return
 
         # Action row
         actions = QHBoxLayout()

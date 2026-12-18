@@ -515,6 +515,21 @@ def build_agent_system_prompt(deck: SlideDeckProject) -> str:
     return "\n".join(lines)
 
 
+def with_background(system_prompt: str, prompt: str, llm: Any,
+                    background: Any = None) -> str:
+    """B.9: the system prompt with the Studio's background (the plot and
+    the other subprojects, ``studio_context.SlidesBackground``) before the
+    deck state, once the model is known. ``system_prompt`` itself, byte for
+    byte, when there is no background or its use is off."""
+    if background is None:
+        return system_prompt
+    try:
+        return background(llm, system_prompt, prompt)
+    except Exception as exc:  # noqa: BLE001 — a request never breaks on it
+        print(f"[slide agent] background: {exc}")
+        return system_prompt
+
+
 def parse_tool_calls(text: str) -> List[Dict[str, Any]]:
     """Extract a list of ``{"tool":..., "args":{...}}`` from a model
     reply. Tolerates fenced ```json blocks, a bare JSON array, or loose

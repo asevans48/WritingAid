@@ -372,6 +372,7 @@ class Run:
                               large=self.tier in ("large", "frontier"))
             private = list(getattr(brief, "private", None) or [])
             self.private = private
+            from src.ai import subproject_uses as su; others = su.text_for("beat", self.project, self.chapter, llm=self.llm, tier=self.tier)   # J.11: the other subprojects, when on
 
             def extra(group: List[int]) -> List[str]:
                 text = " ".join(f"{_s(self.beats[k].get('text'))}. "
@@ -388,6 +389,8 @@ class Run:
                     part = keep_part(self.kept_in(k), private)
                     if part:
                         out.append(part)
+                if others:
+                    out.append(others)
                 out.append(seam_part(self.beats, group[-1], self.project))
                 return out
             eng = draft_engine.Engine(self.project, self.chapter, self.session, llm=self.llm,

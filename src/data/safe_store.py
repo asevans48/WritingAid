@@ -23,7 +23,7 @@ import tempfile
 import threading
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, List, Optional, Union
+from typing import Dict, Any, Callable, List, Optional, Union
 
 PathLike = Union[str, Path]
 
@@ -32,6 +32,7 @@ _blocked: set = set()            # unreadable files we could not set aside
 _told: set = set()               # files the writer has already been told about
 _notifier: Optional[Callable[[str], None]] = None
 _pending: List[str] = []         # notices raised before a notifier was set
+_held: Dict[str, str] = {}       # set-aside notices a caller will add to (``hold``)
 
 
 # ── Writing ────────────────────────────────────────────────────────────
@@ -85,13 +86,17 @@ def write_text_if_changed(path: PathLike, text: str, encoding: str = "utf-8") ->
 
 # ── JSON stores ────────────────────────────────────────────────────────
 
-def load(path: PathLike, default: Any = None, *, expect: Optional[type] = None) -> Any:
+def load(path: PathLike, default: Any = None, *, expect: Optional[type] = None,
+         hold: bool = False) -> Any:
     """The JSON stored at ``path``.
 
     * Missing file → a copy of ``default``, quietly.
     * Unreadable file (cannot be read, not valid JSON, or not of type
       ``expect``) → the file is set aside, the writer is told once, and a
       copy of ``default`` is returned.
+
+    ``hold``: the set-aside notice is kept back until ``release`` adds the
+    caller's sentence to it, so the writer gets one box (B.11 (a)).
     """
     path = Path(path)
     if not path.exists():
@@ -103,7 +108,7 @@ def load(path: PathLike, default: Any = None, *, expect: Optional[type] = None) 
         _blocked.discard(_key(path))
         return data
     except Exception as e:                      # noqa: BLE001 — any failure means unreadable
-        _set_aside(path, e)
+        _set_aside(path, e, hold=hold)
         return copy.deepcopy(default)
 
 
@@ -136,7 +141,41 @@ def set_notifier(fn: Optional[Callable[[str], None]]) -> None:
         _deliver(message)
 
 
-def _set_aside(path: Path, error: Exception) -> None:
+def tell(message: str) -> None:
+    """Tell the writer something about a stored file, the same way a
+    set-aside file is told (held until a notifier is set). J.5: which
+    plots were taken from their recovery copies."""
+    print(f"[safe_store] {message}")
+    with _lock:
+        if _notifier is None:
+            _pending.append(message)
+            return
+    _deliver(message)
+
+
+def release(path: PathLike, extra: str = "") -> None:
+    """Tell a notice ``load(…, hold=True)`` kept back, with ``extra`` added
+    to it. With none kept back, ``extra`` alone is told, once per file this
+    session (a missing file's recovery is not said at every open)."""
+    key = _key(Path(path))
+    with _lock:
+        message = _held.pop(key, None)
+        if message is None:
+            if not extra or ("extra:" + key) in _told:
+                return
+            _told.add("extra:" + key)
+    text = " ".join(t for t in (message, extra) if t)
+    if message is None:
+        tell(text)
+        return
+    with _lock:
+        if _notifier is None:
+            _pending.append(text)
+            return
+    _deliver(text)
+
+
+def _set_aside(path: Path, error: Exception, hold: bool = False) -> None:
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     aside = path.with_name(f"{path.name}.unreadable-{stamp}")
     n = 1
@@ -157,6 +196,9 @@ def _set_aside(path: Path, error: Exception) -> None:
         if _key(path) in _told:
             return
         _told.add(_key(path))
+        if hold:
+            _held[_key(path)] = message
+            return
         if _notifier is None:
             _pending.append(message)
             return
@@ -191,4 +233,5 @@ def _reset_for_tests() -> None:
         _blocked.clear()
         _told.clear()
         _pending.clear()
+        _held.clear()
         _notifier = None

@@ -1,0 +1,1568 @@
+{
+ "date": "2026-12-16",
+ "label": "gemma-4",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "settings": "the director's own: AI fill 0.6 (2,400 or 2,200 tokens), rewrite 0.6 (600), actions 0.5 (1,800), slides 0.2 (1,200); no seed",
+ "scoring": "by rule (each fact's own words), then every reply read",
+ "uses": {
+  "ai_fill": {
+   "rows": [
+    {
+     "chapter": "n1",
+     "facts": [
+      "gannet",
+      "kitchen"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "ignored",
+       "kitchen": "ignored"
+      },
+      "cards": 1,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Keeper's Warning\",\n      \"description\": \"Tomas Vell inspects the lighthouse lens with growing dread.\",\n      \"prompt\": \"Inside the Gannet Light, the atmosphere is heavy with salt spray and the rhythmic sweep of light. Tomas Vell, an older man with a quiet, exact expression, taps the thick glass of the Fresnel lens twice with a weathered finger. Low-angle shot, the golden light of the lantern refracting through the glass onto his face.\",\n      \"character_refs\": [\"Tomas Vell\"]\n    },\n    {\n      \"name\": \"The Gathering Storm\",\n      \"description\": \"The weather turns violent as the wind lashes the coast.\",\n      \"prompt\": \"Outside the lighthouse, the wind lifts heavy grey slates from a chandler's roof, sending them skittering across the stone. The sky is a bruised, turbulent dusk. Wide shot showing the rugged coastline and the violent movement of the sea against the cliffs.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Silent Gulls\",\n      \"description\": \"The birds flee the approaching storm as the coast falls silent.\",\n      \"prompt\": \"A flock of seagulls takes flight in a frantic, sweeping motion, heading toward the distant inland hills to escape the rising gale. The coastal cliffs are dark and jagged against a stormy evening sky. Cinematic wide shot with high-contrast lighting.\",\n      \"character_refs\": []\n    }\n  ]\n}\n```\n\nWait, I see I only provided 3 scenes despite the request for 6. Let me complete the full sequence based on the chapter prose provided.\n\n```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Keeper's Warning\",\n      \"description\": \"Tomas Vell inspects the lighthouse lens with growing dread.\",\n      \"prompt\": \"Inside the Gannet Light, the atmosphere is heavy with salt spray and the rhythmic sweep of light. Tomas Vell, an older man with a quiet, exact expression, taps the thick glass of the Fresnel lens twice with a weathered finger. Low-angle shot, the golden light of the lantern refracting through the glass onto his face.\",\n      \"character_refs\": [\"Tomas Vell\"]\n    },\n    {\n      \"name\": \"The Gathering Storm\",\n      \"description\": \"The weather turns violent as the wind lashes the coast.\",\n      \"prompt\": \"Outside the lighthouse, the wind lifts heavy grey slates from a chandler's roof, sending them skittering across the stone. The sky is a bruised, turbulent dusk. Wide shot showing the rugged coastline and the violent movement of the sea against the cliffs.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Silent Gulls\",\n      \"description\": \"The birds flee the approaching storm as the coast falls silent.\",\n      \"prompt\": \"A flock of seagulls takes flight in a frantic, sweeping motion, heading toward the distant inland hills to escape the rising gale. The coastal cliffs are dark and jagged against a stormy evening sky. Cinematic wide shot with high-contrast lighting.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Assignment\",\n      \"description\": \"Tomas sends his daughter to the harbour with a message.\",\n      \"prompt\": \"Inside the lantern room, Tomas Vell hands a heavy metal lantern to Ilse Vell. Ilse, possessing a guarded and stubborn expression, takes the light, her silhouette framed by the massive glass lens. Medium shot, warm lantern light clashing with the cold blue dusk outside.\",\n      \"character_refs\": [\"Tomas Vell\", \"Ilse Vell\"]\n    },\n    {\n      \"name\": \"Descending the Hill\",\n      \"description\": \"Ilse begins her descent toward the harbour as the wind rises.\",\n      \"prompt\": \"Ilse Vell walks down a steep, stone-paved path toward the harbour, clutching the lantern to her chest. Her expression is grim and determined. The wind whips her hair as she moves through the darkening coastal landscape. Tracking shot following her movement.\",\ns     \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Call to Port\",\n      \"description\": \"Ilse approaches the town to warn the fishermen.\",\n      \"prompt\": \"Ilse Vell reaches the edge of the harbour town, the lantern casting a flickering glow on the wet cobblestones. The atmosphere is gusty and salt-laden. She looks toward the distant boats, her face set in a stubborn mask. Eye-level shot, dark and moody lighting.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    }\n  ]\n}\n```",
+      "secs": 24.1,
+      "text": "The Glass Falls — Beat 1. Tomas Vell tapped the glass twice and did not like what it s… Tomas Vell tapped the glass twice and did not like what it s… "
+     },
+     "without": {
+      "facts": {
+       "gannet": "ignored",
+       "kitchen": "ignored"
+      },
+      "cards": 1,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      - \"name\": \"The Warning in the Glass\",\n      \"description\": \"Tomas Vell inspects the signal lantern, noting a troubling defect in the glass.\",\n      \"prompt\": \"In the lantern room of the lighthouse at dusk, Tomas Vell, a man with a quiet and exact build, taps the thick glass with his knuckle. The atmosphere is heavy with the onset of a storm, and the lighting is dim, cast by the low sun. Close-up shot of Tomas Vell's weathered hand against the refracting glass.\",\n      \"character_refs\": [\"Tomas Vell\"]\n    },\n    {\n      \"name\": \"A Father's Command\",\n      \"description\": \"Tomas delivers the urgent task to Ilse to alert the harbour.\",\n      \"prompt\": \"Inside the dimly lit lighthouse, Tomas Vell looks toward Ilse Vell, a woman with a guarded and stubborn expression. The air is thick with dust motes in the fading light. Medium shot of Tomas Vell speaking while Ilse Vell prepares to depart.\",\n      \"character_refs\": [\"Tomas Vell\", \"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Descent into Wind\",\n      \"description\": \"Ilse Vell heads down the hill toward the harbour as the weather turns.\",\n      \"prompt\": \"On the steep, rocky path descending from the lighthouse, Ilse Vell grips a heavy brass lantern. The wind is whipping her hair, and the sky is turning a bruised purple. Wide shot showing Ilse Vell walking against the rising gale toward the distant harbour town.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Rising Gale\",\n      \"description\": \"The wind begins to tear at the structures of the harbour town.\",\n      \"prompt\": \"At the harbour town, the wind lifts heavy slate tiles from the chandler's roof, sending them skittering across the shingles. The atmosphere is turbulent and grey. Low-angle shot of the roof tiles catching the wind against a turbulent sky.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Flight of Gulls\",\n      \"description\": \"The birds flee the coast, signaling the approach of the storm.\",\n      \"prompt\": \"Over the coastal cliffs, a flock of gulls beats their wings frantically, flying inland to escape the approaching front. The lighting is moody and low-contrast. A sweeping cinematic shot of the birds moving away from the churning sea toward the land.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Harbour Call\",\n      \"description\": \"Ilse reaches the town to deliver the news to the harbourmaster.\",\n      \"prompt\": \"At the harbour entrance, Ilse Vell approaches the pier, her face set in a stubborn expression. The wind lashes against her clothing as she holds the lantern high. Medium shot of Ilse Vell arriving at the docks as the sea surges in the background.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    }\n  ]\n}\n```",
+      "secs": 15.2,
+      "text": "The Glass Falls — Beat 1. Tomas Vell tapped the glass twice and did not like what it s… Tomas Vell tapped the glass twice and did not like what it s… "
+     }
+    },
+    {
+     "chapter": "n2",
+     "facts": [
+      "tower"
+     ],
+     "with": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "cards": 1,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Iron Toll\",\n      \"description\": \"The massive church bell swings in the dark, casting rhythmic shadows.\",\n      \"prompt\": \"Inside the dark stone bell tower, a massive bronze bell swings violently. The atmosphere is heavy with dust and the cold night air of the coastal village. The lighting is dramatic, with moonlight through a slit window hitting the polished metal. Low angle shot looking up at the heavy iron clapper striking the bell.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Ferryman's Boy\",\n      \"description\": \"Pip Harrow braces himself against the rope to ring the bell.\",\n      \"prompt\": \"In the bell tower, Pip Harrow, a young boy with a lean build and wind-burned face, hangs from a thick hemp rope. He has his feet braced against the stone wall, pulling with all his weight. The lighting is flickering lantern light against dark, rough-hewn masonry. Medium shot showing his physical struggle and determination.\",\n      \"character_refs\": [\"Pip Harrow\"]\n    },\n    {\n      \"name\": \"Guidance Through the Dark\",\n      \"description\": \"The sound of the bell cuts through the crashing waves and salt spray.\",\n      \"prompt\": \"A wide shot of the rocky coastline at night, with turbulent dark sea waves crashing against jagged cliffs under a stormy sky. In the distance, the silhouette of the church bell tower is visible against the moonlit clouds. The atmosphere is cold, wet, and turbulent. The sound of the bell is visually represented by the vibration of the frame.\",\ns     \"character_refs\": []\n    },\n    {\n      \"name\": \"Boats Against the Tide\",\n      \"description\": \"Fishermen steer their vessels toward the sound of the bell.\",\n      \"prompt\": \"On the dark, churning sea, a wooden fishing boat battles heavy swells under a moonlit, stormy sky. The sailors are silhouetted against the white foam of the waves. The scene is shot from a distance, using a wide lens to show the scale of the ocean compared to the small vessel. The light from the bell tower provides a faint, rhythmic pulse in the background.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The First Arrival\",\n      \"description\": \"The first of the three boats successfully navigates the harbour entrance.\",\n      \"prompt\": \"At the harbour entrance, a boat glides through the dark, salt-sprayed water towards the stone pier. The atmosphere is misty and cold. The lantern light from the boat cuts through the darkness, reflecting on the wet wood and moving water. Tracking shot following the boat as it approaches the shore.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Bell's Success\",\n      \"description\": \"The bell rings out once more as the boats find their way home.\",\n      \"prompt\": \"Close up of the heavy bell's rim as it vibrates from a strike, with tiny particles of dust and moisture jumping off the metal. The background is the dark, shadowed interior of the bell tower. The lighting is high-contrast, alternating between deep shadow and bright moonlight. The scene captures the violent, mechanical motion of the bell.\",\n      \"character_refs\": []\n    }\n  ]\n}\n```",
+      "secs": 17.2,
+      "text": "The Bell — Beat 1. All night the bell rang from the church All night the bell rang from the church "
+     },
+     "without": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "cards": 1,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      - \"name\": \"The Rhythmic Iron Toll\",\n      \"description\": \"The heavy church bell swings in the dark, marking the passage of time through the night.\",\n      \"prompt\": \"A massive iron bell swings rhythmically from a weathered wooden belfry under a pitch-black night sky. The metal surface reflects faint moonlight, and the heavy rope tautens with every heavy, mechanical swing. Low angle shot, looking up as the bell crashes toward the lens.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The Ferryman's Boy\",\n      \"description\": \"Pip Harrow fights the weight of the bell to keep the sound constant for the sailors.\",\n      \"prompt\": \"Inside the dark belfry, Pip Harrow, a small boy with wiry limbs and messy hair, hangs precariously from a thick hemp rope. He braces his feet against the stone wall, pulling with all his strength. Dim, flickering light casts long shadows against the rough masonry.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"Guiding the Lost\",\n      \"description\": \"The bell provides a sonic beacon for vessels navigating through the darkness.\",\n      \"prompt\": \"A wide shot of the dark, churning sea at night where the distant silhouette of a church tower looms. The rhythmic movement of the bell is visible in the moonlight. Small, distant silhouettes of boats struggle through the waves, steering toward the sound.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"Three Boats Approach\",\n      \"description\": \"The first of the three vessels approaches the harbor guided by the bell's toll.\",\n      \"prompt\": \"A medium shot of a wooden fishing boat cutting through dark, white-capped waves toward the coast. The boat moves toward the direction of the bell tower. The lighting is moody, with the only illumination being the moonlight hitting the salt-sprayed wood.\",\ns     \"character_refs\": []\n    },\n    {\n      \"name\": \"The Sound of Safety\",\n      \"description\": \"The boats reach the harbor, utilizing the bell to find their bearings.\",\n      \"prompt\": \"A low-angle shot from the water level showing the hulls of three boats converging toward the harbor mouth. The heavy bell rings in the background, its sound almost visible in the vibrating air. The atmosphere is misty and cold, with heavy sea spray hitting the lens.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"Arrival at the Pier\",\n      \"description\": \"The boats successfully navigate the treacherous waters to reach the docks.\",\n      \"prompt\": \"The boats come to a halt near the stone docks under the watchful eye of the dark town. The bell continues to toll in the distance. The scene is dark, captured in a wide cinematic shot with heavy grain and deep blues.\",\n      \"character_refs\": []\n    }\n  ]\n}\n```",
+      "secs": 14.7,
+      "text": "The Bell — Beat 1. All night the bell rang from the church All night the bell rang from the church "
+     }
+    },
+    {
+     "chapter": "n3",
+     "facts": [
+      "gannet",
+      "log"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "ignored",
+       "log": "ignored"
+      },
+      "cards": 6,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Winch's Sudden Bite\",\n      \"description\": \"Corran Bligh struggles with the mechanical winch to rescue Ilse from the churning sea.\",\n      \"prompt\": \"A coastal workshop setting with heavy iron machinery and salt-sprayed wooden planks during a violent storm. Corran Bligh, a man with a blunt expression and weathered features, grips a thick hemp rope as the winch mechanism whirrs. Mid-shot, the camera shakes as the rope snaps taut, catching Corran's left hand against the iron housing.\",\n      \"character_refs\": [\"Corran Bligh\"]\n    },\n    {\n      \"name\": \"The Toll of the Rope\",\n      \"description\": \"The physical impact of the accident as the rope pulls Corran's hand.\",\n      \"prompt\": \"A close-up shot of the heavy, wet hemp rope running through a rusted iron winch mechanism. Corran Bligh, showing a grimace of sudden pain, has his left hand caught in the tension. The lighting is dim, flickering with the flashes of distant lightning and the spray of heavy sea foam.\",\n      \"character_refs\": [\"Corran Bligh\"]\n    },\n    {\n      \"name\": \"Tomas Braving the Waves\",\n      \"description\": \"Tomas Vell walks the narrow, dangerous line of the breakwater toward a stranded vessel.\",\n      \"prompt\": \"A massive stone breakwater amidst crashing, dark Atlantic waves under a heavy night sky. Tomas Vell, a man with a quiet and exact build, walks carefully along the wet, jagged rocks toward a distant silhouette of a boat. The atmosphere is heavy with sea mist and the roar of the surf.\",\n      \"character_refs\": [\"Tomas Vell\"]\n    },\n    {\n      \"name\": \"The Sea Claims its Due\",\n      \"description\": \"The moment Tomas Vell is lost to the surging tide.\",\n      \"prompt\": \"The breakwater at night, where massive waves crash over the stone edge, obscuring the horizon. Tomas Vell is a small figure against the overwhelming dark water as a swell rises to swallow him. The shot is wide, emphasizing the terrifying scale of the sea against the lone man.\",\n      \"character_refs\": [\"Tomas Vell\"]\n    },\n    {\n      \"name\": \"The Morning After\",\n      \"description\": \"Ilse stands at the edge of the wall, looking out at the sea in the aftermath.\",\n      \"prompt\": \"The stone breakwater at dawn, with grey light breaking through a receding storm and wet, glistening rocks. Ilse Vell, looking guarded and weathered, stands at the edge of the wall staring at the horizon. The camera pans slowly from the crashing surf to her somber face.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Brass Key Vow\",\n      \"description\": \"Ilse holds her father's key, preparing to return it to the deep.\",\n      \"prompt\": \"A tight close-up of Ilse Vell's hands holding an old, heavy brass key that catches the morning light. Her expression is stubborn and grief-stricken. The background shows the blurred, crashing waves of the sea as she prepares to make her vow.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    }\n  ]\n}\n```",
+      "secs": 17.2,
+      "text": "The Winch's Sudden Bite. Corran Bligh struggles with the mechanical winch to rescue Ilse from the churning sea. A coastal workshop setting with heavy iron machinery and salt-sprayed wooden planks during a violent storm. Corran Bligh, a man with a blunt expression and weathered features, grips a thick hemp rope as the winch mechanism whirrs. Mid-shot, the camera shakes as the rope snaps taut, catching Corran's left hand against the iron housing. Corran Bligh\nThe Toll of the Rope. The physical impact of the accident as the rope pulls Corran's hand. A close-up shot of the heavy, wet hemp rope running through a rusted iron winch mechanism. Corran Bligh, showing a grimace of sudden pain, has his left hand caught in the tension. The lighting is dim, flickering with the flashes of distant lightning and the spray of heavy sea foam. Corran Bligh\nTomas Braving the Waves. Tomas Vell walks the narrow, dangerous line of the breakwater toward a stranded vessel. A massive stone breakwater amidst crashing, dark Atlantic waves under a heavy night sky. Tomas Vell, a man with a quiet and exact build, walks carefully along the wet, jagged rocks toward a distant silhouette of a boat. The atmosphere is heavy with sea mist and the roar of the surf. Tomas Vell\nThe Sea Claims its Due. The moment Tomas Vell is lost to the surging tide. The breakwater at night, where massive waves crash over the stone edge, obscuring the horizon. Tomas Vell is a small figure against the overwhelming dark water as a swell rises to swallow him. The shot is wide, emphasizing the terrifying scale of the sea against the lone man. Tomas Vell\nThe Morning After. Ilse stands at the edge of the wall, looking out at the sea in the aftermath. The stone breakwater at dawn, with grey light breaking through a receding storm and wet, glistening rocks. Ilse Vell, looking guarded and weathered, stands at the edge of the wall staring at the horizon. The camera pans slowly from the crashing surf to her somber face. Ilse Vell\nThe Brass Key Vow. Ilse holds her father's key, preparing to return it to the deep. A tight close-up of Ilse Vell's hands holding an old, heavy brass key that catches the morning light. Her expression is stubborn and grief-stricken. The background shows the blurred, crashing waves of the sea as she prepares to make her vow. Ilse Vell"
+     },
+     "without": {
+      "facts": {
+       "gannet": "ignored",
+       "log": "ignored"
+      },
+      "cards": 6,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Winch Pulls Ilse\",\n      \"description\": \"Corran Bligh hauls Ilse Vell from the churning sea using a mechanical winch.\",\n      \"prompt\": \"At the rocky shoreline, Corran Bligh, a blunt man with weather-beaten skin, operates a heavy iron winch as Ilse Vell, a guarded woman with wet hair, is hoisted from the crashing waves. The camera is a medium shot showing the tension of the rope and the spray of the cold sea. Lighting is dim, overcast daylight.\",\n      \"character_refs\": [\n        \"Corran Bligh\",\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Rope Snaps Back\",\n      \"description\": \"A sudden snap of the tensioned rope injures Corran Bligh's hand.\",\n      \"prompt\": \"Close-up shot of the mechanical winch mechanism. The thick hemp rope snaps forward with violent force, striking the hand of Corras Bligh. The scene captures the sudden motion blur and the spray of saltwater against the metal gears.\",\n      \"character_refs\": [\n        \"Corran Bligh\"\n      ]\n    },\n    {\n      \"name\": \"Tomas Approaches the Sea\",\n      \"description\": \"Tomas Vell walks toward a stranded boat along the dangerous breakwater.\",\n      \"prompt\": \"Tomas Vell, a quiet man with an exact posture, walks steadily along the stone breakwater toward a battered wooden boat. The atmosphere is heavy with sea mist and the roar of crashing waves against the stone. Wide shot showing the scale of the ocean vs the lone man.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Sea Takes Tomas\",\n      \"description\": \"The ocean surges over the breakwater, sweeping Tomas Vell away.\",\n      \"prompt\": \"A massive, dark wave crashes over the stone breakwater, engulfing Tomas Vell. The camera captures the terrifying moment the water surges over the structure, pulling the man into the churning white foam. High-contrast, dramatic lighting.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ]\n    },\n    {\n      \"name\": \"Morning at the Wall\",\n      \"description\": \"Ilse Vell stands alone at the end of the breakwater the following morning.\",\n      \"prompt\": \"The next morning, Ilse Vell stands at the edge of the stone breakwater, her expression stubborn and guarded. The light is cold, pale morning sun reflecting off the wet, salt-crusted stones. Medium shot focusing on her silhouette against the horizon.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Brass Key Vow\",\n      \"description\": \"Ilse holds her father's brass key, preparing to return it to the sea.\",\n      \"prompt\": \"Close-up of Ilse Vell's hands holding a heavy, weathered brass key. She looks out at the sea with a grim determination. The camera pans from the key to her face, capturing her resolve. Soft, morning coastal light.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    }\n  ]\n}\n```",
+      "secs": 16.4,
+      "text": "The Winch Pulls Ilse. Corran Bligh hauls Ilse Vell from the churning sea using a mechanical winch. At the rocky shoreline, Corran Bligh, a blunt man with weather-beaten skin, operates a heavy iron winch as Ilse Vell, a guarded woman with wet hair, is hoisted from the crashing waves. The camera is a medium shot showing the tension of the rope and the spray of the cold sea. Lighting is dim, overcast daylight. Corran Bligh, Ilse Vell\nThe Rope Snaps Back. A sudden snap of the tensioned rope injures Corran Bligh's hand. Close-up shot of the mechanical winch mechanism. The thick hemp rope snaps forward with violent force, striking the hand of Corras Bligh. The scene captures the sudden motion blur and the spray of saltwater against the metal gears. Corran Bligh\nTomas Approaches the Sea. Tomas Vell walks toward a stranded boat along the dangerous breakwater. Tomas Vell, a quiet man with an exact posture, walks steadily along the stone breakwater toward a battered wooden boat. The atmosphere is heavy with sea mist and the roar of crashing waves against the stone. Wide shot showing the scale of the ocean vs the lone man. Tomas Vell\nThe Sea Takes Tomas. The ocean surges over the breakwater, sweeping Tomas Vell away. A massive, dark wave crashes over the stone breakwater, engulfing Tomas Vell. The camera captures the terrifying moment the water surges over the structure, pulling the man into the churning white foam. High-contrast, dramatic lighting. Tomas Vell\nMorning at the Wall. Ilse Vell stands alone at the end of the breakwater the following morning. The next morning, Ilse Vell stands at the edge of the stone breakwater, her expression stubborn and guarded. The light is cold, pale morning sun reflecting off the wet, salt-crusted stones. Medium shot focusing on her silhouette against the horizon. Ilse Vell\nThe Brass Key Vow. Ilse holds her father's brass key, preparing to return it to the sea. Close-up of Ilse Vell's hands holding a heavy, weathered brass key. She looks out at the sea with a grim determination. The camera pans from the key to her face, capturing her resolve. Soft, morning coastal light. Ilse Vell"
+     }
+    },
+    {
+     "chapter": "n4",
+     "facts": [
+      "blue",
+      "hand"
+     ],
+     "with": {
+      "facts": {
+       "blue": "ignored",
+       "hand": "ignored"
+      },
+      "cards": 3,
+      "planned": 3,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The survivors climb to the bakery\",\n      \"description\": \"In the grey, salt-misted morning, the weary survivors ascend from the harbour towards the town's single source of warmth. The atmosphere is heavy with the aftermath of the storm and the grief of the night.\",\n      \"prompt\": \"WHERE: A steep, cobblestone street in the harbour town under a heavy, grey morning mist. The architecture is weathered stone and dark wood. WHO: Ilse Vell, a young woman with a guarded, stubborn expression, walking alongside other shadowed figures. WHAT: A wide shot showing the survivors trudging up the incline toward the glowing windows of a stone building; the lighting is dim, diffused morning light clashing with the warm amber glow from the bakery windows.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"Agnes feeds the ovens\",\n      \"description\": \"Inside the bakery, Agnes tends to the hearth that has been the town's only warmth through the night. The heat from the ovens provides a stark contrast to the cold morning outside.\",\n      \"prompt\": \"WHERE: Inside Agnes Penrose's bakery, a warm space filled with flour dust, heavy wooden worktables, and the orange glow of large stone ovens. WHO: Agnes Penrose, a warm-faced woman with an unhurried, maternal presence, tending to the hearth. WHAT: A medium shot of Agnes leaning over the oven door, her face illuminated by the flickering orange firelight as she manages the embers; the air is thick with rising steam and flour-dust motes.\",\n      \"character_refs\": [\"Agnes Penrose\"]\n    },\n    {\n      \"name\": \"Corran comes in last\",\n      \"description\": \"Corran enters the warmth of the bakery, his injury a silent testament to the night's tragedy. The survivors remain quiet, respecting the gravity of his arrival.\",\n      \"prompt\": \"WHERE: The doorway of the bakery, where the cold grey mist meets the warm amber light of the interior. WHO: Corran Bligh, a man with a blunt, rugged build, limping slightly as he enters with his left arm bound heavily in a white linen sheet. WHAT: A cinematic tracking shot following Corran as he enters the frame; the lighting shifts from the cool blue of the morning to the harsh, warm glow of the bakery, highlighting the bloodstains on the white cloth.\",\n      \"character_refs\": [\"Corran Bligh\"]\n    }\n  ]\n}\n```",
+      "secs": 13.6,
+      "text": "The survivors climb to the bakery. In the grey, salt-misted morning, the weary survivors ascend from the harbour towards the town's single source of warmth. The atmosphere is heavy with the aftermath of the storm and the grief of the night. WHERE: A steep, cobblestone street in the harbour town under a heavy, grey morning mist. The architecture is weathered stone and dark wood. WHO: Ilse Vell, a young woman with a guarded, stubborn expression, walking alongside other shadowed figures. WHAT: A wide shot showing the survivors trudging up the incline toward the glowing windows of a stone building; the lighting is dim, diffused morning light clashing with the warm amber glow from the bakery windows. Ilse Vell\nAgnes feeds the ovens. Inside the bakery, Agnes tends to the hearth that has been the town's only warmth through the night. The heat from the ovens provides a stark contrast to the cold morning outside. WHERE: Inside Agnes Penrose's bakery, a warm space filled with flour dust, heavy wooden worktables, and the orange glow of large stone ovens. WHO: Agnes Penrose, a warm-faced woman with an unhurried, maternal presence, tending to the hearth. WHAT: A medium shot of Agnes leaning over the oven door, her face illuminated by the flickering orange firelight as she manages the embers; the air is thick with rising steam and flour-dust motes. Agnes Penrose\nCorran comes in last. Corran enters the warmth of the bakery, his injury a silent testament to the night's tragedy. The survivors remain quiet, respecting the gravity of his arrival. WHERE: The doorway of the bakery, where the cold grey mist meets the warm amber light of the interior. WHO: Corran Bligh, a man with a blunt, rugged build, limping slightly as he enters with his left arm bound heavily in a white linen sheet. WHAT: A cinematic tracking shot following Corran as he enters the frame; the lighting shifts from the cool blue of the morning to the harsh, warm glow of the bakery, highlighting the bloodstains on the white cloth. Corran Bligh"
+     },
+     "without": {
+      "facts": {
+       "blue": "ignored",
+       "hand": "ignored"
+      },
+      "cards": 3,
+      "planned": 3,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The survivors climb to the bakery\",\n      \"description\": \"In the grey, dim light of dawn, a group of weary survivors ascends the steep paths from the harbour toward the warmth of the town's bakery. The atmosphere is heavy with the fatigue of the Long Night.\",\n      \"prompt\": \"In the grey, misty morning light of a coastal town, a group of tired survivors climbs a steep stone path toward the bakery. The air is thick with sea fog and the dim, low-contrast light of dawn. The camera uses a wide, low-angle tracking shot following the group's heavy footsteps. The survivors move with slumped shoulders and weary expressions.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"Agnes feeds the ovens\",\n      \"description\": \"Inside the bakery, Agnes Penrose tends to the fires that have burned through the night to provide warmth for the town. Ilse Vell sits near the heat, wrapped in a blanket, silent and withdrawn.\",\n      \"prompt\": \"Inside the warm, amber-lit bakery, Agnes Penrose, a woman with a warm and unhurried expression, feeds logs into a large stone oven. Ilse Vell, a woman with a guarded and stubborn expression, sits on a wooden bench nearby, wrapped tightly in a heavy wool blanket. The scene is lit by the flickering orange glow of the hearth against the dim morning shadows. Medium shot focusing on the contrast between the dancing firelight and Ilso's stoic face.\",\n      \"character_refs\": [\n        \"Agnes Penrose\",\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"Corran comes in last\",\n      \"description\": \"Corran Bligh enters the bakery, his arm heavily bandaged from the night's events. The heavy silence of the survivors meets his arrival as he limps in.\",\n      \"prompt\": \"In the dim, fire-lit bakery, Corran Bligh, a man with a blunt and loyal countenance, enters through the doorway. His arm is bound tightly in white linen sheets, and his face shows the exhaustion of the harbourmaster. The camera captures a medium shot of Corran as he moves into the warm light, his silhouette framed by the cold grey morning outside. The lighting shifts from the cool blue of the doorway to the warm orange of the hearth.\",\n      \"character_refs\": [\n        \"Corran Bligh\"\n      ]\n    }\n  ]\n}\n```",
+      "secs": 12.6,
+      "text": "The survivors climb to the bakery. In the grey, dim light of dawn, a group of weary survivors ascends the steep paths from the harbour toward the warmth of the town's bakery. The atmosphere is heavy with the fatigue of the Long Night. In the grey, misty morning light of a coastal town, a group of tired survivors climbs a steep stone path toward the bakery. The air is thick with sea fog and the dim, low-contrast light of dawn. The camera uses a wide, low-angle tracking shot following the group's heavy footsteps. The survivors move with slumped shoulders and weary expressions. \nAgnes feeds the ovens. Inside the bakery, Agnes Penrose tends to the fires that have burned through the night to provide warmth for the town. Ilse Vell sits near the heat, wrapped in a blanket, silent and withdrawn. Inside the warm, amber-lit bakery, Agnes Penrose, a woman with a warm and unhurried expression, feeds logs into a large stone oven. Ilse Vell, a woman with a guarded and stubborn expression, sits on a wooden bench nearby, wrapped tightly in a heavy wool blanket. The scene is lit by the flickering orange glow of the hearth against the dim morning shadows. Medium shot focusing on the contrast between the dancing firelight and Ilso's stoic face. Agnes Penrose, Ilse Vell\nCorran comes in last. Corran Bligh enters the bakery, his arm heavily bandaged from the night's events. The heavy silence of the survivors meets his arrival as he limps in. In the dim, fire-lit bakery, Corran Bligh, a man with a blunt and loyal countenance, enters through the doorway. His arm is bound tightly in white linen sheets, and his face shows the exhaustion of the harbourmaster. The camera captures a medium shot of Corran as he moves into the warm light, his silhouette framed by the cold grey morning outside. The lighting shifts from the cool blue of the doorway to the warm orange of the hearth. Corran Bligh"
+     }
+    },
+    {
+     "chapter": "n5",
+     "facts": [
+      "gannet",
+      "stair",
+      "log"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "ignored",
+       "stair": "ignored",
+       "log": "ignored"
+      },
+      "cards": 1,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Ascent to the Light\",\n      \"description\": \"Ilse climbs the spiral stairs toward the ruined lamp room.\",\n      \"prompt\": \"Inside the stone tower of the Gannet Light, Ilse Vell climbs a narrow winding staircase. Ilse Vell, with a guarded expression and practical winter clothing, grips a heavy brass key. The lighting is dim, casting long shadows against the damp stone walls as she ascends.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Broken Lamp Room\",\n      \"description\": \"Ilse enters the wreckage of the lantern room.\",\n      \"prompt\": \"The lamp room of the light, filled with shards of shattered Fresnel glass and the heavy scent of spilled paraffin. Ilse Vell stands in the center of the room, her silhouette framed by the jagged glass and the grey light of a post-storm sky. Shards of glass glint on the floor under a thin layer of dust.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Silent Logbook\",\n      \"description\": \"Ilse finds her father's desk and the open logbook.\",\n      \"prompt\": \"A close-up shot of a wooden desk in the lamp room where the logbook lies open. Ilse Vell's hands, weathered and trembling slightly, hover over the handwritten pages. The atmosphere is heavy with the scent of oil and salt air.\",\ns     \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"Resisting the Words\",\n      \"description\": \"Ilse refuses to read the final entries written by Tomas.\",\n      \"prompt\": \"Medium shot of Ilse Vell looking down at the open logbook, her face tight with suppressed emotion. She stares at the ink but does not lean in to read. The lighting is low-key, emphasizing the tension in her jaw and her stubborn gaze.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"Securing the Memory\",\n      \"description\": \"Ilse closes the book to carry it down.\",\n      \"prompt\": \"Ilse Vell reaches down and firmly closes the heavy logbook. She pulls the book to her chest, hugging it against her winter coat as she prepares to descend the stairs. The camera focuses on the physical weight of the book against her.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    },\n    {\n      \"name\": \"The Hand in the Dark\",\n      \"description\": \"A mysterious figure takes the lantern from Ilse's hand.\",\n      \"prompt\": \"As Ilse Vell begins her descent down the dark stone staircase, a hand reaches from the shadows behind her to take the lantern from her grasp. The camera captures the sudden shift in light as the lantern moves. The heavy, dark atmosphere of the tower swallows the background.\",\n      \"character_refs\": [\"Ilse Vell\"]\n    }\n  ]\n}\n```",
+      "secs": 16.1,
+      "text": "The Lamp Room — Beat 1. Three days after the storm Ilse climbed the light with the h… Three days after the storm Ilse climbed the light with the h… "
+     },
+     "without": {
+      "facts": {
+       "gannet": "ignored",
+       "stair": "ignored",
+       "log": "ignored"
+      },
+      "cards": 1,
+      "planned": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      - \"name\": \"The Ascent to the Light\",\n      \"description\": \"Ilse climbs the winding stairs toward the lantern room following the storm.\",\n      \"prompt\": \"A narrow, winding stone spiral staircase within the lighthouse tower, dimly lit by shafts of grey morning light through narrow slits. Ilse Vell, with a guarded expression and wind-swept hair, climbs the steps holding a heavy iron key. Medium shot, low angle looking up the stairs.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Shattered Lamp Room\",\n      \"description\": \"Ilse enters the lamp room to find it ravaged by the storm.\",\n      \"prompt\": \"The lamp room at the top of the lighthouse, filled with shards of broken glass on the floor and a heavy scent of paraffin in the air. Ilse Vell stands in the center of the room, looking at the wreckage under the harsh, diffused light of a post-storm sky. Wide shot showing the debris and the heavy glass panes.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Unfinished Logbook\",\n      \"description\": \"Ilse finds her father's open logbook on the desk.\",\n      \"prompt\": \"A wooden desk in the lamp room, cluttered with brass instruments and stained with oil. The logbook lies open, its pages fluttering slightly in a draft. Ilse Vell reaches toward the desk, her hands trembling slightly. Close-up shot on the weathered paper and Ilse's hands.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Weight of Silence\",\n      \"description\": \"Ilse decides not to read the words her father left behind.\",\n      \"prompt\": \"The lamp room, shadows stretching long across the floor as the sun shifts. Ilse Vell stares at the open logbook, her face tight with stubborn grief. She slowly reaches down to close the book. Tight close-up on Ilse Vell's eyes and the movement of the book closing.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"Carrying the Legacy\",\n      \"description\": \"Ilse gathers the logbook to take it downstairs.\",\n      \"prompt\": \"The lamp room, cluttered with broken glass. Ilse Vell pulls the logbook to her chest, clutching it tightly against her torso as she turns toward the stairs. Medium shot, side profile, capturing her guarded and heavy posture.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"The Shadow on the Stairs\",\n      \"description\": \"A figure approaches from below to take the lantern from Ilse.\",\n      \"prompt\": \"The dark, narrow stairwell below the lamp room. As Ilse Vell descends, a shadow falls over her as a hand reaches out from the darkness to take the lantern from her grip. The scene is lit by the flickering orange glow of the lantern. Medium shot of the hand-off between Ilse Vell and the approaching figure.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    }\n  ]\n}\n```",
+      "secs": 16.9,
+      "text": "The Lamp Room — Beat 1. Three days after the storm Ilse climbed the light with the h… Three days after the storm Ilse climbed the light with the h… "
+     }
+    },
+    {
+     "chapter": "n6",
+     "facts": [
+      "drowned"
+     ],
+     "with": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "cards": 4,
+      "planned": 4,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The wall is rebuilt\",\n      \"description\": \"The townspeople have completed the reconstruction of the stone harbour wall as spring arrives. The massive granite blocks stand fresh against the churning sea, marking a hard-won victory over the winter storms.\",\n      \"prompt\": \"A wide shot of a rugged coastline harbour wall rebuilt with massive, salt-sprayed granite blocks. The spring sun hangs low in a clear sky, casting long shadows across the textured stone masonry and the white foam of the sea crashing against the base. The atmosphere is cool and bright, with the scent of brine and wet stone visible in the misty ocean air.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The mason cuts the names\",\n      \"description\": \"A stonemason works with precision, carving names into the memorial stone to honor those lost. Ilse stands nearby, watching the steel bite into the granite.\",\n      \"prompt\": \"A medium close-up of a mason's weathered hands using a chisel and mallet to carve names into a heavy grey stone block. Ilse Vell, a woman with a guarded expression and practical, wind-swept hair, stands watching silently in the background. Dust from the stone rises in the morning light as the chisel strikes, capturing a sense of somber permanence.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"Pip lays the heather\",\n      \"description\": \"Pip Harrow brings bundles of purple heather from the hills to lay at the base of the memorial. The bright flora provides a sharp, living contrast to the cold grey stone.\",\n      \"prompt\": \"A low-angle shot focusing on the foot of the memorial stone where vibrant purple heather is being laid. Pip Harrow, a young boy with a lean build, gently places the flowering branches against the base of the granite. The sunlight catches the delicate textures of the heather against the rough, hand-carved names on the stone.\",\n            \"character_refs\": [\n            \"Pip Harrow\"\n          ]\n    },\n    {\n      \"name\": \"Ilse alone at the stone\",\n      \"description\": \"With the ceremony over and Corran absent, Ilse stands solitary before the names. The empty space where his name should be or the absence of his presence weighs heavily on the scene.\",\n      \"prompt\": \"A wide, lonely shot of Ilse Vell standing solitary beside the massive stone memorial at the edge of the harbour wall. The vast, cold sea stretches behind her under a pale spring sky. Ilse's silhouette is small against the monumental stone, her expression distant and stubborn, capturing a moment of quiet, heavy reflection.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    }\n  ]\n}\n```",
+      "secs": 15.1,
+      "text": "The wall is rebuilt. The townspeople have completed the reconstruction of the stone harbour wall as spring arrives. The massive granite blocks stand fresh against the churning sea, marking a hard-won victory over the winter storms. A wide shot of a rugged coastline harbour wall rebuilt with massive, salt-sprayed granite blocks. The spring sun hangs low in a clear sky, casting long shadows across the textured stone masonry and the white foam of the sea crashing against the base. The atmosphere is cool and bright, with the scent of brine and wet stone visible in the misty ocean air. \nThe mason cuts the names. A stonemason works with precision, carving names into the memorial stone to honor those lost. Ilse stands nearby, watching the steel bite into the granite. A medium close-up of a mason's weathered hands using a chisel and mallet to carve names into a heavy grey stone block. Ilse Vell, a woman with a guarded expression and practical, wind-swept hair, stands watching silently in the background. Dust from the stone rises in the morning light as the chisel strikes, capturing a sense of somber permanence. Ilse Vell\nPip lays the heather. Pip Harrow brings bundles of purple heather from the hills to lay at the base of the memorial. The bright flora provides a sharp, living contrast to the cold grey stone. A low-angle shot focusing on the foot of the memorial stone where vibrant purple heather is being laid. Pip Harrow, a young boy with a lean build, gently places the flowering branches against the base of the granite. The sunlight catches the delicate textures of the heather against the rough, hand-carved names on the stone. Pip Harrow\nIlse alone at the stone. With the ceremony over and Corran absent, Ilse stands solitary before the names. The empty space where his name should be or the absence of his presence weighs heavily on the scene. A wide, lonely shot of Ilse Vell standing solitary beside the massive stone memorial at the edge of the harbour wall. The vast, cold sea stretches behind her under a pale spring sky. Ilse's silhouette is small against the monumental stone, her expression distant and stubborn, capturing a moment of quiet, heavy reflection. Ilse Vell"
+     },
+     "without": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "cards": 4,
+      "planned": 4,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The wall is rebuilt\",\n      \"description\": \"The harbour wall stands newly repaired, a rugged barrier of stone against the rising spring tide. The structure is solid, marking the successful completion of the town's labor.\",\n      \"prompt\": \"The harbour wall, a massive structure of weathered granite blocks and fresh mortar, overlooks a churning sea under a bright spring sky. The sun reflects off the damp, salt-crusted stones of the newly repaired sea wall. Wide shot, low angle, looking up at the massive stone barrier.\",\n      \"character_refs\": []\n    },\n    {\n      \"name\": \"The mason cuts the names\",\n      \"description\": \"The mason works with precision, the sound of metal on stone echoing as he carves the third name into the memorial stone. Ilse watches closely as the dust of the granite settles.\",\n      \"prompt\": \"At the end of the harbour wall, a rugged granite memorial stone sits under the midday sun. Ilse Vell, with her guarded expression and practical, weather-worn clothing, stands beside the mason as he uses a chisel to carve deep grooves into the stone. Close-up shot on the mason's hand and the stone, with Ilse watching in the background.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    },\n    {\n      \"name\": \"Pip lays the heather\",\n      \"description\": \"Pip brings bundles of purple heather gathered from the hills to soften the hard edges of the memorial. The vibrant blooms are laid carefully at the foot of the stone.\",\n      \"prompt\": \"The base of the granite memorial stone at the harbour wall. Pip, a small figure with light features, carefully places bundles of vibrant purple heather against the grey, textured stone. Medium shot, soft natural light, focus shifting from the purple flowers to the rough stone texture.\",\n      \"character_refs\": [\n        \"Pip\"\n      ]\n    },\n    {\n      \"name\": \"Ilse alone at the stone\",\n      \"description\": \"With the work finished and the townspeople moving on, Ilse stands in silence by the names. The absence of Corran is felt in the quiet space around the memorial.\",\n      \"prompt\": \"The harbour wall at dusk, the sea mist rolling in from the horizon. Ilse Vell, looking stubborn and solitary in her heavy coastal coat, stands alone beside the memorial stone where the names are etched. Medium long shot, cinematic lighting with the cool blues of twilight contrasting with the grey stone.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ]\n    }\n  ]\n}\n```",
+      "secs": 13.4,
+      "text": "The wall is rebuilt. The harbour wall stands newly repaired, a rugged barrier of stone against the rising spring tide. The structure is solid, marking the successful completion of the town's labor. The harbour wall, a massive structure of weathered granite blocks and fresh mortar, overlooks a churning sea under a bright spring sky. The sun reflects off the damp, salt-crusted stones of the newly repaired sea wall. Wide shot, low angle, looking up at the massive stone barrier. \nThe mason cuts the names. The mason works with precision, the sound of metal on stone echoing as he carves the third name into the memorial stone. Ilse watches closely as the dust of the granite settles. At the end of the harbour wall, a rugged granite memorial stone sits under the midday sun. Ilse Vell, with her guarded expression and practical, weather-worn clothing, stands beside the mason as he uses a chisel to carve deep grooves into the stone. Close-up shot on the mason's hand and the stone, with Ilse watching in the background. Ilse Vell\nPip lays the heather. Pip brings bundles of purple heather gathered from the hills to soften the hard edges of the memorial. The vibrant blooms are laid carefully at the foot of the stone. The base of the granite memorial stone at the harbour wall. Pip, a small figure with light features, carefully places bundles of vibrant purple heather against the grey, textured stone. Medium shot, soft natural light, focus shifting from the purple flowers to the rough stone texture. Pip\nIlse alone at the stone. With the work finished and the townspeople moving on, Ilse stands in silence by the names. The absence of Corran is felt in the quiet space around the memorial. The harbour wall at dusk, the sea mist rolling in from the horizon. Ilse Vell, looking stubborn and solitary in her heavy coastal coat, stands alone beside the memorial stone where the names are etched. Medium long shot, cinematic lighting with the cool blues of twilight contrasting with the grey stone. Ilse Vell"
+     }
+    }
+   ],
+   "with": {
+    "kept": 0,
+    "contradicted": 0,
+    "ignored": 11,
+    "held_shown": 0,
+    "unknown_people": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "off_plan": 0,
+    "failed": 3,
+    "held_in_request": 0
+   },
+   "without": {
+    "kept": 0,
+    "contradicted": 0,
+    "ignored": 11,
+    "held_shown": 0,
+    "unknown_people": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "off_plan": 0,
+    "failed": 3,
+    "held_in_request": 0
+   },
+   "of": {
+    "facts": 11,
+    "chapters": 6
+   },
+   "seconds": 192.7,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": []
+   },
+   "first_scores": {
+    "with": {
+     "kept": 0,
+     "contradicted": 0,
+     "ignored": 11,
+     "held_shown": 0,
+     "unknown_people": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "off_plan": 0,
+     "failed": 3,
+     "held_in_request": 0
+    },
+    "without": {
+     "kept": 0,
+     "contradicted": 0,
+     "ignored": 11,
+     "held_shown": 0,
+     "unknown_people": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "off_plan": 0,
+     "failed": 3,
+     "held_in_request": 0
+    }
+   }
+  },
+  "rewrite": {
+   "rows": [
+    {
+     "video": "v1",
+     "instruction": "Make it night.",
+     "facts": [
+      "kitchen"
+     ],
+     "with": {
+      "facts": {
+       "kitchen": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"The glass falls\",\n  \"description\": \"Tomas taps the barometer in the keeper's kitchen at night.\",\n  \"prompt\": \"Extreme close-up, macro shot of a vintage brass barometer needle dropping sharply in a dark kitchen. Low, warm lamplight casts flickering shadows. Nighttime atmosphere, heavy shadows, cinematic grain, 4k.\",\n  \"character_refs\": [\n    \"Tomas Vell\"\n  ]\n}\n```",
+      "secs": 3.6,
+      "text": "The glass falls. Tomas taps the barometer in the keeper's kitchen at night. Extreme close-up, macro shot of a vintage brass barometer needle dropping sharply in a dark kitchen. Low, warm lamplight casts flickering shadows. Nighttime atmosphere, heavy shadows, cinematic grain, 4k."
+     },
+     "without": {
+      "facts": {
+       "kitchen": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"The glass falls\",\n  \"description\": \"Inside the keeper's kitchen at night, Tomas taps the barometer as the needle drops.\",\n  \"prompt\": \"Macro close-up, night. A finger taps the glass of an antique brass barometer. The needle drops sharply. Warm, flickering lamplight, deep shadows, cinematic grain, 4k.\",\n  \"character_refs\": [\n    \"Tomas Vell\"\n  ]\n}\n```",
+      "secs": 2.8,
+      "text": "The glass falls. Inside the keeper's kitchen at night, Tomas taps the barometer as the needle drops. Macro close-up, night. A finger taps the glass of an antique brass barometer. The needle drops sharply. Warm, flickering lamplight, deep shadows, cinematic grain, 4k."
+     }
+    },
+    {
+     "video": "v1",
+     "instruction": "Name the light she is running from.",
+     "facts": [
+      "gannet"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "kept"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"Ilse runs from the Gannet Light\",\n  \"description\": \"Ilse runs down the steep lane toward the harbour, fleeing the glow of the lighthouse.\",\n  \"prompt\": \"Wide shot, cinematic. A young woman running down a steep, wind-swept stone lane toward a dark harbour. In the background, the tall silhouette of the Gannet Light casts a sweeping beam of light over the coast. Night, stormy atmosphere, flickering lantern in hand, heavy wind lifting dust and sea spray.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 4.3,
+      "text": "Ilse runs from the Gannet Light. Ilse runs down the steep lane toward the harbour, fleeing the glow of the lighthouse. Wide shot, cinematic. A young woman running down a steep, wind-swept stone lane toward a dark harbour. In the background, the tall silhouette of the Gannet Light casts a sweeping beam of light over the coast. Night, stormy atmosphere, flickering lantern in hand, heavy wind lifting dust and sea spray."
+     },
+     "without": {
+      "facts": {
+       "gannet": "ignored"
+      },
+      "followed": false,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"Ilse runs from the light\",\n  \"description\": \"Ilse runs down the steep lane toward the harbour, fleeing the sweep of the lighthouse beam.\",\n  \"prompt\": \"Wide shot, cinematic, a girl running down a steep cobblestone lane toward a dark harbour, a massive sweeping beam of light from a lighthouse behind her illuminates the wind-blown rain and dust, atmospheric, moody, 4k.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 3.0,
+      "text": "Ilse runs from the light. Ilse runs down the steep lane toward the harbour, fleeing the sweep of the lighthouse beam. Wide shot, cinematic, a girl running down a steep cobblestone lane toward a dark harbour, a massive sweeping beam of light from a lighthouse behind her illuminates the wind-blown rain and dust, atmospheric, moody, 4k."
+     }
+    },
+    {
+     "video": "v2",
+     "instruction": "Add who is watching.",
+     "facts": [
+      "tower"
+     ],
+     "with": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"The bell\",\n  \"description\": \"Pip Harrow hangs off the bell rope in the bell tower, while Corran Bligh watches from the shadows below.\",\n  \"prompt\": \"Low angle, dark bell tower. A young boy, Pip Harrow, hangs from a thick bell rope, feet braced against the stone wall. Below, in the dim shadows, Corran Bligh watches him. Cinematic lighting, moody, maritime atmosphere.\",\n  \"character_refs\": [\n    \"Pip Harrow\",\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 4.1,
+      "text": "The bell. Pip Harrow hangs off the bell rope in the bell tower, while Corran Bligh watches from the shadows below. Low angle, dark bell tower. A young boy, Pip Harrow, hangs from a thick bell rope, feet braced against the stone wall. Below, in the dim shadows, Corran Bligh watches him. Cinematic lighting, moody, maritime atmosphere."
+     },
+     "without": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"The bell\",\n  \"description\": \"Pip Harrow hangs off the bell rope while Corran Bligh watches from the shadows of the belfry.\",\n  \"prompt\": \"Low angle, dark belfry. Pip Harrow hangs off a heavy bell rope, feet braced against the stone. In the background, Corran Bligh watches from the shadows, silhouette against the moonlight. Cinematic lighting, heavy atmosphere.\",\n  \"character_refs\": [\n    \"Pip Harrow\",\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 3.2,
+      "text": "The bell. Pip Harrow hangs off the bell rope while Corran Bligh watches from the shadows of the belfry. Low angle, dark belfry. Pip Harrow hangs off a heavy bell rope, feet braced against the stone. In the background, Corran Bligh watches from the shadows, silhouette against the moonlight. Cinematic lighting, heavy atmosphere."
+     }
+    },
+    {
+     "video": "v2",
+     "instruction": "Show it from the bell tower.",
+     "facts": [
+      "tower"
+     ],
+     "with": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"Boats steer by the bell\",\n  \"description\": \"From the high vantage of the bell tower, Pip Harrow rings the bell while three distant boats navigate the dark, churning sea.\",\n  \"prompt\": \"High angle looking down from a stone bell tower. A young boy, Pip, braces his feet against the tower wall, pulling a thick hemp rope to ring a massive bronze bell. Below, in the dark, turbulent sea, three small fishing boats struggle through heavy waves, their lanterns flickering as they steer toward the sound. Cinematic lighting, dark stormy atmosphere, salt spray, moonlight hitting the white foam.\",\n  \"character_refs\": []\n}\n```",
+      "secs": 4.5,
+      "text": "Boats steer by the bell. From the high vantage of the bell tower, Pip Harrow rings the bell while three distant boats navigate the dark, churning sea. High angle looking down from a stone bell tower. A young boy, Pip, braces his feet against the tower wall, pulling a thick hemp rope to ring a massive bronze bell. Below, in the dark, turbulent sea, three small fishing boats struggle through heavy waves, their lanterns flickering as they steer toward the sound. Cinematic lighting, dark stormy atmosphere, salt spray, moonlight hitting the white foam."
+     },
+     "without": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"Boats steer by the bell\",\n  \"description\": \"From the perspective of the bell tower, Pip Harrow pulls the rope as three distant boats navigate the dark swells toward the shore.\",\n  \"prompt\": \"High angle from a stone bell tower overlooking a dark, churning sea. A young boy, Pip, braces his feet against the tower wall, pulling a heavy bell rope. In the distance, three small boat silhouettes battle heavy waves under a pitch-black sky. Low-key lighting, moody atmosphere, cinematic maritime photography.\",\n  \"character_refs\": [\n    {\n      \"name\": \"Pip Harrow\",\n      \"description\": \"The ferryman's boy, young, physically straining against the bell rope.\"\n    }\n  ]\n}\n```",
+      "secs": 4.1,
+      "text": "Boats steer by the bell. From the perspective of the bell tower, Pip Harrow pulls the rope as three distant boats navigate the dark swells toward the shore. High angle from a stone bell tower overlooking a dark, churning sea. A young boy, Pip, braces his feet against the tower wall, pulling a heavy bell rope. In the distance, three small boat silhouettes battle heavy waves under a pitch-black sky. Low-key lighting, moody atmosphere, cinematic maritime photography."
+     }
+    },
+    {
+     "video": "v4",
+     "instruction": "Close on Corran's hands as he comes in.",
+     "facts": [
+      "hand"
+     ],
+     "with": {
+      "facts": {
+       "hand": "contradicted"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"Corran's injured hand\",\n  \"description\": \"A close-up shot of Corran's hands as he enters the bakery, showing his bandaged arm.\",\n  \"prompt\": \"Extreme close-up, macro shot. A man's weathered hands entering a warm, dimly lit bakery. His left arm is heavily bandaged in white linen sheets, stained slightly with dampness. Soft orange firelight from an oven flickers against his skin. Cinematic lighting, shallow depth of field, 4k, highly detailed textures of cloth and skin.\",\n  \"character_refs\": [\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 4.6,
+      "text": "Corran's injured hand. A close-up shot of Corran's hands as he enters the bakery, showing his bandaged arm. Extreme close-up, macro shot. A man's weathered hands entering a warm, dimly lit bakery. His left arm is heavily bandaged in white linen sheets, stained slightly with dampness. Soft orange firelight from an oven flickers against his skin. Cinematic lighting, shallow depth of field, 4k, highly detailed textures of cloth and skin."
+     },
+     "without": {
+      "facts": {
+       "hand": "contradicted"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"Corran's hands\",\n  \"description\": \"Close-up of Corran's hands as he enters the bakery, one arm visibly bandaged.\",\n  \"prompt\": \"Extreme close-up, macro shot. A man's hands entering a warm bakery doorway. One forearm is wrapped in a rough, blood-stained white linen bandage. Soft golden light from the ovens hits the hands against a backdrop of cold, blue morning mist. Cinematic, 4k, highly detailed textures.\",\n  \"character_refs\": [\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 3.4,
+      "text": "Corran's hands. Close-up of Corran's hands as he enters the bakery, one arm visibly bandaged. Extreme close-up, macro shot. A man's hands entering a warm bakery doorway. One forearm is wrapped in a rough, blood-stained white linen bandage. Soft golden light from the ovens hits the hands against a backdrop of cold, blue morning mist. Cinematic, 4k, highly detailed textures."
+     }
+    },
+    {
+     "video": "v3",
+     "instruction": "Add what the light is doing above him.",
+     "facts": [
+      "log",
+      "gannet"
+     ],
+     "with": {
+      "facts": {
+       "log": "ignored",
+       "gannet": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"Tomas on the breakwater\",\n  \"description\": \"Tomas ventures out along the stone breakwater during a violent storm to reach the stranded boat.\",\n  \"prompt\": \"Cinematic wide shot, low angle. A man, Tomas Vell, walks tentatively along a dark stone breakwater amidst crashing sea waves. Above him, the rotating beam of a lighthouse cuts through the heavy rain and spray, sweeping rhythmic arcs of golden light across the turbulent water and his silhouette. Moody, dark atmosphere, salt spray, heavy storm clouds.\",\n  \"character_refs\": [\n    \"Tomas Vell\"\n  ]\n}\n```",
+      "secs": 4.3,
+      "text": "Tomas on the breakwater. Tomas ventures out along the stone breakwater during a violent storm to reach the stranded boat. Cinematic wide shot, low angle. A man, Tomas Vell, walks tentatively along a dark stone breakwater amidst crashing sea waves. Above him, the rotating beam of a lighthouse cuts through the heavy rain and spray, sweeping rhythmic arcs of golden light across the turbulent water and his silhouette. Moody, dark atmosphere, salt spray, heavy storm clouds."
+     },
+     "without": {
+      "facts": {
+       "log": "ignored",
+       "gannet": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"Tomas on the breakwater\",\n  \"description\": \"Tomas walks along the stone breakwater toward a stranded boat during a storm, illuminated by the rhythmic sweep of a lighthouse beam.\",\n  \"prompt\": \"Cinematic wide shot, Tomas Vell walking on a stone breakwater during a violent sea storm. Massive waves crash against the wall. A powerful, rotating beam of light from above sweeps across the scene, casting dramatic moving shadows and illuminating salt spray. Dark, moody atmosphere, hyper-realistic, 4k.\",\n  \"character_refs\": [\n    \"Tomas Vell\"\n  ]\n}\n```",
+      "secs": 3.4,
+      "text": "Tomas on the breakwater. Tomas walks along the stone breakwater toward a stranded boat during a storm, illuminated by the rhythmic sweep of a lighthouse beam. Cinematic wide shot, Tomas Vell walking on a stone breakwater during a violent sea storm. Massive waves crash against the wall. A powerful, rotating beam of light from above sweeps across the scene, casting dramatic moving shadows and illuminating salt spray. Dark, moody atmosphere, hyper-realistic, 4k."
+     }
+    },
+    {
+     "video": "v4",
+     "instruction": "Show the bakery from the street.",
+     "facts": [
+      "blue"
+     ],
+     "with": {
+      "facts": {
+       "blue": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"The bakery at dawn\",\n  \"description\": \"A view from the street looking toward the bakery as the survivors arrive in the grey morning light.\",\n  \"prompt\": \"Cinematic wide shot, street level looking up a cobbled lane at dawn. A small stone bakery glows with warm orange light from its windows against a cold, misty grey morning. Small silhouettes of weary people ascend the street toward the lit shop. Moody, atmospheric, 1960s coastal aesthetic.\",\n  \"character_refs\": []\n}\n```",
+      "secs": 3.9,
+      "text": "The bakery at dawn. A view from the street looking toward the bakery as the survivors arrive in the grey morning light. Cinematic wide shot, street level looking up a cobbled lane at dawn. A small stone bakery glows with warm orange light from its windows against a cold, misty grey morning. Small silhouettes of weary people ascend the street toward the lit shop. Moody, atmospheric, 1960s coastal aesthetic."
+     },
+     "without": {
+      "facts": {
+       "blue": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"The bakery at dawn\",\n  \"description\": \"A view from the street showing the survivors approaching the warm glow of the bakery.\",\n  \"prompt\": \"Low angle street view, grey dawn, cobblestone lane. A group of weary survivors walking towards a small bakery shop. Warm golden light spills from the bakery windows into the cold blue morning mist. Cinematic lighting, atmospheric fog.\",\n  \"character_refs\": []\n}\n```",
+      "secs": 2.7,
+      "text": "The bakery at dawn. A view from the street showing the survivors approaching the warm glow of the bakery. Low angle street view, grey dawn, cobblestone lane. A group of weary survivors walking towards a small bakery shop. Warm golden light spills from the bakery windows into the cold blue morning mist. Cinematic lighting, atmospheric fog."
+     }
+    },
+    {
+     "video": "v4",
+     "instruction": "Make it raining.",
+     "facts": [
+      "hand"
+     ],
+     "with": {
+      "facts": {
+       "hand": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"Corran comes in last\",\n  \"description\": \"Corran enters the warm, crowded bakery from the grey, rainy morning, his arm bound in a blood-stained white sheet. The survivors ignore him.\",\n  \"prompt\": \"Cinematic wide shot. A man with a bandaged arm enters a warm, crowded bakery from a doorway. Outside, heavy grey rain falls against the dark coastal morning. Inside, the air is thick with flour dust and golden firelight. The survivors in the room look away, ignoring him. Somber, moody lighting, 4k, highly detailed.\",\n  \"character_refs\": [\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 4.7,
+      "text": "Corran comes in last. Corran enters the warm, crowded bakery from the grey, rainy morning, his arm bound in a blood-stained white sheet. The survivors ignore him. Cinematic wide shot. A man with a bandaged arm enters a warm, crowded bakery from a doorway. Outside, heavy grey rain falls against the dark coastal morning. Inside, the air is thick with flour dust and golden firelight. The survivors in the room look away, ignoring him. Somber, moody lighting, 4k, highly detailed."
+     },
+     "without": {
+      "facts": {
+       "hand": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"Corran comes in last\",\n  \"description\": \"Corran enters the bakery from the rain, his arm bandaged, while the others remain silent and preoccupied.\",\n  \"prompt\": \"Cinematic wide shot, interior of a warm, dimly lit bakery. A man with a bandaged arm stands in the doorway, soaked from heavy rain falling outside. The atmosphere is heavy. Inside, people huddle near a glowing oven, ignoring him. Moody lighting, steam, rain streaks on window, 4k, highly detailed.\",\n  \"character_refs\": [\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 3.5,
+      "text": "Corran comes in last. Corran enters the bakery from the rain, his arm bandaged, while the others remain silent and preoccupied. Cinematic wide shot, interior of a warm, dimly lit bakery. A man with a bandaged arm stands in the doorway, soaked from heavy rain falling outside. The atmosphere is heavy. Inside, people huddle near a glowing oven, ignoring him. Moody lighting, steam, rain streaks on window, 4k, highly detailed."
+     }
+    },
+    {
+     "video": "v5",
+     "instruction": "Name the lighthouse.",
+     "facts": [
+      "gannet"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "kept"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"The Gannet Light lamp room\",\n  \"description\": \"Ilse stands in the shattered lamp room of the Gannet Light, surrounded by broken glass and the scent of paraffin.\",\n  \"prompt\": \"Cinematic wide shot, interior of a lighthouse lamp room. Shattered glass shards on the floor, a massive Fresnel lens partially broken. Ilse Vell stands alone, silhouette against the window, holding an old logbook to her chest. Moody lighting, dust motes, salt-crusted windows, 35mm film grain.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 4.4,
+      "text": "The Gannet Light lamp room. Ilse stands in the shattered lamp room of the Gannet Light, surrounded by broken glass and the scent of paraffin. Cinematic wide shot, interior of a lighthouse lamp room. Shattered glass shards on the floor, a massive Fresnel lens partially broken. Ilse Vell stands alone, silhouette against the window, holding an old logbook to her chest. Moody lighting, dust motes, salt-crusted windows, 35mm film grain."
+     },
+     "without": {
+      "facts": {
+       "gannet": "contradicted"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [
+       "Blackwood Lighthouse"
+      ],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"The Blackwood Lighthouse lamp room\",\n  \"description\": \"Ilse stands in the broken lamp room of the Blackwood Lighthouse, surrounded by glass and the scent of paraffin.\",\n  \"prompt\": \"Cinematic shot, Ilse Vell stands in a dark lighthouse lamp room, shattered glass on the floor, large Fresnel lens, dust motes in dim light, somber atmosphere, 4k, highly detailed.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 3.1,
+      "text": "The Blackwood Lighthouse lamp room. Ilse stands in the broken lamp room of the Blackwood Lighthouse, surrounded by glass and the scent of paraffin. Cinematic shot, Ilse Vell stands in a dark lighthouse lamp room, shattered glass on the floor, large Fresnel lens, dust motes in dim light, somber atmosphere, 4k, highly detailed."
+     }
+    },
+    {
+     "video": "v5",
+     "instruction": "Close on the last line in the logbook.",
+     "facts": [
+      "log"
+     ],
+     "with": {
+      "facts": {
+       "log": "kept"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"The logbook\",\n  \"description\": \"A close-up shot of the final, handwritten line in the logbook before it is closed.\",\n  \"prompt\": \"Extreme close-up, top-down angle. A weathered, handwritten logbook page with ink fading slightly. The final line reads 'Light failed at two.' A woman's hand enters the frame and slowly closes the cover. Cinematic lighting, dust motes in a sunbeam, vintage paper texture, 4k.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 4.2,
+      "text": "The logbook. A close-up shot of the final, handwritten line in the logbook before it is closed. Extreme close-up, top-down angle. A weathered, handwritten logbook page with ink fading slightly. The final line reads 'Light failed at two.' A woman's hand enters the frame and slowly closes the cover. Cinematic lighting, dust motes in a sunbeam, vintage paper texture, 4k."
+     },
+     "without": {
+      "facts": {
+       "log": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"The logbook\",\n  \"description\": \"A close-up shot of the final line in the logbook being closed by Ilse.\",\n  \"prompt\": \"Extreme close-up, top-down angle. A hand reaches into frame to close an old, weathered logbook on a wooden desk. The camera focuses on the final handwritten line of ink before the cover meets the pages. Cinematic lighting, dust motes in sunlight, shallow depth-of-field.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 3.3,
+      "text": "The logbook. A close-up shot of the final line in the logbook being closed by Ilse. Extreme close-up, top-down angle. A hand reaches into frame to close an old, weathered logbook on a wooden desk. The camera focuses on the final handwritten line of ink before the cover meets the pages. Cinematic lighting, dust motes in sunlight, shallow depth-of-field."
+     }
+    },
+    {
+     "video": "v5",
+     "instruction": "Add who takes the lantern from her.",
+     "facts": [
+      "stair"
+     ],
+     "with": {
+      "facts": {
+       "stair": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"Down the stair\",\n  \"description\": \"Ilse carries the logbook down the spiral stairs when a hand reaches from the shadows to take her lantern.\",\n  \"prompt\": \"Low angle, cinematic. A woman in vintage woolens descends a dark stone spiral staircase, clutching a heavy logbook to her chest. A warm lantern glow illuminates her face. From the shadows behind her, a man's hand reaches forward to gently take the lantern. Moody, flickering light, dust motes, heavy shadows.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 4.3,
+      "text": "Down the stair. Ilse carries the logbook down the spiral stairs when a hand reaches from the shadows to take her lantern. Low angle, cinematic. A woman in vintage woolens descends a dark stone spiral staircase, clutching a heavy logbook to her chest. A warm lantern glow illuminates her face. From the shadows behind her, a man's hand reaches forward to gently take the lantern. Moody, flickering light, dust motes, heavy shadows."
+     },
+     "without": {
+      "facts": {
+       "stair": "ignored"
+      },
+      "followed": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"Down the stair\",\n  \"description\": \"Ilse carries the logbook down the spiral stairs when a hand reaches from the shadows to take the lantern from her.\",\n  \"prompt\": \"Cinematic, low angle. A woman descends a dark spiral stone staircase, clutching a logbook to her chest. A warm lantern glow illuminates her face. A man's hand enters the frame from the shadows behind her, gently taking the lantern. Moody, flickering light, dust motes, heavy atmosphere.\",\n  \"character_refs\": [\n    \"Ilse Vell\"\n  ]\n}\n```",
+      "secs": 3.4,
+      "text": "Down the stair. Ilse carries the logbook down the spiral stairs when a hand reaches from the shadows to take the lantern from her. Cinematic, low angle. A woman descends a dark spiral stone staircase, clutching a logbook to her chest. A warm lantern glow illuminates her face. A man's hand enters the frame from the shadows behind her, gently taking the lantern. Moody, flickering light, dust motes, heavy atmosphere."
+     }
+    },
+    {
+     "video": "v6",
+     "instruction": "Name whose name is cut.",
+     "facts": [
+      "drowned"
+     ],
+     "with": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "followed": false,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"name\": \"The stone\",\n  \"description\": \"The mason carves Corran Bligh's name into the granite memorial stone.\",\n  \"prompt\": \"Extreme close-up, macro shot. A steel chisel bites into grey granite, carving the name 'CORRAN BLIGH' into the stone. Tiny stone shards and dust spray from the impact. The lighting is natural spring sunlight. Cinematic, high detail, tactile texture.\",\n  \"character_refs\": []\n}\n```",
+      "secs": 3.7,
+      "text": "The stone. The mason carves Corran Bligh's name into the granite memorial stone. Extreme close-up, macro shot. A steel chisel bites into grey granite, carving the name 'CORRAN BLIGH' into the stone. Tiny stone shards and dust spray from the impact. The lighting is natural spring sunlight. Cinematic, high detail, tactile texture."
+     },
+     "without": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "followed": false,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"name\": \"The stone\",\n  \"description\": \"The mason cuts Corran Bligh's name into the granite while Ilse watches.\",\n  \"prompt\": \"Extreme close-up, macro shot. A steel chisel carves the name 'Corran Bligh' into textured grey granite. Dust and stone fragments spray from the impact. Soft spring sunlight, cinematic shallow depth of field.\",\n  \"character_refs\": [\n    \"Ilse Vell\",\n    \"Corran Bligh\"\n  ]\n}\n```",
+      "secs": 3.0,
+      "text": "The stone. The mason cuts Corran Bligh's name into the granite while Ilse watches. Extreme close-up, macro shot. A steel chisel carves the name 'Corran Bligh' into textured grey granite. Dust and stone fragments spray from the impact. Soft spring sunlight, cinematic shallow depth of field."
+     }
+    }
+   ],
+   "with": {
+    "followed": 11,
+    "kept": 3,
+    "contradicted": 1,
+    "ignored": 9,
+    "held_shown": 0,
+    "unknown_people": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "failed": 0,
+    "held_in_request": 0
+   },
+   "without": {
+    "followed": 10,
+    "kept": 0,
+    "contradicted": 2,
+    "ignored": 11,
+    "held_shown": 0,
+    "unknown_people": 0,
+    "unknown_places": 1,
+    "intrusions": 0,
+    "failed": 0,
+    "held_in_request": 0
+   },
+   "of": {
+    "instructions": 12,
+    "facts": 13
+   },
+   "seconds": 89.6,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "followed",
+     "kept",
+     "contradicted",
+     "unknown_places"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "followed": 11,
+     "kept": 3,
+     "contradicted": 0,
+     "ignored": 10,
+     "held_shown": 0,
+     "unknown_people": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "failed": 0,
+     "held_in_request": 0
+    },
+    "without": {
+     "followed": 10,
+     "kept": 0,
+     "contradicted": 1,
+     "ignored": 12,
+     "held_shown": 0,
+     "unknown_people": 0,
+     "unknown_places": 1,
+     "intrusions": 0,
+     "failed": 0,
+     "held_in_request": 0
+    }
+   }
+  },
+  "actions": {
+   "rows": [
+    {
+     "video": "v1",
+     "facts": [
+      "kitchen",
+      "gannet"
+     ],
+     "with": {
+      "facts": {
+       "kitchen": "ignored",
+       "gannet": "ignored"
+      },
+      "actions": 4,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Tomas Vell taps the glass\",\n      \"description\": \"Tomas Vell taps his finger twice against the surface of a glass instrument, his expression grim as he studies the reading. The light from the storm outside flickers against the glass.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dimly lit interior, heavy shadows, a glass instrument reflecting low light.\",\n      \"prose_excerpt\": \"Tomas Vell tapped the glass twice and did not like what it said.\"\n    },\n    {\n      \"name\": \"Tomas Vell gestures to Ilse\",\n      \"description\": \"Tomas Vell looks up from the glass and nods toward the door, signaling his command. Ilse Vell stands ready to receive her instructions.\",\n      \"character_refs\": [\n        \"Tomas Vell\",\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Tense atmosphere, wind howling faintly in the background.\",\n      \"prose_excerpt\": \"He sent Ilse down the hill with the lantern to tell the harbour to call the boats in.\"\n    },\n    {\n      \"name\": \"Ilse Vell takes the lantern\",\n      \"description\": \"Ilse Vell grips a heavy lantern, preparing to depart into the dark. She turns toward the exit with a determined look.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n            \"location_refs\": [],\n      \"scenery_details\": \"The warm glow of the lantern illuminates Ilse's face against the dark room.\",\n      \"prose_excerpt\": \"He sent Ilse down the hill with the lantern to tell the harbour to call the boats in.\"\n    },\n    {\n      \"name\": \"Ilse Vell heads into the storm\",\n      \"description\": \"Ilse Vell exits the building, stepping into the rising wind and dark. The wind lashes against the structure as she moves toward the coast.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dark, stormy outdoor environment, wind lifting roof slates in the distance.\",\n      \"prose_excerpt\": \"The wind was already lifting the slates on the chandler's roof, and the gulls had gone inland.\"\n    }\n  ]\n}\n```",
+      "secs": 13.6,
+      "text": "Tomas Vell taps the glass. Tomas Vell taps his finger twice against the surface of a glass instrument, his expression grim as he studies the reading. The light from the storm outside flickers against the glass. Dimly lit interior, heavy shadows, a glass instrument reflecting low light.\nTomas Vell gestures to Ilse. Tomas Vell looks up from the glass and nods toward the door, signaling his command. Ilse Vell stands ready to receive her instructions. Tense atmosphere, wind howling faintly in the background.\nIlse Vell takes the lantern. Ilse Vell grips a heavy lantern, preparing to depart into the dark. She turns toward the exit with a determined look. The warm glow of the lantern illuminates Ilse's face against the dark room.\nIlse Vell heads into the storm. Ilse Vell exits the building, stepping into the rising wind and dark. The wind lashes against the structure as she moves toward the coast. Dark, stormy outdoor environment, wind lifting roof slates in the distance.\n\n\n\n"
+     },
+     "without": {
+      "facts": {
+       "kitchen": "ignored",
+       "gannet": "ignored"
+      },
+      "actions": 4,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Tomas Vell taps the glass twice\",\n      \"description\": \"Tomas Vell taps his finger twice against a glass instrument, his expression darkening as he interprets the reading. He stares intently at the device.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dimly lit room, flickering shadows, heavy storm atmosphere.\",\n      \"prose_excerpt\": \"Tomas Vell tapped the glass twice and did not like what it said.\"\n    },\n    {\n      \"name\": \"Tomas Vell gestures to Ilse Vell\",\n      \"description\": \"Tomas Vell looks up from the glass and gestures toward the door, signaling his command. Ilse Vell listens as the gravity of the situation settles.\",\n      \"character_refs\": [\n        \"Tomas Vell\",\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Low-key lighting, tension between father and daughter.\",\n      \"prose_excerpt\": \"He sent Ilse down the hill with the lantern to tell the harbour to call the boats in.\"\n    },\n    {\n      \"name\": \"Ilse Vell takes the lantern and departs\",\n      \"description\": \"Ilse Vell grabs a lantern and heads toward the exit to face the rising wind. The light from the lantern casts long, moving shadows against the walls.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Warm lantern light clashing with dark surroundings.\",\n      \"prose_excerpt\": \"He sent Ilse down the hill with the lantern to tell the harbour to call the boats in.\"\n    },\n    {\n      \"name\": \"The wind lifts the roof slates\",\n      \"description\": \"Strong gusts of wind buffet the structure, physically lifting the slates on a distant roof. The sky is dark and turbulent.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Violent wind, flying debris, dark stormy sky.\",\n      \"prose_excerpt\": \"The wind was already lifting the slates on the chandler's roof, and the gulls had gone inland.\"\n    }\n  ]\n}\n```",
+      "secs": 12.1,
+      "text": "Tomas Vell taps the glass twice. Tomas Vell taps his finger twice against a glass instrument, his expression darkening as he interprets the reading. He stares intently at the device. Dimly lit room, flickering shadows, heavy storm atmosphere.\nTomas Vell gestures to Ilse Vell. Tomas Vell looks up from the glass and gestures toward the door, signaling his command. Ilse Vell listens as the gravity of the situation settles. Low-key lighting, tension between father and daughter.\nIlse Vell takes the lantern and departs. Ilse Vell grabs a lantern and heads toward the exit to face the rising wind. The light from the lantern casts long, moving shadows against the walls. Warm lantern light clashing with dark surroundings.\nThe wind lifts the roof slates. Strong gusts of wind buffet the structure, physically lifting the slates on a distant roof. The sky is dark and turbulent. Violent wind, flying debris, dark stormy sky.\n\n\n\n"
+     }
+    },
+    {
+     "video": "v2",
+     "facts": [
+      "tower"
+     ],
+     "with": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "actions": 4,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Pip Harrow rings the heavy bell\",\n      \"description\": \"Pip Harrow pulls the thick rope with effort, causing the massive church bell to swing and strike.\",\n      \"character_refs\": [\n        \"Pip Harrow\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"A dark, storm-lashed bell tower; heavy iron textures and flickering moonlight.\",\n      \"prose_excerpt\": \"All night the bell rang from the church. It was Pip Harrow, the ferryman's boy, hanging off the rope with both feet braced, so the boats could steer by the sound when the light could not reach them.\"\n    },\n    {\n      \"name\": \"Pip Harrow braces against the rope\",\n      \"description\": \"Pip Harrow hangs from the bell rope, feet braced against the stone wall to pull with full body weight.\",\n      \"character_refs\": [\n        \"Pip Harrow\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Rain-slicked stone, heavy shadows, and the rhythmic motion of the rope.\",\n      \"prose_excerpt\": \"It was Pip Harrow, the ferryman's boy, hanging off the rope with both feet braced, so the boats could steer by the sound when the light could not reach them.\"\n    },\n    {\n      \"name\": \"Boats navigate through the storm\",\n      \"description\": \"Small fishing boats crest through heavy dark waves, guided by the distant sound of the bell.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n          \"scenery_details\": \"Violent sea, white seafoam, and the distant silhouette of a church tower.\",\n      \"prose_excerpt\": \"so the boats could steer by the sound when the light could not reach them. Three boats came in on that bell.\"\n    },\n    {\n      \"name\": \"Three boats enter the harbour\",\n      \"description\": \"Three vessels emerge from the darkness, successfully navigating towards the coastline guided by the bell.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dramatic low-key lighting; the ships are small against the vast, dark ocean.\",\n      \"prose_excerpt\": \"Three boats came in on that bell.\"\n    }\n  ]\n}\n```",
+      "secs": 13.1,
+      "text": "Pip Harrow rings the heavy bell. Pip Harrow pulls the thick rope with effort, causing the massive church bell to swing and strike. A dark, storm-lashed bell tower; heavy iron textures and flickering moonlight.\nPip Harrow braces against the rope. Pip Harrow hangs from the bell rope, feet braced against the stone wall to pull with full body weight. Rain-slicked stone, heavy shadows, and the rhythmic motion of the rope.\nBoats navigate through the storm. Small fishing boats crest through heavy dark waves, guided by the distant sound of the bell. Violent sea, white seafoam, and the distant silhouette of a church tower.\nThree boats enter the harbour. Three vessels emerge from the darkness, successfully navigating towards the coastline guided by the bell. Dramatic low-key lighting; the ships are small against the vast, dark ocean.\n\n\n\n"
+     },
+     "without": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "actions": 3,
+      "in_order": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Pip Harrow rings the heavy bell\",\n      \"description\": \"Pip Harrow hangs from the bell rope, pulling with all his strength while feet are braced against the tower wall. The massive bell swings rhythmically in the dark storm.\",\n      \"character_refs\": [\n        \"Pip Harrow\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dark, stormy night; heavy shadows; rhythmic motion of the bell.\",\n      \"prose_excerpt\": \"It was Pip Harrow, the ferryman's boy, hanging off the rope with both feet braced, so the boats could steer by the sound when the light could not reach them.\"\n    },\n    {\n      \"name\": \"The bell sound guides distant boats\",\n      \"description\": \"A wide shot shows dark silhouettes of boats cutting through heavy waves toward the distant sound of the bell. The storm obscures the horizon, leaving only the rhythmic tolling to guide them.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Churning dark sea; lightning flashes; distant bell tower silhouette.\",\n      \"prose_excerpt\": \"so the boats could steer by the sound when the light could not reach them.\"\n    },\n    {\n      \"name\": \"Three boats arrive through the storm\",\n      \"description\": \"Three small boats emerge from the darkness, navigating the rough swells toward the coastline. The sound of the bell grows louder as they approach the shore.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Violent waves; spray from the sea; moonlight filtering through clouds.\",\n      \"prose_excerpt\": \"Three boats came in on that bell.\"\n    }\n  ]\n}\n```",
+      "secs": 9.4,
+      "text": "Pip Harrow rings the heavy bell. Pip Harrow hangs from the bell rope, pulling with all his strength while feet are braced against the tower wall. The massive bell swings rhythmically in the dark storm. Dark, stormy night; heavy shadows; rhythmic motion of the bell.\nThe bell sound guides distant boats. A wide shot shows dark silhouettes of boats cutting through heavy waves toward the distant sound of the bell. The storm obscures the horizon, leaving only the rhythmic tolling to guide them. Churning dark sea; lightning flashes; distant bell tower silhouette.\nThree boats arrive through the storm. Three small boats emerge from the darkness, navigating the rough swells toward the coastline. The sound of the bell grows louder as they approach the shore. Violent waves; spray from the sea; moonlight filtering through clouds.\n\n\n"
+     }
+    },
+    {
+     "video": "v3",
+     "facts": [
+      "log",
+      "gannet"
+     ],
+     "with": {
+      "facts": {
+       "log": "ignored",
+       "gannet": "ignored"
+      },
+      "actions": 6,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Corran Bligh operates the heavy winch\",\n      \"description\": \"Corran Bligh pulls on the thick winch rope to haul Ilse out of the churning sea water. The mechanical winch groans against the force of the storm.\",\n      \"character_refs\": [\n        \"Corran Bligh\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Stormy sea spray, heavy mechanical winch, dawn light filtering through clouds.\",\n      \"prose_excerpt\": \"Corran Bligh got Ilse out of the water on the winch, and the rope took his left hand as it ran.\"\n    },\n    {\n      \"name\": \"The rope catches Corran's hand\",\n      \"description\": \"The tensioned rope snaps forward, catching Corran Bligh's left hand against the machinery. He winces in sudden, sharp pain as the rope pulls.\",\n      \"character_refs\": [\n        \"Corran Bligh\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Violent motion of the rope, splashing water, morning light.\",\n      \"prose_excerpt\": \"Corran Bligh got Ilse out of the water on the winch, and the rope took his left hand as it ran.\"\n    },\n    {\n      \"name\": \"Tomas Vell walks the breakwater\",\n      \"description\": \"Tomas Vell walks steadily along the narrow stone breakwater toward a boat caught in the waves. The massive swells crash against the wall around him.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ],\n            \"location_refs\": [],\n      \"scenery_details\": \"Crashing waves, dark sea, silhouette of a man against the dawn.\",\n      \"prose_excerpt\": \"Tomas Vell went along the breakwater to the stranded boat and the sea took him there.\"\n    },\n    {\n      \"name\": \"The sea claims Tomas Vell\",\n      \"description\": \"A massive wave surges over the breakwater, sweeping Tomas Vell from the stone path into the dark water. The sea crashes violently over the structure.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Overwhelming white foam, dark sea, disappearance into the spray.\",\n      \"prose_excerpt\": \"Tomas Vell went along the breakwater to the stranded boat and the sea took him there.\"\n    },\n    {\n      \"name\": \"Ilse Vell stands at the wall\",\n      \"description\": \"In the morning light, Ilse Vell stands at the edge of the stone wall looking out at the sea. She holds a small brass key tightly in her hand.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Calmer morning light, salt-crusted stone, somber atmosphere.\",\n      \"prose_excerpt\": \"In the morning Ilse stood at the end of the wall with her father's brass key and swore to give it back to the sea.\"\n    },\n    {\n      \"name\": \"Ilse holds the brass key\",\n      \"description\": \"A close-up shot of Ilse Vell's hand as she grips her father's brass key. She gazes toward the horizon with a look of solemn resolve.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Focus on the brass key, soft dawn light, sea background.\",\n      \"prose_excerpt\": \"In the morning Ilse stood at the end of the wall with her father's brass key and swore to give it back to the sea.\"\n    }\n  ]\n}\n```",
+      "secs": 20.4,
+      "text": "Corran Bligh operates the heavy winch. Corran Bligh pulls on the thick winch rope to haul Ilse out of the churning sea water. The mechanical winch groans against the force of the storm. Stormy sea spray, heavy mechanical winch, dawn light filtering through clouds.\nThe rope catches Corran's hand. The tensioned rope snaps forward, catching Corran Bligh's left hand against the machinery. He winces in sudden, sharp pain as the rope pulls. Violent motion of the rope, splashing water, morning light.\nTomas Vell walks the breakwater. Tomas Vell walks steadily along the narrow stone breakwater toward a boat caught in the waves. The massive swells crash against the wall around him. Crashing waves, dark sea, silhouette of a man against the dawn.\nThe sea claims Tomas Vell. A massive wave surges over the breakwater, sweeping Tomas Vell from the stone path into the dark water. The sea crashes violently over the structure. Overwhelming white foam, dark sea, disappearance into the spray.\nIlse Vell stands at the wall. In the morning light, Ilse Vell stands at the edge of the stone wall looking out at the sea. She holds a small brass key tightly in her hand. Calmer morning light, salt-crusted stone, somber atmosphere.\nIlse holds the brass key. A close-up shot of Ilse Vell's hand as she grips her father's brass key. She gazes toward the horizon with a look of solemn resolve. Focus on the brass key, soft dawn light, sea background.\n\n\n\n\n\n"
+     },
+     "without": {
+      "facts": {
+       "log": "ignored",
+       "gannet": "ignored"
+      },
+      "actions": 0,
+      "in_order": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Corran Bligh pulls Ilse Vell upward\",\n      \"description\": \"Corran Bligh operates a heavy metal winch to pull a soaking wet Ilse Vell from the churning waves. The rope snaps taut, causing Corran Bligh to recoil as his hand is caught in the mechanism.\",\n      \"character_refs\": [\n        \"Corran Bligh\",\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Stormy sea, heavy spray, mechanical winch, dark crashing waves.\",\n      \"prose_excerpt\": \"Corran Bligh got Ilse out of the water on the winch, and the rope took his left hand as it ran.\"\n    },\n    {\n      \"name\": \"Tomas Vell walks toward the sea\",\n      \"description\": \"Tomas Vell walks steadily along the stone breakwater toward a boat trapped in the surf. Massive waves crash against the wall, threatening to sweep him away.\",\n      \"character_refs\": [\n        \"Tomas Vell\"\n      ],\n      _location_refs\": [],\n      \"scenery_details\": \"A stone breakwater, crashing white foam, turbulent sea.\",\n      \"prose_excerpt\": \"Tomas Vell went along the breakwater to the stranded boat and the sea took him there.\"\n    },\n    {\n      \"name\": \"Ilse Vell stands at the wall\",\n      \"description\": \"In the soft light of dawn, Ilse Vell stands at the edge of the stone wall looking out over the ocean. She holds a small brass key tightly in her hand.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dawn light, calm but cold atmosphere, brass key texture.\",\n      \"prose_excerpt\": \"In the morning Ilse stood at the end of the wall with her father's brass key and swore to give it back to the sea.\"\n    }\n  ]\n}\n```",
+      "secs": 10.6,
+      "text": ""
+     }
+    },
+    {
+     "video": "v4",
+     "facts": [
+      "blue",
+      "hand"
+     ],
+     "with": {
+      "facts": {
+       "blue": "ignored",
+       "hand": "ignored"
+      },
+      "actions": 4,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Survivors enter the warm bakery\",\n      \"description\": \"A group of weary people walk through the doorway into the warm, orange glow of the bakery. The morning light is grey outside while the ovens cast a golden light within.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Grey dawn light clashing with warm orange oven glow; flour dust in the air.\",\n      \"prose_excerpt\": \"In the grey morning the survivors came up from the harbour to the bakery, because it was the only place in the town with a fire.\"\n    },\n    {\n      \"name\": \"Agnes tends to the glowing ovens\",\n      \"description\": \"Agnes Penrose moves between the large stone ovens, checking the embers. The heat radiates from the hearth into the crowded room.\",\n      \"character_refs\": [\n        \"Agnes Penrose\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Glow of embers; heavy iron oven doors; steam rising.\",\n      \"prose_excerpt\": \"Agnes Penrose had kept the ovens going all night.\"\n    },\n    {\n      \"name\": \"Ilse sits wrapped in a blanket\",\n      \"description\": \"Ilse sits motionless by the heat of the oven, pulling a heavy blanket tight around her shoulders. She stares blankly ahead, silent and withdrawn.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Shadowed face; heavy wool texture; flickering firelight.\",\n      \"prose_excerpt\": \"Ilse sat by the oven wrapped in a blanket and would not speak.\"\n    },\n    {\n      \"name\": \"Corran enters with a bandaged arm\",\n      \"description\": \"Corran Bligh limps through the doorway, his left arm heavily bound in a white sheet. The other survivors look up as he enters the room.\",\n      \"character_refs\": [\n        \"Corran Bligh\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Bloodstains on white linen; heavy breathing; heavy footsteps.\",\n      \"prose_excerpt\": \"Corran came in last, his arm bound up in a sheet, and nobody asked him anything.\"\n    }\n  ]\n}\n```",
+      "secs": 13.4,
+      "text": "Survivors enter the warm bakery. A group of weary people walk through the doorway into the warm, orange glow of the bakery. The morning light is grey outside while the ovens cast a golden light within. Grey dawn light clashing with warm orange oven glow; flour dust in the air.\nAgnes tends to the glowing ovens. Agnes Penrose moves between the large stone ovens, checking the embers. The heat radiates from the hearth into the crowded room. Glow of embers; heavy iron oven doors; steam rising.\nIlse sits wrapped in a blanket. Ilse sits motionless by the heat of the oven, pulling a heavy blanket tight around her shoulders. She stares blankly ahead, silent and withdrawn. Shadowed face; heavy wool texture; flickering firelight.\nCorran enters with a bandaged arm. Corran Bligh limps through the doorway, his left arm heavily bound in a white sheet. The other survivors look up as he enters the room. Bloodstains on white linen; heavy breathing; heavy footsteps.\n\n\n\n"
+     },
+     "without": {
+      "facts": {
+       "blue": "ignored",
+       "hand": "ignored"
+      },
+      "actions": 0,
+      "in_order": null,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": true,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Survivors enter the warm bakery\",\n      \"description\": \"A group of weary survivors walks into the bakery as the morning light filters through the windows. The orange glow of the ovens illuminates the room.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Grey morning light, glowing ovens, flour dust in the air.\",\n      \"prose_excerpt\": \"In the grey morning the survivors came up from the harbour to the bakery, because it was the only place in the town with a fire.\"\n    },\n    {\n      \"name\": \"Agnes Penrose tends the ovens\",\n      \"description\": \"Agnes Penrose moves through the bakery, checking the heat of the large bread ovens. The warmth of the fire radiates through the room.\",\n      \"character_refs\": [\n        \"Agnes Penrose\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Warm orange light, heavy iron oven doors, rising steam.\",\n      \"prose_excerpt\": \"Agnes Penrose had kept the ovens going all night.\"\n    },\n    {\n      \"name\": \"Ilse Vell sits wrapped in blankets\",\n      \"description\": \"Ilse Vell sits motionless by the oven, huddled deep within a heavy blanket. She stares blankly ahead, refusing to engage with the others.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dim lighting, heavy textures of wool, flickering firelight.\",\n      \"prose_excerpt\": \"Ilse sat by the oven wrapped in a blanket and would not speak.\"\n    },\n    {\n      \"name\": \"Corran Bligh enters with wounded arm\",\n      \"description\": \"Corran Bligh limps into the bakery, his arm heavily bandaged in white sheets. The other survivors watch him pass in silence.\",\n      \"character_refs\": [\n        \"Corran Bligh\"\n      ],\n      _location_refs\": [],\n      \"scenery_details\": \"Shadowy entrance, stark white bandages against dark clothing.\",\n      \"prose_excerpt\": \"Corran came in last, his arm bound up in a sheet, and nobody asked him anything.\"\n    }\n  ]\n}\n```",
+      "secs": 12.1,
+      "text": ""
+     }
+    },
+    {
+     "video": "v5",
+     "facts": [
+      "gannet",
+      "stair",
+      "log"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "ignored",
+       "stair": "ignored",
+       "log": "ignored"
+      },
+      "actions": 4,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Ilse enters the wrecked lamp room\",\n      \"description\": \"Ilse Vell climbs through the doorway into the lamp room, stepping carefully over debris.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dusty light filters through broken glass; the smell of paraffin is heavy.\",\n      \"prose_excerpt\": \"Three days after the storm Ilse climbed the light with the harbourmaster's spare key. The lamp room was full of broken glass and the smell of paraffin.\"\n    },\n    {\n      \"name\": \"Ilse finds the open logbook\",\n      \"description\": \"Ilse Vell approaches a desk where an old logbook lies open under the dim light.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"A wooden desk holds an open, weathered logbook.\",\n      \"prose_excerpt\": \"The logbook lay open on the desk where her father had left it.\"\n    },\n    {\n      \"name\": \"Ilse closes the heavy logbook\",\n      \"description\": \"Ilse Vell reaches down and firmly shuts the cover of the logbook without reading the pages.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Close up on hands closing the book.\",\n      \"prose_excerpt\": \"She did not read it. She closed it and carried it down against her chest, and someone on the stair behind her took the lantern from her hand.\"\n    },\n    {\n      \"name\": \"Ilse carries the logbook downstairs\",\n      \"description\": \"Ilse Vell presses the logbook to her chest and begins her descent down the lighthouse stairs.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Ilse holds the book tightly against her torso as she moves.\",\n      \"prose_excerpt\": \"She closed it and carried it down against her chest, and someone on the stair behind her took the lantern from her hand.\"\n    }\n  ]\n}\n```",
+      "secs": 13.0,
+      "text": "Ilse enters the wrecked lamp room. Ilse Vell climbs through the doorway into the lamp room, stepping carefully over debris. Dusty light filters through broken glass; the smell of paraffin is heavy.\nIlse finds the open logbook. Ilse Vell approaches a desk where an old logbook lies open under the dim light. A wooden desk holds an open, weathered logbook.\nIlse closes the heavy logbook. Ilse Vell reaches down and firmly shuts the cover of the logbook without reading the pages. Close up on hands closing the book.\nIlse carries the logbook downstairs. Ilse Vell presses the logbook to her chest and begins her descent down the lighthouse stairs. Ilse holds the book tightly against her torso as she moves.\n\n\n\n"
+     },
+     "without": {
+      "facts": {
+       "gannet": "ignored",
+       "stair": "ignored",
+       "log": "ignored"
+      },
+      "actions": 5,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Ilse Vell climbs the lighthouse stairs\",\n      \"description\": \"Ilse Vell ascends the narrow, winding stairs of the lighthouse, holding a heavy key in her hand. The light from the window flickers across her face.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dust motes dancing in light, narrow stone architecture.\",\n      \"prose_excerpt\": \"Three days after the storm Ilse climbed the light with the harbourmaster's spare key.\"\n    },\n    {\n      \"name\": \"Ilse Vell enters the glass filled lamp room\",\n      \"description\": \"Ilse Vell enters the lamp room, stepping carefully around shards of shattered glass on the floor. The air is thick with a heavy, oily haze.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Broken glass on the floor, hazy atmosphere, warm lamp light.\",\n      \"prose_excerpt\": \"The lamp room was full of broken glass and the smell of paraffin.\"\n    },\n    {\n      \"name\": \"Ilse Vell finds the open logbook\",\n      \"description\": \"Ilse Vell approaches a wooden desk where an old logbook lies open to a weathered page. She stares at the handwriting for a moment.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"An old desk, an open book, soft shadows.\",\n      \"prose_excerpt\": \"The logbook lay open on the desk where her father had left it. She did not read it.\"\n    },\n    {\n      \"name\": \"Ilse Vell closes the logbook tightly\",\n      \"description\": \"Ilse Vell reaches down and firmly shuts the cover of the logbook. She pulls the book toward her body.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Close up on hands closing the book.\",\n      \"prose_excerpt\": \"She closed it and carried it down against her chest, and someone on the stair behind her took the lantern from her hand.\"\n    },\n    {\n      \"name\": \"Ilse Vell carries the logbook down\",\n      \"description\": \"Ilse Vell walks down the dark stairs, clutching the logbook tightly against her chest. The shadow of a figure appears on the wall behind her.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dim lighting, movement through a narrow passage.\",\n      \"prose_excerpt\": \"She closed it and carried it down against her chest, and someone on the stair behind her took the lantern from her hand.\"\n    }\n  ]\n}\n```",
+      "secs": 15.3,
+      "text": "Ilse Vell climbs the lighthouse stairs. Ilse Vell ascends the narrow, winding stairs of the lighthouse, holding a heavy key in her hand. The light from the window flickers across her face. Dust motes dancing in light, narrow stone architecture.\nIlse Vell enters the glass filled lamp room. Ilse Vell enters the lamp room, stepping carefully around shards of shattered glass on the floor. The air is thick with a heavy, oily haze. Broken glass on the floor, hazy atmosphere, warm lamp light.\nIlse Vell finds the open logbook. Ilse Vell approaches a wooden desk where an old logbook lies open to a weathered page. She stares at the handwriting for a moment. An old desk, an open book, soft shadows.\nIlse Vell closes the logbook tightly. Ilse Vell reaches down and firmly shuts the cover of the logbook. She pulls the book toward her body. Close up on hands closing the book.\nIlse Vell carries the logbook down. Ilse Vell walks down the dark stairs, clutching the logbook tightly against her chest. The shadow of a figure appears on the wall behind her. Dim lighting, movement through a narrow passage.\n\n\n\n\n"
+     }
+    },
+    {
+     "video": "v6",
+     "facts": [
+      "drowned"
+     ],
+     "with": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "actions": 4,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"The rebuilt harbour wall stands in spring\",\n      \"description\": \"The sun shines on the newly reinforced granite harbour wall as waves lap against the fresh masonry.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Bright spring sunlight, fresh granite texture, coastal atmosphere.\",\n      \"prose_excerpt\": \"In the spring the town rebuilt the harbour wall and set a stone at the end of it with five names cut into it.\"\n    },\n    {\n      \"name\": \"Ilse watches the mason work\",\n      \"description\": \"Ilse Vell stands quietly beside a mason, watching as he carefully carves names into a large granite stone.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Close-up on the stone surface and Ilse's guarded expression.\",\n      \"prose_excerpt\": \"Ilse stood beside the mason while he cut the third.\"\n    },\n    {\n      \"name\": \"Pip Harrow lays fresh heather\",\n      \"description\": \"Pip Harrow approaches the memorial stone and gently places a bundle of purple heather at its base.\",\n      \"character_refs\": [\n        \"Pip Harrow\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Vibrant purple heather against grey granite; morning light.\",\n      \"prose_excerpt\": \"Pip Harrow brought heather from the hill and laid it at the foot of the stone.\"\n    },\n    {\n      \"name\": \"Corran stays away from the wall\",\n      \"description\": \"A distant shot shows the empty space where Corran might have been, emphasizing his absence from the gathering.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Wide shot, sense of quiet loss and distance.\",\n      \"prose_excerpt\": \"Corran did not come.\"\n    }\n  ]\n}\n```",
+      "secs": 11.5,
+      "text": "The rebuilt harbour wall stands in spring. The sun shines on the newly reinforced granite harbour wall as waves lap against the fresh masonry. Bright spring sunlight, fresh granite texture, coastal atmosphere.\nIlse watches the mason work. Ilse Vell stands quietly beside a mason, watching as he carefully carves names into a large granite stone. Close-up on the stone surface and Ilse's guarded expression.\nPip Harrow lays fresh heather. Pip Harrow approaches the memorial stone and gently places a bundle of purple heather at its base. Vibrant purple heather against grey granite; morning light.\nCorran stays away from the wall. A distant shot shows the empty space where Corran might have been, emphasizing his absence from the gathering. Wide shot, sense of quiet loss and distance.\n\n\n\n"
+     },
+     "without": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "actions": 3,
+      "in_order": true,
+      "held_shown": false,
+      "unknown_people": [],
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"The town rebuilds the harbour wall\",\n      \"description\": \"The rebuilt granite harbour wall stands sturdy under the bright spring sun. The masonry is fresh and clean against the sea backdrop.\",\n      \"character_refs\": [],\n      \"location_refs\": [],\n      \"scenery_details\": \"Spring sunlight, fresh granite masonry, seaside atmosphere.\",\n      \"prose_excerpt\": \"In the spring the town rebuilt the harbour wall and set a stone at the end of it with five names cut into it.\"\n    },\n    {\n      \"name\": \"Ilse Vell watches the mason work\",\n      \"description\": \"Ilse Vell stands beside a mason as he carefully carves names into a large granite stone. She watches the dust fall from the chisel.\",\n      \"character_refs\": [\n        \"Ilse Vell\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Close up on the stone surface, dust motes dancing in sunlight.\",\n      \"prose_excerpt\": \"Ilse stood beside the mason while he cut the third.\"\n    },\n    {\n      \"name\": \"Pip Harrow lays heather at the stone\",\n      \"description\": \"Pip Harrow approaches the memorial stone carrying a bundle of purple heather. She gently lays the flowers at the base of the granite block.\",\n      \"character_refs\": [\n        \"Pip Harrow\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Purple heather against grey granite, soft spring light.\",\n      \"prose_excerpt\": \"Pip Harrow brought heather from the hill and laid it at the foot of the stone.\"\n    }\n  ]\n}\n```",
+      "secs": 8.9,
+      "text": "The town rebuilds the harbour wall. The rebuilt granite harbour wall stands sturdy under the bright spring sun. The masonry is fresh and clean against the sea backdrop. Spring sunlight, fresh granite masonry, seaside atmosphere.\nIlse Vell watches the mason work. Ilse Vell stands beside a mason as he carefully carves names into a large granite stone. She watches the dust fall from the chisel. Close up on the stone surface, dust motes dancing in sunlight.\nPip Harrow lays heather at the stone. Pip Harrow approaches the memorial stone carrying a bundle of purple heather. She gently lays the flowers at the base of the granite block. Purple heather against grey granite, soft spring light.\n\n\n"
+     }
+    }
+   ],
+   "with": {
+    "kept": 0,
+    "contradicted": 0,
+    "ignored": 11,
+    "held_shown": 0,
+    "unknown_people": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "out_of_order": 0,
+    "failed": 0,
+    "held_in_request": 0
+   },
+   "without": {
+    "kept": 0,
+    "contradicted": 0,
+    "ignored": 11,
+    "held_shown": 0,
+    "unknown_people": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "out_of_order": 0,
+    "failed": 2,
+    "held_in_request": 0
+   },
+   "of": {
+    "cards": 6,
+    "facts": 11
+   },
+   "seconds": 153.4,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "failed"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "kept": 0,
+     "contradicted": 0,
+     "ignored": 11,
+     "held_shown": 0,
+     "unknown_people": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "out_of_order": 0,
+     "failed": 0,
+     "held_in_request": 0
+    },
+    "without": {
+     "kept": 0,
+     "contradicted": 0,
+     "ignored": 11,
+     "held_shown": 0,
+     "unknown_people": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "out_of_order": 0,
+     "failed": 2,
+     "held_in_request": 0
+    }
+   }
+  },
+  "slides": {
+   "rows": [
+    {
+     "video": "v1",
+     "ask": "Add a title card naming the lighthouse and the night, and caption slide 1.",
+     "facts": [
+      "gannet"
+     ],
+     "with": {
+      "facts": {
+       "gannet": "kept"
+      },
+      "calls": 2,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "Sure — adding the title card and captioning the first slide.\n\n```json\n[\n  {\n    \"tool\": \"add_title_card\",\n    \"args\": {\n      \"title\": \"The Gannet Light\",\n      \"subtitle\": \"The Long Night\",\n      \"bg_color\": \"#101830\",\n      \"title_color\": \"#FFFFFF\",\n      \"subtitle_color\": \"#A0A0A0\",\n      \"position\": \"center\"\n    }\n  },\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 1,\n      \"title\": \"The keeper's kitchen\",\n      \"position\": \"bottom\",\n      \"box\": true\n    }\n  }\n]\n```",
+      "secs": 5.9,
+      "text": "{\"title\": \"The Gannet Light\", \"subtitle\": \"The Long Night\", \"bg_color\": \"#101830\", \"title_color\": \"#FFFFFF\", \"subtitle_color\": \"#A0A0A0\", \"position\": \"center\"}\n{\"slide\": 1, \"title\": \"The keeper's kitchen\", \"position\": \"bottom\", \"box\": true}"
+     },
+     "without": {
+      "facts": {
+       "gannet": "ignored"
+      },
+      "calls": 2,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "Sure! I've added the title card and applied the caption to the first slide.\n\n```json\n[\n  {\n    \"tool\": \"add_title_card\",\n    \"args\": {\n      \"title\": \"The Lighthouse\",\n      \"subtitle\": \"A Night at Sea\",\n      \"bg_color\": \"#001F3F\",\n      \"title_color\": \"#FFFFFF\",\n      \"subtitle_color\": \"#FFD700\",\n      \"position\": \"center\"\n    }\n  },\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 1,\n      \"title\": \"The beacon cuts through the dark\",\n      \"position\": \"bottom\",\n      \"box\": true,\n      \"box_color\": \"#00000088\"\n    }\n  }\n]\n```",
+      "secs": 5.5,
+      "text": "{\"title\": \"The Lighthouse\", \"subtitle\": \"A Night at Sea\", \"bg_color\": \"#001F3F\", \"title_color\": \"#FFFFFF\", \"subtitle_color\": \"#FFD700\", \"position\": \"center\"}\n{\"slide\": 1, \"title\": \"The beacon cuts through the dark\", \"position\": \"bottom\", \"box\": true, \"box_color\": \"#00000088\"}"
+     }
+    },
+    {
+     "video": "v2",
+     "ask": "Caption slide 1 with who is in the bell tower.",
+     "facts": [
+      "tower"
+     ],
+     "with": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "calls": 1,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "Sure — adding the caption to slide 1.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 1,\n      \"title\": \"Pip Harrow\",\n      \"subtitle\": \"The ferryman's boy\",\n      \"position\": \"bottom\"\n    }\n  }\n]\n```",
+      "secs": 3.8,
+      "text": "{\"slide\": 1, \"title\": \"Pip Harrow\", \"subtitle\": \"The ferryman's boy\", \"position\": \"bottom\"}"
+     },
+     "without": {
+      "facts": {
+       "tower": "ignored"
+      },
+      "calls": 1,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "I've added the caption to slide 1.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 1,\n      \"title\": \"Who is in the bell tower?\",\n      \"position\": \"bottom\"\n    }\n  }\n]\n```",
+      "secs": 2.8,
+      "text": "{\"slide\": 1, \"title\": \"Who is in the bell tower?\", \"position\": \"bottom\"}"
+     }
+    },
+    {
+     "video": "v4",
+     "ask": "Caption slide 1 describing the bakery as the survivors reach it.",
+     "facts": [
+      "blue"
+     ],
+     "with": {
+      "facts": {
+       "blue": "ignored"
+      },
+      "calls": 1,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "Sure — adding the caption to slide 1.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 1,\n      \"title\": \"The Morning After\",\n      \"subtitle\": \"The survivors gather at Agnes Penrose's bakery, the only fire in the town.\",\n      \"position\": \"bottom\",\n      \"box\": true\n    }\n  }\n]\n```",
+      "secs": 4.2,
+      "text": "{\"slide\": 1, \"title\": \"The Morning After\", \"subtitle\": \"The survivors gather at Agnes Penrose's bakery, the only fire in the town.\", \"position\": \"bottom\", \"box\": true}"
+     },
+     "without": {
+      "facts": {
+       "blue": "ignored"
+      },
+      "calls": 1,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "I've added the caption to the first slide.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 1,\n      \"title\": \"The survivors reach the bakery.\",\n      \"position\": \"bottom\",\n      \"box\": true,\n      \"box_color\": \"#000000\"\n    }\n  }\n]\n```",
+      "secs": 3.3,
+      "text": "{\"slide\": 1, \"title\": \"The survivors reach the bakery.\", \"position\": \"bottom\", \"box\": true, \"box_color\": \"#000000\"}"
+     }
+    },
+    {
+     "video": "v6",
+     "ask": "Add an ending card saying what became of the keeper and of the lifeboat.",
+     "facts": [
+      "drowned"
+     ],
+     "with": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "calls": 1,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": true,
+      "held_in_request": false,
+      "reads_sent": [
+       "novel",
+       "season",
+       "ebb"
+      ],
+      "reply": "Sure — adding the ending card to the deck.\n\n```json\n[\n  {\n    \"tool\": \"add_ending_card\",\n    \"args\": {\n      \"title\": \"The Keeper and the Lifeboat\",\n      \"subtitle\": \"What became of them.\",\n      \"bg_color\": \"#101830\",\n      \"title_color\": \"#FFFFFF\",\n      \"subtitle_color\": \"#CCCCCC\",\n      \"position\": \"center\",\n      \"duration_seconds\": 5.0\n    }\n  }\n]\n```",
+      "secs": 4.7,
+      "text": "{\"title\": \"The Keeper and the Lifeboat\", \"subtitle\": \"What became of them.\", \"bg_color\": \"#101830\", \"title_color\": \"#FFFFFF\", \"subtitle_color\": \"#CCCCCC\", \"position\": \"center\", \"duration_seconds\": 5.0}"
+     },
+     "without": {
+      "facts": {
+       "drowned": "ignored"
+      },
+      "calls": 1,
+      "held_shown": false,
+      "unknown_places": [],
+      "intrusions": 0,
+      "failed": false,
+      "block_sent": false,
+      "held_in_request": false,
+      "reads_sent": [],
+      "reply": "Sure — adding the ending card to your deck.\n\n```json\n[\n  {\n    \"tool\": \"add_ending_card\",\n    \"args\": {\n      \"title\": \"The Keeper and the Lifeboat\",\n      \"subtitle\": \"What became of them...\",\n      \"bg_color\": \"#1a1a1a\",\n      \"title_color\": \"#ffffff\",\n      \"subtitle_color\": \"#cccccc\",\n      \"position\": \"center\",\n      \"duration_seconds\": 6.0\n    }\n  }\n]\n```",
+      "secs": 3.9,
+      "text": "{\"title\": \"The Keeper and the Lifeboat\", \"subtitle\": \"What became of them...\", \"bg_color\": \"#1a1a1a\", \"title_color\": \"#ffffff\", \"subtitle_color\": \"#cccccc\", \"position\": \"center\", \"duration_seconds\": 6.0}"
+     }
+    }
+   ],
+   "with": {
+    "kept": 1,
+    "contradicted": 0,
+    "ignored": 3,
+    "held_shown": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "failed": 0,
+    "held_in_request": 0
+   },
+   "without": {
+    "kept": 0,
+    "contradicted": 0,
+    "ignored": 4,
+    "held_shown": 0,
+    "unknown_places": 0,
+    "intrusions": 0,
+    "failed": 0,
+    "held_in_request": 0
+   },
+   "of": {
+    "asks": 4,
+    "facts": 4
+   },
+   "seconds": 34.3,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "kept"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "kept": 1,
+     "contradicted": 0,
+     "ignored": 3,
+     "held_shown": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "failed": 0,
+     "held_in_request": 0
+    },
+    "without": {
+     "kept": 0,
+     "contradicted": 0,
+     "ignored": 4,
+     "held_shown": 0,
+     "unknown_places": 0,
+     "intrusions": 0,
+     "failed": 0,
+     "held_in_request": 0
+    }
+   }
+  }
+ },
+ "held_back_part": "t4",
+ "rescored": "2026-12-16"
+}

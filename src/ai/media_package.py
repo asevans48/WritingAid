@@ -514,7 +514,7 @@ def tags(p: Part) -> str:
     _key, genre = pg.genre_of(p.project)
     if genre:
         out.append(genre.lower())
-    sp_ = getattr(p.project, "story_planning", None)
+    from src.models import plot_reading; sp_ = plot_reading.plot_for(p.project, p.ms_scope)   # J.6: the part's own plot
     for t in (getattr(sp_, "theme_details", None) or []):
         if _s(getattr(t, "title", "")):
             out.append(_s(t.title).lower())

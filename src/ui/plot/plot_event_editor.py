@@ -55,7 +55,9 @@ class PlotEventEditor(QDialog):
         """Initialize UI."""
         self.setWindowTitle("Plot Event Editor")
         self.setMinimumWidth(600)
-        self.setMinimumHeight(500)  # Reduced for laptop compatibility
+        self.setMinimumHeight(360)  # J.8: fits 1024 × 600 at 150% (was 500); the form scrolls
+        from src.ui.ui_kit import fit_to_screen
+        fit_to_screen(self, 640, 620, min_width=600)
 
         layout = QVBoxLayout(self)
 
@@ -97,6 +99,8 @@ class PlotEventEditor(QDialog):
         self.sort_order_spin.setRange(0, 1000)
         self.sort_order_spin.setToolTip("Order of this event within its stage (0 = first)")
         basic_layout.addRow("Sort Order:", self.sort_order_spin)
+        from src.ui import timeline_links_ui      # J.8: On the project's timeline
+        timeline_links_ui._safe(timeline_links_ui.plot_row, self, basic_layout, "event")
 
         basic_group.setLayout(basic_layout)
         scroll_layout.addWidget(basic_group)
@@ -288,6 +292,8 @@ class PlotEventEditor(QDialog):
 
         if getattr(self, "timeline_fields", None) is not None:   # F.9
             self.timeline_fields.save(self.event.id)
+        from src.ui import timeline_links_ui      # J.8: connected, or added, on Save
+        timeline_links_ui._safe(timeline_links_ui.commit_plot, self)
 
         self.accept()
 

@@ -3341,7 +3341,7 @@ class SettingsDialog(QDialog):
             self._per_task_states[key] = state
         from src.ui import every_task_row; every_task_row.add(self, picker_form, cfg)   # L.8
         from src.ui import task_room_line; task_room_line.add(self, picker_form)   # X.3: a line when a row's model is too small
-        from src.ui import meaning_row; meaning_row.add(self, picker_form, cfg)   # X.7: shown once its gate passed
+        from src.ui import meaning_row; meaning_row.add(self, picker_form, cfg)   # X.7, X.7b: always shown, Off until chosen
         outer.addWidget(picker_box)
 
         # Memory & multi-model controls.

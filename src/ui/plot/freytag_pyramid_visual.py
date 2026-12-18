@@ -22,6 +22,7 @@ class FreytagPyramidVisual(QWidget):
         """Initialize pyramid visual."""
         super().__init__()
         self.events: List[PlotEvent] = []
+        self.linked_events: List[PlotEvent] = []   # J.7: drawn in the quiet tone
         self.num_acts = 3
         self.act_names = ["Act I", "Act II", "Act III"]
         self.setMinimumHeight(350)
@@ -156,7 +157,7 @@ class FreytagPyramidVisual(QWidget):
 
         # Group events by act
         events_by_act = {}
-        for evt in self.events:
+        for evt in list(self.events) + list(self.linked_events or []):
             act_num = evt.act if evt.act and evt.act > 0 else 1  # Default to act 1
             if act_num not in events_by_act:
                 events_by_act[act_num] = []
@@ -258,6 +259,8 @@ class FreytagPyramidVisual(QWidget):
             "resolution": PALETTE['violet']       # Purple
         }
         color = colors.get(event.stage, PALETTE['ink_faint'])
+        if getattr(event, "_linked_from", None) is not None:   # J.7: another subproject's
+            color = T["text-faint"]
 
         # Draw circle
         from src.ui import story_look

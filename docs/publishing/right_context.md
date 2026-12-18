@@ -253,6 +253,14 @@ writer's own server only. Vectors are kept in the app's own data
 folder, by the text's hash and the model's name, never in a project.
 Combined with the word score by reciprocal rank fusion (k 60).
 
+**Getting and choosing that model (X.7b, asked for 15 Dec):** an
+embedding model is installed and chosen as a local model is: a card on
+Settings ▸ Models, **Add a model…**, the Local Models Hub, and the
+**Search by meaning** row in Task Routing, always shown and Off until
+chosen. It is never offered for writing. Only a model the app's loader
+runs right is offered (`embedding_models.can_run`); a model that was
+not measured on the test set says so.
+
 **Whatever the gates decide,** X.6 computes and records the parts of
 each item's score, so X.5's record and X.8's learning work on
 whichever order is in use.
@@ -418,6 +426,7 @@ X12. **Feedback is off until ticked; tuning starts in shadow and is
 | X.5 | The writer's word on what was found | M | No |
 | X.6 | Better finding with no model | M | No |
 | X.7 | Finding by meaning, the writer's choice | M | A small embedding model, on this computer or the box |
+| X.7b | An embedding model: added, downloaded and chosen, as a local model is (asked for 15 Dec) | M | A small embedding model, on this computer |
 | X.8 | The search tuned from the writer's word | M | No |
 | X.9 | Drafting and revising, fitted | M | No |
 | X.10 | Critique and checks, fitted | M | No |

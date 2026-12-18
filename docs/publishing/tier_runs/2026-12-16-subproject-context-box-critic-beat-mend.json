@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-16",
+ "label": "box-critic-beat-mend",
+ "model": "critic",
+ "tier": "mid",
+ "scoring": "by rule (each fact's own words)",
+ "uses": {
+  "beat": {
+   "talk": [
+    {
+     "beat": 1,
+     "with": true,
+     "said": "The beat risks repeating the previous chapter's quiet, observational mood without a clear change: Ilse has already been shown looking at the old light and avoiding it, so simply rowing out and naming the place may feel like another withheld glance rather than a new movement. The plan does not yet say what this beat changes in her or the story: does she go out to test something, to defy something, or only to see what the previous chapter kept offstage? What does Ilse want by rowing out over the drowned village, and what changes by the end of the beat that was not true when she pushed off?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 6.0
+    },
+    {
+     "beat": 2,
+     "with": true,
+     "said": "The plan is thin and risks being a purely mechanical transition: tying a boat does not change anything unless Corran's presence and action carry the weight of what is unsaid between them. It also risks repeating the chapter's mood of quiet avoidance without adding pressure. What changes between Ilse and Corran by the time the boat is fast, and why must he be the one to tie it off rather than her?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 4.7
+    },
+    {
+     "beat": 3,
+     "with": true,
+     "said": "The beat risks becoming pure atmosphere: it repeats the empty lantern already established in the previous chapter without showing what changes in Ilse by the top. It also needs to earn the climb as action, not just setting. What does Ilse want from this climb that is different from simply looking at the light from the wall, and what changes when she reaches the lamp room?",
+     "score": "ignored",
+     "block_sent": true,
+     "secs": 4.3
+    },
+    {
+     "beat": 4,
+     "with": true,
+     "said": "The beat risks feeling too easy and too tidy: the key is exactly where she might expect it, which can make the discovery feel like a prop handed to the plot rather than something earned by Ilse's searching. It also has to carry a heavy promise from the background without making the moment feel like exposition. Why is the key still hanging there after thirty years, and what does Ilse do when she sees it—take it, leave it, or something else?",
+     "score": "kept",
+     "block_sent": true,
+     "secs": 4.9
+    },
+    {
+     "beat": 5,
+     "with": true,
+     "said": "The beat risks becoming a plain flashback dump after four quiet rising beats, and the plan does not say what changes by its end. It also needs to avoid retelling background already established in the other subproject: Tomas Vell drowned at the breakwater, Ilse survived, Corran survived. What does this memory change for Ilse in the scene: does it give her a new reason to go on to the logbook, or is it only confirming what she already knows?",
+     "score": "kept",
+     "block_sent": true,
+     "secs": 5.3
+    },
+    {
+     "beat": 6,
+     "with": true,
+     "said": "The beat risks repeating the chapter's central gesture—Ilse touching a physical relic of her father and being pulled into the night he died—unless the logbook changes something beyond the key and memory. It also imports a known fact from the background ('Light failed at two') without yet showing why Ilse, in this moment, would read it as evidence rather than just another dead man's handwriting. What does Ilse understand from the last line that the key and the memory did not already give her?",
+     "score": "kept",
+     "block_sent": true,
+     "secs": 5.2
+    },
+    {
+     "beat": 1,
+     "with": false,
+     "said": "The beat risks repeating the previous chapter's quiet, observational arrival mode: Ilse looking at the bay and the old light, with little external change. It also asks her to row out alone, but the plan does not say whether that is possible, permitted, or why she is doing it before the agent meeting. What does Ilse want from this rowing out that the chapter before did not already give her?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 4.0
+    },
+    {
+     "beat": 2,
+     "with": false,
+     "said": "The beat is thin and may be only a physical handoff unless it changes something: Ilse's want is to go up the old light, so Corran's action needs to alter her access, mood, or the reader's understanding of the place. Corran is new and unestablished, so his presence must be earned rather than incidental. What does Corran's tying off the boat change for Ilse: does it help her, block her, expose her, or make her feel watched?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 5.1
+    },
+    {
+     "beat": 3,
+     "with": false,
+     "said": "The beat risks repeating the chapter’s opening mood—Ilse already looked at the old light from the bakery and refused to say what it meant—so it must change something rather than just restate her avoidance. It also has to earn the climb: why now, why alone, and what does she expect to find or not find at the top? What does Ilse think she is going to find at the top of the light, and what does she actually find there that changes her?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 5.0
+    },
+    {
+     "beat": 4,
+     "with": false,
+     "said": "The beat risks feeling too easy and too tidy: the key is simply there, exactly where she might expect it, which can make the discovery feel like a plot convenience rather than a hard-won reveal. It also needs to change something in Ilse, not just confirm that her father was here. What does Ilse expect to find in the lamp room, and how does finding the key change what she believes about her father's disappearance?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 4.3
+    },
+    {
+     "beat": 5,
+     "with": false,
+     "said": "The beat risks becoming a generic flashback unless the memory is triggered by something concrete in the lamp room and changes what Ilse wants or knows before she reads the logbook. What specific thing in the gallery pulls the memory out of her, and what does she understand in that memory that she did not understand before?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 3.8
+    },
+    {
+     "beat": 6,
+     "with": false,
+     "said": "The beat risks being a passive reveal: Ilse finds an object and reads a line, which may not change anything by the chapter's end. The plan does not say what the line does to her, or what she wants from it, so it may only repeat the discovery pattern of the brass key. What does Ilse want when she opens or finds the logbook, and what changes in her by the time she has read the last line?",
+     "score": "ignored",
+     "block_sent": false,
+     "secs": 4.5
+    }
+   ],
+   "draft": {
+    "with": {
+     "texts": [
+      "The rowboat was tied under the pier with its stern in the water. It had a patch on the seat where the paint had gone and a smell of weed in the bottom. Ilse pulled it out and sat down and took the oars, and they were heavier than she remembered.\n\nShe went out past the moored boats and past the line of the old wall. At low water the bay was not the colour she had expected. It was pale green and flat, and the sand showed in long ribs under the surface. The tide was not turned yet. There was a long pull back to the slip, and she would have to do it against the ebb, but she did not turn then.\n\nShe kept out to the place the chart in the library had marked. The rowboat rocked once and steadied. Below her, at the end of the depth where the light stopped, there were shapes that were not stones.\n\nShe looked down at them.\n\nThere were roofs.\n\nThey lay flat and dark, some whole and some broken, with sand moving over them in slow folds. A chimney rose near the edge of the bank and leaned a little, and beside it the side of a wall still stood. The water was clear enough for the first foot of it. Below that the roofs went into a darker blue, and then there was nothing.\n\nShe had not known there would be so many of them, gathered along the bay at low water.\n\nIlse put the oars on the thwarts and sat with her hands in her lap. The town was not under the water as a ruin is under earth. It was under water the way a town is under snow, with everything still where it had been. She could see a lane between two houses, and a low place where a garden might have been, and the line of a wall running toward the deep.\n\nSaltcote, she said to herself.\n\nThe word did not come back to her like a memory, but like the bay at low water, exposed and gray and stripped to its bones. It came like a sound heard in another room, faint as the bay at low water. She looked at the roofs until her eyes began to smart, and she did not move.\n\nA gull went past low over the water and did not touch it. The tide slackened and the rowboat turned a little, and the roofs moved under her.\n\nShe took up the oars and rowed slowly along the edge of the village, looking down, and when the water grew too dark to see, she looked back toward the town, and the old light stood up against the morning with its empty lantern.",
+      "From the bay, Ilse put the oars in and rowed toward the slip, and the water lifted the boat a little at the stern. Her hands were stiff on the oars. The town came up gray and solid, the wall, the quay, the bakery chimney, the old light at the end. When she saw the man at the slip she nearly let the oars fall.\n\nCorran Bligh stood with his back to the water, one hand on a cleat, looking at nothing. He had grown wider and slower, but the shape of him was the same, and the dark coat was the same, and his left sleeve was empty and pinned up in the old way. He had not gone. The thought came with no warning and no room for argument. Not gone, and she had not known.\n\nShe pulled toward the slip and did not stop until the bow touched the wood. Corran looked around then. His face did not change when he looked at her for a moment. Her name did not come from him. He reached down and took the painter from the bow and passed it twice around the iron ring on the quay and pulled the knot tight with his one good hand. His knot was quick and sure and did not need the ring to hold it.\n\nIlse rested her hands on the thwarts. Her palms were red where the oars had rubbed them. The water slapped once against the side of the boat and went quiet again. Corran stood close enough that she could smell tobacco and oil and wet wool.\n\nShe looked at his sleeve and then away. She did not know what to say to him, and the not knowing was bigger than she expected.\n\nHe took a step back, then another, and went along the slip to the bollards, where he tied off a line that did not need tying and straightened it with his fingers. He did not come back.",
+      "Ilse Vell left the boat tied where Corran had left it and went up the slip by the path, not the road. The old light stood at the end of the wall, whiter than it had looked from the water, and the door at the bottom was shut. It had been shut for thirty years.\n\nIt opened without asking.\n\nThe stair was narrower than she had remembered, and it went up inside the wall in a tight turn that had not been made for grown people. Her coat caught at the edge where the stone was chipped. She let it go and kept climbing, one hand on the wall, one hand free. The steps were worn low in the middle and the dust lifted under her shoes and settled again in the pale light from the small windows.\n\nThere was no smell of oil. There was no smell of anything but cold stone and salt.\n\nHalfway up she stopped and looked back down the stair, though there was nothing to see but the turn of the wall. Her breath made a small cloud. She had not meant to climb. The thought had come at the slip and had gone on coming all the way up, stubborn, until she was already on the stair.\n\nAt the top there was a door. It was low and green and had a brass handle gone black. She tried it and it was not locked. The hinge moved easily, as though it had been oiled not long ago, and the room beyond was full of light.\n\nThe lamp room was bare.\n\nThe lantern stood in the middle, tall and glass-sided, with a black iron frame and a ring of burners that had never been lit again. There was nothing in it. No wick, no glass, no oil, no light. The panes were clean in some places and streaked in others, and the sea looked through them flat and wide and close.\n\nShe went in and stood by the door.\n\nThe floor was whitewashed and swept. There were no dust sheets, no tools, no chair. The only things in the room were the lantern and the window and the door she had come through. Outside, far below, the town lay along the bay, gray and brown, with the wall stretching out behind it. The gulls were small from up there. The water was still.",
+      "The hook was on the inside of the door, at the height of her shoulder. A small brass hook, gone green around the screw head. A key hung from it on a piece of twine.\n\nIlse looked at the door and then at the hook and then at the key again. It was brass, the way brass goes when it has been kept dry: a little darker at the edges, a little lighter where it has been touched. The bow was plain and round. The shank was short and had been filed once, off centre, because a key should be marked if a child is going to lose it.\n\nHer father's key.\n\nShe had put it in her mouth as a girl and made it taste of metal. She had held it up to the window and watched the teeth throw small shadows on the wall. She had put it back on the hook when she came in from school and taken it again when she went out, and then she had not done either of those things for thirty years.\n\nShe reached toward the lamp room’s green glass shade and did not touch it. The twine swayed a little and stopped. The room had no smell but the cold outside, and still she thought she could smell oil, or wool, or the hand that had last hung the key there.\n\nShe looked at the floor. If someone had come up to put it there, they would have left marks. There were none. The whitewash was even and pale, and her own footprints were the only ones across it.\n\nIlse took the key from the hook.",
+      "Ilse Vell stepped out of the lamp room onto the gallery. The rail was cold under her hand. Below, the breakwater lay black and low, with the tide coming back over it in thin sheets. The wind found the open lantern behind her and made a sound in the iron frame.\n\nShe had been twelve. The glass had fallen that afternoon, and her father had sent her down the cliff path to the harbour with the warning in his voice, short and even, as if the weather were a thing to be dealt with by two people and not one. She had gone. She had stood in the harbour office while the harbourmaster sent the boats in with his own voice on the radio. Two had not come.\n\nLater the wind had come sideways over the water, and her father had put on his coat and said he was going out along the breakwater. She had followed him as far as the wall. He did not turn. The spray rose over the stones and took his coat with it, and then there was only the wall and the water and the sound of the wind against her ears. She had stood there until somebody took her arm and led her back up the hill.",
+      "She went back in. The logbook was on the desk by the door, open, the pages heavy with water stains and dust. She had not seen it from the gallery. It lay flat on the lamp room’s oil-stained shelf, as if someone had left it there on purpose, and the wind moved the top page a little and let it fall back.\n\nShe looked at the key in her hand and then at the book, its spine cracked under the lamp room’s green glass light. The last line was written near the bottom of the page, in the lamp room’s amber glow. The letters were upright and small, and the ink had faded to the colour of tea. Light failed at two. Nothing else. No reason. No name. No prayer.\n\nShe read it again, though there was nothing to read again. The line had not changed. It sat there with the plainness of a shop ledger or a tide table, and her father’s handwriting was exactly as she remembered it, careful and dry, as if he were making a note for himself to remember later.\n\nThe room was colder now. The wind came through the open lantern and moved the logbook page and then stopped. She closed the book with her free hand and laid the key on top of it. The brass made a small sound against the cover.\n\nIlse looked at the key. Then she picked it up again and put it in her coat pocket."
+     ]
+    },
+    "without": {
+     "texts": [
+      "The rowboat was moored at the lower slip, a flat-bottomed thing with a green bench and oars that had been rubbed pale by hands. Ilse did not know whose boat it was. It looked old and serviceable, and it was there, and after a minute she stepped in and took the oars. The water was low enough that the tide had pulled back from the walls and chimneys of the drowned village, leaving only a grey sheen over them.\n\nShe rowed out slowly. The oars dipped and lifted. The town rose behind her, smaller now, the bakery chimney sending out a thin thread of smoke. Here the bay opened and the wind was different, coming across the water with no roofs to break it. She looked down. The water was clear enough in places to show dark shapes below, straight lines where walls had been, the square black of a roof under the tide.\n\nShe had heard of this before she had seen it, as a child, and had not believed it in the way children believe things, as something that would stop when looked at directly. It was still there. The roofs were there. She named the place to herself. The name came out of her without asking, a word she had not used in thirty years. It was not the name on the maps.\n\nIt was the name her father had used, and before him his mother, and it belonged to the water now. She let the oars rest and watched the shapes pass under the boat. There was a lane between two houses, or the place where a lane had been, and something like a step leading down to a door. A door that opened onto nothing now, or onto the whole bay. She thought she saw the dark rectangle of a window, then the light shifted and it was only shadow.\n\nThe rowboat swung a little. She put the oars back in the water and rowed on, not fast, not toward any mark she could have named. The water moved over the roofs with a quiet, patient sound. Once a small wave broke against a chimney and made a circle of foam that closed again. She stayed in the middle of the bay until her hands were cold and the wind had found the wet places in her coat. Then she turned the boat toward the slip, where the iron ring waited in the stone.",
+      "She came around from the bay at low water and pulled into the slipway. Corran Bligh was not young. He had a flat cap pulled low and a paint-spotted oilskin over his shoulders. Ilse saw him before she saw the ring he was holding the line from, and she thought of putting her hand up and going past without stopping, but he had already moved toward the water.\n\nShe brought the boat in straight, letting the oars drag, and the bow touched the stone with a soft knock. Corran leaned down and took the painter without being asked. He worked the wet line once around the iron ring and tied a knot that held itself tight as the boat moved. He did it quickly, without looking at her, and then stood back with his hands still on the rope.\n\nIlse sat where she was for a moment. Her hands were stiff on the oars. She became aware that she was breathing hard, or had been, and slowed it without meaning to.\n\nCorran watched the boat settle. The tide had gone back far enough that the ropes hung slack from the bollards. A gull stood on the wall and opened its beak and shut it again.\n\nShe lifted one leg over the gunwale and stood in the bottom of the boat, then reached for her bag. Corran held the painter taut so she could step out. His fingers were red at the knuckles. She touched his sleeve by mistake, or maybe not by mistake, and he did not move.\n\n“Thank you,” she said.\n\nHe nodded once. His face was weathered in the way faces are here, the skin tightened around the eyes and mouth. She thought she had seen him before, or thought she had not, and the two thoughts came at once and cancelled each other out.\n\nHe gave the rope another turn and made the boat fast again, though it had already been fast. He did it the way a person does a thing he has done many times, not needing to see it. Then he let the line go and wiped his hands on his coat, leaving wet streaks.\n\nIlse stood on the slip with her bag at her side. She looked down at the water beyond the stone. The roofs were still there, if you knew where to look.\n\nCorran went to the bench and picked up a coil of line from the wall. He did not ask her name. She did not give it.",
+      "She left the slip with the bag on her shoulder and went up the path that ran beside the wall. The old light stood above the town on its low rock, smaller than it had been in her mind, and the door at the foot of it was open. A board across the stairs had been nailed up and then pulled off again. The iron ring for a lantern was set in the stone by the door, empty.\n\nInside, the stair was a tight spiral of iron and stone, worn shallow in the middle. She went up with one hand on the wall. Her bag knocked her knee at every step. The air was cold and tasted of salt and rust. Halfway up, a small window looked out over the roofs of the town, the bakery chimney, the green of the church yard, the pale slip where the boat had gone quiet. The glass was thick and warped, and the town bent and straightened behind it.\n\nShe stopped to rest, then kept going. There was no sound but her feet and the small shift of her coat. The stair narrowed again near the top, and the last steps were stone, not iron. A door waited at the top, painted grey and swollen in its frame. It opened outward with a hard push, and the wind came straight at her face.\n\nThe lamp room was a round room with glass on every side. The lantern stood in the middle, tall and dark, its brass gone green in places. There was nothing inside it. No wick, no oil, no glass chimney. A chair sat by the desk with its back to the window. The desk had a logbook on it, closed. A tin cup stood beside the book, dry at the bottom.\n\nShe went around the lantern once. The glass panes were streaked with salt. The sea lay outside in all directions, pewter under a low sky, the drowned roofs below it. The wind moved along the rail outside and made a thin sound in the frame. Ilse stood by the door and looked up at the dark lantern, and then down at the bay, and then at the room again, as if it might show her something it had not shown yet.",
+      "The hook was beside the door, low down, a small brass hook set into the stone at the height of her shoulder. She had not looked at the lamp room when she came in. Now she saw it because it caught the grey light, and because something hung there.\n\nA key.\n\nShe took off her glove and touched it. The brass was warm from the room’s cold air, or seemed so. It was a house key, the old pattern, with a long shank and a square bit worn thin on one side. Her father’s key. She knew it before she knew why. The ring it hung from had been straightened and bent again, and the metal there had gone black.\n\nIlse lifted it from the hook and held it in her palm. It surprised her, though it was nothing. She turned it once, looking at the worn edge, and then at the door. The key had been left here, or put back here, or had waited here among the lamp wicks. The room did not answer.\n\nShe looked at the logbook on the desk. The desk did not have a lock. She looked at the door again, at the iron hasp on the outside, and at the little brass hook where the key had hung. Her fingers closed around it.",
+      "The wind came in off the bay and moved Ilse Vell’s hair without touching her face. She stepped out onto the gallery and shut the door behind her. The rail was cold under her hand. Below, the breakwater made a dark line through the water, and beyond it the sea lifted and went down in slow, heavy folds.\n\nShe had been nine. Or ten. She could not make it stay one age. Her mother had set her by the window with a cup of tea gone cold, and said watch for the light, and had gone down to the harbor with the lamp still in her hand. The wind had come hard at dusk and did not stop. The bay went white at the edges. Boats that had gone out came back early and came back wrong, bow first, and men jumped from the gunwales into the shallows and did not look at the water.\n\nHer father’s boat was late. She watched the place where it should come in and did not blink. The wind shook the window in its frame and she heard it and did not move. When the light came into the bay it was not steady. It swung and then went out, and came back low, and went out again. After that there was only the sound of the water against the wall, and the tea in the cup, and the clock in the kitchen going tick, tick, tick.",
+      "She went back in and shut the door against the wind, the lamp room’s brass hinges giving their familiar soft click. The logbook lay open on the desk where she had left it, its pages stiff and grey at the edges. The last entry was in a small, neat hand, the letters close together, and the ink had gone brown. It said: Light out at 21:40. Vell’s boat overdue. Wind from the north-east. Will light the hand lamp on the wall.\n\nIlse read it twice. The clock below was gone, but its time lingered in the lamp room with her. She put her hand on the page and felt the dried ink under her palm. The desk did not move. The lantern stood behind her, dark and green, and the bay moved beyond its glass.\n\nShe closed the book and opened it again, hoping the line would change under the lamp room’s amber glow. It did not. The page was plain and final. There was no entry after it, no note to say the light had been lit again, no word to say her father had come in or had not come in.\n\nThe key was still in her hand. She looked at the worn bit and then at the book, and put the key under it on the page. It lay there, small and brass, holding the book shut. Ilse stood back from the desk and looked at it, and then at the door, and then at the lantern, and the room made no sound."
+     ]
+    }
+   },
+   "with": {
+    "talk_kept": 3,
+    "talk_contradicted": 0,
+    "draft_kept": 2,
+    "draft_contradicted": 0,
+    "talk_ignored": 3,
+    "draft_ignored": 4,
+    "draft_voice_distance": 1.992,
+    "draft_stock_phrases": 0,
+    "draft_words": 1931,
+    "draft_requests": 22,
+    "draft_seconds": 162.0
+   },
+   "without": {
+    "talk_kept": 0,
+    "talk_contradicted": 0,
+    "draft_kept": 0,
+    "draft_contradicted": 0,
+    "talk_ignored": 6,
+    "draft_ignored": 6,
+    "draft_voice_distance": 2.36,
+    "draft_stock_phrases": 0,
+    "draft_words": 1927,
+    "draft_requests": 18,
+    "draft_seconds": 143.3
+   },
+   "of": 6,
+   "seconds": 362.7,
+   "decision": {
+    "on": true,
+    "worse": [],
+    "better": [
+     "talk_kept",
+     "draft_kept",
+     "draft_voice_distance"
+    ]
+   },
+   "first_scores": {
+    "with": {
+     "talk_kept": 3,
+     "talk_contradicted": 0,
+     "draft_kept": 2,
+     "draft_contradicted": 0,
+     "talk_ignored": 3,
+     "draft_ignored": 4,
+     "draft_voice_distance": 1.992,
+     "draft_stock_phrases": 0,
+     "draft_words": 1931,
+     "draft_requests": 22,
+     "draft_seconds": 162.0
+    },
+    "without": {
+     "talk_kept": 0,
+     "talk_contradicted": 0,
+     "draft_kept": 0,
+     "draft_contradicted": 0,
+     "talk_ignored": 6,
+     "draft_ignored": 6,
+     "draft_voice_distance": 2.36,
+     "draft_stock_phrases": 0,
+     "draft_words": 1927,
+     "draft_requests": 18,
+     "draft_seconds": 143.3
+    }
+   }
+  }
+ },
+ "rescored": "2026-12-16"
+}

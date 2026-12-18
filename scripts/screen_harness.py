@@ -2510,6 +2510,7 @@ def _kind_counts(app) -> Dict[str, Any]:
         out.update(kind_sweep.counts(sys.modules[__name__], app, kind, p))   # F.15
     _kind_off()
     out.update(_hybrid_counts(app))                                     # G.19
+    out.update(hybrid.offer_counts(sys.modules[__name__], app))          # B.6: the offer's Studio
     _kind_off()
     return out
 
@@ -2547,6 +2548,9 @@ def _hybrid_counts(app) -> Dict[str, Any]:
         for screen in HYBRID_COUNTED + tuple(kind_sweep.MORE_COUNTED):
             try:
                 w = _page(screen, p)
+                if screen == "plot":                # J.7: Bring in ▸, as the app shows it
+                    from src.ui import plot_links_ui
+                    plot_links_ui.draw(w, p)
                 _show_full(w)
                 kind_words.relabel(w)
                 _settle(app)
@@ -2742,6 +2746,9 @@ def _page(name: str, project):
         w.load_data(getattr(project, data))
     if name == "attributions" and hasattr(w, "set_manuscript"):
         w.set_manuscript(project.manuscript)
+    if name == "video_studio":                    # B.3: its line, where it has one
+        from src.ui import studio_own_ui
+        studio_own_ui.show_on(w, project)
     return w
 
 
@@ -2968,7 +2975,7 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
     out: Dict[str, Any] = {"screens": {}, "right_click": {}}
     for name in names:
         if name in IMPROVE_SCREENS or name in PACKAGE_SCREENS \
-                or name in WINDOW_SCREENS:                      # windows of their own
+                or name in WINDOW_SCREENS or name in hybrid.COUNTED:   # windows of their own (J.9: Beside)
             try:
                 top, focus = _build(name, project)
                 _settle(app)

@@ -151,8 +151,9 @@ At 1440 wide, in Nocturne. The same widgets in Light, plainly drawn.
 | World: every section, the maps, History & Timeline, the Encyclopedia | Its kind, and so its words, checks, minutes or words, reports, packages, exports |
 | Story memory, the style sheet, the dictionary | **Its plot** (from J.5) |
 | The Prose Profile (genre, tone, voice; a voice per format since G.13) | Its Critique, readiness, stages, Next fixes |
-| Generated pictures, the Video Studio's scenes (by chapter) | Its publishing route, package and sweep |
+| Generated pictures (Visuals) | Its publishing route, package and sweep |
 | Chat sessions | What its models read from other subprojects (J.10) |
+| The Studio's character references and video editor sessions | **Its Studio** (from B.1): its cards, the lines between them, its decks and its look; what it links, copied and reads from the others |
 
 "Clicking on the subproject changes the UI to match instead of
 completely changing everything" is proved by a test (J.3): on a switch,
@@ -172,6 +173,14 @@ own (its cards, the lines between them, its decks and its look);
 character references stay the project's. The design is in
 [subproject_studios.md](subproject_studios.md). Until B.1 is built the
 table above is as the app is.*
+
+*16 Dec (B.11): built (B.1 to B.10); the table above now says so. A
+subproject from before B.1 shares the first subproject's Studio until
+the writer gives it one of its own; a subproject made since has its own
+from the start. Every card is still in the project file's one
+`video_studio`; `<project>.studios.json` says which Studio a card is in.
+In a Video series the line reads Write · Studio · Plot · Revise ·
+Publish (B.3).*
 
 ## Stored: two new files, written only when used
 
@@ -229,6 +238,12 @@ the project can damage them. A second copy of each plot is written into
 the subproject's own `subprojects/<id>/subproject.json` (which exists
 today as a recovery copy), under `"plot"`; if the plots file is missing
 or unreadable and that copy is there, it is used and the writer is told.
+
+*As built (J.5): the copy is used when the plots file is **unreadable**;
+when it is **missing**, every subproject shares, as the J.5 brief said,
+and the copy is kept (question J.5 (c)). Beside `"plot"` the copy holds
+`"plot_shared"`, so a subproject set to share again is recovered
+sharing.*
 
 ## A plot for each subproject
 
@@ -373,7 +388,11 @@ right-click) takes another `.writerproj` and copies it in (J.12, J.13).
   under a group named after it), each with its kind, its parts, their
   plans and drafts, and its plot as the new subproject's own plot; and
   what is **not** brought (critique history, readiness results, ratings,
-  packages, the Video Studio), said in a line.
+  packages, the Video Studio), said in a line. *(B.11: still so after
+  phase B. Each subproject the add makes has a Studio of its own, empty;
+  the other project's cards and their files are not brought, since its
+  `<project>_video_studio` folder would have to be copied. Question
+  J.12's note in subproject_studios.md, "Found while planning".)*
 - **Its characters and world entries are offered one by one** (J.13). A
   name the project already has: **Keep mine · Keep both · Fill in what
   mine lacks**. Nothing of the project's is replaced.
@@ -466,6 +485,50 @@ These are the rules of [README.md](README.md) and
 
 Each part ends with a gate the writer passes before the next starts
 ([checklist.md](checklist.md), section 2).
+
+## As built (J.14, 16 December)
+
+The sweep read this file against what J.1 to J.13 built. Where they
+differ, the code is as below; the Outcome of each piece has the detail.
+
+- **The sidebar.** The title's right-click holds New subproject…, New
+  group…, Add a project as a subproject… (greyed until the project is
+  saved; **Undo adding “…”** there until the next save), and the project
+  critique and continuity check only when there is more than one
+  subproject. Under 150 px a row's count is hidden. A group heading has
+  no fold arrow (its tooltip says "Click to fold"); folding is remembered
+  in the app's settings, not in the file. Subprojects and groups cannot
+  be reordered by hand (J.4 (a)).
+- **A part of another subproject** (J.9): its right-click first shows a
+  short menu, **Show beside** and **Open it and show every entry…**, so
+  nothing switches unasked; the second gives every entry as before.
+- **The stored shapes.** `"timeline"` entries can also be
+  `{"scope": …, "subplot": …}`. `"added"` entries are `{"scope",
+  "scopes", "from", "when", "group"}`. A person's private fields brought
+  by an add go into `<project>.kind.json` ▸ `"people"` under the new id.
+- **Linked plots** link events, subplots and promises; themes and
+  tensions are not linked, given to a model or shown beside. **Bring
+  in ▸** is shown only while the open subproject has a plot of its own.
+  The Plot AI's "events named in the question", the date timeline (F.9),
+  Visuals' "Lookup plot beat…" and the search's index read the
+  subproject's own items only (linked ones reach a model through the
+  marked plot context).
+- **What a model reads** (J.11, measured on the box and on Gemma 4): on
+  for the chat, the Critique (a note that names a read subproject it
+  contradicts goes to "Across subprojects" as a minor issue) and the
+  Plot AI; **off for drafting and the beat talk** (the draft's voice was
+  a little further from the writer's with it on two models of three;
+  question J.11 (a)). Only the chat widens its search to the read
+  subprojects.
+- **Add a project** copies its people and world (J.13) but not its
+  sources list (F.7), its release dates, series status, pace or targets.
+  Undo is all or nothing for the subprojects.
+- **World's older sections** (J.14): the World screen does not show
+  `mythology` … `power_hierarchy`, their `*_elements`, the custom
+  sections or a star outside a system. Every gather of the screens
+  (a save, an autosave, a refresh of the search) now keeps them
+  (`save_guard`, through `project_add_world.keep_unshown`); before J.14
+  each save emptied them.
 
 ## Found while planning, and not in these pieces
 

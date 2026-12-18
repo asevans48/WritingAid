@@ -53,12 +53,27 @@ def _manuscript(mw: Any) -> None:
             p.manuscript = editor_ms
 
 
+def _plot(mw: Any) -> None:
+    from src.ui import subproject_plot_ui
+    subproject_plot_ui.collect(mw)
+
+
+def _world(mw: Any) -> None:
+    """J.14 (question J.13 (d)): the World screen does not show the older
+    text sections, the custom sections or a star outside a system; what the
+    project holds of them is kept, never emptied by a gather."""
+    from src.data import project_add_world
+    p = mw.current_project
+    p.worldbuilding = project_add_world.keep_unshown(mw.worldbuilding_widget.get_data(),
+                                                     p.worldbuilding)
+
+
 def parts(mw: Any) -> List[Tuple[str, Callable[[], None]]]:
     p = mw.current_project
     return [
-        ("World", lambda: setattr(p, "worldbuilding", mw.worldbuilding_widget.get_data())),
+        ("World", lambda: _world(mw)),
         ("Characters", lambda: setattr(p, "characters", mw.characters_widget.get_data())),
-        ("Plot", lambda: setattr(p, "story_planning", mw.story_planning_widget.get_data())),
+        ("Plot", lambda: _plot(mw)),             # J.6: only into the plot it shows
         ("the manuscript", lambda: _manuscript(mw)),
         ("Visuals", lambda: setattr(p, "generated_images", mw.image_generator.get_data())),
         ("Publishing", lambda: setattr(p, "agent_contacts", mw.agent_manager.get_data())),

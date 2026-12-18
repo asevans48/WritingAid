@@ -164,6 +164,7 @@ def add_move_menu(manuscript_editor: Any, menu: QMenu) -> None:
             from src.ui import adapted_from_ui; adapted_from_ui.add_to_chapter_menu(tree, menu)  # G.2
             from src.ui import adaptation_ui; adaptation_ui.add_to_chapter_menu(tree, menu)  # G.14
             from src.ui import transcript_ui; transcript_ui.add_to_chapter_menu(tree, menu)  # G.8
+        from src.ui import beside_window; beside_window.add_to_chapter_menu(manuscript_editor, menu)  # J.9: Show beside
     except Exception as e:                       # the menu still opens
         print(f"[manuscript tree] no Move to: {e}")
 
@@ -239,6 +240,9 @@ def forget_last(manuscript_editor: Any) -> None:
     try:
         if tree is not None:
             tree.forget_last()
+        from src.ui import project_add_ui; project_add_ui.forget(manuscript_editor)   # J.12: an add's Undo too
+        from src.ui import studio_series_ui; studio_series_ui.forget(manuscript_editor)   # B.6: a video series' Undo too
+        from src.ui.video_studio import bring_in_ui; bring_in_ui.forget(manuscript_editor)   # B.7: a copy's Undo too
     except Exception as e:                       # saving never fails because of this
         print(f"[manuscript tree] could not forget the last move: {e}")
 
@@ -769,13 +773,21 @@ class ManuscriptTree(QTreeWidget):
             actions[a] = self.undo_last
         menu.addSeparator()
         from src.ui import subproject_groups_ui; subproject_groups_ui.add_to_row_menu(self, menu, scope)  # J.4
+        from src.ui import beside_window; beside_window.add_to_row_menu(self, menu, scope, actions)  # J.9
+        from src.ui import reads_from_ui; reads_from_ui.add_to_row_menu(self, menu, scope, actions)  # J.10: Reads from ▸
         from src.ui import transcript_ui; transcript_ui.add_to_manuscript_menu(self, menu, scope, actions)  # G.8
         a = menu.addAction(NEW_NOVELLA)
         actions[a] = me._create_subproject
         return menu, actions
 
-    def chapter_menu(self, scope: Optional[str], cid: str, global_pos: QPoint) -> None:
-        """The chapter's old right-click menu, unchanged, plus Move to ▸."""
+    def chapter_menu(self, scope: Optional[str], cid: str, global_pos: QPoint,
+                     full: bool = False) -> None:
+        """The chapter's old right-click menu, unchanged, plus Move to ▸.
+        J.9: a part of another subproject gets a short menu first (Show
+        beside, or this menu with ``full``), so nothing switches unasked."""
+        from src.ui import beside_window
+        if not full and beside_window.other_part_menu(self, scope, cid, global_pos):
+            return
         me = self.me
         chosen = self.selected_chapters()
         self._menu_chapters = chosen if (scope, cid) in chosen else [(scope, cid)]

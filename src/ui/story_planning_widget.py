@@ -83,6 +83,7 @@ class StoryPlanningWidget(QWidget):
         self.plot_manager = PlotManagerWidget()
         self.plot_manager.content_changed.connect(self.content_changed.emit)
         layout.addWidget(self.plot_manager, stretch=1)
+        self.heading_label, self.explanation_label = header, explanation   # J.6: the line goes under them
         from src.ui import story_look; story_look.plot_page(self, header, explanation)   # N.9
 
     def load_data(self, story_planning: StoryPlanning):

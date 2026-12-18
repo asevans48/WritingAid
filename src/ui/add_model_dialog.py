@@ -13,6 +13,13 @@ Three kinds:
   own models (``save_custom_model``), then downloaded by the page (it asks
   first).
 
+  **For Search by meaning (an embedding model)** (X.7b): a tick, set by
+  itself when the id is known as one (its files, ``embedding_models.KNOWN``,
+  the writer's list, or Hugging Face's word, asked off the screen's
+  thread); ticked, the model goes in the embedding list
+  (``embedding_models.add_own``), never ``custom_models.json``, and the
+  token boxes are hidden.
+
 * **Online** (N.18): Claude, ChatGPT or Gemini, the model and its key.
   Nothing is written here: the page puts the key and model in the
   window's own fields, which its Save keeps as before.
@@ -146,12 +153,26 @@ class AddModelDialog(QDialog):
         self.hf_id = QLineEdit()
         self.hf_id.setPlaceholderText("org/name, or a huggingface.co link")
         form.addRow("Model:", self.hf_id)
+        self.embedding = QCheckBox("For Search by meaning (an embedding model)")
+        self.embedding.setToolTip("For Search by meaning (an embedding model): it finds your "
+                                  "notes and passages by what they mean. It cannot write, so it "
+                                  "is never offered for a task.")
+        self.embedding.clicked.connect(lambda _on: setattr(self, "_kind_set_by_writer", True))
+        self.embedding.toggled.connect(lambda _on: self._embedding_ticked())
+        form.addRow("", self.embedding)
+        self._kind_set_by_writer = False
+        self._kind_asked: Dict[str, str] = {}
+        self._kind_timer = QTimer(self)
+        self._kind_timer.setSingleShot(True)
+        self._kind_timer.setInterval(500)
+        self._kind_timer.timeout.connect(self._guess_kind)
+        self.hf_id.textChanged.connect(lambda _t: self._kind_timer.start())
         self.trust = QCheckBox("Trust remote code (some Qwen and Phi models need it)")
         form.addRow("", self.trust)
         self.hf_note = QLabel("It is downloaded once added; the page asks first.")
         self.hf_note.setWordWrap(True)
         form.addRow("", self.hf_note)
-        return [self.hf_id, self.trust, self.hf_note]
+        return [self.hf_id, self.embedding, self.trust, self.hf_note]
 
     def _online_rows(self, form: QFormLayout) -> list:
         self.provider = QComboBox()
@@ -187,8 +208,12 @@ class AddModelDialog(QDialog):
             self.form.setRowVisible(w, kind == "hf")
         for w in self.online_rows:
             self.form.setRowVisible(w, online)
+        embedding = kind == "hf" and self.embedding.isChecked()
         for w in getattr(self, "about_rows", []):     # an online model's limits are its own
-            self.form.setRowVisible(w, not online)
+            self.form.setRowVisible(w, not online and not embedding)
+        if kind == "hf":
+            self.form.setRowVisible(self.trust, not embedding)
+        self.form.setRowVisible(self.uses, not embedding)
         self.adjustSize()
         self.add_btn.setText("Add and download" if kind == "hf" else "Add")
         if online:
@@ -203,6 +228,58 @@ class AddModelDialog(QDialog):
             self.context.setSpecialValueText("Fit to this computer")
             if self.context.value() == model_limits.ADDED_CONTEXT:
                 self.context.setValue(0)
+
+    # ── An embedding model (X.7b) ───────────────────────────────────
+
+    def _embedding_ticked(self) -> None:
+        self._kind_changed(self.kind.currentIndex())
+
+    def set_embedding(self, on: bool) -> None:
+        """Set the tick (as the writer would)."""
+        self._kind_set_by_writer = True
+        self.embedding.setChecked(on)
+
+    def _typed_id(self) -> str:
+        try:
+            from src.data import model_sources
+            kind, hf_id = model_sources.read_address(self.hf_id.text())
+            return hf_id if kind == "hf" else ""
+        except ValueError:
+            return ""
+
+    def _guess_kind(self) -> None:
+        """Tick it by itself for an id known as an embedding model; ask
+        Hugging Face (off the screen's thread) for one nothing here knows."""
+        if self._kind_set_by_writer:
+            return
+        hf_id = self._typed_id()
+        if not hf_id:
+            return
+        from src.ai.retrieval import embedding_models
+        if embedding_models.known_kind(hf_id) == "embedding":
+            self.embedding.setChecked(True)
+            return
+        if hf_id in self._kind_asked:
+            self.embedding.setChecked(self._kind_asked[hf_id] == "embedding")
+            return
+        box: Dict[str, str] = {}
+        threading.Thread(target=lambda: box.setdefault(
+            "kind", embedding_models.about_kind(hf_id)), daemon=True).start()
+
+        def landed() -> None:
+            try:
+                from PyQt6 import sip
+                if sip.isdeleted(self):
+                    return
+            except Exception:
+                pass
+            if "kind" not in box:
+                QTimer.singleShot(150, landed)
+                return
+            self._kind_asked[hf_id] = box["kind"]
+            if not self._kind_set_by_writer and self._typed_id() == hf_id and box["kind"]:
+                self.embedding.setChecked(box["kind"] == "embedding")
+        QTimer.singleShot(150, landed)
 
     # ── Asking the server (off the screen's thread) ─────────────────
 
@@ -331,6 +408,10 @@ class AddModelDialog(QDialog):
         from src.data import model_sources
         from src.ui.model_picker_widget import LocalModelInfo, save_custom_model
         _, hf_id = model_sources.read_address(self.hf_id.text())
+        if self.embedding.isChecked():              # X.7b: its own list, nowhere else
+            from src.ai.retrieval import embedding_models
+            embedding_models.add_own(hf_id, name, words["description"])
+            return {"kind": "embedding", "key": hf_id, "name": name or hf_id}
         save_custom_model(LocalModelInfo(
             model_id=hf_id, display_name=name or hf_id.split("/")[-1], size_gb=0.0,
             description=words["description"].strip() or "Added by you.",

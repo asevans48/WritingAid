@@ -237,6 +237,16 @@ def _studio(project: Any, make: bool = False) -> Any:
     return st
 
 
+def _whose(project: Any) -> str:
+    """B.2: the chat's reach works on the open subproject's Studio and,
+    where the project has more than one, says which."""
+    try:
+        from src.models import subproject_studios
+        return subproject_studios.whose_note(project)
+    except Exception:
+        return ""
+
+
 def _chapter(project: Any, chapter_id: str) -> Any:
     try:                       # any manuscript, the open one first (4 Dec)
         hit = project.find_chapter_with_scope(chapter_id)[1]
@@ -295,7 +305,7 @@ def create_scene(project: Any, chapter_id: str, data: Dict[str, Any]) -> Change:
         return f"The scene “{name}” is taken away again."
     where = f" in {ch.title}" if ch is not None and getattr(ch, "title", "") else ""
     return Change(note=f"Scene added{where}: “{name}”. Generate its clip or still in the Video "
-                       "Studio when you are ready.", undo=undo, changed="scene",
+                       "Studio when you are ready." + _whose(project), undo=undo, changed="scene",
                   extra={"scene_id": s.id})
 
 
@@ -339,7 +349,7 @@ def update_scene(project: Any, chapter_id: str, data: Dict[str, Any]) -> Change:
         for k, v in before.items():
             setattr(s, k, v)
         return f"The scene “{s.name}” is as it was."
-    return Change(note=f"Scene “{s.name}”: " + ", ".join(done) + ".", undo=undo,
+    return Change(note=f"Scene “{s.name}”: " + ", ".join(done) + "." + _whose(project), undo=undo,
                   changed="scene", extra={"scene_id": s.id})
 
 
@@ -386,7 +396,8 @@ def order_scenes(project: Any, chapter_id: str, data: Dict[str, Any]) -> Change:
                 s.grid_col, s.grid_row = cells[s.id]
         return "The scenes are back in their old order."
     names = [st.get_scene(i).name for i in new]
-    return Change(note="Scenes now in this order: " + " → ".join(names) + ".", undo=undo,
+    return Change(note="Scenes now in this order: " + " → ".join(names) + "." + _whose(project),
+                  undo=undo,
                   changed="scene")
 
 

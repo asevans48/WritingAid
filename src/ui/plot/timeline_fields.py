@@ -79,7 +79,7 @@ class TimelineFields(QGroupBox):
         form.addRow("", self.read_as)
         self._show_reading()
 
-        chapters = pt.chapter_choices(project)
+        from src.ui import subproject_plot_ui; chapters = subproject_plot_ui.told_in_choices(project)   # J.6: an own plot's parts first
         known = {c for c, _l in chapters}
         rows = chapters + [(c, pt.chapter_label(project, c)) for c in stored["chapters"]
                            if c not in known]

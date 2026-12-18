@@ -204,7 +204,8 @@ def ordered(project: Any, events: Iterable[Any]) -> Tuple[List[Tuple[tc.When, An
 
 def _plot_events(project: Any) -> List[Any]:
     try:
-        return list(project.story_planning.freytag_pyramid.events or [])
+        from src.models import plot_reading               # J.6: the manuscript worked on
+        return list(plot_reading.plot_here(project).freytag_pyramid.events or [])
     except Exception:
         return []
 

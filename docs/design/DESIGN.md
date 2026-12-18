@@ -316,7 +316,9 @@ screen, is in [Screens](#screens).
   11 Dec; five groups before it): the project's line (its name, then
   Characters · World · Prose Profile · Visuals) over the open
   subproject's (its name, then Write · Plot · Revise · Publish · Studio).
-  No new top-level tabs or screens beyond these.
+  In a Video series subproject the Studio's tab is second (Write · Studio
+  · Plot · Revise · Publish; B.3, decision 39); the tab is moved, not
+  added. No new top-level tabs or screens beyond these.
 - **No new features.** The writer, 30 Nov: "we don't need to build any
   new features. we want to get close to the look and feel". A box a mock
   shows for something the app does not have is left out, and the boxes
@@ -538,6 +540,9 @@ screen; the status line.
  Night Shift       Write   Plot   Revise   Publish   Studio
 ```
 
+With a Video series open the second line reads `Write   Studio   Plot
+Revise   Publish` (B.3): the same tab, moved.
+
 The first line is the project's: what every subproject shares. The second
 is the open subproject's, and follows it. Each starts with a name in the
 group-title face (`text`), both names one width (220 px at most, then
@@ -719,6 +724,42 @@ does not do. A screen states only what is true.
   count, only in a project of more than one kind. When the row is
   narrow the name elides first (it keeps four letters), then the chip is
   dropped (the kind stays in the tooltip); under 150 px the count goes.
+- **Group heading** (J.4). A row of its own over its members in the
+  chapters list: the group's name in bold small capitals with the count
+  of its members. It holds no writing, has no chip and is never drawn
+  as open; a click folds it (remembered). No fold arrow is drawn; its
+  tooltip says "Click to fold".
+- **Linked plot group** (J.7). On Plot, after the screen's tabs, one
+  folding group a link, "From The Fall · 3": the owner's events as the
+  screen's own cards without Edit, ↑ ↓ or Delete (the badge in the quiet
+  tone), each with a chip naming its owner and the plain links **Open in
+  The Fall**, **Show beside**, **Remove the link**. On the arc, linked
+  events are drawn in `text-faint`.
+- **Linked card** (B.8). In the Video Studio's strip, after the Studio's
+  own cards and their "+", a heading "From The Fall" that wraps, then the
+  owner's cards with a dashed `border-strong` edge (`primary` when
+  chosen) and a status chip naming the owner. Read-only: no drag, no
+  editor, Generate and Edit scene… off; the inspector says "From The Fall
+  · read-only here". In the Board view they are not on the grid: the side
+  panel's "Linked cards" box lists them ("From The Fall · 2 cards").
+- **The Studio's boxes** (B.3, B.6, B.7). Give it a Studio of its own…
+  asks in a plain message box (one sentence, **Give it its own**,
+  Cancel). Make a video series and Bring in… are scrolling boxes with
+  their buttons below the scrolled part: a name, a tree of ticks with
+  headings (each part in its own subproject's words), a line saying what
+  will and will not happen, and one coloured button (**Make the video
+  series**; **Copy** or **Link**), off until something is ticked.
+- **Beside window** (J.9). A window of its own beside the main window
+  (over its right side when there is no room): a top row of two lists
+  (the subproject, then Plot or a part) and a plain **Open in …** at the
+  right, no coloured button; a part on the page's paper colours with
+  12 px corners in the editor's font, the column 720 px at most and
+  centred, under a closed **Plan** fold; a plot as text, by act. It is
+  read-only: words can be selected and copied, never typed.
+- **Appears in** (J.8). In a timeline event's box, a row of chips naming
+  the subprojects (and plot events) it is connected to, and a plain
+  **Change… ▾**; in the timeline's list, the same chips at the right of
+  each row (over three, "+2").
 - **Stat tile.** A card holding one figure: a mono small-capitals label,
   the figure at 16 px, one line under it. Used where a screen already
   shows such figures (Prose Profile, Attributions, Publishing).
@@ -861,7 +902,8 @@ the app has nothing for a box, the box is left out.
   *Title card*), its rows are the subprojects, a kind chip shows only in
   a project of more than one kind, and the open subproject's row has the
   violet bar at its left. The card and rows are the same beside every
-  screen.
+  screen. Since J.4 a group's heading (Components, *Group heading*) can
+  stand over its members, in small capitals.
 - The add and move buttons sit at the foot of the chapters list, with the
   daily goal's bar under them when a goal is set (question n). Move up
   and Move down keep their words in the tooltip and as their accessible
@@ -985,6 +1027,23 @@ the right with its details in cards and its actions at the foot.
 
 At 1024 × 600 the inspector is the side that gives way: it becomes a
 card under the preview.
+
+*As built for phase B (B.11, 16 Dec):* the Studio shown is the open
+subproject's. Above both views (Studio and Board) there may be **one
+quiet line** in `text-soft` with its links in `primary-text`, wrapping
+before it is cut: the offer of a video series ("These cards can become a
+video series of their own. Make a video series… · Not now"; where it
+does not fit, only its two links), else "1 linked card is no longer in
+The Fall · Remove the link", else "The Fall shares Night Shift's
+Studio. Give it a Studio of its own…"; an own, empty Studio's line
+names it over the empty state. The status line starts with whose
+Studio it is ("The Fall's Studio: …", "Shared with Night Shift: …")
+where the project has more than one. **Bring in…** is one plain
+button on the second row after More ▾ (in More ▾ where the row is
+narrow), only with more than one subproject. Linked cards follow the
+Studio's own in the strip, under "From The Fall" (see *Linked card*
+under Components); they are not on the Board's grid, whose side panel
+lists them.
 
 **Settings**
 

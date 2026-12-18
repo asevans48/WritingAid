@@ -89,6 +89,10 @@ def test_a_small_model_runs_three_tools_a_round_and_a_repeat_is_not_run_again():
 
 
 def test_a_rounds_results_are_kept_to_the_room():
+    # A chat run earlier on this worker (ChatWorker.run) sets the part size
+    # for the thread; this test is about the default part (J.11's suite run).
+    from src.ai import manuscript_tools
+    manuscript_tools.set_part_chars(manuscript_tools.DEFAULT_PART_CHARS)
     big = _project()
     for c in big.manuscript.chapters:
         c.content = "word " * 3000

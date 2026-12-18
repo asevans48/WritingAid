@@ -543,7 +543,20 @@ class SceneCanvasView(QGraphicsView):
             self.generateSlideDeckRequested)
         card.setZValue(1)
         card.set_note(self._note_for(scene))
+        card.setToolTip(self._tip_for(scene))            # B.7: "" but for a copy
         return card
+
+    def _tip_for(self, scene: Scene) -> str:
+        """A copy's tooltip, ending "Copied from The Storm" (``card_tip``,
+        set by ``bring_in_ui.install``, B.7); "" for every other card."""
+        fn = getattr(self, "card_tip", None)
+        if fn is None:
+            return ""
+        try:
+            line = fn(scene) or ""
+        except Exception:
+            return ""
+        return f"{scene.name or '(unnamed)'}\n\n{line}" if line else ""
 
     def _note_for(self, scene: Scene) -> str:
         """The card's footer note from ``card_note`` (set by
@@ -857,6 +870,7 @@ class SceneCanvasView(QGraphicsView):
             return
         card.update_from_scene(s)
         card.set_note(self._note_for(s))
+        card.setToolTip(self._tip_for(s))                # B.7
         card.setPos(self._cell_to_pixel(s.grid_col, s.grid_row))
         self._refresh_hops()
 

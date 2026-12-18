@@ -1336,6 +1336,718 @@ the dark theme at the next start.
   - **For you:** the closing table at the end of
     [right_context.md](right_context.md); the phase's three gates in
     section 2; seven questions in section 3 (X.14 (a) to (g)).
+- **Round 226** (18 December): **speed measured, and its improvement
+  planned (phase SP).** You said: "can we look for and plan out some
+  speed improvements as well?" No code in the app changed and no test
+  was run. The design, with every figure, is in [speed.md](speed.md);
+  README decision 43.
+  - **How it was measured.** A script kept outside the project built
+    the app's window with no screen, no model and LanguageTool off,
+    in a scratch home folder, on two invented projects: 3 chapters of
+    600 words, and 40 chapters of 5,000 words with 60 people and 80
+    plot events. Nothing of yours was read or written. The large run
+    was made four times and the runs agree within a few per cent.
+    Drawing costs less with no screen, so anything that draws will be
+    somewhat slower in the app than these figures.
+  - **Starting.** The window takes **1.93 to 1.95 seconds** and 477 MB
+    to build. About one second and 248 MB of that is the Studio
+    screen loading the video libraries (`torch`, `diffusers`) to find
+    out which video backend is installed, and then using the built-in
+    one whatever the answer. With that one question not asked: 0.97
+    seconds and 229 MB.
+  - **Opening a chapter.** 317 to 343 ms at 5,000 words, 177 ms at
+    600, the same when going back to one. Every paragraph is checked
+    before the page is shown, and the file that holds the checks'
+    results is read from disk 6 times.
+  - **That file.** It is read and taken apart 154 times (1.2 seconds
+    of work) in the seconds after a large project's first chapter
+    opens, and again each time Revise (100 to 123 ms) and Publish
+    (75 to 77 ms) are shown. In the invented project it is 3.5 MB,
+    because nonsense text raises many flags; yours will be smaller
+    and the waits shorter, but it is read as often.
+  - **After typing stops.** Pauses of 210, 229 and 255 ms in the
+    first second, in a 5,000-word chapter: the editor looks for
+    repeated words across the whole chapter, and works out
+    readability, more than once for the same text.
+  - **Opening a project.** The large one holds the window for 346 to
+    365 ms, about 250 of it building the search's index, which
+    nothing on screen needs yet.
+  - **Plot.** All its cards are built again every time it is shown:
+    169 to 174 ms with 80 events.
+  - **Fast enough, and left alone.** A key typed (7 to 10 ms), saving
+    (12 to 18 ms), reading a project from disk (7 ms), and Studio,
+    Characters, World, Prose Profile and Visuals (under 16 ms each).
+  - **What is planned:** eight pieces, a brief each (318 to 325). A
+    kept measuring script and baseline (SP.1); then one cause a
+    piece (SP.2 to SP.7), each with the figure it has to reach; then
+    a sweep (SP.8) that can be run again after phases E and Z. The
+    targets: the window in 1.1 seconds or less; a chapter open in
+    150 ms or less; no pause over 50 ms after typing; a project into
+    the window in 120 ms or less; Plot, Revise and Publish shown
+    again in 30 ms or less.
+  - **What does not change:** nothing looks, reads or is stored
+    differently; no check is dropped; no piece runs a model. A piece
+    that misses its figure says so and is not ticked.
+  - **Not planned, and why:** building each screen only when it is
+    first shown (about 0.9 seconds more off the start), and keeping
+    one chapter editor instead of making a new one for each chapter.
+    Both cross what phase E is about to redraw. SP (c) in section 3.
+  - **Not measured yet (SP.1 does):** a switch between subprojects, a
+    hybrid project, a 20,000-word chapter, the panel's tabs, Find, an
+    export, and text of ordinary sentences.
+  - **For you:** things to try are in section 1 under "Speed"; one
+    gate in section 2; six questions in section 3 (SP (a) to SP (f)).
+    None blocks the start. The two I would most like your word on:
+    SP (b), whether to build it on the main line before phase E's
+    branch (recommended), and SP (f), whether anything else feels
+    slow to you that these measurements did not look at.
+- **Round 225** (17 December): **articles, op-eds and papers planned
+  (phase Z).** You said: "we need to work in is academic writing and
+  journalism as well. journalism is fairly ripe for AI as it is
+  formulaic but could also include op-eds. These should be worked into
+  the tool with the new look and feel phases". No code changed and no
+  test was run. The design is in
+  [articles_and_papers.md](articles_and_papers.md); README decision 42.
+  - **What I found first,** reading the code (nothing was run).
+    Journalism is a kind already, with sources, links, the claims
+    check, the quote ledger, the Article package and Export Article.
+    It has no shape for a piece (a news story and an op-ed are the
+    same "article"), no length for one piece, no suggested headlines,
+    no pitch, no house style, and an interview's transcript can be
+    brought in only for a podcast or a video. ✍ Write a draft works on
+    an article, and nothing checks what it wrote against what you
+    gave it. For academic writing there is nothing: no references, no
+    citations, no reference list.
+  - **The idea that carries both:** a part gets a **form** under its
+    kind. Journalism: News story, Feature, Explainer, Op-ed. Editorial
+    series: Column, Essay, Op-ed. A form gives the part's outline (as
+    cards in the Planner), its usual length, a line telling a model
+    how that form is written, and what can be counted about it with
+    no model.
+  - **The rule the phase is built round: never made up.** A model
+    drafts an article or a section only from what you put in the
+    part's outline cards, and writes TK where a fact is missing. The
+    app then lists, with no model and with no setting to turn it off,
+    every figure, name, date and quotation in the draft that is not
+    in your cards (a quotation word for word), and every citation
+    that matches no reference. A draft can never add a source. Both
+    are measured on invented text before the new wording is on
+    (Z.5, Z.15), and you get the figures.
+  - **Journalism gains:** the forms; the check above; each form's
+    measures in Lede & Kicker; for an op-ed, "A reader who disagrees"
+    (a model's three strongest objections, as its notes); headlines
+    suggested; a Pitch in the Article package; an interview brought
+    in to a source, to read and pick quotes from; House style (AP or
+    Chicago, the everyday rules only).
+  - **Academic writing,** a sixth kind: a part is a Section, a
+    subproject is a Paper, a source is a Reference. References with
+    their details, from a `.bib` or `.ris` file if you have one;
+    Insert ▾ ▸ Citation…; APA 7, MLA 9, Chicago author-date or IEEE;
+    a reference list; a Paper package (title, authors, abstract,
+    keywords); Export Paper; a Paper look in the Preview.
+  - **In the new frame:** no new tab, screen or row of the list. Each
+    thing goes where phase E's frame already has a place (the table
+    is in the design file). So the phase is built after E.8, on the
+    branch that holds phase E.
+  - **Private stays private.** The sources file is still never put in
+    a prompt. A name or a quote reaches a model only when you put it
+    in a card, where you can see it. An interview is kept in a file
+    of its own beside the project and is never sent or exported.
+  - **Stored:** nothing until you use the thing, and nothing ever for
+    a Novel. One new file beside a project, for interviews (Z.9).
+    Four pieces touch stored data: Z.1, Z.9, Z.11, Z.12.
+  - **Not in the phase, said plainly:** footnotes, figures, tables,
+    equations, LaTeX and PDF, reading PDFs, looking a DOI up on the
+    network, a plagiarism check, a record of what the models wrote.
+    Each is a question in section 3.
+  - **What is planned:** nineteen pieces in four parts, a brief each
+    (299 to 317): the form of a piece (Z.1 to Z.3); Journalism (Z.4
+    to Z.10); Academic writing (Z.11 to Z.16, with Z.11b); in the
+    frame, and the sweep (Z.17, Z.18).
+  - **For you:** things to try are in section 1 under "Articles,
+    op-eds and papers"; four gates in section 2; sixteen questions in
+    section 3 (Z (a) to Z (p)). None blocks the start. The ones I
+    would most like your word on before their pieces: Z (c) the list
+    of forms, Z (j) a record of what the models wrote (it can only
+    report on drafts made after it starts recording), Z (o) the new
+    file for interviews, and Z (p) a model drafting academic text at
+    all.
+- **Round 225, your recommendations taken** (17–18 December), by Opus 5.5, for review. You took every recommendation in section 3 (each now has your answer under it). **Built:** a checkpoint restore reloads every screen (B.2 (a)); an unreadable `studios.json` is told in one box and a missing one once (B.11 (a)); AI fill's reader reads Gemma 4's broken JSON (B.10 (b): its 12 stored replies all read, where 6 failed). **Measured, one at a time, no tests running:** AI fill on the server's critic asked as the app asks it (with the thinking room the app adds, which B.10's run left out): none cut off, 5 facts kept against 2, so **AI fill is now on for a server** (B.10 (a)); Gemma 4 again with the mended reader: 0 kept against 1, so by the rule **AI fill is now off on this computer** (new question B.10 (e)); drafting on the server's fast role once more: further from your voice (2.02 against 1.91), so **drafting stays off** (J.11 (a)). B.1 (h) was already built in B.2; J.14 (b): this round's and the last round's full runs had no worker crash, two of three.
+- **Round 224, B.11 (b) fixed** (17 December), by Opus 5.5, for review, at your word ("please implement the copy"). **Load storyboard** into a Studio, of a board saved from another: each card another Studio still holds comes in as a copy with new ids (B.7's way), noted as copied from its original, tied to no part when its part is another Studio's, and kept in the Studio it was loaded into at the next open; the board's lines and decks follow the new ids; a deck the other Studio already has is left out (the file still has it). The status line says how many came in as copies. A board loaded back into its own Studio, and every project with one Studio, load exactly as before. New `src/data/studio_load.py`; three call lines in `studio_widget.py`. No stored format changes (the copies' notes use B.7's `"copied"`); no Studio folder file is touched.
+- **Round 223, B.11** (16 December): **B.11: the sweep of phase B**, by Opus 5.5, for review. No model; every write on scratch copies of the three projects saved before phase B. **Checked:** each opens, is looked at (the Studio in both views, in every subproject and back), saves and reopens byte for byte, with no `studios.json`; the two Novels saved by the code from before phase B and by this code are the same file for file. Twenty phase B actions, one after another on one copy, each against a comparison of the whole folder: each wrote only what it says, the Studio's folder changed only where a changed copy got its own clip or a last card's clip was deleted, nothing was lost after any step and the safety check passed after each. A project using all of phase B opens in the code from before with every card on its board, and comes back with every card in its Studio. `studios.json` deleted or unreadable loses no card. **Fixed:** B.10's two flaky tests (test-only); the safety check now counts card links, copies, sources and a hidden offer. **Found, not fixed:** Load a storyboard saved from one Studio into another subproject's own Studio and the same cards are in two Studios (question B.11 (b); load a board only where it was saved from until then); two notices for an unreadable `studios.json` (a); an empty `"cards"` after the series' Undo (c). On your two projects the read-only safety check says safe, one Studio each. Documents brought up to date (subproject_studios.md's *As built*, subprojects.md, inventory.md, screens.md, DESIGN.md, multi_window_architecture.md, the app's README). **Gate: part 4** is yours (section 2).
+- **Round 222, B.10** (16 December): **B.10 built: the Studio's background measured, then on**, by Opus 5.5, for review. The box (critic and fast) and Gemma 4, one request at a time, on an invented project (J.11's, with a Video series of six videos adapted from the novel), each request with B.9's block and without. *With / without*, critic, fast, Gemma 4: a card's rewrite kept 5/0, 6/1 and 3/0 planted facts and followed 12/10, 11/9 and 11/10 instructions; the slide agent kept 3/0, 3/0 and 1/0; AI fill kept 4/2, 7/1 and 0/0, but the critic's AI fill replies were cut short twice with the block and once without; actions were a tie on the box (they keep to the card's prose). Nothing held back was shown and nothing from another time crept in. **Now on:** the rewrite, actions and the slide agent for every model; AI fill only for a model on this computer (off on a server by that one cut-off reply). So "From other subprojects: …" now shows on Ask AI to improve, AI: extract from prose and the slide assistant in a project with more than one subproject. A Novel sends what it sent. Stores nothing. **Gate: part 3** is yours (section 2). Questions B.10 (a) to (d).
+- **Round 221, B.9** (16 December): **B.9 built: what the Studio's
+  models read from the plot and the other subprojects**, by Opus 5.5,
+  for review. Fake models only. One block of background for AI fill, a
+  card's rewrite, a card broken into actions and the slide assistant:
+  what the video is Adapted from (in outline), the whole plot with its
+  linked events, and what Reads from ▸ has ticked (J.10's block), fitted
+  after the reply, with no private detail and nothing the spoiler guard
+  holds back. **Every use is off** until B.10 measures it, so every
+  request the Studio sends is byte for byte as before and no screen
+  changed. One thing is live already: Reads from ▸ now also ticks, by
+  default, a subproject whose Studio cards this Studio links, copied, or
+  takes a card's text from ("(cards linked)", "(cards copied)", "(cards'
+  text)"), and the chat, the Critique and the Plot AI read those too
+  (question B.9 (b)). Stores nothing. Nothing blocks B.10.
+- **Round 220, B.8** (16 December): **B.8 built: cards linked**, by
+  Opus 5.5, for review. No model. Bring in…'s box now offers **Link** or
+  Copy (Copy still chosen to start), and with Link a tick "All of its
+  cards, and new ones as they are made". Linked cards are another
+  subproject's, shown read-only at the end of the Studio view's strip
+  under "From …" (dashed, with a chip naming their subproject); they
+  follow their owner (a rename, a new card, a deletion), are never
+  dragged into this Studio's order and are not in its running time.
+  Right-click: Open in …, Copy it here, Remove the link (asked first;
+  deletes nothing). The Board keeps them off its grid; its side panel
+  lists "From … · N cards". A card its owner deleted gives one quiet line,
+  "1 linked card is no longer in … · Remove the link". A deck can use a
+  linked card (▶ Video ▸ Arrange…: ＋ Card…, shown only where a link
+  exists) and renders its owner's clip. Stored: `"card_links"` in
+  `studios.json`. No count rose. Five questions, B.8 (d) to (h). Nothing
+  blocks B.9.
+- **Round 219, B.7** (16 December): **B.7 built: cards brought in as
+  a copy**, by Opus 5.5, for review. No model. In a project with more than
+  one subproject the Studio has one new button, **Bring in…**, after
+  More ▾ (in a narrow Studio view it is under More ▾ instead). Its box:
+  From (the other Studios with cards), the cards under their chapters with
+  picture, name and length, All, Put them under, and Copy. The copies are
+  new cards with new ids that share their original's files; the original
+  is not changed. The status bar says "Copied N cards from …" with Undo
+  until your save; a copy's tooltip ends "Copied from …". A file another
+  card names is never written over: six places that make a card's file
+  at a worked-out name now put the new file beside it. Stored: `"copied"`
+  (and the copies' `"sources"`) in `studios.json`. The hybrid Studios
+  count one more button (13 → 14, recorded). Four questions, B.7 (c) to
+  (f). Nothing blocks B.8.
+- **Round 218, B.6** (16 December): **B.6 built: the offer and its
+  preview**, by Opus 5.5, for review. No model. Where the Studio showing
+  is the shared one and has cards that could move, one quiet line at the
+  top, over both views: "These cards can become a video series of their
+  own. Make a video series… · Not now" (narrow, the sentence goes first).
+  Not now hides it for the project (`"offer": {"hidden": true}` in
+  `studios.json`, the only new thing stored); "Make a video series from
+  these cards…" stays at the end of More ▾ and of the Board's +. The box:
+  the name (offered and checked as ＋ New subproject… does), each
+  subproject with its chapters ticked ("1. Cold Case · 2 cards, 1 deck"),
+  the cards tied to no chapter, what stays where it is, and what will
+  happen, redrawn as you untick; one coloured button, Make the video
+  series. Yes saves the Studio's waiting change, makes the series (B.5),
+  shows it in the list, saves, and says "Made “…”: 3 videos, 5 cards" with
+  Undo and Open it; the subproject you are in stays open. Undo lasts
+  until your next save; refused, it says why in a box. No count rose.
+  Five questions, B.6 (c) to (g). **Part 2 of phase B is ready for its
+  gate** (section 2): on a copy first. Nothing blocks B.7.
+- **Round 217, B.5** (16 December): **B.5 built: a video series from the
+  cards, how it is made**, by Opus 5.5, for review. No screen (the offer
+  and its box are B.6); no model. New `src/data/studio_series.py`: what
+  the shared Studio could give a new video series (each chapter with
+  cards, by subproject in the sidebar's order, and the cards tied to no
+  chapter; a chapter's, a subproject's or the project's own video, and
+  the cards of a subproject already a Video series, listed apart as
+  staying); a plan that changes nothing; the making (a new Video series
+  subproject with its own Studio, an empty video for each ticked
+  chapter, named after it and marked Adapted from it, its cards and
+  decks tied to the video, a note of where each card's text is, the
+  Studio's look), rolled back whole if a step fails; and Undo, refused
+  once a video has a script. No file in `<project>_video_studio` is
+  touched; your chapters are not changed. Three questions, B.5 (d) to
+  (f). Nothing blocks B.6.
+- **Round 216, B.4** (16 December): **B.4 built: a card's text from any
+  subproject**, by Opus 5.5, for review. No model; fake models in the
+  tests. Pull from chapter and AI fill from chapter now list this
+  subproject's parts (as before), then **Adapted from**, then each other
+  subproject under its name, each part in its own words; a project with
+  one subproject sees exactly today's list. Pulling from another
+  subproject's chapter notes it as the card's source (`"sources"` in
+  `studios.json`, the file made only then) and leaves the card where it
+  is; one function, `studio_sources.text_for`, says what a card's text is
+  (its own part's, else the noted one, else its Adapted from source), and
+  the AI director reads through it, so a card under an empty Video still
+  reads its chapter. In the slide and video editors' chapter window
+  another subproject's text is read-only, with "This text is The Storm's."
+  and **Open in The Storm**. A moved part's notes follow it. Two
+  questions, B.4 (b) and (c). Nothing blocks B.5.
+- **Round 215, B.3** (16 December): **B.3 built: Studio second in a
+  series, and a Studio of its own**, by Opus 5.5, for review. No model;
+  nothing new is stored. With a Video series subproject open, the
+  subproject's line reads Write · Studio · Plot · Revise · Publish; with
+  any other kind Studio is last, as before. The tab is moved, not built
+  again, and the screen in front stays in front. A tab order you dragged
+  is left alone, and nothing moves while the Studio is in its own
+  window (it takes its place when it comes back). In an older
+  subproject that shares the first one's Studio, one quiet line at the
+  top of the Studio says so, with **Give it a Studio of its own…**; the
+  box says how many scene cards and decks go with it, how many stay, that
+  no file moves, and how many lines between cards will no longer be
+  drawn. Undo on the status bar puts everything back, and the project
+  file is then byte for byte what it was. An empty Studio of its own
+  says whose it is. The Studio's status line names whose Studio it is
+  ("The Fall's Studio: …", "Shared with …: …"). A project with one
+  subproject shows nothing new. **Gate: part 1** (section 2) can be
+  tried now. Two questions, B.3 (d) and (e).
+- **Round 214, B.2** (16 December): **B.2 built: every reader, the
+  right Studio**, by Opus 5.5, for review. No model; nothing new is
+  stored. The Studio screen now follows the subproject you open: a
+  subproject with a Studio of its own shows only its cards (board,
+  strip and inspector), and two subprojects that share are not
+  reloaded. The chapter you were last working on in the Studio is kept
+  when you open another subproject (it shows "All chapters" there and
+  comes back when you return), and the project is no longer marked
+  changed by a switch. A Studio edit made just before a switch is saved
+  first. A clip or picture that finishes after a switch lands on the
+  card it was asked for. A chapter's ▶ video note is no longer dropped
+  because its card is in another subproject's Studio. Deleting a card
+  deletes a clip file only when no card in any Studio uses it. A
+  chapter moved to another subproject takes its cards with it, and Undo
+  brings them back. A slide or video editor left open across a switch
+  keeps reading the chapters it opened on. **B.1's caution is lifted:**
+  a new subproject and its own Studio can be tried on a real project
+  (after a checkpoint and the safety check). One question, B.2 (a).
+- **Round 213, B.1** (16 December): **B.1 built: a Studio for each
+  subproject, how it is held and stored**, by Opus 5.5, for review. No
+  model; no screen changed. A project's Studio can now be one
+  subproject's: a subproject made from now on has its own, empty
+  Studio; every subproject you have today keeps sharing the one Studio,
+  exactly as before. **Every card still lives in the project file**
+  under the Video Studio, so an older version of the app shows them all
+  and losing the new file loses no work. Which Studio a card is in, when
+  its chapter does not say, and each Studio's own look, go in a new
+  `<project>.studios.json`, written only once a subproject has a Studio
+  of its own (with a second copy in the subproject's folder). Three
+  projects saved by the code from before (`tests/fixtures/before_phase_b/`)
+  open and save byte for byte, with no new file; the older code opens a
+  project with two Studios of their own and shows every card. Nothing in
+  `<project>_video_studio` is read, moved or written. The safety check
+  counts the Studios and proves every card is in exactly one. **Do not
+  make a new subproject in a real project until B.2 is built:** the
+  Studio screen does not follow the open subproject yet. Four questions,
+  B.1 (e) to (h).
+- **Round 212, J.14** (16 December): **J.14: the sweep of phase J**,
+  by Opus 5.5, for review. No model; nothing new is stored. **One
+  finding lost work, and is mended:** World's older text sections
+  (Mythology, History … Power hierarchy, written by older versions of
+  the app), its custom sections and a star outside a star system are not
+  shown on World, and every save, autosave or search refresh emptied
+  them. A test proved it first; now every save keeps what World does not
+  show (question J.13 (d), the recommended way). A Novel saves byte for
+  byte as before. Also mended: Beside's list said "chapters" and the
+  Turn main box "Manuscript" in a podcast or video series; the safety
+  check now counts Reads from; an unused piece of code from before J.1
+  is gone; and the line that shows a model wait no longer hangs a slot
+  on the window as it closes, the likeliest cause of the test worker
+  crash seen in most rounds. **Checked, as you asked in capitals:** your
+  kind of project from before phase J opens, looks and saves as it did
+  (a Novel byte for byte against the older app); a project using every
+  part of phase J opens in the older app with its writing and first plot
+  whole; each phase J action writes only its own file; the style guard
+  covers every new screen. inventory.md, DESIGN.md, subprojects.md (*As
+  built*), the app's README and the AI guide are up to date. **Phase J
+  is built;** its last gate (section 2, part 4) is yours. Three
+  questions, J.14 (a) to (c).
+- **Round 211, J.13** (16 December): **J.13 built: an added project's
+  people and world**, by Opus 5.5, for review. No model. **It writes to
+  the project you add to** (never to the one you add): checkpoint and
+  safety check first, as for J.12. When the project you add has
+  characters or world entries, the preview's button reads **Next**, and
+  a second page, **People and world**, lists each of them with a tick.
+  One with a name you already have shows yours and theirs: **Keep
+  mine** (the default), **Keep both** ("Mara Voss (Harrow Road)") or
+  **Fill in what mine lacks** (only empty fields; it says which), one by
+  one or for all at once. References between entries follow, pictures
+  are copied in, a person's private details come with them (not a linked
+  source), timeline events come connected to the new subprojects (with
+  their own connections where they had them), and Undo takes it back
+  except what you changed since, which it names. Found: World's save
+  empties its older text sections (question J.13 (d), for J.14). 22 new
+  tests; five questions, J.13 (b) to (f).
+- **Round 210, J.12** (16 December): **J.12 built: add a project as a
+  subproject**, by Opus 5.5, for review. No model. **It writes to the
+  project you add to** (never to the one you add): take a writing-only
+  checkpoint and run the safety check on both first. File ▸ **Add a
+  Project as a Subproject…** (or the title card's right-click) reads the
+  other project from a copy, shows a preview (each subproject it would
+  make with its kind, parts, plans, saved drafts, backups and plot; what
+  is not brought; a tick and a name for each; Cancel changes nothing),
+  then copies its writing in as new subprojects, under a group named
+  after it when there is more than one. Ids your project already uses are
+  given new ones in the copy, and every reference inside it follows. Its
+  main plot becomes the first new subproject's own; a novella that
+  shared it brings in the whole of it. Undo (status bar, or the title
+  card's right-click) takes it all away until you save, only if nothing
+  in it has changed. Characters and world come with J.13. 23 new tests;
+  five questions, J.12 (c) to (g).
+- **Round 209, J.11** (16 December): **J.11 built: the other
+  subprojects' block, measured, then on for the chat, the Critique and
+  the Plot AI.** Each use was measured with J.10's block and without it
+  on an invented project of three subprojects ("The Bay Light": a novel,
+  a novella and a podcast), on the box's critic and fast roles and on
+  Gemma 4 on this computer (`scripts/measure_subproject_context.py`;
+  six result files in `tier_runs/2026-12-16-subproject-context-*.json`).
+  With the block / without: the chat answered 12 of 12 questions only
+  another subproject knows on every model (against 0 or 1) and its own
+  questions as well (5 of 6 both ways); the Critique caught 3 of 3
+  planted contradictions on every model (against 0), with no false
+  alarm on the 3 clean chapters once its ask was mended (the first
+  wording raised 2 on the critic); the Plot AI used more of the other
+  subprojects' facts (critic 5 against 2, fast 13 against 6, Gemma 3
+  against 2) and clashed with none. Drafting kept 4 to 6 of their facts
+  (against none) and contradicted none once a line asking it to keep
+  them was added, but drafted a little further from the voice on the
+  fast role (1.23 against 1.19) and on Gemma 4 (3.18 against 3.11), so
+  by A.53's rule it stays off (question J.11 (a)). Built: new
+  `src/ai/subproject_uses.py` (the amount each use reads, the Critique's
+  ask and its "Across subprojects" notes, the Plot AI's place for the
+  block); call lines in `beat_context.py`, `beat_draft.py`,
+  `grader_widget.py`, `report_fit.py`, `main_window.py` and
+  `plot_manager.py`; `subproject_context.ON` set. Nothing read, nothing
+  changes: every prompt with no subproject ticked was captured before
+  the piece and is byte for byte the same. No screen changed.
+  16 new tests.
+- **Round 208, J.10** (16 December): **J.10 built: what a model reads
+  from the other subprojects**, by Opus 5.5, for review. No model was
+  run. It writes `"reads"` beside the project only when you change a
+  tick so it differs from what it starts with.
+  - **Reads from ▸** on a subproject's right-click (only with more than
+    one subproject): every other subproject with a tick. The ones it
+    brings a plot in from say "(linked)", the ones a part of it is
+    adapted from "(adapted from)", and start ticked; any other is a tick
+    away. A tick says so on the status bar, with **Undo**.
+  - **What the model is given:** one block, "From other subprojects of
+    this project (background: …)": each ticked subproject's name and
+    kind, its plot in outline (without what you already bring in, which
+    comes with your own plot), the summaries the app already keeps for
+    its parts (the story so far, else the book check's digest, else the
+    plan), and the project's timeline events connected to either, once,
+    by date. Nothing is summarised for it. Shorter for a model on this
+    computer. When there is not room, whole subprojects are left out
+    from the end, never a sentence cut. No private detail is in it, and
+    a part that comes out later than the one you are on is held back.
+  - **The chat is the first to use it:** after your project's own
+    material, and the chat's searches can now find a passage of a
+    ticked subproject, named "The Fall › …". The Preview's RAG tab
+    lists "From other subprojects" with each one's size. Drafting, the
+    critique and the Plot AI wait for J.11's figures.
+  - **Unchanged:** every chat prompt of a project that reads nothing is
+    byte for byte what it was (a test compares nine saved prompts).
+  - **For you:** the J.10 things to try in section 1; the commit line;
+    questions J.10 (c) to (f) at the end of section 3 ((a) and (b) were
+    already there).
+- **Round 207, J.9** (16 December): **J.9 built: Beside, read-only**,
+  by Opus 5.5, for review. It stores nothing and writes nothing.
+  - **The window:** "Beside: The Fall ▸ 1. Low Tide". At the top, which
+    subproject and what to show (Plot, then each part, in that
+    subproject's own words); **Open in The Fall** at the right, to go
+    there and change it. A part is its text on the page, read only (you
+    can select and copy), in your editor's face, the column 720 px at
+    most; **Plan** above it opens the outline and beats (never your
+    notes). A plot is an outline: summary, events by act with their
+    outcomes, subplots, promises, then "From …" for what it brings in.
+  - **Current:** redrawn when you click into it, when you save, switch
+    subprojects or change the list; the chapter you are writing shows
+    your unsaved words. A part or subproject that has gone is said in a
+    sentence; the window stays.
+  - **Ways in** (only with more than one subproject): a part's
+    right-click ▸ **Show beside**; a subproject's ▸ **Show its plot
+    beside**; a linked plot card's **Show beside** (greyed since J.7,
+    now live). **Changed:** right-clicking a part of *another*
+    subproject now shows a short menu first (Show beside · Open it and
+    show every entry…); the second gives the old menu, every entry as
+    before. Question J.9 (c).
+  - **Where:** beside the main window when the screen has room at its
+    right, over it otherwise; its size and screen are remembered; Esc
+    closes it; it closes when you open another project.
+  - **For you:** the J.9 things to try in section 1; the commit line;
+    questions J.9 (c) and (d) at the end of section 3. The part 2 gate
+    in section 2 is still yours.
+- **Round 206, J.8** (16 December): **J.8 built: the project's
+  timeline ties the subprojects together**, by Opus 5.5, for review.
+  Stores `"timeline"` in `<project>.subprojects.json`, only once you
+  make a connection; nothing is added inside the World's data.
+  - **World ▸ History & Timeline:** an event's box has **Appears in:**
+    (under Location) with its connections as chips and **Change… ▾**: a
+    scrolling list of every subproject (tick the whole of it) with its
+    plot events and subplots under it. Kept when you press Save.
+  - **The list** shows a chip per subproject on each connected event
+    (past three, "+2"); with more than one subproject the filter row has
+    **Subproject: All ▾**, and the drawn timeline follows it. Removing a
+    connected event says "Connected to 3 plot events in 2 subprojects.
+    They are not deleted."
+  - **Plot:** a plot event's box and a subplot's have **On the
+    project's timeline:** the connected events as links (each saves the
+    box and goes to the event in World), **Connect… ▾** (the timeline's
+    events by date) and **Add to the project's timeline** (made on Save
+    from the title, description, outcome and characters, no date; the
+    status bar says so, with Undo, which keeps it if you have changed it
+    since).
+  - **For J.10:** `timeline_links.for_model(project, scope)` gives a
+    subproject's connected events in date order, key figures by name
+    only.
+  - **Also changed:** the plot event's box can now be as short as 360
+    (was 500), so it fits a 1024 × 600 screen at 150%; its form already
+    scrolled.
+  - **For you:** the J.8 things to try in section 1; the commit line; the
+    part 2 gate in section 2 (J.5 to J.8 are now all built); questions
+    J.8 (d) and (e) at the end of section 3.
+- **Round 205, J.7** (16 December): **J.7 built: linked plots**, by
+  Opus 5.5, for review. Stores `"plot_links"` in
+  `<project>.subprojects.json`, only once you make a link; the project
+  file and the plots file are never written by one.
+  - **Bring in ▸** on Plot, beside "+ Add Event", in a project with more
+    than one subproject and only while the open one has a plot of its
+    own. Pick a subproject; a box offers **The whole plot** or **Chosen
+    parts** (its events by act, subplots and promises, each ticked; a
+    Find box past twenty), says the items stay theirs, and has one
+    coloured **Bring in**. Cancel changes nothing.
+  - **Linked items** sit after your own, in a folding group per owner,
+    "From The Fall · 3", each on the screen's own card, read only, with
+    a chip naming its owner, **Open in The Fall** (goes there with it
+    chosen), **Show beside** (greyed until J.9; live since round 207) and **Remove the link**
+    (Undo on the status bar). They are read from the owner each time,
+    so they change when the owner's change. On the pyramid they are
+    drawn grey. An item the owner deleted: "1 linked event is no longer
+    in The Fall · Remove the link".
+  - **Every reader sees the whole plot:** readiness (a chapter's
+    subplot note can name a linked subplot), the Critique's plot report
+    and the chat's plot mode and Plot AI (each linked item marked "(from
+    The Fall)"). A project with no links sends exactly what it sent.
+  - **Give it a plot of its own…** now brings in the whole of the plot
+    it shared, so nothing it showed goes missing; its sentence says so
+    and its Undo takes the link away too.
+  - **Dropping a subproject** others bring in from: the drop box says
+    "Night Shift brings in 4 items from this plot."; the links are kept
+    and drawn "The Fall is no longer here".
+  - **Not done:** themes and tensions are not linked (events, subplots
+    and promises are); the date timeline and Visuals' plot beats show
+    your own events only; the search's index holds no linked items
+    (J.10's part).
+  - **For you:** the J.7 things to try in section 1; the commit line;
+    questions J.7 (d) to (f) at the end of section 3.
+- **Round 204, J.6** (15 December): **J.6 built: a plot for each
+  subproject, on screen and for every reader**, by Opus 5.5, for review.
+  Nothing stored is new.
+  - **Plot follows the open subproject.** Switch from anywhere (the
+    list beside Revise too): Plot shows that subproject's plot. What you
+    typed on Plot goes into the plot it was typed in, never into the one
+    you switch to; a Plot screen you did not change is not read back.
+    Two subprojects sharing one plot: Plot is not reloaded.
+  - **One line under Plot's heading** says whose plot it is, only in a
+    project with more than one subproject: "The Fall shares Night
+    Shift's plot. Give it a plot of its own…", or "The Fall's own plot.
+    Share Night Shift's again…". Each asks first and has Undo on the
+    status bar; nothing is deleted either way.
+  - **A late answer lands where it was asked.** A chat reply or a Plot
+    AI card that adds or changes plot items goes into the plot of the
+    subproject open when you asked, and the status bar says "Added to
+    …'s plot." If that subproject was dropped meanwhile, a box offers
+    Add to the open plot · Discard; with no answer nothing is added.
+  - **Checks of another subproject read its own plot:** readiness and
+    the book check, the Critique (its plot report too), the true-story
+    timeline check and a package's tags. Visuals' "+ Lookup plot beat…"
+    now follows a switch.
+  - **A new subproject in a real project** is now safe to try (on a copy
+    first, with the safety check).
+  - **Not done:** the search's index still holds only the open
+    subproject's plot items (J.10's part); linked plots are J.7's.
+  - **For you:** the J.6 things to try in section 1; the commit line;
+    questions J.6 (a) to (c) in section 3.
+- **Round 203, later again: the plan made ready for building.** You
+  said: "lets get the plan ready for opus 5.5". I read each brief as a
+  session that has only the brief would, and checked it against the
+  code. No code changed and no test was run.
+  - **Checked:** every file, function, constant and test the fifteen
+    briefs name is in the code today (about seventy names; none
+    missing).
+  - **Line numbers taken out** of five briefs (E.2, E.3, E.4, E.9,
+    E.10). Phase J will move those lines before the branch is made;
+    each now names the function and the thing to search for.
+  - **Two pieces split,** because each was two jobs for one session.
+    **E.4b Empty sections shut** (brief 297) was step 4 of E.4.
+    **E.7b The preview follows the typing** (brief 298) was the timer,
+    the cursor's paragraph and the cost in E.7. There are now fifteen
+    pieces. Between E.7 and E.7b the preview shows the open part but
+    does not follow typing; the part 3 gate waits for E.7b.
+  - **Found while splitting:** whether a Companion section is open or
+    shut is kept in `companion_state.json` beside the project, not in
+    the app's settings. Shutting an empty section "by itself" the
+    plain way would have written that file every time a project was
+    looked at. E.4b now shows a section shut without saving it, has a
+    test that the file is byte for byte unchanged, and leaves a
+    section you have opened or shut as you left it.
+  - **E.1 made exact.** Each line of the capability list now carries
+    how a program finds the thing (a tab's key, a widget's name, a
+    menu entry's path) wherever it is drawn, and E.1's script gives
+    one check that every later piece and the sweep use. The brief
+    names the tests to copy for building the main window.
+  - **For you:** the try-lists in section 1 have E.4b and E.7b; two
+    small questions are at the end of section 3 (E (r), E (s)). Still
+    yours before "Do E.1": the branch's name (E (g)), and a yes or no
+    to Find anything (E (c)).
+- **Round 203, later the same day: no Classic view.** You read the
+  plan and said: "as this will be a new feature branch we will build
+  it. look at the new pieces, make suggestions and move on. we don't
+  need a classic view". The plan was changed to one layout. No code
+  changed and no test was run.
+  - **What changed in the plan:** the switch between two layouts is
+    gone, and so is the piece that made the new one the default.
+    There are thirteen pieces (E.1 to E.12, with E.2b).
+  - **What stands in for a second layout:** the branch itself (the
+    main line keeps today's layout until you merge); E.1, which now
+    writes down everything you can do today from the running app
+    before anything changes; and the rule that what a piece stops
+    drawing stays built and hidden, and comes back if the new drawing
+    cannot be built, until E.12 takes it out after the last gate.
+  - **My suggestions on reading the pieces again, each now in the
+    briefs:**
+    1. The list piece was two jobs. It is split: E.2 puts the list
+       beside every screen and lets it close to a strip, with the tabs
+       still there; E.2b then makes the screens rows and stops drawing
+       the tabs. The second is the tricky one and is smaller for it.
+    2. The app says where things went, once, the first time it opens
+       with the new frame.
+    3. A test that pinned the old drawing may now change, so each
+       piece lists every test it changed and what it proves instead,
+       and the sweep checks the list.
+    4. Every piece leaves the app whole, so you can use the branch
+       between any two pieces.
+    5. The preview's first piece (E.6) needs no other piece. Say "Do
+       E.6" early if you want the preview before the rest.
+    6. Find anything matters more with no old layout to go back to. It
+       still waits for your yes (E (c)).
+  - **One thing goes:** dragging the subproject's tabs into another
+    order. It was never stored, so it only lasted until the app
+    closed (E (p)).
+  - Seventeen questions are in section 3 under phase E. One needs
+    your answer before its piece: E (c), Find anything (E.10).
+- **Round 203** (15 December): **a new frame planned (phase E): one
+  list, one page, one panel.** No code changed and no test was run.
+  You asked to "further simplify the UI … Most writing tools are much
+  simpler", said "Something like vellum is extremely simple. I also
+  like the preview view", and then: "this will all be post J in its
+  own feature branch as it is tricky. we still need all the features
+  and views but a simpler and easily understandable UI with an easy
+  learning curve". The design is in
+  [simple_layout.md](simple_layout.md) and README decision 41. (The
+  first plan kept today's layout as a second one; see the bullet
+  above.)
+  - **What I looked at first:** the main screens drawn with the harness
+    in Nocturne. On Write, 26 tabs in five groups are within reach (4
+    on the project's line, 5 on the subproject's, 5 on the ribbon, 4 on
+    the side panel, 5 in Planner, 3 in Companion), and B, I, U go away
+    when you turn to Review. Nothing on screen shows what a finished
+    page will look like.
+  - **What is planned,** in four parts, with a brief each (284 to
+    296):
+    1. The frame: today written down; the list beside every screen;
+       the screens as rows of the list, with no tabs above them; one
+       line of tools on Write.
+    2. The panel: the Companion inside Feedback; the chat's head with
+       three buttons and More ▾.
+    3. The preview: a new first tab on the panel showing the open part
+       as its export will look (Manuscript page, E-book, Printed page;
+       then each other kind's own forms).
+    4. Fewer standing words; Find anything (only if you say yes); the
+       sweep; and, when you say so, the old drawing taken out.
+    Write would go from 26 tabs to 9.
+  - **Nothing is stored in a project.** Six new keys in the app's own
+    settings; no model; no box.
+  - **When:** after J.14, on a branch you make. A session checks the
+    branch before it does anything and never changes git state. Rounds
+    on the branch are headed "Round E-1", "Round E-2", so they cannot
+    collide with rounds on the main line.
+  - **Not planned, each a question in section 3:** the main toolbar;
+    Revise opening on its verdict; Focus, the page alone; Vellum's
+    book styles chosen from pictures.
+  - **Found on the way:** the harness run in Nocturne ended "problems
+    found" for one known thing, 📌 Remember 76 px wide for a 91 px
+    label in the chat at 150% (first written down in J.4b's Outcome).
+    E.5 folds that button into More ▾, which ends it.
+- **Round 202, J.5** (15 December): **J.5 built: a plot for each
+  subproject, how it is held and stored**, by Opus 5.5, for review.
+  Nothing on screen changed; J.6 puts it there.
+  - **In memory**, Plot's data is now the open subproject's plot, as the
+    chapters already are. **On disk** the project file still holds the
+    first subproject's plot under `story_planning`, whatever is open, so
+    an older version of the app opens it as before.
+  - **A subproject you already have shares the first plot**, exactly as
+    today: no new file, and the project file is byte for byte what the
+    code from before phase J writes for the same edit (tested).
+  - **A subproject made from now on has its own, empty plot.** Own plots
+    are kept in a new file beside the project, `<project>.plots.json`,
+    written only once a subproject has one, and copied into the
+    subproject's own `subproject.json`. If the plots file cannot be
+    read, it is set aside, those copies are used and you are told which.
+  - **Until J.6, make no new subproject in a real project:** Plot does
+    not yet follow a switch.
+  - The safety check reads the new file ("1 plot(s) of their own").
+  - **For you:** the first thing to try under J.5 in section 1; the
+    commit line; questions J.5 (c) and (d) in section 3.
+- **Round 201, X.7b** (15 December): **an embedding model is
+  installed and chosen as a local model is**, by Opus 5.5, for review.
+  - **X.7's measure first**, alone, with your `bge-small-en-v1.5`: the
+    search scored 0.802 with words alone and **0.700 with meaning
+    added**, so the gate fails. The chat fell from 0.799 to 0.671 and
+    Strengthen from 0.398 to 0.064; World word (0.706 to 0.786) and a
+    beat (0.852 to 0.931) rose. So Search by meaning stays Off unless
+    you choose it, and the line under its row says what was found.
+    Embedding the test project took 13.2 s; a question takes 10 ms.
+  - **Settings ▸ Models:** a card for each embedding model, marked ≈,
+    at the end of the list: yours is there without being added, with
+    **Use for search**. When none is on the computer, one card offers
+    `bge-small-en-v1.5` (about 128 MB) to download. **Add a model…**
+    has the tick **For Search by meaning (an embedding model)**, which
+    sets itself for a known one.
+  - **Settings ▸ Task Routing** (and the launcher's Per-Task Models):
+    **Search by meaning** is always shown, Off until you choose.
+  - **The Local Models Hub:** an embedding model is listed as 🔎 Search
+    by meaning, with Download; Load is off; ▶ Run is its Test (on your
+    model: 384 numbers a text, the two sentences meaning the same at
+    0.74 against 0.38 for the third); Delete removes its files after
+    asking.
+  - **Only the files the app reads are downloaded**, and an embedding
+    model is never offered for writing anywhere.
+  - **One thing differs from the brief:** "Search by meaning" starts
+    the card's line rather than being a chip, so the card fits at 150%
+    (question X.7b (i)).
+  - **Counts:** the launcher's Settings has one more button (the
+    Download card), as decision 40 agreed.
+  - **For you:** the things to try under X.7 and X.7b in section 1; the
+    commit line; question X.7b (i) in section 3.
+- **Round 200** (15 December): **an embedding model installed and
+  chosen as a local model is, planned (X.7b).** No code changed and no
+  test was run. You downloaded `BAAI/bge-small-en-v1.5` in Terminal and
+  asked: "same as with local models we should allow it to be chosen and
+  installed via settings and local models."
+  - **Where things are today:** the model is on this computer (392 MB)
+    and the app's search by meaning can see it. Nothing on screen shows
+    it yet: the **Search by meaning** row is still hidden and no list
+    of models holds it. So the app is as it was, and the search is
+    still by words.
+  - **What is planned:** one piece, X.7b (brief 283).
+    - Settings ▸ Models: a card for an embedding model, with
+      **Download** when it is not here and **Use for search** when it
+      is; a tick for one in **Add a model…**.
+    - Settings ▸ Task Routing: **Search by meaning** always shown, Off
+      until you choose, with a line saying what the measure found.
+    - The Local Models Hub: Add, Download and Test for one.
+    - Only the files the app reads are downloaded: about 130 MB for
+      this model, where the whole repository you fetched is 392 MB.
+  - **It first finishes X.7:** the measure X.7 could not run, now with
+    your model, alone, on the invented test set. The row is shown
+    whatever the measure finds, because you asked for it; the line
+    under it says what was found.
+  - **What does not change:** Search by meaning is Off until you choose
+    it; an embedding model is never offered for writing; nothing goes
+    online; no project is touched.
+  - **One thing found while planning:** the app's loader would run
+    three well-known embedding models (nomic, Qwen3-Embedding,
+    EmbeddingGemma) wrongly, with no error, and the search would just
+    get worse. The piece checks a model's files first and says "Cannot
+    be used yet" with the reason. Yours is not one of them.
+  - **For you:** to build it, tell an Opus session "Do X.7b". Eight
+    questions in section 3 (X.7b (a) to (h)), each built the
+    recommended way. Your two answers are under X.7 (a) and (b), and in
+    README decision 40.
 - **Round 198, T.6** (13 and 14 December): **T.6 built: voice as a
   goal**, by Opus 5.5. **It did not pass, so the settings you get are
   unchanged**: no new entry, and with *Tune the model's settings from my
@@ -2456,7 +3168,7 @@ the dark theme at the next start.
     after its name ("The ledger — rising") until the plan is next
     edited. That is how those cards have always been drawn.
 
-Tests: 8,455 after round 199, X.14 (365 new in test_phase_x.py; no older test changed). Checked 14 Dec on 4 workers, no model running: 8,454 passed, 120 skipped and 1 failed in 14 min 14 s. The failure was a worker crash (gw2) in test_review_cards.py's test_every_review_entry_has_its_answer; its file passed alone (35). The run before it crashed the same way in test_sources_list.py's test_link_follows_edits_and_goes_quietly_when_its_words_are_deleted (alone, 19 passed). That run also failed 28 of X.14's own tests, which measured without the project open; that is mended. So the A.53 (e) crash moves between heavy window tests rather than staying with one. The harness at the four sizes (Light, 517 screens, 2,028 images): RESULT: no problems, no count above its baseline. fits_baseline.json is still empty; the search's score is 0.802. Before: 8,090 after round 198, T.6 (15 new in test_sampling_voice.py; no older test changed). Checked 14 Dec on 4 workers, after every model run was over: 8,089 passed, 120 skipped and 1 failed in 18 min 58 s. The failure was a crash: test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel had its worker stop, the same test as in rounds 186, 196 and 197; its file passed alone (23). Nothing this piece changed is on that screen. The harness at the four sizes (Light, 517 screens, 2,028 images): RESULT: no problems, no count above its baseline; T.6's two screens (interview_question, look_over_interview) are drawn, not counted. The sweep and the search were not touched (fits_baseline.json unchanged). Before: 8,075 after round 197, T.4 (25 new in test_sampling_seq.py; no older test changed). Checked 13 Dec on 4 workers, after every model run was over: 8,074 passed, 120 skipped and 1 failed in 22 min 17 s. The failure was test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel, the same test as in rounds 186 and 196 (only the summary line was kept, so whether its worker crashed again is not known); its file passed alone (23). Nothing this piece changed is on that screen. No screen changed, so the harness was not run. Before: 8,050 after round 196, T.5 (39 new in test_sampling_controller.py; test_sampling_offline.py's gate-reader test now allows the controller and model_setup and checks that neither imports offline or env; conftest.py now resets the controller before and after each test). Checked 13 Dec on 4 workers: 8,049 passed, 120 skipped and 1 failed in 22 min 38 s. The failure was a crash: test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel had its worker stop (the kind of crash in A.53 (e), the same test as in round 186); its file passed alone (23). Nothing this piece changed is on that screen. The harness at the four sizes (Light, 515 screens): RESULT: no problems, no count above its baseline; T.5's three screens (tuned_server_row, tuned_server_off, tuned_models_row) in both themes: no problems. The sweep and the search were not touched (fits_baseline.json unchanged). Before: 8,011 after round 195, T.3 (24 new in test_sampling_offline.py, 10 of them skipped when Gymnasium or scikit-learn is missing; T.2b's size test changed for features version 2). Checked 13 Dec on 4 workers, after every model run was over: all 8,011 passed, 120 skipped, with no crash, in 14 min 2 s. No screen changed, so the harness was not run. Before: 7,987 after round 194, T.2b (26 new in test_sampling_posterior.py, 3 of them skipped when Gymnasium is missing; no older test changed). Checked 12 Dec on 4 workers: all 7,987 passed, 120 skipped, with no crash, in 13 min 10 s (the count rose by 24, not 26, against round 193's figure: other work in the tree between the two runs). No screen changed, so the harness was not run. Before: 7,963 after round 193, T.2 (38 new in test_sampling_env.py, 17 of them skipped when Gymnasium is missing; no older test changed). Checked 12 Dec on 4 workers: all 7,963 passed, 120 skipped, with no crash, in 20 min 30 s. No screen changed, so the harness was not run. Before: 7,925 after round 192, T.1c (31 new in test_look_over.py; no older test changed). Checked 12 Dec on 4 workers: all 7,925 passed, 120 skipped, with no crash, in 19 min 4 s. The harness at the four sizes (Light, 512 screens): RESULT: no problems, no count above its baseline; T.1c's two screens (look_over, look_over_link) in both themes: Light no problems, Nocturne only the chat panel's “📌 Remember” at 150%, there before this piece. Before: 7,894 after round 191, T.1b (33 new in test_reply_feedback.py; no older test changed; conftest.py now keeps T.1b's two ticks in a throwaway store (off) and the question's state in a scratch file, a fresh session per test). Checked 12 Dec on 4 workers: all 7,894 passed, 120 skipped, with no crash, in 21 min 38 s. The harness at the four sizes (Light, 510 screens): RESULT: no problems, no count above its baseline (Settings still 15 buttons); T.1b's three screens in both themes: Light no problems, Nocturne only the chat panel's “📌 Remember” at 150%, there before this piece. Before: 7,861 after round 190, T.1 (37 new in test_sampling_gauges.py; no older test changed; conftest.py now sends the sampling log to a scratch file and keeps it off for every test). Checked 12 Dec on 4 workers: all 7,861 passed, 120 skipped, with no crash, in 12 min 8 s. The harness at the four sizes: RESULT: no problems, no count above its baseline. Before: 7,824 after round 189, X.13b (37 new: 11 in test_voice_fit.py, 26 in test_voice_block.py; test_x13_prompts.py compares X.13's changes with X.13b's switches off; 120 skipped. The full suite ran once on 4 workers in 13 minutes: 7,824 passed, none failed. While working, three UI tests failed once each in parallel runs of a subset and passed alone: test_character_analysis.py's section and arc-link tests and test_passage_capture.py's collection-off test; one cause was found and mended (character_analysis._scan's cache was not keyed by the names), the others not explained). Before: 7,790 after round 188, X.13 (269 new in test_x13_prompts.py; nine older test files follow the change on purpose: tests/fits/tasks.py's small marks for three chat modes and the Plot tab, tests/fits/sweep.py reads a refused request's marks under 8,192, test_chat_fitted.py, test_critique_fitted.py, test_prompt_bank.py, test_every_request_fits.py, test_server_prompts.py, test_request_budget.py and test_drafting_fitted.py, each old assertion kept with its switch off or listed as changed; 117 skipped. The full suite ran once on 4 workers in 19 minutes: 7,786 passed and 4 failed, those four being the last two files, mended and passing since. Earlier, test_one_look.py's one-coloured-button test failed once in a parallel run of a subset and passed alone twice and in the full suite: not explained).
+Tests: 9,059 after round 225, your recommendations (4 new in test_ai_fill_reading.py, 1 in test_studio_follow.py; test_studio_context.py's two tests of the table now set AI fill's entry for the test; test_phase_b_sweep.py's notice test now expects one box). Checked 18 Dec on 4 workers, after every model run was over: 8,939 passed, 120 skipped and none failed in 45 min 59 s; no worker crashed. No screen changed beyond a notice's words, so the harness was not run again. Before: Tests: 9,054 after round 224, B.11 (b) fixed (6 new in test_studio_load.py, 1 in test_phase_b_sweep.py). Checked 17 Dec on 4 workers, no model running: 8,934 passed, 120 skipped and none failed in 1 h 9 min 56 s. No screen changed beyond the status line's words, so the harness was not run again. Before: Tests: 9,047 after round 223, B.11 (11 new in test_phase_b_sweep.py; two tests of test_phase_j_sweep.py mended, test-only: B.10's two flaky ones). Checked 16 Dec on 4 workers, no model running: 8,927 passed, 120 skipped and none failed in 49 min 15 s. The harness: the brief's Studio screens (both orders of tabs, the offer, an own Studio, a sharing one, a linked group, the three boxes, the grouped picker; three new screens) with video_studio, main_tabs and write, then the four kinds' Studios, vs_chapter_deck and vs_text_picker, at the four sizes in both themes: RESULT: no problems; no count rose. Before: Tests: 9,036 after round 222, B.10 (6 new in test_studio_context.py; three of B.9's tests there now start from every use off, since B.10 turned uses on). Checked 16 Dec on 4 workers, after every model run was over: 8,915 passed, 120 skipped and 1 failed in 54 min 50 s. The failure was test_phase_j_sweep.py's test_a_project_from_before_opens_looks_and_saves_as_it_did[novel_plain]: a readiness file's temporary copy (`.Harbour Light.readiness.json.….tmp`, written in the background) was in the folder at the moment the test listed it; a Novel, nothing B.10 touches; it passed when the file ran alone. Run alone, that file has another test fail: test_the_model_wait_line_lets_go_of_a_window_without_a_slot_on_it (a window's destroyed signal still has one receiver), the same with every Studio use off, so not this piece's; it passes alone and passed in the full suite. The harness: video_studio, vs_scene_editor, vs_ai_scenes, vs_slide_editor, hybrid_reads_from, hybrid_studio_own and hybrid_linked_strip at the four sizes in both themes, RESULT: no problems; no count rose. fits_baseline.json unchanged; the search's code not touched. Before: Tests: 9,030 after round 221, B.9 (15 new in test_studio_context.py, with tests/b9_prompts.py and tests/data/b9_studio_before.json; one line of test_prompt_size_by_model.py: the new caller, as it asks). Checked 16 Dec on 4 workers, no model running: 8,910 passed, 120 skipped and none failed in 55 min 17 s. The harness: video_studio, vs_scene_editor, vs_ai_scenes, vs_slide_editor, hybrid_reads_from, hybrid_studio_own and hybrid_linked_strip at the four sizes in both themes, RESULT: no problems (no screen changed). fits_baseline.json unchanged; the search's code not touched. Before: Tests: 9,015 after round 220, B.8 (34 new: 17 in test_studio_links.py, 17 in test_linked_cards_ui.py; no older test changed; no count rose). Checked 16 Dec on 4 workers, no model running: 8,895 passed, 120 skipped and none failed in 64 min 12 s. The harness: hybrid_linked_strip, hybrid_linked_board, hybrid_link_box (new), hybrid_bring_in_box, video_studio, hybrid_studio_own, hybrid_studio_shares, studio_offer, studio_offer_board and vs_chapter_deck at the four sizes in both themes, RESULT: no problems. Before: Tests: 8,981 after round 219, B.7 (40 new: 18 in test_studio_cards.py, 22 in test_bring_in_ui.py; no older test changed; screens_baseline.json: four hybrid video_studio entries 13 → 14 buttons, agreed by decision 39). Checked 16 Dec on 4 workers, no model running: 8,860 passed, 120 skipped and none failed in 50 min 24 s (one test of the piece added after that run; the piece's 40 pass). The harness: hybrid_bring_in_box (new), hybrid_studio_own, hybrid_studio_shares, hybrid_tabs_series, video_studio, studio_offer, studio_offer_board, studio_offer_box and main_tabs at the four sizes in both themes, RESULT: no problems. Before: Tests: 8,941 after round 218, B.6 (19 new in test_studio_series_ui.py; two older tests changed on purpose: test_studio_own_ui.py's line test clicks Not now first, since the offer now takes the line; test_kind_sweep.py's recorded-kinds test names the new "novel_offer" entry). Checked 16 Dec on 4 workers, no model running: 8,820 passed, 120 skipped and 1 failed in 51 min 21 s; the failure was test_kind_sweep.py not yet naming "novel_offer", mended, and that file then passed alone (27 of 27); the full suite was not run again. The harness: studio_offer, studio_offer_board, studio_offer_box (new), video_studio, hybrid_studio_shares, hybrid_studio_own and hybrid_tabs_series at the four sizes in both themes, RESULT: no problems; no count rose. Before: Tests: 8,802 after round 217, B.5 (28 new in test_studio_series.py; no older test changed). Checked 16 Dec on 4 workers, no model running: 8,802 passed, 120 skipped and none failed in 44 min 2 s. The harness: video_studio at the four sizes, RESULT: no problems (no screen changed). Before: Tests: 8,774 after round 216, B.4 (22 new: 13 in test_studio_sources.py, 9 in test_part_choices.py; no older test changed). Checked 16 Dec on 4 workers, no model running: 8,774 passed, 120 skipped and none failed in 44 min 31 s. The harness: hybrid_pull_grouped (new), vs_text_picker, video_studio, hybrid_studio_own, hybrid_studio_shares and write at the four sizes in both themes, RESULT: no problems (the first run found the picker's sentences in a Novel's words with a video series open; mended). Before: Tests: 8,752 after round 215, B.3 (25 new: 12 in test_studio_place.py, 13 in test_studio_own_ui.py; one older test changed on purpose: test_subproject_switch.py's "builds nothing" test compares the same pages, not their order, since in a Video series the Studio's tab now moves second). Checked 16 Dec on 4 workers, no model running: 8,752 passed, 120 skipped and none failed in 50 min 30 s. The harness: four new hybrid screens (hybrid_tabs_series, hybrid_tabs_novel, hybrid_studio_shares, hybrid_studio_own), video_studio, main_tabs, write and four hybrid screens at the four sizes in both themes, RESULT: no problems; no count rose. Before: Tests: 8,727 after round 214, B.2 (18 new: 12 in test_studio_follow.py, 6 in test_subproject_studios.py; two older test files changed on purpose: test_chapter_move_studio.py reads every card of every Studio, since a card now follows its chapter into an own Studio at once; test_phase_j_sweep.py compares chapter backups by their text, which mends B.1 (h)). Checked 16 Dec on 4 workers, no model running: 8,727 passed, 120 skipped and none failed in 51 min 27 s. The harness: video_studio, write and three hybrid screens at the four sizes in both themes, RESULT: no problems. Before: Tests: 8,709 after round 213, B.1 (31 new in test_subproject_studios.py, with the fixtures in tests/fixtures/before_phase_b/; two older tests changed on purpose: test_chapter_move_studio.py reads the project file's merge after a reopen, test_project_add.py leaves studios.json out of its other-files comparison beside plots.json). Checked 16 Dec on 4 workers, no model running: 8,708 passed, 120 skipped and 1 failed in 47 min 34 s; the failure, test_phase_j_sweep.py's byte-for-byte test against the older code, passed alone twice (a chapter backup's name holds the second of its save, and the two saves fell in different seconds; question B.1 (h)). The harness: video_studio, write and three hybrid screens at the four sizes in both themes, RESULT: no problems. Before: Tests: 8,678 after round 212, J.14 (22 new in test_phase_j_sweep.py, with tests/folder_compare.py; no older test changed). Checked 16 Dec on 4 workers, no model running: 8,678 passed, 120 skipped, none failed, in 49 min 11 s (the first run, before the model-wait change, had the gw2 worker crash in test_review_cards.py, whose trace led to that change; its file passed alone, 35). The harness for every screen at the four sizes in both themes: Light RESULT: no problems; Nocturne only the nine narrow chat-head buttons known since round 174 (📌 Keep, 📌 Remember; E.5's), none on a phase J screen, no count above its baseline. Before: Tests: 8,656 after round 211, J.13 (22 new in test_project_add_world.py; one line of test_project_add.py changed: the first page's people line in place of J.12's "not brought" line). Checked 16 Dec on 4 workers, no model running: 8,655 passed, 120 skipped and 1 failed in 27 min 2 s. The one was a worker crash (gw2, a segmentation fault in src/ui/model_wait_notice.py's gone, from test_review_cards.py's _window fixture, test_every_review_entry_has_its_answer), not this piece's: the file passed alone (35), and after this piece's two files in one process (80 passed). The harness for hybrid_add_project, hybrid_add_people (new), write, hybrid_groups and hybrid_write_novel at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline. Before: Tests: 8,634 after round 210, J.12 (23 new in test_project_add.py). Checked 16 Dec on 4 workers, no model running: 8,632 passed, 120 skipped and 2 failed in 25 min 55 s. One was this piece's: test_manuscript_kinds.py's test_only_project_kind_reads_the_stored_key (the new module named the manuscripts' kinds key; it now goes through project_kind.set_manuscript_kind; the two files passed, 65). The other was the worker crash (gw2) in test_script_columns.py's test_the_menu_offers_two_columns_and_the_new_cues_for_a_video (the crash of A.53 (e)); its file passed alone. The harness for hybrid_add_project, write, hybrid_groups and hybrid_write_novel at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline. Before: Tests: 8,611 after round 209, J.11 (16 new in test_subproject_context_uses.py; one line of test_subproject_context.py changed: the table of uses as measured; test_safe_changes.py's test_a_rounds_results_are_kept_to_the_room now sets the default part size itself). Checked 16 Dec on 4 workers, no model running: 8,607 passed, 120 skipped and 4 failed in 35 min 51 s. Two failures were this piece's, both from running after other tests on the same worker, both mended and proved by running the piece's file between its neighbours (329 passed, 72 skipped): its capture of the prompts left the main window's Nocturne look on the app, which made test_tests_tab.py's fit test measure with it (the capture now puts the look back); and its byte-for-byte test met a Plot AI roster that comes from the project's summary when the window has made one in time (it is set aside on both sides; everything else is still compared byte for byte). The third was test_safe_changes.py's room test: a chat run earlier on the worker (ChatWorker.run) leaves its part size on the thread, and the test assumed the default (passes alone; now sets it). The fourth was the worker crash (gw2) in test_compilation_export.py's test_the_publishing_tab_sets_the_word (the crash of A.53 (e), as in round 206). The harness for Write, Plot, Critique, critique_window and hybrid_reads_preview at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline. fits_baseline.json unchanged. Before: Tests: 8,595 after round 208, J.10 (15 new in test_subproject_context.py; test_prompt_size_by_model.py lists the new caller of is_local_llm, as it asks). Checked 16 Dec on 4 workers, no model running: 8,593 passed, 120 skipped and 2 failed in 39 min 19 s. One failure was this piece's: that list, now mended (its file passed, 102). The other was test_review_cards.py's test_every_review_entry_has_its_answer, the same test that crashed a worker in rounds 199 and 201 (A.53 (e)); its file passed alone (35). The harness for the new hybrid_reads_from and hybrid_reads_preview, hybrid_write_novel, hybrid_kind_menu and Write at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline. fits_baseline.json unchanged. Before: Tests: 8,580 after round 207, J.9 (14 new in test_beside_window.py; one line of test_plot_links_ui.py changed: Show beside is now live). Checked 16 Dec on 4 workers, no model running: 8,579 passed, 120 skipped and 1 failed in 42 min 43 s. The failure was a worker crash (gw2) in test_script_columns.py's test_the_menu_offers_two_columns_and_the_new_cues_for_a_video (the crash of A.53 (e), which moves between heavy window tests); its file passed alone (17). The harness for beside_part and beside_plot (new), hybrid_plot_linked, Write and Plot at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline (Beside measured 2 buttons and 1 section for a part, 1 button for a plot, recorded). Before: Tests: 8,566 after round 206, J.8 (17 new in test_timeline_links.py; no older test changed). Checked 16 Dec on 4 workers, no model running: 8,565 passed, 120 skipped and 1 failed in 50 min 52 s (slower than the last rounds; nothing else was running). The failure was a worker crash (gw2) in test_compilation_export.py's test_the_publishing_tab_sets_the_word (the crash of A.53 (e), which moves between heavy window tests); its file passed alone (27). The harness for Write, Plot, World, Characters, hybrid_groups, hybrid_plot_shares, hybrid_plot_own, hybrid_plot_linked and the new hybrid_timeline, hybrid_timeline_box and hybrid_plot_on_timeline at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline (a Novel's World 6 buttons, Plot 7; the hybrid World still 6, as History & Timeline is not its first section). Before: Tests: 8,549 after round 205, J.7 (28 new: 17 in test_plot_links.py, 11 in test_plot_links_ui.py; two tests in test_subproject_plot_ui.py changed: the Give sentence's linked part, and the counts test now holds its QApplication, which alone had aborted). Checked 16 Dec on 4 workers, no model running: 8,548 passed, 120 skipped and 1 failed in 20 min 45 s. The failure was a worker crash (gw2) in test_sources_list.py's test_link_follows_edits_and_goes_quietly_when_its_words_are_deleted (the crash of A.53 (e)); its file passed alone (19). The harness for Write, Plot, hybrid_plot_shares, hybrid_plot_own, hybrid_groups and the new hybrid_plot_linked at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline (the hybrid Plot entries now record 8, with Bring in ▸). Before: Tests: 8,521 after round 204, J.6 (21 new in test_subproject_plot_ui.py; test_subproject_switch.py's follower list gains "plot" and "picture_plot"). Checked 15 Dec on 4 workers, no model running: 8,520 passed, 120 skipped and 1 failed in 19 min 24 s. The failure was a worker crash (gw2) in test_subproject_groups.py's test_no_group_no_heading_and_no_file (the crash of A.53 (e), which moves between window tests); its file passed alone (16). The harness for Plot, Write and the new hybrid_plot_shares and hybrid_plot_own at the four sizes, Light and Nocturne: RESULT: no problems, no count above its baseline. Before: Tests: 8,500 after round 202, J.5 (19 new in test_subproject_plots.py; no older test changed). Checked 15 Dec on 4 workers, no model running: 8,499 passed, 120 skipped and 1 failed in 16 min 23 s. The failure was a worker crash (gw2) in test_script_columns.py's test_the_menu_offers_two_columns_and_the_new_cues_for_a_video; its file passed alone (17). No screen changed: the harness for Plot, Write and three hybrid screens at the four sizes: RESULT: no problems. Before: Tests: 8,481 after round 201, X.7b (26 new in test_embedding_models_x7b.py; two older tests in test_retrieval_meaning.py changed, as the row is now always shown). Checked 15 Dec on 4 workers, no model running: 8,480 passed, 120 skipped and 1 failed in 17 min 6 s. The failure was a worker crash in test_review_cards.py's test_every_review_entry_has_its_answer, the same test as in round 199; its file passed alone (35). Nothing X.7b changed is on that screen. The harness for Settings, Settings on Models, Settings on Task Routing, the launcher's Settings and the Local Models Hub at the four sizes, Light and Nocturne: RESULT: no problems, with creativeos_settings buttons 15 → 16 written into the baseline (decision 40). The search's score with meaning Off is 0.802. Before: 8,455 after round 199, X.14 (365 new in test_phase_x.py; no older test changed). Checked 14 Dec on 4 workers, no model running: 8,454 passed, 120 skipped and 1 failed in 14 min 14 s. The failure was a worker crash (gw2) in test_review_cards.py's test_every_review_entry_has_its_answer; its file passed alone (35). The run before it crashed the same way in test_sources_list.py's test_link_follows_edits_and_goes_quietly_when_its_words_are_deleted (alone, 19 passed). That run also failed 28 of X.14's own tests, which measured without the project open; that is mended. So the A.53 (e) crash moves between heavy window tests rather than staying with one. The harness at the four sizes (Light, 517 screens, 2,028 images): RESULT: no problems, no count above its baseline. fits_baseline.json is still empty; the search's score is 0.802. Before: 8,090 after round 198, T.6 (15 new in test_sampling_voice.py; no older test changed). Checked 14 Dec on 4 workers, after every model run was over: 8,089 passed, 120 skipped and 1 failed in 18 min 58 s. The failure was a crash: test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel had its worker stop, the same test as in rounds 186, 196 and 197; its file passed alone (23). Nothing this piece changed is on that screen. The harness at the four sizes (Light, 517 screens, 2,028 images): RESULT: no problems, no count above its baseline; T.6's two screens (interview_question, look_over_interview) are drawn, not counted. The sweep and the search were not touched (fits_baseline.json unchanged). Before: 8,075 after round 197, T.4 (25 new in test_sampling_seq.py; no older test changed). Checked 13 Dec on 4 workers, after every model run was over: 8,074 passed, 120 skipped and 1 failed in 22 min 17 s. The failure was test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel, the same test as in rounds 186 and 196 (only the summary line was kept, so whether its worker crashed again is not known); its file passed alone (23). Nothing this piece changed is on that screen. No screen changed, so the harness was not run. Before: 8,050 after round 196, T.5 (39 new in test_sampling_controller.py; test_sampling_offline.py's gate-reader test now allows the controller and model_setup and checks that neither imports offline or env; conftest.py now resets the controller before and after each test). Checked 13 Dec on 4 workers: 8,049 passed, 120 skipped and 1 failed in 22 min 38 s. The failure was a crash: test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel had its worker stop (the kind of crash in A.53 (e), the same test as in round 186); its file passed alone (23). Nothing this piece changed is on that screen. The harness at the four sizes (Light, 515 screens): RESULT: no problems, no count above its baseline; T.5's three screens (tuned_server_row, tuned_server_off, tuned_models_row) in both themes: no problems. The sweep and the search were not touched (fits_baseline.json unchanged). Before: 8,011 after round 195, T.3 (24 new in test_sampling_offline.py, 10 of them skipped when Gymnasium or scikit-learn is missing; T.2b's size test changed for features version 2). Checked 13 Dec on 4 workers, after every model run was over: all 8,011 passed, 120 skipped, with no crash, in 14 min 2 s. No screen changed, so the harness was not run. Before: 7,987 after round 194, T.2b (26 new in test_sampling_posterior.py, 3 of them skipped when Gymnasium is missing; no older test changed). Checked 12 Dec on 4 workers: all 7,987 passed, 120 skipped, with no crash, in 13 min 10 s (the count rose by 24, not 26, against round 193's figure: other work in the tree between the two runs). No screen changed, so the harness was not run. Before: 7,963 after round 193, T.2 (38 new in test_sampling_env.py, 17 of them skipped when Gymnasium is missing; no older test changed). Checked 12 Dec on 4 workers: all 7,963 passed, 120 skipped, with no crash, in 20 min 30 s. No screen changed, so the harness was not run. Before: 7,925 after round 192, T.1c (31 new in test_look_over.py; no older test changed). Checked 12 Dec on 4 workers: all 7,925 passed, 120 skipped, with no crash, in 19 min 4 s. The harness at the four sizes (Light, 512 screens): RESULT: no problems, no count above its baseline; T.1c's two screens (look_over, look_over_link) in both themes: Light no problems, Nocturne only the chat panel's “📌 Remember” at 150%, there before this piece. Before: 7,894 after round 191, T.1b (33 new in test_reply_feedback.py; no older test changed; conftest.py now keeps T.1b's two ticks in a throwaway store (off) and the question's state in a scratch file, a fresh session per test). Checked 12 Dec on 4 workers: all 7,894 passed, 120 skipped, with no crash, in 21 min 38 s. The harness at the four sizes (Light, 510 screens): RESULT: no problems, no count above its baseline (Settings still 15 buttons); T.1b's three screens in both themes: Light no problems, Nocturne only the chat panel's “📌 Remember” at 150%, there before this piece. Before: 7,861 after round 190, T.1 (37 new in test_sampling_gauges.py; no older test changed; conftest.py now sends the sampling log to a scratch file and keeps it off for every test). Checked 12 Dec on 4 workers: all 7,861 passed, 120 skipped, with no crash, in 12 min 8 s. The harness at the four sizes: RESULT: no problems, no count above its baseline. Before: 7,824 after round 189, X.13b (37 new: 11 in test_voice_fit.py, 26 in test_voice_block.py; test_x13_prompts.py compares X.13's changes with X.13b's switches off; 120 skipped. The full suite ran once on 4 workers in 13 minutes: 7,824 passed, none failed. While working, three UI tests failed once each in parallel runs of a subset and passed alone: test_character_analysis.py's section and arc-link tests and test_passage_capture.py's collection-off test; one cause was found and mended (character_analysis._scan's cache was not keyed by the names), the others not explained). Before: 7,790 after round 188, X.13 (269 new in test_x13_prompts.py; nine older test files follow the change on purpose: tests/fits/tasks.py's small marks for three chat modes and the Plot tab, tests/fits/sweep.py reads a refused request's marks under 8,192, test_chat_fitted.py, test_critique_fitted.py, test_prompt_bank.py, test_every_request_fits.py, test_server_prompts.py, test_request_budget.py and test_drafting_fitted.py, each old assertion kept with its switch off or listed as changed; 117 skipped. The full suite ran once on 4 workers in 19 minutes: 7,786 passed and 4 failed, those four being the last two files, mended and passing since. Earlier, test_one_look.py's one-coloured-button test failed once in a parallel run of a subset and passed alone twice and in the full suite: not explained).
 Tests: 7,637 after round 187, X.12 (194 new in test_x12_prompts.py; seven older test files follow the new wording on purpose: tests/fits/tasks.py's marks for the beat, Sharpen, write again and a passage's rephrase; test_drafting_fitted.py's X12_CHANGED; test_genre_draft.py compares with the old way, its stored copy being from before; test_genre_outline.py's podcast prompts in the podcast's words; test_change_reason.py finds the WHY ask last in the request; test_prompt_bank.py's kind line; test_beat_by_beat_talk.py's stand-in model answers Sharpen's own request). Checked 12 Dec on 4 workers: 7,525 passed, 111 skipped and 1 failed in 18 min 45 s. The failure was a crash: test_subproject_groups.py's test_no_group_no_heading_and_no_file had its worker stop (the kind of crash in A.53 (e)); its file passed alone (16). Nothing this piece changed is on that screen. The sweep passes at every size with its baseline still empty; the search's score is unchanged (0.802). No screen changed (the Rephrase window's request is put together differently, its window not), so the harness was not run. Tests: 7,443 after round 186, X.11 (53 new in test_chat_fitted.py, 34 of them the roomy comparison, one a task and case, none skipped: the six tasks changed on purpose skip only the part that changed; older test files changed: test_critique_fitted.py's LEFT_FOR_X11 is empty and the reader pass is among its tasks changed on purpose; tests/fits/tasks.py gives a Large model on 4,096 and 8,192 the shorter wording's marks and names compact_fit.py; tests/fits/chat_stand.py returns the lines the chat shows). Checked 12 Dec on 4 workers: 7,370 passed, 72 skipped and 1 failed in 13 min 10 s. The failure was a crash: test_panel_every_screen.py's test_plot_characters_world_and_revise_show_the_whole_panel had its worker stop with a segmentation fault in model_wait_notice.gone while its window was set up (the kind of crash in A.53 (e)); its file passed alone (23). Nothing this piece changed is on that screen. X.10's three mended tests (the digest, the caller list, the one-kind draft) passed in this run, and test_compilation_export.py's publishing-tab test did not crash. The sweep's baseline went from 191 entries to none (all removed, none added): all 118 tasks pass at every size. The search's score is unchanged (0.802). The harness for the chat screens (assistant, chat_panel, plot, planner, w_world_word, w_flag_chat, beat_window): Light, no problems; Nocturne, one problem that was there before this piece (chat_panel at 1440×900 at 150%: “📌 Remember” 76 px for a 91 px label, also in a run earlier on 12 Dec); no count changed. Tests: 7,390 after round 185, X.10 (224 new in test_critique_fitted.py, 207 of them the roomy comparison, one a task and case, 63 of which skip: the 21 tasks changed on purpose; four older tests changed: test_request_budget.py's critique-report test compares only the instructions, since the prompt now holds the whole chapter; test_every_request_fits.py's digest test now expects the digest's own starting cut to be said; test_prompt_size_by_model.py's list of callers names report_fit.py; test_drafting_fitted.py's LEFT_FOR_X10 is empty; tests/fits/tasks.py names the new files). Checked 12 Dec on 4 workers: 7,316 passed, 69 skipped and 5 failed in 19 min 8 s. Three were real and are mended: the digest and the caller list (the two older tests above) and test_voice_per_format.py's one-kind draft, which found a new "room" key on a model whose limits are not known (the note is now given only when the model's longest reply is below what is asked); their files pass (390 with test_critique_fitted.py, test_submission_package.py and test_runtime_targets.py). Two crashed their worker and pass alone: test_compilation_export.py's test_the_publishing_tab_sets_the_word (the segmentation fault seen since round 154, A.53 (e)) and test_runtime_targets.py's test_the_length_row_sets_pace_and_targets. The full run was not repeated after the mends. The sweep's baseline went from 686 entries to 191 (495 removed, none added); the search's score is unchanged (0.802). Tests: 7,166 after round 184, X.9 (102 new in test_drafting_fitted.py, 87 of them the roomy comparison, one a task and case, 6 of which skip: the two tasks changed on purpose; one older test changed: test_passage_pick.py's "a chapter beyond the model's room is not sent" is now "… is read in pieces", as the brief asks; tests/fits/tasks.py names rephrase_fit.py under the Rephrase window). Checked 12 Dec on 4 workers: all 7,160 passed and 6 skipped, with no crash, in 11 min 12 s (7,064 before: 7,063 and the no-Qt test of the mend after round 183). test_editor_flags.py's test_no_qt_and_any_thread and test_checkers_standalone.py's plain-script test passed. The sweep's baseline went from 808 entries to 686 (122 removed, none added); the search's score is unchanged (0.802). 7,063 after round 183, X.8 (41 new: 30 in test_retrieval_tune.py, 11 in test_sampling_posterior.py; no older test changed; conftest.py now forgets what X.8 learned between tests). Checked 12 Dec on 4 workers: 7,061 passed and 2 failed (7,017 + 41, and 5 more that another session added since round 182), both failing alone too and not from this piece: test_editor_flags.py's test_no_qt_and_any_thread and test_checkers_standalone.py's plain-script test, whose child processes must load no Qt; since the 12 Dec settings fix, `import src` loads PyQt6.QtCore in any child that has WRITINGAID_SCRATCH_SETTINGS set (section 3, X.8 (f)). 12 min 13 s. The search's score is unchanged (0.802) and the sweep is unchanged. 7,017 after round 182, X.7 (22 new in test_retrieval_meaning.py; no older test changed; conftest.py now keeps finding by meaning Off, with its store and the model folder it looks in under a scratch folder, for every test). Checked 12 Dec on 4 workers twice. The first run found a real fault in the new file: its Settings-row tests made their own application and let it go, so on a worker with none left their widgets were deleted and one test crashed its worker (2 failed, 7,015 passed, 11 min 24 s); the file now keeps its application. The second: 7,016 passed; test_compilation_export.py's test_the_publishing_tab_sets_the_word crashed its worker (the segmentation fault seen since round 154, A.53 (e)) and its file passed alone (27); the run took 18 minutes. The search's score with meaning Off is 0.802, the baseline, and the sweep is unchanged. 6,995 after round 181, X.6 (20 new in test_retrieval_rank.py; one older test changed: test_retrieval_way_in.py's critique test checks the chapters' kinds with the new scoring off, since with it on the chapter's eight characters fill the report's places, as its Outcome explains). Checked 12 Dec on 4 workers: all 6,995 passed, with no crash, in 12 min 31 s. The search's score rose from 0.635 to 0.802 and its baseline was written again; the sweep is unchanged. 6,975 after round 180, X.5 (18 new in test_retrieval_marks.py; no older test changed; conftest.py now sends X.5's note and tick to a scratch store for every test). Checked 12 Dec on 4 workers: all 6,975 passed, with no crash, in 10 min 50 s. The search's score is unchanged (0.635) and the sweep is unchanged. 6,957 after round 179, X.4 (37 new in test_retrieval_way_in.py; no older test changed; the search's runners in tests/retrieval/runners.py now search through the one way in, and its baseline was written again with the higher score, 0.635). Checked 12 Dec on 4 workers: all 6,957 passed, with no crash, in 11 min 12 s. The sweep is unchanged (no builder drives a moved search). 6,920 after round 178, X.3 (29 new in test_request_budget.py; four older files changed, each because of what the brief asked: test_server_prompts.py (four tests) and test_reader_eye.py (one) give their large model a known context, since a context not known is now sized by the careful figure; test_genre_draft.py leaves a cut "How the chapter before ends" out of its comparison, since it now keeps its end; test_draft_whole.py's fake keeps the old count of characters ÷ 4, since model_room now counts more carefully). Checked 12 Dec on 4 workers: all 6,920 passed, with no crash, in 9 min 46 s. The sweep's baseline was written again: 162 entries removed, none added. 6,891 after round 177, X.2 (26 new: 18 in test_search_mends.py, 8 in test_retrieval_score.py; no older test changed). Checked 12 Dec on 4 workers: all 6,891 passed, with no crash, in 9 min 50 s. The sweep (`scripts/fits_baseline.py`) was run again too: no difference from its baseline. 6,865 after round 176, X.1 (719 new in test_every_task_fits.py: 708 are the sweep, one per task and context, and they take 54 s on 4 workers; no older test changed). Checked 12 Dec on 4 workers twice. The first run found a real fault in the sweep: it put the readiness scanner's static method back as a plain method, so the 12 tests that ran after it on the same worker failed (11 in test_scorecard.py, 1 in test_spelling_varieties.py). The sweep now puts back exactly what it patched, and a new test checks it. The second run: all 6,865 passed, with no crash, in 11 min 37 s. 6,146 after round 175, Y.1 (32 new in test_dataset_curation.py; 25 went with the code they tested: test_model_drift.py 15, test_preference_optim.py 10; test_training_insights.py lost the regularization and assessment tests; the harness has five windows fewer; six older files follow the new name; the full run passed in full on 4 workers in 10 minutes, and the 1,165 tests of the files whose texts changed during it passed again after). 6,154 after round 174, J.4b (30 new in test_screen_lines.py, 29 written before the code; five older files now expect the two lines: test_fewer_top_level_tabs.py (the nine tabs; its group tests use Revise; it waits for the Critique's background reading before deleting its folder, which it had started to race), test_retire_old_screens.py (the nine), test_people_timeline.py (People read on both lines), test_story_look.py (the breadcrumbs), test_checks_by_kind.py (the hint)). Checked 11 Dec on 4 workers twice. The first run found a real fault: a true story's People renamed the Characters tab only inside the old Story group; fixed (`screen_lines.retitle`). It also had test_review_cards.py's test_every_review_entry_has_its_answer crash its worker; its file passed alone. The second: 6,152 passed; test_book_model_run.py's scorecard test and test_character_interview.py's points test each crashed their worker (A.53 (e)), and the run took 20 minutes, twice the usual. Both files passed alone (37), and with the five changed files and test_screen_lines.py on 4 workers twice (167). 6,123 after round 173, J.4 (29 new: 13 in test_subproject_store.py, 16 in test_subproject_groups.py, written before the code; no older test changed). Checked 11 Dec on 4 workers twice. The first run found a real fault: test_small_changes_s1.py's test_8 expects ▶ Add a video… right after Kind ▸, and Move to group ▸ had been put there; it now sits near the menu's end. The second: 6,122 passed; test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 found 11 buttons, not 12, as once in round 145 (cause not found), and its file passed alone twice (12). 6,094 after round 172, J.3 (8 new in test_subproject_switch.py, written before the code; no older test changed). Checked 11 Dec on 4 workers: 6,093 passed; test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once (the Prose Profile tab read "Manuscript Analysis", not "Season Analysis"), the same failure as in round 137, cause still not found; its file passed alone (27), and with the kind and phase J files on 4 workers three times running (114). 6,086 after round 171, J.2 (24 new in test_subproject_words.py, written before the code; eight older files now expect "subproject": test_manuscript_tree.py, test_manuscript_kinds.py, test_project_kind.py, test_unreachable_windows_novella_backups.py, test_retire_old_screens.py, test_manuscript_continuity.py, test_project_title.py, and test_compilation_export.py, whose podcast compilation now calls its subprojects "Podcast"). Checked 11 Dec on 4 workers: 6,085 passed; test_compilation_export.py's test_the_publishing_tab_sets_the_word crashed its worker (the segmentation fault seen since round 154, A.53 (e)) and its file passed alone (27). 6,062 after round 170, J.1 (18 new in test_project_title.py, written before the code; test_project_kind.py's three "＋ New novella…" expectations now read "＋ New subproject…", and test_write_frame.py's Light test expects the title card in Light too). Checked 11 Dec on 4 workers: all 6,062 passed, with no crash, in 8 min 20 s. 6,044 after round 169, A.59 (19 new in test_passage_talk.py, written before the code; no older test changed). Checked 11 Dec on 4 workers: all 6,044 passed, with no crash. 6,025 after round 168, A.58 (22 new in test_revise_note_talk.py, written before the code; test_revise_talk.py and test_revise_chat.py unchanged: their stand-in model answers in plain words, so they now run A.33's rounds as the fallback). Checked 11 Dec on 4 workers: all 6,025 passed, with no crash. 6,003 after the 9 Dec reasons (21 new: 20 in test_change_reason.py, written before the code, 1 in test_passage_changes.py). Checked 9 Dec on 4 workers: 6,002 passed; test_character_analysis.py's prompt test crashed its worker, as in every full run since 8 Dec (A.53 (e)). 5,982 after the 9 Dec wording fix (10 new in test_left_out_words.py; test_passage_changes.py's first-line test now expects "Here are three ways to say…"). Checked 9 Dec on 4 workers: 5,981 passed, the same crash. 5,972 after the 9 Dec retelling fix (3 new in test_rewrite_quality.py, written to fail first: the short line before the passage, a real retelling still caught, the note's quotation marks). Checked 9 Dec on 4 workers: 5,971 passed; test_character_analysis.py's prompt test crashed its worker again (the segmentation fault while freeing objects, A.53 (e)), as in every full run since 8 Dec. 5,969 after the 8 Dec answers to A.61 (11 new: in test_draft_choice.py and test_beat_draft.py, for Start a new draft or Wipe it, Write after it, a chapter with no beats planned in the chat first, the button beside Analyze ▾, and the draft saved without writing over the one before). Checked 8 Dec on 4 workers: 5,968 passed; test_character_analysis.py's test_the_character_check_with_a_model_keeps_its_prompt_and_adds_the_scan crashed its worker again, the same segmentation fault while freeing objects, and its file passed alone (15) and with test_draft_choice.py (75). It crashed in all three full runs this round, so it is now the test that most often meets A.53 (e); nothing this round touches it. 5,958 after round 164, A.61 (49 new in test_draft_choice.py, written before the code; test_beat_draft.py's two tests of the old question and test_draft_whole.py's _to_the_draft now answer the new question first). Checked 8 Dec on 4 workers: 5,957 passed; test_character_analysis.py's test_the_character_check_with_a_model_keeps_its_prompt_and_adds_the_scan crashed its worker (a segmentation fault while Python was freeing objects, inside a lambda of src/ui/background.py, as _book() built its project) and its file passed alone (15). It is not the test's own fault: objects another test on that worker left behind were being freed when the crash came, the cause named in section 3, A.53 (e). The run took 15 minutes, twice the usual. 5,909 after round 163, A.60 (27 new in test_beat_talk_story.py, written before the code). Checked 7 Dec on 4 workers: 5,908 passed; test_readers_comments.py's test_cancel_changes_nothing_byte_for_byte failed once and passed alone (its file, 25, and the test five times on its own). Nothing this round touches it; it compares every file in its folder before and after, so something written there while it ran would fail it; what that was is not found. 5,882 after round 162, A.57 (27 new in test_beat_talk.py, written before the code). Checked 7 Dec on 4 workers: 5,881 passed; test_unsourced_claims.py's test_the_editor_draws_a_dotted_line_with_style_off_and_a_link_removes_it crashed its worker (a segmentation fault) and its file passed alone (51). That file flushes every deferred delete in the app, the cause named in section 3, A.53 (e). 5,855 after round 161, A.56 (34 new in test_beat_reshape.py, written before the code). Checked 7 Dec on 4 workers: 5,854 passed; test_pacing_tension.py's test_the_links_say_where_without_a_main_window failed once (it found a main window another test on its worker had left open; its file passed alone, 27). The test now says there is no main window itself; which test leaves the window open is not found. 5,821 after the second 6 Dec fix to A.55 (18 new: 15 phrasings in test_beat_draft.py, 3 in test_beat_by_beat_talk.py). Checked 6 Dec on 4 workers: all passed. 5,803 after the 6 Dec fix to A.55 (10 new in test_beat_by_beat_talk.py: the answers reach the beat, through the window's own order of routes). Checked 6 Dec on 4 workers: 5,802 passed; test_compilation_export.py's test_the_publishing_tab_sets_the_word crashed its worker (a segmentation fault, seen before since round 154; the cause is not found) and its file passed alone (27). 5,793 after round 160, A.55 (35 new: 34 in test_beat_by_beat_talk.py, written before the code, 1 in test_beat_draft.py; test_beat_draft.py's A.54 tests now take the recommended length and Write the rest without asking). Checked 6 Dec on 4 workers: all passed. 5,758 after round 159, A.54 (37 new: 34 in test_beat_draft.py, 3 in test_compact_ask.py; test_draft_chat.py's three sessions that typed "draft chapter 7" now choose Talk it through first). Checked 6 Dec on 4 workers: all passed. 5,721 after the 6 Dec told-plan fix (9 new in test_beat_arc.py; checked 6 Dec on 4 workers, all passed). 5,712 after round 158, A.48 to A.53 (118 new: 51 in test_genre_cards.py, 18 in test_genre_line.py, 15 in test_genre_prompt.py, 19 in test_genre_outline.py, 10 in test_genre_draft.py, 5 in test_genre_measure.py; test_project_kind.py's kind-row test now counts Prose Profile's 2 buttons, as agreed). Checked 6 Dec on 4 workers: all passed. In the three runs before, a worker crashed (a segmentation fault) in test_people_timeline.py and then in test_project_kind.py: both flushed every deferred delete in the app and reached another test's half-gone widget; both now flush only their own widgets, deepest first. When the first crashed, test_manuscript_tree.py's old-row test found 11 buttons, not 12, on the worker that took over; it passed alone and in the later runs. About twenty other test files still flush the whole app the same way (section 3, A.53 (e)). Before: 5,594 after A.47 and the 5 Dec answers (27 new: 25 in test_passage_pick.py, 2 in test_revise_engine.py; test_revise_engine.py's every-version-fails test now counts three requests, not four; test_compilation_export.py's publishing-tab test reads the form's own rows; test_passage_hand.py runs with no chat model). Checked 5 Dec on 4 workers: all passed, as did the run before it (5,569). 5,567 after round 156 (157 new: 28 in test_passage_ref.py, 16 in test_passage_hand.py, 55 in test_passage_work.py, 21 in test_passage_changes.py, 21 in test_passage_tools.py, 13 in test_passage_capture.py, 3 in test_model_layer.py; test_revise_tools.py's documentation test now expects seven tools). Checked 5 Dec on 4 workers: all passed. 5,410 after the 5 Dec slider fix (2 new in test_outline_in_planner.py; checked 5 Dec on 4 workers, all passed). 5,408 after the 5 Dec optional items (1 new in test_revise_engine.py; test_revise_review.py now restores the app's style sheet). Checked 5 Dec on 4 workers: all passed. In the two runs before, test_whose_head.py's six-buttons test failed once (the style sheet, now fixed) and test_compilation_export.py's publishing-tab test crashed its worker once (the cause is not found). 5,407 after round 154 (138 new: 8 in test_faulted_chapter.py, 13 in test_revise_notes.py, 16 in test_revise_changes.py, 17 in test_revise_review.py, 23 in test_revise_engine.py, 13 in test_revise_talk.py, 13 in test_revise_chat.py, 16 in test_revise_tools.py, 10 in test_revise_capture.py, 9 in test_draft_way.py; test_revise_changes.py's cut and insert test now expects the space before the sentence to go with it). Checked 4 Dec on 4 workers: 5,404 passed and 3 failed, all three passing alone: test_compilation_export.py's test_the_publishing_tab_sets_the_word crashed its worker (a segmentation fault, seen once before this round); test_whose_head.py's six-buttons test and test_hook_opening.py's row test found the row's buttons not on one line (tops 2, 4 and 5 px) under load. Nothing this round touched those screens; the cause is not found. 5,269 after round 153. Before: 5,211 after the 4 Dec subproject mend (2 new in test_plan_changes_subproject.py); 5,209 after round 151 (252 new: 35 in test_write_mode_safe.py, 11 in test_drafting_project.py, 18 in test_draft_brief.py, 10 in test_draft_blocks.py, 18 in test_chat_saves_answers.py, 10 in test_drafted_text.py, 19 in test_draft_voice.py, 23 in test_draft_checks.py, 10 in test_draft_session.py, 24 in test_draft_interview.py, 21 in test_draft_outline.py, 22 in test_draft_engine.py, 9 in test_beat_window.py, 12 in test_draft_chat.py, 9 in test_draft_capture.py, 1 in test_measure_drafting.py; checked 4 Dec on 4 workers, all passed. In the run before, 4 failed and were fixed: the beat window's tint was a colour written by hand (2 guard tests), and two Write-mode tests found “write this chapter” taken by the drafting session). Before: 4,957 after round 149 (2 new in test_chat_sessions.py; checked 3 Dec on 4 workers, all passed). Before: 4,955 after round 148 (15 new in test_chat_sessions.py; test_chat_reach.py's pop-up test replaced by one for the question in the chat; test_chat_side_panel.py and test_panel_every_screen.py now expect the chat panel's 11 buttons, as agreed; checked 3 Dec on 4 workers, all passed). Before: 4,940 after round 147 (1 new in test_prompt_bank.py; checked 3 Dec on 4 workers, all passed). Before: 4,939 after round 146 (1 new in test_prompt_bank.py, 1 in test_safe_changes.py; test_adapter_tiers.py's prompt test now expects a small model's prompt without tags for a message that asks to add nothing; checked 3 Dec on 4 workers, all passed). Before: 4,937 after round 145 (14 new in test_no_model.py; test_any_task_on_any_model.py's no-key chat and Rephrase tests now expect the plain answer and the Python or local fallback; checked 3 Dec on 4 workers, all passed. In the run before, test_show_less.py's test_the_write_screen_shows_11_buttons_not_24 failed once on 4 workers (11 buttons, not 12) and passed alone and in the next full run; A.8 changed nothing on the Write screen; the cause is not found). Before: 4,923 after round 144 (8 new in test_context_plan.py; checked 3 Dec on 4 workers, all passed). Before: 4,915 after round 143 (8 new in test_prompt_bank.py; test_adapter_tiers.py's prompt test now checks the prompt by tier; checked 3 Dec on 4 workers, all passed). Before: 4,907 after round 142 (22 new in test_safe_changes.py; test_readers_comments.py allows src/data/private_terms.py to read the readers' names, which it only takes out of what is sent; checked 3 Dec on 4 workers, all passed). Before: 4,885 after round 141 (11 new in test_adapter_tiers.py, 2 in test_local_models_page.py; test_any_task_on_any_model.py's silent-server chat test now expects the plain failure, not the failure shown as an answer; checked 2 Dec on 4 workers, all passed). Before: 4,872 after round 140 (4 new in test_save_guard.py; checked 2 Dec on 4 workers, all passed). Before: 4,868 after round 139 (8 new in test_web_research.py, 4 in test_change_review.py; checked 2 Dec on 4 workers, all passed). Before: 4,856 after round 137 (10 new in test_chat_room.py; checked 2 Dec on 4 workers, all passed; in the run before, test_kind_sweep.py's test_a_long_label_marked_as_the_apps_follows_the_kind_and_goes_back failed once on 4 workers (a tab not relabelled for a podcast) and passed alone, in the next full run, and after the files its worker had run before it in one process; kind_words was not changed this round; the cause is not found, see section 3). Before: 4,846 after round 136 (5 new in test_window_start.py; checked 2 Dec on 4 workers, all passed). Before: 4,841 after round 135 (8 new in test_shared_settings.py; test_keys_in_keychain.py's no-keychain test now expects the key in the launcher's file too; checked 2 Dec on 4 workers, all passed). Before: 4,833 after round 134 (4 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,829 after round 133 (3 new in test_local_models_page.py; five older tests now find a not-downloaded model, or the model server with no address, behind More models…; checked 2 Dec on 4 workers, all passed). Before: 4,826 after round 132 (N.18 replaced round 131's six tests in test_local_models_page.py with six of its own, the launcher's window among them; checked 2 Dec on 4 workers, all passed). Before: 4,826 after rounds 130 and 131 (15 new: 9 in test_settings_look.py, 6 in test_local_models_page.py; test_write_frame.py now expects the daily target card with no target and in Light; checked 2 Dec on 4 workers, all passed, after fixing test_the_route_s_format_comes_first, which crashed its worker when run after the checkpoint tests). Before: 4,811 after round 129 (7 new in test_local_models_page.py; checked 2 Dec on 4 workers, all passed). Before: 4,804 after round 128 (11 new, all in test_local_models_page.py; test_every_request_fits.py now expects a model on this computer to start at 32,768; checked 2 Dec on 4 workers, all passed). Before: 4,793 after round 127 (8 new: 5 in test_strip_lanes_and_gallery.py, 3 in test_prose_profile_chapter.py; test_studio_look.py's Visuals test now checks the grid; checked 2 Dec on 4 workers, all passed). Before: 4,785 after round 126 (6 new: 2 in test_hand_colours.py, 2 in test_one_look_last.py, 1 in test_story_pages.py, 1 in test_chat_reaches_the_screens.py; checked 2 Dec on 4 workers, all passed). Before: 4,779 after round 125 (50 new since round 121: 7 N.15, 9 N.16, 26 A.1 part 2, 8 A.1 part 1; checked 2 Dec on 4 workers, all passed; two older Video Studio fit tests now look at the Board view, whose row N.15 keeps). Before: 4,729 after round 121 (44 new since round 115: 5 N.10, 2 N.8c, 2 N.11, 8 N.14, 3 N.13, 20 W.1, 4 from the guard). Before: 4,685 after round 115 (6 new: 5 in test_story_look.py, 1 from the guard test). Before: 4,679 after round 114 (2 new in test_revise_look.py). Before: 4,677 after round 113 (no new; round 112: 25 new, all in test_local_models_l8.py). Before: 4,652 after round 111 (9 new: 6 in test_revise_look.py, 3 from the guard test checking three more files). Before: 4,643 after round 110 (2 new). Before: 4,641 after round 109 (12 new; checked 1 Dec on 4 workers: the
 first run had two failures in `tests/test_quote_ledger.py`, passing alone,
 in six group runs and in the second full run, which passed in full; see
@@ -3506,7 +4218,12 @@ checkpoint (untick "Include Video Studio": it takes seconds).
       screens.
 - [ ] At 1024 × 600 the Write screen still fits.
 
-**J.5 and J.6 A plot for each subproject**
+**J.5 and J.6 A plot for each subproject** (J.5 built 15 Dec, round 202:
+the model and the files only; J.6 built 15 Dec, round 204: the screen
+and every reader. Try J.6 on a copy first)
+- [ ] J.5, on a **copy** of a project with novellas: open it, save,
+      close. No `<project>.plots.json` appears, and
+      `scripts/check_project_safety.py` on the copy passes.
 - [ ] Open a project you had before: each novella's Plot shows
       the plot it showed, and one line says it shares it.
 - [ ] Make a new subproject: its Plot is empty and its own.
@@ -3517,54 +4234,207 @@ checkpoint (untick "Include Video Studio": it takes seconds).
       added in between are back.
 - [ ] Run `scripts/check_project_safety.py` on the project: it lists
       the plots file and passes.
+- [ ] J.6 (built 15 Dec): on Plot in a project with several
+      subprojects, one line under the heading says whose plot it is
+      ("Night Shift's plot", "The Fall shares Night Shift's plot. Give it
+      a plot of its own…", "The Fall's own plot. Share Night Shift's
+      again…"). Each link asks first in a sentence and puts Undo on the
+      status bar. A project with one subproject shows no line.
+- [ ] Type the Main Plot Summary on Plot, then on Revise click another
+      subproject in the list: back on Plot it shows that one's plot; go
+      back: your typing is there.
+- [ ] Ask the chat (or the Plot AI) for a plot event, switch subproject
+      before the answer comes: the event is in the plot you asked in, and
+      the status bar says "Added to …'s plot."
+- [ ] On Visuals, "+ Lookup plot beat…" lists the open subproject's
+      events after a switch.
+- [ ] Revise ▸ Critique of a subproject that is not open (the plot
+      report): it reads that subproject's plot.
 
-**J.7 Linked plots**
-- [ ] Plot ▸ **Bring in ▸** another subproject's whole plot:
-      its events appear under "From …", each marked with its owner, and
-      cannot be edited here.
+**J.7 Linked plots** (built 16 Dec, round 205; try on a copy first)
+- [ ] On Plot, **Bring in ▸** (beside "+ Add Event") ▸ another
+      subproject ▸ **The whole plot** ▸ **Bring in**: below the tabs a
+      group "From …" shows its events, subplots and promises, each with
+      its owner's chip and no Edit, Delete or ↑ ↓. The pyramid draws them
+      grey.
 - [ ] Change one of them in its owner and come back: it has changed
-      here too.
-- [ ] Bring in chosen parts only. **Remove the link**: nothing is
-      deleted in the owner.
-- [ ] Delete a linked event in its owner: here one line says it is no
-      longer there.
+      here too. Add an event there: a whole-plot link shows it.
+- [ ] Bring in **Chosen parts** only. **Remove the link** on one card,
+      then Undo on the status bar: nothing is deleted in the owner.
+- [ ] **Open in …** on a linked card: the owner opens on Plot with that
+      item chosen.
+- [ ] Delete a linked event in its owner: here one line says "1 linked
+      event is no longer in …".
+- [ ] On a sharing novella, **Give it a plot of its own…**: everything
+      it showed is still there, under "From …". Undo: it shares again.
+- [ ] Drop a subproject another brings in from: the box says so first.
+- [ ] Ask the chat (plot mode) about a linked event: it knows it, as
+      "(from …)".
+- [ ] A project with one subproject: no Bring in ▸.
 
-**J.8 The project's timeline**
-- [ ] World ▸ History & Timeline: an event's box has **Appears
-      in**; tick a subproject and one of its plot events. The list
-      shows the subproject's name on the event.
-- [ ] A plot event's box ▸ **Add to the project's timeline**: it is on
-      the timeline with its description and what it leads to; Undo
-      takes it off.
-- [ ] Use none of it: nothing else has changed.
+**J.8 The project's timeline** (built 16 Dec, round 206; try on a copy first)
+- [ ] World ▸ History & Timeline: open an event. Under Location there is
+      **Appears in:** with **Change… ▾**. Tick a subproject and one of
+      its plot events, then **Save**: the list shows the subproject's
+      name as a chip on the event's row.
+- [ ] Open the same event again: the chips are there. Untick one and
+      press **Cancel**: nothing changed.
+- [ ] With more than one subproject, the filter row has **Subproject:
+      All ▾**; pick one: the list and the drawn timeline show only its
+      events.
+- [ ] On Plot, open the plot event you ticked: **On the project's
+      timeline:** names the timeline event and its date. Click the name:
+      the box is saved and World ▸ History & Timeline opens with the event
+      chosen.
+- [ ] In a plot event's box ▸ **Connect… ▾**: the timeline's events by
+      date; tick one, Save, and see its chip in World.
+- [ ] In a plot event's box press **Add to the project's timeline**,
+      then **Save**: the event is on the timeline with the plot event's
+      title, description, outcome (as its consequences) and characters,
+      and no date. The status bar says so with **Undo**: Undo takes it off.
+      Do it again, give it a date in World, then Undo: it stays, and the
+      status bar says why.
+- [ ] Remove a timeline event that has connections: the question says
+      how many, and that they are not deleted.
+- [ ] A subplot's box has the same row.
+- [ ] Use none of it: nothing else has changed, and no
+      `….subprojects.json` appears for a project that had none.
 
-**J.9 Beside**
-- [ ] Right-click a part of another subproject ▸ **Show beside**: a
-      window with its text, which you cannot type in. The subproject
-      you are writing is still open.
-- [ ] Right-click a subproject ▸ **Show its plot beside**.
-- [ ] At 1024 × 600 the window opens within the screen.
+**J.9 Beside** (built 16 Dec, round 207; it writes nothing)
+- [ ] In a project with more than one subproject, right-click a part of
+      another subproject: a short menu, **Show beside** and **Open it and
+      show every entry…**. Show beside: a window, "Beside: The Fall ▸
+      1. Low Tide", with its text on the page, which you can select and
+      copy but not type, paste or drop into. The subproject you are
+      writing is still open, at the same chapter.
+- [ ] The other entry, **Open it and show every entry…**, opens that part
+      and shows its usual menu (Rename, Drafts…, Move to ▸ and the rest).
+- [ ] Right-click a part of the open subproject: **Show beside** is the
+      first entry. Show the chapter you are writing, type in the editor,
+      then click the Beside window: your unsaved words are there.
+- [ ] **Plan** above the text opens the outline and beats; your chapter
+      notes are not shown.
+- [ ] In the window's top row, pick another subproject and another part,
+      or **Plot**: the plot as an outline, with "From …" for what it
+      brings in. A podcast's parts read "Episode 1: …" in their tooltip.
+- [ ] Right-click a subproject ▸ **Show its plot beside**; on Plot, a
+      linked card's **Show beside** opens the window at that item.
+- [ ] **Open in The Fall** goes there in the main window, to change it.
+- [ ] Rename or delete the part shown: the window says so; nothing
+      closes and nothing breaks. Esc closes it. Opening another project
+      closes it.
+- [ ] On a wide screen it opens beside the main window; move and resize
+      it, close it, open it again: it comes back where you left it. At
+      1024 × 600 it opens within the screen.
+- [ ] A Novel with no subprojects shows none of this.
 
-**J.10 and J.11 What a model reads**
-- [ ] Right-click a subproject ▸ **Reads from ▸**: the ones it links or
-      is adapted from are ticked.
-- [ ] Ask the chat something only another ticked subproject knows. The
-      context preview lists "From other subprojects".
-- [ ] Untick it and ask again: the chat no longer knows.
+**J.10 and J.11 What a model reads** (J.10 built 16 Dec, round 208; it
+writes `"reads"` beside the project only when you change a tick)
+- [ ] Right-click a subproject ▸ **Reads from ▸**: every other
+      subproject with a tick; the ones it brings a plot in from say
+      "(linked)", the ones a part of it is adapted from "(adapted from)",
+      and are ticked to start. Hover for what is given.
+- [ ] Tick another: the status bar says "… now read …" with **Undo**;
+      Undo puts it back. Untick a "(linked)" one: it stays unticked.
+- [ ] Ask the chat something only a ticked subproject's plot or a
+      summary of one of its parts knows (a summary from the story so
+      far, the book check's digest, or the part's plan). The chat's
+      **Preview** shows the block, "From other subprojects of this
+      project …", in the system prompt, and the RAG tab lists "From other
+      subprojects" with each one's size (and what was left out for room).
+- [ ] Ask about something said in a ticked subproject's text: a passage
+      of it can be found, named "The Fall › …".
+- [ ] Untick it and ask again: the chat no longer knows, and its
+      Preview has no such block.
+- [ ] A Novel with no subprojects, and a project where nothing is
+      ticked: no Reads from ▸ (one subproject) or no block, and the chat
+      is as before.
 - [ ] J.11's figures are in its Round bullet: which uses are on, and
-      why.
+      why. (Built 16 Dec, round 209: the chat, the Critique and the Plot
+      AI read the block; drafting does not.)
+- [ ] In a project where a subproject reads another: run the Critique
+      on one of its chapters where you have changed a fact the other
+      subproject fixes (a name, who is alive). A note says so and names
+      the other subproject ("contradicts The Fall, …"); it is listed
+      under **Across subprojects**, with the chapter's title before it.
+- [ ] The same chapter as you wrote it: no such note.
+- [ ] Story ▸ Plot ▸ ask the Plot AI for a next event: its answer can
+      use what the other subproject's plot and summaries hold.
+- [ ] A Novel with one subproject, and a project where nothing is
+      ticked: the Critique and the Plot AI are as before.
 
-**J.12 and J.13 Add a project as a subproject**
-- [ ] On a **copy** of a project: File ▸ **Add a project as a
-      subproject…**, choose another project. The preview lists what
-      will be made and what is not brought. Cancel: nothing changed.
-- [ ] Add: the new subprojects are in a group, their parts, plans and
-      plot are there, and the other project's own file has the same
-      date and size as before.
-- [ ] A character both projects have: Keep mine, Keep both and Fill in
-      what mine lacks each do what they say; nothing of yours is
-      replaced.
-- [ ] Undo before saving takes it all away again.
+**J.12 and J.13 Add a project as a subproject** (J.12 built 16 Dec,
+round 210)
+- [ ] First a writing-only checkpoint of the project you add **to**, and
+      `scripts/check_project_safety.py` on both projects and
+      `--stores-record`; both again after. Better still, try it first on
+      copies of both.
+- [ ] File ▸ **Add a Project as a Subproject…** (under Save Project
+      As…), or right-click the project's title card ▸ **Add a project as
+      a subproject…**; choose another project. The preview lists each
+      subproject it would make with its kind, its parts (words, outline,
+      beats, notes, saved drafts and backups), its plot, and what is not
+      brought. Cancel: nothing changed.
+- [ ] Untick one to leave it out, and change a name. A name the project
+      already has stops Add until you change it; one it already had when
+      the preview opened is offered as "The Fall (Harbour Light)".
+- [ ] Add: the first new subproject opens; the status bar says "Added
+      “…” as 3 subprojects" with Undo. They are under a group named
+      after the project (only when there is more than one), and their
+      parts, plans, drafts and plot are there. A podcast project comes
+      in as a Podcast. A novella that shared the other project's plot
+      shows it under "From …" (it brings in the whole of it).
+- [ ] The other project's folder is as it was (its files' dates and
+      sizes); open it on its own and it is unchanged.
+- [ ] Undo (the status bar, or the title card's right-click ▸ **Undo
+      adding “…”**) before you save takes it all away again. Type
+      something in an added part first, and Undo keeps it and says why.
+      After File ▸ Save Project, Undo is no longer offered.
+- [ ] Add the same project a second time: it asks first, with the day
+      it was added.
+- [ ] (J.13) When the other project has characters or world entries,
+      the preview's coloured button reads **Next**: the second page,
+      **People and world**, lists each of them under Characters (People
+      in a true story), then World's sections in the World screen's
+      order, the Encyclopedia and "Older world notes", each ticked, with
+      a line of what it is. Back returns to the first page; Cancel still
+      changes nothing.
+- [ ] (J.13) A character both projects have (the same name, whatever
+      the capitals or spaces) is shown in a card, yours and theirs on a
+      line each: **Keep mine** (the default) adds nothing; **Keep both**
+      adds theirs as "Mara Voss (Harrow Road)"; **Fill in what mine
+      lacks** says which fields it would fill and fills only those that
+      are empty in yours (a list gains what it lacks). "For all … with
+      the same name" sets every one at once, and each can still be
+      changed.
+- [ ] (J.13) After Add, Characters and World show what came (the status
+      bar says "… with 2 characters and 7 world entries"). A faction an
+      added event names points at the added faction, or at yours when you
+      kept yours; one you left out is named by its name. A character's
+      picture is copied into the project's `images/characters` folder (a
+      picture that cannot be found is left out and the status bar says
+      so). A timeline event that came is connected to the new subprojects
+      on World ▸ History & Timeline.
+- [ ] (J.13) In a true story, a person who came keeps their role, "on
+      the record", how to say the name and Asked for comment (not their
+      linked source). Their secret still reaches no model.
+- [ ] (J.13) Undo before you save takes the added characters and entries
+      away and empties what was filled in, except what you have changed
+      since: that is kept and the status bar names it.
+
+**J.14 The sweep** (16 Dec, round 212)
+
+- [ ] On a copy of a project made by an older version of the app that
+      still has text under World's older sections (or after adding a
+      project that brought "Older world notes", J.13): save, close and
+      open it again. The text is still there in the project file (World
+      does not show those sections; they are kept, no longer emptied).
+- [ ] Both of your projects: open, look at each screen, save, and run
+      `scripts/check_project_safety.py`: it passes, and its
+      subprojects.json line now says "Reads from changed in N
+      subproject(s)" when you have changed a Reads from tick.
+- [ ] In the hybrid kind of project, Beside's second list's tooltip says
+      "episodes" for a podcast and "videos" for a video series.
 
 ### Settings tuned as it writes (phase T, planned in round 166)
 
@@ -3843,20 +4713,53 @@ in Task Routing.
       cards that name it, and less often its siblings ("Guild" in every
       faction).
 
-**X.7 Finding by meaning** (round 182, part-built: no embedding model
-to measure it with)
-- [ ] Open Settings ▸ Task Routing: it is exactly as before (no
-      **Search by meaning** row: it stays hidden until the test set says
-      meaning helps). The chat finds what it found before.
-- [ ] Once an embedding model is on the box or this computer and a
-      session has measured it and the gate has passed: **Search by
-      meaning** is the last row of Task → model, set to Off, offering
-      only models on this computer and on your server. Choose one, open
-      a project, wait a moment, and ask the chat something that shares
-      no word with its answer: the answer's entry is in the Preview's 🔍
-      tab.
+**X.7 Finding by meaning** (round 182; measured in round 201 with your
+`bge-small-en-v1.5`: the gate fails, 0.802 with words alone and 0.700
+with meaning, so it stays Off until you choose it)
+- [ ] With **Search by meaning** Off, the chat finds what it found
+      before.
+- [ ] Settings ▸ Task Routing: **Search by meaning** is the last row of
+      Task → model, set to Off, offering only models on this computer
+      and on your server (since X.7b it is always shown). Choose one,
+      open a project, wait a moment, and ask the chat something that
+      shares no word with its answer: the answer's entry is in the
+      Preview's 🔍 tab.
 - [ ] Set it back to Off: the search is by words again, and the vectors
       kept for that model are deleted (`~/.creativeos/meaning/`).
+
+**X.7b An embedding model, added, downloaded and chosen** (round 201)
+- [ ] Settings ▸ Models, at the end of the list: **bge-small-en-v1.5**
+      has a card of its own, marked ≈. Its chip reads *On this
+      computer*, the line under its name starts *Search by meaning*, and
+      its one button is **Use for search**. It never offers **Use as
+      main model**. Click the card: it says what it is, that it reads
+      the first 512 tokens, and what the measure found; no token boxes.
+- [ ] Press **Use for search**, then Save. Settings ▸ Task Routing:
+      **Search by meaning** is the last row of Task → model and shows
+      the same model. The line under it reads "On the app's test set it
+      found less than words alone: 0.80 to 0.70." The launcher's
+      Settings ▸ Per-Task Models has the same row.
+- [ ] Open a project, wait a moment, and ask the chat something that
+      shares no word with its answer: the answer's entry is in the
+      Preview's 🔍 tab.
+- [ ] Task Routing, any task's list and **Every task**; the Active
+      Local Model list: the embedding model is in none of them.
+- [ ] Models ▸ **Add a model…** ▸ Hugging Face (download): type
+      `BAAI/bge-base-en-v1.5`. The tick **For Search by meaning (an
+      embedding model)** sets itself and the three token boxes go.
+      (Cancel unless you want it: about 440 MB.)
+- [ ] The launcher ▸ Local Models Hub: the model is listed (with *All
+      kinds*), its kind *🔎 Search by meaning*, On disk *Yes*. **Load**
+      and **Unload** are off. **▶ Run on selected model** is its Test:
+      "Each text became 384 numbers. The two sentences that mean the
+      same came out nearer each other (0.74) than the third (0.38)."
+      (about 2 seconds).
+- [ ] In the Hub, ➕ Add `sentence-transformers/all-MiniLM-L6-v2`: it is
+      listed as *Search by meaning*, On disk *No*, and not pinned. (Leave
+      it, or 🗑 Delete… it: that asks first.)
+- [ ] On its card, **Stop using it**, then Save: Search by meaning
+      reads Off and the search is by words again.
+- [ ] Settings at 1024 × 600 and at 150%: the row and the cards fit.
 
 **X.8 The search tuned from your word** (round 183)
 - [ ] With **Tune what the app finds from my use** ticked, ask the chat
@@ -4032,94 +4935,559 @@ Nothing is built yet. Each list is what to try once its piece is done.
 For B.1, B.5 and B.6 use a copy of a project first, or take a
 checkpoint **with** "Include Video Studio" ticked, this once.
 
-**B.1 How the Studios are held** (no screen changes; do not try a new
-subproject's Studio on a real project until B.2 is built)
+**B.1 How the Studios are held** (built 16 Dec, round 213; no screen
+changes. Its warning, not to try a new subproject's Studio on a real
+project, is lifted by B.2, round 214)
 - [ ] Both of your projects open and their Studio shows what it showed,
       in every subproject.
 - [ ] Save, and look beside the project file: there is no
-      `studios.json`.
-- [ ] `scripts/check_project_safety.py` passes on both.
+      `studios.json`, and no subproject's `subproject.json` gained a
+      `"studio"` part.
+- [ ] `scripts/check_project_safety.py` passes on both, and prints
+      "Studios: 1 (0 of their own); every card in one Studio" for a
+      project whose Studio has been opened. (If your part last worked on
+      in the Studio is in a novella, its screen step may say
+      `video_studio` changed after the window saved: the Studio forgets
+      that part on a switch, as it did before B.1; B.2 mends it.)
 
-**B.2 Every reader, the right Studio**
-- [ ] On a copy: ＋ New subproject…, open its Studio: it is empty. Add a
+**B.2 Every reader, the right Studio** (built 16 Dec, round 214)
+- [ ] On a copy: ＋ New subproject…, open its Studio: it is empty and
+      the status line reads "…'s Studio: 0 scene(s), 0 hop(s)". Add a
       card. Open another subproject: its Studio shows its own cards and
-      not the new one.
+      not the new one. Come back: the new card is there.
 - [ ] Switch between two of your older subprojects: the Studio does not
-      flicker, and the part you were last working on is still chosen
-      when you come back.
-- [ ] Start a clip or a picture generating, switch subproject before it
-      finishes: it arrives on the card you asked for.
+      flicker, the title bar's "unsaved" mark does not appear, and the
+      chapter you were last working on is chosen again when you come
+      back (in between it shows "All chapters").
+- [ ] Add a card in one subproject and open another at once: reopen the
+      project; the card is in the first subproject's Studio.
 - [ ] A chapter marked ▶ in the list (a video you added) is still
       marked after you work in another subproject and save.
+- [ ] Delete a card: it asks as before and its clip files go. (A file
+      another Studio's card uses is kept; that can happen once B.7
+      copies cards.)
+- [ ] Move a chapter with cards (drag it) into the new subproject: its
+      cards go with it to that Studio; Undo brings them back.
+- [ ] Open the slide editor, then open another subproject: the slide
+      editor's chapter window still shows and saves the chapters it
+      opened on.
 - [ ] Every tool of the Studio's two views, each editor, Save and Load
-      of a storyboard and the chat's "add a scene" work as before.
+      of a storyboard and the chat's "add a scene" work as before. With
+      a Studio of its own open, the chat's note ends "It is in …'s
+      Studio."
+- [ ] Restore a checkpoint while a subproject with its own Studio is
+      open: the Studio shows that subproject's cards.
 
-**B.3 The tabs, and a Studio of its own**
+**B.3 The tabs, and a Studio of its own** (built 16 Dec, round 215)
 - [ ] Open a Video series subproject: the line reads Write · Studio ·
       Plot · Revise · Publish. Open a novel: Studio is last, as before.
       The screen in front does not change when the tab moves.
+- [ ] Change the open subproject's kind (right-click ▸ Kind ▸) to Video
+      series and back: the Studio tab moves each time.
 - [ ] Right-click the Studio tab ▸ Open in Its Own Window, switch
       subprojects, bring it back: it lands in the right place.
+- [ ] Drag Plot after Publish, then switch subprojects: your order is
+      left alone (until the app is next started, as before).
 - [ ] In an older novella's Studio: "… shares …'s Studio. Give it a
-      Studio of its own…". The box says how many cards go with it. Say
-      yes: only the cards of its own parts are left; Undo puts it back.
+      Studio of its own…" at the top, in both Studio and Board. The box
+      says how many scene cards and decks go with it, how many stay, and
+      how many lines will no longer be drawn. Cancel: nothing changes.
+      Give it its own: only the cards of its own chapters are left, and
+      the status line reads "…'s Studio: …". Undo on the status bar puts
+      it back.
+- [ ] A new subproject's Studio, empty: "…'s Studio. Its cards are its
+      own." Add a card: the line goes.
 - [ ] A project with one subproject shows nothing new.
 
-**B.4 A card's text from any subproject**
+**B.4 A card's text from any subproject** (built 16 Dec, round 216)
 - [ ] In a card's editor, Pull from chapter: the list shows this
-      subproject's parts, then each other subproject's. Choose a
-      chapter of another one and pull a passage.
-- [ ] AI fill from chapter offers the same list.
-- [ ] Open such a card's text in the slide or video editor: it is
-      read-only, with "Open in …".
+      subproject's parts, then **Adapted from** (when the card's part is
+      adapted from another), then each other subproject under its name,
+      its parts in its own words ("Episode 1: …"). The headings cannot be
+      chosen. Choose a chapter of another one and pull a passage: the
+      card stays where it is on the board.
+- [ ] In a project with one subproject the list is exactly as before.
+- [ ] AI fill from chapter offers this subproject's parts and each other
+      subproject's. Fill from another one's chapter: the new cards are in
+      the Studio you are in, and Ask AI to improve on one of them knows
+      that chapter.
+- [ ] Open the slide or video editor, then its chapter window: a part of
+      another subproject that a card reads is listed after yours, named
+      "The Storm › Chapter 3: …". It is read-only, Save is greyed, a line
+      says "This text is The Storm's.", and **Open in The Storm** opens
+      that subproject with the part open. Your own parts save as before.
 
-**B.5 and B.6 A video series from today's cards** (a copy or a
-checkpoint first)
-- [ ] In a Studio with cards: "These cards can become a video series of
-      their own. Make a video series… · Not now".
-- [ ] Not now: the line goes. More ▾ still has "Make a video series
+**B.5 and B.6 A video series from today's cards** (built 16 Dec, rounds
+217 and 218; a copy or a checkpoint first)
+- [ ] In a Studio with cards (the first subproject's, or one that
+      shares it): "These cards can become a video series of their own.
+      Make a video series… · Not now", in both Studio and Board. Make the
+      window narrow: the sentence goes and the two links stay. In an
+      older novella that shares the Studio, this line shows instead of
+      "… shares …'s Studio" until you take it or say Not now.
+- [ ] Not now: the line goes, and stays gone after you reopen the
+      project. More ▾ (Board: the +) still has "Make a video series
       from these cards…".
-- [ ] The box lists each chapter with cards, ticked, and says what
-      will be made. A video you added to its own episode is listed as
-      staying. Untick a chapter: the counts change. Cancel: nothing
-      changed.
+- [ ] The box lists each subproject with the chapters that have cards,
+      ticked ("1. Cold Case · 2 cards, 1 deck"), then "Cards tied to no
+      chapter", and says what will be made. A video you added to its own
+      chapter or episode is listed under the list as staying (hover it
+      for which). Untick a chapter: the counts change; untick a
+      subproject's heading: its chapters untick. Untick everything, or
+      type a name already in the project: the button greys. Cancel:
+      nothing changed.
 - [ ] Make the video series: a new subproject appears in the list with
-      a video for each ticked chapter, each empty. Open one video's
-      right-click ▸ Adapted from ▸: its chapter is ticked.
+      a video for each ticked chapter, each empty, and the subproject you
+      were in stays open. The status bar says "Made “…”: N videos, N
+      cards" with Undo and Open it. Open one video's right-click ▸
+      Adapted from ▸: its chapter is ticked.
+- [ ] Click Open it, then Undo: a box says the series is open; open
+      another subproject and Undo works (until you save with File ▸
+      Save, which ends the Undo).
 - [ ] Open the new subproject's Studio: the cards are there, under
       their videos, with their clips, pictures and sound playing as
       before. The old Studio no longer shows them.
 - [ ] Ask the AI director to rewrite one of those cards: it still knows
       the chapter the card came from.
+- [ ] Two chapters with the same title in two subprojects: their videos
+      are "Low Tide (The Fall)" and "Low Tide (The Return)".
 - [ ] Undo on the status bar puts everything back.
+- [ ] Make another, type a line in one of its videos, then Undo: it is
+      refused, naming that video ("“Low Water” has a script now"), and
+      nothing changes.
 - [ ] The folder `<project>_video_studio` has the same files as before.
 - [ ] `scripts/check_project_safety.py` passes.
 
-**B.7 Cards as a copy**
-- [ ] Bring in… ▸ choose a subproject, tick cards, Copy: they appear
-      here, and the other Studio still has its own.
-- [ ] Change the copy's sound or trim it: the original still plays as
-      it did.
-- [ ] Delete the original: the copy still plays.
+**B.7 Cards as a copy** (built in round 219; on a copy of a project)
+- [ ] In a Novel with no novella: no Bring in… anywhere in the Studio.
+- [ ] In a project with two subprojects, one with a Studio of its own:
+      Bring in… is on the Studio's second row after More ▾ (the Board
+      view; the Studio view when the window is wide; narrow, it is under
+      More ▾, above "Make a video series…").
+- [ ] Bring in…: From lists the other Studios that have cards; the cards
+      are under their chapters with their picture, name and length. Tick
+      two (or All), choose Put them under, Copy: they appear here, chosen,
+      and the status bar says "Copied 2 cards from …" with Undo. The
+      other Studio still has its own, unchanged.
+- [ ] Hover a copy in the strip, or on the board: its tooltip ends
+      "Copied from …". No other card says anything new.
+- [ ] Undo on the status bar: the copies go; the folder
+      `<project>_video_studio` still has every file.
+- [ ] In the original's Studio, make its narration again (the scene
+      editor's TTS) or generate a clip after removing one: the copy's
+      sound and clip still play as they did (the new file is made beside
+      the old one).
+- [ ] Delete the original: the copy still plays. Delete the copy: now
+      the files go.
+- [ ] Save, close and reopen: the copies are where you put them.
+- [ ] `scripts/check_project_safety.py` passes.
 
-**B.8 Cards linked**
-- [ ] Bring in… ▸ Link: the cards show at the end of the strip under
-      "From …", and cannot be changed here.
-- [ ] Rename one in its own Studio: it is renamed here.
-- [ ] Add a linked card to a deck (▶ Video ▸ Arrange…) and it plays.
-- [ ] Remove the link: the cards are still in their own Studio.
+**B.8 Cards linked** (built in round 220; on a copy of a project)
+- [ ] Bring in… ▸ Link (above Copy), tick two cards, Link: they show at
+      the end of the strip after the "+", under "From …", with a dashed
+      edge and a chip naming their subproject; the status bar says
+      "Linked 2 cards from …" with Undo (until your save).
+- [ ] Tick "All of its cards, and new ones as they are made" instead:
+      Put them under and the list go grey; a card made later in its own
+      Studio shows here too.
+- [ ] Click a linked card: the preview shows it; the prompt cannot be
+      typed in; Generate and Edit scene… are off; the inspector says
+      "From … · read-only here." Dragging it does nothing; the running
+      time counts this Studio's own cards only.
+- [ ] Rename one in its own Studio, come back: it is renamed here.
+- [ ] Right-click it: Open in … goes there with the card chosen; Copy it
+      here makes a copy (B.7); Remove the link asks first (this card only,
+      or the whole link for "all") and deletes nothing.
+- [ ] The Board view: no linked card on the grid; open the side panel
+      (▶◀): "Linked cards", "From … · 2 cards"; click it and choose one:
+      the Studio view shows it.
+- [ ] Delete a linked card in its own Studio, come back: one quiet line,
+      "1 linked card is no longer in … · Remove the link".
+- [ ] ▶ Video ▸ Arrange… on a chapter: ＋ Card… adds a linked card as a
+      segment; Export MP4 plays its clip.
+- [ ] Save, close and reopen: the links are there.
+- [ ] `scripts/check_project_safety.py` passes.
 
-**B.9 and B.10 What the Studio's models read**
-- [ ] Read the table of figures in B.10's Outcome: which uses are on.
-- [ ] In a video series that links a plot from your novel, AI fill a
-      video: the cards keep to what the novel's plot says.
+**B.9 and B.10 What the Studio's models read** (B.9 built in round 221;
+B.10 in round 222: the rewrite, actions and the slide assistant on for
+every model, AI fill only for a model on this computer)
+- [ ] In a subproject whose Studio links or copied another's cards (or
+      reads a card's text from it), right-click it ▸ Reads from ▸: that
+      subproject is ticked, "(cards linked)", "(cards copied)" or
+      "(cards' text)". Untick it: the status bar says so, with Undo.
+- [ ] In a Novel (one subproject): AI fill, Ask AI to improve, AI:
+      extract from prose and the slide assistant behave exactly as
+      before; no new line on their buttons or status.
+- [ ] Read the table of figures in B.10's Outcome
+      (`tier_runs/2026-12-16-studio-context.md`): which uses are on.
+- [ ] In a video series that links a plot from your novel, open a card
+      and hover Ask AI to improve: its tooltip ends "From other
+      subprojects: …" naming what is read. Ask it to "Name the
+      lighthouse": it uses the name your other subproject gives.
+- [ ] Open a deck's slide assistant there and ask for a caption: while
+      it works, "Thinking…" names what it reads.
+- [ ] AI fill a video there with your server model: as before, with no
+      line (AI fill is off on a server). With a model on this computer
+      the status line names what it reads.
 - [ ] Untick the novel under Reads from ▸ and ask again: it is no
       longer drawn on.
 
-**B.11 The sweep**
+**B.11 The sweep** (swept in round 223)
 - [ ] Open one project in the version of the app from before phase B:
       every card is on its one board.
+- [ ] Run the safety check on both projects (`scripts/check_project_safety.py
+      "<project file>"`). The session ran it on both, read-only, on 16
+      Dec: each "safe", one Studio, no `studios.json` yet. Once you use
+      phase B, its `studios.json` line also counts card links, copied
+      cards, cards reading another part and a hidden offer (counts only).
+- [ ] ~~Until question B.11 (b) is decided, **Load** a storyboard only
+      into the Studio it was saved from.~~ Fixed in round 224 (below).
+- [ ] Glance at *As built (B.11)* in `subproject_studios.md`: where the
+      built Studio differs from the design.
+- [ ] On a copy: right-click a chapter that has cards, in a subproject
+      with a Studio of its own, and try its video entries (▶ Video ▸):
+      the one capability line tried by hand rather than in a test.
 
+**Your recommendations taken** (round 225)
+- [ ] On a copy: make a checkpoint, change a chapter, restore the
+      checkpoint. Write shows the chapter as it was, straight away (no
+      reopening needed).
+- [ ] With your server model chosen for the Studio, in a subproject that
+      reads another: AI fill a chapter. The status line names what it
+      reads, and the cards may use the other book's names.
+- [ ] With Gemma 4 chosen: AI fill a chapter. The cards come back as the
+      model wrote them, without dropping to plain cards, and it reads
+      nothing from the other subprojects (off there now).
+
+**B.11 (b) fixed: a storyboard loaded across Studios** (round 224)
+- [ ] On a copy with two subprojects that each have a Studio of their
+      own: **Save board** in one, switch, **Load** it in the other. The
+      cards come in, and the status line ends "… card(s) were already in
+      another Studio, so they came in as copies with new ids" (and how
+      many are tied to no part). The first Studio still has its own.
+- [ ] Select one of the loaded cards: it says where it was copied from,
+      as a card from **Bring in… ▸ Copy** does.
+- [ ] Save, close and reopen: each Studio has the cards it had; run the
+      safety check: "safe", and no "card(s) are in two Studios".
+- [ ] Load a board back into the Studio it was saved from: it replaces
+      the board as before, and the status line says nothing new.
+
+### One list, one page, one panel (phase E, planned in round 203)
+
+Nothing is built yet. Phase E starts after J.14, on a branch you make;
+say its name when you start ("Do E.1 on branch …"). There is one
+layout: on the branch the app changes piece by piece, and the main
+line keeps today's until you merge. Nothing here stores anything in a
+project, so your real projects are safe to open on the branch.
+
+**E.1 Today written down** (nothing looks different)
+- [ ] The app looks exactly as it did.
+- [ ] Glance at `tests/data/layout_capabilities.json`: it is the list
+      of everything you can do from the tabs, the ribbon, the panel
+      and the list today. Say if something you use is missing.
+
+**E.2 The list beside every screen**
+- [ ] The list is at the left of every screen, in Light as well as
+      Nocturne, and in a narrow window.
+- [ ] ‹ List closes it to a strip; **List ›** brings it back, on every
+      screen.
+- [ ] At your smallest window, on Plot: opening the side panel closes
+      the list, and opening the list closes the panel. On Write both
+      stay.
+- [ ] The tabs above the screens are still there and work as before.
+
+**E.2b The screens are rows of the list**
+- [ ] The first start says once: "The tabs are now in the list at the
+      left."
+- [ ] There are no tabs above the screens. Under the title card:
+      Characters, World (Timeline and Encyclopedia under it), Prose
+      Profile, Visuals. Under the open subproject: Plot, Revise,
+      Publish, Studio, then its chapters.
+- [ ] Click each row: its screen shows, and the row is the one drawn
+      as chosen. Click a chapter: you are back on Write, on it.
+- [ ] On Plot, the chapter you were in still has its dot, and nothing
+      asks to be saved.
+- [ ] The ▾ on the title card closes the project's rows and opens
+      them; it is remembered.
+- [ ] Right-click a row ▸ Open in Its Own Window; click the row to
+      bring that window forward; bring it back.
+- [ ] Prev, Next, the move buttons, dragging a chapter and every
+      right-click of the list work as before.
+- [ ] Switch subproject: the four rows move under the one you opened.
+
+**E.3 One line of tools**
+- [ ] On Write the font, size, B, I, U, the style and Improve are
+      always there.
+- [ ] Review ▾, Insert ▾, Draft ▾ and Tests ▾ each hold what the tab
+      of that name held, in the same order. Try one thing from each.
+- [ ] "✓ Checks" in Review ▾ shows its count, as the button did.
+- [ ] Narrow the window: the four fold into More ▾ before anything is
+      cut.
+
+**E.4 Feedback holds the Companion**
+- [ ] The panel reads Planner · Feedback · Chat. Feedback shows This
+      chapter · Whole book · Results, the Companion's sections, then
+      From the Critique and From the Improve window, then ＋ Feedback
+      and Analysis.
+- [ ] Everything that used to open the Companion opens Feedback at
+      the right section: Find the next fixes, a fix's "why", Reader's
+      eye, a Tests result, the final sweep's link.
+- [ ] Away from Write (on Plot, say) the panel has the same tabs.
+
+**E.4b Empty sections shut**
+- [ ] In Feedback, a section with nothing in it is shut. Write a
+      paragraph: Notes as you write opens when something arrives.
+- [ ] A section you shut stays shut when more arrives; one you opened
+      stays open when it is empty.
+- [ ] Open a project, look at Feedback, close without clicking a
+      heading: `companion_state.json` beside the project has not
+      changed (its date is what it was).
+
+**E.5 The chat's head**
+- [ ] The chat shows the chooser, Mode, the box, Send, 🎤 and More ▾.
+- [ ] More ▾ holds New chat, Clear, Delete, Compact, ＋ Arc event,
+      📌 Remember, 👁 Preview what is sent and Prompt height ▸. Try
+      each.
+
+**E.6 The preview's pages** (no screen)
+- [ ] Export ▸ Publisher Ready and Export for Kindle on a chapter you
+      know: the files are what they were.
+
+**E.7 The Preview tab**
+- [ ] The panel reads Preview · Planner · Feedback · Chat. Preview
+      shows the chapter you are in as a manuscript page: Times, double
+      spaced, your surname and the title at the top.
+- [ ] Open another chapter: the preview shows it. (It does not follow
+      your typing until E.7b: click another tab and back to see a
+      change.)
+- [ ] Show as ▾: E-book and Printed page. Each says in its tooltip how
+      close it is to the real thing.
+- [ ] Export… opens the export for the look showing; Print… for
+      Printed page.
+- [ ] A note, an annotation or a comment in the chapter is not in the
+      preview.
+
+**E.7b The preview follows the typing**
+- [ ] Type: about a second after you stop, the preview follows, and
+      keeps the paragraph you are in in view.
+- [ ] Scroll the preview yourself: it stays there until you move to
+      another paragraph.
+- [ ] Typing in your longest chapter with Preview showing feels as it
+      does with the panel closed.
+
+**E.8 The preview for the other kinds**
+- [ ] Open a podcast or video series subproject: Show as ▾ offers its
+      script, two columns and teleprompter. Open an article: Article.
+
+**E.9 Fewer standing words**
+- [ ] The line under the list is gone; hover over the list for it.
+- [ ] The status line reads "… words · … in all". Click it: the
+      reading figures and the grammar line show; click again: they go.
+- [ ] With no daily target: one link, "Set a daily target…". With one:
+      the box as before.
+- [ ] Read the Outcome's list of other standing texts and say which
+      you want gone.
+
+**E.10 Find anything** (only if you said yes to E (c))
+- [ ] Ctrl+K, type "export": the Export menu's entries, each with
+      where it lives. Choose one: it runs.
+- [ ] Type the name of something in a menu you rarely open: it is
+      found, with its place.
+- [ ] Nothing you wrote (a chapter's title, a character) is listed.
+
+**E.11 The sweep**
+- [ ] Read the Outcome: the table of counts beside the ones from
+      before, the number of clicks for the first five minutes, and the
+      list of tests that changed with what each proves now.
+- [ ] Both projects: every screen opens;
+      `scripts/check_project_safety.py` passes on both.
+- [ ] Open a project with the main line's app after using the branch's
+      on it: it opens as it always did.
+
+**E.12 The old drawing taken out** (start it only when you are sure of
+the new frame)
+- [ ] Nothing looks different from before this piece.
+
+### Articles, op-eds and papers (phase Z, planned in round 225)
+
+Nothing is built yet. Phase Z starts after E.8, in the new frame, on
+the branch that holds phase E. Try each piece on an invented project
+first; your real projects gain nothing until you use the new thing.
+
+**Z.1 A form for each part** (no screen)
+- [ ] Open and save each of your projects: nothing looks different,
+      and `scripts/check_project_safety.py` passes.
+
+**Z.2 The form on screen**
+- [ ] In a Journalism subproject, right-click an article ▸ Form ▸
+      News story. Its tooltip in the list says so.
+- [ ] Planner ▸ Events: "Start from the News story outline" adds
+      Lede, Nut graf, The key quote, The details, Background, Kicker,
+      each empty with a grey line saying what goes there.
+- [ ] The count under the page reads against 400 to 800 words. Form ▸
+      Set this article's length… changes it for this article only.
+- [ ] A Novel's chapter has no Form ▸.
+
+**Z.3 Every model is told the form**
+- [ ] Ask the chat about an article you have made an Op-ed: it does
+      not object to "I" or to the piece taking a side.
+
+**Z.4 The reporting**
+- [ ] On an outline card: Add from a source ▸ lists only sources that
+      are on the record, and puts the name and who they are into the
+      card. A source off the record is not in the menu.
+
+**Z.5 An article drafted from the reporting**
+- [ ] Fill a News story's cards with invented facts and one quote.
+      Draft ▾ ▸ ✍ Write a draft. Above the control that takes the
+      draft, "Not in your reporting" lists anything the draft states
+      that your cards do not. A quote that was changed shows your
+      card's words under it.
+- [ ] Leave a fact out of the cards on purpose: the draft writes TK
+      there.
+- [ ] Read the figures in the Outcome: made-up things per draft, with
+      the old wording and the new, for each model.
+
+**Z.6 Each form's measures**
+- [ ] Revise ▸ Critique ▸ Lede & Kicker on a News story: the lede's
+      words, whether the first quote names who said it, any "I".
+
+**Z.7 A reader who disagrees**
+- [ ] On an Op-ed: Tests ▾ ▸ 👁 Reader ▾ ▸ A reader who disagrees.
+      Three objections, each Answered, Partly answered or Not
+      answered, headed with the model's name. Nothing is underlined
+      in the page.
+- [ ] It is not offered on a News story.
+
+**Z.8 Headlines suggested, and a pitch**
+- [ ] Publish ▸ 📦 Article package ▸ Headline ▸ Suggest: up to five
+      under your own, yours untouched.
+- [ ] Pitch ▸ Draft fills the story, why now and the length, and
+      leaves "what I have" and "why me" for you.
+
+**Z.9 An interview brought in**
+- [ ] On a source's page: More ▾ ▸ Bring in the interview… Read…,
+      select words, Pick as a quote.
+- [ ] The picked quote is under that source in a card's Add from a
+      source ▸, if the source is on the record.
+- [ ] Export the article and look in the file: nothing of the
+      interview is there but what you put in the article.
+- [ ] Save As: the copy has the interview too.
+
+**Z.10 House style**
+- [ ] Revise ▸ Prose Profile ▸ House style: AP. "5 million dollars",
+      "March 3rd" and a comma before "and" in a list are marked, each
+      with a fix. Nothing inside a quotation is marked.
+- [ ] A Novel has no House style.
+
+**Z.11 The kind: Academic writing**
+- [ ] New subproject ▸ Kind: Academic writing. The list, the Planner
+      and the menus say Section and Paper.
+- [ ] Open one of your projects, save it, and open it in the main
+      line's app: it is as it was.
+
+**Z.11b "Reference", and a paper's sections**
+- [ ] New subproject, Academic writing, Start with: Research paper.
+      It has Introduction, Methods, Results, Discussion.
+- [ ] Revise ▸ Attributions reads References; a Journalism subproject
+      still reads Sources.
+
+**Z.12 References**
+- [ ] ＋ New reference: ▸ Details has authors, year, title, journal,
+      pages, DOI.
+- [ ] More ▾ ▸ Bring in references… with a `.bib` file from Zotero:
+      it lists what will be added and what it could not read. Bring
+      the same file in again: nothing is added.
+
+**Z.13 Citations and the reference list**
+- [ ] Insert ▾ ▸ Citation…: find a reference, Enter. "(Shaw, 2025)"
+      is in the page. Add "p. 14" inside it: it still belongs to its
+      reference after a save.
+- [ ] Prose Profile ▸ the citation style: IEEE. Export: the marks are
+      numbers and the list is in order of first use. The page still
+      reads author and year.
+
+**Z.14 The paper's package and its export**
+- [ ] Publish ▸ Paper package ▸ Abstract ▸ Draft. A figure the paper
+      does not hold is listed under "Not in the paper".
+- [ ] Export ▸ Export Paper, Word: a title page with the abstract,
+      double spaced, the references on their own page.
+
+**Z.15 A section drafted from its notes and references**
+- [ ] On a card: Add a reference ▸. Draft the section. A citation
+      that is not in your cards is under "Not in your references".
+      Take the draft: your reference list has not grown.
+- [ ] Read the figures in the Outcome: invented citations per draft,
+      for each model.
+
+**Z.16 Checks for a paper**
+- [ ] Revise ▸ Critique ▸ Form: a citation with no reference, a
+      reference never cited, the abstract against its limit.
+- [ ] "Proves" and "clearly" are marked as Claims too much.
+
+**Z.17 The looks in the Preview**
+- [ ] The panel's Preview ▸ Show as ▾ ▸ Paper, on a paper's first
+      section: the title, the authors and the abstract above it.
+
+**Z.18 Sweep for phase Z**
+- [ ] Read the Outcome: what was built, the two tables of figures,
+      and the list of what was left out.
+
+### Speed (phase SP, planned in round 226)
+
+Nothing is built yet. Each piece changes how long something takes
+and nothing else: if anything looks or reads differently after one,
+that is a fault. The figures are from an invented project of 200,000
+words; yours will differ in size, not in kind.
+
+**SP.1 The measuring script** (no screen)
+- [ ] Read the table in the Outcome: today's figures, each the middle
+      of five runs.
+
+**SP.2 Nothing heavy loaded at start**
+- [ ] Start the app: the window comes about a second sooner.
+- [ ] Open Studio: the backend it shows, and the ticks beside the
+      backends in its list, are what they were.
+- [ ] In Activity Monitor, WritingAid uses about half the memory it
+      did just after starting (near 230 MB, from near 480 MB), until
+      you ask for a picture, a video or an on-device model.
+
+**SP.3 The results file read once**
+- [ ] Open a chapter, then another: quicker, and each chapter's stage
+      and results are what they were.
+- [ ] Mark a chapter's stage in the list: the Companion's heading
+      shows it at once.
+- [ ] Go to Revise, away and back; the same for Publish: the second
+      visit is immediate, and shows what the first did.
+
+**SP.4 No pause after typing**
+- [ ] In a long chapter, type a sentence, stop for a second, type
+      again: no hitch as you start again.
+- [ ] Repeated words are still underlined a moment after you stop,
+      and the readability figure still follows what you wrote.
+
+**SP.5 A chapter opens at once**
+- [ ] Click through several chapters: each page is there at once,
+      with its underlines where you are looking.
+- [ ] Open a long chapter and go straight to its end: the end is
+      underlined when you get there, or a moment after.
+- [ ] Open a chapter and press Fix all at once: it fixes what it
+      fixed before.
+
+**SP.6 The search's index built after the window answers**
+- [ ] Open your largest project: the window answers sooner.
+- [ ] Straight after opening, search for a name, and ask the chat a
+      question about the story: both answer as they did.
+
+**SP.7 Plot shown again without being built again**
+- [ ] Go to Plot, away and back: immediate the second time.
+- [ ] Change an event somewhere else (the chat adds a beat; another
+      subproject's linked plot changes), go back to Plot: it shows
+      the change.
+- [ ] Switch the theme with Plot open: the cards follow.
+
+**SP.8 The sweep**
+- [ ] Read its table; then the gate in section 2.
 **When you are happy**
 - [ ] Commit round 100: the design pass, planned (`docs/design/DESIGN.md`
       (new), with the mocks and the two older design files beside it;
@@ -5038,6 +6406,289 @@ checkpoint first)
       only); `task_table.md`, the closing table in `right_context.md`,
       the Outcome, the notes in J.10, J.11, J.14, B.9, B.10 and B.11,
       the README and this file.
+- [ ] Commit round 200, the plan for X.7b (no code): new brief 283 in
+      `docs/publishing/pieces/`; a line in *What has changed* of brief
+      259 (X.7); changed `right_context.md`, the README (decision 40,
+      the tracker) and this file.
+- [ ] Commit X.7b and X.7's measure (round 201): new
+      `src/ai/retrieval/embedding_models.py`, `src/ui/embedding_cards.py`,
+      `src/ui/embedding_hub.py`, `tests/test_embedding_models_x7b.py`;
+      changed `src/ai/retrieval/meaning.py`, `src/ui/meaning_row.py`,
+      `src/ui/model_pages.py`, `src/ui/add_model_dialog.py`,
+      `src/ui/model_picker_widget.py`, `src/ui/local_models_page.py`,
+      `src/ui/model_hub_sources.py`, `src/ui/model_hub_window.py` (call
+      lines), `src/ui/settings_dialog.py` (a comment),
+      `src/ui/creativeos_settings_dialog.py` (two call lines),
+      `src/ai/model_limits.py`, `src/data/model_download.py`,
+      `src/data/model_sources.py`, `src/data/model_registry.py`,
+      `tests/conftest.py`, `tests/test_retrieval_meaning.py` (two tests);
+      `screens_baseline.json`, `retrieval_scores.md`,
+      `right_context.md`, the Outcomes of briefs 259 and 283, the README
+      and this file.
+- [ ] Commit J.5 (round 202): new `src/models/subproject_plots.py`,
+      `src/data/plot_store.py`, `tests/test_subproject_plots.py`; changed
+      `src/models/project.py` (call lines and five private attributes),
+      `src/data/safe_store.py` (`tell`), `scripts/check_project_safety.py`
+      (the plots file); the Outcome of brief 236, a line in *What has
+      changed* of briefs 237 (J.6), 238 (J.7), 243 (J.12) and 272 (B.1),
+      the README and this file.
+- [ ] Commit J.6 (round 204): new `src/ui/subproject_plot_ui.py`,
+      `src/models/plot_reading.py`, `tests/test_subproject_plot_ui.py`;
+      changed (call lines) `src/ui/main_window.py`, `save_guard.py`,
+      `chat_reach_ui.py`, `reply_changes.py`, `subproject_switch.py`,
+      `subproject_words.py` (the words), `story_planning_widget.py`,
+      `plot/plot_manager.py`, `plot/timeline_fields.py`,
+      `grader_widget.py`, `src/ai/readiness.py`,
+      `src/ai/readiness_checks/opening.py`, `src/ai/media_package.py`,
+      `src/ai/chapter_analysis_agent.py`, `src/data/people_timeline.py`,
+      `scripts/harness_hybrid.py` (two screens),
+      `tests/test_subproject_switch.py` (two names in its list); the
+      Outcome of brief 237, a line in *What has changed* of briefs 238
+      (J.7) and 241 (J.10), the README and this file.
+- [ ] Commit J.7 (round 205): new `src/data/plot_links.py`,
+      `src/ui/plot_links_ui.py`, `tests/test_plot_links.py`,
+      `tests/test_plot_links_ui.py`; changed `src/models/plot_reading.py`,
+      `src/ui/subproject_plot_ui.py`, `src/ui/subproject_words.py`, and
+      call lines in `src/ui/plot/plot_manager.py`,
+      `src/ui/plot/plot_timeline.py`,
+      `src/ui/plot/freytag_pyramid_visual.py`, `src/ui/main_window.py`,
+      `src/ui/grader_widget.py`, `src/ui/manuscript_editor.py`,
+      `src/ai/draft_carry.py`, `scripts/check_project_safety.py`,
+      `scripts/screen_harness.py`, `scripts/harness_hybrid.py` (a new
+      screen); `tests/test_subproject_plot_ui.py` (two tests);
+      `screens_baseline.json` (three hybrid Plot entries); the Outcome of
+      brief 238, a line in *What has changed* of briefs 239 (J.8), 240
+      (J.9), 241 (J.10) and 280 (B.9), the README and this file.
+- [ ] Commit J.8 (round 206): new `src/data/timeline_links.py`,
+      `src/ui/timeline_links_ui.py`, `tests/test_timeline_links.py`;
+      changed `src/ui/subproject_words.py` (the words) and call lines in
+      `src/ui/worldbuilding/timeline_builder.py` (with `add_event` split
+      out of Add Event), `src/ui/plot/plot_event_editor.py` (and its
+      least height 500 → 360), `src/ui/plot/plot_manager.py` (two, in the
+      subplot box), `scripts/check_project_safety.py`,
+      `scripts/harness_hybrid.py` (three screens); the Outcome of brief
+      239, a line in *What has changed* of briefs 241 (J.10), 244 (J.13)
+      and 245 (J.14), the README and this file.
+- [ ] Commit J.9 (round 207): new `src/ui/beside_window.py`,
+      `tests/test_beside_window.py`; changed `src/ui/subproject_words.py`
+      (the words), call lines in `src/ui/manuscript_tree.py`
+      (`chapter_menu` gains `full=False`), `src/ui/plot_links_ui.py` (Show
+      beside live), `src/ui/main_window.py` (three),
+      `scripts/screen_harness.py`, `scripts/harness_hybrid.py` (two
+      screens); `tests/test_plot_links_ui.py` (one line);
+      `screens_baseline.json` (`beside_part`, `beside_plot`); the Outcome
+      of brief 240, a line in *What has changed* of briefs 245 (J.14), 279
+      (B.8) and 285 (E.2), the README and this file.
+- [ ] Commit round 225 (your recommendations): `src/ui/main_window.py`
+      (one call line: a restore reloads every screen);
+      `src/data/safe_store.py` (`hold`, `release`),
+      `src/data/studio_store.py`; `src/video_studio/ai_director.py` (the
+      JSON reader); `src/ai/studio_context.py` (AI fill on for a server,
+      off on this computer); `scripts/measure_studio_context.py`
+      (`--thinking`); new `tests/test_ai_fill_reading.py`;
+      `tests/test_studio_follow.py`, `tests/test_phase_b_sweep.py`,
+      `tests/test_studio_context.py`; three new runs in
+      `docs/publishing/tier_runs/` (2026-12-17 critic-as-app, 2026-12-18
+      gemma-4-reader and box-fast-beat-confirm); the Outcomes of briefs
+      242, 273, 281 and 282, the README and this file.
+- [ ] Commit B.11 (b) fixed (round 224): new `src/data/studio_load.py`,
+      `tests/test_studio_load.py`; `src/ui/video_studio/studio_widget.py`
+      (three call lines in Load storyboard); `tests/test_phase_b_sweep.py`
+      (one test added, one docstring); `subproject_studios.md` (*As
+      built*), the Outcome of brief 282, the README and this file.
+- [ ] Commit B.11 (round 223): new `tests/test_phase_b_sweep.py`;
+      `tests/test_phase_j_sweep.py` (two flaky tests mended, test-only);
+      `scripts/check_project_safety.py` (the `studios.json` line counts
+      links, copies, sources and a hidden offer);
+      `scripts/harness_hybrid.py` (three screens:
+      `hybrid_studio_give_box`, `hybrid_studio_shares_board`,
+      `hybrid_studio_own_board`); `docs/publishing/subproject_studios.md`
+      (*As built*), `subprojects.md`, `inventory.md`, `screens.md`,
+      `docs/design/DESIGN.md`, `docs/multi_window_architecture.md`, the
+      app's `README.md`; the Outcome of brief 282, the README and this
+      file.
+- [ ] Commit B.10 (round 222): new `scripts/measure_studio_context.py`,
+      `docs/publishing/tier_runs/2026-12-16-studio-context-box-critic.json`,
+      `…-box-fast.json`, `…-gemma-4.json` and `…-studio-context.md`;
+      `src/ai/studio_context.py` (`ON` by tier, `DECIDED`);
+      `tests/test_studio_context.py` (six new tests, three start from
+      every use off); the Outcome of brief 281, a line in *What has
+      changed* of brief 282 (B.11), the README and this file.
+- [ ] Commit B.9 (round 221): new `src/ai/studio_context.py`,
+      `tests/test_studio_context.py`, `tests/b9_prompts.py`,
+      `tests/data/b9_studio_before.json`; call lines in
+      `src/video_studio/ai_director.py` (AI fill's two requests, the
+      rewrite, the actions), `src/video_studio/slide_agent.py`
+      (`with_background`), `src/ui/video_studio/slide_agent_panel.py`
+      (`set_background`), `src/ui/video_studio/studio_widget.py` (two),
+      `src/ui/video_studio/scene_editor.py` (two),
+      `src/ai/subproject_context.py` (one import at its end),
+      `src/ui/reads_from_ui.py` (the three reasons' words, the tooltip),
+      `src/data/studio_links.py` (`owners`);
+      `tests/test_prompt_size_by_model.py` (one line); the Outcome of
+      brief 280, a line in *What has changed* of briefs 241 (J.10), 281
+      (B.10) and 282 (B.11), the README and this file.
+- [ ] Commit B.8 (round 220): new `src/data/studio_links.py`,
+      `src/ui/video_studio/linked_cards_ui.py`, `tests/test_studio_links.py`,
+      `tests/test_linked_cards_ui.py`; `src/ui/studio_words.py` (the
+      link's texts); `src/ui/video_studio/bring_in_ui.py` (Link or Copy in
+      the box, the tooltip, install, forget); `scene_strip.py` (the edge,
+      the linked group's hook, the lanes own only); `studio_view.py` (a
+      linked card looked up); call lines in `src/ui/studio_own_ui.py`
+      (two) and `src/ui/video_studio/chapter_video_ui.py` (two);
+      `scripts/harness_hybrid.py` (three screens); the Outcome of brief
+      279, a line in *What has changed* of briefs 240 (J.9), 280 (B.9) and
+      282 (B.11), the README and this file.
+- [ ] Commit B.7 (round 219): new `src/data/studio_cards.py`,
+      `src/ui/video_studio/bring_in_ui.py`, `tests/test_studio_cards.py`,
+      `tests/test_bring_in_ui.py`; `src/ui/studio_words.py` (Bring in…'s
+      texts); call lines in `src/ui/studio_own_ui.py` (two),
+      `src/ui/manuscript_tree.py` (one, in `forget_last`),
+      `src/ui/video_studio/studio_widget.py` (four) and
+      `src/ui/video_studio/scene_editor.py` (two); a card's tooltip in
+      `src/ui/video_studio/scene_strip.py` and `scene_canvas.py`;
+      `scripts/harness_hybrid.py` (`hybrid_bring_in_box`);
+      `screens_baseline.json` (four `video_studio` entries under `kinds`
+      13 → 14, `_about`); the Outcome of brief 278, a line in *What has
+      changed* of briefs 279 (B.8), 280 (B.9) and 282 (B.11), the README
+      and this file.
+- [ ] Commit B.6 (round 218): new `src/ui/studio_series_ui.py`,
+      `tests/test_studio_series_ui.py`; `src/ui/studio_words.py` (the
+      offer's texts); call lines in `src/ui/studio_own_ui.py` (three),
+      `src/ui/manuscript_tree.py` (one, in `forget_last`) and
+      `scripts/screen_harness.py` (one, in `_kind_counts`);
+      `scripts/harness_hybrid.py` (`studio_offer`, `studio_offer_board`,
+      `studio_offer_box`, `offer_sample`, `offer_counts`);
+      `tests/test_studio_own_ui.py` (one test clicks Not now first),
+      `tests/test_kind_sweep.py` (names `novel_offer`);
+      `screens_baseline.json` (`novel_offer video_studio` under `kinds`,
+      `_about`; no figure changed); the Outcome of brief 277, a line in
+      *What has changed* of briefs 278 (B.7), 279 (B.8) and 282 (B.11),
+      the README and this file.
+- [ ] Commit B.5 (round 217): new `src/data/studio_series.py`,
+      `tests/test_studio_series.py`; the Outcome of brief 276, a line in
+      *What has changed* of brief 277 (B.6), the README and this file.
+- [ ] Commit B.4 (round 216): new `src/data/studio_sources.py`,
+      `src/ui/video_studio/part_choices.py`, `tests/test_studio_sources.py`,
+      `tests/test_part_choices.py`; `src/data/studio_store.py` (`change`,
+      `_fill`); `src/data/chapter_move.py` (`_move_sources`);
+      `src/video_studio/ai_director.py` (two lookups and the text);
+      `src/ui/video_studio/chapter_text_picker.py` (the grouped list, its
+      words in the kind's), `chapter_prose_window.py` (read-only rows),
+      `scene_editor.py` (Pull from chapter, AI extract, the AI fill box);
+      call lines in `src/ui/video_studio/studio_widget.py` (three),
+      `src/ui/studio_follow.py` (one), `src/ui/studio_own_ui.py` (one);
+      `src/ui/studio_words.py` (five texts); `scripts/harness_hybrid.py`
+      (`hybrid_pull_grouped`); the Outcome of brief 275, a line in *What
+      has changed* of briefs 276 (B.5), 278 (B.7) and 280 (B.9), the README
+      and this file.
+- [ ] Commit B.3 (round 215): new `src/ui/studio_place.py`,
+      `src/ui/studio_own_ui.py`, `src/ui/studio_words.py`,
+      `tests/test_studio_place.py`, `tests/test_studio_own_ui.py`; call
+      lines in `src/ui/main_window.py` (one), `src/ui/subproject_switch.py`
+      (a follower and one line in `changed`), `src/ui/screen_groups.py`
+      (one line in `bring_back`), `src/ui/studio_follow.py` (`status`);
+      `scripts/harness_hybrid.py` (four screens) and
+      `scripts/screen_harness.py` (`_page("video_studio")` shows the line);
+      `tests/test_subproject_switch.py` (pages, not their order);
+      `screens_baseline.json` (`_about`, no count changed); the Outcome of
+      brief 274, a line in *What has changed* of briefs 245 (J.14), 277
+      (B.6) and 278 (B.7), the README and this file.
+- [ ] Commit B.2 (round 214): new `src/ui/studio_follow.py`,
+      `tests/test_studio_follow.py`; added to
+      `src/models/subproject_studios.py` and
+      `tests/test_subproject_studios.py`; changed
+      `src/video_studio/chapter_video.py`, `src/video_studio/pending_removals.py`,
+      `src/data/chapter_move.py`, `src/ai/chat_reach.py`,
+      `src/ui/subproject_switch.py`, `src/ui/video_studio/chapter_video_ui.py`,
+      `src/ui/video_studio/studio_view.py` (one line),
+      `src/ui/video_studio/scene_editor.py` and `scene_action_dialog.py`
+      (one argument each); call lines in `src/ui/video_studio/studio_widget.py`
+      and `src/ui/main_window.py` (one); `tests/test_chapter_move_studio.py`
+      (reads every Studio) and `tests/test_phase_j_sweep.py` (backups by
+      their text); the Outcome of brief 273, a line in *What has changed*
+      of briefs 274 (B.3), 275 (B.4) and 278 (B.7), the README and this
+      file.
+- [ ] Commit B.1 (round 213): new `src/models/subproject_studios.py`,
+      `src/data/studio_store.py`, `scripts/make_before_phase_b.py`,
+      `tests/fixtures/before_phase_b/` (three projects, `expected/`,
+      `made.json`), `tests/test_subproject_studios.py`; call lines in
+      `src/models/project.py` (beside J.5's), `src/data/project_add.py`
+      (the side file, the rollback, Undo, `_take_out`);
+      `scripts/check_project_safety.py` (studios.json and the Studios
+      line); `tests/test_chapter_move_studio.py` and
+      `tests/test_project_add.py` (one check each); the Outcome of brief
+      272, a line in *What has changed* of briefs 273 (B.2), 274 (B.3),
+      276 (B.5) and 282 (B.11), the README and this file.
+- [ ] Commit J.14 (round 212): new `tests/test_phase_j_sweep.py`,
+      `tests/folder_compare.py`; changed `src/ui/save_guard.py` (World
+      keeps what it does not show), `src/ui/beside_window.py` (a
+      tooltip's words), `src/ui/manuscript_editor.py` (two call lines:
+      the Turn main box's title), `src/ui/write_frame.py`
+      (`ChaptersHead` taken out), `src/ui/model_wait_notice.py` (no slot
+      on the window's `destroyed`), `scripts/check_project_safety.py`
+      (Reads from counted); `docs/publishing/inventory.md`,
+      `docs/design/DESIGN.md`, `docs/publishing/subprojects.md`,
+      `README.md`, `docs/AI_AGENTS_GUIDE.md`; the Outcome of brief 245, a
+      line in *What has changed* of briefs 272 (B.1) and 282 (B.11), the
+      README and this file.
+- [ ] Commit J.13 (round 211): new `src/data/project_add_world.py`,
+      `tests/test_project_add_world.py`; call lines in
+      `src/data/project_add.py` (the plan's and the add's `world`, in
+      `plan`, `_make`, `_roll_back` and `undo`; `PEOPLE_AND_WORLD`
+      replaced, `people_and_world_line`), `src/ui/project_add_ui.py` (the
+      second page, `WorldPage`; Next and Back; gathering and reloading
+      Characters and World around the add and its Undo),
+      `tests/test_project_add.py` (one line: the people line),
+      `scripts/harness_hybrid.py` (one screen, `hybrid_add_people`); the
+      Outcome of brief 244, a line in *What has changed* of brief 245
+      (J.14), the README and this file.
+- [ ] Commit J.12 (round 210): new `src/data/project_add.py`,
+      `src/ui/project_add_ui.py`, `tests/test_project_add.py`; call lines
+      in `src/ui/main_window.py` (one, File menu), `src/ui/project_title.py`
+      (one), `src/ui/manuscript_tree.py` (one, in `forget_last`);
+      `scripts/check_project_safety.py` (the record counted),
+      `scripts/harness_hybrid.py` (one screen); the Outcome of brief 243,
+      a line in *What has changed* of briefs 244 (J.13), 245 (J.14) and
+      272 (B.1), the README and this file.
+- [ ] Commit J.11 (round 209): new `src/ai/subproject_uses.py`,
+      `scripts/measure_subproject_context.py`,
+      `tests/test_subproject_context_uses.py`, `tests/j11_prompts.py`,
+      `tests/data/j11_uses_before.json`, the six result files
+      `docs/publishing/tier_runs/2026-12-16-subproject-context-*.json`;
+      the table in `src/ai/subproject_context.py` (`ON`); call lines in
+      `src/ai/beat_context.py` (two), `src/ai/beat_draft.py`,
+      `src/ai/draft_fit.py` (a heading), `src/ai/report_fit.py`,
+      `src/ai/chat_parts.py` (a heading), `src/ui/grader_widget.py` (two),
+      `src/ui/main_window.py` (one), `src/ui/plot/plot_manager.py` (one);
+      one line of `tests/test_subproject_context.py` (the table), one of
+      `tests/test_safe_changes.py` (the default part size);
+      section 6 of `docs/publishing/server_prompts.md`; the Outcome of
+      brief 242, a line in *What has changed* of briefs 245 (J.14), 280
+      (B.9) and 281 (B.10), the README and this file.
+- [ ] Commit J.10 (round 208): new `src/ai/subproject_context.py`,
+      `src/ui/reads_from_ui.py`, `tests/test_subproject_context.py`,
+      `tests/j10_prompts.py`, `tests/data/j10_chat_before.json`; call
+      lines in `src/ui/main_window.py` (three), `src/ui/manuscript_tree.py`
+      (one), `src/ai/retrieval/sites.py` (the chat's searches),
+      `src/ai/chat_parts.py` (the block's heading),
+      `src/ui/context_preview_dialog.py` (its lines),
+      `scripts/harness_hybrid.py` (two screens); the Outcome of brief 241,
+      a line in *What has changed* of briefs 242 (J.11), 245 (J.14) and
+      280 (B.9), the README and this file.
+- [ ] Commit round 203, the plan for phase E (no code): new
+      `docs/publishing/simple_layout.md`; briefs 284 to 298 in
+      `docs/publishing/pieces/`; changed the README, this file and
+      `CLAUDE.md`.
+- [ ] Commit round 225, the plan for phase Z (no code): new
+      `docs/publishing/articles_and_papers.md`; briefs 299 to 317 in
+      `docs/publishing/pieces/`; changed the README, this file and
+      `CLAUDE.md`.
+- [ ] Commit round 226, the plan for phase SP (no code): new
+      `docs/publishing/speed.md`; briefs 318 to 325 in
+      `docs/publishing/pieces/`; a line in *What has changed* of
+      briefs 294 (E.11), 298 (E.7b) and 316 (Z.18); changed the
+      README, this file and `CLAUDE.md`.
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -5066,7 +6717,9 @@ Your gate before the next phase starts. Each is a few minutes.
 - [ ] **Part 2 passed (J.5 to J.8).** After a checkpoint: each of your
       novellas shows the plot it showed; a plot of its own survived
       switching, saving and reopening; a linked plot followed its
-      owner; the safety check passes on both. Committed.
+      owner; a timeline event connected from World showed on its plot
+      event's box, and one from Plot on World's list (J.8); the safety
+      check passes on both. Committed.
 - [ ] **Part 3 passed (J.9 to J.11).** You wrote for a session with
       another subproject beside you, and the chat answered from a
       subproject you ticked and not from one you did not. Committed.
@@ -5106,6 +6759,51 @@ Your gate before the next phase starts. Each is a few minutes.
       check and open in the version of the app from before phase B with
       every card on its board. Committed.
 
+**Phase E: one list, one page, one panel** (four gates; on the branch)
+
+- [ ] **Part 1 passed (E.1 to E.3).** You reached every screen from
+      the list and every tool from the line, on both of your projects,
+      and found nothing missing against E.1's list. You agreed the
+      counts that changed. Committed on the branch.
+- [ ] **Part 2 passed (E.4, E.4b, E.5).** You wrote for a session: the
+      Companion's notes, Next fixes and the chat all worked from the
+      panel's tabs. Committed on the branch.
+- [ ] **Part 3 passed (E.6 to E.8, with E.7b).** You wrote with Preview showing,
+      in your longest chapter, and it kept up; an export is what it
+      was. Committed on the branch.
+- [ ] **Part 4 passed (E.9 to E.11).** You read the sweep's Outcome,
+      used the branch on both projects at your usual window size and
+      once at the smallest, both pass the safety check, and the main
+      line's app still opens them. Committed on the branch. (E.12, and
+      merging the branch, are yours to start.)
+
+**Phase Z: articles, op-eds and papers** (four gates; in the new frame)
+
+- [ ] **Part 1 passed (Z.1 to Z.3).** You gave an article a form,
+      started from its outline, and your Novel project showed no
+      change at all. Committed.
+- [ ] **Part 2 passed (Z.4 to Z.10).** You drafted an invented news
+      story from its cards and read what "Not in your reporting"
+      listed; you read Z.5's figures and agreed where the new wording
+      is on; an export held nothing of a source's notes or an
+      interview. Committed.
+- [ ] **Part 3 passed (Z.11 to Z.16).** You made an invented paper,
+      brought references in, cited them, exported it in two styles
+      and checked the list against a paper of your own; you read
+      Z.15's figures; your projects still open in the main line's
+      app. Committed.
+- [ ] **Part 4 passed (Z.17, Z.18).** You read the sweep's Outcome;
+      both real projects pass the safety check. Committed.
+
+**Phase SP: speed** (one gate)
+
+- [ ] **Passed (SP.1 to SP.8).** You read the sweep's table (each
+      figure before, now, and its target). You started the app on
+      your own largest project, clicked through a few chapters, typed
+      and paused in a long one, and went to Plot, Revise and Publish
+      and back: each felt quicker or no different, and nothing looked
+      or read differently. Both real projects pass the safety check.
+      Committed.
 ## 3. Decide
 
 Sixteen questions. Each has a recommendation, and the briefs are written
@@ -6137,45 +7835,72 @@ what they left open. The briefs are written to the recommendations.
   starts with its own, empty. One you have today keeps sharing the plot
   it shares, and Plot offers it its own in one line.
   Recommended: your work does not change until you say.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.5 (b): a second copy of each plot** in the subproject's own
   folder, used only if the plots file is lost or damaged. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.6 (a): the offer is one quiet line** on Plot, never a
   box that opens by itself. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.6 (b): an answer asked in a subproject you have since
+  dropped.** Built: the box (Add to the open plot · Discard) is about
+  the answer's plot changes only; its characters and world entries are
+  made as before. With no answer nothing goes into a plot. Recommended:
+  keep it so.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.6 (c): a late answer that makes a chapter** still puts it in
+  the subproject open when it lands, as before J.6, with its plot beat
+  in that subproject's plot. Recommended: leave as built; moving a
+  chapter is one Move to ▸ away.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.7 (a): no copy of a linked plot item.** You chose linking and
   not copying, so there is no "Make it mine". Recommended: leave out;
   it would be a small piece if you miss it.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.7 (b): linked items sit in a group of their own** ("From The
   Storm") after the subproject's own, and are drawn more quietly on the
   pyramid. Recommended: you can always see what is yours here.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.7 (c): no chains.** If A links B's plot and B links C's, A
   does not get C's. Recommended: link C directly if wanted.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.8 (a): the timeline is connected by hand.** Nothing is put on
   it unasked. Recommended (you said "this is not required").
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.8 (b): a timeline event made from a plot event is not kept in
   step with it afterwards;** the link joins them. Recommended: the
   timeline is the project's, the plot the subproject's.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.8 (c): the drawn timeline stays one line,** with the
   subproject's name on each event and a filter. A lane for each
   subproject would be one more piece. Recommended: try it first.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.9 (a): Beside is a window, not a third column in Write.**
   There is no room for a third column at 1024 wide. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.9 (b): one Beside window, showing one thing.** Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.10 (a): the model is given summaries the app already holds**
   (the story so far, chapter digests, plans). A subproject with none
   gives only its plot and plans. Recommended: run the book check's read
   on it, not a new kind of read.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.10 (b): the chat first;** drafting, the critique and the Plot
   AI only after J.11's figures. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.12 (a): what is not brought with an added project:** critique
   history and readiness results, ratings, packages, readers' comments,
   the Video Studio, generated pictures, chat sessions. They stay in the
   other project, untouched. Recommended; say which you would miss.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.12 (b): an added project's subprojects go in a group named
   after it.** Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **J.13 (a): a name both projects have: "Keep mine" unless you
   choose otherwise;** "Keep both" adds the other with the added
   project's name in brackets; story memory, the style sheet and the
   dictionary are not brought. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 
 **Found while planning, not in the fourteen pieces**
 
@@ -6427,56 +8152,106 @@ recommendations.
   if you want one.
 - [ ] **B.1 (a): a new subproject starts with an empty Studio of its
   own.** Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.1 (b): character references and video editor sessions stay
   the project's,** the same in every Studio. A Studio's style, default
   length and grid are its own. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.1 (c): a second copy of each Studio's entry** (which cards,
   its look; never the cards) in the subproject's own folder, used if
   the new file cannot be read. Recommended.
+  *B.1 (a) to (c) built in B.1 (round 213), the recommended way. The
+  copy is also used when `studios.json` is missing (the brief's step 6),
+  and the writer is told which subprojects it came from.*
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.1 (d): in an older version of the app, cards of two Studios
   can sit on one square of the board,** since each Studio has its own
   grid. Arrange there spreads them out; nothing is lost. Recommended:
   leave it.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.1 (e): a Studio's look includes the backend last picked.** An
+  own Studio keeps every setting of the Studio that is not a list: the
+  style and its description, the default length, the grid, the
+  refinement switch, the part last worked on, and the backend last
+  picked (the design file left the backend out, as the app's). Keeping
+  it means nothing a Studio holds goes unsaved; the backends and their
+  set-up stay in Settings. Recommended: keep it as built.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.1 (f): a subproject made since J.5 but before B.1 shares the
+  Studio.** Only subprojects made from B.1 on start with a Studio of
+  their own; any you made before (including with ＋ New subproject…
+  during phase J) keep sharing, and B.3's "Give it a Studio of its
+  own…" is the way to give one. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.1 (g): a project added as a subproject (J.12) now writes
+  `studios.json`,** since each added subproject is new and so has an
+  own, empty Studio (its cards are still not brought, B (d)). Undo of
+  the add takes that file back to what it was. Recommended: keep it.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.1 (h): a byte-for-byte test can fail on a busy machine.**
+  `test_phase_j_sweep.py` compares the file names in two folders saved
+  by the older and the new code, and a chapter backup's name holds the
+  second of its save; in round 213's full run the two saves fell in
+  different seconds and it failed once (passed alone, twice).
+  Recommended: in the sweep (B.11 or a small fix), compare backup files
+  by their text, not their names.
+  *17 Dec, you: "I'll take the recommendations." Already built in B.2: the test compares chapter backups by their text.*
 - [ ] **B.2 (a): the part you were last working on is kept across a
   switch.** Today it is forgotten when you open another subproject.
   Recommended: mend it.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.3 (a): one quiet line gives an older subproject a Studio of
   its own** ("The Fall shares The Storm's Studio. Give it a Studio of
   its own…"), as phase J plans for a plot. Recommended. Say if only
   new subprojects and the video series should have their own.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.3 (b): a tab order you dragged wins** over the series'
   order. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.3 (c): no control to make a Studio share again,** only the
   Undo. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.4 (a): another subproject's text is read-only inside the
   Studio's editors,** with "Open in The Storm". Text is changed in its
   own subproject. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.5 (a): the new series' videos are in reading order,** the
   first subproject's chapters first, then each other's. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.5 (b): two chapters with one title** get their subproject's
   name after the video's title. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.5 (c): Undo is refused once a new video has a script,** so
   nothing you typed is taken away. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.6 (a): "Not now" hides the offer for that project,** and
   More ▾ keeps "Make a video series from these cards…". Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.6 (b): one quiet line at a time** in a Studio: the offer
   first, B.3's line after it is taken or hidden. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.7 (a): a copy shares its files until you change it,** then
   that one file is copied. Copying every file at once would double the
   Studio's size on disk. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.7 (b): decks are not copied** with cards. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.8 (a): linked cards show in the strip and the side panel,
   not on the Board's grid.** Their places on a grid are their owner's.
   Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.8 (b): a linked card cannot be placed in this Studio's own
   running order;** it can be used in a deck. To reorder it, copy it.
   Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.8 (c): "Show beside" for a linked card is not built.** J.9's
   window shows a part or a plot. Recommended: leave it.
+  *17 Dec, you: "I'll take the recommendations."*
 - [ ] **B.9 (a): no second set of ticks.** What the Studio's models
   read from other subprojects is what Reads from ▸ (J.10) has ticked,
   with the subprojects this Studio takes cards or text from ticked by
   default. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
 
 ### X.3 (round 178)
 
@@ -6578,11 +8353,19 @@ recommendations.
   writing model; then a session runs the measure alone and switches it
   on only if the score rises by 0.03 with no task falling by more than
   0.02. Until then nothing changes for you.
+  *15 Dec, the writer: "downloaded BAAI/bge-small-en-v1.5." It is on
+  this computer (392 MB in the Hugging Face cache) and the app's search
+  by meaning lists it. Not measured yet: X.7b's first step runs the
+  measure.*
 - [ ] **X.7 (b): the Search by meaning row is hidden until the gate
   passes.** The brief says the row is shown only if the test set says
   meaning helps, or if you ask for it. Recommended: keep it hidden until
   then. To show it now (to choose a model before it is measured), one
   line: `SHOW_ROW = True` in `src/ai/retrieval/meaning.py`.
+  *15 Dec, the writer: "same as with local models we should allow it
+  to be chosen and installed via settings and local models." So the row
+  is to be shown always, and a model installed from the app: planned as
+  X.7b (README decision 40).*
 - [ ] **X.7 (c): no Delete button for the vectors kept.** They are
   deleted when you set the row back to Off or choose another model, and
   they hold no text (only numbers, by a hash of each item's text, in
@@ -7097,6 +8880,781 @@ recommendations.
   Recommended: three small pieces, with one Gemma 4 run, when you want
   them.
 
+### X.7b (round 200, planned 15 Dec; built round 201)
+
+Your request of 15 Dec is in README decision 40. These are what it left
+open. Each was built the recommended way.
+
+- [ ] **X.7b (a): Search by meaning is always shown** in Task Routing,
+  Off until you choose. That is one more row there than today.
+  Recommended: it is what you asked for.
+- [ ] **X.7b (b): two places choose it:** the model's card on Models
+  (**Use for search**) and the Task Routing row. They set the same
+  thing. Recommended.
+- [ ] **X.7b (c): nothing switches it on for you** after a download.
+  Recommended: which model is used is your choice.
+- [ ] **X.7b (d): only the files the app reads are downloaded:** about
+  130 MB for `bge-small-en-v1.5`, where the whole repository is 392 MB.
+  The copy you fetched in Terminal stays as it is and works.
+  Recommended.
+- [ ] **X.7b (e): a model the app cannot run right on this computer**
+  (nomic, Qwen3-Embedding, EmbeddingGemma) is listed as "Cannot be used
+  yet", with the reason, and is not offered. Run as the app loads
+  models today, each would give wrong numbers with no error.
+  Recommended: leave it so; say if you want one of them, and it becomes
+  a piece of its own. They can be used from the box.
+- [ ] **X.7b (f): one embedding model is offered to download** on
+  Models when none is on the computer (`bge-small-en-v1.5`), as Gemma 4
+  and Cydonia are offered. Recommended.
+- [ ] **X.7b (g): a model that was not measured says so** ("Not
+  measured on the app's test set") and can still be chosen.
+  Recommended; a session can measure any model in about ten minutes.
+- [ ] **X.7b (h): a server's embedding model** is still chosen only in
+  the Task Routing row: no card, no Add and no Test of its own.
+  Recommended: wait until the box has one.
+- [ ] **X.7b (i): "Search by meaning" leads the card's line, not a
+  chip.** The brief put it in a chip beside the state; with both, the
+  card was 521 px at its narrowest against 428 for the widest writing
+  model's card, too wide at 150%. So the chip says only the state (*On
+  this computer*, *In use*…) and the line under the name starts
+  "Search by meaning · Small and quick, for English. · about 128 MB".
+  Recommended: leave it so.
+
+### J.5 (round 202)
+
+- [ ] **J.5 (c): a plots file that is missing.** If
+  `<project>.plots.json` is gone (deleted, or not in a copy) while each
+  subproject's own folder still holds its copy of its plot, the
+  subprojects share the first plot, as an older version shows them; the
+  copies are kept and the file can be put back. subprojects.md said the
+  copies would be used then too, as they are when the file cannot be
+  read. Recommended: leave it so; a missing file is most often a copy
+  made without it, and taking the copies then could bring back a plot
+  you had set to share.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.5 (d): until J.6, a new subproject's plot is not on screen.**
+  Plot keeps showing the plot it opened with, and a save puts what it
+  shows into the open subproject's plot. Recommended: build J.6 next and
+  make no new subproject in a real project until then (a subproject you
+  already have is not affected: it shares, as today).
+  *17 Dec, you: "I'll take the recommendations." J.6 was built next (round 203).*
+
+### Phase E: one list, one page, one panel (asked 15 Dec, round 203)
+
+Your messages of 15 Dec are at the top of
+[simple_layout.md](simple_layout.md) and in README decision 41. These
+are what they left open. The briefs are written to the recommendations.
+**E (c) needs your answer before its piece.**
+
+- [ ] **E (a): how I read "something like vellum".** Vellum's frame:
+  one list at the left, the page, a preview at the right, almost no
+  toolbar, no tabs. Not its look, and not its book styles.
+  Recommended.
+  *15 Dec: "we don't need a classic view." There is one layout. The
+  branch is the trial; the main line keeps today's layout until it is
+  merged.*
+- [ ] **E (b): the nine tabs become rows of the list.** This is not
+  what you asked for on 11 Dec (the tabs on two lines, decision 37).
+  The rows cost height: with everything open there are ten rows above
+  the first chapter, so the project's rows close under the title
+  card's ▾. The other way keeps one line of five tabs (Write · Plot ·
+  Revise · Publish · Studio) and puts only the project's four on the
+  list. Recommended: rows, as drawn in simple_layout.md; it is the one
+  that gives Vellum's shape.
+  *15 Dec: "as this will be a new feature branch we will build it …
+  make suggestions and move on." I have taken that as a go-ahead for
+  the plan as recommended, the rows included. Write here if you meant
+  the other way: E.2b reads this before it starts.*
+- [ ] **E (c): Find anything (Ctrl+K).** A new control: one box that
+  finds every action by its words, says where it lives and runs it.
+  With no old layout to go back to, it is the answer to "where did …
+  go?", and it teaches where things are. Recommended: yes. Without a
+  yes E.10 is not built and the phase is complete without it.
+- [ ] **E (d): Preview is a tab of the side panel,** not a third pane
+  that is always open. It fits 1024 × 600 and you choose between
+  Preview and the chat. A third pane is closer to Vellum and needs a
+  wide window. Recommended: the tab, first on the panel.
+- [ ] **E (e): what the preview does not do.** The whole subproject
+  from its start; a click in the preview moving the cursor in the
+  page; the preview in a window of its own (for a second screen).
+  Each would be one piece. Recommended: try the tab first, then say.
+- [ ] **E (f): the main toolbar** (the project's name, Save, Export,
+  Chat, Settings) is left as it is. Each of the four has a menu entry
+  and a key, and the name is on the list's title card, so the band
+  could go. Recommended: decide after you have used the new frame; it
+  would be one small piece.
+- [ ] **E (g): the branch.** Suggested name: `simple-layout`. While it
+  is open, work on the main line changes the files both share (the
+  README, this file, CLAUDE.md, later briefs). Recommended: build
+  nothing else until the branch is merged, or merge the main line
+  into the branch before each E piece. Rounds on the branch are
+  headed "Round E-1", "Round E-2".
+- [ ] **E (h): the old drawing stays built, hidden, until E.12.** With
+  no second layout, this is the fallback: if the rows cannot be built
+  the tab lines show for that run. It costs a little code that draws
+  nothing, for the length of the phase. The other way tears each part
+  out in the piece that replaces it, which is tidier and leaves
+  nothing to fall back on. Recommended: hidden until E.12.
+- [ ] **E (i): the one tab is called Feedback,** the word you chose on
+  27 Nov for what was said about a chapter; "Companion" is then the
+  name of nothing on the panel (its sections keep their names). The
+  other word was "Notes". Recommended: Feedback.
+- [ ] **E (j): Revise opens on a grid of ten columns.** It could open
+  on its one line of verdict and the next three fixes, the grid a
+  click away. Not in the phase. Recommended: say if you want it; one
+  piece.
+- [ ] **E (k): a row's name and its screen's title differ:** Plot
+  opens "Story Planning", Revise opens "Writing Critique & Reports",
+  Publish opens "Agent Management & Publishing". Recommended: leave
+  them in this phase; a later small piece could make each title the
+  row's word, if the mocks' titles matter less to you than one name
+  for each thing.
+- [ ] **E (l): Focus, the page alone,** is not built. The list and the
+  panel are each one click from closed, which leaves the line, the
+  page and a word count. Recommended: leave it; say if you want one
+  key that does both.
+- [ ] **E (m): Vellum's book styles** (a look for the finished book
+  chosen from pictures) are a new feature and are not planned.
+  Recommended: leave it unless you ask.
+- [ ] **E (n): one count reads higher on paper.** Write's `menu_items`
+  is 0 today because the ribbon's other tabs are out of view when it
+  is counted; their entries will be behind four buttons that are in
+  view, so the figure will be about 35. Nothing is added. Recommended:
+  agree it at the part 1 gate, with the figure E.3 finds.
+- [ ] **E (o): two menus called Review.** The menu bar has Review (the
+  critiques and the consistency check), and the line will have
+  Review ▾ (Checks, Read Aloud, Analyze, Write a draft), where today
+  it is a ribbon tab of that name. Recommended: keep the tabs' names
+  for now, since you know them; if the two get mixed up, the line's
+  could be renamed "Check ▾" in one line of `layout_words.py`.
+- [ ] **E (p): dragging the subproject's tabs into another order goes.**
+  It is the one thing you can do today that the plan does not keep.
+  The order was never stored, so it lasted only until the app closed,
+  and the rows have one order (Studio first in a Video series, once
+  B.3 is built). Recommended: let it go.
+- [ ] **E (q): the preview first?** E.6 needs no other piece.
+  Recommended: build in order, but say "Do E.6" early if you want to
+  see pages sooner; its tab (E.7) still needs E.4.
+- [ ] **E (r): an empty section shuts again when it empties.** In
+  Feedback, a section you have never opened or shut yourself is shut
+  whenever it has nothing in it and opens when it has something
+  (E.4b). One you have clicked is left as you put it, even when empty.
+  Recommended: keep it so; the other way would shut a section under
+  your hand.
+- [ ] **E (s): the preview waits 800 ms after you stop typing**
+  (E.7b). Shorter feels more live and does more work while you write.
+  Recommended: 800 ms, and change it after you have written with it
+  for a session.
+- [ ] **J.7 (d): themes and tensions are not linked.** Bring in ▸
+  links a plot's events, subplots and promises, as planned; "The whole
+  plot" means those three. Recommended: leave it; a theme is the story's
+  meaning, which each subproject says for itself. Linking them would be
+  a small addition if you want it.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.7 (e): Bring in ▸ sits beside "+ Add Event"** on the Plot
+  Events tab, and the groups "From …" under the tabs, whichever tab is
+  open. Recommended: keep it so; the heading's line is J.6's and the
+  pyramid's row folds away.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.7 (f): Give it a plot of its own… links the shared plot only
+  the first time.** A novella that had its own plot before, was set to
+  share and is given its own again gets its old plot back, with no link
+  added. An unsaved project cannot keep links, so there it starts empty
+  as before. Recommended: keep it so.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.8 (d): what you tick is kept when you save the box.** In
+  both boxes (Appears in, and On the project's timeline with Connect…
+  and Add to the project's timeline) nothing is stored until Save, and
+  Cancel changes nothing. Recommended: keep it so; it is how every other
+  field in those boxes behaves.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.8 (e): the drawn timeline follows the Subproject filter only.**
+  The search box and the type filter never changed the drawn timeline
+  and still do not. Recommended: keep it so; making all three move it
+  would be a one-line change if you want it.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.9 (c): a part of another subproject gets a short menu first.**
+  Its right-click used to switch to that subproject and show the part's
+  menu. Now it shows **Show beside** and **Open it and show every
+  entry…** first, so you can read a part without leaving the one you are
+  writing; the second entry switches and shows the old menu, every entry
+  as before (one click more). A part of the open subproject's menu is as
+  before, with Show beside at its top. Recommended: keep it so. The
+  other way would be to leave the old right-click as it was and reach
+  another subproject's part only from the window's own lists.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.9 (d): a part is shown as plain text,** in your editor's face
+  on the white page; bold and italics are not shown. Recommended: keep
+  it so (nothing can be pasted in as formatting either); showing them is
+  a small change if you miss them.
+  *17 Dec, you: "I'll take the recommendations."*
+
+- [ ] **J.10 (c): only the chat's own searches read the other
+  subprojects.** The chat's found context, the Plot chat's searches and
+  the chat's lookup tool now also look in what the open subproject Reads
+  from; the window's shared search filter does not change, so drafting's
+  beat search, the chapter planner's and the critique's still look only
+  in the open subproject (J.11 turns those on with their block, if its
+  figures say so). Recommended: keep it so.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.10 (d): the chat's scope line** says "(a subproject of this
+  project)" for a subproject that reads another, and "(the first
+  subproject of this project)" for the first one when it reads another;
+  every other project keeps "(a novella in this universe)" / "(main
+  manuscript)" word for word. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.10 (e): what the spoiler guard holds back.** The guard notes
+  spoilers; it held nothing back before. Read as: when the part you are
+  working on has a publish date, a part of a read subproject with a
+  *later* date is left out of the block (its plot is still given).
+  Parts without a date are given. Recommended; the other way would be to
+  hold back a read subproject's plot too when any of its parts is later.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.10 (f): an old summary is not given.** A part's story-so-far
+  summary is used only while the part is as it was when the summary was
+  made (or when you wrote it yourself); otherwise the digest, then the
+  plan, as the story so far does. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+
+- [ ] **J.11 (a): what the figures say, and the uses that were close.**
+  With the other subprojects' block, on the box (critic, fast) and Gemma
+  4: the chat answered 12 of 12 questions only another subproject knows
+  (against 0 or 1); the Critique caught 3 of 3 planted contradictions
+  (against 0) with no false alarm once its ask was mended; the Plot AI
+  used more of their facts and never clashed. Those three are on.
+  Drafting and the talk about a beat kept 4 to 6 facts of 12 (against
+  none) and contradicted none, but drafted a little further from your
+  voice on the box's fast role (1.23 against 1.19) and on Gemma 4 (3.18
+  against 3.11; lower is nearer), so by the rule they are off. Those two
+  differences are smaller than a second run could reverse, and the
+  critic role was nearer your voice with it (1.99 against 2.36).
+  Recommended: turn drafting on for the server only
+  (`ON["beat"] = {"local": False, "server": True}`) after one more run on
+  the fast role confirms the voice, or on now if keeping the other books'
+  facts matters more to you than a hair of voice; leave it off on this
+  computer, where Gemma 4 was further from the voice in A.53 too. Also
+  close: Gemma 4's critique noticed "Saltmere" but called it a local name
+  (2 of 3 by reading): recommended to keep the critique on for both,
+  since it raised no false alarm.
+  *17 Dec, you: "I'll take the recommendations." The one more run on the server's fast role (18 Dec, `tier_runs/2026-12-18-subproject-context-box-fast-beat-confirm.json`) did **not** confirm the voice: drafts with the other subprojects' block were further from your voice (2.02 against 1.91; lower is nearer), though they kept 3 facts of 6 against none and contradicted none. The scorer counted one contradiction in the talk about a beat, but on reading it was right ("lost his left hand to the rope"; the rule's pattern miscounts that wording). Over the fast role's three runs the voice was nearer with the block once and further twice. So **drafting stays off** on the server, as on this computer; nothing changed in `subproject_context.ON`.*
+
+### J.12 (round 210)
+
+Built the recommended way; each can be changed.
+
+- [ ] **J.12 (c): a name the project already has.** An added subproject
+  whose name is taken (your "The Fall" and the other project's "The
+  Fall") is offered as "The Fall (Harbour Light)"; when the name is the
+  added project's own ("Night Shift" into Night Shift) it becomes
+  "Night Shift 2". You can change either in the preview. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.12 (d): Undo is all or nothing.** If anything in any of the
+  added subprojects has changed since (a part's text, a plan, a plot
+  item, a draft, its kind, a file in its folder, a publishing route or a
+  submission draft made for it), Undo keeps all of them and says which
+  changed and how. Recommended; the other way would take away the
+  unchanged ones and keep the rest.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.12 (e): Undo removes the copied folders** (`subprojects/<id>/`)
+  rather than archiving them as dropping a subproject does. They are
+  copies of the other project, which is untouched, and Undo runs only
+  when nothing in them has changed. Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.12 (f): what else is not brought.** Besides J.12 (a)'s list:
+  the Prose Profile, the other project's release dates and series
+  status, its pace and length targets, its timeline connections (J.8)
+  and its Reads from ticks (J.10). Its own plot links between its
+  subprojects (J.7) and its Adapted from links between its parts (G.2)
+  are brought, renumbered. Recommended; the timeline connections could
+  come with its world entries in J.13.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.12 (g): a project with an unusual chapter folder.** The copy
+  takes the other project's `chapters/` and `subprojects/` folders and
+  any other file its parts name inside its folder. A part whose file
+  lies outside its folder would come in empty, and the preview would
+  show it at 0 words before you add it. Recommended: leave; no project
+  made by this app keeps a part outside its folder.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### J.13 (round 211)
+
+Built the recommended way (J.13 (a) above); each can be changed.
+
+- [ ] **J.13 (b): a real person's secret, into a project that is not a
+  true story.** When the other project's people are real (Journalism, an
+  Editorial series, or ticked "A true story") and this project, with what
+  is being added, would not be one, an added person's secret is left
+  behind and the preview says so, because here a model would read it.
+  Recommended; the other way is to bring it and tick this project "A
+  true story".
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.13 (c): a person's linked source and the sources list are not
+  brought.** Their other private fields come with them (role, on the
+  record, how to say the name, Asked for comment). Recommended; bringing
+  the sources list would be a piece of its own.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.13 (d): the World screen drops the older text sections when it
+  saves.** Found while building: World's sections `mythology`,
+  `history` … (with their items), the custom sections and the stars
+  outside a star system are not shown on World, and every save,
+  autosave or search refresh puts back only what World shows, so they
+  are emptied. This is so today for any project that still has them;
+  J.13 brings and fills them (its text after yours, under "From …") but
+  the next save would empty them again. Recommended: the sweep (J.14)
+  keeps what World does not show when it gathers (one line in
+  `save_guard`, through J.13's `keep_unshown`); it changes how World
+  saves, which J.13 was told to leave alone.
+  *Built in J.14 (round 212), the recommended way, as you asked for
+  every piece to be built: a test showed the loss on an invented
+  project; `save_guard`'s World step now keeps what World does not
+  show, and a Novel without those sections saves byte for byte as
+  before. Not ticked: yours to confirm.*
+  *17 Dec, you: "I'll take the recommendations." Confirmed: built in J.14 as recommended.*
+- [ ] **J.13 (e): names inside entries are not renamed.** "Keep both"
+  renames the added entry ("Mara Voss (Harrow Road)") and every reference
+  to it by id follows; a reference by name (an event's key figures, a
+  chapter's characters featured) still says "Mara Voss", which is your
+  own Mara. Recommended: leave; the names are what the writer typed.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.13 (f): pictures go to `images/characters` and `images/world`**
+  in the project's folder (characters' generated pictures are already in
+  `images/characters`). Recommended.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### J.14 (round 212)
+
+- [ ] **J.14 (a): World's older sections stay hidden.** They are now
+  kept through every save, but World still does not show them, so they
+  can be read only in the project file (and are offered as "Older world
+  notes" when the project is added to another, J.13). Recommended: leave
+  them hidden and kept (showing them would be a new feature); if you
+  want them seen, a later piece could list them read-only in World's
+  Encyclopedia.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **J.14 (b): the test worker crash (A.53 (e)).** The trace pointed
+  at the one slot connected to a closing window (the model-wait line);
+  it is gone, replaced by a check. Recommended: count the full runs of
+  the next sessions; if no worker crashes in three, close A.53 (e); if
+  one does, the next sweep looks for the windows earlier test files
+  leave behind.
+  *17 Dec, you: "I'll take the recommendations." Counting: the full runs of 17 Dec (round 224) and 18 Dec (round 225) had no worker crash: two of three.*
+- [ ] **J.14 (c): a project's first save in the window.** A project
+  from before phase J, saved for the first time by the main window,
+  gains its summary's figures and the Video Studio's empty defaults in
+  the project file, and looking at Revise ▸ Critique may write
+  `<project>.readiness.json` beside it. These come from code older than
+  phase J (the project summary, the Video Studio, readiness), not from
+  phase J; the older app's window was not run to compare. From then on
+  each save is byte for byte the same.
+  Recommended: leave; at the part 4 gate, expect those on the first save
+  of a copy, and nothing else.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.2 (round 214)
+
+B.2 built B.1 (h)'s recommendation (the test compares backups by their
+text) and B.2 (a)'s (the part last worked on is kept), as recommended.
+
+- [ ] **B.2 (a): after a checkpoint is restored, only the Studio follows
+  the restored project.** The window reads the restored project again,
+  but the hook that should refresh the other screens
+  (`_refresh_after_project_load`) does not exist, so Write, Plot and the
+  rest keep showing the project as it was before the restore until you
+  reopen it. This is older than phase B. B.2 points the Studio at the
+  restored project so it cannot edit the old one. Recommended: a small
+  fix that reloads the whole window after a restore, the way opening a
+  project does (`_load_project_into_ui`); until then, reopen the project
+  after a restore.
+  *17 Dec, you: "I'll take the recommendations." Mended in round 225: a restore now reloads every screen, as opening the project does.*
+- [ ] **B.2 (b): a video added to the project itself (not to a chapter)
+  goes into the Studio that is open,** as before, even when that
+  subproject has a Studio of its own. Recommended: keep it (you added it
+  there and see it there).
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.3 (round 215)
+
+B.3 built B.3 (a) to (c) the recommended way: the line for an older
+subproject, a dragged order wins, no control to share again beyond the
+Undo.
+
+- [ ] **B.3 (d): whose Studio is named on the Studio's status line, not
+  in a breadcrumb.** The brief asked for the breadcrumb in Nocturne, but
+  the Video Studio has none today (Publishing and Visuals do); adding one
+  would be a new label on the screen. The status line ("The Fall's
+  Studio: 2 scene(s)…", "Shared with Night Shift: …") says it in both
+  themes, until another message replaces it. Recommended: keep the
+  status line.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.3 (e): Undo after a save keeps an entry that says it
+  shares.** Undo before any save leaves nothing behind (no
+  `studios.json`). After a save the file already names the subproject,
+  and B.1's store keeps entries it is not given, so the Undo leaves
+  `"own": false` there; the project file is byte for byte as before
+  either way. Recommended: keep (it is how "share again" is stored).
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.4 (round 216)
+
+B.4 built B.4 (a) the recommended way: another subproject's text is
+read-only in the Studio's chapter window, with Open in The Storm.
+
+- [ ] **B.4 (b): a card's note of where its text is is written the moment
+  you choose,** not at the next save, as the card's tie to its chapter
+  was changed at once before. If you then close without saving, the note
+  stays in `studios.json` for a card that may not exist; it is kept and
+  ignored. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.4 (c): AI fill from another subproject's chapter ties the new
+  cards to no part here.** Tying them to the part chosen in the Studio's
+  chapter filter was the other way; then that part's own script, once
+  written, would be read instead of the chapter they were made from.
+  Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.5 (round 217)
+
+B.5 built B.5 (a), (b) and (c) the recommended way.
+
+- [ ] **B.5 (d): a chapter whose only cards are its own video (▶ Add a
+  video…) is not offered,** and its decks stay with it: a chapter is
+  offered for the cards that can move. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.5 (e): the decks that move are noted with the chapter they
+  came from too,** as the cards are, so a deck reads its chapter even
+  where a video could not be marked Adapted from it. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.5 (f): making the series does not save the project file by
+  itself;** the window's normal save follows it in B.6, so the editors'
+  unsaved words go in with it. The two small files beside the project
+  (`kind.json`, `studios.json`) are written at once, as they always are,
+  and Undo or a failure puts their bytes back. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.6 (round 218)
+
+B.6 built B.6 (a) and (b) the recommended way: Not now hides the offer
+for the project and More ▾ keeps the way back; one quiet line at a time,
+the offer first.
+
+- [ ] **B.6 (c): the line's words** are "These cards can become a video
+  series of their own. Make a video series… · Not now", and the entry is
+  "Make a video series from these cards…". Narrow, the first sentence
+  goes. Recommended: keep (the words you planned on 12 Dec).
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.6 (d): chapters you leave unticked are offered again.** After
+  a series is made from some chapters, the others' cards could still
+  move, so the line comes back for them (Not now hides it). Recommended:
+  keep; say if a made series should end the offer for good.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.6 (e): Undo lasts until your own save** (File ▸ Save), as a
+  move's and an added project's do. The saves the app makes by itself
+  (the one right after the making, a switch, the Studio's autosave) do
+  not end it; B.5's Undo handles a save in between. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.6 (f): the line and the entry show only where the shared
+  Studio is showing** (the first subproject, or one that shares its
+  Studio). In a subproject with a Studio of its own, "these cards" would
+  not be the ones on screen. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.6 (g): Not now in a project never saved** hides the line only
+  until the app closes (there is no file beside it yet). Recommended:
+  keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.7 (c): where Bring in… sits.** A button after More ▾ in the
+  Board view, and in the Studio view when the row has room; in a narrow
+  Studio view it is the entry "Bring in…" under More ▾ instead. It counts
+  as one more button in a project with more than one subproject (13 →
+  14 in the hybrid samples' Studio, recorded). Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.7 (d): six places, not four.** The brief said to guard the
+  first four places that write over a card's file and leave Copy hidden
+  until the rest were done. Six were found (generate a clip, a still, an
+  action's picture, stitch a slide deck, the scene editor's narration
+  made and imported); each is one call line, so all six were done and
+  Copy is shown. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.7 (e): a new file the original makes goes beside the copy's.**
+  When the original makes a file at a name its copy still names (a clip
+  made again after one was removed, a narration made again), the new file
+  is "…_2" beside it instead of over it. No editor changes a card's file
+  in place today, so "copied once, then changed" has nothing to do yet;
+  it is built for the first editor that will. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.7 (f): the box starts with nothing ticked,** and Put them under
+  starts on the Studio's chapter filter (or none). Undo lasts until your
+  own save, as B.6's. In a project never saved the copies are made but
+  "Copied from" is not kept (there is no file beside it yet).
+  Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.8 (round 220)
+
+B.8 built B.8 (a), (b) and (c) the recommended way: linked cards in the
+strip and the side panel, not on the Board's grid; not in this Studio's
+own running order (copy one to place it); no Show beside for a card.
+
+- [ ] **B.8 (d): the gone line's place.** The Studio shows one quiet line
+  at a time: B.6's offer first, then "1 linked card is no longer in The
+  Storm · Remove the link", then B.3's "… shares …'s Studio" line. The
+  gone line comes before B.3's because it asks you to act and goes once
+  you do, while B.3's stays until you give the subproject its own Studio.
+  Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.8 (e): Bring in…'s box opens on Copy,** as it did in B.7; Link
+  is one click above it. Recommended: keep (nothing you learned in B.7
+  changes); say if you would rather it opened on Link.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.8 (f): the deck editor had no list of cards to add a segment
+  from** (it starts from the chapter's cards and has 📥 Add file…). So
+  where the deck's Studio links cards, the segment row gains one button,
+  **＋ Card…**: this Studio's cards, then each owner's under "From …".
+  Where nothing is linked the editor is as before. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.8 (g): linked cards stay in the strip whatever chapter the
+  Studio's filter shows,** since their chapter is their owner's, which
+  the filter does not list. Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.8 (h): a link is keyed by Studio, not by subproject.** A
+  subproject that shares the first one's Studio links into that shared
+  Studio, so the link shows in every subproject that shares it (as J.7's
+  plot links do for a shared plot). Recommended: keep.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.9 (round 221)
+
+B.9 (a) was built the recommended way: no second set of ticks.
+
+- [ ] **B.9 (b): the Studio's defaults reach the chat, the Critique and
+  the Plot AI now.** The brief gives J.10's one default rule three more
+  sources (cards linked, cards copied, a card's text). J.10's rule is
+  also what the chat, the Critique and the Plot AI read, and those are
+  on, so a subproject whose Studio takes cards or a card's text from
+  another now reads that one there too, before B.10 measures anything.
+  It shows ticked in Reads from ▸ and can be unticked. A project that
+  uses none of B.4, B.7 or B.8 reads what it read. Recommended: keep (one
+  rule, one place to untick); the other way is a Studio-only default,
+  which would be a second set of ticks.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.9 (c): a card's own text from a later part is held back while
+  a use is on.** B.4 asked that the spoiler guard apply where a card's
+  text feeds a model. While a use is on, a card whose text is another
+  subproject's part dated after the card's own part is sent without it
+  (the rewrite and the actions); with every use off it is sent as today.
+  Your own pulled excerpt (Pull from chapter) is always sent.
+  Recommended: keep, and let B.10 plant a fact this way.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.9 (d): where "From other subprojects" is shown.** The brief
+  named the scene editor's prompt preview and the AI Chat panel, but
+  the first is the picture and video prompt and the second sends none of
+  the four requests. The line goes on the tooltips of "AI: extract from
+  prose" and "Ask AI to improve", on AI fill's status line and on the
+  slide assistant's "Thinking…", only once a use is on. Recommended:
+  keep.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### B.10 (round 222)
+
+- [ ] **B.10 (a): AI fill on a server is off by one reply.** The box's
+  critic, a reasoning role, ran out of reply room in two of six AI
+  fills with the block and one without (each cut off mid-JSON; its two
+  cut-off replies had used the planted facts correctly). The fast role
+  was better with the block on every count. Recommended: keep it off
+  for now, and let a later piece give AI fill's request more reply room
+  for a reasoning model (a prompt change this piece was told to leave
+  alone), then measure again with `scripts/measure_studio_context.py
+  --uses ai_fill`.
+  *17 Dec, you: "I'll take the recommendations." Measured again in round 225, as the app asks the server (with the thinking room it adds for a model Test saw thinking; B.10 had asked the bare model): the critic's 6 AI fills each way, none cut off, 5 facts kept with the block against 2, none contradicted. So **AI fill is now on for a server** (`studio_context.ON`). No prompt change was needed. On this computer it is now off: see B.10 (e), below.*
+- [ ] **B.10 (b): Gemma 4's AI fill JSON breaks either way.** In three of
+  six AI fills, with the block and without, Gemma 4 wrote `- "name"` in
+  its JSON, so the director fell back to plain cards. Not this piece's
+  (it is the same on both sides). Recommended: a small piece to read
+  that slip or ask for a plainer shape, then measure again.
+  *17 Dec, you: "I'll take the recommendations." Built in round 225: AI fill's reader now reads Gemma 4's three slips (a dash or a stray letter before a key, and a second, fuller block after the first). Its 12 stored AI fills from B.10, read again: none fails, where 6 did; with the block 2 facts kept, without 1, none contradicted. The server's stored replies read exactly as before. Measured again live: see B.10 (a)'s line.*
+- [ ] **B.10 (c): a tie counts as no worse.** The brief's rule (A.53's)
+  puts a use on where it is no worse; J.11 also asked for one count
+  better. By ties: AI fill on Gemma 4 (nothing kept either way) and
+  actions on the box (they keep to the card's prose). The block only
+  takes room the reply does not need. Recommended: keep them on; if you
+  prefer J.11's stricter rule, set those two entries off in
+  `studio_context.ON`.
+  *17 Dec, you: "I'll take the recommendations."*
+- [ ] **B.10 (d): the last subproject read is left out first.** On the
+  box (mid tier, 1,500 tokens), The Ebb, read third, fitted only once in
+  28 requests, so its blue door never reached them; Gemma 4's compact
+  block held all three. Recommended: keep (Reads from ▸ decides what is
+  read; untick what a series does not need).
+  *17 Dec, you: "I'll take the recommendations."*
+
+- [ ] **B.10 (e): AI fill on this computer is now off.** It was on by a
+  tie on 16 Dec, when half of Gemma 4's replies could not be read. With
+  the reader mended (B.10 (b)), measured again on 18 Dec: all 12 read;
+  the block kept 0 facts of 11 against 1 without, none contradicted
+  either way, so by the rule it is off. Over both runs it is a tie (2
+  kept each way). Recommended: leave it off (the rule you agreed); a
+  later run can put it back on if the block is no worse.
+
+### B.11 (round 223)
+
+- [ ] **B.11 (b): a storyboard saved from one Studio and loaded into
+  another subproject's own Studio puts the same cards in two Studios.**
+  Before phase B there was one Studio, so Load always replaced it. Now
+  the loaded cards keep their ids while the Studio they came from still
+  has them: the project file holds each twice, and at the next open both
+  land in the shared Studio under one id. Nothing is deleted, and the
+  safety check says "… card(s) are in two Studios". Recommended: a small
+  piece (B.1's) so that Load brings a card whose id another Studio holds
+  as a copy with new ids (B.7's `fresh_copy`), said on the status line;
+  until then, load a board only into the Studio it was saved from.
+  *17 Dec, you: "for the B.11 (b) fix, please implement the copy." Built
+  in round 224 (`src/data/studio_load.py`); what to try is under B.11 in
+  section 1.*
+- [ ] **B.11 (a): an unreadable `studios.json` is told in two boxes.**
+  One says the file was set aside, the next that the Studios of their
+  own were taken from the recovery copies. While the file is missing,
+  the second is said at every open until a save writes the file again.
+  Nothing is lost either way. Recommended: one box (the second sentence
+  added to the first), and the missing file said once.
+  *17 Dec, you: "I'll take the recommendations." Mended in round 225: one box, and a missing file's recovery said once a session.*
+- [ ] **B.11 (c): the video series' Undo after a save leaves `"cards":
+  {}` in `studios.json`** where there was none. It is read as no pins;
+  nothing else differs. Recommended: leave it.
+  *17 Dec, you: "I'll take the recommendations."*
+
+### Phase Z: articles, op-eds and papers (asked 17 Dec, round 225)
+
+Your message of 17 Dec is at the top of
+[articles_and_papers.md](articles_and_papers.md) and in README decision
+42. These are what it left open. The briefs are written to the
+recommendations. None blocks the start.
+
+- [ ] **Z (a): how I read it.** Journalism is deepened, not rebuilt
+  (the kind is there). An op-ed is a form of article, not a kind.
+  Academic writing is a sixth kind. "Worked into the new look and
+  feel" means no new tab, screen or row: each thing goes where phase
+  E's frame has a place. Recommended.
+- [ ] **Z (b): built after E.8, on the branch that holds phase E.**
+  Some of it draws nothing (Z.1, Z.3, and the stores inside Z.12 and
+  Z.13) and could be built on the main line before phase E.
+  Recommended: all after E.8, so nothing is drawn twice and there is
+  one order to follow. Say so if you want Journalism sooner than the
+  new frame.
+- [ ] **Z (c): the forms.** Journalism: News story, Feature,
+  Explainer, Op-ed. Editorial series: Column, Essay, Op-ed. A paper's
+  sections: Introduction, Literature review, Methods, Results,
+  Discussion, Conclusion, and Essay. Lengths: a news story 400 to
+  800 words, an op-ed 650 to 800, a feature 1,200 to 3,000.
+  Recommended as listed. Tell me a form you write that is missing (a
+  profile, a review, an obituary, a grant proposal): a form is one
+  row of a table.
+- [ ] **Z (d): the check is always shown.** "Not in your reporting"
+  and "Not in your references" have no setting to turn them off and
+  are not a model's opinion. They will sometimes list a thing that is
+  in your cards in other words; Z.4 scores how often. Recommended:
+  always shown.
+- [ ] **Z (e): only what is in a card is sent.** The sources file is
+  still never put in a prompt. To give a model a quote you put it in
+  a card (Add from a source ▸), where you can see it. It is one more
+  click than having the app gather your sources by itself.
+  Recommended: keep the click; it is the promise the sources list
+  was built on.
+- [ ] **Z (f): the words.** An Academic part is a Section, a
+  subproject is a Paper, a source is a Reference. For a thesis you
+  rename Section to Chapter and Paper to Thesis in the Kind row.
+  Recommended.
+- [ ] **Z (g): citation styles in the app's own code.** APA 7, MLA 9,
+  Chicago author-date and IEEE, for five kinds of source, each tested
+  against written-out examples, with what it does not cover listed
+  on screen. The other way is a library that reads the thousands of
+  style files Zotero uses; it is a new thing for the app to depend
+  on. Recommended: the four, and a `.bib` file written out for anyone
+  who wants Zotero to do the list.
+- [ ] **Z (h): not in this phase:** footnotes and endnotes (so no
+  Chicago notes style), figures, tables, equations, LaTeX and PDF
+  export, reading PDFs. The page is plain text with headings, bold
+  and italic today, so each is real work in the editor.
+  Recommended: footnotes first, as the next phase's first piece, if
+  you write in a field that uses them.
+- [ ] **Z (i): a DOI is not looked up.** It would fill a reference in
+  from the network, and would tell a service what you are reading.
+  Recommended: not now; a `.bib` file brings the same details in.
+- [ ] **Z (j): a record of what the models wrote.** Journals,
+  universities and newsrooms ask a writer to say how a model was
+  used. The app could keep, for each subproject, which drafts were
+  taken, and write the statement. It can only report on drafts made
+  after it starts recording, so it is worth deciding before Z.5.
+  Recommended: yes, as one small piece before Z.5 (it would store a
+  short list beside the project, and nothing of the text).
+- [ ] **Z (k): Publish has no route for an article or a paper.**
+  Agent or self-publishing is a Novel's. "Pitched, filed, published"
+  and "submitted, in review, accepted" are the series page's
+  statuses with other words. Recommended: a later piece.
+- [ ] **Z (l): an academic voice.** The app keeps a voice for what is
+  written, what is spoken and for articles. A paper uses the article
+  voice in this plan. Recommended: keep it so unless one project of
+  yours holds both journalism and papers; then a fourth voice is one
+  piece.
+- [ ] **Z (m): House style is not offered for a Novel.** Chicago is
+  used for fiction too. Recommended: leave a Novel's screens alone;
+  say if you want it there.
+- [ ] **Z (n): one citation style for a project,** not one for each
+  paper in it. Recommended for now; one for each paper is a small
+  piece later.
+- [ ] **Z (o): a new file beside a project,**
+  `<project>.interviews.json`, made only when you bring an interview
+  in. It is kept apart from the sources file because that file is
+  read whole whenever a source is looked up, and an interview is
+  long. Save As, checkpoints and the safety check are taught to
+  carry it. Recommended.
+- [ ] **Z (p): a model drafting academic text at all.** The plan lets
+  ✍ Write a draft work on a section, from your notes and the
+  references you chose, with the check above, and shows one line the
+  first time: "Check what your journal or university says about text
+  written by a model." Recommended: build it, measured (Z.15), since
+  you choose when to press the button; the other way is to leave
+  drafting off for this kind and keep only the outline, the checks
+  and the citations.
+
+### Phase SP: speed (asked 18 Dec, round 226)
+
+Six questions. None blocks the start: each piece is written the
+recommended way.
+
+- **SP (a) The phase's name.** Every single letter but I and O is
+  taken, and those read as 1 and 0 beside pieces such as 0.2. The
+  phase is named SP, so you would say "Do SP.1". Recommended: keep
+  SP. Another name is a find-and-replace in nine files.
+- **SP (b) Where it is built.** Recommended: on the main line, before
+  you make the branch for phase E. No SP piece draws anything
+  differently, so phases E and Z then start from the faster app, and
+  their sweeps check it stays fast. The other way is on phase E's
+  branch, once it exists; then the main line stays as slow as it is
+  until the branch is merged.
+- **SP (c) Building each screen only when it is first shown.** After
+  SP.2 the window still takes about one second to build, nearly all
+  of it making every screen's parts before any is shown. Building a
+  screen on its first showing would cut most of that. It is not
+  planned: much of the code expects every screen to exist, and phase
+  E is about to redraw the frame. Recommended: leave it, and look
+  again after E.12 with the figures SP.8 gives.
+- **SP (d) The size measured at.** 200,000 words in 40 chapters of
+  5,000, with 60 people and 80 plot events, and one chapter of 20,000
+  words beside it. If your longest project or your longest chapter is
+  larger, say how large and SP.1 measures at that size too.
+  Recommended: as planned.
+- **SP (e) Underlines a moment late, out of view (SP.5).** To show a
+  long chapter at once, the part on screen is checked first and the
+  rest straight after. For a moment the part you cannot see has no
+  underlines yet; anything that needs them (Fix all, Review's counts)
+  waits for the check. Recommended: yes. The other way is today's
+  wait of a third of a second on every chapter.
+- **SP (f) Anything else that feels slow.** The plan covers what the
+  measurements found: the start, opening a chapter, the pause after
+  typing, opening a project, Plot, Revise and Publish. If something
+  else feels slow to you (a particular window, an export, a switch
+  between subprojects), name it and SP.1 times it. How fast a model
+  answers is not in this phase. Recommended: tell me before SP.1 if
+  there is one.
 ## 4. For every piece from here on
 
 **The routine**
@@ -7263,20 +9821,20 @@ for any of them.
 - [x] [J.4b](pieces/270-J.4b-the-main-tabs-on-two-lines.md) The main tabs on two lines (S; needs J.1, J.3; asked for 11 Dec, decision 37) — built 11 Dec (round 174)
 
 *Part 2. Plots*
-- [ ] [J.5](pieces/236-J.5-a-plot-for-each-subproject-how-it-is-held-and-stored.md) A plot for each subproject: how it is held and stored (M; needs J.4; stored data)
-- [ ] [J.6](pieces/237-J.6-a-plot-for-each-subproject-on-screen-and-for-every-reader.md) A plot for each subproject: on screen and for every reader (M; needs J.5, J.3)
-- [ ] [J.7](pieces/238-J.7-linked-plots.md) Linked plots (M; needs J.6, J.4)
-- [ ] [J.8](pieces/239-J.8-the-projects-timeline-ties-them-together.md) The project's timeline ties them together (M; needs J.7)
+- [x] [J.5](pieces/236-J.5-a-plot-for-each-subproject-how-it-is-held-and-stored.md) A plot for each subproject: how it is held and stored (M; needs J.4; stored data) — built 15 Dec (round 202)
+- [x] [J.6](pieces/237-J.6-a-plot-for-each-subproject-on-screen-and-for-every-reader.md) A plot for each subproject: on screen and for every reader (M; needs J.5, J.3) — built 15 Dec (round 204)
+- [x] [J.7](pieces/238-J.7-linked-plots.md) Linked plots (M; needs J.6, J.4) — built 16 Dec (round 205)
+- [x] [J.8](pieces/239-J.8-the-projects-timeline-ties-them-together.md) The project's timeline ties them together (M; needs J.7) — built 16 Dec (round 206)
 
 *Part 3. Across subprojects*
-- [ ] [J.9](pieces/240-J.9-beside-read-only.md) Beside, read-only (M; needs J.7)
-- [ ] [J.10](pieces/241-J.10-what-a-model-reads-from-the-other-subprojects.md) What a model reads from the other subprojects (M; needs J.7, J.8)
-- [ ] [J.11](pieces/242-J.11-measured-then-drafting-and-the-critique.md) Measured, then drafting and the critique (M; needs J.10)
+- [x] [J.9](pieces/240-J.9-beside-read-only.md) Beside, read-only (M; needs J.7) — built 16 Dec (round 207)
+- [x] [J.10](pieces/241-J.10-what-a-model-reads-from-the-other-subprojects.md) What a model reads from the other subprojects (M; needs J.7, J.8) — built 16 Dec (round 208)
+- [x] [J.11](pieces/242-J.11-measured-then-drafting-and-the-critique.md) Measured, then drafting and the critique (M; needs J.10) — built 16 Dec (round 209)
 
 *Part 4. Bring in a project, and the sweep*
-- [ ] [J.12](pieces/243-J.12-add-a-project-as-a-subproject-the-writing-the-plans-the-plot.md) Add a project as a subproject: the writing, the plans, the plot (M; needs J.5, J.4; stored data)
-- [ ] [J.13](pieces/244-J.13-add-a-project-as-a-subproject-its-people-and-its-world.md) Add a project as a subproject: its people and its world (M; needs J.12; stored data)
-- [ ] [J.14](pieces/245-J.14-sweep-for-phase-j.md) Sweep for phase J (M, repeatable; last)
+- [x] [J.12](pieces/243-J.12-add-a-project-as-a-subproject-the-writing-the-plans-the-plot.md) Add a project as a subproject: the writing, the plans, the plot (M; needs J.5, J.4; stored data) — built 16 Dec (round 210)
+- [x] [J.13](pieces/244-J.13-add-a-project-as-a-subproject-its-people-and-its-world.md) Add a project as a subproject: its people and its world (M; needs J.12; stored data) — built 16 Dec (round 211)
+- [x] [J.14](pieces/245-J.14-sweep-for-phase-j.md) Sweep for phase J (M, repeatable; last) — swept 16 Dec (round 212)
 
 **Phase T. Settings tuned as it writes** (planned 11 Dec, round 166; [sampling_controller.md](sampling_controller.md); in this order; the chat's reply first; independent of phase J; T.1, T.3 and T.4 run real models, alone)
 - [x] [T.1](pieces/246-T.1-the-gauges-the-four-settings-and-the-log.md) The gauges, the four settings and the log (M; needs A.40, L.2, M.1) — built 12 Dec (round 190)
@@ -7296,7 +9854,8 @@ for any of them.
 - [x] [X.4](pieces/256-X.4-one-way-in-to-the-search.md) One way in to the search (M; needs X.2, X.3)
 - [x] [X.5](pieces/257-X.5-the-writers-word-on-what-was-found.md) The writer's word on what was found (M; needs X.4; **stored data**)
 - [x] [X.6](pieces/258-X.6-better-finding-with-no-model.md) Better finding with no model (M; needs X.2, X.4)
-- [~] [X.7](pieces/259-X.7-finding-by-meaning-the-writers-choice.md) Finding by meaning, the writer's choice (M; needs X.6; a small embedding model; may be left out) — round 182: built Off and tested with a stand-in; not measured, no embedding model on this computer or the box (X.7 (a))
+- [x] [X.7](pieces/259-X.7-finding-by-meaning-the-writers-choice.md) Finding by meaning, the writer's choice (M; needs X.6; a small embedding model; may be left out) — round 182: built Off and tested with a stand-in; round 201: measured with `bge-small-en-v1.5`, the gate fails (0.802 → 0.700), Off until chosen
+- [x] [X.7b](pieces/283-X.7b-an-embedding-model-added-downloaded-and-chosen.md) An embedding model: added, downloaded and chosen, as a local model is (M; needs X.7, L.8, L.9, N.18; a small embedding model) — planned 15 Dec (round 200); built 15 Dec (round 201)
 - [x] [X.8](pieces/260-X.8-the-search-tuned-from-the-writers-word.md) The search tuned from the writer's word (M; needs X.5, X.6, T.2b's model) — round 183; T.2b's `posterior.py` built with it
 - [x] [X.9](pieces/261-X.9-drafting-and-revising-fitted.md) Drafting and revising, fitted (M; needs X.3, X.4)
 - [x] [X.10](pieces/262-X.10-critique-and-checks-fitted.md) Critique and checks, fitted (M; needs X.3, X.4)
@@ -7312,24 +9871,87 @@ for any of them.
 **Phase B. A Studio for each subproject** (planned 12 Dec, round 177; [subproject_studios.md](subproject_studios.md); in this order; B.1 to B.8 need only phase J's first part; B.9 after J.7 and J.10; B.10 needs the box and Gemma 4, the rest no model)
 
 *Part 1. A Studio each*
-- [ ] [B.1](pieces/272-B.1-a-studio-for-each-subproject-how-it-is-held-and-stored.md) A Studio for each subproject: how it is held and stored (M; needs J.4; stored data)
-- [ ] [B.2](pieces/273-B.2-every-reader-the-right-studio.md) Every reader, the right Studio (M; needs B.1)
-- [ ] [B.3](pieces/274-B.3-on-screen-studio-second-in-a-series-a-studio-of-its-own.md) On screen: Studio second in a series, a Studio of its own (M; needs B.2)
+- [x] [B.1](pieces/272-B.1-a-studio-for-each-subproject-how-it-is-held-and-stored.md) A Studio for each subproject: how it is held and stored (M; needs J.4; stored data) — built 16 Dec (round 213), for review; safe to try since B.2 (round 214)
+- [x] [B.2](pieces/273-B.2-every-reader-the-right-studio.md) Every reader, the right Studio (M; needs B.1) — built 16 Dec (round 214), for review
+- [x] [B.3](pieces/274-B.3-on-screen-studio-second-in-a-series-a-studio-of-its-own.md) On screen: Studio second in a series, a Studio of its own (M; needs B.2) — built 16 Dec (round 215), for review
 
 *Part 2. A video series from today's Studio*
-- [ ] [B.4](pieces/275-B.4-a-cards-text-from-any-subproject.md) A card's text from any subproject (M; needs B.2)
-- [ ] [B.5](pieces/276-B.5-a-video-series-from-the-cards-how-it-is-made.md) A video series from the cards: how it is made (M; needs B.4; stored data)
-- [ ] [B.6](pieces/277-B.6-the-offer-and-its-preview.md) The offer and its preview (M; needs B.5, B.3; stored data)
+- [x] [B.4](pieces/275-B.4-a-cards-text-from-any-subproject.md) A card's text from any subproject (M; needs B.2) — built 16 Dec (round 216), for review
+- [x] [B.5](pieces/276-B.5-a-video-series-from-the-cards-how-it-is-made.md) A video series from the cards: how it is made (M; needs B.4; stored data) — built 16 Dec (round 217), for review
+- [x] [B.6](pieces/277-B.6-the-offer-and-its-preview.md) The offer and its preview (M; needs B.5, B.3; stored data) — built 16 Dec (round 218), for review; gate: part 2
 
 *Part 3. Bring in*
-- [ ] [B.7](pieces/278-B.7-cards-brought-in-as-a-copy.md) Cards brought in as a copy (M; needs B.3)
-- [ ] [B.8](pieces/279-B.8-cards-linked.md) Cards linked (M; needs B.7)
-- [ ] [B.9](pieces/280-B.9-what-the-studios-models-read-from-the-plot-and-the-other-subprojects.md) What the Studio's models read from the plot and the other subprojects (M; needs B.4, J.7, J.10)
-- [ ] [B.10](pieces/281-B.10-measured-then-on.md) Measured, then on (M; needs B.9; the box and Gemma 4)
+- [x] [B.7](pieces/278-B.7-cards-brought-in-as-a-copy.md) Cards brought in as a copy (M; needs B.3) — built 16 Dec (round 219), for review
+- [x] [B.8](pieces/279-B.8-cards-linked.md) Cards linked (M; needs B.7) — built 16 Dec (round 220), for review
+- [x] [B.9](pieces/280-B.9-what-the-studios-models-read-from-the-plot-and-the-other-subprojects.md) What the Studio's models read from the plot and the other subprojects (M; needs B.4, J.7, J.10)
+- [x] [B.10](pieces/281-B.10-measured-then-on.md) Measured, then on (M; needs B.9; the box and Gemma 4) — built 16 Dec (round 222), for review
 
 *Part 4. The sweep*
-- [ ] [B.11](pieces/282-B.11-sweep-for-phase-b.md) Sweep for phase B (M, repeatable; last)
+- [x] [B.11](pieces/282-B.11-sweep-for-phase-b.md) Sweep for phase B (M, repeatable; last) — swept 16 Dec (round 223), for review
 
+**Phase E. One list, one page, one panel** (planned 15 Dec, round 203; [simple_layout.md](simple_layout.md); after J.14, on the branch you make; in this order; one layout, no second one; no model)
+
+*Part 1. The frame*
+- [ ] [E.1](pieces/284-E.1-the-ground-today-written-down.md) The ground: today written down (S–M; needs J.14)
+- [ ] [E.2](pieces/285-E.2-the-list-beside-every-screen.md) The list beside every screen (M; needs E.1)
+- [ ] [E.2b](pieces/296-E.2b-the-screens-are-rows-of-the-list.md) The screens are rows of the list (M; needs E.2)
+- [ ] [E.3](pieces/286-E.3-one-line-of-tools.md) One line of tools (M; needs E.1)
+
+*Part 2. The panel*
+- [ ] [E.4](pieces/287-E.4-feedback-holds-the-companion.md) Feedback holds the Companion (M; needs E.1)
+- [ ] [E.4b](pieces/297-E.4b-empty-sections-shut.md) Empty sections shut (S; needs E.4)
+- [ ] [E.5](pieces/288-E.5-the-chats-head-three-buttons-and-more.md) The chat's head: three buttons and More (S; needs E.1)
+
+*Part 3. The preview*
+- [ ] [E.6](pieces/289-E.6-the-preview-what-a-page-will-look-like.md) The preview: what a page will look like (M; can be built at any time)
+- [ ] [E.7](pieces/290-E.7-the-preview-tab.md) The Preview tab (M; needs E.4, E.6)
+- [ ] [E.7b](pieces/298-E.7b-the-preview-follows-the-typing.md) The preview follows the typing (S–M; needs E.7)
+- [ ] [E.8](pieces/291-E.8-the-preview-for-the-other-kinds.md) The preview for the other kinds (M; needs E.7)
+
+*Part 4. Quiet, and done*
+- [ ] [E.9](pieces/292-E.9-fewer-standing-words.md) Fewer standing words (S–M, repeatable; needs E.2b, E.4b)
+- [ ] [E.10](pieces/293-E.10-find-anything.md) Find anything (M; needs E.2b, E.3; only on your yes to E (c))
+- [ ] [E.11](pieces/294-E.11-sweep-for-phase-e.md) Sweep for phase E (M, repeatable; needs all)
+- [ ] [E.12](pieces/295-E.12-the-old-drawing-taken-out.md) The old drawing taken out (S–M; a refactor; needs E.11; only after the part 4 gate)
+
+**Phase Z. Articles, op-eds and papers** (planned 17 Dec, round 225; [articles_and_papers.md](articles_and_papers.md); after E.8, in the new frame; one piece a session)
+
+*Part 1. The form of a piece*
+- [ ] [Z.1](pieces/299-Z.1-a-form-for-each-part-how-it-is-held.md) A form for each part: how it is held (S–M; needs E.8; touches stored data)
+- [ ] [Z.2](pieces/300-Z.2-the-form-on-screen.md) The form on screen (M; needs Z.1)
+- [ ] [Z.3](pieces/301-Z.3-every-model-is-told-the-form.md) Every model is told the form (M; needs Z.1)
+
+*Part 2. Journalism*
+- [ ] [Z.4](pieces/302-Z.4-the-reporting-and-what-is-not-in-it.md) The reporting, and what is not in it (M; needs Z.2)
+- [ ] [Z.5](pieces/303-Z.5-an-article-drafted-from-the-reporting-measured-then-on.md) An article drafted from the reporting: measured, then on (M; needs Z.3, Z.4; the box and Gemma 4)
+- [ ] [Z.6](pieces/304-Z.6-each-forms-measures.md) Each form's measures (S–M; needs Z.2)
+- [ ] [Z.7](pieces/305-Z.7-the-op-ed-a-reader-who-disagrees.md) The op-ed: a reader who disagrees (M; needs Z.6)
+- [ ] [Z.8](pieces/306-Z.8-headlines-suggested-and-a-pitch.md) Headlines suggested, and a pitch (S–M; needs Z.1)
+- [ ] [Z.9](pieces/307-Z.9-an-interview-brought-in.md) An interview brought in (M; needs Z.4; a new file beside a project)
+- [ ] [Z.10](pieces/308-Z.10-house-style.md) House style (S–M)
+
+*Part 3. Academic writing*
+- [ ] [Z.11](pieces/309-Z.11-the-kind-academic-writing.md) The kind: Academic writing (M; needs Z.3; touches stored data)
+- [ ] [Z.11b](pieces/317-Z.11b-source-reads-reference-and-a-papers-starting-set.md) "Source" reads "Reference", and a paper's starting set (S–M; needs Z.11)
+- [ ] [Z.12](pieces/310-Z.12-references.md) References (M; needs Z.11b; touches stored data)
+- [ ] [Z.13](pieces/311-Z.13-citations-and-the-reference-list.md) Citations and the reference list (M; needs Z.12)
+- [ ] [Z.14](pieces/312-Z.14-the-papers-package-and-its-export.md) The paper's package and its export (M; needs Z.13)
+- [ ] [Z.15](pieces/313-Z.15-a-section-drafted-from-its-notes-and-references-measured-then-on.md) A section drafted from its notes and references: measured, then on (M; needs Z.5, Z.13; the box and Gemma 4)
+- [ ] [Z.16](pieces/314-Z.16-checks-for-a-paper.md) Checks for a paper (S–M; needs Z.7, Z.14)
+
+*Part 4. In the frame, and done*
+- [ ] [Z.17](pieces/315-Z.17-the-looks-in-the-preview.md) The looks in the Preview (S–M; needs Z.14)
+- [ ] [Z.18](pieces/316-Z.18-sweep-for-phase-z.md) Sweep for phase Z (M, repeatable; needs all)
+
+**Phase SP. Speed** (planned 18 Dec, round 226; [speed.md](speed.md); on the main line before phase E's branch, or where you say; one piece a session; no model)
+- [ ] [SP.1](pieces/318-SP.1-the-measuring-script-and-todays-figures.md) The measuring script and today's figures (S–M)
+- [ ] [SP.2](pieces/319-SP.2-nothing-heavy-loaded-at-start.md) Nothing heavy loaded at start (S; needs SP.1)
+- [ ] [SP.3](pieces/320-SP.3-the-results-file-read-once.md) The results file read once (M; needs SP.1)
+- [ ] [SP.4](pieces/321-SP.4-no-pause-after-typing.md) No pause after typing (M; needs SP.3)
+- [ ] [SP.5](pieces/322-SP.5-a-chapter-opens-at-once.md) A chapter opens at once (M; needs SP.3)
+- [ ] [SP.6](pieces/323-SP.6-the-searchs-index-built-after-the-window-answers.md) The search's index built after the window answers (M; needs SP.1)
+- [ ] [SP.7](pieces/324-SP.7-plot-shown-again-without-being-built-again.md) Plot shown again without being built again (S–M; needs SP.1)
+- [ ] [SP.8](pieces/325-SP.8-sweep-for-phase-sp.md) Sweep for phase SP (M, repeatable; needs all)
 ## 6. Finished when
 
 - [ ] Every piece in section 5 is ticked or deliberately skipped, and

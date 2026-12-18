@@ -214,7 +214,10 @@ def size_of(hf_id: str, timeout: float = 15) -> int:
     try:
         from huggingface_hub import HfApi
         info = HfApi().model_info(hf_id, files_metadata=True, timeout=timeout)
-        return sum(int(getattr(s, "size", 0) or 0) for s in (info.siblings or []))
+        siblings = list(info.siblings or [])
+        from src.ai.retrieval import embedding_models        # X.7b: only what is fetched
+        siblings = embedding_models.fetched(hf_id, siblings)
+        return sum(int(getattr(s, "size", 0) or 0) for s in siblings)
     except Exception as e:
         print(f"[model sources] size of {hf_id}: {e}")
         return 0

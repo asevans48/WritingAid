@@ -27,6 +27,18 @@ first; where it differs from them, it is what the code does.
   saved. Nothing stored needed mapping. `SecondaryWindow` (its own,
   unconnected chat panel) is no longer created; the file stays until the
   trial ends.
+- **Since J.4b and B.3 (11 and 16 December 2026): two lines of tabs, and
+  the Studio in one of two places.** The project's line (Characters ·
+  World · Prose Profile · Visuals) sits over the open subproject's line
+  (Write · Plot · Revise · Publish · Studio). In a Video series subproject
+  the Studio's tab is second: Write · Studio · Plot · Revise · Publish
+  (`src/ui/studio_place.py`). The tab is **moved, not built again**
+  (`tabBar().moveTab`), so the page and every screen stay the same objects:
+  right-click ▸ Open … in Its Own Window, Multi-Window Mode's Create New
+  Window (by the tab's index, read at the time), `screen_groups.show` and
+  `old_tab` land on the Studio in both places. With the Studio out in its
+  own window nothing moves; it takes its place when it comes back. The
+  Studio shows the open subproject's Studio (phase B).
 - **Showing a screen from code:** `screen_groups.show(main_window, widget)`.
   `tab_widget.setCurrentWidget(widget)` and `tab_widget.currentWidget()` are
   routed through it, so older code still lands on the right screen;

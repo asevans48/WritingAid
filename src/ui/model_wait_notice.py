@@ -30,14 +30,28 @@ def install(parent: QWidget) -> None:
     bridge = _Bridge(parent)
     bridge.event.connect(lambda ev, holder: _show(parent, ev, holder))
     _bridge = bridge
-    device_lock.set_notifier(bridge.event.emit)
+    device_lock.set_notifier(_notify)
 
-    def gone(*_a) -> None:
-        global _bridge
-        if _bridge is bridge:
-            _bridge = None
-            device_lock.set_notifier(None)
-    parent.destroyed.connect(gone)
+
+def _notify(event: str, holder) -> None:
+    """Pass a wait to the window, or, once its window is gone, let go.
+
+    J.14: this used to let go from the window's ``destroyed`` signal. A
+    window freed by Python's collector (a test's window left in a
+    reference cycle) emits it while its wrapper is half taken apart, and
+    PyQt handing the dying window to the slot is the likeliest cause of the
+    worker crash of A.53 (e), whose last frame was that slot. Checking here
+    needs no slot on the dying window."""
+    global _bridge
+    from PyQt6 import sip
+    from src.ai import device_lock
+    bridge = _bridge
+    if bridge is None or sip.isdeleted(bridge):
+        _bridge = None
+        device_lock.set_notifier(None)
+        device_lock._say(event, holder)          # said on the console, as with no window
+        return
+    bridge.event.emit(event, holder)
 
 
 def _line(parent: QWidget):

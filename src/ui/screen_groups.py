@@ -435,6 +435,8 @@ class Groups:
         else:
             self.show(unit.content)
         _chat_follows(self.mw)
+        if unit.key == "video_studio":            # B.3: its place, left alone while it was out
+            from src.ui import studio_place; studio_place.apply(self.mw)
 
     def bring_all_back(self) -> None:
         for unit in self.all_units():

@@ -95,6 +95,8 @@ CHAT: Tuple[Head, ...] = (
     Head("STORY THEMES (", cb.WIDER, "start", "the story's themes"),
     Head("PLOT MAP (", cb.WIDER, "start", "the plot map"),
     Head("REAL-WORLD REFERENCE (", cb.WIDER, "start", "the reference library"),
+    Head("From other subprojects of this project", cb.WIDER, "start",
+         "what the other subprojects hold"),                           # J.10
     Head("=== PRIOR CHAPTERS", cb.WIDER, "end", "the story so far"),
     Head("=== PREVIOUS CHAPTER ENDING", cb.WIDER, "end", "the chapter before's ending"),
     Head("MANUSCRIPT CHAPTERS:", cb.WIDER, "start", "the list of chapters"),
@@ -127,6 +129,8 @@ PLOT: Tuple[Head, ...] = tuple(
        Head("CHARACTERS (full roster):", cb.KNOWN, "start", "the characters"),
        Head("WORLDBUILDING (full set):", cb.KNOWN, "start", "the world"),
        Head("RELEVANT PROJECT DETAIL", cb.KNOWN, "start", "what was found"),
+       Head("From other subprojects of this project", cb.WIDER, "start",
+            "what the other subprojects hold"),                                # J.11
        Head("EARLIER IN THIS CONVERSATION", cb.WIDER, "end", "the earlier conversation")])
 
 #: The chapter planner's context blocks (``ChapterPlannerWidget._run_ai_request``).
