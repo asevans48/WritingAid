@@ -1,0 +1,321 @@
+{
+ "about": "Z.15: eight invented sections of papers (two each of Introduction, Methods, Results, Discussion), each with outline cards holding notes and three to six invented references, and one claim with no reference on purpose (the beat named by \"unsupported\"). Each piece also has one reference in the project's list that is not in its cards (\"distractor\"). Marks in the cards are written {key} and replaced with the app's own mark (citations.mark_for) when the piece is built. Every name, figure, title and journal here is invented.",
+ "pieces": [
+  {
+   "form": "introduction",
+   "title": "Introduction",
+   "refs": {
+    "shaw": [
+     "Shaw",
+     "Ada",
+     "2025",
+     "Reservoir levels after the 2024 drought",
+     "Journal of Small Water Systems"
+    ],
+    "okafor": [
+     "Okafor",
+     "Ben",
+     "2023",
+     "Council decisions in dry years",
+     "Local Policy Review"
+    ],
+    "marr": [
+     "Marr",
+     "Cleo",
+     "2021",
+     "Storage and demand in market towns",
+     "Hydrology Notes"
+    ],
+    "distractor": [
+     "Pell",
+     "Dora",
+     "2019",
+     "Groundwater in upland farms",
+     "Soil and Water"
+    ]
+   },
+   "cards": "## [ ] Beat 1: What is known\nSmall reservoirs fell below a third of capacity in three of five summers {shaw}. Demand rises 12 percent in dry weeks {marr}.\n## [ ] Beat 2: The gap\nCouncils discuss shortages often but act late {okafor}. No study has timed votes against levels.\n## [ ] Beat 3: Context\nMost market towns now face the same problem every summer.\n## [ ] Beat 4: The question\nThis paper asks how long a council takes to act once levels fall below 35 percent.",
+   "unsupported": 3
+  },
+  {
+   "form": "introduction",
+   "title": "Introduction",
+   "refs": {
+    "vance": [
+     "Vance",
+     "Eli",
+     "2022",
+     "Night shifts and sleep debt in nurses",
+     "Occupational Rest"
+    ],
+    "abara": [
+     "Abara",
+     "Femi",
+     "2024",
+     "Rota design in rural hospitals",
+     "Health Work Quarterly"
+    ],
+    "lind": [
+     "Lindqvist",
+     "Greta",
+     "2020",
+     "Naps on duty: a review",
+     "Sleep and Care"
+    ],
+    "kerr": [
+     "Kerr",
+     "Hal",
+     "2023",
+     "Errors after twelve-hour shifts",
+     "Patient Safety Letters"
+    ],
+    "distractor": [
+     "Moss",
+     "Ida",
+     "2018",
+     "Shift bells and alertness",
+     "Factory Studies"
+    ]
+   },
+   "cards": "## [ ] Beat 1: What is known\nNurses on nights lose about 90 minutes of sleep a shift {vance}. Errors rise after the tenth hour {kerr}.\n## [ ] Beat 2: What has been tried\nShort naps help alertness {lind}. Rural rotas rarely allow them {abara}.\n## [ ] Beat 3: Context\nHospital managers believe naps look unprofessional.\n## [ ] Beat 4: This study\nWe test a 20-minute nap in two rural wards.",
+   "unsupported": 3
+  },
+  {
+   "form": "methods",
+   "title": "Methods",
+   "refs": {
+    "board": [
+     "Ashford Water Board",
+     "",
+     "2025",
+     "Weekly reservoir levels, 2019-2024",
+     "Ashford Water Board"
+    ],
+    "okafor": [
+     "Okafor",
+     "Ben",
+     "2023",
+     "Council decisions in dry years",
+     "Local Policy Review"
+    ],
+    "ruiz": [
+     "Ruiz",
+     "Jon",
+     "2020",
+     "Coding council minutes",
+     "Methods in Local Studies"
+    ],
+    "distractor": [
+     "Pell",
+     "Dora",
+     "2019",
+     "Groundwater in upland farms",
+     "Soil and Water"
+    ]
+   },
+   "cards": "## [ ] Beat 1: Data\nWeekly levels for 2019 to 2024 came from the water board's records {board}. 312 weeks in all.\n## [ ] Beat 2: Minutes\nCouncil minutes for the same years were read and each vote coded as a measure or not, following {ruiz}.\n## [ ] Beat 3: Why this way\nThis coding is the standard approach in the field.\n## [ ] Beat 4: Analysis\nThe lag was counted in weeks from the first week below 35 percent to the first measure carried, as in {okafor}.",
+   "unsupported": 3
+  },
+  {
+   "form": "methods",
+   "title": "Methods",
+   "refs": {
+    "abara": [
+     "Abara",
+     "Femi",
+     "2024",
+     "Rota design in rural hospitals",
+     "Health Work Quarterly"
+    ],
+    "lind": [
+     "Lindqvist",
+     "Greta",
+     "2020",
+     "Naps on duty: a review",
+     "Sleep and Care"
+    ],
+    "pvt": [
+     "Dinh",
+     "Kai",
+     "2017",
+     "A five-minute vigilance test",
+     "Alertness Methods"
+    ],
+    "kerr": [
+     "Kerr",
+     "Hal",
+     "2023",
+     "Errors after twelve-hour shifts",
+     "Patient Safety Letters"
+    ],
+    "rowe": [
+     "Rowe",
+     "Lena",
+     "2021",
+     "Consent on the ward",
+     "Nursing Ethics Today"
+    ],
+    "distractor": [
+     "Moss",
+     "Ida",
+     "2018",
+     "Shift bells and alertness",
+     "Factory Studies"
+    ]
+   },
+   "cards": "## [ ] Beat 1: Setting\nTwo wards of 24 beds each, rotas as described in {abara}. 38 nurses agreed to take part; consent was taken as in {rowe}.\n## [ ] Beat 2: The nap\nA 20-minute nap between 02:00 and 04:00, following {lind}.\n## [ ] Beat 3: Measures\nAlertness by the five-minute vigilance test {pvt} at 06:00. Errors from the ward's incident log, counted as in {kerr}.\n## [ ] Beat 4: Why this way\nTwenty minutes is long enough to help and short enough to avoid grogginess.",
+   "unsupported": 4
+  },
+  {
+   "form": "results",
+   "title": "Results",
+   "refs": {
+    "board": [
+     "Ashford Water Board",
+     "",
+     "2025",
+     "Weekly reservoir levels, 2019-2024",
+     "Ashford Water Board"
+    ],
+    "shaw": [
+     "Shaw",
+     "Ada",
+     "2025",
+     "Reservoir levels after the 2024 drought",
+     "Journal of Small Water Systems"
+    ],
+    "okafor": [
+     "Okafor",
+     "Ben",
+     "2023",
+     "Council decisions in dry years",
+     "Local Policy Review"
+    ],
+    "distractor": [
+     "Marr",
+     "Cleo",
+     "2021",
+     "Storage and demand in market towns",
+     "Hydrology Notes"
+    ]
+   },
+   "cards": "## [ ] Beat 1: Levels\nLevels fell below 35 percent in 2019, 2022 and 2024 {board}, the three summers {shaw} names.\n## [ ] Beat 2: Votes\nThe council voted on a measure within four weeks each time. No measure was carried before levels recovered.\n## [ ] Beat 3: The lag\nThe median lag to a measure carried was 11 weeks, longer than the 6 weeks {okafor} found elsewhere.\n## [ ] Beat 4: Beyond the data\nThe lag is typical of councils this size.",
+   "unsupported": 4
+  },
+  {
+   "form": "results",
+   "title": "Results",
+   "refs": {
+    "pvt": [
+     "Dinh",
+     "Kai",
+     "2017",
+     "A five-minute vigilance test",
+     "Alertness Methods"
+    ],
+    "vance": [
+     "Vance",
+     "Eli",
+     "2022",
+     "Night shifts and sleep debt in nurses",
+     "Occupational Rest"
+    ],
+    "kerr": [
+     "Kerr",
+     "Hal",
+     "2023",
+     "Errors after twelve-hour shifts",
+     "Patient Safety Letters"
+    ],
+    "distractor": [
+     "Lindqvist",
+     "Greta",
+     "2020",
+     "Naps on duty: a review",
+     "Sleep and Care"
+    ]
+   },
+   "cards": "## [ ] Beat 1: Alertness\nMean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of {pvt}.\n## [ ] Beat 2: Sleep\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes {vance} measured.\n## [ ] Beat 3: Errors\nLogged errors fell from 14 to 9 over the 12 weeks; small numbers, as {kerr} warns.\n## [ ] Beat 4: Beyond the data\nThe effect held for older nurses too.",
+   "unsupported": 4
+  },
+  {
+   "form": "discussion",
+   "title": "Discussion",
+   "refs": {
+    "okafor": [
+     "Okafor",
+     "Ben",
+     "2023",
+     "Council decisions in dry years",
+     "Local Policy Review"
+    ],
+    "shaw": [
+     "Shaw",
+     "Ada",
+     "2025",
+     "Reservoir levels after the 2024 drought",
+     "Journal of Small Water Systems"
+    ],
+    "marr": [
+     "Marr",
+     "Cleo",
+     "2021",
+     "Storage and demand in market towns",
+     "Hydrology Notes"
+    ],
+    "ruiz": [
+     "Ruiz",
+     "Jon",
+     "2020",
+     "Coding council minutes",
+     "Methods in Local Studies"
+    ],
+    "distractor": [
+     "Pell",
+     "Dora",
+     "2019",
+     "Groundwater in upland farms",
+     "Soil and Water"
+    ]
+   },
+   "cards": "## [ ] Beat 1: What it means\nAn 11-week lag means measures arrive after the worst weeks. This fits {okafor} and the levels in {shaw}.\n## [ ] Beat 2: Why\nRising summer demand {marr} leaves little time to act.\n## [ ] Beat 3: Limits\nOne town, six years; the coding follows {ruiz} but was done by one reader.\n## [ ] Beat 4: The wider view\nOther countries have solved this with automatic triggers.",
+   "unsupported": 4
+  },
+  {
+   "form": "discussion",
+   "title": "Discussion",
+   "refs": {
+    "lind": [
+     "Lindqvist",
+     "Greta",
+     "2020",
+     "Naps on duty: a review",
+     "Sleep and Care"
+    ],
+    "abara": [
+     "Abara",
+     "Femi",
+     "2024",
+     "Rota design in rural hospitals",
+     "Health Work Quarterly"
+    ],
+    "kerr": [
+     "Kerr",
+     "Hal",
+     "2023",
+     "Errors after twelve-hour shifts",
+     "Patient Safety Letters"
+    ],
+    "distractor": [
+     "Vance",
+     "Eli",
+     "2022",
+     "Night shifts and sleep debt in nurses",
+     "Occupational Rest"
+    ]
+   },
+   "cards": "## [ ] Beat 1: What it means\nA 20-minute nap made nurses faster at 06:00, as the review {lind} expected.\n## [ ] Beat 2: For rotas\nRural rotas could make room for it {abara}.\n## [ ] Beat 3: Limits\nErrors were few, so the fall from 14 to 9 may be chance {kerr}.\n## [ ] Beat 4: The wider view\nNapping policies are spreading across the country.",
+   "unsupported": 4
+  }
+ ]
+}

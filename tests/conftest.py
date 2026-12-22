@@ -32,6 +32,51 @@ def _keep_qsettings_out_of_the_writers_preferences() -> None:
 _keep_qsettings_out_of_the_writers_preferences()
 
 
+def _where_things_went_is_said() -> None:
+    """The app says once, at its first start, where the tabs went (E.2b) on
+    the status bar. Here it is said already, so it never lands in the middle
+    of a test of something else on that bar."""
+    from PyQt6.QtCore import QSettings
+    QSettings("WritingAid", "WindowGeometry").setValue("layout/told", "tabs tools")
+
+
+_where_things_went_is_said()
+
+
+def _take_turns_as_the_app_does() -> None:
+    """SP.10: in the app a thread in the background keeps its turn for half a
+    millisecond (``main.py``). With Python's own five, two threads that can
+    meet badly seldom do, and a test would pass by luck."""
+    from src.utils import fair_turns
+    fair_turns.begin()
+
+
+_take_turns_as_the_app_does()
+
+
+def _look_through_parts_with_care() -> None:
+    """Seventy test files look through a window with ``findChildren``, and one
+    ended its worker (20 Dec): Qt had made something else where a label of its
+    own had been. As ``kind_words.kids`` does for the app, whose code may not lean on this: a
+    test refuses ``findChildren`` there. The plain one stays at
+    ``QObject._plain_find_children``."""
+    from PyQt6.QtCore import QObject
+    if hasattr(QObject, "_plain_find_children"):
+        return
+    plain = QObject._plain_find_children = QObject.findChildren
+
+    def find(self, kind=QObject, *args, **kwargs):
+        found = plain(self, kind, *args, **kwargs)
+        kinds = kind if isinstance(kind, tuple) else (kind,)
+        if not all(isinstance(k, type) and issubclass(k, QObject) for k in kinds):
+            return found
+        return [w for w in found if any(w.inherits(k.__name__) for k in kinds)]
+    QObject.findChildren = find
+
+
+_look_through_parts_with_care()
+
+
 def _share_dictionary_data() -> None:
     """Tests run with HOME set to a scratch folder, which hides the WordNet
     data installed in the user's real ``~/nltk_data``. That data is a
@@ -96,6 +141,15 @@ def _light_theme() -> None:
 
 
 _light_theme()
+
+
+def _no_editor_built_ahead() -> None:
+    """SP.17: no chapter editor is built ahead in quiet moments, so no test
+    depends on a moment; ``tests/test_spare_editor.py`` turns it on."""
+    os.environ["WRITINGAID_SPARE_EDITOR"] = "off"
+
+
+_no_editor_built_ahead()
 
 
 # N.12: as in the app, emoji take the icon font where a widget lists it,
@@ -174,6 +228,109 @@ def pytest_sessionfinish(session, exitstatus):
     run_guards.finish_watchers()
 
 
+def _close_windows(every: bool) -> None:
+    """Delete the windows a test asked to have deleted, or ``every`` window.
+
+    ``deleteLater`` waits for Qt's own loop, which tests never run
+    (``processEvents`` does not do it), and a window only closed stays while
+    anything refers to it. So all of them lived to the end of the run: a
+    third of the way through, one worker held 779 windows, 18,876 widgets,
+    and each test that sets the app's style sheet walked them all, five
+    seconds at its start and five at its end. They go one at a time here;
+    one whose thread is still running is left."""
+    import sys
+    widgets = sys.modules.get("PyQt6.QtWidgets")
+    app = widgets.QApplication.instance() if widgets is not None else None
+    if app is None:
+        return
+    from PyQt6 import sip
+    from PyQt6.QtCore import QEvent, QThread
+    later = QEvent.Type.DeferredDelete.value
+    for window in app.topLevelWidgets():
+        # Only a widget Python made says when it has gone (with the window
+        # before it); asking one of Qt's own, a list's popup, would read
+        # freed memory. Those go with the window they belong to.
+        if not sip.ispycreated(window) or sip.isdeleted(window):
+            continue
+        if any(t.isRunning() for t in window.findChildren(QThread)):
+            continue
+        if every:
+            window.deleteLater()
+        app.sendPostedEvents(window, later)
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _no_window_outlives_its_file():
+    """Shared, so set up before the file's own fixtures and put away after
+    them: none can still want a window."""
+    yield
+    _close_windows(every=True)
+
+
+@pytest.fixture(autouse=True)
+def _windows_let_go_are_closed():
+    """After the test file's own fixtures have put their windows away."""
+    yield
+    _close_windows(every=False)
+
+
+@pytest.fixture(autouse=True)
+def _no_key_left_held():
+    """``QTest.keyClick(w, key, Ctrl)`` leaves Ctrl down for Qt until the next
+    key. The test after it, in whatever file came next in that process, then
+    had every click on the list read as Ctrl-click, which opens nothing
+    (20 Dec: two tests of the list failed in a full run, never alone)."""
+    yield
+    import sys
+    widgets = sys.modules.get("PyQt6.QtWidgets")
+    app = widgets.QApplication.instance() if widgets is not None else None
+    if app is None or not isinstance(app, widgets.QApplication) or not app.keyboardModifiers().value:
+        return
+    from PyQt6.QtCore import Qt
+    from PyQt6.QtTest import QTest
+    box = widgets.QWidget()
+    QTest.keyRelease(box, Qt.Key.Key_Control)
+    box.deleteLater()
+
+
+_raised_in_qt: list = []
+
+
+def _say_what_qt_was_told() -> None:
+    """An error in something Qt calls (a click, a timer) stops the app: PyQt
+    aborts, and here that took a whole worker with it and lost the reason.
+    With a hook of our own it is kept, and the test running then fails."""
+    import sys
+    import traceback
+
+    def hook(kind, error, trace) -> None:
+        said = "".join(traceback.format_exception(kind, error, trace))
+        sys.__stderr__.write(said)
+        _raised_in_qt.append(said)
+    sys.excepthook = hook
+
+
+_say_what_qt_was_told()
+
+
+@pytest.fixture(autouse=True)
+def _nothing_raised_in_qt(request):
+    """This would have closed the app. (The error may be a timer an earlier
+    test left behind: the traceback says whose.)"""
+    yield
+    said = list(_raised_in_qt)
+    _raised_in_qt.clear()
+    if said and "raised_in_qt" not in request.fixturenames:
+        pytest.fail("an error inside Qt, which stops the app:\n" + "\n".join(said),
+                    pytrace=False)
+
+
+@pytest.fixture
+def raised_in_qt():
+    """The errors raised in something Qt called, for a test that means them."""
+    return _raised_in_qt
+
+
 @pytest.fixture(autouse=True)
 def _no_real_model(request):
     """S.2: a test that reaches a real model loader fails, even when the
@@ -192,6 +349,29 @@ def refused_model_loads():
     """The real model loads the guard refused during this test."""
     from tests import run_guards
     return run_guards.attempts
+
+
+@pytest.fixture(autouse=True)
+def _nobody_changes_a_shared_copy(request):
+    """SP.3: a test fails when the code under it tried to change the shared
+    copy of a stored file (``read_cache``), even when the error was caught.
+    A test proving the refusal asks for ``refused_changes``."""
+    import sys
+    cache = sys.modules.get("src.data.read_cache")
+    if cache is not None:
+        cache.refused.clear()
+    yield
+    cache = sys.modules.get("src.data.read_cache")
+    got = list(cache.refused) if cache is not None else []
+    if got and "refused_changes" not in request.fixturenames:
+        pytest.fail("\n".join(got), pytrace=False)
+
+
+@pytest.fixture
+def refused_changes():
+    """The changes to a shared copy refused during this test."""
+    from src.data import read_cache
+    return read_cache.refused
 
 
 @pytest.fixture(autouse=True)
@@ -286,6 +466,16 @@ def _isolated_window_geometry(tmp_path, monkeypatch):
         return
     path = str(tmp_path / "window_geometry.ini")
     monkeypatch.setattr(kit, "_settings", lambda: QSettings(path, QSettings.Format.IniFormat))
+
+
+@pytest.fixture(autouse=True)
+def _no_notice_left_for_the_next_window():
+    """A test of a damaged file leaves its notice waiting when no window is
+    there to show it, and the next window made in this process opened it as a
+    box: in front of another test's keys (found in E.11: Ctrl+K went nowhere)."""
+    yield
+    from src.data import safe_store
+    safe_store._pending.clear()
 
 
 @pytest.fixture(autouse=True)

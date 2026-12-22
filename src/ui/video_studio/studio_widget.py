@@ -45,6 +45,7 @@ from src.video_studio.models import (
 )
 from src.video_studio.stitcher import stitch_clips, ffmpeg_available
 from src.video_studio import resource_manager
+from src.ui.video_studio import backend_answer
 from src.ui.video_studio.scene_canvas import SceneCanvasView
 from src.ui.video_studio.scene_editor import (
     AISceneGenerationDialog, SceneEditorDialog,
@@ -608,6 +609,13 @@ class VideoStudioWidget(QWidget):
     def _update_status(self, text: str) -> None:
         self._status_label.setText(text)
 
+    def _say_shortened(self) -> None:
+        """S.9: what the last request left out to fit the model, if anything."""
+        from src.video_studio import studio_requests
+        line = studio_requests.tell()
+        if line:
+            self._update_status(line)
+
     # ------------------------------------------------------------------
     # Backend selection — driven by Settings → 🎨 Image Generation
     # ------------------------------------------------------------------
@@ -776,8 +784,10 @@ class VideoStudioWidget(QWidget):
         from src.video_studio.ai_director import (
             refine_visual_prompt,
         )
-        return refine_visual_prompt(
+        done = refine_visual_prompt(
             composed_prompt=composed, target="image", llm=llm)
+        self._say_shortened()
+        return done
 
     def _refine_scene_prompt_for_preview(
         self, scene: Scene, target: str,
@@ -799,8 +809,10 @@ class VideoStudioWidget(QWidget):
         from src.video_studio.ai_director import (
             refine_visual_prompt,
         )
-        return refine_visual_prompt(
+        done = refine_visual_prompt(
             composed_prompt=composed, target=target, llm=llm)
+        self._say_shortened()
+        return done
 
     def _refine_prompt_if_enabled(
         self, composed: str, target: str,
@@ -828,9 +840,11 @@ class VideoStudioWidget(QWidget):
         from src.video_studio.ai_director import (
             refine_visual_prompt,
         )
-        return refine_visual_prompt(
+        done = refine_visual_prompt(
             composed_prompt=composed,
             target=target, llm=llm)
+        self._say_shortened()
+        return done
 
     def _compose_scene_prompt(self, scene: Scene) -> str:
         """Build the prompt the video backend WOULD see for this
@@ -958,7 +972,13 @@ class VideoStudioWidget(QWidget):
                 f"conventions.")
         return " ".join(parts)
 
+    def showEvent(self, event) -> None:          # noqa: N802 (Qt)
+        super().showEvent(event)
+        backend_answer.shown(self)               # SP.2: the lines left until now
+
     def _refresh_backend_info(self) -> None:
+        if backend_answer.put_off(self):         # SP.2: nobody can see them yet
+            return
         b = self._current_backend
         installed = b.is_installed()
         # The placeholder backend is technically "installed" but
@@ -1324,8 +1344,10 @@ class VideoStudioWidget(QWidget):
 
         def _cb(scene: Scene, instruction: str) -> Scene:
             chapter = self._find_chapter_for_scene(scene)
-            return rewrite_scene(
+            done = rewrite_scene(
                 scene, chapter, project, llm, rag, instruction)
+            self._say_shortened()
+            return done
         return _cb
 
     def _find_chapter_for_scene(self, scene: Scene):
@@ -1411,8 +1433,9 @@ class VideoStudioWidget(QWidget):
             auto_link_scenes_into_sequence(studio, scenes)
         self._canvas.refresh_all()
         self.contentChanged.emit()
-        self._update_status(
-            f"Added {len(scenes)} scene(s).")
+        from src.video_studio import studio_requests
+        self._update_status(studio_requests.tell(
+            f"Added {len(scenes)} scene(s)."))     # S.9: and what the model was not given
 
     # ------------------------------------------------------------------
     # Generation

@@ -78,6 +78,9 @@ TRY_GAP = 10               # a chat reply is tried on at most one in this many
 RECENT = 160               # episodes kept per entry for the monitor and the row
 SIGNAL_WEIGHT = 0.5        # a weak signal counts half an answer
 _MISSING = object()
+#: Episodes the learner takes in. ``another``: *Show another way* (T (k)),
+#: one setting one level from the first reply's, asked for by the writer.
+LEARNED_MODES = ("shadow", "on", "another")
 
 #: Why today's settings were used, counted (tests and the shadow report).
 reasons: "collections.Counter[str]" = collections.Counter()
@@ -87,7 +90,7 @@ reasons: "collections.Counter[str]" = collections.Counter()
 class Choice:
     """What one request is written with."""
     task: str
-    mode: str = "today"                 # "today" | "shadow" | "on"
+    mode: str = "today"                 # "today" | "shadow" | "on" | "another" (T (k))
     why: str = ""                       # why today's settings were used
     temperature: float = 0.7            # the temperature to send
     base_temperature: float = 0.7       # the task's own
@@ -111,8 +114,8 @@ class Choice:
     @property
     def sampling(self) -> Dict[str, float]:
         """The fields put on ``LLMClient.sampling``: none unless on and
-        away from today."""
-        if self.mode != "on":
+        away from today (or the writer asked to see it another way)."""
+        if self.mode not in ("on", "another"):
             return {}
         return knobs.settings_of(self.levels, self.base_temperature).sampling()
 
@@ -578,7 +581,7 @@ def ended(choice: Optional[Choice], generation: str, obs: Any, verdict: Any,
     """``capture.end`` logged an episode: remember what it was written
     with, and give it to the learner (only for an entry in shadow or on)."""
     try:
-        if choice is None or not generation or choice.mode not in ("shadow", "on"):
+        if choice is None or not generation or choice.mode not in LEARNED_MODES:
             return
         c = choice.context
         if c is None:
@@ -686,7 +689,7 @@ def _find(generation: str) -> Optional[Dict[str, Any]]:
                 continue
             ctl = row.get("controller") or {}
             mode = ctl.get("mode")
-            if mode not in ("shadow", "on"):
+            if mode not in LEARNED_MODES:
                 return None
             engine = row.get("engine") if row.get("engine") in ("box", "mlx") else None
             if row.get("task") in knobs.VOICE_TASKS:            # T.6: with the voice's measures
@@ -726,7 +729,8 @@ def learn(item: Dict[str, Any]) -> bool:
     st = _state()
     ek = f"{full.get('task')}|{full.get('engine')}|{full.get('model')}"
     entry = st["entries"].setdefault(ek, {})
-    monitor.record(entry, full)
+    if full.get("mode") != "another":         # T (k): the writer's own try says nothing of the policy
+        monitor.record(entry, full)
     learned = False
     with _lock:
         gated = _load_gated(run)

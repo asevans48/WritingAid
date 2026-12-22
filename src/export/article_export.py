@@ -244,14 +244,17 @@ def _header(project: Any, scope: Optional[str], title: str, level: int,
     return out
 
 
-def _part(project: Any, ch: Any, number: int, level: int, sources, used, above: str
-          ) -> List[Block]:
+def _part(project: Any, ch: Any, number: int, level: int, sources, used, above: str,
+          citer: Any = None) -> List[Block]:
     from src.ai import article_package as ap
     from src.ai import media_package as mp
     from src.data import submission_store as store
     scope = store.chapter_scope(ch.id)
     title = mp.chapter_title(project, ch, number)
-    text = with_source_links(mp.chapter_text(project, ch), ch, sources, used)
+    text = mp.chapter_text(project, ch)
+    if citer is not None:                              # Z.13: a paper's marks in its style
+        text = citer.text(ch, text)
+    text = with_source_links(text, ch, sources, used)
     blocks = body(text, title, level)
     blocks = place_pull_quotes(blocks, ap.pull_quotes(project, scope))
     head = ap.headline(project, scope, title)          # G.11: the headline marked to use
@@ -279,6 +282,7 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
     from src.export.compilation import is_part, parts_of
     sources = sources or {}
     used: List[str] = []
+    citer = _citer(project, scope, chapter)            # Z.13: None but for a paper
     chapters = list(getattr(manuscript, "chapters", None) or [])
     if chapter is not None:
         number = next((i for i, c in enumerate(chapters, 1) if c.id == chapter.id), 1)
@@ -286,7 +290,7 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
         from src.data import submission_store as store
         art = Article(ap.headline(project, store.chapter_scope(chapter.id),
                                   mp.chapter_title(project, chapter, number)), parts=1)
-        art.blocks = _part(project, chapter, number, 1, sources, used, "")
+        art.blocks = _part(project, chapter, number, 1, sources, used, "", citer)
     elif parts_of(manuscript):
         art = Article(getattr(manuscript, "title", "") or "Untitled")
         top = _byline_line(project, None)
@@ -300,7 +304,7 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
                 continue
             n += 1
             art.parts += 1
-            art.blocks += _part(project, item, n, 3, sources, used, top)
+            art.blocks += _part(project, item, n, 3, sources, used, top, citer)
     else:
         title = (getattr(manuscript, "title", "") or "").strip() or \
             getattr(project, "name", "") or "Untitled"
@@ -310,13 +314,51 @@ def build(project: Any, manuscript: Any, scope: Optional[str] = None, chapter: A
         top = _byline_line(project, scope)
         for n, ch in enumerate(chapters, 1):
             art.parts += 1
-            art.blocks += _part(project, ch, n, 2, sources, used, top)
+            art.blocks += _part(project, ch, n, 2, sources, used, top, citer)
         art.blocks = place_pull_quotes(art.blocks, ap.pull_quotes(project, scope))
+    if citer is not None:                              # Z.13: the list in the paper's style
+        art.blocks += reference_list(citer, used)
+        return art
     lines = [sources[s]["line"] for s in used if (sources.get(s) or {}).get("line")]
     if lines:
         art.blocks.append(Block("h", "Sources", 2))
         art.blocks += [Block("source", ln, ordered=True) for ln in lines]
     return art
+
+
+def _citer(project: Any, scope: Optional[str], chapter: Any) -> Any:
+    """Z.13: a ``citations.Citer`` when what is exported is a paper (Academic
+    writing), else None, so an article's export is what it was."""
+    try:
+        from src.models import project_kind as pk
+        if chapter is not None:
+            from src.data import part_forms
+            kind = part_forms.kind_of_part(project, chapter)
+        else:
+            kind = pk.kind_of(project, scope)
+        if kind != "academic":
+            return None
+        from src.data import citations
+        return citations.Citer(project)
+    except Exception as e:                             # an export never fails here
+        print(f"[article] citations: {e}")
+        return None
+
+
+def reference_list(citer: Any, used: List[str]) -> List[Block]:
+    """The paper's reference list under its style's heading (what was
+    cited, and any other reference linked in the text); a line saying how
+    many marks have no reference, when some have none."""
+    from src.data import citations
+    heading, entries = citer.listing(also=used)
+    out: List[Block] = []
+    if entries:
+        out.append(Block("h", heading, 2))
+        out += [Block("p", e) for e in entries]         # IEEE's numbers are in its entries
+    note = citations.loose_words(len(citer.loose))
+    if note:
+        out.append(Block("p", note))
+    return out
 
 
 # ── Writing it out ──────────────────────────────────────────────────────

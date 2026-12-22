@@ -56,6 +56,8 @@ sys.setrecursionlimit(10000)
 
 print(f"[MODULE INIT] Importing PyTorch and Transformers with recursion limit: {sys.getrecursionlimit()}")
 
+from src.utils.heavy_imports import load_quietly   # SP.2: first loaded here, not at start
+load_quietly("torch", "transformers:AutoTokenizer")
 # Import torch at module level to avoid repeated imports causing stack overflow
 _TORCH_IMPORT_ERROR = None
 try:
@@ -338,6 +340,7 @@ class RephraseResult:
     options: List[RephraseOption]
     model_used: str
     cost_estimate: float
+    left_out: str = ""      # S.7: "Left out to fit the model: …", for the window
 
 
 # Mapping from personality traits → concrete writing style directives
@@ -741,7 +744,7 @@ For each option, briefly explain what makes it different from the original."""
         self._mlx_model = None
         self._mlx_tokenizer = None
         self._mlx_model_id = None
-        from src.ai import house_rules, prompt_mends; self.REPHRASE_SYSTEM = prompt_mends.say(project, house_rules.with_rules(type(self).REPHRASE_SYSTEM, "rephrase", house_rules.tier_for(llm_client, use_local_model), project))   # A.6; X.12: in the project's words
+        from src.ai import rewording_kind; self.REPHRASE_SYSTEM = rewording_kind.rephrase_system(type(self).REPHRASE_SYSTEM, project, llm_client, use_local_model)   # A.6; X.12: in the project's words; S.21: from the bank
 
     def _get_huggingface_token(self) -> Optional[str]:
         """Get HuggingFace token from secure storage, config, or environment.
@@ -3323,20 +3326,12 @@ EXPLANATION: [brief explanation]""")
         if len(styles) > 2:
             format_example_str += "\n\n(continue for all options)"
 
-        prompt = f"""Please rephrase the following text in {len(styles)} different ways:
-
-Original text: "{text}"
-{voice_note}{examples_block}{context_str}{tone_note}{pov_note}{multi_speaker_note}{char_note}{dialog_note}{scene_note}
-Generate these variations:
-{style_instructions}
-
-For each variation, provide:
-- The rephrased text
-- A brief explanation (1 sentence) of what changed
-
-Format your response as:
-{format_example_str}
-"""
+        from src.ai import rephrase_prompt   # S.7: the prompt in parts, so a small model is given what fits
+        loose = rephrase_prompt.loose_parts(scene=scene_description, context=context, examples=examples_note, before=surrounding_before, after=surrounding_after, refinement=refinement,
+                                            profiles=[character_context, pov_character_context, *[(a.get('character_context') or '') for a in attributions]])
+        prompt = rephrase_prompt.first(text=text, count=len(styles), variations=style_instructions, shape=format_example_str, loose=loose,
+                                       notes=f"{voice_note}{examples_block}{context_str}{tone_note}{pov_note}{multi_speaker_note}{char_note}{dialog_note}{scene_note}")
+        self.left_out = []
 
         refinement = refinement or None
         if refinement:
@@ -3349,6 +3344,7 @@ Format your response as:
                 format_example_str=format_example_str,
                 num_styles=len(styles),
             )
+            prompt = rephrase_prompt.of(prompt, loose)
 
         # Use Python libraries if AI is disabled
         if self.use_python_libraries:
@@ -3367,10 +3363,11 @@ Format your response as:
                 cost_estimate=0.0
             )
 
+        from src.ai import rephrase_fit   # X.9 (B7): the reply by the options; the guard on device
+
         def _call_model(p: str, temperature: float = 0.7) -> str:
             if not self.use_local_model and not self.llm:
                 raise ValueError("No LLM client configured. Enable local model or provide LLM client.")
-            from src.ai import rephrase_fit   # X.9 (B7): the reply by the options; the guard on device
             return rephrase_fit.ask(self, p, styles, text, temperature, self.REPHRASE_SYSTEM)
 
         if self.use_local_model:
@@ -3412,7 +3409,8 @@ Format your response as:
             original=text,
             options=options,
             model_used=model_used,
-            cost_estimate=cost
+            cost_estimate=cost,
+            left_out=rephrase_fit.left_out_line(self)
         )
 
     # Options at or above this similarity to the draft being refined
@@ -3780,3 +3778,7 @@ Format your response as:
                     break
 
         return options
+
+
+from src.ai import prompt_standard as _ps   # noqa: E402  S.21: the window's system, in the bank
+_ps.register("rephrase.window", RephrasingAgent.REPHRASE_SYSTEM)

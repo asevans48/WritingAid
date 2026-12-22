@@ -217,6 +217,8 @@ class HistoricalEventEditorDialog(QDialog):
         basic_layout.addRow("Location:", self.location_edit)
         from src.ui import timeline_links_ui      # J.8: Appears in (the project's timeline)
         timeline_links_ui._safe(timeline_links_ui.appears_row, self, basic_layout)
+        from src.ui import change_points_ui       # PC.6: A point of change
+        change_points_ui._safe(change_points_ui.world_tick, self, basic_layout)
 
         content_layout.addWidget(basic_group)
 
@@ -313,6 +315,8 @@ class HistoricalEventEditorDialog(QDialog):
             return
         from src.ui import timeline_links_ui      # J.8: what was ticked under Appears in
         timeline_links_ui._safe(timeline_links_ui.commit_event, self)
+        from src.ui import change_points_ui       # PC.6: marked or unmarked on Save
+        change_points_ui._safe(change_points_ui.commit_world_tick, self)
 
         self.accept()
 
@@ -418,6 +422,8 @@ class TimelineBuilderWidget(QWidget):
         self.event_list = QListWidget()
         self.event_list.itemDoubleClicked.connect(self._edit_event)
         layout.addWidget(self.event_list)
+        from src.ui import change_points_ui       # PC.6: a row's right-click
+        change_points_ui._safe(change_points_ui.attach_world_list, self)
 
     def _update_list(self):
         """Update the event list with filtering and sorting."""
@@ -457,6 +463,7 @@ class TimelineBuilderWidget(QWidget):
             item.setData(Qt.ItemDataRole.UserRole, event.id)
             self.event_list.addItem(item)
         timeline_links_ui._safe(timeline_links_ui.mark_list, self)   # J.8: the chips
+        from src.ui import change_points_ui; change_points_ui._safe(change_points_ui.mark_world_list, self)   # PC.6: the marks
 
     def _add_event(self):
         """Add new event via popup dialog."""

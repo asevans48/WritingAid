@@ -116,8 +116,7 @@ def _sidebar_texts(me):
                 continue
             if not a.isSeparator():
                 texts.append(a.text())
-    for i in range(tree.topLevelItemCount()):
-        item = tree.topLevelItem(i)
+    for item in [tree.home(), *tree.rows()]:      # the project's row and those under it (E.13)
         texts += [item.text(0), item.toolTip(0)]
     return texts
 

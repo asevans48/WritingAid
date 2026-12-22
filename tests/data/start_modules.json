@@ -1,0 +1,4 @@
+{
+  "what": "Libraries that must not be loaded when the window is built, a project is opened and a chapter is open (SP.2). A piece that loads one at the start fails tests/test_start_is_light.py.",
+  "absent": ["torch", "diffusers", "transformers", "sympy", "torchvision"]
+}

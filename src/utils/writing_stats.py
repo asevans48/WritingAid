@@ -34,6 +34,11 @@ class WritingStats:
     long_sentences: int = 0  # 21-35 words
     very_long_sentences: int = 0  # > 35 words
     sentence_length_score: float = 0.0  # 0-100, higher is better variety
+    # PC.1: the sentence lengths' count, sum and sum of squares, so the
+    # variety of several parts can be put together without their text.
+    sentence_length_n: int = 0
+    sentence_length_sum: int = 0
+    sentence_length_sumsq: int = 0
 
     # Sticky sentences (high % of glue words)
     sticky_sentences: List[str] = None
@@ -57,6 +62,7 @@ class WritingStats:
     # Readability
     flesch_reading_ease: float = 0.0
     flesch_grade_level: float = 0.0
+    syllable_count: int = 0             # PC.1: readability put together from parts
 
     # Adverbs
     adverbs: List[str] = None
@@ -222,6 +228,9 @@ class ProWritingAnalyzer:
             else:
                 stats.very_long_sentences += 1
 
+        stats.sentence_length_n = len(lengths)                  # PC.1
+        stats.sentence_length_sum = sum(lengths)
+        stats.sentence_length_sumsq = sum(n * n for n in lengths)
         # Calculate variety score (standard deviation normalized)
         if len(lengths) > 1:
             import statistics
@@ -320,6 +329,7 @@ class ProWritingAnalyzer:
             return max(1, count)
 
         total_syllables = sum(count_syllables(w) for w in words)
+        stats.syllable_count = total_syllables              # PC.1
         avg_syllables = total_syllables / len(words)
         avg_sentence_len = len(words) / len(sentences)
 

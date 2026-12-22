@@ -215,7 +215,8 @@ class ExportChoice(QWidget):
         self.one_combo.currentIndexChanged.connect(lambda _i: self._update())
         self.list.itemChanged.connect(lambda _i: self._update())
         self.list.currentRowChanged.connect(lambda _r: self._update())
-        self.list.model().rowsMoved.connect(lambda *_a: self._update())
+        from src.ui.kept import kept
+        self.list.model().rowsMoved.connect(kept(self, lambda *_a: self._update()))
         self._group.buttonToggled.connect(lambda *_a: self._update())
         self.list.setCurrentRow(0)
         if not self.one_combo.count():
@@ -396,7 +397,8 @@ class ExportChoiceBox(QDialog):
 FORMAT_LABELS = {"kindle": "Kindle", "barnes_noble": "Barnes & Noble",
                  "publisher": "Publisher Ready", "docx": "Word Document",
                  "script": "Script", "transcript": "Transcript",          # F.11
-                 "article": "Article"}                                    # F.12
+                 "article": "Article",                                    # F.12
+                 "paper": "Paper"}                                        # Z.14
 
 
 def choose(parent: Any, project: Any, format_type: str = "") -> Optional[Choice]:

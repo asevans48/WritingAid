@@ -44,6 +44,7 @@ import weakref
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from src.ui import studio_words as words
+from src.ui.kind_words import kids
 
 MAKE, NOT_NOW = "make", "not_now"               # the line's two links
 FULL, SHORT = "series_offer_full", "series_offer_short"   # the line's two texts
@@ -211,7 +212,7 @@ def _menus(sw: Any) -> List[Any]:
     if more is not None and more.menu() is not None:
         out.append(more.menu())
     from PyQt6.QtWidgets import QToolButton
-    for b in sw.findChildren(QToolButton):
+    for b in kids(sw, QToolButton):
         if b.text().strip() == "+" and b.menu() is not None:
             out.append(b.menu())
             break

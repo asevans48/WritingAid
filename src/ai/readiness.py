@@ -28,7 +28,7 @@ import re
 import time
 import traceback
 from dataclasses import asdict, dataclass, field, fields
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from src.models import project_kind as _pk
 
@@ -449,7 +449,12 @@ class Book:
 
 class CheckContext:
     def __init__(self, project, scope, chapter, text, *, is_opening, route, genre,
-                 llm=None, scanner: Optional[Scanner] = None, book: Optional[Book] = None):
+                 llm=None, scanner: Optional[Scanner] = None, book: Optional[Book] = None,
+                 style_kinds: Optional[Iterable[str]] = None):
+        """``style_kinds``: the only style kinds that will be asked for, when
+        that is known (SP.10: Prose Profile counts two); None: every kind is
+        looked for at once, as the scorecard needs."""
+        self._only = frozenset(style_kinds) if style_kinds is not None else None
         from src.data import script_marks          # F.4: a script's cues are not prose
         self.raw = text or ""                      # G.19: as written (the breaks' lengths)
         text = script_marks.mask(project, text)
@@ -482,17 +487,22 @@ class CheckContext:
         from src.utils.style_checks import analyze_document
         return self._lazy("style", lambda: analyze_document(self.text))
 
-    def style_flags(self):
+    def style_flags(self, wanted: Optional[Iterable[str]] = None):
         """[(absolute start, StyleIssue)]: the style flags the editor shows
         with every style check on: the writer's ignored flags, allowed
         words, kept kinds and the dialogue rule applied, preference (style
-        sheet) breaks included."""
+        sheet) breaks included. ``wanted``: the kinds the caller reads; a
+        context made for a few kinds looks for those only, and for every kind
+        when it is asked for any other."""
+        only = self._only if wanted is not None and self._only is not None \
+            and self._only.issuperset(wanted) else None
+
         def make():
-            from src.utils.style_checks import KINDS
+            from src.utils.style_checks import KINDS, to_count
             scanner = self._scanner or Scanner(self.project)
             st = scanner.state
             saved = st._style_kinds
-            st._style_kinds = set(KINDS) - {"preference"}
+            st._style_kinds = set(KINDS) - {"preference"} if only is None else to_count(only)
             out = []
             try:
                 pos = 0
@@ -503,7 +513,7 @@ class CheckContext:
             finally:
                 st._style_kinds = saved
             return out
-        return self._lazy("style_flags", make)
+        return self._lazy("style_flags" if only is None else ("style_flags", only), make)
 
     def names(self):
         """Characters (with their other names) of the project."""
@@ -972,14 +982,12 @@ def book_report(project, scope: Optional[str] = None, *, texts: Optional[Dict[st
     _load_checks()
     used = ({n for ch in report.chapters for n in ch.results} | set(report.book_results)
             | set(report.opening_results))
-    for name in used:
-        spec = REGISTRY.get(name)
+    for name in [n for n in REGISTRY if n in used]:          # the same order each time (round 244)
+        spec = REGISTRY[name]
         statuses = {ch.results[name].status for ch in report.chapters if name in ch.results}
         for extra in (report.book_results, report.opening_results):
             if name in extra:
                 statuses.add(extra[name].status)
-        if spec is None:
-            continue
         if not spec.counts:
             report.left_out[name] = "information only"
         elif statuses <= {Status.NEEDS_MODEL}:

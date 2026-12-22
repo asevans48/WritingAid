@@ -22,17 +22,23 @@ from typing import Any, List, Optional
 
 SCRIPT, TRANSCRIPT = "script", "transcript"
 ARTICLE = "article"                  # F.12: Editorial series and Journalism (article_export)
+PAPER = "paper"                      # Z.14: Academic writing (paper_export)
 FOR_KIND = {"video_series": SCRIPT, "podcast": TRANSCRIPT,
-            "editorial_series": ARTICLE, "journalism": ARTICLE}
-MENU = {SCRIPT: "Export &Script", TRANSCRIPT: "Export &Transcript", ARTICLE: "Export &Article"}
-LABELS = {SCRIPT: "Script", TRANSCRIPT: "Transcript", ARTICLE: "Article"}
+            "editorial_series": ARTICLE, "journalism": ARTICLE,
+            "academic": PAPER}              # Z.14: the paper's own (the article's in Z.11)
+MENU = {SCRIPT: "Export &Script", TRANSCRIPT: "Export &Transcript", ARTICLE: "Export &Article",
+        PAPER: "Export &Paper"}
+LABELS = {SCRIPT: "Script", TRANSCRIPT: "Transcript", ARTICLE: "Article", PAPER: "Paper"}
 TIPS = {SCRIPT: "The scripts as written, with speakers, cues and section headings (in place "
                 "of Publisher Ready for a video series)",
         TRANSCRIPT: "What is said, with the speaker labels and headings; cues left out (in "
                     "place of Publisher Ready for a podcast)",
         ARTICLE: "One part or the whole series for the web and newsletters (Markdown, HTML "
                  "or Word): headline, standfirst, byline, pull quotes and sources; in place "
-                 "of Publisher Ready"}
+                 "of Publisher Ready",
+        PAPER: "The paper or one section (Word, Markdown or HTML): title, authors, abstract, "
+               "keywords, the sections and the references in your citation style; in place "
+               "of Publisher Ready"}
 FORMATS = {"docx": "Word (*.docx)", "txt": "Plain text (*.txt)", "rtf": "Rich Text (*.rtf)",
            "odt": "OpenDocument (*.odt)"}
 # G.3: the save box's tick for the Script ("also the shot list"): a second
@@ -64,7 +70,7 @@ def known(fmt: str) -> bool:
 
 
 def entry(project: Any) -> Optional[str]:
-    """"script", "transcript", "article" (F.12), or None (Publisher Ready,
+    """"script", "transcript", "article" (F.12), "paper" (Z.14), or None (Publisher Ready,
     as before)."""
     if project is None:
         return None
@@ -125,7 +131,7 @@ def export(project: Any, manuscript: Any, path: str, fmt: str, what: str,
     or a F.14 ``Compilation``) to ``path`` in ``fmt``; with ``shots`` (the
     Script only, G.3) the shot list follows the scripts. A format of
     ``prompter_export`` (G.4) writes the teleprompter or the captions."""
-    if what not in (SCRIPT, TRANSCRIPT):         # the Article has its own (article_export)
+    if what not in (SCRIPT, TRANSCRIPT):         # the Article and the Paper have their own
         return False
     from src.export.manuscript_exporter import ManuscriptExporter
     chapters = chapters_for(project, manuscript, SCRIPT if _prompter(fmt) else what)

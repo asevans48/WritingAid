@@ -933,10 +933,14 @@ def other_part_menu(tree: Any, scope: Any, cid: str, global_pos: Any, choose: An
     full = menu.addAction(sw.BESIDE_OPEN_FULL)
     for a in (show, full):
         a.setData("own words")
+    from src.ui import prose_levels                       # PC.3: Prose Profile of this part
+    prose = prose_levels.add_to_short_menu(menu, tree, scope, cid)
     menu.setToolTipsVisible(True)
     chosen = choose(menu) if choose is not None else menu.exec(global_pos)
     if chosen is show:
         show_part(mw, scope, cid)
+    elif prose is not None and chosen is prose:
+        prose_levels.open_part(tree, scope, cid)
     elif chosen is full:
         tree.chapter_menu(scope, cid, global_pos, full=True)
     menu.deleteLater()

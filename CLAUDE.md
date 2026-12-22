@@ -70,6 +70,44 @@ the old drawing that has to change is listed in the Outcome with what
 it now proves. Nothing is stored in a project; no model. Start with
 "Do E.1 on branch …"; E.10 waits for a yes to E (c), E.12 for the
 part 4 gate. Rounds on the branch are headed "Round E-1", "Round E-2".
+**Built first, tested after** (the writer, 19 Dec: "build everything up
+to phase z and then run tests unless there is some critical unit test we
+cannot progress without"; for phase E and the follow-ups *What the yes of
+18 Dec asks for*, this stands over *When the full suite runs* and each
+brief's *When you finish*): a piece writes its tests and runs only the
+critical ones: its files compile and import, the `ALWAYS` files of
+`scripts/tests_for.py`, and its own tests of what is stored or of the
+writer's words being kept. No `--run`, harness or full suite. Its Outcome
+and Round bullet say **"not tested: due before Monday's version"** and
+its mark is `[~]` until the test round has run everything. The writer
+writes with the app from Monday 21 December: building stops on Sunday
+evening, whatever is left, and the test round follows.
+
+**Phase PC (planned 20 Dec): every level, and every point of change.**
+After the follow-ups of 18 Dec (S.3 to S.14) and before phase Z (Z
+first if the writer says so), on the branch that holds phase E. A
+session doing a PC piece first runs `git branch --show-current`, stops
+if it is not that branch, then reads
+[docs/publishing/points_of_change.md](docs/publishing/points_of_change.md)
+whole: Prose Profile for the whole project, a subproject or a part, in
+the background; a point of change is a plot event or a world event the
+writer marks (**no second timeline**); the world's changes at each point;
+a variation is a picture of its own with notes, attached to what it
+shows and to a point; the sixteen dangers and thirteen rules. **Mind the
+writer's machine** (R1): everything works with no model and on a
+Chromebook; heavy work put off, in the background, stoppable, sized to
+the machine; pictures read at the size drawn. **One new file beside a
+project, `<project>.changes.json`,** and a pictures folder, each only when
+used; nothing added inside the project file's models; a Novel byte for
+byte. PC.5, PC.7 and PC.10 touch stored data; PC.13 runs models, alone,
+on invented text, and may be left out. Start with "Do PC.1".
+**Built first, tested after** (the writer, 20 Dec, for every PC piece):
+its files compile and import, the `ALWAYS` files of
+`scripts/tests_for.py`, and its own tests of what is stored or of the
+writer's words being kept; no `--run`, harness or full suite. Its Outcome
+and Round bullet say **"not tested: due in PC.14"** and its mark is `[~]`
+until PC.14 runs everything, mends what fails and turns the marks to
+`[x]`.
 
 **Phase Z (planned 17 Dec): articles, op-eds and papers.** After E.8,
 in the new frame, on the branch that holds phase E (or the main line
@@ -90,6 +128,15 @@ Z.15 run models, alone, on invented text; a prompt changed follows
 Z.11 and Z.12 touch stored data; Z.9 adds a file beside a project.
 Start with "Do Z.1". Rounds are headed "Round Z-1", "Round Z-2" while
 the branch is open.
+**Built first, tested after** (the writer, 19 Dec: "build everything and
+then test", "that includes unit tests"; for phase Z this stands over
+*When the full suite runs* and each brief's *When you finish*): a piece
+writes its tests and does not run them, nor `tests_for.py --run`, the
+harness or the full suite; it checks only that its files compile and
+import. Its Outcome and Round bullet say **"not tested: due in Z.18"**,
+and its tracker mark is `[~]` until then. Z.18 runs everything, mends
+what fails, and turns the marks to `[x]`. Z.5's and Z.15's model runs are
+measurements, not tests, and are still made in their place.
 
 **Phase SP (planned 18 Dec): speed.** On the main line before phase
 E's branch is made, or where the writer says. A session doing an SP
@@ -99,7 +146,7 @@ Outcome), then reads
 measured on 18 Dec and how, where each wait goes in the code, the
 target for each figure, the thirteen dangers and the twelve rules
 every SP piece follows. **Measured before and after** with
-`scripts/measure_speed.py` (SP.1 builds it), the median of five runs
+`scripts/measure_speed.py` (built in SP.1), the median of five runs
 on the same invented sample, with no tests, harness or model running;
 both figures go in the Outcome and `speed_baseline.json`. **Nothing
 looks, reads or is stored differently;** no write is dropped, put off
@@ -109,7 +156,22 @@ missed is said and the piece is `[~]`. One cause a piece: anything
 else found is written under *Found while building* in speed.md and
 left. No model. Start with "Do SP.1"; the order is SP.1, SP.2, SP.3,
 SP.4, SP.5, SP.6, SP.7, SP.8 (the sweep, which can be asked for again
-after phases E and Z).
+after phases E and Z), SP.9, SP.10, SP.12. All are built: compare a
+later piece with `--compare --against SP.10b`.
+**Work kept from one time to the next (planned 20 Dec): SP.13 to
+SP.16.** A session doing one reads that section of speed.md twice.
+Kept work goes through `src/data/kept_work.py` only, into
+`~/.creativeos/kept/`: **never in or beside a project,** never the
+only copy, found by a hash of the text, the settings and the code
+that made it. The same answer with the store on and off (a test); no
+sentence of the writer's, nothing private, no model's answer. Start
+with "Do SP.13" (it keeps nothing); SP.14 to SP.16 come after the
+copy for 21 Dec is made, SP.16 last (the writer said yes to SP.13 (b), 20 Dec).
+**SP.17 (planned 20 Dec): the chapter's editor built ahead,** in
+quiet moments, empty and hidden. An editor has **one chapter, once**:
+none is ever given a second, and a spare does nothing while it waits.
+It is the first piece after the copy for 21 Dec is made, before
+SP.13 (the writer, 20 Dec).
 
 **The server is in this round** (29 Nov). The writer's box is on at
 `10.0.0.50` (or `acemagic-ai.local`): port 8000 `/tasks`, no key; port
@@ -147,16 +209,7 @@ server.
 
 ## Commands
 
-- **Full suite** (once at the end; only the piece's own tests while
-  working):
-  `HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen venv/bin/python -m pytest -q -p no:cacheprovider -n 4`
-  (parallel on 4 workers since 30 Nov: about 4 minutes instead of 12. If a
-  test fails only in parallel, it shares state between processes: run it
-  alone, then fix the sharing. Drop `-n 4` to run serially.)
-  The total is on the Tests line near the top of
-  [checklist.md](docs/publishing/checklist.md) (4,439 before phase N). A
-  test that fails once and passes alone is still a finding: say so and
-  find out why.
+- **Tests:** see *Tests* below.
 - **Screens:** `venv/bin/python scripts/screen_harness.py --out DIR [screens]`
   must end `RESULT: no problems`. Kinds: `scripts/kind_samples.py`,
   `scripts/harness_kind_sweep.py`. Counts are compared with
@@ -167,9 +220,83 @@ server.
   A LanguageTool server whose parent is the writer's own `main.py` is
   theirs: leave it.
 
+## Tests
+
+**Which tests, and when.** The first line that fits stands:
+
+| The work | What is run |
+|---|---|
+| A phase Z piece before Z.18 | Nothing: its files compile and import |
+| A phase E piece, a follow-up or a speed piece (SP.13 on) before the test round, or a phase PC piece before PC.14 (the writer, 20 Dec: "stick to the new testing strategy"; this stands even when the piece changes stored data) | Its files compile and import, the `ALWAYS` files of `scripts/tests_for.py`, its own tests of what is stored or of the writer's words being kept |
+| A test round (a phase's sweep: PC.14, Z.18; or a round the writer asks for after a batch) (the writer, 21 Dec: "build what we can before testing and limit testing to what changed") | `venv/bin/python scripts/tests_for.py --run --most 400 $(find src scripts tests -newer docs/publishing/last_test_round.txt -type f -name '*.py')`: the tests for every file changed since the last clean round, with the `ALWAYS` files; then the harness; mend, rerun what failed and what the picker names for the mended files; when clean, `touch docs/publishing/last_test_round.txt`. No full suite: what the picker leaves for it is named in the Outcome as "left for a full run" |
+| Every third piece, any piece that changes stored data, the end of a phase, before a gate, outside the built-first phases above | Its own tests, then the full suite once |
+| Any other piece | Its own tests, then `scripts/tests_for.py --run` |
+| Only documents changed | Nothing |
+
+- **Build first, test what changed** (the writer, 19 to 21 Dec): go through a
+  phase building what can be built, then test once, limited to what changed.
+  The test-round line stands over every brief's "the full suite once" and
+  over a sweep's "every test run". The full suite runs only when the writer
+  asks or before the branch is merged.
+- **When the full suite runs** otherwise (the writer, 18 Dec) is the fourth
+  line. It stands over a brief's "the full suite once".
+- **The picker:** `venv/bin/python scripts/tests_for.py --start` before the
+  first change of a piece, `--run` at the end. It names what it leaves for
+  the full suite. The Outcome and Round bullet then say **"full suite not
+  run: due after …"**, so a commit in between is known for what it is.
+- **Full suite:**
+  `HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen venv/bin/python -m pytest -q -p no:cacheprovider -n 4`
+  About 15 minutes: run it in the background, with its output in a file in
+  the scratch folder. If the time climbs, count `QApplication.allWidgets()`
+  first (`tests/conftest.py` deletes each test's windows).
+
+**Running them**
+
+- **One test run at a time on this Mac, 4 workers at most in all,** and no
+  harness, model or speed measurement beside it. Look first:
+  `ps aux | grep -E "pytest|screen_harness"`.
+- **No file in `src/`, `tests/` or `scripts/` is changed while the full
+  suite runs.** If one was, the run does not count.
+- **Read the failures from the saved output;** never run the suite again to
+  see them. Run a failed test again by its name: there is no `--lf`, since
+  the cache is off.
+- **After a fix,** run the failed tests and what `tests_for.py` picks for the
+  files changed. The full suite runs again once, when everything is mended,
+  not after each fix.
+
+**When one fails**
+
+- **Say which it is before changing anything:** the app is wrong (mend the
+  app); the test expects something the writer agreed to change (change the
+  test, and list it in the Outcome with what it now proves); or the tests
+  share state (it fails only with `-n 4`: run it alone, then end the
+  sharing).
+- **Never make a test pass by** loosening it, skipping it, deleting it,
+  catching the error, or adding a wait or a retry.
+- **A test that fails once and passes alone is still a finding:** say so and
+  find out why. If the cause is not found, write down the test, the time and
+  how many clean runs followed. One about saving or the writer's words holds
+  back any copy offered to the writer.
+
+**Writing them**
+
+- **Look for one that already proves it** (`grep -rn` in `tests/`), and add to
+  that file. Never prove the same thing twice.
+- **A mended fault gets a test that failed before the mend.**
+- **Test the smallest part that shows it:** a function before a widget, a
+  widget before the main window. Build the main window only when the test is
+  about the window. Many cases of one thing are one parametrized test.
+- **Count, never time,** and never sleep: wait for a signal or a state.
+- Fake models, a stand-in server, invented text, `tmp_path`. *Never* and
+  *PyQt traps* hold here too.
+
+**Saying it.** Give the figures: passed, skipped, failed, minutes. "Not run"
+is written as "not run", never as passed. The last full run goes on the
+Tests line near the top of [checklist.md](docs/publishing/checklist.md).
+
 ## The rules that are broken most easily
 
-The README has all fifteen. These are the ones to keep in mind:
+The README has all sixteen. These are the ones to keep in mind:
 
 - **2. Models are the writer's choice** in Settings, per task
   (`model_for_*`, `src/ai/task_llm.py`; a task may use its own server).
@@ -188,6 +315,10 @@ The README has all fifteen. These are the ones to keep in mind:
   new, small modules.
 - **15. Nothing is overwritten or lost.** An unreadable file is not an
   empty one. Deleting asks first.
+- **16. The writer's machine and their choice.** Every feature works with
+  no model and on a small machine (a Chromebook with very little); heavy
+  work is put off, runs in the background, can be stopped and is sized to
+  the machine.
 
 ## The interface
 
@@ -203,6 +334,16 @@ The README has all fifteen. These are the ones to keep in mind:
   never build a control, a screen, a box of figures or a sentence
   because a mock shows one. Never generate a picture the writer did not
   ask for, and never move a control to another screen.
+- **The frame (phase E): one list, one line of tools, one panel.** The list
+  at the left is the way to every screen; no tabs are drawn above them. It
+  is one tree with the project's row at its top: code asks it for the
+  subprojects with `tree.rows()`, never for its top level (E.13). A
+  new tool on Write is added to a ribbon page (`Ribbon.add`) and shows in
+  that page's menu (Review ▾, Insert ▾, Draft ▾, Tests ▾) by itself; a new
+  screen's row comes from its tab. The panel is Preview · Planner · Feedback
+  · Chat, and the Companion is in Feedback. To show a thing in the panel,
+  `ce._show_right_panel(widget)`. `scripts/layout_capabilities.py --check`
+  says whether anything has gone out of reach.
 - The simplest thing that is clear. One coloured main button per screen.
 - **Narrow rows:** details wrap, titles elide, buttons get shorter words
   before they wrap. No icon-only buttons; the full words head the
@@ -218,7 +359,25 @@ The README has all fifteen. These are the ones to keep in mind:
 ## PyQt traps already met here
 
 - **Stale wrappers:** do not use `isinstance` on an object Qt hands back.
-  Use `.inherits("QToolButton")` or `toolbar.widgetForAction(act)`.
+  Use `.inherits("QToolButton")` or `toolbar.widgetForAction(act)`. Nor
+  compare two by `is` or `in`: compare `sip.unwrapinstance(x)`. Look through a
+  screen's labels with `kind_words.kids(root, QLabel)`, never `findChildren(QLabel)`:
+  that can hand back something else as a label, and reading its words ends the app.
+- **`sip.isdeleted` cannot tell about a widget Qt made itself** (a list's
+  `viewport()`, a box's line edit): it says "still there" after it has gone,
+  and a call then crashes the app (SP.12). Keep the list, or what our code
+  made, and ask it for its viewport at the moment of use.
+- **Looking through a window's parts:** `kind_words.kids(root, kind)` (or
+  `kid`, the first), never `findChildren`: Qt can hand back an older Python
+  object for a newer part, and reading it ends the app. A test refuses it.
+- **A lambda on a part Qt made** (`header()`, `document()`, `model()`,
+  `tabBar()`, `lineEdit()`): connect `kept(owner, work)` from
+  `src/ui/kept.py`. Python can empty the lambda while Qt still calls it,
+  and the app ends ("line ???" in the crash). A test refuses it.
+- **A timer's lambda outlives its window,** and an error in it closes the
+  app (PyQt aborts; a test fails with "an error inside Qt"). Never
+  `QTimer.singleShot(n, lambda: …)` on a widget: use
+  `soon(work, widget, ms=n)` from `src/ui/soon.py`, which looks first.
 - **Tests drop the `QApplication`:** guard any message box or app-wide
   event filter with `QApplication.instance()` and `sip.isdeleted(widget)`;
   release filters when their owner goes.
@@ -234,6 +393,12 @@ The README has all fifteen. These are the ones to keep in mind:
   write the writer's real `~/Library/Preferences` whatever HOME says;
   `tests/conftest.py` sends every QSettings to a scratch folder per test
   process. Never bypass it (no `CFPreferences`, no explicit native path).
+- **A screen's data is read back into the project only when it holds that
+  project** (SP.12): ask `project_screens.filled(window, name)` before
+  `get_data()`, or use `project_screens.characters`.
+- **Going on from a project** (another one, a new one, closing) is asked through
+  `_confirm_unsaved_changes`, which goes on only when the save really happened
+  (`src/ui/leaving.py`). A new way to save returns True only when it saved.
 - **LanguageTool** starts a Java server: stop it when the test or script
   ends.
 - **A font set in code loses to the style sheet** (found in N.3): the
@@ -246,7 +411,7 @@ The README has all fifteen. These are the ones to keep in mind:
 
 All in the same session (each brief's *When you finish* has the list):
 
-- the piece's tests, then the full suite once; the harness screenshots at
+- the piece's tests, then the full suite when it is due (*Tests*); the harness screenshots at
   the four sizes;
 - the brief's **Outcome**: what was built, the names of new files and
   functions, what was left out and why;

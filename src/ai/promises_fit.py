@@ -48,10 +48,10 @@ def _reply() -> rb.Reply:
     return rb.Reply(words=LINE_WORDS * LINES)
 
 
-def fit(llm: Any, series: Sequence[Any], now: str, what: str, local: bool
-        ) -> Tuple[str, List[Any], str, int]:
+def fit(llm: Any, series: Sequence[Any], now: str, what: str, local: bool,
+        system: str = "") -> Tuple[str, List[Any], str, int]:
     """(prompt, the parts in it in order, what was read: "" when whole, the
-    reply's tokens)."""
+    reply's tokens). ``system``: the one sent (S.17), else ``callbacks.SYSTEM``."""
     from src.ai import callbacks as cbk
     most = cbk._MAX_PARTS_LOCAL if local else cbk._MAX_PARTS
     chosen = sorted(series, key=lambda p: p.rank)[-most:]
@@ -63,7 +63,7 @@ def fit(llm: Any, series: Sequence[Any], now: str, what: str, local: bool
             spans.append(check_room.Span(now, cb.WORDS, keep="ends", label="now"))
         try:
             shaped = check_room.fit_prompt(llm, TASK, _reply(), prompt, spans,
-                                           system=cbk.SYSTEM, want=cbk.MAX_TOKENS)
+                                           system=system or cbk.SYSTEM, want=cbk.MAX_TOKENS)
         except Exception as e:                              # noqa: BLE001
             print(f"[promises fit] {e}")
             return cbk.build_prompt(chosen, now, what, local), chosen, "", cbk.MAX_TOKENS

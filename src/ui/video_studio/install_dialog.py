@@ -32,6 +32,7 @@ from PyQt6.QtWidgets import (
     QPushButton, QVBoxLayout, QWidget,
 )
 
+from src.video_studio.backends import installed
 from src.video_studio.backends.base import InstallStep, VideoBackend
 from src.ui.ui_kit import PALETTE  # one look (D.8)
 
@@ -488,6 +489,7 @@ class InstallDialog(QDialog):
         # Re-enable Start so the user can retry failed steps.
         self._start_btn.setEnabled(True)
         self._start_btn.setText("Re-run install")
+        installed.forget()      # SP.2: ask again, not the answer kept
         # Final status line.
         if self._backend.is_installed():
             self._log.appendPlainText(

@@ -176,7 +176,8 @@ def install(dlg: Any, group: Any) -> None:
     page's model group (one call line after it is built)."""
     try:
         lay = group.layout()
-        for label in group.findChildren(QLabel):
+        from src.ui.kind_words import kids
+        for label in kids(group, QLabel):
             if label.text().startswith("📝 Storytelling"):
                 label.setText(LEGEND)
         group.setTitle("Models")

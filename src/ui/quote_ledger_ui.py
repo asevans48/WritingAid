@@ -12,6 +12,10 @@ source, or that name someone whose source is off the record, come first.
 words. **Export the fact-check sheet…** opens the claims export's save box
 with the sheet's Word type chosen.
 
+Z.9: a quotation that is a quote picked from a source's interview, word for
+word, shows "Matches the interview with …" and one click to set it to
+Checked against the recording; nothing is set by itself.
+
 Built from the text when shown (the open chapter's text as it is in the
 editor), so it is never out of date and nothing is kept in the critique
 history. Only a true story has a Claims tab, so a Novel never sees it.
@@ -76,7 +80,7 @@ def _shown(words: str) -> str:
     return w if len(w) <= 240 else w[:237].rsplit(" ", 1)[0] + " …"
 
 
-def _entry_html(e: Any, i: int, as_issue: bool) -> str:
+def _entry_html(e: Any, i: int, as_issue: bool, project: Any = None) -> str:
     from src.data import quote_ledger as ql
     esc = html.escape
     faint = PALETTE["ink_faint"]
@@ -108,7 +112,36 @@ def _entry_html(e: Any, i: int, as_issue: bool) -> str:
     for note in e.also:
         bits.append(f"<br><span style='color:{PALETTE['info_ink']}; font-size:12px;'>"
                     f"{esc(note[:1].upper() + note[1:])}.</span>")
+    bits.append(interview_note(e, i, project))                       # Z.9
     return f"<li style='margin:6px 0;'>{''.join(bits)}</li>"
+
+
+def interview_note(e: Any, i: int, project: Any) -> str:
+    """Z.9: "Matches the interview with Ana Shaw" under a quotation that is a
+    quote picked from an interview word for word, with one click to set it
+    to Checked against the recording. Nothing is set by itself; nothing when
+    it is already checked or approved, or matches none. HTML."""
+    if project is None:
+        return ""
+    try:
+        from src.data import interviews
+        from src.data import quote_ledger as ql
+        from src.data import sources_store as store
+        sids = interviews.matching(project, e.words)
+        if not sids:
+            return ""
+        names = ", ".join(store.shown_name(s) for s in (store.get(project, sid)
+                                                          for sid in sids) if s)
+        said = f"Matches the interview with {html.escape(names)}" if names else \
+            "Matches an interview"
+        click = "" if e.state != ql.UNCHECKED else (
+            f" · <a href='analysis:claims-qstate:{ql.CHECKED}:{i}'>Set it to Checked against "
+            "the recording</a>")
+        return (f"<br><span style='color:{PALETTE['info_ink']}; font-size:12px;'>{said}"
+                f"{click}</span>")
+    except Exception as ex:                                  # noqa: BLE001
+        print(f"[quotes] the interview: {ex}")
+        return ""
 
 
 def html_for(grader: Any) -> str:
@@ -137,15 +170,15 @@ def html_for(grader: Any) -> str:
         first, rest = ql.ordered(items)
         if first:
             out.append(f"<h3>Look at these first ({len(first)})</h3><ul>")
-            out += [_entry_html(e, index[id(e)], True) for e in first]
+            out += [_entry_html(e, index[id(e)], True, project) for e in first]
             out.append("</ul>")
         out.append(f"<h3>{'The rest' if first else 'Every quotation'}, in order "
                    f"({len(rest)})</h3><ul>")
-        out += [_entry_html(e, index[id(e)], True) for e in rest]
+        out += [_entry_html(e, index[id(e)], True, project) for e in rest]
         out.append("</ul>")
     else:
         out.append(f"<h3>Every quotation, in order ({len(items)})</h3><ul>")
-        out += [_entry_html(e, index[id(e)], False) for e in items]
+        out += [_entry_html(e, index[id(e)], False, project) for e in items]
         out.append("</ul>")
     counts = {st: sum(1 for e in items if e.state == st) for st in ql.STATES}
     out.append(f"<p style='font-size:12px; color:{PALETTE['ink_faint']};'>"

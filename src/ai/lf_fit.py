@@ -148,4 +148,6 @@ def system(which: str, old: str, llm: Any, project: Any, lookup_block: str) -> s
                                 f"{pm.what_is_written(project)} only.")
     text = pm.say(project, house_rules.with_rules(text, RULES_TASK[which], tier, project))
     # the lookup tools' own names and categories ("chapter") are never swapped
-    return f"{text}\n\n{'=' * 60}\n{research_fit.lookup_block(tier, lookup_block)}"
+    # (S.16: their notes in the kind's words with ``kind_chats``, the names kept)
+    from src.ai import chat_kind
+    return f"{text}\n\n{'=' * 60}\n{chat_kind.tools(project, research_fit.lookup_block(tier, lookup_block))}"

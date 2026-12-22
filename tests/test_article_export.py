@@ -333,7 +333,8 @@ def test_the_publishing_tab_shows_the_article_package(tmp_path, app, monkeypatch
         view = w.package_view
         assert view.title_label.text() == "Article package"
         assert [view.doc_pick.itemText(i) for i in range(view.doc_pick.count())] == \
-            ["Headline", "Standfirst", "Byline", "Date", "Pull quotes"]     # G.11: Headline
+            ["Headline", "Standfirst", "Byline", "Date", "Pull quotes",
+             "Pitch"]                                                       # G.11, Z.8
         assert view.scope == "chapter:c1" and view.part_pick.isVisibleTo(w)
         view.doc_pick.setCurrentIndex(view.doc_pick.findData(ap.STANDFIRST))   # G.11
         _settle(app)

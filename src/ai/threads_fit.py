@@ -41,8 +41,9 @@ SCENE_CHARS = (160, 80)
 
 
 def prompt(outline: str, listing: str) -> str:
+    from src.ai.reading_kind import words           # S.17: the kind's words (``kind_readings``)
     return (f"OUTLINE OF THE BOOK:\n{outline}\n\n"
-            f"SETUPS, with the chapter each appears in:\n{listing}\n\n"
+            f"{words(None, 'SETUPS, with the chapter each appears in:')}\n{listing}\n\n"
             "Which of these setups does the rest of the outline never pay off, answer or "
             "return to? A setup that is paid off, even partly, is not listed. One line "
             "each, or the single word NONE:\n"

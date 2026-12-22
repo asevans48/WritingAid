@@ -176,7 +176,8 @@ LIGHT: Dict[str, Value] = {
     "kind-acronym": "#4f46e5", "kind-homonym": "#dc2626", "kind-sensory": "#fffbeb",
     "kind-sentence-structure": "#ede9fe", "kind-vague": "#0369a1", "kind-breath": "#c7d2fe",
     "kind-hard-to-say": "#6d28d9", "kind-say-aloud": "#059669", "kind-misheard": "#b45309",
-    "kind-lost-thread": "#be185d", "kind-claim": "#dc2626",
+    "kind-lost-thread": "#be185d", "kind-claim": "#dc2626", "kind-house-style": "#0f766e",
+    "kind-overclaim": "#c2410c",                                   # Z.16: Claims too much
 
     # The revision stages and the scorecard's cells.
     "stage-structure": "#6366f1", "stage-scene": "#3b82f6", "stage-line": "#f59e0b",
@@ -304,7 +305,8 @@ NOCTURNE: Dict[str, Value] = {
     "kind-acronym": "#818cf8", "kind-homonym": "#fb7185", "kind-sensory": "#262427",
     "kind-sentence-structure": "#202147", "kind-vague": "#7dd3fc", "kind-breath": "#1c244a",
     "kind-hard-to-say": "#c4b5fd", "kind-say-aloud": "#34d399", "kind-misheard": "#fcd34d",
-    "kind-lost-thread": "#f9a8d4", "kind-claim": "#fb7185",
+    "kind-lost-thread": "#f9a8d4", "kind-claim": "#fb7185", "kind-house-style": "#5eead4",
+    "kind-overclaim": "#fdba74",                                   # Z.16: Claims too much
 
     "stage-structure": "#8b5cf6", "stage-scene": "#06b6d4", "stage-line": "#f59e0b",
     "stage-copyedit": "#10b981", "stage-proof": "#f43f5e",

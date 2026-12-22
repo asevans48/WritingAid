@@ -162,7 +162,9 @@ def _watch(queue: Any, entry: Any) -> None:
     if doc.property("m2_card_watch"):
         return
     doc.setProperty("m2_card_watch", True)
-    doc.contentsChange.connect(lambda pos, removed, added, q=queue: _edited(q, pos, removed, added))
+    from src.ui.kept import kept
+    doc.contentsChange.connect(kept(
+        queue.cc.ce.editor, lambda pos, removed, added: _edited(queue, pos, removed, added)))
 
 
 def _edited(queue: Any, pos: int, removed: int, added: int) -> None:

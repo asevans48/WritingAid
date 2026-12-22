@@ -338,7 +338,7 @@ def test_the_tick_is_off_until_ticked_and_is_saved_by_the_dialog(qapp):
     updates = {}
     found_settings.save(dlg, updates)
     assert updates == {marks.SETTING: True}
-    assert dlg.forget_found_btn.text() == "Delete what was learned…"
+    assert dlg.forget_found_btn.text() == "Delete what was learned about finding…"
 
 
 def test_delete_what_was_learned_asks_first_and_removes_the_log_only(qapp, proj, monkeypatch):

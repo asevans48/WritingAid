@@ -469,7 +469,7 @@ set prove the sizes and the finding.
 | B4 | Mended | X.10 | |
 | B5 | Mended | X.10 | Each earlier part whole or by its ends, not by its outline (the answer quotes the part's words) |
 | B6 | Mended | X.9 | |
-| B7 | Partly | X.9 | The Rephrase window on a 4,096-token model is still refused, with a plain sentence: its prompt is one f-string in a file over 3,000 lines (X.12 (e)) |
+| B7 | Mended | X.9, S.7 (20 Dec) | |
 | B8 | Mended | X.11, X.13 | |
 | B9 | Mended | X.11, X.13 | |
 | B10 | Mended | X.9, X.11 | The tier still says how much is wanted; the window now holds it (the request is fitted, and a Large model on a small window is given the shorter wording) |
@@ -482,7 +482,7 @@ set prove the sizes and the finding.
 | B17 | Mended | X.10 | |
 | B18 | Mended | X.11 | |
 | P1 | Mended | X.12 | |
-| P2 | Partly | X.12, X.13 | Sent for a Podcast, 73 of 118 tasks still say a Novel's word somewhere in their own lines, mostly the Critique, Analyze and Tests tabs' "fiction editor" and the app's own labels ("Position: chapter 7 of 30"); listed task by task in [task_table.md](task_table.md) |
+| P2 | Partly | X.12, X.13, S.10 to S.14 (20 Dec), S.15 to S.23b (21 and 22 Dec) | Sent for a Podcast, 6 of 135 tasks (27 before S.23b's switches, 41 before S.23's; 73 of 118 on 14 Dec) still say a Novel's word somewhere in their own lines: the companion's among them (`kind_companion` kept off by S.23b); listed task by task in [task_table.md](task_table.md) |
 | P3 | Mended | X.12 | |
 | P4 | Mended | X.12, X.13 | The genre is said once in each prompt already, so it was left |
 | P5 | Mended | X.13 | |

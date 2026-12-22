@@ -291,4 +291,4 @@ def test_the_style_switches_are_in_the_checks_menu_and_the_style_tab_follows(app
     # D.6: the Style tab is retired; the panel has Planner, Feedback, Companion
     # (and Chat, its fourth tab since D.18).
     tabs = [ed.right_panel.tabText(i) for i in range(ed.right_panel.count())]
-    assert "Style" not in tabs and tabs == ["Planner", "Feedback", "Companion", "Chat"]
+    assert "Style" not in tabs and tabs == ["Preview", "Planner", "Feedback", "Chat"]

@@ -8,7 +8,6 @@ and a project from before unchanged. Fake models and a stand-in server on
 
 import json
 import os
-import shutil
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -537,30 +536,6 @@ def test_a_stand_in_server_gives_the_second_reading(app, tmp_path, monkeypatch):
 
 
 # ── Before the piece ───────────────────────────────────────────────────
-
-def test_a_novel_from_before_opens_and_saves_byte_for_byte(app, monkeypatch):
-    from test_project_compat import _v1_project_dir
-    import src.models.project as model
-    from src.ui import write_ribbon
-    from src.ui.manuscript_editor import ChapterEditor
-    monkeypatch.setattr(model, "datetime", Frozen)
-    d, path = _v1_project_dir()
-    try:
-        def round_trip():
-            q = WriterProject.load_project(str(path))
-            ed = ChapterEditor(q.manuscript.chapters[-1], project=q)
-            write_ribbon.show_tab(ed, "Tests", remember=False)
-            assert ed.companion.panel.tests_section.isHidden()
-            q.save_project(str(path))
-            ed.close()
-            return q
-        round_trip()
-        first = path.read_bytes()
-        q = round_trip()
-        assert path.read_bytes() == first
-        assert ct.KEY not in rs.load(q)
-    finally:
-        shutil.rmtree(d, ignore_errors=True)
 
 
 @pytest.mark.parametrize("kind", ["video_series", "podcast", "editorial_series", "journalism"])

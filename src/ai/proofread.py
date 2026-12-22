@@ -38,6 +38,34 @@ MAX_CHANGED_WORDS = 3
 
 SYSTEM = ("You are a proofreader for a novel. You correct only definite errors and change "
           "as little as possible. You never improve style or word choice.")
+JOB = "proofread"
+from src.ai import prompt_standard as _ps                  # S.18: in the bank, word for word
+_ps.register(JOB, SYSTEM)
+
+
+def system_for(llm: Any, project: Any = None) -> str:
+    """The system sent: ``SYSTEM`` in the kind's words (X.13), or
+    (``rules_people``) the bank's, with the house rules for lines the app
+    reads, once."""
+    from src.ai import people_kind as pk
+    from src.ai.chat_short import say as _kind          # X.13: the kind's words
+    return pk.system(JOB, SYSTEM, llm, project, pk.LINES, say=lambda t: _kind(project, t))
+
+
+#: S.18: the request's two halves, as ``build_prompt`` writes them (the
+#: instructions, then the format), so the format can come after the text.
+_ASK = ("Proofread the text below. List only definite errors: a misspelling, a wrong word "
+        "(their/there, then/than, its/it's, could of), a missing or doubled word, "
+        "subject–verb agreement, a missing apostrophe, wrong punctuation or "
+        "a missing capital.\n"
+        "Leave alone: style, word choice, sentence fragments, dialect and speech quirks "
+        "inside quotation marks, names and invented words, British or older spellings, "
+        "the tense the text is told or spoken in, a colon where a full stop could go, "
+        "and anything that could be the author's choice.\n\n")
+_FORMAT = ("One line per error. Copy the wrong words exactly as they stand (2 to 6 words, "
+           "with a neighbouring word so the place is clear), then the same words corrected:\n"
+           "\"wrong words\" -> \"corrected words\" | what is wrong, under 8 words\n"
+           "If there are no errors, answer NONE.\n\n")
 
 _LINE = re.compile(r"^\W*[\"“](.+?)[\"”]\s*(?:->|→|=>|-->)\s*[\"“](.*?)[\"”]\s*(?:\|\s*(.*))?$",
                    re.M)
@@ -47,19 +75,10 @@ _QUOTE_RX = re.compile(r"[\"“][^\"“”]*[\"”]")
 def build_prompt(chunk: str, names: List[str]) -> str:
     known = ("These names and words are correct, never change them: "
              + ", ".join(names[:60]) + "\n\n") if names else ""
-    return (
-        "Proofread the text below. List only definite errors: a misspelling, a wrong word "
-        "(their/there, then/than, its/it's, could of), a missing or doubled word, "
-        "subject–verb agreement, a missing apostrophe, wrong punctuation or "
-        "a missing capital.\n"
-        "Leave alone: style, word choice, sentence fragments, dialect and speech quirks "
-        "inside quotation marks, names and invented words, British or older spellings, "
-        "the tense the text is told or spoken in, a colon where a full stop could go, "
-        "and anything that could be the author's choice.\n\n" + known +
-        "One line per error. Copy the wrong words exactly as they stand (2 to 6 words, "
-        "with a neighbouring word so the place is clear), then the same words corrected:\n"
-        "\"wrong words\" -> \"corrected words\" | what is wrong, under 8 words\n"
-        "If there are no errors, answer NONE.\n\nTEXT:\n" + chunk)
+    from src.ai import people_kind                      # S.18: the format after the text
+    if people_kind.format_last():
+        return (_ASK + known + "TEXT:\n" + chunk + "\n\n" + _FORMAT).rstrip("\n")
+    return _ASK + known + _FORMAT + "TEXT:\n" + chunk
 
 
 def _plain(s: str) -> str:
@@ -226,7 +245,8 @@ def _chunks(paragraphs: List[str], cap: int) -> List[List[str]]:
     return out
 
 
-def piece_words(llm: Any, compact: bool = False, names: Optional[List[str]] = None) -> int:
+def piece_words(llm: Any, compact: bool = False, names: Optional[List[str]] = None,
+                project: Any = None) -> int:
     """Words in a piece: 350 or 1,200 as before, fewer only when that would
     not fit the model's known context (L.7), never under 50."""
     cap = CHUNK_WORDS_COMPACT if compact else CHUNK_WORDS
@@ -236,7 +256,8 @@ def piece_words(llm: Any, compact: bool = False, names: Optional[List[str]] = No
         from src.ai import context_budget as cb
         if not cb.context_of(llm)[2]:
             return cap
-        left = cb.room(llm, 700) - cb.count_messages(llm, build_prompt("", names or []), SYSTEM)
+        left = cb.room(llm, 700) - cb.count_messages(llm, build_prompt("", names or []),
+                                                     system_for(llm, project))
         fits = left // 2                          # two tokens a word: errs short
         return cap if fits >= cap else max(50, fits)
     except Exception:
@@ -259,13 +280,12 @@ def proofread_text(llm: Any, text: str, *, compact: bool = False,
     model = str(getattr(llm, "model", "") or "")
     made, done = 0, []
     try:
-        for chunk in _chunks(todo, piece_words(llm, compact, names)):
+        system = system_for(llm, project)            # X.13's words; S.18's bank and rules
+        for chunk in _chunks(todo, piece_words(llm, compact, names, project)):
             if stop is not None and stop():
                 break
-            from src.ai.chat_short import say as _kind   # X.13: the kind's words
             reply = llm.generate_text(build_prompt("\n\n".join(chunk), names or []),
-                                      _kind(project, SYSTEM),
-                                      max_tokens=700, temperature=0.0) or ""
+                                      system, max_tokens=700, temperature=0.0) or ""
             made += 1
             if reply.startswith("Error generating text:"):
                 raise RuntimeError(reply.split(":", 1)[1].strip())

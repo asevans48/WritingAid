@@ -246,13 +246,12 @@ def test_the_title_s_right_click_has_new_subproject_and_the_project_checks(app, 
 # ── The rows ─────────────────────────────────────────────────────────────
 
 def _chips(tree):
-    return [tree.topLevelItem(i).data(0, pt.CHIP) for i in range(tree.topLevelItemCount())
-            if tree.topLevelItem(i).data(0, mt.KIND) == mt.MS]
+    return [r.data(0, pt.CHIP) for r in tree.rows() if r.data(0, mt.KIND) == mt.MS]
 
 
-def test_a_chip_on_each_row_of_the_hybrid_sample_only(app, tmp_path):
+def test_a_chip_on_each_row_of_the_hybrid_sample_and_on_each_novella(app, tmp_path):
     for name, want in (("hybrid", ["Novel", "Podcast", "Video series"]),
-                       ("novel_novellas", ["", "", ""]), ("novel_plain", [""])):
+                       ("novel_novellas", ["", "Novella", "Novella"]), ("novel_plain", [""])):
         win = _Win(app, _load(_copy(tmp_path, name)))
         try:
             assert _chips(win.me.manuscript_tree) == want, name
@@ -264,8 +263,7 @@ def test_the_open_subproject_s_row_is_marked(app, tmp_path):
     win = _Win(app, _load(_copy(tmp_path, "novel_novellas")))
     try:
         tree = win.me.manuscript_tree
-        tops = [tree.topLevelItem(i) for i in range(tree.topLevelItemCount())
-                if tree.topLevelItem(i).data(0, mt.KIND) == mt.MS]
+        tops = [r for r in tree.rows() if r.data(0, mt.KIND) == mt.MS]
         assert [bool(t.data(0, pt.ACTIVE)) for t in tops] == [True, False, False]
     finally:
         win.close()
@@ -298,7 +296,7 @@ def test_a_row_paints_its_chip_and_drops_it_when_narrow(app, tmp_path):
     try:
         tree = win.me.manuscript_tree
         delegate = tree.itemDelegateForColumn(0)
-        index = tree.indexFromItem(tree.topLevelItem(1), 0)
+        index = tree.indexFromItem(tree.rows()[1], 0)
         for width in (220, 70):
             img = QImage(width, 30, QImage.Format.Format_ARGB32)
             painter = QPainter(img)

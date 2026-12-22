@@ -110,7 +110,8 @@ itself** · **Off the point**" and **Not now**.
 - **"Show another way"** (question T (k)): the same message answered
   again with one setting one level away, and the writer keeps one. A
   choice between two replies to the same message is the most telling
-  answer for the least asked of the writer.
+  answer for the least asked of the writer. *(Built 20 Dec, S.3:
+  `src/ui/another_way.py`; the pair is logged `chosen` and `discarded`.)*
 
 ## Asked seldom, answered together (T.1b's gate, T.1c's box)
 

@@ -657,6 +657,10 @@ class OutlinePanel(QWidget):
         self.card_extras = None
         self.confirm_remove = None
         self.show_add_button = True
+        # Z.2: ``form_link(container, has_beats)`` may give a link for
+        # the part's form (``part_form_ui``): it takes the empty line's
+        # place, or comes after the cards. None: nothing, as before.
+        self.form_link = None
 
         self._init_ui()
 
@@ -694,6 +698,7 @@ class OutlinePanel(QWidget):
         # editing via inline title field + add/move/remove buttons)
         # and Source (raw markdown for power users).
         self.mode_btn = QPushButton("📝 Source")
+        self.mode_btn.setProperty("kind_words_meant", True)   # Z.18: the outline's text, not a source
         self.mode_btn.setToolTip(
             "Switch to raw-markdown source view.")
         self.mode_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -897,7 +902,10 @@ class OutlinePanel(QWidget):
         else:
             insert_at = 0
 
-        if not self._beats:
+        link = self._form_link(bool(self._beats))   # Z.2: None for every part without one
+        if not self._beats and link is not None:
+            layout.insertWidget(insert_at, link)
+        elif not self._beats:
             from src.models import project_kind
             from src.ui import kind_words
             empty = kind_words.app_text(QLabel(
@@ -936,6 +944,9 @@ class OutlinePanel(QWidget):
                     except Exception as e:     # never lose the list
                         print(f"[outline] card extras: {e}")
             insert_at += total
+            if link is not None:                  # Z.2: the outline's missing cards
+                layout.insertWidget(insert_at, link)
+                insert_at += 1
 
         # "+ Add Beat" button at the bottom — always visible so the
         # user can grow the outline without diving into source mode
@@ -1082,6 +1093,38 @@ class OutlinePanel(QWidget):
         self._render_checklist()
         self._emit_outline_changed()
         return True
+
+    def _form_link(self, has_beats: bool):
+        """Z.2: the host's link for the part's form, or None."""
+        if self.form_link is None:
+            return None
+        try:
+            return self.form_link(self._checklist_container, has_beats)
+        except Exception as e:                    # never lose the list
+            print(f"[outline] form link: {e}")
+            return None
+
+    def add_beats(self, titles: List[str]) -> int:
+        """Z.2: append an empty beat for each title, as + Add does, with one
+        change sent. Returns how many were added."""
+        titles = [t for t in (titles or []) if (t or "").strip()]
+        if not titles or self._current_chapter_id is None:
+            return 0
+        if not self._checklist_mode:
+            self._source = self.editor.toPlainText()
+        self._preamble, self._beats = _parse_beats(self._source)
+        for t in titles:
+            self._beats.append(_Beat(checked=False,
+                                     title=f"Beat {len(self._beats) + 1}: {t.strip()}",
+                                     body_lines=[]))
+        self._source = _serialize_beats(self._preamble, self._beats)
+        self._render()
+        self._emit_outline_changed()
+        return len(titles)
+
+    def refresh_cards(self) -> None:
+        """Z.2: draw the cards again from what is held (a form was chosen)."""
+        self._render()
 
     def add_beat(self) -> None:
         """Append an empty beat (the + Add Beat button; the Planner's

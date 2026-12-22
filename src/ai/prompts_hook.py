@@ -18,6 +18,7 @@ import re
 from typing import Any, Dict, Optional
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "hook"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 17, "Hook and opening", "C.15",
@@ -41,6 +42,7 @@ def pull_scale() -> str:
 
 # ── The prompt ─────────────────────────────────────────────────────────
 
+@tests_words.standard("hook", HOOK_SYSTEM)   # S.12
 def hook_prompt(numbered: str, ending: bool = False, compact: bool = False):
     """(system, user) for prompt 17. ``numbered``: the lines, paragraphs
     numbered; ``ending``: the lines end the chapter, so the ENDING line is

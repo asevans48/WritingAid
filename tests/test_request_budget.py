@@ -304,7 +304,8 @@ def test_the_critique_report_asks_for_the_reply_its_words_need(big, monkeypatch)
     anchor rule said once switched off; tests/test_x13_prompts.py.)"""
     from tests.fits import sweep, tasks
     from src.ai import prompt_mends
-    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | {"anchor_once"})
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | {"anchor_once"}
+                        | set(prompt_mends.STANDARD))          # S.10: the house rules
     for name in ("critique: pacing", "critique: plot", "critique: grammar"):
         for case in [(1_000_000, 8192, "large"), (131072, 8192, "large"),
                      (32768, 8192, "mid")]:
@@ -343,9 +344,10 @@ def test_report_room_reads_the_words_asked_and_leaves_others_alone():
         "A whole answer." and a.asked == 333
 
 
-def test_world_check_is_asked_for_the_reply_its_verdict_needs(big):
-    from src.ai import world_check as wc
+def test_world_check_is_asked_for_the_reply_its_verdict_needs(big, monkeypatch):
+    from src.ai import prompt_mends, world_check as wc
     from tests.fits import sweep, tasks
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | prompt_mends.BATCH)  # S.23
     for case in [(1_000_000, 8192, "large"), (32768, 8192, "mid")]:
         _f, rec, _r = sweep.run(tasks.TASKS["world check"], case, big)
         was = BEFORE[f"world check|{sweep.key(case)}"]

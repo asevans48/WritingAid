@@ -26,7 +26,7 @@ from typing import Any, Optional, Tuple
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QProgressBar, QVBoxLayout
 
-from src.ui import fonts, theme
+from src.ui import fonts, layout_words as words, theme
 from src.ui.styles import COLORS, T
 
 
@@ -90,20 +90,20 @@ def goal_figures(today: Optional[date] = None) -> Optional[Tuple[int, int, str]]
 class GoalFoot(QFrame):
     """The daily target's card at the foot of the chapters list, as the
     mocks: "DAILY TARGET" and the share done, the bar, "1,420 / 2,000 words".
-    With no target set it says where to set one; a click opens the goals."""
+    With no target set it is one quiet link (E.9). A click opens the goals."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("goalFoot")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        self.setStyleSheet(
-            f"QFrame#goalFoot {{ background: {T['card']}; border: 1px solid {T['border']};"
-            f" border-radius: {T['radius-lg']}px; }}")
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(10, 8, 10, 8)
         lay.setSpacing(4)
-        from src.ui.ui_kit import ElidedLabel
+        from src.ui.ui_kit import ElidedLabel, text_style
+        self.link = ElidedLabel(words.SET_TARGET)
+        self.link.setStyleSheet(text_style("ink_soft", 11, extra="text-decoration: underline;"))
+        lay.addWidget(self.link)
         top = QHBoxLayout()
         top.setSpacing(6)
         self.what = ElidedLabel()
@@ -126,21 +126,40 @@ class GoalFoot(QFrame):
         lay.addWidget(self.figure)
         self.refresh()
 
+    def _drawn_as(self, link: bool) -> None:
+        """One link, or the box with its figures."""
+        self.link.setVisible(link)
+        for part in (self.what, self.share, self.bar, self.figure):
+            part.setVisible(not link)
+        self.layout().setContentsMargins(*((4, 2, 4, 2) if link else (10, 8, 10, 8)))
+        look = ("background: transparent; border: 1px solid transparent;" if link else
+                f"background: {T['card']}; border: 1px solid {T['border']};")
+        sheet = (f"QFrame#goalFoot {{ {look} border-radius: {T['radius-lg']}px; }}"
+                 f" QFrame#goalFoot:focus {{ border-color: {T['primary']}; }}")
+        if self.styleSheet() != sheet:
+            self.setStyleSheet(sheet)
+
+    def keyPressEvent(self, event):              # noqa: N802 (Qt)
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
+            self.set_target()
+        else:
+            super().keyPressEvent(event)
+
     def refresh(self) -> None:
         figures = goal_figures()
+        self._drawn_as(figures is None)
+        self.setAccessibleName(words.SET_TARGET if figures is None else "Daily target")
         if figures is None:                      # where to set one
             self.what.setText("Daily target")
             self.share.setText("")
-            self.bar.setVisible(False)
             self.figure.setText("Set one in Settings ▸ Writing Tools, or click here.")
             self.setToolTip("Daily target: the new words you aim for each day, in every "
-                            "project. Click to set it.")
+                            f"project. {self.figure.text()}")
             return
         done, of, what = figures
         self.what.setText("Daily target" if what == "Today" else "Weekly target")
         share = int(round(100 * done / of)) if of else 0
         self.share.setText(f"{share}%")
-        self.bar.setVisible(True)
         self.bar.setRange(0, max(of, 1))
         self.bar.setValue(max(0, min(done, max(of, 1))))
         self.figure.setText(f"{done:,} / {of:,} words")
@@ -186,6 +205,7 @@ def dress_chapters(manuscript_editor: Any) -> None:
     """The editor's call line, once its chapters list is built."""
     if not theme.is_nocturne():
         _project_title(manuscript_editor)         # J.1: the project as the title, in both
+        _list_button(manuscript_editor)           # E.2: ‹ List at its head
         add_goal_foot(manuscript_editor)          # the daily target, asked for in both (2 Dec)
         _follow_saves(manuscript_editor)
         return
@@ -199,6 +219,7 @@ def dress_chapters(manuscript_editor: Any) -> None:
             f"QWidget#chaptersPanel {{ background: {T['panel']};"
             f" border-right: 1px solid {T['border-subtle']}; }}")
         _project_title(me)                        # J.1: the project as the title (was ChaptersHead)
+        _list_button(me)                          # E.2: ‹ List at its head
         total = getattr(me, "total_word_count_label", None)     # "Total: …", a figure
         if total is not None:
             fonts.give(total, "metric", f"color: {COLORS['ink_faint']};")
@@ -225,6 +246,11 @@ def _project_title(me: Any) -> None:
         project_title.install(me, first if isinstance(first, QLabel) else None)
     except Exception as e:                       # never break the Write tab
         print(f"[write frame] project title: {e}")
+
+
+def _list_button(me: Any) -> None:
+    from src.ui import list_strip
+    list_strip.install(me)
 
 
 def refresh(manuscript_editor: Any) -> None:

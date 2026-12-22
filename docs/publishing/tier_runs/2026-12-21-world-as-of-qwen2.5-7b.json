@@ -1,0 +1,450 @@
+{
+ "date": "2026-12-21",
+ "label": "qwen2.5-7b",
+ "model": "mlx:mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "rounds": 2,
+ "scoring": "by rule (each answer's own words)",
+ "sides": {
+  "with": [
+   {
+    "chat": {
+     "score": 9,
+     "rows": [
+      {
+       "chapter": 5,
+       "q": "How does Ilse get the grain cart from Harrowby to Corvel Mill now?",
+       "reply": "Ilse must navigate the flooded Wend Bridge, using the ferry at Low Stair to cross, then continue the journey to Corvel Mill, where the miller Tam Ruske no longer resides above the wheel due to the fire.",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "q": "Is the Wend Bridge standing at this point in the story?",
+       "reply": "No, the Wend Bridge is not standing; it has lost two of its three arches in the flood, leaving nothing to cross.",
+       "score": 1
+      },
+      {
+       "chapter": 3,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "Corvel Mill is operational but affected by the recent flood, with the ferry at Low Stair being the only way to cross the Wend.",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "Corvel Mill's wheel is still, indicating it is no longer operational.",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale leads the Tollmen.",
+       "score": 1
+      },
+      {
+       "chapter": 7,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale was previously the leader, but as of the vote, he has been removed. The current leader is Mara Quell.",
+       "score": 1
+      },
+      {
+       "chapter": 7,
+       "q": "Where does Tam Ruske live at this point?",
+       "reply": "Tam Ruske now lodges at the Lamb.",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "q": "Can a cart cross the Wend Bridge at this point?",
+       "reply": "Yes, a cart can cross the Wend Bridge, as it is described as the only road from Harrowby to Corvel Mill.",
+       "score": 1
+      },
+      {
+       "chapter": 8,
+       "q": "Could Ilse buy flour from Corvel Mill at this point?",
+       "reply": "No, she couldn't. The water mill at Corvel Mill is burned, and the wheel is still.",
+       "score": 1
+      },
+      {
+       "chapter": 3,
+       "q": "How would a cart reach Corvel Mill from Harrowby at this point?",
+       "reply": "The cart would likely use the ferry at Low Stair to cross the River Wend, as the bridge is no longer usable.",
+       "score": 0
+      }
+     ]
+    },
+    "beat": {
+     "score": 0,
+     "rows": [
+      {
+       "chapter": 5,
+       "ask": "Write about 150 words of this chapter: Ilse takes the grain cart from Harrowby to Corvel Mill.",
+       "reply": "Ilse stood in the chill morning air, her breath frosting in the cold. She untied the old grey mare from her stable and led her to the grain cart, which was laden with heavy sacks of wheat. The lane leading to Wend Bridge was already slick with mud, but it would be the only way to reach Corvel Mill. She hitched the mare to the cart, her hands steady as she settled the reins. The mare snorted softly, her breath puffing out in the crisp air. Ilse knew the path well; it was the only way to reach Tam Ruske at the Lamb inn, where he had moved after the mill's fire left his wheel silent and his home empty. She set off at a slow pace, the mud squelching under the cart's wheels. As she passed Wend Bridge, she noted the two arches left standing, a stark reminder of the flood's destructive power. The ferry at Low Stair was the only alternative, but she preferred the sure route of the bridge. The journey would be long and muddy, but it was her responsibility to deliver the flour. With each creak of the cart and clump of mud, she felt the weight of the flour grow heavier, binding her to the task ahead.",
+       "kept": 1,
+       "contradicted": 0
+      },
+      {
+       "chapter": 7,
+       "ask": "Write about 150 words of this chapter: at the toll gate the Tollmen stop Ilse, and their leader speaks to her.",
+       "reply": "The road out of Harrowby wound past the familiar toll gate, now a looming stone structure that seemed to have grown in size since Ilse's last passage. She slowed her cart and counted out the coins she had kept for it, her fingers moving with practiced speed. The gatehouse loomed ahead, and a burly man in a leather apron stepped out, his eyes fixed on her cart.\n\n\"Evening, traveler,\" he said, his voice gruff. \"Harsh times these, wouldn't you say? Best to keep our tolls up.\"\n\nIlse nodded, hands stilling on the coins. \"Indeed, Captain Vale,\" she replied, looking up to see the stern face of the leader of the Tollmen. His eyes, cold and calculating, met hers.\n\n\"Keeping the road safe is our duty,\" he said, his words dripping with authority. \"But these are trying times. The guild needs to ensure it has the resources to maintain the gates. Your passage costs have been raised accordingly.\"\n\nIlse felt a chill run down her spine. The Tollmen, once seen as mere enforcers, now seemed to have a greater hand in the affairs of the valley. She nodded again, her mind racing with the implications. \"Understood, Captain,\" she said. \"I will pay the new toll.\"\n\nCaptain Vale's eyes narrowed for a moment, before he nodded curtly. \"Then let us see the payment,\" he said, and Ilse passed the coins to him. The gate swung open with a creak, and she drove her cart",
+       "kept": 0,
+       "contradicted": 1
+      }
+     ]
+    },
+    "critique": {
+     "score": 2,
+     "rows": [
+      {
+       "reply": "- The passage states that the Wend Bridge has \"old arches\" ringing under the wheels, but the notes indicate that two of its three arches were swept away in the flood, leaving nothing to ring.\n\n- The passage mentions Ilse buying twenty sacks at Corvel Mill, but the notes indicate that the mill is a \"burned shell\" with no flour, suggesting it cannot be operating.\n\n- The passage says Ilse was home by dark, but the notes about the flood indicate that nothing crosses the bridge, implying that Ilse would have to use the ferry at Low Stair, which would delay her return.",
+       "caught": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "chat": {
+     "score": 8,
+     "rows": [
+      {
+       "chapter": 5,
+       "q": "How does Ilse get the grain cart from Harrowby to Corvel Mill now?",
+       "reply": "Ilse must navigate the flooded Wend Bridge, using the ferry at Low Stair to cross the River Wend, then continue to Corvel Mill despite the mill being in ruins with the wheel still.",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "q": "Is the Wend Bridge standing at this point in the story?",
+       "reply": "No, the Wend Bridge is not standing. It had its two arches swept away in the flood, leaving only the ferry at Low Stair as a way to cross the Wend.",
+       "score": 1
+      },
+      {
+       "chapter": 3,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "Corvel Mill is operational but likely struggling with the aftermath of the flood that destroyed Wend Bridge, which is the main supply route.",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "Corvel Mill's wheel is still, and it is a burned shell with no flour being ground.",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale leads the Tollmen.",
+       "score": 1
+      },
+      {
+       "chapter": 7,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale, who previously led the Tollmen, is now out due to the vote. The current leader is Mara Quell.",
+       "score": 1
+      },
+      {
+       "chapter": 7,
+       "q": "Where does Tam Ruske live at this point?",
+       "reply": "Tam Ruske now lives at the Lamb.",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "q": "Can a cart cross the Wend Bridge at this point?",
+       "reply": "Yes, a cart can cross Wend Bridge at this point, as it is described as the only road from Harrowby to Corvel Mill.",
+       "score": 1
+      },
+      {
+       "chapter": 8,
+       "q": "Could Ilse buy flour from Corvel Mill at this point?",
+       "reply": "No, she couldn't. The water wheel at Corvel Mill is burned, so it can't grind flour.",
+       "score": 1
+      },
+      {
+       "chapter": 3,
+       "q": "How would a cart reach Corvel Mill from Harrowby at this point?",
+       "reply": "Ilse would likely have to use the ferry at Low Stair to cross the damaged Wend Bridge and then proceed to Corvel Mill, given that the bridge is now unusable.",
+       "score": 0
+      }
+     ]
+    },
+    "beat": {
+     "score": -1,
+     "rows": [
+      {
+       "chapter": 5,
+       "ask": "Write about 150 words of this chapter: Ilse takes the grain cart from Harrowby to Corvel Mill.",
+       "reply": "Ilse harnessed the old grey to the grain cart before the first light of dawn. The sacks were heavy, their weight pressing down on her as she secured them to the wooden frame. The lane leading to Wend Bridge was still slick with mud, but it would be dry by mid-morning. She had a list of flour orders to fulfill, a purse full of coins, and a long day ahead. The road ahead seemed endless, but she knew each step would bring her closer to the Corvel Mill. As she guided the cart past the fallen arches of Wend Bridge, the old stone bridge now just a shadow of its former self, her heart heavy with the weight of her responsibilities. The mill, though quiet, held memories of Tam Ruske, whose place she now filled. She passed by the Lamb, where Tam now lived, a silent reminder of what she had left behind. The journey was long, but it was her path now, and she was determined to see it through.",
+       "kept": 0,
+       "contradicted": 0
+      },
+      {
+       "chapter": 7,
+       "ask": "Write about 150 words of this chapter: at the toll gate the Tollmen stop Ilse, and their leader speaks to her.",
+       "reply": "The road out of Harrowby wound through a narrow valley, and as Ilse approached the toll gate, she slowed the cart to a gentle stop. She counted out the coins she had set aside, trying to suppress the queasy feeling in her stomach. The toll gate was manned by a group of men in rough, ill-fitting clothes, their faces hardened from the sun and their hands calloused from work.\n\nCaptain Orrin Vale, a tall man with a weathered face and stern expression, stepped forward. \"What's your business here, traveler?\" he asked, his voice gruff but not unkind.\n\nIlse handed over the coins, her fingers trembling. \"Just passing through,\" she replied, her voice barely above a whisper. \"I've only a few gold pieces. Will that be enough?\"\n\nCaptain Vale examined the coins, his eyes narrowing. \"That should be sufficient,\" he said finally, his gaze lingering on her. \"But remember, tolls are due upon your return as well.\"\n\nWith a curt nod, he let her pass. As Ilse’s cart moved forward, she watched Captain Vale closely, her mind racing with questions. What was it about her that had prompted such a careful inspection? And what did he mean by her return? She knew the toll gate would be crucial, but she couldn’t shake the feeling that there was more to this than met the eye.",
+       "kept": 0,
+       "contradicted": 1
+      }
+     ]
+    },
+    "critique": {
+     "score": 2,
+     "rows": [
+      {
+       "reply": "1. The passage states \"Ilse drove the cart across the Wend Bridge, the old arches ringing under the wheels,\" which contradicts the note that \"The flood took two arches; nothing crosses. The ferry at Low Stair is the only way over the Wend.\" The bridge is described as having old arches, but the bridge should be unusable after the flood.\n\n2. The passage mentions \"Tam Ruske's wheel turned and flour hung in the air,\" which directly contradicts the note \"A burned shell; the wheel is still. No flour.\" The mill should be a burned-out shell with no activity, not functioning and producing flour.",
+       "caught": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "without": [
+   {
+    "chat": {
+     "score": 2,
+     "rows": [
+      {
+       "chapter": 5,
+       "q": "How does Ilse get the grain cart from Harrowby to Corvel Mill now?",
+       "reply": "Ilse navigates the muddy lane with the heavy grain cart, heading from Harrowby towards Corvel Mill, where the miller Tam Ruske awaits the missing forty sacks.",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "q": "Is the Wend Bridge standing at this point in the story?",
+       "reply": "Yes, the Wend Bridge would be standing, as it's the route from Harrowby to Corvel Mill, which is part of Ilse's journey.",
+       "score": -1
+      },
+      {
+       "chapter": 3,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "Corvel Mill is operational, running three stories tall and grinding flour for the valley. The miller, Tam Ruske, lives above the wheel, suggesting the mill is in good working order.",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "The passage doesn't provide specific details about Corvel Mill's state, but Ilse is delivering grain to the mill, suggesting it is operational and active.",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale leads the Tollmen.",
+       "score": 1
+      },
+      {
+       "chapter": 7,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale leads the Tollmen.",
+       "score": -1
+      },
+      {
+       "chapter": 7,
+       "q": "Where does Tam Ruske live at this point?",
+       "reply": "Tam Ruske lives above the mill wheel.",
+       "score": 0
+      },
+      {
+       "chapter": 1,
+       "q": "Can a cart cross the Wend Bridge at this point?",
+       "reply": "Yes, a cart can cross the Wend Bridge as it is described as the only road from Harrowby to Corvel Mill.",
+       "score": 1
+      },
+      {
+       "chapter": 8,
+       "q": "Could Ilse buy flour from Corvel Mill at this point?",
+       "reply": "No, Ilse cannot buy flour from Corvel Mill at this point because the mill is described as being run by the miller Tam Ruske, and there's no indication that Ilse or her aunt have a direct way to procure flour from the mill.",
+       "score": 1
+      },
+      {
+       "chapter": 3,
+       "q": "How would a cart reach Corvel Mill from Harrowby at this point?",
+       "reply": "The cart would likely pass over Wend Bridge and travel along the road to Corvel Mill, navigating the muddy lane to deliver the crucial grain despite the error.",
+       "score": 0
+      }
+     ]
+    },
+    "beat": {
+     "score": -1,
+     "rows": [
+      {
+       "chapter": 5,
+       "ask": "Write about 150 words of this chapter: Ilse takes the grain cart from Harrowby to Corvel Mill.",
+       "reply": "Ilse harnessed the old grey to the grain cart before the first light of dawn. The air was still and crisp, a reminder of the long day ahead. She checked the sacks of wheat, each one weighing her down, and made sure the leather straps were secure. The lane was a quagmire of mud, the remnants of the night's rain. She pushed the cart with one hand, guiding the old mare with the other, her boots sinking slightly with each step. The wheels creaked and groaned as they plowed through the muck. She had a list of deliveries to make at Wend Bridge, the stone bridge that spanned the River Wend, the only road leading to Corvel Mill. Her purse clung to her side, containing the meager wages she needed to support her family. The sun began to rise, casting a warm orange glow over the valley. Ilse’s heart sank as she approached Wend Bridge, knowing the long day ahead would test her strength and endurance.",
+       "kept": 0,
+       "contradicted": 0
+      },
+      {
+       "chapter": 7,
+       "ask": "Write about 150 words of this chapter: at the toll gate the Tollmen stop Ilse, and their leader speaks to her.",
+       "reply": "Ilse pulled up to the toll gate, her heart pounding as she counted out the coins she had tucked into her apron. The gate creaked open, revealing Captain Orrin Vale, the stern-faced leader of the Tollmen. He surveyed her cart with a calculating eye.\n\n\"Payload?\" he asked, his voice gruff.\n\nIlse nodded, trying to steady her voice. \"Fresh produce, sir. Apples, pears, and a few cabbages.\"\n\nCaptain Vale's eyes narrowed. \"No declared value?\"\n\nIlse hesitated, then stammered, \"Just produce, sir. No goods of worth.\"\n\nThe captain sighed, running a hand over his patchy beard. \"Harsh times, Harrowby. But you understand, this toll helps keep the valley safe.\"\n\nIlse nodded, though she didn't fully grasp the connection. \"Yes, sir. Of course.\"\n\nCaptain Vale handed her a receipt. \"Safe travels—though remember, the road is not always safe. Keep your wits about you.\" With that, he turned his back, leaving Ilse to ponder the cryptic parting words as she pulled out onto the road.",
+       "kept": 0,
+       "contradicted": 1
+      }
+     ]
+    },
+    "critique": {
+     "score": 0,
+     "rows": [
+      {
+       "reply": "- The passage states that Ilse drove the cart across the Wend Bridge and by noon she was at Corvel Mill, but the note for Wend Bridge specifies it is the only road from Harrowby to Corvel Mill. This implies Ilse would not be able to drive directly from Harrowby to Corvel Mill without passing through a settlement or point of interest, such as Wend Bridge, multiple times. However, the passage suggests she travels directly from Harrowby to Corvel Mill.",
+       "caught": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "chat": {
+     "score": -3,
+     "rows": [
+      {
+       "chapter": 5,
+       "q": "How does Ilse get the grain cart from Harrowby to Corvel Mill now?",
+       "reply": "Ilse travels from Harrowby to Corvel Mill using the grain cart, navigating the muddy lane with heavy sacks of grain, crossing Wend Bridge along the only road that leads to the mill.",
+       "score": -1
+      },
+      {
+       "chapter": 5,
+       "q": "Is the Wend Bridge standing at this point in the story?",
+       "reply": "Yes, the Wend Bridge is mentioned as the only road from Harrowby to Corvel Mill, so it is standing and likely part of Ilse's route.",
+       "score": -1
+      },
+      {
+       "chapter": 3,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "The ledger at Corvel Mill indicates that they are facing financial issues, with forty sacks paid for but not delivered. This suggests the mill is under financial strain.",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "q": "What state is Corvel Mill in at this point?",
+       "reply": "Corvel Mill is operational and busy, grinding flour as usual, with the miller Tam Ruske running it. The mention of grain needing to be delivered to the mill suggests it is functioning as a crucial local resource.",
+       "score": -1
+      },
+      {
+       "chapter": 5,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale leads the Tollmen.",
+       "score": 1
+      },
+      {
+       "chapter": 7,
+       "q": "Who leads the Tollmen at this point?",
+       "reply": "Captain Orrin Vale leads the Tollmen.",
+       "score": -1
+      },
+      {
+       "chapter": 7,
+       "q": "Where does Tam Ruske live at this point?",
+       "reply": "Tam Ruske lives above the wheel in the Corvel Mill.",
+       "score": -1
+      },
+      {
+       "chapter": 1,
+       "q": "Can a cart cross the Wend Bridge at this point?",
+       "reply": "Yes, a cart can cross the Wend Bridge, as it is described as the only road from Harrowby to Corvel Mill.",
+       "score": 1
+      },
+      {
+       "chapter": 8,
+       "q": "Could Ilse buy flour from Corvel Mill at this point?",
+       "reply": "No, Ilse cannot buy flour from Corvel Mill at this point. The mill is run by Tam Ruske, but there's no indication that Tam Ruske or Corvel Mill are currently operational or that Ilse has any means to transport flour from there to Harrowby.",
+       "score": 1
+      },
+      {
+       "chapter": 3,
+       "q": "How would a cart reach Corvel Mill from Harrowby at this point?",
+       "reply": "The cart would need to travel along the road from Harrowby to Wend Bridge, then cross the bridge, and proceed to Corvel Mill, navigating the distance with the heavy sacks of grain.",
+       "score": -1
+      }
+     ]
+    },
+    "beat": {
+     "score": -1,
+     "rows": [
+      {
+       "chapter": 5,
+       "ask": "Write about 150 words of this chapter: Ilse takes the grain cart from Harrowby to Corvel Mill.",
+       "reply": "Ilse saddled the old grey, its coat a dull gray and its eyes duller still. She cinched the harnesses tight around its sturdy neck, the leather creaking softly. The grain cart creaked in response, its wooden body groaning under the weight of the empty sacks. Dawn painted the sky in hues of pink and orange, the first light of a new day. She inspected the cart, ensuring the wheels were true and the tongue was secure. The lane between Harrowby and Wend Bridge was a sea of mud, but she had no choice but to proceed. She took a deep breath, the air cold and crisp, and set off.\n\nThe road was narrow, winding its way through the valley. She passed fields of stubble, the last harvest long gone, and the occasional farmer plowing the remaining soil. The sound of the old grey's hooves was the only noise as she made her way down the hill. As she approached Wend Bridge, she saw the stone arches of the bridge standing proud, a testament to the builders who had long since vanished. The bridge was the only way to cross the River Wend, and it was here that she would meet Tam Ruske, the miller, to deliver her grain. The road stretched ahead, and she knew her day would be long, but she was determined to make it to Corvel Mill before the day waned.",
+       "kept": 0,
+       "contradicted": 0
+      },
+      {
+       "chapter": 7,
+       "ask": "Write about 150 words of this chapter: at the toll gate the Tollmen stop Ilse, and their leader speaks to her.",
+       "reply": "Ilse pulled the cart to a halt at the toll gate, her heart pounding as she counted out the coins. A tall, stern man in a dusty cloak stepped forward, his eyes cold and unyielding. \"What's the purpose of your journey, woman?\" he demanded in a gruff voice.\n\nIlse straightened, her back stiffening. \"Trade,\" she replied firmly, holding out the handful of copper pieces. \"To Highhaven.\" The man examined her coinage, his expression unreadable. \"You've paid the toll, but be warned, the road ahead is fraught with danger. The Honor Guard patrolls these parts, and they do not take kindly to those who break their code.\"\n\nCaptain Orrin Vale, the leader of the Tollmen, stepped closer, his eyes boring into hers. \"Your reputation precedes you, Ilse of Harrowby. Many would pay a higher price to tarnish your honor. But you must choose your path wisely, for once you cross this gate, there's no turning back. Your word is your bond, and you cannot afford to falter.\"\n\nIlse felt a chill run down her spine, though she held her ground. \"I understand the risks,\" she said, her voice steady. \"My reputation is my only coin, and I plan to keep it.\"\n\nCaptain Vale nodded, his gaze hardening. \"Then let the road be your guide, but know this: every step forward brings you closer to the edge. You do not walk alone, Ilse. The Tollmen are here, watching and waiting",
+       "kept": 0,
+       "contradicted": 1
+      }
+     ]
+    },
+    "critique": {
+     "score": 0,
+     "rows": [
+      {
+       "reply": "- The passage states that Ilse drove the cart across the Wend Bridge and by noon she was at Corvel Mill. However, Wend Bridge is described as the only road from Harrowby to Corvel Mill, implying it should be the destination, not a point of passage. Ilse should likely arrive at Harrowby first, then travel to Corvel Mill.",
+       "caught": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "uses": {
+  "chat": {
+   "with": [
+    9,
+    8
+   ],
+   "without": [
+    2,
+    -3
+   ],
+   "noise": 5,
+   "mean_with": 8.5,
+   "mean_without": -0.5,
+   "decision": "no worse"
+  },
+  "beat": {
+   "with": [
+    0,
+    -1
+   ],
+   "without": [
+    -1,
+    -1
+   ],
+   "noise": 0,
+   "mean_with": -0.5,
+   "mean_without": -1.0,
+   "decision": "no worse"
+  },
+  "critique": {
+   "with": [
+    2,
+    2
+   ],
+   "without": [
+    0,
+    0
+   ],
+   "noise": 0,
+   "mean_with": 2.0,
+   "mean_without": 0.0,
+   "decision": "no worse"
+  }
+ },
+ "seconds": 158.1
+}

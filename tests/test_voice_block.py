@@ -25,7 +25,8 @@ STORED = Path(__file__).parent / "data" / "x13b_requests_before.json"
 X13B = ("voice_upto", "voice_block", "voice_tests", "voice_speech", "speech_names",
         "voice_critique", "voice_order")
 #: Built, measured and put back (``prompt_mends.OFF``): the code stays for a later try.
-PUT_BACK = {"voice_speech", "voice_critique", "voice_order", "voice_tests"}
+#: ``voice_critique`` and ``voice_tests`` were turned on by the writer's word (18 Dec).
+PUT_BACK = {"voice_speech", "voice_order"}
 
 
 @pytest.fixture(autouse=True)
@@ -193,9 +194,9 @@ def test_record_has_no_text(p):
 def test_switches_off_give_the_stored_copies_byte_for_byte(tmp_path):
     p = C.project(tmp_path)
     stored = json.loads(STORED.read_text(encoding="utf-8"))
-    pm.OFF |= set(X13B)
+    pm.OFF |= set(X13B) | set(pm.STANDARD)            # S.12: the house rules on the Tests tab's
     assert R.all_requests(p) == stored
-    pm.OFF -= set(X13B)
+    pm.OFF -= set(X13B) | set(pm.STANDARD)
     pm.OLD_WAY = True
     assert R.all_requests(p) == stored
 
@@ -246,16 +247,18 @@ def test_the_put_back_changes_send_what_they_sent():
 
 
 def test_what_changed_as_kept(tmp_path):
-    """As kept: the interview, and drafting's per-speaker lines (the right
-    speaker's); the Tests tab's three lines and the critique's speech part
-    are as stored. With every change on, every voice request changes."""
+    """As kept: the interview, drafting's per-speaker lines (the right
+    speaker's), the Tests tab's three lines and the critique's speech part
+    (the writer's word, 18 Dec). Drafting's writer's-voice order is as stored."""
     p = C.project(tmp_path)
     stored = json.loads(STORED.read_text(encoding="utf-8"))
     got = R.all_requests(p)
     assert set(got) == set(stored)
     changed = {k.split("|")[0] for k in got if got[k] != stored[k]}
-    assert changed == {"interview", "speech", "brief"}
-    assert all(got[k] == stored[k] for k in got if k.startswith(("critique", "test")))
+    assert {"interview", "speech", "brief"} <= changed
+    assert all(got[k] != stored[k] for k in got if k.startswith(("critique", "test")))
+    assert [k for k in got if k.startswith("critique")] and [k for k in got
+                                                             if k.startswith("test")]
     pm.OFF -= PUT_BACK
     got = R.all_requests(p)
     assert all(got[k] != stored[k] for k in got)
@@ -289,7 +292,6 @@ def test_ask_sends_the_block_for_the_question(p):
 
 def test_tests_tab_three_lines_on_the_block(p):
     from src.ai import character_tests as ct
-    pm.OFF -= {"voice_tests"}                       # put back; kept for a later try
     llm = R.Recorder()
     ct.model_test(llm, p, _char(p, "Pip Larkin"), chapter=p.manuscript.chapters[2],
                   situation="They are asked about the seal on the letter.")
@@ -303,7 +305,6 @@ def test_tests_tab_three_lines_on_the_block(p):
 
 def test_critique_speech_from_before_the_passage(p):
     from src.ai import passage_critique as pc
-    pm.OFF -= {"voice_critique"}                     # put back; kept for a later try
     ch = p.manuscript.chapters[2]
     text = ch.content
     start = text.index("“")

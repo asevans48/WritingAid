@@ -63,6 +63,7 @@ HOOK = "hook"                  # C.15: Hook and opening (``hook_opening``; 👁 
 PACE = "pace"                  # C.16: Pacing and tension (``passage_pace``; 👁 Reader ▾)
 ENGAGE = "engage"              # C.17: Reader engagement (``reader_engagement``; 👁 Reader ▾)
 SETUPS = "setups"              # C.18: Setups and payoffs (``setups_payoffs``; 👁 Reader ▾)
+OBJECTIONS = "objections"      # Z.7: A reader who disagrees (``objections``; 👁 Reader ▾, forms that argue)
 RELATION = "relation"          # C.10: how two characters see each other (``relations``; a character's page)
 TITLES = {EMOTION: "Emotion", PERSONALITY: "Personality", VOICE: "Lines out of voice",
           TEST: "Test an emotion", INTERVIEW: "Interview", ARC: "Emotion arc",
@@ -71,10 +72,12 @@ TITLES = {EMOTION: "Emotion", PERSONALITY: "Personality", VOICE: "Lines out of v
           ALOUD: "Say it aloud", SENSES: "Senses", FACTS: "Check against the facts",
           NARRATION: "Whose narration?", HOOK: "Hook and opening",
           PACE: "Pacing and tension", ENGAGE: "Reader engagement",
-          SETUPS: "Setups and payoffs", RELATION: "How they see each other"}
+          SETUPS: "Setups and payoffs", RELATION: "How they see each other",
+          OBJECTIONS: "A reader who disagrees"}
 # Tests that read the page, not a person: offered in a true story too
 # (tests_tab.md, *Kinds*: 📄 Passage ▾; C.8's Tone reads the passage's mood).
-PASSAGE_KINDS = frozenset({COLD, TONE, ALOUD, SENSES, HOOK, PACE, ENGAGE, SETUPS})
+PASSAGE_KINDS = frozenset({COLD, TONE, ALOUD, SENSES, HOOK, PACE, ENGAGE, SETUPS,
+                           OBJECTIONS})    # Z.7: an argued piece is a true story's
 # Tests that use no model in any tier (C.13: the checks for the ear): the
 # tier is not even asked, and the card is the scan's.
 NO_MODEL = frozenset({ALOUD})
@@ -599,6 +602,9 @@ def plain_for(kind: str, project: Any, passage: Optional[cp.Passage], chapter: A
     if kind == SETUPS:                              # C.18
         from src.ai import setups_payoffs
         return setups_payoffs.plain_setups(project, passage, chapter, notice, text=text)
+    if kind == OBJECTIONS:                          # Z.7
+        from src.ai import objections
+        return objections.plain(project, passage, chapter, notice, text=text)
     if kind == EMOTION:
         return plain_emotion(project, passage, chapter, notice)
     if kind == PERSONALITY:
@@ -835,11 +841,20 @@ def uses_model(kind: str, project: Any = None) -> bool:
     return True
 
 
+def model_objections(llm: Any, project: Any, passage: Optional[cp.Passage], chapter: Any = None,
+                     text: str = "") -> Dict[str, Any]:
+    """Z.7 (``objections``): the strongest objections to an argued piece,
+    each with whether it is answered and where."""
+    from src.ai import objections
+    return objections.model_objections(llm, project, passage, chapter, text=text)
+
+
 RUNNERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     EMOTION: model_emotion, PERSONALITY: model_personality, VOICE: model_voice,
     WHO: model_who, POV: model_pov, COLD: model_cold, WANTS: model_wants, TONE: model_tone,
     KNOWS: model_knows, SENSES: model_senses, FACTS: model_facts, NARRATION: model_narration,
-    HOOK: model_hook, PACE: model_pace, ENGAGE: model_engage, SETUPS: model_setups}
+    HOOK: model_hook, PACE: model_pace, ENGAGE: model_engage, SETUPS: model_setups,
+    OBJECTIONS: model_objections}                  # Z.7
 
 
 def why_failed(model: str, error: Any = None, timed_out: bool = False,
@@ -865,10 +880,11 @@ def stored(project: Any, chapter_id: str) -> List[Dict[str, Any]]:
     if project is None or not chapter_id:
         return []
     try:
+        from src.data.read_cache import own_copy
         from src.data import readiness_state as rs
-        part = rs.load(project).get(KEY)
+        part = rs.view(project).get(KEY)
         got = part.get(chapter_id) if isinstance(part, dict) else None
-        return [r for r in got if isinstance(r, dict)] if isinstance(got, list) else []
+        return [own_copy(r) for r in got if isinstance(r, dict)] if isinstance(got, list) else []
     except Exception:
         return []
 
@@ -976,6 +992,7 @@ NOTES = {EMOTION: "emotion", PERSONALITY: "personality", VOICE: "voice", TEST: "
          PACE: "pace",             # C.16
          ENGAGE: "engage",         # C.17
          SETUPS: "setups",         # C.18
+         OBJECTIONS: "objections",  # Z.7: scored only (``model:``), a note until 4 in 5
          RELATION: "relation"}     # C.10
 
 

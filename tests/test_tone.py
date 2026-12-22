@@ -188,7 +188,7 @@ def test_prompt_12_holds_the_passage_and_not_the_plan_and_its_lines_parse(tmp_pa
     chapter = p.manuscript.chapters[1]
     res = pt.model_tone(llm, p, _passage(), chapter)
     call = llm.calls[0]
-    assert call["system"] == cp.TONE_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(cp.TONE_SYSTEM) and call["temperature"] == 0.2
     assert call["max_tokens"] == 700 and call["task_type"] == "character_tone"
     prompt = call["prompt"]
     assert "[1] The fog came in after supper and did not lift." in prompt

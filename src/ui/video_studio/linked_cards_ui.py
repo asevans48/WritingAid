@@ -36,6 +36,7 @@ import html as _html
 from typing import Any, Dict, List, Optional, Tuple
 
 from src.ui import studio_words as words
+from src.ui.kind_words import kids
 
 HEAD_NAME = "studioLinkedHead"
 CHIP_NAME = "studioLinkedChip"
@@ -771,7 +772,7 @@ def deck_tools(dlg: Any, project: Any, studio: Any) -> Any:
         from PyQt6.QtWidgets import QLayout, QMenu, QPushButton
         add_file = getattr(dlg, "_add_file_btn", None)
         row = None
-        for lay in dlg.findChildren(QLayout):
+        for lay in kids(dlg, QLayout):
             if add_file is not None and lay.indexOf(add_file) >= 0:
                 row = lay
                 break

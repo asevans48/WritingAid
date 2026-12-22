@@ -15,6 +15,9 @@ has three. Code that still opens a tab by its old number gets the tab it
 meant (``panel_tab``); the Style tab's number opens the Companion. No
 setting or saved layout records the side panel's tab, so there is nothing
 stored to move; nothing stored is deleted.
+
+Since E.4 the Companion is inside the Feedback tab: its number still gives its
+widget, and ``panel_tabs.land`` shows it there.
 """
 
 from __future__ import annotations

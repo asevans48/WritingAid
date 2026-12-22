@@ -10,28 +10,16 @@ import re
 from collections import Counter
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
+from src.utils.after_typing import Kept, Places, sentence_at, sentences_with
+
 
 def _sentence_at(text: str, pos: int, limit: int = 180) -> str:
     """The sentence around ``pos`` (clipped)."""
-    start = max(text.rfind(". ", 0, pos), text.rfind("\n", 0, pos), text.rfind("? ", 0, pos),
-                text.rfind("! ", 0, pos))
-    start = 0 if start < 0 else start + 1
-    ends = [i for i in (text.find(". ", pos), text.find("\n", pos), text.find("? ", pos),
-                        text.find("! ", pos)) if i >= 0]
-    end = min(ends) + 1 if ends else len(text)
-    sentence = " ".join(text[start:end].split())
-    return sentence if len(sentence) <= limit else sentence[:limit - 1] + "…"
+    return sentence_at(text, pos, limit)
 
 
 def _sentences_with(text: str, word: str, limit: int = 3) -> List[str]:
-    out = []
-    for m in re.finditer(rf"(?<![A-Za-z']){re.escape(word)}(?![A-Za-z])", text, re.I):
-        sentence = _sentence_at(text, m.start())
-        if sentence not in out:
-            out.append(sentence)
-        if len(out) >= limit:
-            break
-    return out
+    return sentences_with(Places(text), word, limit)
 
 
 class OveruseDetector:
@@ -140,6 +128,8 @@ class OveruseDetector:
         self._total_words = 0
         self._text = ""
         self._review_pending_phrases: Dict[str, List[Tuple[int, int]]] = {}
+        self._counted = 0               # how many times the text was counted afresh
+        self._review_kept = Kept()      # SP.4: review_items, while nothing changes
 
     # Contraction endings of helper words ("didn't", "it's", "we'll") — these
     # repeat by nature, like the IGNORE_WORDS they're built from.
@@ -173,6 +163,7 @@ class OveruseDetector:
         text_hash = hash(text)
         if text_hash != self._cached_text_hash:
             self._cached_text_hash = text_hash
+            self._counted += 1
             from src.utils.proofing import COMPOUND_TOKEN_RX, normalize_apostrophes
             # Normalised 1:1, so phrase positions still index the original.
             text_lower = normalize_apostrophes(text.lower())
@@ -384,7 +375,16 @@ class OveruseDetector:
         Close echoes and distinctive words first."""
         if not self.review_low_counts or not self._text:
             return []
+        # Kept while the counts and every setting that decides are the same.
+        return self._review_kept.get(
+            (self._text, self._counted, self.threshold, self.phrase_threshold,
+             self.strong_threshold, self.phrase_strong_threshold, limit, dict(self._verdicts),
+             frozenset(self._names), frozenset(self._ignored_words),
+             frozenset(self._ignored_phrases)), lambda: self._review_items(limit))
+
+    def _review_items(self, limit: int) -> List[Dict[str, Any]]:
         text = self._text
+        places = Places(text)
         items = []
         strong = self._strong()
         for word, count in self._cached_counts.items():
@@ -393,7 +393,7 @@ class OveruseDetector:
                     and word not in self._names and word not in self._FUNCTION_WORDS
                     and not self._close_echo(word)):          # already decided: shown
                 items.append({"key": f"w:{word}", "text": word, "count": count,
-                              "sentences": _sentences_with(text, word),
+                              "sentences": sentences_with(places, word),
                               "suspicion": self.heuristic_verdict(word, count)[0]})
         light = dict(self._review_pending_phrases)
         light.update(self._cached_phrase_positions)

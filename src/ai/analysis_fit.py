@@ -42,7 +42,9 @@ def build(analyzer: Any, text: str) -> Optional[str]:
     """The report's prompt with the whole chapter in it."""
     prompts._whole.on = not OLD_WAY
     try:
-        return analyzer.prompt(text)
+        from src.ai import analysis_words                    # S.11: the kind's words
+        return analysis_words.prompt(getattr(analyzer, "project", None),
+                                     analyzer.prompt(text), text)
     finally:
         prompts._whole.on = False
 
@@ -103,8 +105,7 @@ def _note(prompt: str, text: str, read: str) -> str:
 def ask(analyzer: Any, text: str, section: Any, llm: Any) -> Optional[str]:
     """The report's narrative (None when it has nothing to check against);
     ``section.prompt`` is what was sent."""
-    from src.ai import model_room
-    from src.ai.editorial_standards import with_standards
+    from src.ai import analysis_words, model_room
     if OLD_WAY:
         prompt = analyzer.prompt(text)
         if prompt is None:
@@ -114,7 +115,7 @@ def ask(analyzer: Any, text: str, section: Any, llm: Any) -> Optional[str]:
     prompt = build(analyzer, text)
     if prompt is None:
         return None
-    system = with_standards(analyzer.system, analyzer.compact)
+    system = analysis_words.report_system(analyzer)         # S.11: the bank and the house rules
     want = int(getattr(analyzer, "max_tokens", 2048) or 2048)
     shaped = check_room.fit_prompt(llm, TASK, reply(prompt), prompt,
                                    _spans(analyzer, prompt, text), system=system, want=want)
@@ -125,7 +126,7 @@ def ask(analyzer: Any, text: str, section: Any, llm: Any) -> Optional[str]:
         left = [x for x in shaped.left_out if not x.startswith("the chapter ")]
     section.prompt = sent
     tokens = shaped.max_tokens
-    out = analyzer._generate(llm, sent, analyzer.system, tokens)
+    out = analyzer._generate(llm, sent, system, tokens)
     finish = model_room.finish_of(llm)
     short = check_room.held(llm, tokens, sent, system) < shaped.budget.need
     lines: List[str] = []

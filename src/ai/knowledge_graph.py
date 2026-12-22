@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, Generator, Iterable, List, Optional, Set, Tuple
 
 import networkx as nx
 
@@ -41,6 +41,8 @@ class KnowledgeGraph:
         # many string fields in the model that store *either* an ID
         # *or* a display name (e.g. Place.controlling_faction).
         self._name_index: Dict[str, NodeKey] = {}
+        # (the names looked for, text → those found in it), for ``cooccurrence_steps``.
+        self._names_found: Tuple[Tuple[str, ...], Dict[str, Tuple[str, ...]]] = ((), {})
 
     # ------------------------------------------------------------------
     # Construction
@@ -574,6 +576,19 @@ class KnowledgeGraph:
         Returns stats useful for debugging — entities scanned,
         documents scanned, edges with non-zero co-occurrence.
         """
+        steps = self.cooccurrence_steps(documents)
+        while True:
+            try:
+                next(steps)
+            except StopIteration as end:
+                return end.value
+
+    def cooccurrence_steps(
+        self,
+        documents: Iterable[Any],
+    ) -> Generator[None, None, Dict[str, Any]]:
+        """:meth:`score_cooccurrences`, stopping after each document (SP.6).
+        No edge is stamped until every document is counted."""
         # Build name → [NodeKey] index. Skip very-short names that
         # would create regex chaos (every "Al" would match "always",
         # "Albert", etc).
@@ -600,45 +615,53 @@ class KnowledgeGraph:
             re.IGNORECASE,
         )
 
-        chunks_per_node: Dict[NodeKey, int] = {}
-        pair_count: Dict[frozenset, int] = {}
+        # The names found in each text are kept by that text (SP.10): after
+        # an edit only the changed passages are searched again. Which names
+        # a text holds depends on every name looked for (the longest wins),
+        # so what was kept is for this list of names and no other.
+        looked_for = tuple(sorted_names)
+        kept_for, kept = self._names_found
+        if kept_for != looked_for:
+            kept = {}
+        found: Dict[str, Tuple[str, ...]] = {}
+        from src.ai.retrieval import kept_index     # SP.16: names kept from an earlier run
+        stamp: List[Optional[str]] = []
+
+        # node → the documents it is named in, one bit each.
+        named_in: Dict[NodeKey, int] = {}
         docs_scanned = 0
 
         for doc in documents:
             text = getattr(doc, "content", "") or ""
             if not text.strip():
                 continue
+            bit = 1 << docs_scanned
             docs_scanned += 1
-            matched_nodes: Set[NodeKey] = set()
-            for m in pattern.finditer(text):
-                for node_key in name_to_nodes.get(
-                        m.group(1).lower(), []):
-                    matched_nodes.add(node_key)
-            if not matched_nodes:
-                continue
-            for n in matched_nodes:
-                chunks_per_node[n] = chunks_per_node.get(n, 0) + 1
-            if len(matched_nodes) >= 2:
-                nodes_list = list(matched_nodes)
-                for i in range(len(nodes_list)):
-                    for j in range(i + 1, len(nodes_list)):
-                        key = frozenset((nodes_list[i], nodes_list[j]))
-                        pair_count[key] = pair_count.get(key, 0) + 1
+            names = kept.get(text)
+            if names is None:
+                names = kept_index.names_for(self, text, looked_for, stamp)
+            if names is None:
+                yield
+                names = tuple({m.group(1).lower() for m in pattern.finditer(text)})
+            found[text] = names
+            for name in names:
+                for node_key in name_to_nodes.get(name, ()):
+                    named_in[node_key] = named_in.get(node_key, 0) | bit
+        self._names_found = (looked_for, found)
 
         # Stamp every edge with its score (zero when no co-occurrence
         # — explicit zero is more useful than missing attrs to
         # downstream consumers that key on the presence of the field).
         edges_with_signal = 0
         for u, v, _key, data in self.graph.edges(keys=True, data=True):
-            pair_key = frozenset((u, v))
-            co = pair_count.get(pair_key, 0)
+            in_u, in_v = named_in.get(u, 0), named_in.get(v, 0)
+            co = (in_u & in_v).bit_count() if u != v else 0
             if co == 0:
                 data["cooccur_count"] = 0
                 data["cooccur_score"] = 0.0
                 data["cooccur_tier"] = ""
                 continue
-            cu = chunks_per_node.get(u, 0)
-            cv = chunks_per_node.get(v, 0)
+            cu, cv = in_u.bit_count(), in_v.bit_count()
             if cu == 0 or cv == 0:
                 score = 0.0
             else:

@@ -278,7 +278,7 @@ def test_prompt_13_holds_the_cards_facts_notes_and_scenes_and_nothing_private(tm
     llm = FakeLLM(REPLY)
     res = wk.model_knows(llm, p, _passage(p), _chapter(p), text=PIER)
     call = llm.calls[0]
-    assert call["system"] == pk13.KNOWS_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(pk13.KNOWS_SYSTEM) and call["temperature"] == 0.2
     assert call["max_tokens"] == 700 and call["task_type"] == "character_knows"
     prompt = call["prompt"]
     assert "- Mara (protagonist): a harbour pilot" in prompt and "- Jonah (major)" in prompt
@@ -543,7 +543,7 @@ def test_hidden_in_a_true_story(app, tmp_path, kind):
 
 def test_a_characters_page_runs_it_on_the_open_chapter(app, tmp_path):
     from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
-    from src.ui import knows_page, write_ribbon
+    from src.ui import knows_page
     p = _project(tmp_path)
     ed = _editor(app, p)
     win = QMainWindow()
@@ -569,7 +569,8 @@ def test_a_characters_page_runs_it_on_the_open_chapter(app, tmp_path):
         assert "Another chapter that names them" in texts and "1. Low Tide" in texts
         assert "2. The Pier" not in texts
         assert knows_page.run_from_page(page, None)
-        assert ed.write_ribbon.current() == "Tests"
+        assert app.activePopupWidget() is None                    # E.3: no menu over its card
+        assert ed.side_panel_open()
         assert ed.companion.panel._tests[0]["kind"] == "knows"
         assert not knows_page.run_from_page(page, "c1")           # not opened: says so
         pk.set_kind(p, "journalism")

@@ -30,6 +30,9 @@ T.6 adds two (drawn, not counted; the line is links in the conversation):
   Not now" under it;
 * ``look_over_interview``: Look over replies with interview answers among
   the chat's replies, one answered (Like them).
+
+Round 241 draws "Show another way" in ``reply_question`` and adds
+``reply_another``; round 243 adds ``interview_side``.
 """
 
 from __future__ import annotations
@@ -47,6 +50,8 @@ SCREENS: Dict[str, Tuple[str, str]] = {
                                 "under it (T.1b)"),
     "reply_question_thanks": ("panel", "Write side panel: Chat, the question answered: "
                                        "Thanks: noted. (T.1b)"),
+    "reply_another": ("panel", "Write side panel: Chat, a second reply from Show another way, with "
+                               "Keep this one and Keep the first (T (k))"),
     "tuning_settings": ("dialog", "Settings ▸ Data Collection with Tune the model's settings "
                                   "and Ask me about replies, paused (T.1b)"),
     "look_over": ("dialog", "Look over replies: ten invented replies to answer together (T.1c)"),
@@ -54,6 +59,8 @@ SCREENS: Dict[str, Tuple[str, str]] = {
                                 "row of chats (T.1c)"),
     "interview_question": ("page", "Chat in Interview mode beside Write ▸ Tests, as C.2 draws it: an "
                                    "answer with Did that sound like Mara? under it (T.6)"),
+    "interview_side": ("page", "Chat in Interview mode in Write's own side panel, with a "
+                       "two-word name (T (s))"),
     "look_over_interview": ("dialog", "Look over replies with interview answers among the "
                                       "chat's replies (T.6)"),
 }
@@ -89,7 +96,11 @@ def _ticks_on() -> None:
     asking.state_path = lambda: home / "harness_asking.json"
 
 
-def _chat(answered: bool):
+SECOND = ("In the lee of the island, Wenna says, where the pier can't see it. When the tide turns "
+          "the Gull comes out past the marker buoys with no lamp lit.")
+
+
+def _chat(answered: bool, second: bool = False):
     from src.ui import reply_feedback as rf
     from src.ui.chat_widget import ChatWidget
     chat = ChatWidget()
@@ -98,19 +109,25 @@ def _chat(answered: bool):
     chat._feedback_n = 1
     q = {"i": 1, "gen": "sample", "project": None, "reply": None, "done": False, "where": None}
     chat._feedback_q = q
-    q["where"] = rf._put(chat, rf.question_html(1))
+    q["where"] = rf._put(chat, rf.question_html(1, True))
     if answered:
         q["done"] = True
         q["where"] = rf._replace(chat, q["where"], rf.note_html(rf.THANKS))
+    if second:                                   # T (k): as another_way.landed draws it
+        from src.ui import another_way as aw, chat_confirm
+        rf._replace(chat, q["where"], "")
+        chat.add_message("Assistant", f"{aw.LEAD}\n\n{SECOND}")
+        chat_confirm.choices(chat, "", [(aw.KEEP_THIS, lambda: ""), (aw.KEEP_FIRST, lambda: "")],
+                             now=True)
     return chat
 
 
-def _panel(h: Any, answered: bool):
+def _panel(h: Any, answered: bool, second: bool = False):
     from src.ui.manuscript_editor import ChapterEditor
     project = h._sample_project()
     ed = ChapterEditor(project.manuscript.chapters[0], project=project)
     h._show_full(ed)
-    ed.chat_page.take(_chat(answered))
+    ed.chat_page.take(_chat(answered, second))
     ed._show_right_panel(ed.chat_page)
     return ed, ed.chat_page
 
@@ -222,8 +239,6 @@ def _interview_panel(h: Any):
     chat.setMinimumWidth(300)
     split.current_project = project
     h._show_full(split)
-    from src.ui import write_ribbon
-    write_ribbon.show_tab(ed, "Tests", remember=False)    # as C.2 draws it
     choice = ct.choice
     ct.choice = lambda: ct.Choice("Cydonia-24B", "mlx:Cydonia-24B", "session")
     try:
@@ -241,12 +256,42 @@ def _interview_panel(h: Any):
     return split, chat
 
 
+def _interview_side(h: Any):
+    """T (s): the interview in Write's own side panel, "Mara Venn"."""
+    from src.ai import character_tests as ct
+    from src.ui import interview_chat
+    from src.ui.chat_widget import ChatWidget
+    from src.ui.manuscript_editor import ChapterEditor
+    import harness_tests_tab
+    project = harness_tests_tab._novel()
+    project.characters[0].name = "Mara Venn"
+    ed = ChapterEditor(project.manuscript.chapters[1], project=project)
+    h._show_full(ed)
+    ed.current_project = project
+    chat = ChatWidget()
+    ed.chat_page.take(chat)
+    ed._show_right_panel(ed.chat_page)
+    choice = ct.choice
+    ct.choice = lambda: ct.Choice("Cydonia-24B", "mlx:Cydonia-24B", "session")
+    try:
+        interview_chat.start(chat, project, project.characters[0])
+        interview_chat._state(chat)["interview"]["turns"].append(
+            {"question": IV_ASKS[0], "answer": IV_ANSWER, "ooc": False, "model": "Cydonia-24B",
+             "short": "Cydonia 24B", "against": []})
+        interview_chat.render(chat)
+    finally:
+        ct.choice = choice
+    return ed, ed.chat_page
+
+
 def build(h: Any, name: str):
     """(window, focus) for one screen; ``h`` is the harness module."""
     _ticks_on()
     if name == "look_over_interview":
         box = _look_over_interview()
         return box, box
+    if name == "interview_side":
+        return _interview_side(h)
     if name == "interview_question":
         return _interview_panel(h)
     if name == "look_over":
@@ -257,7 +302,7 @@ def build(h: Any, name: str):
     if name == "tuning_settings":
         dlg = _settings()
         return dlg, dlg
-    return _panel(h, name == "reply_question_thanks")
+    return _panel(h, name == "reply_question_thanks", name == "reply_another")
 
 
 __all__ = ["SCREENS", "build"]

@@ -1357,6 +1357,8 @@ class WriterProject(BaseModel):
     _upgrade_backup_done: bool = PrivateAttr(default=False)
     # Folders a completed move/drop couldn't remove (shown to the user).
     _cleanup_leftovers: List[str] = PrivateAttr(default_factory=list)
+    # What the last save could not write beside the project file (src/ui/leaving.py).
+    _side_not_written: List[str] = PrivateAttr(default_factory=list)
     # J.5: a plot for each subproject (src/models/subproject_plots.py).
     # ``story_planning`` is the open subproject's plot; on disk it is
     # always the first subproject's, the others' are in <project>.plots.json.
@@ -2078,8 +2080,14 @@ class WriterProject(BaseModel):
             # Legacy: save everything in one file
             with open(file_path, 'w', encoding='utf-8') as f:
                 json.dump(self.model_dump(mode='json'), f, indent=2, default=str)
-        from src.data import plot_store; plot_store.save(self, file_path)   # J.5: own plots
-        from src.data import studio_store; studio_store.save(self, file_path)   # B.1: own Studios
+        from src.data import plot_store; plots = plot_store.save(self, file_path)   # J.5: own plots
+        from src.data import studio_store; studios = studio_store.save(self, file_path)   # B.1: own Studios
+        self._side_not_written = [what for what, ok in (
+            ("the subprojects' own plots", plots), ("the subprojects' own Studios", studios)) if not ok]
+        from src.data import change_store; change_store.carry(self, file_path)   # PC.5: the points of change go along (Save As, a first save)
+        from src.data import picture_changes; picture_changes.carry(self, file_path)   # PC.10: the pictures brought in go along (Save As)
+        from src.data import interviews; interviews.carry(self, file_path)   # Z.9: the interviews go along (Save As, a first save)
+        from src.data import sources_store; sources_store.carry(self, file_path)   # Z.9: and the sources list, which Save As left behind
 
         self.project_path = file_path
 

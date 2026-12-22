@@ -18,6 +18,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "pace"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 18, "Pacing and tension", "C.16",
@@ -63,6 +64,7 @@ def grouped(paragraphs: int, compact: bool) -> bool:
 
 # ── The prompt ─────────────────────────────────────────────────────────
 
+@tests_words.standard("pace", PACE_SYSTEM)   # S.12
 def pace_prompt(numbered: str, paragraphs: int, compact: bool = False):
     """(system, user) for prompt 18. ``numbered``: the passage, paragraphs
     numbered; ``paragraphs``: how many; ``compact``: a local model (a

@@ -140,7 +140,8 @@ def _differs(big, key) -> list:
     name, case_key = key.split("|")
     c, o, t = case_key.split("/")
     pk.set_current(big.project)
-    _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
+    with tasks.as_recorded(name):           # round 297: the builder's input as when copied
+        _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
     was = _before()[key]
     if was is None:
         return []
@@ -420,7 +421,7 @@ def test_the_writers_text_is_never_changed_for_another_kind():
     assert chapter in sent and "the novel's notes" in sent
     assert sent.endswith("Write a pacing report on this episode.")
     assert sent.startswith("Episode: The Ferry")
-    assert system == "You edit a season."
+    assert system.startswith("You edit a season.\n\n")        # S.10: the standards and rules after
 
 
 def test_say_words():

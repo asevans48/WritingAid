@@ -30,6 +30,7 @@ Layout (``format_version`` 1)::
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -89,7 +90,7 @@ def scope_key(scope: Optional[str]) -> str:
 # ── Route ──────────────────────────────────────────────────────────────
 
 def route_for(project: Any, scope: Optional[str] = None) -> str:
-    entry = load(project)["manuscripts"].get(scope_key(scope), {})
+    entry = readiness_state.view(project)["manuscripts"].get(scope_key(scope), {})
     route = entry.get("route") if isinstance(entry, dict) else None
     return route if route in ROUTES else DEFAULT_ROUTE
 
@@ -169,12 +170,21 @@ def own_kind(project: Any, scope: Optional[str]) -> str:
         return "novel"
 
 
+def size_word(project: Any, scope: Optional[str]) -> str:
+    """"novel" or "novella": what the goal calls ``scope``, without counting
+    its words (SP.7: Publish counted every manuscript's twice a showing)."""
+    if scope is None or own_kind(project, scope) != "novel":
+        return "novel"
+    sp = project.get_subproject(scope) if hasattr(project, "get_subproject") else None
+    return "novella" if (getattr(sp, "kind", "novella") or "novella") == "novella" else "novel"
+
+
 def call_word(project: Any, scope: Optional[str]) -> str:
     """The word on a manuscript's title page by default: "Novella" for a
     Novel-kind subproject, the kind's label for a subproject of another
     kind ("Podcast", J.2), else "Novel" (as before)."""
     try:
-        if publishing_goal(project, scope).kind == "novella":
+        if size_word(project, scope) == "novella":
             return "Novella"
         k = own_kind(project, scope)
         if scope is not None and k != "novel":
@@ -185,6 +195,22 @@ def call_word(project: Any, scope: Optional[str]) -> str:
     return "Novel"
 
 
+_COUNTED: Dict[bytes, int] = {}
+
+
+def _words_in(text: str) -> int:
+    """The words of one chapter, counted again only when its text is another
+    (SP.7: Publish and each check of Revise counted the whole book). Kept by
+    the text's digest, so a changed text can never get the old figure."""
+    key = hashlib.sha256(text.encode("utf-8", "surrogatepass")).digest()
+    count = _COUNTED.get(key)
+    if count is None:
+        if len(_COUNTED) >= 4096:
+            _COUNTED.clear()
+        count = _COUNTED[key] = len(text.split())
+    return count
+
+
 def publishing_goal(project: Any, scope: Optional[str] = None) -> PublishingGoal:
     """Genre, route and typical length for one manuscript, with defaults
     when nothing is set."""
@@ -193,14 +219,11 @@ def publishing_goal(project: Any, scope: Optional[str] = None) -> PublishingGoal
         if s == scope:
             name, ms = label, m
             break
-    kind = "novel"
-    if scope is not None and own_kind(project, scope) == "novel":
-        sp = project.get_subproject(scope) if hasattr(project, "get_subproject") else None
-        kind = "novella" if (getattr(sp, "kind", "novella") or "novella") == "novella" else "novel"
+    kind = size_word(project, scope)
     # J.2: a subproject of another kind (a podcast in a novel) gets what a
     # project of that kind gets: the lengths a Podcast project's manuscript
     # has here, and its minutes or words beside the target (``runtime``).
-    words = sum(len((getattr(ch, "content", "") or "").split())
+    words = sum(_words_in(getattr(ch, "content", "") or "")
                 for ch in (getattr(ms, "chapters", None) or []))
     route = route_for(project, scope)
     genre, genre_label = genre_of(project)

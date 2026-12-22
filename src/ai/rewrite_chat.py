@@ -128,10 +128,14 @@ def parse_chat_reply(raw: str) -> ChatResult:
 def chat_turn(llm: Any, *, system: str, context: Sequence[Tuple[str, str]], passage: str,
               versions: Sequence[Tuple[str, str]], turns: Sequence[ChatTurn], message: str,
               check: Optional[Callable[[List[Any]], List[Any]]] = None,
-              rules: str = "") -> ChatResult:
+              rules: str = "", job: str = "", project: Any = None) -> ChatResult:
     """One exchange. ``check(versions)`` returns a ``RewriteCheck`` per
     version (and may tidy them in place); versions with serious problems
-    get one retry, and each keeps its notes."""
+    get one retry, and each keeps its notes. ``job``: the bank's name for
+    ``system`` (S.21: read from the bank, with the rules for a rewrite once,
+    while ``rules_rewording`` is on; none, or the switch off: as given)."""
+    from src.ai import rewording_kind
+    system = rewording_kind.chat_system(job, system, llm, project)
     prompt, tokens = fitted_prompt(llm, system, context, passage, versions, turns, message,
                                    rules)
     result = parse_chat_reply(llm.generate_text(prompt, system, max_tokens=tokens,

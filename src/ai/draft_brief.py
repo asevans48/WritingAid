@@ -432,8 +432,10 @@ def brief_for(project: Any, chapter: Any, *, large: bool = False) -> Brief:
         if v:
             voice.append(f"{label}: {v}")
     if b.person or b.tense:
-        voice.append(f"The chapters before are told in the {b.person or '?'} person, "
-                     f"{b.tense or '?'} tense.")
+        from src.ai import prompt_standard                  # S.15: the kind's words
+        voice.append(prompt_standard.words(
+            project, f"The chapters before are told in the {b.person or '?'} person, "
+                     f"{b.tense or '?'} tense.", switch="kind_drafting"))
     parts["voice"] = "\n".join(voice)
     parts["genre"] = genre_part(project, "large" if large else "small")       # A.52
     b.parts = {k: privacy.redact(v, b.private) for k, v in parts.items() if _s(v)}

@@ -28,6 +28,8 @@ from src.ai import passage_ref as pr
 SYSTEM = ("You find the passage a writer means in their chapter. Quote, exactly as written in "
           "the chapter, the one sentence that best shows what they describe, and nothing else. "
           "If no part of the chapter fits, reply NONE.")
+from src.ai import prompt_standard as _ps                      # noqa: E402
+_ps.register("passage.pick", SYSTEM)                          # S.21: in the bank
 # 5 Dec, after A.47: the first way ("the first eight words of the paragraph they mean")
 # had the server's model quote the paragraph next to the right one 3 times in 10 (on a
 # hard-wrapped chapter); quoting the sentence itself: 9, then 10 with the quote's end
@@ -80,6 +82,14 @@ def place(reply: str, text: str) -> Optional[Tuple[int, int]]:
     return start or end
 
 
+def system_for(llm: Any, project: Any = None) -> str:
+    """:data:`SYSTEM` as sent (S.21): from the bank, in the kind's words, with
+    the house rules for lines once, while ``rules_rewording`` and
+    ``kind_rewording`` are on; :data:`SYSTEM` while they are off."""
+    from src.ai import rewording_kind as rk
+    return rk.system("passage.pick", SYSTEM, llm, project)
+
+
 def _fits(llm: Any, prompt: str) -> bool:
     from src.ai import model_room
     room = model_room.room(llm)
@@ -103,19 +113,20 @@ def ask(llm: Any, text: str, message: str, project: Any = None) -> Optional[pr.R
         return (f"=== THE CHAPTER ===\n{chapter}\n\n=== THE WRITER SAYS ===\n"
                 f"{clean(message)}\n\nFIND:")
     prompt = prompt_of(clean(text))
+    system = system_for(llm, project)                   # S.21: SYSTEM while the switches are off
     # X.9: a chapter too long for the model is read in pieces (before, it was
     # never asked); a request that fits is sent as before
     from src.ai import context_budget as cb, request_budget as rb
     budget = rb.plan(llm, "passage pick", rb.Reply(tokens=REPLY))
-    if budget.fits(prompt, SYSTEM):
+    if budget.fits(prompt, system):
         chapters = [clean(text)]
     else:
-        fixed = cb.count_messages(llm, prompt_of(""), SYSTEM) + 8
+        fixed = cb.count_messages(llm, prompt_of(""), system) + 8
         chapters = cb.pieces(clean(text), max(cb.SPLIT_LEAST, budget.room - fixed), llm)
     spans = []
     for chapter in chapters[:MOST_PIECES]:
         try:
-            reply = llm.generate_text(prompt_of(chapter), system_prompt=SYSTEM,
+            reply = llm.generate_text(prompt_of(chapter), system_prompt=system,
                                       temperature=0.0, max_tokens=REPLY) or ""
         except Exception as e:                              # noqa: BLE001
             print(f"[passage pick] {e}")

@@ -253,7 +253,7 @@ def test_prompt_8_holds_only_spoken_words_and_its_answers_parse(tmp_path):
     llm = FakeLLM(REPLY)
     res = ct.model_who(llm, p, _passage(), p.manuscript.chapters[1], text=PIER)
     prompt, system = llm.calls[0]["prompt"], llm.calls[0]["system"]
-    assert system == cp.WHO_SYSTEM and llm.calls[0]["temperature"] == 0.2
+    assert system.startswith(cp.WHO_SYSTEM) and llm.calls[0]["temperature"] == 0.2
     assert llm.calls[0]["max_tokens"] == 700
     sent = prompt.split("LINES WITH THE NAMES REMOVED (numbered):")[1].split("For each")[0]
     assert "Mara" not in sent and "Jonah" not in sent and "said" not in sent

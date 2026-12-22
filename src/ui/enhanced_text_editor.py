@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from enum import Enum
 from collections import Counter
 import bisect
+import sys
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from pathlib import Path
@@ -29,6 +30,7 @@ from src.utils.markdown_editor import (
 )
 from src.data import script_marks              # F.4: what a script says aloud
 from src.ui import script_marks_ui             # F.4: its cues drawn quietly
+from src.ui.soon import soon
 from src.ui import source_links_ui            # F.7: words linked to a source
 from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
 from src.ui import theme as ui_theme
@@ -77,6 +79,8 @@ from src.utils.spell_checker import SpellChecker, _apos  # noqa: E402,F401
 from src.utils.overuse import OveruseDetector, _sentence_at, _sentences_with  # noqa: E402,F401
 from src.utils.writing_stats import ProWritingAnalyzer, WritingStats  # noqa: E402,F401
 from src.utils.grammar_checker import GrammarChecker  # noqa: E402,F401
+from src.utils import after_typing  # SP.4: what is done when typing stops
+from src.ui import first_check  # SP.5: a chapter shown first, then checked
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import scroll_dialog  # U.3b: a short screen scrolls
 
@@ -241,8 +245,8 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
         # Full grammar check mode (for explicit recheck only)
         self._full_grammar_check = False
 
-        # Store errors by block: block -> [WritingError]
-        self._errors: Dict[int, List[WritingError]] = {}
+        # Store errors by block: block -> [WritingError] (read through ``_errors``)
+        self._kept_errors: Dict[int, List[WritingError]] = {}
 
         # Full document text for overuse analysis
         self._full_text = ""
@@ -274,6 +278,7 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
         # Overused-phrase positions come from a full-text snapshot; they
         # are only trusted while that snapshot matches the document.
         self._full_text_fresh = False
+        self.edited = False
 
         # Connect to document changes to clear stale data
         document.contentsChange.connect(self._on_contents_change)
@@ -359,13 +364,29 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
 
             # If chars were added or removed, block numbers after this point may have shifted
             # Clear all error data from this block onward to be safe
-            blocks_to_clear = [bn for bn in self._errors.keys() if bn >= start_block]
+            blocks_to_clear = [bn for bn in self._kept_errors.keys() if bn >= start_block]
             for bn in blocks_to_clear:
-                if bn in self._errors:
-                    del self._errors[bn]
+                if bn in self._kept_errors:
+                    del self._kept_errors[bn]
                 if bn in self._block_hashes:
                     del self._block_hashes[bn]
             self._full_text_fresh = False
+            self.edited = True               # the words changed, not only a mark (SP.4)
+
+    first_check = None              # its editor's: the paragraphs still to check (SP.5)
+
+    @property
+    def _errors(self) -> Dict[int, List[WritingError]]:
+        """The flags by paragraph. Whoever reads them has the whole chapter checked."""
+        first_check.finish(self)
+        return self._kept_errors
+
+    def rehighlight(self) -> None:
+        if self._suspended:
+            return                  # the chapter is being loaded: drawn once, at the end
+        if self.first_check is not None:
+            self.first_check.drop()
+        super().rehighlight()
 
     def set_spell_mode(self, mode: CheckMode):
         """Set spell checking mode (takes effect immediately)."""
@@ -539,7 +560,10 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
 
     def update_full_text(self, text: str):
         """Update the full document text for overuse analysis."""
-        self._full_text = script_marks.mask(self.project, text)   # F.4: a script's cues aside
+        text = script_marks.mask(self.project, text)   # F.4: a script's cues aside
+        if text != self._full_text:
+            first_check.finish(self)           # what waits goes by the text it was opened with
+        self._full_text = text
         self._full_text_fresh = True
 
     def do_full_recheck(self):
@@ -679,7 +703,8 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
 
     def get_error_at(self, block_number: int, position_in_block: int) -> Optional[WritingError]:
         """Get error at position (suggestions filled in on demand)."""
-        if block_number not in self._errors:
+        first_check.paragraph(self, block_number)
+        if block_number not in self._kept_errors:
             # Error records for this block were dropped when an edit
             # above it shifted block numbers; rebuild them.
             block = self.document().findBlockByNumber(block_number)
@@ -687,7 +712,7 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
                 self.rehighlightBlock(block)
         # The most specific error wins (a misspelled word inside a long
         # sentence flagged for style is the misspelling).
-        hits = [e for e in self._errors.get(block_number, [])
+        hits = [e for e in self._kept_errors.get(block_number, [])
                 if e.start <= position_in_block < e.end]
         if not hits:
             return None
@@ -701,7 +726,8 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
     def phrase_error_at(self, block_number: int, position_in_block: int) -> Optional[WritingError]:
         """The longest repeated phrase covering this position (it can sit
         under an overused word, which wins the click), suggestions filled in."""
-        hits = [e for e in self._errors.get(block_number, [])
+        first_check.paragraph(self, block_number)
+        hits = [e for e in self._kept_errors.get(block_number, [])
                 if e.start <= position_in_block < e.end
                 and e.error_type == ErrorType.OVERUSED_PHRASE]
         if not hits:
@@ -820,13 +846,13 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
         self._block_hashes[block_number] = hash(text)
 
         # Clear previous errors for this block
-        self._errors[block_number] = []
+        self._kept_errors[block_number] = []
 
         # Apply Markdown formatting first (before error checks)
         self._apply_markdown_formatting(text)
         script_marks_ui.draw(self, text)            # F.4: a script's cues, quietly
         source_links_ui.draw(self, text)            # F.7: words linked to a source, quietly
-        if not self._highlights_visible:
+        if first_check.passes_over(self, block) or not self._highlights_visible:
             return
 
         def get_existing_format(pos: int) -> QTextCharFormat:
@@ -844,8 +870,14 @@ class WritingHighlighter(QSyntaxHighlighter, FlagRules):
             merged.merge(fmt_add)
             self.setFormat(start, length, merged)
 
-        errors, focus_keep = self.paragraph_flags(text, block_number, block.position())
-        self._errors[block_number] = errors
+        kept = sys.modules.get("src.utils.kept_marks")      # SP.14: loaded as a chapter opens
+        if kept is not None:
+            errors, focus_keep = kept.for_paragraph(self, text, block_number,
+                                                    first_check.place(self, block))
+        else:
+            errors, focus_keep = self.paragraph_flags(text, block_number,
+                                                      first_check.place(self, block))
+        self._kept_errors[block_number] = errors
         for e in errors:
             if e.error_type == ErrorType.STYLE:
                 fmt_add = self._style_formats[e.style_kind]
@@ -1298,6 +1330,8 @@ class EnhancedTextEditor(QTextEdit):
             self.overuse_detector
         )
 
+        self.first_check = self.writing_highlighter.first_check = first_check.FirstCheck(self)
+
         # Enable mouse tracking for tooltips on both widget and viewport
         # On macOS, QTextEdit uses a viewport for rendering, so we must enable
         # mouse tracking there and handle tooltip events via viewportEvent()
@@ -1315,12 +1349,17 @@ class EnhancedTextEditor(QTextEdit):
         self._review_timer = QTimer(self)
         self._review_timer.setSingleShot(True)
         self._review_timer.setInterval(2500)
-        self._review_timer.timeout.connect(self._start_repetition_review)
+        self._review_timer.timeout.connect(self._review_in_steps)
+        self._repeats_timer = QTimer(self)                       # its second step (SP.4)
+        self._repeats_timer.setSingleShot(True)
+        self._repeats_timer.timeout.connect(self._review_repeats)
         self._review_worker = None
         self._flag_worker = None
         self._review_rerun = False
         self._no_repetition_judge = False
         self._last_text_hash = 0
+        self._mark_drawn = self._settling = False        # after_typing's
+        self._reviewed_text = 0
 
         # Set up context menu
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
@@ -1334,57 +1373,16 @@ class EnhancedTextEditor(QTextEdit):
 
     def _on_text_changed(self):
         """Handle text changes - debounce analysis for realtime modes."""
-        # The word at the cursor is still being typed: don't underline it
-        # until the writer moves on (space, punctuation, click away).
-        cur = self.textCursor()
-        block = cur.block()
-        pos = cur.positionInBlock()
-        if pos > 0 and block.text()[pos - 1:pos].isalpha():
-            self.writing_highlighter.set_typing_position(block.blockNumber(), pos)
-        else:
-            self.writing_highlighter.set_typing_position(None)
-        # Use longer debounce (1.5s) to avoid freezing during rapid typing
-        self._update_timer.start(1500)
+        after_typing.text_changed(self)
 
     def _on_cursor_moved(self):
         """Cursor moved without typing — the pending word is finished."""
-        hl = self.writing_highlighter
-        if hl._typing is None:
-            return
-        cur = self.textCursor()
-        if (cur.block().blockNumber(), cur.positionInBlock()) != hl._typing:
-            hl.set_typing_position(None)
-            b = self.document().findBlockByNumber(cur.block().blockNumber())
-            if b.isValid():
-                hl.rehighlightBlock(b)
+        after_typing.cursor_moved(self)
 
     def _update_realtime_analysis(self):
         """Typing paused: finish the pending word, refresh statistics, and
         (REALTIME grammar) check edited paragraphs with LanguageTool."""
-        hl = self.writing_highlighter
-        if hl._typing is not None:
-            pending = hl._typing
-            hl.set_typing_position(None)
-            b = self.document().findBlockByNumber(pending[0])
-            if b.isValid():
-                hl.rehighlightBlock(b)
-        current_text = self.toPlainText()
-        current_hash = hash(current_text)
-
-        # Only update if text actually changed
-        if current_hash != self._last_text_hash:
-            self._last_text_hash = current_hash
-            # Update the cache in overuse detector
-            self.overuse_detector.update_cache(current_text)
-            hl.update_full_text(current_text)
-
-            if hl.get_grammar_mode() == CheckMode.REALTIME:
-                hl.request_grammar_check()
-            # Overuse counts span the whole document — redraw in realtime.
-            if hl.get_overuse_mode() == CheckMode.REALTIME:
-                hl.rehighlight()
-            self._review_timer.start()
-        self._update_phase()
+        after_typing.settle(self)
 
     # ── Drafting / revising ───────────────────────────────────────
 
@@ -1496,12 +1494,19 @@ class EnhancedTextEditor(QTextEdit):
 
     # ── Model review of light repeats ─────────────────────────────
 
-    def _start_repetition_review(self) -> None:
+    def _review_in_steps(self) -> None:
+        after_typing.review(self)
+
+    def _review_repeats(self) -> None:
+        after_typing.review_repeats(self)
+
+    def _start_repetition_review(self, flags: bool = True) -> None:
         """Ask the model which light repeats weaken the writing (background);
         until it answers — or with no model — the quick rules apply. Then the
         same for the style, grammar and spelling flags."""
         try:
-            self._start_flag_review()
+            if flags:
+                self._start_flag_review()
         except Exception as e:
             print(f"[flags] {e}")
         hl = self.writing_highlighter
@@ -1565,7 +1570,7 @@ class EnhancedTextEditor(QTextEdit):
             if verdicts and any(not keep for keep, _ in verdicts.values()):
                 self.__dict__.pop("_intended_cache", None)
                 self.writing_highlighter.__dict__.pop("_intended_cache", None)
-                self.writing_highlighter.rehighlight()
+                first_check.redraw(self)
         except Exception as e:          # an exception escaping a slot aborts PyQt6
             print(f"[flags] could not apply verdicts: {e}")
 
@@ -1587,7 +1592,7 @@ class EnhancedTextEditor(QTextEdit):
         text = self.toPlainText()
         self.writing_highlighter.update_full_text(text)
         if self.writing_highlighter.get_overuse_mode() != CheckMode.OFF:
-            self.writing_highlighter.rehighlight()
+            first_check.redraw(self)
 
     def do_initial_check(self):
         """Perform initial check when content is loaded."""
@@ -2507,12 +2512,12 @@ class EnhancedTextEditor(QTextEdit):
     def _on_tts_error(self, error: str):
         """Handle TTS error event (called from background thread)."""
         # Use QTimer.singleShot to safely emit from main thread
-        QTimer.singleShot(0, lambda: self.tts_error.emit(error))
+        soon(lambda: self.tts_error.emit(error), self)
 
     def _on_tts_progress(self, message: str):
         """Handle TTS progress update (for VibeVoice, called from background thread)."""
         # Use QTimer.singleShot to safely emit from main thread
-        QTimer.singleShot(0, lambda: self.tts_progress.emit(message))
+        soon(lambda: self.tts_progress.emit(message), self)
 
     def is_tts_available(self) -> bool:
         """Check if TTS is available."""

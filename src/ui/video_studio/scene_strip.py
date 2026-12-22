@@ -156,7 +156,9 @@ class SceneChip(QWidget):
         p.setBrush(QColor(_c("card")))
         p.drawRoundedRect(r, 8, 8)
         pic = QRectF(8, 8, CARD_W - 16, 52)
-        pm = thumb(still_path(self.scene), int(pic.width()), int(pic.height()))
+        from src.ui import quiet_pictures                   # SP.12: read in a moment; the mark till then
+        still, w, h = still_path(self.scene), int(pic.width()), int(pic.height())
+        pm = quiet_pictures.get(_THUMBS, f"{still}|{w}x{h}", still, lambda: thumb(still, w, h), self)
         p.save()
         from PyQt6.QtGui import QPainterPath
         clip = QPainterPath()

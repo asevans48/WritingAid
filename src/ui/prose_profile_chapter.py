@@ -74,6 +74,9 @@ class ChapterProfilePanel(QFrame):
         project = getattr(self.main_window, "current_project", None)
         if project is None:
             return None
+        from src.ui import project_screens
+        if not project_screens.filled(self.main_window, project_screens.PROSE):      # SP.12
+            return project
         try:            # the targets as typed, before they are saved
             return project.model_copy(update={"prose_profile": self.profile_widget.get_data()})
         except Exception:
@@ -82,6 +85,9 @@ class ChapterProfilePanel(QFrame):
     # ── Drawing ────────────────────────────────────────────────────────
 
     def refresh(self) -> None:
+        from src.ui import prose_levels                    # PC.2: the page at another scope
+        if prose_levels.elsewhere(self.profile_widget):
+            return
         from src.ai import prose_snapshot
         ce = self.chapter_editor()
         project = self._project()

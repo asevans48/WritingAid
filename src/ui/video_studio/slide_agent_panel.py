@@ -37,6 +37,7 @@ class _AgentWorker(QThread):
         self._prompt = prompt
         self._system = system_prompt
         self._background = background      # B.9: the Studio's background
+        self.lines: List[str] = []         # S.9: what was shortened, in words
 
     def run(self):
         try:
@@ -45,15 +46,16 @@ class _AgentWorker(QThread):
                 self.error.emit(
                     "No LLM configured. Set up a model in Settings.")
                 return
+            from src.ai import studio_kind; from src.video_studio import slide_agent   # S.22
             system = with_background(
-                self._system, self._prompt, llm, self._background)  # B.9
+                studio_kind.slides(self._system, slide_agent.HEAD, llm),
+                self._prompt, llm, self._background)  # B.9
             # Low temperature → the model sticks to the tool format.
-            resp = llm.generate_text(
-                prompt=self._prompt,
-                system_prompt=system,
-                temperature=0.2,
-                max_tokens=1200,
-            )
+            from src.video_studio import studio_requests as sr   # S.9: by the model's room
+            prompt = sr.slide_prompt(llm, self._prompt, system)
+            resp = sr.ask(llm, "slide assistant", sr.SLIDE_REPLY, 1200, prompt, system, 0.2,
+                          table=(), system_table=sr.SLIDES)
+            self.lines = sr.take_lines()
             self.finished.emit((resp or "").strip())
         except Exception as exc:  # noqa: BLE001
             self.error.emit(str(exc))
@@ -177,6 +179,8 @@ class SlideAgentPanel(QFrame):
             self.deckChanged.emit()
         elif not prose:
             self._append("Assistant", response or "(no reply)")
+        for line in getattr(self._worker, "lines", None) or []:      # S.9
+            self._append("Note", line)
         if not summary:
             self._status.setText("")
         self._send_btn.setEnabled(True)

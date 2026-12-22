@@ -77,7 +77,7 @@ def _stored(project: Any) -> Dict[str, Any]:
         stamp = f"{path}:{path.stat().st_mtime_ns}" if path.exists() else f"{path}:-"
         hit = _cache["stored"].get(stamp)
         if hit is None:
-            entry = rs.load(project).get(KEY) if path.exists() else None
+            entry = rs.view(project).get(KEY) if path.exists() else None
             hit = dict(entry) if isinstance(entry, dict) else {}
             if len(_cache["stored"]) > 50:
                 _cache["stored"].clear()

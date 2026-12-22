@@ -31,7 +31,7 @@ import kind_samples  # noqa: E402
 KINDS = kind_samples.NEW_KINDS
 PAGES = ("write", "plot", "characters", "world", "attributions", "visuals", "prose_profile",
          "critique", "video_studio", "publishing", "assistant")   # D.17: outline retired
-PANELS = ("companion", "planner", "feedback")
+PANELS = ("companion", "planner", "feedback", "preview")     # E.8: Preview at the first look
 WINDOWS = ("improve", "improve_critique")          # the Improve window, with a sample reply
 TILED = ("write_tiled", "critique_tiled", "publishing_tiled", "prose_profile_tiled")
 DIALOGS = ("import_guide", "json_import", "chapter_deck")   # long texts F.1 left (one kind)
@@ -232,6 +232,8 @@ def left_over(top: Any, focus: Any) -> List[str]:
     mine = _writers(p)
     found: List[str] = []
     seen = set()
+    from src.ui import source_words                # Z.11b: "source" on a paper's screen
+    cite = source_words.word_pattern(p)
     for where, widget, text in shown_texts(top, focus):
         if _meant(widget, top):
             continue
@@ -240,7 +242,10 @@ def left_over(top: Any, focus: Any) -> List[str]:
             if name and name in plain:
                 plain = plain.replace(name, " ")
         plain = re.sub(r"“[^”]*”", " ", plain)                    # the writer's words, quoted
-        for m in WORDS.finditer(plain):
+        hits = list(WORDS.finditer(plain))
+        if cite is not None:
+            hits += list(cite.finditer(plain))
+        for m in hits:
             s = max(0, m.start() - 30)
             snippet = " ".join(plain[s:m.end() + 30].split())
             key = (where, snippet)

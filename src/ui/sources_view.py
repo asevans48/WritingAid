@@ -12,7 +12,8 @@ true story (``source_links.applies``) its **Filter by** list gains
   record, and notes; a line saying which of them stay on this computer;
   **Used in**, each place a link that goes to the words on Write;
 * **＋ New source** under the list, and **More ▾**: Delete source…
-  (asks first, D.14: its links go, the text stays), Copy the list and
+  (asks first, D.14: its links go, the text stays), Bring in the
+  interview… (Z.9, ``interview_ui``), Copy the list and
   Export the list… (both without private details, ``sources_store.public``).
 
 A Novel (or any project that is not a true story) never builds any of
@@ -40,6 +41,15 @@ MORE = "More ▾"
 DELETE = "Delete source…"
 COPY = "Copy the list"
 EXPORT = "Export the list…"
+FILTER_KEY = "sources"          # Z.11b: the entry is found by this, as its words follow the kind
+
+
+def filter_at(combo: Any) -> int:
+    """Where "Sources" (a paper's "References") is in the Filter by list, or -1."""
+    at = combo.findData(FILTER_KEY)
+    return at if at >= 0 else combo.findText(FILTER)
+
+
 PRIVATE_NOTE = ("🔒 How to reach it and the notes stay on this computer: never in an export, "
                 "never sent to a model. Off the record, the name stays here too.")
 NOTES_WAIT_MS = 700
@@ -49,6 +59,15 @@ def _say(project: Any, text: str) -> str:
     try:
         from src.models import project_kind as pk
         return pk.say(project, text)
+    except Exception:
+        return text
+
+
+def _cite(project: Any, text: str) -> str:
+    """Z.11b: "source" in the kind's word (a paper's "reference")."""
+    try:
+        from src.ui import source_words
+        return source_words.say(project, text)
     except Exception:
         return text
 
@@ -156,6 +175,11 @@ class SourcePage(QWidget):
         self.used.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         lay.addWidget(self.used)
         lay.addStretch(1)
+        from src.ui import interview_ui
+        interview_ui.attach(self)              # Z.9: the interview's line, above Used in
+        from src.ui import reference_details
+        reference_details.attach(self)         # Z.12: ▸ Details, for a reference's kind
+        self.kind_combo.setProperty("kind_words_meant", True)   # "Book" is a kind of source here
 
         self._notes_timer = QTimer(self)
         self._notes_timer.setSingleShot(True)
@@ -198,14 +222,19 @@ class SourcePage(QWidget):
             w.setEnabled(not ro)
         self._show_open()
         self.refresh_uses()
+        from src.ui import interview_ui
+        interview_ui.load(self)                # Z.9
+        from src.ui import reference_details
+        reference_details.load(self)           # Z.12
 
     def refresh_uses(self) -> None:
         project, sid = self.project, self.sid
         uses = sl.uses(project, sid) if project is not None and sid else []
         self.used_head.setText(f"USED IN ({len(uses)})" if uses else "USED IN")
         if not uses:
-            self.used.setText(_say(project, "Not used yet. On Write, highlight a quote or a "
-                                            "claim, right-click ▸ 🔗 Source ▸ and choose it."))
+            self.used.setText(_cite(project, _say(project, "Not used yet. On Write, highlight a "
+                                                  "quote or a claim, right-click ▸ 🔗 Source ▸ "
+                                                  "and choose it.")))
             return
         import html
         rows = []
@@ -232,6 +261,8 @@ class SourcePage(QWidget):
         if self._notes_timer.isActive():
             self._notes_timer.stop()
             self._save("notes")
+        from src.ui import reference_details
+        reference_details.flush(self)          # Z.12: authors typed and not yet kept
 
     def _value(self, field: str):
         return {"name": lambda: self.name_edit.text().strip(),
@@ -305,6 +336,10 @@ class SourcesPart:
         self.delete_act.setToolTip("Take the source off the list. Its links go; your text "
                                    "stays as it is.")
         self.delete_act.triggered.connect(lambda: tab.delete_source())
+        from src.ui import interview_ui
+        interview_ui.add_entry(menu, tab)      # Z.9: Bring in the interview…
+        from src.ui import reference_details
+        reference_details.add_entries(menu, tab)   # Z.12: Bring in references…, Write … to a file…
         menu.addSeparator()
         c = menu.addAction(COPY)
         c.setToolTip("Every source as a line (name, kind, who or what, date), without how "
@@ -315,10 +350,31 @@ class SourcesPart:
         e.triggered.connect(lambda: tab.export_sources())
         menu.aboutToShow.connect(lambda: self.delete_act.setEnabled(bool(tab.selected_source())))
         self.more_btn.setMenu(menu)
+        self._copy_act, self._export_act = c, e
+        self._words_for = None
         row.addWidget(self.more_btn)
         row.addStretch(1)
         tree_layout.addWidget(self.row_host)
         self.row_host.setVisible(False)
+
+    def words(self, project: Any) -> None:
+        """Z.11b: the part's own texts in the kind's word ("＋ New reference"
+        for a paper); for any other kind exactly as built."""
+        key = (id(project), _cite(project, "Source"))
+        if key == self._words_for:
+            return
+        self._words_for = key
+        for widget, text in (
+                (self.new_btn, NEW),
+                (self.delete_act, DELETE),
+                (self._copy_act, COPY), (self._export_act, EXPORT)):
+            widget.setText(_cite(project, text))
+        self.new_btn.setToolTip(_cite(project, "Add a person, a document, a link or a recording."))
+        self.delete_act.setToolTip(_cite(project, "Take the source off the list. Its links go; "
+                                                  "your text stays as it is."))
+        self._copy_act.setToolTip(_cite(project, "Every source as a line (name, kind, who or "
+                                                 "what, date), without how to reach it or the "
+                                                 "notes; an off-the-record name is left out."))
 
 
 def copy_text(text: str) -> None:

@@ -42,7 +42,12 @@ first. The measured baseline is in [screens.md](screens.md).
    Characters, World) · **Revise** (Critique with the scorecard, Prose Profile,
    Attributions) · **Publish** (Publishing) · **Studio** (Visuals, Video
    Studio). A group holding one screen shows no inner tab bar. Every screen
-   can still be detached on its own (D.4).
+   can still be detached on its own (D.4). *(19 Dec, phase E: no tabs are
+   drawn at all. Each screen is a row of the list at the left, under the
+   project or under the open subproject; right-click the row for its own
+   window. The side panel's four tabs are Preview, Planner, Feedback, with
+   the Companion in it, and Chat; the ribbon is one line of tools with four
+   menus. [simple_layout.md](simple_layout.md), decision 41.)*
 5a. **Analyses live in one place.** The six items in the editor's 🔍 Analyze ▾
    menu run as Critique reports, so their results are saved, rated and kept in
    history. The menu items stay as shortcuts (D.5).
@@ -79,11 +84,13 @@ a glance, cells turning green as work is done, and far less around them.
 
 **Left out to avoid clutter:** a progress ring (a plain figure does the job), an
 issue strip beside the text and a new pop-out mechanism for side panels (pieces
-U.4 and U.5, now cut), a command palette, streaks and badges. (A dark
+U.4 and U.5, now cut), a command palette, streaks and badges. (Find
+anything, Ctrl+K, was built in E.10 on the writer's yes of 18 December: the
+command palette this list left out, as the answer to "where did … go?".) (A dark
 theme was on this list until 30 November 2026; it is now the look, with
 the light one kept as a choice.)
 
-**Already in the app, and kept:** top-level tabs can be detached into their own
+**Already in the app, and kept:** a screen can be detached into their own
 windows and moved to another screen (see
 [multi_window_architecture.md](../multi_window_architecture.md)). The scorecard
 lives in the Critique tab, so it detaches with it. Grouping tabs (D.4) must

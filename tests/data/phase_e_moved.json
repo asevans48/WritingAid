@@ -1,0 +1,17 @@
+{
+ "_about": "E.11: what reads otherwise than in tests/data/before_phase_e/widgets.json, with the piece that changed it and what it reads now. The sample hybrid, each part opened first, as E.1 recorded it. Every other control is there under the words it had.",
+ "reads otherwise": {
+  "GoalFoot | goalFoot | Daily target": [
+   "E.9",
+   "GoalFoot | goalFoot | Set a daily target…"
+  ],
+  "ManuscriptTree | manuscriptTree | Click to open · drag a chapter to reorder it or move it to another manuscript · right-click for more": [
+   "E.9",
+   "ManuscriptTree | manuscriptTree | Right-click chapter for more options"
+  ],
+  "QToolButton |  | Chapters": [
+   "E.2",
+   "QToolButton |  | ‹ List"
+  ]
+ }
+}

@@ -16,6 +16,7 @@ import re
 from typing import Any, Dict, Sequence, Tuple
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "narration"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 15, "Whose narration?", "C.12", cp.READING_TEMPERATURE,
@@ -34,6 +35,7 @@ NARRATION_SYSTEM = ("You are a careful reader listening to how a story is told. 
                     "from what happens.")
 
 
+@tests_words.standard("narration", NARRATION_SYSTEM)   # S.12
 def narration_prompt(narrators: Sequence[Tuple[str, Sequence[str]]], passages: Sequence[str],
                      compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 15. ``narrators``: [(name, samples of their

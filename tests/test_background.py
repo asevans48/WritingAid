@@ -145,3 +145,38 @@ def test_old_names_still_work(app):
     for mod in (companion_panel, overdescription_panel, passage_critique_dialog, rewrite_chat_panel):
         assert mod._RUNNING is background._RUNNING
     assert rephrase_dialog._RUNNING_MOMENTS is background._RUNNING
+
+
+_OWNER_IN_A_RING = """
+import gc
+from PyQt6.QtWidgets import QApplication, QLabel
+app = QApplication([])
+from src.ui.background import run_background
+class Section:
+    pass
+for _ in range(200):
+    s = Section(); s.label = QLabel("x"); s.label.section = s     # a ring, as a screen makes
+    t = run_background(lambda: 1, lambda r, e: None, owner=s.label)
+    t.wait()
+    app.processEvents()
+    del s, t
+gc.collect()
+print("whole")
+"""
+
+
+def test_an_owner_thrown_away_in_a_ring_does_not_end_the_app():
+    """Round 294: a part given as ``owner`` and thrown away in a ring with what
+    holds it ended the app when Python collected the ring (a segmentation
+    fault, "background.py line ??? in <lambda>": the lambda told of the owner's
+    going had been emptied first). Run apart, since the fault ends the process."""
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    with tempfile.TemporaryDirectory() as home:
+        env = dict(os.environ, HOME=home, QT_QPA_PLATFORM="offscreen", PYTHONPATH=str(root))
+        out = subprocess.run([sys.executable, "-c", _OWNER_IN_A_RING], env=env, cwd=str(root),
+                             capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0 and out.stdout.strip().endswith("whole"), out.stderr[-1500:]

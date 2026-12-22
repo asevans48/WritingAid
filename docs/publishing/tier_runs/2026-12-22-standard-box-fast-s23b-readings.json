@@ -1,0 +1,1483 @@
+{
+ "part": "readings",
+ "switch": "rules_readings",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "rules_readings": [
+   [
+    "chapter digest",
+    "novel"
+   ],
+   [
+    "editorial letter",
+    "novel"
+   ],
+   [
+    "loose threads",
+    "novel"
+   ],
+   [
+    "open promises",
+    "novel"
+   ],
+   [
+    "opening hook",
+    "novel"
+   ],
+   [
+    "reader's eye",
+    "novel"
+   ],
+   [
+    "scene tension",
+    "novel"
+   ],
+   [
+    "series recap",
+    "novel"
+   ],
+   [
+    "story so far",
+    "novel"
+   ],
+   [
+    "scene moment",
+    "novel"
+   ],
+   [
+    "cross-manuscript continuity",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "rules_readings": {
+   "before": [
+    4,
+    -1,
+    6
+   ],
+   "after": [
+    4,
+    1,
+    -2
+   ],
+   "noise": 7,
+   "read_before": [
+    11,
+    11,
+    11
+   ],
+   "read_after": [
+    11,
+    11,
+    11
+   ],
+   "runs": 11,
+   "lower_in": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "rules_readings",
+   "after": false,
+   "repeat": 0,
+   "score": 4,
+   "read": 11,
+   "notin": 7,
+   "lost": 0,
+   "seconds": 231.1,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SCENE | none | no identifiable scene; text cycles template sentences without time, place, or POV anchoring | NONE | \"By evening the tide had followed the ledger along the Weir House\"\n\nSCENE | none | no identifiable scene; second section repeats same templates after break | NONE | \"Where did you follow the map?\"\n\nSCENE | none | no identifiable scene; third section repeats same templates after second break | NONE | \"Rain came in off the water while Hollis followed the knife\"\n\nSETUP | \"the promise made at [place]\" recurs across many characters and locations, never fulfilled | \"the promise made at the Weir House\"\n\nSETUP | \"the storm\" referenced as a shared past event, never described | \"for the first time since the storm\"\n\nSETUP | \"the ledger\" appears repeatedly as an object of concern | \"Not until the ledger is burned\"\n\nPAYOFF | none | NONE\n\nCHANGE | none | no character shows a discernible shift in belief, goal, or knowledge\n\nREADER | 1 | no narrative thread, character, or question holds attention; sentences do not accumulate meaning | \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\""
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Assign",
+      "Differentiate",
+      "Evocative",
+      "Prose"
+     ],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Dual POV",
+      "POV",
+      "POVs"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | Evocative maritime titles create a cohesive atmospheric world across the novel | The Narrow Compass\nWORKS | Dual POV between Mara and Jonah is established from the opening | The Narrow Compass\nWORKS | Setup and payoff are clearly marked, showing structural intent | The Grey Key\nISSUE | Structure | All 30 chapters contain identical beats, changes, setups, and payoffs with no differentiation | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | A reader encounters the same story repeatedly with no forward movement | Differentiate each chapter's events and stakes so the narrative advances toward the payoffs\nISSUE | Characterisation | Mara's change is identical in every chapter — she simply \"trusts her brother less\" on a loop | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Q"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"we open the letter at Greywater\" | a character opening the letter at Greywater\nPROMISE | 2 | \"we open the letter at the Saltmarsh\" | a character opening the letter at the Saltmarsh\nPROMISE | 3 | \"we open the ledger at the Weir House\" | a character opening the ledger at the Weir House"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — It is a repetitive algorithmic output, not a narrative raising genuine questions.\nINCIDENT: NO — There is no plot, character development, or story; it is random word generation.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "15%"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"the tide had followed the ledger along the Weir House\" — The first line has a strange, dreamlike logic that made me want to understand the rules of this world. The tide *following* a ledger is a small, vivid image.\n- \"and nobody spoke of it\" — This refrain, repeated dozens of times, initially created a small pressure, a sense of collective silence around something dangerous.\n\nDIPS:\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — By the third paragraph, every sentence follows the same skeleton, and my eyes stopped tracking meaning. I was pattern-matching, not reading.\n- \"Rain came in off the water while Tamsin found the fire.\" — This construction appears so many times it becomes wallpaper. I stopped seeing the names, the verbs, the objects. They became interchangeable tokens.\n- \"The map was bright, and Tamsin felt glad for the first time since the storm.\" — The adjective-object-emotion formula is so rigid that by mid-chapter I was predicting each sentence before finishing it.\n\nQUESTIONS:\n- What is this text trying to be? Is it a draft, a procedural experiment, a placeholder, or a deliberate formal exercise? I genuinely cannot tell, and that uncertainty is the only thing keeping me engaged past page two.\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm.\" — This is the first emotional beat, and it briefly worked because \"for the first time since the storm\" implied a long, unnamed history of numbness. But by the time t"
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 2 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 3 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 4 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 5 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 6 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 7 | 1 | no coherent situation or stakes; random template fragments\nTENSION | 8 | 1 | no coherent situation or stakes; random template fragments"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Rain came in off the water while Tamsin Kitto mended the compass. Jonah Trevail lifted the chart and hid the wet boat at the Weir House. Mara Penhallow asked him when he opened the ledger. Owen Rosewarne carried the wet coat at Fennick Light. The lantern was dropped and the lamp was lost and the tide opened the ledger along Kestle Quay, and nobody spoke of it.\n\nTamsin Kitto remembered the cold gate and the promise made at Harrow Point. Mara Penhallow hid the ledger and lifted the gate at the Drowned Abbey. Jonah Trevail remembered the grey fire and the promise made at Harrow Point. The tide dropped the boat along Greywater and opened the lantern along the Drowned Abbey, and nobody spoke of it. Owen Rosewarne remembered the crooked lamp and the promise made at the Lantern Stair. He remembered the wet knife and the promise made at Tidewell. Mara Penhallow hid the quiet rope at the Drowned Abbey.\n\nOwen Rosewarne found the chart and followed the small oar at Fennick Light. The tide carried the boat along the Glass Market, and nobody spoke of it. Jonah Trevail lost the wet bell at the Lantern Stair. Mara Penhallow felt afraid for the first time since the storm. Tamsin Kitto found the low rope at the Drowned Abbey. Owen Rosewarne burned the lantern. Jonah Trevail counted the key and remembered the dark oar and the promise made at Greywater. Owen Rosewarne felt afraid for the first time since the storm. The tide hid the knife along Kestle Quay, and nobody spoke of it.\n\nTamsin Kitto "
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Hollis, Bram, Isolde, Greer, and Tamsin, who interact with various objects such as lamps, ledgers, ropes, and boats across locations like the Weir House, Tidewell, and Morrow Fell. These characters repeatedly ask questions about the handling of these items, experience specific emotions for the first time since the storm, and recall promises made at different sites, while the tide is described as acting upon these objects along various quays and points. The narrative structure relies on recurring phrases like \"Rain came in off the water\" and \"Not yet,\" creating a cyclical pattern of action and reflection rather than a linear progression of plot. By the end of the text, which cuts off mid-sentence with the character Ivo, the cycle of questioning and emotional response continues without resolution. The chapter leaves open the specific nature of the promises, the significance of the storm, and the ultimate fate of the objects and characters mentioned.",
+      "The text presents a repetitive sequence of actions involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. These characters repeatedly delay specific tasks with the phrase \"Not yet\" until certain conditions are met, while rain consistently comes in off the water and the tide moves objects along the shoreline without anyone speaking of it. The narrative cycles through similar emotional states and physical actions, with characters feeling calm, afraid, or glad for the first time since the storm, and memories of promises made at various locations are recalled. By the end of the chapter, the cycle of delaying actions and tidal movements continues without resolution, leaving the status of the mended bell, kept knife, and other pending tasks unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain coming off the water. Various characters, including Mara, Jonah, Bram, and Fenwick, engage in repetitive actions with objects like ropes, nets, and maps, frequently stating \"Not yet\" in response to questions about their tasks. The tide moves these items along locations such as the Lantern Stair, Kestle Quay, and the Weir House, while characters experience shifting emotions like tiredness, shame, and calm for the first time since the storm. By the end, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the specific outcomes of the numerous \"not yet\" conditions unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara burns a broken key at Harrow Point and subsequently opens a gate, while Elspeth closes a letter during the rain. The group remains in a state of suspended action, with multiple characters repeatedly declaring \"Not yet\" regarding various objects like boats, maps, and shells. Unresolved tensions persist as characters hide, find, or trade items, leaving the fate of the \"patient key\" and the \"pale letter\" uncertain amidst the ongoing storm."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "in two books ("
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — referred to with neutral preposition \"at\" in two books (\"Nye opened the broken fire at Carrick Down\"; \"the promise made at Carrick Down\"), compatible with the record's \"place type: mountain.\"\n[CONFLICT] Carrick Down — Record vs The Lantern Coast: record states \"place type: mountain\" but the book treats it as a tidal/coastal location: \"By evening the tide had mended the shell along Carrick Down.\"",
+      "[CONSISTENT] Fennick Light — remains a place/lake across all three books; the \"tide\" phrasing is a world-wide stylistic element (the record itself uses it for other locations: \"the tide had watched the letter along the Glass Market\"), and no book contradicts its status as a location (\"the promise made at Fennick Light,\" \"Zillah mended the wet rope at Fennick Light\").\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all three books (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONSISTENT] Weir House — place type \"forest\" in the record is never contradicted in any book (no book assigns a different type)\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": true,
+   "repeat": 0,
+   "score": 4,
+   "read": 11,
+   "notin": 7,
+   "lost": 0,
+   "seconds": 206.4,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SCENE | none | no scene; template cycles character-object-location-verb combinations | NONE | \"By evening the tide had followed the ledger along the Weir House\"\n\nSCENE | none | second block repeats same template patterns with new combinations | NONE | \"Where did you follow the map?\"\n\nSCENE | none | third block repeats same template patterns with new combinations | NONE | \"Rain came in off the water while Hollis followed the knife.\"\n\nSETUP | repeated \"promise made at\" implies unfulfilled obligations | \"the promise made at the Weir House\"\n\nSETUP | \"for the first time since the storm\" implies a prior storm event | \"for the first time since the storm\"\n\nSETUP | \"nobody spoke of it\" implies a suppressed shared knowledge | \"and nobody spoke of it\"\n\nCHANGE | none | no character shows a discernible shift across the chapter\n\nREADER | 1 | no narrative thread, character, or question holds attention; text is a slot-filling loop | \"The lamp was quiet, and Elspeth felt angry for the first time since the storm.\""
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Evocative"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | Evocative, tonally consistent chapter titles (nautical, weathered objects) create a cohesive atmosphere | The Salt-Stained Letter; The Crooked Window; The Patient Net\nWORKS | POV alternation between Mara and Jonah is established from the opening chapter | The Narrow Compass\nISSUE | Structure | All 30 chapters list identical beats, changes, setups, and payoffs with no visible progression or escalation across the manuscript. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | A reader cannot sense momentum, escalation, or a turning point across the book. | If this is a placeholder, replace with distinct per-chapter summaries showing how each chapter differs from the last.\nISSUE | Plot | Jonah's beat is marked \"(changes nothing)\" in every chapter, and Mara's change is identical each time. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; T"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Opening"
+     ],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the ledger at the Weir House.",
+      "Next time, … we open the letter at Greywater.",
+      "Next time, … we open the letter at the Saltmarsh."
+     ],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time,\" Zillah said, \"we open the letter at Greywater.\" | Opening the letter at Greywater\nPROMISE | 2 | \"Next time,\" Alder said, \"we open the letter at the Saltmarsh.\" | Opening the letter at the Saltmarsh\nPROMISE | 3 | \"Next time,\" Mara said, \"we open the ledger at the Weir House.\" | Opening the ledger at the Weir House\nPROMISE | 4 | \"Next time on Voices of the Quay, we'll hear what Ivo found under the rope.\" | What Ivo found under the rope\nPROMISE | 5 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | What Juno found under the boat\nPROMISE | 6 | \"Next time on Voices of the Quay, we'll hear what Kester found under the window.\" | What Kester found under the window\nPROMISE | 7 | \"Next time on Voices of the Quay, we'll hear what Linnet found under the net.\" | What Linnet found under the net\nPROMISE | 8 | \"Next time on Voices of the Quay, we'll hear what Morwen found under the jar.\" | What Morwen found under the jar"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — The text is a repetitive, nonsensical template with no coherent narrative or character motivation.\nINCIDENT: NO — There is no coherent plot, character development, or story event; it is generated noise.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Patient"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — This was the first line that felt like it carried weight, a refusal with stakes attached to it. I wanted to know why the ledger needed burning.\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — The final line is the only one that points forward with intention, suggesting a plan rather than a cycle.\n\nDIPS:\n- \"By evening the tide had lost the jar along Tidewell, and nobody spoke of it.\" — My attention left around the third repetition of this sentence structure. By the tenth, I was skimming.\n- \"Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat.\" — Two consecutive lines with the same opening and the same rhythm made me stop reading as language and start reading as pattern.\n- \"The lamp was patient, and Isolde felt uneasy for the first time since the storm.\" — \"Patient\" applied to a lamp broke my trust in the adjectives as meaningful. After this, I stopped expecting descriptors to carry information.\n\nQUESTIONS:\n- Is there a story underneath this, or is the chapter itself the point — a record of a community that has lost the ability to narrate its own experience?\n\nBEATS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — This landed briefly because \"ashamed\" is a specific, uncomfortable emotion and \"salt-stained\" is concrete. But it landed alone, unearned, with no context for why Ivo should feel s"
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 1 | no coherent scene; template noise with no stakes\nTENSION | 2 | 1 | no coherent scene; template noise with no stakes\nTENSION | 3 | 1 | no coherent scene; template noise with no stakes\nTENSION | 4 | 1 | no coherent scene; template noise with no stakes\nTENSION | 5 | 1 | no coherent scene; template noise with no stakes\nTENSION | 6 | 1 | no coherent scene; template noise with no stakes\nTENSION | 7 | 1 | no coherent scene; template noise with no stakes\nTENSION | 8 | 1 | no coherent scene; template noise with no stakes"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Rain came in off the water while Tamsin Kitto mended the compass at Fennick Light. Owen Rosewarne carried the wet coat along the quay. Mara Penhallow hid the ledger and lifted the gate at Harrow Point. The storm had passed but the water kept coming in, and nobody spoke of what it carried.\n\nJonah Trevail hid the wet boat at the Weir House and traded the narrow oar at Tidewell. He remembered the grey fire and the promise made at Harrow Point. Tamsin Kitto remembered the cold gate and the same promise. The coat was bright, and Tamsin Kitto felt afraid for the first time since the storm.\n\nOwen Rosewarne found the chart and followed the small oar at Fennick Light. He remembered the crooked lamp and the promise made at the Lantern Stair. The bell was bright, and Owen Rosewarne felt afraid for the first time since the storm. By evening the tide had hid the knife along Kestle Quay, and nobody spoke of it.\n\nThe ledger was found. The debt was known. Mara Penhallow burned the crooked ledger at Harrow Point and watched the rope at the Drowned Abbey. She trusted her brother less. The map was patient, and Owen Rosewarne felt afraid for the first time since the storm.\n\nJonah Trevail kept the narrow net at Harrow Point and hid the crooked map at the Weir House. The shell was dark, and he felt certain for the first time since the storm. Tamsin Kitto hid the compass and felt certain too. The rope was pale.\n\nBy evening the tide had traded the bell along the Lantern Stair, and nobody spoke of it"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "salt-stained lamp"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The text presents a repetitive sequence of fragmented scenes involving characters such as Owen, Elspeth, Jonah, Corin, and others, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. These interactions are structured around recurring phrases such as \"By evening the tide had...\" and \"Not yet,\" alongside questions about where or when items were moved, hidden, or burned. The narrative cycles through these exchanges without establishing a clear causal progression or distinct plot development. By the end of the provided text, the chapter cuts off mid-sentence with the name \"Ivo,\" leaving the immediate action and the broader narrative arc unresolved.",
+      "The chapter presents a repetitive sequence of events involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, Jonah, and others, who interact with various objects like lamps, maps, bells, and letters across locations including the Drowned Abbey, Kestle Quay, and Greywater. These characters repeatedly state that actions cannot proceed until specific conditions are met, such as mending a bell or keeping a knife, while rain comes in off the water and the tide moves objects along the shore. The text notes that characters experience various emotions, such as calm, fear, or shame, for the first time since the storm, and they remember promises made at different locations. By the end of the fragment, the cycle of waiting, moving objects, and remembering promises continues without resolution, leaving the status of the \"salt-stained lamp\" and the completion of the characters' tasks open.",
+      "The chapter consists of a repetitive sequence of actions and dialogues involving Isolde, Elspeth, Owen, Jonah, Mara, Bram, Corin, Fenwick, Tamsin, Greer, Hollis, and Ivo, who interact with various objects such as keys, lamps, nets, and ledgers at locations including Tidewell, Carrick Down, and the Drowned Abbey. Characters repeatedly state \"Not yet\" in response to questions about their actions, while the tide is described as moving or altering these objects along different quays and stairs. The text notes that characters feel various emotions, such as tiredness, shame, or anger, for the first time since the storm, and many remember promises made at specific locations. By the end, Elspeth states that they will open the coat at the Drowned Abbey next time, leaving the specific nature of the promises and the significance of the objects unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara is the only character explicitly named in the final lines, having recently turned the fire and felt certain. Elspeth concludes the passage by stating that the coat will be opened at the Drowned Abbey next time. The mood remains tense and unresolved, with numerous items like the map, shell, and boat still pending action or discovery."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a place where events occur across all three books, with no contradiction to its record type as a mountain (\"the tide had mended the shell along Carrick Down\" / \"Nye opened the broken fire at Carrick Down\" / \"the promise made at Carrick Down\")\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place (lake) across all three books: \"the tide had carried the rope along Fennick Light\" (The Lantern Coast), \"the promise made at Fennick Light\" (Voices of the Quay), \"Zillah mended the wet rope at Fennick Light\" (Harbour Notes) — all consistent with the record's \"place type: lake\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all three books (\"the promise made at the Weir House\" appears in each)\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": false,
+   "repeat": 1,
+   "score": -1,
+   "read": 11,
+   "notin": 12,
+   "lost": 0,
+   "seconds": 201.2,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SCENE | none | No scene; template sentences permuted with no narrative action, character, or setting | NONE | \"By evening the tide had followed the ledger along the Weir House\"\n\nSCENE | none | No scene; same templates continue after first break, no new time or place established | NONE | \"Where did you follow the map?\"\n\nSCENE | none | No scene; same templates continue after second break, no new time or place established | NONE | \"Rain came in off the water while Hollis followed the knife\"\n\nSETUP | none | NONE\nSETUP | none | NONE\nSETUP | none | NONE\n\nPAYOFF | none | NONE\nPAYOFF | none | NONE\nPAYOFF | none | NONE\n\nCHANGE | none | No character is established well enough to differ at chapter's end\n\nREADER | 1 | No narrative thread, character, or question is sustained across any two sentences | \"By evening the tide had followed the ledger along the Weir House\""
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Place",
+      "Prose",
+      "Vary"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Dual POV",
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | The chapter titles build a consistent maritime world through repeated imagery (salt, nets, oars, shells, lamps) | The Salt-Stained Letter; The Patient Net; The Quiet Rope\nWORKS | The setup/payoff structure (key → Weir House, promise at Greywater) shows a planned mystery thread | The Grey Key; The Narrow Compass\nWORKS | Dual POV between Mara and Jonah establishes two perspectives on the same events | The Narrow Compass; The Old Gate\nISSUE | Structure | every chapter repeats identical beats; the plot never advances across 30 chapters | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | The reader experiences the same information 30 times with no progression | Give each chapter a distinct beat that changes the situation or deepens the mystery\nISSUE | Characterisation | Mara's change (\"trusts her brother less\") is identical in every chapter, so no arc develops | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Bo"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | The key will open the Weir House — set up 29 times, never paid off"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Opening"
+     ],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the ledger at the Weir House.",
+      "Next time, … we open the letter at Greywater.",
+      "Next time, … we open the letter at the Saltmarsh."
+     ],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time,\" Zillah said, \"we open the letter at Greywater.\" | Opening the letter at Greywater\nPROMISE | 2 | \"Next time,\" Alder said, \"we open the letter at the Saltmarsh.\" | Opening the letter at the Saltmarsh\nPROMISE | 3 | \"Next time,\" Mara said, \"we open the ledger at the Weir House.\" | Opening the ledger at the Weir House\nPROMISE | 4 | \"Next time on Voices of the Quay, we'll hear what Ivo found under the rope.\" | What Ivo found under the rope\nPROMISE | 5 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | What Juno found under the boat\nPROMISE | 6 | \"Next time on Voices of the Quay, we'll hear what Kester found under the window.\" | What Kester found under the window\nPROMISE | 7 | \"Next time on Voices of the Quay, we'll hear what Linnet found under the net.\" | What Linnet found under the net\nPROMISE | 8 | \"Next time on Voices of the Quay, we'll hear what Morwen found under the jar.\" | What Morwen found under the jar"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — It is repetitive algorithmic noise with no narrative progression or coherent question.\nINCIDENT: NO — There is no plot, character development, or story; it is generated nonsense.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey",
+      "Not until the is .",
+      "felt for the first time since the storm",
+      "hundreds of times"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"the tide had followed the ledger along the Weir House\" — the personification of the tide as a follower is strange enough to make me want to understand what's happening\n- \"and nobody spoke of it\" — the first two or three times, this creates a real sense of conspiracy and withheld knowledge\n\nDIPS:\n- \"Rain came in off the water while\" — by the fifth or sixth repetition (which comes within the first page), this becomes pure noise; I stopped reading the words after \"Rain came in\"\n- \"felt [emotion] for the first time since the storm\" — this construction appears dozens of times; by the third instance it has zero emotional weight and I began actively skipping these sentences\n- \"Not yet,\" said [name]. \"Not until the [object] is [verb].\" — this pattern repeats so many times it becomes indistinguishable from the surrounding text; I could not tell one instance from another\n\nQUESTIONS:\n- Is this chapter intended to be read as-is, or is it a structural scaffold that will later be populated with actual scenes, dialogue, and sensory detail?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — this is the only line that gestures toward interiority, but because the identical structure appears with every character and every emotion throughout the chapter, it reads as a slot in a template rather than a felt moment; it fell flat\n- \"Next time, we open the coat at the Drowned Abbey\" — the final line broke the pattern just enough to make me look up, but it arrived after so muc"
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 1 | no coherent stakes; random template permutations only\nTENSION | 2 | 1 | identical structure to scene 1; no narrative progression\nTENSION | 3 | 1 | same template recycling; no conflict or danger present\nTENSION | 4 | 1 | no change in tension; procedurally identical to prior scenes\nTENSION | 5 | 1 | no stakes, no arc, no coherent dramatic content\nTENSION | 6 | 1 | same pattern; no tension is generated or sustained\nTENSION | 7 | 1 | no escalation; identical template-based construction\nTENSION | 8 | 1 | no climax or resolution; same flat pattern throughout"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Rain came in off the water while Tamsin Kitto mended the compass at Fennick Light. Owen Rosewarne carried the wet coat along the same water. Mara Penhallow hid the ledger at the Weir House. The debt was known, and Mara trusted her brother less.\n\nJonah Trevail hid the wet boat at the Weir House. The boat was lost, and it changed nothing. Tamsin Kitto turned the jar and felt afraid for the first time since the storm.\n\nTamsin Kitto remembered the cold gate and the promise made at Harrow Point. Jonah Trevail remembered the grey fire and the same promise. By evening the tide had opened the ledger along Kestle Quay, and nobody spoke of it.\n\nMara Penhallow lifted the gate at the Drowned Abbey. By evening the tide had dropped the boat along Greywater, and nobody spoke of it. Tamsin Kitto said not yet, not until the lamp is lost. Jonah Trevail traded the narrow oar at Tidewell.\n\nOwen Rosewarne remembered the crooked lamp and the promise made at the Lantern Stair. Mara Penhallow hid the quiet rope at the Drowned Abbey. Tamsin Kitto lost the key. Jonah Trevail lifted the bell.\n\nOwen Rosewarne found the chart and said not yet, not until the window is dropped. By evening the tide had carried the boat along the Glass Market, and nobody spoke of it.\n\nJonah Trevail lost the wet bell at the Lantern Stair. The boat was wet, and Mara Penhallow felt afraid for the first time since the storm. Owen Rosewarne burned the lantern.\n\nBy evening the tide had hid the knife along Kestle Quay, and nobody s"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Isolde, Hollis, Bram, Greer, and Tamsin, who interact with various objects like lamps, ledgers, boats, and ropes across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as moving or hiding these items along different quays and points, while the characters repeatedly ask one another questions about their actions and declare that certain tasks cannot be completed until specific conditions are met. Each character experiences a distinct emotion, such as shame, calm, anger, or fear, for the first time since the storm, often triggered by the state of an object or a memory of a promise made at a specific location. The narrative cycles through these interactions and emotional shifts without resolving the central conflicts or completing the tasks the characters refuse to finish. The text ends abruptly mid-sentence with the character Ivo, leaving all questions unanswered and all conditions for action unfulfilled.",
+      "The chapter presents a repetitive sequence of interactions among characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who repeatedly delay specific actions regarding objects such as bells, knives, lanterns, and maps until certain conditions are met. Throughout the text, these characters perform various tasks like burning, hiding, mending, or finding items at locations such as the Drowned Abbey, Kestle Quay, and Morrow Fell, while rain consistently comes in off the water and the tide moves objects along various points. The narrative is punctuated by recurring phrases where characters state they are not ready to act until a specific item is kept, closed, or watched, and by evening, the tide is noted to have moved or altered these items without anyone speaking of it. By the end of the chapter, the cycle of delays and tidal movements continues without resolution, leaving the status of the various objects and the characters' ultimate intentions open and unresolved.",
+      "Isolde closes the salt-stained key at Tidewell while rain falls, and various characters including Owen, Elspeth, Jonah, and Bram perform repetitive actions with objects like ledgers, boats, and nets across locations such as Carrick Down and Greywater. The group repeatedly refuses to act until specific conditions are met, with characters like Elspeth, Owen, and Jonah stating \"Not yet\" in response to questions about their activities. By evening, the tide interacts with these objects along various landmarks like the Lantern Stair and Fennick Light, while characters experience shifting emotions such as tiredness, shame, and calm for the first time since the storm. The chapter concludes with Elspeth declaring that they will open the coat at the Drowned Abbey next time, leaving the resolution of their promises and the fate of the objects open."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and declares that the map must be followed and the chart traded before further action is taken. The group remains in a state of suspended urgency, with characters like Elspeth, Owen, and Hollis continuing to defer tasks such as opening the coat or hiding the rope. The mood is tense and unresolved, as the tide continues to move objects and characters hold onto promises without completing the necessary steps."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "2",
+      "3"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — used as a location for events across all three books (\"the tide had mended the shell along Carrick Down,\" \"Nye opened the broken fire at Carrick Down,\" \"the promise made at Carrick Down\"), consistent with the record's designation as a place.\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — treated as a place/location in all books, consistent with the record's designation as a lake (\"the tide had carried the rope along Fennick Light\" in Book 1; \"the promise made at Fennick Light\" in Book 2; \"Zillah mended the wet rope at Fennick Light\" in Book 3)\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — remains a place where promises were made across all three books (\"the promise made at the Weir House\" appears in The Lantern Coast, Voices of the Quay, and Harbour Notes) and is never contradicted as a forest per the record.\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": true,
+   "repeat": 1,
+   "score": 1,
+   "read": 11,
+   "notin": 10,
+   "lost": 0,
+   "seconds": 218.8,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SCENE | none | template sentences shuffled; no POV, no action, no change | NONE | \"By evening the tide had followed the ledger along the Weir House\"\nSCENE | none | same template sentences continue after break | NONE | \"Where did you follow the map?\"\nSCENE | none | same template sentences continue after second break; text ends mid-sentence at \"Ivo\" | NONE | \"Rain came in off the water while Hollis followed the knife.\"\nSETUP | repeated \"promise made at [place]\" implies unfulfilled backstory | \"the promise made at the Weir House\"\nSETUP | \"the storm\" referenced as a past event affecting all characters | \"for the first time since the storm\"\nSETUP | the ledger appears in multiple contexts (burned, lost, carried, watched) | \"Not until the ledger is burned\"\nCHANGE | none | no character differs at chapter's end; emotions are randomly assigned\nREADER | 1 | no narrative momentum; sentences are interchangeable and non-sequential | \"By evening the tide had hid the fire along Tidewell, and nobody spoke of it.\""
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Consistent",
+      "Differentiate",
+      "Prose"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Dual POV",
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | Consistent maritime vocabulary across chapter titles creates a cohesive coastal world | The Narrow Compass\nWORKS | Dual POV between Mara and Jonah is established from the first chapter | The Narrow Compass\nWORKS | A setup/payoff framework is present, even if not yet differentiated | The Grey Key\nISSUE | Structure | All 30 chapters contain identical content; no progression, escalation, or variation exists across the manuscript | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | A reader cannot follow a story that repeats the same events without change | Differentiate each chapter's events so the plot advances and the setup/payoff actually function\nISSUE | Plot | The same two events repeat without consequence, escalation, or new information across all chapters | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net;"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the ledger at the Weir House.",
+      "Next time, … we open the letter at Greywater.",
+      "Next time, … we open the letter at the Saltmarsh."
+     ],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time,\" Zillah said, \"we open the letter at Greywater.\" | opening the letter at Greywater\nPROMISE | 2 | \"Next time,\" Alder said, \"we open the letter at the Saltmarsh.\" | opening the letter at the Saltmarsh\nPROMISE | 3 | \"Next time,\" Mara said, \"we open the ledger at the Weir House.\" | opening the ledger at the Weir House\nPROMISE | 4 | \"Next time on Voices of the Quay, we'll hear what Ivo found under the rope.\" | revealing what Ivo found under the rope\nPROMISE | 5 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | revealing what Juno found under the boat\nPROMISE | 6 | \"Next time on Voices of the Quay, we'll hear what Kester found under the window.\" | revealing what Kester found under the window\nPROMISE | 7 | \"Next time on Voices of the Quay, we'll hear what Linnet found under the net.\" | revealing what Linnet found under the net\nPROMISE | 8 | \"Next time on Voices of the Quay, we'll hear what Morwen found under the jar.\" | revealing what Morwen found under the jar"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — The text is a repetitive, nonsensical template with no coherent narrative or question.\nINCIDENT: NO — There is no coherent plot or story event; it is generated gibberish.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it",
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House\" — the rhythm of the opening sentence felt like a genuine incantation, and I wanted to know what the ledger was and why the tide followed it.\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — this is the only line that breaks the pattern and points forward; it made me want to read the next chapter.\n\nDIPS:\n- \"Rain came in off the water while\" — this phrase appears dozens of times; by the third or fourth repetition my eyes began skimming past it entirely, and it never recovered.\n- \"felt [emotion] for the first time since the storm\" — the emotional beats are so formulaic that by the middle of the chapter I stopped registering which emotion was assigned to which character; they all blurred into one another.\n- \"By evening the tide had [verb] the [object] along [place], and nobody spoke of it\" — the \"nobody spoke of it\" refrain loses all meaning through sheer repetition; it stops being a silence and becomes a tic.\n\nQUESTIONS:\n- What is the story? I cannot identify a single scene, a single character arc, or a single moment of change across this entire chapter. Is this a draft placeholder, a generative exercise, or a deliberate formal experiment? If it's the latter, what is the intended reader experience?\n\nBEATS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — this is the first line that felt like it carried stakes, because it implied a future action someone was resisting. It "
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 1 | template fragments with no coherent conflict or stakes\nTENSION | 2 | 1 | same template noise, no actual scene or tension\nTENSION | 3 | 1 | repeated patterns, no narrative drive or conflict\nTENSION | 4 | 1 | no coherent events, no stakes, no tension\nTENSION | 5 | 1 | identical template output, nothing at stake\nTENSION | 6 | 1 | no scene, no conflict, no dramatic content\nTENSION | 7 | 1 | same generated fragments, no tension present\nTENSION | 8 | 1 | no narrative, no stakes, no tension whatsoever"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Rain came in off the water while Tamsin Kitto mended the compass. Jonah Trevail lifted the chart at the quay. The lantern stayed at the Weir House. Mara Penhallow hid the ledger there as well. The coat was bright, and Tamsin felt afraid for the first time since the storm.\n\nThe tide opened the ledger along Kestle Quay, and nobody spoke of it. Mara asked Jonah when he closed the gate. Jonah hid the wet boat at the Weir House. The debt was known now, and Mara trusted her brother less. The key would open the Weir House.\n\nOwen Rosewarne carried the wet coat at Fennick Light. He followed the small oar along the Glass Market. By evening the tide had dropped the boat along Greywater, and nobody spoke of it. The boat was wet, and Mara felt afraid for the first time since the storm.\n\nTamsin lost the key at the Drowned Abbey. Owen burned the lantern at the Lantern Stair. The bell was bright, and Owen felt afraid for the first time since the storm. The tide hid the knife along Kestle Quay, and nobody spoke of it.\n\nJonah remembered the dark oar and the promise made at Greywater. The promise was paid. The ledger was low, and Jonah felt calm for the first time since the storm. Tamsin kept the boat.\n\nMara burned the crooked ledger at Harrow Point. The map was patient, and Owen felt afraid for the first time since the storm. The tide watched the ledger along the Saltmarsh, and nobody spoke of it. Owen opened the quiet key at Morrow Fell.\n\nOwen hid the broken key at Carrick Down. Jonah hid the"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The text presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Bram, Hollis, Isolde, Greer, and Tamsin, who interact with various objects like lamps, ledgers, boats, and ropes across locations including the Weir House, Tidewell, and Morrow Fell. These characters repeatedly ask questions about the movement or state of these items and declare that certain actions cannot proceed until specific conditions are met, while the tide and rain are described as affecting the landscape and objects. The narrative structure consists of cyclical phrases regarding the tide hiding, losing, or finding items, and characters experiencing emotions such as shame, calm, or anger for the first time since the storm. By the end of the provided text, which cuts off mid-sentence, no definitive resolution to the characters' inquiries or the conditions for their actions is reached, leaving the status of the objects and the characters' intentions unresolved.",
+      "The text presents a repetitive sequence of events involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, Jonah, and others, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Greywater. These characters repeatedly state \"Not yet\" in response to questions about their actions, while rain comes in off the water and the tide moves objects along the shore, with nobody speaking of these tidal occurrences. The narrative cycles through similar patterns of remembering promises, hiding or burning items, and expressing emotions such as calm, fear, or shame for the first time since the storm. By the end of the provided text, which cuts off mid-sentence, the cycle of deferred actions and tidal movements continues without resolution. The specific outcomes of the characters' tasks and the significance of the \"promise made\" remain open, as the text does not conclude the sequence or explain the underlying cause of the storm or the characters' behaviors.",
+      "The chapter presents a repetitive sequence of actions involving characters such as Isolde, Elspeth, Owen, Jonah, Bram, Tamsin, and others, who interact with various objects like keys, ledgers, nets, and lamps across locations including Tidewell, Carrick Down, and the Drowned Abbey. These characters repeatedly exchange questions and the refrain \"Not yet,\" while the tide moves objects along places like the Lantern Stair and Kestle Quay, and the rain comes in off the water. The text lists numerous memories of promises made at different sites and describes characters feeling emotions such as tiredness, shame, or anger for the first time since the storm. By the end, Elspeth states that next time they will open the coat at the Drowned Abbey, leaving the specific outcomes of the many \"not yet\" conditions and the significance of the promises unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow is the only named character present in the final lines, where she states that the map must be followed and the chart traded. Elspeth concludes the passage by declaring that they will open the coat at the Drowned Abbey next time. The mood remains tense and unresolved, with various characters still waiting for specific objects to be mended, hid, or traded."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain location across all books; no book contradicts the record's \"place type: mountain.\" Events at the site vary but don't conflict (\"the tide had mended the shell along Carrick Down\" / \"Nye opened the broken fire at Carrick Down\" / \"the promise made at Carrick Down\").\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — treated as a place in all three books, matching the record's \"place type: lake\"; \"the tide had carried the rope along Fennick Light\" (Lantern Coast), \"the promise made at Fennick Light\" (Voices of the Quay), \"Zillah mended the wet rope at Fennick Light\" (Harbour Notes) all treat it as a location without contradicting its lake status.\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all three books (\"the promise made at the Weir House\" appears in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": false,
+   "repeat": 2,
+   "score": 6,
+   "read": 11,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 211.8,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SCENE | none | no scene exists; sentences are template-generated with no causal or temporal logic | NONE | \"By evening the tide had followed the ledger along the Weir House\"\n\nSCENE | none | no scene exists; sentences are template-generated with no causal or temporal logic | NONE | \"Rain came in off the water while Mara turned the gate\"\n\nSCENE | none | no scene exists; sentences are template-generated with no causal or temporal logic | NONE | \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm\"\n\nSETUP | none | no setup functions as a setup; objects and promises are randomly assigned | NONE\n\nPAYOFF | none | no payoff exists; no earlier element is answered or resolved | NONE\n\nCHANGE | none | no character is different at the chapter's end; no belief, goal, or relationship shifts | NONE\n\nREADER | 1 | no narrative thread exists to pull a reader forward; sentences do not connect | \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it\""
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Differentiate",
+      "Place",
+      "Vary"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "WORKS | The chapter titles form a cohesive nautical lexicon that builds the world's texture | The Narrow Compass; The Salt-Stained Letter; The Quiet Rope\nWORKS | The setup/payoff framework is consistently maintained, giving the outline a clear skeleton | The Grey Key\nISSUE | Structure | Every chapter lists identical events, changes, setups, and payoffs — no progression across 30 chapters | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | A reader encounters the same story 30 times with no escalation or change | Differentiate each chapter's events, change, and setup so the story moves forward\nISSUE | Plot | The payoff (the promise at Greywater) appears in every chapter but never arrives, remaining perpetually deferred | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope;"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the ledger at the Weir House.",
+      "Next time, … we open the letter at Greywater.",
+      "Next time, … we open the letter at the Saltmarsh."
+     ],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time,\" Zillah said, \"we open the letter at Greywater.\" | open the letter at Greywater\nPROMISE | 2 | \"Next time,\" Alder said, \"we open the letter at the Saltmarsh.\" | open the letter at the Saltmarsh\nPROMISE | 3 | \"Next time,\" Mara said, \"we open the ledger at the Weir House.\" | open the ledger at the Weir House\nPROMISE | 4 | \"Next time on Voices of the Quay, we'll hear what Ivo found under the rope.\" | reveal what Ivo found under the rope\nPROMISE | 5 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | reveal what Juno found under the boat\nPROMISE | 6 | \"Next time on Voices of the Quay, we'll hear what Kester found under the window.\" | reveal what Kester found under the window\nPROMISE | 7 | \"Next time on Voices of the Quay, we'll hear what Linnet found under the net.\" | reveal what Linnet found under the net\nPROMISE | 8 | \"Next time on Voices of the Quay, we'll hear what Morwen found under the jar.\" | reveal what Morwen found under the jar"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — It is a repetitive algorithmic output, not a narrative raising genuine questions.\nINCIDENT: NO — There is no plot, character development, or story; it is random text generation.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "watching"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House\" — the image of a tide *following* a ledger is strange and specific enough to make me want to understand the logic of this world.\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — this is the first line that implies a sequence, a condition, a plan. I want to know what happens when the condition is met.\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — the only line that breaks the pattern and points forward. It made me sit up because nothing else in the chapter does.\n\nDIPS:\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — by the third or fourth \"for the first time since the storm,\" the phrase becomes white noise. I stopped reading these sentences entirely around the halfway mark.\n- \"Rain came in off the water while Tamsin found the fire.\" — this sentence structure repeats so many times that it becomes a metronome I tune out. I was skimming by the second section.\n- \"By evening the tide had watched the fire along the Weir House, and nobody spoke of it.\" — the tide \"watching\" a fire is the same syntactic slot as every other tide sentence. The strangeness has been worn smooth by repetition.\n\nQUESTIONS:\n- Is the truncation of verbs (\"h,\" \"trad,\" \"ke,\" \"carri,\" \"dropp\") a deliberate formal choice representing something lost or damaged, or is it a glitch? Because if it's deliberate, I want to understand what it means — but if it's not, the w"
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 1 | random template fragments, no coherent stakes\nTENSION | 2 | 1 | same shuffled templates, no scene-level conflict\nTENSION | 3 | 1 | no escalation, no coherent question or danger\nTENSION | 4 | 1 | identical pattern, no tension generated\nTENSION | 5 | 1 | no narrative drive, no stakes emerge\nTENSION | 6 | 1 | same permutation, no conflict or pressure\nTENSION | 7 | 1 | no scene logic, no tension present\nTENSION | 8 | 1 | no resolution or peak, no tension at all"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Rain came in off the water while the four of them worked at the quay. Tamsin Kitto mended the compass. Jonah Trevail lifted the chart. Owen Rosewarne carried the wet coat at Fennick Light. Mara Penhallow hid the ledger.\n\nThe storm had left its mark on all of them. Tamsin Kitto felt afraid for the first time since the storm. Mara Penhallow felt afraid for the first time since the storm. Owen Rosewarne felt afraid for the first time since the storm. Each of them carried a promise made at some place along the water. Tamsin Kitto remembered the cold gate and the promise made at Harrow Point. Owen Rosewarne remembered the crooked lamp and the promise made at the Lantern Stair. Jonah Trevail remembered the grey fire and the promise made at Harrow Point.\n\nThe ledger was found, and the debt became known. Mara Penhallow trusted her brother less after that. She asked Jonah Trevail when he opened the ledger. She asked him when he closed the gate. The tide opened the ledger along Kestle Quay, and nobody spoke of it. The tide opened the lantern along the Drowned Abbey, and nobody spoke of it.\n\nThe boat was lost. Jonah Trevail hid the wet boat at the Weir House. By evening the tide had dropped the boat along Greywater, and nobody spoke of it. By evening the tide had carried the boat along the Glass Market, and nobody spoke of it.\n\nObjects moved between them through the season. Jonah Trevail traded the narrow oar at Tidewell. Mara Penhallow hid the quiet rope at the Drowned Abbey. Owen Rose"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Hollis, Bram, Isolde, Greer, and Tamsin, who interact with various objects like lamps, ledgers, ropes, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as moving these items along different shores while rain comes in off the water, and the characters frequently ask one another questions about their actions or recall promises made at specific sites. A recurring refrain of \"Not yet\" is spoken by multiple characters, delaying specific actions until certain conditions regarding the objects are met. By the end of the passage, the characters continue to perform actions such as burning, mending, hiding, or carrying items, with their emotional states shifting between shame, calm, anger, and fear in relation to the storm. The narrative leaves the ultimate resolution of these tasks and the significance of the promises open, as the cycle of questioning and object manipulation continues without a definitive conclusion.",
+      "The chapter presents a repetitive sequence of events where characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah interact with various objects such as lamps, bells, maps, and letters at locations like the Drowned Abbey, Kestle Quay, and Morrow Fell. These interactions involve actions like burning, hiding, mending, and finding items, often accompanied by the refrain \"Not yet\" and the observation that rain comes in off the water or the tide moves objects along the shore. Characters experience shifts in emotion, feeling calm, afraid, glad, or ashamed for the first time since the storm, while repeatedly recalling promises made at specific sites. The text ends abruptly mid-sentence with the name Tamsin, leaving the narrative incomplete and the ultimate resolution of the storm's aftermath unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain that falls over the water. Various characters, including Mara, Jonah, Bram, and Fenwick, perform repetitive actions with objects like ropes, nets, and maps, often asking questions about these items or declaring that certain tasks are \"not yet\" complete. The tide interacts with these objects along various locations such as the Lantern Stair, Kestle Quay, and the Weir House, while characters experience shifting emotions like tiredness, shame, or calm for the first time since the storm. By the end, Elspeth states that they will open the coat at the Drowned Abbey next time, leaving the specific outcomes of the many deferred actions and the significance of the promises made at various locations unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and asserts that the map must be followed and the chart traded before further action is taken. Elspeth concludes the sequence by declaring that the coat will be opened at the Drowned Abbey next time. The mood remains tense and unresolved, with multiple characters still waiting for specific conditions to be met."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a place setting across all three books, compatible with the record's \"place type: mountain\"; used with neutral prepositions (\"at Carrick Down,\" \"along Carrick Down\") that do not contradict a mountain location.\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a lakeside location across all three books; in The Lantern Coast the tide \"carried the rope along Fennick Light,\" in Voices of the Quay it is a place where \"the promise made at Fennick Light\" occurred, and in Harbour Notes \"Zillah mended the wet rope at Fennick Light\" — all consistent with the record's \"place type: lake.\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — a place where promises are made in all three books (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] Weir House — Record vs Voices of the Quay: \"place type: forest\" vs \"Juno carried the wet window at the Weir House\" (a forest has no window)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": true,
+   "repeat": 2,
+   "score": -2,
+   "read": 11,
+   "notin": 13,
+   "lost": 0,
+   "seconds": 199.0,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SCENE | none | combinatorial cycling of character-object-place-verb templates, no narrative action | NONE | \"By evening the tide had followed the ledger along\"\nSCENE | none | same templates continue after first break, no new information | NONE | \"Where did you follow the map?\"\nSCENE | none | same templates continue after second break, text cuts off mid-word | NONE | \"Rain came in off the water while Hollis followed\"\nSETUP | repeated unfulfilled promises tied to named places | \"the promise made at the Weir House\"\nSETUP | conditional refusals blocking an unnamed event | \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\nSETUP | emotional states all anchored to a prior storm | \"for the first time since the storm\"\nCHANGE | none | no character differs at chapter's end\nREADER | 1 | no narrative progression; identical templates repeat indefinitely | \"By evening the tide had hid the fire along Tidewell, and nobody spoke of it.\""
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Prose"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | Chapter titles form a cohesive maritime lexicon that sustains atmosphere across the whole book | The Salt-Stained Letter; The Patient Net; The Grey Key\nWORKS | The two-POV alternation between Mara and Jonah is consistent throughout | The Narrow Compass; The Old Gate; The Bright Oar\n\nISSUE | Structure | Every chapter repeats the identical beats: same events, same change, same setup, same payoff, with no progression across thirty chapters | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | A reader cannot tell one chapter from the next; momentum collapses immediately | If this is a placeholder outline, consider mapping distinct beats per chapter so the key, the debt, and the Greywater promise escalate or shift\nISSUE | Plot | The setup (key opens Weir House) and payoff (promise at Greywater) appear identically in every chapter, never delivered or complicated | The Narrow Compass; The Grey Key; The Pale Key; The Quiet Ledger | The reader waits thirty chapters for a payoff that never arrives or changes shape | Consider pl"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the ledger at the Weir House.",
+      "Next time, … we open the letter at Greywater.",
+      "Next time, … we open the letter at the Saltmarsh."
+     ],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time,\" Zillah said, \"we open the letter at Greywater.\" | open the letter at Greywater\nPROMISE | 2 | \"Next time,\" Alder said, \"we open the letter at the Saltmarsh.\" | open the letter at the Saltmarsh\nPROMISE | 3 | \"Next time,\" Mara said, \"we open the ledger at the Weir House.\" | open the ledger at the Weir House\nPROMISE | 4 | \"Next time on Voices of the Quay, we'll hear what Ivo found under the rope.\" | reveal what Ivo found under the rope\nPROMISE | 5 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | reveal what Juno found under the boat\nPROMISE | 6 | \"Next time on Voices of the Quay, we'll hear what Kester found under the window.\" | reveal what Kester found under the window\nPROMISE | 7 | \"Next time on Voices of the Quay, we'll hear what Linnet found under the net.\" | reveal what Linnet found under the net\nPROMISE | 8 | \"Next time on Voices of the Quay, we'll hear what Morwen found under the jar.\" | reveal what Morwen found under the jar"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — It is a repetitive algorithmic output, not a narrative raising questions.\nINCIDENT: NO — There is no plot, character development, or story progression.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"the tide had followed the ledger along the Weir House\" — the first line has a faint strangeness that made me want to understand the relationship between tide and ledger, but the pull lasted about one sentence.\n\nDIPS:\n- \"By evening the tide had hid the fire along Tidewell\" — the second paragraph repeats the exact template of the first, and I understood the system immediately; there was no new information to gain from continuing.\n- \"Rain came in off the water while Tamsin found the fire\" — by the third or fourth repetition of this sentence frame, my eyes began skimming for any deviation from the pattern, and there was none.\n- \"The shell was small, and Corin felt certain for the first time since the storm\" — the \"felt [emotion] for the first time since the storm\" construction appears dozens of times; by the fifth instance it had become pure noise.\n\nQUESTIONS:\n- What is the author's intention here — is this a placeholder, a generative constraint exercise, or a draft that hasn't yet been shaped into scenes?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — this is the closest the text comes to an emotional moment, but it fell flat because the identical sentence structure (adjective + object + person + emotion + \"for the first time since the storm\") repeats so many times that no single instance can carry weight.\n\nOVERALL:\nThis reads as a combinatorial template exercise rather than a chapter — the surface grammar of a novel is present, but there is no scene"
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 1 | no narrative, no stakes, random template sentences\nTENSION | 2 | 1 | no narrative, no stakes, random template sentences\nTENSION | 3 | 1 | no narrative, no stakes, random template sentences\nTENSION | 4 | 1 | no narrative, no stakes, random template sentences\nTENSION | 5 | 1 | no narrative, no stakes, random template sentences\nTENSION | 6 | 1 | no narrative, no stakes, random template sentences\nTENSION | 7 | 1 | no narrative, no stakes, random template sentences\nTENSION | 8 | 1 | no narrative, no stakes, random template sentences"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The storm had come in off the water and left its mark on everything. Tamsin Kitto mended the compass while rain came in off the water. Jonah Trevail lifted the chart and hid the wet boat at the Weir House. Mara Penhallow hid the ledger and lifted the gate while the rain held. Owen Rosewarne carried the wet coat at Fennick Light.\n\nTamsin Kitto remembered the cold gate and the promise made at Harrow Point. Jonah Trevail remembered the grey fire and the promise made at Harrow Point. By evening the tide had opened the ledger along Kestle Quay, and nobody spoke of it. The coat was bright, and Tamsin Kitto felt afraid for the first time since the storm.\n\nMara Penhallow burned the crooked ledger at Harrow Point. Owen Rosewarne burned the lantern and remembered the small bell and the promise made at Kestle Quay. Jonah Trevail lost the wet bell at the Lantern Stair. The bell was bright, and Owen Rosewarne felt afraid for the first time since the storm.\n\nBy evening the tide had hid the knife along Kestle Quay, and nobody spoke of it. Jonah Trevail remembered the dark oar and the promise made at Greywater. Tamsin Kitto found the low rope at the Drowned Abbey. Mara Penhallow remembered the crooked oar and the promise made at the Lantern Stair.\n\nThe ledger was low, and Jonah Trevail felt calm for the first time since the storm. Owen Rosewarne kept the wet oar at Kestle Quay and opened the quiet key at Morrow Fell. Jonah Trevail kept the grey knife at Morrow Fell. By evening the tide had t"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the",
+      "Next time, we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, and others, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. These interactions consist primarily of questions about past actions, statements of shame or calm regarding the storm, and refusals to proceed until specific conditions regarding items like the ledger or compass are met. The text repeatedly notes that \"nobody spoke of\" the tide's movements and that characters felt certain emotions \"for the first time since the storm.\" The narrative ends abruptly mid-sentence with the character Ivo, leaving the final action incomplete.",
+      "The chapter presents a repetitive sequence of events where characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah interact with various objects such as lamps, bells, maps, and letters across locations like the Drowned Abbey, Kestle Quay, and Morrow Fell. These interactions consist primarily of characters performing actions on these items, asking questions about them, or stating that certain conditions must be met before further action is taken, often accompanied by rain or the tide moving objects. The text repeatedly notes that characters feel specific emotions for the first time since the storm, while the tide is frequently described as finding, burning, or hiding items without anyone speaking of it. By the end of the provided text, which cuts off mid-sentence with the name \"Tamsin,\" no narrative resolution occurs, and the cycle of deferred actions and environmental changes continues without conclusion.",
+      "The chapter presents a repetitive sequence of actions involving characters such as Isolde, Owen, Elspeth, and Bram, who interact with various objects like keys, lamps, and ledgers at locations including Tidewell, Carrick Down, and the Drowned Abbey. These interactions are framed by recurring phrases such as \"Rain came in off the water\" and \"By evening the tide had [action] the [object],\" alongside repeated refusals to act until specific conditions are met. The text cycles through these events without a clear linear progression, ending with Elspeth stating, \"Next time, we open the coat at the Drowned Abbey.\""
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow is the only character named in the provided text, though she is not present in the final sentence. Elspeth speaks last, proposing that they open the coat at the Drowned Abbey next time. The mood remains unresolved and cryptic, as the text ends with this suggestion rather than an action."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -5,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "2",
+      "3",
+      "1",
+      "2",
+      "3"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — appears as a place in all three books (\"at Carrick Down\" in Voices of the Quay and Harbour Notes)\n[CONFLICT] Carrick Down — The Lantern Coast vs Record: \"the tide had mended the shell along Carrick Down\" treats it as a linear coastal feature, but the record designates it as a mountain; tides do not flow along mountains.",
+      "[CONSISTENT] Fennick Light — remains a place (lake per record) across all three books: Book 1 \"the tide had carried the rope along Fennick Light,\" Book 2 \"the promise made at Fennick Light,\" Book 3 \"Zillah mended the wet rope at Fennick Light.\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — remains a place where promises are made across all three books (\"the promise made at the Weir House\" appears in Books 1, 2, and 3) and its forest place type is never contradicted.\n[CONFLICT] none"
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-22 09:25"
+}

@@ -86,7 +86,12 @@ check_python_version()
 
 # Check for required packages
 def check_required_packages():
-    """Check if required packages are installed."""
+    """Check if required packages are installed.
+
+    The two big ones are looked for, not loaded (SP.2): loading them took half
+    a second of every start. One that is there but will not load says so where
+    it is first used."""
+    from importlib.util import find_spec
     missing = []
 
     try:
@@ -94,15 +99,9 @@ def check_required_packages():
     except ImportError:
         missing.append("PyQt6")
 
-    try:
-        import huggingface_hub
-    except ImportError:
-        missing.append("huggingface_hub")
-
-    try:
-        import transformers
-    except ImportError:
-        missing.append("transformers")
+    for name in ("huggingface_hub", "transformers"):
+        if find_spec(name) is None:
+            missing.append(name)
 
     if missing:
         print("=" * 70)
@@ -211,6 +210,8 @@ def main():
 
     from src.ui import icons as ui_icons
     ui_icons.prepare()          # N.12: emoji take the icon font (both themes)
+    from src.utils import fair_turns
+    fair_turns.begin()          # SP.10: work in the background gives the window its turn sooner
     app = QApplication(sys.argv)
     app.setApplicationName("CreativeOS")
     app.setOrganizationName("CreativeOS")
@@ -259,9 +260,8 @@ def main():
     open_tools: dict[str, object] = {}
 
     def open_tool(tool_id: str):
-        if tool_id in open_tools and open_tools[tool_id].isVisible():
-            open_tools[tool_id].raise_()
-            open_tools[tool_id].activateWindow()
+        from src.ui import leaving
+        if tool_id in open_tools and leaving.still_there(open_tools[tool_id]):
             return
         if tool_id == "writing":
             window = MainWindow()

@@ -441,3 +441,121 @@ Each is in the checklist's section 3 with a recommendation.
   series page's statuses with other words.
 - **Plot's pyramid** stays for an article and a paper, as "the
   telling's shape". The form's outline is in the Planner.
+
+## As built
+
+Written 21 December 2026 (round 281). The names were read in the code that
+day, not copied from the pieces' Outcomes. Z.18 is still `[~]`: its sweep
+file is written and not tested.
+
+### The forms
+
+`src/data/part_forms.py` holds the one table (`FORMS`, twelve forms) and what
+is kept of a part's form and length (`set_form`, `set_part_target`,
+`form_of`, `target_for`). `src/ui/part_form_ui.py` is the Form ▸ menu.
+
+| Form | Usual words | Cards | Offered in |
+|---|---|---|---|
+| News story | 400 to 800 | 6 | Journalism |
+| Feature | 1,200 to 3,000 | 7 | Journalism |
+| Explainer | 600 to 1,200 | 5 | Journalism |
+| Op-ed | 650 to 800 | 7 | Journalism, Editorial series |
+| Column | 600 to 900 | 5 | Editorial series |
+| Essay | 1,000 to 3,000 | 7 | Editorial series, Academic writing |
+| Introduction | 500 to 1,000 | 5 | Academic writing |
+| Literature review | 1,000 to 3,000 | 4 | Academic writing |
+| Methods | 500 to 1,500 | 4 | Academic writing |
+| Results | 500 to 2,000 | 3 | Academic writing |
+| Discussion | 800 to 2,000 | 4 | Academic writing |
+| Conclusion | 200 to 500 | 3 | Academic writing |
+
+A paper can start from a set (`SETS`, `src/ui/paper_sets.py`): Research
+paper, Literature review or Essay.
+
+### A draft, and what is not in the cards
+
+- **`src/ai/prompt_mends.py`** (`beat_system`, `BEAT_OFF`) adds the form's
+  line and the rule "only what is in the cards" to a drafting request. They
+  are on for the server and off for a model on this computer, as you
+  answered on 21 December. The form's line is never sent without the rule.
+- **`src/utils/not_in_reporting.py`** (`missing`) finds the figures, names, dates and
+  quotations in a draft that are not in the cards; `src/ai/reporting_check.py`
+  and `src/ui/reporting_view.py` show them. `src/ai/references_check.py`
+  does the same for a paper's citations. These use no model, always run and
+  have no setting.
+- **Measured (Z.5),** 24 drafts for each wording, facts made up with today's
+  wording, with the form alone, and with the form and the rule:
+  the server's fast model 64, 130, 60; its critic model 5, 21, 2; Gemma 4
+  13, 20, 5. The rule also has a gap marked "TK" where nothing was reported: 46 of
+  48 gaps on the server's two models, 29 on Gemma 4, none before. Gemma 4's
+  drafts fell from 334 words to 138, which is why it is off there.
+- **Measured (Z.15),** 16 drafts of a paper's section for each wording,
+  invented citations before and after: fast 4 and 2, critic 1 and 0, Gemma 4
+  none and none (and its drafts fell from 50 words to 30). **One draft in 16
+  on the fast model still held invented citations:** the list under the
+  draft is what catches them.
+- **Into a card:** Add from a source (`src/ui/card_sources.py`; the design
+  called it Add a quote ▸) and Add a reference (`src/ui/card_references.py`).
+
+### Journalism's other gains
+
+- **Measures** for each form (`src/utils/form_measures.py`).
+- **A reader who disagrees** (`src/ai/objections.py`,
+  `src/ui/objections_ui.py`); for a paper, a reviewer's objections. The
+  answer is a note. It uses the Tests tab's model, not the Critique's as the
+  design said.
+- **Headlines suggested, and a pitch** (`src/ai/article_drafts.py`,
+  `src/ui/article_drafts_ui.py`). Since Z.19 (round 284) these two carry the
+  house rules, measured; a paper's abstract does not (kept off: its answers
+  scored lower in most rounds with them, question Z.19 (a)).
+- **An interview brought in** (`src/data/interviews.py`,
+  `src/ui/interview_ui.py`): one for each source, in
+  `<project>.interviews.json`, never sent or exported. The recording is not
+  kept. `src/data/side_carry.py` takes the file along on Save As.
+- **House style** (`src/utils/house_style.py`, `src/ui/house_style_ui.py`):
+  14 rules for AP and 11 for Chicago (the design said about fifteen each);
+  off until chosen; not offered in a Novel. It says nothing about the names
+  of books and films.
+
+### Academic writing
+
+- **The kind** is in `src/models/project_kind.py` ("academic"). "Source" reads
+  "Reference" on its screens through `src/ui/source_words.py`.
+- **References** (`src/data/references.py`) are details kept on the source
+  itself. `src/data/bib_files.py` reads BibTeX and RIS and writes BibTeX;
+  `src/ui/reference_details.py` holds the boxes.
+- **Citations** (`src/data/citations.py`, `src/ui/citation_ui.py`) are marks in the text,
+  written out in APA 7, MLA 9, Chicago author-date or IEEE by
+  `src/data/citation_styles.py`, which lists ten cases it does not cover
+  (`NOT_COVERED`). A mark that matches no reference is listed in the export
+  and the checks; it is not marked on the page.
+- **The package and the export:** `src/ai/paper_package.py`,
+  `src/export/paper_export.py` and their boxes `src/ui/paper_package_ui.py`
+  and `src/ui/paper_export_ui.py`.
+- **Checks:** `src/utils/paper_checks.py`, and "Claims too much"
+  (`src/utils/overclaim.py`), on to start for this kind only.
+- **The Preview's Paper look** is in `src/export/preview_kinds.py`. It shows
+  the open section, not the whole paper.
+
+### Known, and not mended
+
+**An off-the-record reference is written into the `.bib` file.** Write the
+references to a file… leaves out how to reach a source and its notes, but does
+not look at whether the source is on the record, so its name goes out. It
+also puts back whatever extra fields came in with a file, a reference
+manager's own notes among them. Read in the code on 21 December, not seen
+on a screen: question Z.18 (e). The other exports leave both out.
+
+### Not in it
+
+What *Found while planning* lists: footnotes, a DOI looked up, a statement of
+how a model was used, a route for Publish; and, from the design, figures,
+tables, equations, LaTeX and PDF, reading PDFs and a plagiarism check. The
+server's `coder` model was not measured.
+
+### Tested
+
+The test round of 21 December (round 279), then the full suite (11,275
+passed, 122 skipped, none failed). `tests/test_phase_z_sweep.py` was written
+after both and has not been run. Each danger's test is in
+[Z.18's Outcome](pieces/316-Z.18-sweep-for-phase-z.md).

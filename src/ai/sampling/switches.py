@@ -41,7 +41,7 @@ QUESTIONS_TIP = ("Now and then, under a longer chat reply, one quiet line asks h
                  "was. At most one a day, never early in a session, and never again for a "
                  "week after Not now. Leaving it unanswered counts for nothing. Needs Tune the "
                  "model's settings from my use.")
-FORGET = "Delete what was learned…"
+FORGET = "Delete what was learned about settings…"
 FORGET_TEXT = ("Delete the app's numbers about chat replies, your answers to How was this "
                "reply?, and everything learned from them? The model's settings go back to "
                "how they are written for each task. Nothing in your projects is changed.")

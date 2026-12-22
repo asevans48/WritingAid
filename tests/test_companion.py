@@ -8,6 +8,7 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from src.ai import companion as cp
+from src.ui import panel_tabs  # noqa: E402
 from src.ai import story_memory as sm
 from src.data import companion_state as cs
 from src.models.project import (Chapter, ChapterTodo, Character, StoryEvent, StoryPromise,
@@ -288,7 +289,7 @@ def test_finished_paragraph_gets_notes_and_beat_can_be_marked(app, project):
     wait_tasks(app)
     kinds = sorted(n.kind for n in ed.companion.panel.notes)
     assert kinds == ["beat", "pov"]
-    assert ed.right_panel.tabText(ed.right_panel.indexOf(ed.companion.panel)) == "Companion (2)"
+    assert ed.right_panel.tabText(ed.right_panel.indexOf(ed.feedback_widget)) == "Feedback (2)"   # E.4
     beat_row = next(i for i, n in enumerate(ed.companion.panel.notes) if n.kind == "beat")
     ed.companion.panel.notes_list.setCurrentRow(beat_row)
     ed.companion.panel._act_on_note()
@@ -448,7 +449,7 @@ def test_side_panel_can_always_be_closed_and_reopened():
     banner = ce.companion_banner
     assert isinstance(banner.close_btn, QToolButton) and banner.close_btn.text() == "✕"
     banner.details_btn.click()                       # Details opens the Companion tab
-    assert ce.side_panel_open() and ce.right_panel.currentWidget() is ce.companion.panel
+    assert ce.side_panel_open() and panel_tabs.in_front(ce, ce.companion.panel)
     assert banner.details_btn.text() == "Hide details" and ce.toggle_planner_btn.isChecked()
     assert ce.right_panel.cornerWidget() is ce.close_panel_btn
     ce.close_panel_btn.click()                       # ✕ on the panel closes it
@@ -475,6 +476,8 @@ def test_sections_open_close_and_remember(app, project):
     ed = chapter_editor(app, project, FIX_TEXT)
     panel = ed.companion.panel
     assert "Night Run" in panel.chapter_label.text() and "Chapter 3" in panel.chapter_label.text()
+    assert not panel.sections["notes"].is_open()             # E.4b: shut until it has a note
+    panel.set_notes([cp.Note("pov", "A slip", 0, "rowed")])
     assert panel.sections["notes"].is_open()
     assert not panel.sections["memory"].is_open()            # whole-book sections start closed
     panel.sections["notes"].header.click()

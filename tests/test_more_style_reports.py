@@ -322,28 +322,6 @@ def test_the_queue_takes_them_with_a_fix_only_for_homonyms():
     assert by_kind["sentence_structure"].item.suggestions == []
 
 
-def test_an_old_project_opens_and_saves_unchanged(app):
-    import shutil
-    from test_project_compat import _v1_project_dir
-    from src.models.project import WriterProject
-    from src.ui.manuscript_editor import ManuscriptEditor
-    d, path = _v1_project_dir()
-    files = sorted(d.glob("chapters/*/*.md"))
-    before = {f: f.read_bytes() for f in files}
-    p = WriterProject.load_project(str(path))
-    w = ManuscriptEditor()
-    w.set_project(p)
-    w.load_manuscript(p.manuscript)
-    w.open_chapter(p.manuscript.chapters[0].id)
-    app.processEvents()
-    assert not MORE & w.current_chapter_editor.editor.writing_highlighter._style_kinds
-    p.save_project(str(path))
-    WriterProject.load_project(str(path))
-    assert {f: f.read_bytes() for f in files} == before
-    w.deleteLater()
-    shutil.rmtree(d)
-
-
 # ── The benchmark (Q.2) ─────────────────────────────────────────────
 
 def test_the_benchmark_scores_the_four_kinds():

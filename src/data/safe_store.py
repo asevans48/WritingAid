@@ -128,6 +128,12 @@ def save(path: PathLike, data: Any, *, indent: Optional[int] = 1) -> bool:
         return False
 
 
+def is_blocked(path: PathLike) -> bool:
+    """Whether ``path`` is an unreadable file that could not be set aside
+    (``save`` will not write over it; SP.3: nor is a copy of it kept)."""
+    return bool(_blocked) and _key(Path(path)) in _blocked
+
+
 # ── Telling the writer ─────────────────────────────────────────────────
 
 def set_notifier(fn: Optional[Callable[[str], None]]) -> None:

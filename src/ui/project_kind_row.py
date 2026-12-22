@@ -83,6 +83,7 @@ class KindRow(QWidget):
         self.about.setStyleSheet(f"color: {T['note-text']};")
         self.about.setProperty("kind_words_skip", True)
         lay.addWidget(self.about)
+        from src.ui import citation_ui; citation_ui.attach_style(self)   # Z.13: a paper's style
         self.notice = QLabel()
         self.notice.setWordWrap(True)
         self.notice.setTextFormat(Qt.TextFormat.RichText)
@@ -165,6 +166,7 @@ class KindRow(QWidget):
             with pk.as_manuscript(self.project, pk.PROJECT):   # G.1: the row is the project's
                 self._fill_project()
             self._fill_words()                   # the open manuscript's words
+            from src.ui import citation_ui; citation_ui.load_style(self)   # Z.13
         finally:
             self._filling = False
 

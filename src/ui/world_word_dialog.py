@@ -155,35 +155,8 @@ class _ThesaurusPipelineWorker(QThread):
         GPU memory by avoiding multiple model loads.
         """
         auto_detect = char_name is None
-        system_prompt = (
-            "You are a creative writing assistant specializing in character-voice-aware "
-            "and worldbuilding-aware word choice.\n\n"
-            "Rules:\n"
-        )
-
-        if auto_detect:
-            system_prompt += (
-                "- FIRST: Read the passage and identify who is speaking or whose "
-                "perspective the bracketed text belongs to. State the name and "
-                "your evidence in one line: SPEAKER: name — reason\n"
-                "- The speaker may be a MINOR character not in the known characters list\n"
-                "- Do NOT default to a major character unless the passage proves it\n"
-                "- Then infer that character's vocabulary, education, and emotional state "
-                "from how they speak/act in the passage\n"
-            )
-
-        system_prompt += (
-            "- Suggest 5-8 replacement options, numbered\n"
-            "- Each suggestion: a single word or short phrase (1-4 words)\n"
-            "- Format: NUMBER. SUGGESTION \u2014 BRIEF EXPLANATION\n"
-            "- Suggestions MUST fit the character's vocabulary, education level, "
-            "emotional state, and social class\n"
-            "- Pay close attention to the FULL surrounding text — understand what is "
-            "happening emotionally in the scene (e.g. a character shifting from hostile "
-            "to friendly, or building tension)\n"
-            "- Draw from the world's cultures and languages where relevant\n"
-            "- Range from subtle/grounded to creative/inventive"
-        )
+        from src.ai import rewording_kind as rk   # S.21: the head and rules moved there, word
+        system_prompt = rk.world_word_head(auto_detect, self.llm)   # for word; from the bank
 
         if not auto_detect and voice_profile and char_name != "Narrator":
             system_prompt += (
@@ -262,6 +235,7 @@ class _ThesaurusPipelineWorker(QThread):
             "the emotional beat of the scene, and this world."
         )
 
+        system_prompt = rk.rules(system_prompt, rk.LINES, self.llm)   # S.21: the house rules
         from src.ai import chat_parts   # X.11: the reply by its 5-8 items, 1,500 when it fits
         response = self.llm.generate_text(
             prompt="\n\n".join(prompt_parts),

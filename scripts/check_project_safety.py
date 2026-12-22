@@ -302,7 +302,7 @@ def check(project_file: Path, screens: bool = False) -> bool:
 SIDE_FILES = (
     ("kind", "kind.json (kind, pace, targets, series, people, events, videos, "
              "manuscript kinds, adapted from, the voice's speaker, transcripts, "
-             "the series' book order)"),
+             "the series' book order, part forms and lengths)"),
     ("sources", "sources.json (the sources list, F.7)"),
     ("submission", "submission.json (packages, standfirst, byline, date)"),
     ("final_sweep", "final_sweep.json (the final sweep's record, 9.1)"),
@@ -316,6 +316,8 @@ SIDE_FILES = (
     ("found", "found.json (the writer's marks on what the search found, X.5)"),
     ("plots", "plots.json (each subproject's own plot, J.5)"),
     ("studios", "studios.json (each subproject's own Studio: which cards, its look; B.1)"),
+    ("changes", "changes.json (the points of change the writer marked, PC.5)"),
+    ("interviews", "interviews.json (interviews brought in for sources, private; Z.9)"),
 )
 
 
@@ -356,6 +358,12 @@ def _side_loader(name: str):
     if name == "studios":                                    # B.1
         from src.data import studio_store
         return studio_store.load
+    if name == "changes":                                    # PC.5
+        from src.data import change_store
+        return change_store.load
+    if name == "interviews":                                 # Z.9
+        from src.data import interviews
+        return interviews.load
     from src.data import readiness_state
     return readiness_state.load
 
@@ -369,6 +377,12 @@ def _side_summary(name: str, data: Dict[str, Any]) -> str:
     if name == "plots":                                      # J.5: counts only
         from src.data import plot_store
         return plot_store.summary(data)
+    if name == "changes":                                    # PC.5: counts only
+        from src.data import change_store
+        return change_store.summary(data)
+    if name == "interviews":                                 # Z.9: counts only, private
+        from src.data import interviews
+        return interviews.summary(data)
     if name == "studios":                                    # B.1: counts only
         from src.data import studio_links, studio_store
         out = [studio_store.summary(data), studio_links.summary(data)]   # B.8's links (B.11)
@@ -753,7 +767,7 @@ def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
             problems.append(f"{about.split(' ')[0]} is not a JSON object")
             continue
         try:
-            newer = int(raw.get("format_version", raw.get("version", 1) if name in ("subprojects", "plots", "studios")
+            newer = int(raw.get("format_version", raw.get("version", 1) if name in ("subprojects", "plots", "studios", "changes")
                                 else 1)) > 1
         except (TypeError, ValueError):
             newer = True
@@ -849,6 +863,14 @@ def check_side_files(project, at_copy: Dict[str, Tuple[int, str]],
     line = _emotion_line(project)                            # C.3: the Emotion report's tick
     if line:
         lines.append(line)
+    try:                                                     # Z.1: each part's form and length
+        from src.data import part_forms, runtime
+        line, bad = part_forms.check(runtime.load(project))
+    except Exception:
+        line, bad = "", []
+    if line:
+        lines.append(line)
+    problems += bad
     kind = pk.stored_kind(project)
     if kind:
         lines.insert(0, f"kind: {pk.label(kind) if kind in pk.KINDS else kind + ' (from a newer app)'}"

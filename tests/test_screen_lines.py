@@ -317,8 +317,10 @@ def test_the_main_window_has_both_lines_and_the_names_follow_a_switch(app, main_
     win.current_project = p = WriterProject.load_project(str(path))
     win._load_project_into_ui()
     app.processEvents()
-    assert lines.project_name.text() == p.name and lines.project_name.isVisibleTo(win)
-    assert lines.sub_name.isVisibleTo(win)                     # a project of three
+    assert lines.project_name.text() == p.name
+    # E.2b: both lines are built, follow as ever, and are not drawn.
+    assert not lines.drawn and not lines.row.isVisibleTo(win)
+    assert not win.tab_widget.tabBar().isVisibleTo(win) and not lines.sub_name.isVisibleTo(win)
     sp = p.subprojects[0]
     win.manuscript_editor.switch_subproject(sp.id)
     app.processEvents()

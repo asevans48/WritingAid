@@ -147,8 +147,8 @@ class ConfiguredImageBackend(ImageBackend):
                 success=False,
                 output_path=request.output_path,
                 sidecar_path=sidecar,
-                error=(
-                    "Agent returned no image. Check the log for "
+                error=(getattr(agent, "last_refusal", "")   # PC.11b: why nothing was sent
+                       or "Agent returned no image. Check the log for "
                     "provider-specific errors (missing API key, "
                     "weights not downloaded, etc.)."))
         out = Path(result_path)

@@ -27,6 +27,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout
 from src.data import people_timeline as pt
 from src.models import project_kind as pk
 from src.ui.ui_kit import PALETTE
+from src.ui.kind_words import kids
 
 ORDER_KEY = "timeline/order"
 BY_DATE, BY_ACT = "date", "act"
@@ -109,7 +110,8 @@ def decorate(card: Any, project: Any, event: Any, warnings: Dict[str, List[Dict[
         parts.append(pk.say(project, "Told in: ")
                      + ", ".join(pt.chapter_label(project, c) for c in stored["chapters"]))
     if stored["sources"]:
-        parts.append("Sources: " + ", ".join(pt.source_label(project, s)
+        from src.ui import source_words                # Z.11b: a paper's word
+        parts.append(source_words.say(project, "Sources: ") + ", ".join(pt.source_label(project, s)
                                              for s in stored["sources"]))
     if parts:
         line = _small(" · ".join(parts))
@@ -184,6 +186,6 @@ def _hide_moves(card: Any) -> None:
     """↑ ↓ reorder within an act: in date order the date decides, so they
     are hidden here (By act still has them)."""
     from PyQt6.QtWidgets import QPushButton
-    for b in card.findChildren(QPushButton):
+    for b in kids(card, QPushButton):
         if b.text() in ("↑", "↓"):
             b.setVisible(False)

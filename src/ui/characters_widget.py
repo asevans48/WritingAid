@@ -88,7 +88,8 @@ class ImageGenerationWorker(QThread):
                 self.progress.emit("Image generated successfully!")
                 self.finished.emit(result_path)
             else:
-                self.error.emit("Image generation failed - no output file created")
+                self.error.emit(getattr(agent, "last_refusal", "")   # PC.11b: why nothing was sent
+                                or "Image generation failed - no output file created")
 
         except Exception as e:
             self.error.emit(f"Image generation error: {str(e)}")
@@ -416,6 +417,7 @@ class CharacterWidget(QWidget):
 
         arc_group.setLayout(arc_layout)
         layout.addWidget(arc_group)
+        from src.ui import over_the_story; over_the_story.install_character(self, layout)   # PC.12: only with content
 
         # P.8: chapters present, speech share and consistency (closed by default)
         from src.ui import character_book_section
@@ -604,7 +606,13 @@ class CharacterWidget(QWidget):
     def _load_character_fields(self):
         """Populate all fields from the character model (no signal management)."""
         self.name_edit.setText(self.character.name)
-        self.type_combo.setCurrentText(self.character.character_type.capitalize())
+        # Round 294: a type the box does not list (or none) is shown as it is
+        # and kept, never turned into the first item when the page saves.
+        kind = self.character.character_type or ""
+        shown = kind.capitalize()
+        if shown and self.type_combo.findText(shown) < 0:
+            self.type_combo.addItem(shown)
+        self.type_combo.setCurrentIndex(self.type_combo.findText(shown) if shown else -1)
         self.physical_desc_edit.setPlainText(self.character.physical_description)
         self.personality_edit.setPlainText(self.character.personality)
         self.backstory_edit.setPlainText(self.character.backstory)
@@ -843,8 +851,11 @@ class CharacterWidget(QWidget):
     def save_to_model(self):
         """Save widget data to character model."""
         try:
+            before = self.character.model_dump(exclude={"updated_at"})
             self.character.name = self.name_edit.text()
-            self.character.character_type = self.type_combo.currentText().lower()
+            chosen = self.type_combo.currentText().lower()
+            if chosen != (self.character.character_type or "").lower():
+                self.character.character_type = chosen   # else kept as written
             self.character.physical_description = self.physical_desc_edit.toPlainText()
             self.character.personality = self.personality_edit.toPlainText()
             self.character.backstory = self.backstory_edit.toPlainText()
@@ -875,7 +886,8 @@ class CharacterWidget(QWidget):
             self.character.defining_relationship = self.defining_relationship_edit.text().strip()
             self.character.quirks = self.quirks_edit.text().strip()
 
-            self.character.updated_at = datetime.now()
+            if self.character.model_dump(exclude={"updated_at"}) != before:
+                self.character.updated_at = datetime.now()   # round 294: only when changed
         except RuntimeError:
             # Widget has been deleted — character model retains last saved state
             pass

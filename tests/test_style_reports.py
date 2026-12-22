@@ -287,7 +287,9 @@ def test_an_old_project_opens_and_saves_unchanged(app):
     w.load_manuscript(p.manuscript)
     w.open_chapter(p.manuscript.chapters[0].id)
     app.processEvents()
-    assert not NEW & w.current_chapter_editor.editor.writing_highlighter._style_kinds
+    from src.utils.style_reports_more import MORE_KINDS            # P.2b's four too
+    assert not (NEW | set(MORE_KINDS)) & (
+        w.current_chapter_editor.editor.writing_highlighter._style_kinds)
     p.save_project(str(path))
     WriterProject.load_project(str(path))
     assert {f: f.read_bytes() for f in files} == before

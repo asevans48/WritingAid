@@ -4,12 +4,15 @@ The chapter list and the row of manuscript tabs above it ("📖 Main
 Manuscript", one tab per novella, and **Novellas ▾**) become one tree,
 always shown, even with no novellas::
 
+    Teller County                       the project (E.13, ``project_root``)
     ▾ 📖 Main Manuscript        12
         1. The Storm
         2. The Pier
     ▸ 📘 The Fall                5
       ＋ New novella…
 
+* **The project's row is the only root** (E.13). Every other row is under
+  it: ask ``rows()`` or ``home()``, not the tree's top level.
 * **The open manuscript is expanded**, the others collapsed (open one to
   look without switching). Clicking a manuscript row opens it, as its tab
   did; clicking a chapter under another manuscript switches to it and opens
@@ -32,6 +35,9 @@ always shown, even with no novellas::
   its chapters, it moves there (``src/data/chapter_move.py`` does the move;
   nothing is overwritten or lost). Several selected chapters move at once.
   Manuscript rows do not move.
+* **The open subproject's screens** (Plot, Revise, Publish, Studio) are rows
+  under it, above its parts, in the main window (E.2b, ``screen_rows``):
+  their ``KIND`` is "screen" and they are no part.
 * **After a move** the status bar says "Moved “The Storm” to The Fall" with
   an **Undo** button beside it, and the chapter is opened where it now is.
   A move that fails part-way is put back and says so in a box.
@@ -100,6 +106,7 @@ CHAPTER = Qt.ItemDataRole.UserRole + 2
 MS, CH, NEW = "manuscript", "chapter", "new"
 
 from src.ui import subproject_words as _sw   # J.2: the words for a subproject, in one place
+from src.ui.soon import soon
 NEW_NOVELLA = _sw.NEW                    # J.1: was "＋ New novella…"
 MOVE_TO = "Move to"
 MOVE_TO_NEW = _sw.MOVE_TO_NEW           # J.2: was "＋ A new novella…"
@@ -164,6 +171,9 @@ def add_move_menu(manuscript_editor: Any, menu: QMenu) -> None:
             from src.ui import adapted_from_ui; adapted_from_ui.add_to_chapter_menu(tree, menu)  # G.2
             from src.ui import adaptation_ui; adaptation_ui.add_to_chapter_menu(tree, menu)  # G.14
             from src.ui import transcript_ui; transcript_ui.add_to_chapter_menu(tree, menu)  # G.8
+            from src.ui import part_form_ui; part_form_ui.add_to_chapter_menu(tree, menu)  # Z.2: Form ▸
+            from src.ui import prose_levels; prose_levels.add_to_chapter_menu(tree, menu)  # PC.3
+            from src.ui import change_points_ui; change_points_ui.add_to_chapter_menu(tree, menu)  # PC.6
         from src.ui import beside_window; beside_window.add_to_chapter_menu(manuscript_editor, menu)  # J.9: Show beside
     except Exception as e:                       # the menu still opens
         print(f"[manuscript tree] no Move to: {e}")
@@ -410,6 +420,7 @@ class ManuscriptTree(QTreeWidget):
         self.setEditTriggers(QAbstractItemView.EditTrigger.DoubleClicked
                              | QAbstractItemView.EditTrigger.EditKeyPressed)
         self.setItemDelegateForColumn(0, _TitleDelegate(self))
+        from src.ui import long_names; long_names.follow_width(self)   # E.13: a long name, two lines
         self._undo_fn = self.undo_last           # what the status bar's Undo does
         self._last_rename = None                 # (chapter, old title, new title)
         self._rebuild_after_edit = False
@@ -487,7 +498,12 @@ class ManuscriptTree(QTreeWidget):
         self.blockSignals(True)
         try:
             self.clear()
+            from src.ui import project_root      # E.13: the project's row, over all the rest
+            from src.ui import part_form_ui      # Z.2: a part's form in its tooltip
+            no_row = project_root.stands_for_first(project) and not (active is None and self._list_rows())
+            self.setRootIsDecorated(project is None)
             if project is not None:
+                project_root.build(self, project, no_row and active is None)
                 manuscripts = project.iter_manuscripts()
             elif me.manuscript is not None:
                 manuscripts = [(None, me.manuscript)]
@@ -498,7 +514,12 @@ class ManuscriptTree(QTreeWidget):
             videos = _video_marks(project)       # F.10: ▶ on a chapter with a video
             from src.ui import adapted_from_ui       # G.2: Adapted from / as, and the note
             adapted = adapted_from_ui.tree_notes(project)
+            home = self.home()
             for scope, ms in manuscripts:
+                if scope is None and no_row:
+                    if active is None:           # E.13: empty, so the project's row stands for it
+                        current = project_root.of(self)
+                    continue
                 with _own_words(project, scope):   # G.1: each manuscript's own kind
                     is_active = scope == active
                     if scope is None:
@@ -525,9 +546,11 @@ class ManuscriptTree(QTreeWidget):
                     tip += runtime.tree_part(project, ms.chapters)
                     from src.ui import manuscript_kind_ui     # G.1: "Podcast: its own kind"
                     tip += manuscript_kind_ui.row_note(project, scope)
+                    tip += f"\n\n{sp.name}" if sp is not None else ""   # whole: the row may cut it
                     if sp is not None and sp.description:
                         tip += f"\n\n{sp.description}"
                     tip += _say("\n\nClick to open · right-click for more", project)
+                    from src.ui import studio_first; tip += studio_first.tip(project, scope)   # E.13
                     for col in (0, 1):
                         top.setToolTip(col, tip)
                     f = top.font(0)
@@ -544,7 +567,8 @@ class ManuscriptTree(QTreeWidget):
                         child.setToolTip(0, f"{text}{runtime.chapter_part(project, ms.chapters, cid)}"
                                             "\n\nClick to open · double-click or F2 to "
                                             "rename · drag to move · right-click for more"
-                                            + adapted.get(cid, ""))
+                                            + adapted.get(cid, "")
+                                            + part_form_ui.row_note(project, scope, cid))   # Z.2
                         if n_videos:
                             tip_v = (f"▶ {n_videos} video{'s' if n_videos != 1 else ''} in the "
                                      "Studio · right-click ▸ ▶ Video to open")
@@ -553,7 +577,7 @@ class ManuscriptTree(QTreeWidget):
                         top.addChild(child)
                         if is_active and cid == open_id:
                             current = child
-                    self.addTopLevelItem(top)
+                    home.addChild(top)
                     top.setExpanded(is_active or scope in self._expanded)
                     if is_active and current is None:
                         current = top
@@ -570,9 +594,12 @@ class ManuscriptTree(QTreeWidget):
                                        "its own chapters; worldbuilding, characters and plot "
                                        "planning are shared.\nDrop chapters here to move them "
                                        "into a new novella.", project))
-                self.addTopLevelItem(new)
+                home.addChild(new)
+            from src.ui import screen_rows; screen_rows.into(self)   # E.2b: the open subproject's screens
             if current is not None:
                 self.setCurrentItem(current)
+            screen_rows.mark(self)
+            from src.ui import quiet; quiet.hint(self.me)    # E.9: in the kind's words
         finally:
             self.blockSignals(False)
             self._building = False
@@ -594,12 +621,24 @@ class ManuscriptTree(QTreeWidget):
         self.blockSignals(True)
         self.setCurrentItem(item)
         self.blockSignals(False)
+        from src.ui import screen_rows; screen_rows.mark(self)   # E.2b
 
     # ── finding rows ──
 
+    def home(self) -> QTreeWidgetItem:
+        """What the subprojects' rows are under: the project's row (E.13), or
+        the tree itself with no project open."""
+        from src.ui import project_root
+        return project_root.of(self) or self.invisibleRootItem()
+
+    def rows(self) -> List[QTreeWidgetItem]:
+        """The rows under the project: its screens, its subprojects, its
+        groups' headings and ＋ New subproject…, in their order."""
+        home = self.home()
+        return [home.child(i) for i in range(home.childCount())]
+
     def manuscript_item(self, scope: Optional[str]) -> Optional[QTreeWidgetItem]:
-        for i in range(self.topLevelItemCount()):
-            it = self.topLevelItem(i)
+        for it in self.rows():
             if it.data(0, KIND) == MS and (it.data(0, SCOPE) or None) == (scope or None):
                 return it
         return None
@@ -614,10 +653,7 @@ class ManuscriptTree(QTreeWidget):
         return None
 
     def new_novella_item(self) -> Optional[QTreeWidgetItem]:
-        for i in range(self.topLevelItemCount()):
-            if self.topLevelItem(i).data(0, KIND) == NEW:
-                return self.topLevelItem(i)
-        return None
+        return next((it for it in self.rows() if it.data(0, KIND) == NEW), None)
 
     @staticmethod
     def where(item: QTreeWidgetItem) -> Tuple[str, Optional[str], Optional[str]]:
@@ -634,6 +670,10 @@ class ManuscriptTree(QTreeWidget):
     def _expanded_changed(self, item, expanded: bool) -> None:
         if not self._building and item.data(0, KIND) == "group":   # J.4: a heading folded
             from src.ui import subproject_groups_ui; subproject_groups_ui.folded(self, item, expanded)
+        if item.data(0, KIND) == "project" and not expanded:       # E.13: always open
+            item.setExpanded(True)
+        if not self._building and item.data(0, KIND) == "screen":  # E.13: World's two, folded
+            self._screen_rows.folded(item, expanded)
         if self._building or item.data(0, KIND) != MS:
             return
         scope = item.data(0, SCOPE) or None
@@ -655,11 +695,22 @@ class ManuscriptTree(QTreeWidget):
     def activate(self, item: QTreeWidgetItem) -> None:
         """Open what the row is: a manuscript, a chapter, or a new novella."""
         try:
+            from src.ui import screen_rows       # E.2b: a part, or the open subproject, is Write
             kind, scope, cid = self.where(item)
             if kind == MS:
+                was_open = scope == self._active()
+                from src.ui import studio_first      # E.13: a video series with nothing written
+                empty = studio_first.wanted(self._project(), scope)
                 self.open_manuscript(scope)
+                if not studio_first.clicked(self, scope, was_open, empty):
+                    screen_rows.opened(self, was_open)
             elif kind == CH:
                 self.open_chapter(scope, cid)
+                screen_rows.opened(self, True)
+            elif kind == screen_rows.SCREEN:
+                self._screen_rows.open_item(item)
+            elif kind == "project":              # E.13: what a click on the card does
+                from src.ui import project_root; project_root.opened(self)
             elif kind == NEW:
                 self.me._create_subproject()
             elif kind == "group":                # J.4: a heading folds
@@ -707,6 +758,10 @@ class ManuscriptTree(QTreeWidget):
                     actions[chosen]()
             elif kind == CH:
                 self.chapter_menu(scope, cid, global_pos)
+            elif kind == "screen":               # E.2b: the menu its tab has
+                self._screen_rows.menu_exec(item, global_pos)
+            elif kind == "project":              # E.13: the card's menu
+                from src.ui import project_root; project_root.menu_exec(self, global_pos)
             elif kind == NEW:
                 self.me._create_subproject()
             elif kind == "group":                # J.4: a heading's own menu
@@ -752,6 +807,7 @@ class ManuscriptTree(QTreeWidget):
         from src.ui.video_studio import chapter_video_ui   # S.1: ▶ Add a video… / ▶ Video ▸
         chapter_video_ui.add_to_manuscript_menu(self, menu, scope)
         from src.ui import book_order_ui; book_order_ui.add_to_manuscript_menu(self, menu, scope, actions)  # G.16
+        from src.ui import paper_sets; paper_sets.add_to_manuscript_menu(self, menu, scope, actions)  # Z.11b
         if scope is None and project.get_main_manuscript().chapters:
             a = menu.addAction(_say(_sw.TURN_MAIN, project))
             actions[a] = me._turn_main_into_novella
@@ -928,7 +984,7 @@ class ManuscriptTree(QTreeWidget):
             pass
         scope, cid = target
         act.triggered.connect(
-            lambda _=False: QTimer.singleShot(0, lambda: self.edit_title(scope, cid)))
+            lambda _=False: soon(lambda: self.edit_title(scope, cid), self))
 
     def closeEditor(self, editor, hint) -> None:   # noqa: N802 — Qt's name
         super().closeEditor(editor, hint)
@@ -953,7 +1009,7 @@ class ManuscriptTree(QTreeWidget):
             event.setDropAction(Qt.DropAction.CopyAction)
             event.accept()
             if target is not None and dragged:
-                QTimer.singleShot(0, lambda: self.handle_drop(dragged, *target))
+                soon(lambda: self.handle_drop(dragged, *target), self)
         except Exception as e:
             print(f"[manuscript tree] drop failed: {e}")
             event.ignore()
@@ -967,18 +1023,26 @@ class ManuscriptTree(QTreeWidget):
         kind, scope, cid = self.where(item)
         if kind == "group":                      # J.4: a heading holds no chapters
             return None
+        from src.ui import screen_rows           # E.2b: a screen's row holds no chapters
+        if kind == screen_rows.SCREEN:
+            return screen_rows.drop_between(self, item, indicator == P.BelowItem)
+        if kind == "project":                    # E.13: it stands for the empty first manuscript
+            from src.ui import project_root
+            return ("into", None, None) if indicator == P.OnItem and \
+                project_root.stands_for_first(self._project()) else None
         if kind == NEW:
             return ("new", None, None) if indicator == P.OnItem else None
         if kind == MS:
             if indicator == P.AboveItem:
-                i = self.indexOfTopLevelItem(item)
-                prev = self.topLevelItem(i - 1) if i > 0 else None
-                return ("into", self.where(prev)[1], None) if prev is not None else None
+                rows, home = self.rows(), self.home()    # the subproject's row above it, if it is one
+                above = [r for r in rows[:home.indexOfChild(item)] if not r.isHidden()]
+                return ("into", self.where(above[-1])[1], None) \
+                    if above and above[-1].data(0, KIND) == MS else None
             if indicator == P.BelowItem and item.isExpanded() and item.childCount():
                 return ("into", scope, 0)
             return ("into", scope, None)
         parent = item.parent()
-        row = parent.indexOfChild(item) if parent is not None else 0
+        row = parent.indexOfChild(item) - screen_rows.parts_before(parent) if parent is not None else 0
         return ("into", scope, row if indicator == P.AboveItem else row + 1)
 
     def handle_drop(self, chapters: List[Tuple[Optional[str], str]], how: str,
@@ -1346,9 +1410,15 @@ class _TitleDelegate(QStyledItemDelegate):
         self.tree = tree
 
     def paint(self, painter, option, index) -> None:
-        from src.ui import project_title         # J.1: the kind chip, the open subproject's row
+        from src.ui import project_title, screen_rows   # J.1: the kind chip, the open subproject's row
+        if screen_rows.paint(self, painter, option, index):   # E.2b: a screen's row
+            return
         if not project_title.paint_row(self, painter, option, index):
             super().paint(painter, option, index)
+
+    def sizeHint(self, option, index):           # noqa: N802 — Qt's name
+        from src.ui import long_names            # E.13: a subproject's long name has two lines
+        return long_names.size_hint(self, option, index, super().sizeHint(option, index))
 
     def createEditor(self, parent, option, index):   # noqa: N802 — Qt's name
         if index.data(KIND) == "group":          # J.4: a heading's name, in place
@@ -1374,8 +1444,7 @@ class _TitleDelegate(QStyledItemDelegate):
             from src.ui import subproject_groups_ui
             gid = index.data(subproject_groups_ui.GROUP_ID)
             text = editor.text()
-            from PyQt6.QtCore import QTimer
-            QTimer.singleShot(0, lambda: subproject_groups_ui.rename(self.tree, gid, text))
+            soon(lambda: subproject_groups_ui.rename(self.tree, gid, text), self.tree)
             return
         try:
             self.tree.rename_chapter(index.data(SCOPE) or None, index.data(CHAPTER),

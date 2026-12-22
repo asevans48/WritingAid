@@ -29,6 +29,7 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from src.ui import studio_words as words
+from src.ui.kind_words import kids
 
 BUTTON_NAME = "studioBringIn"
 ENTRY_NAME = "studioBringInEntry"
@@ -80,7 +81,7 @@ def _row_of(sw: Any) -> Any:
     if more is None:
         return None
     from PyQt6.QtWidgets import QLayout
-    for lay in sw.findChildren(QLayout):
+    for lay in kids(sw, QLayout):
         try:
             if lay.indexOf(more) >= 0:
                 return lay

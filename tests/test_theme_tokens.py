@@ -322,6 +322,31 @@ def test_view_theme_offers_nocturne_and_light_and_writes_only_the_setting(app, s
     assert theme.active_name() == "light"                         # the running app is unchanged
 
 
+def test_a_chosen_theme_says_it_is_waiting_until_it_is_dismissed(app, stored):
+    """E.13: the writer clicked Nocturne and saw nothing happen."""
+    from PyQt6.QtWidgets import QMainWindow
+    from src.ui import theme
+    from src.ui.theme_menu import CHANGES_NEXT_TIME, add_theme_menu
+    win = QMainWindow()
+    acts = add_theme_menu(win.menuBar().addMenu("View"), win).theme_actions
+    now = theme.active_name()
+    other = "nocturne" if now == "light" else "light"
+    acts[now].trigger()
+    acts[other].trigger()
+    line = win._theme_waiting
+    assert not line.isHidden() and line.label.text() == f"{other.capitalize()} is chosen. {CHANGES_NEXT_TIME}"
+    win.statusBar().showMessage("Saved", 1)                        # another message does not end it
+    win.statusBar().clearMessage()
+    assert not line.isHidden()
+    acts[now].trigger()                                            # the theme in use: nothing waits
+    assert line.isHidden()
+    acts[other].trigger()
+    assert not line.isHidden()
+    line.ok.click()
+    assert line.isHidden() and theme.choice() == other
+    win.deleteLater()
+
+
 # ── The palette for widgets with no style sheet ──────────────────────────
 
 def test_apply_palette_changes_nothing_in_light(app):

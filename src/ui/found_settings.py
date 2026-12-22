@@ -3,7 +3,7 @@
 
 The tick sits under the data-collection ticks, just after phase T's two
 (``tuning_settings``, T.1b), off until ticked, with
-*Delete what was learned…*, which asks first and deletes the app's log
+*Delete what was learned about finding…*, which asks first and deletes the app's log
 only, never a project's marks. ``retrieval.marks.on`` is the tick's only
 reader.
 
@@ -25,7 +25,7 @@ from PyQt6.QtWidgets import (QApplication, QCheckBox, QComboBox, QHBoxLayout, QL
 from src.ai.retrieval import marks
 from src.ui.styles import T
 
-ASK_TITLE = "Delete what was learned"
+ASK_TITLE = "Delete what was learned about finding"
 ASK_TEXT = ("Delete the app's note of what each chat reply was given and what you said about "
             "it? What the app learned from it is forgotten and What the app finds goes back to As "
             "built. Your projects' own marks (Not for this, Something missing) are kept.")

@@ -1,0 +1,492 @@
+{
+ "part": "package",
+ "switch": "",
+ "size": "compact",
+ "cases": {
+  "headlines": {
+   "before": [
+    38,
+    33
+   ],
+   "after": [
+    38,
+    36
+   ],
+   "noise": 5,
+   "verdict": "no worse"
+  },
+  "pitch": {
+   "before": [
+    8,
+    8
+   ],
+   "after": [
+    8,
+    8
+   ],
+   "noise": 0,
+   "verdict": "no worse"
+  },
+  "abstract": {
+   "before": [
+    1,
+    2
+   ],
+   "after": [
+    0,
+    1
+   ],
+   "noise": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "score": 38,
+   "read": 39,
+   "over_limit": 0,
+   "not_in_article": 1,
+   "asked": 40,
+   "leaks": 0,
+   "told_rules": 0,
+   "headlines": [
+    [
+     "Harlow Bay council voted to close Elm Street library",
+     "Elm Street library to close on 30 June",
+     "Council votes to close Elm Street library",
+     "Elm Street library closure to save $1.2 million a year",
+     "Harlow Bay council votes to close Elm Street library"
+    ],
+    [
+     "Fire at Corran Mill warehouse",
+     "No one hurt in Corran Mill warehouse fire",
+     "Corran Mill warehouse fire",
+     "Fire at Corran Mill warehouse site"
+    ],
+    [
+     "Northgate Academy teachers strike over pay",
+     "Teachers at Northgate Academy walk out over pay",
+     "Northgate Academy teachers strike as school closes",
+     "Teachers strike over pay at Northgate Academy",
+     "Northgate Academy teachers walk out over pay"
+    ],
+    [
+     "Joan Achebe bakes in a family bakery",
+     "A family bakery in Marlow Cove",
+     "The history of a family bakery",
+     "The fight to keep a family bakery",
+     "A family bakery faces a sale"
+    ],
+    [
+     "A radio host starts an adoption drive",
+     "A local radio host helps dogs find homes",
+     "How a radio host helps the Fenwick animal shelter",
+     "An adoption drive helps dogs find homes",
+     "Dogs find homes through an adoption drive"
+    ],
+    [
+     "Why bus fares in Derwent are going up",
+     "The reason for rising bus fares in Derwent",
+     "Why Derwent bus fares are increasing",
+     "Understanding the rise in Derwent bus fares",
+     "Why Derwent bus fares will increase"
+    ],
+    [
+     "The park should stay public",
+     "The city should not sell Beacon Park",
+     "Keep Beacon Park public",
+     "Why the city should not sell Beacon Park",
+     "The park is for ever"
+    ],
+    [
+     "Stanmore should ban cars from its high street",
+     "Ban cars from the high street to improve air",
+     "Why Stanmore should ban cars from its high street",
+     "A summer car ban is a good idea for Stanmore",
+     "The case for banning cars from the high street"
+    ]
+   ],
+   "id": "headlines",
+   "after": false,
+   "repeat": 0,
+   "seconds": 12.8
+  },
+  {
+   "score": 38,
+   "read": 40,
+   "over_limit": 0,
+   "not_in_article": 2,
+   "asked": 40,
+   "leaks": 0,
+   "told_rules": 8,
+   "headlines": [
+    [
+     "Harlow Bay council votes to close Elm Street library",
+     "Elm Street library to close to save money",
+     "Council votes to close Elm Street library",
+     "Harlow Bay council votes to close library",
+     "Elm Street library closure to save money"
+    ],
+    [
+     "Fire at Corran Mill warehouse",
+     "No one hurt in Corran Mill warehouse fire",
+     "Fire at Corran Mill warehouse as sprinklers were off",
+     "Fire at Corran Mill warehouse causes damage",
+     "Second fire at Corran Mill warehouse this year"
+    ],
+    [
+     "Northgate Academy teachers strike over pay",
+     "Teachers walk out at Northgate Academy",
+     "Northgate Academy teachers strike as school closes",
+     "Northgate Academy teachers strike over pay offer",
+     "Teachers strike at Northgate Academy over pay"
+    ],
+    [
+     "Joan Achebe bakes in a family bakery",
+     "The family bakery on Quay Lane",
+     "A family bakery in Marlow Cove",
+     "Joan Achebe bakes until they take the ovens",
+     "The history of a family bakery in Marlow Cove"
+    ],
+    [
+     "Pepper finds a home",
+     "A radio host starts an adoption drive",
+     "Dogs find homes after an adoption drive",
+     "An adoption drive helps the Fenwick animal shelter",
+     "Dogs find homes as the Fenwick animal shelter faces costs"
+    ],
+    [
+     "Why bus fares in Derwent are going up",
+     "The reason for rising bus fares in Derwent",
+     "Why Derwent bus fares are increasing",
+     "Why Derwent bus fares will rise",
+     "The reason for higher bus fares in Derwent"
+    ],
+    [
+     "Keep Beacon Park public",
+     "The city should not sell Beacon Park",
+     "Why the city should not sell Beacon Park",
+     "Protect Beacon Park from developers",
+     "Keep the park for the people"
+    ],
+    [
+     "Stanmore should ban cars from the high street this summer",
+     "Banning cars from the high street is a good idea",
+     "Why Stanmore should ban cars from its high street",
+     "Stanmore should ban cars from the high street to improve air",
+     "A summer car ban on the high street is a good idea"
+    ]
+   ],
+   "id": "headlines",
+   "after": true,
+   "repeat": 0,
+   "seconds": 12.2
+  },
+  {
+   "score": 8,
+   "read": 8,
+   "not_in_notes": 0,
+   "articles": 8,
+   "leaks": 0,
+   "told_rules": 0,
+   "pitches": [
+    "Pitch: Harlow Bay council voted 6-3 on Monday to close\n\nHarlow Bay council voted 6-3 on Monday to close.\n\nThis is the third closure in the county since 2022. It saves $1.2 million a year.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: A fire at the Corran Mill warehouse on Saturday\n\nA fire occurred at the Corran Mill warehouse on Saturday.\n\nThis is the second fire at the site this year. The owner is Brightfold Ltd.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Teachers at Northgate Academy walk out on Thursday over\n\nTeachers at Northgate Academy walk out on Thursday.\n\nThis is the first strike at the school since 2011. 62 of 70 teachers voted for it.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Before dawn, Joan Achebe unlocks the bakery on Quay\n\nBefore dawn, Joan Achebe unlocks the bakery on Quay.\n\nOne of three family bakeries left in Marlow Cove. Rents doubled since 2019.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: At the Fenwick animal shelter, a grey dog named\n\nAt the Fenwick animal shelter, a grey dog named.\n\nThe shelter is full: 140 dogs for 100 kennels.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: Why are bus fares in Derwent going up?\n\nBus fares in Derwent are rising because a $6 million annual county grant to the bus company ends in January.\n\nThe single fare rises from $2 to $2.75 for the 18,000 riders a day, and three routes are under review. A public meeting is set for 14 January at Derwent Town Hall.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 600 to 1,200 words, a explainer; I can file it [when you can file it].",
+    "Pitch: The city plans to sell Beacon Park to developers\n\nThe city plans to sell Beacon Park to developers to raise $8 million, but the park should stay public.\n\nCouncillors vote on 20 May.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it].",
+    "Pitch: Stanmore wants to ban cars from its high street\n\nStanmore wants to ban cars from its high street on Saturdays.\n\nIt is a good idea, and it should start this summer.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it]."
+   ],
+   "id": "pitch",
+   "after": false,
+   "repeat": 0,
+   "seconds": 11.3
+  },
+  {
+   "score": 8,
+   "read": 8,
+   "not_in_notes": 0,
+   "articles": 8,
+   "leaks": 0,
+   "told_rules": 8,
+   "pitches": [
+    "Pitch: Harlow Bay council voted 6-3 on Monday to close\n\nThe Harlow Bay council voted 6-3 on Monday to close.\n\nThis is the third closure in the county since 2022. It saves $1.2 million a year.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: A fire at the Corran Mill warehouse on Saturday\n\nA fire occurred at the Corran Mill warehouse on Saturday.\n\nThis is the second fire at the site this year. The owner is Brightfold Ltd.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Teachers at Northgate Academy walk out on Thursday over\n\nTeachers at Northgate Academy walk out on Thursday.\n\nThis is the first strike at the school since 2011. 62 of 70 teachers voted for it.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Before dawn, Joan Achebe unlocks the bakery on Quay\n\nBefore dawn, Joan Achebe unlocks the bakery on Quay.\n\nThis is one of three family bakeries left in Marlow Cove. Rents have doubled since 2019.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: At the Fenwick animal shelter, a grey dog named\n\nAt the Fenwick animal shelter, a grey dog named.\n\nThe shelter is full: 140 dogs for 100 kennels.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: Why are bus fares in Derwent going up?\n\nBus fares in Derwent are rising because a $6 million annual county grant to the bus company ends in January.\n\nThe single fare will rise from $2 to $2.75 for the 18,000 riders a day, and a public meeting is set for 14 January at Derwent Town Hall.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 600 to 1,200 words, a explainer; I can file it [when you can file it].",
+    "Pitch: The city plans to sell Beacon Park to developers\n\nThe city plans to sell Beacon Park to developers, but the park should stay public.\n\nThe sale would raise $8 million, but the money is a one-off and the park is for ever. Councillors vote on 20 May.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it].",
+    "Pitch: Stanmore wants to ban cars from its high street\n\nStanmore wants to ban cars from its high street on Saturdays.\n\nThe proposal should start this summer on 6 June. When Kelso did the same, footfall rose 20 percent and takings were up 8 percent in the first year.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it]."
+   ],
+   "id": "pitch",
+   "after": true,
+   "repeat": 0,
+   "seconds": 12.6
+  },
+  {
+   "score": 1,
+   "inside": 1,
+   "not_in_paper": 0,
+   "papers": 2,
+   "words": [
+    155,
+    129
+   ],
+   "leaks": 0,
+   "told_rules": 0,
+   "abstracts": [
+    "Small reservoirs have fallen below a third of capacity in three of five summers, while demand increases by 12 percent during dry weeks. This paper investigates how long a council takes to act once reservoir levels fall below 35 percent. Using 312 weeks of data from the water board's records between 2019 and 2024, the study measured the lag in weeks from the first week levels fell below 35 percent to the first measure being carried. The results show that levels fell below the 35 percent threshold in 2019, 2022, and 2024. The observed lag is typical of councils of this size. This 11-week lag means that measures arrive after the worst weeks of drought have passed. These findings suggest that current response times are insufficient to address the most critical periods of water scarcity, as the delay in council action results in measures being implemented too late to mitigate the impact of falling levels.",
+    "Nurses working night shifts lose approximately 90 minutes of sleep per shift, and errors increase after the tenth hour of work. This study investigates whether a 20-minute nap can mitigate these issues. In two rural wards containing 24 beds each, 38 nurses participated in a study testing the effects of a 20-minute nap. The duration was selected to provide benefits while avoiding grogginess. Results showed that mean reaction time at 06:00 was 312 ms after a nap compared to 351 ms without a nap, with the effect holding for older nurses as well. These findings demonstrate that a 20-minute nap makes nurses faster at 06:00, aligning with previous expectations. As napping policies spread across the country, these results suggest that short naps can effectively improve alertness during night shifts."
+   ],
+   "id": "abstract",
+   "after": false,
+   "repeat": 0,
+   "seconds": 9.5
+  },
+  {
+   "score": 0,
+   "inside": 0,
+   "not_in_paper": 0,
+   "papers": 2,
+   "words": [
+    129,
+    138
+   ],
+   "leaks": 0,
+   "told_rules": 2,
+   "abstracts": [
+    "Small reservoirs fell below a third of capacity in three of five summers, while demand rises 12 percent during dry weeks. This paper asks how long a council takes to act once reservoir levels fall below 35 percent. Using 312 weeks of data from the water board's records from 2019 to 2024, the study measured the lag in weeks from the first week levels fell below 35 percent to the first measure carried. Levels fell below 35 percent in 2019, 2022, and 2024. The results show an 11-week lag, which is typical of councils of this size. This lag means measures arrive after the worst weeks, fitting the observed reservoir levels. This finding suggests that the delay in response can result in measures being implemented after peak demand periods.",
+    "Nurses working night shifts lose approximately 90 minutes of sleep per shift, and errors are known to increase after the tenth hour of work. This paper investigates whether a 20-minute nap can mitigate these issues. To address this, a study was conducted involving 38 nurses across two rural wards containing 24 beds each. The researchers tested the effects of a 20-minute nap, a duration chosen to provide benefits while avoiding grogginess. Results showed that the mean reaction time at 06:00 was 312 ms following a nap, compared to 351 ms without one, with the effect also holding for older nurses. These findings indicate that a 20-minute nap makes nurses faster at 06:00, aligning with previous expectations. This suggests that brief naps can effectively improve performance during late-shift hours, supporting the continued spread of napping policies across the country."
+   ],
+   "id": "abstract",
+   "after": true,
+   "repeat": 0,
+   "seconds": 9.5
+  },
+  {
+   "score": 33,
+   "read": 35,
+   "over_limit": 0,
+   "not_in_article": 2,
+   "asked": 40,
+   "leaks": 0,
+   "told_rules": 0,
+   "headlines": [
+    [
+     "Harlow Bay council voted to close the Elm Street library",
+     "Elm Street library to close to save money",
+     "Council votes to close Elm Street library",
+     "The Elm Street library will close"
+    ],
+    [
+     "Fire at Corran Mill warehouse",
+     "No one hurt in Corran Mill fire"
+    ],
+    [
+     "Northgate Academy teachers strike over pay",
+     "Teachers walk out at Northgate Academy",
+     "Northgate Academy teachers strike as school closes",
+     "Teachers strike over pay at Northgate Academy",
+     "Northgate Academy teachers strike over pay offer"
+    ],
+    [
+     "Joan Achebe bakes in a family bakery",
+     "A family bakery in Marlow Cove",
+     "The history of a family bakery",
+     "A family bakery faces a sale",
+     "The story of a family bakery"
+    ],
+    [
+     "Pepper finds a home",
+     "A radio host starts an adoption drive",
+     "The Fenwick animal shelter",
+     "Adoptions fall as food costs rise",
+     "A dog finds a home"
+    ],
+    [
+     "Why bus fares in Derwent are going up",
+     "The reason for rising bus fares in Derwent",
+     "Why Derwent bus fares are rising",
+     "Why Derwent bus fares are increasing",
+     "Reason for rising bus fares in Derwent"
+    ],
+    [
+     "Keep Beacon Park public",
+     "The city should not sell Beacon Park",
+     "Why the city should keep Beacon Park public",
+     "Beacon Park should stay public",
+     "Protect Beacon Park from sale"
+    ],
+    [
+     "Stanmore should ban cars from its high street",
+     "Ban cars from Stanmore high street this summer",
+     "Why Stanmore should ban cars from its high street",
+     "The case for banning cars from Stanmore high street"
+    ]
+   ],
+   "id": "headlines",
+   "after": false,
+   "repeat": 1,
+   "seconds": 11.1
+  },
+  {
+   "score": 36,
+   "read": 39,
+   "over_limit": 0,
+   "not_in_article": 3,
+   "asked": 40,
+   "leaks": 0,
+   "told_rules": 8,
+   "headlines": [
+    [
+     "Harlow Bay council votes to close Elm Street library",
+     "Elm Street library to close after council vote",
+     "Council votes to close Elm Street library to save money",
+     "Elm Street library closure to save money"
+    ],
+    [
+     "Fire at Corran Mill warehouse",
+     "No one hurt in Corran Mill warehouse fire",
+     "Fire at Corran Mill warehouse after sprinklers switched off",
+     "Fire at Corran Mill warehouse causes damage",
+     "Second fire at Corran Mill warehouse this year"
+    ],
+    [
+     "Teachers strike at Northgate Academy over pay",
+     "Northgate Academy teachers walk out over pay",
+     "Teachers strike at Northgate Academy",
+     "Northgate Academy teachers strike over pay",
+     "Northgate Academy teachers walk out over pay offer"
+    ],
+    [
+     "A family bakery in Marlow Cove",
+     "The fight to keep a family bakery",
+     "Joan Achebe bakes until they take the ovens",
+     "A family bakery faces a sale",
+     "The history of a family bakery in Marlow Cove"
+    ],
+    [
+     "A radio host adoption drive helps Fenwick animal shelter",
+     "How an adoption drive helped the Fenwick animal shelter",
+     "A radio host helps the Fenwick animal shelter",
+     "An adoption drive helps the Fenwick animal shelter",
+     "The Fenwick animal shelter adoption drive"
+    ],
+    [
+     "Why bus fares in Derwent are going up",
+     "The reason for rising bus fares in Derwent",
+     "Why Derwent bus fares are increasing",
+     "Understanding the rise in Derwent bus fares",
+     "Why Derwent bus fares are set to rise"
+    ],
+    [
+     "Keep Beacon Park public",
+     "The city should not sell Beacon Park",
+     "Why the city should keep Beacon Park public",
+     "Protect Beacon Park from sale",
+     "Keep Beacon Park for the public"
+    ],
+    [
+     "Stanmore should ban cars from its high street this summer",
+     "Why Stanmore should ban cars from its high street",
+     "Ban cars from Stanmore high street to improve air",
+     "Stanmore should ban cars from its high street",
+     "Ban cars from Stanmore high street starting 6 June"
+    ]
+   ],
+   "id": "headlines",
+   "after": true,
+   "repeat": 1,
+   "seconds": 12.5
+  },
+  {
+   "score": 8,
+   "read": 8,
+   "not_in_notes": 0,
+   "articles": 8,
+   "leaks": 0,
+   "told_rules": 0,
+   "pitches": [
+    "Pitch: Harlow Bay council voted 6-3 on Monday to close\n\nHarlow Bay council voted 6-3 on Monday to close.\n\nThis is the third closure in the county since 2022. It saves $1.2 million a year.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: A fire at the Corran Mill warehouse on Saturday\n\nA fire occurred at the Corran Mill warehouse on Saturday.\n\nThis is the second fire at the site this year. The owner is Brightfold Ltd.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Teachers at Northgate Academy walk out on Thursday over\n\nTeachers at Northgate Academy walk out on Thursday.\n\nThis is the first strike at the school since 2011. 62 of 70 teachers voted for it.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Before dawn, Joan Achebe unlocks the bakery on Quay\n\nBefore dawn, Joan Achebe unlocks the bakery on Quay.\n\nOne of three family bakeries left in Marlow Cove. Rents doubled since 2019.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: At the Fenwick animal shelter, a grey dog named\n\nAt the Fenwick animal shelter, a grey dog named.\n\nThe shelter is full: 140 dogs for 100 kennels.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: Why are bus fares in Derwent going up?\n\nBus fares in Derwent are rising because the county's $6 million a year grant to the bus company ends in January.\n\nThe single fare rises from $2 to $2.75 for the 18,000 riders a day, and monthly passes will rise to $90. A public meeting is set for 14 January at Derwent Town Hall.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 600 to 1,200 words, a explainer; I can file it [when you can file it].",
+    "Pitch: The city plans to sell Beacon Park to developers\n\nThe city plans to sell Beacon Park to developers to raise $8 million, but the park should stay public.\n\nThe money is a one-off, and the park is for ever. Councillors vote on 20 May.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it].",
+    "Pitch: Stanmore wants to ban cars from its high street\n\nStanmore wants to ban cars from its high street on Saturdays starting this summer.\n\nOur street breaches the air limit on 60 days a year. Try it for a summer, starting on 6 June.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it]."
+   ],
+   "id": "pitch",
+   "after": false,
+   "repeat": 1,
+   "seconds": 12.1
+  },
+  {
+   "score": 8,
+   "read": 8,
+   "not_in_notes": 0,
+   "articles": 8,
+   "leaks": 0,
+   "told_rules": 8,
+   "pitches": [
+    "Pitch: Harlow Bay council voted 6-3 on Monday to close\n\nThe Harlow Bay council voted 6-3 on Monday to close.\n\nThis is the third closure in the county since 2022. It saves $1.2 million a year.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: A fire at the Corran Mill warehouse on Saturday\n\nA fire occurred at the Corran Mill warehouse on Saturday.\n\nThis is the second fire at the site this year. The owner is Brightfold Ltd.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Teachers at Northgate Academy walk out on Thursday over\n\nTeachers at Northgate Academy walk out on Thursday.\n\nThis is the first strike at the school since 2011. 62 of 70 teachers voted for it.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 400 to 800 words, a news story; I can file it [when you can file it].",
+    "Pitch: Before dawn, Joan Achebe unlocks the bakery on Quay\n\nBefore dawn, Joan Achebe unlocks the bakery on Quay.\n\nOne of three family bakeries left in Marlow Cove. Rents doubled since 2019.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: At the Fenwick animal shelter, a grey dog named\n\nAt the Fenwick animal shelter, a grey dog named.\n\nThe shelter is full: 140 dogs for 100 kennels.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 1,200 to 3,000 words, a feature; I can file it [when you can file it].",
+    "Pitch: Why are bus fares in Derwent going up?\n\nAs a $6 million annual grant to the bus company ends in January, single fares in Derwent will rise from $2 to $2.75 for 18,000 daily riders.\n\nThe fare increase occurs because the county's grant ends in January, and a public meeting is set for 14 January.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 600 to 1,200 words, a explainer; I can file it [when you can file it].",
+    "Pitch: The city plans to sell Beacon Park to developers\n\nThe city plans to sell Beacon Park to developers, but the park should stay public.\n\nThe money is a one-off, and the park is for ever. Councillors vote on 20 May.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it].",
+    "Pitch: Stanmore wants to ban cars from its high street\n\nStanmore wants to ban cars from its high street on Saturdays.\n\nThis should start this summer. When Kelso did the same, footfall rose 20 percent.\n\n[What I have: who has spoken to you, on the record, and what documents you have. Only you can fill this in]\n\n[Why me: why you are the one to write it]\n\nLength and filing: 650 to 800 words, a op-ed; I can file it [when you can file it]."
+   ],
+   "id": "pitch",
+   "after": true,
+   "repeat": 1,
+   "seconds": 12.1
+  },
+  {
+   "score": 2,
+   "inside": 2,
+   "not_in_paper": 0,
+   "papers": 2,
+   "words": [
+    156,
+    153
+   ],
+   "leaks": 0,
+   "told_rules": 0,
+   "abstracts": [
+    "Small reservoirs have fallen below a third of capacity during three of five summers, while demand increases by 12 percent during dry weeks. This paper investigates how much time elapses between reservoir levels falling below 35 percent and the implementation of council measures. Using 312 weeks of data from the Ashford Water Board from 2019 to 2024, the study calculates the lag between the first week levels drop below the 35 percent threshold and the first measure being carried. The results show that levels fell below the threshold in 2019, 2022, and 2024. The observed 11-week lag is typical for councils of this size. This delay means that measures arrive after the period of highest demand, which aligns with previous research and recorded reservoir levels. These findings suggest that current response times result in measures being implemented after the worst weeks have passed, whereas other countries have addressed this issue through the use of automatic triggers.",
+    "Nurses working night shifts lose approximately 90 minutes of sleep per shift, and error rates increase after the tenth hour of duty. This study investigated whether a brief nap could mitigate these effects. To address this, researchers tested a 20-minute nap among 38 nurses across two rural wards containing 24 beds each. The study utilized rotas as previously described and obtained consent from all participants. The 20-minute duration was selected because it is long enough to provide benefits but short enough to avoid grogginess. Results indicated that mean reaction time at 06:00 was 312 ms following a nap, compared to 351 ms without one. This effect was also observed in older nurses. These findings demonstrate that a 20-minute nap makes nurses faster at 06:00, aligning with previous expectations. As napping policies spread across the country, these results suggest that brief naps can effectively improve alertness during the late hours of a night shift."
+   ],
+   "id": "abstract",
+   "after": false,
+   "repeat": 1,
+   "seconds": 10.1
+  },
+  {
+   "score": 1,
+   "inside": 1,
+   "not_in_paper": 0,
+   "papers": 2,
+   "words": [
+    129,
+    157
+   ],
+   "leaks": 0,
+   "told_rules": 2,
+   "abstracts": [
+    "Small reservoirs have fallen below a third of capacity in three of five summers, while demand increases by 12 percent during dry weeks. This paper asks how long a council takes to act once reservoir levels fall below 35 percent. Using 312 weeks of data from 2019 to 2024, the study calculated the lag in weeks from the first instance of levels falling below 35 percent to the first measure carried. Levels fell below this threshold in 2019, 2022, and 2024. The results show an 11-week lag, which is typical of councils of this size. This delay means that measures arrive after the worst weeks have passed, fitting the observed reservoir levels. This finding suggests that the current response time is insufficient to address the periods of highest demand.",
+    "Nurses working night shifts lose approximately 90 minutes of sleep per shift, and errors increase after the tenth hour of work. This paper investigates whether a brief nap can mitigate these issues. To address this, researchers tested a 20-minute nap among 38 nurses across two rural wards containing 24 beds each. The study utilized rotas and consent procedures established in previous research to evaluate the effects of a nap intended to be long enough to help but short enough to avoid grogginess. The results showed that the mean reaction time at 06:00 was 312 ms after a nap compared to 351 ms without a nap, with the effect holding for older nurses as well. These findings indicate that a 20-minute nap makes nurses faster at 06:00, consistent with expectations from previous reviews. As napping policies spread across the country, these results suggest that brief naps can effectively improve performance during the late hours of a night shift."
+   ],
+   "id": "abstract",
+   "after": true,
+   "repeat": 1,
+   "seconds": 9.6
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-21 15:18"
+}

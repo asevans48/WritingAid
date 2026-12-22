@@ -82,15 +82,24 @@ def add_to_card(card: Any, actions: Any, error: Any) -> None:
         if isinstance(head, QLabel):
             import html
             colour = card.COLORS.get("style", T["text-body-strong"])
-            head.setText(f"<span style='color:{colour}; font-weight:bold'>Unsourced claim</span>"
+            project = getattr(chapter_editor_of(card.editor), "project", None)
+            head.setText(f"<span style='color:{colour}; font-weight:bold'>"
+                         f"{_cite(project, 'Unsourced claim')}</span>"
                          f" · <b>{html.escape(error.word[:60])}</b>")
+        project = getattr(chapter_editor_of(card.editor), "project", None)
+        from src.ui import source_words
+        if source_words.changes(project):          # Z.11b: the card's sentence, "No reference attached…"
+            for n in range(1, card._layout.count()):
+                w = card._layout.itemAt(n).widget()
+                if isinstance(w, QLabel) and w.text():
+                    w.setText(source_words.say(project, w.text()))
         row = QHBoxLayout()
         row.setSpacing(4)
-        btn = QPushButton(LINK)
+        btn = QPushButton(_cite(project, LINK))
         btn.setObjectName("fix")
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn.setToolTip("Point the claim's words at a source (the 🔗 Source list), or add a "
-                       "new one.")
+        btn.setToolTip(_cite(project, "Point the claim's words at a source (the 🔗 Source "
+                                      "list), or add a new one."))
         btn.clicked.connect(lambda _=False: _safe(link_from_card, card))
         row.addWidget(btn)
         row.addStretch()
@@ -102,11 +111,13 @@ def add_to_card(card: Any, actions: Any, error: Any) -> None:
         for n in range(actions.count()):
             w = actions.itemAt(n).widget()
             if w is not None and w.text() == NOT_A_CLAIM:
-                w.setToolTip("Not a claim to source: stop marking these words anywhere in "
-                             "this project (the Critique's claims report lists it as answered).")
+                w.setToolTip(_cite(project, "Not a claim to source: stop marking these words "
+                                            "anywhere in this project (the Critique's claims "
+                                            "report lists it as answered)."))
             elif w is not None and w.text() == COMMON:
-                w.setToolTip("Common knowledge: no source needed. Remembered for these words "
-                             "in this project, and listed as answered in the claims report.")
+                w.setToolTip(_cite(project, "Common knowledge: no source needed. Remembered "
+                                            "for these words in this project, and listed as "
+                                            "answered in the claims report."))
         card.keep_on_card = KEEP
     except Exception as e:
         print(f"[claims] card: {e}")
@@ -221,8 +232,9 @@ def source_tip(editor: Any, global_pos: Any, viewport_pos: Any) -> bool:
         if not name:
             return False
         from PyQt6.QtWidgets import QToolTip
-        QToolTip.showText(global_pos, f"🔗 Source: {name}\nRight-click ▸ 🔗 Source to open "
-                                      "it or unlink it.", editor)
+        project = getattr(chapter_editor_of(editor), "project", None)
+        QToolTip.showText(global_pos, _cite(project, "🔗 Source: ") + name + _cite(
+            project, "\nRight-click ▸ 🔗 Source to open it or unlink it."), editor)
         return True
     except Exception as e:
         print(f"[claims] tip: {e}")
@@ -285,7 +297,21 @@ def card_link(queue: Any, entry: Any) -> str:
     item = getattr(entry, "item", None)
     if item is None or getattr(item, "kind", "") != "claim":
         return ""
-    return f" · <a href='{CARD_LINK}'>{LINK}</a>"
+    return f" · <a href='{CARD_LINK}'>{_cite(_queue_project(queue), LINK)}</a>"
+
+
+def _queue_project(queue: Any) -> Any:
+    return getattr(getattr(getattr(queue, "cc", None), "ce", None), "project", None)
+
+
+def _cite(project: Any, text: str) -> str:
+    """Z.11b: "source" in the kind's word ("Uncited claim", "Add a citation…"
+    for a paper); every other kind's text unchanged."""
+    try:
+        from src.ui import source_words
+        return source_words.say(project, text)
+    except Exception:
+        return text
 
 
 def on_card_link(queue: Any, href: str) -> Optional[Any]:

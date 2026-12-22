@@ -501,13 +501,15 @@ def main_window(app, monkeypatch):
 def _open(app, win, path):
     win.current_project = WriterProject.load_project(str(path))
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     return win.current_project
 
 
 def _title_menu(win):
     from src.ui import project_title
-    card = win.manuscript_editor.findChild(project_title.ProjectTitle)
+    card = win.manuscript_editor.left_panel.findChild(project_title.ProjectTitle)  # the list (E.2)
+    assert card is win.manuscript_editor.chapters_head and win.isAncestorOf(card)
     return card.context_menu()
 
 
@@ -589,6 +591,7 @@ def test_an_unsaved_project_is_told_to_save_first(app, main_window, tmp_path, mo
     from src.ui import project_add_ui as ui
     main_window.current_project = WriterProject(name="Unsaved")
     main_window._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     told = []
     monkeypatch.setattr(ui, "tell", lambda parent, text: told.append(text))
     monkeypatch.setattr(ui, "pick_file", lambda parent: pytest.fail("no file is asked for"))

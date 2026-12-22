@@ -80,8 +80,10 @@ def rows(project: Any, text: str) -> List[Row]:
     cues = {c.start: c for c in sm.cue_list(project, text)}
     timed_breaks = [c for c in cues.values() if c.length]
 
+    pace = runtime.pace(project)               # read once: a long script has a thousand rows (E.11)
+
     def at(start: int) -> int:                 # G.6: later times move on by a break's length
-        return runtime.seconds(project, words) + sum(c.length for c in timed_breaks
+        return runtime.seconds(project, words, pace) + sum(c.length for c in timed_breaks
                                                      if c.start < start)
     out: List[Row] = []
     pending: List[sm.Cue] = []

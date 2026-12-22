@@ -147,7 +147,8 @@ def propose_memory(panel: "ConversationPanel", project, llm, message: str, reply
         added = [d for d in decisions or []
                  if story_memory.add(project, d, source=source, suggested=True)]
         if added:
-            panel.status.setText(f"💡 Suggested for Story memory: {added[0]} — keep it in the "
-                                 f"chapter's Companion tab.")
+            from src.ui import layout_words
+            panel.status.setText(f"💡 Suggested for Story memory: {added[0]} — "
+                                 f"{layout_words.KEEP_IT}")
 
     run_background(lambda: story_memory.extract_decisions(llm, message, reply), done)

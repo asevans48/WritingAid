@@ -94,8 +94,7 @@ class Views:
         try:
             from src.ui.ui_kit import relayout
             relayout(self.pages[view])
-            bar = self.panel.scroll.verticalScrollBar()
-            bar.setValue(bar.minimum())
+            self.panel.to_top()                   # E.4
         except Exception:
             pass
 
@@ -284,6 +283,7 @@ def fit_reader(panel: Any, shown: bool) -> None:
             about = QLabel(READER_ABOUT)
             about.setObjectName("readerAbout")
             about.setWordWrap(True)
+            from src.ui import empty_shut; empty_shut.standing(about)   # E.4b
             from src.ui.ui_kit import text_style
             about.setStyleSheet(text_style("ink_faint", 10))
             lay = panel.sections["reader"].body_layout

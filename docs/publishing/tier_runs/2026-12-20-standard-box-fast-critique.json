@@ -1,0 +1,355 @@
+{
+ "part": "critique",
+ "switch": "rules_critique",
+ "size": "standard",
+ "cases": {
+  "pacing": {
+   "before": [
+    15,
+    11,
+    10
+   ],
+   "after": [
+    14,
+    11,
+    11
+   ],
+   "noise": 5,
+   "verdict": "no worse"
+  },
+  "voice": {
+   "before": [
+    3,
+    5,
+    10
+   ],
+   "after": [
+    4,
+    6,
+    3
+   ],
+   "noise": 7,
+   "verdict": "no worse"
+  },
+  "plot": {
+   "before": [
+    3,
+    6,
+    8
+   ],
+   "after": [
+    7,
+    6,
+    9
+   ],
+   "noise": 5,
+   "verdict": "no worse"
+  },
+  "character": {
+   "before": [
+    -4,
+    1,
+    0
+   ],
+   "after": [
+    -5,
+    4,
+    -3
+   ],
+   "noise": 5,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "score": 15,
+   "format": true,
+   "rules": 15,
+   "quotes": 15,
+   "misquotes": 0,
+   "reply": "### 1. RHYTHM SNAPSHOT\nYour cadence is exceptionally brisk, with an average sentence length of 12.4 words sitting comfortably within the General Fiction target band. The high variety score (90.6) indicates a dynamic mix of lengths, though the heavy reliance on short sentences (46.7%) creates a staccato rhythm that may feel more like a synopsis than immersive prose.\n\n### 2. SCENE-BY-SCENE PACING\n\n*   **Beat 1: The Notification**\n    *   **Quote:** \"Nell said nothing.\"\n    *   **Cadence:** Sprint\n    *   **Assessment:** This abrupt halt suits the shock of the news, but the surrounding sentences (\"It was folded twice...\") move so quickly that the emotional weight of the closure notice is underdeveloped.\n\n*   **Beat 2: The Inspection**\n    *   **Quote:** \"He measured the lens, the stair, the oil store.\"\n    *   **Cadence:** Cruise\n    *   **Assessment:** The repetitive structure creates a rhythmic, mechanical feel that mirrors Penhale’s rigid nature. This suits the moment well, establishing his character through action rather than description.\n\n*   **Beat 3: The Discovery**\n    *   **Quote:** \"Owen swore he had never seen it.\"\n    *   **Cadence:** Drag\n    *   **Assessment:** The pacing stalls here because the narrative summarizes the discovery rather than letting the reader experience the tension of the moment. The transition from finding the ledger to Owen’s denial is too swift to generate suspense.\n\n*   **Beat 4: The Storm and Resolution**\n    *   **Quote:** \"By morning the second ledger was gone, and so was the brass rod.\"\n    *   **Cadence:** Sprint\n    *   **Assessment:** The conclusion rushes to tie up loose ends. The high stakes of the storm and the moral ambiguity of the theft are resolved in a single compound sentence, leaving the reader with no time to process the implications.\n\n### 3. WHERE PACING WORKS\n\n*   **Mechanical Rhythm:** The sequence \"He measured the lens, the stair, the oil store\" effectively uses parallel structure to slow the reader down, mimicking the tedious precision of the inspection.\n*   **Action Over Exposition:** The phrase \"climbed the ninety steps, trimmed the wick\" efficiently establishes Nell’s competence and routine without unnecessary adjectives, maintaining momentum.\n*   **Sensory Anchoring:** The detail \"smelled of tar\" provides a quick, grounding sensory note that breaks the visual monotony of the opening sentences.\n\n### 4. WHERE PACING SLIPS\n\n*   **Issue: Summary over Scene**\n    *   **Quote:** \"Nell knew the handwriti",
+   "id": "pacing",
+   "after": false,
+   "repeat": 0,
+   "seconds": 16.3
+  },
+  {
+   "score": 14,
+   "format": true,
+   "rules": 14,
+   "quotes": 14,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT\nYour cadence is exceptionally brisk, averaging 12.4 words per sentence with a variety score of 91, which far exceeds the General Fiction baseline. This creates a staccato, urgent rhythm that mirrors the mechanical, isolated nature of lighthouse keeping, though it risks feeling more like a synopsis than a lived experience.\n\n2. SCENE-BY-SCENE PACING\n*   **\"Nell Darrow kept the Saltmarsh light\"** — Label: Sprint. This opening establishes immediate context but moves too fast for a chapter opener, skipping the sensory immersion of the setting.\n*   **\"He measured the lens, the stair, the oil store.\"** — Label: Cruise. The rhythmic repetition of \"measured\" effectively slows the reader down to match Penhale’s meticulous inspection.\n*   **\"Owen swore he had never seen it.\"** — Label: Sprint. The dialogue is stripped of reaction, preventing the reader from feeling the weight of the accusation.\n*   **\"By morning the second ledger was gone\"** — Label: Drag. The time jump creates a gap where tension should be highest, leaving the resolution feeling abrupt rather than earned.\n\n3. WHERE PACING WORKS\n*   The use of short, declarative sentences like **\"Nell said nothing\"** effectively conveys Nell’s stoicism without over-explaining her emotional state.\n*   The list **\"the lens, the stair, the oil store\"** uses parallel structure to create a hypnotic, rhythmic pause that highlights Penhale’s intrusive thoroughness.\n*   The final sentence **\"and so was the brass rod\"** delivers a sharp, conclusive beat that neatly ties up the physical evidence, providing a satisfying micro-resolution.\n\n4. WHERE PACING SLIPS\n*   **\"It was folded twice and smelled of tar.\"** — This detail is introduced and abandoned instantly. To strengthen this, consider lingering on the sensory impact of the smell on Nell or Owen to ground the abstract news in physical reality.\n*   **\"Nell knew the handwriting as well as her own.\"** — This internal realization is stated rather than shown. Expand this moment slightly to include a physical reaction or a specific memory of Owen’s writing to deepen the betrayal.\n*   **\"When the lamp failed at midnight\"** — The transition from the storm’s arrival to the lamp failing is instantaneous. Add a brief beat of rising tension or sensory chaos (wind, rain, sound) before the failure to make the crisis feel imminent rather than scheduled.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n• Passage: \"Nell Darrow kept the Saltmarsh l",
+   "id": "pacing",
+   "after": true,
+   "repeat": 0,
+   "seconds": 12.6
+  },
+  {
+   "score": 3,
+   "format": true,
+   "rules": 3,
+   "quotes": 9,
+   "misquotes": 6,
+   "reply": "### 1. VOICE FINGERPRINT\nThe prose adopts a detached, archival stance, favoring declarative statements that mimic the rigidity of the lighthouse itself. It notices objects over emotions, letting physical details carry the weight of the narrative, as seen in \"smelled of tar.\" The syntax is clipped and functional, prioritizing sequence over introspection.\n\n### 2. WHAT THE VOICE DOES WELL\nThe opening sentence establishes character and stakes with efficient economy: \"Nell Darrow kept the Saltmarsh light for nine winters.\" This anchors the reader immediately in time and duty without exposition.\n\nThe action sequences maintain this terse rhythm, effectively mirroring the mechanical nature of the characters' lives. \"She climbed the ninety steps, trimmed the wick, and watched the grey water\" uses parallel structure to create a meditative, repetitive cadence that suits the setting.\n\n### 3. WHERE VOICE BLURS\nThe voice slips into passive constructions that distance the reader from the immediacy of the threat. \"The relief boat could not land\" feels bureaucratic rather than urgent, blurring the tension of the storm.\n\nThe introduction of the antagonist relies on generic descriptive phrasing. \"He measured the lens, the stair, the oil store\" is functional but lacks the specific, tactile quality established earlier. It reads as a checklist rather than an observation, losing the distinctive \"archive\" voice.\n\n### 4. CONSISTENCY WITH AUTHOR INTENT\nThe tone remains consistent with the \"General Fiction\" genre, maintaining a balanced, observational perspective. However, the passive voice usage (20%) drifts away from the intended \"crispness\" of the voice. The prose aims for Hemingway-esque minimalism but occasionally falls into expository passivity, weakening the \"show, don't tell\" intent.\n\n### 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n### 6. PRESCRIPTIVE NEXT PASS\n\n**[MAJOR]**\n• Passage: \"The relief boat could not land, and Penhale was trapped on the rock with them.\"\n• How to strengthen: Convert to active voice to restore agency and immediacy. Try: \"The relief boat failed to land, trapping Penhale on the rock.\" This aligns with the earlier active verbs (\"climbed,\" \"trimmed\") and removes the passive \"was trapped.\"\n\n**[MAJOR]**\n• Passage: \"He measured the lens, the stair, the oil store.\"\n• How to strengthen: Inject specific sensory detail to match the \"smelled of tar\" standard. Try: \"He measured the lens, the stair, the oil store, his brass rod tapping each surface.\" This ",
+   "id": "voice",
+   "after": false,
+   "repeat": 0,
+   "seconds": 10.9
+  },
+  {
+   "score": 4,
+   "format": true,
+   "rules": 4,
+   "quotes": 8,
+   "misquotes": 4,
+   "reply": "### 1. VOICE FINGERPRINT\nThe prose adopts a stoic, clipped cadence that mirrors the isolation of the setting, relying heavily on parataxis and simple declarative structures. It favors concrete nouns and functional verbs, creating a stark, unadorned atmosphere. This is best captured in the phrase, \"Nell said nothing.\"\n\n### 2. WHAT THE VOICE DOES WELL\nThe rhythm effectively establishes tension through brevity. The sequence \"She climbed the ninety steps, trimmed the wick, and watched the grey water\" uses parallel structure to convey routine and competence without exposition. The diction remains consistent with the maritime setting, avoiding melodrama in favor of observation.\n\n### 3. WHERE VOICE BLURS\nThe voice slips into passive constructions that distance the reader from the action. The phrase \"the lighthouse at the spring tide\" is functional but lacks the sensory immediacy found elsewhere. Similarly, \"he carried a brass measuring rod he would not let anyone touch\" feels slightly explanatory rather than observed, breaking the tight observational stance.\n\n### 4. CONSISTENCY WITH AUTHOR INTENT\nThe tone aligns with \"Balanced prose\" but leans heavily toward minimalism, risking a flatness that contradicts the \"varied rhythm\" instruction. The high percentage of sticky sentences (40%) suggests a reliance on syntactic glue that dampens the intended crispness. The voice is consistent with a general fiction mystery but lacks the distinct character interiority implied by the genre.\n\n### 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n### 6. PRESCRIPTIVE NEXT PASS\n\n• Passage: \"It was folded twice and smelled of tar.\"\n• How to strengthen: Convert to active voice to restore agency and immediacy. Try: \"Owen unfolded it twice; it smelled of tar.\" This shifts the focus from the object's state to the character's interaction with it, reducing passive voice percentage.\n\n• Passage: \"the Board would close the lighthouse at the spring tide.\"\n• How to strengthen: Tighten the syntax to remove the passive auxiliary \"would.\" Try: \"The Board closed the lighthouse at the spring tide.\" This increases urgency and aligns with the clipped, decisive rhythm of the opening sentences.\n\n• Passage: \"His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\"\n• How to strengthen: Split the compound sentence to vary rhythm and reduce sticky function words. Try: \"Ambrose Penhale arrived. He carried a brass measuring rod, guarding it jealously.\" This isolates ",
+   "id": "voice",
+   "after": true,
+   "repeat": 0,
+   "seconds": 10.9
+  },
+  {
+   "score": 3,
+   "format": true,
+   "rules": 3,
+   "quotes": 7,
+   "misquotes": 4,
+   "reply": "### 1. WHAT THE CHAPTER DOES\n\nThis chapter functions as a compressed inciting incident and immediate crisis, collapsing what would typically span several scenes into a single summary block. The status quo (Nell keeping the light) is disrupted by the closure notice, escalated by the inspector’s arrival and the discovery of the ledger, and resolved by the storm and the subsequent disappearance of evidence.\n\nThe turning point occurs when the external threat becomes internal and physical: **\"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it.\"** This moment shifts the power dynamic; Owen proves his utility and loyalty, while Nell is sidelined from her primary duty. The chapter ends with the removal of the physical evidence (the ledger and rod), resetting the board for the next phase but leaving the emotional and legal stakes unresolved.\n\n### 2. INTENT vs. EXECUTION\n\nWithout a synopsis, the prose suggests an intent to establish a mystery involving corruption (the ledger) and a fractured sibling dynamic. However, the execution relies heavily on \"telling\" rather than \"showing,\" which undermines the dramatic tension. The narrative voice summarizes events (\"Owen swore he had never seen it,\" \"Nell knew the handwriting\") rather than allowing the reader to experience the shock of discovery or the tension of the storm.\n\nThe intent appears to be setting up a thriller or mystery plot where the lighthouse is a site of crime. However, the rapid pacing makes it difficult to gauge whether this is a character-driven drama about Nell’s loss of purpose or a plot-driven mystery about the ledger. The prose suggests the latter, but the lack of scene-level detail makes the stakes feel abstract rather than immediate.\n\n### 3. PROMISE TRACKING\n\n**No Story Promises are registered in the project plan.**\n\nConsequently, the chapter introduces implicit promises that are currently untracked:\n1.  **The Mystery of the Ledger:** The text promises an explanation for the hidden ledger and Owen’s involvement.\n2.  **The Threat of Closure:** The text promises consequences for the lighthouse’s closure.\n3.  **The Inspector’s Motive:** The text promises to reveal why Penhale is measuring the lighthouse and why his rod disappears.\n\nSince these are not formally tracked, there is no mechanism to ensure they are addressed in subsequent chapters. The chapter ignores the internal emotional promise of Nell’s reaction to her brother’s potential betrayal, skipping directly to the ph",
+   "id": "plot",
+   "after": false,
+   "repeat": 0,
+   "seconds": 19.0
+  },
+  {
+   "score": 7,
+   "format": true,
+   "rules": 7,
+   "quotes": 7,
+   "misquotes": 0,
+   "reply": "### 1. WHAT THE CHAPTER DOES\n\nThis chapter functions as an inciting incident compressed into a single breath. It establishes the status quo (Nell’s routine), introduces the threat (closure), and immediately resolves the immediate physical crisis (the storm) while introducing a mystery (the ledger/rod). The plot moves from stability to entrapment, then to a temporary, suspicious equilibrium.\n\nThe turning point occurs when the external threat (the storm) forces an alliance that contradicts the internal tension: **\"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\"** This beat shifts the power dynamic from isolation to forced cooperation, setting up the mystery of the missing items.\n\n### 2. INTENT vs. EXECUTION\n\nWithout a registered synopsis, the prose suggests an intent to establish a mystery-thriller premise within a literary fiction framework. The intent appears to be: *establish Nell’s competence, introduce a suspicious antagonist, and plant a clue (the ledger) that will drive the next chapter’s investigation.*\n\nThe execution is efficient but rushed. The prose suggests an intent to show rather than tell, but the compression of events (letter arrival → inspector arrival → storm → resolution) within 186 words leaves little room for atmospheric dread or character interiority. The intent to create suspense is undercut by the speed of the resolution. The reader is told the stakes (closure) but not allowed to feel the weight of them before the next crisis hits.\n\n### 3. PROMISE TRACKING\n\nThe project plan lists zero Story Promises. However, the text implicitly creates three promises:\n1.  **The Mystery of the Ledger:** Introduced and then removed. The chapter complicates this by making it vanish, but does not advance the understanding of *why* it was there.\n2.  **The Threat of Closure:** Complicated by the storm (delayed), but the underlying threat remains unresolved.\n3.  **The Antagonist’s Motive:** Penhale’s behavior is suspicious (\"would not let anyone touch\"), but his motive is ignored in this chapter. He is a prop for the storm scene rather than a developed threat.\n\n### 4. STRUCTURAL CONCERNS\n\nThe primary structural issue is **pacing compression**. The chapter covers a span of time (nine winters mentioned, then letter, then Thursday, then spring tide) in a single block. This creates a \"telling\" effect that distances the reader from the immediate danger.\n\nSpecific issues:\n*   **Unmotivated Turn:** ",
+   "id": "plot",
+   "after": true,
+   "repeat": 0,
+   "seconds": 17.1
+  },
+  {
+   "score": -4,
+   "format": true,
+   "rules": -4,
+   "quotes": 6,
+   "misquotes": 10,
+   "reply": "## Owen Darrow\n- **Portrayal**: Owen is introduced as the active agent in the household, reading the closure letter and later performing the physical labor of mending the lamp. He is defensive regarding the ledger (\"Owen swore he had never seen it\") and ultimately disappears along with the evidence.\n- **On track**: The record notes he is \"careless with money.\" This is subtly honored by the existence of a \"second ledger\" hidden behind casks, implying financial irregularity or theft, though the text does not explicitly link the ledger to money yet.\n- **Drift**: The profile lists him as \"Warm.\" The text shows him \"swearing\" he didn't see a ledger that Nell recognizes as his handwriting. While not explicitly unkind, the defensiveness and the implication of deceit contradict a straightforward \"warm\" persona unless \"warm\" is interpreted as charmingly untrustworthy. This reads as **drift** or an incomplete profile.\n- **Voice**: No dialogue is present to assess voice quirks. The narrative reports his speech (\"Owen swore...\") but offers no direct quotes.\n- **Arc position**: As a major character in Chapter 1, he is currently a catalyst (the letter reader) and a mystery (the ledger). He is on course for a rising action arc, but his motivation remains opaque.\n\n## Nell Darrow\n- **Portrayal**: Nell is defined by silence and duty. She \"said nothing\" to the closure notice, performed her maintenance tasks (\"trimmed the wick\"), and silently observed the evidence against her brother (\"Nell knew the handwriting as well as her own\").\n- **On track**: The record traits \"Silent, dutiful, stubborn\" are perfectly honored. Her silence is literal (\"Nell said nothing\") and her duty is shown through her work ethic. Her stubbornness is implied by her continued work despite the closure notice.\n- **Drift**: None. The portrayal aligns seamlessly with the profile.\n- **Voice**: No dialogue. The narrative voice describes her actions, which fits a silent character.\n- **Arc position**: As the protagonist, she is correctly positioned as the observer who is being pushed into conflict. She is on course.\n\n## Ambrose Penhale\n- **Portrayal**: Penhale is introduced as an intruder and an inspector. He is possessive of his tools (\"would not let anyone touch\") and methodical (\"measured the lens, the stair, the oil store\"). He is trapped by circumstance but remains functional (holding the ladder).\n- **On track**: The record traits \"Exact, cold, curious\" are honored. \"Exact\" is shown by his measuring; \"col",
+   "id": "character",
+   "after": false,
+   "repeat": 0,
+   "seconds": 19.0
+  },
+  {
+   "score": -5,
+   "format": true,
+   "rules": -5,
+   "quotes": 6,
+   "misquotes": 11,
+   "reply": "## Owen Darrow\n**Portrayal:** Owen is introduced as the active agent of disruption, reading the closure notice aloud. He is later implicated in a mystery via a hidden ledger and takes physical risk to repair the lamp. The text notes he \"swore he had never seen\" the ledger, though Nell recognizes his handwriting.\n**On track:** The record lists him as \"careless with money,\" which aligns with the presence of a hidden ledger (suggesting financial irregularity) and his potential role in the lighthouse's closure. His action of climbing to mend the lamp demonstrates a warmth or dutifulness toward the light itself, fitting the \"Warm\" trait.\n**Drift:** None detected. The profile is thin, but the actions do not contradict the stated traits. The ambiguity of whether he wrote the ledger or is being framed is a plot mystery, not a character drift.\n**Voice:** No dialogue is present in this excerpt to evaluate voice.\n**Arc position:** On course for Chapter 1. He establishes the inciting incident (the letter) and introduces the central conflict (the ledger/closure).\n\n## Nell Darrow\n**Portrayal:** Nell is defined by silence and physical labor (\"trimmed the wick,\" \"watched the grey water\"). She observes rather than speaks, noting the handwriting of the ledger and the disappearance of evidence. Her interiority is conveyed through what she notices and what she withholds (\"Nell said nothing\").\n**On track:** The record lists \"Silent, dutiful, stubborn.\" Her silence in the face of the closure notice and her dutiful maintenance of the light (\"kept the Saltmarsh light for nine winters\") directly honour these traits. Her knowledge of the handwriting suggests a deep, perhaps stubborn, attachment to the truth or to Owen.\n**Drift:** None detected. The portrayal is consistent with the \"Silent\" and \"Dutiful\" descriptors.\n**Voice:** No dialogue is present to evaluate voice.\n**Arc position:** On course. She is established as the anchor of the setting and the observer of the unfolding crisis.\n\n## Ambrose Penhale\n**Portrayal:** Penhale is introduced through an object (the brass rod) and his refusal to let others touch it. He is methodical (\"measured the lens, the stair\") and ultimately trapped by circumstance, forced to assist in the lamp repair.\n**On track:** The record lists \"Exact, cold, curious.\" His measuring of the lighthouse components demonstrates \"Exact.\" His possessiveness over the rod suggests \"Cold\" or at least distant. The fact that he is trapped and must help hold the ladder i",
+   "id": "character",
+   "after": true,
+   "repeat": 0,
+   "seconds": 20.1
+  },
+  {
+   "score": 11,
+   "format": true,
+   "rules": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "### 1. RHYTHM SNAPSHOT\nYour cadence is brisk and declarative, with an average sentence length of 12.4 words that sits comfortably within the General Fiction target band. The high variety score (90.6) prevents monotony, but the heavy reliance on short, factual statements creates a staccato rhythm that may feel more like a synopsis than an immersive narrative.\n\n### 2. SCENE-BY-SCENE PACING\n*   **Beat 1:** \"Nell Darrow kept the Saltmarsh light for nine winters before the letter came.\"\n    *   **Cadence:** Sprint.\n    *   **Assessment:** This opens with high velocity, efficiently establishing history and inciting incident. It suits the moment by refusing to linger on the status quo, immediately signaling that the equilibrium is broken.\n*   **Beat 2:** \"He measured the lens, the stair, the oil store.\"\n    *   **Cadence:** Cruise.\n    *   **Assessment:** The rhythmic repetition of the object list slows the reader slightly, mimicking the methodical, intrusive nature of Penhale’s inspection. This suits the tension of invasion.\n*   **Beat 3:** \"By morning the second ledger was gone, and so was the brass rod.\"\n    *   **Cadence:** Sprint.\n    *   **Assessment:** The final sentence resolves multiple mysteries in a single breath. While efficient, it rushes the aftermath, denying the reader time to process the implications of the thefts.\n\n### 3. WHERE PACING WORKS\n*   **The Inspection Sequence:** The transition from \"The inspector arrived\" to the specific measurements creates a steady, escalating pressure. The syntax mirrors Penhale’s control; he is measuring, and the prose is measuring out his actions without emotional commentary.\n*   **The Storm Arrival:** \"At the spring tide the storm came early.\" This sentence acts as a pivot point. It is short and abrupt, effectively snapping the narrative from the slow burn of the inspection to the immediate crisis of the storm.\n\n### 4. WHERE PACING SLIPS\n*   **The Ledger Discovery:** \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"\n    *   **Issue:** The pacing stalls here because the sentence tries to do too much work at once. It combines discovery, location, and attribution in a single breath, flattening the dramatic potential of the reveal. The reader is told the fact rather than allowed to feel the shock of recognition.\n    *   **Instruction:** Break this moment into two beats. First, establish the physical discovery of the ledger. Second, isolate the recognition of the handwriting. Let t",
+   "id": "pacing",
+   "after": false,
+   "repeat": 1,
+   "seconds": 17.5
+  },
+  {
+   "score": 11,
+   "format": true,
+   "rules": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "### 1. RHYTHM SNAPSHOT\nYour prose exhibits a high-frequency, staccato rhythm with an average sentence length of 12.4 words, sitting comfortably within the General Fiction target band. The exceptional variety score of 91/100 indicates a dynamic mix of short, punchy statements and longer descriptive clauses, preventing monotony. However, the density of short sentences (46.7%) creates a breathless, reportorial cadence that may undercut the atmospheric weight of the setting.\n\n### 2. SCENE-BY-SCENE PACING\n*   **Opening Beat:** \"Nell Darrow kept the Saltmarsh light for nine winters before the letter came.\"\n    *   **Cadence:** Cruise.\n    *   **Assessment:** This establishes a steady, historical baseline. It suits the moment by grounding the reader in duration before disruption.\n*   **Inciting Incident:** \"the Board would close the lighthouse at the spring tide.\"\n    *   **Cadence:** Sprint.\n    *   **Assessment:** The abrupt shift to direct consequence works well, mirroring the shock of the news.\n*   **Investigation Sequence:** \"He measured the lens, the stair, the oil store.\"\n    *   **Cadence:** Drag.\n    *   **Assessment:** The repetitive structure slows the narrative unnecessarily. While it mimics the inspector’s thoroughness, it risks losing reader engagement before the discovery.\n*   **Climax Resolution:** \"By morning the second ledger was gone, and so was the brass rod.\"\n    *   **Cadence:** Sprint.\n    *   **Assessment:** The rapid conclusion fits the chaotic aftermath of the storm, leaving the reader with immediate questions.\n\n### 3. WHERE PACING WORKS\n1.  **Efficient Exposition:** You compress nine years of history into a single opening clause. This respects the reader’s time and immediately pivots to the present conflict, which is crucial for a chapter one.\n2.  **Action-Driven Transitions:** The transition from the kitchen table to the tower (\"She climbed the ninety steps...\") uses physical action to bridge emotional beats. This keeps the momentum forward rather than lingering in internal reflection, which suits the plot-driven nature of the scene.\n3.  **Conclusive Ambiguity:** The final sentence resolves the immediate physical threat (the storm) while introducing a new mystery (the missing items). This creates a strong hook for the next chapter without slowing down the current one.\n\n### 4. WHERE PACING SLIPS\n1.  **Repetitive Syntax in Investigation:** The sequence \"He measured the lens, the stair, the oil store\" uses a flat, list-like structure. Thi",
+   "id": "pacing",
+   "after": true,
+   "repeat": 1,
+   "seconds": 16.5
+  },
+  {
+   "score": 5,
+   "format": true,
+   "rules": 5,
+   "quotes": 11,
+   "misquotes": 6,
+   "reply": "### 1. VOICE FINGERPRINT\nThe prose adopts a stoic, observational stance, favoring parataxis and concrete nouns to mirror the protagonist’s emotional restraint. It notices physical objects over internal states, creating a rhythm that is \"folded twice and smelled of tar.\" The syntax is lean, relying on simple declaratives to convey weight without sentimentality.\n\n### 2. WHAT THE VOICE DOES WELL\nThe voice excels at establishing atmosphere through sensory specificity rather than exposition. The opening line, \"Nell Darrow kept the Saltmarsh light for nine winters,\" efficiently compresses time and character duty into a single, rhythmic beat.\n\nThe handling of the inspector’s introduction is similarly effective. By focusing on the object—\"a brass measuring rod he would not let anyone touch\"—the prose characterizes Penhale’s rigidity without needing adjectives like \"stiff\" or \"authoritarian.\" This aligns with the voice’s preference for showing through action and object.\n\n### 3. WHERE VOICE BLURS\nThe voice slips into generic passive constructions that dilute the established immediacy. The phrase \"the lamp was steady\" removes the agent, making the scene feel static rather than observed. It contrasts poorly with the active \"watched the grey water.\"\n\nSimilarly, \"the relief boat could not land\" feels like a standard plot summary line rather than a moment of tension. It lacks the tactile quality of the surrounding sentences. The voice loses its crispness when it relies on state-of-being verbs instead of doing verbs.\n\n### 4. CONSISTENCY WITH AUTHOR INTENT\nThe prose maintains a consistent \"General Fiction\" tone, avoiding melodrama in favor of understatement. The rhythm supports the \"Balanced prose\" requirement, though the high percentage of sticky sentences (40%) occasionally slows the pace more than intended. The voice remains true to the character’s silence, letting the objects speak for her.\n\n### 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n### 6. PRESCRIPTIVE NEXT PASS\n\n• Passage: \"watched the grey water until the lamp was steady.\"\n• How to strengthen: Replace the passive state \"was steady\" with an active verb or sensory detail. Try \"until the flame held\" or \"until the beam cut clean.\" This restores agency to the lamp or the action, matching the voice’s preference for concrete outcomes over static descriptions.\n\n• Passage: \"The relief boat could not land, and Penhale was trapped on the rock with them.\"\n• How to strengthen: Shift from passive possibility (\"could n",
+   "id": "voice",
+   "after": false,
+   "repeat": 1,
+   "seconds": 12.8
+  },
+  {
+   "score": 6,
+   "format": true,
+   "rules": 6,
+   "quotes": 8,
+   "misquotes": 2,
+   "reply": "### 1. VOICE FINGERPRINT\nThe prose adopts a detached, procedural stance, favoring declarative statements that mimic the mechanical reliability of the lighthouse itself. It notices objects and actions with forensic precision, stripping away emotional interiority to let the physical world carry the weight of the narrative. This creates a rhythm that is \"folded twice and smelled of tar\"—compact, sensory, and unadorned.\n\n### 2. WHAT THE VOICE DOES WELL\nThe narrative succeeds in establishing authority through restraint. By refusing to explain Nell’s feelings, the voice forces the reader to infer tension from action alone, such as when she \"watched the grey water until the lamp was steady.\" This stoicism aligns perfectly with the maritime setting, where survival depends on routine rather than reflection. The pacing mirrors the tide: steady, inevitable, and indifferent to human panic.\n\n### 3. WHERE VOICE BLURS\nThe voice slips when it relies on passive constructions that distance the reader from the immediate physical stakes. The phrase \"the Board would close the lighthouse\" feels bureaucratic and abstract, diluting the personal threat to Nell. Similarly, \"Owen swore he had never seen it\" introduces a generic dialogue tag and summary that lacks the specific, tactile quality of the surrounding text. The final sentence, \"By morning the second ledger was gone,\" relies on a passive state-of-being construction that weakens the mystery’s impact.\n\n### 4. CONSISTENCY WITH AUTHOR INTENT\nThe stated intent is \"Balanced prose — varied rhythm, mixed dialog and narration.\" The current draft leans heavily into narration with minimal dialogue, creating a rhythm that is more uniform than varied. While the tone is consistent with the \"General Fiction\" genre, the lack of direct speech prevents the \"mixed dialog\" requirement from being fully realized, making the voice feel slightly more static than intended.\n\n### 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n### 6. PRESCRIPTIVE NEXT PASS\n**[MAJOR]**\n• Passage: \"the Board would close the lighthouse at the spring tide.\"\n• How to strengthen: Convert the passive bureaucratic announcement into active, immediate threat. Have Owen deliver the news with physical urgency or specific detail about the \"spring tide\" to ground the abstraction in Nell’s reality.\n\n**[MAJOR]**\n• Passage: \"Owen swore he had never seen it.\"\n• How to strengthen: Replace the summary tag \"swore\" with direct dialogue or a specific physical reaction (e.g., Owen’s hand",
+   "id": "voice",
+   "after": true,
+   "repeat": 1,
+   "seconds": 10.2
+  },
+  {
+   "score": 6,
+   "format": true,
+   "rules": 6,
+   "quotes": 7,
+   "misquotes": 1,
+   "reply": "### 1. WHAT THE CHAPTER DOES\nThis chapter functions as a compressed inciting incident and immediate crisis, compressing months of tension into a single storm cycle. The primary change is the shift from static maintenance to active survival and concealment. The turning point occurs when the external threat (the storm) forces an internal alliance: **\"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it.\"** This action subverts the established character dynamic, moving Owen from passive recipient of news to active participant in the lighthouse’s survival, while simultaneously resolving the immediate mystery of the ledger through its disappearance rather than its revelation.\n\n### 2. INTENT vs. EXECUTION\nWith no synopsis registered, the prose suggests an intent to establish a claustrophobic atmosphere where professional duty collides with personal secrets. The execution is highly efficient but emotionally distant. The prose suggests the intent is to show how crisis exposes true character, yet it delivers this via a rapid-fire sequence of events rather than lived experience. The intent to create suspense around the \"second ledger\" is clear, but the execution rushes the payoff. The reader is told the ledger is found, then told it is gone, without witnessing the tension of its discovery or the moral weight of its disappearance. The intent seems to be \"setup for a mystery,\" but the execution reads like a synopsis of a longer story.\n\n### 3. PROMISE TRACKING\nThere are no registered Story Promises. However, the text implicitly creates promises that are immediately broken or ignored:\n*   **The Mystery of the Ledger:** The text introduces a hidden ledger in Owen’s hand. This creates a promise of explanation or conflict. The chapter ignores this promise by having the ledger vanish off-page during the storm, leaving the reader with a dangling thread rather than a complication.\n*   **The Inspector’s Threat:** Ambrose Penhale is introduced as an antagonist with a specific tool (the brass rod). The promise of an inspection or confrontation is complicated by the storm, but the threat is neutralized abruptly when the rod also disappears, ignoring the potential for institutional conflict.\n\n### 4. STRUCTURAL CONCERNS\nThe pacing is critically compressed, resulting in skipped consequences and unmotivated turns.\n*   **Skipped Consequence:** The discovery of the ledger in Owen’s hand is the emotional climax of the first half, yet it has no immediate reactio",
+   "id": "plot",
+   "after": false,
+   "repeat": 1,
+   "seconds": 15.4
+  },
+  {
+   "score": 6,
+   "format": true,
+   "rules": 6,
+   "quotes": 6,
+   "misquotes": 0,
+   "reply": "1. WHAT THE CHAPTER DOES\nThe chapter compresses a nine-year tenure and a specific crisis into a single, breathless summary. It establishes the stakes (closure), introduces the antagonist (Penhale), and reveals a secret (the ledger). The turning point occurs when the external threat (storm) forces an internal alliance: \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it.\" This shifts the power dynamic from Nell’s solitary control to a shared, albeit secret, responsibility.\n\n2. INTENT vs. EXECUTION\nWithout a synopsis, the prose suggests an intent to establish a mystery of complicity and survival. However, the execution is heavily compressed. The chapter reads less like a scene and more like a synopsis of a novella. The intent seems to be to fast-forward through the \"status quo\" to get to the inciting incident, but by summarizing the inciting incident itself, it robs the reader of experiencing the tension. The intent is clear (setup a secret), but the execution fails to let the reader feel the weight of the discovery.\n\n3. PROMISE TRACKING\nNo Story Promises are registered in the project plan. Consequently, the chapter operates without explicit reader commitments. The implicit promise is a mystery regarding the \"second ledger\" and Owen's involvement. The chapter complicates this by having the ledger disappear, but it fails to advance the mystery significantly because the disappearance happens off-page or in the immediate aftermath without a clear causal link to the storm's resolution.\n\n4. STRUCTURAL CONCERNS\nThe primary structural issue is the lack of scene breaks and the extreme compression of time. The phrase \"By morning the second ledger was gone, and so was the brass rod\" is a skipped consequence. The reader is denied the moment of realization or confrontation. The ledger’s disappearance is the climax of the chapter’s internal plot, yet it is reported as a fait accompli. This is an off-page payoff that undermines the tension built by Penhale’s discovery. Additionally, the transition from the letter's arrival to the storm is abrupt, skipping the weeks of dread that would naturally follow the closure notice.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n\n**[MAJOR]**\n• Passage: \"By morning the second ledger was gone, and so was the brass rod.\"\n• How to strengthen: Move the disappearance onscreen. Show Nell or Owen destroying or hiding the ledger during the chaos of the storm, rather than reporting its abs",
+   "id": "plot",
+   "after": true,
+   "repeat": 1,
+   "seconds": 13.0
+  },
+  {
+   "score": 1,
+   "format": true,
+   "rules": 1,
+   "quotes": 6,
+   "misquotes": 5,
+   "reply": "## Owen Darrow\n**Portrayal:** Owen acts as the catalyst for the plot’s conflict and resolution. He delivers the bad news, is implicated in the ledger discovery, and performs the physical labor of saving the light.\n**On track:** The record notes he is \"careless with money.\" The discovery of a \"second ledger, hidden behind the casks\" in his hand aligns with financial impropriety or secrecy, suggesting the carelessness has consequences.\n**Drift:** The record lists him as \"Warm.\" The text offers no evidence of warmth. He \"swore he had never seen\" the ledger (defensive) and climbed the lamp (dutiful/brave), but no interpersonal warmth is shown toward Nell or Penhale. This is a **real drift** or a gap in execution; the trait is stated but not dramatized.\n**Voice:** No dialogue is present in this chapter to assess voice quirks.\n**Arc position:** As Chapter 1, he is correctly positioned as the instigator of the crisis (the letter, the ledger) and the first responder to the physical danger. He is on course.\n\n## Nell Darrow\n**Portrayal:** Nell is defined by action and silence. She reads the situation, maintains the light, and observes the truth about the ledger without speaking.\n**On track:** The record lists her as \"Silent, dutiful, stubborn.\"\n*   *Silent:* \"Nell said nothing.\"\n*   *Dutiful:* \"She climbed the ninety steps, trimmed the wick...\"\n*   *Stubborn:* Her refusal to speak despite knowing the truth about the ledger (\"Nell knew the handwriting as well as her own\") demonstrates a stubborn adherence to her role or her brother.\n**Drift:** None. The text honors all three recorded traits explicitly.\n**Voice:** No dialogue.\n**Arc position:** She is established as the observer and keeper. The text sets up her internal conflict (knowing the truth vs. silence) which is appropriate for the rising action.\n\n## Ambrose Penhale\n**Portrayal:** Penhale is an intrusive, precise outsider. He measures the infrastructure, finds the evidence, and is forced into cooperation during the storm.\n**On track:** The record lists him as \"Exact, cold, curious.\"\n*   *Exact:* \"He measured the lens, the stair, the oil store.\"\n*   *Cold:* \"he would not let anyone touch\" his rod; he is the agent of closure.\n*   *Curious:* The act of finding the hidden ledger implies he was looking for something or noticed something others missed.\n**Drift:** None. The text aligns with the \"Exact\" and \"Cold\" descriptors. \"Curious\" is implied by his thoroughness but could be shown more actively (e.g., him asking a",
+   "id": "character",
+   "after": false,
+   "repeat": 1,
+   "seconds": 19.4
+  },
+  {
+   "score": 4,
+   "format": true,
+   "rules": 4,
+   "quotes": 11,
+   "misquotes": 7,
+   "reply": "## Owen Darrow\n- **Portrayal:** Owen is established through action and implication rather than direct dialogue or interiority. He reads the letter aloud, hides a ledger, and physically climbs the lighthouse to fix the lamp. The text notes he \"swore he had never seen\" the ledger, yet Nell recognizes his handwriting.\n- **On track:** The record lists him as \"careless with money.\" The discovery of a \"second ledger, hidden behind the casks\" strongly implies financial irregularity or theft, aligning with the \"careless\" trait if interpreted as reckless with the lighthouse's funds or resources. His willingness to climb the lamp in a storm shows a lack of caution, fitting \"careless.\"\n- **Drift:** None detected. The profile is thin, but the actions (hiding evidence, risky physical labor) are consistent with a \"careless\" and potentially secretive character.\n- **Voice:** No dialogue is present in this excerpt. The narrative reports that he \"read it aloud\" and \"swore he had never seen it,\" but provides no direct speech to evaluate voice quirks.\n- **Arc position:** As a major character in Chapter 1, he is introduced as the catalyst for the conflict (the letter) and the source of the mystery (the ledger). He is on course for a rising action arc where his secrets are exposed.\n\n## Nell Darrow\n- **Portrayal:** Nell is defined by silence and routine. She \"said nothing\" upon hearing the closure notice, performed her duties (\"trimmed the wick\"), and observed her brother's deception (\"Nell knew the handwriting as well as her own\"). She does not confront Owen or Penhale.\n- **On track:** The record lists her as \"Silent, dutiful, stubborn.\" Her silence in the face of the letter and her immediate return to work (\"She climbed the ninety steps...\") perfectly honors \"dutiful\" and \"silent.\" Her knowledge of Owen's handwriting without speaking up suggests a \"stubborn\" adherence to her own understanding or a refusal to engage with the chaos around her.\n- **Drift:** None. The text aligns closely with the \"Silent, dutiful\" descriptors.\n- **Voice:** No direct dialogue. The narrative states \"Nell said nothing,\" which is a meta-commentary on her voice (or lack thereof) rather than a sample of it.\n- **Arc position:** As the protagonist, she is currently reactive. She is observing the threat (Penhale) and the betrayal (Owen) without acting. This fits the early rising action, but she must soon move from observation to action to drive the plot.\n\n## Ambrose Penhale\n- **Portrayal:** Penhale is intr",
+   "id": "character",
+   "after": true,
+   "repeat": 1,
+   "seconds": 22.9
+  },
+  {
+   "score": 10,
+   "format": true,
+   "rules": 10,
+   "quotes": 10,
+   "misquotes": 0,
+   "reply": "### 1. RHYTHM SNAPSHOT\nYour cadence is exceptionally brisk, driven by a high variety score and a heavy reliance on short, declarative sentences that average 12.4 words. This creates a staccato, urgent rhythm that suits the rising action of a lighthouse crisis but risks feeling mechanical due to the lack of longer, flowing connective tissue. The prose moves with the efficiency of a logbook entry, which aligns with the setting but may lack the emotional resonance expected in general fiction.\n\n### 2. SCENE-BY-SCENE PACING\n*   **The Inciting Incident:** \"Nell said nothing.\" (Sprint) This abrupt silence after the threat of closure works well, establishing Nell’s stoicism instantly without over-explaining.\n*   **The Inspection:** \"He measured the lens, the stair, the oil store.\" (Cruise) The repetitive structure mimics the mechanical, invasive nature of Penhale’s work, effectively slowing the reader down to observe the intrusion.\n*   **The Discovery:** \"Owen swore he had never seen it.\" (Drift) The pacing here stalls slightly; the revelation of the ledger feels rushed, lacking the weight of the secret being exposed.\n*   **The Climax:** \"By morning the second ledger was gone\" (Sprint) The resolution is too swift, skipping the emotional aftermath of the storm and the moral ambiguity of the theft.\n\n### 3. WHERE PACING WORKS\nThe opening line efficiently establishes stakes and timeline in a single breath, grounding the reader immediately. The sequence describing Penhale’s inspection uses parallel structure to create a rhythmic, oppressive atmosphere that mirrors the character’s intrusion. Additionally, the transition from the calm maintenance of the lamp to the arrival of the inspector provides a clear, logical beat shift that keeps the narrative moving forward without confusion.\n\n### 4. WHERE PACING SLIPS\nThe phrase \"Owen swore he had never seen it\" feels disconnected from Nell’s internal reaction; the narrative jumps from the external claim to Nell’s internal recognition without a bridge, causing a slight cognitive stumble for the reader. Consider adding a brief sensory detail or physical reaction from Nell to ground her suspicion before stating her certainty.\n\nThe climax, \"When the lamp failed at midnight,\" rushes through the most dangerous moment of the chapter. The action is summarized rather than experienced, which diminishes the tension of the storm and the physical peril of the repair. You should expand this beat to allow the reader to feel the instability of",
+   "id": "pacing",
+   "after": false,
+   "repeat": 2,
+   "seconds": 13.1
+  },
+  {
+   "score": 11,
+   "format": true,
+   "rules": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "### 1. RHYTHM SNAPSHOT\nYour cadence is exceptionally brisk, driven by a 46.7% short-sentence rate that propels the narrative forward with urgent, clipped efficiency. While this meets the technical variety targets, the relentless staccato rhythm risks flattening the atmospheric weight typical of General Fiction, leaving little room for the reader to breathe between plot points.\n\n### 2. SCENE-BY-SCENE PACING\n*   **Opening:** \"Nell Darrow kept the Saltmarsh light for nine winters before the letter came.\"\n    *   **Cadence:** Cruise.\n    *   **Assessment:** This suits the moment well, establishing a steady, historical baseline before the inciting incident disrupts the status quo.\n*   **The Inspection:** \"He measured the lens, the stair, the oil store.\"\n    *   **Cadence:** Sprint.\n    *   **Assessment:** The repetitive structure creates a sense of mechanical, intrusive precision that effectively mirrors Penhale’s character, though it moves quickly past potential sensory details.\n*   **The Storm/Resolution:** \"By morning the second ledger was gone, and so was the brass rod.\"\n    *   **Cadence:** Drift.\n    *   **Assessment:** This feels rushed. The transition from the midnight crisis to the morning aftermath lacks the necessary weight to let the implications of the theft land for the reader.\n\n### 3. WHERE PACING WORKS\nThe opening sentence efficiently compresses nine years of history into a single beat, allowing the narrative to hit the ground running without excessive exposition. The use of short sentences during the inspection sequence (\"He measured the lens...\") successfully conveys the inspector’s rigid, unyielding nature through rhythm alone. Additionally, the final sentence’s parallel structure (\"...the second ledger was gone, and so was the brass rod\") provides a satisfying, rhythmic closure to the chapter’s immediate action.\n\n### 4. WHERE PACING SLIPS\n*   **Issue:** The discovery of the ledger lacks suspense.\n    *   **Quote:** \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"\n    *   **Instruction:** Break this single sentence into two or three shorter beats. Isolate the discovery of the object from the recognition of the handwriting to allow the reader a moment of realization before the betrayal is confirmed.\n*   **Issue:** The storm sequence feels summarized rather than experienced.\n    *   **Quote:** \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it\"\n    *   **Instruction:** Expand the",
+   "id": "pacing",
+   "after": true,
+   "repeat": 2,
+   "seconds": 13.6
+  },
+  {
+   "score": 10,
+   "format": true,
+   "rules": 10,
+   "quotes": 11,
+   "misquotes": 1,
+   "reply": "### 1. VOICE FINGERPRINT\nThe prose adopts a detached, procedural tone, favoring declarative statements and functional verbs over emotional interiority. It notices objects and actions with forensic precision, such as the \"brass measuring rod he would not let anyone touch.\" The rhythm is staccato and flat, prioritizing plot mechanics over atmospheric immersion.\n\n### 2. WHAT THE VOICE DOES WELL\nThe narrative efficiently establishes stakes through action rather than exposition. \"Nell said nothing\" effectively conveys her resignation without melodrama. The pacing accelerates naturally toward the climax, using short sentences to mimic the urgency of the storm. The specific detail of the \"second ledger, hidden behind the casks\" grounds the mystery in tangible, physical evidence.\n\n### 3. WHERE VOICE BLURS\nThe voice slips into generic summarization when describing the inspector’s actions: \"He measured the lens, the stair, the oil store.\" This list-like structure feels mechanical rather than observational. The phrase \"smelled of tar\" is a common trope that lacks the specific sensory texture established elsewhere. The transition to the storm, \"By morning the second ledger was gone,\" relies on a standard narrative shortcut rather than the character’s immediate experience.\n\n### 4. CONSISTENCY WITH AUTHOR INTENT\nThe current voice leans too heavily into passive observation, creating distance from Nell’s perspective. The intent seems to be a restrained, literary thriller, but the execution feels more like a synopsis. The high percentage of sticky sentences dilutes the tension, making the prose feel slower and less urgent than the plot warrants.\n\n### 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n### 6. PRESCRIPTIVE NEXT PASS\n\n**[MAJOR]**\n• Passage: \"He measured the lens, the stair, the oil store.\"\n• How to strengthen: Replace the list with active, sensory details. Show *how* he measures, using specific verbs to break the sticky sentence structure and increase immediacy.\n\n**[MAJOR]**\n• Passage: \"It was folded twice and smelled of tar.\"\n• How to strengthen: Shift from passive state-of-being to active observation. Describe the letter’s weight or texture in Nell’s hand to ground the sensory detail in her physical experience.\n\n**[MINOR]**\n• Passage: \"The relief boat could not land, and Penhale was trapped on the rock with them.\"\n• How to strengthen: Combine these into a single, complex sentence that emphasizes the entrapment. Use active voice to show the sea’s agency in tr",
+   "id": "voice",
+   "after": false,
+   "repeat": 2,
+   "seconds": 10.4
+  },
+  {
+   "score": 3,
+   "format": true,
+   "rules": 3,
+   "quotes": 10,
+   "misquotes": 7,
+   "reply": "### 1. VOICE FINGERPRINT\nThe prose adopts a stark, reportorial minimalism, favoring short declarative sentences and concrete nouns to mirror the isolation of the setting. It notices physical objects and actions over internal states, creating a detached, almost clinical stance. The rhythm is staccato and functional, exemplified by the phrase \"trimmed the wick, and watched.\"\n\n### 2. WHAT THE VOICE DOES WELL\nThe voice effectively uses restraint to build tension. By withholding Nell’s emotional reaction (\"Nell said nothing\"), the prose forces the reader to infer her stoicism from her subsequent actions, which aligns with the \"show, don't tell\" principle without becoming florid. The diction remains consistently utilitarian (\"tar,\" \"casks,\" \"brass\"), grounding the supernatural or ominous elements in tangible reality. This creates a cohesive atmosphere where the environment is as character-driven as the people.\n\n### 3. WHERE VOICE BLURS\nThe voice slips into generic summary when it relies on passive constructions or heavy function words, diluting the established crispness. The phrase \"was folded twice\" is a weak passive opening that lacks the agency of the surrounding active verbs. Similarly, \"was trapped on the rock\" feels like a plot summary rather than a lived moment, breaking the immersive immediacy. The sentence \"It was Owen, not Nell, who climbed to mend it\" is syntactically clunky and overly explanatory, disrupting the rhythmic flow established earlier.\n\n### 4. CONSISTENCY WITH AUTHOR INTENT\nThe intent appears to be a balanced, varied rhythm, but the current draft leans heavily toward monotone brevity. While the \"balanced prose\" goal suggests mixed dialog and narration, the dialogue is entirely reported speech (\"Owen swore he had never seen it\"), which distances the reader. The voice drifts from immersive narration to expository summary, particularly in the final sentences, losing the distinctive \"saltmarsh\" texture for standard plot mechanics.\n\n### 5. CONTINUITY\nN/A — adjacent context unavailable.\n\n### 6. PRESCRIPTIVE NEXT PASS\n• Passage: \"It was folded twice and smelled of tar.\"\n• How to strengthen: Convert to active voice to match the surrounding agency. Try: \"The letter was folded twice, smelling of tar.\" Or better, integrate it into Owen’s action: \"Owen unfolded the letter, which smelled of tar.\" This removes the passive \"was folded\" and keeps the focus on the character interacting with the object.\n\n• Passage: \"The relief boat could not land, and Penha",
+   "id": "voice",
+   "after": true,
+   "repeat": 2,
+   "seconds": 13.1
+  },
+  {
+   "score": 8,
+   "format": true,
+   "rules": 8,
+   "quotes": 8,
+   "misquotes": 0,
+   "reply": "### 1. WHAT THE CHAPTER DOES\nThis chapter functions as an inciting incident compressed into a single scene. It transitions the status quo from \"stable isolation\" to \"active crisis.\" The primary change is the introduction of an external threat (closure) and an internal betrayal (Owen’s ledger), culminating in a physical peril that forces character alignment shifts.\n\nThe turning point occurs when the external threat becomes immediate and inescapable: **\"the relief boat could not land, and Penhale was trapped on the rock with them.\"** This moment locks the three characters together, forcing the resolution of the ledger mystery through action rather than dialogue.\n\n### 2. INTENT vs. EXECUTION\nWithout a registered synopsis, the prose suggests an intent to establish a mystery-thriller dynamic within a domestic setting. The intent appears to be: *Reveal that the protagonist’s trusted ally is compromised, and force a survival scenario that tests this new reality.*\n\nThe execution is efficient but rushed. The prose suggests a desire for ambiguity regarding Owen’s guilt, but the speed at which the \"second ledger\" is introduced and then \"gone\" by morning leaves the intent feeling underdeveloped. The chapter reads more like a synopsis of events than a dramatized scene. The emotional weight of Nell’s silence is undercut by the rapid succession of plot points.\n\n### 3. PROMISE TRACKING\n**Story Promises list is empty.** However, implicit promises are made:\n*   **The Mystery of the Ledger:** The text promises an explanation for the hidden ledger. It is ignored in terms of resolution; the ledger simply vanishes. This is a broken promise unless the disappearance itself is the answer (which is currently unclear).\n*   **The Threat of Closure:** The text promises a conflict between the Board and the keepers. It is complicated by the storm, shifting the focus from bureaucratic conflict to survival.\n*   **Nell’s Competence:** The text promises Nell is the capable keeper (\"trimmed the wick,\" \"knew the handwriting\"). This is complicated when Owen, not Nell, fixes the lamp. This subversion is strong but needs more setup to feel earned rather than arbitrary.\n\n### 4. STRUCTURAL CONCERNS\n*   **Off-page Payoff:** The disappearance of the ledger and the brass rod happens \"by morning.\" This is a critical plot point occurring off-screen. The reader is denied the moment of decision: Did Nell destroy them? Did Penhale take them? Did Owen steal them?\n*   **Unmotivated Turn:** Owen’s decision t",
+   "id": "plot",
+   "after": false,
+   "repeat": 2,
+   "seconds": 16.0
+  },
+  {
+   "score": 9,
+   "format": true,
+   "rules": 9,
+   "quotes": 9,
+   "misquotes": 0,
+   "reply": "### 1. WHAT THE CHAPTER DOES\nThis chapter compresses a multi-week timeline into a single paragraph, establishing the inciting incident (closure notice) and the immediate crisis (storm/trapped inspector) without allowing space for character reaction or escalation. The plot moves from status quo to a new equilibrium defined by disappearance. The turning point occurs when the external threat forces cooperation: **\"it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\"** This moment shifts the power dynamic, suggesting a temporary alliance born of necessity, though the resolution of the ledger mystery is abrupt.\n\n### 2. INTENT vs. EXECUTION\nNo synopsis is provided, so intent is inferred from the text. The prose suggests an intent to establish a mystery involving corruption (the second ledger) and a fractured sibling dynamic. However, the execution fails to support this intent due to extreme compression. The reader is told about the discovery of the ledger and its subsequent disappearance rather than experiencing the tension of the discovery or the stakes of its loss. The intent to create suspense is undercut by the summary-style delivery, which treats major plot turns as background details rather than dramatic events.\n\n### 3. PROMISE TRACKING\nNo Story Promises are registered in the project plan. Consequently, no specific reader commitments can be tracked for advancement or fulfillment. The chapter implicitly promises a mystery regarding the \"second ledger\" and the \"brass measuring rod,\" but because these are introduced and resolved within the same breath, they fail to generate sustained narrative tension. The implicit promise of a character-driven conflict between Nell and Owen is also ignored in favor of plot mechanics.\n\n### 4. STRUCTURAL CONCERNS\nThe primary structural issue is the lack of scene breaks, which collapses distinct dramatic beats into a single block of text. The transition from the letter’s arrival to the inspector’s arrival to the storm is instantaneous, denying the reader time to feel the weight of each event. The \"off-page payoff\" is severe: the ledger’s disappearance is stated as a fact (\"By morning the second ledger was gone\") rather than shown as a consequence of the night’s events. This unmotivated turn leaves the reader questioning *who* took it and *why*, without providing the narrative scaffolding to make the mystery compelling rather than confusing. The storm serves as a deus ex machina that forces proximity ",
+   "id": "plot",
+   "after": true,
+   "repeat": 2,
+   "seconds": 14.1
+  },
+  {
+   "score": 0,
+   "format": true,
+   "rules": 0,
+   "quotes": 8,
+   "misquotes": 8,
+   "reply": "## Owen Darrow\n**Portrayal:** Owen is introduced as the active agent in the household, reading the closure letter aloud. He is defensive when confronted with evidence (\"Owen swore he had never seen it\") and physically capable, taking the dangerous task of climbing the lighthouse to fix the lamp while the inspector holds the ladder.\n**On track:** The record notes he is \"careless with money,\" which aligns with the discovery of a \"second ledger, hidden behind the casks.\" Hiding a ledger suggests financial impropriety or secrecy, consistent with carelessness or mismanagement. His action of climbing the lighthouse shows competence, which doesn't contradict \"warm\" but adds a layer of duty.\n**Drift:** None. The chapter is too brief to contradict the thin profile. The \"warm\" trait is not explicitly shown but not contradicted; his defensiveness is a neutral action.\n**Voice:** No dialogue is quoted directly, though he \"read it aloud\" and \"swore.\" The absence of quoted speech makes it impossible to assess his speaking style against the record.\n**Arc position:** As a major character in Chapter 1, he is established as a source of conflict (the ledger) and potential redemption/competence (fixing the lamp). He is on course for a rising action arc where his secrets are revealed and tested.\n\n## Nell Darrow\n**Portrayal:** Nell is defined by silence and routine. She \"said nothing\" upon hearing the closure news, instead performing her duties (\"trimmed the wick\"). She possesses sharp observational skills, recognizing her brother's handwriting instantly. She is passive in the face of authority but internally aware.\n**On track:** The record lists her as \"silent, dutiful, stubborn.\" Her silence (\"Nell said nothing\") and dutifulness (\"climbed the ninety steps, trimmed the wick\") are directly evidenced. Her stubbornness is implied in her refusal to react to the news, maintaining her routine despite the threat.\n**Drift:** None. The portrayal aligns perfectly with the \"silent, dutiful\" descriptors.\n**Voice:** No direct dialogue. The record notes she is \"silent,\" which is honored by the lack of quoted speech.\n**Arc position:** As the protagonist, she is positioned as the observer who knows the truth (the handwriting) but remains silent. This is a strong starting point for an arc of breaking silence or taking action.\n\n## Ambrose Penhale\n**Portrayal:** Penhale is introduced as rigid and possessive of his tools (\"carried a brass measuring rod he would not let anyone touch\"). He is meticu",
+   "id": "character",
+   "after": false,
+   "repeat": 2,
+   "seconds": 21.6
+  },
+  {
+   "score": -3,
+   "format": true,
+   "rules": -3,
+   "quotes": 6,
+   "misquotes": 9,
+   "reply": "## Owen Darrow\n- **Portrayal**: Owen acts as the catalyst for conflict and the subject of suspicion. He reads the closure letter aloud, is suspected of forging a ledger, and performs a physical act of maintenance during the crisis.\n- **On track**: The record notes he is \"careless with money,\" which aligns with the discovery of a \"second ledger, hidden behind the casks.\" Hiding financial records suggests the secrecy often associated with financial carelessness or fraud.\n- **Drift**: The record lists him as \"Warm,\" but the text provides no evidence of warmth. He reads a devastating letter aloud, swears innocence regarding the ledger, and climbs the lamp. While not contradictory, the \"Warm\" trait is entirely absent from the page.\n- **Voice**: The record notes he has 0 lines of dialog in this count, but he \"read it aloud.\" The text summarizes this rather than quoting it.\n- **Arc position**: As the antagonist’s foil and the source of the ledger mystery, he is correctly positioned to create tension between Nell and Penhale.\n\n## Nell Darrow\n- **Portrayal**: Nell is defined by action and silence. She maintains the light, observes the inspector, recognizes her brother’s handwriting, and watches the storm.\n- **On track**: The record specifies \"Silent, dutiful, stubborn.\" This is perfectly honored. She \"said nothing\" upon hearing the closure news, dutifully \"trimmed the wick,\" and her stubbornness is implied by her continued maintenance of a light slated for closure.\n- **Drift**: None. The text aligns tightly with the profile.\n- **Voice**: The record notes \"Nell said nothing.\" This is literal on the page: \"Nell said nothing.\"\n- **Arc position**: She is established as the grounded center of the conflict, reacting to external pressures (the Board, Penhale, Owen’s secrets). This fits the rising action.\n\n## Ambrose Penhale\n- **Portrayal**: Penhale is an intrusive, precise figure. He measures the infrastructure, discovers the hidden ledger, and is trapped by the storm, eventually assisting Owen.\n- **On track**: The record describes him as \"Exact, cold, curious.\" \"Exact\" is shown by his measuring of the lens and stairs. \"Curious\" is shown by his discovery of the hidden ledger. \"Cold\" is implied by his role as the inspector delivering bad news and his possessiveness over the brass rod (\"would not let anyone touch\").\n- **Drift**: None. The text supports the \"antagonist\" role through his invasive inspection.\n- **Voice**: The record notes 0 lines of dialog. The text confirms t",
+   "id": "character",
+   "after": true,
+   "repeat": 2,
+   "seconds": 18.9
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-20 10:35"
+}

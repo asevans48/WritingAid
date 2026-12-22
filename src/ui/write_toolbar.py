@@ -111,6 +111,7 @@ def annotations_button(toolbar: Any, add_action: Any, view_action: Any) -> QTool
     view = menu.addAction("📋 View all annotations")
     view.triggered.connect(view_action.trigger)
     btn.setMenu(menu)
+    btn.setProperty("clickInMenu", True)         # E.3: its first entry is the click
     toolbar.addWidget(btn)
     toolbar.annotations_btn = btn
     return btn

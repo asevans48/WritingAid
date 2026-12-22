@@ -177,6 +177,26 @@ def _page(qapp, project, index):
                            available_characters=project.characters)
 
 
+@pytest.mark.parametrize("kind", ["supporting", "", "Main Character", "major", "Minor"])
+def test_a_characters_type_is_kept_when_the_page_saves(qapp, kind):
+    """Round 294: a type the Type box does not list ("supporting", none, a
+    writer's own) came back as "protagonist" when the page saved, and a
+    capital was lost, and the character was stamped as changed. Opened and
+    saved, the type and the stamp are as they were; a type chosen is still
+    saved in the usual words, and stamped."""
+    p = _book(n=1)
+    p.characters[1].character_type = kind
+    stamp = p.characters[1].updated_at
+    page = _page(qapp, p, 1)
+    page.save_to_model()
+    assert p.characters[1].character_type == kind
+    assert p.characters[1].updated_at == stamp           # nothing changed: not stamped
+    page.type_combo.setCurrentText("Antagonist")
+    page.save_to_model()
+    assert p.characters[1].character_type == "antagonist"
+    assert p.characters[1].updated_at != stamp
+
+
 def test_the_section_is_closed_by_default_and_remembers(qapp):
     p = _book()
     page = _page(qapp, p, 1)

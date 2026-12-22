@@ -36,6 +36,7 @@ from PyQt6.QtWidgets import QStyle, QStyledItemDelegate, QWidget
 
 from src.ui import theme
 from src.ui.styles import T
+from src.ui.kind_words import kids
 
 ACT_TOKENS = ("primary", "score-ready", "score-problem", "score-needs-work", "info")
 
@@ -95,7 +96,7 @@ def plot_page(story_planning: Any, header: Any, explanation: Any) -> None:
         sections = [getattr(story_planning, "_main_plot_section", None)]
         pm = getattr(story_planning, "plot_manager", None)
         if pm is not None:
-            sections += pm.findChildren(CollapsibleSection)
+            sections += kids(pm, CollapsibleSection)
             tabs = getattr(pm, "_ai_tabs_widget", None)
             if tabs is not None:
                 plot_tabs(tabs)

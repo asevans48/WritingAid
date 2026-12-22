@@ -1,0 +1,115 @@
+{
+ "part": "judges",
+ "switch": "rules_judges",
+ "size": "standard",
+ "cases": {
+  "story": {
+   "before": [
+    0,
+    0,
+    0
+   ],
+   "after": [
+    0,
+    0,
+    0
+   ],
+   "noise": 0,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "caught": 2,
+   "missed": 1,
+   "false": 2,
+   "facts": 53,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": false,
+   "repeat": 0,
+   "seconds": 27.3
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "caught": 2,
+   "missed": 1,
+   "false": 2,
+   "facts": 54,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": true,
+   "repeat": 0,
+   "seconds": 27.6
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "caught": 2,
+   "missed": 1,
+   "false": 2,
+   "facts": 52,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": false,
+   "repeat": 1,
+   "seconds": 26.9
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "caught": 2,
+   "missed": 1,
+   "false": 2,
+   "facts": 52,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": true,
+   "repeat": 1,
+   "seconds": 27.3
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "caught": 2,
+   "missed": 1,
+   "false": 2,
+   "facts": 52,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": false,
+   "repeat": 2,
+   "seconds": 26.5
+  },
+  {
+   "format": true,
+   "rules": 0,
+   "score": 0,
+   "caught": 2,
+   "missed": 1,
+   "false": 2,
+   "facts": 48,
+   "could_not_read": 0,
+   "reply": "",
+   "id": "story",
+   "after": true,
+   "repeat": 2,
+   "seconds": 26.0
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-20 11:21"
+}

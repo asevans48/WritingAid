@@ -17,10 +17,13 @@ import re
 import threading
 from typing import Any, Dict, Iterable, List, Tuple
 
+from src.ai import prompt_standard
+
 BATCH = 20
 SYSTEM = ("You are a sharp line editor judging repetition in fiction. You keep "
           "deliberate, necessary and unnoticeable repeats, and flag the ones that "
           "weaken the prose.")
+prompt_standard.register("judge.repetition", SYSTEM)         # S.13
 
 _CACHE: Dict[Tuple[str, str], Tuple[bool, str]] = {}
 _LOCK = threading.Lock()
@@ -96,7 +99,8 @@ def judge(llm: Any, items: List[Dict[str, Any]], context: str = "") -> Dict[str,
     for start in range(0, len(todo), BATCH):
         batch = todo[start:start + BATCH]
         try:
-            reply = llm.generate_text(build_prompt(batch, context), _kind(None, SYSTEM),
+            system = prompt_standard.system("judge.repetition", llm, "lines", "rules_judges")
+            reply = llm.generate_text(build_prompt(batch, context), system,
                                       max_tokens=60 + 30 * len(batch),
                                       temperature=0.2)
         except Exception as e:

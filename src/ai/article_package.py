@@ -50,8 +50,9 @@ STANDFIRST, BYLINE, DATE, PULL = ("article_standfirst", "article_byline", "artic
 DOCS = (STANDFIRST, BYLINE, DATE, PULL)
 CORRECTIONS = "article_corrections"            # G.10: a published part's only
 HEADLINE = "article_headline"                  # G.11: headline variants (not in DOCS)
+PITCH = "article_pitch"                        # Z.8: a part's pitch (not in DOCS)
 LABELS = {STANDFIRST: "Standfirst", BYLINE: "Byline", DATE: "Date", PULL: "Pull quotes",
-          CORRECTIONS: "Corrections", HEADLINE: "Headline"}
+          CORRECTIONS: "Corrections", HEADLINE: "Headline", PITCH: "Pitch"}
 # Never drafted by a model; the byline and the date follow the project (and
 # the calendar) while the writer hasn't changed them; the headline the title.
 NOT_DRAFTED = frozenset({BYLINE, DATE, PULL, CORRECTIONS, HEADLINE})
@@ -127,8 +128,14 @@ def headline_doc(p: Any) -> str:
     return "\n".join(lines)
 
 
+def pitch_doc(p: Any) -> str:
+    """Z.8: the pitch's five prompts (``article_drafts.pitch_doc``)."""
+    from src.ai import article_drafts
+    return article_drafts.pitch_doc(p)
+
+
 TEMPLATES = {STANDFIRST: standfirst, BYLINE: byline_doc, DATE: date_doc, PULL: pull_doc,
-             CORRECTIONS: corrections_doc, HEADLINE: headline_doc}
+             CORRECTIONS: corrections_doc, HEADLINE: headline_doc, PITCH: pitch_doc}
 
 
 def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
@@ -143,6 +150,9 @@ def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
         return (f"Headline: “{chosen or '…'}” is the one the export prints (✓); one headline a "
                 f"line. The {what}'s title stays “{own or '…'}” unless you choose Use as the "
                 "title.")
+    if doc == PITCH:                                  # Z.8
+        from src.ai import article_drafts
+        return article_drafts.pitch_notes(project, scope)
     if chosen and chosen != own:
         head = f"Headline: “{chosen}” (chosen under Headline)"
     else:
@@ -274,6 +284,9 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
     """A model draft of the standfirst: {"text", "model", "fit"}. Raises
     when the model fails or replies with too little, and for the byline,
     date and pull quotes (never drafted)."""
+    if doc == PITCH:                                  # Z.8: three of its five parts
+        from src.ai import article_drafts
+        return article_drafts.draft_pitch(llm, project, scope)
     if doc != STANDFIRST:
         raise RuntimeError(f"the {LABELS.get(doc, doc).lower()} is not drafted by a model")
     from src.ai import submission_package as sp
@@ -289,7 +302,7 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
         print(f"[article] voice: {e}")
     try:
         from src.ai import story_memory
-        memory = story_memory.prompt_block(project, filled)
+        memory = story_memory.prompt_block(project, filled, chapter=p.chapter)   # Z.3: its form
     except Exception:
         pass
     prompt = build_prompt(p, filled, voice, memory, sp._is_local(llm))

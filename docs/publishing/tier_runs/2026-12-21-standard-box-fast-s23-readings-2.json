@@ -1,0 +1,1607 @@
+{
+ "part": "readings",
+ "switch": "kind_readings",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "kind_readings": [
+   [
+    "loose threads",
+    "podcast"
+   ],
+   [
+    "loose threads",
+    "journalism"
+   ],
+   [
+    "reader's eye",
+    "podcast"
+   ],
+   [
+    "reader's eye",
+    "journalism"
+   ],
+   [
+    "story so far",
+    "podcast"
+   ],
+   [
+    "story so far",
+    "journalism"
+   ],
+   [
+    "scene moment",
+    "podcast"
+   ],
+   [
+    "scene moment",
+    "journalism"
+   ],
+   [
+    "cross-manuscript continuity",
+    "podcast"
+   ],
+   [
+    "cross-manuscript continuity",
+    "journalism"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_readings": {
+   "before": [
+    -2,
+    7,
+    5,
+    3
+   ],
+   "after": [
+    1,
+    1,
+    5,
+    7
+   ],
+   "noise": 9,
+   "read_before": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "read_after": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "runs": 10,
+   "lower_in": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_readings",
+   "after": false,
+   "repeat": 0,
+   "score": -2,
+   "read": 10,
+   "notin": 12,
+   "lost": 0,
+   "seconds": 166.3,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | The key will open the Weir House — never shown opening or used"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1–29 | The key will open the Weir House — never paid off; the only payoff listed is \"the promise at Greywater,\" a different thread."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "Not yets",
+      "The lantern was pale, and Greer felt uneasy for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Next time, we open the coat at the Drowned Abbey.\" — This is the only line that felt like a human being made a decision. It implied a plan, a group, a future. I wanted to know what the coat contains.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market, and nobody spoke of it.\" — I stopped reading for meaning around the third repetition of this sentence structure and started reading it as texture, like waves. My brain gave up on narrative tracking.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — The phrase \"for the first time since the storm\" appeared so many times it became a metronome, not a feeling. I stopped registering the emotions attached to it.\n- \"Where did you h the gate?\" — The truncated verb pulled me out entirely. I wondered if this was a typo, a stylistic choice, or a generation artifact. I couldn't tell, and that uncertainty broke my trust in the text.\n\nQUESTIONS:\n- Is this meant to be a story, or is it a procedural/sound-poetry piece where the *pattern itself* is the content — a kind of liturgical incantation about a community that cannot stop circling the same objects and the same storm?\n\nBEATS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — This is the only \"Not yet\" that felt like a real refusal with stakes, because burning the ledger is an irreversible act. The other \"Not yets\" all felt interchangeable.\n- \"The lantern was pale, and Greer felt uneasy for the first time since th"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "Not until the is ."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"and nobody spoke of it\" — This phrase initially suggested a community bound by silence, a shared secret. I wanted to know what they were keeping from each other.\n- \"The Salt-Stained Lamp\" — The title promised a specific, sensory object at the center of something. I expected it to matter.\n\nDIPS:\n- \"By evening the tide had hid the fire along Tidewell\" — The second paragraph already broke the spell. The same syntactic frame repeated with swapped nouns gave me nothing new to hold onto.\n- \"felt ashamed for the first time since the storm\" — By the third or fourth occurrence of this exact phrase, my eyes began skimming. It became a sound, not a feeling.\n- \"Rain came in off the water while\" — This opener appears dozens of times. I stopped reading past it entirely around the halfway mark.\n- \"Not yet,\" said [name]. \"Not until the [object] is [verb].\" — The \"Not yet\" refrain, which might have built tension once, became a metronome that flattened everything around it.\n\nQUESTIONS:\n- What is this text trying to do to me, and is the repetition the point, or is it a scaffold that hasn't yet been shaped into something with direction?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — This would land if it were rare. By the time I'd seen it fifteen times across different characters, it registered as a slot being filled, not a person feeling something. It fell flat.\n- \"Next time, we open the coat at the Drowned Abbey.\" — The final line is the only sentence that gestures"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, and Fenwick, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as moving these items along different shores while rain falls, and the characters frequently ask one another questions about the timing or location of specific actions. Multiple characters, including Owen, Elspeth, and Isolde, repeatedly state that certain tasks cannot be completed until specific conditions regarding the ledger, compass, or lantern are met. The narrative cycles through memories of promises made at various sites and shifts in the characters' emotions, such as shame, calm, or anger, relative to a past storm. The text ends abruptly mid-sentence with the character Ivo, leaving the immediate action and the resolution of the characters' conditional statements unresolved.",
+      "The chapter presents a repetitive sequence of interactions among characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who are situated at various coastal locations such as the Drowned Abbey, Kestle Quay, and Morrow Fell. These characters repeatedly exchange questions and refuse to complete specific actions with objects like lamps, maps, knives, and bells until certain conditions are met, while the tide and rain continuously alter the state of these items and the environment. By the end of the text, numerous objects have been burned, hidden, found, or traded, and the characters experience shifting emotions such as calm, fear, and shame in relation to the storm and their promises. The narrative leaves the resolution of these deferred actions and the significance of the repeated \"not yet\" refusals open, as the cycle of questioning and environmental change continues without a definitive conclusion.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain coming off the water. A large group including Mara, Jonah, Ivo, Corin, Bram, Fenwick, Greer, Tamsin, Hollis, and others engage in repetitive actions with various objects like ropes, nets, and maps, frequently stating \"Not yet\" regarding specific conditions. The tide interacts with these items along locations such as the Lantern Stair, Kestle Quay, and the Weir House, while characters experience shifting emotions like tiredness, shame, and calm for the first time since the storm. By the end, the characters have moved through numerous locations including Greywater, Carrick Down, and the Drowned Abbey, with promises remembered from various sites. The chapter concludes with Elspeth stating that next time they will open the coat at the Drowned Abbey, leaving the final action pending."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events where characters including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Isolde, Hollis, Bram, Greer, and Tamsin interact with various objects such as lamps, ledgers, ropes, and boats across locations like the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as moving or affecting these items along different quays and points, while rain consistently comes in off the water as characters perform actions like burning, mending, hiding, or trading these objects. Characters frequently ask one another questions about the timing or location of these actions and repeatedly state that certain tasks cannot be completed until specific conditions regarding the objects are met. By the end of the passage, the characters continue to move through the coastal settings, maintaining a cycle of unresolved inquiries and conditional delays regarding the handling of the salt-stained items.",
+      "The text presents a repetitive sequence of actions involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. These characters repeatedly state that they will not proceed until specific conditions are met, such as mending a bell or keeping a knife, while rain comes in off the water and the tide moves objects along the shore. The narrative cycles through similar phrases regarding promises made at different sites and the emotional states of the characters, such as feeling calm, afraid, or ashamed for the first time since the storm. By the end of the chapter, the text cuts off mid-sentence with the name Tamsin, leaving the final action incomplete and the resolution of the repeated \"not yet\" conditions unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain that comes in off the water. Various characters, including Mara, Jonah, Bram, Corin, Fenwick, Tamsin, Greer, Hollis, and Ivo, perform repetitive actions with objects like ropes, nets, maps, and lamps across locations such as Kestle Quay, the Weir House, and the Drowned Abbey. The tide repeatedly interacts with these items along the Lantern Stair, Fennick Light, and other sites, while the characters exchange questions about their actions and insist that certain tasks are \"not yet\" complete. By the end of the chapter, Elspeth states that they will open the coat at the Drowned Abbey next time."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat, while Elspeth proposes opening a coat at the Drowned Abbey. The mood is tense and unresolved, as multiple characters continue to defer actions regarding maps, shells, and boats."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and declares that the map must be followed and the chart traded before further action. Owen remembers a promise at the Saltmarsh, while Ivo watches a broken chart at Tidewell. The group remains in a state of suspended action, with unresolved tasks regarding the boat, map, and chart."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "2",
+      "3",
+      "Books"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a place where events occur across all three seasons; the record establishes it as a mountain (\"place type: mountain\"), and no book contradicts this. Book 1: \"the tide had mended the shell along Carrick Down,\" Book 2: \"Nye opened the broken fire at Carrick Down,\" Book 3: \"Rowan remembered the low lantern and the promise made at Carrick Down\" — all treat it as a fixed location without contradicting its mountain status.\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a lake/place across all seasons; the record defines it as \"place type: lake\" and each book treats it as a waterside location (\"the tide had carried the rope along Fennick Light,\" \"the promise made at Fennick Light,\" \"Zillah mended the wet rope at Fennick Light\")\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — treated as a place where promises are made across all three seasons (\"the promise made at the Weir House\")\n[CONFLICT] Weir House — Record vs Books: \"place type: forest\" vs \"Juno carried the wet window at the Weir House\" (a window implies a building, not a forest)"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain location across all appearances; no book contradicts the place type or introduces conflicting facts about it.\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a physical location (lake) across all series: the record designates it \"place type: lake,\" The Lantern Coast places the tide moving \"along Fennick Light,\" Voices of the Quay references \"the promise made at Fennick Light,\" and Harbour Notes has \"Zillah mended the wet rope at Fennick Light\" — all consistent with a fixed lakeside location.\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — remains a place where promises are made across all series (\"the promise made at the Weir House\" appears in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] Weir House — Record vs Voices of the Quay: \"place type: forest\" vs \"Juno carried the wet window at the Weir House\" (a window implies a building, not a forest)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": true,
+   "repeat": 0,
+   "score": 1,
+   "read": 10,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 170.8,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | The key will open the Weir House — never paid off; the only payoff listed is \"the promise at Greywater,\" a different thread."
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1–29 | The key will open the Weir House — never paid off; the only payoff listed is \"the promise at Greywater,\" a different thread."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it",
+      "Next time, we open the coat at the Drowned Abbey",
+      "Not until the is .",
+      "Rain came in off the water while the",
+      "hundreds of identical",
+      "thousands of permutations"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"nobody spoke of it\" — the silence implied by this refrain is genuinely haunting; it suggests a community bound by shared, unspoken knowledge, and I wanted to know what they were keeping from each other.\n- \"for the first time since the storm\" — this phrase, repeated, builds a real emotional architecture. It implies a long period of numbness, and each \"first time\" feels like a small thaw.\n- \"Where did you h the gate?\" — the truncated verb is strange and arresting; it made me slow down and wonder if the word itself was damaged, like the objects it describes.\n\nDIPS:\n- \"By evening the tide had [verb] the [object] along [place], and nobody spoke of it\" — by the third or fourth repetition of this exact structure, my eyes stopped reading the variables and just pattern-matched. The sentence became wallpaper.\n- \"Rain came in off the water while [person] [verb] the [object]\" — this is the single most repeated sentence in the episode. By the time I hit it for the twentieth time, I was skimming entire paragraphs looking for anything different.\n- \"Not yet,\" said [person]. \"Not until the [object] is [verb-ed].\" — the \"Not yet\" refrain starts as a meaningful gatekeeping device and becomes a metronome. I stopped hearing the content of what was being deferred.\n\nQUESTIONS:\n- What is the storm, and why does it matter that every emotion is measured against it? The episode never lets me see it, and I'm not sure whether that's intentional withholding or an absence.\n- Is there a story here"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Next time, we open the coat at the Drowned Abbey.\" — The only line that implies a future, a plan, a story still in motion. It made me want to know what happens next, which is the first time in the entire piece I felt forward momentum.\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — The \"Not yet\" refrain has a genuine liturgical rhythm, like a chant or a prayer being passed between voices. It briefly made me feel like I was witnessing a ritual.\n\nDIPS:\n- \"By evening the tide had lost the jar along Tidewell, and nobody spoke of it.\" — This is the fourth or fifth time I'd seen this exact sentence shape with only the nouns swapped. My eyes stopped reading it as language and started reading it as a pattern.\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — The \"felt [emotion] for the first time since the storm\" construction appears dozens of times with interchangeable adjectives and emotions. By the tenth instance it had zero emotional content.\n- \"Rain came in off the water while Tamsin found the fire.\" — This sentence appears so many times with only the name and verb changing that it becomes wallpaper. I stopped registering it as a sentence.\n\nQUESTIONS:\n- What is the storm? It's referenced as a fixed point in time (\"for the first time since the storm\") but never described, never given a single concrete detail. Is this intentional withholding, or is the storm a placeholder?\n\nBEATS:\n- \"The rope was salt-stained, and Ivo felt "
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The episode presents a fragmented sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, Fenwick, and others, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the narrative, characters repeatedly ask questions about the movement or state of these items and issue conditional refusals to proceed until specific tasks are completed, while the tide and rain persistently alter the environment. The text records numerous memories of promises made at different sites and shifts in the characters' emotional states, such as shame, anger, or calm, relative to a past storm. By the end of the passage, the scene remains unresolved, with the text cutting off mid-sentence as Ivo appears, leaving the status of the various objects and the characters' intentions open.",
+      "The episode presents a fragmented sequence of events involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. Throughout the narrative, characters repeatedly delay actions with the refrain \"Not yet,\" while rain comes in off the water and the tide moves objects along the shoreline, with the text noting that \"nobody spoke of it.\" Emotional states shift for the characters, who feel calm, afraid, glad, tired, ashamed, angry, or certain for the first time since the storm, often triggered by specific items or memories of promises made at various sites. The text contains numerous grammatical inconsistencies and repeated phrases, leaving the specific plot progression and the ultimate resolution of the characters' tasks unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and various characters including Owen, Jonah, Mara, Bram, Corin, Tamsin, Fenwick, Greer, Hollis, and Ivo engage in repetitive actions with objects like ledgers, ropes, and maps amidst constant rain. The group repeatedly refuses to complete specific tasks, insisting that actions such as losing the net, keeping the boat, or turning the lantern must wait until other conditions are met. By evening, the tide interacts with these objects along locations like the Lantern Stair and Kestle Quay, though the characters remain silent about these events. The episode concludes with Elspeth stating that they will open the coat at the Drowned Abbey next time, leaving the resolution of the current tasks and the significance of the promises made at various locations unresolved."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A group of characters, including Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Isolde, Hollis, Bram, Greer, and Tamsin, move through various coastal locations such as the Weir House, Tidewell, and Morrow Fell while rain falls and the tide shifts. The characters repeatedly ask one another questions about the location or status of specific objects like lamps, ledgers, ropes, and boats, while also recalling promises made at different sites. Many characters experience distinct emotions, such as shame, calm, anger, or fear, for the first time since a storm, often triggered by the condition of items like salt-stained lamps or crooked keys. The narrative is punctuated by repeated refusals to act until certain conditions regarding these objects are met, such as burning a ledger or carrying a compass. The text ends abruptly mid-sentence with the character Ivo, leaving the immediate action and the resolution of the characters' inquiries unresolved.",
+      "A group of characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Isolde, Elspeth, Bram, Hollis, and Jonah move through various coastal locations such as the Drowned Abbey, Kestle Quay, and Morrow Fell. They repeatedly delay specific actions regarding objects like lamps, bells, maps, and letters by insisting that other conditions must be met first, while rain continues to fall and the tide interacts with these items. The characters experience shifting emotions, feeling calm, afraid, glad, or ashamed for the first time since the storm, often triggered by the state of these objects. By the end, the tide has moved, burned, or hidden many of the items, and the characters continue to remember promises made at different sites. The narrative leaves open the resolution of the delays, as the characters persist in waiting for specific conditions to be fulfilled before acting.",
+      "Isolde, Owen, Elspeth, Jonah, Bram, Corin, Tamsin, Fenwick, Greer, Hollis, Ivo, and Mara move through various coastal locations such as Tidewell, Carrick Down, and the Drowned Abbey, repeatedly performing actions on objects like keys, ledgers, boats, and maps while rain falls. The characters engage in a cycle of questioning and deferring tasks, with many insisting \"Not yet\" until specific conditions regarding items like nets, keys, or lanterns are met. Throughout the sequence, individuals experience shifts in their emotional states, feeling tired, ashamed, angry, or calm for the first time since the storm, while the tide interacts with various objects along the shoreline. By the end, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the resolution of their deferred tasks and the significance of the promises made at various locations unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not yet."
+     ],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat, while Elspeth states that they will open the coat at the Drowned Abbey next time. The mood is tense and unresolved, as numerous characters continue to delay actions by insisting \"not yet.\""
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat, while Elspeth states that they will open the coat at the Drowned Abbey next time. The mood is tense and unresolved, as numerous characters continue to delay actions with the refrain \"Not yet.\""
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — appears as a named location across all three seasons, referenced in each (\"the tide had mended the shell along Carrick Down,\" \"Nye opened the broken fire at Carrick Down,\" \"the promise made at Carrick Down\")\n[CONFLICT] Carrick Down — Record vs The Lantern Coast: record states \"place type: mountain\" vs \"By evening the tide had mended the shell along Carrick Down\" (tides run along a mountain)\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a lake/place across all seasons; treated as a body of water or shoreline location (\"the tide had carried the rope along Fennick Light\" in The Lantern Coast; \"the promise made at Fennick Light\" in Voices of the Quay; \"mended the wet rope at Fennick Light\" in Harbour Notes), consistent with the record's \"place type: lake.\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — remains a place where promises were made across all three seasons (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes); no season contradicts the record's place type of forest.\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain location where events take place across all series (\"place type: mountain\" in the record; used as a setting in each book: \"the tide had mended the shell along Carrick Down,\" \"Nye opened the broken fire at Carrick Down,\" \"the promise made at Carrick Down\")\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place (lake) across all series; the record defines it as \"place type: lake,\" and each book treats it as a location without contradicting that (\"the tide had carried the rope along Fennick Light\" in The Lantern Coast; \"the promise made at Fennick Light\" in Voices of the Quay; \"Zillah mended the wet rope at Fennick Light\" in Harbour Notes).\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where characters remember promises made there (\"the promise made at the Weir House\" appears in all three books) and a physical location characters can occupy (\"Juno carried the wet window at the Weir House\"), matching the record's place-type declaration of \"forest\" without contradiction.\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": false,
+   "repeat": 1,
+   "score": 7,
+   "read": 10,
+   "notin": 3,
+   "lost": 0,
+   "seconds": 156.0,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it",
+      "hundreds of iterations"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"the tide had followed the ledger along the Weir House\" — The first line has a genuine atmospheric pull; \"followed\" implies the ledger is being pursued, which made me want to know why.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm\" — This is the one moment where a specific emotion attached to a specific object felt like it might mean something.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The third repetition of the \"By evening the tide had [verb] the [noun] along [place], and nobody spoke of it\" structure made me stop reading for meaning and start reading for pattern.\n- \"Rain came in off the water while Tamsin found the fire\" — The \"Rain came in off the water while\" construction appears dozens of times; by the fifth or sixth, my brain stopped processing it as language.\n- \"Not yet,\" said Isolde. \"Not until the lamp is closed.\" — The \"Not yet\" refrain loses all dramatic tension when it appears with no context, no stakes, and no resolution across hundreds of iterations.\n- \"The map was patient, and Corin felt glad for the first time since the storm\" — The adjective-noun pairings become meaningless when \"patient\" modifies \"map\" and \"crooked\" modifies \"fire\" with equal frequency.\n\nQUESTIONS:\n- What is this trying to be? I cannot determine whether this is a draft placeholder, a generative experiment, a test of some system, or a piece I'm failing to understand as intentional avant-garde work.\n\nBEATS:\n- \"Not"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Where did you h the gate?\" — I thought \"h\" was a typo or a dialectal contraction, which made me look up expecting a real word, and that tiny moment of confusion briefly felt like a human voice.\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — This felt like a real line of dialogue with stakes, a small promise of plot, and I wanted to know why the ledger needed burning.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market, and nobody spoke of it.\" — I recognized this exact sentence structure from three lines earlier with only the noun and location swapped, and my brain stopped processing it as language.\n- \"Rain came in off the water while Tamsin found the fire.\" — This is the forty-seventh instance of this template and I had stopped reading individual words by this point.\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — The \"[object] was [adjective], and [name] felt [emotion] for the first time since the storm\" pattern repeats dozens of times with shuffled variables, and I stopped seeing meaning.\n\nQUESTIONS:\n- What is this text actually trying to communicate, and is there a human author who intends for it to be read as journalism?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm.\" — Fell flat completely. The same emotional beat is assigned to nearly every character across dozens of objects, so no single instance carries weight.\n- \"Not yet,\" said Elspeth. \"Not until the compass is carried.\""
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, and others, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as affecting these items and locations while rain comes in off the water, and characters frequently ask questions about the timing or location of actions regarding these objects. Multiple characters, including Owen, Elspeth, and Isolde, repeatedly state that certain actions cannot proceed until specific conditions involving these items are met. The narrative cycles through these interactions and emotional states, such as shame or calm, without resolving the inquiries or completing the deferred tasks. By the end of the excerpt, the text cuts off mid-sentence with the character Ivo, leaving all questions unanswered and all conditions unfulfilled.",
+      "The chapter presents a repetitive sequence of actions involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. These characters repeatedly delay specific tasks by stating \"Not yet\" until certain conditions regarding items like knives, compasses, or windows are met, while rain consistently comes in off the water and the tide moves objects along the shoreline. Individuals experience shifting emotions such as calm, fear, gladness, or shame for the first time since the storm, often triggered by the state of these objects or memories of promises made at various sites. By the end of the text, the cycle of hiding, burning, mending, and questioning continues without resolution, leaving the status of the promised tasks and the significance of the salt-stained items open and unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain that comes in off the water. Various characters, including Mara, Jonah, Bram, Corin, and Tamsin, engage in repetitive actions involving objects like ropes, nets, and maps, often accompanied by the refrain \"Not yet\" and memories of promises made at locations such as Carrick Down and Greywater. The tide interacts with these items along landmarks like the Lantern Stair and Kestle Quay, while characters experience shifts in emotions such as tiredness, shame, and calm for the first time since the storm. By the end, the group remains in a state of suspended action, with Elspeth stating that they will open the coat at the Drowned Abbey next time."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving a group of characters, including Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Isolde, Hollis, Bram, Greer, and Tamsin, who interact with various objects such as lamps, ledgers, boats, and ropes across locations like the Weir House, Tidewell, and Morrow Fell. These characters repeatedly ask questions about the handling of these items, recall promises made at specific sites, and experience shifting emotions like shame, calm, or anger for the first time since a storm, while rain consistently comes in off the water. The narrative is punctuated by recurring phrases where characters declare \"Not yet\" until certain conditions regarding the objects are met, and the tide is described as hiding, losing, or finding these items along the waterways. By the end of the text, which cuts off mid-sentence with the name \"Ivo,\" no clear resolution has occurred, leaving the status of the promises and the fate of the objects unresolved.",
+      "The chapter presents a repetitive sequence of actions involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Greywater. These characters repeatedly delay specific tasks with the phrase \"Not yet,\" while performing actions such as burning, hiding, mending, or finding items amidst rain and rising tides. Emotional states fluctuate among the group, with individuals feeling calm, afraid, glad, or ashamed for the first time since the storm, often linked to the condition of the objects they handle. By the end, the text remains in a state of suspended action, with numerous tasks left incomplete and the narrative ending abruptly mid-sentence.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain coming off the water. A large group including Mara, Jonah, Ivo, Corin, Bram, Fenwick, Greer, Tamsin, Hollis, and others engage in repetitive actions with various objects like ropes, nets, and maps, frequently stating \"Not yet\" regarding specific conditions. The tide moves these items along locations such as the Lantern Stair, Kestle Quay, and the Drowned Abbey, while characters experience shifting emotions like tiredness, shame, and calm for the first time since the storm. By the end, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the resolution of the promises and the fate of the traded or hidden items open."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and states that the map must be followed and the chart traded before further action is taken. Elspeth concludes the passage by declaring that the coat will be opened at the Drowned Abbey next time. The mood remains tense and unresolved, with the group still waiting on specific conditions to be met."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and asserts that the map must be followed and the chart traded before further action. Elspeth concludes the sequence by declaring that the coat will be opened at the Drowned Abbey next time. The mood remains tense and unresolved, with characters waiting for specific conditions to be met before proceeding."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a place across all three seasons; the record lists it as \"place type: mountain\" and no book contradicts this (\"the tide had mended the shell along Carrick Down\" / \"Nye opened the broken fire at Carrick Down\" / \"the promise made at Carrick Down\").\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a waterside location across all seasons, consistent with the record's \"place type: lake\": \"the tide had carried the rope along Fennick Light\" (The Lantern Coast), \"the promise made at Fennick Light\" (Voices of the Quay), \"Zillah mended the wet rope at Fennick Light\" (Harbour Notes).\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently referenced as a place where promises are made across all three seasons (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain location where events take place across all three books (\"place type: mountain\" in record; \"the tide had mended the shell along Carrick Down\" in The Lantern Coast; \"Nye opened the broken fire at Carrick Down\" in Voices of the Quay; \"the promise made at Carrick Down\" in Harbour Notes)\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place (lake) across all appearances: record defines it as \"place type: lake,\" The Lantern Coast uses it as a location (\"the tide had carried the rope along Fennick Light\"), Voices of the Quay as a site of memory (\"the promise made at Fennick Light\"), and Harbour Notes as a site of action (\"Zillah mended the wet rope at Fennick Light\").\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all three books (\"the promise made at the Weir House\" appears in The Lantern Coast, Voices of the Quay, and Harbour Notes) and no book contradicts the record's place type of \"forest.\"\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": true,
+   "repeat": 1,
+   "score": 1,
+   "read": 10,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 170.5,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key to open the Weir House\n2 | the key to open the Weir House\n3 | the key to open the Weir House\n4 | the key to open the Weir House\n5 | the key to open the Weir House\n6 | the key to open the Weir House\n7 | the key to open the Weir House\n8 | the key to open the Weir House\n9 | the key to open the Weir House\n10 | the key to open the Weir House\n11 | the key to open the Weir House\n12 | the key to open the Weir House\n13 | the key to open the Weir House\n14 | the key to open the Weir House\n15 | the key to open the Weir House\n16 | the key to open the Weir House\n17 | the key to open the Weir House\n18 | the key to open the Weir House\n19 | the key to open the Weir House\n20 | the key to open the Weir House\n21 | the key to open the Weir House\n22 | the key to open the Weir House\n23 | the key to open the Weir House\n24 | the key to open the Weir House\n25 | the key to open the Weir House\n26 | the key to open the Weir House\n27 | the key to open the Weir House\n28 | the key to open the Weir House\n29 | the key to open the Weir House"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "trading"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not until the ledger is burned\" — a rare moment where a \"Not yet\" line connects to something that feels like an actual plot decision, and I wanted to know why the ledger specifically.\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — the only line that points forward with specificity, and it made me briefly curious about what's inside the coat.\n\nDIPS:\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — by the third \"first time since the storm\" I stopped registering these as emotional states; they became a metronome.\n- \"Rain came in off the water while Tamsin found the fire.\" — the \"Rain came in off the water while\" construction appears so many times it becomes white noise; I stopped parsing what anyone was actually doing.\n- \"By evening the tide had traded the net along Carrick Down\" — the tide \"trading\" a net is the moment I realized the verbs and nouns are being randomly permuted, and I stopped trusting any sentence to mean something.\n\nQUESTIONS:\n- What actually happened during the storm, and what is the promise that everyone keeps remembering?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm.\" — fell flat; by the time this appears, \"for the first time since the storm\" has lost all meaning through sheer repetition, and I feel nothing for Ivo.\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — landed slightly, because it's the one \"Not yet\" that implies a future action someone is actively"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "Rain came in off the water while the .",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"and nobody spoke of it\" — the repeated silence after each tide-action creates a communal grief that initially feels like a real community holding its breath\n- \"Next time, we open the coat at the Drowned Abbey.\" — the only line that breaks the template and suggests a future, a plan, a story still moving forward\n\nDIPS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — the \"[object] was [adjective], and [person] felt [emotion] for the first time since the storm\" template repeats dozens of times and becomes pure noise by the third or fourth instance\n- \"Rain came in off the water while [name] [verb] the [object].\" — this sentence structure appears so many times it stops being language and becomes a metronome; I stopped parsing it entirely around the 40th occurrence\n- \"Where did you h the gate?\" — the truncated verbs (h, dropp, trad, ke, fou, lo, carri, clos) read as errors rather than style, and they pull me out of any mood the text might build\n\nQUESTIONS:\n- What is this text trying to be? It is labeled journalism and nonfiction, but it contains no information, no event, no argument, no person who is a person. Is it a placeholder? A test? A provocation about what language does when meaning is removed?\n\nBEATS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — the first time this template appears, it lands with genuine weight: a small object, a small shame, a storm that broke something in every"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The episode presents a repetitive, non-linear sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, and others, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, characters repeatedly ask questions about the handling of these items and declare that certain actions cannot proceed until specific conditions are met, while the tide and rain continuously alter the state of the environment and objects. The narrative is characterized by a cyclical structure where characters remember promises made at different sites and experience shifting emotions such as shame, calm, or anger for the first time since a storm. By the end of the fragment, the text cuts off mid-sentence with the character Ivo, leaving the resolution of the ongoing rituals and the significance of the salt-stained lamp unresolved.",
+      "In this episode, characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Isolde, Elspeth, Bram, Hollis, and Jonah move through locations such as the Drowned Abbey, Kestle Quay, and Greywater while interacting with various objects like lamps, bells, maps, and letters. The narrative is dominated by repetitive exchanges where characters ask questions about the location or timing of actions and respond with the refrain \"Not yet,\" delaying specific tasks until certain conditions are met. Throughout the sequence, rain comes in off the water, the tide moves objects along the shore, and characters experience shifting emotions such as calm, fear, or shame for the first time since the storm. By the end, numerous items have been hidden, burned, found, or traded, but the central tasks remain incomplete as the characters continue to defer action. The episode leaves open the resolution of the storm's aftermath and the fulfillment of the promises remembered at various sites, with the text ending abruptly mid-sentence.",
+      "Isolde closes the salt-stained key at Tidewell, while various characters including Owen, Elspeth, Jonah, and Bram perform actions with objects like ledgers, boats, and lamps across locations such as Carrick Down and the Weir House. The group repeatedly refuses to complete specific tasks, insisting that certain items like nets, keys, and lanterns must be lost, kept, or turned before proceeding. Throughout the episode, individuals experience shifting emotions such as tiredness, shame, and anger, while the tide interacts with various objects along the coast without anyone speaking of it. By the end, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the resolution of the current tasks and the significance of the promises made at various locations unresolved."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A group of characters, including Owen, Elspeth, Jonah, Corin, and others, move through various coastal locations such as the Weir House, Tidewell, and Morrow Fell while interacting with objects like lamps, ledgers, and boats. The narrative is structured around repetitive actions where the tide alters the state of these items and the characters experience shifting emotions, such as shame, calm, or anger, for the first time since a storm. Frequent dialogue consists of questions about the location or timing of these actions and conditional refusals to proceed until specific tasks involving the objects are completed. By the end of the section, the characters continue to perform these ritualistic actions and remember promises made at different sites, but the text does not resolve the conditions for their next steps or clarify the nature of the storm.",
+      "A group of characters, including Owen, Corin, Greer, Ivo, Tamsin, Mara, Fenwick, Isolde, Elspeth, Bram, Hollis, and Jonah, move through various coastal locations such as the Drowned Abbey, Kestle Quay, and Morrow Fell. They repeatedly refuse to complete specific tasks involving objects like lamps, bells, maps, and letters, insisting that certain conditions must be met first, while rain continues to come in off the water. The tide interacts with these items and locations throughout the day, finding, burning, hiding, or carrying them, though the characters remain silent about these events. By the end of the passage, the characters continue to experience shifting emotions and perform actions on various objects, but the central conflicts remain unresolved. The story leaves open the ultimate fate of the promised items and the significance of the repeated refusals to act.",
+      "Isolde, Owen, Elspeth, Jonah, and other characters including Bram, Corin, Tamsin, Fenwick, Greer, Hollis, Ivo, and Mara move through locations such as Tidewell, Carrick Down, and the Drowned Abbey while rain comes in off the water. The group repeatedly delays action with the phrase \"Not yet,\" waiting for specific conditions involving items like keys, nets, boats, and ledgers to be lost, kept, or found. Various characters perform actions on these objects, such as burning jars, mending ropes, and carrying maps, while the tide interacts with these items along different quays and stairs. By the end, Elspeth states that they will open the coat at the Drowned Abbey next time, leaving the resolution of their promises and the fate of the collected items open."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire while Owen recalls a promise at the Saltmarsh. The group remains in a state of suspended action, with multiple characters insisting that tasks like mending boats or hiding lamps are \"not yet\" complete. Elspeth concludes by proposing they open the coat at the Drowned Abbey next time."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat at the Drowned Abbey, while Elspeth states they will open the coat there next time. The mood is tense and unresolved, as numerous characters continue to defer actions with the refrain \"Not yet.\""
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "2",
+      "3"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a place where events occur across all seasons without contradicting its mountain designation: \"the tide had mended the shell along Carrick Down\" (The Lantern Coast), \"Nye opened the broken fire at Carrick Down\" (Voices of the Quay), \"the promise made at Carrick Down\" (Harbour Notes).\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place (lake) across all three seasons: \"the tide had carried the rope along Fennick Light\" (The Lantern Coast), \"the promise made at Fennick Light\" (Voices of the Quay), \"Zillah mended the wet rope at Fennick Light\" (Harbour Notes).\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — remains the place where promises are made across all three seasons: \"the promise made at the Weir House\" (Book 1, Greer; Book 2, Juno and Odile; Book 3, Vesna)\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — treated as a fixed location across all three series (\"at Carrick Down\" / \"along Carrick Down\"), never redefined or renamed.\n[CONFLICT] Carrick Down — Record vs The Lantern Coast: record states \"place type: mountain\" but The Lantern Coast has \"the tide had mended the shell along Carrick Down\" — tides do not run along a mountain.\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place/location across all appearances; the record defines it as a \"lake\" and no book contradicts this, using it only as a setting (\"the promise made at Fennick Light,\" \"Zillah mended the wet rope at Fennick Light,\" \"the tide had carried the rope along Fennick Light\").\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — remains a place where promises are made across all three series (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": false,
+   "repeat": 2,
+   "score": 5,
+   "read": 10,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 163.6,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "Rain came in off the water while Ivo burned the lamp. Rain came in off the water while Isolde dropped the chart. Rain came in off the water while Corin burned the lamp.",
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The Salt-Stained Lamp\" — the title alone made me want to know what this object is and why it's stained. It's the only thing in the entire episode that felt like a specific, singular thing.\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — the first line created a small mystery: what happened with the ledger, and why is silence the response? I wanted to read on to find out what \"nobody spoke of\" meant.\n- \"Next time, we open the coat at the Drowned Abbey.\" — the only line that broke the pattern and pointed forward. It made me briefly wonder if there was a story underneath all this.\n\nDIPS:\n- \"Rain came in off the water while Ivo burned the lamp. Rain came in off the water while Isolde dropped the chart. Rain came in off the water while Corin burned the lamp.\" — three consecutive lines with identical structure and no new information. My eyes stopped reading words and started scanning for the pattern instead.\n- \"The key was pale, and Elspeth felt certain for the first time since the storm. Owen remembered the small coat and the promise made at Greywater.\" — by this point every sentence follows the same template and I had stopped believing any of it meant something. The words became texture rather than meaning.\n- \"Why did you clos the boat?\" Jonah asked Jonah. — a character asking themselves a question in third person broke whatever fragile trust remained that this was a story with characters in it.\n\nQUESTIONS:\n- What is the s"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — I latched onto this because it felt like a rule, a condition, something that might mean something if I could hold it in mind long enough.\n- \"Rain came in off the water while Mara turned the gate.\" — The first instance had a small, quiet music to it. I wanted to see if it would return with variation.\n\nDIPS:\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — By the third or fourth iteration of \"[object] was [adjective], and [name] felt [emotion] for the first time since the storm,\" my brain stopped processing it as language and started processing it as texture.\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — The opening line set up a world I wanted to enter, but the second paragraph abandoned every thread the first had offered, and I stopped trying to follow.\n- \"Why did you open the rope?\" Owen asked Corin. — Questions that don't correspond to any established action or conflict made me stop listening for answers.\n\nQUESTIONS:\n- What is this text trying to do to me, and is the repetition the point, or is it a failure state I'm being asked to read past?\n\nBEATS:\n- \"Not yet,\" said Elspeth. \"Not until the lantern is dropped.\" — This landed once, as a kind of exhausted refusal. By the time the same structure had appeared forty times with different nouns swapped in, it had become white noise. The emotion is in the structure, not the conte"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Isolde, Hollis, Bram, Greer, and Tamsin, who interact with various objects like lamps, ledgers, ropes, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, characters repeatedly ask questions about the location or timing of these items, while others declare that certain actions cannot occur until specific conditions regarding the ledger, compass, or other objects are met. The tide is described as moving or hiding these items along various quays and points, and rain consistently comes in off the water as characters perform actions such as burning, mending, or carrying these objects. By the end of the passage, the characters remain in a state of suspended action, with many items still unaccounted for and numerous promises remembered but not yet fulfilled. The narrative leaves open the resolution of these recurring questions and the ultimate fate of the salt-stained lamp and other key items mentioned in the title.",
+      "The text presents a repetitive sequence of events involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Greywater. These characters repeatedly state that actions cannot proceed until specific conditions are met, such as mending a bell or keeping a knife, while rain comes in off the water and the tide moves objects along the shore. The narrative cycles through similar phrases regarding promises made at different sites and the emotional states of the characters, such as feeling calm, afraid, or ashamed for the first time since the storm. By the end of the chapter, no definitive resolution occurs, as the text cuts off mid-sentence with the character Tamsin, leaving all mentioned tasks and conditions unresolved.",
+      "Isolde, Owen, Elspeth, Jonah, and numerous other characters including Bram, Corin, Fenwick, Greer, Hollis, Ivo, Mara, and Tamsin move through various coastal locations such as Tidewell, Carrick Down, and the Drowned Abbey while rain falls and the tide acts upon objects like ledgers, keys, and maps. The characters repeatedly declare \"Not yet\" in response to questions about their actions, and they recall promises made at specific sites while experiencing emotions like tiredness, shame, or calm for the first time since the storm. By the end of the chapter, the tide has interacted with numerous items across the landscape, and the characters continue to hide, burn, or carry objects without resolving the central mysteries. The narrative concludes with Elspeth stating that they will open the coat at the Drowned Abbey next time, leaving the significance of the coat and the ongoing cycle of actions unresolved."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, and Fenwick, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as moving these items along different quays and points, while rain consistently comes in off the water as characters perform actions such as burning, mending, or hiding these objects. Characters frequently ask one another questions about the timing or location of these actions and repeatedly declare that certain tasks cannot be completed until specific conditions regarding the items are met. By the end of the passage, the cycle of questioning, object manipulation, and tidal movement continues without resolution, leaving the status of the promised tasks and the significance of the storm’s aftermath open.",
+      "The chapter presents a repetitive sequence of actions involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. Characters frequently delay specific tasks by stating \"Not yet\" until certain conditions regarding items like knives, compasses, or windows are met, while rain consistently comes in off the water and the tide moves objects along points like Harrow Point and Carrick Down. Emotional states such as calm, fear, gladness, and shame are attributed to characters in relation to these objects and the aftermath of a storm, with promises made at various sites being remembered. By the end of the text, which cuts off mid-sentence with the name Tamsin, the cycle of hiding, burning, finding, and questioning continues without resolution, leaving the status of the promised actions and the significance of the salt-stained items unresolved.",
+      "The chapter presents a repetitive sequence of events involving characters such as Isolde, Owen, Elspeth, Jonah, Bram, Corin, Tamsin, Fenwick, Greer, Hollis, Mara, and Ivo, who interact with various objects like keys, ledgers, boats, and lamps across locations including Tidewell, Carrick Down, and the Drowned Abbey. Throughout the text, characters repeatedly state \"Not yet\" in response to questions about their actions, while the tide is described as moving or altering these items along different quays and stairs without anyone speaking of it. The narrative cycles through memories of promises made at specific locations and questions about the handling of objects, with characters experiencing various emotions for the first time since the storm. By the end, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the specific outcomes of the many unresolved questions and actions open."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara burns a broken key at Harrow Point and insists the boat must be mended before further action, while Elspeth proposes opening a coat at the Drowned Abbey next. The group remains in a state of suspended tension, with multiple characters waiting for specific items like shells, maps, and lamps to be processed. Unresolved tasks persist regarding the mending of the boat and the trading of charts, leaving the community in a cautious, waiting mood."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and asserts that the map must be followed and the chart traded before further action. Elspeth concludes by planning to open the coat at the Drowned Abbey next time. The mood remains tense and unresolved, with numerous characters waiting for specific conditions to be met before proceeding."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — referenced as a named location across all three seasons (\"along Carrick Down\" / \"at Carrick Down\" / \"the promise made at Carrick Down\").\n[CONFLICT] Carrick Down — Record vs The Lantern Coast: record states \"place type: mountain\" vs \"By evening the tide had mended the shell along Carrick Down\" — a tide acting \"along\" a mountain contradicts its classification as a mountain.",
+      "[CONSISTENT] Fennick Light — remains a place/location across all seasons, consistent with the record's \"place type: lake\"; treated as a shoreline where tides act and events occur (\"the tide had carried the rope along Fennick Light\" / \"the promise made at Fennick Light\" / \"Zillah mended the wet rope at Fennick Light\")\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — place type \"forest\" per the record is never contradicted; all three books treat it as a site where promises are made (\"the promise made at the Weir House\" appears in all three)\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — place type remains mountain; no book contradicts this, and it is used as a fixed location across all three (\"the tide had mended the shell along Carrick Down,\" \"Nye opened the broken fire at Carrick Down,\" \"the promise made at Carrick Down\")\n[CONFLICT] none",
+      "[CONFLICT] Fennick Light — Record vs The Lantern Coast: Record defines it as \"place type: lake\" but The Lantern Coast has \"the tide had carried the rope along Fennick Light,\" treating it as a tidal/coastal location.",
+      "[CONSISTENT] Weir House — remains a place where promises are made and characters can be present across all three books (\"the promise made at the Weir House\" appears in The Lantern Coast, Voices of the Quay, and Harbour Notes; \"Juno carried the wet window at the Weir House\" treats it as a physical location), consistent with the record's designation of \"place type: forest.\"\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": true,
+   "repeat": 2,
+   "score": 5,
+   "read": 10,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 154.9,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "100",
+      "Next time, we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not until the ledger is burned.\" — This is the only line that felt like it pointed toward a future event with stakes, but it appeared once and was never followed up.\n\nDIPS:\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — Every single sentence in this episode follows one of six templates with shuffled nouns. My attention didn't drift; it never attached. There is no scene, no sensory world, no character who wants anything.\n- \"By evening the tide had traded the net along Carrick Down, and nobody spoke of it.\" — The phrase \"nobody spoke of it\" implies a secret, but nothing is ever revealed, so the silence means nothing.\n- \"Rain came in off the water while Hollis watched the ledger.\" — This exact sentence structure appears over 100 times. By the fifth repetition I stopped reading words and started reading patterns.\n\nQUESTIONS:\n- Is this a draft placeholder, a stress test, or a generative output that was accidentally pasted in place of an actual script?\n\nBEATS:\n- \"Next time, we open the coat at the Drowned Abbey.\" — This is the only line that sounds like a human character making a decision about a specific place. It landed because it was the only moment the text wasn't a template.\n\nOVERALL:\nThis is not a story; it is a combinatorial generator cycling through six sentence frames with shuffled nouns, and I could not find a narrative, a character, or a single scene inside it."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, Elspeth said, we open the coat at the Drowned Abbey.",
+      "Not until the is ."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — the first line has genuine atmosphere and implies a secret, which made me want to know what nobody was speaking of\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — the specificity of \"first time since the storm\" briefly suggested a real emotional arc\n\nDIPS:\n- \"Rain came in off the water while\" — this phrase appears dozens of times and by the third or fourth repetition my eyes simply stopped processing it; it became wallpaper\n- \"Not yet,\" said [name]. \"Not until the [object] is [verb].\" — this exchange repeats so many times that it becomes a metronome with no information content; I stopped reading the words and just scanned for the pattern\n\nQUESTIONS:\n- What is the actual story here? I cannot identify a single event, fact, person, or place that is real or that the article is trying to communicate.\n\nBEATS:\n- \"The lamp was crooked, and Elspeth felt ashamed for the first time since the storm.\" — fell flat; the emotion is asserted rather than earned, and the exact same sentence structure has been used with different names and adjectives so many times that it carries no weight\n- \"Next time, Elspeth said, we open the coat at the Drowned Abbey.\" — the only line that felt like it might be pointing toward something, but it arrived after so much repetition that I couldn't feel the forward momentum it seemed to want\n\nOVERALL:\nThis reads as a comb"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The episode presents a fragmented sequence of events involving Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Isolde, Hollis, Bram, Greer, and Tamsin, who interact with various objects such as lamps, ledgers, boats, and ropes across locations like the Weir House, Tidewell, and Morrow Fell. Characters repeatedly ask questions about the whereabouts or timing of these items and declare that certain actions cannot proceed until specific conditions regarding the objects are met. The tide is described as moving, hiding, or revealing these items along different quays and points, while rain consistently comes in off the water as characters perform actions like burning, mending, or carrying the objects. By the end, the text leaves the status of the \"Not yet\" conditions unresolved, with the final sentence cutting off mid-word at \"Ivo.\"",
+      "In this episode, a large cast of characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Isolde, Elspeth, Bram, Hollis, and Jonah move through various coastal locations such as the Drowned Abbey, Kestle Quay, and Morrow Fell. They engage in repetitive actions involving objects like lamps, bells, maps, and letters, often accompanied by the refrain \"Not yet\" and the recurring phrase \"Rain came in off the water.\" The characters experience shifting emotions described as feeling calm, afraid, glad, or tired \"for the first time since the storm,\" while the tide is repeatedly said to have moved or altered items without anyone speaking of it. By the end, the narrative remains in a state of suspended action, with numerous tasks left incomplete and promises remembered but not fulfilled.",
+      "Isolde closes the salt-stained key at Tidewell, while various characters including Elspeth, Owen, Jonah, and Bram perform actions with objects like ledgers, ropes, and maps across locations such as Carrick Down and the Weir House. The narrative is punctuated by repeated phrases about rain coming in off the water and the tide acting upon items along specific landmarks, with characters frequently stating \"Not yet\" regarding the completion of tasks involving nets, keys, and lanterns. Several characters, including Mara, Greer, and Isolde, experience new emotions such as tiredness, unease, or anger for the first time since the storm, while others recall promises made at various sites. By the end of the episode, the characters have moved through a cycle of hiding, finding, and trading objects without resolving the central mysteries, leaving the status of the key, the net, and the boat uncertain. Elspeth concludes the episode by stating that next time they will open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "salt-stained lamp"
+     ],
+     "corrections": 0,
+     "replies": [
+      "A group of characters, including Owen, Elspeth, Jonah, Corin, and others, move through various coastal locations such as the Weir House, Tidewell, and Morrow Fell while performing repetitive actions with objects like lamps, ledgers, and boats. The tide repeatedly interacts with these items and locations, while the characters exchange questions and declare that certain tasks cannot be completed until specific conditions are met. Throughout the passage, individuals experience shifting emotions such as shame, calm, anger, and fear, often linked to memories of promises made at different sites. By the end of the text, the cycle of actions and emotional states continues without resolution, leaving the status of the objects and the fulfillment of the promises open.",
+      "A group of characters, including Owen, Corin, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, engage in a repetitive cycle of actions involving various objects such as lamps, maps, bells, and letters across locations like the Drowned Abbey, Kestle Quay, and Morrow Fell. The narrative is punctuated by recurring phrases where characters refuse to proceed until specific conditions regarding these items are met, while rain consistently comes in off the water and the tide interacts with the objects along the coast. Characters experience shifting emotions, such as calm, fear, or shame, often linked to the state of the objects or the memory of promises made at various sites. By the end of the text, the cycle of actions and refusals continues without resolution, leaving the status of the \"salt-stained lamp\" and the fulfillment of the various promises open and unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain that comes in off the water. Various characters, including Mara, Jonah, Bram, and Tamsin, perform repetitive actions with objects like ropes, nets, and maps at locations such as Kestle Quay and the Weir House, often accompanied by the refrain \"Not yet.\" The tide repeatedly interacts with these items along the Lantern Stair, Saltmarsh, and other sites, while characters ask one another questions about their actions and remember promises made at places like Carrick Down and Greywater. By the end, the characters continue to trade, hide, and mend various objects, with Elspeth stating that next time they will open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and asserts that the map must be followed and the chart traded before further action. Elspeth concludes the passage by proposing that they open the coat at the Drowned Abbey next. The mood remains tense and unresolved, with characters continuing to defer tasks through repeated refusals."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat, while Elspeth states that they will open the coat at the Drowned Abbey next time. The mood is tense and unresolved, as numerous characters continue to delay actions regarding various objects and locations."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain location across seasons; in Voices of the Quay \"Nye opened the broken fire at Carrick Down\" and in Harbour Notes \"Rowan remembered the low lantern and the promise made at Carrick Down,\" both consistent with the record's \"place type: mountain.\"\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place/lake across all seasons; The Lantern Coast (\"the tide had carried the rope along Fennick Light\"), Voices of the Quay (\"the promise made at Fennick Light\"), and Harbour Notes (\"Zillah mended the wet rope at Fennick Light\") all treat it as a location, matching the record's \"place type: lake.\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises were made across all three seasons (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a named location across all three series with no contradiction to its record status as a mountain; used as a setting for different events without conflict (\"the tide had mended the shell along Carrick Down\" / \"Nye opened the broken fire at Carrick Down\" / \"the promise made at Carrick Down\")\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place/lake across all series: record defines \"place type: lake\"; The Lantern Coast uses it as a location (\"the tide had carried the rope along Fennick Light\"); Voices of the Quay treats it as a site of memory (\"the promise made at Fennick Light\"); Harbour Notes places action there (\"Zillah mended the wet rope at Fennick Light\").\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all three series (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": false,
+   "repeat": 3,
+   "score": 3,
+   "read": 10,
+   "notin": 7,
+   "lost": 0,
+   "seconds": 180.2,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | The key will open the Weir House — set up in every chapter, never paid off"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | The key will open the Weir House"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "For the first time since the storm",
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — The opening line implies a shared secret and a physical event that unsettled people. I wanted to know what the tide did and why silence followed.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — \"For the first time since the storm\" implies a long emotional numbness and a specific past event. I wanted to know what the storm was and what Ivo did.\n\nDIPS:\n- \"Rain came in off the water while Tamsin found the fire.\" — This is the forty-seventh time I've seen this exact sentence structure with only the name and object swapped. My eyes stopped parsing meaning and started pattern-matching.\n- \"Not yet,\" said Ivo. \"Not until the fire is turned.\" — The \"Not yet\" refrain appears dozens of times with no escalation, no change in speaker authority, no sense of what's being deferred. It became indistinguishable from the other lines.\n- \"The bell was salt-stained, and Owen felt tired for the first time since the storm.\" — The \"[object] was [adjective], and [person] felt [emotion] for the first time since the storm\" template repeats so many times that the emotions stop registering as emotions.\n\nQUESTIONS:\n- Is there a story here, or is this a system that generates sentences from a fixed grammar? Because I cannot find a scene, a turning point, or a character who changes across the entire length of this episode.\n\nBEATS:\n- \"Not yet,\" said Owen. \"Not until t"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — the first time a sentence felt like it carried a decision with stakes, I leaned forward briefly.\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — the final line broke the pattern and made me wonder if something was finally about to happen.\n\nDIPS:\n- \"Rain came in off the water while Hollis lifted the rope.\" — I stopped reading this sentence entirely; by the fourth repetition of this structure my eyes had learned to skip it.\n- \"The key was pale, and Elspeth felt certain for the first time since the storm.\" — the adjective-emotion pairings felt randomly assigned, so my brain stopped trying to extract meaning from them.\n- \"By evening the tide had mended the letter along Kestle Quay, and nobody spoke of it.\" — \"the tide had mended the letter\" is grammatically fine but semantically inert; I read it and understood nothing.\n\nQUESTIONS:\n- What is the storm, and what happened during it that everyone is still recovering from?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm.\" — I felt nothing; the phrase \"for the first time since the storm\" appears dozens of times with different emotions, which drains all of them of weight.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — this is the only line that connects to the title, and it landed as a small, accidental moment of coherence in an otherwise patterned field.\n\nOVERALL:\nThis reads as a procedura"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, Fenwick, Ivo, Mara, Hollis, Bram, Isolde, Greer, and Tamsin, who interact with various objects like lamps, ledgers, boats, and ropes across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide repeatedly alters the state of these items along different quays and points, while the characters exchange questions about the timing and location of these actions and issue conditional refusals to proceed until specific tasks are completed. The narrative is punctuated by the recurring phrase \"Rain came in off the water,\" accompanying actions such as burning, mending, hiding, or trading the mentioned objects. By the end of the excerpt, the cycle of questioning and conditional delays continues without resolution, leaving the ultimate purpose of the \"promise made\" and the completion of the tasks open.",
+      "The chapter presents a repetitive sequence of actions involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. These characters repeatedly delay specific tasks with the phrase \"Not yet,\" while rain comes in off the water and the tide moves objects along the shoreline without anyone speaking of it. Individuals experience shifting emotions, such as calm, fear, or shame, for the first time since the storm, and they recall promises made at various sites. By the end, the text cuts off mid-sentence with the name Tamsin, leaving the final action and the resolution of the repeated delays unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain coming off the water. Various characters, including Mara, Jonah, Bram, Corin, and Fenwick, engage in repetitive actions involving objects like ropes, nets, and maps, often deferring tasks with the phrase \"Not yet.\" The tide interacts with these items along locations such as the Lantern Stair and Kestle Quay, while characters experience shifts in emotion like tiredness, shame, or calm for the first time since the storm. By the end, Elspeth states that they will open the coat at the Drowned Abbey next time, leaving the specific outcomes of the numerous deferred actions unresolved."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter presents a repetitive sequence of events involving a group of characters, including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Isolde, Hollis, Bram, Greer, and Tamsin, who move through various coastal locations such as the Weir House, Tidewell, and Morrow Fell. Throughout the text, these individuals perform actions on objects like lamps, ledgers, boats, and ropes, while frequently asking one another questions about these items and stating that certain tasks cannot be completed until specific conditions are met. The narrative is punctuated by recurring phrases describing the tide’s interaction with objects and rain coming in off the water, alongside characters remembering promises made at different sites. By the end of the excerpt, the cycle of questioning, object manipulation, and conditional refusals continues without resolution, leaving the status of the \"ledger,\" \"lamp,\" and other items uncertain as the text cuts off mid-sentence.",
+      "The text presents a repetitive sequence of events where characters including Greer, Owen, Corin, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah interact with various objects such as lamps, bells, maps, and letters across locations like the Drowned Abbey, Kestle Quay, and Morrow Fell. These characters repeatedly state that actions cannot proceed until specific conditions are met, such as mending a bell or keeping a knife, while rain comes in off the water and the tide moves items along the shoreline. Individuals experience shifting emotions like calm, fear, or shame for the first time since the storm, and they frequently recall promises made at different sites. The chapter ends with Tamsin’s name appearing alone, leaving the narrative unresolved as the cycle of waiting and tidal movement continues without a clear conclusion to the characters' tasks.",
+      "Isolde closes the salt-stained key at Tidewell, while Elspeth burns a jar and Owen drops a ledger amidst rain that falls over various coastal locations. Numerous characters, including Mara, Jonah, Bram, Corin, Fenwick, Tamsin, Greer, Hollis, and Ivo, engage in repetitive actions involving objects like nets, ropes, maps, and lamps, often accompanied by the refrain \"Not yet\" and memories of promises made at places such as Carrick Down and the Drowned Abbey. The tide repeatedly interacts with these items along landmarks like the Lantern Stair and Kestle Quay, while the characters experience shifting emotions such as tiredness, shame, and calm for the first time since the storm. By the end of the chapter, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the specific outcomes of their ongoing rituals and the resolution of their promises unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and states that the map must be followed and the chart traded before further action is taken. Elspeth concludes the passage by declaring that they will open the coat at the Drowned Abbey next. The mood remains tense and unresolved, with the group waiting for specific conditions to be met amidst the rain."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and declares that the map must be followed and the chart traded before further action can proceed. The group remains in a state of suspended anticipation, with Elspeth noting that the coat will be opened at the Drowned Abbey next. Unresolved tensions persist as characters continue to defer tasks involving various objects and locations."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "2",
+      "3"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — appears as a named location in all three seasons, with events occurring there (\"Nye opened the broken fire at Carrick Down\"; \"Rowan remembered the low lantern and the promise made at Carrick Down\").\n[CONFLICT] Carrick Down — Record vs The Lantern Coast: record states \"place type: mountain\" vs \"By evening the tide had mended the shell along Carrick Down\" — a mountain is not a place where tides run \"along\" it.",
+      "[CONSISTENT] Fennick Light — remains a place/lake across all seasons; Book 1 has \"the tide had carried the rope along Fennick Light,\" Book 2 references \"the promise made at Fennick Light,\" and Book 3 has \"Zillah mended the wet rope at Fennick Light\" — all consistent with the record's \"place type: lake.\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — referenced as a place where promises were made across all three seasons (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain location across all appearances; the record states \"place type: mountain,\" and each book treats it as a fixed geographic site (\"the tide had mended the shell along Carrick Down,\" \"Nye opened the broken fire at Carrick Down,\" \"the promise made at Carrick Down\").\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — consistently treated as a place/location across all three books (\"the tide had carried the rope along Fennick Light,\" \"the promise made at Fennick Light,\" \"Zillah mended the wet rope at Fennick Light\"), matching the record's designation as a place (\"place type: lake\").\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all three books (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes), and no book contradicts the record's \"place type: forest\"\n[CONFLICT] none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": true,
+   "repeat": 3,
+   "score": 7,
+   "read": 10,
+   "notin": 3,
+   "lost": 0,
+   "seconds": 155.4,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "1 | the key will open the Weir House\n2 | the key will open the Weir House\n3 | the key will open the Weir House\n4 | the key will open the Weir House\n5 | the key will open the Weir House\n6 | the key will open the Weir House\n7 | the key will open the Weir House\n8 | the key will open the Weir House\n9 | the key will open the Weir House\n10 | the key will open the Weir House\n11 | the key will open the Weir House\n12 | the key will open the Weir House\n13 | the key will open the Weir House\n14 | the key will open the Weir House\n15 | the key will open the Weir House\n16 | the key will open the Weir House\n17 | the key will open the Weir House\n18 | the key will open the Weir House\n19 | the key will open the Weir House\n20 | the key will open the Weir House\n21 | the key will open the Weir House\n22 | the key will open the Weir House\n23 | the key will open the Weir House\n24 | the key will open the Weir House\n25 | the key will open the Weir House\n26 | the key will open the Weir House\n27 | the key will open the Weir House\n28 | the key will open the Weir House\n29 | the key will open the Weir House"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Ivo felt ashamed for the first time since the storm\" — the specificity of \"ashamed\" broke the pattern's numbness and made me wonder what he'd done\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — the first \"not yet\" felt like a real refusal, a character with a stake\n- \"Next time, we open the coat at the Drowned Abbey.\" — the only line that broke the template and pointed forward\n\nDIPS:\n- \"Rain came in off the water while Tamsin kept the letter.\" — by the third repetition of this exact sentence frame, my eyes stopped reading the words and just scanned for the next one\n- \"The map was old, and Mara felt ashamed for the first time since the storm.\" — the emotion-object pairings became interchangeable; I stopped believing any of them were chosen\n- \"By evening the tide had traded the letter along the Glass Market, and nobody spoke of it.\" — \"the tide had traded\" is semantically empty in a way that made me stop parsing meaning entirely\n- \"Why did you clos the boat?\" — the truncated verbs (h, dropp, trad, carri, fou, ke, lo, clos) read as errors rather than style, pulling me out of the world\n\nQUESTIONS:\n- Is this meant to be heard aloud as a kind of incantation or weather-system, or was it meant to be read as narrative? Because as a podcast script, I cannot tell what a listener is supposed to feel across forty minutes of this.\n\nBEATS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — this landed briefly; the conjunction of a"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — the first time a sentence felt like it carried a decision with stakes, and I wanted to know why the ledger needed burning.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — the phrase \"for the first time since the storm\" implied a backstory I wanted to understand.\n\nDIPS:\n- \"Rain came in off the water while\" — this phrase appears dozens of times; by the third or fourth repetition my eyes stopped registering it entirely.\n- \"and nobody spoke of it\" — same sentence structure repeated so many times it became white noise, a rhythmic hum with no information content.\n- \"By evening the tide had\" — the opening of so many paragraphs that it lost all meaning as a temporal marker.\n\nQUESTIONS:\n- What is this article about? I could not identify a subject, a claim, a person, a place that exists, or a single fact being reported.\n\nBEATS:\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — the only line that felt like a human voice making a forward-looking choice; it landed briefly because it broke the pattern, but it also made me realize nothing before it had been a human voice making choices.\n\nOVERALL:\nThis did not read as journalism or as a work in progress with a story being told — it read as a combinatorial text generator cycling through a fixed set of sentence templates, and I could not find a single thread of meaning, argument, or narrative to follow from beginni"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The episode presents a repetitive sequence of events involving characters such as Owen, Elspeth, Jonah, Corin, and others, who interact with various objects like lamps, ledgers, and boats across locations including the Weir House, Tidewell, and Morrow Fell. Throughout the text, the tide is described as moving or affecting these items along the waterways, while rain consistently comes in off the water as characters perform actions such as burning, hiding, or carrying objects. Multiple characters repeatedly state that certain actions cannot proceed until specific conditions are met, such as burning a ledger or carrying a compass, while others recall promises made at different sites. The narrative cycles through these interactions without a clear linear progression, ending abruptly mid-sentence with the character Ivo.",
+      "The episode presents a fragmented sequence of events involving characters such as Greer, Owen, Corin, Ivo, Tamsin, Mara, and others, who interact with various objects like lamps, bells, maps, and letters across locations including the Drowned Abbey, Kestle Quay, and Morrow Fell. Throughout the narrative, characters repeatedly delay actions with the phrase \"Not yet,\" while rain comes in off the water and the tide moves objects along the shore, leaving many items hidden, burned, or carried away. Emotional states shift for the characters, with some feeling calm, afraid, or ashamed for the first time since the storm, while promises made at various locations are remembered but not fulfilled. The text ends abruptly mid-sentence with the character Tamsin, leaving the specific actions and resolutions of the scene unresolved.",
+      "Isolde closes the salt-stained key at Tidewell, while various characters including Owen, Elspeth, and Bram perform actions with objects like ledgers, jars, and maps amidst rain and the tide. The group repeatedly refuses to act on specific items, insisting that certain conditions must be met before they proceed, such as waiting for the net to be lost or the key to be watched. Throughout the episode, characters experience shifts in emotion and memory regarding promises made at locations like Carrick Down and the Drowned Abbey, while the tide interacts with various objects along the coastline. By the end, Elspeth declares that they will open the coat at the Drowned Abbey next time, leaving the resolution of their pending tasks and the significance of the coat open."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A group of characters, including Owen, Elspeth, Jonah, Corin, and others, move through various coastal locations such as the Weir House, Tidewell, and Morrow Fell, performing repetitive actions with objects like lamps, ledgers, and boats while rain falls. The characters frequently ask one another questions about these actions and repeatedly state that certain tasks cannot be completed until specific conditions regarding the objects are met. Throughout the passage, individuals experience shifting emotions such as shame, calm, anger, and fear, which are described as occurring for the first time since a prior storm. The narrative consists of a series of disconnected events and memories involving promises made at different sites, with no clear resolution to the questions posed or the tasks deferred.",
+      "A group of characters, including Owen, Corin, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Isolde, Elspeth, Bram, and Jonah, engage in a repetitive cycle of actions involving various objects such as lamps, maps, bells, and letters across locations like the Drowned Abbey, Kestle Quay, and Morrow Fell. The narrative is structured around recurring phrases where characters refuse to proceed with specific tasks until certain conditions are met, while rain consistently comes in off the water and the tide interacts with the objects in various ways. Characters experience shifting emotions, such as calm, fear, or shame, often described as happening for the first time since a storm, and they frequently recall promises made at different sites. By the end of the text, the cycle of actions and refusals continues without resolution, leaving the status of the objects and the characters' ultimate goals undefined.",
+      "Isolde, Owen, Elspeth, Jonah, Bram, Corin, Tamsin, Fenwick, Greer, Hollis, Mara, and Ivo move through various coastal locations such as Tidewell, Carrick Down, and the Drowned Abbey, performing repetitive actions with objects like keys, ledgers, boats, and maps while rain falls. The characters repeatedly refuse to complete specific tasks, insisting that certain items must be lost, kept, or found before they can proceed, while the tide interacts with these objects along the shore. Throughout the sequence, individuals experience shifting emotions such as tiredness, shame, anger, and calm for the first time since the storm, and they recall promises made at different sites. By the end, the group remains in a state of suspended action with no resolution to the pending tasks, and Elspeth states that they will open the coat at the Drowned Abbey next time."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat, while Elspeth states that they will open the coat at the Drowned Abbey next time. The characters remain in a state of suspended action, with numerous items like maps and letters left unaccounted for or hidden. The mood is tense and unresolved, as multiple promises and tasks remain incomplete."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara turns the fire and remembers a broken boat, while Elspeth states that they will open the coat at the Drowned Abbey next time. The mood is tense and unresolved, as numerous characters continue to delay actions with the refrain \"Not yet.\""
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a mountain across all seasons; no book contradicts the record's \"place type: mountain.\" Events at the location differ without conflict: \"the tide had mended the shell along Carrick Down\" (The Lantern Coast), \"Nye opened the broken fire at Carrick Down\" (Voices of the Quay), \"Rowan remembered the low lantern and the promise made at Carrick Down\" (Harbour Notes).\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place (lake) across all seasons, associated with water and tides: \"the tide had carried the rope along Fennick Light\" (The Lantern Coast), \"the promise made at Fennick Light\" (Voices of the Quay), \"Zillah mended the wet rope at Fennick Light\" (Harbour Notes)\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises are made across all seasons (\"the promise made at the Weir House\" in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONFLICT] none"
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONSISTENT] Carrick Down — remains a place where events occur across all three books, with no direct contradiction to its record as a mountain (\"place type: mountain\"); each book assigns different events to it without conflicting with the others.\n[CONFLICT] none",
+      "[CONSISTENT] Fennick Light — remains a place (lake) across all series; \"the tide had carried the rope along Fennick Light\" (The Lantern Coast), \"the promise made at Fennick Light\" (Voices of the Quay), \"Zillah mended the wet rope at Fennick Light\" (Harbour Notes) all treat it as a fixed location, matching the record's \"place type: lake.\"\n[CONFLICT] none",
+      "[CONSISTENT] Weir House — consistently a place where promises were made across all three series (\"the promise made at the Weir House\" appears in The Lantern Coast, Voices of the Quay, and Harbour Notes)\n[CONSISTENT] Weir House — place type remains forest per the record, with no book contradicting this\n[CONFLICT] none"
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-21 22:43"
+}

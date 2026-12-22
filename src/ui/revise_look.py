@@ -406,7 +406,8 @@ def _finish_cards(sc: Any) -> None:
         f" border-bottom: 1px solid {T['border-subtle']}; padding: 7px 12px; }}")
     from PyQt6.QtWidgets import QLabel
     link = getattr(sc, "series_link", None)
-    for label in sc.legend.findChildren(QLabel):
+    from src.ui.kind_words import kids
+    for label in kids(sc.legend, QLabel):
         if label is not link:
             fonts.give(label, "metric", f"color: {T['text-soft']};")
     sc.issues.setStyleSheet(

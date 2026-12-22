@@ -4,7 +4,7 @@ On Write the side panel has four tabs, Planner · Feedback · Companion ·
 Chat; on every other screen the same panel shows Chat alone. There is one
 chat: moving between screens keeps its conversation and where it is
 scrolled to. A reply while Chat is out of sight marks its tab. Every older
-way in (Ctrl+B, the toolbar's Chat, Ctrl+\\, ✨ on a beat, Ask About This,
+way in (Ctrl+Shift+C, the toolbar's Chat, Ctrl+\\, ✨ on a beat, Ask About This,
 🎤 Interview…, the draft window's Ask AI) opens the panel at Chat. Also the
 fix for the chat's focused-beat reply, which a save used to undo. No model
 is run (a fake one answers); nothing is stored.
@@ -27,7 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from PyQt6.QtWidgets import QMessageBox  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-TABS = ["Planner", "Feedback", "Companion", "Chat"]
+from src.ui import panel_tabs  # noqa: E402
+
+TABS = ["Preview", "Planner", "Feedback", "Chat"]
 OUTLINE = ("## [ ] Beat 1: Arrival\n\nMara counts the boats.\n\n"
            "## [x] Beat 2: Warning\n\nThe tide won't wait.\n")
 
@@ -160,10 +162,13 @@ def test_write_has_four_tabs_and_chat_holds_every_control(app, window):
     assert not window.chat_side.holder.isVisible()                      # no second panel
     ce._show_right_panel(ce.chat_page)
     _settle(app)
-    for part in (chat.mode_combo, chat.clear_btn, chat.remember_btn, chat.preview_btn,
-                 chat.input_grow_btn, chat.input_shrink_btn, chat.mic_button, chat.input_field,
+    for part in (chat.mode_combo, chat.more_btn, chat.mic_button, chat.input_field,
                  chat.chat_history):
         assert part.isVisibleTo(ce.chat_page), part
+    chat.more_btn.menu().aboutToShow.emit()                             # E.5: the rest are its entries
+    entries = [a.text() for a in chat.more_btn.menu().actions() if a.text()]
+    assert {"Clear", "📌 Remember", "👁 Preview what is sent"} <= set(entries)
+    assert entries[-1].startswith("Prompt height")
     sends = [b for b in chat.findChildren(type(chat.clear_btn)) if b.text() == "Send"]
     assert len(sends) == 1 and sends[0].isVisible()
 
@@ -337,11 +342,11 @@ def _bindings(win):
     return acts
 
 
-def _ctrl_b(win, app):
+def _chat_key(win, app):
     from PyQt6.QtGui import QKeySequence
     for act in _bindings(win):
         if "Chat" in act.text() and act.shortcut().matches(
-                QKeySequence("Ctrl+B")) == QKeySequence.SequenceMatch.ExactMatch:
+                QKeySequence("Ctrl+Shift+C")) == QKeySequence.SequenceMatch.ExactMatch:
             act.trigger()
             _settle(app)
             return True
@@ -357,17 +362,17 @@ def _toolbar_chat(win):
     return None
 
 
-def test_ctrl_b_and_the_toolbar_show_chat_or_hide_the_panel(app, window):
+def test_the_chat_key_and_the_toolbar_show_chat_or_hide_the_panel(app, window):
     from src.ui import screen_groups as sg
     ce = _ce(window)
     ce._show_right_panel(ce.planner_widget)
     _settle(app)
-    assert _ctrl_b(window, app)
+    assert _chat_key(window, app)
     assert ce.side_panel_open() and ce.right_panel.currentWidget() is ce.chat_page
-    assert _ctrl_b(window, app)
+    assert _chat_key(window, app)
     assert not ce.side_panel_open()                                    # Chat was showing: hidden
     act = _toolbar_chat(window)
-    assert act is not None and act.toolTip() == "Show or hide Chat (Ctrl+B)"
+    assert act is not None and act.toolTip() == "Show or hide Chat (Ctrl+Shift+C)"
     act.trigger()
     _settle(app)
     assert ce.right_panel.currentWidget() is ce.chat_page and _showing_chat(window)
@@ -377,7 +382,7 @@ def test_ctrl_b_and_the_toolbar_show_chat_or_hide_the_panel(app, window):
     act.trigger()
     _settle(app)
     assert not window.chat_side.box.isVisible()
-    assert _ctrl_b(window, app)
+    assert _chat_key(window, app)
     assert window.chat_side.box.isVisible() and _showing_chat(window)
 
 
@@ -475,7 +480,8 @@ def test_no_widget_of_the_old_sidebar_is_left(app, window):
               or b.text() == "▶  Hide"]
     assert strips == []
     splitter = window.main_splitter
-    assert splitter.count() == 2 and splitter.widget(1) is window.chat_side.box   # D.20
+    # E.2: List ›'s strip, the list, the screens, the side panel (D.20)
+    assert splitter.count() == 4 and splitter.widget(3) is window.chat_side.box
 
 
 def _code_names(path):
@@ -544,28 +550,21 @@ def test_the_four_names_are_whole_or_shortened(app, window, size, scale):
         from PyQt6.QtCore import Qt
         assert ce.right_panel.tabBar().elideMode() == Qt.TextElideMode.ElideRight
         assert ce.right_panel.tabBar().usesScrollButtons() is False   # never hidden behind arrows
-        ce.right_panel.setTabText(ce.right_panel.indexOf(ce.companion.panel), "Companion (3)")
+        panel_tabs.count(ce, ce.companion.panel, 3)                    # E.4: Feedback (3)
         _settle(app)
         assert all(_whole_or_shortened(ce.right_panel))               # whole, all four
-        ce.right_panel.setTabText(ce.right_panel.indexOf(ce.companion.panel), "Companion")
+        panel_tabs.count(ce, ce.companion.panel, 0)
         assert ce.right_panel.tabBar().count() == 4
         # Inside Chat, the head's buttons are not cut.
         chat = window.chat_widget
         chat.add_event_btn.setVisible(True)                            # as after a reply
         _settle(app)
-        for btn in (chat.clear_btn, chat.add_event_btn, chat.remember_btn):
-            btn.ensurePolished()
-            fm = btn.fontMetrics()
-            assert btn.width() >= fm.horizontalAdvance(btn.text()) + 4, btn.text()   # not cut
-            assert btn.geometry().right() <= chat.header_frame.width(), btn.text()
-        assert chat.remember_btn.text() in ("📌 Remember", "📌 Keep")
-        if chat.remember_btn.text() == "📌 Keep":                       # shorter words, full in the tip
-            assert chat.remember_btn.toolTip().startswith("📌 Remember")
-        ce.main_splitter.setSizes([1, 10_000])                         # room again: the full words
-        _settle(app, 5)
-        if chat.header_frame.width() > 420:
-            assert chat.remember_btn.text() == "📌 Remember"
-            assert chat.add_event_btn.text() == "+ Arc event"
+        btn = chat.more_btn                                            # E.5: the one button there
+        btn.ensurePolished()
+        assert btn.width() >= btn.fontMetrics().horizontalAdvance(btn.text()) + 4
+        assert btn.geometry().right() <= chat.header_frame.width()
+        assert chat.remember_btn.text() == "📌 Remember"               # in the menu: the full words
+        assert chat.add_event_btn.text() == "+ Arc event"
     finally:
         window.setFont(old)
         _settle(app)
@@ -612,9 +611,9 @@ def test_a_focused_reply_for_a_chapter_not_open_sets_its_event(app):
 def test_the_recorded_counts():
     import json
     base = json.loads((ROOT / "docs/publishing/screens_baseline.json").read_text())
-    assert base["main_window"]["side_panel_tabs"] == 4
+    assert base["main_window"]["side_panel_tabs"] == 4    # E.7: Preview
     assert base["main_window"]["sidebar_tabs"] == 0
-    assert base["screens"]["assistant"]["buttons"] == 11   # A.10 (3 Dec): New, Delete, Compact
+    assert base["screens"]["assistant"]["buttons"] == 3    # E.5: 11, the rest in More ▾
     assert "A.10" in base["_about"]
     assert "D.18" in base["_about"]
 

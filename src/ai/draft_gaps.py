@@ -135,9 +135,12 @@ def gaps(brief: Any, answers: Optional[Dict[str, Any]] = None) -> List[Gap]:
         add(Gap("threads", SHOULD, f"which open threads this {word} moves",
                 f"Which open threads does this {word} move, if any?",
                 ("update_chapter_plan", "subplot_notes"), threads[:6]))
+    from src.ai import prompt_standard                      # S.15: the kind's words
     add(Gap("payoff_pays", SHOULD, "what set the payoff up",
-            "What set that up: something earlier in this or another chapter (a promise, a "
-            "tension, a question left open), or does this chapter set it up itself?",
+            prompt_standard.words(
+                project, "What set that up: something earlier in this or another chapter (a "
+                "promise, a tension, a question left open), or does this chapter set it up "
+                "itself?", switch="kind_drafting"),
             ("session", "payoff", "pays"), threads[:4], group="payoff"))
     add(Gap("payoff_opens", SHOULD, "what the reader is left wanting",
             f"What is the reader left wanting from the next {word}, or does this one close?",

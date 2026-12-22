@@ -108,9 +108,10 @@ class GuestBox(QWidget):
             self._add(q)
         self.tree.expandAll()
         self.tree.itemChanged.connect(lambda *_: part.changed())
-        model = self.tree.model()
-        model.rowsInserted.connect(lambda *_: part.changed())
-        model.rowsRemoved.connect(lambda *_: part.changed())
+        from src.ui.kept import kept
+        model, changed = self.tree.model(), kept(self.tree, lambda *_: part.changed())
+        model.rowsInserted.connect(changed)
+        model.rowsRemoved.connect(changed)
         lay.addWidget(self.tree, 1)
         lay.addWidget(_label(HINT, "ink_faint"))
         row = QHBoxLayout()

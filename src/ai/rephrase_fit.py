@@ -17,6 +17,10 @@ Here:
   carries the model's name and its loaded tokenizer), and the PyTorch
   path's cut is the model's own room (:func:`input_room`).
 
+S.7 (20 Dec): the prompt too. It comes in parts (``rephrase_prompt``); on a
+model with no room for all of them the least important are given up, so the
+window answers on 4,096 tokens, and it says what was left out.
+
 No Qt here.
 """
 
@@ -102,7 +106,9 @@ def ask(agent: Any, prompt: str, styles: Sequence[Any], text: str, temperature: 
     send = _sender(agent, llm, system)
     budget = reply_tokens(llm, prompt, system, words, len(styles))
     if budget.enough or len(styles) == 1:
-        return send(prompt, budget.reply_tokens, temperature)
+        whole, fits = fit_prompt(agent, llm, prompt, system, budget.reply_tokens)
+        if fits or len(styles) == 1:
+            return send(whole, budget.reply_tokens, temperature)
     print(f"[rephrase] {len(styles)} options do not fit one reply on this model; "
           "asking one option a request")
     got: List[str] = []
@@ -110,6 +116,7 @@ def ask(agent: Any, prompt: str, styles: Sequence[Any], text: str, temperature: 
     for i, style in enumerate(styles):
         p = one_option(prompt, i, len(styles), style)
         one = reply_tokens(llm, p, system, words, 1)
+        p, _fits = fit_prompt(agent, llm, p, system, one.reply_tokens)
         try:
             out = send(p, one.reply_tokens, temperature) or ""
         except Exception as e:                              # noqa: BLE001
@@ -124,6 +131,37 @@ def ask(agent: Any, prompt: str, styles: Sequence[Any], text: str, temperature: 
     if not got:
         return first_error or ""
     return "\n\n".join(got)
+
+
+def fit_prompt(agent: Any, llm: Any, prompt: str, system: str, reply: int):
+    """(``prompt`` within the model's room for a reply of ``reply``, does it
+    fit). S.7: the parts that matter least are given up first
+    (``rephrase_prompt.fitted``), and named in ``agent.left_out`` for the
+    window. A request that fits, and any on a model whose context is not
+    known (the guard never refuses on a guess), is sent as it is."""
+    try:
+        if not cb.context_of(llm)[2]:
+            return prompt, True
+        room = cb.room(llm, reply)
+        if cb.count_messages(llm, prompt, system, None) <= room:
+            return prompt, True
+        from src.ai import rephrase_prompt
+        rest = cb.count_messages(llm, "", system, None)
+        got, left = rephrase_prompt.fitted(llm, prompt, room - rest)
+        if left:
+            print(f"[rephrase] left out to fit the model: {'; '.join(left)}")
+            agent.left_out = list(dict.fromkeys([*(getattr(agent, "left_out", None) or []),
+                                                 *left]))
+        return got, cb.count_messages(llm, got, system, None) <= room
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[rephrase] not fitted: {e}")
+        return prompt, True
+
+
+def left_out_line(agent: Any) -> str:
+    """"Left out to fit the model: …" for the window ("" when nothing)."""
+    left = getattr(agent, "left_out", None) or []
+    return f"Left out to fit the model: {'; '.join(left)}." if left else ""
 
 
 def _sender(agent: Any, llm: Any, system: str) -> Callable[[str, int, float], str]:

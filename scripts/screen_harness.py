@@ -56,10 +56,11 @@ COUNT_AT = (1440, 900, 1.0)          # the baseline was measured at this size
 SCREENS = {
     # name: (kind, description)  kind: "dialog" | "page" | "panel"
     "suggestions": ("retired", "The old Suggestions window (retired in D.12)"),
-    "companion": ("panel", "Write side panel: Companion"),
+    "companion": ("panel", "Write side panel: the Companion, in Feedback (E.4)"),
     "style": ("retired", "Write side panel: Style (retired in D.6)"),
+    "preview": ("panel", "Write side panel: Preview, shown as a Manuscript page (E.7)"),
     "planner": ("panel", "Write side panel: Planner"),
-    "feedback": ("panel", "Write side panel: Feedback"),
+    "feedback": ("panel", "Write side panel: Feedback, the Companion in it (E.4)"),
     "write": ("page", "Write tab (chapter list and editor)"),
     "plot": ("page", "Plot tab"),
     "characters": ("page", "Characters tab"),
@@ -76,8 +77,8 @@ SCREENS = {
     "outline": ("retired", "Sidebar: Chapter Outline (retired in D.17)"),
     "companion_goal": ("panel", "Companion with writing goals set and a sample record (H.1)"),
     "habit": ("dialog", "Your writing record: the 12-week window, with a sample record (H.1)"),
-    "main_tabs": ("tabs", "Main window's top-level tabs on two lines: the project's, then "
-                          "the subproject's; Characters open (D.4, decision 37)"),
+    "main_tabs": ("tabs", "The main window's list with a row for each screen, Characters open; "
+                          "no tabs drawn (E.2b, decision 41; D.4 and decision 37 before)"),
     "main_tabs_ten": ("retired", "The same with the old ten tabs (retired in D.11)"),
     "critique_analysis": ("report", "Critique: Analyze ▾ ▸ Prose run as a report, with a sample reply (D.5)"),
     "critique_analysis_nomodel": ("report", "Critique: Analyze ▾ ▸ Writing hints with no model (D.5)"),
@@ -148,7 +149,7 @@ for _name, (_m, _c, _what) in DIALOG_SCREENS.items():
 RIBBON_SCREENS = {"write_review": "Review", "write_insert": "Insert", "write_draft": "Draft",
                   "write_tests": "Tests"}                                   # C.1: the fifth tab
 for _name, _tab in RIBBON_SCREENS.items():
-    SCREENS[_name] = ("page", f"Write with the ribbon's {_tab} tab shown (D.13)")
+    SCREENS[_name] = ("page", f"Write with the line's {_tab} menu open (D.13's tab, E.3's menu)")
 # Added by D.13c: Write with "Where you left off" on the ribbon's row (a
 # sample line), on each tab, and the Feedback tab with a sample item from
 # each source (the Companion, the Critique, the Improve window). Drawn, not
@@ -207,7 +208,8 @@ for _name, _what in FINAL_SWEEP_SCREENS.items():
 # box. Drawn, not counted: a Novel's are "write", "write_tree" and
 # "prose_profile"; each kind's counts are reported beside them ("kinds"),
 # not against the baseline.
-KINDS_DRAWN = ("video_series", "podcast", "editorial_series", "journalism")
+KINDS_DRAWN = ("video_series", "podcast", "editorial_series", "journalism",
+               "academic")                          # Z.11: the sixth kind
 KIND_SCREENS = {f"kind_write_{k}": k for k in KINDS_DRAWN}
 KIND_SCREENS.update({f"kind_profile_{k}": k for k in KINDS_DRAWN})
 KIND_SCREENS.update({"kind_profile_words": "podcast", "new_project": "novel"})
@@ -411,7 +413,8 @@ for _name, _k in CLAIM_SCREENS.items():
 # beside the same project as a Novel (today's screens). Drawn, not counted:
 # nothing is added to a Novel's counted "characters" and "plot"; each kind's
 # own counts are reported ("kind … characters", "kind … plot").
-PEOPLE_KINDS = ("journalism", "editorial_series", "podcast", "video_series", "novel")
+PEOPLE_KINDS = ("journalism", "editorial_series", "podcast", "video_series", "novel",
+                "academic")                         # Z.11: a true story, as Journalism
 PEOPLE_SCREENS = {f"people_characters_{k}": k for k in PEOPLE_KINDS}
 PEOPLE_SCREENS.update({f"timeline_plot_{k}": k for k in PEOPLE_KINDS})
 PEOPLE_SCREENS.update({"timeline_plot_by_act_journalism": "journalism",
@@ -686,9 +689,15 @@ SCREENS.update(feedback_screens.SCREENS)
 import harness_tuned as tuned_screens  # noqa: E402  (T.5: Settings while it writes, in two setup boxes; drawn, not counted)
 
 SCREENS.update(tuned_screens.SCREENS)
+import harness_preview as preview_screens  # noqa: E402  (E.7: the other looks; drawn, not counted)
+
+SCREENS.update(preview_screens.SCREENS)
+import harness_find_anything as find_screens  # noqa: E402  (E.10: drawn, not counted)
+SCREENS.update(find_screens.SCREENS)
 # The side panel's tabs, by the widget each is (D.6 retired the Style tab,
 # so numbers would shift; the widgets do not).
-PANELS = {"planner": lambda ed: ed.planner_widget,
+PANELS = {"preview": lambda ed: ed.preview_tab,
+          "planner": lambda ed: ed.planner_widget,
           "feedback": lambda ed: ed.feedback_widget,
           "companion": lambda ed: ed.companion.panel}
 # Screens retired by a piece: not drawn, counted as empty, and where they went.
@@ -739,6 +748,7 @@ GROUPED_MENUS = (
     "+",                        # Video Studio: the board's Arrange, Clear, Fit (the writer, 26 Nov)
     "🎬 Cue or speaker",        # right-click → More, a script: the cues, the speaker, the list (S.1)
     "🔗 Source",                # right-click, a true story: link, open, the sources (S.1)
+    "🔗 Cite",                  # the same menu in a paper's words (Z.11b; found by Z.18)
 )
 
 SAMPLE_TEXT = (
@@ -792,6 +802,8 @@ def run(names: List[str], out: Path, sizes=SIZES) -> Dict[str, Any]:
         env = dict(os.environ)
         env["QT_QPA_PLATFORM"] = f"offscreen:configfile={_screen_config(out, width, height)}"
         env["HOME"] = str(home)                       # never the writer's real settings
+        env["WRITINGAID_KEPT_WORK"] = "off"           # SP.13: no picture depends on an earlier run
+        env["WRITINGAID_SPARE_EDITOR"] = "off"        # SP.17: none depends on a moment
         env.pop("QT_SCALE_FACTOR", None)
         env["WRITINGAID_SCALE"] = harness_theme.size_set(width, height, scale)   # N.2
         if scale != 1.0:
@@ -1009,7 +1021,9 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
             top, focus = _build(name, project)
             _settle(app)
             img = out / f"{name}_{tag}.png"
-            shot = top.grab()
+            top.grab()                                 # its rows ask for their pictures ...
+            from src.ui import quiet_pictures; quiet_pictures.finish()      # ... read now (SP.12)
+            shot = _with_open_menu(top, top.grab())
             shot.save(str(img))
             least = top.minimumSizeHint().expandedTo(top.minimumSize())
             info = {"image": img.name, "window": [top.width(), top.height()],
@@ -1032,6 +1046,32 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
     report_path.write_text(json.dumps(report, indent=1))
     sys.stdout.flush()
     os._exit(0)
+
+
+def _with_open_menu(top, shot):
+    """E.3: a menu of Write's line, drawn over the picture where it opened
+    (a menu is a window of its own, so ``grab`` leaves it out)."""
+    menu = getattr(top, "harness_menu", None)
+    if menu is None or not menu.isVisible():
+        return shot
+    from PyQt6.QtGui import QPainter
+    over = menu.grab()
+    paint = QPainter(shot)
+    paint.drawPixmap(top.mapFromGlobal(menu.pos()), over)
+    paint.end()
+    menu.close()
+    return shot
+
+
+def _open_line_menu(w, tab: str) -> None:
+    """Write with one of the line's menus open (E.3; a ribbon tab before)."""
+    from PyQt6.QtWidgets import QApplication
+    from src.ui import write_ribbon
+    for _ in range(4):
+        QApplication.processEvents()
+    write_ribbon.show_tab(w, tab)
+    line = w.current_chapter_editor.write_ribbon.line
+    w.harness_menu = line.menus.get(tab) if line is not None else None
 
 
 def _isolate(home: Path) -> None:
@@ -1218,8 +1258,11 @@ def _build(name: str, project):
     if name in TAB_SCREENS:
         win = _main_tabs(project)
         _show_full(win)
-        lines = getattr(win, "screen_lines", None)      # decision 37: both lines drawn
-        return win, (lines.holder if lines is not None else win.tab_widget)
+        return win, win.main_splitter                   # E.2b: the list and the screen
+    if name in preview_screens.SCREENS:
+        return preview_screens.build(sys.modules[__name__], name, project)
+    if name in find_screens.SCREENS:
+        return find_screens.build(sys.modules[__name__], name, project)
     if kind == "panel":
         ed = _chapter_editor(project)
         panel = PANELS[name](ed)
@@ -1781,10 +1824,9 @@ def _sweep_screen(name: str, project):
         w.setProperty("harness_share", share)
         return w, w
     if name in LEFT_OFF_SCREENS:
-        from src.ui import write_ribbon
         w = _page("write", project)
         _show_full(w)
-        write_ribbon.show_tab(w, LEFT_OFF_SCREENS[name], remember=False)
+        _open_line_menu(w, LEFT_OFF_SCREENS[name])
         w.current_chapter_editor.companion_banner.show_text(
             LEFT_OFF_LINE, "Last time (yesterday) you added 412 words and stopped at "
             "“She didn't answer.”\nNext beat: Slip past the patrol boat in the harbour fog")
@@ -1798,10 +1840,9 @@ def _sweep_screen(name: str, project):
     if name in FINAL_SWEEP_SCREENS:
         return _final_sweep_screen(name)
     if name in RIBBON_SCREENS:
-        from src.ui import write_ribbon
         w = _page("write", project)
         _show_full(w)
-        write_ribbon.show_tab(w, RIBBON_SCREENS[name], remember=False)
+        _open_line_menu(w, RIBBON_SCREENS[name])
         return w, w
     if name in ("write_tree", "write_tiled"):
         from src.ui import screen_groups
@@ -2610,11 +2651,12 @@ def _settings_dialog():
 
 
 def _main_tabs(project, placeholders: bool = False):
-    """The main window's tab area as the main window builds it: the ten
-    screens added in their old order with their labels, then grouped by
-    ``screen_groups``. ``placeholders`` uses empty pages
-    (for counting tabs, which do not depend on what a page holds)."""
-    from PyQt6.QtWidgets import QMainWindow, QTabWidget, QWidget
+    """The main window's screens as the main window builds them: the ten
+    added in their old order with their labels, grouped by ``screen_groups``,
+    and the list beside them with a row for each (E.2b: the tabs themselves
+    are not drawn). ``placeholders`` uses empty pages but for Write, whose
+    list it is (for counting, which does not depend on what a page holds)."""
+    from PyQt6.QtWidgets import QMainWindow, QSplitter, QTabWidget, QWidget
     from src.ui import screen_groups as sg
     from src.ui.styles import get_icon
     labels = {"write": f"{get_icon('manuscript')} Write", "plot": f"{get_icon('story')} Plot",
@@ -2629,13 +2671,21 @@ def _main_tabs(project, placeholders: bool = False):
     win.tab_widget.setMovable(True)
     win.current_project = project
     for key, attr in sg.OLD_TABS:
-        page = QWidget() if placeholders else _page(key, project)
+        page = QWidget() if placeholders and key != "write" else _page(key, project)
         setattr(win, attr, page)
         win.tab_widget.addTab(page, labels[key])
     sg.install(win)
     from src.ui import screen_lines                  # decision 37: two lines
-    win.setCentralWidget(screen_lines.install(win) or win.tab_widget)
-    sg.show(win, win.characters_widget)              # a project's screen: line 1 chosen
+    win.main_splitter = QSplitter()
+    win.main_splitter.addWidget(screen_lines.install(win) or win.tab_widget)
+    win.setCentralWidget(win.main_splitter)
+    from src.ui import chapters_away, screen_rows     # E.2, E.2b: the list, and its rows
+    from types import SimpleNamespace
+    win.chat_side = SimpleNamespace(write_out=lambda: False)
+    chapters_away.install(win)
+    screen_rows.install(win)
+    win.manuscript_editor.manuscript_tree.rebuild()  # its parts, now and not at the next event
+    sg.show(win, win.characters_widget)              # a project's screen: its row chosen
     return win
 
 
@@ -2901,6 +2951,18 @@ def _shown_parts(top) -> Dict[str, Dict[int, Any]]:
     }
 
 
+def _read_the_lines_menus(top) -> None:
+    """E.3: the menus of Write's line are read from the ribbon's pages when
+    they open; read them, so that what they hold is counted."""
+    ribbon = getattr(getattr(top, "current_chapter_editor", None), "write_ribbon", None)
+    line = getattr(ribbon, "line", None)
+    for name in getattr(line, "menus", ()):
+        line.fill(name)
+    from PyQt6.QtWidgets import QToolButton
+    for more in top.findChildren(QToolButton, "chatMore"):   # E.5: the chat's, from its buttons
+        more.menu().aboutToShow.emit()
+
+
 def count_widget(top) -> Dict[str, int]:
     """Visible buttons, items behind menu buttons, sections and inner tabs.
 
@@ -2909,6 +2971,7 @@ def count_widget(top) -> Dict[str, int]:
     across its views: everything any view shows, each once, as when it was
     one scroll. Its row of views counts as its inner tabs."""
     from PyQt6.QtWidgets import QToolButton
+    _read_the_lines_menus(top)
     counted = getattr(top, "counted", None)       # D.18: the Chat-alone panel counts its chat
     if counted is not None:
         top = counted
@@ -2942,31 +3005,52 @@ def _write_menus(top, out: Dict[str, Any]) -> None:
 
 
 def _write_ribbon(top, out: Dict[str, Any], app) -> None:
-    """What each of Write's ribbon tabs holds (D.13): "write" counts the
-    tab shown (Home); this reports every tab, shown in turn."""
+    """What each of the ribbon's pages holds (D.13): Home, on the line, and
+    the four menus (E.3), each beside the whole "write" counts."""
     try:
         from PyQt6.QtWidgets import QPushButton, QToolButton
-        from src.ui import write_ribbon
+        from src.ui import write_line, write_ribbon
     except Exception:
         return
     ce = getattr(top, "current_chapter_editor", None)
     ribbon = getattr(ce, "write_ribbon", None)
-    if ribbon is None:
+    if ribbon is None or ribbon.line is None:
         return
-    shown = ribbon.current()
     tabs = {}
-    for tab in write_ribbon.TABS:
-        ribbon.show_tab(tab, remember=False)
-        _settle(app)
-        page = ribbon.stack.currentWidget()
-        c = count_widget(page)
-        texts = [b.text().replace("&&", "&") for b in page.findChildren((QToolButton, QPushButton))
-                 if b.isVisibleTo(page) and (b.text().strip() or not b.icon().isNull())]
-        tabs[tab] = {"buttons": c["buttons"], "menu_items": c["menu_items"],
-                     "menu_items_itemised": c["menu_items_itemised"], "shown": texts}
-    ribbon.show_tab(shown, remember=False)
-    _settle(app)
+    for i, tab in enumerate(write_ribbon.TABS):
+        if tab in ribbon.line.menus:
+            ribbon.line.fill(tab)
+        page = ribbon.stack.widget(i)
+        btns = [b for b in page.findChildren((QToolButton, QPushButton))
+                if not write_line._put_away(b) and (b.text().strip() or not b.icon().isNull())]
+        menus = [b for b in btns if isinstance(b, QToolButton) and b.menu() is not None]
+        tabs[tab] = {"buttons": len(btns), "menu_items": sum(_button_menu_items(b) for b in menus),
+                     "menu_items_itemised": sum(_button_menu_items(b, True) for b in menus),
+                     "shown": [b.text().replace("&&", "&") for b in btns]}
     out["write_ribbon"] = tabs
+
+
+def shown_tabs(win) -> int:
+    """The tabs in view on the main window's two lines (E.1). The tab
+    widget's own ``count()`` stays 9 when a line is hidden."""
+    bars = [win.tab_widget.tabBar(), getattr(getattr(win, "screen_lines", None), "bar", None)]
+    return sum(1 for bar in bars if bar is not None and bar.isVisibleTo(win)
+               for i in range(bar.count()) if bar.isTabVisible(i))
+
+
+def list_rows(win) -> int:
+    """The screens' rows in the list at the left (E.1; ten since E.2b): the
+    rows whose kind (the tree's ``KIND`` role) is "screen"."""
+    from PyQt6.QtCore import Qt
+    from PyQt6.QtWidgets import QTreeWidget, QTreeWidgetItemIterator
+    n = 0
+    for tree in win.findChildren(QTreeWidget):
+        rows = QTreeWidgetItemIterator(tree)
+        while rows.value() is not None:
+            item = rows.value()
+            n += item.data(0, Qt.ItemDataRole.UserRole) == "screen" and not item.isHidden()
+            rows += 1
+    return n
 
 
 def _counts(names: List[str], project, app) -> Dict[str, Any]:
@@ -3003,13 +3087,14 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
                 or name in relation_screens.SCREENS \
                 or name in found_screens.SCREENS \
                 or name in feedback_screens.SCREENS \
-                or name in tuned_screens.SCREENS \
+                or name in tuned_screens.SCREENS or name in preview_screens.SCREENS \
+                or name in find_screens.SCREENS \
                 or name in HOOK_SCREENS:                # G.19: F.6's, drawn, not counted
             continue                                    # not in the 0.2 baseline
         if name in TAB_SCREENS:
             if name == "main_tabs":                     # the baseline's top_level_tabs
                 win = _main_tabs(project, placeholders=True)
-                out["main_window"] = {"top_level_tabs": win.tab_widget.count()}
+                out["main_window"] = {"top_level_tabs": shown_tabs(win), "list_rows": list_rows(win)}
                 win.close()
             continue
         try:

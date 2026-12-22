@@ -15,6 +15,10 @@ holds for it (the last state that screen wrote; nothing is cleared), the
 others are gathered as before, and the save goes on. Which screen and
 which line are said in the status bar and the console, so the cause can
 be found (:data:`LAST`).
+
+A screen that does not hold the open project (it could not be filled, or the
+project is still opening) is not read at all (SP.12, ``project_screens``): the
+project keeps its own data (:data:`UNFILLED`).
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ import traceback
 from typing import Any, Callable, List, Tuple
 
 LAST: List[str] = []          # the screens passed over in the last save
+UNFILLED: List[str] = []      # those that did not hold the open project (SP.12)
 
 
 def _deleted(e: BaseException) -> bool:
@@ -85,9 +90,14 @@ def collect(mw: Any) -> List[str]:
     """Each screen's data into the project; returns the screens passed over
     (their last state kept). Any other error stops the save as before."""
     LAST.clear()
+    UNFILLED.clear()
     if not getattr(mw, "current_project", None):
         return []
+    from src.ui import project_screens
     for name, gather in parts(mw):
+        if not project_screens.filled(mw, name):
+            UNFILLED.append(name)
+            continue
         try:
             gather()
         except RuntimeError as e:
@@ -97,16 +107,20 @@ def collect(mw: Any) -> List[str]:
             LAST.append(f"{name} ({where})")
             print(f"[save] {name}: a box was already closed ({e}) at {where}; "
                   f"its last state is kept")
-    return list(LAST)
+    return list(LAST) + list(UNFILLED)
 
 
 def say(mw: Any) -> None:
     """After the save: which screens kept their last state, if any."""
-    if not LAST:
+    if not LAST and not UNFILLED:
         return
+    kept = []
+    if LAST:
+        kept.append("Kept the last state of " + ", ".join(LAST)
+                    + ": a box there had already closed.")
+    if UNFILLED:
+        kept.append(", ".join(UNFILLED) + " could not be shown: the project keeps what it had.")
     try:
-        mw.statusBar().showMessage(
-            "Saved. Kept the last state of " + ", ".join(LAST)
-            + ": a box there had already closed.", 10000)
+        mw.statusBar().showMessage("Saved. " + " ".join(kept), 10000)
     except Exception:
         pass

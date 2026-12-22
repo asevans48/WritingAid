@@ -41,7 +41,7 @@ def _small(text: str = "", tone: str = "ink_faint") -> QLabel:
     label = QLabel(text)
     label.setWordWrap(True)
     label.setStyleSheet(text_style(tone, 10))
-    return label
+    from src.ui import empty_shut; return empty_shut.standing(label)   # E.4b: not something in its section
 
 
 class CompanionPanel(QWidget):
@@ -97,6 +97,7 @@ class CompanionPanel(QWidget):
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.scroll = scroll
         body = QWidget()
+        self.body = body                             # E.4 moves it into the Feedback tab's scroll
         layout = QVBoxLayout(body)
         layout.setContentsMargins(6, 0, 6, 6)
         layout.setSpacing(2)
@@ -115,6 +116,7 @@ class CompanionPanel(QWidget):
         from src.ui import habit_view                              # the writing habit (H.1)
         self.habit_link = habit_view.HabitLink(self.habit_changed.emit)
         v.addWidget(self.habit_link)
+        from src.ui import empty_shut; empty_shut.standing(self.habit_link)   # E.4b
         self.recap_label = QLabel("")
         self.recap_label.setWordWrap(True)
         self.recap_label.setStyleSheet(text_style("primary_dark"))
@@ -217,7 +219,7 @@ class CompanionPanel(QWidget):
         add.clicked.connect(self._add_memory)
         row.addWidget(add)
         v.addLayout(row)
-        row = QHBoxLayout()
+        row = FlowLayout()                       # E.4: wraps where the panel is narrow
         self.pin_btn = QPushButton("📌 Pin / unpin")
         self.pin_btn.clicked.connect(self._toggle_pin)
         self.accept_btn = QPushButton("✓ Keep suggestion")
@@ -226,7 +228,6 @@ class CompanionPanel(QWidget):
         self.delete_btn.clicked.connect(self._delete_memory)
         for b in (self.pin_btn, self.accept_btn, self.delete_btn):
             row.addWidget(b)
-        row.addStretch()
         v.addLayout(row)
 
         # Personal style sheet
@@ -251,14 +252,13 @@ class CompanionPanel(QWidget):
         add_rule.clicked.connect(self._add_rule)
         row.addWidget(add_rule)
         v.addLayout(row)
-        row = QHBoxLayout()
+        row = FlowLayout()
         keep = QPushButton("✓ Keep suggestion")
         keep.clicked.connect(self._accept_rule)
         delete = QPushButton("Delete")
         delete.clicked.connect(self._delete_rule)
         row.addWidget(keep)
         row.addWidget(delete)
-        row.addStretch()
         v.addLayout(row)
         layout.addStretch()
         self._apply_collapsed()
@@ -274,12 +274,19 @@ class CompanionPanel(QWidget):
         layout.addWidget(section)
         return section.body_layout
 
-    def _apply_collapsed(self) -> None:
+    def _apply_collapsed(self, only: str = "") -> None:
+        """Each section (or ``only`` the one just filled) open or shut as it
+        should be, quietly: nothing is saved (E.4b)."""
         from src.ui import companion_stage_sections                      # D.7
         closed = companion_stage_sections.closed(self.project, getattr(self, "_chapter", None),
                                                  self.sections)
-        for key, section in self.sections.items():
-            section.set_open(key not in closed)
+        turned = [(key, s) for key, s in self.sections.items()
+                  if only in ("", key) and s.is_open() != (key not in closed)]
+        if turned:
+            from src.ui import panel_tabs
+            with panel_tabs.held(getattr(self, "scroll", None), self.sections.values()):    # E.11
+                for key, section in turned:
+                    section.set_open(key not in closed)
 
     def _section_toggled(self, key: str, collapsed: bool) -> None:
         from src.data import companion_state as cs
@@ -295,6 +302,19 @@ class CompanionPanel(QWidget):
         section = self.sections.get(key)
         if section is not None and not section.is_open():
             section.header.setChecked(True)
+        if section is not None:
+            from src.ui import panel_tabs; panel_tabs.scroll_to(self.scroll, section)   # E.4
+
+    def to_top(self, bring: bool = False) -> None:
+        """The Companion's head at the top of what scrolls it (E.4: the
+        Feedback tab's scroll). Without ``bring``, not if its head is in
+        view already."""
+        bar = self.scroll.verticalScrollBar()
+        if self.scroll.isAncestorOf(self):
+            if bring or bar.value() > self.y():
+                from src.ui import panel_tabs; panel_tabs.scroll_to(self.scroll, self, top=True)
+        else:
+            bar.setValue(bar.minimum())
 
     def show_left_off(self) -> None:
         """Companion (Details until D.15; D.13c): "Where you left off" open and in view, at the
@@ -304,8 +324,7 @@ class CompanionPanel(QWidget):
         section = self.sections.get("left_off")
         if section is not None and not section.is_open():
             section.set_open(True)
-        bar = self.scroll.verticalScrollBar()
-        bar.setValue(bar.minimum())
+        self.to_top(True)                            # E.4
 
     def set_chapter(self, chapter, text: str = "") -> None:
         """The chapter everything above “Whole book” is about."""
@@ -347,10 +366,13 @@ class CompanionPanel(QWidget):
         items = "".join(f"<li>{html.escape(l)}</li>" for l in brief.lines)
         self.left_off_label.setText(f"<ul style='margin-left:-20px'>{items}</ul>" if items else
                                     _say_kind("<i>First time in this chapter — happy writing.</i>"))
+        from src.ui import empty_shut; empty_shut.standing(self.left_off_label, not items)   # E.4b
         self.recap_label.setText("")
+        self._apply_collapsed('left_off')                    # E.4b
 
     def set_recap(self, recap: str) -> None:
         self.recap_label.setText(f"<b>The scene so far:</b> {html.escape(recap)}" if recap else "")
+        self._apply_collapsed('left_off')                    # E.4b
 
     # ── Notes ────────────────────────────────────────────────────────
 
@@ -369,6 +391,7 @@ class CompanionPanel(QWidget):
                                              f"{'s' if len(self.notes) != 1 else ''}."))
         self.sections["notes"].set_count(len(self.notes))
         self._update_note_buttons()
+        self._apply_collapsed('notes')                    # E.4b
         self.notes_changed.emit()
 
     def _current_note(self):
@@ -419,6 +442,7 @@ class CompanionPanel(QWidget):
         if busy:
             from src.ui import companion_views; companion_views.fit_reader(self, True)   # D.15
             self.reader_view.setHtml("<i>Reading…</i>")
+        self._apply_collapsed('reader')                    # E.4b
 
     def set_reader_report(self, report, error: str = "") -> None:
         self.reader_btn.setEnabled(True)
@@ -429,6 +453,7 @@ class CompanionPanel(QWidget):
         self.notes_changed.emit()
         if report is None:
             self.reader_view.setHtml(f"<p style='color:{PALETTE['error_ink']}'>{html.escape(error)}</p>")
+            self._apply_collapsed("reader")
             return
 
         def quote(q, note):
@@ -457,6 +482,7 @@ class CompanionPanel(QWidget):
         if report.overall:
             parts.append(f"<p><i>{html.escape(report.overall)}</i></p>")
         self.reader_view.setHtml("".join(parts) or "<i>Nothing to report.</i>")
+        self._apply_collapsed('reader')                    # E.4b
 
     def _reader_link(self, url: QUrl) -> None:
         s = url.toString()
@@ -477,6 +503,7 @@ class CompanionPanel(QWidget):
     # ── Overly descriptive ─────────────────────────────────────────
 
     def set_overdescribed(self, flags, status: str = "", busy: bool = False) -> None:
+        from src.ui import first_check; first_check.look_now(self)
         self.over_btn.setEnabled(not busy)
         if busy:
             self.over_status.setText(status or "Checking…")
@@ -494,6 +521,18 @@ class CompanionPanel(QWidget):
         self.expand_btn.setEnabled(bool(self.flags))
         self.over_status.setText(status or ("Nothing reads as overly descriptive." if not
                                             self.flags else ""))
+        self._apply_collapsed('overdescribed')                    # E.4b
+
+    look_waiting = None             # the chapter's first look, until it has run (SP.5)
+
+    @property
+    def flags(self) -> list:
+        from src.ui import first_check; first_check.look_now(self)
+        return self._flags
+
+    @flags.setter
+    def flags(self, found: list) -> None:
+        self._flags = found
 
     def _current_flag(self):
         row = self.over_list.currentRow()
@@ -532,6 +571,7 @@ class CompanionPanel(QWidget):
                 item.setForeground(_tq('list-amber'))
             self.sheet_list.addItem(item)
             self._rule_ids.append(r.id)
+        self._apply_collapsed('style_sheet')                    # E.4b
 
     def _current_rule(self):
         row = self.sheet_list.currentRow()
@@ -594,6 +634,7 @@ class CompanionPanel(QWidget):
                 item.setForeground(_tq('list-amber'))
             self.memory_list.addItem(item)
             self._memory_ids.append(e.id)
+        self._apply_collapsed('memory')                    # E.4b
 
     def _memory_in_chapter(self, entries) -> set:
         """Entries that share a name or two words with this chapter."""
@@ -698,7 +739,7 @@ class CompanionBanner(QFrame):
         self.label.setWordWrap(False)
         row.addWidget(self.label, 1)
         self.details_btn = QPushButton("Details")
-        self.details_btn.setToolTip("Show or hide the Companion tab in the side panel")
+        self.details_btn.setToolTip("Show or hide the Companion, in the side panel's Feedback tab")
         self.details_btn.setStyleSheet(plain_qss(size=10, pad="1px 8px") + "QPushButton { min-height: 18px; }")
         self.details_btn.clicked.connect(self.open_requested.emit)
         row.addWidget(self.details_btn)
@@ -800,7 +841,8 @@ class CompanionController(QObject):
         self.panel.set_notes([], "Notes appear here when you finish a paragraph.")
         self.queue.chapter_loaded()               # the next-fix queue (3.2)
         from src.ui import heard_notes; heard_notes.chapter_loaded(self)   # marks (6.2)
-        self._quick_overdescribed(text)
+        from src.ui import first_check; first_check.look_later(                # SP.5
+            self.panel, self.ce.editor, lambda: self._quick_overdescribed(text))
         from src.ui import tests_cards; tests_cards.chapter_loaded(self.ce)   # C.1: kept readings
         from src.ui import review_cards; review_cards.chapter_loaded(self.ce)   # D.19: Review's cards
         if self.project is None or self.chapter is None:
@@ -829,6 +871,7 @@ class CompanionController(QObject):
         self.panel.habit_link.refresh()
         from src.ui import series_carry_ui; series_carry_ui.show(self.panel, self.project, self.chapter)  # G.16
         from src.ui import callbacks_ui; callbacks_ui.show(self.panel, self.project, self.chapter, self.ce)  # G.18
+        self.panel._apply_collapsed("left_off")           # E.4b
         if not keep_recap or not self.banner.isHidden():  # a line the writer closed stays closed
             self.banner.show_text(brief.headline, "\n".join(brief.lines))
 
@@ -851,7 +894,8 @@ class CompanionController(QObject):
         """Companion (Details until D.15): show the Companion tab, or hide the panel if it's showing.
         D.13c: the whole panel, on "Where you left off", open and in view
         (a closed section showed as its one header row)."""
-        if self.ce.side_panel_open() and self.ce.right_panel.currentWidget() is self.panel:
+        from src.ui import panel_tabs
+        if self.ce.side_panel_open() and panel_tabs.in_front(self.ce, self.panel):   # E.4
             self.ce._hide_right_panel()
         else:
             self.ce._show_right_panel(self.panel)
@@ -954,9 +998,7 @@ class CompanionController(QObject):
         from src.ui import heard_notes; notes += heard_notes.notes(self)   # marks (6.2)
         notes.sort(key=lambda n: n.paragraph)
         self.panel.set_notes(notes)
-        tab = self.ce.right_panel.indexOf(self.panel)
-        if tab >= 0:
-            self.ce.right_panel.setTabText(tab, f"Companion ({len(notes)})" if notes else "Companion")
+        from src.ui import panel_tabs; panel_tabs.count(self.ce, self.panel, len(notes))   # E.4: Feedback (2)
 
     def _on_note_dismissed(self, note) -> None:
         from src.data import companion_state as cs

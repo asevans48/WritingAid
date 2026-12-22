@@ -1238,6 +1238,9 @@ class RephraseDialog(QDialog):
         # Where the rated examples came from (V.4): voice group or all ratings
         learned = (getattr(self, "_examples_from", None) or {}).get("from", "")
         self.options_list.setToolTip(f"Learned from rewrites you rated, {learned}." if learned else "")
+        if getattr(result, "left_out", ""):          # S.7: what a small model was not given
+            self.scene_status_label.setText(result.left_out)
+            self.scene_status_label.setWordWrap(True)
 
         # Show results and refinement
         self.results_group.setVisible(True)
@@ -1768,7 +1771,8 @@ class RephraseDialog(QDialog):
         def turn():
             return chat_turn(llm, system=RephrasingAgent.REPHRASE_SYSTEM, context=blocks,
                              passage=passage, versions=versions, turns=turns, message=message,
-                             check=check, rules=rules)
+                             check=check, rules=rules, job="rephrase.window",
+                             project=self.project)
 
         self._chat_turns.append(ChatTurn("author", message))
         self._refinement_history.append(message)
@@ -1834,12 +1838,8 @@ class RephraseDialog(QDialog):
                 return ""
 
             # Detect speaker
-            system_prompt = (
-                "Read the passage and determine which character is speaking or "
-                "thinking near the bracketed text. Base your answer ONLY on the text. "
-                "The speaker may be a minor character.\n\n"
-                "Respond:\nCHARACTER: <name>\nREASON: <evidence>"
-            )
+            from src.ai import rewording_kind as rk   # S.21: the bank, the house rules
+            system_prompt = rk.system("rephrase.speaker", rk.SPEAKER_SYSTEM, llm, self.project)
             chars_ref = ""
             if self.project and hasattr(self.project, 'characters'):
                 chars_ref = "\n".join(
@@ -1888,7 +1888,7 @@ class RephraseDialog(QDialog):
             )
             inferred = llm.generate_text(
                 prompt=f"PASSAGE:\n{passage}\n\n{infer_prompt}",
-                system_prompt="You are a literary analyst. Be concise.",
+                system_prompt=rk.system("rephrase.infer", rk.INFER_SYSTEM, llm, self.project),
                 max_tokens=200, temperature=0.3, task_type="personality_infer"
             )
             return f"Name: {detected_name}\n{inferred.strip()}"
@@ -1961,21 +1961,8 @@ class RephraseDialog(QDialog):
             f"{i+1}. \"{q}\""
             for i, q in enumerate(quoted))
 
-        system_prompt = (
-            "You map each quoted line to its speaker using ONLY "
-            "evidence in the passage. Be conservative — if a line "
-            "is genuinely ambiguous, mark it 'unknown' rather than "
-            "guessing. The output is consumed by another model and "
-            "must follow the format exactly.\n\n"
-            "OUTPUT FORMAT — one block per quoted line, in order:\n"
-            "  LINE 1: <full line text>\n"
-            "  SPEAKER: <name or 'unknown'>\n"
-            "  EVIDENCE: <one short phrase from the passage that "
-            "ties this line to this speaker, or 'inferred from "
-            "alternation' / 'inferred from action beat' / "
-            "'unclear'>\n\n"
-            "  LINE 2: …\n"
-            "  …")
+        from src.ai import rewording_kind as rk      # S.21: the bank, the house rules
+        system_prompt = rk.system("rephrase.lines", rk.LINES_SYSTEM, llm, self.project)
 
         prompt = (
             f"PASSAGE (with the rephrase target inside it):\n"

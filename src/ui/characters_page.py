@@ -41,6 +41,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.ui import theme
+from src.ui.kind_words import kids
 
 TAGS = (("Character Image", "PORTRAIT"), ("Basic Information", "IDENTITY"),
         ("Physical Description", "APPEARANCE"), ("Personality Arc", "ARC"),
@@ -134,7 +135,9 @@ class RowDelegate(QStyledItemDelegate):
             painter.setBrush(QColor(_c("card")))
             painter.drawRoundedRect(r, 6, 6)
         circle = QRect(r.left() + 8, r.top() + (r.height() - self.SIZE) // 2, self.SIZE, self.SIZE)
-        pm = avatar(getattr(c, "image_path", "") or "", self.SIZE * 2) if c is not None else None
+        pic, big = (getattr(c, "image_path", "") or "") if c is not None else "", self.SIZE * 2
+        from src.ui import quiet_pictures                   # SP.12: read in a moment; the initials till then
+        pm = quiet_pictures.get(_AVATARS, f"{pic}|{big}", pic, lambda: avatar(pic, big), self)
         path = QPainterPath()
         path.addEllipse(circle.x(), circle.y(), circle.width(), circle.height())
         if pm is not None:
@@ -224,9 +227,11 @@ def list_tools(widget: Any, left_layout: Any, list_label: Any) -> None:
             word = _say(project, "characters" if n != 1 else "character")
             count.setText(f"{shown} of {n} {word}" if q.strip() else f"{n} {word}")
         search.textChanged.connect(refresh)
-        lst.model().rowsInserted.connect(refresh)
-        lst.model().rowsRemoved.connect(refresh)
-        lst.model().modelReset.connect(refresh)
+        from src.ui.kept import kept
+        again = kept(lst, refresh)
+        lst.model().rowsInserted.connect(again)
+        lst.model().rowsRemoved.connect(again)
+        lst.model().modelReset.connect(again)
         widget.refresh_character_search = refresh
         refresh()
         # Add on its own row; Remove and Strengthen side by side under it.
@@ -281,7 +286,7 @@ class _Tag(QObject):
 def _groups(root: Any) -> Dict[str, Any]:
     from PyQt6.QtWidgets import QGroupBox
     out = {}
-    for g in root.findChildren(QGroupBox):
+    for g in kids(root, QGroupBox):
         t = g.title()
         for prefix, _tag in TAGS:
             if t.startswith(prefix) and prefix not in out:
@@ -469,8 +474,8 @@ def after_load(widget: Any, keep: Dict[str, Any]) -> None:
             lst.setCurrentRow(i)
             bar = widget.details_scroll.verticalScrollBar()
             value = keep.get("scroll", 0)
-            from PyQt6.QtCore import QTimer
-            QTimer.singleShot(0, lambda: bar.setValue(value))
+            from src.ui.soon import soon
+            soon(lambda: bar.setValue(value), bar)
             return
     if cid is not None:                       # it is gone: show no stale page
         from src.ui.ui_kit import empty_state

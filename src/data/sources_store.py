@@ -47,9 +47,14 @@ from src.data import safe_store
 
 FORMAT_VERSION = 1
 SOURCES = "sources"
-TYPES: Tuple[str, ...] = ("person", "document", "link", "recording")
+# Z.12: six kinds of a reference after the four there before. "Book section"
+# (Zotero's own word) for a chapter of a book: "chapter" is a word the kinds swap.
+REFERENCE_TYPES: Tuple[str, ...] = ("article", "book", "chapter", "report", "thesis", "web")
+TYPES: Tuple[str, ...] = ("person", "document", "link", "recording") + REFERENCE_TYPES
 TYPE_WORDS: Dict[str, str] = {"person": "Person", "document": "Document",
-                              "link": "Link", "recording": "Recording"}
+                              "link": "Link", "recording": "Recording",
+                              "article": "Article", "book": "Book", "chapter": "Book section",
+                              "report": "Report", "thesis": "Thesis", "web": "Web page"}
 # What each field is called on screen, in order.
 FIELDS: Tuple[Tuple[str, str], ...] = (
     ("name", "Name"), ("type", "Kind"), ("about", "Who or what"), ("date", "Date"),
@@ -133,6 +138,30 @@ def _update(project: Any, change) -> bool:
         path = path_for(project)
         _cache.pop(str(path), None)
         return safe_store.save(path, out, indent=1)
+
+
+def carry(project: Any, new_project_path: str) -> bool:
+    """Z.9 (found building it): the list goes with a project saved somewhere
+    new. Copied beside the new project file on Save As (the old one left),
+    moved from an unsaved project's scratch place at its first save; a file
+    already at the new place is never written over. Before Z.9 Save As left
+    the list behind, so the copy had no sources."""
+    if project is None or not new_project_path:
+        return False
+    try:
+        from src.data import side_carry
+        old = path_for(project)
+        new = side_carry.new_place(new_project_path, getattr(project, "name", ""), "sources",
+                                   "sources_unsaved")
+        if old == new:
+            return False
+        with _lock:
+            _cache.pop(str(old), None)
+            return side_carry.carry_file(old, new,
+                                         saved=bool(getattr(project, "project_path", "") or ""))
+    except Exception as e:                       # noqa: BLE001 — a save never fails here
+        print(f"[sources] not carried: {e}")
+        return False
 
 
 # ── Reading ────────────────────────────────────────────────────────────
@@ -255,6 +284,10 @@ def public(source: Dict[str, Any]) -> Dict[str, str]:
            "date": s["date"].strip()}
     if s.get("type") == "link" and is_web(s["reach"]) and s.get("on_record") is not False:
         out["address"] = s["reach"].strip()
+    from src.data import references              # Z.12: a reference's details, when it has any
+    d = references.public_details(s)
+    if d:
+        out["details"] = d
     return out
 
 

@@ -269,7 +269,8 @@ class AttributionsTab(QWidget):
 
     def _filter_is_sources(self) -> bool:
         from src.ui import sources_view
-        return self.filter_combo.currentText() == sources_view.FILTER
+        at = sources_view.filter_at(self.filter_combo)
+        return at >= 0 and self.filter_combo.currentIndex() == at
 
     def _sync_sources_filter(self) -> bool:
         """"Sources" in the Filter by list for a true story (chosen the first
@@ -279,12 +280,17 @@ class AttributionsTab(QWidget):
         from src.ui import sources_view
         project = self._project()
         on = sl.applies(project)
-        at = self.filter_combo.findText(sources_view.FILTER)
+        at = sources_view.filter_at(self.filter_combo)
         if on and at < 0:
             self.filter_combo.blockSignals(True)
-            self.filter_combo.insertItem(0, sources_view.FILTER)
+            self.filter_combo.insertItem(0, sources_view.FILTER, sources_view.FILTER_KEY)
             self.filter_combo.blockSignals(False)
             at = 0
+        shown = _cite(project, sources_view.FILTER)        # Z.11b: "References" for a paper
+        if on and self.filter_combo.itemText(at) != shown:
+            self.filter_combo.blockSignals(True)
+            self.filter_combo.setItemText(at, shown)
+            self.filter_combo.blockSignals(False)
         elif not on and at >= 0:
             self.filter_combo.blockSignals(True)
             was = self.filter_combo.currentIndex() == at
@@ -326,11 +332,13 @@ class AttributionsTab(QWidget):
         from src.ui import sources_view
         keep = keep or self.selected_source()
         self.tree.clear()
-        self.tree.setHeaderLabels(["Source / where used", "Kind", "Details"])
-        self._tree_label.setText("Sources")
-        self._preview_label.setText("Source")
+        self.tree.setHeaderLabels([_cite(project, "Source / where used"), "Kind", "Details"])
+        self._tree_label.setText(_cite(project, "Sources"))
+        self._preview_label.setText(_cite(project, "Source"))
+        self.sources_part.words(project)         # Z.11b
         rows = store.sources(project)
         counts = sl.use_counts(project)
+        from src.utils import paper_checks; uncited = paper_checks.not_cited(project)  # Z.16
         found = None
         for s in rows:
             item = QTreeWidgetItem(self.tree)
@@ -341,6 +349,7 @@ class AttributionsTab(QWidget):
             details = (f"{n} place" + ("" if n == 1 else "s")) if n else "not used yet"
             if s.get("on_record") is False:
                 details += " · off the record"
+            details = paper_checks.list_details(details, s["id"], uncited)   # Z.16: "Not cited"
             item.setText(2, details)
             item.setData(0, Qt.ItemDataRole.UserRole, ("source", s["id"]))
             for scope, ch, link in sl.uses(project, s["id"]):
@@ -354,7 +363,7 @@ class AttributionsTab(QWidget):
             if s["id"] == keep:
                 found = item
         n_links = sum(counts.values())
-        self.stats_label.setText(f"{len(rows)} source" + ("" if len(rows) == 1 else "s")
+        self.stats_label.setText(_cite(project, f"{len(rows)} source" + ("" if len(rows) == 1 else "s"))
                                  + f", {n_links} link" + ("" if n_links == 1 else "s"))
         part = self.sources_part
         if found is not None:
@@ -368,13 +377,14 @@ class AttributionsTab(QWidget):
         part = self.sources_part
         part.scroll.setVisible(False)
         self.preview_group.setVisible(True)
-        self.preview_group.setTitle("No source selected")
+        project = self._project()
+        self.preview_group.setTitle(_cite(project, "No source selected"))
         self.preview_content.clear()
-        self.preview_content.setPlaceholderText(
+        self.preview_content.setPlaceholderText(_cite(project,
             "Choose a source to see its details and every place it is used."
             if any_sources else
             "No sources yet. ＋ New source adds one. Or on Write, highlight a quote or a "
-            "claim, right-click ▸ 🔗 Source ▸ ＋ New source….")
+            "claim, right-click ▸ 🔗 Source ▸ ＋ New source…."))
         self.jump_button.setEnabled(False)
 
     def _show_source_page(self, project, sid: str) -> None:
@@ -408,9 +418,9 @@ class AttributionsTab(QWidget):
         if link is None:
             return True
         s = store.get(project, link.referenced_id) or {}
-        self.preview_group.setTitle(f"🔗 {store.shown_name(s) if s else 'Source'}")
+        self.preview_group.setTitle(f"🔗 {store.shown_name(s) if s else _cite(project, 'Source')}")
         self.preview_content.setMarkdown(
-            f"**Linked words:**\n{link.content}\n\n**Source:**\n"
+            f"**Linked words:**\n{link.content}\n\n**{_cite(project, 'Source')}:**\n"
             f"{store.shown_name(s) if s else link.referenced_name or ''}"
             f"{' (' + store.type_word(s).lower() + ')' if s else ''}\n\n**Location:**\n"
             f"{getattr(ch, 'title', '')}, Line {link.line_number}")
@@ -434,10 +444,10 @@ class AttributionsTab(QWidget):
     def show_source(self, sid: str) -> bool:
         """Open the source's page (from the editor's right-click or margin)."""
         from src.ui import sources_view
-        at = self.filter_combo.findText(sources_view.FILTER)
+        at = sources_view.filter_at(self.filter_combo)
         if at < 0:
             self._update_display()
-            at = self.filter_combo.findText(sources_view.FILTER)
+            at = sources_view.filter_at(self.filter_combo)
         if at < 0:
             return False
         if self.filter_combo.currentIndex() != at:
@@ -476,10 +486,13 @@ class AttributionsTab(QWidget):
         detail = (f"It is linked in {n} place" + ("" if n == 1 else "s")
                   + ": the links go, and your text stays as it is."
                   if n else "It is not linked anywhere in the text.")
+        from src.ui import interview_ui                       # Z.9: says it has an interview
+        detail += interview_ui.delete_detail(project, sid)
         if not confirm_delete(self, "source", store.shown_name(s), detail=detail):
             return False
         gone = sl.unlink_all(project, sid)
         store.remove(project, sid)
+        from src.data import interviews; interviews.forget_source(project, sid)   # Z.9
         if self.sources_part is not None:
             self.sources_part.page.sid = ""
         source_links_ui.forget(self.window(), gone)
@@ -523,12 +536,21 @@ class AttributionsTab(QWidget):
         try:                                     # F.7: the kind or the tick changed meanwhile
             from src.data import source_links as sl
             from src.ui import sources_view
-            if sl.applies(self._project()) != (self.filter_combo.findText(sources_view.FILTER) >= 0):
+            if sl.applies(self._project()) != (sources_view.filter_at(self.filter_combo) >= 0):
                 self._update_display()
             elif self._filter_is_sources():      # F.9: a source added from People meanwhile
                 self.refresh_sources(keep=self.selected_source())
         except Exception as e:
             print(f"[sources] {e}")
+
+
+def _cite(project, text: str) -> str:
+    """Z.11b: "source" in the kind's word (a paper's "reference")."""
+    try:
+        from src.ui import source_words
+        return source_words.say(project, text)
+    except Exception:
+        return text
 
 
 def _kind_say(text: str) -> str:

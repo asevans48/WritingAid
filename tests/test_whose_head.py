@@ -192,7 +192,7 @@ def test_prompt_9_holds_the_planned_point_of_view_and_para_and_slip_parse(tmp_pa
     llm = FakeLLM(REPLY)
     res = wh.model_pov(llm, p, _passage(), p.manuscript.chapters[1])
     call = llm.calls[0]
-    assert call["system"] == cp.POV_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(cp.POV_SYSTEM) and call["temperature"] == 0.2
     assert call["max_tokens"] == 700 and call["task_type"] == "character_pov"
     assert "THE POINT OF VIEW, AS THE WRITER PLANNED IT: Mara" in call["prompt"]
     assert "THE CHARACTERS: Mara, Jonah" in call["prompt"]
@@ -409,6 +409,8 @@ def test_six_buttons_fit_at_1024_by_600_and_at_150_percent_and_the_card_wraps(ap
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:
+        from src.ui import write_line
+        write_line.fall_back(ed.write_ribbon)     # E.3: the row as drawn when the line cannot be
         write_ribbon.show_tab(ed, "Tests", remember=False)
         row = ed.tests_row
         ws = (row.emotion, row.personality, row.voice, row.scene, row.interview, row.change)

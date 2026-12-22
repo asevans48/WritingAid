@@ -67,10 +67,9 @@ def _close(app, me):
 
 
 def _rows(tree):
-    """[(kind, text, hidden)] of the top-level rows."""
+    """[(kind, text, hidden)] of the rows under the project (E.13)."""
     out = []
-    for i in range(tree.topLevelItemCount()):
-        it = tree.topLevelItem(i)
+    for it in tree.rows():
         out.append((it.data(0, mt.KIND), it.text(0), it.isHidden()))
     return out
 
@@ -116,9 +115,9 @@ def test_a_heading_is_drawn_over_its_members_in_the_projects_order(app, tmp_path
         rows = _rows(me.manuscript_tree)
         assert [k for k, _t, _h in rows] == [mt.MS, gu.GROUP, mt.MS, mt.MS, mt.NEW]
         assert rows[1][1] == "Night Shift"
-        assert me.manuscript_tree.topLevelItem(1).text(1) == "2"
+        assert me.manuscript_tree.rows()[1].text(1) == "2"
         # members in the project's order, not the group's
-        assert [me.manuscript_tree.topLevelItem(i).data(0, mt.SCOPE) for i in (2, 3)] == \
+        assert [me.manuscript_tree.rows()[i].data(0, mt.SCOPE) for i in (2, 3)] == \
             [fall, series]
     finally:
         _close(app, me)
@@ -135,7 +134,7 @@ def test_the_first_subproject_in_a_group(app, tmp_path):
         rows = _rows(me.manuscript_tree)
         assert [k for k, _t, _h in rows] == [gu.GROUP, mt.MS, mt.MS, mt.MS, mt.NEW]
         tree = me.manuscript_tree
-        assert [tree.topLevelItem(i).data(0, mt.SCOPE) or None for i in (1, 2, 3)] == \
+        assert [tree.rows()[i].data(0, mt.SCOPE) or None for i in (1, 2, 3)] == \
             [None, series, p.subprojects[0].id]
     finally:
         _close(app, me)
@@ -160,7 +159,7 @@ def test_a_member_that_is_gone_is_not_drawn(app, tmp_path):
         {"id": "g1", "name": "A", "members": ["gone1", fall]}]}))
     me = _editor(app, p)
     try:
-        assert me.manuscript_tree.topLevelItem(1).text(1) == "1"
+        assert me.manuscript_tree.rows()[1].text(1) == "1"
         assert "gone1" in store.path(p).read_text()
     finally:
         _close(app, me)
@@ -184,17 +183,17 @@ def test_a_folded_heading_hides_its_members_and_is_remembered(app, tmp_path, ask
     me = _editor(app, p)
     try:
         tree = me.manuscript_tree
-        head = tree.topLevelItem(1)
+        head = tree.rows()[1]
         assert head.data(0, mt.KIND) == gu.GROUP and head.isExpanded()
         head.setExpanded(False)
         app.processEvents()
-        assert tree.topLevelItem(2).isHidden() and asked["shut"] == [g]
+        assert tree.rows()[2].isHidden() and asked["shut"] == [g]
         tree.rebuild()
-        assert not tree.topLevelItem(1).isExpanded() and tree.topLevelItem(2).isHidden()
-        assert not tree.topLevelItem(3).isHidden()               # not a member
-        tree.activate(tree.topLevelItem(1))                      # a click opens it again
+        assert not tree.rows()[1].isExpanded() and tree.rows()[2].isHidden()
+        assert not tree.rows()[3].isHidden()               # not a member
+        tree.activate(tree.rows()[1])                      # a click opens it again
         app.processEvents()
-        assert not tree.topLevelItem(2).isHidden() and asked["shut"] == []
+        assert not tree.rows()[2].isHidden() and asked["shut"] == []
     finally:
         _close(app, me)
 
@@ -257,8 +256,8 @@ def test_rename_in_place_and_remove_asked_first_with_undo(app, tmp_path, asked):
     me = _editor(app, p)
     try:
         tree = me.manuscript_tree
-        head = next(tree.topLevelItem(i) for i in range(tree.topLevelItemCount())
-                    if tree.topLevelItem(i).data(0, mt.KIND) == gu.GROUP)
+        head = next(r for r in tree.rows()
+                    if r.data(0, mt.KIND) == gu.GROUP)
         menu, actions = gu.group_menu(tree, head)
         assert [a.text() for a in menu.actions() if not a.isSeparator()] == \
             [gu.RENAME, gu.NEW_IN_GROUP, gu.REMOVE + "…"]
@@ -308,8 +307,8 @@ def test_a_row_dropped_on_a_heading_joins_it(app, tmp_path):
         assert row.flags() & Qt.ItemFlag.ItemIsDragEnabled
         tree.clearSelection()
         row.setSelected(True)
-        head = next(tree.topLevelItem(i) for i in range(tree.topLevelItemCount())
-                    if tree.topLevelItem(i).data(0, mt.KIND) == gu.GROUP)
+        head = next(r for r in tree.rows()
+                    if r.data(0, mt.KIND) == gu.GROUP)
         pos = QPointF(tree.visualItemRect(head).center())
         ev = QDropEvent(pos, Qt.DropAction.MoveAction, QMimeData(), Qt.MouseButton.LeftButton,
                         Qt.KeyboardModifier.NoModifier)

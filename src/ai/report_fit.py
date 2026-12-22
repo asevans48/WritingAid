@@ -36,6 +36,7 @@ from typing import Any, List, Optional, Sequence, Tuple
 
 from src.ai import check_room
 from src.ai import context_budget as cb
+from src.ai import critique_prompts, prompt_standard
 from src.ai import request_budget as rb
 
 TASK = "critique report"
@@ -349,18 +350,18 @@ def _chapter_block(c: Any, short: bool) -> str:
         if not short:
             for issue in (s.major_issues or [])[:2]:
                 sec_lines.append(f"      ! {_truncate(issue, 160)}")
-    return (f"Chapter: {c.chapter_title} ({c.word_count:,} words)\n"
+    return (f"{prompt_standard.words(None, 'Chapter:')} {c.chapter_title} "
+            f"({c.word_count:,} words)\n"
             + ("\n".join(sec_lines) if sec_lines else "  (no sections)"))
 
 
 def overall_prompt(report: Any, blocks: Sequence[str]) -> str:
     body = "\n\n".join(blocks)
-    return f"""
+    genre = prompt_standard.line(None, f"Genre profile: {report.genre.name}")
+    head = """
 A multi-chapter critique was run with these per-section summaries.
-Genre profile: {report.genre.name} — {report.genre.notes}
-
-{body}
-
+""".lstrip()
+    tail = """
 Write a single overall summary (3-5 short paragraphs) that:
 - Names the manuscript-level pattern across these chapters.
 - Calls out cross-chapter strengths.
@@ -368,10 +369,13 @@ Write a single overall summary (3-5 short paragraphs) that:
 - Recommends a prioritized revision pass.
 Be specific; do not generalize beyond the data above.
 """.strip()
+    say = prompt_standard.words
+    return (f"{say(None, head)}{genre} — {report.genre.notes}\n\n{body}\n\n"
+            f"{say(None, tail)}").strip()
 
 
-OVERALL_SYSTEM = ("You are a senior developmental editor producing a "
-                  "manuscript-level rollup of per-chapter critiques.")
+#: S.10: the text is in the prompt bank (``critique.overall``).
+OVERALL_SYSTEM = critique_prompts.SYSTEMS["overall"]
 
 
 def overall(orchestrator: Any, report: Any) -> str:
@@ -386,10 +390,13 @@ def overall(orchestrator: Any, report: Any) -> str:
     if OLD_WAY:
         chapters = chapters[:8]
     full = [_chapter_block(c, False) for c in chapters]
+    system = prompt_standard.rules(                          # S.10: the standard
+        prompt_standard.words(None, prompt_standard.bank("critique.overall", llm)),
+        "critique", llm)
     prompt = overall_prompt(report, full)
     said_bits: List[str] = []
     shaped = check_room.fit_prompt(llm, OVERALL_TASK, OVERALL_REPLY, prompt, [],
-                                   system=OVERALL_SYSTEM, want=OVERALL_WANT)
+                                   system=system, want=OVERALL_WANT)
     if not OLD_WAY and not shaped.fits:
         short = [_chapter_block(c, True) for c in chapters]
         body = "\n\n".join(short)
@@ -398,7 +405,7 @@ def overall(orchestrator: Any, report: Any) -> str:
             llm, OVERALL_TASK, OVERALL_REPLY, prompt,
             [check_room.Span(body, cb.KNOWN, label="the chapters' reports", items=short,
                              joiner="\n\n")],
-            system=OVERALL_SYSTEM, want=OVERALL_WANT)
+            system=system, want=OVERALL_WANT)
         kept = len(short)
         if shaped.changed:
             m = re.search(r"(\d+) of (\d+) kept", " ".join(shaped.left_out))
@@ -407,10 +414,10 @@ def overall(orchestrator: Any, report: Any) -> str:
                          if kept == len(short) else
                          f"it was given the report summaries of {kept} of {len(short)} chapters")
         prompt = shaped.prompt if shaped.changed else prompt
-    orchestrator._overall_prompt, orchestrator._overall_system = prompt, OVERALL_SYSTEM
+    orchestrator._overall_prompt, orchestrator._overall_system = prompt, system
     temperature = 0.3 if is_local_llm(llm) else 0.5
     try:
-        got = check_room.ask(llm, prompt, OVERALL_SYSTEM, shaped.max_tokens,
+        got = check_room.ask(llm, prompt, system, shaped.max_tokens,
                              temperature=temperature, carry=True, need=shaped.budget.need)
     except Exception as e:                                  # noqa: BLE001
         return f"(overall summary unavailable: {e})"

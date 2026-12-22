@@ -22,6 +22,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "relation"
 #: 600 tokens: two blocks of five lines, a turn and up to three notes.
@@ -50,6 +51,7 @@ def assumes_line(row: Dict[str, Any]) -> str:
             f"{row.get('belief', '')}" + (f" ({truth})" if truth else ""))
 
 
+@tests_words.standard("relation", RELATION_SYSTEM)   # S.12
 def relation_prompt(cards_text: str, a: str, b: str, chapter_label: str, chapter: str,
                     assumes: Sequence[Dict[str, Any]], compact: bool = False
                     ) -> Tuple[str, str]:

@@ -25,6 +25,8 @@ and the off-policy estimates' check.
   it is cut into parts, and **resumable**: it reads its own log and
   carries on from the next episode. ``--episodes`` is the total wanted;
   ``--limit`` how many to add in this part; ``--hours`` stops in time.
+  ``--max-tokens`` gives every reply that many at most (T.5 (a): 2,000 on
+  the box, as the app's chat asks), else each prompt's own figure.
 * **One request at a time.** If the box stops answering, it waits and
   tries again gently (30 s, then longer), and gives up after 30 minutes
   down; ``--no-wait`` gives up at once (and does not wait for the
@@ -182,6 +184,9 @@ def explore(args: argparse.Namespace, engine: Any = None, key: str = "") -> Dict
     tasks = sp.tasks(args.family, ("train", "eval"), fake=fake)
     if not tasks:
         raise SystemExit(f"no prompts for {args.family}")
+    if args.max_tokens:                  # T.5 (a): at the app's own longest reply
+        import dataclasses
+        tasks = [dataclasses.replace(t, max_tokens=int(args.max_tokens)) for t in tasks]
     engine = engine if engine is not None else make_engine(args, key)
     kept = Keep(engine)
     meta = _meta(folder, args, engine)
@@ -253,6 +258,7 @@ def explore(args: argparse.Namespace, engine: Any = None, key: str = "") -> Dict
     took = time.time() - t0
     meta["parts"].append({"policy": args.policy, "from": start, "to": i, "added": added,
                           "seconds": round(took, 1), "stopped": reason,
+                          **({"max_tokens": int(args.max_tokens)} if args.max_tokens else {}),
                           "when": time.strftime("%Y-%m-%d %H:%M"),
                           "requests": int(getattr(engine, "requests", added) or added)})
     meta[f"coverage_{args.policy}"] = cov

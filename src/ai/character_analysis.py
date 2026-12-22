@@ -374,6 +374,8 @@ def _ordinal(n: int) -> str:
 ARC_SYSTEM = ("You are a developmental editor describing how one character changes across "
               "a novel. Answer only from the record and passages you are given, and quote "
               "them exactly when you cite them.")
+from src.ai import prompt_standard as _ps                  # S.18: in the bank, word for word
+_ps.register("character.arc", ARC_SYSTEM)
 
 
 def arc_prompt(project: Any, character: Any, analysis: Optional[CharacterAnalysis] = None,
@@ -413,12 +415,20 @@ def arc_prompt(project: Any, character: Any, analysis: Optional[CharacterAnalysi
                if snaps else "")
             + f"{character.name.upper()} IN THE BOOK (early, midway, late):\n"
             + "\n\n".join(parts) + "\n\n"
-            "Describe how this character changes across the book. Reply with ONLY these "
-            "lines:\n"
-            "START: <who they are at the start, one sentence>\n"
-            "TURNS: <the moments that change them, with a short quote each; or 'none'>\n"
-            "END: <who they are by the last passage, one sentence>\n"
-            "EARNED: <is the change shown on the page, or does it jump? one sentence>")
+            + _said(project,                                 # S.18: in the kind's words
+                    "Describe how this character changes across the book. Reply with ONLY "
+                    "these lines:\n"
+                    "START: <who they are at the start, one sentence>\n"
+                    "TURNS: <the moments that change them, with a short quote each; or "
+                    "'none'>\n"
+                    "END: <who they are by the last passage, one sentence>\n"
+                    "EARNED: <is the change shown on the page, or does it jump? one "
+                    "sentence>"))
+
+
+def _said(project: Any, text: str) -> str:
+    from src.ai import people_kind
+    return people_kind.words(project, text, book="manuscript")
 
 
 def describe_arc(project: Any, character: Any, llm: Any,
@@ -437,9 +447,13 @@ def describe_arc(project: Any, character: Any, llm: Any,
     if prompt is None:
         return f"{name} is not named in any chapter yet, so there is no arc to describe."
     from src.ai import chat_parts       # X.11: 500 as before when it fits, else what is left
-    reply = llm.generate_text(prompt, ARC_SYSTEM, temperature=0.3,
+    from src.ai import people_kind      # S.18: the bank, the kind's words, the house rules
+    system = people_kind.system("character.arc", ARC_SYSTEM, llm, project, people_kind.CRITIQUE,
+                                say=lambda t: people_kind.words(project, t),
+                                skip=("quote_exactly",))     # it says its own, once
+    reply = llm.generate_text(prompt, system, temperature=0.3,
                               max_tokens=chat_parts.held_reply(llm, chat_parts.ARC_REPLY, 500,
-                                                               prompt, ARC_SYSTEM)) or ""
+                                                               prompt, system)) or ""
     if not isinstance(reply, str):
         reply = str(reply)
     if reply.startswith("Error generating text:"):

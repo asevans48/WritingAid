@@ -150,6 +150,17 @@ SYSTEM_PROMPT = (
     "You help a novelist record an element of their own story in their notes. Use only "
     "what the passages show or clearly imply. Where the passages say nothing, leave the "
     "field empty rather than invent. Plain, specific prose; no headings.")
+CANON_JOB = "canon.fill"
+from src.ai import prompt_standard as _ps                     # noqa: E402  (S.20)
+_ps.register(CANON_JOB, SYSTEM_PROMPT)
+
+
+def system_for(project: Any, llm: Any = None) -> str:
+    """The system prompt Fill with AI sends: :data:`SYSTEM_PROMPT` as it is
+    while S.20's switches are off; else from the bank, in the kind's words,
+    with the house rules ("lines": the app reads every line) once."""
+    from src.ai import world_kind
+    return world_kind.system(CANON_JOB, SYSTEM_PROMPT, llm, project, world_kind.LINES)
 
 
 def build_prompt(kind: str, name: str, found: List[str], genre: str = "",

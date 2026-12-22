@@ -6,7 +6,7 @@ onto the ribbon: "Move the blue box to a button next to Draft in the bar
 where Home, Insert and Draft are. We can call the tab Details. The blue bar
 is unnecessary. The text where we left off is no longer required as well."
 
-    ◂ Chapters  Home · Review · Insert · Draft · Details
+    Home · Review · Insert · Draft · Details
 
 * **Details** looks like a tab name and does what the blue line's Details
   button did: it opens the whole side panel on the Companion, at "Where you

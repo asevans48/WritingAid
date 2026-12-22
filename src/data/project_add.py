@@ -48,7 +48,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 SKIP_NAMES = (".DS_Store",)
-SIDE_KINDS = ("kind", "plots", "subprojects")      # the side files read with the project
+SIDE_KINDS = ("kind", "plots", "subprojects", "changes")   # the side files read with the project (PC.5: the points of change)
 NOT_BROUGHT = (
     "Critique history and readiness results",
     "Ratings",
@@ -435,6 +435,8 @@ class Added:
     renamed: Dict[str, str] = field(default_factory=dict)  # every id given anew: old → new
     prints: Dict[str, str] = field(default_factory=dict)   # scope → fingerprint
     world: Any = None          # J.13: project_add_world.WorldAdded
+    points: List[str] = field(default_factory=list)       # PC.5: the points of change brought
+    world_changes: List[Tuple[str, str, str]] = field(default_factory=list)   # PC.7: (point, section, id)
 
 
 # Every file copy goes through here, so a test can make one fail part-way.
@@ -505,10 +507,11 @@ def _put_bytes(p: Path, data: Optional[bytes]) -> None:
 
 
 def _side_paths(project: Any) -> List[Path]:
-    from src.data import plot_store, studio_store, subproject_store
+    from src.data import change_store, plot_store, studio_store, subproject_store
     from src.models import project_kind as pk
     return [Path(project.project_path), pk.kind_path(project), subproject_store.path(project),
-            plot_store.path(project), studio_store.path(project)]   # B.1: the Studios too
+            plot_store.path(project), studio_store.path(project),   # B.1: the Studios too
+            change_store.path(project)]                              # PC.5: the points of change
 
 
 def _source_side(source: Any, kind: str) -> Dict[str, Any]:
@@ -613,6 +616,31 @@ def _make(p: Plan, added: Added, project_dir: Path) -> None:
     _store_links_group_and_record(p, added, scope_map, plot_maps)
     from src.data import project_add_world                 # J.13: its people and world
     project_add_world.apply(p, added, project_dir, scope_map, plot_maps)
+    _store_points(p, added, scope_map, plot_maps)          # PC.5: its points of change
+
+
+def _store_points(p: Plan, added: Added, scope_map: Dict[str, str],
+                  plot_maps: Dict[str, Dict[str, str]]) -> None:
+    """The other project's points of change, renamed into the open project's
+    subprojects, events and parts (``change_points.carry_added``)."""
+    from src.data import change_points
+    world = getattr(getattr(added, "world", None), "event_ids", None) or {}
+    chapters = {old: new for (_s, old), new in added.chapter_ids.items()}
+    got = change_points.carry_added(p.target, _source_side(p.source, "changes"), scope_map,
+                                    plot_maps, chapters, world)
+    if got is None:
+        raise AddFailed("the file beside the project that keeps its points of change could "
+                        "not be written")
+    added.points = list(got)
+    from src.data import world_changes                     # PC.7: the world's changes at them
+    elements = getattr(getattr(added, "world", None), "element_ids", None) or {}
+    made = world_changes.carry_added(
+        p.target, _source_side(p.source, "changes"),
+        change_points.renamer(scope_map, plot_maps, world), elements)
+    if made is None:
+        raise AddFailed("the file beside the project that keeps the world's changes could "
+                        "not be written")
+    added.world_changes = list(made)
 
 
 def _description(source: Any, scope: Optional[str]) -> str:
@@ -944,6 +972,11 @@ def undo(project: Any, added: Added) -> Tuple[bool, str]:
     return True, f"“{added.name}” was taken away again.{paw.kept_sentence(added)}"
 
 
+def _changes_path(project: Any) -> Path:
+    from src.data import change_store
+    return change_store.path(project)
+
+
 def _take_out(project: Any, path: Path, added: Added) -> None:
     """A side file changed since the add by something else: take out only
     what the add put in it."""
@@ -987,6 +1020,10 @@ def _take_out(project: Any, path: Path, added: Added) -> None:
                 else:
                     data.pop("adapted_from", None)
         runtime._update(project, change)            # noqa: SLF001
+    elif path == _changes_path(project):              # PC.5: the points of change brought
+        from src.data import change_points, world_changes
+        change_points.take_out_added(project, list(getattr(added, "points", None) or []))
+        world_changes.take_out_added(project, list(getattr(added, "world_changes", None) or []))
     elif plot_store.path(project) is not None and path == plot_store.path(project):
         from src.data import safe_store
         data = safe_store.load(path, None, expect=dict)

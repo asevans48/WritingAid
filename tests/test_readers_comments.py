@@ -9,6 +9,7 @@ started; every box is answered by the test.
 
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -493,11 +494,17 @@ def test_readers_names_reach_no_model(app, tmp_path, monkeypatch):
                    if "reader_notes" in f.read_text(encoding="utf-8")
                    or "readers_ui" in f.read_text(encoding="utf-8"))
     # A.5: src/data/private_terms.py lists the readers' names only so
-    # src/ai/privacy.py can take them OUT of what is sent.
+    # src/ai/privacy.py can take them OUT of what is sent. SP.17:
+    # src/ui/spare_editor.py asks readers_ui._closed() only, whether the
+    # readers' section is shut (a setting), so a spare is built to match.
     assert users == ["src/data/chapter_move.py", "src/data/private_terms.py",
                      "src/data/reader_import.py",
                      "src/ui/feedback_sources.py",
-                     "src/ui/main_window.py", "src/ui/next_fixes.py", "src/ui/readers_ui.py"]
+                     "src/ui/main_window.py", "src/ui/next_fixes.py", "src/ui/readers_ui.py",
+                     "src/ui/spare_editor.py"]
+    spare = (root / "src/ui/spare_editor.py").read_text(encoding="utf-8")
+    assert "reader_notes" not in spare and re.findall(r"readers_ui\.\w+", spare) == [
+        "readers_ui._closed"]
 
 
 def test_the_file_menu_entry(app):

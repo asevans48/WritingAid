@@ -87,14 +87,19 @@ print(json.dumps([tall, ce.page_head.isVisible()]))
     assert got == [True, False]
 
 
-def test_the_ribbon_puts_its_tools_on_the_tab_row_in_nocturne():
+def test_the_ribbon_is_one_line_in_nocturne():
+    """E.3: Home's tools and the four menus, the tab names not drawn; should
+    the line fail, the tools join the tab names' row as they did."""
     got = _run(EDITOR + """
 from PyQt6.QtTest import QTest
 ce.resize(1400, 900); ce.show(); QTest.qWait(50); app.processEvents()
 r = ce.write_ribbon
-print(json.dumps([r.stack.parentWidget() is r.strip, r.current()]))
+one = [r.stack.parentWidget() is r.line, r.strip.isVisible(), r.current()]
+from src.ui import write_line; write_line.fall_back(r)
+QTest.qWait(50); app.processEvents()
+print(json.dumps([one, r.stack.parentWidget() is r.strip, r.bar.isVisible()]))
 """)
-    assert got[0] is True
+    assert got == [[True, False, "Home"], True, True]
 
 
 def test_light_keeps_its_page_but_rounds_it():
@@ -104,12 +109,12 @@ ce.resize(1400, 900); ce.show(); QTest.qWait(50); app.processEvents()
 from src.ui import styles
 r = ce.write_ribbon
 print(json.dumps([hasattr(ce, "page_sheet"), hasattr(ce, "page_head"),
-                  r.stack.parentWidget() is r.strip,
+                  r.stack.parentWidget() is r.line,           # E.3: one line in Light too
                   ce.annotation_margin.parentWidget() is ce.editor.parentWidget(),
                   styles.get_modern_style().endswith(styles.PAGE_CORNERS),
                   ce.editor.writing_highlighter.spelling_format.background().color().name()]))
 """, theme="light")
-    assert got == [False, False, False, True, True, "#fca5a5"]
+    assert got == [False, False, True, True, True, "#fca5a5"]
 
 
 def test_paper_is_lights_value_whatever_the_theme():

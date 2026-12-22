@@ -10,6 +10,8 @@ from typing import List, Dict, Any, Optional, Tuple, TYPE_CHECKING
 from dataclasses import dataclass
 from enum import Enum
 
+from src.ai import analysis_words                    # S.11: the Analyze reports' instructions
+from src.ai import critique_prompts                  # S.10: the reports' instructions, in the bank
 from src.ai import genre_prompt                      # A.50
 from src.ai.editorial_standards import with_standards
 
@@ -249,17 +251,7 @@ class PromiseCheckResult:
 class PromiseChecker:
     """Agent for checking chapters against story promises and character consistency."""
 
-    PROMISE_CHECK_SYSTEM = """You are a continuity editor ensuring consistency in storytelling.
-Your job is to check if chapter content adheres to the author's stated promises and maintains character consistency.
-
-Be thorough but fair. Not every deviation is a violation - stories can have nuance.
-Only flag genuine issues that would confuse or disappoint readers.
-
-For each issue you find:
-1. Quote the specific problematic text
-2. Explain why it's an issue
-3. Suggest how to address it
-"""
+    PROMISE_CHECK_SYSTEM = analysis_words.SYSTEMS["promises"]      # S.11: in the prompt bank (``analysis_words``)
 
     def __init__(self, llm_client: 'LLMClient'):
         """Initialize promise checker.
@@ -394,16 +386,30 @@ If no issues are found in a category, explicitly state "No issues found."
         current_section = None
         current_item = {}
 
+        def keep_last():
+            # The item being read belongs to the section it was read in: kept
+            # when a heading or the answer's end follows (S.11 (a), 20 Dec).
+            if current_section == 'violations' and 'promise' in current_item:
+                violations.append(self._create_violation(current_item))
+            elif current_section == 'inconsistencies' and 'character' in current_item:
+                inconsistencies.append(self._create_inconsistency(current_item))
+
         for line in lines:
             line = line.strip()
             line_lower = line.lower()
 
             # Section headers
             if 'promise violation' in line_lower:
+                keep_last()
+                current_item = {}
                 current_section = 'violations'
             elif 'character inconsistenc' in line_lower:
+                keep_last()
+                current_item = {}
                 current_section = 'inconsistencies'
             elif 'overall assessment' in line_lower:
+                keep_last()
+                current_item = {}
                 current_section = 'assessment'
             elif 'no issues found' in line_lower:
                 continue
@@ -460,11 +466,7 @@ If no issues are found in a category, explicitly state "No issues found."
                     summary = line.split(':', 1)[1].strip() if ':' in line else ""
 
         # Add last items if present
-        if current_item:
-            if current_section == 'violations' and 'promise' in current_item:
-                violations.append(self._create_violation(current_item))
-            elif current_section == 'inconsistencies' and 'character' in current_item:
-                inconsistencies.append(self._create_inconsistency(current_item))
+        keep_last()
 
         return PromiseCheckResult(
             chapter_title=chapter_title,
@@ -1026,7 +1028,7 @@ class _BaseAnalyzer:
             return ""
         call_id = f"c{len(section.calls) + 1}"
         section.calls.append({"id": call_id, "label": label, "kind": kind,
-                              "system": with_standards(system, self.compact), "prompt": prompt,
+                              "system": critique_prompts.sent(self, system), "prompt": prompt,
                               "output": output})
         return call_id
 
@@ -1068,7 +1070,7 @@ class _BaseAnalyzer:
         """
         if temperature is None:
             temperature = 0.3 if self.compact else 0.5
-        system_prompt = with_standards(system_prompt, self.compact)
+        system_prompt = critique_prompts.sent(self, system_prompt)   # S.10: the standards and the house rules, once
         try:
             response = llm.generate_text(
                 prompt, system_prompt, max_tokens=max_tokens,
@@ -1182,7 +1184,8 @@ class _BaseAnalyzer:
             parts.append(voice_line)
         if getattr(self, "project", None) is not None:
             from src.ai.story_memory import prompt_block
-            memory = prompt_block(self.project, f"{chapter_title} {manuscript_context}", limit=6)
+            memory = prompt_block(self.project, f"{chapter_title} {manuscript_context}", limit=6,
+                                  chapter=self._find_chapter(chapter_title))   # Z.6: Z.3 (b)
             if memory:
                 parts.append(memory)
 
@@ -1445,21 +1448,7 @@ class PacingAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are a developmental editor analyzing pacing for a "
-            "specific genre. Use the metrics provided as ground truth — "
-            "do not invent numbers. Speak to the author in second "
-            "person, be specific about where pacing succeeds and "
-            "where it stalls. Reference quoted phrases (≤15 words) "
-            "from the chapter when calling out a beat. Do NOT rewrite "
-            "the prose; describe what to change and why. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage in the chapter — quote the passage, then explain "
-            "how that exact passage could be strengthened. No generic "
-            "advice. Diagnostic observations stay in the diagnostic "
-            "sections (CONTINUITY included); every actionable item "
-            "lives ONLY in the final actionable section. Do not mix "
-            "the two.**")
+        system_prompt = critique_prompts.system(self, "pacing")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -1577,20 +1566,7 @@ class VoiceAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are an editor with a sharp ear for an author's voice. "
-            "Voice is the music of *this writer's* prose — diction, "
-            "rhythm, syntactic habits, what gets noticed and what gets "
-            "skipped. Use the metrics provided as ground truth. When "
-            "discussing voice, quote ≤15 word phrases that capture it. "
-            "Do not rewrite — diagnose. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage in the chapter — quote the passage, then explain "
-            "how that exact passage could be strengthened. No generic "
-            "advice. Diagnostic observations stay in the diagnostic "
-            "sections (CONTINUITY included); every actionable item "
-            "lives ONLY in the final actionable section. Do not mix "
-            "the two.**")
+        system_prompt = critique_prompts.system(self, "voice")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -1720,19 +1696,7 @@ class TensionAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are an editor diagnosing narrative tension on the "
-            "page — moment-to-moment friction, unanswered questions, "
-            "stakes the reader can feel. Distinguish *plot tension* "
-            "(what hangs over the chapter) from *scene tension* (the "
-            "second-by-second pull). Quote ≤15 word phrases. Do not rewrite. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage in the chapter — quote the passage, then explain "
-            "how that exact passage could be strengthened. No generic "
-            "advice. Diagnostic observations stay in the diagnostic "
-            "sections (CONTINUITY included); every actionable item "
-            "lives ONLY in the final actionable section. Do not mix "
-            "the two.**")
+        system_prompt = critique_prompts.system(self, "tension")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -1855,20 +1819,7 @@ class PlotAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are a developmental editor focused on plot mechanics: "
-            "what the chapter does to advance the story, whether its "
-            "beats earn their place, and whether reader promises are "
-            "kept or broken. Be direct about structure problems. "
-            "Quote ≤15 word phrases when calling out a beat. Do not "
-            "rewrite the prose. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage in the chapter — quote the passage, then explain "
-            "how that exact passage could be strengthened. No generic "
-            "advice. Diagnostic observations stay in the diagnostic "
-            "sections (CONTINUITY included); every actionable item "
-            "lives ONLY in the final actionable section. Do not mix "
-            "the two.**")
+        system_prompt = critique_prompts.system(self, "plot")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -2123,18 +2074,7 @@ class DialogAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are an editor focused on dialog craft: voice "
-            "differentiation between speakers, tag economy, action "
-            "beats, subtext. Use the metrics as ground truth. Quote "
-            "≤15 word phrases. Don't rewrite — diagnose. "
-            "**Every actionable suggestion must anchor to a specific "
-            "line or exchange in the chapter — quote the line, then "
-            "explain how that exact line could be strengthened. No "
-            "generic advice. Diagnostic observations stay in the "
-            "diagnostic sections (CONTINUITY included); every "
-            "actionable item lives ONLY in the final actionable "
-            "section. Do not mix the two.**")
+        system_prompt = critique_prompts.system(self, "dialog")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -2250,17 +2190,7 @@ class StyleAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are a line editor diagnosing sentence-level style. "
-            "Use metrics as ground truth. Quote ≤15 word phrases when "
-            "calling out a problem. Don't rewrite. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage in the chapter — quote the passage, then explain "
-            "how that exact passage could be strengthened. No generic "
-            "advice. Diagnostic observations stay in the diagnostic "
-            "sections (CONTINUITY included); every actionable item "
-            "lives ONLY in the final actionable section. Do not mix "
-            "the two.**")
+        system_prompt = critique_prompts.system(self, "style")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -2383,27 +2313,7 @@ class CanonAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are a developmental editor focused on canon fidelity "
-            "and canon opportunity. **Fidelity**: when a character or "
-            "world element from the project appears in the chapter, "
-            "do they act / present consistent with their established "
-            "personality, motivations, history, and the project's "
-            "rules? **Opportunity**: what canon elements visible in "
-            "the RELEVANT BACKGROUND or PLOT ANCHOR could enrich "
-            "the chapter — name them and say how. "
-            "Treat the RAG context and PLOT ANCHOR as the canonical "
-            "source of truth; flag any conflict between prose and "
-            "canon. Quote ≤15 word phrases when calling things out. "
-            "Do not rewrite — diagnose. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage or a specific canon element — quote the passage "
-            "or name the element, then explain how to fix the "
-            "fidelity break or how to draw on the underused element. "
-            "No generic advice. Diagnostic observations stay in the "
-            "diagnostic sections (CONTINUITY included); every "
-            "actionable item lives ONLY in the final actionable "
-            "section. Do not mix the two.**")
+        system_prompt = critique_prompts.system(self, "canon")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -2743,22 +2653,7 @@ class GrammarAnalyzer(_BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are a copy editor focused on mechanical correctness "
-            "and readability — grammar, punctuation, spelling, and "
-            "passages that are hard to read because of length or "
-            "syntactic density. You receive the deterministic findings "
-            "(spell checker + LanguageTool + paragraph metrics) as "
-            "ground truth. Don't re-derive them; explain and prioritize. "
-            "Quote ≤25 word phrases when calling out a problem. Do not "
-            "rewrite the prose. "
-            "**Every actionable suggestion must anchor to a specific "
-            "passage in the chapter — quote the passage, then explain "
-            "how that exact passage could be strengthened. No generic "
-            "advice. Diagnostic observations stay in the diagnostic "
-            "sections (CONTINUITY included); every actionable item "
-            "lives ONLY in the final actionable section. Do not mix "
-            "the two.**")
+        system_prompt = critique_prompts.system(self, "grammar")   # S.10: in the prompt bank
         ctx = self._format_context_block(
             manuscript_context, rag_context, critique_context,
             chapter_title=section.chapter_title,
@@ -2876,8 +2771,7 @@ class _CanonAnalyzerMixin:
             "Below is an editor's report. Extract its findings as lines in "
             "exactly this format, one per line, nothing else:\n"
             f"{self.TAG_FORMAT}\n\nREPORT:\n{section.narrative[:6000]}")
-        repair_system = ("You convert reports into structured lines. "
-                         "Output only the lines.")
+        repair_system = critique_prompts.system(self, "repair")   # S.10
         try:
             fixed = self._generate(llm, prompt, repair_system,
                                    500, temperature=0.1)
@@ -2891,6 +2785,7 @@ class _CanonAnalyzerMixin:
     def _ask(self, llm, prompt: str, system: str, max_tokens: int,
              failures: List[str], what: str, block_start: str = "") -> str:
         """One focused, structured call. Returns the cleaned reply."""
+        prompt, system = critique_prompts.one(self, prompt, system)   # S.10: the kind's words
         try:
             reply = self._generate(llm, prompt, system, max_tokens,
                                    allow_continuation=False)
@@ -3003,10 +2898,7 @@ class CharacterAnalyzer(_CanonAnalyzerMixin, _BaseAnalyzer):
         "- [RECOMMEND] <Name> — <concrete action>\n"
         "- [PROFILE UPDATE] <Name> — <field>: <suggested value>")
 
-    _FOCUSED_SYSTEM = (
-        "You are a developmental editor checking one fictional character "
-        "against the author's record of them. Be specific and brief. Quote "
-        "the chapter. Follow the answer format exactly.")
+    _FOCUSED_SYSTEM = critique_prompts.SYSTEMS["character.one"]   # S.10: in the prompt bank
     _FOCUSED_EXAMPLE = (
         "FORMAT EXAMPLE (made-up character, not from this book):\n"
         "PORTRAYAL: Pell Quorry hesitates before every choice and lets his sister decide.\n"
@@ -3214,18 +3106,7 @@ class CharacterAnalyzer(_CanonAnalyzerMixin, _BaseAnalyzer):
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
         from src.ai.canon_index import format_character_profile
-        system_prompt = (
-            "You are a developmental editor who tracks characters across a "
-            "novel. Compare how each character is portrayed ON THE PAGE with "
-            "their CHARACTER RECORD (profile + arc checkpoints). The record is "
-            "the author's stated intent. Judge alignment trait by trait, "
-            "quote ≤20-word passages as evidence, and distinguish a real "
-            "drift (character acts against their record without the story "
-            "earning it) from earned growth (the change is motivated on the "
-            "page and fits the arc). Recommendations must be concrete: name "
-            "the passage and what to change, or name the profile field the "
-            "author should update if the drift is a deliberate discovery. "
-            "Do not rewrite the chapter.")
+        system_prompt = critique_prompts.system(self, "character")   # S.10: in the prompt bank
         profiles = []
         for c in self._appearing:
             block = format_character_profile(c, self._chapter_number)
@@ -3335,9 +3216,7 @@ class WorldbuildingAnalyzer(_CanonAnalyzerMixin, _BaseAnalyzer):
         "- [RECOMMEND] <concrete action>")
     _CATEGORIES = ("Place, Faction, Culture, Technology, Magic system, Creature, "
                    "Plant, Historical event, Myth, Institution, Custom, Object, Other")
-    _FOCUSED_SYSTEM = (
-        "You are a continuity editor for a novel's invented world. The author's "
-        "records are canon. Be specific and brief. Follow the answer format exactly.")
+    _FOCUSED_SYSTEM = critique_prompts.SYSTEMS["worldbuilding.one"]   # S.10: in the prompt bank
 
     def _narrate_focused(self, text, section, llm) -> List[str]:
         from src.ai.canon_index import passages_mentioning, parse_tagged_lines
@@ -3507,14 +3386,7 @@ class WorldbuildingAnalyzer(_CanonAnalyzerMixin, _BaseAnalyzer):
 
     def _build_prompt(self, text, section, genre, manuscript_context,
                       rag_context, critique_context):
-        system_prompt = (
-            "You are a continuity editor for a novel's world. The WORLD RECORDS "
-            "are the author's canon. Compare the chapter against them: identify "
-            "elements the chapter introduces that have no record, confirm where "
-            "the chapter honours the records, and flag where it contradicts them. "
-            "Quote ≤20-word passages from the chapter and cite the record you are "
-            "comparing against. When prose and record disagree, say which one "
-            "likely needs to change and why. Do not rewrite the chapter.")
+        system_prompt = critique_prompts.system(self, "worldbuilding")   # S.10: in the prompt bank
         records = []
         for e in self._referenced:
             ex = self._mentions[e.name]["examples"][:2]

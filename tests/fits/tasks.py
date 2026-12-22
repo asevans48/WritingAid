@@ -45,7 +45,7 @@ def tokens_for(words: float, extra: int = 0) -> int:
 @dataclass
 class Task:
     name: str
-    area: str                                  #: drafting · critique · chat
+    area: str                                  #: drafting · critique · chat · studio
     files: Tuple[str, ...]
     run: Callable[[Any, Any], Any]
     marks: Union[Tuple[str, ...], Dict[str, Tuple[str, ...]]] = ()
@@ -615,7 +615,8 @@ for _m, _fn in (("passage_pace", "model_pace"), ("who_knows", "model_knows"),
                 ("wants_subtext", "model_wants"), ("senses", "model_senses"),
                 ("cold_read", "model_cold"), ("character_tests", "model_emotion"),
                 ("character_tests", "model_personality"), ("character_tests", "model_voice"),
-                ("who_said_it", "model_who"), ("whose_narration", "model_narration")):
+                ("who_said_it", "model_who"), ("whose_narration", "model_narration"),
+                ("objections", "model_objections")):          # Z.7: A reader who disagrees
     task(f"tests tab: {_fn[6:]}", "critique", ["src/ai/character_tests.py"],
          setting="model_for_characters (the Tests tab's model)",
          # senses, voice, who and narration read chosen lines, not the passage, by design
@@ -656,6 +657,52 @@ for _k, _w in (("synopsis", 550), ("query", 350), ("blurb", 200)):
          reply="A story about the Lantern Coast.")(
         (lambda k: lambda llm, big: __import__("src.ai.submission_package", fromlist=["x"])
          .draft(llm, k, big.project))(_k))
+
+
+def _article(big: Any):
+    """Z.8: the Editorial series' first article, as the Article package
+    shows it (its manuscript the one in use)."""
+    from src.models import project_kind as pk
+    ch = big.series.manuscript.chapters[0]
+    return pk.as_manuscript(big.project, big.series.id), f"chapter:{ch.id}"
+
+
+@task("article package: headlines", "critique", ["src/ai/article_drafts.py"],
+      setting="model_for_writing (word_suggest.get_llm, the standfirst's)",
+      need=lambda big: tokens_for(5 * 15), reply="Harbour Notes: the quay at low tide",
+      marks=("You suggest headlines for a writer's article.", "Write 5 headlines, one to a line"))
+def _headlines(llm: Any, big: Any) -> Any:
+    from src.ai import article_drafts
+    held, scope = _article(big)
+    with held:
+        return article_drafts.suggest(llm, big.project, scope)
+
+
+@task("article package: pitch", "critique", ["src/ai/article_drafts.py"],
+      setting="model_for_writing (word_suggest.get_llm, the standfirst's)",
+      need=lambda big: tokens_for(150),
+      reply="STORY: The quay is closing.\nWHY NOW: The vote is on Tuesday.",
+      marks=("You help a writer pitch an article to an editor.", "STORY: <the story in one"))
+def _pitch(llm: Any, big: Any) -> Any:
+    from src.ai import article_drafts
+    held, scope = _article(big)
+    with held:
+        return article_drafts.draft_pitch(llm, big.project, scope)
+
+
+@task("paper package: abstract", "critique", ["src/ai/paper_package.py"],
+      setting="model_for_writing (word_suggest.get_llm, the standfirst's)",
+      need=lambda big: tokens_for(250),
+      reply=" ".join(["The quay was studied over three summers."] * 8),
+      marks=("You help a writer with the abstract of an academic paper.",
+             "Write the abstract: one paragraph of"))
+def _abstract(llm: Any, big: Any) -> Any:
+    """Z.14: the Editorial series' whole manuscript read as a paper (the
+    request does not ask the kind)."""
+    from src.ai import paper_package
+    from src.models import project_kind as pk
+    with pk.as_manuscript(big.project, big.series.id):
+        return paper_package.draft(llm, paper_package.ABSTRACT, big.project, big.series.id)
 
 
 @task("open promises", "critique", ["src/ai/callbacks.py", "src/ai/submission_package.py"],
@@ -787,14 +834,20 @@ def _beats(big: Any) -> List[Dict[str, Any]]:
             for i in range(N_BEATS)]
 
 
+#: The payoff the writer agrees in a drafting session: the writer's own words,
+#: kept in the session beside the project, not the app's (S.15; the standard's
+#: ``material`` counts them as the project's).
+PAYOFF = {"turns": "Mara goes from trusting the ledger to knowing it lies",
+          "moment": "she reads the last page", "pays": "the debt in chapter 7",
+          "opens": "who wrote it"}
+
+
 def _draft_session(big: Any, chapter: Any, agreed: bool = True) -> Any:
     from src.ai import draft_session as ds
     store = ds.Sessions(big.path)
     s = store.start(big.project, chapter)
     if agreed:
-        s.agree_payoff({"turns": "Mara goes from trusting the ledger to knowing it lies",
-                        "moment": "she reads the last page", "pays": "the debt in chapter 7",
-                        "opens": "who wrote it"})
+        s.agree_payoff(dict(PAYOFF))
         s.agree_outline(_beats(big))
         s.approve("Write it")
     return s
@@ -955,7 +1008,9 @@ def _moment(llm: Any, big: Any) -> Any:
       reply=json.dumps({"beats": []}), about=lambda big: big.passage(500, 20))
 def _plan_told(llm: Any, big: Any) -> Any:
     from src.ai import plan_told
-    return plan_told.read(llm, big.passage(500, 20), "Chapter 31",
+    from src.models import project_kind as pk
+    label = f"{pk.word(big.project, 'chapter', capital=True)} 31"   # the app's (S.15): host.word()
+    return plan_told.read(llm, big.passage(500, 20), label,
                           known=[c.name for c in big.project.characters],
                           tier=tier_of(llm), story=big.story_so_far)
 
@@ -1027,9 +1082,34 @@ def _rewrite_chat(llm: Any, big: Any) -> Any:
              for i, t in enumerate(big.chat[-10:])]
     context = [("Scene", big.long.content[:3000]), ("Characters", big.project.ai_summary
                                                       .character_summary)]
-    return rc.chat_turn(llm, system="You help a writer choose and refine rewrites.",
+    from src.ai.rephrasing_agent import RephrasingAgent      # S.23b: the window's own, as it sends
+    return rc.chat_turn(llm, system=RephrasingAgent.REPHRASE_SYSTEM,
                         context=context, passage=passage, versions=versions, turns=turns,
-                        message="Make the second one plainer.")
+                        message="Make the second one plainer.",
+                        job="rephrase.window")      # S.21: the window's, as the window says
+
+
+#: The system line this builder gave until S.23b, an invented one: the stored
+#: copies of X.9 to X.13 (``tests/data/x9_requests_before.json`` and the
+#: like) were made with it (round 297).
+CHAT_TURN_SYSTEM_BEFORE = "You help a writer choose and refine rewrites."
+
+
+@contextlib.contextmanager
+def as_recorded(name: str) -> Iterator[None]:
+    """Give task ``name``'s builder the input it had when the stored copies
+    were made, so a copy still proves the app sends what it sent: the chat
+    turn's builder its line from before S.23b (nothing else differs)."""
+    if name != "rephrase: chat turn":
+        yield
+        return
+    from src.ai.rephrasing_agent import RephrasingAgent
+    now = RephrasingAgent.REPHRASE_SYSTEM
+    RephrasingAgent.REPHRASE_SYSTEM = CHAT_TURN_SYSTEM_BEFORE
+    try:
+        yield
+    finally:
+        RephrasingAgent.REPHRASE_SYSTEM = now
 
 
 # ═════════════════════════ The chat, the plot, the world ═══════════════
@@ -1044,11 +1124,14 @@ def _qapp() -> Any:
     return _APP
 
 
-for _mode, _msg in (("general", "What does Odile want from Mara at the Weir House?"),
-                    ("chapter_focus", "Does this chapter's middle drag? What would you cut?"),
-                    ("plot", "Where should the ledger reveal go in act two?"),
-                    ("worldbuilding", "How does the Quay Watch police the salt trade?"),
-                    ("writer", "Write the next beat: Mara opens the ledger at the quay.")):
+#: The writer's questions to the chats (S.16: the standard's ``material`` counts
+#: them as the writer's words, with :data:`ASKED`).
+CHAT_ASKS = (("general", "What does Odile want from Mara at the Weir House?"),
+             ("chapter_focus", "Does this chapter's middle drag? What would you cut?"),
+             ("plot", "Where should the ledger reveal go in act two?"),
+             ("worldbuilding", "How does the Quay Watch police the salt trade?"),
+             ("writer", "Write the next beat: Mara opens the ledger at the quay."))
+for _mode, _msg in CHAT_ASKS:
     task(f"chat: {_mode}", "chat", ["src/ui/main_window.py", "src/ai/project_lookup.py",
                                     "src/ai/chat_fit.py"],
          setting={"writer": "model_for_rephrase (Write mode)", "chapter_focus":
@@ -1100,6 +1183,9 @@ def _rag_summary(llm: Any, big: Any) -> Any:
     return RAGSystem(big.project, llm).summarize_context("the ledger at the Weir House", 8)
 
 
+LF_ASK = "Write this chapter in full from its plan."          #: the writer's instructions
+
+
 @task("older long-form writer: plan", "drafting", ["src/ai/long_form_writer_agent.py"],
       setting="model_for_writing (LongFormWriterWorker)", need=lambda big: tokens_for(900),
       reply=lambda p, s, n: json.dumps({"chapter_synopsis": "x", "plot_points": [
@@ -1109,7 +1195,7 @@ def _rag_summary(llm: Any, big: Any) -> Any:
 def _lf_plan(llm: Any, big: Any) -> Any:
     from src.ai.long_form_writer_agent import LongFormWriterAgent
     return LongFormWriterAgent(llm, big.project).plan_chapter(
-        big.chapter(12), "Write this chapter in full from its plan.",
+        big.chapter(12), LF_ASK,
         existing_text=big.chapter(12).content)
 
 
@@ -1173,12 +1259,19 @@ def _rephrase_stand(llm: Any, big: Any) -> Any:
     meths = {n: getattr(RephraseDialog, n) for n in (
         "_detect_speaker_for_rephrase", "_detect_multi_speaker_attributions",
         "_build_character_context_from_obj", "_get_or_build_llm") if hasattr(RephraseDialog, n)}
+
+    def rest(self: Any, name: str) -> Any:
+        # S.23b: what else the dialog's own lines reach for once a real
+        # model names a speaker (its voice fields, its lines of dialogue).
+        got = getattr(RephraseDialog, name)              # AttributeError as before
+        return got.__get__(self) if callable(got) and not isinstance(got, type) else got
+    meths["__getattr__"] = rest
     s = type("Stand", (), meths)()
     s.agent = NS(llm_client=llm)
     s.chapter_content, s.original_text = big.long.content, passage
     s.surrounding_before, s.surrounding_after = "", big.long.content[len(passage):][:2000]
     s.project = big.project
-    s.detect_status_label = NS(setText=lambda *_a: None)
+    s.detect_status_label = NS(setText=lambda *_a: None, setVisible=lambda *_a: None)
     return s
 
 
@@ -1192,12 +1285,227 @@ def _speaker(llm: Any, big: Any) -> Any:
     return (s._detect_speaker_for_rephrase(), s._detect_multi_speaker_attributions())
 
 
+# ── The Video Studio (S.9: X.1 (a), B (f)) ───────────────────────────
+
+_SCENE = {"name": "The lamp goes out", "description": "Mara sees the dark.",
+          "prompt": "A dark harbour stair, lamplight failing.", "character_refs": ["Mara"]}
+_ACTION = {"name": "Mara lifts the lantern", "description": "She raises it.",
+           "character_refs": ["Mara"], "location_refs": [], "scenery_details": "wet stone",
+           "prose_excerpt": ""}
+
+
+def _scenes_reply(prompt: str, system: Any, n: int) -> str:
+    import re as _re
+    m = _re.search(r"Produce (\d+) scenes", prompt)
+    k = int(m.group(1)) if m else max(1, len(_re.findall(
+        r"^  \d+\. ", prompt.split("For each beat, produce", 1)[0], _re.M)))
+    return json.dumps({"scenes": [dict(_SCENE, name=f"Scene {i}") for i in range(k)]})
+
+
+def _studio_said(result: Any) -> str:
+    """The result with the lines the Studio shows after it."""
+    from src.video_studio import studio_requests
+    return f"{result!r}"[:400] + " " + " ".join(studio_requests.take_lines())
+
+
+def _studio_rag(big: Any) -> Any:
+    from src.ai.retrieval import index
+    return index.for_project(big.project)
+
+
+def _studio_card(big: Any) -> Any:
+    from src.video_studio.models import Scene
+    ch = big.chapter(9)
+    return Scene(name="The bell on the quay", description=" ".join(ch.content.split()[:60]),
+                 prompt="A drowned harbour stair at dusk, a woman with a lantern.",
+                 chapter_id=ch.id, character_refs=[c.name for c in big.project.characters[:4]])
+
+
+_DIRECTOR = "src/video_studio/ai_director.py"
+_REQUESTS = "src/video_studio/studio_requests.py"
+_STUDIO_MODEL = "the Studio's model (the window's llm provider)"
+
+
+@task("studio: fill from a chapter", "studio", [_DIRECTOR, _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: 12 * 230, about=lambda big: big.long.content, reply=_scenes_reply,
+      searches=True, via="ai_director.generate_scenes_for_chapter, twelve scenes from the prose",
+      marks=("You are a video-storyboard director. Given a chapter", "Output schema (JSON):",
+             "Each scene needs:", '"character_refs": ["...", "..."]'))
+def _studio_fill(llm: Any, big: Any) -> Any:
+    from src.video_studio import ai_director as ad
+    return _studio_said(len(ad.generate_scenes_for_chapter(
+        big.long, big.project, llm=llm, rag_system=_studio_rag(big), scene_count=12,
+        prefer_planned_beats=False)))
+
+
+@task("studio: fill from the plan", "studio", [_DIRECTOR, _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: 20 * 230, about=lambda big: big.long.content, reply=_scenes_reply,
+      searches=True, via="ai_director.generate_scenes_for_chapter, twenty planned beats",
+      marks=("The writer has already planned the scenes", "Output schema (JSON):",
+             "For each beat, produce:", '"character_refs": ["...", "..."]'))
+def _studio_beats(llm: Any, big: Any) -> Any:
+    from src.models.project import StoryEvent
+    from src.video_studio import ai_director as ad
+    ch = big.long
+    was = ch.planning.events
+    ch.planning.events = [StoryEvent(id=f"sb{i}", text=f"Beat {i} at the quay",
+                                     description="The tide turns and someone speaks.", order=i)
+                          for i in range(20)]
+    try:
+        return _studio_said(len(ad.generate_scenes_for_chapter(
+            ch, big.project, llm=llm, rag_system=_studio_rag(big))))
+    finally:
+        ch.planning.events = was
+
+
+@task("studio: rewrite a card", "studio", [_DIRECTOR, _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: tokens_for(180), reply=json.dumps(_SCENE), searches=True,
+      via="ai_director.rewrite_scene (the card's Ask AI to improve)",
+      marks=("You refine a single scene description", "Instruction from author: Make it night.",
+             "Return JSON only."))
+def _studio_rewrite(llm: Any, big: Any) -> Any:
+    from src.video_studio import ai_director as ad
+    return _studio_said(ad.rewrite_scene(_studio_card(big), big.chapter(9), big.project, llm,
+                                         _studio_rag(big), "Make it night.").name)
+
+
+@task("studio: a card's actions", "studio", [_DIRECTOR, _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: 8 * 190, about=lambda big: big.long.content,
+      reply=json.dumps({"actions": [_ACTION] * 4}), searches=True,
+      via="ai_director.extract_actions_from_scene (the card's AI extract)",
+      marks=("breaking ONE scene", "Output schema (JSON):", "prose_excerpt: VERBATIM"))
+def _studio_actions(llm: Any, big: Any) -> Any:
+    from src.video_studio import ai_director as ad
+    return _studio_said(len(ad.extract_actions_from_scene(
+        _studio_card(big), big.long.content, big.project, llm, _studio_rag(big))))
+
+
+@task("studio: enrich an action", "studio", [_DIRECTOR, _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: tokens_for(200), reply=json.dumps(_ACTION), searches=True,
+      via="ai_director.enrich_action_with_graphrag (the action's AI: enrich)",
+      marks=("enriching ONE action's", "Output schema (JSON):", "Return an enriched description"))
+def _studio_enrich(llm: Any, big: Any) -> Any:
+    from src.video_studio import ai_director as ad
+    from src.video_studio.models import SceneAction
+    card = _studio_card(big)
+    act = SceneAction(name="She lifts the lantern", description="Mara lifts it.",
+                      character_refs=card.character_refs, prose_excerpt=big.passage(120, 9))
+    return _studio_said(ad.enrich_action_with_graphrag(act, card, big.project, llm,
+                                                       _studio_rag(big)))
+
+
+def _studio_prompt(big: Any) -> str:
+    from src.video_studio import ai_director as ad
+    return big.passage(700, 9) + "\n\n" + ad._summarize_characters(
+        big.project, [c.name for c in big.project.characters[:3]])
+
+
+for _target in ("image", "video"):
+    @task(f"studio: refine the prompt ({_target})", "studio", [_DIRECTOR, _REQUESTS],
+          setting=_STUDIO_MODEL, need=lambda big: tokens_for(220), about=_studio_prompt,
+          reply="A dark harbour stair.", via="ai_director.refine_visual_prompt",
+          marks=("You are an expert at writing prompts", "SOURCE DETAIL:"))
+    def _studio_refine(llm: Any, big: Any, target: str = _target) -> Any:
+        from src.video_studio import ai_director as ad
+        return _studio_said(ad.refine_visual_prompt(_studio_prompt(big), target, llm))
+
+
+@task("studio: find the passage", "studio",
+      ["src/ui/video_studio/chapter_text_picker.py", _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: tokens_for(350), about=lambda big: big.long.content, reply="NONE",
+      via="chapter_text_picker._ask_llm_to_find_passage (Find the scene in the chapter)",
+      marks=("You are a story editor pinpointing", "output exactly: NONE",
+             "Return the exact prose passage"))
+def _studio_passage(llm: Any, big: Any) -> Any:
+    from src.ui.video_studio import chapter_text_picker as ctp
+    return _studio_said(ctp._ask_llm_to_find_passage(llm, _studio_card(big), big.long.content))
+
+
+@task("studio: action summary", "studio",
+      ["src/ui/video_studio/chapter_text_picker.py", _REQUESTS], setting=_STUDIO_MODEL,
+      need=lambda big: tokens_for(90), about=lambda big: big.long.content,
+      reply="Mara lifts the lantern.",
+      via="chapter_text_picker._ask_llm_for_action_summary (the chosen text's summary)",
+      marks=("You write 2-3 sentence scene-action summaries", "Summarize as scene action."))
+def _studio_summary(llm: Any, big: Any) -> Any:
+    from src.ui.video_studio import chapter_text_picker as ctp
+    return _studio_said(ctp._ask_llm_for_action_summary(llm, big.long.content))
+
+
+@task("studio: card chat", "studio", ["src/ui/video_studio/conversation_panel.py", _REQUESTS],
+      setting=_STUDIO_MODEL, need=lambda big: tokens_for(260), reply="Keep it wide.",
+      via="conversation_panel._ConversationWorker, the thirtieth turn, on a stand-in panel",
+      marks=("You are an AI creative director", "RULES:", "wrap it in triple backticks"))
+def _studio_chat(llm: Any, big: Any) -> Any:
+    from types import SimpleNamespace as NS
+    from src.ui.video_studio.conversation_panel import (
+        CreativeConversationPanel, _ConversationWorker)
+    from src.video_studio import ai_director as ad
+    ctx = {"name": "The bell", "description": big.passage(60, 9), "prompt": big.passage(80, 9),
+           "character_details": ad._summarize_characters(big.project),
+           "setting_details": big.passage(300, 8), "style": "Ink and wash",
+           "source_prose": big.passage(200, 9)}
+    system = CreativeConversationPanel._build_system_prompt(
+        NS(_context=ctx, _context_mode="scene"))
+    turns = [dict(t) for t in big.chat[-29:]]
+    while turns and turns[-1]["role"] == "user":
+        turns.pop()
+    w = _ConversationWorker(lambda: llm, turns + [
+        {"role": "user", "content": "Make the light colder, and keep Mara in the frame."}], system)
+    w.run()
+    return " ".join(w.lines)
+
+
+@task("studio: slide assistant", "studio", ["src/ui/video_studio/slide_agent_panel.py",
+                                            _REQUESTS],
+      setting=_STUDIO_MODEL, need=600, reply="Done.",
+      via="slide_agent_panel._AgentWorker, a deck of ninety slides and six earlier turns",
+      marks=("You are a slide-deck editing assistant", "add_title_card",
+             "answer WITHOUT a JSON block"))
+def _studio_slides(llm: Any, big: Any) -> Any:
+    from src.ui.video_studio.slide_agent_panel import _AgentWorker
+    from src.video_studio import slide_agent
+    from src.video_studio.models import SlideDeckProject, SlideGroup, SlidePage
+    deck = SlideDeckProject(name="The Tape, slides")
+    for g in range(9):
+        group = SlideGroup(name=f"Part {g + 1}")
+        for i in range(10):
+            page = SlidePage(label=f"The quay at dusk, view {g * 10 + i + 1}",
+                             duration_seconds=4.0, group_id=group.id)
+            group.page_ids.append(page.id)
+            deck.pages.append(page)
+        deck.groups.append(group)
+    hist = ""
+    for t in big.chat[-6:]:
+        hist += f"\n{'User' if t['role'] == 'user' else 'Assistant'}: {t['content']}"
+    prompt = (hist + "\nUser: Caption slide 2 'The alley'.").strip()
+    w = _AgentWorker(lambda: llm, prompt, slide_agent.build_agent_system_prompt(deck))
+    w.run()
+    return " ".join(w.lines)
+
+
+@task("studio: export tip", "studio", ["src/ui/video_studio/slide_editor_dialog.py", _REQUESTS],
+      setting=_STUDIO_MODEL, need=lambda big: tokens_for(80), reply="Aim for 80 MB.",
+      via="SlideEditorDialog._maybe_llm_recommend on a stand-in dialog",
+      marks=("You are helping polish a narrated slide-deck video.", "Be concise."))
+def _studio_tip(llm: Any, big: Any) -> Any:
+    from types import SimpleNamespace as NS
+    from src.ui.video_studio.slide_editor_dialog import SlideEditorDialog
+    return SlideEditorDialog._maybe_llm_recommend(
+        NS(_llm_provider=llm, _deck=NS(groups=[1, 2, 3])), 90.0, 60.0)
+
+
 # ── The last screens: plot tab, chapter planner, word, canon, chats, export ──
 
 PLOT_Q = "Where does the harbour subplot stall, and what should happen in chapter 13?"
+PLANNER_ASK = "What is missing from this chapter's middle?"
+#: S.16: what the writer asks in the sweep's chats, the Plot tab, the planner and
+#: the older long-form writer: the writer's words, never the app's (the batch's
+#: rule 12; ``standard.material`` counts them as the project's).
+ASKED = tuple(m for _m, m in CHAT_ASKS) + (PLOT_Q, PLANNER_ASK, LF_ASK)
 
 
-@task("plot tab: discuss", "chat", ["src/ui/plot/plot_manager.py"],
+@task("plot tab: discuss", "chat", ["src/ui/plot/plot_manager.py", "src/ai/plot_ask.py"],
       setting="model_for_plot", need=lambda big: tokens_for(600),
       reply="The harbour subplot stalls after chapter 9.",
       via="plot_manager._ask_plot_ai with MainWindow._build_plot_ai_context (the Plot tab's "
@@ -1260,7 +1568,7 @@ def _planner_chat(llm: Any, big: Any) -> Any:
         from src.ai import chat_fit       # the reply, and the lines the planner shows after it
         w._ai_response_ready.connect(lambda r: got.append(
             "\n".join([r] + list(chat_fit._lines.get("planner", [])))))
-        w.chat_input.setPlainText("What is missing from this chapter's middle?")
+        w.chat_input.setPlainText(PLANNER_ASK)
         with patched((cpw, "threading", _SyncThreads),
                      (task_model, "chosen", lambda *a, **k: llm)):
             w._send_chat_message()
@@ -1300,7 +1608,8 @@ def _canon_fill(llm: Any, big: Any) -> Any:
     found = cc.passages(big.project, name)
     prompt = cc.build_prompt("character", name, found, "literary",
                              cc.known_names(big.project, "character"), "")
-    reply = llm.generate_text(prompt, cc.SYSTEM_PROMPT, max_tokens=700, temperature=0.4)
+    reply = llm.generate_text(prompt, cc.system_for(big.project, llm), max_tokens=700,
+                              temperature=0.4)
     return cc.parse_reply("character", reply)
 
 
@@ -1352,6 +1661,30 @@ def _read_aloud(llm: Any, big: Any) -> Any:
 
 
 
+@task("audio export: format for speech", "drafting", ["src/ui/export_audio_dialog.py"],
+      setting="the default model (Settings ▸ AI), when “Format text for speech” is ticked",
+      need=lambda big: tokens_for(len(_spoken_chunk(big).split())),
+      reply=lambda p, s, n: p.split("\n\n", 1)[1],
+      about=lambda big: _spoken_chunk(big),
+      via="_ExportWorker._format_for_speech, for the longest piece an engine is given (the "
+          "system voice's 5,000 characters)")
+def _audio_export(llm: Any, big: Any) -> Any:
+    from src.ai import llm_client
+    from src.config import ai_config
+    from src.ui.export_audio_dialog import _ExportWorker
+    with patched((llm_client, "LLMClient", lambda *a, **k: llm),
+                 (ai_config.AIConfig, "get_api_key", lambda self, p: "fits")):
+        worker = _ExportWorker([], "system", "default", "", True, True)
+        return worker._format_for_speech(_spoken_chunk(big))
+
+
+def _spoken_chunk(big: Any) -> str:
+    from src.ui.enhanced_text_editor import strip_markdown
+    from src.ui.export_audio_dialog import _chunk_text
+    return _chunk_text(strip_markdown(big.long.content), max_chars=5000)[0]
+
+
+
 # ═════════════════ Files that send a request no builder drives ═════════════
 
 #: Each with its reason. The test that nothing escapes fails on a file that
@@ -1370,8 +1703,8 @@ EXCLUDED: Dict[str, str] = {
                              "looked for by the model-delete clean-up), so its requests "
                              "cannot be sent",
     "src/ai/worldbuilding_agent.py": "reached only through AgentSuite, which the app never builds",
-    "src/ui/export_audio_dialog.py": "_format_for_speech imports src.services.ai_config_service, "
-                                     "which does not exist, so it returns the text unsent",
+    "src/ui/another_way.py": "Show another way sends the chat's own request once more, already "
+                             "fitted by the chat builders (the same prompt, history and length)",
     # pictures and training, not text for the writer
     "src/ai/image_generation_agent.py": "asks for a picture's prompt words, not text for the "
                                         "writer; the picture tools are outside phase X",
@@ -1379,13 +1712,6 @@ EXCLUDED: Dict[str, str] = {
                                          "(right_context.md: the writing tasks)",
     "src/ai/model_builder_agent.py": "the training tool's model builder, outside phase X",
     "src/data/corpus_adapters.py": "the training tool's corpus import, outside phase X",
-    # the Video Studio: its own phase (a question for the writer, checklist section 3)
-    "src/video_studio/ai_director.py": "the Video Studio's director; the studio's requests are "
-                                       "left for a later piece (checklist question)",
-    "src/ui/video_studio/chapter_text_picker.py": "the Video Studio, as above",
-    "src/ui/video_studio/conversation_panel.py": "the Video Studio, as above",
-    "src/ui/video_studio/slide_agent_panel.py": "the Video Studio, as above",
-    "src/ui/video_studio/slide_editor_dialog.py": "the Video Studio, as above",
 }
 
 
@@ -1426,6 +1752,8 @@ MARKS: Dict[str, Any] = {
     'tests tab: tone': ('THE PASSAGE (paragraphs numbered):', 'The list: tense, ominous, eerie, bleak, melancholy, wistful,'),
     'tests tab: pov': ('THE PASSAGE (paragraphs numbered):', 'If there are none, write: SLIP: NONE'),
     'tests tab: engage': {'large': ('THE PASSAGE (paragraphs numbered):', '(one LOST ME line for each, up to 3, or LOST ME: NONE)'), 'mid': ('THE PASSAGE (paragraphs numbered):', '(one LOST ME line for each, up to 3, or LOST ME: NONE)'), 'small': ('THE PASSAGE (paragraphs numbered):', '(one LOST ME line, or LOST ME: NONE)')},
+    'tests tab: objections': ('You read an argued piece of writing (an op-ed, a column or an',
+                              'WHERE: <the piece'),                        # Z.7
     'tests tab: hook': ('THE LINES (paragraphs numbered):', 'Answer in these lines, and nothing else:'),
     'tests tab: setups': ('THE PASSAGE (paragraphs numbered):', 'If there are none, write SETUP: NONE and PAYOFF: NONE.'),
     'tests tab: facts': ('THE PASSAGE (paragraphs numbered):',),
@@ -1468,7 +1796,8 @@ MARKS: Dict[str, Any] = {
     'passage: rephrase': {'large': ('The text before and after the passage is shown, marked not', 'Write 3 versions, each under its own "=== VERSION n ===" lin', 'The shape (not the words):\n=== VERSION 1 ==='), 'mid': ('The text before and after the passage is shown, marked not', 'Write 3 versions, each under its own "=== VERSION n ===" lin', 'The shape (not the words):\n=== VERSION 1 ==='), 'small': ('The text before and after is shown so each version reads on', 'Write 3 versions, each under its own "=== VERSION n ===" lin', 'The shape (not the words):\n=== VERSION 1 ===')},
     'passage: revise': {'large': ('- Add no new person, place, thing or fact. If a note cannot',), 'mid': ('- Write any tag or format exactly as shown.',), 'small': ('- Write any tag or format exactly as shown.',)},
     'passage: suggest': ('HOW TO PUT A FINDING (professional editing standards; they a', '<a complete rewrite — rebuilt sentence by sentence: new stru'),
-    'rephrase: chat turn': ('You help a writer choose and refine rewrites.', '<the whole rewritten passage>'),
+    'rephrase: chat turn': ('You are a skilled editor helping an author rephrase their writing.',
+                            '<the whole rewritten passage>'),
     # X.11: a Large model on 4,096 or 8,192 is held to the shorter wording
     # (chat_parts.tier_held); its marks are that wording's.
     'chat: general': {'large': ('You are a helpful creative writing assistant integrated into',), 'large@4096': ('This message does not ask to add anything, so no tags are gi', '- Write any tag or format exactly as shown.'), 'large@8192': ('This message does not ask to add anything, so no tags are gi', '- Write any tag or format exactly as shown.'), 'mid': ('TAGS, each with every field it takes:', '- Write any tag or format exactly as shown.'), 'small': ('This message does not ask to add anything, so no tags are gi', '- Write any tag or format exactly as shown.')},

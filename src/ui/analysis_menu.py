@@ -129,7 +129,8 @@ def _show_result(grader, kind) -> None:
             tabs.setCurrentIndex(i)
             break
     from PyQt6.QtWidgets import QScrollArea
-    scroll = grader.findChild(QScrollArea)
+    from src.ui.kind_words import kid
+    scroll = kid(grader, QScrollArea)
     if scroll is not None and scroll.widget() is not None:     # the report at the top
         from PyQt6.QtCore import QPoint
         scroll.verticalScrollBar().setValue(tabs.mapTo(scroll.widget(), QPoint(0, 0)).y())
@@ -175,6 +176,9 @@ def on_link(grader, url: str) -> None:
         if action.startswith("claims-"):           # F.8: the claims report's links
             from src.ui import claims_report_ui
             claims_report_ui.on_link(grader, action, key)
+        elif action.startswith("paper-"):          # Z.16: the paper's Form report
+            from src.ui import paper_checks_ui
+            paper_checks_ui.on_link(grader, action, key)
         elif action == "copy":
             _copy(grader, key)
         elif action in ("again", "old"):      # "old": a link from before D.11 runs it again

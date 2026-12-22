@@ -30,7 +30,7 @@ from __future__ import annotations
 import html
 from typing import Any, List, Optional, Sequence, Tuple
 
-from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QApplication, QDialog, QHBoxLayout, QLabel, QMenu, QMessageBox, QPushButton, QTextBrowser,
     QVBoxLayout,
@@ -38,6 +38,7 @@ from PyQt6.QtWidgets import (
 
 from src.ai import adaptation as ad
 from src.models import project_kind as pk
+from src.ui.soon import soon
 
 MENU = "Adapt into"
 NEW = "＋ New manuscript…"
@@ -146,7 +147,7 @@ def add_to_chapter_menu(tree: Any, menu: QMenu) -> Optional[QMenu]:
     if not ids:
         return None
     sub = build_menu(menu, project, scope, ids,
-                     lambda t: QTimer.singleShot(0, lambda: _start_later(tree, list(ids), t)))
+                     lambda t: soon(lambda: _start_later(tree, list(ids), t), tree))
     acts = menu.actions()
     after = [i for i, a in enumerate(acts) if a.menu() is not None
              and a.text() in ("Move to", "Adapted from", "Adapted as")]

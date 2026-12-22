@@ -34,7 +34,7 @@ from __future__ import annotations
 import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
-from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QComboBox, QDialog, QFileDialog, QGridLayout, QHBoxLayout, QInputDialog, QLabel,
     QLineEdit, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
@@ -147,8 +147,8 @@ def add_to_chapter_menu(tree: Any, menu: QMenu) -> Optional[Any]:
         if not getattr(project, "project_path", None):
             a.setEnabled(False)
             a.setToolTip(UNSAVED_TIP)
-        a.triggered.connect(lambda _=False, s=scope: QTimer.singleShot(
-            0, lambda: _start_later(tree, s)))
+        from src.ui.soon import soon
+        a.triggered.connect(lambda _=False, s=scope: soon(lambda: _start_later(tree, s), tree))
         return a
     except Exception as e:
         print(f"[transcript] no entry: {e}")
@@ -373,7 +373,9 @@ def _add_people(me: Any, project: Any, names: Dict[str, str]) -> Tuple[Dict[str,
     cw = _characters_widget(me)
     if cw is not None:
         try:
-            project.characters = cw.get_data()     # as the save collects it
+            from src.ui import project_screens
+            if project_screens.filled(me.window(), project_screens.CHARACTERS):      # SP.12
+                project.characters = cw.get_data()     # as the save collects it
         except Exception:
             cw = None
     added = []

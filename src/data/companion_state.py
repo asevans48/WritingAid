@@ -16,7 +16,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Dict
 
-from src.data import safe_store
+from src.data import read_cache, safe_store
 
 
 LEGACY_NAME = "companion_state.json"     # shared by the folder, before R.7
@@ -29,6 +29,17 @@ def state_path(project: Any) -> Path:
 
 
 def load(project: Any) -> Dict[str, Any]:
+    """The whole file as the caller's own, to change and save."""
+    return _ask(project, read_cache.own, dict)
+
+
+def view(project: Any) -> Dict[str, Any]:
+    """The same **for reading only**: the copy every reader shares, read
+    again only when the file changes (``read_cache``, SP.3)."""
+    return _ask(project, read_cache.get, read_cache.ReadOnlyDict)
+
+
+def _ask(project: Any, how: Any, empty: Any) -> Dict[str, Any]:
     # Missing → {}. Unreadable → set aside and the writer told, then {}
     # (never saved over: see safe_store). The folder's old shared file is
     # read until the project has its own, and never changed (R.7).
@@ -38,16 +49,21 @@ def load(project: Any) -> Dict[str, Any]:
         legacy = state_files.legacy_path(project, LEGACY_NAME)
         path = state_files.read_path(own, legacy)
         if state_files.is_legacy(path, legacy):
-            return state_files.read_legacy(path, {}, expect=dict)
-        return safe_store.load(path, {}, expect=dict)
+            return how(path, lambda: state_files.read_legacy(path, {}, expect=dict))
+        return how(path, lambda: safe_store.load(path, {}, expect=dict))
     except Exception as e:
         print(f"[companion] could not load state: {e}")
-        return {}
+        return empty()
 
 
 def save(project: Any, data: Dict[str, Any]) -> None:
     try:
-        if not safe_store.save(state_path(project), data, indent=1):
+        path = state_path(project)
+        try:
+            saved = safe_store.save(path, data, indent=1)
+        finally:
+            read_cache.drop(path)
+        if not saved:
             print("[companion] could not save state")
     except Exception as e:
         print(f"[companion] could not save state: {e}")
@@ -88,12 +104,12 @@ def mark_opened(project: Any, chapter_id: str) -> Dict[str, Any]:
 
 def words_today(project: Any) -> int:
     today = date.today().isoformat()
-    return sum(s.get("added", 0) for s in load(project).get("sessions", {}).values()
+    return sum(s.get("added", 0) for s in view(project).get("sessions", {}).values()
                if s.get("date") == today)
 
 
 def dismissed(project: Any) -> set:
-    return set(load(project).get("dismissed", []))
+    return set(view(project).get("dismissed", []))
 
 
 def dismiss(project: Any, key: str) -> None:
@@ -111,7 +127,7 @@ DEFAULT_COLLAPSED = {"memory", "style_sheet",       # whole-book sections start 
 
 
 def collapsed_sections(project: Any) -> set:
-    ui = load(project).get("ui", {}) if project is not None else {}
+    ui = view(project).get("ui", {}) if project is not None else {}
     if "collapsed" not in ui:
         return set(DEFAULT_COLLAPSED)
     return set(ui.get("collapsed") or [])
@@ -124,7 +140,7 @@ def touched_sections(project: Any) -> set:
     """Sections the writer opened or closed by hand (D.7). A file from
     before D.7 that already holds section states counts every section as
     set by hand ({"*"}), so nothing the writer chose ever moves."""
-    ui = load(project).get("ui", {}) if project is not None else {}
+    ui = view(project).get("ui", {}) if project is not None else {}
     if "touched" in ui:
         return set(ui.get("touched") or [])
     return {ALL_TOUCHED} if "collapsed" in ui else set()

@@ -19,13 +19,14 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QAbstractItemView, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QListWidget,
     QListWidgetItem, QPushButton, QVBoxLayout, QWidget,
 )
 
 from src.data import book_order
+from src.ui.soon import soon
 from src.ui.ui_kit import PALETTE
 
 ENTRY = "Order in the series…"
@@ -58,7 +59,7 @@ def add_to_manuscript_menu(tree: Any, menu: Any, scope: Optional[str],
             a.setToolTip(UNSAVED_TIP)
         # Not in ``actions`` (the menu's old entries, compared one for one by
         # the tree's tests): opened once the menu has closed.
-        a.triggered.connect(lambda _=False, t=tree: QTimer.singleShot(0, lambda: open_box(t)))
+        a.triggered.connect(lambda _=False, t=tree: soon(lambda: open_box(t), t))
         return a
     except Exception as e:                       # the menu still opens
         print(f"[book order] no entry: {e}")

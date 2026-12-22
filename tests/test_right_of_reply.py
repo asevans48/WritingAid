@@ -427,12 +427,12 @@ def test_the_package_offers_corrections_only_for_a_published_part(tmp_path, app,
         view = w.package_view
         assert view.scope == C1
         assert docs(view) == ["Headline", "Standfirst", "Byline", "Date",     # G.11
-                              "Pull quotes"]
+                              "Pull quotes", "Pitch"]                     # Z.8: Pitch
         assert store.text(p, C1, cr.DOC) == ""
         ss.set_status(p, "c1", ss.PUBLISHED)
         view.show_document(view.kind)
         assert docs(view) == ["Headline", "Standfirst", "Byline", "Date", "Pull quotes",
-                              "Corrections"]                              # G.11: Headline
+                              "Pitch", "Corrections"]                     # G.11: Headline; Z.8
         view.doc_pick.setCurrentIndex(view.doc_pick.findData(cr.DOC))
         _settle(app)
         assert view.editor.toPlainText() == cr.template("28 November 2026")

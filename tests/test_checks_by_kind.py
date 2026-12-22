@@ -129,7 +129,8 @@ def test_a_novels_critique_reports_start_ticked_as_before(app, tmp_path):
 
 # ── Each kind starts with the table's switches ─────────────────────────
 
-@pytest.mark.parametrize("kind", ["video_series", "podcast", "editorial_series", "journalism"])
+@pytest.mark.parametrize("kind", ["video_series", "podcast", "editorial_series", "journalism",
+                                  "academic"])                    # Z.11
 def test_each_kind_starts_with_the_tables_switches(tmp_path, kind):
     from src.ai import readiness as rd
     p = _project(tmp_path, kind)
@@ -137,11 +138,12 @@ def test_each_kind_starts_with_the_tables_switches(tmp_path, kind):
     assert off == set(pk.CHECKS[kind]["readiness"])
     ran = _names(rd.book_report(p))
     assert not ran & off
-    if kind in ("editorial_series", "journalism"):
-        assert off == FICTION_ONLY
+    if kind in ("editorial_series", "journalism", "academic"):
+        passive = {"passive"} if kind == "academic" else set()     # Z.11: a Methods section's
+        assert off == FICTION_ONLY | passive
         # Clarity, grammar, spelling, repetition, readability and style stay on.
         assert {"spelling_grammar", "repetition", "passive", "adverbs", "echoes",
-                "sentence_variety"} <= ran
+                "sentence_variety"} - passive <= ran
     else:
         assert off == {"pacing"}                    # the story checks stay
         assert {"dialogue_problems", "pov_slips", "scene_purpose"} <= ran

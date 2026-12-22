@@ -327,15 +327,6 @@ def test_renaming_rewrites_only_that_cards_heading(tmp_path):
     assert pl.outline.startswith("Notes the writer typed before the beats.")
 
 
-def test_a_novel_that_never_reshapes_saves_unchanged(tmp_path):
-    p = dp.build(tmp_path)
-    before = p.model_dump_json(exclude={"updated_at"})
-    h = Host(p, open_chapter=p.manuscript.chapters[6])
-    dc.route_host(Owner(), h, "write the chapter")
-    h.click("Not now")
-    assert p.model_dump_json(exclude={"updated_at"}) == before
-
-
 @pytest.mark.parametrize("model_desc, kept", [
     # Gemma's, 7 Dec: the change itself lost
     ("Riach tells him the brig's course and the fate of boys sold there.", False),

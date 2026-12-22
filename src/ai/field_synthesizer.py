@@ -86,6 +86,53 @@ def get_llm_client(task: str = "worldbuilding"):
     return None
 
 
+#: S.20: the two prompts' instructions, word for word as they were written
+#: here, registered in the prompt bank ("{name}" and the others are filled in
+#: as they were). The format is said last, after the evidence, while the
+#: switch ``rules_world`` is on.
+PROFILE_JOB = "world.profile"
+PROFILE_SYSTEM = (
+    "You are analyzing the character \"{name}\" from a manuscript.\n\n"
+    "CRITICAL RULES:\n"
+    "- ANALYZE, do not copy. Summarize what the text SHOWS about this character.\n"
+    "- NEVER quote or copy sentences from the manuscript.\n"
+    "- NEVER paste story text into the profile.\n"
+    "- Write YOUR OWN analysis based on the evidence.\n"
+    "- If no evidence exists for a field, write NONE.\n\n"
+    "Respond in EXACTLY this format. Follow the length rules strictly:\n\n"
+    "PERSONALITY: [2-3 sentences analyzing their behavior, temperament, how they treat others]\n"
+    "PHYSICAL: [2-3 sentences describing their appearance based on details in the text]\n"
+    "SPEECH: [SHORT comma-separated list: e.g. 'clipped and direct, avoids emotion, dry humor']\n"
+    "BACKSTORY: [2-3 sentences about their history, background, what shaped them]\n"
+    "MOTIVATIONS: [SHORT comma-separated list: e.g. 'protect his family, redeem past failures']\n"
+    "FEARS: [SHORT comma-separated list: e.g. 'losing control, becoming like his father']\n"
+    "BASELINE: [ONE or TWO words for default mood: e.g. 'guarded' or 'weary, determined']"
+)
+PROFILE_FORMAT_AT = "Respond in EXACTLY this format."
+FIELD_JOB = "world.field"
+FIELD_SYSTEM = (
+    "You are filling in the '{field}' field for "
+    "{type} \"{name}\" in a creative writing project.\n\n"
+    "{instruction}\n\n"
+    "Rules:\n"
+    "- Base your content on FACTS from the manuscript evidence\n"
+    "- Do NOT invent details not supported by the evidence\n"
+    "- Do NOT quote the manuscript directly — summarize and synthesize\n"
+    "- If encyclopedia reference is provided, use it to add context "
+    "but never override manuscript facts\n"
+    "- Write in present tense, third person\n"
+    "- Be SPECIFIC — names, places, events, concrete details\n"
+    "- 2-4 sentences. Output ONLY the content, nothing else"
+)
+FIELD_FORMAT_AT = "- 2-4 sentences."
+FIELD_DEFAULT = ("Describe {name} based on the manuscript evidence. "
+                 "Be concrete and factual. Include specific details from the text. "
+                 "Write informative notes, not poetry.")
+from src.ai import prompt_standard as _ps                     # noqa: E402
+_ps.register(PROFILE_JOB, PROFILE_SYSTEM)
+_ps.register(FIELD_JOB, FIELD_SYSTEM)
+
+
 def synthesize_character_profile(
     name: str,
     manuscript_sentences: list,
@@ -119,24 +166,12 @@ def synthesize_character_profile(
     # Build evidence organized by what it reveals
     all_evidence = " ... ".join(s for _, s in manuscript_sentences[:10])[:1200]
 
-    # Build the prompt asking for all fields at once
-    system = (
-        f"You are analyzing the character \"{name}\" from a manuscript.\n\n"
-        "CRITICAL RULES:\n"
-        "- ANALYZE, do not copy. Summarize what the text SHOWS about this character.\n"
-        "- NEVER quote or copy sentences from the manuscript.\n"
-        "- NEVER paste story text into the profile.\n"
-        "- Write YOUR OWN analysis based on the evidence.\n"
-        "- If no evidence exists for a field, write NONE.\n\n"
-        "Respond in EXACTLY this format. Follow the length rules strictly:\n\n"
-        "PERSONALITY: [2-3 sentences analyzing their behavior, temperament, how they treat others]\n"
-        "PHYSICAL: [2-3 sentences describing their appearance based on details in the text]\n"
-        "SPEECH: [SHORT comma-separated list: e.g. 'clipped and direct, avoids emotion, dry humor']\n"
-        "BACKSTORY: [2-3 sentences about their history, background, what shaped them]\n"
-        "MOTIVATIONS: [SHORT comma-separated list: e.g. 'protect his family, redeem past failures']\n"
-        "FEARS: [SHORT comma-separated list: e.g. 'losing control, becoming like his father']\n"
-        "BASELINE: [ONE or TWO words for default mood: e.g. 'guarded' or 'weary, determined']"
-    )
+    # Build the prompt asking for all fields at once (S.20: from the bank and in
+    # the kind's words while its switches are on; as before while they are off)
+    from src.ai import world_kind as _wk
+    template, format_ = _wk.split_format(
+        _wk.words(None, _wk.own(PROFILE_JOB, PROFILE_SYSTEM, llm_client)), PROFILE_FORMAT_AT)
+    system = _wk.rules(_wk.fill(template, name=name), _wk.LINES, llm_client)
 
     prompt_parts = [f"Write a character profile for {name}."]
 
@@ -154,6 +189,8 @@ def synthesize_character_profile(
         prompt_parts.append(
             f"ENCYCLOPEDIA (for grounding only):\n{encyclopedia_reference[:400]}"
         )
+    if format_:                                   # S.20: the format last (X7)
+        prompt_parts.append(format_)
 
     result = {}
     prompt = "\n\n".join(prompt_parts)
@@ -457,27 +494,18 @@ def _synthesize_with_llm(
     existing_content, llm_client
 ) -> str:
     """Use the LLM to write a proper description from evidence."""
-    # Get field-specific instruction, or use a generic one
-    field_instruction = _FIELD_INSTRUCTIONS.get(field_name, (
-        "Describe {name} based on the manuscript evidence. "
-        "Be concrete and factual. Include specific details from the text. "
-        "Write informative notes, not poetry."
-    )).format(name=element_name)
-
-    system = (
-        f"You are filling in the '{field_name.replace('_', ' ')}' field for "
-        f"{element_type} \"{element_name}\" in a creative writing project.\n\n"
-        f"{field_instruction}\n\n"
-        "Rules:\n"
-        "- Base your content on FACTS from the manuscript evidence\n"
-        "- Do NOT invent details not supported by the evidence\n"
-        "- Do NOT quote the manuscript directly — summarize and synthesize\n"
-        "- If encyclopedia reference is provided, use it to add context "
-        "but never override manuscript facts\n"
-        "- Write in present tense, third person\n"
-        "- Be SPECIFIC — names, places, events, concrete details\n"
-        "- 2-4 sentences. Output ONLY the content, nothing else"
-    )
+    # Get field-specific instruction, or use a generic one. S.20: the
+    # instructions from the bank and in the kind's words while its switches
+    # are on, the format after the evidence; as before while they are off.
+    from src.ai import world_kind as _wk
+    field_instruction = _wk.fill(_wk.words(None, _FIELD_INSTRUCTIONS.get(field_name,
+                                                                         FIELD_DEFAULT)),
+                                 name=element_name)
+    template, format_ = _wk.split_format(
+        _wk.words(None, _wk.own(FIELD_JOB, FIELD_SYSTEM, llm_client)), FIELD_FORMAT_AT)
+    system = _wk.rules(_wk.fill(template, field=field_name.replace('_', ' '),
+                                type=element_type, instruction=field_instruction,
+                                name=element_name), _wk.LINES, llm_client)
 
     prompt_parts = [f"Fill in the {field_name.replace('_', ' ')} for {element_name}."]
 
@@ -492,6 +520,8 @@ def _synthesize_with_llm(
             f"ENCYCLOPEDIA REFERENCE (for grounding, not overriding):\n"
             f"{encyclopedia_reference[:500]}"
         )
+    if format_:                                   # S.20: the format last (X7)
+        prompt_parts.append(format_[2:] + ".")    # "2-4 sentences. Output ONLY the content, …"
 
     try:
         from src.ai import character_fit   # X.11: the reply planned; the evidence fitted

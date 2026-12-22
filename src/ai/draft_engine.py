@@ -835,6 +835,7 @@ class Report:
     requests: int = 0
     continued: int = 0                  # A.38: continuations of cut beats
     cut_back: int = 0
+    not_in_reporting: List[Any] = field(default_factory=list)   # Z.5: not_in_reporting.Missing
 
     @property
     def text(self) -> str:
@@ -906,6 +907,9 @@ class Report:
         if self.flat_left:
             lines.append("Still flat: " + "; ".join(f"beat {i + 1}: “{s[:70]}”"
                                                      for i, s in self.flat_left[:6]) + ".")
+        if self.not_in_reporting:                     # Z.5: always, above the links that take it
+            from src.ai import reporting_check
+            lines.append(reporting_check.section(self.not_in_reporting))
         lines.append(f"This is a draft for you to revise.")
         return "\n".join(lines)
 
@@ -959,6 +963,22 @@ class Engine:
         self.running = (Running.from_dict(session.running) if (session.running or {}).get("done")
                         else Running.start(self.beats))
         self.names = self._names()
+        from src.ai import reporting_check          # Z.5: the cards as they stand before the draft
+        self.reporting = reporting_check.source(project, chapter)
+        from src.ai import references_check         # Z.15: what a paper's cards cite
+        self.cited = references_check.source(project, chapter)
+
+    def not_in_reporting(self, text: str) -> List[Any]:
+        """Z.5: what ``text`` states that is not in the part's cards ([] for a
+        part whose drafts are not checked: a Novel, a part with no form).
+        Z.15: for a paper's section, the citations that match no reference
+        in the cards first, then the rest as Not in your notes."""
+        from src.ai import reporting_check
+        if getattr(self, "cited", None) is None:
+            return reporting_check.found(text, self.reporting)
+        from src.ai import references_check as rf
+        rows = reporting_check.found(rf.blank(text), self.reporting)
+        return rf.found(text, self.cited) + rf.as_notes(rows)
 
     # ── Small helpers ───────────────────────────────────────────────
 
@@ -972,12 +992,18 @@ class Engine:
         private = getattr(self.brief, "private", None) or []
         return privacy.redact(text, private) if private else text
 
+    def where(self) -> str:
+        """Z.5: "local" for a model on this computer, else "server"."""
+        return "local" if self.local else "server"
+
     def _ask(self, prompt: str, job: str, temperature: float, max_tokens: int) -> str:
         from src.ai import draft_prompts
         from src.ai.output_sanitizer import strip_meta_tokens
         prompt = self._redact(prompt)
         from src.ai import prompt_mends as pm
-        system = draft_prompts.system(job, self.tier, self.project, task=pm.draft_task(job))
+        system = draft_prompts.system(job, self.tier, self.project, task=pm.draft_task(job),
+                                      chapter=self.chapter,   # Z.5: the form reaches the beat
+                                      where=self.where())
         self.prompts.append(prompt)
         self.requests += 1
         from src.ai import model_room                       # A.38: sized to the model, never cut
@@ -1083,7 +1109,9 @@ class Engine:
         shaped = request_fit.shape(self.llm, "draft: beat", draft_fit.beat_reply(self.want(group)),
                                    parts, want=self.want(group), extra_tokens=extra,
                                    system=draft_prompts.system("draft.beat", self.tier,
-                                                               self.project, task="long_form")
+                                                               self.project, task="long_form",
+                                                               chapter=self.chapter,   # Z.3
+                                                               where=self.where())
                                    if self.llm is not None else "")
         if shaped.changed:
             for words in shaped.left_out:
@@ -1355,7 +1383,8 @@ class Engine:
                 if self.app_chooses and self.way.again:                    # A.40
                     from src.ai import draft_ask, draft_prompts
                     system = draft_prompts.system("draft.beat", self.tier, self.project,
-                                                  task="long_form")
+                                                  task="long_form", chapter=self.chapter,
+                                                  where=self.where())                      # Z.3
                     text, asked = draft_ask.write_again(self.llm, text, self.own.text, system,
                                                         barred=self.barred)
                     self.requests += asked
@@ -1393,6 +1422,7 @@ class Engine:
         rep.continued, rep.cut_back = self.continued, self.cut_back
         if self.fitted:                                             # X.9: said, never silent
             rep.chapter_notes.append(fitted_note(self.fitted))
+        rep.not_in_reporting = self.not_in_reporting(rep.text)     # Z.5: every draft, no setting
         if not rep.stopped and len(rep.done) == len(self.beats):
             self.chapter_pass(rep)
             self.session.go_to("review")
@@ -1490,6 +1520,8 @@ def land(project: Any, chapter: Any, text: str, *, project_dir: Any = None, mode
     if hasattr(chapter, "html_content"):
         chapter.html_content = ""
     drafted_text.record(project, chapter.id, text, model=model, how="draft")
+    from src.ai import references_check                     # Z.15: a paper's marks linked
+    references_check.link_taken(project, chapter, text)
 
     def undo() -> str:
         chapter.content, html, n, active = before

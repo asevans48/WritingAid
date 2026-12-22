@@ -589,6 +589,8 @@ class MlxEngine:
         if self._stream is None or self._make_sampler is None or self._make_processors is None:
             from src.ai.mlx_utils import guard_torchvision_if_mismatched
             guard_torchvision_if_mismatched()
+            from src.utils.heavy_imports import load_quietly
+            load_quietly("mlx_lm")
             from mlx_lm import stream_generate
             from mlx_lm.sample_utils import make_logits_processors, make_sampler
             self._stream = self._stream or stream_generate

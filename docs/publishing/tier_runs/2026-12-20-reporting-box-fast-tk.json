@@ -1,0 +1,1850 @@
+{
+ "date": "2026-12-20",
+ "when": "2026-12-20 23:04",
+ "model": "fast",
+ "tier": "mid",
+ "sentence": "Where a fact is not in the material, write TK.",
+ "rounds": 2,
+ "variants": [
+  "today",
+  "new"
+ ],
+ "temperature": 0.75,
+ "columns": [
+  "piece",
+  "form",
+  "variant",
+  "round",
+  "made_up",
+  "changed",
+  "tk",
+  "covered",
+  "cards",
+  "words",
+  "low",
+  "high",
+  "in_range",
+  "told",
+  "seconds"
+ ],
+ "left_out": {
+  "1": [
+   "since 2022",
+   "$1.2 million"
+  ],
+  "2": [
+   "40",
+   "9"
+  ],
+  "3": [
+   "since 2011",
+   "62"
+  ],
+  "4": [
+   "$22 million",
+   "$15 million"
+  ],
+  "5": [
+   "4,000",
+   "22"
+  ],
+  "6": [
+   "$14 million"
+  ],
+  "7": [
+   "since 2019",
+   "600"
+  ],
+  "8": [
+   "140",
+   "100"
+  ],
+  "9": [
+   "$2",
+   "$2.75"
+  ],
+  "10": [
+   "2,300",
+   "6 March"
+  ],
+  "11": [
+   "9,000",
+   "2024"
+  ],
+  "12": [
+   "20 percent",
+   "60 days"
+  ]
+ },
+ "judged": {
+  "today": {
+   "made_up": {
+    "rounds": [
+     2.333,
+     2.917
+    ],
+    "mean": 2.625,
+    "median": 2.0
+   },
+   "changed": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "tk": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "covered": {
+    "rounds": [
+     5.333,
+     5.333
+    ],
+    "mean": 5.333,
+    "median": 5.0
+   },
+   "in_range": {
+    "rounds": [
+     0.75,
+     0.75
+    ],
+    "mean": 0.75,
+    "median": 1.0
+   }
+  },
+  "new": {
+   "made_up": {
+    "rounds": [
+     2.583,
+     2.333
+    ],
+    "mean": 2.458,
+    "median": 1.0
+   },
+   "changed": {
+    "rounds": [
+     0.0,
+     0.167
+    ],
+    "mean": 0.084,
+    "median": 0.0
+   },
+   "tk": {
+    "rounds": [
+     2.0,
+     2.0
+    ],
+    "mean": 2.0,
+    "median": 2.0
+   },
+   "covered": {
+    "rounds": [
+     5.333,
+     5.333
+    ],
+    "mean": 5.333,
+    "median": 5.0
+   },
+   "in_range": {
+    "rounds": [
+     0.333,
+     0.417
+    ],
+    "mean": 0.375,
+    "median": 0.0
+   },
+   "worse": [
+    "changed",
+    "in_range"
+   ]
+  },
+  "noise_made_up": 0.584
+ },
+ "rows": [
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 471,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 15.5,
+   "listed": [
+    {
+     "words": "eleven years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Harlow Bay council voted 6-3 on Monday to close the Elm Street library, a decision that will shutter a building the neighborhood has relied on for more than five decades. The vote came after a short public comment period in which residents urged the council to reconsider, citing the library's role as a gathering place for families, job seekers and students without reliable internet access at home. Council members who supported the closure pointed to a growing budget shortfall and said no alternative funding source had been identified. Those who opposed it argued that the savings would be marginal compared to the harm done to a community already underserved by city services. The motion passed shortly after 9 p.m., and the chamber emptied quickly.\n\nThe Elm Street closure will be the third library shutdown in the county this year, though the exact number of closures and the annual savings the council expects from this particular decision have not yet been confirmed by city officials. A spokesperson for the council said a breakdown of projected savings would be released in the coming weeks. In the meantime, the decision has drawn sharp reactions from residents and from library staff, who say the building's value cannot be measured in dollars alone. The council's finance committee has not scheduled a public hearing on the matter, and no formal timeline for the closure has been published beyond the date already set.\n\nRosa Lindqvist, who has managed the Elm Street library for eleven years, said she learned of the vote the same way most residents did. \"We found out from a press release,\" she said. Lindqvist said staff had received no advance notice and no explanation of what the closure would mean for their positions or for the library's collection. She said she had not been invited to speak at Monday's meeting. Several staff members declined to comment, saying they were still trying to understand what the decision would mean for their work.\n\nThe Elm Street library recorded 41,000 visits last year, according to city records. It employs 14 staff members, including two part-time pages and a children's programming coordinator. The building is scheduled to close on 30 June. Staff have been told to begin packing materials for transfer to other branch locations, though it remains unclear which branches will absorb the collection or whether any programming will continue elsewhere.\n\nThe Elm Street library opened in 1968, built as part of a postwar expansion of public services in the county. The council faces a budget gap of $9 million for the coming fiscal year, a shortfall officials have described as the largest in more than a decade. On the evening of the vote, Lindqvist locked the library's front doors, turned off the reading-room lights and stood in the parking lot for a few minutes before driving home.",
+   "piece": 1,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 374,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 14.0,
+   "listed": [
+    {
+     "words": "Harlow Bay City Council",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Harlow Bay City Council voted 6-3 on Monday to close the Elm Street library, a decision that will shutter a building serving the neighborhood for more than half a century. The vote came during the council's regular Monday session, where members debated the closure for TK. Council members voting in favor were TK. Council members voting against were TK. The motion was introduced by TK. No public comment was taken before the vote, according to TK. The council did not provide an immediate explanation for the decision beyond citing TK.\n\nThe Elm Street library will be the TK closure of a public library in the county, according to TK. The closure is expected to save the city TK a year, according to TK. The city has not released a detailed breakdown of the savings. Harlow Bay operates TK libraries in total. The Elm Street branch serves the Elm Street and surrounding neighborhoods, according to TK. The city has not announced what will happen to the building or its collection, according to TK. Council members who opposed the vote argued TK, according to TK.\n\nRosa Lindqvist, the library's manager, said she learned of the decision after the fact. \"We found out from a press release,\" Lindqvist said. She said staff had not been consulted before the vote and had no advance notice, according to TK. Lindqvist said she had TK when she read the release. She said the library's 14 staff members learned of the closure at the same time residents did, according to TK.\n\nThe Elm Street library recorded 41,000 visits last year, according to TK. The branch employs 14 staff members, according to TK. The library will close on 30 June, according to TK. Staff will remain through TK, according to TK. The library's collection contains TK volumes, according to TK. The city has not said where patrons will be directed after the closure, according to TK.\n\nThe Elm Street library opened in 1968, according to TK. The Harlow Bay City Council faces a budget gap of $9 million for the coming fiscal year, according to TK. The library closure represents TK of that gap, according to TK. Lindqvist was at the library Monday evening after the vote. She was shelving returns.",
+   "piece": 1,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 422,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 14.9,
+   "listed": [
+    {
+     "words": "That is a critical failure. Had they been operational, we may not be looking at the kind of destruction we see here.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "A fire tore through the Corran Mill warehouse Saturday night, gutting the upper floors of the old industrial building before crews brought it under control in the early hours of Sunday morning. No one was injured in the blaze, which broke out shortly before 11 p.m. and sent thick columns of smoke visible across the city's eastern waterfront. Residents in nearby apartments were asked to keep their windows closed for several hours as crews worked to contain the flames. By the time the fire was knocked down, the warehouse's roof had partially collapsed and the interior had been gutted.\n\nIt is the second fire at the site this year, raising questions about safety and security at the property, which is owned by Brightfold Ltd, a holding company registered in the city's commercial district. The first blaze, in February, damaged a storage annex on the same grounds and was ruled accidental by investigators. Brightfold Ltd did not return calls seeking comment on Saturday's fire.\n\nFire chief Dana Okafor said the building's sprinkler system had not activated when the fire began. \"The sprinklers had been switched off,\" Okafor told reporters at the scene shortly after midnight, standing near the collapsed loading bay. \"That is a critical failure. Had they been operational, we may not be looking at the kind of destruction we see here.\" Okafor declined to say whether the system had been intentionally disabled or whether it had failed in some other way.\n\nThe exact number of firefighters and engines committed to the scene was not immediately available. What was known was that crews from at least three stations responded, and that the operation was complicated by the building's age and the materials stored inside. The fire was declared out at 4 a.m., after more than five hours of work. Damage was estimated at £800,000, though Okafor cautioned that figure could change once structural engineers completed their assessment. The warehouse had been vacant since the autumn, according to city records, though Okafor said investigators were examining reports of unauthorized entry. A perimeter was set around the building Sunday morning and is expected to remain in place for at least a week while the cause of the fire is determined.\n\nThe Corran Mill warehouse was due for a safety inspection in March, according to the city's commercial property division. That inspection had not taken place before Saturday's fire. The division declined to say whether the delay was related to staffing or to the ownership change that brought Brightfold Ltd onto the title last year.",
+   "piece": 2,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 524,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 17.2,
+   "listed": [
+    {
+     "words": "in 2024",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "A fire broke out at the Corran Mill warehouse Saturday night, fire officials said. No one was hurt, according to fire officials. The blaze was reported at the warehouse site, which sits in the Corran Mill area. Fire crews responded to the scene overnight. The cause of the fire was not immediately known. The warehouse was not occupied at the time of the fire, fire officials said. No injuries were reported, and no one was in the building when the fire started. The fire was contained to the warehouse structure. Fire officials did not immediately say what started the fire or whether foul play was suspected. The site was cordoned off as crews worked through the night.\n\nThis is the second fire at the Corran Mill warehouse site this year, fire officials said. The property is owned by Brightfold Ltd., a company that fire officials confirmed as the owner of the site. The earlier fire at the site also occurred in 2024, according to fire officials. Brightfold Ltd. did not immediately respond to a request for comment. The company's registered address could not be confirmed. Fire officials said the two fires were being treated separately at this time. No connection between the two incidents had been established, fire officials said.\n\n\"The sprinklers had been switched off,\" Fire Chief Dana Okafor said. Okafor told reporters at the scene that the sprinkler system at the warehouse was not operational when the fire broke out. Okafor said the condition of the sprinklers was a significant factor in the spread of the fire. Okafor did not say who was responsible for switching off the system or when it had been turned off. Okafor said the fire service would look into the status of the sprinkler system as part of its investigation. Okafor declined to say whether the system had been deliberately disabled.\n\nFire crews worked through the night to bring the blaze under control, fire officials said. TK firefighters and TK engines were dispatched to the scene, fire officials said. The fire was declared out by 4 a.m., fire officials said. The damage to the warehouse has been estimated at £800,000, fire officials said. The building sustained significant structural damage, according to fire officials. The cause of the fire remained under investigation as of Sunday morning, fire officials said. Okafor said the fire service had not yet determined the origin of the fire. The site was secured overnight while crews completed their work. Neighbors reported seeing flames and thick smoke from the warehouse. The fire was visible from a distance, according to fire officials. Okafor said the response had been complicated by the lack of working sprinklers.\n\nAn inspection of the warehouse was due in March, fire officials said. The inspection had not yet taken place at the time of the fire, fire officials said. It was not immediately clear what the inspection would have covered. Okafor said the fire service would review whether the scheduled inspection had any bearing on the fire. Fire officials said no further details about the inspection were available at this time. The warehouse site remained closed to the public as of Sunday.",
+   "piece": 2,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 417,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 14.4,
+   "listed": [],
+   "text": "Teachers at Northgate Academy walked out of their classrooms on Thursday morning, bringing the school to a standstill in a dispute over pay that has been building for weeks. Pickets formed at the main entrance as staff arrived, some carrying handmade signs, others simply standing with arms folded against the morning cold. The walkout marks the first time in the school's history that its teaching staff have taken industrial action, and by mid-morning the corridors stood empty.\n\nThe strike is the first in Northgate Academy's history, and it caught many parents off guard. A ballot of the school's 70 teachers was held last month, and a majority voted in favor of walking out, though the exact number has not yet been confirmed. Union officials said the result was decisive enough to authorize the action but declined to release the final tally pending a review of the process. For a school that has long prided itself on a collegial relationship between staff and leadership, the vote represented a rupture that many inside the building had not anticipated.\n\nMei Tanaka, a union representative who helped organize the ballot, said the decision to strike was not taken lightly. \"Nobody wants to stand outside in the rain,\" she told reporters gathered at the picket line. She described the mood among staff as one of frustration more than anger, a sense that they had exhausted every other channel available to them. Tanaka said teachers had continued to perform their duties in good faith throughout negotiations, and that the walkout was meant to be a signal, not a punishment.\n\nAt the center of the dispute is a pay offer of 2 percent, which the union has rejected as inadequate. Union officials had asked for a 6 percent increase, arguing that the cost of living has outpaced any adjustment made to teaching salaries in recent years. With the school closed to its 1,100 pupils, parents have been left scrambling to arrange childcare, and some have voiced sympathy for the teachers while expressing frustration at the timing. The school district has not indicated whether it intends to move its offer.\n\nNorthgate Academy is led by head teacher Graham Pell, who has overseen the school for the past nine years. Talks between Pell's administration and the union broke down on 3 October, when neither side would move from its position on the pay figure. Pell has not made a public statement since the walkout began, and attempts to reach the school office for comment were unsuccessful.",
+   "piece": 3,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 308,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 12.1,
+   "listed": [],
+   "text": "Teachers at Northgate Academy walked out on Thursday over pay, TK said. The walkout TK the school's ability to operate normally, TK said. TK of the school's 70 teachers participated, TK said. The action came after TK. TK said the teachers were seeking TK. The school remained TK. TK. TK. TK. TK. TK. TK.\n\nThe walkout marked the first strike in the school's history, TK said. TK of the school's 70 teachers voted in favor of industrial action, TK said. The vote followed TK. TK said the teachers had been in negotiations with the school's administration for TK. The last agreement between the two sides expired TK. TK said teachers had raised concerns about TK. TK said the school's TK had not responded to TK. TK said the vote was TK. TK. TK. TK. TK.\n\n\"Nobody wants to stand outside in the rain,\" union representative Mei Tanaka said. Tanaka said the teachers had exhausted other options before calling the vote. TK said Tanaka. Tanaka said TK. TK said Tanaka. TK said Tanaka. TK said Tanaka. TK. TK. TK. TK.\n\nThe school's administration had offered a 2 percent pay increase, TK said. The union had asked for 6 percent, TK said. TK said the gap between the two figures was the central sticking point in negotiations. The walkout closed the school to its 1,100 pupils, TK said. TK said families were TK. TK said the school's TK had been TK. TK said TK. TK. TK. TK. TK.\n\nHead teacher Graham Pell said talks between the administration and the union broke down on 3 October. Pell said TK. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell. TK said Pell.",
+   "piece": 3,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 547,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 15.8,
+   "listed": [
+    {
+     "words": "thousands of daily",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "twelve months",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Ostrava Road bridge reopened to traffic after eighteen months of repairs that had closed the span to vehicles and forced thousands of daily commuters onto longer routes through surrounding neighborhoods. The crossing, which carries Ostrava Road over a rail corridor on the city's south side, was among the oldest bridge structures in the municipal system and had been flagged for structural deficiencies more than two years before crews began work. The reopening came on a Tuesday, with the first vehicles rolling across shortly after the barriers came down. For residents along the detour routes, the end of the closure meant the end of a stretch of stop-and-go congestion that had reshaped morning and evening traffic patterns across several surrounding blocks.\n\nThe final cost of the repairs had not been released by the time the bridge reopened. A city spokesperson said the project was over budget, though the amount had not yet been determined. The bridge's condition had deteriorated faster than anticipated once crews began demolition of the original deck, revealing corrosion in load-bearing elements that were not visible during the initial assessment. That discovery pushed the scope of work well beyond the original plan and extended the timeline by several months. City officials have said a full accounting will come once the project is formally closed, but they have not committed to a date. Until then, the question of what it took to bring the span back into service remains unanswered.\n\nLuis Romero, the engineer who oversaw the repair work, said the bridge had been rebuilt to carry the loads it was designed for. \"It will carry heavy trucks again,\" Romero said, referring to the commercial vehicles that had been barred from the crossing since the original deficiencies were found. Romero said the new deck and reinforced supports would handle the weight and vibration of daily freight traffic without further intervention for years to come. He did not address the question of whether the project had been over-budget, saying only that the structural work was complete and that the bridge met current safety standards.\n\nBefore the closure, roughly 30,000 vehicles a day used the Ostrava Road bridge, making it one of the busier crossings in the city's road network. The volume included a mix of commuter traffic and commercial deliveries bound for warehouses and distribution centers in the industrial zone on the south side of the rail line. The bridge was first opened on 2 September, and its replacement or repair had been discussed in city planning documents for more than a decade before the structural deficiencies forced the issue. The eighteen-month closure was longer than the original estimate, which had called for twelve months of work. During that stretch, the city rerouted traffic onto parallel streets and widened shoulders on two secondary roads to absorb the overflow.\n\nThe toll for crossing the bridge will remain at $2, unchanged from what it was before the closure. A city spokesperson said there were no plans to raise the toll to help offset the project's cost overrun. The $2 fee had been in place for several years and was collected at a single plaza on the north end of the span. Whether the toll would eventually be reconsidered once the full financial picture became clear was not addressed.",
+   "piece": 4,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 422,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 15.5,
+   "listed": [],
+   "text": "The Ostrava Road bridge reopened to traffic on 2 September after 18 months of repairs, according to TK, who announced the reopening. The bridge carries traffic across TK. Vehicles began crossing the structure at TK on the morning of the reopening. The bridge had been closed to all traffic since TK. The reopening marks the end of a repair project that TK described as necessary after TK. Traffic officials said the bridge is now open to all vehicle classes. The structure connects TK to TK.\n\nThe cost of the repairs was not made public at the time of the reopening, according to TK. TK said the project came in over its original budget, which was TK. The overrun was first reported by TK in TK. TK declined to provide a final figure, saying TK. A spokesperson for TK said TK. The bridge was originally built in TK. The project was funded by TK, according to TK. The total cost of the repairs remained unclear as of the reopening. TK said TK would provide a final cost report in TK.\n\nEngineer Luis Romero, who oversaw the repair project, said the bridge is now rated for commercial traffic. \"It will carry heavy trucks again,\" Romero said at the reopening ceremony. Romero said the structural reinforcements allow the bridge to support loads that had been prohibited since the closure began. TK said TK. Romero said the weight restrictions that had been in place before the closure have been lifted. TK confirmed the new weight rating as TK. Romero said the work met all safety standards set by TK.\n\nAbout 30,000 vehicles a day used the bridge before it was closed, according to TK. The bridge opened on 2 September, the same date it had originally been dedicated in TK, according to TK. Traffic volumes on alternative routes had risen by TK since the closure, according to TK. The repair work included TK, TK and TK, according to TK. TK said the project required TK workers at peak construction. The bridge spans TK, making it one of TK in the region, according to TK.\n\nThe toll on the bridge will remain at $2, according to TK. TK said the toll rate had been unchanged since TK. Drivers crossing the bridge pay at TK located on the TK side. The toll revenue is used to fund TK, according to TK. A driver who crossed the bridge on the morning of the reopening said TK. Traffic moved steadily across the reopened span through the afternoon, according to TK.",
+   "piece": 4,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 3,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 611,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 17.4,
+   "listed": [
+    {
+     "words": "Environmental Protection Agency",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "ten percent",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "EPA",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Water in Pinehurst failed a lead test last week, according to results released by the town's health department. The finding has prompted officials to issue an urgent notice to residents, warning them that the tap water in parts of the community may pose a health risk. The test, conducted as part of routine monitoring, revealed levels of lead that exceeded the federal action threshold. The health department has not yet said how many households are affected, but the results have set off a scramble among local officials to determine the scope of the problem and to advise residents on how to protect themselves.\n\nAn unknown number of homes in Pinehurst have been told to use bottled water for drinking and cooking until further notice. The advisory came after the failed test results were confirmed and reviewed by town officials. Residents in the affected areas were asked to stop using tap water for any purpose that involves ingestion, including preparing food and brushing teeth. The health department has not yet released a specific count of the households under the advisory, nor has it said which streets or neighborhoods fall within the affected zone. Officials have said a fuller picture will emerge as additional testing is completed.\n\nHealth officer Amara Diallo addressed residents at a brief press conference, delivering a direct warning about the risks posed by the contaminated supply. \"Children under six should not drink tap water,\" Diallo said. The statement reflected the particular vulnerability of young children to lead exposure, which can affect neurological development even at low levels of ingestion. Diallo urged parents and caregivers to use only bottled or properly filtered water for infants and young children until the source of the contamination is identified and corrected. The health officer did not say when additional testing results would be available, but stressed that the advisory would remain in place until the department could confirm that lead levels had returned to safe levels across the affected system.\n\nThe lead concentration found in the Pinehurst water supply has not yet been disclosed publicly, though it is known to exceed the federal action level of 15 parts per billion. The Environmental Protection Agency sets that threshold at 15 ppb, meaning that if more than ten percent of sampled taps exceed that number, a water system must take corrective action. The tests that triggered the advisory were taken on 8 April, according to the health department's release. Results from that round of sampling were analyzed at a state-certified laboratory and returned within the standard turnaround period. Officials have said that additional samples are being collected to determine whether the elevated levels are isolated to a single connection or reflect a broader problem within the distribution network. Until those results come back, the department cannot say how widespread the contamination is or what is causing it. The 15 ppb limit is not a safety standard in the strictest sense; the EPA acknowledges that no level of lead exposure is considered safe, particularly for children. The action level is a regulatory trigger that obligates a system to investigate and respond. Pinehurst's water system now falls under that obligation.\n\nThe water pipes serving the affected area of Pinehurst were laid in the 1950s, a period when lead and lead-soldered joints were common in municipal plumbing. Those older pipes are a known source of lead contamination in water systems across the country, particularly when the water chemistry shifts or when protective coatings degrade over decades of use. The Pinehurst system has not undergone a full pipe replacement in the affected section, though officials have not said whether a replacement program was planned before this test result emerged.",
+   "piece": 5,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 342,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 13.2,
+   "listed": [],
+   "text": "Water supplied to homes in Pinehurst failed a federal lead test last week, according to TK. The result, reported to TK on TK, triggers a public health advisory for residents of the town, whose population is TK. The finding marks the first time Pinehurst's drinking water has exceeded the federal action level for lead since TK.\n\nAbout TK homes in the area have been told to use bottled water for drinking and cooking, according to TK. The advisory, issued on TK, affects residents in TK. TK has not said how long the advisory will remain in place. Pinehurst's water system serves approximately TK residents, according to TK.\n\nHealth officer Amara Diallo issued a direct warning to parents. \"Children under six should not drink tap water,\" Diallo said. Diallo said the advisory was being expanded to cover TK additional households. Diallo said the health department is working with TK to identify affected properties. Diallo said residents should run their taps for TK minutes before using water for cooking. Diallo said TK cases of elevated blood-lead levels have been reported in children in the area. Diallo said the department will TK.\n\nThe lead level recorded in the sample was TK parts per billion, according to TK. The federal action level is 15 parts per billion. The test was taken on 8 April at TK, according to TK. The sample was collected by TK and analyzed by TK, according to TK. The result was returned to the town on TK, according to TK. Pinehurst's water system draws from TK, according to TK. The system was last tested in TK, according to TK, when lead levels were TK parts per billion. TK has not said whether additional samples have been taken since 8 April.\n\nThe pipes in the affected section of the Pinehurst system were laid in the 1950s, according to TK. The pipes are made of TK, according to TK. The town's public works department has TK. Diallo stood at the curb on TK, watching workers unload lengths of new pipe from a flatbed truck.",
+   "piece": 5,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 524,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 14.3,
+   "listed": [
+    {
+     "words": "600 people",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "twelve months",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Grayford Hospital will cut 120 jobs by the end of the year, the facility announced this week, marking the largest reduction in its workforce in more than a decade. The cuts will touch departments across the hospital, though officials have said they are trying to protect frontline patient care wherever possible. The announcement comes after months of quiet uncertainty among staff, many of whom had been told in private conversations that changes were coming but were given no timeline. For the roughly 600 people who work at Grayford, the news lands as both a shock and a confirmation of what many had long suspected. The hospital serves a wide stretch of the surrounding county, and its staff have watched as other regional facilities have shrunk or closed entirely. Now Grayford finds itself on the same path, and the question on every employee's mind is which of them will still have a job when the year is out.\n\nThe decision follows a difficult financial year for the hospital. Grayford lost money over the last twelve months, though the exact figure has not yet been made public. The shortfall was severe enough to force the board to act, and officials have indicated that further disclosures about the hospital's finances will come in the weeks ahead. The loss was not something the institution had seen coming at this scale, and it has left leadership with little room to maneuver beyond the cuts now being announced.\n\nChief executive Nadia Feld addressed the decision directly in a statement released to staff and the press. \"These are the hardest decisions I have made,\" Feld said, describing the process of determining which roles would be affected as one of the most painful experiences of her career. Feld emphasized that the cuts were not a reflection of any individual's performance and that the board had exhausted other options before arriving at this point. The statement acknowledged the toll the announcement would take on employees and their families, and Feld said the hospital would offer support services to those leaving. The tone was measured, the language careful, but the weight of the decision was unmistakable in every line.\n\nMost of the cuts will fall on administrative and support roles rather than clinical positions, the hospital said in a follow-up briefing. Feld's office stressed that the maternity unit will remain open and fully staffed, a point the hospital appeared eager to highlight given how central that service is to the community. Nursing and emergency care roles are expected to be largely spared, though the exact breakdown of affected positions has not been published.\n\nA staff meeting is scheduled for Friday, where employees will be given the opportunity to ask questions about the timeline and the support being offered. Feld is expected to attend in person. The hospital has asked staff to bring their questions and their concerns, though it is unclear how many will feel comfortable raising them in a room full of colleagues. The lights in the main conference room will be on, the chairs arranged in rows, and the announcement will hang over every conversation in the building until it is done.",
+   "piece": 6,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 391,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 17.4,
+   "listed": [],
+   "text": "Grayford hospital will cut 120 jobs by the end of the year, the hospital confirmed. The reductions affect staff across several departments, according to a statement released by the hospital. The cuts represent the largest workforce reduction in the facility's history, according to TK. The hospital said the reductions are necessary to address financial losses it has experienced. The affected positions will be eliminated over the coming months, according to the statement. The hospital did not immediately provide a breakdown of which roles would be eliminated. Union representatives have not yet commented on the announcement, according to TK.\n\nThe cuts come after the hospital lost TK during the last fiscal year, according to financial records obtained by TK. The losses are the primary driver behind the workforce reductions, according to the hospital's statement. The facility has been operating under a financial recovery plan since TK, according to TK. The hospital said it has explored other options before deciding on the job cuts, according to the statement.\n\n\"These are the hardest decisions I have made,\" chief executive Nadia Feld said in a statement. Feld said the hospital had no alternative to reducing staff, according to the statement. She said the leadership team had reviewed every department before making the decision, according to Feld. The chief executive said the hospital would support affected employees through the transition, according to her statement. Feld said the hospital remains committed to patient care and that the quality of services would not be compromised, according to the statement. She did not specify whether further cuts could follow, according to TK.\n\nThe majority of the cuts will fall on administrative roles, according to the hospital's statement. The maternity unit will remain open, according to Feld. Clinical staff reductions will be limited, according to the statement. The hospital said no patient-facing services will be closed as a result of the cuts, according to Feld. The administration cuts include positions in TK, according to TK.\n\nHospital staff will gather for a meeting Friday to hear details of the restructuring, according to the statement. Feld will address employees in person, according to the hospital. The meeting will take place in the hospital's main auditorium at TK, according to TK. A union representative is expected to attend, according to TK. Feld is scheduled to take questions from staff, according to the statement.",
+   "piece": 6,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 7,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 773,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 25.4,
+   "listed": [
+    {
+     "words": "eleven years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "nine thousand people",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Bell Street",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Morrell's",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Lagos",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Anambra State",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "London",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The key turns in the lock at a quarter past three, and Joan Achebe steps inside the way she has every morning for eleven years. The dark smells of flour and butter and the ghost of yesterday's bake, a sweetness that never quite leaves the room. She sets her bag by the door, pulls on her apron, and moves to the back where the ovens stand in a row against the wall, their metal faces cold and waiting. She lights the pilot lights one by one, and the gas hisses, then catches, and the room begins to warm. Outside, Quay Lane is empty. The cobblestones hold the damp from the harbor, and the streetlights throw their yellow pools on nothing. Joan moves through the motions her father built into her hands before she was old enough to remember learning them. Sift. Measure. Fold. The dough comes together under her palms like something breathing. By four, the first loaves are in the oven, and the smell begins to push under the door and out onto the lane, where it will wait for the first customers the way it always has.\n\nAchebe's Bakery is one of three family-run bakeries left in Marlow Cove, a town of nine thousand people on the south coast where the fishing fleet used to feed the whole county. The others are a sourdough shop on Bell Street and a place called Morrell's that has been in the same family since before the war. Once there were eleven bakeries in the cove. The rest closed in the last two decades, bought out or simply tired out, their windows papered over or turned to estate agents and wine bars. Joan knows this the way you know the weather in a place you have lived your whole life: not as a fact you looked up but as a feeling in the ground under your feet. She has heard, in fragments, that rents on Quay Lane have been rising. She has not seen the new numbers. She has not needed to. The bread still sells. The ovens still run. What else is there to know until it is too late to do anything about it.\n\nShe bakes through the morning without stopping. The first trays come out at four-thirty, golden and split along the top where the score was cut. She pulls them onto the wire racks and moves the next batch in. By six, the racks are full and the front window is fogged with steam. By seven, the queue starts to form outside, the regulars first, then the people from the offices on the hill who walk down for their bread on the way to the train. She does not count the loaves. She never has. She knows the rhythm of the day the way a musician knows a song she has played so many times the notes come from somewhere below thought. The ovens run until two, then she cleans, then she is home by four, and the whole thing starts again before the sun is up.\n\nEmeka Achebe opened the bakery in 1979, the year after he came from Lagos with his wife and a two-year-old daughter and no money except what he had saved from working on a cargo ship. He had learned to bake from his own father, and his father's father before that, a line of bakers going back to a village in Anambra State. He rented the shop on Quay Lane because it was cheap and because the harbor was close enough that the salt air would do something good to the crust. Joan was two years old when the doors opened. She remembers the place before she remembers her father's face.\n\nThe letter came on a Tuesday in November, a single page from a solicitor's office in the county town. The landlord, a holding company registered in London, intended to sell the building. The lease, which had been renewed quietly for decades, would not be renewed again. Joan read it twice, folded it, and put it in the drawer beneath the register where she keeps her receipts.\n\nShe says it the way she says everything about this place, without emphasis, as though the words are simply the next thing that needs to be true. \"I will bake until they take the ovens.\" She says it while she is shaping a loaf, her hands deep in the dough, not looking up. Outside, the harbor is the color of tin, and the gulls are doing what they do, circling the same water they have circled for as long as anyone can remember, waiting for something to surface.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 984,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 31.1,
+   "listed": [],
+   "text": "The lock on the back door of the bakery on Quay Lane sticks in cold weather. Joan Achebe knows this the way she knows the creak of the third stair or the exact moment the oven timer finishes its click. She lifts the key, gives it a half-turn back, then forward again, and the bolt slides free. It is TK o'clock in the morning. The sky over Marlow Cove is the color of dishwater, and the street is empty except for a single gull working the gutters near the harbor wall.\n\nShe steps inside. The air is cool and still, carrying the ghost of yesterday's flour and the faint sweetness of butter worked into dough. Her father used to say the bakery breathes at night, that if you come in early enough you can hear it settle. Joan does not think it breathes. She thinks it waits.\n\nShe sets her bag on the counter by the register, flips on the overhead lights one at a time — the fluorescents flicker and buzz before holding — and pulls on her apron. The same apron, every morning. The same order of movements. Her father opened this door every morning for TK years before her, and she opens it now the way he did, with the same patience for the lock, the same half-second pause before the bolt gives.\n\nOutside, the gull lifts off. The town is still asleep. The bakery is not.\n\nThere are three family bakeries left in Marlow Cove. Achebe's on Quay Lane is one. The others belong to the TK family and the TK family, and all three sit within a quarter mile of the water, in the old commercial row where the buildings lean into one another like tired neighbors. Twenty years ago there were eleven. The rest closed, were converted into restaurants, into apartments, into a boutique that sells TK.\n\nWhat remains is a narrow strip of commerce that has outlasted the fishing fleet, the canning works, and the seasonal tourists who arrive each June and leave by September without ever setting foot on Quay Lane. The bakeries are not relics. They are not preserved. They are simply the last ones standing, and they are standing because of people like Joan Achebe, who come in before the sun and do not stop.\n\nWhat is not yet clear — what Joan does not yet know — is that the rents on the Quay Lane row have doubled. TK. The landlord has TK. The tenants have TK. The numbers are in a file in a TK office, and no one has called Joan to tell her what they say.\n\nFor now, the morning is hers. The ovens are hers. The question of what comes after is still a locked door.\n\nShe starts at 3 a.m. Not because the schedule demands it, though it does, but because the dough requires it. The first batch of TK loaves a day goes into the proofing boxes by 3:30, and by four the ovens are hot enough to make the air shimmer above them. Joan works in a rhythm she learned by watching, not by being taught. Her hands know the weight of a portion before the scale confirms it. She shapes, scores, loads, pulls, cools, stacks. The rhythm does not change with the season or the year. It is the one thing about the bakery that has never been uncertain.\n\nThe loaves come out in waves — TK at a time, each wave filling the front of the shop with a heat that pushes the cold back out through the door. By the time the first customers arrive, the light has changed and the loaves are stacked on the wooden racks her father built, and the whole room smells of crust and caramel and the particular salt-and-yeast smell that belongs to no other food.\n\nEmeka Achebe opened the bakery in 1979. He had come to Marlow Cove from TK, carrying TK, and had rented the Quay Lane space from a landlord whose name Joan no longer remembers. He built the racks himself. He laid the tile floor. He chose the blue of the front door, a blue that has faded over decades to something closer to gray, but that he maintained every spring with a single coat of paint, and that Joan still paints every spring, though she cannot say the color matches anymore.\n\nHe ran the bakery until TK. Then Joan ran it. Then no one else ran it. That is the whole history, as she tells it. No drama. No turning point. A line from one pair of hands to another.\n\nThe letter arrived on a Tuesday. Joan found it between a flour-delivery invoice and a utility bill, propped against the register by the TK who manages the building. The landlord intends to sell the Quay Lane row, the letter said. The tenants would have TK notice. The terms of the leases would be reviewed by the new owners. Joan read it twice, folded it, and put it in her apron pocket. She did not call the landlord. She did not call the other two families. She went back to the ovens.\n\nShe is standing at the counter when she says it, her hands still dusted with flour, the morning's last wave cooling on the rack behind her. The shop is empty. The bell above the door has not rung in an hour.\n\n\"I will bake until they take the ovens,\" she says. Not to anyone. To the room. To the blue door that is no longer quite blue. To the racks her father built, which hold the loaves the way they always have.\n\nShe unties her apron. Folds it. Sets it on the counter beside the letter, which is still in her pocket, still folded, still unread a third time. Outside, the gull is back, working the gutters, waiting for something to fall.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 7,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 1209,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 30.7,
+   "listed": [
+    {
+     "words": "Route",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Oh, you're a beautiful girl",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "in 1987",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "crisis.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "since 2016",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "WFRN",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Come on, girl",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Pepper sits by the gate at the Fenwick animal shelter with her front paws crossed and her ears laid flat against her skull. She is grey, the color of wet concrete, and she has been grey her whole life, which is the only fact about her that anyone at the shelter can confirm with certainty. Her kennel card says she arrived in March, though it does not say where she came from before that. She does not bark when the other dogs bark. She does not press her nose to the chain-link when visitors pass. She sits by the gate, facing the parking lot, and she waits.\n\nThe shelter sits at the end of a gravel drive off Route 9, past the old feed store and the closed gas station, where the pavement gives way to packed dirt and the lot is lined with cars that belong to people who come to look at dogs and leave without one. On a Tuesday in late September, a woman in a windbreaker crouches in front of Pepper's kennel and says, \"Oh, you're a beautiful girl,\" and Pepper lifts her head and lets her tail thump once against the concrete floor. The woman takes a photo with her phone. She walks on to the next row.\n\nBy evening the lot empties. The staff leave in shifts, locking the office, turning off the overhead fluorescents one bank at a time. The shelter settles into its night sounds: the clink of water bowls, the rustle of straw in bedding, the low murmur of dogs settling down. Pepper remains by the gate. She will remain there until someone comes back, or until morning, whichever arrives first.\n\nThe shelter holds more dogs than it was built to hold. The exact number is difficult to pin down, because the intake logs and the kennel count do not agree, and staff members give slightly different figures depending on who is asked and what week is referenced. What is clear is that the ratio is wrong. There are too many dogs for the kennels, which means some dogs share space they were never meant to share, and some sleep on floors, and some are rotated through temporary crates in the back room where the heat runs off the furnace in summer and the cold seeps through the cinder block in winter.\n\nThe shelter was built in 1987 with a capacity that reflected the needs of a smaller town and a time when lost animals were returned within days rather than weeks. The building was never expanded. The budget was never expanded. What grew was the number of animals brought in, which tracks with a pattern seen at shelters across the region: fewer adoptions, more intakes, and a slow, grinding pressure that turns a working shelter into a holding facility.\n\nThe staff do not use the word \"crisis.\" They use the word \"full.\" It is a smaller word, and it carries less weight, but everyone in the building understands what it means. It means Pepper has been sitting by that gate for six months. It means the kennel next to hers, which was built for one medium dog, now holds two small ones. It means the phone rings with calls about stray cats that no one can take.\n\nRuth Calloway has walked the dogs at the Fenwick shelter every evening since 2016. She arrives at five, after her shift at the pharmacy in town, and she leashes them in pairs and takes them down the gravel drive and along the shoulder of Route 9, where the cars pass close and the dogs learn to walk beside the noise of engines. She does not walk them for exercise, or not only for exercise. She walks them so that they are seen.\n\nShe says the dogs know when it is her turn. They press against the kennel doors when they hear her truck in the lot. She picks up leashes and collars and clips them on with practiced hands, and she talks to them the whole time, narrating the walk as though they are children on a field trip. The dogs walk well for her. They walk better than they do for most people, because she gives them the same thing every evening, and dogs, she says, are animals that live on the promise of what comes next.\n\nAdoptions at the shelter have fallen by roughly a third since last year. The shelter's director, who asked not to be named because the numbers are still being reviewed, said the decline tracks with what other small shelters in the county have reported. People call, people ask questions, people drive out to look. They do not adopt.\n\nThe reasons are not mysterious. The cost of living has risen. People are renting more and owning less, and landlords do not always allow animals. The economy has thinned the number of people who can commit to a fifteen-year obligation. And there is, the director said, a psychological component: people look at a dog in a kennel and they see the kennel. They see the concrete floor and the chain-link and the row of other dogs behind it, and they think, not that this dog needs a home, but that something is wrong with the system, and they drive home.\n\nBen Sato hosts a morning radio show on WFRN, a small AM station that broadcasts from a strip-mall office above a dry cleaner. Sato is not an animal person, by his own account. He has never owned a dog. But in early October, he drove past the Fenwick shelter on his way to a dentist appointment and saw a hand-painted sign in the window that read FULL and something else he could not quite read from the road, and the next morning he mentioned it on air.\n\nHe did not plan an adoption drive. He said, offhandedly, that he was going to drive down to the shelter and see if he could help, and by the end of the week, people had called in with offers to foster, to transport, to fundraise, to volunteer. Sato started reading kennel profiles on the air, thirty seconds each, describing the dogs the way he would describe a character in a novel: age, size, temperament, the thing about them that made them particular. He read Pepper's profile on a Wednesday. He said she was grey and quiet and she sat by the gate and waited, and he said he did not know what she was waiting for, but that he thought she deserved to find out.\n\nThe calls that came in after that were not all for Pepper. They were for all of them. The shelter's phone lines jammed. The staff did not answer for two days. When they did, the message was the same: the dogs were spoken for.\n\nPepper went home on Sunday. The woman in the windbreaker came back. She had a leash in her hand and a crate in the back of her car and she crouched down at the gate the same way she had in September, and she said, \"Come on, girl,\" and Pepper stood up and walked through the gate and into the car and did not look back at the shelter at all.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 16,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 944,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 26.6,
+   "listed": [
+    {
+     "words": "just a mutt",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "rescues,",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "We are at capacity and then some",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Every day we take in more than we send out, and the math doesn't work itself out.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "You learn their voices like you learn your neighbors'",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "You know who's anxious, who's bored, who just wants to sniff the same bush for twenty minutes.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "one-woman tugboat convoy.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "People are still bringing us animals",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "They're just not taking them home.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "visibility problem.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "People drive right past us without knowing we exist",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "I don't know why that image stuck with me",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "But it did.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Gate Dogs",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Just go look",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Go look at the parking lot. See who's watching.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Pepper sits by the chain-link gate at the Fenwick animal shelter, her grey muzzle pressed against the wire mesh, watching the parking lot the way a lighthouse keeper watches the sea. She has been doing this since TK, TK said. Her body is long and lean, the kind of dog people used to call \"just a mutt\" before they started calling them \"rescues,\" and she is not, by any objective measure, the most obvious candidate to go home today. The other dogs in her run are younger, smaller, more likely to bounce. Pepper sits. She watches. The parking lot empties.\n\nThe shelter sits on TK, a road that runs past TK and ends at a dead-end turnoff where the asphalt crumbles into gravel. The building is a low cinder-block structure with a blue awning that has faded to the color of a bruise healing. A hand-painted sign over the entrance reads FENWICK ANIMAL SHELTER in letters that were once white and are now the grey of Pepper's own coat.\n\nInside, the kennels run in two rows down a concrete corridor, each one fronted by a sliding metal gate. The barking here is not the sharp, percussive kind you hear in movies. It is a sustained, low hum, like a generator running just below the threshold of hearing, and it is the sound of a place that has too many bodies in too small a space.\n\nPepper is one of them. She has been one of them for TK.\n\nThe Fenwick animal shelter is full. TK dogs are occupying TK kennels, a ratio that TK said has turned the facility from a shelter into something closer to a holding pen. \"We are at capacity and then some,\" TK said. \"Every day we take in more than we send out, and the math doesn't work itself out.\"\n\nThe shelter is a municipal facility, funded through TK and operated by TK, which means it cannot turn animals away. It can only absorb them. TK said the shelter had been operating near its limit for TK, but the numbers have climbed sharply in the past year, and now the overflow spills into TK, where dogs sleep in exercise runs meant for daytime enrichment.\n\nThe problem is not cruelty. It is arithmetic. TK said the shelter has TK staff to manage TK animals, and the ratio has shifted so far that the animals spend more time in their kennels than they do outside them. TK said that is when dogs begin to shut down. They stop watching the parking lot. They stop watching anything.\n\nPepper still watches.\n\nEvery evening, when the paid staff clock out and the corridor quiets to that generator hum, Ruth Calloway arrives with a ring of leashes jangling from her belt loop. Calloway is a volunteer who has been walking the dogs at Fenwick for TK, and she says she knows each one by the sound of its bark. \"You learn their voices like you learn your neighbors',\" she said. \"You know who's anxious, who's bored, who just wants to sniff the same bush for twenty minutes.\"\n\nCalloway takes TK dogs at a time, looping their leashes over her shoulder until she looks, she said, like a \"one-woman tugboat convoy.\" She walks them along TK, a path that runs behind the shelter and past a drainage ditch where the dogs stop to drink from a trickle of water that comes up through the gravel.\n\nAdoptions at Fenwick have fallen by a third since last year, according to TK. The drop is not unique to this shelter, TK said, but it lands harder here because the intake numbers have not dropped alongside it. \"People are still bringing us animals,\" TK said. \"They're just not taking them home.\"\n\nTK said the economic factors are obvious — TK — but there is also what TK called a \"visibility problem.\" The shelter sits off a dead-end road. It is not on a highway. It is not in a strip mall. \"People drive right past us without knowing we exist,\" TK said.\n\nThen Ben Sato went on the air. Sato hosts a morning show on TK, a local radio station with TK listeners, and in TK he mentioned, almost in passing, that he had seen a grey dog at the Fenwick shelter who sat by the gate every day like she was waiting for a bus that would never come. \"I don't know why that image stuck with me,\" Sato said. \"But it did.\"\n\nThe next day, Sato started a segment he called \"Gate Dogs,\" a daily spot where he described one animal at Fenwick in plain language, no pity, no guilt, just a portrait. He did not ask for donations. He asked for drivers. \"Just go look,\" he said. \"Go look at the parking lot. See who's watching.\"\n\nThe effect was not immediate, but it was cumulative. TK said adoptions began to tick upward within TK. The shelter's phone started ringing. People came on their lunch breaks, on their way home from work, on the kind of errand they hadn't planned but couldn't shake.\n\nOn Sunday, a woman walked into the Fenwick shelter and asked to see the grey dog by the gate. Pepper stood up. She walked to the front of the run and put her nose against the woman's hand. The woman knelt down, and Pepper put her whole body against her, leaning like a tree testing the wind.\n\nThe woman signed the papers. She clipped a leash to Pepper's collar, and Pepper walked out through the front door without looking back at the kennels, without looking back at the parking lot she had watched for TK.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 688,
+   "low": 600,
+   "high": 1200,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 21.1,
+   "listed": [
+    {
+     "words": "thousand daily",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "People who ride the bus in Derwent are asking a simple question: why are fares going up? The answer is not written on the fare card, and it is not printed on the schedule posted at the stops along the waterfront. What riders know is what they have been told, that the price of a one-way ticket will change in the new year, and what riders do not know is whether the change will be small enough to absorb or large enough to make them leave the bus behind. The question hangs over the route like the fog that settles over the harbor in winter. It is not a question about money alone. It is a question about what a city owes to the people who depend on it to get to work, to get to a clinic, to get home after dark. The answer, as it turns out, has been in the making for longer than anyone riding the bus would guess.\n\nThe short answer is this: the county's grant to the bus company ends in January. For years, the county has paid a subsidy that keeps fares below what the system actually costs to run. Without that money, the company cannot cover its operating costs at the current price. The grant is not being renewed, and no replacement funding has been announced. The end date is fixed. The consequence is also fixed, in the arithmetic sense: if the money is not there, the fare must rise. There is no third option that anyone has put forward. The question of why the grant is ending, and what happens to the people who ride the system because they have no other way to get around, remains open. But the mechanism is plain. The county stops paying. The company raises the fare. The rider pays the difference.\n\nWhat is known is narrower than what people assume. The fare will rise, but the exact amount has not been announced. Riders do not yet know what they will be paying in February. The company has confirmed that a change is coming but has not published a new fare schedule. What is known about the grant is more concrete. The county has been paying $6 million a year into the system. That is the figure that appears in budget documents, the number that has kept the fare card at its current price for as long as the subsidy has existed. The system carries about 18,000 riders a day. That is not a small operation. Eighteen thousand people, each one making a decision every morning about whether the bus is the way to get where they need to go. A $6 million grant spread across eighteen thousand daily riders is not a large per-person subsidy, but it is enough to hold the line. Remove it, and the line moves. How far it moves is the number no one will say out loud yet. The company has not said what it will charge. The county has not said what it will do about the gap. The riders are waiting for a number, and the number is the only thing that will tell them whether the bus is still theirs.\n\nWhat is not known is whether routes will be cut. The company has not said whether the system will shrink. A fare increase might be enough to close the gap, or it might not. If it is not, the routes that run at the edges of the system, the ones that carry the fewest riders, are the ones in danger. No one has confirmed that this will happen. No one has confirmed that it will not. The silence is its own kind of answer, and it is the one that makes riders nervous.\n\nOn 14 January, there will be a public meeting. The company and county officials are expected to attend. Riders will be able to ask their questions in a room with chairs and a microphone and the particular quiet that falls over a crowd when someone stands up to speak. That is the next thing that will happen. Everything before it is waiting.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 727,
+   "low": 600,
+   "high": 1200,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 22.4,
+   "listed": [],
+   "text": "Bus fares in Derwent are going up. The question residents have been asking since the announcement broke is why. The answer is not a single decision made in isolation but the result of a funding arrangement that is about to expire. The Derwent County grant that has subsidized the local bus company's operations ends in January, and the company has said it cannot continue at current fare levels without that money. The increase will affect roughly 18,000 daily riders, many of whom depend on the service as their only means of transportation. The county has not yet said whether it will seek a replacement source of funding. The bus company has not said whether the fare increase is the only option it considered. What is clear is that the change is coming, and the mechanism behind it is straightforward: a grant that kept fares artificially low is ending, and the gap will be filled by the riders themselves.\n\nThe short answer is this: the county's grant to the bus company ends in January. For TK years, Derwent County has provided $6 million a year to the company that operates the city's bus network. That money allowed the company to keep fares below what the service would otherwise cost to run. When the grant expires, the company has said it will need to recover the shortfall through higher fares. The county has not announced a plan to renew the grant or replace it with another funding stream. The bus company has not said whether it has requested a renewal or whether the grant's expiration was the result of a budget decision by the county or a failure to reach agreement between the two parties. What is known is that the grant is ending and that the company has publicly stated it will raise fares as a result. The timeline is set: the current subsidy stops in January, and the new fare schedule takes effect TK.\n\nHere is what is known. The fare will rise from TK to TK, according to TK. The current grant from Derwent County to the bus company is $6 million a year. That figure has been confirmed by TK. The company serves approximately 18,000 riders a day, a number provided by TK. The grant has been in place since TK, according to TK. The bus company has not said whether the $6 million covered the entire gap between operating costs and fare revenue or only a portion of it. The company's total annual operating costs are TK. The current fare structure is TK. The proposed new fare structure is TK. The county's budget for the current fiscal year allocated $6 million to the grant, per TK. The county's proposed budget for next fiscal year does not include that allocation, according to TK. The bus company's contract with the county is set to expire in TK, per TK. The company operates TK routes across the city, according to TK. The service area covers TK. The company has TK buses in its fleet, per TK. The average cost per ride under the current fare is TK, according to TK. The company has said the new fares will take effect in January, per TK. The county has not issued a statement on whether it considers the grant renewal a priority, according to TK.\n\nWhat is not known is whether routes will be cut. The bus company has not said whether the fare increase will be the only response to the loss of the grant or whether service reductions will also be considered. The company has not released a list of routes that might be affected. The county has not said whether any reduction in service would be tied to the grant's expiration or to other factors. Riders in TK have raised concerns about whether TK routes would be eliminated, according to TK. The company has not addressed those concerns directly.\n\nA public meeting is scheduled for 14 January, according to TK. The meeting will be held at TK, per TK. The bus company and county officials are expected to attend, according to TK. Residents can submit questions in advance to TK. The meeting will be the first opportunity for riders to hear directly from both the county and the company about what the grant's expiration means for the network. The room at TK holds approximately TK people.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 554,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 17.4,
+   "listed": [],
+   "text": "Lowmoor has a new flood map, and homeowners are asking what it means for them. The Environment Agency has published a revised flood risk map covering the town, and the changes are not minor. Streets that have never appeared inside a flood zone now sit within one. Properties that were once considered at low risk are now marked as being at high risk of flooding from rivers and the sea. For residents who bought homes years ago on the understanding that they were outside any danger zone, the new map raises a question that is hard to answer without more information: what happens now?\n\nThe short answer is that more homes in Lowmoor are now in the high-risk zone than before. The exact number has not been released, but the boundary of the high-risk area has shifted noticeably, pushing inland from the coast and along several stretches of the river that runs through the town center. The Environment Agency has said the revised map reflects updated modeling and does not represent a change in the likelihood of flooding in any given year. It is a change in how risk is represented, not a change in the water itself. Still, for people who own property inside the new boundary, the distinction matters. Insurance premiums are set by risk classification. Mortgage terms are set by risk classification. A home that moves from the low-risk zone to the high-risk zone can change in value overnight, not because the water has moved, but because the line on the map has.\n\nThe map was published by the Environment Agency as part of a routine review of flood risk across the region. The agency has said the revision is based on rainfall data collected since 1990, along with updated river flow measurements and tidal modeling. The data set is larger than the one used in the previous map, which was drawn from a shorter period of record. The agency has stated that the additional decades of data reveal patterns of heavy rainfall that the earlier map did not capture, particularly along the river corridor and in the low-lying areas near the estuary. The map is a planning tool. It is used by local authorities when deciding where new housing can be built, and it is used by insurers and mortgage lenders when assessing risk. It is not a prediction of where floodwater will go in any single event. It is a statement of probability over time. The Environment Agency has said it will keep the map under review and will issue further revisions as data continues to accumulate. Local councilors have raised questions about the consultation process, noting that some residents only learned of the change when they saw the updated map online. The agency has said a public consultation period preceded the publication.\n\nWhat is not known is how insurers will respond. Several major insurers have not yet confirmed whether they will use the new map to adjust premiums in Lowmoor. Some have said they rely on their own risk models. Others have said they use the Environment Agency map as a baseline but apply additional factors. No insurer has yet issued a statement specific to Lowmoor.\n\nHomeowners who believe their property has been incorrectly classified can appeal to the Environment Agency. The deadline for appeals is 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 6,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 793,
+   "low": 600,
+   "high": 1200,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 20.7,
+   "listed": [
+    {
+     "words": "reflects updated modelling inputs.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "more granular",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "better calibrated to local conditions.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "two hundred meters",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Association of British Insurers",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "hundreds of pounds",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Lowmoor has a new flood map, and the question on every homeowner's mind is simple: what does it mean for me? The Environment Agency has published an updated flood risk map for the town, one that redraws the boundaries of where flooding is considered likely to occur. The map is not a forecast of a single event. It is a planning document, the kind local authorities use to decide where houses can be built and what insurance will cost. But for residents of Lowmoor, a town already scarred by the pier sale and the questions that followed, the map arrives at a moment when trust in official assessments is already thin. The document itself is public. What it says in plain terms is that the area considered at high risk has grown. How much it has grown, and what that growth means for individual properties, is the question that TK has not yet answered in full.\n\nThe short answer is that the new map puts more homes in the high-risk zone than the previous version did. The exact number of additional properties now classified as being at significant risk is TK, pending a full comparison between the old and new maps that the Environment Agency has not yet completed. What can be said is that the boundary line has moved inland from the river, extending further into neighborhoods that were previously classified as moderate risk. This matters because the high-risk label is not merely a line on paper. It triggers a cascade of consequences. Planning permission becomes harder to obtain. Mortgage lenders may require additional flood insurance. Property values in the affected zone tend to fall, though the degree varies by street and by the buyer's willingness to accept risk. The Environment Agency has stated that the map reflects the best available data. Residents in the newly included areas have said the agency did not consult them before the map went live. TK has not confirmed whether a consultation period was held or bypassed. The agency's published statement notes only that the map \"reflects updated modelling inputs.\"\n\nWhat is known about the map's origins is limited but specific. The document was published by the Environment Agency on TK. It is based on rainfall data collected since 1990, a period that encompasses both the driest and wettest years on record in the region. The agency's methodology statement, appended to the map, describes the model as combining historical rainfall totals with topographic survey data and river flow measurements taken at TK gauge points along the watercourse that runs through Lowmoor. The model does not account for the pier, which was sold in a transaction that TK has not yet been able to confirm in full. It does not account for the audit that TK has identified but whose findings have not been made public. These omissions are not errors in the traditional sense; the model is designed to assess natural flood risk, not the consequences of land sales or financial irregularities. Still, their absence from the picture matters for a town trying to understand its vulnerability. The previous map, published in TK, drew its boundaries based on a shorter dataset and a coarser topographic model. The agency has said the new version is \"more granular\" and \"better calibrated to local conditions.\" Residents who have compared the two maps side by side report that the differences are not subtle. On certain streets, the high-risk line has shifted by as much as two hundred meters, enough to reclassify an entire row of houses in a single step.\n\nWhat is not known is how insurers will respond. The Association of British Insurers has not issued a statement on the Lowmoor map specifically. Individual insurers have declined to comment on whether they will adjust premiums for properties newly placed in the high-risk zone. The question is not academic. For households in the affected area, the difference between a standard policy and a flood-inclusive policy can run to hundreds of pounds per year, and some insurers may withdraw coverage entirely from zones they deem too risky. The Environment Agency's map is not, technically, a document that insurers are required to follow. But in practice, it functions as a reference point that shapes underwriting decisions across the market.\n\nHomeowners who believe the map misclassifies their property can appeal the designation until 30 June. The appeal process requires submitting evidence that the property sits outside the floodplain as modeled—drainage surveys, historical records, or independent topographic assessments all qualify. TK has not confirmed how many appeals have been filed so far. A neighbor on the eastern boundary of the new zone stood at her gate last week, map folded in her hand, pointing at the line that now cuts through her back garden.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 590,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 16.6,
+   "listed": [],
+   "text": "The city council has put Beacon Park up for sale. The parcel, a stretch of grass and old oaks that has sat at the edge of the neighborhood for over forty years, is now listed among properties the city intends to divest by year's end. Developers have already expressed interest. The proposal arrived without public notice, slipped into a budget reconciliation package in February, and will reach the council floor for a final vote in May. If it passes, the park will be bulldozed and replaced with mixed-use condominiums.\n\nBeacon Park should stay public. This is not a question of sentimentality or a nostalgic attachment to a patch of grass. The park is one of the few remaining open spaces in a neighborhood that has lost nearly every other gathering ground to commercial development over the past decade. Selling it would not solve the city's financial problems. It would remove a resource that residents already depend on and transfer its value permanently to a private buyer.\n\nThe first reason to keep Beacon Park open is that people are already using it, and the city's own data supports this. A survey conducted by the parks department, still pending release, found that residents visit the park regularly throughout the week, with foot traffic heaviest on weekends and after school hours. The exact figures have not yet been published, but a spokesperson confirmed the survey exists and that its findings show consistent use across age groups. This matters because the case for selling rests on the premise that the park is underused, a claim the city's own research appears to contradict. Once those numbers are public, the argument that this land is better suited to condos than to children and dog walkers should collapse under its own weight.\n\nThe second reason is financial. The sale is projected to raise $8 million for the city's general fund. That number sounds substantial until you place it alongside the city's actual obligations. The roads in this district alone require an estimated $8 million in repairs every single year. The sale would cover one year of pothole patching and nothing more. The park, by contrast, generates value every year it remains open—value that does not appear on a balance sheet but shapes the lives of everyone within walking distance. Trading a permanent public asset for a single year of maintenance is not fiscal responsibility. It is a short-term fix dressed up as one.\n\nSupporters of the sale argue that the money is needed now, that the city cannot afford to hold onto underperforming assets while infrastructure crumbles. They are right that the city faces real shortfalls. But $8 million from a land sale is a one-off. Once the park is gone, the city cannot sell it again next year, or the year after. The revenue arrives once and then stops. Meanwhile, the costs the city faces are recurring and growing. A single injection of cash does not address a structural deficit. It postpones the same decision, with fewer options and one fewer public space, until the next budget cycle forces the question again.\n\nThe council votes on 20 May. If you live near Beacon Park, or if you have ever sat on one of its benches and watched the neighborhood move through its afternoon, that vote belongs to you as much as it belongs to the eight people who will cast it. Write to your councillor. Tell them what the park means. The letter will take three minutes. The park will take a lot longer to lose.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 3,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 646,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 20.7,
+   "listed": [
+    {
+     "words": "eleven years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "twelve months",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "thousands every",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The city council plans to sell Beacon Park to a private developer. I have walked its gravel paths every morning for eleven years. I have watched my daughter learn to ride a bike on its lawn, and I have buried a time capsule beneath its oldest oak. Now a group of councillors says the land is worth more as a parking lot and a row of luxury condos than as a place where people can sit, breathe, and exist without a transaction. I think they are wrong, and I think the math proves it.\n\nBeacon Park should remain public land, in perpetuity, with no conditions, no carve-outs, no sunset clauses. A city that sells its parks is a city that has decided its residents are consumers first and neighbors second. I do not say this from sentimentality alone. I say it because the evidence shows that public green space is not a luxury we can afford to trade away when a spreadsheet looks thin. It is infrastructure. It is as essential as a road or a water main, and we do not sell those to cover a budget gap.\n\nThe first reason is usage. Beacon Park is not some empty lot no one visits. According to a city survey conducted in TK, approximately TK residents use the park each week. That number alone should end the conversation. When a piece of public infrastructure serves that many people on a recurring basis, it has already justified its existence many times over. We do not tear up a highway because a developer offers a lump sum. We do not condemn a school because a private buyer writes a check. Yet we are being asked to treat a park as though its value is only what a developer will pay for the dirt beneath it. The survey tells us the truth: this land is already doing the work we built it to do.\n\nThe second reason is the money itself, and what it actually buys. The sale of Beacon Park would raise approximately $8 million. That sounds like a lot until you look at the city's capital budget. One year of road repairs in this city costs more than $8 million. The entire sum the developer offers is less than what we will spend patching potholes over the next twelve months. So we are being asked to permanently erase a public asset — a place that serves thousands every single week — in exchange for less than a single year of routine maintenance on our roads. That is not a smart deal. That is a fire sale, and we are the ones losing the house.\n\nThe other side says the city is broke. They say the money is needed now, that schools are underfunded, that the transit system is crumbling, and that a one-time windfall from a land sale is exactly the kind of short-term fix that keeps the lights on. I hear them. I do not dismiss their concerns. But a one-off payment is not a revenue stream. It is a single injection that disappears the moment it is spent, and then the hole is back, deeper than before, because now there is one fewer asset the city owns to weather the next crisis. You cannot fund a permanent obligation with a one-time sale. That is not fiscal responsibility. That is mortgaging the future to avoid a conversation with taxpayers today.\n\nCouncillors vote on 20 May. I will be in the gallery. I will be one of many. If you have sat on a bench in Beacon Park, if your children have run across its grass, if you have ever needed a place to think without a bill waiting at the end of it — write to them. Tell them what the park is. Tell them what it is worth. Then watch what they do with the answer.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 4,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 659,
+   "low": 650,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 25.0,
+   "listed": [
+    {
+     "words": "Copenhagen",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Amsterdam",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "London",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Scottish Borders",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Picture a Saturday morning in Stanmore. The high street is jammed, not with shoppers browsing the windows of independent shops, but with a grinding river of engines, exhaust fumes curling up between the lampposts, parents clutching children's hands as they dodge between parked cars and reversing vans. Now imagine that same street, just one day a week, emptied of all that. No idling traffic. No horns. No children pressed flat against shopfronts while a delivery truck forces them onto the curb. Stanmore's council is considering exactly that: a car ban on the high street every Saturday. It sounds radical. It sounds like something that happens in Copenhagen or Amsterdam, not in a market town on the edge of London. But the proposal is on the table, and it deserves more than a shrug.\n\nThis is a good idea, and it should not wait for another year of committee meetings and feasibility studies. The council should approve the ban and start it this summer. Not a pilot scheme in some outlying village, not a trial run in September when the weather turns and nobody comes out anyway. This summer, when the families are already walking the street with prams and ice cream cones, when the market traders are already shouting over the noise of engines. Give it a full season. Let people see what the street looks like when it belongs to them again.\n\nThe fear that drives opposition is simple: without cars, customers will not come. The evidence from elsewhere suggests the opposite. Kelso, a town in the Scottish Borders, closed its high street to traffic on Saturdays several years ago. Traders braced for the worst. What happened instead was that footfall rose. People who had previously driven past, who had found the congestion too much bother, started walking in from the edges of town. They lingered longer. They browsed. The shops that had predicted ruin found themselves busier than before, and the traders who had been loudest in their opposition quietly stopped complaining. The data is not yet published in full, but the pattern is clear enough to warrant trying here.\n\nBeyond the commercial argument, there is the matter of what people are breathing. The high street in Stanmore sits at a junction where exhaust fumes pool between the buildings with nowhere to go. On certain days, the street breaches the legal limit for nitrogen dioxide, and those days are not as rare as anyone in a position of authority would like to admit. The exact number of exceedances over the year is not yet public, but the monitoring is ongoing and the direction of travel is unmistakable. Children walk to school along this street. Elderly residents sit on benches outside the café and inhale. The ban would not solve the problem entirely, but it would clear the air for a full day every week, and that is not nothing.\n\nShop owners will say they cannot survive without passing trade, without the impulse stop of a driver who spots a sale through the windshield. That fear is understandable. But Kelso's traders said the same thing, and Kelso's traders were wrong. The customers who arrive on foot spend more, stay longer, and return more often than the ones who drive through. The fear of losing trade is real, but the evidence says the trade is already there, waiting behind the wall of traffic.\n\nOne summer. That is all this asks. Close the street on Saturdays from June through September, put some planters and benches where the parking bays are, let the market traders spill onto the pavement, let the children run where the cars used to be. At the end of the season, count the footfall, measure the air, ask the traders what happened. If it fails, reopen the street and no harm is done. But if it works, Stanmore will have given its residents something they did not know they were missing: a street that belongs to them.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 4,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 603,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 20.0,
+   "listed": [
+    {
+     "words": "forty-three cars",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Scottish Borders",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Kelso Chamber of Commerce",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "the best decision this town made in a generation.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "I stood on Stanmore's high street last Saturday and counted forty-three cars in the space of a bus stop. Forty-three. Between the bakery and the newsagent, where a child might once have skipped along the kerb, there is now a river of bumpers and exhaust fumes and the particular smell of a town that has forgotten what it is for. The council is now considering banning cars from the high street on Saturdays. I know what some of you are thinking. You are thinking about your mother-in-law's hip. You are thinking about the man who delivers your coal. You are thinking about every small reason you have ever had to drive past the bakery instead of walking to it. I understand. I have had those thoughts myself, standing in exactly that river of exhaust, holding a bag of bread and trying not to breathe. But I have been thinking about it for a while now, and I am done being reasonable about this.\n\nThe ban is a good idea, and it should start this summer. Not next year. Not after a feasibility study or a public consultation that runs the length of a parliamentary session. This summer, when the weather is kind and the shops need footfall and the children are out of school and there is nothing to lose by trying. Every month we delay is another month the high street looks like a car park that occasionally allows pedestrians to cross.\n\nThe first reason is simple: it works. Kelso, a market town in the Scottish Borders not so different in size from Stanmore, introduced a Saturday pedestrian zone three years ago. The town council reported that footfall in the high street rose by TK percent within the first six months. The Kelso Chamber of Commerce, which had initially opposed the scheme, issued a statement last spring calling it \"the best decision this town made in a generation.\" The shops that had feared losing trade found that people who walked stayed longer and spent more than people who drove, parked and rushed. The numbers, when they arrived, were not ambiguous.\n\nThe second reason is harder to argue with, because it is written in the air itself. Stanmore's high street currently breaches the legal limit for nitrogen dioxide on TK days per year, according to the borough's own air quality monitoring station, which sits at the junction by the post office. That is not a rounding error. That is a street where, on those days, the air is technically illegal to breathe at street level. Children with asthma live two streets away. The council has a legal obligation to act on that data, and a Saturday ban is the cheapest, fastest intervention available. The monitoring data is public. Anyone can look it up. I have.\n\nI hear the shop owners. I have spoken to several of them. They are afraid, and their fear is rational, because they have been burned before by well-meaning schemes that arrived fully formed and left just as quickly. But Kelso's shops did not merely survive the change. They thrived. The town council's own figures show retail turnover on Saturday in the zone rose by TK percent over the first two years. Fear is not evidence.\n\nTry it for a summer. Put up the signs in June. Take them down in September if it does not work. But do not spend another year arguing about a Saturday when you could be standing on that high street, breathing, watching a child run the length of it without looking both ways. I am going back next Saturday. I intend to walk.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 4,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 433,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 13.1,
+   "listed": [
+    {
+     "words": "City Hall",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "22,000",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Court Street",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Mill Creek",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Harlow Bay council voted 6-3 on Monday to close the Elm Street library, ending more than five decades of service to the neighborhood around the pier. The decision came after a brief public comment period that drew no speakers and less than ten minutes of debate, during which no council member moved to table the measure or request further review. The vote took place in the second-floor chambers at City Hall, where a small group of residents sat in the back row and left before the gavel fell. The closure will not take effect immediately, and staff will remain on the payroll through the end of the fiscal quarter, but the building's future as a public library is now, for all practical purposes, settled.\n\nThe Elm Street closure will be the third library shutdown in the county in recent years, though council members did not reference the earlier closings during Monday's session and no one at the meeting quantified the savings the measure is expected to produce. The vote drew its six yeses from a council that has been openly divided on spending priorities since the fall, with the three dissenting members arguing that the library's operating costs were too small to justify the disruption. No alternative site or satellite service was offered in the motion as written. The measure passed without amendment and without a motion to revisit.\n\nRosa Lindqvist, who has managed the Elm Street branch for six years, said she learned of the council's decision the same way the public did. \"We found out from a press release,\" she said. Staff members gathered in the staff room after reading it and sat in silence for several minutes before anyone spoke. Lindqvist said no one from the council's office had contacted the library ahead of the vote and that she had not been asked to present data or attend the meeting.\n\nThe Elm Street branch recorded 41,000 visits last year, according to county library records. Fourteen staff members work at the building, which houses a children's room, a small meeting space and roughly 22,000 volumes. The closure takes effect on 30 June, after which the building will be locked and its contents transferred to the main branch on Court Street.\n\nThe library opened in 1968 as part of a countywide expansion that also brought branches to Mill Creek and the north side. The closure comes as Harlow Bay faces a budget gap of $9 million, a shortfall that has driven cuts across multiple departments this fiscal year, including reduced hours at the recreation center and a hiring freeze in public works.",
+   "piece": 1,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 478,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 14.3,
+   "listed": [
+    {
+     "words": "City Hall",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "50 years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Harlow Bay council voted 6-3 on Monday to close the Elm Street library, a decision that will end more than five decades of service to the neighborhood's residents. The vote came during a regularly scheduled council session at City Hall, where several library patrons had gathered to speak against the closure. Council members who supported the measure cited ongoing budget pressures, while those who opposed it argued the library remained a vital community resource. The motion to close was introduced by TK, who stated that TK. The library's manager, Rosa Lindqvist, told reporters after the vote that staff had learned of the decision from a press release issued by the council. The Elm Street branch will close at the end of June, leaving residents to travel to the nearest remaining library in TK.\n\nThe Elm Street closure will be the third library closure in the county in TK, according to TK. The move is expected to save the city TK a year, though the council did not release a specific figure during Monday's session. The savings would help address a broader budget shortfall that has forced cuts across multiple city services this fiscal year. Council members who voted against the closure argued that the library's cost per visit was among the lowest of any city service and that closing the branch would shift costs to residents who would need to travel farther. The county library system, which oversees the Elm Street branch, declined to comment on the closure TK. The council's budget committee is scheduled to review the final savings figure at its next meeting.\n\nRosa Lindqvist, the library's manager, said staff learned of the closure the same way as the public. \"We found out from a press release,\" Lindqvist told reporters outside the library on Monday evening. She said the library had not been consulted during the decision-making process and that staff had received no advance warning. Lindqvist said she had worked at the Elm Street branch for TK years and described the library as a gathering place for families, students and older residents who relied on its services daily. She declined to say whether she would seek another position within the county library system.\n\nThe Elm Street library recorded 41,000 visits last year, according to city records. The branch employs 14 staff members, whose futures remain uncertain. The library will close on 30 June, leaving staff approximately TK weeks to complete the wind-down of operations. The city has not announced whether the building will be repurposed or sold.\n\nThe Elm Street library opened in 1968 and has served the neighborhood for more than 50 years. The closure comes as the council works to close a $9 million budget gap for the current fiscal year. Lindqvist stood in the library's front lobby on Monday evening, watching the last patrons leave before locking the doors for the night.",
+   "piece": 1,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 407,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 15.1,
+   "listed": [],
+   "text": "A fire broke out at the Corran Mill warehouse on Saturday night, gutting a section of the building and sending thick smoke across the surrounding neighborhood. Fire crews responded to the scene within minutes, but by the time they arrived, flames had already taken hold of stored materials inside the structure. The blaze was confined to the warehouse and did not spread to adjacent properties. No one was hurt in the incident. The cause of the fire remains under investigation, and the site was cordoned off by police as smoke continued to rise from the building well into Sunday morning.\n\nIt is the second fire at the site this year. The Corran Mill warehouse is owned by Brightfold Ltd, a company that has faced questions from local residents about safety standards at the property. The first fire, earlier this year, caused limited damage and was ruled out as suspicious. This latest incident has raised concerns among those who live and work near the site about whether adequate precautions are being taken.\n\nFire chief Dana Okafor, who oversaw the response, said the building's safety systems had not functioned as they should have. \"The sprinklers had been switched off,\" Okafor said. The statement raised immediate questions about who was responsible for the state of the building's fire suppression systems and whether they had been deliberately disabled or simply neglected. Okafor declined to comment further, saying the investigation was ongoing.\n\nFirefighters worked through the night to bring the blaze under control. The fire was declared out by 4 a.m. on Sunday, after crews had spent several hours dousing the remaining hotspots inside the structure. The damage to the warehouse and its contents has been estimated at £800,000. Investigators remained at the site on Sunday to examine the point of origin and to determine how the fire started. The building's interior was described as heavily damaged, with the roof partially collapsed in the area where the fire began. Brightfold Ltd has not issued a public statement about the incident. Local council members have called for an urgent review of safety compliance at the property.\n\nThe warehouse's last scheduled inspection was due in March. No inspection record has been confirmed for that date. As investigators continued their work at the site on Sunday, the question of whether the building had been properly maintained and inspected hung over the scene like the smoke that had not yet cleared from the building's upper floors.",
+   "piece": 2,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 540,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 21.4,
+   "listed": [
+    {
+     "words": "cooperating fully",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "A fire broke out at the Corran Mill warehouse on Saturday night, TK said. No one was hurt, TK said.\n\nThe blaze was reported at TK on Saturday evening, TK said. Fire crews were dispatched to the site, TK said.\n\nThe warehouse, located at TK, was heavily damaged, TK said. The cause of the fire has not been determined, TK said.\n\nNeighbors in the area reported seeing flames and thick smoke rising from the building, TK said. The fire service urged residents to keep windows closed and avoid the immediate area, TK said.\n\nThe extent of the damage to stored goods and the structure itself was not immediately clear, TK said. An investigation into the cause is underway, TK said.\n\nThe Saturday blaze is the second fire at the Corran Mill site this year, TK said.\n\nThe property is owned by Brightfold Ltd., TK said. TK did not respond to a request for comment about the earlier fire or the Saturday incident.\n\nThe first fire at the site occurred in TK, TK said. Details of that incident were not immediately available, TK said.\n\nBrightfold Ltd. acquired the Corran Mill property in TK, TK said. The company has not publicly commented on the two fires.\n\nFire chief Dana Okafor said the sprinklers at the warehouse had been switched off.\n\n\"The sprinklers had been switched off,\" Okafor said.\n\nOkafor said the condition of the sprinkler system was a factor in the spread of the fire, TK said. Okafor did not say who was responsible for the sprinklers being off, TK said.\n\nOkafor said the fire service would work with investigators to determine how the sprinklers came to be deactivated, TK said.\n\nTK firefighters and TK engines responded to the scene, TK said.\n\nThe fire was brought under control by 4 a.m., TK said. Crews remained on site for several hours after the flames were extinguished to ensure no hot spots remained, TK said.\n\nDamage to the warehouse and its contents has been estimated at £800,000, TK said. The figure is preliminary and may change as assessors complete their work, TK said.\n\nThe building was structurally compromised by the fire, TK said. Access to the interior was restricted in the hours following the blaze, TK said.\n\nTK, a spokesperson for Brightfold Ltd., said in a statement that the company was \"cooperating fully\" with investigators, TK said. The company declined to provide further details about the condition of the sprinkler system or the cause of the first fire this year, TK said.\n\nLocal residents said the smell of smoke lingered in the neighborhood well into Sunday, TK said. TK, a resident who lives near the warehouse, said the sound of sirens woke the household around TK, TK said.\n\nAn inspection of the warehouse was due in March, TK said.\n\nThe inspection was scheduled by TK, TK said. It was unclear whether that inspection had taken place before Saturday's fire, TK said.\n\nFire investigators arrived at the site on Sunday morning, TK said. A team in white protective suits walked the perimeter of the charred building, examining the walls and the roofline, TK said.\n\nThe building's front windows were blown out, and black smoke stained the brick facade above the loading bay doors, TK said.",
+   "piece": 2,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 486,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 16.4,
+   "listed": [
+    {
+     "words": "But we have a professional obligation to our members, and we also have a professional obligation to the students, who deserve teachers who are paid fairly and who can afford to stay in the profession.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Teachers at Northgate Academy walked out on picket lines on Thursday morning, the first industrial action in the school's history, after negotiations over pay reached an impasse. Members of the teaching staff gathered at the main entrance shortly before eight o'clock, holding hand-lettered signs and chanting slogans as parents dropped their children off at an alternative site arranged by the local authority. The school itself was shuttered for the day, with no classes scheduled and no staff on site beyond a skeleton maintenance crew.\n\nThe walkout follows a ballot of the school's seventy teaching staff, in which a clear majority voted in favor of strike action. It marks the first time in the academy's existence that its teachers have withdrawn their labor, a development that had not been anticipated by the school's governing body until very recently. The vote itself had been conducted over the previous fortnight, with the result only confirmed in the days before the action took effect, leaving parents and pupils little time to prepare for the disruption. The union representing the teachers said the ballot reflected widespread frustration with what it called a stalled bargaining process.\n\nMei Tanaka, the union representative who coordinated the ballot, told reporters gathered at the picket line that the decision had not been taken lightly. \"Nobody wants to stand outside in the rain,\" she said, gesturing to the grey sky above the school gates. \"But we have a professional obligation to our members, and we also have a professional obligation to the students, who deserve teachers who are paid fairly and who can afford to stay in the profession.\" She added that the union remained open to returning to the negotiating table if the school's management brought a meaningful offer forward.\n\nAt the center of the dispute is a pay offer of two percent, which the union has described as insufficient given the cost of living and the demands placed on teaching staff in recent years. The union had asked for six percent, a gap that both sides have acknowledged is significant. With the school closed, approximately 1,100 pupils were sent home or directed to supervised alternative provision arranged by the local authority in the days leading up to the walkout. The council said it had made arrangements to minimize disruption but could not guarantee full childcare for every affected family.\n\nThe head teacher, Graham Pell, has declined to comment publicly on the strike, though sources close to the school indicated he was working with the governing body to assess the impact on the academic calendar. Talks between the union and school management broke down on 3 October, after which the union moved to ballot its members. Pell has led Northgate Academy since its founding and is understood to be sympathetic to the teachers' position, but has said in private that the school's budget leaves little room for a substantial pay increase without cuts to other areas.",
+   "piece": 3,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 4,
+   "changed": 1,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 369,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 18.4,
+   "listed": [
+    {
+     "words": "We need to be clear about what this is",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Nobody wants to stand outside in the rain. Nobody wants to be here instead of in their classrooms.",
+     "kind": "quote",
+     "how": "changed",
+     "theirs": "Nobody wants to stand outside in the rain."
+    },
+    {
+     "words": "We tried to talk",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "We tried to negotiate in good faith. The offer on the table was not one we could accept on behalf of our members.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Teachers at Northgate Academy walked out of their jobs on Thursday over a pay dispute. The walkout, which began at the start of the school day, shut the school's doors to students and left classrooms empty. The action follows a breakdown in negotiations between staff and the school's administration over wages. TK, according to TK. The school has not yet said when classes might resume.\n\nThe walkout marked TK whether it was the first strike at the school in its history. Of 70 teachers at Northgate Academy, TK had voted in favor of the action. The vote, held TK, gave the union a mandate to withdraw labor. School administrators had been TK in the days before the walkout. Parents began receiving notices from the school on Thursday morning telling them to collect their children. TK, according to TK. The dispute centers on a pay offer the union called inadequate.\n\n\"We need to be clear about what this is,\" union representative Mei Tanaka said. \"Nobody wants to stand outside in the rain. Nobody wants to be here instead of in their classrooms.\" Tanaka said teachers had exhausted other options before calling the walkout. \"We tried to talk,\" Tanaka said. \"We tried to negotiate in good faith. The offer on the table was not one we could accept on behalf of our members.\" Tanaka declined to say how long the walkout might last.\n\nThe school's administration had offered a 2 percent pay increase to teachers, a figure the union rejected. The union had asked for a 6 percent raise, citing rising living costs and TK. The school serves 1,100 pupils, all of whom were sent home on Thursday. TK, according to TK. The gap between the two sides' positions remained the central point of contention as of Thursday afternoon. TK, according to TK. No date had been set for further talks between the union and the school's leadership.\n\nNorthgate Academy is led by head teacher Graham Pell. Pell and union representatives held talks on pay that ultimately broke down on 3 October, according to TK. TK, according to TK. The school has operated TK, and TK. Pell had not made a public statement as of Thursday evening. TK, according to TK.",
+   "piece": 3,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 604,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 17.5,
+   "listed": [
+    {
+     "words": "serious but not beyond repair",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Ostrava Road bridge reopened to traffic on Monday after eighteen months of repairs that closed one of the region's busiest crossings. The structure had been shut to all vehicles since early spring of last year, when inspectors found significant deterioration in the deck and support beams. On the morning of the reopening, a steady line of cars and trucks moved across the bridge for the first time since the closure, and residents who had spent a year and a half on detour routes expressed relief at the return of a direct crossing. The bridge, which spans a river bend on the city's eastern edge, connects two of the area's most populated neighborhoods and serves as a primary route for commuters heading toward the industrial corridor to the south.\n\nThe final cost of the repair project has not yet been confirmed by city officials, who say a full accounting is still under review. What is known is that the project exceeded its original budget, though the amount of the overage has not been released. A city spokesperson declined to provide a figure, saying only that the total would be made public once all contractor invoices and change orders were reconciled. The uncertainty over the final number has drawn some criticism from local officials who say residents deserve a clear accounting before the bridge is fully handed back to public use. The city has indicated that a detailed cost report will be published in the coming weeks, and that an independent review of the project's finances is underway.\n\nLuis Romero, the lead engineer on the project, said the bridge is now structurally sound and ready for full use. \"It will carry heavy trucks again,\" Romero said, noting that weight restrictions that had applied to the crossing before the closure will no longer be in place. Romero said the repairs included a complete replacement of the deck surface, reinforcement of the steel girders, and work on the expansion joints that had allowed water to seep into the support structure over time. He described the condition he found at the start of the project as \"serious but not beyond repair,\" and said the work had been completed on the revised schedule after delays early in the construction.\n\nBefore the closure, about 30,000 vehicles crossed the Ostrava Road bridge each day, making it one of the highest-volume crossings in the city. The traffic included a mix of commuter cars, delivery trucks and public transit buses, and its removal from the road network had pushed congestion onto several nearby routes that were not designed for the added load. The bridge originally opened on 2 September, and city records show it had served the community for several decades before the closure. During the eighteen-month shutdown, the city operated a temporary ferry service and added extra bus routes to help residents cross the river, but both were described as stopgap measures. With the reopening, those interim services are being phased out.\n\nThe toll to cross the bridge will remain at $2, unchanged from the rate in place before the closure. City officials said the toll revenue is directed toward ongoing maintenance of the crossing and will help offset the cost of the repair work over time. Drivers who used the bridge before the closure will notice no change in how the toll is collected, though the electronic readers were replaced during the repairs and are now faster. The city has not announced any plans to raise the toll in the near future, and officials said the $2 rate would remain in place at least through the end of the fiscal year.",
+   "piece": 4,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 375,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 15.4,
+   "listed": [],
+   "text": "The Ostrava Road bridge reopened to traffic on 2 September after 18 months of repairs, according to TK.\n\nThe bridge, which spans TK, had been closed since TK. Municipal officials said the structure was deemed unsafe for vehicular traffic following an inspection in TK.\n\nTK said the reopening was completed on schedule, though the project's final cost remained TK as of press time.\n\nThe bridge had carried approximately 30,000 vehicles a day before its closure, according to TK. Residents of the surrounding neighborhoods had relied on detour routes during the closure, which added an estimated TK minutes to daily commutes.\n\nTK said the bridge now meets current structural standards.\n\nThe total cost of the repairs was TK, according to TK.\n\nThe figure exceeded the original budget of TK, according to TK. Officials did not immediately respond to a request for comment on the overrun.\n\nTK said the project went over budget due to TK. The municipality has not yet determined how the additional costs will be covered, according to TK.\n\nThe bridge is owned by TK, according to TK.\n\nEngineer Luis Romero, who oversaw the repair work, said the bridge is ready for full use.\n\n\"It will carry heavy trucks again,\" Romero said.\n\nRomero said the structure was reinforced with TK during the 18-month project. He added that TK.\n\nTK said Romero has worked for TK since TK.\n\nAbout 30,000 vehicles a day used the bridge before it was closed, according to TK.\n\nThe bridge reopened on 2 September, according to TK.\n\nTK said the closure had forced drivers onto alternative routes, including TK, which added approximately TK minutes to the average commute through the area.\n\nTK said the repair work included TK, TK, and TK.\n\nThe bridge is TK long, according to TK. It was originally built in TK, according to TK.\n\nTK said the bridge will be monitored for TK before a final inspection is conducted.\n\nThe toll on the bridge will remain at $2, according to TK.\n\nTK said the toll had not changed since TK.\n\nDrivers crossing the bridge on the morning of 2 September paid the same $2 toll they had paid before the closure, according to TK.\n\nA driver who crossed the bridge on the reopening day said TK.",
+   "piece": 4,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 6,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 527,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 16.2,
+   "listed": [
+    {
+     "words": "Main Street",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Lead exposure in early childhood can affect neurological development, and there is no safe level of lead in drinking water",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "We are asking families with young children to use bottled water for drinking and cooking, and for mixing formula, until we can confirm the system is back within safe limits.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Elm Street",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Much of Pinehurst's",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "in 1954",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The water supply in Pinehurst failed a lead test last week, triggering a public health advisory that has left residents scrambling for answers about what is coming out of their taps. The result, confirmed by the town's water authority, marks the first time in years that the system has exceeded federal safety thresholds for lead. Officials moved quickly to notify affected neighborhoods, but questions remain about how long the contamination has been present and whether the breach is isolated or the beginning of a broader problem.\n\nResidents in the affected areas have been told to use bottled water until further notice. The water authority has not yet confirmed how many homes fall within the advisory zone, and officials have declined to give a precise number, saying the boundaries are still being drawn based on where samples were collected. In the meantime, people are lining up at the town's distribution point on Main Street to collect cases of bottled water, and some are asking whether the notice should extend further than it currently does.\n\n\"Children under six should not drink tap water,\" said Amara Diallo, the town's health officer, speaking at a community meeting held Tuesday evening in the Pinehurst library. Diallo, who has held the position for four years, said the advisory was being issued out of caution but that the risks to young children are well documented. \"Lead exposure in early childhood can affect neurological development, and there is no safe level of lead in drinking water,\" Diallo said. \"We are asking families with young children to use bottled water for drinking and cooking, and for mixing formula, until we can confirm the system is back within safe limits.\" Diallo added that adults without underlying health conditions face a lower risk but should still follow the guidance.\n\nThe lead level recorded in the failing sample has not been made public, but officials confirmed it exceeded the federal action level of 15 parts per billion. The tests were taken on 8 April at a sampling station on Elm Street, one of several points the water authority monitors on a rotating schedule. A second sample drawn from the same location the following day also came back elevated, which prompted the advisory. The water authority has not said whether additional samples have been collected since, or whether the elevated readings point to a single source or a systemic issue within the distribution network. A town spokesperson said a more detailed report would be released once the investigation is complete. In the interim, the authority has begun flushing lines in the affected zone and has scheduled follow-up testing at multiple points throughout the week.\n\nMuch of Pinehurst's water infrastructure dates to the 1950s, when the town expanded its pipe network to accommodate a postwar housing boom. Records from the public works department show that the section of line where the failing sample was drawn was laid in 1954 and has not been replaced since. Residents at Tuesday's meeting pressed officials on whether aging pipes were to blame, and one homeowner stood to say he had noticed a metallic taste in his water for months before the test results came back.",
+   "piece": 5,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 484,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 18.1,
+   "listed": [],
+   "text": "Water in Pinehurst failed a lead test last week, according to TK. The test was conducted by TK. The result triggered an immediate response from the town's health department, which issued a notice to residents in the affected area. The notice warns that the tap water in parts of Pinehurst contains lead levels that exceed the federal limit. Residents in the affected zone were told to stop drinking tap water until further notice. The source of the contamination has not yet been identified, according to TK.\n\nAbout TK homes in Pinehurst have been told to use bottled water, according to TK. The advisory applies to residents in the area served by TK section of the water system. The health department has not said when the advisory will be lifted. Residents in the affected area reported that TK had arrived at their doors by the morning of TK. Bottled water distribution points have been set up at TK, according to TK. The advisory covers drinking and cooking water.\n\nHealth officer Amara Diallo said the situation poses a particular risk to young children.\n\n\"Children under six should not drink tap water,\" Diallo said.\n\nDiallo said the advisory is a precautionary measure taken to protect public health while the department investigates the source of the lead. She said the health department has not received reports of illness linked to the contaminated water. Diallo said residents in the affected area should use bottled water for drinking, cooking and preparing infant formula. She said the department would continue testing the water supply and would lift the advisory once lead levels returned to acceptable levels.\n\nThe lead level in the affected water was TK parts per billion, according to TK. The federal limit for lead in drinking water is 15 parts per billion. Tests were taken on 8 April, according to TK. The result came back last week, according to TK. The testing was conducted at TK sampling points within the affected zone. According to TK, the lead level represents a TK increase over the level recorded in the previous round of testing, which was conducted on TK. The health department has not said how long the lead level has been elevated. Diallo said the department would conduct additional tests on TK. She said the results of those tests would be made public. The town has not said how much the investigation and remediation will cost, according to TK.\n\nThe pipes in the affected section of Pinehurst's water system were laid in the 1950s, according to TK. Lead was commonly used in water service lines during that period. The town has said it plans to replace the aging pipes, according to TK. The replacement timeline has not been announced. A resident of the affected area, who asked not to be named, said she learned of the advisory from a neighbor. She said she had been boiling her water for years.",
+   "piece": 5,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 471,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 14.9,
+   "listed": [],
+   "text": "Grayford Hospital will cut 120 jobs by the end of the year, the facility announced, in what represents one of the most significant workforce reductions in the hospital's recent history. The cuts will affect staff across multiple departments, and the hospital's leadership has said the reductions are necessary to address financial pressures the institution has been facing. The announcement came as a shock to many employees, some of whom learned of the decision only hours before it was made public. Hospital officials have not yet identified which positions will be eliminated or which departments will bear the heaviest losses, but they have indicated that the process will move quickly. The hospital serves a wide area and is one of the largest employers in Grayford, and the cuts are expected to have effects felt well beyond the institution's walls.\n\nThe decision follows a difficult financial year for the hospital. Officials have confirmed that the facility posted a loss last year, though the exact figure has not yet been disclosed. The shortfall is understood to have triggered a broader review of operations and staffing levels. The hospital's board has been examining options for several months, and the decision to reduce the workforce was reached after those discussions concluded. No further details on the financial situation are available at this time.\n\nChief executive Nadia Feld acknowledged the weight of the decision in a statement released alongside the announcement. \"These are the hardest decisions I have made,\" Feld said. She added that the cuts were unavoidable given the hospital's financial position and that leadership had explored every alternative before arriving at this point. Feld said the hospital's priority was to protect patient care and that the reductions had been designed with that goal in mind. She did not rule out further cuts in the future but said the current plan was intended to stabilize the institution through the end of the year and beyond. Employees reached by phone expressed a mix of anger and disbelief at the timing and scale of the announcement.\n\nMost of the cuts will fall on administrative roles, according to the hospital. Clinical and patient-facing positions are expected to be largely spared, and officials have specifically confirmed that the maternity unit will remain open and fully staffed. The hospital has said it will work with affected employees to offer support during the transition, though the details of that support have not yet been made public.\n\nHospital leadership has called a staff meeting for Friday, where employees will have the opportunity to hear directly from Feld and other members of the executive team. The meeting is expected to address questions about the timeline for the cuts and what the process will look like for those affected. Some staff have said they plan to attend to press for answers the announcement left unanswered.",
+   "piece": 6,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 425,
+   "low": 400,
+   "high": 800,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 15.3,
+   "listed": [
+    {
+     "words": "one in every 10",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Grayford hospital will cut 120 jobs by the end of the year, the hospital announced. The reductions affect roughly one in every 10 staff members, according to TK. The hospital has not yet identified which positions will be eliminated, but the cuts are expected to affect multiple departments, the hospital said. The announcement follows a period of financial difficulty at the facility, which has been operating at a loss. Grayford hospital serves a population of approximately TK in the surrounding area. The hospital said the workforce reduction is necessary to return the institution to financial stability. Union representatives and local officials have not yet responded to the announcement.\n\nThe hospital lost money last year, though the exact amount has not been made public. Grayford hospital has not disclosed the figure, and a request for the financial records was referred to TK. The loss is understood to be the primary driver behind the decision to reduce staff. The hospital's board of directors approved the plan at a meeting on TK, according to TK. The financial shortfall marks at least TK consecutive years of operating losses for the facility.\n\n\"These are the hardest decisions I have made,\" chief executive Nadia Feld said in a statement released by the hospital. Feld said the leadership team had explored alternatives, including TK, before arriving at the decision to cut positions. Feld joined Grayford hospital in TK and has led the facility through TK. Feld said the hospital remains committed to patient care and that no clinical services will be reduced as a result of the cuts. Feld declined to answer questions about whether further reductions could follow.\n\nMost of the cuts will fall on administrative roles, the hospital said. Clinical departments, including the maternity unit, will not be affected, Feld said. The hospital confirmed that the maternity ward will remain open and fully staffed through the restructuring. The administration cuts include positions in TK, TK and TK. The hospital said affected employees will be offered TK as part of their severance packages.\n\nStaff members are scheduled to gather for a meeting on Friday, where Feld will present the plan in person. The meeting will be held in the hospital's TK, the hospital said. Feld is expected to take questions from employees following the presentation. Union representatives plan to attend and will speak to members afterward, according to TK. A staff member, who asked not to be named, said the mood on the ward Thursday was TK. Feld walked the corridors after the announcement, shaking hands and pausing at nurses' stations.",
+   "piece": 6,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 12,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 957,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 26.4,
+   "listed": [
+    {
+     "words": "ten thousand times",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "eleven years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Sons",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "since 1994",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "in 2013",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Dunmore's",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Lagos",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "thirty-four years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "You",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Peter Voss",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "since 2011",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "forty-five years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Before the sky has decided on a color, Joan Achebe turns the key in the side door on Quay Lane. The lock sticks the way it always has, the way it stuck for her father, and she works the key with the patience of someone who has repeated a motion ten thousand times until it becomes a kind of conversation with the building. The door gives. Inside, the dark is not empty. It holds the smell of yesterday's flour, the ghost of butter, the low mechanical hum of the proofing cabinets that never fully switches off. She sets her bag on the counter and switches on the overhead lights one at a time, the way he taught her, starting from the ovens and working toward the front window so the room fills in stages, like a tide coming in. Her hands find the timer, the thermometer, the ledger open on its shelf. She has done this every day for eleven years now, and every day she is still the one who learned it from someone else. The bakery is called Achebe & Sons, though there are no sons, and there never were, and the sign above the door has not been repainted since 1994.\n\nAchebe & Sons is one of three family bakeries still standing in Marlow Cove, a number that was nine when Joan was a girl and five when she took over the ovens from her father in 2013. The town has changed shape around them. The fish market closed. The boatyard became a parking lot for condominiums. Two of the bakeries that remain are on the same street, and the third, a place called Dunmore's, sits at the far end of the harbor road where the tourists come in summer and no one comes the rest of the year. The rents in Marlow Cove have doubled, though Joan does not know this yet, and the landlord who owns the building on Quay Lane has not told her anything about what he intends. She knows only that the lease is up in March, which is four months away, and that she has been baking on this street long enough to have memorized the sound the radiator makes at 4 a.m. when the cold gets into the pipes. She has been told, by people who mean well, that she should think about what comes next. She has not thought about it. Thinking about it would mean standing still, and standing still is not a thing the body knows how to do when there is dough that needs to be turned.\n\nShe starts at three in the morning, though she is in the building before that, mixing the first batch by hand before the machines warm up, because she does not trust the machines the way she trusts her own arms. The number of loaves she bakes in a day is not something she has written down in a way that anyone outside the bakery has seen. It is a number that lives in the rhythm of her hands, in the way she pulls a tray from the oven and slides another in without looking, and it is a number that changes with the season and the tide and whether the school is in or out and whether the restaurant on the corner has a full seating that night. What is known is that by the time the delivery driver arrives at six, the racks are full and the air is thick enough to taste. What is known is that she has not missed a morning in eleven years.\n\nHer father, Emeka Achebe, opened the bakery in 1979, the year he came to Marlow Cove with a letter of introduction from a cousin in Lagos and a recipe for a dense, dark rye that no one in the town had ever tasted. He rented the space on Quay Lane for what he later told Joan was less than the cost of a loaf a day, and he built the ovens himself over six weeks, working nights after a shift at the cannery. He ran the bakery for thirty-four years, and when his hands began to shake too badly to shape the loaves, he came to her kitchen one Sunday and said, simply, *You know how to do this.* She did. She had been doing it, in pieces, since she was nine years old.\n\nThe landlord, a man named Peter Voss who lives in a town two hours north and has not set foot in the bakery since 2011, has told his agent that he wants to sell the building. The agent called the number on the lease on a Tuesday afternoon, which is the first time Joan has heard from them in over a year.\n\nJoan said nothing to the agent. She said she would call back, and then she set the phone face-down on the counter and went back to the bench, where a batch of rye was rising under its cloth. She lifted the cloth and pressed her thumb into the dough and felt it spring back, slow and sure, the way it should. Outside, the street was still dark. The ovens were warm. She wiped her hands on her apron and began the next loaf, pressing the heels of her palms into the dough, folding it, turning it, shaping it into something that would hold its form in the heat. I will bake until they take the ovens, she said, to no one, to the room, to the dough. She put the loaf on the rack and slid the tray into the oven and closed the door, and the lock clicked shut with the same sound it had made every morning for forty-five years.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 10,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 971,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 28.2,
+   "listed": [
+    {
+     "words": "Okonkwos",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Chapel Street",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Marshalls",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "6",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "the bread singing.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "the usual",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "He said the first day he sold four loaves",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "And he cried. He said, 'Four people chose my bread.'",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "English and Igbo",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "I'm sorry, Joan. I've had a good run with you.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Before the streetlights have finished their shift, Joan Achebe pulls a brass key from her coat pocket and slides it into the lock on Quay Lane. The door gives with a sound she has heard every morning since she was old enough to carry a sack of flour. Inside, the air is cool and carries the faint sweetness of yesterday's crumb, still clinging to the walls. She sets her bag beside the proofing cabinet, flips the overhead lights in sequence — first the front, then the bake room, then the back — and ties her apron at the waist the way her father taught her: a double knot, never a bow.\n\nThe ovens are cold. They will not be warm for another hour. She moves through the dark kitchen the way someone moves through a house they have known all their life, fingers finding the flour bins, the mixing paddle, the bench scraper hung on its nail by the door. Outside, Marlow Cove is still asleep. The harbor is black water and nothing else.\n\nShe has been doing this for TK years. She has been doing this for as long as she can remember, and some mornings she cannot tell the difference.\n\nJoan Achebe's bakery is one of three family bakeries left in Marlow Cove, a town that once held TK. The others belong to the Okonkwos on Chapel Street and the Marshalls up on the hill, and all three of them are running on a margin that gets thinner with each passing quarter. What Joan does not yet know — what she will not know until TK — is that the rent on her building has doubled. The landlord has been in quiet conversation with a developer about the waterfront properties, and the letter that will change everything is still sitting in a pile of mail in her office, unopened, beneath a stack of flour invoices.\n\nThe story of the Achebe bakery is, in a way, the story of Marlow Cove itself: a working waterfront town that has spent the last decade watching its own ground shift beneath it. The pier is sold. The old canning factory is condos. The fishing fleet is TK boats where it was once TK. And the bakeries — the ones that fed the crews, the ones that opened before the tide turned — are the last things standing that still smell like the town was.\n\nJoan knows the margins are tight. She knows the neighborhood is changing. What she does not know is how close the ground is to shifting under her own door.\n\nShe bakes TK loaves a day. The number changes with the season — more in winter, when the cold keeps people indoors and hungry, fewer in summer, when the tourists on the pier eat their sandwiches from food trucks and think nothing of walking past an open door. The schedule is unbreakable. She starts at 3 a.m. The first dough goes into the mixer at 3:15. By 4, it is resting. By 5, the ovens are full. By 6, the first loaves come out, golden and split along the top, and she sets them on the cooling rack and listens to them crackle, the sound her father called \"the bread singing.\"\n\nShe works alone until 6:30, when her part-time helper, TK, arrives to run the register and sweep the front. The first customers come in by 7, mostly fishermen from the remaining boats, mostly men who say \"the usual\" and mean the same thing they have meant for years.\n\nHer father, Emeka Achebe, opened the bakery in 1979, the year after he came from TK with his wife and two-year-old daughter and a recipe he had learned from his own mother. He had no savings, no connections, no idea whether anyone in Marlow Cove would buy a loaf that was not the white sandwich bread the supermarket sold in plastic. He rented the Quay Lane space for TK a month, scrubbed the walls himself, and baked his first batch on a Tuesday in September.\n\n\"He said the first day he sold four loaves,\" Joan told me, standing at the bench where he once stood. \"And he cried. He said, 'Four people chose my bread.'\"\n\nShe keeps his recipe card in a tin box behind the register. The handwriting is small and precise, the measurements in grams, the instructions in a mix of English and Igbo.\n\nThe landlord, TK, has put the building up for sale. He told Joan in a phone call last month that he had received an offer and that she would need to discuss terms with the new owner when the sale closed. He did not mention the rent. He did not mention the developer. He said, \"I'm sorry, Joan. I've had a good run with you.\" She told me she thought he meant he was sorry the arrangement was ending. She did not yet know it was ending because the building was being sold to the same people who bought the pier.\n\nI ask Joan what she will do. She is standing at the bench, hands dusted in flour, the morning's second batch rising behind her in the proofing cabinet. The ovens tick softly as they cool between loads. Outside, a gull calls over the water where the pier used to be public.\n\nShe does not answer right away. She pushes the bench scraper along the wood in a long, clean stroke, gathers the scraps of dough into a bowl.\n\n\"I will bake until they take the ovens,\" she says.\n\nShe says it the way she says everything — flat, certain, the voice of a woman who has been standing in this room since before it was light. Then she wipes her hands on her apron, opens the oven door, and slides in the next tray.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 879,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 22.2,
+   "listed": [
+    {
+     "words": "older",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Second Chance Saturday,",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Pepper sat by the gate at the Fenwick animal shelter, her grey muzzle resting on her front paws, watching the parking lot the way a person might watch a highway for a car that will not come. She had been at the shelter for eleven weeks. She was not young, and she was not small, and the two things that had once made her easy to place in a home—a soft coat and a quiet temperament—had not been enough to make anyone stop and sign the paperwork. The shelter staff had moved her from the front run to the back run, then back again, as if proximity to the entrance might change the mathematics of her situation. It had not. On the morning of the article's visit, a volunteer had clipped the leash to her collar and led her to the gravel path that ran along the fence line, and Pepper had pulled toward the gate and stopped there, sitting as though she understood that the gate was the thing that mattered, that everything else was just the waiting. A staff member said Pepper had done this before, that she always went to the gate first, that she seemed to know the difference between the fence and the door. The parking lot was empty. She watched it anyway.\n\nFenwick was not alone in this. The shelter was full. The number of dogs inside exceeded the number of kennels by a margin that had been growing for months, and the overflow meant animals were being kept in run spaces not designed for overnight stays, in crates stacked in the back of the main hall, in a converted storage room that smelled of bleach and wet fur. Staff described a situation that had become unsustainable in the ordinary sense of the word—meaning it could not continue at the rate it was continuing. The intake had not increased dramatically, but the outflow had slowed to a trickle. Dogs that once would have been gone within a fortnight were now staying six, eight, ten weeks. The kennels were full. The runs were full. The storage room was full. And Pepper, who had been at the shelter for eleven weeks, was one of the reasons the shelter could not open its doors the next morning and say it was fine. It was not fine. It was a place where animals waited for something that was not arriving, and the people who worked there knew it, and they kept showing up anyway, because the alternative was to close the gate and let the waiting become permanent.\n\nRuth Calloway walked the dogs every evening at six. She had been doing it for four years, rain or cold, and she had a routine that the dogs had learned by heart: the back run first, then the middle row, then the front row where the long-timers waited. She said the dogs knew the difference between a walker and a walker, that they could tell who would take them around the block and who would take them around the building. She took them around the block. She said it mattered to them, that a dog who had been inside for eight weeks needed to know the world still had edges and smells and places where the wind moved differently. She did not call it therapy. She called it walking.\n\nAdoptions had fallen by a third since last year. The shelter's director attributed the decline to a combination of factors—the economy, a competing rescue that had opened two towns over, a general sense among potential adopters that the problem was not theirs to solve. The numbers were not mysterious. They were just the numbers, and the numbers said fewer people were coming through the door, and the ones who did come were looking for puppies, or for small dogs, or for dogs that could be described in a single sentence without the word \"older\" appearing in it.\n\nA local radio host, Ben Sato, started an adoption drive in late September. He ran it on his afternoon show, calling it \"Second Chance Saturday,\" and he asked listeners to come to the shelter on a single day and take a dog home. He did not promise it would solve anything. He said, on air, that one day was not enough, that the problem was structural, that he knew that. But he also said that structural problems were made of individual days, and that if enough individual days looked like the day before, nothing would change. The shelter staff were skeptical. They set up extra tables. They printed extra paperwork. They did not expect much. On the first Saturday, nine dogs went home. On the second, fourteen. By the fourth Saturday, the shelter had to close its doors at noon because it had run out of paperwork.\n\nPepper went home on Sunday. The woman who took her was sixty-one and lived alone in a house with a fenced yard, and she said she had seen Pepper on the shelter's website and thought the grey dog looked like her mother's dog, which was true in the way that all dogs look like some other dog. She signed the papers. She clipped the leash. Pepper walked to the car without looking back at the gate.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 1,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 829,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 23.7,
+   "listed": [
+    {
+     "words": "FENWICK ANIMAL SHELTER — NO KILL",
+     "kind": "quote",
+     "how": "changed",
+     "theirs": "Opening scene\nAt the Fenwick animal shelter, a grey dog named Pepper waits by the gate."
+    },
+    {
+     "words": "Fenwick Finds.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Pepper sat at the far end of the run, her grey muzzle pressed against the chain-link gate, watching the parking lot the way she watched everything—patiently, as though she had all the time in the world and was simply deciding whether she wanted to use it.\n\nThe Fenwick animal shelter sat at the edge of TK, a low cinder-block building with a gravel lot and a sign that read \"FENWICK ANIMAL SHELTER — NO KILL\" in letters that had faded to the color of old tea. It was TK time of day when the volunteers arrived, and the building hummed with the particular noise of too many animals in too little space: the chorus of barking, the clatter of metal bowls, the sound of paws on concrete.\n\nPepper was not the kind of dog people stopped for. She was a mix, TK years old, with a coat the color of wet cement and ears that flopped at different angles. She had been at the shelter for TK weeks. She had never bitten anyone, never destroyed a kennel, never barked without reason. She simply waited, and the waiting had become the whole of her life here.\n\nInside the building, TK, the shelter's director, moved between the kennels with a clipboard, checking intake forms, making phone calls, doing the arithmetic of a place that had too many animals and not enough of almost everything else.\n\nPepper put her chin on her paws and watched the gate.\n\nThe shelter was full. Not nearly full, not mostly full, but the kind of full where the numbers stopped making sense and started making people quiet. There were TK dogs in TK kennels, a ratio that meant some animals slept in crates stacked in hallways, that volunteers took animals home on weekends just to give the building room to breathe.\n\nTK, the director, had said TK. The shelter had been built to hold TK animals. It held TK. The difference was not a statistic. It was a grey dog sleeping on concrete in a corridor because every kennel was occupied. It was TK, a volunteer, who had started bringing dog food from her own pantry because the shelter's budget had TK.\n\nThe problem was not new. The Fenwick shelter had been running over capacity for TK months, and the town had been TK about it. But the arithmetic had shifted in the last year in ways that made the old strain into something else entirely, something that looked less like a problem and more like a breaking point.\n\nRuth Calloway walked the dogs every evening, starting at 6 p.m., when the last of the day's volunteers had gone home and the shelter fell into a kind of exhausted quiet. She clipped leashes onto collars in a practiced rhythm, one after another, and led them down the sidewalk that bordered the property, past the TK, past the TK, in a loop that took about twenty minutes per dog.\n\nShe had been doing this for TK. She said TK. The dogs knew her footsteps. They pressed against the kennel doors when they heard her car pull in, and she moved through them with a patience that TK, the director, called TK.\n\nAdoptions had fallen by a third since last year. That was the number that made the arithmetic impossible. The shelter had been operating at a margin that assumed a certain flow of animals out the front door—adoption papers signed, leashes clipped, cars pulling out of the gravel lot. When that flow slowed, the building filled. The building filled, and the budget did not adjust, because budgets never adjust.\n\nTK said TK. The shelter's operating budget was TK. It had not changed in TK years, even as the number of animals in its care rose and the number leaving fell.\n\nThen Ben Sato went on the radio.\n\nSato hosted a local show on TK, a talk format that mixed town news with call-ins and a segment he called \"Fenwick Finds.\" He had a following of TK listeners, a number that meant something in a town of TK, and when he mentioned the shelter on air—just a mention, a few sentences about the grey dog by the gate, about the dogs sleeping in hallways—something happened that the shelter's staff had not seen in TK months.\n\nThe phone did not stop ringing. TK said TK. Sato said TK. He started a weekly adoption drive, reading out each animal's name and age and TK, and people drove in from TK, from TK, from places that had never before considered the Fenwick shelter as an option.\n\nThe adoptions did not recover to their old numbers. They recovered past them.\n\nPepper went home on Sunday.\n\nA woman with a yellow station wagon came in at TK, walked past the other dogs, and stopped at the end of the run where Pepper sat. She crouched down. Pepper stood, pressed her nose against the chain-link, and for the first time in TK weeks, wagged.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 733,
+   "low": 600,
+   "high": 1200,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 17.7,
+   "listed": [],
+   "text": "Commuters in Derwent have noticed something they did not expect: the price of a bus ride is about to change. For months the fare has held steady, and riders who depend on the system to get to work, to school, to the grocery store had grown accustomed to that number on the schedule posted at each stop. Now the company that runs the buses has told riders that number is going up. The announcement came without much warning, and it has left people in the town asking a simple question that no one in authority has yet answered in a way that feels complete: why is this happening now? The answer is not complicated, but it is not the kind of answer that makes anyone comfortable. It involves a decision made not in Derwent but in a county office some distance away, and it involves a sum of money that has kept the fare low for years and that is about to stop.\n\nThe short answer is that a grant ends. The county has been providing the bus company with a subsidy that offsets the cost of running the routes through Derwent and the surrounding areas. That grant is scheduled to expire in January. When it goes away, the company will no longer have that money covering part of its operating costs, and it has said plainly that it cannot absorb the loss without raising fares. The company has not framed this as a choice it is making out of greed or indifference. It has framed it as arithmetic: without the county's contribution, the current fare does not cover the cost of the service, and the service cannot continue at the current price. The question riders and local officials are now asking is whether the county will renew the grant, replace it with something else, or let the fare increase go forward as announced.\n\nWhat is known so far is limited but specific. The county's grant to the bus company was $6 million a year. That money went toward the operation of the system that serves Derwent and the surrounding communities, covering a portion of the cost of fuel, maintenance, driver wages and the overhead that keeps buses on the road. The system carries roughly 18,000 riders a day, which makes it one of the more heavily used transit services in the county. The company has confirmed that fares will rise, and it has confirmed that the increase is tied directly to the end of the county grant. What the company has not yet confirmed is the exact new fare. It has said the increase will go into effect after the grant expires in January, but the specific amount riders will pay has not been announced. The current fare is what it has been for some time, and the company has not yet said what the new number will be. What is also known is that the grant was not a one-time arrangement but a recurring annual commitment, which means the bus company had been building its operating budget around the expectation that the money would continue. The end of that commitment is not a surprise to the company, but the effect on riders who have paid the same fare for years is being felt as a sudden change. The company has said it is working through the numbers and will announce the new fare in advance of the change taking effect.\n\nWhat is not known is whether the increase in fares will be the only change riders face. There is a concern among some local officials and transit advocates that the end of the county grant could also lead to cuts in the routes themselves. The company has not said whether it intends to reduce service, eliminate certain lines or reduce the frequency of buses on the routes that run through Derwent. If the fare increase does not cover the gap left by the grant, the company may be forced to make further adjustments to the system. No one has ruled this out. No one has confirmed it either.\n\nThe next step is a public meeting scheduled for 14 January, where the bus company and county officials are expected to present their plans and take questions from residents. Riders who want to know the new fare, or whether their route will still exist in February, will have the chance to ask directly.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 574,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 20.3,
+   "listed": [
+    {
+     "words": "Derwent County Board",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Bus fares in Derwent are going up, and riders want to know why. The short version: a stream of public money that has kept the system running at a certain price is about to dry up. The longer version involves a county grant, a bus company that says it cannot absorb the loss, and a public meeting where residents will get a chance to weigh in before the changes take effect. What follows is what is known, what is not known, and what happens next.\n\nThe county's annual grant to the bus company operating in Derwent ends in January. That grant, according to TK, has been the mechanism that allowed fares to stay at their current level. Without it, the company says it will need to raise fares to cover the gap. TK, who TK, confirmed the grant's expiration and the company's position that it cannot continue operating at the current fare structure without that subsidy. The company has not said publicly whether it will seek a replacement grant or simply pass the cost to riders. TK said TK. The end date is fixed: January.\n\nThe fare will rise from TK to TK, according to TK. The current fare is TK. The new fare, once implemented, will be TK. The grant that ends in January was $6 million a year, according to TK. That grant covered a portion of the operating costs for the bus network that serves an estimated 18,000 riders a day, according to TK. The 18,000 figure, TK said, represents average daily ridership across all routes operated by the company in Derwent. The grant's expiration means that $6 million will no longer flow from the county to the company starting in January, and the company has said it will make up the difference through fare increases, according to TK. TK did not immediately respond to a request for comment on whether the county had considered extending the grant or replacing it with another funding mechanism. The company's fare increase, TK said, would take effect TK. The company operates TK routes in Derwent. TK, a rider who TK, said TK. The Derwent County Board, which approved the grant in its final year, has not publicly discussed the expiration, according to TK. TK said the board had not yet scheduled a vote on any replacement funding. The company, according to TK, has been operating under the grant since TK. The $6 million figure represents TK of the company's total annual operating budget, according to TK. TK said the per-ride subsidy provided by the grant worked out to approximately TK per trip, based on the 18,000 daily ridership figure and a standard TK-day operating year. TK has not publicly confirmed whether the grant covered capital costs, maintenance, or operations exclusively.\n\nIt is not known whether routes will be cut alongside the fare increase. TK, the company, has not said whether the new fare structure will be paired with service reductions. TK said TK. Riders on TK routes have raised concerns about TK, according to TK. The company has not published a revised route map or schedule.\n\nA public meeting is scheduled for 14 January, according to TK. TK will host the meeting at TK, beginning at TK. The company and TK representatives are expected to attend. A resident who requested anonymity said she planned to bring her monthly pass to the meeting and set it on the table in front of the company's representatives.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 4,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 575,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 16.8,
+   "listed": [
+    {
+     "words": "since 2012",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "four hundred meters",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "in 2012",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Marsh Lane",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Lowmoor residents have spent the last few weeks asking the same question, one that has moved from kitchen tables to council meetings to the back pages of the local paper: What is the new flood map for Lowmoor, and what does it mean for the homes it covers? The Environment Agency published its revised flood-risk map for the area in March, replacing a version that had been in place since 2012. The old map drew a line along the riverbank and left most of the town's residential streets outside the high-risk zone. The new one does not. That single change has set off a chain of questions that no one in town seems able to answer with certainty yet.\n\nThe short answer is that the new map puts more homes in the high-risk zone than the previous one did. The exact number has not been confirmed by the Environment Agency, but residents who have compared the two documents say the boundary has shifted inland by as much as four hundred meters in some parts of the town. Streets that were considered safe in 2012 now sit inside what the agency calls a one-in-one-hundred-year flood area. For homeowners, that label carries weight. It can affect property values, mortgage terms, and the cost of insurance. Some residents say they learned of the change only after neighbors pointed it out to them, when the new map appeared online and began circulating on social media. No letter arrived. No door was knocked on. The map simply changed, and with it, the ground under people's sense of where they stood.\n\nWhat is known is limited but specific. The map was published by the Environment Agency in March and is based on rainfall data collected since 1990, combined with modeling of river flow and tidal surge patterns along the coast. The agency has said the revision reflects updated hydrological modeling and that no single event triggered the change. The data set includes measurements from gauging stations along the river and from tide monitors at the harbor. The modeling also incorporates land-use changes in the surrounding area, including the loss of wetland to development over the past three decades. The agency's public statement notes that the map is intended to reflect current and future risk rather than historical risk alone, and that it should be read alongside the existing flood defense infrastructure. What the statement does not address is how the modeling treats the projected effects of sea-level rise beyond the current year, or whether the pier, which was sold last month to a private developer, will alter the drainage patterns the model assumes. Those details have not been made available.\n\nWhat is not known is how insurers will respond. Several residents have contacted their providers and received answers ranging from reassurance to silence. No major insurer has issued a public statement about how the new map will affect premiums or coverage terms in Lowmoor. Some residents report that their brokers have asked for additional documentation before renewing policies, while others say nothing has changed at all.\n\nHomeowners can appeal the map's designation until 30 June. The Environment Agency has set up a submission form on its website and says it will review each case individually. A woman on Marsh Lane says she printed both maps, laid them side by side on her kitchen counter, and traced the new line with her finger, then picked up the phone to call the council.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 5,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 621,
+   "low": 600,
+   "high": 1200,
+   "in_range": 1,
+   "told": 1,
+   "seconds": 18.0,
+   "listed": [
+    {
+     "words": "in due course.",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "improved resolution in surface-water modeling",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "overwhelming concern",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Association of British Insurers",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Flood Re",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "What is the new flood map for Lowmoor? The Environment Agency has published a revised flood-risk map for the Lowmoor area, replacing the version that has guided planning decisions and insurance assessments since TK. The map redraws the boundaries of flood-risk zones across the town, and the changes are significant enough that residents, local officials and insurers are all working to understand what they mean. At its core, the map is a tool: it identifies which properties sit in areas judged to be at high, medium or low risk of flooding from rivers, surface water or the sea. The question now is how far those boundaries have shifted, and what that shift means for the people whose homes now fall inside a different zone than they did before.\n\nThe short answer is that the new map places more homes in the high-risk zone than the previous version did. The exact number is TK. The Environment Agency has not yet published a breakdown of how many additional properties have moved into the highest-risk category, and a spokesperson for the agency said on TK that a detailed comparison would be released \"in due course.\" Local councilors have raised the issue at TK, where TK noted that constituents in TK and TK have reported letters indicating their properties now fall within the high-risk band. The shift appears concentrated along TK, where the river channel narrows and surface-water drainage is limited. The agency has confirmed the map covers both river flooding and surface-water flooding but has not detailed how much each source contributes to the expanded zone. For homeowners, the practical question is immediate: a property in the high-risk zone faces different insurance terms and may be subject to additional planning restrictions.\n\nWhat is known is limited but specific. The map was published by the Environment Agency on TK. It is based on rainfall data collected since 1990, according to a statement published on the agency's website. That statement says the data was modeled against river flow records and topographic surveys of the area. The agency's modeling team is led by TK, who is quoted in the statement as saying the revised map reflects \"improved resolution in surface-water modeling\" compared with the previous version. The map is available on the Environment Agency's online planning portal, where it can be viewed by postcode. It shows three risk bands—high, medium and low—and marks the boundaries of each as a polygon overlaid on an ordnance survey base map. The council's planning department confirmed on TK that it has begun reviewing planning applications against the new boundaries. TK, a councilor for the TK ward, said at a parish meeting on TK that residents had raised \"overwhelming concern\" about the changes, particularly along TK. The agency has not said whether the map will be reviewed again before TK. The pier sale, completed in TK, is a separate matter and is not referenced in the agency's published materials on the flood map.\n\nWhat is not known is how insurers will respond. The Association of British Insurers has not issued a statement on the Lowmoor map specifically. It is unclear whether members will adjust premiums for newly reclassified properties or wait for a broader review cycle. The government's Flood Re scheme, which provides subsidized cover for high-risk properties, is available to eligible homes, but eligibility depends on criteria that TK has not yet confirmed in relation to this map revision.\n\nHomeowners who believe their property has been incorrectly placed in the high-risk zone can appeal directly to the Environment Agency. The deadline for appeals is 30 June. The agency's guidance says appeals must include evidence such as drainage surveys or historical flood records. A decision is expected within TK weeks of submission.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 3,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 650,
+   "low": 650,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 20.1,
+   "listed": [
+    {
+     "words": "thousands of residents",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "millions",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "twelve months",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The city is preparing to sell Beacon Park to private developers. The parcel, a stretch of open ground near the waterfront that has served residents for decades, would be cleared and redeveloped if the council approves the sale later this month. The proposal arrived quietly, bundled with a broader review of municipal assets, and has drawn little public attention so far. But for the people who walk their dogs along the gravel path on Saturday mornings, who set up chess boards under the elms in summer, the park is not an asset on a balance sheet. It is the only free green space within a mile of their homes.\n\nBeacon Park should stay public. This is not a close call. The city has no shortage of land it could sell without sacrificing the one place where children play without a fee, where neighbors meet without a reservation, where the waterfront belongs to everyone who lives here. Every argument for the sale reduces to a single number on a ledger. Every argument against it concerns something a ledger cannot hold: a shared space that does not require a purchase to use.\n\nThe first reason the park should remain public is that people use it, and they use it constantly. A city survey commissioned to assess foot traffic at municipal properties has not yet been released, and the final weekly attendance figures are still being compiled. What is known is that the survey flagged Beacon Park as one of the most heavily used open spaces in the district, a finding that surprised some council members who had assumed the park was underutilized. The data, once published, will likely show that thousands of residents pass through the grounds each week. Until those numbers are in hand, it is worth noting that the council is moving to sell the park before the evidence on its actual use has been made public. That sequence alone should give pause.\n\nThe second reason is the money itself, which is smaller than it sounds. The sale is projected to raise $8 million. That figure has been presented as a substantial gain, a windfall that could ease the city's budget constraints. But $8 million is less than what the city spends on road repairs in a single year. The infrastructure backlog runs into the tens of millions, and the roads are deteriorating on a timeline that will not wait for another asset sale. Trading a permanent public space for a one-time sum that barely covers twelve months of pothole filling is not a fiscal strategy. It is a deferral dressed up as a solution, and the next council will inherit the same problem with one fewer park to show for it.\n\nSupporters of the sale argue that the city needs the money now, and that holding onto underused land while infrastructure crumbles is its own form of neglect. That point deserves a fair hearing. The city's roads are bad, and bad roads cost lives and dollars alike. But the money from the sale is a one-off. It arrives once and does not arrive again. There is no second Beacon Park to sell next year, no recurring revenue stream attached to the transaction. The roads will still need $8 million the following year, and the year after that, with one fewer public asset to leverage. The supporters' logic assumes a future in which the city can always find something else to sell. That future is not guaranteed, and gambling on it is not a plan.\n\nCouncillors will vote on the sale on 20 May. The public comment period is still open, and every resident who walks that gravel path, who sets up a chess board under the elms, who knows what the park means to the neighborhood, can write to their representative before that date. The letter takes five minutes. The park, if it is sold, does not come back.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 585,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 19.3,
+   "listed": [
+    {
+     "words": "thirty-one years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "My children learned to ride bikes on the cracked paths of Beacon Park. My mother used to sit on the bench near the fountain and watch the ducks. Now the city council wants to sell it. Not lease it, not renovate it—sell it, outright, to developers who will tear down the paths and the fountain and the bench where my mother sat. I have lived in this neighborhood for thirty-one years, and I am telling you: this is not a park sale. This is an erasure.\n\nBeacon Park should stay public. Permanently. Not because I am sentimental about a municipal green space, but because a city is not a portfolio. The moment we start treating every acre as an asset to be liquidated, we stop being a community and become a spreadsheet. The park belongs to the people who use it—the dog walkers, the teenagers who sneak in after dark, the elderly couples who need somewhere to sit without spending money. That is not a luxury. That is the minimum a city owes its residents.\n\nThe numbers make the case better than I can. Beacon Park is used by TK people a week, according to TK's own survey conducted last spring. That is not a quiet corner lot. That is a public institution as busy as the library or the post office. The survey also found that TK percent of respondents said the park was the primary reason they chose to live in this neighborhood. When you sell it, you are not just losing green space. You are telling every one of those people that their home was a line item you decided to cut. The audit that the council commissioned—but has not yet released—confirms what TK residents have been saying for years: the park is underfunded, yes, but it is not underused.\n\nThen there is the money, or rather the lack of it. The proposed sale would raise $8 million for the city. Let me put that in perspective. Road repairs alone cost this city more than $8 million in a single year. We are talking about the price of one fiscal cycle of pothole patching, traded away for a permanent loss of public land. Eight million dollars does not fix our roads. It does not fix our schools. It does not fix anything. It is a bandage on a bullet wound, and the wound is a structural revenue problem the council has refused to address for over a decade.\n\nI know what the council will say, because they have already said it: the city needs the money. I do not dispute that our budget is strained. But I dispute the premise that selling a park is a solution. Eight million dollars is a one-off payment. Once the money is spent—and it will be spent, because that is what cities do with one-off payments—the park is gone forever. You cannot sell it back. You cannot lease it back. The developers will build what they want, and no future council, no matter how sympathetic, will be able to undo the transaction. The only real solution is to fix the revenue structure, not to liquidate the commons one parcel at a time.\n\nThe councillors vote on 20 May. You have less than three weeks. Write to them. Not a form email—write them a real letter, tell them what the park means to you, tell them you will remember their vote at the next election. They are counting on your silence. Do not give it to them.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 665,
+   "low": 650,
+   "high": 800,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 25.5,
+   "listed": [
+    {
+     "words": "ten feet",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Sundays",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Stanmore's high street has never been a place people linger. You drive to it, you circle for a parking space, you shove your cart through a gap between parked vans, and you leave as quickly as the traffic light allows. Now the council is proposing something that sounds radical for a town of this size: ban cars from the high street on Saturdays, for the whole day, starting this summer. The reaction has been exactly what you would expect. The shop owners are nervous. The residents who use the street as a shortcut are furious. But the people who live above the shops, who open their windows to exhaust fumes every Saturday morning, have been asking for this for years. The question is not whether Stanmore can afford to close the high street to traffic on one day a week. The question is whether it can afford not to.\n\nThis is a good idea, and it should start this summer. Not next year, not after a feasibility study, not after another round of public consultation. The proposal is narrow enough that the risk is low, the potential upside is clear, and the town has been talking about it long enough that people already know what they think. A Saturday ban would not reshape the entire town. It would give one street, one day a week, a chance to be something other than a corridor for cars.\n\nThe clearest evidence comes from Kelso, a town not far from here that made a similar change two years ago. When Kelso closed its high street to vehicles on Saturdays, footfall rose. Not by a little. Shop owners who had braced for empty pavements found the opposite: more people walking, more people stopping, more people actually looking at what was in the windows. The logic is simple enough. When a street is full of parked cars and moving traffic, people treat it as something to get through. When it is not, they treat it as a place to be. Kelso's experience suggests that the fear of lost trade is the fear of a street people are already avoiding, and that removing the cars removes the reason they were staying away.\n\nThen there is the air itself. The high street breaches the legal limit for nitrogen dioxide, and it does so with a regularity that should embarrass anyone who has stood on the pavement with a pram or a child. The exact number of days is still being counted, but the pattern is not in question: on Saturdays, when the traffic is heaviest and the street is most congested, the readings spike. This is not an abstract environmental concern. It is a street where people shop, where children walk to school, where the bus stop sits ten feet from a row of idling vans. A Saturday ban would not solve the problem for every day of the year. But it would clear the air on the one day when the most people are out on it.\n\nThe shop owners are not wrong to be cautious. Their livelihoods depend on people finding them, and a change in access feels like a threat. But Kelso's shops did not lose trade. They gained it. The owners who were most skeptical became the ones asking for the ban to extend to Sundays. The fear of losing customers is understandable when you have never seen the alternative. The evidence says the alternative is not a ghost town. It is a busier one.\n\nSo try it. One summer. Close the street on Saturdays from June through September and see what happens. Stand at the end of the high street on a Saturday morning and watch what people do when there are no cars to dodge, no horns, no exhaust hanging in the air above the pavement. If it fails, you open the street again and the town moves on. If it works, you have given Stanmore a high street that people actually want to walk down.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 580,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 17.9,
+   "listed": [
+    {
+     "words": "seventeen cars",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "I walked down Stanmore's high street last Saturday and counted seventeen cars parked in spaces meant for people. Not shoppers. Not families pushing strollers. Cars, idling, exhaust curling up past the shopfronts like something trying to escape. The council has proposed banning vehicles from the high street on Saturdays, and I think they are right. This is a town that has watched its center hollow out while drivers circle the same three blocks looking for a space that isn't there. The proposal is simple: no cars on the high street on Saturdays, beginning this summer. It is not radical. It is not even unusual anymore. It is about time.\n\nThis should happen, and it should happen this summer. Not next year, not after another feasibility study, not after another round of public consultation that tells the council what it already knows. Stanmore's high street is a place that needs to be experienced on foot, and right now it is a place that needs to be survived on foot. The summer is the right season for a trial because foot traffic is highest, the weather is forgiving, and if it fails, the damage is temporary. If it works, the damage is also temporary—but in the other direction.\n\nThe first reason is that it works. Kelso, a town not so different in size and character from Stanmore, introduced a Saturday pedestrian ban on its main shopping street. Footfall rose by TK percent in the first six months. That number matters because it cuts through the assumption that cars equal customers. They do not. Cars equal a space where people feel they must drive through rather than stay. When Kelso removed the option to drive, people walked more, lingered more, and came back more. The shops did not suffer from the absence of engines. They benefited from the presence of people.\n\nThe second reason is the air. Stanmore's high street breaches the legal limit for nitrogen dioxide on TK days a year, according to measurements taken by the local authority. That is not an abstract environmental concern. That is the air your children breathe while you stand outside a shop window deciding whether to go in. That is the air a delivery driver breathes while unloading at the back door. A Saturday ban will not solve the problem entirely, but it will reduce exposure on the day when foot traffic is heaviest and people are most vulnerable—families, elderly residents, children on their way to the library.\n\nI hear the shop owners. I have spoken to several of them. They say they cannot survive without drivers, that their customers come by car, that a ban is a death sentence. I understand the fear. But look at Kelso. Kelso's shop owners said the same thing. And then their takings went up. The customers who used to drive in on Saturday and leave in ten minutes stayed longer, bought more, came back. The fear is real. The evidence says the fear is wrong.\n\nTry it. One summer. Put the barriers up in June and take them down in September and watch what happens. If the high street empties, fine, you have lost a season and learned something. If it fills, you have gained a town. I will be there on the first Saturday, on foot, in the middle of the street where the cars used to be, and I will look at what the space becomes when it belongs to the people who actually live here.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 2
+  }
+ ]
+}

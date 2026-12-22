@@ -36,7 +36,7 @@ signature shown.
 | Order of actions **in a rewrite** | `event_order.events(text)`; `event_order.order_problems(original, rewrite)` in `src/ai/event_order.py` | `List[Event]`; `List[str]` | No | 3 ms |
 | Story promises and character consistency in a chapter | `PromiseChecker(llm).check_chapter(...)` in `src/ai/chapter_analysis_agent.py`; inputs from `chat_actions.promise_check_inputs(project)` | `PromiseCheckResult` | **Yes** | one model call |
 | Chapter critique: 11 reports (Pacing, Voice, Tension, Plot, Dialog, Style, Canon, Grammar, Characters, Worldbuilding, Continuity) | each analyser's `.run(text, chapter_title, chapter_index, genre, manuscript_context, rag_context, critique_context, llm)` in `src/ai/chapter_analysis_agent.py`; the screen is `src/ui/grader_widget.py` | `ReportSection` | No for the numbers (`_compute`); yes for the narrative | numbers: fast; narrative: one or more model calls per report |
-| Critique history over time | `critique_history.record(project, report)`, `.load(project)`, `.compare(prev, cur)`, `.trend(runs)` in `src/data/critique_history.py` | comparison `dict`; stored in `critique_history.json` beside the project | No | — |
+| Critique history over time | `critique_history.record(project, report)`, `.load(project)`, `.compare(prev, cur)`, `.trend(runs)` in `src/data/critique_history.py` | comparison `dict`; stored in `<project>.critique_history.json` beside it (S.4; the folder's old file is read until then) | No | — |
 | Settled story decisions | `story_memory.entries(project)`, `.relevant(project, text)`, `.prompt_block(project, text)` in `src/ai/story_memory.py` | lists; prompt text | No (extracting new ones from chat: yes) | — |
 | Personal style rules | `style_sheet.rules(project)`, `.allowed_words`, `.kept_kinds`, `.preferences`, `.record` | lists and sets | No | — |
 | Where you left off, margin notes, reader's eye | `companion.left_off(...)`, `companion.paragraph_notes(project, chapter, paragraphs, indices)`, `companion.reader_pass_quick(project, chapter, text)` in `src/ai/companion.py` | `LeftOff`; `List[Note]`; `ReaderReport` | No (`judge_notes`, `reader_pass`: yes) | 1 ms each |
@@ -124,6 +124,27 @@ says so; no model unless it says so.
 | Deleting a card and its files | `studio_follow.delete_card(sw, studio, scene)` in `src/ui/studio_follow.py`: a file goes only when no card in any Studio names it |
 | The Studio's place in the tabs | `studio_place.apply(main_window)` in `src/ui/studio_place.py` (Qt): second in a Video series, last otherwise |
 | What the Studio's models read from the others | `studio_context.build(project, scope, card=…, llm=…)`, `into`, `shown`; the uses by tier in `studio_context.ON` (`src/ai/studio_context.py`) |
+
+## The frame: one list, one page, one panel (phase E, rounds E-1 to E-14)
+
+[simple_layout.md](simple_layout.md). Each part is the one there was, drawn
+elsewhere; the words of the phase are in `src/ui/layout_words.py`. All Qt
+but the two in `src/export/`.
+
+| Need | Call |
+|---|---|
+| The list beside every screen, closed or open | `list_strip.toggle(me)`, `set_open`, `wanted_open` in `src/ui/list_strip.py`; its box `chapters_away.py`; which gives way where there is no room, `list_room.settle` |
+| The screens' rows | `main_window.screen_rows` (`open(key)`, `read()`, `menu(key)`) in `src/ui/screen_rows.py`. A tab added to the main window is a row by itself |
+| The subprojects' rows | `tree.rows()`, each under `tree.home()`, the project's row (`src/ui/project_root.py`; never `topLevelItem`: the project is the only one); one of them `tree.manuscript_item(mid)`. An empty first manuscript has no row beside other subprojects: `project_root.stands_for_first(project)` |
+| A tool on Write | `Ribbon.add(page, widget)` in `src/ui/write_ribbon.py`, as before: on the line for Home, in its menu for Review, Insert, Draft and Tests (`src/ui/write_line.py`, read as it opens) |
+| Show something in the side panel | `ce._show_right_panel(widget)`: any widget inside a tab lands (`panel_tabs.land` in `src/ui/panel_tabs.py`) |
+| The Companion inside Feedback | `feedback_whole.build` in `src/ui/feedback_whole.py`; its head `panel.to_top()`; a label that is always there says `empty_shut.standing(label)` (`src/ui/empty_shut.py`) |
+| The chat's buttons | `src/ui/chat_more.py`: alive under their names, entries of More ▾ |
+| A page as its export lays it out | `preview_pages.looks(project, scope)`, `page(project, scope, chapter, look)` in `src/export/preview_pages.py`, the other kinds' in `preview_kinds.py`. No Qt |
+| The Preview tab | `src/ui/preview_tab.py` (`refresh`), `preview_sheet.py` (draws it), `preview_live.py` (follows the typing) |
+| The quiet texts | `src/ui/quiet.py` (the status line, the list's hint, the Planner's note, the chat's Mode) |
+| Find anything | `find_anything.gather(main_window)`, `show` in `src/ui/find_anything.py`. A menu of the writer's own words carries the property `layout_words.WRITERS_WORDS` |
+| Is a thing still within reach? | `scripts/layout_capabilities.py`: `reachable(win, line)`, `--check` |
 
 ## Editor flags for a chapter that is not open
 

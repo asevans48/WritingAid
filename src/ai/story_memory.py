@@ -56,17 +56,36 @@ def relevant(project: Any, text: str = "", limit: int = MAX_IN_PROMPT) -> list:
     return chosen[:limit]
 
 
-def prompt_block(project: Any, text: str = "", limit: int = MAX_IN_PROMPT) -> str:
+def prompt_block(project: Any, text: str = "", limit: int = MAX_IN_PROMPT,
+                 chapter: Any = None) -> str:
     chosen = relevant(project, text, limit) if project is not None else []
     # F.1: what the project is, for every kind but a Novel (a Novel's
     # prompts stay the same, byte for byte).
     from src.models.project_kind import prompt_line
     kind = prompt_line(project)
+    form = _form_sentence(project, chapter)          # Z.3: "" with no part or no form
+    if form and form not in kind:
+        kind = f"{kind} {form}".strip()
     if not chosen:
         return kind
     block = ("STORY DECISIONS the author has settled (always respect these):\n"
              + "\n".join(f"- {e.text}" for e in chosen))
     return f"{kind}\n\n{block}" if kind else block
+
+
+def _form_sentence(project: Any, chapter: Any) -> str:
+    """Z.3: the part's form in one sentence, when the caller names the part
+    and the mend ``form`` is on."""
+    if chapter is None or project is None:
+        return ""
+    try:
+        from src.ai import prompt_mends as pm
+        if not pm.on("form"):
+            return ""
+        from src.data import part_forms
+        return part_forms.says(project, chapter)
+    except Exception:
+        return ""
 
 
 def add(project: Any, text: str, *, source: str = "manual", pinned: bool = False,
@@ -105,6 +124,9 @@ def has_decision(message: str) -> bool:
 EXTRACT_SYSTEM = ("You keep a fiction writer's story bible. You extract only decisions the "
                   "writer has clearly settled — facts, rules, character truths, plot "
                   "commitments — never opinions, questions or passing ideas.")
+EXTRACT_JOB = "memory.decisions"
+from src.ai import prompt_standard as _ps                     # noqa: E402  (S.20)
+_ps.register(EXTRACT_JOB, EXTRACT_SYSTEM)
 
 
 def extract_decisions(llm: Any, message: str, reply: str = "") -> List[str]:
@@ -119,7 +141,9 @@ def extract_decisions(llm: Any, message: str, reply: str = "") -> List[str]:
                 "Use names, not pronouns. If they settled nothing, answer NONE.\n"
                 "DECISION: …")
     try:
-        raw = llm.generate_text(prompt, EXTRACT_SYSTEM, max_tokens=160, temperature=0.2)
+        from src.ai import world_kind                 # S.20: as before while its switches are off
+        system = world_kind.system(EXTRACT_JOB, EXTRACT_SYSTEM, llm, None, world_kind.LINES)
+        raw = llm.generate_text(prompt, system, max_tokens=160, temperature=0.2)
     except Exception as e:
         print(f"[memory] extraction failed: {e}")
         return []

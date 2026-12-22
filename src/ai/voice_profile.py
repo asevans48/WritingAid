@@ -38,6 +38,16 @@ SYSTEM_PROMPT = (
     "You are a literary editor with a sharp ear. You describe an author's style and "
     "voice from samples of their own narration. Describe; do not judge, praise or "
     "rewrite. Be specific to this prose, never generic.")
+JOB = "voice.reading"
+from src.ai import prompt_standard as _ps                  # S.18: in the bank, word for word
+_ps.register(JOB, SYSTEM_PROMPT)
+
+
+def system_for(llm: Any, project: Any = None) -> str:
+    """The system sent: ``SYSTEM_PROMPT``, or (``rules_people``) the bank's
+    with the house rules for lines the app reads, once."""
+    from src.ai import people_kind as pk
+    return pk.system(JOB, SYSTEM_PROMPT, llm, project, pk.LINES)
 
 
 # ── Is AI available? ───────────────────────────────────────────────────
@@ -199,11 +209,12 @@ def _model_name(llm: Any) -> str:
 
 
 def read_voice(llm: Any, sample: str, voice: Any = None,
-               compact: bool = False) -> Optional[Dict[str, Any]]:
+               compact: bool = False, project: Any = None) -> Optional[Dict[str, Any]]:
     """Ask the model for a reading; None when it gives nothing usable."""
-    prompt, tokens, read = _fitted(llm, sample, voice, 350 if compact else 500)
+    system = system_for(llm, project)                       # S.18
+    prompt, tokens, read = _fitted(llm, sample, voice, 350 if compact else 500, system)
     try:
-        response = llm.generate_text(prompt, SYSTEM_PROMPT, max_tokens=tokens,
+        response = llm.generate_text(prompt, system, max_tokens=tokens,
                                      temperature=0.3)
     except Exception as e:
         print(f"[voice] AI reading failed: {e}")
@@ -231,7 +242,7 @@ class Unreadable(RuntimeError):
 READING_WORDS = 250
 
 
-def _fitted(llm: Any, sample: str, voice: Any, want: int):
+def _fitted(llm: Any, sample: str, voice: Any, want: int, system: str = SYSTEM_PROMPT):
     """(prompt, max_tokens, what was read) for the reading, fitted to the
     model (X.10): the measured numbers shrink first, then the sample loses
     its last paragraphs; a request that fits is sent as before."""
@@ -247,7 +258,7 @@ def _fitted(llm: Any, sample: str, voice: Any, want: int):
         spans.append(check_room.Span(sample, cb.WORDS, keep="start", label="the sample",
                                      items=paras, joiner="\n\n"))
         shaped = check_room.fit_prompt(llm, "voice reading", rb.Reply(words=READING_WORDS),
-                                       prompt, spans, system=SYSTEM_PROMPT, want=want)
+                                       prompt, spans, system=system, want=want)
         if not shaped.changed or not shaped.fits:
             return prompt, (shaped.max_tokens if shaped.fits else want), ""
         total = len(_words(sample))
@@ -306,7 +317,7 @@ def ensure(voice: Any, project: Any, scope: Optional[str], llm: Any,
         if progress:
             progress("Reading your style and voice…")
         try:
-            reading = read_voice(llm, sample, voice, compact)
+            reading = read_voice(llm, sample, voice, compact, project)
         except Unreadable as e:
             print(f"[voice] {e}")
             reading = None

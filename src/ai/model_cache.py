@@ -325,6 +325,8 @@ class LoadedModelCache:
                 trust_remote_code=trust_remote_code)
 
         # ── Transformers / PEFT paths ─────────────────────
+        from src.utils.heavy_imports import load_quietly
+        load_quietly("transformers:AutoTokenizer", "torch")
         from transformers import AutoTokenizer, AutoModelForCausalLM
         import torch
 

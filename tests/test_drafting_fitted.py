@@ -94,8 +94,11 @@ def _before():
 
 
 @pytest.mark.parametrize("key", sorted(_before()))
-def test_a_roomy_model_is_sent_what_it_was_before(big, key):
+def test_a_roomy_model_is_sent_what_it_was_before(big, key, monkeypatch):
     from tests.fits import sweep, tasks
+    from src.ai import prompt_mends          # S.23 and S.23b turned the batch on; the copies
+    monkeypatch.setattr(prompt_mends, "OFF",  # were made before S.15 (round 297)
+                        prompt_mends.OFF | prompt_mends.BATCH)
     name, case_key = key.split("|")
     if name in CHANGED_ON_PURPOSE:
         pytest.skip("changed on purpose (see CHANGED_ON_PURPOSE)")
@@ -107,7 +110,8 @@ def test_a_roomy_model_is_sent_what_it_was_before(big, key):
     from src.models import project_kind as pk
     pk.set_current(big.project)     # as when the copies were made (conftest clears it per test;
     #                                  with none open, a character's secret is sent: G.19)
-    _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
+    with tasks.as_recorded(name):           # round 297: the builder's input as when copied
+        _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
     was = _before()[key]
     got = [[_h(s.prompt), _h(s.system), _h(json.dumps(s.history, sort_keys=True))]
            for s in rec.sent]

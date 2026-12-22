@@ -119,8 +119,11 @@ def scene_brief(project: Any, chapter: Any, before: str, passage: str = "",
 _CACHE: Dict[Tuple[str, int], str] = {}
 _CACHE_LOCK = threading.Lock()
 
-MOMENT_SYSTEM = ("You summarise fiction for an editor. Be factual and brief; use the "
-                 "characters' names; no advice, no quotes longer than five words.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+MOMENT_SYSTEM = _register("reading.moment", (
+    "You summarise fiction for an editor. Be factual and brief; use the "
+    "characters' names; no advice, no quotes longer than five words."))
 
 
 def lead_up(before: str) -> str:
@@ -167,7 +170,10 @@ def moment_summary(llm: Any, chapter: Any, before: str, names: List[str] = (),
             if key in _CACHE:
                 return _CACHE[key]
     try:
-        reply = llm.generate_text(moment_prompt(before, list(names)), MOMENT_SYSTEM,
+        from src.ai import reading_kind as rk      # S.17: the bank, the kind's words, the rules
+        system = rk.system("reading.moment", MOMENT_SYSTEM, llm, None, rk.LETTER,
+                           lambda t: rk.words(None, t))
+        reply = llm.generate_text(moment_prompt(before, list(names)), system,
                                   max_tokens=180, temperature=0.3)
     except Exception as e:
         print(f"[scene] summary failed: {e}")

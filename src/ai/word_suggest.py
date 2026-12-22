@@ -16,6 +16,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 SYSTEM = ("You are a precise line editor. You suggest words that fit a sentence exactly "
           "— same meaning, same grammatical form, same tone — and nothing else.")
+from src.ai import prompt_standard as _ps                      # noqa: E402
+_ps.register("word.suggest", SYSTEM)                          # S.21: in the bank
 MAX_WORDS = 6
 MAX_REWRITES = 2
 
@@ -123,6 +125,8 @@ def get_llm():
 def build_prompt(word: str, sentence: Sentence, count: int = 0) -> str:
     often = f" It appears {count} times in this chapter, so the writer wants variety." \
         if count > 1 else ""
+    from src.ai import rewording_kind as rk           # S.21: "in this episode" for a podcast
+    often = rk.words(None, often)
     phrase_note = (f" If “{word}” is part of a name or set phrase in this sentence, a "
                    f"replacement must fit the whole phrase — never swap one word of it on "
                    f"its own.")
@@ -207,7 +211,9 @@ def suggest(llm: Any, word: str, sentence: Sentence, count: int = 0) -> WordSugg
     with _LOCK:
         if key in _CACHE:
             return _CACHE[key]
-    reply = llm.generate_text(build_prompt(word, sentence, count), SYSTEM,
+    from src.ai import rewording_kind as rk           # S.21: the bank, the house rules once
+    reply = llm.generate_text(build_prompt(word, sentence, count),
+                              rk.system("word.suggest", SYSTEM, llm),
                               max_tokens=160, temperature=0.4)
     result = parse(reply, word, sentence.text)
     if result.words or result.rewrites:

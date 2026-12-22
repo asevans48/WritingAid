@@ -251,7 +251,7 @@ def test_the_prompt_holds_earlier_setups_only_less_those_paid(tmp_path):
     res = sp.model_setups(llm, p, _passage(), _chapter(p), text=PASSAGE)
     assert len(llm.calls) == 1                                  # looking ahead asks nothing
     system, user = llm.calls[0]["system"], llm.calls[0]["prompt"]
-    assert system == ps.SETUPS_SYSTEM and "only the earlier setups you are given" in system
+    assert system.startswith(ps.SETUPS_SYSTEM) and "only the earlier setups you are given" in system
     assert "[1] Mara hides a brass key (chapter 1) — \"Mara found a brass key\"" in user
     assert "[2] the Harbour Master summons Mara (chapter 2)" in user
     assert "[3]" not in user
@@ -558,7 +558,8 @@ def test_reader_menu_holds_setups_and_payoffs_after_reader_engagement(app, tmp_p
     ed = _editor(app, p)
     try:
         row = ed.tests_row
-        assert [a.text() for a in row.reader.menu().actions()] == [
+        assert not row.objections.isVisible()            # Z.7: an argued form's only, hidden here
+        assert [a.text() for a in row.reader.menu().actions() if a.isVisible()] == [
             "Cold read", "Hook and opening", "Pacing and tension", "Reader engagement",
             "Setups and payoffs"]
         assert row.setups.toolTip().startswith("Setups and payoffs: what the highlight")

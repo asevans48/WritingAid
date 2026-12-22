@@ -139,7 +139,8 @@ class NextFixCard(QWidget):
         self.options.setEditable(True)
         self.options.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         self.options.currentIndexChanged.connect(lambda _i: self._option_picked())
-        self.options.lineEdit().textEdited.connect(lambda _t: self._show_option())
+        from src.ui.kept import kept
+        self.options.lineEdit().textEdited.connect(kept(self, lambda _t: self._show_option()))
         self.options.setToolTip("Pick a suggestion, or edit it, then Accept")
         v.addWidget(self.options)
         row = QHBoxLayout()

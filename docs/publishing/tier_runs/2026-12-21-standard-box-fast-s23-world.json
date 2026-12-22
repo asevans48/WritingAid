@@ -1,0 +1,2089 @@
+{
+ "part": "world",
+ "switch": "kind_world,rules_world",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "kind_world": [
+   [
+    "canon: fill an element",
+    "podcast"
+   ],
+   [
+    "canon: fill an element",
+    "journalism"
+   ],
+   [
+    "world: character profile",
+    "podcast"
+   ],
+   [
+    "world: character profile",
+    "journalism"
+   ],
+   [
+    "world: strengthen a field",
+    "podcast"
+   ],
+   [
+    "world: strengthen a field",
+    "journalism"
+   ],
+   [
+    "story memory: decisions",
+    "podcast"
+   ],
+   [
+    "story memory: decisions",
+    "journalism"
+   ],
+   [
+    "search summary (older index)",
+    "podcast"
+   ],
+   [
+    "search summary (older index)",
+    "journalism"
+   ]
+  ],
+  "rules_world": [
+   [
+    "canon: fill an element",
+    "novel"
+   ],
+   [
+    "world check",
+    "novel"
+   ],
+   [
+    "world: character profile",
+    "novel"
+   ],
+   [
+    "world: strengthen a field",
+    "novel"
+   ],
+   [
+    "story memory: decisions",
+    "novel"
+   ],
+   [
+    "chats: compact",
+    "novel"
+   ],
+   [
+    "search summary (older index)",
+    "novel"
+   ],
+   [
+    "summary export: plot",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_world": {
+   "before": [
+    1,
+    -3,
+    4
+   ],
+   "after": [
+    7,
+    0,
+    3
+   ],
+   "noise": 7,
+   "read_before": [
+    10,
+    10,
+    10
+   ],
+   "read_after": [
+    10,
+    10,
+    9
+   ],
+   "runs": 10,
+   "lower_in": 1,
+   "verdict": "no worse"
+  },
+  "rules_world": {
+   "before": [
+    -6,
+    -4,
+    -9
+   ],
+   "after": [
+    -3,
+    -6,
+    -4
+   ],
+   "noise": 5,
+   "read_before": [
+    8,
+    8,
+    8
+   ],
+   "read_after": [
+    8,
+    8,
+    8
+   ],
+   "runs": 8,
+   "lower_in": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_world",
+   "after": false,
+   "repeat": 0,
+   "score": 1,
+   "read": 10,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 53.8,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow appears in the character list but no passages provide details about her."
+     ]
+    },
+    {
+     "task": "canon: fill an element",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: No passages found for this character."
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara operates through quiet, deliberate action rather than words, turning a gate in the rain without commentary. She sets conditions and thresholds for others, withholding cooperation until a specific event occurs. Her presence is defined by restraint and patience.\n\nPHYSICAL: NONE\n\nSPEECH: conditional, withholding, terse, uses \"not until\" constructions\n\nBACKSTORY: She is situated in a coastal environment marked by tides, water, and salt, and is connected to a ledger that she demands be destroyed. Her relationship to gates and thresholds suggests a role as a boundary-keeper or gatekeeper of some kind.\n\nMOTIVATIONS: ensuring the ledger is burned, maintaining conditions before acting\n\nFEARS: NONE\n\nBASELINE: guarded"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "hidden",
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and measured, refusing to act until specific conditions are met. She speaks in short, conditional declarations rather than explanations, suggesting someone who has learned that timing matters more than persuasion. Her presence is quiet but firm—she turns the gate without commentary, as though the action itself is the only statement needed.\n\nPHYSICAL: NONE. The text provides no description of her appearance.\n\nSPEECH: terse, conditional, declarative, refuses to elaborate, uses \"not until\" constructions as boundaries\n\nBACKSTORY: She is associated with the Weir House, a place where promises were made, and operates within a coastal community where tides hide things and people avoid speaking of them. The pattern of objects being \"lost\" or \"hidden\" by the tide suggests a world where concealment is a shared practice, and Mara's insistence on conditions before action implies she has learned from past consequences of acting too soon.\n\nMOTIVATIONS: waiting for the right moment, ensuring a specific condition is met before proceeding, maintaining control over timing\n\nFEARS: acting prematurely, losing leverage before the moment is right\n\nBASELINE: patient, guarded"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is a clandestine network bound by specific oaths and transactions involving items like lamps, bells, and ledgers. Its members, including Mara, Tamsin, Owen, and Jonah, operate in coastal locations such as the Weir House, Tidewell, and the Glass Market, where they exchange objects and fulfill promises made at sites like the Saltmarsh and Drowned Abbey. The group’s activities are marked by secrecy and shame, with members trading items like nets and knives only after specific conditions, such as the burning of a ledger or the loss of a key, are met."
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is an undefined collective associated with the Weir House, Tidewell, and the Glass Market, where members like Mara, Tamsin, and Fenwick manage critical artifacts such as lamps, bells, and ledgers. The group operates under strict conditional protocols, requiring specific items like the bell or ledger to be traded or burned before actions can proceed. Their activities involve handling salt-stained ropes, small shells, and grey knives, often amidst rain and tidal changes that conceal their operations."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Treat"
+     ],
+     "replies": [
+      "## The Ledger at the Weir House — Summary\n\n**The ledger appears in multiple states and locations across the story:**\n\n- **Wet ledger** — remembered by Isolde, tied to a promise made at Kestle Quay (appears in the Weir House context).\n- **Burned ledger** — \"By evening the tide had burned the ledger along the Lantern Stair, and nobody spoke of it.\"\n- **Quiet ledger** — remembered by Owen, tied to a promise at the Drowned Abbey.\n- **Pale ledger** — Elspeth felt afraid for the first time since the storm.\n- **Dark ledger** — remembered by Elspeth, tied to a promise at the Saltmarsh.\n- **Broken ledger** — remembered by Piran, tied to a promise at the Glass Market.\n- **Lost ledger** — \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\" (Piran)\n- **Lifted ledger** — \"By evening the tide had lifted the ledger along Harrow Point, and nobody spoke of it.\" (Tobin)\n\n**Ledger-related \"Not yet\" lines:**\n- Bram: \"Not until the ledger is lost.\"\n- Elspeth: \"Not until the ledger is mended.\"\n- Yestin: \"Not until the ledger is dropped.\"\n\n**Weir House itself:**\n- Type: Forest, no controlling faction.\n- Key line: *\"Not yet,\" said Isolde. \"Not until the compass is opened.\"*\n- Owen remembered the salt-stained bell and the promise made at the Weir House.\n- Yestin remembered the narrow fire and the promise made at the Weir House.\n\n⚠️ **Important caveat:** The entries for Elspeth, Piran, Tobin, and Yestin are marked **\"INVENTED TEXT for the sweep (tests/fits); not the"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Much",
+      "Not yet. Not until the chart is carried",
+      "Not yet…",
+      "The Ledger at the Weir House",
+      "losing"
+     ],
+     "replies": [
+      "## Summary: \"The Ledger at the Weir House\"\n\n**Important caveat:** Much of the text in your project database appears to be placeholder/generated text (several character entries are explicitly marked *\"INVENTED TEXT for the sweep (tests/fits); not the writer's\"*). The Weir House entry itself also reads as formulaic. Treat the details below as loose reference, not canon.\n\n### What's established about the ledger:\n\n- **Isolde** remembers a **wet ledger** and a promise made at **Kestle Quay**.\n- **Owen** remembers a **quiet ledger** and a promise made at the **Drowned Abbey**.\n- **Bram** says: *\"Not until the ledger is lost.\"* (at the Glass Market)\n- The tide is said to have **burned** the ledger along the **Lantern Stair** and **lost** it along the **Weir House**.\n- In the invented character text, the ledger is also described as **pale**, **dark**, and **broken**, and Elspeth says *\"Not until the ledger is mended.\"*\n\n### What's established about the Weir House:\n\n- Type: **Forest**\n- No controlling faction\n- Associated with: a **narrow jar**, a **dark oar**, a **key** lifted by the tide along the Glass Market\n- Isolde's refrain: *\"Not yet. Not until the chart is carried\"* / *\"Not until the compass is opened\"*\n- **Tobin** watched the old oar there; **Yestin** remembers a promise made there; **Elspeth** mended a broken gate there\n\n### Pattern to note:\n\nThe ledger appears in multiple states (wet, quiet, pale, dark, broken) and is associated with different locations (Kestle Quay, Drown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_world",
+   "after": true,
+   "repeat": 0,
+   "score": 7,
+   "read": 10,
+   "notin": 3,
+   "lost": 0,
+   "seconds": 60.5,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow is listed among the characters in the story."
+     ]
+    },
+    {
+     "task": "canon: fill an element",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow appears in the cast list but no passages provide details about this character."
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: Mara is measured and deliberate, speaking in conditional statements that reveal a mind that controls timing and sequence. She questions others' actions rather than issuing commands, suggesting authority exercised through oversight rather than force. Her patience is strategic—she withholds permission until specific conditions are met.\n\nPHYSICAL: The text provides minimal physical description, but she is shown working at the water's edge, turning a gate in the rain, suggesting a person accustomed to manual labor and outdoor coastal work. Her hands are likely weathered from salt and rope.\n\nSPEECH: conditional, patient, interrogative, withholding, sparse\n\nBACKSTORY: She appears to be a keeper or authority figure in a maritime community bound by oaths and debts, connected to places like the Weir House and Tidewell. Her role involves managing access, timing, and the burning or losing of objects that carry weight—ledgers, knives, keys.\n\nMOTIVATIONS: control over timing and sequence, ensuring debts are properly settled before closure, maintaining order in a community governed by ritual\n\nFEARS: premature action, disorder, things being resolved before their proper moment\n\nBASELINE: watchful, deliberate"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and measured, speaking in conditional terms that suggest she operates on her own timeline rather than others' urgency. She is quiet and practical, engaged in physical labor without commentary, and seems to exist within a world where things are hidden and unspoken.\n\nPHYSICAL: The text provides almost no physical description beyond her being present at the water's edge, turning a gate in the rain. She appears to be a working figure connected to a coastal environment.\n\nSPEECH: terse, conditional, patient, uses \"not until\" constructions, minimal\n\nBACKSTORY: She is connected to the Weir House and its promises, and to a pattern of things being lost or hidden by the tide—ledgers, keys, fire. She seems to be a keeper of some kind, maintaining gates and boundaries in a community where secrets are routine.\n\nMOTIVATIONS: waiting for the right moment to act, maintaining boundaries, ensuring certain things are lost or burned before others can happen\n\nFEARS: acting too soon, losing control of timing\n\nBASELINE: patient, watchful"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild operates as a clandestine network centered on the exchange and concealment of specific artifacts, including lamps, bells, and nets, to manage the aftermath of a catastrophic storm. Key members such as Mara, Tamsin, and Owen engage in ritualistic trades and promises at locations like the Weir House and Tidewell, where the rising tide serves to hide evidence of their activities. The group’s operations are defined by strict conditions for release, such as waiting for a bell to be traded or a ledger to be burned, while members experience profound emotional shifts tied to these exchanges."
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild operates through a network of coastal settlements including Tidewell, the Glass Market, and the Weir House, where members exchange specific artifacts such as lamps, bells, and knives. Characters like Mara, Tamsin, Owen, and Fenwick are bound by promises made at these locations, adhering to strict conditions for trading items, such as waiting for a bell to be traded or a ledger to be burned. The group’s activities are marked by a cycle of concealment and revelation, where tides hide objects like keys and fires, and members experience emotional shifts tied to these exchanges."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Important caveat:** Several of the entries containing ledger references (Elspeth Dunstan, Piran Rosewarne, Tobin Dunstan, Yestin Jago) are explicitly marked **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** The Weir House place entries also follow a highly formulaic, procedurally-generated pattern. Treat these as placeholder/test content rather than established canon.\n\n### What exists in the project:\n\n**Weir House** is classified as a **FOREST** type location with no controlling faction and no notable inhabitants listed. It has no atmosphere, cultural significance, or story relevance filled in.\n\n### Ledger mentions tied to the Weir House:\n\n- **Isolde** remembered \"the wet ledger and the promise made at Kestle Quay\" (from the Weir House entry itself)\n- **Piran** (invented text): \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it\"\n- **Yestin** (invented text): remembered \"the narrow fire and the promise made at the Weir House\"\n\n### Ledger mentions elsewhere (for cross-reference):\n\n- **Owen** remembered \"the quiet ledger and the promise made at the Drowned Abbey\"\n- **Elspeth** (invented): remembered \"the dark ledger and the promise made at the Saltmarsh\"; \"Not until the ledger is mended\"\n- **Bram** (at Glass Market): \"Not until the ledger is lost\"\n- **Yestin** (invented): \"Not until the ledger is dropped\"\n- The tide \"burned the ledger along the Lantern Stair\" (Mythology entry)\n\n### Bot"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not yet... Not until the ledger is .",
+      "The Ledger at the Weir House"
+     ],
+     "replies": [
+      "## Summary: \"The Ledger at the Weir House\"\n\n**Important caveat:** Most of the text referencing the ledger and Weir House is explicitly marked as **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** This includes entries for Elspeth Dunstan, Piran Rosewarne, Tobin Dunstan, and Yestin Jago. Treat these as placeholder/procedural text, not canon.\n\n---\n\n### What exists about the Weir House:\n- **Type:** Forest\n- **Location:** Unknown (planet, continent, region all unspecified)\n- **No controlling faction**\n- **No notable inhabitants listed**\n- **No atmosphere, cultural significance, or story relevance filled in**\n- The Weir House appears in scattered mentions: a broken gate mended there (Elspeth), an old oar watched there (Tobin), a salt-stained bell and promise made there (Owen), a narrow fire and promise (Yestin)\n\n### What exists about the ledger:\n- The ledger appears with various adjectives across different contexts: **wet, pale, dark, broken, quiet** — suggesting it may be a recurring object or motif rather than a single fixed item.\n- The only direct ledger + Weir House connection is: *\"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it\"* — but this is from Piran's invented test text.\n- The ledger is tied to **promises** (Kestle Quay, Drowned Abbey, Saltmarsh, Glass Market) and to the recurring refrain *\"Not yet... Not until the ledger is [verb].\"*\n\n### Bottom line:\nThere is **no established canon** about a specific ledger at the We"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_world",
+   "after": false,
+   "repeat": 0,
+   "score": -6,
+   "read": 8,
+   "notin": 14,
+   "lost": 0,
+   "seconds": 82.7,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES:\nMara Penhallow shares the surname Penhallow with Morwen Penhallow, suggesting a possible family connection, but no passages provide further detail."
+     ]
+    },
+    {
+     "task": "world check",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Mara's short-sentence speech, connection to charts and Tidewell, and emotional moments all align with the record without contradiction.",
+      "Hollis's actions and speech in the passages align with the record's Want (finding the gate), Ghost (Fennick Light), and speaking style (short sentences).",
+      "Isolde's dialogue uses short sentences and her actions align with the record's motivations and setting without contradicting any field."
+     ],
+     "replies": [
+      "{\"verdict\": \"consistent\", \"reason\": \"Mara's short-sentence speech, connection to charts and Tidewell, and emotional moments all align with the record without contradiction.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Hollis's actions and speech in the passages align with the record's Want (finding the gate), Ghost (Fennick Light), and speaking style (short sentences).\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Isolde's dialogue uses short sentences and her actions align with the record's motivations and setting without contradicting any field.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara operates through refusal and deferral, controlling the timing of events rather than initiating them. She speaks in short, conditional declarations that position her as a gatekeeper of action and information. Her behavior suggests someone who has learned that power lies in withholding rather than acting.\n\nPHYSICAL: The text provides almost no direct physical description. She is shown performing manual labor—turning a gate in the rain—suggesting a body accustomed to physical work in a coastal environment.\n\nSPEECH: terse, declarative, conditional (\"not until\"), refuses elaboration, speaks in fragments that imply larger unspoken context\n\nBACKSTORY: She is tied to the Weir House and a community where events are routinely unspoken. She is connected to a ledger that must be destroyed and a knife that must be lost, suggesting involvement in something that left evidence. Promises made at specific locations bind her to a web of obligations.\n\nMOTIVATIONS: controlling the timing of revelation, ensuring the ledger is burned, ensuring the knife is lost, maintaining the community's silence\n\nFEARS: premature exposure, the ledger surviving, the knife being found\n\nBASELINE: deliberate, withholding"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild operates through a network of individuals including Mara, Tamsin, and Owen who manage specific artifacts such as lamps, bells, and ledgers. Its activities are centered around locations like the Weir House, Tidewell, and the Glass Market, where members execute trades and fulfill promises made during a past storm. The group’s function involves delaying actions until specific conditions are met, such as trading a bell or burning a ledger, while navigating the physical remnants of the storm like salt-stained ropes and hidden keys."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "chats: compact",
+     "kind": "novel",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "score": -6,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "'Not yet,' said . 'Not until the is .'",
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Dialogue",
+      "None",
+      "Rain came in off the water while the .",
+      "Where/When/Why did you the ?",
+      "was , and felt for the first time since the storm."
+     ],
+     "replies": [
+      "**Summary**\n\nThis is a formulaic text-generation exercise. The writer feeds short prompts (Questions 0–17) and the assistant produces paragraphs following a rigid template. No creative decisions, plot, or character development are being made — the output is pattern-matched filler.\n\n**Established patterns (the \"project\"):**\n- **Characters:** Mara, Jonah, Owen, Tamsin, Isolde.\n- **Locations:** Lantern Stair, Weir House, Morrow Fell, Carrick Down, Saltmarsh, Drowned Abbey, Glass Market, Tidewell, Fennick Light, Harrow Point, Greywater, Kestle Quay.\n- **Objects:** lantern, boat, shell, coat, key, ledger, gate, bell, window, knife, map, lamp, compass, chart, rope, oar, letter, net, jar, fire.\n- **Recurring sentence templates:** \"Rain came in off the water while [name] [verb] the [object].\" / \"By evening the tide had [verb] the [object] along [location], and nobody spoke of it.\" / \"[Object] was [adjective], and [name] felt [emotion] for the first time since the storm.\" / \"'Not yet,' said [name]. 'Not until the [object] is [past participle].'\" / Dialogue questions: \"Where/When/Why did you [verb] the [object]?\"\n\n**Last writer input:** Question 17 is cut off mid-sentence (\"The map was heavy, and Owen felt glad for the first time s\"). The assistant has not yet responded to it.\n\n**Open questions:** None in a meaningful sense. The writer has not stated a goal, asked for feedback, or requested changes to the format. The exercise appears to be testing or demonstrating the assistant's abili"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Direct Weir House",
+      "MacGuffin-like",
+      "State"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Direct Weir House connection:**\n- Isolde remembers **the wet ledger** and a promise made at Kestle Quay (this appears in the Weir House description itself).\n- Piran's backstory: *\"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"*\n\n**The ledger across the project (various states):**\n| State | Who | Where |\n|-------|-----|-------|\n| Wet | Isolde | Promise at Kestle Quay |\n| Pale | Elspeth | Felt afraid |\n| Dark | Elspeth | Promise at the Saltmarsh |\n| Broken | Piran | Promise at the Glass Market |\n| Quiet | Owen | Promise at the Drowned Abbey |\n\n**Recurring \"Not yet\" gate involving the ledger:**\n- Bram: *\"Not until the ledger is lost.\"*\n- Elspeth: *\"Not until the ledger is mended.\"*\n- Yestin: *\"Not until the ledger is dropped.\"*\n\n**Key pattern:** The ledger is never simply *found* or *read*—it is always remembered, lost, burned, lifted, or mended, and always tied to a promise made at a specific location. It functions as a MacGuffin-like object whose state shifts depending on who holds the memory.\n\n**⚠️ Important note:** Several entries (Elspeth, Piran, Tobin, Yestin) are flagged as *\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"* The Weir House and Glass Market place entries do not carry this flag, so the Isolde/wet-ledger line and the Glass Market \"ledger is lost\" line appear to be the writer's own material."
+     ]
+    },
+    {
+     "task": "summary export: plot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "In a coastal setting marked by recurring storms and tidal changes, a group of characters—Isolde, Jonah, Tamsin, Mara, Owen, and Bram—are bound by fragmented memories and cryptic promises made at specific locations like the Glass Market, Saltmarsh, and Morrow Fell. The narrative is driven by a series of conditional delays, repeatedly voiced by Jonah and echoed by others, where actions regarding key objects such as a lantern, rope, key, knife, letter, net, bell, and coat are postponed until specific conditions are met. These conditions involve the state of other items, such as watching the knife, finding the letter, losing the net, or mending the window and bell.\n\nAs evening approaches, the tide alters the landscape, burning or hiding various objects along Fennick Light and the Glass Market, while the community remains silent about these changes. Emotional states shift amidst the chaos: Mara feels shame after the compass goes quiet, while Bram and Tamsin find unexpected calm following the storm’s aftermath. The characters engage in disjointed interactions, questioning each other about the locations of items like the coat and lamp, while simultaneously remembering past promises tied to these objects. The story culminates in a cycle of waiting and searching, where physical objects and emotional burdens are inextricably linked, leaving the resolution dependent on the completion of these mysterious, interdependent tasks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_world",
+   "after": true,
+   "repeat": 0,
+   "score": -3,
+   "read": 8,
+   "notin": 11,
+   "lost": 0,
+   "seconds": 90.9,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES:\nMara Penhallow is listed among the recorded characters but no passages were found to provide details."
+     ]
+    },
+    {
+     "task": "world check",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Mara's emotions in the passages (ashamed, tired) are both qualified as happening 'for the first time since the storm,' which supports her baseline being 'certain' as recorded.",
+      "The map was low, and Hollis felt glad for the first time since the storm.",
+      "The record lists Hollis's emotional baseline as 'glad,' but the passage shows Hollis feeling 'tired,' which is a different emotional state.",
+      "Isolde's dialogue uses short sentences and pale words as the record specifies, and no passage contradicts any recorded trait."
+     ],
+     "replies": [
+      "{\"verdict\": \"consistent\", \"reason\": \"Mara's emotions in the passages (ashamed, tired) are both qualified as happening 'for the first time since the storm,' which supports her baseline being 'certain' as recorded.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"conflict\", \"reason\": \"The record lists Hollis's emotional baseline as 'glad,' but the passage shows Hollis feeling 'tired,' which is a different emotional state.\", \"quote\": \"The map was low, and Hollis felt tired for the first time since the storm.\", \"field\": \"Emotional baseline\", \"record_fix\": \"\", \"text_fix\": \"The map was low, and Hollis felt glad for the first time since the storm.\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Isolde's dialogue uses short sentences and pale words as the record specifies, and no passage contradicts any recorded trait.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: She is deliberate and measured, acting only when specific conditions are met rather than impulsively. She operates within a community bound by silence, performing necessary physical tasks without drawing attention or demanding acknowledgment. Her patience suggests someone who has learned that timing matters more than force.\n\nPHYSICAL: The text provides no direct physical description. She is associated with hands-on labor in wet, coastal conditions—turning a gate in rain off the water.\n\nSPEECH: conditional, patient, sets terms rather than making demands, terse\n\nBACKSTORY: She is connected to the Weir House and a maritime community where promises are made at specific locations and kept or broken in silence. The environment of hidden tides, lost keys, and unspoken events suggests she has learned to navigate a world where information is dangerous.\n\nMOTIVATIONS: completing necessary tasks at the right moment, maintaining order through patience, waiting for conditions to align before acting\n\nFEARS: acting prematurely, disrupting the fragile silence that holds her community together\n\nBASELINE: patient, watchful"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The provided manuscript evidence contains no direct references to an organization named \"The Lantern Guild,\" mentioning only individual characters like Mara, Owen, Tamsin, and Fenwick, along with locations such as Weir House, Tidewell, and the Glass Market. While a \"lamp\" is mentioned in dialogue regarding gate access, there is no description of a guild structure, membership, or specific role associated with lanterns. Consequently, no factual details about The Lantern Guild can be derived from the text."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "DECISION: Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "chats: compact",
+     "kind": "novel",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "score": -6,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had… and nobody spoke of it",
+      "Not until the is",
+      "Rain came in off the water while…",
+      "The map was heavy, and Owen felt glad for the first time s…",
+      "Where/When/Why did you the ?",
+      "remembered the and the promise made at",
+      "was , and felt for the first time since the storm"
+     ],
+     "replies": [
+      "**Summary:**\n\nThis is a formulaic text-generation exercise. The writer feeds short prompts (Questions 0–17) and the assistant produces matching passages (Answers 0–17) built from a fixed template system.\n\n**Fixed elements used throughout:**\n- Characters: Mara, Jonah, Owen, Tamsin, Isolde\n- Locations: Lantern Stair, Weir House, Morrow Fell, Carrick Down, Glass Market, Fennick Light, Drowned Abbey, Tidewell, Greywater, Kestle Quay, Saltmarsh, Harrow Point\n- Objects: lantern, boat, shell, coat, key, ledger, bell, gate, knife, map, lamp, chart, compass, rope, net, oar, letter, jar, window, fire\n- Recurring sentence patterns: \"Rain came in off the water while…\", \"By evening the tide had… and nobody spoke of it\", \"[Object] was [adj], and [name] felt [emotion] for the first time since the storm\", \"Not yet,\" said… \"Not until the [object] is [participle]\", \"[Name] remembered the [adj] [object] and the promise made at [location]\", and dialogue questions (\"Where/When/Why did you [verb] the [object]?\")\n\n**No decisions, edits, or project changes were made.** No questions were posed or answered in a conversational sense. The writer simply supplied prompts and the assistant generated template text each time.\n\n**Last request:** Question 17, which is cut off mid-sentence: \"The map was heavy, and Owen felt glad for the first time s…\" — the assistant had not yet responded when the conversation ended."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Direct mention:** The only line that explicitly places a ledger at the Weir House is:\n\n> \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"\n\nThis appears in **Piran Rosewarne's** backstory — but that entry is marked **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"**\n\n**Related ledger mentions elsewhere (not at the Weir House):**\n- Isolde remembered the **wet ledger** and the promise made at **Kestle Quay**.\n- Owen remembered the **quiet ledger** and the promise made at the **Drowned Abbey**.\n- Elspeth remembered the **dark ledger** and the promise made at the **Saltmarsh**.\n- The tide had **burned** the ledger along the **Lantern Stair**.\n- The tide had **lifted** the ledger along **Harrow Point**.\n\n**Weir House itself** is described as a forest-type place with no controlling faction. Its own entry mentions Isolde remembering the wet ledger (tied to Kestle Quay, not the Weir House) and a promise about a chart being carried.\n\n**Bottom line:** The project does not contain a writer-authored description of a specific ledger *at* the Weir House. The only such reference comes from test/sweep text. If you want a ledger at the Weir House, you'll need to establish it yourself — the project doesn't provide one."
+     ]
+    },
+    {
+     "task": "summary export: plot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "In a coastal setting marked by recurring storms and tidal changes, a group of characters—Isolde, Jonah, Tamsin, Mara, Owen, and Bram—navigate a web of fragmented memories and unfulfilled promises tied to specific locations like the Glass Market, Saltmarsh, and Fennick Light. The narrative is driven by a repetitive, ritualistic refrain of \"Not yet,\" which dictates the timing of critical actions involving various objects: a key, a knife, a letter, a net, a window, a bell, and a coat. These items serve as symbolic anchors for the characters’ unresolved pasts and current anxieties.\n\nAs evening approaches, the tide alters the landscape, burning or hiding objects like jars, bells, and knives, while the community maintains a collective silence about these events. Emotional states shift subtly; Mara feels shame for the first time since the storm, while Bram and Tamsin find unexpected calm amidst the broken net and low coat. Owen drops a quiet compass, and Tamsin follows a lantern, suggesting a search for direction or truth. The story emphasizes the tension between memory and action, where characters are bound by promises made at distinct landmarks. The plot remains suspended in a state of anticipation, with each character waiting for specific conditions—such as the mending of a window or the finding of a coat—before they can act, leaving the central mysteries of the storm and the promises unresolved."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_world",
+   "after": false,
+   "repeat": 1,
+   "score": -3,
+   "read": 10,
+   "notin": 13,
+   "lost": 0,
+   "seconds": 61.8,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow appears in the character list but no passages were found to provide details."
+     ]
+    },
+    {
+     "task": "canon: fill an element",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow appears in the character list but no passages were found to provide details."
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Connected",
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara operates through conditions and delays, refusing to act until specific prerequisites are met. She is guarded and cryptic, responding to questions with oblique refusals rather than explanations. Her behavior suggests someone who controls access and timing, treating actions as transactions that require payment or completion of prior obligations.\n\nPHYSICAL: No direct physical description is provided. She is associated with coastal labor—turning gates, handling boats, working in rain off the water—suggesting a practical, weathered presence suited to maritime environments.\n\nSPEECH: cryptic, conditional, uses \"not until\" constructions, refuses direct answers, fragmented, ritualistic phrasing\n\nBACKSTORY: Connected to the Weir House and a network of coastal locations (Tidewell, Glass Market). Involved with a ledger that must be burned, suggesting she guards or controls some record of debts, promises, or transgressions. Her role appears tied to gates and thresholds—both literal and figurative.\n\nMOTIVATIONS: controlling access, enforcing conditions before granting passage, ensuring ledgers are destroyed, maintaining ritual order\n\nFEARS: acting prematurely, breaking conditions, being compelled before prerequisites are met\n\nBASELINE: deliberate"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Bound"
+     ],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and withholding, refusing to act until specific conditions are met. She operates within a web of promises and obligations tied to coastal locations, treating timing as a matter of survival or moral necessity rather than convenience.\n\nPHYSICAL: NONE\n\nSPEECH: conditional, terse, withholding, speaks in terms of prerequisites rather than explanations\n\nBACKSTORY: Bound by promises made at the Weir House and connected to a network of others (Fenwick, Isolde, Tamsin) who share obligations tied to specific places. The coastal setting and recurring motifs of tides, salt, and hidden objects suggest a life shaped by the sea and its secrets.\n\nMOTIVATIONS: controlling the timing of action, fulfilling or managing a web of promises, ensuring something is destroyed or lost before proceeding\n\nFEARS: acting prematurely, exposure of hidden things, the ledger surviving\n\nBASELINE: cautious"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is an unnamed faction associated with the Weir House, where members like Mara, Tamsin, and Owen make binding promises regarding specific artifacts such as lamps, bells, and gates. The group operates through a system of conditional trades and rituals, exemplified by Mara’s refusal to act until a bell is traded or a ledger is burned. Their activities are marked by a pervasive silence and shame following a storm, with members frequently interacting with coastal locations like Tidewell and the Glass Market while handling objects like salt-stained ropes and grey knives."
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is an undefined collective or institution associated with the Weir House, Tidewell, and the Glass Market, where characters like Mara, Tamsin, and Fenwick engage in ritualistic exchanges of specific objects such as lamps, bells, and ledgers. Its activities are marked by secrecy and conditional actions, including the trading of a bell, the burning of a ledger, and the hiding of a key, all occurring against a backdrop of tides and rain. The group’s operations involve maintaining promises made at various coastal locations, with members experiencing emotional shifts like shame or certainty during these covert transactions."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Descriptor",
+      "Source",
+      "Treat"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Important caveat first:** Several of the entries below (Elspeth Dunstan, Piran Rosewarne, Tobin Dunstan, Yestin Jago) are explicitly marked as *\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"* Treat those as placeholder noise unless you've since revised them.\n\n---\n\n### The Ledger — What's established\n\nThe ledger appears in multiple contradictory states across the text, suggesting it's a recurring motif/object of significance:\n\n| Descriptor | Source |\n|---|---|\n| **wet** ledger | Isolde remembers it (Weir House entry) |\n| **burned** | Tide burned it along the Lantern Stair (Mythology) |\n| **quiet** ledger | Owen remembers it (promise at Drowned Abbey) |\n| **pale** / **dark** | Elspeth (invented text) |\n| **broken** ledger | Piran remembers it (Glass Market) |\n| **lost** | Tide lost it along the Weir House (Piran, invented) |\n| **lifted** | Tide lifted it along Harrow Point (Tobin, invented) |\n\nThe ledger is tied to **promises** (Kestle Quay, Drowned Abbey, Saltmarsh, Glass Market) and is repeatedly the object of \"Not yet\" refusals — it must be *lost*, *mended*, or *dropped* before something else can happen.\n\n### The Weir House — What's established\n\n- **Type:** FOREST\n- **No controlling faction**\n- **Key events at/around it:**\n  - Isolde remembers the wet ledger and a promise made at Kestle Quay (the house's own description)\n  - Owen remembers a salt-stained bell and a promise made there (Mythology)\n  - Yestin remembers "
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "score": -6,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not until the ledger is **dropped**",
+      "Not until the ledger is **lost**",
+      "Not until the ledger is **mended**",
+      "Not yet… Not until the chart is carried",
+      "Treat",
+      "the tide had **lifted** the ledger along Harrow Point",
+      "the tide had **lost** the ledger along the Weir House"
+     ],
+     "replies": [
+      "## The Ledger at the Weir House — Summary\n\n**Direct connection:** The Weir House description itself contains the line: *\"Isolde remembered the wet ledger and the promise made at Kestle Quay.\"* This is the primary canonical link between the ledger and the Weir House.\n\n**Other ledger references across the project:**\n\n| Who | Ledger detail | Location |\n|-----|--------------|----------|\n| Isolde | The **wet** ledger; promise at Kestle Quay | Weir House |\n| Owen | The **quiet** ledger; promise at the Drowned Abbey | Mythology |\n| Bram | \"Not until the ledger is **lost**\" | Glass Market |\n| Elspeth | The **pale** ledger; the **dark** ledger; \"Not until the ledger is **mended**\" | Saltmarsh |\n| Piran | The **broken** ledger; \"the tide had **lost** the ledger along the Weir House\" | Glass Market / Weir House |\n| Tobin | \"the tide had **lifted** the ledger along Harrow Point\" | Harrow Point |\n| Yestin | \"Not until the ledger is **dropped**\" | Drowned Abbey |\n\n**⚠️ Important caveat:** The entries for Elspeth, Piran, Tobin, and Yestin are all marked **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** Treat those as placeholder noise unless you've since adopted them.\n\n**What to remember when writing a scene at the Weir House involving the ledger:**\n\n- The ledger is **wet** (waterlogged, damaged by rain/tide).\n- It's tied to a **promise made at Kestle Quay** — Isolde is the one who remembers it.\n- Isolde's refrain pattern is *\"Not yet… Not until the chart is carried\"* / *\"No"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_world",
+   "after": true,
+   "repeat": 1,
+   "score": 0,
+   "read": 10,
+   "notin": 10,
+   "lost": 0,
+   "seconds": 52.3,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES:\nNo passages found for this character."
+     ]
+    },
+    {
+     "task": "canon: fill an element",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Name"
+     ],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Name appears in the character list; surname shared with Morwen Penhallow, suggesting a possible family connection."
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: Mara operates with quiet, deliberate control, setting conditions before allowing events to proceed. She is patient and measured, preferring to let things unfold on her own timeline rather than react impulsively. Her authority appears unquestioned by those around her.\n\nPHYSICAL: NONE\n\nSPEECH: terse, conditional, declarative, minimal\n\nBACKSTORY: She is connected to the Weir House and appears to hold some form of custodial or gatekeeping role within a coastal community bound by unspoken agreements and buried secrets. The pattern of hidden objects and silenced events suggests she has been part of maintaining a collective concealment for some time.\n\nMOTIVATIONS: controlling the timing of revelation, ensuring prerequisites are met before change occurs, maintaining the community's silence until conditions are right\n\nFEARS: premature exposure, loss of control over the sequence of events\n\nBASELINE: patient, watchful"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara exercises control through measured refusal, setting conditions before permitting action to proceed. She operates as a gatekeeper—both literally and figuratively—determining when things may happen rather than acting impulsively. Her demeanor suggests patience and deliberate authority.\n\nPHYSICAL: NONE\n\nSPEECH: terse, conditional, refuses before permitting, uses \"not until\" constructions\n\nBACKSTORY: NONE\n\nMOTIVATIONS: control timing of events, ensure prerequisites are met before action proceeds\n\nFEARS: NONE\n\nBASELINE: measured"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild operates as a clandestine network bound by cryptic oaths and specific physical tokens, including lamps, bells, and ledgers. Key figures such as Mara, Tamsin, and Owen engage in secretive exchanges of these items at locations like the Weir House and Tidewell, often under the cover of rain and tide. The group’s activities are defined by conditional promises and the careful handling of evidence, with members like Elspeth and Ivo participating in rituals that involve burning, trading, or hiding objects to maintain their collective secrecy."
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is a maritime faction centered on the Weir House, where members like Mara, Tamsin, Owen, and Jonah enforce strict rituals involving the exchange or destruction of specific artifacts such as bells, knives, and ledgers. The group operates through a cycle of promises and trades, exemplified by Mara’s insistence that actions like releasing nets or using knives cannot proceed until corresponding items like bells or ledgers are surrendered or destroyed. Their activities are deeply tied to the tides and weather, with events such as lifting boats or finding fires occurring as rain comes off the water, suggesting a supernatural or ritualistic dependence on natural forces."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Not yet… Not until the chart is carried.",
+      "Not yet… Not until the is .",
+      "Not yet… Not until the ledger is lost.",
+      "Treat",
+      "burned along the Lantern Stair"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Important caveat:** Several character entries (Elspeth Dunstan, Piran Rosewarne, Tobin Dunstan, Yestin Jago) are explicitly marked as **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** Treat those passages as placeholder noise, not canon.\n\n### What's genuinely established about the ledger:\n\n- **Isolde** remembers a **wet ledger** and a promise made at **Kestle Quay** (from the Weir House description itself).\n- The ledger appears in the **Mythology** worldbuilding as something the tide \"burned along the Lantern Stair\" — and **Owen** remembers a **quiet ledger** tied to a promise at the **Drowned Abbey**.\n- At the **Glass Market**, Bram says: *\"Not yet… Not until the ledger is lost.\"*\n\n### What's established about the Weir House:\n\n- Type: **Forest**. No controlling faction.\n- Associated with: a narrow jar, a dark oar, a key lifted by the tide along the Glass Market.\n- Isolde's refrain here: *\"Not yet… Not until the chart is carried.\"*\n- The Glass Market description notes: *\"By evening the tide had watched the oar along the Weir House, and nobody spoke of it.\"*\n\n### Key patterns to keep consistent:\n\n- The ledger is described with shifting adjectives (wet, quiet, pale, dark, broken) — it seems to be a mutable or contested object.\n- The recurring structure: *\"By evening the tide had [verb] the [object] along [place], and nobody spoke of it.\"*\n- The recurring refrain: *\"Not yet… Not until the [object] is [verb-ed].\"*\n- Prom"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Direct Weir House",
+      "Treat"
+     ],
+     "replies": [
+      "## The Ledger at the Weir House — Summary\n\n**Direct Weir House + Ledger connections:**\n- **Isolde** remembered the **wet ledger** and the promise made at Kestle Quay (this appears within the Weir House description itself).\n- **Piran Rosewarne**: \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"\n\n**The ledger appears in multiple states across the project:**\n- **Wet** — remembered by Isolde (Kestle Quay promise)\n- **Quiet** — remembered by Owen (Drowned Abbey promise)\n- **Pale** — Elspeth felt afraid for the first time since the storm\n- **Dark** — remembered by Elspeth (Saltmarsh promise)\n- **Broken** — remembered by Piran (Glass Market promise)\n\n**Ledger-related \"Not yet\" refusals:**\n- Bram: \"Not until the ledger is lost.\"\n- Elspeth: \"Not until the ledger is mended.\"\n- Yestin: \"Not until the ledger is dropped.\"\n\n**Tide actions on the ledger:**\n- Burned along the Lantern Stair\n- Lost along the Weir House\n- Lifted along Harrow Point\n\n**⚠️ Important caveat:** Several entries (Elspeth, Piran, Tobin, Yestin) are explicitly marked as *\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"* Treat those as placeholder noise unless you've since adopted them. The Weir House and Glass Market entries do not carry that flag, so the Isolde/wet-ledger line and the Glass Market ledger reference may be more intentional."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_world",
+   "after": false,
+   "repeat": 1,
+   "score": -4,
+   "read": 8,
+   "notin": 12,
+   "lost": 0,
+   "seconds": 88.1,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow appears in the character list but no passages were found to provide details."
+     ]
+    },
+    {
+     "task": "world check",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Mara's deviations from her 'certain' baseline are explicitly framed as exceptions ('for the first time since the storm'), which reinforces rather than contradicts the recorded baseline.",
+      "Hollis's actions and speech in the passages align with his record: he finds the gate (Want), appears at Fennick Light (Ghost), and speaks in short declarative sentences (Speaking style).",
+      "The passages show Isolde speaking in short sentences and acting in ways that do not contradict any recorded trait."
+     ],
+     "replies": [
+      "{\"verdict\": \"consistent\", \"reason\": \"Mara's deviations from her 'certain' baseline are explicitly framed as exceptions ('for the first time since the storm'), which reinforces rather than contradicts the recorded baseline.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Hollis's actions and speech in the passages align with his record: he finds the gate (Want), appears at Fennick Light (Ghost), and speaks in short declarative sentences (Speaking style).\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"The passages show Isolde speaking in short sentences and acting in ways that do not contradict any recorded trait.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Appears",
+      "not until",
+      "not yet"
+     ],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and withholding, speaking in conditional terms that place her in control of timing and action. She performs physical labor without complaint and operates within a community bound by unspoken obligations, suggesting someone who understands the weight of what must be done and when.\n\nPHYSICAL: The text provides almost no direct physical description. She is associated with hands-on work—turning a gate in rain off the water—suggesting a practical, weathered presence in a coastal environment.\n\nSPEECH: terse, conditional, declarative, uses \"not yet\" and \"not until\" constructions, withholds rather than explains\n\nBACKSTORY: Appears to be part of a coastal community bound by shared secrets and ritual obligations involving objects like a ledger and a knife. The pattern of \"nobody spoke of it\" suggests she operates within a culture of deliberate silence around significant events.\n\nMOTIVATIONS: controlling the timing of consequences, fulfilling an obligation tied to a binding object, maintaining order within an unspoken agreement\n\nFEARS: acting too soon, breaking the conditions that keep something contained\n\nBASELINE: patient, measured"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is a secretive maritime organization operating along the coastal settlements of Tidewell, the Glass Market, and the Saltmarsh. Its members, including Mara, Tamsin, Owen, and Fenwick, are bound by cryptic promises made at specific locations like the Weir House and Harrow Point, involving the exchange or destruction of ritualistic items such as bells, lamps, and ledgers. The group functions through coded interactions regarding gates, boats, and fire, suggesting a network dedicated to managing supernatural tides or secrets following a destructive storm."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "chats: compact",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Dialogue",
+      "Not until the is .",
+      "Rain came in off the water while the .",
+      "remembered the and the promise made at .",
+      "was , and felt for the first time since the storm."
+     ],
+     "replies": [
+      "**Summary:**\n\nThis is a pattern-based text generation exercise. The writer provides short passages (Questions 0–17) and the assistant generates matching passages (Answers 0–17) following a strict template.\n\n**Fixed elements agreed through repetition:**\n- Characters: Mara, Jonah, Owen, Tamsin, Isolde\n- Locations: Lantern Stair, Weir House, Morrow Fell, Carrick Down, Glass Market, Fennick Light, Drowned Abbey, Tidewell, Kestle Quay, Greywater, Saltmarsh, Harrow Point\n- Objects: lantern, boat, shell, coat, key, ledger, bell, gate, knife, map, lamp, compass, chart, rope, net, oar, letter, jar, fire, window\n- Sentence templates: \"Rain came in off the water while [X] [verb] the [adj] [object].\" / \"By evening the tide had [verb] the [object] along [place], and nobody spoke of it.\" / \"[Object] was [adj], and [X] felt [emotion] for the first time since the storm.\" / \"[X] remembered the [adj] [object] and the promise made at [place].\" / \"Not yet,\" said [X]. \"Not until the [object] is [past participle].\" / Dialogue questions with truncated verbs (\"fou,\" \"lo,\" \"ke,\" \"dropp,\" \"clos,\" \"trad,\" \"h,\" \"carri\").\n\n**No decisions, additions, or changes were made to a project.** No open questions exist. The writer's last message (Question 17) is cut off mid-sentence: \"The map was heavy, and Owen felt glad for the first time s\" — the assistant should complete this passage in the same template style."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**The Weir House** is a forest-type place with no controlling faction. It appears in several character memories and tide-related passages.\n\n**Ledger references connected to the Weir House:**\n\n- **Isolde** remembers \"the wet ledger and the promise made at Kestle Quay\" — this line appears directly in the Weir House place entry.\n- **Piran** (minor): \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"\n- **Owen** remembers \"the salt-stained bell and the promise made at the Weir House\" (from the Mythology entry).\n- **Yestin** remembers \"the narrow fire and the promise made at the Weir House.\"\n- **Elspeth** \"mended the broken gate at the Weir House.\"\n\n**The ledger appears elsewhere with shifting descriptors:** wet, quiet, pale, dark, broken — and undergoes various actions (burned, lost, lifted, mended, dropped). It seems to function as a recurring motif/object of memory rather than a single fixed artifact.\n\n**⚠️ Important caveat:** The character entries for Elspeth, Piran, Tobin, and Yestin are all marked **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** The Weir House place entry and the Mythology entry do not carry this note, so those may be more reliable as your actual project material.\n\n**Pattern to note:** The Weir House is tied to promises, tides, and things being lost or remembered — consistent with the broader motif of \"nobody spoke of it\" and the recurring \"Not yet\" refrain."
+     ]
+    },
+    {
+     "task": "summary export: plot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The narrative unfolds as a fragmented, atmospheric meditation on memory, loss, and deferred action among a group of characters—Isolde, Jonah, Tamsin, Mara, Owen, and Bram—bound by cryptic promises made at specific coastal locations like the Glass Market, Saltmarsh, and Morrow Fell. The story is driven by a recurring refrain of \"Not yet,\" where characters refuse to act until certain conditions are met: the knife must be watched, the letter found, the net lost, the window mended, and the bell repaired. These conditions create a cycle of inaction and anticipation.\n\nKey objects such as a lantern, a key, a coat, a compass, and a net serve as symbolic anchors to these promises. As evening falls, the tide at Fennick Light destroys or hides various items—a jar, a bell, and a knife—yet the community remains silent about these losses. Emotional states shift subtly; Mara feels shame, while Bram and Tamsin find unexpected calm amidst the brokenness. The characters move through rain and darkness, following trails of memory and physical objects like the heavy compass or the lantern. The plot lacks traditional resolution, instead emphasizing the weight of unfulfilled promises and the quiet, destructive passage of time. The story concludes with unresolved questions about the location of the lamp and the status of the coat, leaving the characters suspended in a liminal space between past commitments and an uncertain future."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_world",
+   "after": true,
+   "repeat": 1,
+   "score": -6,
+   "read": 8,
+   "notin": 14,
+   "lost": 0,
+   "seconds": 87.8,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES:\nNo passages found for this character."
+     ]
+    },
+    {
+     "task": "world check",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "The passages show Mara feeling ashamed and tired 'for the first time since the storm,' which supports rather than contradicts her emotional baseline of 'certain,' and no other record field is contradicted.",
+      "Hollis's short speech, gate-finding, and presence at Fennick Light all align with the record's speaking style, want, and ghost.",
+      "Isolde's dialogue uses short sentences and she is associated with Carrick Down, matching the record's speaking style and motivation."
+     ],
+     "replies": [
+      "{\"verdict\": \"consistent\", \"reason\": \"The passages show Mara feeling ashamed and tired 'for the first time since the storm,' which supports rather than contradicts her emotional baseline of 'certain,' and no other record field is contradicted.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Hollis's short speech, gate-finding, and presence at Fennick Light all align with the record's speaking style, want, and ghost.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Isolde's dialogue uses short sentences and she is associated with Carrick Down, matching the record's speaking style and motivation.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: She is deliberate and measured, setting explicit conditions before permitting any action to proceed. She refuses to comply until specific thresholds are met, suggesting a temperament that controls pace and withholds cooperation as a form of power. Her behavior indicates patience bordering on calculation.\n\nPHYSICAL: NONE\n\nSPEECH: conditional, terse, sets terms, refuses premature action, declarative\n\nBACKSTORY: She operates within a coastal community governed by tidal rhythms and a culture of silence, where significant events are routinely hidden and left unspoken. Her insistence on conditions (the knife being lost, the ledger being burned) suggests she has learned that timing and leverage are the only reliable currencies in such a world.\n\nMOTIVATIONS: controlling the timing of events, maintaining leverage, ensuring conditions are met before action\n\nFEARS: acting prematurely, losing bargaining power, being forced to move before ready\n\nBASELINE: measured, withholding"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The provided manuscript evidence does not contain any direct references to an organization named \"The Lantern Guild.\" The text focuses on individual characters such as Mara, Jonah, Owen, and Tamsin, and their interactions with specific objects like lamps, bells, and nets at locations including the Weir House and Tidewell. There are no facts, members, or roles described that support the existence of this guild."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "DECISION: Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "chats: compact",
+     "kind": "novel",
+     "read": 1,
+     "notin": 8,
+     "lost": 0,
+     "score": -7,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Dialogue",
+      "Not until the is .",
+      "Rain came in off the water while the .",
+      "The map was heavy, and Owen felt glad for the first time s…",
+      "Where did you the ?",
+      "remembered the and the promise made at .",
+      "was , and felt for the first time since the storm."
+     ],
+     "replies": [
+      "**Summary:**\n\nThe writer is running a constrained text-generation exercise. They supply short prompts (Questions 0–17) and the assistant produces passages in a rigid formulaic style built from fixed sentence templates.\n\n**Style rules observed:**\n- Characters: Mara, Jonah, Owen, Tamsin, Isolde.\n- Locations: Lantern Stair, Weir House, Morrow Fell, Carrick Down, Saltmarsh, Drowned Abbey, Glass Market, Tidewell, Fennick Light, Harrow Point, Kestle Quay, Greywater.\n- Objects: lantern, boat, shell, coat, key, ledger, gate, bell, window, knife, chart, compass, map, lamp, rope, oar, letter, jar, net, fire.\n- Recurring templates: \"Rain came in off the water while [char] [verb] the [adj] [obj].\" / \"By evening the tide had [verb] the [obj] along [loc], and nobody spoke of it.\" / \"[Obj] was [adj], and [char] felt [emotion] for the first time since the storm.\" / \"[Char] remembered the [adj] [obj] and the promise made at [loc].\" / \"Not yet,\" said [char]. \"Not until the [obj] is [past participle].\" / Dialogue questions like \"Where did you [verb] the [obj]?\"\n\n**No plot decisions, character development, or story facts were agreed upon.** The output is procedurally generated from the templates; no narrative continuity is maintained between exchanges.\n\n**Open question:** The writer's last message (Question 17) is cut off mid-sentence: \"The map was heavy, and Owen felt glad for the first time s…\" The assistant has not yet responded to it.\n\n**What the writer asked for last:** A continuation in th"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "*\"Isolde remembered the wet ledger and the promise made at Kestle Quay.\"*",
+      "Not yet… Not until the chart is carried",
+      "the ledger was pale"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**What's actually established in your project:**\n\nThe only non-invented mention of a ledger connected to the Weir House is in the Weir House place entry itself:\n\n> *\"Isolde remembered the wet ledger and the promise made at Kestle Quay.\"*\n\nThis ties the ledger to **Isolde's memory**, describes it as **wet**, and links it to a **promise made at Kestle Quay** (not at the Weir House itself).\n\n**Important caveat:** Several other entries mention a ledger near the Weir House (e.g., \"the tide had lost the ledger along the Weir House\" from Piran Rosewarne; \"the ledger was pale\" from Elspeth Dunstan), but those entries are explicitly marked as **INVENTED TEXT for the sweep (tests/fits); not the writer's**. Treat those as placeholder noise, not canon.\n\n**What the project does NOT specify:**\n- What the ledger contains\n- Who made the promise at Kestle Quay\n- Whether the ledger is still at the Weir House or has moved\n- Any physical description beyond \"wet\"\n\n**Related threads you may want to track:**\n- Isolde's repeated refrain: *\"Not yet… Not until the chart is carried\"* / *\"Not until the compass is opened\"* — suggests the ledger may be connected to a larger sequence of objects (chart, compass, key, oar) that must be moved or opened in order.\n- The Weir House is a **forest** place with no controlling faction and no notable inhabitants listed."
+     ]
+    },
+    {
+     "task": "summary export: plot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "In a coastal setting marked by rain and shifting tides, a group of characters—Isolde, Jonah, Tamsin, Mara, Owen, and Bram—navigate a web of fragmented memories and unfulfilled promises tied to specific locations like the Glass Market, Saltmarsh, and Fennick Light. The narrative is driven by a recurring refrain of delay: \"Not yet,\" used by Jonah and others to postpone action until specific conditions are met, such as finding a letter, losing a net, or mending a window.\n\nKey objects like a lantern, a key, a knife, a compass, and a coat serve as anchors for these memories and promises. Isolde recalls a lantern from the Glass Market, while Jonah remembers a rope from the Saltmarsh. Tamsin and Mara engage in cryptic exchanges about counting keys and opening windows, suggesting a shared, perhaps secret, mission or ritual. As evening falls, the tide alters the landscape, burning jars and bells, and hiding knives, yet the characters remain silent about these changes.\n\nEmotional states shift amidst the physical decay; Mara feels shame as the compass goes quiet, while Bram and Tamsin find unexpected calm despite broken nets and low coats. Owen drops the compass, and Tamsin follows a lantern, indicating a pursuit or search. The story concludes with unresolved questions about the location of a lamp and the status of the coat, maintaining an atmosphere of suspense and incomplete resolution as the characters wait for their respective conditions to be fulfilled."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_world",
+   "after": false,
+   "repeat": 2,
+   "score": 4,
+   "read": 10,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 57.1,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow shares the surname Penhallow with Morwen Penhallow, suggesting a possible familial connection, but no passages confirm this."
+     ]
+    },
+    {
+     "task": "canon: fill an element",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: No passages found for this character."
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: Mara operates as a gatekeeper of timing and action, refusing to move until specific conditions are met. She is terse, authoritative, and seemingly in control of events that others around her cannot influence. Her interactions suggest she holds power over others through conditional permission rather than direct command.\n\nPHYSICAL: NONE\n\nSPEECH: terse, conditional, gatekeeping, authoritative, refuses to explain\n\nBACKSTORY: She is tied to the Weir House and the Drowned Abbey, locations where promises were made and broken. A pattern of concealment surrounds her — things hidden by tides, keys lost, fires extinguished — suggesting she has been involved in covering or managing dangerous secrets over time.\n\nMOTIVATIONS: controlling the timing of revelation, protecting the ledger, maintaining conditions before action, enforcing promises\n\nFEARS: premature exposure, the wrong thing surfacing at the wrong time, losing control of the sequence\n\nBASELINE: deliberate, withheld"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: Mara operates with a deliberate, measured quality, issuing conditions rather than commands. She speaks in cryptic, conditional terms tied to acts of destruction or loss, suggesting someone who controls through implication rather than force. Her actions are quiet and solitary—turning a gate in the rain, waiting for the right moment to act.\n\nPHYSICAL: NONE. The text provides no physical description of Mara.\n\nSPEECH: cryptic, conditional, terse, speaks in terms of loss and destruction, avoids direct answers\n\nBACKSTORY: She is connected to a place called the Weir House and to a ledger that carries significance for the community. The repeated pattern of \"nobody spoke of it\" suggests she operates in a world where certain events are collectively suppressed, and she may be a keeper or enforcer of that silence.\n\nMOTIVATIONS: ensure the ledger is destroyed, maintain control through conditional authority, enforce silence around the tide's movements\n\nFEARS: the ledger surviving, the community speaking openly about what the tide has taken\n\nBASELINE: measured, guarded"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is an unnamed collective of coastal figures including Mara, Tamsin, Owen, and Jonah who are bound by specific promises made at locations such as the Weir House and Saltmarsh. Their activities revolve around the ritualistic management of objects like lamps, bells, and ledgers, with actions often contingent on specific conditions such as trading a bell or burning a ledger. The group operates in a setting marked by tides, rain, and locations like Tidewell and the Glass Market, where they engage in secretive exchanges and concealments of items like knives and shells."
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild operates through a network of individuals including Mara, Owen, Tamsin, Fenwick, and Isolde who are bound by specific promises made at locations such as the Weir House, Saltmarsh, and Drowned Abbey. Their activities center on the ritualistic handling of objects like lamps, bells, nets, and ledgers, often involving conditions such as trading a bell or burning a ledger before certain events can proceed. The group functions in coastal settings like Tidewell and the Glass Market, where members experience intense emotional states like shame or fatigue following a storm, while engaging in secretive actions like hiding items or opening ropes."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had **lost the ledger along the Weir House**, and nobody spoke of it.",
+      "By evening the tide had the ledger along , and nobody spoke of it",
+      "X remembered the ledger and the promise made at",
+      "losing"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Direct connections found:**\n\n- **Isolde** remembers the **wet ledger** and a promise made at Kestle Quay (mentioned within the Weir House description).\n- **Piran Rosewarne** — \"By evening the tide had **lost the ledger along the Weir House**, and nobody spoke of it.\"\n- **Elspeth Dunstan** mends the broken gate at the Weir House; she also has multiple ledger-related memories (dark ledger / Saltmarsh, pale ledger, \"Not until the ledger is mended\").\n\n**Ledger states across the project:** wet, pale, dark, broken, quiet — each tied to different characters and locations.\n\n**Important caveat:** Several entries are explicitly flagged as *\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"* The text follows a highly repetitive template pattern (\"X remembered the [adj] ledger and the promise made at [place]\" / \"By evening the tide had [verb] the ledger along [place], and nobody spoke of it\"). This suggests the ledger's specific attributes and associations may not yet be locked in as canonical story content — they may be placeholder or test material.\n\n**If you're writing a scene at the Weir House involving the ledger**, the strongest anchors are:\n- Isolde's memory of the wet ledger + a promise at Kestle Quay\n- The tide \"losing\" the ledger along the Weir House (Piran's thread)\n- Elspeth's mending work at the Weir House and her ledger-related refrain (\"Not until the ledger is mended\")\n\nYou may want to confirm which of these are intenti"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "MacGuffin-like",
+      "Multiple"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Direct connection:** The only line explicitly linking the ledger to the Weir House is from Piran Rosewarne's backstory: *\"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"* This suggests the ledger was lost (or hidden) at the Weir House, and its loss is treated as a secret — \"nobody spoke of it.\"\n\n**The ledger's shifting qualities:** Across the project, the ledger is described inconsistently — **wet**, **quiet**, **pale**, **dark**, **broken**. This may be intentional (the ledger changes state depending on who remembers it) or may need reconciliation.\n\n**Who remembers the ledger:**\n- **Isolde** — remembers the *wet* ledger, tied to a promise at Kestle Quay\n- **Owen** — remembers the *quiet* ledger, tied to a promise at the Drowned Abbey\n- **Elspeth** — remembers the *dark* ledger (promise at Saltmarsh); also says *\"Not until the ledger is mended\"*\n- **Piran** — remembers the *broken* ledger (promise at Glass Market); also the one whose backstory places the ledger's loss at the Weir House\n- **Yestin** — says *\"Not until the ledger is dropped\"*\n- **Bram** — says *\"Not until the ledger is lost\"*\n\n**Pattern to note:** Multiple characters use the \"Not yet\" refrain with the ledger as the object of a condition (lost, mended, dropped). This suggests the ledger is a MacGuffin-like object whose state gates some larger event.\n\n**⚠️ Important caveat:** Several entries (Elspeth, Piran, Tobin, Yestin) are flag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_world",
+   "after": true,
+   "repeat": 2,
+   "score": 3,
+   "read": 9,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 57.6,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "podcast",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE: \nPERSONALITY: \nSPEAKING_STYLE: \nPHYSICAL_DESCRIPTION: \nMOTIVATIONS: \nBACKSTORY: \nNOTES: \n</result>"
+     ]
+    },
+    {
+     "task": "canon: fill an element",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES:\nMara Penhallow is listed in the already-recorded characters but no passages reference her."
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Associated",
+      "Not yet... Not until the knife is lost",
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and controlling, refusing to act until conditions are met (\"Not yet... Not until the knife is lost\"). She operates within a culture of silence where significant events occur and go unspoken, suggesting she values discretion and timing above all. She performs physical, practical tasks herself—turning gates in rain rather than delegating.\n\nPHYSICAL: NONE. The text provides no physical description beyond placing her in rain, near water, performing manual labor.\n\nSPEECH: terse, conditional, declarative, uses \"not until\" constructions, minimal words, no emotional language\n\nBACKSTORY: Associated with the Weir House and a coastal community where tides hide objects (ledgers, keys, fire) and nobody acknowledges what is lost. She appears to be a keeper or gatekeeper figure within this system of concealment.\n\nMOTIVATIONS: controlling the timing of revelation, protecting secrets, ensuring conditions are met before action proceeds\n\nFEARS: premature exposure, acting before the right moment, loss of control over sequence\n\nBASELINE: watchful, measured"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: Mara operates with deliberate, measured control, setting conditions that others must wait upon rather than acting on impulse. She appears to occupy a position of quiet authority, deciding when events are permitted to unfold. Her actions are physical and purposeful—turning a gate, managing a ledger—suggesting someone who works through concrete tasks rather than words.\n\nPHYSICAL: NONE. The text provides no description of her appearance, only her actions and associations with water, gates, and the Weir House.\n\nSPEECH: sparse, conditional, declarative, sets terms rather than explains\n\nBACKSTORY: She is connected to the Weir House and to a ledger that holds some significance requiring its destruction. The repetitive, tide-like structure of the prose surrounding her suggests she exists within a cycle of secrets and unspoken events, though her specific history is not detailed.\n\nMOTIVATIONS: control the timing of revelation, ensure the ledger is destroyed, manage access (the gate)\n\nFEARS: NONE. The text does not show her expressing fear or vulnerability.\n\nBASELINE: deliberate, watchful"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild operates as a clandestine network centered on the exchange of specific ritual objects, such as lamps, bells, and ledgers, which are traded or destroyed to fulfill promises made at locations like the Weir House. Key figures including Mara, Tamsin, and Owen engage in these transactions amidst tidal cycles that conceal evidence along sites like Tidewell and the Glass Market. The group’s activities are defined by a strict code where items like nets and knives are only relinquished after specific conditions, such as the trading of a bell or the burning of a ledger, are met."
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is an organization centered around the Weir House, where members like Mara, Tamsin, and Owen manage specific artifacts such as lamps, bells, and nets. The group operates under strict conditional protocols, requiring items like the bell or ledger to be traded or burned before certain actions can proceed. Their activities are tied to coastal locations including Tidewell, the Glass Market, and Saltmarsh, where they navigate tides and weather to fulfill promises made at these sites."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not yet… Not until the chart is carried.",
+      "The Ledger at the Weir House"
+     ],
+     "replies": [
+      "## Summary: \"The Ledger at the Weir House\"\n\n**Important caveat:** Most of the text in these entries is flagged as **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** This includes the character entries for Elspeth Dunstan, Piran Rosewarne, Tobin Dunstan, and Yestin Jago. The Weir House place entries themselves also appear to be auto-generated placeholder text (repetitive formulaic structure).\n\n**What exists in the Weir House entry:**\n- Isolde remembers **the wet ledger** and a promise made at **Kestle Quay**.\n- Isolde's key line: *\"Not yet… Not until the chart is carried.\"* / *\"Not until the compass is opened.\"*\n\n**Ledger references elsewhere (mostly invented text):**\n- Described variously as: wet, quiet, pale, dark, broken\n- Associated characters: Isolde, Owen, Elspeth, Piran, Yestin\n- Associated locations: Kestle Quay, Drowned Abbey, Saltmarsh, Glass Market, Lantern Stair, Harrow Point\n- Actions: burned, lost, lifted, dropped, mended\n\n**Bottom line:** There is no substantive, writer-authored lore about the ledger at the Weir House in this project yet. The ledger appears as a recurring object in generated placeholder text but has no established meaning, contents, or narrative significance. If you're writing a scene involving it, you're essentially defining it from scratch."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Treat"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**The ledger appears in multiple states across the project:**\n\n- **Wet** — remembered by Isolde, tied to a promise at Kestle Quay (this is the version directly associated with the Weir House description)\n- **Pale** — Elspeth feels afraid when she sees it\n- **Dark** — remembered by Elspeth, tied to a promise at the Saltmarsh\n- **Broken** — remembered by Piran, tied to a promise at the Glass Market\n- **Quiet** — remembered by Owen, tied to a promise at the Drowned Abbey\n\n**The ledger's journey:**\n- The tide **lost the ledger along the Weir House** (Piran's backstory)\n- The tide **burned the ledger along the Lantern Stair** (Mythology)\n- The tide **lifted the ledger along Harrow Point** (Tobin's backstory)\n- Bram says \"Not until the ledger is lost\" (Glass Market)\n- Elspeth says \"Not until the ledger is mended\"\n- Yestin says \"Not until the ledger is dropped\"\n\n**The Weir House itself:**\n- Type: FOREST, no controlling faction\n- Key line: *\"Not yet,\" said Isolde. \"Not until the compass is opened.\"*\n- Owen remembers a **salt-stained bell** and a promise made there\n- Yestin remembers a **narrow fire** and a promise made there\n- Elspeth **mended the broken gate** at the Weir House\n- Tobin **watched the old oar** there\n\n**⚠️ Important caveat:** The entries for Elspeth, Piran, Tobin, and Yestin are all marked *\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"* Treat those as placeholder/generated material, not established canon. The W"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_world",
+   "after": false,
+   "repeat": 2,
+   "score": -9,
+   "read": 8,
+   "notin": 17,
+   "lost": 0,
+   "seconds": 85.2,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Cornish",
+      "Name"
+     ],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Name suggests a Cornish setting; shares surname with Morwen Penhallow, implying a family connection."
+     ]
+    },
+    {
+     "task": "world check",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "The passages show Mara with the chart (matching her ghost and motivation), speaking in short sentences (matching her speaking style), and experiencing momentary emotions that do not contradict her baseline of certainty.",
+      "Hollis's lines use short sentences, he finds the gate (matching his Want), and Fennick Light appears (matching his Ghost); no passage contradicts any recorded field.",
+      "Isolde's two lines in the passages use short sentences, matching her speaking style, and no passage contradicts any recorded trait."
+     ],
+     "replies": [
+      "{\"verdict\": \"consistent\", \"reason\": \"The passages show Mara with the chart (matching her ghost and motivation), speaking in short sentences (matching her speaking style), and experiencing momentary emotions that do not contradict her baseline of certainty.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Hollis's lines use short sentences, he finds the gate (matching his Want), and Fennick Light appears (matching his Ghost); no passage contradicts any recorded field.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Isolde's two lines in the passages use short sentences, matching her speaking style, and no passage contradicts any recorded trait.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "not until"
+     ],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and withholding, operating through conditions and delays rather than direct action. She sets terms for when things will happen, placing herself in a position of quiet authority over timing and consequence. She exists within a culture of enforced silence where events are hidden and unspoken.\n\nPHYSICAL: NONE\n\nSPEECH: sparse, conditional, declarative, uses \"not until\" constructions, refuses to commit to action until conditions are met\n\nBACKSTORY: She is tied to the Weir House, a coastal location where promises were made. A ledger holds significance for her—whether as a burden she must destroy or a record she must see destroyed before she can act. The surrounding world is one of tides, salt, and things deliberately concealed.\n\nMOTIVATIONS: see the ledger destroyed, maintain control over timing, uphold a promise made at the Weir House\n\nFEARS: premature action, exposure of what the ledger contains, losing control of when things unfold\n\nBASELINE: withheld"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The Lantern Guild is an ambiguous faction defined by its members' involvement in a series of cryptic exchanges and rituals centered around specific objects like lamps, bells, and ledgers. Key figures including Mara, Tamsin, Owen, and Jonah are bound by promises made at locations such as the Weir House and Saltmarsh, suggesting a network of secrecy and obligation. Their actions, such as trading items or hiding tools, occur against a backdrop of tidal changes and rain, indicating their role in managing or concealing events tied to the storm and local landmarks like Tidewell."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "chats: compact",
+     "kind": "novel",
+     "read": 1,
+     "notin": 8,
+     "lost": 0,
+     "score": -7,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "150",
+      "200",
+      "By evening the tide had the along , and nobody spoke of it.",
+      "None",
+      "Not until the is .",
+      "Rain came in off the water while the .",
+      "did you        the         ?",
+      "was , and felt for the first time since the storm."
+     ],
+     "replies": [
+      "**Summary of conversation:**\n\nThe writer and assistant are engaged in a formulaic prose-generation exercise. The writer supplies short passages (Questions 0–17) and the assistant responds with similar passages (Answers 0–16), each roughly 150–200 words.\n\n**Characters:** Mara, Jonah, Owen, Tamsin, Isolde.\n\n**Locations:** Lantern Stair, Weir House, Morrow Fell, Carrick Down, Glass Market, Fennick Light, Drowned Abbey, Tidewell, Kestle Quay, Greywater, Saltmarsh, Harrow Point.\n\n**Recurring objects:** lantern, boat, shell, coat, key, ledger, gate, bell, window, knife, map, lamp, compass, chart, rope, net, jar, oar, letter, fire.\n\n**Fixed sentence templates used throughout:**\n- \"Rain came in off the water while [character] [verb] the [object].\"\n- \"By evening the tide had [verb] the [object] along [location], and nobody spoke of it.\"\n- \"[Object] was [adjective], and [character] felt [emotion] for the first time since the storm.\"\n- \"Not yet,\" said [character]. \"Not until the [object] is [past participle].\"\n- \"[Question word] did you [verb] the [object]?\" [character] asked [character].\n\n**No narrative decisions were made.** No plot, character development, or story direction was agreed upon. The exercise appears to be a combinatorial text generator cycling through the same slots.\n\n**Open questions:** None explicitly raised by the writer.\n\n**Last writer input:** Question 17, cut off mid-sentence: \"The map was heavy, and Owen felt glad for the first time s\" — the assistant had not yet r"
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not yet... Not until the ledger is"
+     ],
+     "replies": [
+      "## Summary: The Ledger at the Weir House\n\n**Direct mentions connecting a ledger to the Weir House:**\n\n- **Weir House description:** \"Isolde remembered the wet ledger and the promise made at Kestle Quay.\"\n- **Piran Rosewarne's backstory:** \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"\n\n**Important caveat:** Several entries (Elspeth, Piran, Tobin, Yestin) are explicitly marked as *\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"* The only entry that appears to be the writer's own is the Weir House place description itself.\n\n**What's actually established so far:**\n\n- The ledger is described as **wet** (in the Weir House context).\n- It's tied to a **promise made at Kestle Quay** (via Isolde's memory).\n- The ledger appears across multiple locations (Glass Market, Lantern Stair, Saltmarsh, Drowned Abbey, Harrow Point) with shifting adjectives — *wet, quiet, pale, dark, broken* — suggesting it may be a recurring motif or object that changes state.\n- The recurring refrain \"Not yet... Not until the ledger is [verb]\" appears across characters, implying the ledger gates some action or revelation.\n\n**For writing a scene at the Weir House involving the ledger:** The tone is tidal, rain-soaked, and secretive. Things are \"lost\" or \"lifted\" by the tide, and \"nobody spoke of it.\" Isolde is the character most directly linked to the ledger in this location."
+     ]
+    },
+    {
+     "task": "summary export: plot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "burning",
+      "hiding"
+     ],
+     "replies": [
+      "In a mysterious coastal setting, a group of characters—Isolde, Jonah, Tamsin, Mara, Owen, and Bram—are bound by fragmented memories and cryptic promises made at specific locations like the Glass Market, Saltmarsh, and Morrow Fell. The narrative is driven by a recurring, ritualistic refrain of \"Not yet,\" as the characters refuse to act until specific conditions are met, such as finding a letter, losing a net, or mending a window.\n\nKey objects including a lantern, a knife, a compass, a coat, and a bell serve as focal points for their anxiety and anticipation. As evening approaches, the tide exerts a destructive force, \"burning\" or \"hiding\" these significant items along landmarks like Fennick Light and the Glass Market, yet the community remains silent about these losses. This silence contrasts with the internal emotional shifts of the characters: Mara feels shame, while Bram and Tamsin experience a strange calm following the storm.\n\nThe plot is characterized by disjointed actions and unanswered questions. Characters exchange vague inquiries about the whereabouts of objects, such as Tamsin asking about a key or Owen about a lamp, but receive no direct answers. Instead, they continue to track items and recall past vows, trapped in a cycle of waiting and memory. The story concludes with rain falling and Owen dropping the compass, leaving the central mysteries unresolved and the characters suspended in a state of perpetual, anxious anticipation."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_world",
+   "after": true,
+   "repeat": 2,
+   "score": -4,
+   "read": 8,
+   "notin": 12,
+   "lost": 0,
+   "seconds": 89.3,
+   "tasks": [
+    {
+     "task": "canon: fill an element",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "ROLE:\nPERSONALITY:\nSPEAKING_STYLE:\nPHYSICAL_DESCRIPTION:\nMOTIVATIONS:\nBACKSTORY:\nNOTES: Mara Penhallow appears in the character list but no passages were found to provide details."
+     ]
+    },
+    {
+     "task": "world check",
+     "kind": "novel",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "The ghost states the chart burned at Kestle Quay, but the passage has Mara keeping the chart at Tidewell.",
+      "The night the chart was lost at Kestle Quay.",
+      "The map was low, and Hollis felt glad for the first time since the storm.",
+      "The record states Hollis's emotional baseline is 'glad,' but the passage shows Hollis feeling 'tired.'",
+      "Isolde's short-sentence speech and the Carrick Down/sea setting align with the record; no passage contradicts any recorded field."
+     ],
+     "replies": [
+      "{\"verdict\": \"conflict\", \"reason\": \"The ghost states the chart burned at Kestle Quay, but the passage has Mara keeping the chart at Tidewell.\", \"quote\": \"Mara kept the salt-stained chart at Tidewell.\", \"field\": \"Ghost\", \"record_fix\": \"The night the chart was lost at Kestle Quay.\", \"text_fix\": \"\"}",
+      "{\"verdict\": \"conflict\", \"reason\": \"The record states Hollis's emotional baseline is 'glad,' but the passage shows Hollis feeling 'tired.'\", \"quote\": \"The map was low, and Hollis felt tired for the first time since the storm.\", \"field\": \"Emotional baseline\", \"record_fix\": \"\", \"text_fix\": \"The map was low, and Hollis felt glad for the first time since the storm.\"}",
+      "{\"verdict\": \"consistent\", \"reason\": \"Isolde's short-sentence speech and the Carrick Down/sea setting align with the record; no passage contradicts any recorded field.\", \"quote\": \"\", \"field\": \"\", \"record_fix\": \"\", \"text_fix\": \"\"}"
+     ]
+    },
+    {
+     "task": "world: character profile",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "PERSONALITY: Mara is deliberate and withholding, setting conditions before she will act or speak. She performs physical labor without complaint, even in harsh weather, suggesting a temperament shaped by necessity rather than choice. She operates within a community culture of silence, where things are hidden and unspoken.\n\nPHYSICAL: NONE\n\nSPEECH: conditional, withholding, sets prerequisites before acting, terse\n\nBACKSTORY: Mara is associated with the Weir House and appears entangled in whatever secrets a ledger holds. She exists within a coastal community bound by promises and oaths made at specific locations, where the tide itself seems to conceal what people refuse to discuss.\n\nMOTIVATIONS: resolving a central secret before acting, maintaining control over timing, fulfilling obligations on her own terms\n\nFEARS: acting prematurely, losing leverage, being forced into action before conditions are met\n\nBASELINE: withholding, cautious"
+     ]
+    },
+    {
+     "task": "world: strengthen a field",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The provided manuscript evidence contains no information regarding an organization or faction named \"The Lantern Guild.\" The text focuses on individual characters such as Mara, Owen, Tamsin, and Jonah, and their interactions with specific objects like lamps, gates, and bells at locations including the Weir House and Tidewell, but it does not describe a collective group by this name. Consequently, no factual description can be generated for this entity based on the available sources."
+     ]
+    },
+    {
+     "task": "story memory: decisions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "DECISION: Mara never returns to the Weir House."
+     ]
+    },
+    {
+     "task": "chats: compact",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Cut",
+      "Not until the is .",
+      "Rain came in off the water while the .",
+      "The was , and felt for the first time since the storm.",
+      "remembered the and the promise made at ."
+     ],
+     "replies": [
+      "**Summary**\n\nThis is a pattern-based text generation exercise. The writer feeds short prompts (Questions 0–17) and the assistant generates matching passages (Answers 0–17) following a strict formula.\n\n**Established elements:**\n- **Characters:** Mara, Jonah, Owen, Tamsin, Isolde\n- **Locations:** Lantern Stair, Weir House, Morrow Fell, Carrick Down, Glass Market, Fennick Light, Drowned Abbey, Tidewell, Greywater, Kestle Quay, Harrow Point, Saltmarsh\n- **Objects:** lantern, boat, shell, coat, key, ledger, bell, gate, knife, map, lamp, chart, compass, rope, net, oar, letter, jar, fire, window\n- **Recurring sentence patterns:** \"Rain came in off the water while [character] [verb] the [object].\" / \"By evening the tide had [verb] the [object] along [location], and nobody spoke of it.\" / \"Not yet,\" said [character]. \"Not until the [object] is [past participle].\" / \"[Character] remembered the [adjective] [object] and the promise made at [location].\" / \"The [object] was [adjective], and [character] felt [emotion] for the first time since the storm.\"\n\n**No decisions, edits, or project changes were made.** No questions were asked or answered beyond the prompt-response cycle.\n\n**Last writer input (Question 17):** Cut off mid-sentence — \"The map was heavy, and Owen felt glad for the first time s\" — so the assistant should complete that sentence and generate a matching Answer 17 in the established style."
+     ]
+    },
+    {
+     "task": "search summary (older index)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Treat"
+     ],
+     "replies": [
+      "## The Ledger at the Weir House — Summary\n\n**Direct mention:**\n- **Piran Rosewarne:** \"By evening the tide had lost the ledger along the Weir House, and nobody spoke of it.\"\n\n**Connected threads (from the Weir House place entry):**\n- **Isolde** remembered the **wet ledger** and the promise made at **Kestle Quay**.\n\n**Elspeth Dunstan** is linked to both the Weir House (she \"mended the broken gate at the Weir House\") and to ledgers in general — she remembers a **dark ledger** (promise at the Saltmarsh), a **pale ledger** makes her afraid, and she says \"Not until the ledger is mended.\"\n\n**Other ledger references elsewhere (not at the Weir House):**\n- Owen remembered a **quiet ledger** (promise at the Drowned Abbey).\n- The tide \"burned the ledger along the Lantern Stair.\"\n- The tide \"lifted the ledger along Harrow Point.\"\n- Bram's Glass Market entry: \"Not until the ledger is lost.\"\n\n---\n\n⚠️ **Important caveat:** The character entries for Elspeth, Piran, Tobin, and Yestin are all marked **\"INVENTED TEXT for the sweep (tests/fits); not the writer's.\"** Treat those details as placeholder/sweep material unless you've since revised them. The Weir House place entry and the Mythology entry do not carry that flag.\n\n**What the project does *not* specify:** the ledger's contents, its owner, whether it's one ledger or multiple, or what \"the promise\" attached to it actually is."
+     ]
+    },
+    {
+     "task": "summary export: plot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "In a coastal setting marked by rain and shifting tides, a group of characters—Isolde, Jonah, Tamsin, Mara, Owen, and Bram—navigate a series of cryptic interactions governed by strict, conditional rules. The narrative is driven by a recurring refrain: actions are withheld until specific conditions are met. Tamsin refuses to count a key until a knife is watched; Mara delays action until a letter is found; and Jonah insists that the net must be lost before proceeding. These conditions create a tense atmosphere of anticipation and restraint.\n\nKey locations such as Kestle Quay, Saltmarsh, Carrick Down, Morrow Fell, and Fennick Light serve as backdrops for fragmented memories and broken promises. Characters recall specific items—a small lantern, a low rope, a quiet bell, a wet boat—tied to past commitments made at these sites. As evening falls, the tide alters the landscape, burning a jar and later a bell along Fennick Light, while hiding a knife at the Glass Market. Despite these dramatic environmental changes, the characters remain silent about them.\n\nEmotional states shift subtly; Mara feels shame after the compass goes quiet, while Bram and Tamsin find unexpected calm amidst broken nets and low coats. The story concludes with Owen dropping the compass in the rain and Tamsin following a lantern, leaving the central mysteries unresolved. The plot emphasizes the weight of unfulfilled promises and the rigid, ritualistic nature of the characters’ interactions, where every action is "
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-21 20:07"
+}

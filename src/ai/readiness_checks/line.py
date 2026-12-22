@@ -35,7 +35,7 @@ def _rate(n: int, words: int) -> float:
 def _style(ctx: CheckContext, kinds) -> CheckOutput:
     """Items for the editor's style flags of ``kinds``."""
     items = []
-    for start, issue in ctx.style_flags():
+    for start, issue in ctx.style_flags(kinds):
         if issue.kind not in kinds:
             continue
         items.append(Item(start=start, end=start + (issue.end - issue.start),

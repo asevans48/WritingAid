@@ -18,6 +18,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from src.ai import prompt_standard
+
 NUM_SUGGESTIONS = 3
 
 # ── Selection → whole sentences ──────────────────────────────────────
@@ -236,9 +238,10 @@ def _chapter_notes(chapter: Any, limit: int) -> str:
     if chapter is None:
         return ""
     plan = getattr(chapter, "planning", None)
-    lines = [f"Chapter {getattr(chapter, 'number', '')}: {getattr(chapter, 'title', '')}".strip()]
+    part = prompt_standard.words(None, "Chapter")            # S.13: the kind's word
+    lines = [f"{part} {getattr(chapter, 'number', '')}: {getattr(chapter, 'title', '')}".strip()]
     if plan is not None:
-        for attr, label in (("description", "Summary"), ("outline", "Chapter outline")):
+        for attr, label in (("description", "Summary"), ("outline", f"{part} outline")):
             value = (getattr(plan, attr, "") or "").strip()
             if value:
                 lines.append(f"{label}: {value}")
@@ -271,7 +274,7 @@ def _earlier_chapters(project: Any, chapter: Any, limit: int, count: int = 3) ->
         summary = ((getattr(plan, "description", "") or getattr(plan, "outline", "") or "")
                    if plan is not None else "").strip()
         if summary:
-            lines.append(f"Chapter {ch.number} — {ch.title}: {summary[:400]}")
+            lines.append(f"{prompt_standard.words(None, 'Chapter')} {ch.number} — {ch.title}: {summary[:400]}")
     return _clip("\n".join(lines), limit)
 
 
@@ -356,7 +359,7 @@ def build_context(project: Any, chapter: Any, text: str, start: int, end: int, *
         from src.ai.scene_brief import scene_brief
         ctx.where = scene_brief(project, chapter, before, passage, chapter_notes=False)
         from src.ai.story_memory import prompt_block
-        ctx.memory = prompt_block(project, window)
+        ctx.memory = prompt_block(project, window, chapter=chapter)   # Z.3: its form
         from src.ai.style_sheet import prompt_block as style_sheet_block
         ctx.style_sheet = style_sheet_block(project)
         from src.ai.rewrite_quality import known_names_for
@@ -425,6 +428,7 @@ SYSTEM_PROMPT = (
     "something, and never pad. Each rewrite keeps the author's point of view, tense and "
     "voice and stays consistent with the story bible. You only ever rewrite the marked "
     "passage: the text around it is already written and stays exactly as it is.")
+prompt_standard.register("passage.critique", SYSTEM_PROMPT)   # S.13
 
 # One approach per suggestion: small models follow a named angle far more
 # reliably than "make them different".
@@ -479,7 +483,7 @@ def build_prompt(ctx: PassageContext, focus: str = "") -> str:
                      + "\n".join(f"- {o}" for o in ctx.observations + ctx.dialogue_notes))
     if ctx.dialogue_mode:
         from src.ai.dialogue_craft import DIALOGUE_CHECKLIST
-        parts.append(DIALOGUE_CHECKLIST)
+        parts.append(prompt_standard.words(None, DIALOGUE_CHECKLIST))   # S.13
     if focus.strip():
         parts.append(f"=== THE AUTHOR WANTS YOU TO FOCUS ON ===\n{focus.strip()}")
     if ctx.emotion:                                   # C.3: prompt 7, only with a reading
@@ -790,7 +794,7 @@ def critique_passage(llm: Any, ctx: PassageContext, focus: str = "",
     say("Reading the passage against your story notes…")
     from src.ai.editorial_standards import with_standards
     from src.ai import check_prompts       # X.13: the rewrites are the options; the kind's words
-    system = check_prompts.without_one_option(with_standards(check_prompts.say(None, SYSTEM_PROMPT)))
+    system = check_prompts.without_one_option(with_standards(check_prompts.say(None, prompt_standard.bank("passage.critique", llm))))
     try:                                   # A.9 (b): the house rules, measured kept on each tier
         from src.ai import house_rules
         system = house_rules.with_rules(system, "passage", house_rules.tier_for(llm))

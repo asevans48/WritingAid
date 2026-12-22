@@ -19,6 +19,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "engage"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 19, "Reader engagement", "C.17",
@@ -49,6 +50,7 @@ def grouped(paragraphs: int, compact: bool) -> bool:
 
 # ── The prompt ─────────────────────────────────────────────────────────
 
+@tests_words.standard("engage", ENGAGE_SYSTEM)   # S.12
 def engage_prompt(numbered: str, paragraphs: int, compact: bool = False):
     """(system, user) for prompt 19. ``numbered``: the passage, paragraphs
     numbered; ``paragraphs``: how many; ``compact``: a local model (one LOST

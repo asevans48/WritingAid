@@ -101,7 +101,9 @@ def test_ask_gives_the_paragraph_the_model_names(made):
     llm = Fake(LETTER)
     got = pp.ask(llm, t, D8, p)
     assert (got.start, got.end) == _para_of(t, LETTER) and got.how == "described"
-    assert llm.systems == [pp.SYSTEM] and llm.temps == [0.0]
+    # S.23b turned rules_rewording on (round 297): the bank's line, the house rules once
+    assert llm.systems == [pp.system_for(llm, p)] and llm.temps == [0.0]
+    assert llm.systems[0].startswith(pp.SYSTEM) and llm.systems[0].count("=== HOUSE RULES ===") == 1
     assert "=== THE WRITER SAYS ===\n" + D8 in llm.prompts[0]
 
 
@@ -136,8 +138,8 @@ def test_a_chapter_beyond_the_models_room_is_read_in_pieces(made):
     llm.context_tokens, llm.model = 2000, "fake"
     ref = pp.ask(llm, t, D8, p)
     assert len(llm.prompts) > 1
-    assert all(cb.count_messages(llm, q, pp.SYSTEM) + pp.REPLY <= 2000 - 200
-               for q in llm.prompts)
+    assert all(cb.count_messages(llm, q, sysp) + pp.REPLY <= 2000 - 200     # as sent (round 297)
+               for q, sysp in zip(llm.prompts, llm.systems))
     assert ref is not None and ref.text.startswith(LETTER)
 
 

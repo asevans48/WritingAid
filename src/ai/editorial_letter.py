@@ -61,9 +61,12 @@ ALWAYS_CANNOT = (
     "It is one reader's view. Where it disagrees with what you intend, your intention wins.",
 )
 
-SYSTEM = ("You are a developmental editor writing a manuscript evaluation for the author "
-          "of a novel. You work only from the outline and findings you are given, you say "
-          "nothing you cannot tie to a chapter, and you never judge the writer.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+SYSTEM = _register("reading.letter", (
+    "You are a developmental editor writing a manuscript evaluation for the author "
+    "of a novel. You work only from the outline and findings you are given, you say "
+    "nothing you cannot tie to a chapter, and you never judge the writer."))
 
 
 def findings(report: Any) -> List[Dict[str, Any]]:
@@ -218,9 +221,11 @@ def write(llm: Any, project: Any, scope: Optional[str], report: Any,
         from src.ai.editorial_standards import with_standards
         from src.ai import context_budget
         from src.ai.chat_short import say as _kind   # X.13: the kind's words
-        system = with_standards(_kind(project, SYSTEM), compact)
+        from src.ai import reading_kind as rk               # S.17: from the bank
+        system = with_standards(_kind(project, rk.own("reading.letter", SYSTEM, llm)), compact)
         from src.ai import genre_prompt                      # A.50: no card, no change
         system = genre_prompt.join(system, project, llm, compact, mark=False)
+        system = rk.rules(system, rk.LETTER, llm, project)   # S.17: the house rules once
         start = 9000 if compact else 24000
         whole = chapter_digest.outline(digests, 10 ** 9)
 

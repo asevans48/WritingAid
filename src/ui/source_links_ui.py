@@ -54,7 +54,16 @@ def _project(ce: Any) -> Any:
 def _say(project: Any, text: str) -> str:
     try:
         from src.models import project_kind as pk
-        return pk.say(project, text)
+        return _cite(project, pk.say(project, text))
+    except Exception:
+        return text
+
+
+def _cite(project: Any, text: str) -> str:
+    """Z.11b: "source" in the kind's word ("🔗 Cite", "＋ New reference…" for a paper)."""
+    try:
+        from src.ui import source_words
+        return source_words.say(project, text)
     except Exception:
         return text
 
@@ -124,14 +133,15 @@ def _watch(ce: Any) -> None:
     """When the whole text is put in again (a restore, a rewrite of the
     chapter), the cursors collapse: find the words again."""
     doc = ce.editor.document()
-    if getattr(doc, "_source_links_watched", False):
+    if doc.property("source_links_watched"):     # on the document itself: Python's object for it does not last
         return
-    doc._source_links_watched = True
+    doc.setProperty("source_links_watched", True)
 
     def changed(position: int, removed: int, added: int) -> None:
-        if position == 0 and removed > 0 and added >= doc.characterCount() - 1:
+        if position == 0 and removed > 0 and added >= ce.editor.document().characterCount() - 1:
             QTimer.singleShot(0, lambda: _safe(_reattach, ce))
-    doc.contentsChange.connect(changed)
+    from src.ui.kept import kept
+    doc.contentsChange.connect(kept(ce, changed))
 
 
 def _alive(obj: Any) -> bool:
@@ -386,7 +396,7 @@ class NewSourceBox(QDialog):
 
     def __init__(self, parent=None, quote: str = ""):
         super().__init__(parent)
-        self.setWindowTitle("New source")
+        self.setWindowTitle(_cite(_project(parent), "New source"))   # Z.11b
         lay = QVBoxLayout(self)
         quote = quote.strip().strip("“”\"'‘’ ,")
         if quote:
@@ -401,6 +411,7 @@ class NewSourceBox(QDialog):
         self.kind_combo = QComboBox()
         for t in store.TYPES:
             self.kind_combo.addItem(store.TYPE_WORDS[t], t)
+        self.kind_combo.setProperty("kind_words_meant", True)   # Z.12: "Book" is a kind of source
         form.addRow("Kind", self.kind_combo)
         lay.addLayout(form)
         more = QLabel("Who or what it is, the date, how to reach it, whether it is on the "
@@ -525,6 +536,7 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
     project = _project(ce)
     cur = QTextCursor(ce.editor.textCursor())
     here = links_at(ce, position, cur)
+    from src.ui import citation_ui; citation_ui.add_to_menu(ce, menu, cur)   # Z.13: a paper only
     if selection_span(ce, cur) is not None:
         head = menu.addAction(POINT_AT)
         head.setEnabled(False)
@@ -536,7 +548,7 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
             tip = " · ".join(x for x in (store.type_word(s), s.get("about", "")) if x)
             act.setToolTip(tip)
             act.triggered.connect(lambda _=False, i=s["id"], c=QTextCursor(cur): _safe(link, ce, i, c))
-        add = menu.addAction(NEW)
+        add = menu.addAction(_cite(project, NEW))
         add.setToolTip("Add a person, a document, a link or a recording, and point the "
                        "highlight at it.")
         add.triggered.connect(lambda _=False, c=QTextCursor(cur): _safe(ask_new, ce, c))
@@ -544,12 +556,13 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
             menu.addSeparator()
     names = {s["id"]: store.shown_name(s) for s in store.sources(project)}
     for l in here:
-        name = _short(names.get(l.referenced_id, l.referenced_name or "source"), 32)
+        name = _short(names.get(l.referenced_id, l.referenced_name or _cite(project, "source")), 32)
         o = menu.addAction(f"{OPEN} “{name}”")
         o.setToolTip("Its page on Revise ▸ Attributions: its details and every place it is used.")
         o.triggered.connect(lambda _=False, i=l.referenced_id: _safe(open_source, ce, i))
         u = menu.addAction(f"{UNLINK} “{name}”")
-        u.setToolTip("Take the link off. The words stay as they are, and so does the source.")
+        u.setToolTip(_cite(project, "Take the link off. The words stay as they are, and so "
+                                    "does the source."))
         u.triggered.connect(lambda _=False, i=l.id: _safe(unlink, ce, i))
     return menu
 
@@ -562,7 +575,7 @@ def add_to_menu(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> Opti
     cur = ce.editor.textCursor()
     if selection_span(ce, cur) is None and not links_at(ce, position, cur):
         return None
-    sub = menu.addMenu(MENU)
-    sub.menuAction().setToolTip(WHAT)
+    sub = menu.addMenu(_cite(_project(ce), MENU))
+    sub.menuAction().setToolTip(_cite(_project(ce), WHAT))
     fill(ce, sub, position)
     return sub

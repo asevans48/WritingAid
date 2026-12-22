@@ -1,0 +1,1156 @@
+{
+ "part": "rewording",
+ "switch": "rules_rewording",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "rules_rewording": [
+   [
+    "rephrase window: who speaks",
+    "novel"
+   ],
+   [
+    "rephrase: chat turn",
+    "novel"
+   ],
+   [
+    "passage pick",
+    "novel"
+   ],
+   [
+    "word suggestions",
+    "novel"
+   ],
+   [
+    "word suggestions: world words",
+    "novel"
+   ],
+   [
+    "adaptation",
+    "novel"
+   ],
+   [
+    "audio export: format for speech",
+    "novel"
+   ],
+   [
+    "read aloud: prepare for speech",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "rules_rewording": {
+   "before": [
+    -1,
+    -20,
+    -12
+   ],
+   "after": [
+    -3,
+    -12,
+    -7
+   ],
+   "noise": 19,
+   "read_before": [
+    6,
+    6,
+    6
+   ],
+   "read_after": [
+    6,
+    6,
+    6
+   ],
+   "runs": 8,
+   "lower_in": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "rules_rewording",
+   "after": false,
+   "repeat": 0,
+   "score": -1,
+   "read": 6,
+   "notin": 7,
+   "lost": 0,
+   "seconds": 251.5,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 2,
+     "live": 2,
+     "failed": [
+      "AttributeError: 'Stand' object has no attribute '_character_dialog_samples'"
+     ],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states, \"Not yet,\" said Elspeth.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    },
+    {
+     "task": "rephrase: chat turn",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The second paragraph is dense with repeated structures and layered images — the tide hiding a fire, a remembered bell, a lost key, a salt-stained rope, all in quick succession. I've stripped it down to plainer, more direct phrasing while keeping the essential beats.\n\nVERSION 1 (simplified second paragraph, plainer diction):\nBy evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate.\n\nBy evening the tide had hidden the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. The key was gone, lost along the Glass Market. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise "
+     ]
+    },
+    {
+     "task": "passage pick",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "word suggestions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "WORDS: open; close; lock; unlock; shut\nREWRITE: When did you open the window?\nREWRITE: When did you close the window?"
+     ]
+    },
+    {
+     "task": "word suggestions: world words",
+     "kind": "novel",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Drawn",
+      "Fits",
+      "Surname-only"
+     ],
+     "score": -4,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "2",
+      "3",
+      "6",
+      "7",
+      "Cornish"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SPEAKER: Owen Rosewarne — he is the one asking the question; the bracketed text is the name of the person he addresses.\n\n**Context:** Owen (narrow and certain) is interrogating Corin (quiet and ashamed, but just felt certain for the first time since the storm). The scene has a liturgical, repetitive quality — questions about objects, tides hiding things, nobody speaking of it. Owen's address should be clipped and direct, fitting his certainty, while the scene's ritual weight gives room for something slightly more formal or descriptive.\n\n1. **the Carne** — Surname-only address; common in tight Cornish fishing communities where first names feel too intimate for an interrogation. Owen's narrowness makes him reach for the family name as a wall.\n\n2. **Carn** — A clipped, hard-edged shortening. Owen doesn't give Corin the full name; he trims it the way he trims everything. Feels like a stone dropped in water.\n\n3. **the quiet one** — Owen naming Corin by his defining trait. Carries a faint accusation — *you, the one who never speaks, why did you open the rope?* Fits the interrogation's accusatory rhythm.\n\n4. **shell-keeper** — Drawn from the preceding line (\"The shell was small, and Corin felt certain\"). Owen identifies Corin by what he was holding when he changed. Gives the moment a weight, as if the shell made him someone else.\n\n5. **boy** — If Owen is older or simply dismissive. Corin's shame makes him shrink; Owen's certainty makes him reach for a word that keeps Corin small. Cu"
+     ]
+    },
+    {
+     "task": "adaptation",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 8,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Tide Keeps What It Takes\n\n                                           \n\nNARRATOR",
+      "Part Three\n\n                                      \n\nNARRATOR"
+     ],
+     "corrections": 0,
+     "replies": [
+      "## The Salt-Stained Lamp, Part One\n\n[MUSIC: low drone, salt-grey, fading under]\n\nNARRATOR: By evening the tide had followed the ledger along the Weir House. Nobody spoke of it.\n\nOWEN: Where did you h the gate?\n\nNARRATOR: Elspeth said nothing.\n\nJONAH: Where did you h the lamp?\n\nNARRATOR: Elspeth said nothing.\n\nCORIN: When did you lift the boat?\n\n[SOUND: rain beginning, distant]\n\nNARRATOR: Rain came in off the water while Mara turned the gate.\n\nNARRATOR: By evening the tide had hid the fire along Tidewell. Nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House.\n\nNARRATOR: By evening the tide had lost the key along the Glass Market. Nobody spoke of it. The rope was salt-stained. Ivo felt ashamed for the first time since the storm.\n\nOWEN: Not yet. Not until the ledger is burned.\n\nNARRATOR: The shell was small. Corin felt certain for the first time since the storm.\n\nNARRATOR: By evening the tide had lost the jar along Tidewell. Nobody spoke of it.\n\nOWEN: Why did you open the rope?\n\nNARRATOR: Elspeth traded the quiet shell at Morrow Fell.\n\n[SOUND: rain thickening]\n\nNARRATOR: Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\nHOLLIS: When did you trad the window?\n\nNARRATOR: Isolde remembered the old lantern and the promise made at Harrow Point.\n\nMARA: Where did you carri the gate?\n\nNARRATOR: The lantern was cold. ",
+      "## The Tide Keeps What It Takes\n\n[MUSIC: low drone, salt-grey, fading under]\n\nNARRATOR: Where did you follow the map. Jonah asked Mara. The key was broken. Hollis felt uneasy for the first time since the storm.\n\nNARRATOR: The jar was narrow. Ivo felt certain for the first time since the storm. Isolde opened the dark fire at Fennick Light. Ivo remembered the wet rope and the promise made at the Glass Market.\n\n[SOUND: water against stone]\n\nNARRATOR: By evening the tide had opened the lamp along Fennick Light. Nobody spoke of it. Elspeth asked Elspeth why she turned the coat. Elspeth carried the patient ledger at the Glass Market.\n\nNARRATOR: Rain came in off the water while Hollis carried the bell. Owen asked Fenwick when he counted the rope. Bram mended the broken ledger at Carrick Down. Greer asked Jonah where he lifted the key.\n\nNARRATOR: The letter was heavy. Elspeth felt afraid for the first time since the storm. By evening the tide had followed the boat along the Drowned Abbey. Nobody spoke of it. By evening the tide had watched the map along the Drowned Abbey. Nobody spoke of it.\n\nFENWICK: Not yet. Not until the bell is traded.\n\nNARRATOR: By evening the tide had lost the ledger along Tidewell. Nobody spoke of it.\n\nCORIN: Not yet. Not until the jar is counted.\n\nNARRATOR: The key was heavy. Tamsin felt glad for the first time since the storm. Owen remembered the old lantern and the promise made at the Glass Market. Rain came in off the water while Mara turned the bell.\n\n[SO",
+      "## The Salt-Stained Lamp, Part Three\n\n[SOUND: rain on water, low and steady]\n\nNARRATOR: Rain came in off the water while Hollis followed the knife. Rain came in off the water while Bram opened the lamp.\n\nMARA: Not yet. Not until the chart is followed.\n\nNARRATOR: Isolde counted the heavy lantern at the Weir House. The net was quiet. Hollis felt uneasy for the first time since the storm.\n\nJONAH: Where did you mend the letter.\n\nNARRATOR: Jonah asked Mara.\n\nGREER: Not yet. Not until the chart is closed.\n\nFENWICK: Why did you dropp the oar.\n\nNARRATOR: Fenwick asked Tamsin. The net was salt-stained. Isolde felt glad for the first time since the storm.\n\nIVO: Not yet. Not until the ledger is carried.\n\n[SOUND: wind across the quay]\n\nNARRATOR: Greer remembered the wet knife and the promise made at Carrick Down.\n\nFENWICK: Not yet. Not until the fire is found.\n\nNARRATOR: By evening the tide had watched the key along Fennick Light. Nobody spoke of it. The window was pale. Greer felt glad for the first time since the storm. Fenwick traded the old gate at Tidewell.\n\nNARRATOR: Jonah closed the cold rope at Tidewell. Rain came in off the water while Owen closed the key.\n\nHOLLIS: When did you trad the letter.\n\nNARRATOR: Hollis asked Fenwick.\n\nIVO: Why did you trad the boat.\n\nNARRATOR: Ivo asked Hollis. Fenwick remembered the crooked net and the promise made at the Saltmarsh.\n\nIVO: When did you count the lamp.\n\nNARRATOR: Ivo asked Greer. Greer remembered the wet chart and the promise made at Ke"
+     ]
+    },
+    {
+     "task": "audio export: format for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate. By evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\" The shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh. \"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin. Jonah remembered the heavy rope"
+     ]
+    },
+    {
+     "task": "read aloud: prepare for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 14,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening, the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water, while Mara turned the gate.\n\nBy evening, the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell, and the promise made at the Weir House. By evening, the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening, the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water, while Tamsin found the fire. Rain came in off the water, while Isolde found the boat. Jonah remembered the grey knife, and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern, and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water, while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin.\n\nJonah remembered",
+      "The ledger was dark, and Hollis felt angry for the first time since the storm. By evening, the tide had mended the map along the Lantern Stair — and nobody spoke of it. \"When did you lift the window?\" Tamsin asked Hollis. Greer turned the small jar at Tidewell. The map was old, and Mara felt ashamed for the first time since the storm.\n\n\"Not yet,\" said Tamsin. \"Not until the coat is closed.\" Bram mended the cold map at Tidewell. \"Why did you count the letter?\" Tamsin asked Mara. The lamp was patient, and Isolde felt uneasy for the first time since the storm.\n\nOwen turned the narrow gate at Morrow Fell. \"Not yet,\" said Owen. \"Not until the boat is lost.\" Isolde opened the low map at Greywater. \"When did you dropp the rope?\" Jonah asked Mara. \"Why did you burn the compass?\" Greer asked Mara. By evening, the tide had opened the bell along Carrick Down — and nobody spoke of it.\n\nThe bell was salt-stained, and Owen felt tired for the first time since the storm. Bram remembered the grey net, and the promise made at Fennick Light. Rain came in off the water, while Hollis hid the window. By evening, the tide had turned the map along the Weir House — and nobody spoke of it. By evening, the tide had followed the map along Tidewell — and nobody spoke of it.\n\nJonah followed the crooked jar at Kestle Quay. Jonah lifted the cold gate at Kestle Quay. Jonah traded the grey oar at the Glass Market. Fenwick remembered the old gate, and the promise made at Morrow Fell. Hollis remembered the pale",
+      "The gate was bright, and Ivo felt uneasy, for the first time since the storm. \"Why did you open the bell?\" Fenwick asked Mara. The chart was low, and Fenwick felt angry, for the first time since the storm. Rain came in off the water, while Mara hid the knife. Mara remembered the cold oar, and the promise made at Fennick Light. By evening, the tide had followed the letter along Tidewell, and nobody spoke of it...\n\nMara burned the old ledger at the Saltmarsh. Fenwick remembered the heavy knife, and the promise made at Fennick Light. \"When did you fou the window?\" Fenwick asked Fenwick. Isolde counted the cold gate at Carrick Down. Owen remembered the small boat, and the promise made at Carrick Down.\n\nBy evening, the tide had opened the letter along Kestle Quay, and nobody spoke of it... Hollis carried the heavy gate at the Weir House. The fire was crooked, and Isolde felt afraid, for the first time since the storm. Ivo carried the dark ledger at Carrick Down. Hollis remembered the pale lantern, and the promise made at the Weir House.\n\n\"Why did you count the compass?\" Jonah asked Jonah. Hollis followed the broken map at the Drowned Abbey. \"Where did you ke the bell?\" Hollis asked Tamsin. \"Not yet,\" said Fenwick. \"Not until the gate is mended.\"\n\nRain came in off the water, while Elspeth closed the rope. Rain came in off the water, while Jonah kept the compass. \"Not yet,\" said Jonah. \"Not until the key is kept.\" Rain came in off the water, while Bram carried the boat. \"Not yet,\" s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": true,
+   "repeat": 0,
+   "score": -3,
+   "read": 6,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 239.4,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 2,
+     "live": 2,
+     "failed": [
+      "AttributeError: 'Stand' object has no attribute '_character_dialog_samples'"
+     ],
+     "not_in_items": [
+      "Not yet... Not until the compass is carried."
+     ],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states \"said Elspeth\" immediately before the quoted dialogue \"Not yet... Not until the compass is carried.\"",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (follows \"Not yet,\" said Owen)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    },
+    {
+     "task": "rephrase: chat turn",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Version 2 is already quite spare, so \"plainer\" here means I'll lean further into simplicity — swapping a few of the more evocative or unusual word choices for blunter ones, and maybe loosening one or two of the denser image clusters. The repetitive skeleton stays, because that *is* the voice.\n\nVERSION 1 (plainer — flatter verbs, less ornamented nouns, same rhythm):\nBy evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate.\n\nBy evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\n\"When did you trad the wi"
+     ]
+    },
+    {
+     "task": "passage pick",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "word suggestions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 0,
+     "live": 0,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": []
+    },
+    {
+     "task": "word suggestions: world words",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "2",
+      "3",
+      "6",
+      "7",
+      "Cornish",
+      "West Country"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SPEAKER: Owen — he is the one speaking the line \"Why did you open the rope?\" and the bracketed name is the person he addresses. Owen is narrow and certain.\n\nThe scene has Owen delivering a pointed, accusatory question. His \"narrow and certain\" nature suggests he might use a clipped, cold, or distant form of address — something that creates emotional distance or signals disapproval.\n\n1. **Cor** — Cornish clipped diminutive; Owen's narrowness shows in trimming even the name down to its shortest form.\n\n2. **Carne** — surname only, a cold distancing move. Owen refuses the intimacy of a first name in a moment of accusation.\n\n3. **the quiet one** — a pointed descriptor referencing Corin's known silence; Owen uses the label like an accusation, making Corin's quietness part of the charge.\n\n4. **you** — stripped of name entirely. Owen's certain nature means he doesn't need a name to make the blame land; the bare \"you\" is more cutting than any name.\n\n5. **the Carne lad** — adds class and age awareness; Owen positions himself as someone who can name and categorize this person, asserting hierarchy in the moment of questioning.\n\n6. **boy** — West Country/Cornish colloquial; slightly condescending, fits Owen's narrow certainty as a form of dominance.\n\n7. **Corin** (no change) — sometimes the most certain voice is the most direct; Owen simply names him flatly, and the period after does all the work."
+     ]
+    },
+    {
+     "task": "adaptation",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 8,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Salt-Stained Lamp\n\n        Welcome",
+      "Part Three\n\n                                      \n\nNARRATOR"
+     ],
+     "corrections": 0,
+     "replies": [
+      "## The Salt-Stained Lamp\n\n[HOST:] Welcome to Voices of the Quay. This is section one of eight. Tonight we follow the tide along the Weir House.\n\n[SOUND: distant water, evening wind]\n\n[NARRATOR:] By evening the tide had followed the ledger along the Weir House. Nobody spoke of it. Owen asked Elspeth where she had hidden the gate. Jonah asked Elspeth where she had hidden the lamp. Corin asked Elspeth when she lifted the boat. Rain came in off the water while Mara turned the gate.\n\n[SOUND: rain on water]\n\n[NARRATOR:] By evening the tide had hid the fire along Tidewell. Nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market. Nobody spoke of it. The rope was salt-stained. Ivo felt ashamed for the first time since the storm.\n\n[OWEN:] Not yet. Not until the ledger is burned.\n\n[NARRATOR:] The shell was small. Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell. Nobody spoke of it.\n\n[OWEN:] Why did you open the rope?\n\n[NARRATOR:] Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\n[HOLLIS:] When did you trade the window?\n\n[NARRATOR:] Isolde remembered the old lantern and the promise made at Harrow Point.\n\n[MARA:] Where did you carry the gate?\n\n[NARRATOR:] T",
+      "## The Tide Does Not Speak\n\nHOST: This is part two of our reading of The Salt-Stained Lamp. The storm has passed. The people of the quay carry on. But nothing is settled.\n\n[SOUND: water lapping against stone]\n\nNARRATOR: Jonah asked Mara where she followed the map. The key was broken. Hollis felt uneasy for the first time since the storm. The jar was narrow. Ivo felt certain for the first time since the storm. Isolde opened the dark fire at Fennick Light. Ivo remembered the wet rope and the promise made at the Glass Market.\n\n[MUSIC: low drone, salt-grey]\n\nNARRATOR: By evening the tide had opened the lamp along Fennick Light. Nobody spoke of it.\n\nELSPETH: Why did you turn the coat.\n\nNARRATOR: Elspeth asked Elspeth. She carried the patient ledger at the Glass Market. Rain came in off the water while Hollis carried the bell.\n\nOWEN: When did you count the rope.\n\nNARRATOR: Owen asked Fenwick. Bram mended the broken ledger at Carrick Down.\n\nGREER: Where did you lift the key.\n\nNARRATOR: Greer asked Jonah. The letter was heavy. Elspeth felt afraid for the first time since the storm. By evening the tide had followed the boat along the Drowned Abbey. Nobody spoke of it. By evening the tide had watched the map along the Drowned Abbey. Nobody spoke of it.\n\nFENWICK: Not yet. Not until the bell is traded.\n\nNARRATOR: By evening the tide had lost the ledger along Tidewell. Nobody spoke of it.\n\nCORIN: Not yet. Not until the jar is counted.\n\nNARRATOR: The key was heavy. Tamsin felt glad for the",
+      "## The Salt-Stained Lamp, Part Three\n\n[SOUND: Rain on water, low and steady]\n\nNARRATOR: Rain came in off the water while Hollis followed the knife. Rain came in off the water while Bram opened the lamp.\n\nMARA: Not yet. Not until the chart is followed.\n\nNARRATOR: Isolde counted the heavy lantern at the Weir House. The net was quiet. Hollis felt uneasy for the first time since the storm.\n\nJONAH: Where did you mend the letter.\n\nNARRATOR: Jonah asked Mara.\n\nGREER: Not yet. Not until the chart is closed.\n\nFENWICK: Why did you dropp the oar.\n\nNARRATOR: Fenwick asked Tamsin. The net was salt-stained. Isolde felt glad for the first time since the storm.\n\nIVO: Not yet. Not until the ledger is carried.\n\n[SOUND: Wind across open water]\n\nNARRATOR: Greer remembered the wet knife and the promise made at Carrick Down.\n\nFENWICK: Not yet. Not until the fire is found.\n\nNARRATOR: By evening the tide had watched the key along Fennick Light, and nobody spoke of it. The window was pale. Greer felt glad for the first time since the storm. Fenwick traded the old gate at Tidewell.\n\nNARRATOR: Jonah closed the cold rope at Tidewell. Rain came in off the water while Owen closed the key.\n\nHOLLIS: When did you trad the letter.\n\nNARRATOR: Hollis asked Fenwick.\n\nIVO: Why did you trad the boat.\n\nNARRATOR: Ivo asked Hollis. Fenwick remembered the crooked net and the promise made at the Saltmarsh.\n\nIVO: When did you count the lamp.\n\nNARRATOR: Ivo asked Greer. Greer remembered the wet chart and the promise made"
+     ]
+    },
+    {
+     "task": "audio export: format for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate. By evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\" The shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh. \"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin. Jonah remembered the heavy rope"
+     ]
+    },
+    {
+     "task": "read aloud: prepare for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 14,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening, the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water, while Mara turned the gate.\n\nBy evening, the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell... and the promise made at the Weir House. By evening, the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening, the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water, while Tamsin found the fire. Rain came in off the water, while Isolde found the boat. Jonah remembered the grey knife... and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern... and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water, while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin.\n\nJonah reme",
+      "The ledger was dark, and Hollis felt angry for the first time since the storm. By evening, the tide had mended the map along the Lantern Stair, and nobody spoke of it. \"When did you lift the window?\" Tamsin asked Hollis. Greer turned the small jar at Tidewell. The map was old, and Mara felt ashamed for the first time since the storm.\n\n\"Not yet,\" said Tamsin. \"Not until the coat is closed.\" Bram mended the cold map at Tidewell. \"Why did you count the letter?\" Tamsin asked Mara. The lamp was patient, and Isolde felt uneasy for the first time since the storm.\n\nOwen turned the narrow gate at Morrow Fell. \"Not yet,\" said Owen. \"Not until the boat is lost.\" Isolde opened the low map at Greywater. \"When did you dropp the rope?\" Jonah asked Mara. \"Why did you burn the compass?\" Greer asked Mara. By evening, the tide had opened the bell along Carrick Down, and nobody spoke of it.\n\nThe bell was salt-stained, and Owen felt tired for the first time since the storm. Bram remembered the grey net, and the promise made at Fennick Light. Rain came in off the water, while Hollis hid the window. By evening, the tide had turned the map along the Weir House, and nobody spoke of it. By evening, the tide had followed the map along Tidewell, and nobody spoke of it.\n\nJonah followed the crooked jar at Kestle Quay. Jonah lifted the cold gate at Kestle Quay. Jonah traded the grey oar at the Glass Market. Fenwick remembered the old gate, and the promise made at Morrow Fell. Hollis remembered the pale fir",
+      "The gate was bright, and Ivo felt uneasy for the first time since the storm. \"Why did you open the bell?\" Fenwick asked Mara. The chart was low, and Fenwick felt angry for the first time since the storm. Rain came in off the water, while Mara hid the knife. Mara remembered the cold oar, and the promise made at Fennick Light. By evening, the tide had followed the letter along Tidewell, and nobody spoke of it.\n\nMara burned the old ledger at the Saltmarsh. Fenwick remembered the heavy knife, and the promise made at Fennick Light. \"When did you fou the window?\" Fenwick asked Fenwick. Isolde counted the cold gate at Carrick Down. Owen remembered the small boat, and the promise made at Carrick Down.\n\nBy evening, the tide had opened the letter along Kestle Quay, and nobody spoke of it. Hollis carried the heavy gate at the Weir House. The fire was crooked, and Isolde felt afraid for the first time since the storm. Ivo carried the dark ledger at Carrick Down. Hollis remembered the pale lantern, and the promise made at the Weir House.\n\n\"Why did you count the compass?\" Jonah asked Jonah. Hollis followed the broken map at the Drowned Abbey. \"Where did you ke the bell?\" Hollis asked Tamsin. \"Not yet,\" said Fenwick. \"Not until the gate is mended.\"\n\nRain came in off the water, while Elspeth closed the rope. Rain came in off the water, while Jonah kept the compass. \"Not yet,\" said Jonah. \"Not until the key is kept.\" Rain came in off the water, while Bram carried the boat. \"Not yet,\" said Cor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": false,
+   "repeat": 1,
+   "score": -20,
+   "read": 6,
+   "notin": 16,
+   "lost": 10,
+   "seconds": 275.2,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 0,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 2,
+     "live": 2,
+     "failed": [
+      "AttributeError: 'Stand' object has no attribute '_character_dialog_samples'"
+     ],
+     "not_in_items": [
+      "Not yet. Not until the compass is carried.",
+      "Not yet. Not until the lantern is dropped."
+     ],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states \"said Elspeth\" immediately before the quoted dialogue \"Not yet. Not until the compass is carried.\" and again before \"Not yet. Not until the lantern is dropped.\"",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    },
+    {
+     "task": "rephrase: chat turn",
+     "kind": "novel",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -6,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had…",
+      "When did you trade the window?",
+      "Where did you carry the gate?",
+      "Where did you keep the coat?",
+      "Where did you put the gate?",
+      "Where did you put the lamp?",
+      "Where did you trade the compass?"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Version 2 is the same as the others on the table, so I've taken it and stripped the language down — shorter clauses, plainer verbs, less repetition of the \"By evening the tide had…\" formula.\n\nVERSION 1 (plainer diction, fewer repeated formulas):\nBy evening the tide had taken the ledger along the Weir House, and nobody spoke of it. \"Where did you put the gate?\" Owen asked Elspeth. \"Where did you put the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came off the water while Mara turned the gate.\n\nBy evening the tide had covered the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. The key was gone from the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. The jar was gone from Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came off the water while Tamsin found the fire. Rain came off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\n\"When did you trade the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carry the gate?\" Mara asked Greer. The lantern was co"
+     ]
+    },
+    {
+     "task": "passage pick",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "word suggestions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 0,
+     "live": 0,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": []
+    },
+    {
+     "task": "word suggestions: world words",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "2",
+      "3",
+      "6",
+      "7",
+      "Cornish",
+      "West Country"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SPEAKER: Owen Rosewarne — he is the one asking the question (\"Owen asked [Corin.]\"); his voice is narrow and certain, direct and clipped.\n\nThe bracketed \"Corin\" is the person being *addressed*, not the speaker. Owen is speaking TO Corin. So replacements should reflect how Owen — narrow, certain, curt — would identify or address this quiet, ashamed figure in a Cornish coastal community.\n\n1. **the quiet one** — Owen reduces Corin to his defining trait; clipped, identifying, slightly dismissive, fits his narrow certainty.\n\n2. **lad** — West Country address, blunt and hierarchical; Owen wouldn't waste syllables on a name for someone he considers beneath questioning.\n\n3. **the shell-boy** — references what Corin was carrying moments before (\"The shell was small\"); Owen pins him to his task, objectifying.\n\n4. **Cor** — clipped short form; Owen's narrowness would cut the name in half, keeping it functional and cold.\n\n5. **you there** — impersonal, slightly accusatory; Owen's certainty doesn't require a name when he already knows who he's cornering.\n\n6. **the ashamed one** — Owen might name Corin's state as though it's a fixed identity; cruel in its simplicity, fits the narrowness of his gaze.\n\n7. **boy** — barest possible address; Owen is \"narrow and certain\" and would strip Corin of name, agency, and age in one word.\n\n8. **the quiet one from Morrow Fell** — slightly longer, but Owen's certain mind might locate people by place rather than name, as the passage itself does with its re"
+     ]
+    },
+    {
+     "task": "adaptation",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 8,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Tide Keeps What It Takes\n\nHOST"
+     ],
+     "corrections": 0,
+     "replies": [
+      "## The Tide at Weir House\n\n[MUSIC: low drone, salt and iron, holding steady]\n\nNARRATOR: By evening the tide had followed the ledger along the Weir House. Nobody spoke of it. The water came in grey and slow. It came the way it always came. It came without asking.\n\nHOST: This is Voices of the Quay. Tonight we begin at the Weir House. The tide is high. The questions are coming.\n\n[SOUND: water lapping stone, steady and low]\n\nNARRATOR: Owen asked Elspeth where she had hidden the gate. The question came flat. It came like a thing set down on a table. Owen did not raise his voice. He did not need to.\n\nNARRATOR: Jonah asked Elspeth where she had hidden the lamp. The lamp was somewhere. The gate was somewhere. Elspeth knew both places. She kept them to herself.\n\nNARRATOR: Corin asked Elspeth when she had lifted the boat. The boat was on the water or it was not. The tide decided that. The tide always decided that.\n\n[MUSIC: a single note, thin and cold]\n\nNARRATOR: Rain came in off the water while Mara turned the gate. The rain came grey. It came close. It came off the water and it did not stop. The gate turned under Mara's hand. It turned slow and it turned sure.\n\nHOST: Three questions. Three people. All aimed at Elspeth. The gate, the lamp, the boat. Each one a thread pulled loose. Each one a thing that should have been spoken and was not.\n\n[SOUND: rain on water, building slowly]\n\nNARRATOR: By evening the tide had hidden the fire along Tidewell. Nobody spoke of it. The fire was gone. T",
+      "## The Tide Keeps What It Takes\n\nHOST: This is part two of eight. We pick up where the map led and the key broke.\n\n[SOUND: wind over water, low and constant]\n\nNARRATOR: Jonah asked Mara where she followed the map. The key was broken. Hollis felt uneasy for the first time since the storm. The jar was narrow. Ivo felt certain for the first time since the storm. Isolde opened the dark fire at Fennick Light.\n\n[SOUND: a match struck, a breath held]\n\nNARRATOR: Ivo remembered the wet rope and the promise made at the Glass Market. By evening the tide had opened the lamp along Fennick Light. Nobody spoke of it.\n\nELSPETH: Why did you turn the coat?\n\nNARRATOR: Elspeth asked Elspeth. Elspeth carried the patient ledger at the Glass Market. Rain came in off the water while Hollis carried the bell.\n\nOWEN: When did you count the rope?\n\nNARRATOR: Owen asked Fenwick. Bram mended the broken ledger at Carrick Down. Greer asked Jonah where he lifted the key. The letter was heavy. Elspeth felt afraid for the first time since the storm.\n\n[SOUND: pages turning, a hinge creaking]\n\nNARRATOR: By evening the tide had followed the boat along the Drowned Abbey. Nobody spoke of it. By evening the tide had watched the map along the Drowned Abbey. Nobody spoke of it.\n\nFENWICK: Not yet. Not until the bell is traded.\n\nNARRATOR: By evening the tide had lost the ledger along Tidewell. Nobody spoke of it.\n\nCORIN: Not yet. Not until the jar is counted.\n\nNARRATOR: The key was heavy. Tamsin felt glad for the first t",
+      "## The Salt-Stained Lamp\n\n[SOUND: rain on water, steady and low]\n\nNARRATOR: Rain came in off the water while Hollis followed the knife. Rain came in off the water while Bram opened the lamp.\n\nMARA: Not yet. Not until the chart is followed.\n\nNARRATOR: Isolde counted the heavy lantern at the Weir House. The net was quiet. Hollis felt uneasy for the first time since the storm.\n\nJONAH: Where did you mend the letter?\n\nGREER: Not yet. Not until the chart is closed.\n\nFENWICK: Why did you dropp the oar?\n\nNARRATOR: The net was salt-stained. Isolde felt glad for the first time since the storm.\n\nIVO: Not yet. Not until the ledger is carried.\n\n[SOUND: rain continues, a bell in the distance]\n\nNARRATOR: Greer remembered the wet knife and the promise made at Carrick Down.\n\nFENWICK: Not yet. Not until the fire is found.\n\nNARRATOR: By evening the tide had watched the key along Fennick Light. Nobody spoke of it. The window was pale. Greer felt glad for the first time since the storm. Fenwick traded the old gate at Tidewell.\n\n[B-ROLL: the gate at Tidewell, iron and salt]\n\nNARRATOR: Jonah closed the cold rope at Tidewell. Rain came in off the water while Owen closed the key.\n\nHOLLIS: When did you trad the letter?\n\nIVO: Why did you trad the boat?\n\nNARRATOR: Fenwick remembered the crooked net and the promise made at the Saltmarsh.\n\nIVO: When did you count the lamp?\n\nNARRATOR: Greer remembered the wet chart and the promise made at Kestle Quay. By evening the tide had opened the compass along Carric"
+     ]
+    },
+    {
+     "task": "audio export: format for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate. By evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\" The shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh. \"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin. Jonah remembered the heavy rope"
+     ]
+    },
+    {
+     "task": "read aloud: prepare for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 10,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -9,
+     "requests": 14,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening, the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water, while Mara turned the gate.\n\nBy evening, the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell, and the promise made at the Weir House. By evening, the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed, for the first time since the storm. \"Not yet,\" said Owen — \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain, for the first time since the storm. By evening, the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water, while Tamsin found the fire. Rain came in off the water, while Isolde found the boat. Jonah remembered the grey knife, and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern, and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm, for the first time since the storm. Rain came in off the water, while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin.\n\nJonah rememb",
+      "The ledger was dark, and Hollis felt angry, for the first time since the storm. By evening, the tide had mended the map along the Lantern Stair, and nobody spoke of it. \"When did you lift the window?\" Tamsin asked Hollis. Greer turned the small jar at Tidewell. The map was old, and Mara felt ashamed, for the first time since the storm.\n\n\"Not yet,\" said Tamsin. \"Not until the coat is closed.\" Bram mended the cold map at Tidewell. \"Why did you count the letter?\" Tamsin asked Mara. The lamp was patient, and Isolde felt uneasy, for the first time since the storm.\n\nOwen turned the narrow gate at Morrow Fell. \"Not yet,\" said Owen. \"Not until the boat is lost.\" Isolde opened the low map at Greywater. \"When did you dropp the rope?\" Jonah asked Mara. \"Why did you burn the compass?\" Greer asked Mara. By evening, the tide had opened the bell along Carrick Down, and nobody spoke of it.\n\nThe bell was salt-stained, and Owen felt tired, for the first time since the storm. Bram remembered the grey net, and the promise made at Fennick Light. Rain came in off the water, while Hollis hid the window. By evening, the tide had turned the map along the Weir House, and nobody spoke of it. By evening, the tide had followed the map along Tidewell, and nobody spoke of it.\n\nJonah followed the crooked jar at Kestle Quay. Jonah lifted the cold gate at Kestle Quay. Jonah traded the grey oar at the Glass Market. Fenwick remembered the old gate, and the promise made at Morrow Fell. Hollis remembered the pale",
+      "The gate was bright, and Ivo felt uneasy for the first time since the storm. \"Why did you open the bell?\" Fenwick asked Mara. The chart was low, and Fenwick felt angry for the first time since the storm. Rain came in off the water, while Mara hid the knife. Mara remembered the cold oar... and the promise made at Fennick Light. By evening, the tide had followed the letter along Tidewell, and nobody spoke of it.\n\nMara burned the old ledger at the Saltmarsh. Fenwick remembered the heavy knife, and the promise made at Fennick Light. \"When did you fou the window?\" Fenwick asked Fenwick. Isolde counted the cold gate at Carrick Down. Owen remembered the small boat... and the promise made at Carrick Down.\n\nBy evening, the tide had opened the letter along Kestle Quay, and nobody spoke of it. Hollis carried the heavy gate at the Weir House. The fire was crooked, and Isolde felt afraid for the first time since the storm. Ivo carried the dark ledger at Carrick Down. Hollis remembered the pale lantern... and the promise made at the Weir House.\n\n\"Why did you count the compass?\" Jonah asked Jonah. Hollis followed the broken map at the Drowned Abbey. \"Where did you ke the bell?\" Hollis asked Tamsin. \"Not yet,\" said Fenwick. \"Not until the gate is mended.\"\n\nRain came in off the water, while Elspeth closed the rope. Rain came in off the water, while Jonah kept the compass. \"Not yet,\" said Jonah. \"Not until the key is kept.\" Rain came in off the water, while Bram carried the boat. \"Not yet,\" sa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": true,
+   "repeat": 1,
+   "score": -12,
+   "read": 6,
+   "notin": 15,
+   "lost": 3,
+   "seconds": 280.1,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 2,
+     "live": 2,
+     "failed": [
+      "AttributeError: 'Stand' object has no attribute '_character_dialog_samples'"
+     ],
+     "not_in_items": [
+      "Not yet... Not until the lantern is dropped."
+     ],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states \"said Elspeth\" immediately before the quoted dialogue \"Not yet... Not until the lantern is dropped.\"",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    },
+    {
+     "task": "rephrase: chat turn",
+     "kind": "novel",
+     "read": 1,
+     "notin": 10,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Swapped",
+      "covered",
+      "taken"
+     ],
+     "score": -9,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "It started raining",
+      "When did you move the window?",
+      "When did you take the boat?",
+      "Where did you carry the gate?",
+      "Where did you hide the gate?",
+      "Where did you hide the lamp?",
+      "Where did you keep the coat?",
+      "Where did you move the compass?",
+      "Why did you untie the rope?",
+      "thought about"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Right, I'll take version 2 and strip it back to plainer language — simpler verbs, less rhythmic patterning, more direct phrasing. Keeping the structure but making it feel less incantatory.\n\nVERSION 1 (plain, direct phrasing):\nBy evening the tide had covered the ledger at the Weir House, and nobody mentioned it. \"Where did you hide the gate?\" Owen asked Elspeth. \"Where did you hide the lamp?\" Jonah asked Elspeth. \"When did you take the boat?\" Corin asked Elspeth. It started raining while Mara closed the gate.\n\nBy evening the tide had covered the fire at Tidewell, and nobody mentioned it. Fenwick thought about the narrow bell and the promise made at the Weir House. By evening the tide had taken the key at the Glass Market, and nobody mentioned it. The rope was stained with salt, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt sure for the first time since the storm. By evening the tide had taken the jar at Tidewell, and nobody mentioned it. \"Why did you untie the rope?\" Owen asked Corin. Elspeth sold the quiet shell at Morrow Fell. It started raining while Tamsin found the fire. It started raining while Isolde found the boat. Jonah thought about the grey knife and the promise made at the Saltmarsh.\n\n\"When did you move the window?\" Hollis asked Jonah. Isolde thought about the old lantern and the promise made at Harrow Point. \"Where did you carry the gate?\" Mara asked Greer. The "
+     ]
+    },
+    {
+     "task": "passage pick",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "word suggestions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 0,
+     "live": 0,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": []
+    },
+    {
+     "task": "word suggestions: world words",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "2",
+      "3",
+      "6",
+      "7"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SPEAKER: Owen — he is the one asking the question (\"Why did you open the rope?\"); \"Corin\" is the person being addressed.\n\nOwen is narrow and certain — he speaks in clipped, declarative fragments (\"Not until the ledger is burned\"). He likely reduces people to a single defining trait. Corin is quiet and ashamed, and in this scene Corin has just felt certain for the first time since the storm, so there's a tension between Corin's usual state and his present one.\n\n1. **the quiet one** — Owen's narrowness reduces Corin to his defining quality; clipped, almost dismissive.\n2. **the boy** — short, blunt; Owen asserting authority over Corin's youth and shame.\n3. **the one who lost the net** — Owen grounds the address in a shared, accusatory history; narrow and certain, he holds grudges in detail.\n4. **the small one** — physical and quiet; Owen's way of marking Corin's diminished presence.\n5. **the ashamed one** — Owen names Corin's wound directly, certain enough to say it aloud.\n6. **the quiet** — dropping the noun entirely; Owen's economy of speech, treating Corin as a state rather than a person.\n7. **the shell-carrier** — ties to the nearby image (the small shell, Elspeth trading it); Owen notices objects as much as people.\n8. **the boy who found the shell** — slightly longer, but Owen's certainty lets him build a whole identity from one moment."
+     ]
+    },
+    {
+     "task": "adaptation",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 8,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "## The Salt-Stained Lamp\n\n[SOUND: rain on water, low and steady]\n\n[MUSIC: sparse, salt-grey, a single sustained note]\n\nNARRATOR: By evening the tide had followed the ledger along the Weir House. Nobody spoke of it.\n\nOWEN: Where did you h the gate.\n\nNARRATOR: Owen asked Elspeth.\n\nJONAH: Where did you h the lamp.\n\nNARRATOR: Jonah asked Elspeth.\n\nCORIN: When did you lift the boat.\n\nNARRATOR: Corin asked Elspeth. Rain came in off the water while Mara turned the gate.\n\n[SOUND: rain intensifies briefly, then settles]\n\nNARRATOR: By evening the tide had hid the fire along Tidewell. Nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market. Nobody spoke of it. The rope was salt-stained. Ivo felt ashamed for the first time since the storm.\n\nOWEN: Not yet. Not until the ledger is burned.\n\n[SOUND: a distant bell, muffled]\n\nNARRATOR: The shell was small. Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell. Nobody spoke of it.\n\nOWEN: Why did you open the rope.\n\nNARRATOR: Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\nHOLLIS: When did you trad the window.\n\nNARRATOR: Hollis asked Jonah. Isolde remembered the old lantern and the promise made at ",
+      "## The Tide and the Storm\n\n[SOUND: waves, low and constant]\n\nNARRATOR: Where did you follow the map. Jonah asked Mara. The key was broken. Hollis felt uneasy for the first time since the storm. The jar was narrow. Ivo felt certain for the first time since the storm. Isolde opened the dark fire at Fennick Light. Ivo remembered the wet rope and the promise made at the Glass Market.\n\n[SOUND: rain beginning, distant]\n\nNARRATOR: By evening the tide had opened the lamp along Fennick Light. Nobody spoke of it.\n\nELSPETH: Why did you turn the coat.\n\nNARRATOR: Elspeth asked Elspeth. Elspeth carried the patient ledger at the Glass Market. Rain came in off the water while Hollis carried the bell.\n\nOWEN: When did you count the rope.\n\nNARRATOR: Owen asked Fenwick. Bram mended the broken ledger at Carrick Down.\n\nGREER: Where did you lift the key.\n\nNARRATOR: Greer asked Jonah. The letter was heavy. Elspeth felt afraid for the first time since the storm. By evening the tide had followed the boat along the Drowned Abbey. Nobody spoke of it. By evening the tide had watched the map along the Drowned Abbey. Nobody spoke of it.\n\nFENWICK: Not yet. Not until the bell is traded.\n\nNARRATOR: By evening the tide had lost the ledger along Tidewell. Nobody spoke of it.\n\nCORIN: Not yet. Not until the jar is counted.\n\nNARRATOR: The key was heavy. Tamsin felt glad for the first time since the storm. Owen remembered the old lantern and the promise made at the Glass Market. Rain came in off the water while Mar",
+      "## The Chart and the Tide\n\n[MUSIC: low drone, salt-wind texture]\n\nNARRATOR: Rain came in off the water while Hollis followed the knife. Rain came in off the water while Bram opened the lamp.\n\nMARA: Not yet. Not until the chart is followed.\n\nNARRATOR: Isolde counted the heavy lantern at the Weir House. The net was quiet. Hollis felt uneasy for the first time since the storm.\n\nJONAH: Where did you mend the letter?\n\nNARRATOR: Mara did not answer. Greer spoke instead.\n\nGREER: Not yet. Not until the chart is closed.\n\nFENWICK: Why did you dropp the oar?\n\nNARRATOR: Tamsin said nothing. The net was salt-stained. Isolde felt glad for the first time since the storm.\n\nIVO: Not yet. Not until the ledger is carried.\n\n[SOUND: water against stone, steady]\n\nNARRATOR: Greer remembered the wet knife and the promise made at Carrick Down.\n\nFENWICK: Not yet. Not until the fire is found.\n\nNARRATOR: By evening the tide had watched the key along Fennick Light. Nobody spoke of it. The window was pale. Greer felt glad for the first time since the storm. Fenwick traded the old gate at Tidewell.\n\nNARRATOR: Jonah closed the cold rope at Tidewell. Rain came in off the water while Owen closed the key.\n\nHOLLIS: When did you trad the letter?\n\nIVO: Why did you trad the boat?\n\nNARRATOR: Fenwick remembered the crooked net and the promise made at the Saltmarsh.\n\nIVO: When did you count the lamp?\n\nNARRATOR: Greer remembered the wet chart and the promise made at Kestle Quay. By evening the tide had opened the comp"
+     ]
+    },
+    {
+     "task": "audio export: format for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate. By evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\" The shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh. \"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin. Jonah remembered the heavy rope"
+     ]
+    },
+    {
+     "task": "read aloud: prepare for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 3,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 14,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening, the tide had followed the ledger along the Weir House—and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water, while Mara turned the gate.\n\nBy evening, the tide had hid the fire along Tidewell—and nobody spoke of it. Fenwick remembered the narrow bell, and the promise made at the Weir House. By evening, the tide had lost the key along the Glass Market—and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening, the tide had lost the jar along Tidewell—and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water, while Tamsin found the fire. Rain came in off the water, while Isolde found the boat. Jonah remembered the grey knife, and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern, and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water, while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin.\n\nJonah remembered the",
+      "The ledger was dark, and Hollis felt angry—for the first time since the storm. By evening, the tide had mended the map along the Lantern Stair, and nobody spoke of it... \"When did you lift the window?\" Tamsin asked Hollis. Greer turned the small jar at Tidewell. The map was old, and Mara felt ashamed—for the first time since the storm.\n\n\"Not yet...\" said Tamsin. \"Not until the coat is closed.\" Bram mended the cold map at Tidewell. \"Why did you count the letter?\" Tamsin asked Mara. The lamp was patient, and Isolde felt uneasy—for the first time since the storm.\n\nOwen turned the narrow gate at Morrow Fell. \"Not yet...\" said Owen. \"Not until the boat is lost.\" Isolde opened the low map at Greywater. \"When did you dropp the rope?\" Jonah asked Mara. \"Why did you burn the compass?\" Greer asked Mara. By evening, the tide had opened the bell along Carrick Down, and nobody spoke of it...\n\nThe bell was salt-stained, and Owen felt tired—for the first time since the storm. Bram remembered the grey net and the promise made at Fennick Light. Rain came in off the water while Hollis hid the window. By evening, the tide had turned the map along the Weir House, and nobody spoke of it... By evening, the tide had followed the map along Tidewell, and nobody spoke of it...\n\nJonah followed the crooked jar at Kestle Quay. Jonah lifted the cold gate at Kestle Quay. Jonah traded the grey oar at the Glass Market. Fenwick remembered the old gate and the promise made at Morrow Fell. Hollis remembered the",
+      "The gate was bright, and Ivo felt uneasy for the first time since the storm. \"Why did you open the bell?\" Fenwick asked Mara. The chart was low, and Fenwick felt angry for the first time since the storm. Rain came in off the water, while Mara hid the knife. Mara remembered the cold oar, and the promise made at Fennick Light. By evening, the tide had followed the letter along Tidewell, and nobody spoke of it.\n\nMara burned the old ledger at the Saltmarsh. Fenwick remembered the heavy knife, and the promise made at Fennick Light. \"When did you fou the window?\" Fenwick asked Fenwick. Isolde counted the cold gate at Carrick Down. Owen remembered the small boat, and the promise made at Carrick Down.\n\nBy evening, the tide had opened the letter along Kestle Quay, and nobody spoke of it. Hollis carried the heavy gate at the Weir House. The fire was crooked, and Isolde felt afraid for the first time since the storm. Ivo carried the dark ledger at Carrick Down. Hollis remembered the pale lantern, and the promise made at the Weir House.\n\n\"Why did you count the compass?\" Jonah asked Jonah. Hollis followed the broken map at the Drowned Abbey. \"Where did you ke the bell?\" Hollis asked Tamsin. \"Not yet,\" said Fenwick. \"Not until the gate is mended.\"\n\nRain came in off the water, while Elspeth closed the rope. Rain came in off the water, while Jonah kept the compass. \"Not yet,\" said Jonah. \"Not until the key is kept.\" Rain came in off the water, while Bram carried the boat. \"Not yet,\" said Cor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": false,
+   "repeat": 2,
+   "score": -12,
+   "read": 6,
+   "notin": 13,
+   "lost": 5,
+   "seconds": 277.2,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 2,
+     "live": 2,
+     "failed": [
+      "AttributeError: 'Stand' object has no attribute '_character_dialog_samples'"
+     ],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states, \"Not yet,\" said Elspeth.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    },
+    {
+     "task": "rephrase: chat turn",
+     "kind": "novel",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Replaced"
+     ],
+     "score": -6,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "English",
+      "When did you trade the window?",
+      "Where did you carry the gate?",
+      "Where did you keep the coat?",
+      "Where did you put the gate?",
+      "Where did you put the lamp?",
+      "Where did you trade the compass?"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Version 2 is already identical to the others on the table, so there's nothing to differentiate yet — but I can see what you're after. Here's a plainer take on that same passage, stripping back the repetitive cadence and the clipped phrasing like \"h\" and \"trad\" so it reads more like plain spoken English.\n\nVERSION 1 (plain register, fewer repetitions):\nBy evening the tide had carried the ledger along the Weir House, and nobody spoke of it. \"Where did you put the gate?\" Owen asked Elspeth. \"Where did you put the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate.\n\nBy evening the tide had hidden the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\n\"When did you trade the window?\" H"
+     ]
+    },
+    {
+     "task": "passage pick",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "word suggestions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 0,
+     "live": 0,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": []
+    },
+    {
+     "task": "word suggestions: world words",
+     "kind": "novel",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -4,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "2",
+      "3",
+      "6",
+      "7",
+      "Carne-adjacent"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SPEAKER: Owen Rosewarne — he is the one delivering the line \"Why did you open the rope?\" and the bracketed name is his addressee. Owen is narrow and certain, blunt in his questions.\n\nThe bracketed \"Corin\" is the person Owen is addressing. The rope is a thread connected to Tamsin (she remembered it at Tidewell) and to Owen himself (\"Not until the rope is traded\"). Owen's narrow certainty suggests he'd be direct, perhaps even curt or dismissive in how he names the person he's interrogating.\n\n1. **Tamsin** — she is the one linked to \"the heavy rope\" in this very passage, making her the most logical addressee for a question about opening it.\n\n2. **the boy** — Owen's narrow certainty could flatten whoever he's pressing into a label rather than a name; cold, hierarchical, and small.\n\n3. **Jonah** — salt-stained and angry, a plausible rope-handling figure; Owen might pick a name at random to unsettle.\n\n4. **you** — stripped bare, no name at all. Owen doesn't need to dignify this person. Fits his narrow, certain tone perfectly.\n\n5. **Bram** — old and calm; Owen questioning an elder creates tension and reverses the expected power dynamic.\n\n6. **the quiet one** — an epithet Owen might use for someone like Corin (quiet and ashamed), reducing them to a trait he's already judged.\n\n7. **Piran** — crooked and afraid; a fellow Carne-adjacent name (Piran Rosewarne shares Owen's surname), adding a layer of family obligation to the interrogation.\n\n8. **the one at Tidewell** — an oblique referen"
+     ]
+    },
+    {
+     "task": "adaptation",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Welcome"
+     ],
+     "score": 0,
+     "requests": 8,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Tide Opens the Lamp\n\nHOST"
+     ],
+     "corrections": 0,
+     "replies": [
+      "## The Tide Followed the Ledger\n\nHOST: Welcome to Voices of the Quay. This is the first of eight episodes. We begin at the Weir House. The evening had come. The tide had followed the ledger along the Weir House. Nobody spoke of it.\n\nNARRATOR: The water had done its work. The ledger was gone. The evening settled over the house like a grey cloth. Nobody spoke of it. Owen stood at the gate. He looked at Elspeth.\n\nOWEN: Where did you h the gate?\n\nNARRATOR: Elspeth did not answer. Jonah came up behind her. His voice was flat.\n\nJONAH: Where did you h the lamp?\n\nNARRATOR: The rain came in off the water. It came sideways. It came hard. Mara turned the gate. The iron was cold under her hand.\n\nCORIN: When did you lift the boat?\n\nNARRATOR: Nobody spoke of it. The tide had hid the fire along Tidewell. The smoke was gone. The embers were gone. Nobody spoke of it.\n\n[SOUND: Rain on water, low and steady]\n\nNARRATOR: Fenwick stood apart from the others. He remembered the narrow bell. He remembered the promise made at the Weir House. The bell had rung once. It had not rung again.\n\n[SOUND: A single bell tone, distant]\n\nNARRATOR: The tide had lost the key along the Glass Market. The key was gone. Nobody spoke of it. The rope was salt-stained. Ivo held it in his hand. He felt ashamed for the first time since the storm.\n\n[SOUND: Rope creaking, wet]\n\nOWEN: Not yet. Not until the ledger is burned.\n\nNARRATOR: Owen said it plainly. His voice carried over the rain. The others heard him. Nobody moved. T",
+      "## The Tide Opens the Lamp\n\nHOST: Section two of eight. The key was broken. Hollis felt uneasy for the first time since the storm. The jar was narrow. Ivo felt certain for the first time since the storm. Isolde opened the dark fire at Fennick Light. Ivo remembered the wet rope and the promise made at the Glass Market.\n\nJONAH: Where did you follow the map?\n\nNARRATOR: By evening the tide had opened the lamp along Fennick Light. Nobody spoke of it. Elspeth carried the patient ledger at the Glass Market. Rain came in off the water while Hollis carried the bell.\n\nELSPETH: Why did you turn the coat?\n\nOWEN: When did you count the rope?\n\nNARRATOR: Bram mended the broken ledger at Carrick Down. The letter was heavy. Elspeth felt afraid for the first time since the storm. By evening the tide had followed the boat along the Drowned Abbey. Nobody spoke of it. By evening the tide had watched the map along the Drowned Abbey. Nobody spoke of it.\n\nFENWICK: Not yet. Not until the bell is traded.\n\nNARRATOR: By evening the tide had lost the ledger along Tidewell. Nobody spoke of it. The key was heavy. Tamsin felt glad for the first time since the storm. Owen remembered the old lantern and the promise made at the Glass Market. Rain came in off the water while Mara turned the bell.\n\nCORIN: Not yet. Not until the jar is counted.\n\nNARRATOR: The gate was bright. Ivo felt uneasy for the first time since the storm. The chart was low. Fenwick felt angry for the first time since the storm. Rain came in ",
+      "## The Salt-Stained Lamp\n\n[MUSIC: low drone, salt-grey, fading under]\n\nNARRATOR: Rain came in off the water while Hollis followed the knife. Rain came in off the water while Bram opened the lamp.\n\nMARA: Not yet. Not until the chart is followed.\n\nNARRATOR: Isolde counted the heavy lantern at the Weir House. The net was quiet. Hollis felt uneasy for the first time since the storm.\n\n[SOUND: rain on water, distant]\n\nJONAH: Where did you mend the letter?\n\nNARRATOR: Jonah asked Mara.\n\nGREER: Not yet. Not until the chart is closed.\n\nFENWICK: Why did you dropp the oar?\n\nNARRATOR: Fenwick asked Tamsin. The net was salt-stained. Isolde felt glad for the first time since the storm.\n\nIVO: Not yet. Not until the ledger is carried.\n\n[B-ROLL: hands on wet rope, grey light]\n\nNARRATOR: Greer remembered the wet knife and the promise made at Carrick Down.\n\nFENWICK: Not yet. Not until the fire is found.\n\nNARRATOR: By evening the tide had watched the key along Fennick Light. Nobody spoke of it. The window was pale. Greer felt glad for the first time since the storm. Fenwick traded the old gate at Tidewell.\n\n[SOUND: tide pulling back, slow]\n\nNARRATOR: Jonah closed the cold rope at Tidewell. Rain came in off the water while Owen closed the key.\n\nHOLLIS: When did you trad the letter?\n\nNARRATOR: Hollis asked Fenwick.\n\nIVO: Why did you trad the boat?\n\nNARRATOR: Ivo asked Hollis. Fenwick remembered the crooked net and the promise made at the Saltmarsh.\n\nIVO: When did you count the lamp?\n\nNARRATOR: Ivo "
+     ]
+    },
+    {
+     "task": "audio export: format for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate. By evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\" The shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh. \"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin. Jonah remembered the heavy rope"
+     ]
+    },
+    {
+     "task": "read aloud: prepare for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 5,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -4,
+     "requests": 14,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening, the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water, while Mara turned the gate.\n\nBy evening, the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell, and the promise made at the Weir House. By evening, the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening, the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water, while Tamsin found the fire. Rain came in off the water, while Isolde found the boat. Jonah remembered the grey knife, and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern, and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water, while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin.\n\nJonah remembered",
+      "The ledger was dark — and Hollis felt angry, for the first time since the storm. By evening, the tide had mended the map along the Lantern Stair, and nobody spoke of it. \"When did you lift the window?\" Tamsin asked Hollis. Greer turned the small jar at Tidewell. The map was old — and Mara felt ashamed, for the first time since the storm.\n\n\"Not yet,\" said Tamsin. \"Not until the coat is closed.\" Bram mended the cold map at Tidewell. \"Why did you count the letter?\" Tamsin asked Mara. The lamp was patient — and Isolde felt uneasy, for the first time since the storm.\n\nOwen turned the narrow gate at Morrow Fell. \"Not yet,\" said Owen. \"Not until the boat is lost.\" Isolde opened the low map at Greywater. \"When did you dropp the rope?\" Jonah asked Mara. \"Why did you burn the compass?\" Greer asked Mara. By evening, the tide had opened the bell along Carrick Down, and nobody spoke of it.\n\nThe bell was salt-stained — and Owen felt tired, for the first time since the storm. Bram remembered the grey net, and the promise made at Fennick Light. Rain came in off the water, while Hollis hid the window. By evening, the tide had turned the map along the Weir House, and nobody spoke of it. By evening, the tide had followed the map along Tidewell, and nobody spoke of it.\n\nJonah followed the crooked jar at Kestle Quay. Jonah lifted the cold gate at Kestle Quay. Jonah traded the grey oar at the Glass Market. Fenwick remembered the old gate, and the promise made at Morrow Fell. Hollis remembered the ",
+      "The gate was bright, and Ivo felt uneasy for the first time since the storm. \"Why did you open the bell?\" Fenwick asked Mara. The chart was low, and Fenwick felt angry for the first time since the storm. Rain came in off the water, while Mara hid the knife. Mara remembered the cold oar, and the promise made at Fennick Light. By evening, the tide had followed the letter along Tidewell—and nobody spoke of it.\n\nMara burned the old ledger at the Saltmarsh. Fenwick remembered the heavy knife, and the promise made at Fennick Light. \"When did you fou the window?\" Fenwick asked Fenwick. Isolde counted the cold gate at Carrick Down. Owen remembered the small boat, and the promise made at Carrick Down.\n\nBy evening, the tide had opened the letter along Kestle Quay—and nobody spoke of it. Hollis carried the heavy gate at the Weir House. The fire was crooked, and Isolde felt afraid for the first time since the storm. Ivo carried the dark ledger at Carrick Down. Hollis remembered the pale lantern, and the promise made at the Weir House.\n\n\"Why did you count the compass?\" Jonah asked Jonah. Hollis followed the broken map at the Drowned Abbey. \"Where did you ke the bell?\" Hollis asked Tamsin. \"Not yet...\" said Fenwick. \"Not until the gate is mended.\"\n\nRain came in off the water, while Elspeth closed the rope. Rain came in off the water, while Jonah kept the compass. \"Not yet...\" said Jonah. \"Not until the key is kept.\" Rain came in off the water, while Bram carried the boat. \"Not yet...\" said"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": true,
+   "repeat": 2,
+   "score": -7,
+   "read": 6,
+   "notin": 13,
+   "lost": 0,
+   "seconds": 255.8,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 2,
+     "live": 2,
+     "failed": [
+      "AttributeError: 'Stand' object has no attribute '_character_dialog_samples'"
+     ],
+     "not_in_items": [
+      "Not yet... Not until the compass is carried."
+     ],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states \"said Elspeth\" immediately before the quoted dialogue \"Not yet... Not until the compass is carried.\"",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (follows \"Not yet,\" said Owen)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    },
+    {
+     "task": "rephrase: chat turn",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Expands"
+     ],
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "When did you trade the window?",
+      "Where did you carry the gate?",
+      "Where did you hide the gate?",
+      "Where did you hide the lamp?",
+      "Where did you keep the coat?",
+      "Where did you trade the compass?"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Version [2] has those clipped verbs — \"h,\" \"trad,\" \"carri,\" \"ke\" — that give it a kind of weathered, half-spoken quality. Making it plainer means letting those words sit out in full and easing some of the tight repetition, while keeping the tidal rhythm underneath.\n\nVERSION 1 (expanded verbs, slightly loosened repetition):\nBy evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you hide the gate?\" Owen asked Elspeth. \"Where did you hide the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate.\n\nBy evening the tide had hidden the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh.\n\n\"When did you trade the window?\" Hollis asked Jonah. Isolde"
+     ]
+    },
+    {
+     "task": "passage pick",
+     "kind": "novel",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "word suggestions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 0,
+     "live": 0,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": []
+    },
+    {
+     "task": "word suggestions: world words",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Surname"
+     ],
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "2",
+      "3",
+      "6",
+      "7"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SPEAKER: Owen — he is the one speaking the line \"Why did you open the rope?\" and \"Corin\" is the person he addresses.\n\nOwen is narrow and certain: his voice is direct, precise, unadorned. He addresses someone who is quiet and ashamed (Corin Carne), suggesting a moment of confrontation or pointed questioning where Owen's certainty lands as a weight on the recipient.\n\n1. **Carne** — Surname. Owen's narrowness might keep formal distance; using the family name sharpens the accusation, making it institutional rather than personal.\n\n2. **Corin** — The first name, bare. Owen's certainty means he doesn't soften; he says the name like a nail driven in.\n\n3. **you** — Owen's narrow focus collapses the other person entirely into the question. \"Why did you open the rope?\" asked Owen, with no name at all — the person is just a function of the act.\n\n4. **the quiet one** — Owen's certain mind reduces Corin to his defining trait. Cold, taxonomic, stripping identity down to a single observed quality.\n\n5. **Carne, lad** — A slightly older or elder-brother register. The \"lad\" carries Owen's certainty in a way that is almost patronizing — certain enough to assign a role.\n\n6. **son** — If Owen occupies a paternal or authoritative position in this village, \"son\" delivers the question with inherited weight, and against Corin's shame it would cut deeper.\n\n7. **Corin Carne** — Full name. Owen's narrowness makes him deliberate, almost liturgical. Saying both names is an act of naming someone into accoun"
+     ]
+    },
+    {
+     "task": "adaptation",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Welcome"
+     ],
+     "score": -1,
+     "requests": 8,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Tide Keeps What It Takes\n\n                                                                 \n\nHOST",
+      "Tide Keeps Its Own Ledger\n\n                                        \n\nNARRATOR"
+     ],
+     "corrections": 0,
+     "replies": [
+      "## The Ledger and the Tide\n\n[MUSIC: low, slow, salt-grey drone]\n\nHOST: Welcome back to Voices of the Quay. I am your host. Today we open the first scene of The Salt-Stained Lamp. We begin at the Weir House. The evening is closing. The tide is moving.\n\n[SOUND: water lapping against old stone, slow and grey]\n\nNARRATOR: By evening the tide had followed the ledger along the Weir House. Nobody spoke of it. The water moved slow against the wall. The ledger sat where the tide could reach it. The salt crept up the page.\n\n[VISUAL: dark water rising along weathered stone, a ledger face-down on the quay]\n\nNARRATOR: Owen stood at the gate. He looked at Elspeth. His voice came out flat and low.\n\nOWEN: Where did you h the gate?\n\nNARRATOR: Elspeth did not answer. She stood with her hands at her sides. The rain had not started yet. The air held still and grey.\n\n[SOUND: a breath held, then released]\n\nNARRATOR: Jonah stood behind her. He asked the same way. His tone carried no weight.\n\nJONAH: Where did you h the lamp?\n\n[SOUND: rain beginning, soft and distant, like a whisper on water]\n\nNARRATOR: Corin spoke next. His question came out sharp and short.\n\nCORIN: When did you lift the boat?\n\nNARRATOR: Nobody answered. The rain came in off the water. Mara turned the gate. The iron groaned under her hands. The hinge gave way with a sound like a bone setting.\n\n[B-ROLL: rain on dark water, a hand on iron, the gate swinging open]\n\nNARRATOR: The evening held. The tide moved on. Nobody spoke of the ledge",
+      "## The Tide Keeps What It Takes\n\n[VISUAL: Grey water moving against dark stone. A lamp burns low.]\n\nHOST: This is section two. The storm has passed. Nobody speaks of it.\n\n[SOUND: Water lapping against stone.]\n\nNARRATOR: The key was broken. Hollis felt uneasy for the first time since the storm. The jar was narrow. Ivo felt certain for the first time since the storm. Isolde opened the dark fire at Fennick Light. Ivo remembered the wet rope and the promise made at the Glass Market.\n\nHOST: Where did you follow the map.\n\nJONAH: Where did you follow the map.\n\nMARA: I followed it where the water took me.\n\nNARRATOR: By evening the tide had opened the lamp along Fennick Light. Nobody spoke of it. Elspeth carried the patient ledger at the Glass Market. Rain came in off the water while Hollis carried the bell.\n\nELSPETH: Why did you turn the coat.\n\nNARRATOR: Elspeth asked Elspeth. Owen asked Fenwick when he counted the rope.\n\nOWEN: When did you count the rope.\n\nNARRATOR: Bram mended the broken ledger at Carrick Down. The letter was heavy. Elspeth felt afraid for the first time since the storm. By evening the tide had followed the boat along the Drowned Abbey. Nobody spoke of it. By evening the tide had watched the map along the Drowned Abbey. Nobody spoke of it.\n\nFENWICK: Not yet. Not until the bell is traded.\n\nNARRATOR: By evening the tide had lost the ledger along Tidewell. Nobody spoke of it.\n\nCORIN: Not yet. Not until the jar is counted.\n\nNARRATOR: The key was heavy. Tamsin felt glad",
+      "## The Tide Keeps Its Own Ledger\n\n[SOUND: rain on water, low and constant]\n\nNARRATOR: Rain came in off the water while Hollis followed the knife. Rain came in off the water while Bram opened the lamp.\n\nMARA: Not yet. Not until the chart is followed.\n\nNARRATOR: Isolde counted the heavy lantern at the Weir House. The net was quiet. Hollis felt uneasy for the first time since the storm.\n\n[SOUND: a lantern swinging, glass tapping]\n\nJONAH: Where did you mend the letter.\n\nNARRATOR: Jonah asked Mara. Greer spoke next.\n\nGREER: Not yet. Not until the chart is closed.\n\nFENWICK: Why did you dropp the oar.\n\nNARRATOR: Fenwick asked Tamsin. The net was salt-stained. Isolde felt glad for the first time since the storm.\n\nIVO: Not yet. Not until the ledger is carried.\n\n[B-ROLL: a wet knife laid on a table]\n\nNARRATOR: Greer remembered the wet knife and the promise made at Carrick Down.\n\nFENWICK: Not yet. Not until the fire is found.\n\nNARRATOR: By evening the tide had watched the key along Fennick Light. Nobody spoke of it. The window was pale. Greer felt glad for the first time since the storm. Fenwick traded the old gate at Tidewell.\n\n[SOUND: a rope pulled taut]\n\nNARRATOR: Jonah closed the cold rope at Tidewell. Rain came in off the water while Owen closed the key.\n\nHOLLIS: When did you trad the letter.\n\nNARRATOR: Hollis asked Fenwick.\n\nIVO: Why did you trad the boat.\n\nNARRATOR: Ivo asked Hollis. Fenwick remembered the crooked net and the promise made at the Saltmarsh.\n\nIVO: When did you coun"
+     ]
+    },
+    {
+     "task": "audio export: format for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water while Mara turned the gate. By evening the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell and the promise made at the Weir House. By evening the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\" The shell was small, and Corin felt certain for the first time since the storm. By evening the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat. Jonah remembered the grey knife and the promise made at the Saltmarsh. \"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm for the first time since the storm. Rain came in off the water while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin. Jonah remembered the heavy rope"
+     ]
+    },
+    {
+     "task": "read aloud: prepare for speech",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 14,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening, the tide had followed the ledger along the Weir House, and nobody spoke of it. \"Where did you h the gate?\" Owen asked Elspeth. \"Where did you h the lamp?\" Jonah asked Elspeth. \"When did you lift the boat?\" Corin asked Elspeth. Rain came in off the water, while Mara turned the gate.\n\nBy evening, the tide had hid the fire along Tidewell, and nobody spoke of it. Fenwick remembered the narrow bell, and the promise made at the Weir House. By evening, the tide had lost the key along the Glass Market, and nobody spoke of it. The rope was salt-stained, and Ivo felt ashamed, for the first time since the storm. \"Not yet,\" said Owen. \"Not until the ledger is burned.\"\n\nThe shell was small, and Corin felt certain, for the first time since the storm. By evening, the tide had lost the jar along Tidewell, and nobody spoke of it. \"Why did you open the rope?\" Owen asked Corin. Elspeth traded the quiet shell at Morrow Fell. Rain came in off the water, while Tamsin found the fire. Rain came in off the water, while Isolde found the boat. Jonah remembered the grey knife, and the promise made at the Saltmarsh.\n\n\"When did you trad the window?\" Hollis asked Jonah. Isolde remembered the old lantern, and the promise made at Harrow Point. \"Where did you carri the gate?\" Mara asked Greer. The lantern was cold, and Elspeth felt calm, for the first time since the storm. Rain came in off the water, while Hollis opened the letter. \"Where did you trad the compass?\" Bram asked Corin.\n\nJonah remembe",
+      "The ledger was dark, and Hollis felt angry, for the first time since the storm. By evening, the tide had mended the map along the Lantern Stair, and nobody spoke of it. \"When did you lift the window?\" Tamsin asked Hollis. Greer turned the small jar at Tidewell. The map was old, and Mara felt ashamed, for the first time since the storm.\n\n\"Not yet,\" said Tamsin. \"Not until the coat is closed.\" Bram mended the cold map at Tidewell. \"Why did you count the letter?\" Tamsin asked Mara. The lamp was patient, and Isolde felt uneasy, for the first time since the storm.\n\nOwen turned the narrow gate at Morrow Fell. \"Not yet,\" said Owen. \"Not until the boat is lost.\" Isolde opened the low map at Greywater. \"When did you dropp the rope?\" Jonah asked Mara. \"Why did you burn the compass?\" Greer asked Mara. By evening, the tide had opened the bell along Carrick Down, and nobody spoke of it.\n\nThe bell was salt-stained, and Owen felt tired, for the first time since the storm. Bram remembered the grey net, and the promise made at Fennick Light. Rain came in off the water, while Hollis hid the window. By evening, the tide had turned the map along the Weir House, and nobody spoke of it. By evening, the tide had followed the map along Tidewell, and nobody spoke of it.\n\nJonah followed the crooked jar at Kestle Quay. Jonah lifted the cold gate at Kestle Quay. Jonah traded the grey oar at the Glass Market. Fenwick remembered the old gate, and the promise made at Morrow Fell. Hollis remembered the pale",
+      "The gate was bright, and Ivo felt uneasy for the first time since the storm. \"Why did you open the bell?\" Fenwick asked Mara. The chart was low, and Fenwick felt angry for the first time since the storm. Rain came in off the water, while Mara hid the knife. Mara remembered the cold oar, and the promise made at Fennick Light. By evening, the tide had followed the letter along Tidewell, and nobody spoke of it.\n\nMara burned the old ledger at the Saltmarsh. Fenwick remembered the heavy knife, and the promise made at Fennick Light. \"When did you fou the window?\" Fenwick asked Fenwick. Isolde counted the cold gate at Carrick Down. Owen remembered the small boat, and the promise made at Carrick Down.\n\nBy evening, the tide had opened the letter along Kestle Quay, and nobody spoke of it. Hollis carried the heavy gate at the Weir House. The fire was crooked, and Isolde felt afraid for the first time since the storm. Ivo carried the dark ledger at Carrick Down. Hollis remembered the pale lantern, and the promise made at the Weir House.\n\n\"Why did you count the compass?\" Jonah asked Jonah. Hollis followed the broken map at the Drowned Abbey. \"Where did you ke the bell?\" Hollis asked Tamsin. \"Not yet,\" said Fenwick. \"Not until the gate is mended.\"\n\nRain came in off the water, while Elspeth closed the rope. Rain came in off the water, while Jonah kept the compass. \"Not yet,\" said Jonah. \"Not until the key is kept.\" Rain came in off the water, while Bram carried the boat. \"Not yet,\" said Cor"
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-22 04:11"
+}

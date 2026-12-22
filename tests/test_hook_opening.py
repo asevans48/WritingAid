@@ -283,7 +283,7 @@ def test_prompt_17_parses_and_ending_is_asked_only_at_the_chapters_end(tmp_path)
     user = llm.calls[0]["prompt"]
     assert "ENDING" not in user and "PROMISES:" in user
     assert "THE LINES (paragraphs numbered):\n[1] The ferry was late" in user
-    assert ph.pull_scale() in user and llm.calls[0]["system"] == ph.HOOK_SYSTEM
+    assert ph.pull_scale() in user and llm.calls[0]["system"].startswith(ph.HOOK_SYSTEM)
     assert "harbour pilot" not in user and "sank the boat" not in user   # the lines only
     assert llm.calls[0]["temperature"] == 0.2 and llm.calls[0]["max_tokens"] == 700
     hook = next(it for it in res["items"] if it["field"] == "hook")
@@ -504,7 +504,8 @@ def test_reader_menu_holds_cold_read_and_hook_after_scene(app, tmp_path):
         assert order.index(row.scene) + 1 == order.index(row.reader)
         assert order.index(row.reader) + 1 == order.index(row.interview)
         assert row.reader.text() == "👁 Reader ▾" and row.reader.toolTip().startswith("Reader:")
-        assert [a.text() for a in row.reader.menu().actions()] == ["Cold read", "Hook and opening",
+        assert not row.objections.isVisible()            # Z.7: an argued form's only, hidden here
+        assert [a.text() for a in row.reader.menu().actions() if a.isVisible()] == ["Cold read", "Hook and opening",
                                                                    "Pacing and tension",   # C.16
                                                                    "Reader engagement",    # C.17
                                                                    "Setups and payoffs"]   # C.18
@@ -549,6 +550,8 @@ def test_the_row_fits_with_reader_at_1024_by_600_and_at_150_percent(app, tmp_pat
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:
+        from src.ui import write_line
+        write_line.fall_back(ed.write_ribbon)     # E.3: the row as drawn when the line cannot be
         write_ribbon.show_tab(ed, "Tests", remember=False)
         row = ed.tests_row
         ws = (row.emotion, row.personality, row.voice, row.scene, row.reader, row.interview,

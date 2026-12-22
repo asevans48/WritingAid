@@ -1,5 +1,9 @@
 """One Feedback tab (piece D.13c): feedback from the app's other places.
 
+Since E.4 the Companion itself is in the Feedback tab (``feedback_whole``), so
+the first of the three headings below, "From the Companion", is neither read
+nor shown there (``leave_out``).
+
 Under the writer's own feedback (+ Feedback, Analyze: unchanged and first),
 the side panel's Feedback tab lists, for the open chapter, what three other
 places have said about it, read-only, each under a small heading that folds
@@ -47,6 +51,7 @@ from typing import Any, Dict, List, Optional
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
+from src.ui.kept_words import KeptWords         # SP.9: a card's height worked out once
 from src.ui.ui_kit import PALETTE, CollapsibleSection, text_style
 
 # The words for the writer (decision 18: one place, so F.1 can change them).
@@ -97,12 +102,13 @@ def _read_json(path: Optional[Path]) -> Dict[str, Any]:
 
 def _readiness_data(project: Any) -> Dict[str, Any]:
     from src.data import readiness_state as rs
-    return _read_json(rs.read_path(project))
+    kept = rs.kept(project)                      # for reading only (SP.3)
+    return kept if kept is not None else _read_json(rs.read_path(project))
 
 
 def _history_data(project: Any) -> Dict[str, Any]:
     from src.data import critique_history as chist
-    return _read_json(chist.history_path(project))
+    return chist.view(project)
 
 
 def _db_path() -> Optional[Path]:
@@ -446,9 +452,12 @@ def collect(ce: Any) -> Dict[str, List[Item]]:
     project, chapter = getattr(ce, "project", None), getattr(ce, "chapter", None)
     text = ce.editor.toPlainText() if getattr(ce, "editor", None) is not None else ""
     out = {}
+    left_out = getattr(ce, "feedback_left_out", ())       # E.4
     for source, fn in ((COMPANION, lambda: companion_items(ce)),
                        (CRITIQUE, lambda: critique_items(project, chapter, text)),
                        (IMPROVE, lambda: improve_items(project, chapter, text))):
+        if source in left_out:
+            continue
         try:
             out[source] = fn()
         except Exception as e:                   # one source failing leaves the others
@@ -494,13 +503,9 @@ def open_source(ce: Any, item: Item) -> str:
     kind, arg = item.ref if isinstance(item.ref, tuple) else (None, None)
     if item.source == COMPANION:
         panel = ce.companion.panel
-        ce._show_right_panel(panel)
-        from src.ui import companion_views                 # D.15: the view that holds it
-        companion_views.show_for(panel, "reader" if kind == "reader" else "notes")
-        section = panel.sections.get("reader" if kind == "reader" else "notes")
-        if section is not None:
-            section.set_open(True)               # for now; the writer's own choice is kept
-            panel.scroll.ensureWidgetVisible(section, 0, 0)
+        # E.4: its view, the section open for now (the writer's own choice is
+        # kept) and in view.
+        ce._show_right_panel(panel.sections["reader" if kind == "reader" else "notes"])
         if kind == "notes" and arg in panel.notes:
             panel.notes_list.setCurrentRow(panel.notes.index(arg))
         return ""
@@ -515,7 +520,8 @@ def open_source(ce: Any, item: Item) -> str:
         card = getattr(grader, "scorecard", None)
         cid = getattr(getattr(ce, "chapter", None), "id", "")
         if card is not None and cid and kind == "check":
-            QTimer.singleShot(0, lambda: card._show_chapter_row(cid))
+            from src.ui.soon import soon
+            soon(lambda: card._show_chapter_row(cid), card)
         return ""
     if item.source == IMPROVE:
         text = ce.editor.toPlainText()
@@ -536,17 +542,19 @@ class SourcesView(QWidget):
         super().__init__(parent)
         self.ce = ce
         self.items: List[Item] = []
+        self._drawn: Any = None                  # what the cards were built from (SP.9)
         self.sections: Dict[str, CollapsibleSection] = {}
         self.bodies: Dict[str, QVBoxLayout] = {}
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 6, 0, 0)
         layout.setSpacing(2)
         closed = _closed()
+        from src.ui import empty_shut            # E.4b: shut while there is nothing in it
         for source in SOURCES:
             section = CollapsibleSection(TITLES[source], f"feedback_{source}")
             section.header.setToolTip(f"Click to open or close. Read-only: "
                                       f"{OPEN_WORDS[source].lower()} to work on it there.")
-            section.set_open(source not in closed)
+            section.set_open(source not in closed and not empty_shut.is_empty(section))
             section.toggled.connect(lambda _k, c, s=source: _remember(s, c))
             self.sections[source] = section
             self.bodies[source] = section.body_layout
@@ -562,6 +570,14 @@ class SourcesView(QWidget):
         self._timer.setInterval(150)
         self._timer.timeout.connect(self.refresh)
         _VIEWS.add(self)
+        self.left_out: tuple = ()
+        self.leave_out(getattr(ce, "feedback_left_out", ()))
+
+    def leave_out(self, sources: tuple) -> None:
+        """Headings built and not shown (E.4: From the Companion)."""
+        self.left_out = tuple(sources)
+        for source, section in self.sections.items():
+            section.setVisible(source not in self.left_out)
 
     def showEvent(self, event) -> None:          # noqa: N802
         super().showEvent(event)
@@ -581,14 +597,38 @@ class SourcesView(QWidget):
             print(f"[feedback] {e}")
 
     def show_items(self, found: Dict[str, List[Item]]) -> None:
-        self.items = []
+        """The cards for ``found``: those on screen are kept while they say
+        the same (``feedback_stamp``). ``self.items``, which a click reads,
+        is the new list either way."""
+        from src.ui import feedback_stamp        # SP.9
+        self.items = [i for source in SOURCES for i in (found.get(source) or [])[:MAX_SHOWN]]
         self.status.setVisible(False)
+        stamp = feedback_stamp.of(found)
+        if stamp is not None and stamp == self._drawn:
+            return
+        self._drawn = None                       # until every card is there
+        self._build(found)
+        self._drawn = stamp
+
+    def _build(self, found: Dict[str, List[Item]]) -> None:
+        self._fill(found)
+        from src.ui import empty_shut
+        closed = _closed()                       # E.4b: shown, and nothing remembered
+        for source, section in self.sections.items():
+            want = source not in closed and not empty_shut.is_empty(section)
+            if section.is_open() != want:
+                section.set_open(want)
+
+    def _fill(self, found: Dict[str, List[Item]]) -> None:
+        n = 0
         for source in SOURCES:
             body = self.bodies[source]
             while body.count():
                 w = body.takeAt(0).widget()
                 if w is not None:
                     w.deleteLater()
+            if source in self.left_out:
+                continue
             items = found.get(source) or []
             self.sections[source].set_count(len(items))
             if not items:
@@ -596,8 +636,8 @@ class SourcesView(QWidget):
                 body.addWidget(_note(say(None, EMPTY[source])))
                 continue
             for item in items[:MAX_SHOWN]:
-                self.items.append(item)
-                body.addWidget(self._label(item, len(self.items) - 1))
+                body.addWidget(self._label(item, n))
+                n += 1
             if len(items) > MAX_SHOWN:
                 more = _note(f"… and {len(items) - MAX_SHOWN} more. "
                              f"<a href='more:{source}'>{OPEN_WORDS[source]}</a>")
@@ -614,12 +654,11 @@ class SourcesView(QWidget):
         links.append(f"<a href='open:{n}'>{OPEN_WORDS[item.source]}</a>")
         if item.dismiss:
             links.append(f"<a href='dismiss:{n}'>{DISMISS}</a>")
-        label = QLabel(
+        label = KeptWords(
             f"<div style='color:{c['ink_faint']};font-size:10px'>{head}</div>"
             f"<div style='color:{c['ink']}'>{html.escape(_short(item.text, 400))}</div>"
             f"<div style='font-size:11px'>{' · '.join(links)}</div>")
         label.setTextFormat(Qt.TextFormat.RichText)
-        label.setWordWrap(True)
         label.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByMouse
                                       | Qt.TextInteractionFlag.LinksAccessibleByKeyboard)
         label.setStyleSheet(f"QLabel {{ padding: 3px 2px 5px 2px; border-bottom: 1px solid "
@@ -662,11 +701,10 @@ class SourcesView(QWidget):
 
 
 def _note(text: str) -> QLabel:
-    label = QLabel(text)
-    label.setWordWrap(True)
+    label = KeptWords(text)
     label.setTextFormat(Qt.TextFormat.RichText)
     label.setStyleSheet(text_style("ink_faint", 10))
-    return label
+    from src.ui import empty_shut; return empty_shut.standing(label)   # E.4b
 
 
 def _closed() -> set:

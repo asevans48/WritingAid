@@ -62,6 +62,9 @@ def export(main_window: Any, path: str = "", fmt: str = "", shots: bool = False)
     if what == se.ARTICLE:                       # F.12: its own box and formats
         from src.ui import article_export_ui
         return article_export_ui.export(main_window, path, fmt)
+    if what == se.PAPER:                         # Z.14: the paper's own
+        from src.ui import paper_export_ui
+        return paper_export_ui.export(main_window, path, fmt)
     if not export_choice.has_content(project):
         QMessageBox.warning(main_window, "No Content", "No manuscript content to export.")
         return False

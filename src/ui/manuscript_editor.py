@@ -220,448 +220,15 @@ class ChapterEditor(QWidget):
         self.project = project
         self.manuscript = manuscript
         self._llm_client = None
+        if chapter is None:                     # SP.17: built ahead, its parts a step a turn
+            return
         self._init_ui()
         self._init_ai()
         self._load_chapter()
 
     def _init_ui(self):
         """Initialize user interface."""
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        # Main horizontal splitter - editor on left, planner on right
-        self.main_splitter = QSplitter(Qt.Orientation.Horizontal)
-
-        # Left side - editor container
-        editor_widget = QWidget()
-        editor_layout = QVBoxLayout(editor_widget)
-        editor_layout.setContentsMargins(0, 0, 0, 0)
-
-        # Toolbar - compact for small screens
-        toolbar = QToolBar()
-        toolbar.setMovable(False)
-        toolbar.setStyleSheet("QToolBar { spacing: 2px; }")
-
-        # Font family - compact
-        self.font_combo = QComboBox()
-        self.font_combo.addItems(["Arial", "Times New Roman", "Courier New", "Georgia", "Verdana"])
-        self.font_combo.setMaximumWidth(100)
-        self.font_combo.currentTextChanged.connect(self._change_font_family)
-        toolbar.addWidget(self.font_combo)
-
-        # Font size - compact
-        self.font_size_spin = QSpinBox()
-        self.font_size_spin.setRange(8, 72)
-        self.font_size_spin.setValue(12)
-        self.font_size_spin.setMaximumWidth(56)
-        self.font_size_spin.setStyleSheet("QSpinBox { padding: 4px 2px; }")   # U.3a: "12" was cut off
-        # Block signals initially to prevent spurious valueChanged during initialization
-        self.font_size_spin.blockSignals(True)
-        self.font_size_spin.valueChanged.connect(self._change_font_size)
-        self.font_size_spin.blockSignals(False)
-        toolbar.addWidget(self.font_size_spin)
-
-        toolbar.addSeparator()
-
-        # Formatting buttons - compact with single letter + styling
-        bold_action = QAction("B", self)
-        bold_action.setShortcut("Ctrl+B")
-        bold_action.setToolTip("Bold (Ctrl+B)")
-        bold_action.triggered.connect(self._toggle_bold)
-        toolbar.addAction(bold_action)
-
-        italic_action = QAction("I", self)
-        italic_action.setShortcut("Ctrl+I")
-        italic_action.setToolTip("Italic (Ctrl+I)")
-        italic_action.triggered.connect(self._toggle_italic)
-        toolbar.addAction(italic_action)
-
-        underline_action = QAction("U", self)
-        underline_action.setShortcut("Ctrl+U")
-        underline_action.setToolTip("Underline (Ctrl+U)")
-        underline_action.triggered.connect(self._toggle_underline)
-        toolbar.addAction(underline_action)
-
-        toolbar.addSeparator()
-
-        # Heading style dropdown - compact
-        self.heading_combo = QComboBox()
-        self.heading_combo.addItems(["Normal", "Title", "H1", "H2", "H3", "H4"])
-        self.heading_combo.setToolTip("Apply heading style (exports properly to Word, HTML, Markdown)")
-        # U.3a: sized to its longest item, no cap ("Normal" read "Norma")
-        # Use activated instead of currentTextChanged so we can apply the same style multiple times
-        self.heading_combo.activated.connect(self._on_heading_combo_activated)
-        toolbar.addWidget(self.heading_combo)
-
-        toolbar.addSeparator()
-
-        # Writing checks — one menu instead of a row of toggle buttons.
-        self.checks_btn = QToolButton()
-        self.checks_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.checks_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
-        plain(self.checks_btn, 12, "3px 9px")
-        self.checks_menu = QMenu(self.checks_btn)
-        self._show_highlights_action = self.checks_menu.addAction("Show highlights")
-        self._show_highlights_action.setCheckable(True)
-        self._show_highlights_action.setChecked(True)
-        self._show_highlights_action.setShortcut("Ctrl+Shift+H")
-        self._show_highlights_action.setShortcutContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        self._show_highlights_action.setToolTip(
-            "Show or hide every check highlight (Ctrl+Shift+H). The checks stay "
-            "on — turning highlights back on shows them again.")
-        self._show_highlights_action.toggled.connect(self._set_highlights_visible)
-        # Shortcut works while typing, not only when the menu is open.
-        self.addAction(self._show_highlights_action)
-        self.checks_menu.addSeparator()
-        self._check_actions = {}
-        for key, label, tip in (
-                ("spell", "Spelling", "Red underline. Right-click a word for suggestions "
-                                      "or to add it to the project dictionary."),
-                ("grammar", "Grammar", "Green underline — LanguageTool plus built-in rules."),
-                ("overuse", "Overused words", "Blue underline — words and phrases you "
-                                              "repeat across the chapter."),
-                ("style", "Style", "Passive voice, adverbs, wordy phrases, clichés, long / "
-                                   "hard / sticky sentences, repeated openings, echoes.")):
-            act = self.checks_menu.addAction(label)
-            act.setCheckable(True)
-            act.setToolTip(tip)
-            act.toggled.connect(lambda on, k=key: self._set_check_enabled(k, on))
-            self._check_actions[key] = act
-        self.checks_menu.setToolTipsVisible(True)
-        self.checks_menu.addSeparator()
-        self._realtime_action = self.checks_menu.addAction("Re-check grammar && overuse as I type")
-        self._realtime_action.setCheckable(True)
-        self._realtime_action.setToolTip(
-            "Off: grammar (LanguageTool) and overuse refresh on load and on Re-check now.\n"
-            "On: they also refresh whenever you pause typing.")
-        self._realtime_action.toggled.connect(lambda _on: self._apply_check_modes())
-        self.checks_menu.addAction("⟳ Re-check now", self._recheck_writing)
-        self.checks_menu.addSeparator()
-        # Revising (default): every check. Drafting: spelling and grammar
-        # only. Auto switches as you write.
-        mode_menu = self.checks_menu.addMenu("Mode")
-        from PyQt6.QtGui import QActionGroup
-        self._phase_group = QActionGroup(self)
-        self._phase_actions = {}
-        for key, label, tip in (
-                ("auto", "Switch as I write", "Drafting while you add new text at the end; "
-                                              "revising when you edit inside the chapter."),
-                ("drafting", "Drafting — spelling and grammar", "Spelling, grammar and the "
-                                                                  "quiet margin notes; style "
-                                                                  "and overuse wait."),
-                ("revising", "Revising — every check", "All checks, all the time.")):
-            act = mode_menu.addAction(label)
-            act.setCheckable(True)
-            act.setToolTip(tip)
-            self._phase_group.addAction(act)
-            act.triggered.connect(lambda _=False, k=key: self._set_phase_setting(k))
-            self._phase_actions[key] = act
-        mode_menu.setToolTipsVisible(True)
-        self._phase_actions["revising"].setChecked(True)
-        self._focus_action = self.checks_menu.addAction("Focus: top issues per paragraph")
-        self._focus_action.setCheckable(True)
-        self._focus_action.setToolTip("While revising, mark only each paragraph's two most "
-                                      "important issues (spelling and grammar first).")
-        self._focus_action.toggled.connect(self._set_focus)
-        self.checks_menu.addSeparator()
-        from src.ui import review_cards                                    # D.19: as cards
-        self.checks_menu.addAction("Style issues panel…", lambda *_: review_cards.style_issues(
-            self)).setToolTip(review_cards.STYLE_TIP)
-        self.checks_menu.addAction("Check consistency (names, spellings)…", lambda *_: review_cards
-                                   .consistency(self)).setToolTip(review_cards.CONSISTENCY_TIP)
-        from src.ui import final_sweep; final_sweep.add_to_checks_menu(self)   # 9.1
-        self.checks_btn.setMenu(self.checks_menu)
-        toolbar.addWidget(self.checks_btn)
-        # Initial state: spelling, grammar, overuse on; style off.
-        for key in ("spell", "grammar", "overuse"):
-            self._check_actions[key].blockSignals(True)
-            self._check_actions[key].setChecked(True)
-            self._check_actions[key].blockSignals(False)
-        self._update_checks_button()
-
-        toolbar.addSeparator()
-
-        # AI Rephrase action - compact
-        rephrase_action = QAction("✨", self)
-        rephrase_action.setShortcut("Ctrl+R")
-        rephrase_action.setToolTip("AI Rephrase selected text (Ctrl+R)")
-        rephrase_action.triggered.connect(self._rephrase_selection)
-        toolbar.addAction(rephrase_action)
-
-        toolbar.addSeparator()
-
-        # Annotation actions - compact
-        annotation_action = QAction("📝", self)
-        annotation_action.setShortcut("Ctrl+Shift+N")
-        annotation_action.triggered.connect(lambda: self._add_annotation())
-        annotation_action.setToolTip("Add annotation at current line (Ctrl+Shift+N)")
-
-        view_annotations_action = QAction("📋", self)
-        view_annotations_action.triggered.connect(self._view_annotations_list)
-        view_annotations_action.setToolTip("View all annotations")
-        from src.ui import write_toolbar                                  # D.7: one 📝 ▾
-        write_toolbar.annotations_button(toolbar, annotation_action, view_annotations_action)
-
-        toolbar.addSeparator()
-
-        # Text-to-Speech — one split button: click reads / pauses, the
-        # arrow holds the rest.
-        self.tts_speak_btn = QToolButton()
-        self.tts_speak_btn.setText("🔊 Read Aloud")
-        self.tts_speak_btn.setToolTip("Read the chapter aloud (or the selection)")
-        self.tts_speak_btn.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
-        self.tts_speak_btn.setStyleSheet("QToolButton { font-size: 12px; padding: 2px 6px; }")
-        self.tts_speak_btn.clicked.connect(self._tts_speak_chapter)
-        tts_menu = QMenu(self.tts_speak_btn)
-        self.tts_stop_btn = tts_menu.addAction("⏹ Stop reading", self._tts_stop)
-        self.tts_stop_btn.setEnabled(False)
-        self.tts_read_range_btn = tts_menu.addAction("Read chapters…", self._tts_speak_chapter_range)
-        self.tts_generate_btn = tts_menu.addAction("🎙 Export audio file…", self._tts_generate_document)
-        self.tts_speak_btn.setMenu(tts_menu)
-        from src.ui import listen_mark                                    # 6.1: Listen and mark
-        listen_mark.install(self, tts_menu)
-        toolbar.addWidget(self.tts_speak_btn)
-
-        editor_layout.addWidget(toolbar)
-
-        # Chapter title
-        title_layout = QHBoxLayout()
-        title_label = QLabel("Chapter Title:")
-        title_layout.addWidget(title_label)
-
-        self.title_edit = QTextEdit()
-        grow_with_text(self.title_edit)     # U.3a: one line, up to three, no fixed height
-        self.title_edit.setPlaceholderText("Enter chapter title...")
-        self.title_edit.textChanged.connect(self.content_changed.emit)
-        title_layout.addWidget(self.title_edit)
-
-        editor_layout.addLayout(title_layout)
-
-        # Main editor with annotation margin
-        editor_container = QHBoxLayout()
-        editor_container.setContentsMargins(0, 0, 0, 0)
-        editor_container.setSpacing(0)
-
-        # Main editor - use enhanced editor
-        self.editor = EnhancedTextEditor()
-        self.editor.setPlaceholderText("Start writing your chapter...")
-        from src.ui.kind_words import app_text; app_text(self.editor)  # G.19: the kind's word
-        self.editor.textChanged.connect(self._on_text_changed)
-        self.editor.add_to_dictionary_callback = self._save_word_to_project_dictionary
-        # Readability is recomputed after a short pause (whole chapter, or
-        # the selection when one is made).
-        self._readability_timer = QTimer(self)
-        self._readability_timer.setSingleShot(True)
-        self._readability_timer.setInterval(700)
-        self._readability_timer.timeout.connect(self._update_readability)
-        self.editor.selectionChanged.connect(self._readability_timer.start)
-
-        # Connect TTS progress signal for status updates
-        self.editor.tts_progress.connect(self._on_tts_progress)
-        self.editor.tts_started.connect(self._on_tts_started)
-        self.editor.tts_stopped.connect(self._on_tts_stopped)
-        self.editor.tts_error.connect(self._on_tts_error_display)
-
-        # Set default font
-        font = QFont("Times New Roman", 12)
-        self.editor.setFont(font)
-
-        # Override the EnhancedTextEditor's context menu with our own
-        # Disconnect the default handler first
-        try:
-            self.editor.customContextMenuRequested.disconnect()
-        except:
-            pass
-
-        # Connect our custom context menu
-        self.editor.customContextMenuRequested.connect(self._show_context_menu)
-
-        # Set up context lookup callbacks if project is available
-        if self.project:
-            self._setup_context_lookup()
-
-        # Annotation margin area
-        self.annotation_margin = AnnotationMarginArea(self.editor)
-        self.annotation_margin.annotation_clicked.connect(self._on_margin_clicked)
-
-        # Connect editor updates to margin repaints
-        # QTextEdit uses verticalScrollBar signals instead of updateRequest
-        self.editor.verticalScrollBar().valueChanged.connect(self._update_margin_area_scroll)
-        self.editor.textChanged.connect(self.annotation_margin.update)
-
-        editor_container.addWidget(self.annotation_margin)
-        editor_container.addWidget(self.editor)
-        from src.ui import scene_marks_ui; scene_marks_ui.install(self)  # 7.4: scene markers' margin line
-        from src.ui import page_sheet; page_sheet.wrap(self, editor_container)   # N.6: one white sheet
-
-        # "Where you left off" — one line above the text (see Companion tab).
-        from src.ui.companion_panel import CompanionBanner
-        self.companion_banner = CompanionBanner()
-        editor_layout.addWidget(self.companion_banner)
-        editor_layout.addLayout(editor_container)
-        from src.ui import page_sheet; page_sheet.head(self, editor_layout, editor_container)   # N.6
-
-        # Bottom toolbar - compact buttons for small screens
-        bottom_toolbar = QHBoxLayout()
-        bottom_toolbar.setSpacing(4)
-
-        # Word count
-        self.word_count_label = ElidedLabel("Words: 0")      # U.3a: these give up width
-        # rather than widen the window (the side panel needed 1,094 px)
-        self.word_count_label.setStyleSheet("font-size: 11px;")
-        bottom_toolbar.addWidget(self.word_count_label)
-
-        # Flesch-Kincaid readability (chapter, or the current selection)
-        self.readability_label = ElidedLabel("", least_chars=3)
-        self.readability_label.setStyleSheet(text_style("ink_soft", 11, extra="padding-left: 8px;"))
-        self.readability_label.setTextFormat(Qt.TextFormat.RichText)
-        bottom_toolbar.addWidget(self.readability_label)
-
-        # Grammar engine status (LanguageTool starting / ready / basic rules)
-        self.grammar_status_label = ElidedLabel("", least_chars=3)
-        self.grammar_status_label.setStyleSheet(text_style("ink_faint", 10, extra="padding-left: 8px;"))
-        bottom_toolbar.addWidget(self.grammar_status_label)
-        from src.ui import write_frame; write_frame.dress_status(self)     # N.5: figures in mono
-        self.editor.writing_highlighter.grammar_status.connect(
-            self.grammar_status_label.setText)
-
-        bottom_toolbar.addStretch()
-
-        menu_btn_style = plain_qss("QToolButton", 11, "4px 9px")
-
-        def menu_button(text: str, tip: str) -> Tuple[QToolButton, QMenu]:
-            btn = QToolButton()
-            btn.setText(text)
-            btn.setToolTip(tip)
-            btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-            btn.setStyleSheet(menu_btn_style)
-            menu = QMenu(btn)
-            menu.setToolTipsVisible(True)
-            btn.setMenu(menu)
-            bottom_toolbar.addWidget(btn)
-            return btn, menu
-
-        # AI analysis of this chapter
-        self.analyze_btn, analyze = menu_button("🔍 Analyze ▾", "Critiques and AI analysis of this chapter")
-        analyze.addAction("Critique this chapter (all reports)", self.chapter_critique_requested.emit)
-        analyze.addSeparator()
-        for label, slot, tip in (
-                ("Promises && character consistency", "promises",
-                 "Check the chapter against story promises and character profiles"),
-                ("Prose — tone, style && voice", "prose",
-                 "Analyze tone, style and voice with AI"),
-                ("Characters", "characters",
-                 "Check character consistency against character profiles"),
-                ("Worldbuilding", "world",
-                 "Check worldbuilding consistency in this chapter"),
-                ("Plot && pacing", "plot",
-                 "Check plot adherence and pacing against the story plan"),
-                ("Writing hints", "hints", "Get AI writing hints")):
-            # D.5: each runs as a report in the Critique (analysis_menu)
-            act = analyze.addAction(label, lambda _=False, key=slot: __import__(   # D.19: a card
-                "src.ui.review_cards", fromlist=["x"]).analyze(self, key))
-            act.setToolTip(tip + __import__("src.ui.review_cards", fromlist=["x"]).ANALYZE_TIP)
-        analyze.addSeparator()
-        analyze.addAction("Check consistency (names, spellings)…", lambda *_: __import__(
-            "src.ui.review_cards", fromlist=["x"]).consistency(self)).setToolTip(
-            __import__("src.ui.review_cards", fromlist=["x"]).CONSISTENCY_TIP)
-
-        # Drafts, import / export, formatting
-        self.draft_btn, draft = menu_button("📄 Draft ▾", "Drafts, Word import / export, formatting")
-        draft.addAction("Save draft", self._save_revision).setToolTip(
-            "Save the current content as a new draft")
-        draft.addAction("View drafts…", self._view_revisions)
-        draft.addSeparator()
-        draft.addAction("Import from Word…", self._import_from_word)
-        draft.addAction("Export to Word…", self._export_to_word)
-        draft.addSeparator()
-        draft.addAction("Clean up formatting", self._clean_formatting).setToolTip(
-            "Normalize spacing, fonts and paragraph breaks; remove pasted rich-text quirks")
-
-        # One toggle for the side panel (Planner / Style / Feedback tabs)
-        self.toggle_planner_btn = QPushButton("◧ Panel")
-        self.toggle_planner_btn.setCheckable(True)
-        self.toggle_planner_btn.setToolTip(
-            "Show/hide the side panel — Planner, Feedback, Companion and Chat (Ctrl+\\)")
-        plain(self.toggle_planner_btn, 11, "3px 10px", bold=True)
-        self.toggle_planner_btn.clicked.connect(self._toggle_side_panel)
-        bottom_toolbar.addWidget(self.toggle_planner_btn)
-
-        editor_layout.addLayout(bottom_toolbar)
-
-        # Add editor widget to splitter
-        self.main_splitter.addWidget(editor_widget)
-
-        # Right side - tabbed panel for Planner and Feedback (initially hidden)
-        self.right_panel = QTabWidget()
-        self.right_panel.setVisible(False)
-        self.right_panel.setMinimumWidth(300)
-        self.right_panel.setStyleSheet("QTabWidget::pane { border: none; } QTabBar::tab { font-size: 11px; padding: 4px 10px; }"
-                                       + plain_qss(size=13, pad="8px 16px"))   # D.8: every side-panel button plain but the main one
-        from src.ui import tab_names; tab_names.whole(self.right_panel, 11)   # D.13c: whole tab names
-        # A ✕ on the tab bar closes the panel; ◧ Panel (bottom right) and the
-        # "Where you left off" Details button bring it back.
-        from src.ui.companion_panel import close_button
-        self.close_panel_btn = close_button(
-            "Hide the side panel — reopen it with ◧ Panel at the bottom right",
-            label="Hide ✕")
-        self.close_panel_btn.clicked.connect(self._hide_right_panel)
-        self.right_panel.setCornerWidget(self.close_panel_btn, Qt.Corner.TopRightCorner)
-        self.right_panel.currentChanged.connect(lambda _i: self._sync_panel_state())
-
-        self.planner_widget = ChapterPlannerWidget()
-        self.planner_widget.plan_changed.connect(self._on_plan_changed)
-        self.planner_widget.set_context_provider(self._get_planner_context)
-        self.planner_widget.set_chapter_content_provider(lambda: self.editor.toPlainText())
-        # Bubble per-beat AI-help requests up so MainWindow can
-        # route them into the outline chat.
-        self.planner_widget.beat_ai_help_requested.connect(
-            self._on_beat_ai_help_requested)
-        # Bubble "Clear Plot Arc" up — tag with our chapter id so
-        # MainWindow finds the right chapter without depending on
-        # current_chapter_editor (the cross-chapter race we hit on
-        # outline writes applies here too if the user manages to
-        # click clear during a chapter switch).
-        self.planner_widget.events_cleared.connect(
-            lambda: self.events_cleared.emit(
-                getattr(self.chapter, "id", "") or ""))
-        self.planner_widget.events_replaced.connect(
-            lambda: self.events_replaced.emit(
-                getattr(self.chapter, "id", "") or ""))
-        self.planner_widget.set_outline_text_provider(
-            lambda: getattr(getattr(self.chapter, "planning", None), "outline", "") or "")
-        self.planner_widget.set_selection_provider(
-            lambda: self.editor.textCursor().selectedText().replace("\u2029", "\n"))
-        self.right_panel.addTab(self.planner_widget, "Planner")
-
-        self.editor.style_rewrite_requested.connect(self._rewrite_span_with_ai)
-        from src.ui import style_checks_menu; style_checks_menu.install(self)   # D.3
-        self.editor.phase_changed.connect(lambda _p: self._update_checks_button())
-
-        from src.ui.feedback_widget import FeedbackWidget
-        self.feedback_widget = FeedbackWidget()
-        self.feedback_widget.feedback_changed.connect(self._on_plan_changed)
-        self.feedback_widget.set_chapter_content_provider(lambda: self.editor.toPlainText())
-        self.right_panel.addTab(self.feedback_widget, "Feedback")
-
-        # Companion: where you left off, notes as you write, reader's eye,
-        # story memory.
-        from src.ui.companion_panel import CompanionController
-        self.companion = CompanionController(self)
-        from src.ui import feedback_sources; feedback_sources.install(self)   # D.13c: one Feedback tab
-        from src.ui import chat_side; chat_side.add_tab(self)   # D.18: Planner · Feedback · Companion · Chat
-
-        self.main_splitter.addWidget(self.right_panel)
-
-        # Set initial splitter sizes (100% editor when panel hidden)
-        self.main_splitter.setSizes([1000, 0])
-        # Dragging the divider all the way closes the panel properly, so
-        # ◧ Panel and Details still know to reopen it.
-        self.main_splitter.splitterMoved.connect(lambda _p, _i: self._on_splitter_moved())
-
-        layout.addWidget(self.main_splitter)
-        from src.ui import write_ribbon; write_ribbon.build(self)          # D.13: Home · Review · Insert · Draft
-        from src.ui import left_off_ribbon; left_off_ribbon.install(self)  # D.13c: the line moves to the ribbon
+        from src.ui import chapter_parts; chapter_parts.build(self)   # SP.17: the parts as steps
 
     def side_panel_open(self) -> bool:
         return self.right_panel.isVisible()
@@ -679,18 +246,13 @@ class ChapterEditor(QWidget):
         companion = getattr(self, "companion", None)
         banner = getattr(self, "companion_banner", None)
         if banner is not None and companion is not None:
-            banner.set_details_open(is_open and self.right_panel.currentWidget()
-                                    is companion.panel)
+            from src.ui import panel_tabs
+            banner.set_details_open(is_open and panel_tabs.in_front(self, companion.panel))   # E.4
 
     def _show_right_panel(self, tab=None):
-        """Show the side panel, optionally switching to ``tab`` (a widget,
-        or an index for older callers)."""
-        from src.ui import retired_screens; tab = retired_screens.panel_tab(self, tab)   # D.6
-        self.right_panel.setVisible(True)
-        if isinstance(tab, int):
-            self.right_panel.setCurrentIndex(tab)
-        elif tab is not None:
-            self.right_panel.setCurrentWidget(tab)
+        """Show the side panel, optionally at ``tab``: a tab's page, anything
+        inside one, or an index for older callers (``panel_tabs.land``)."""
+        from src.ui import panel_tabs; panel_tabs.land(self, tab)   # E.4
         self.main_splitter.setSizes([600, 400])
         self._sync_panel_state()
 
@@ -940,6 +502,7 @@ class ChapterEditor(QWidget):
         Returns:
             AI response text or empty string on error
         """
+        from src.ai import chat_kind; prompt = chat_kind.planner(getattr(self, "project", None), prompt)   # S.16: the kind's words and the house rules (switches in prompt_mends)
         # Check user preference for chapter planning (Settings > Model Settings > Chapter Planning)
         from src.config.ai_config import get_ai_config
         config = get_ai_config()
@@ -1230,8 +793,8 @@ class ChapterEditor(QWidget):
             self._populate_chapter_fields()
         finally:
             highlighter.resume()
-        # Perform initial writing check (for on-demand mode)
-        self.editor.do_initial_check()
+        # The page first, its checks straight after (SP.5)
+        from src.ui import first_check; first_check.open_chapter(self.editor)
         self._update_readability()
         try:
             self.companion.chapter_loaded()
@@ -1341,6 +904,7 @@ class ChapterEditor(QWidget):
         self.chapter.word_count = words
         from src.ui import runtime_ui                       # F.3: minutes (a Novel: as before)
         self.word_count_label.setText(runtime_ui.words_text(self, words))
+        from src.ui import quiet; quiet.count(self)         # E.9: one quiet text
         self.word_count_changed.emit(words)
 
     def _change_font_family(self, family: str):
@@ -3156,7 +2720,7 @@ class ManuscriptEditor(QWidget):
         left_layout.addLayout(button_layout)
 
         # Hint label
-        hint_label = ElidedLabel("Right-click chapter for more options")   # U.3a: never widens
+        hint_label = self.hint_label = ElidedLabel("Right-click chapter for more options")   # U.3a: never widens
         hint_label.setStyleSheet(text_style("ink_faint", 10, italic=True))
         left_layout.addWidget(hint_label)
 
@@ -3164,6 +2728,7 @@ class ManuscriptEditor(QWidget):
         self.left_panel = left_panel
         from src.ui import manuscript_tree; manuscript_tree.install(self)  # D.10: one manuscript tree
         from src.ui import write_frame; write_frame.dress_chapters(self)   # N.5: Nocturne's frame
+        from src.ui import quiet; quiet.hint(self)   # E.9: the hint is the list's tooltip
         splitter.addWidget(left_panel)
 
         # Right panel - chapter editor
@@ -3207,11 +2772,8 @@ class ManuscriptEditor(QWidget):
         return QIcon(pixmap)
 
     def _toggle_sidebar(self):
-        """Toggle the chapter sidebar visibility."""
-        visible = not self.left_panel.isVisible()
-        self.left_panel.setVisible(visible)
-        self.sidebar_toggle_btn.setIcon(self._make_arrow_icon("left" if visible else "right"))
-        self.sidebar_toggle_btn.setToolTip("Hide chapter sidebar" if visible else "Show chapter sidebar")
+        """Open or close the list at the left (‹ List, List ›)."""
+        from src.ui import list_strip; list_strip.toggle(self)   # E.2
 
     def _show_chapter_context_menu(self, position):
         """Show context menu for chapter list."""
@@ -3471,6 +3033,7 @@ class ManuscriptEditor(QWidget):
 
             self.chapter_list.setCurrentItem(item)
             self.content_changed.emit()
+            from src.ui import studio_first; studio_first.added(self)   # E.13
 
     def _insert_chapter(self):
         """Insert chapter before selected chapter."""
@@ -3528,6 +3091,7 @@ class ManuscriptEditor(QWidget):
 
             # Persist new ordering immediately
             self.content_changed.emit()
+            from src.ui import studio_first; studio_first.added(self)   # E.13
             self.chapter_switched.emit()
 
     def _rename_chapter(self):
@@ -3994,10 +3558,8 @@ class ManuscriptEditor(QWidget):
             # the new widget is never a transient top-level — see
             # ChapterEditor.__init__ docstring for the macOS-fullscreen
             # Spaces-switch failure this prevents.
-            self.current_chapter_editor = ChapterEditor(
-                chapter, self.project,
-                manuscript=self.manuscript,
-                parent=self.editor_container)
+            from src.ui import spare_editor   # SP.17: the one built ahead, or made as before
+            self.current_chapter_editor = spare_editor.of(self).take(chapter)
             self.current_chapter_editor.content_changed.connect(self._on_content_changed)
             self.current_chapter_editor.content_changed.connect(self.content_changed.emit)
             self.current_chapter_editor.annotations_changed.connect(self.annotations_changed.emit)
@@ -4065,7 +3627,7 @@ class ManuscriptEditor(QWidget):
         while self.editor_layout.count():
             item = self.editor_layout.takeAt(0)
             if item.widget():
-                item.widget().deleteLater()
+                from src.ui.kept import let_go; let_go(item.widget())   # round 244
 
     def _show_placeholder(self):
         """Show the 'select a chapter' placeholder in the editor area."""
@@ -4083,9 +3645,11 @@ class ManuscriptEditor(QWidget):
         self.manuscript.total_word_count = total
         from src.ui import runtime_ui                       # D.13: beside Words; F.3: minutes
         self.total_word_count_label.setText(runtime_ui.total_text(self, total))
+        from src.ui import quiet; quiet.total(self)         # E.9
 
     def load_manuscript(self, manuscript: Manuscript):
         """Load manuscript into editor."""
+        from src.ui import spare_editor; spare_editor.let_go_of(self)   # SP.17: made for the last one
         self.manuscript = manuscript
         self._current_chapter_id = None
         self.chapter_list.clear()
@@ -4805,14 +4369,7 @@ class ManuscriptEditor(QWidget):
 
         # Add the panel as a new pane in the splitter, sized to ~40%
         self._write_splitter.addWidget(panel)
-        total = sum(self._write_splitter.sizes()) or self._write_splitter.width()
-        if total > 0:
-            # give main editor ~60%, side panel ~40%
-            list_size = self._write_splitter.sizes()[0] if self._write_splitter.sizes() else 200
-            remaining = max(total - list_size, 400)
-            self._write_splitter.setSizes([
-                list_size, int(remaining * 0.6), int(remaining * 0.4)
-            ])
+        from src.ui import list_room; list_room.share_split(self, panel)   # E.2: the list is not in it
 
     def _hide_split_panel(self):
         """Remove the side-by-side draft panel from the splitter."""

@@ -117,14 +117,15 @@ def test_every_control_is_on_its_tab_and_nothing_is_lost(app, tmp_path):
     assert draft == ["Save draft", "View drafts…", "Import from Word…", "Export to Word…",
                      "Clean up formatting"]
     # The top row and the Chapter Title row are gone from view; Total sits
-    # beside Words on the bottom row; ◂ sits before the tab names.
+    # beside Words on the bottom row; ◂ is ‹ List at the list's head (E.2).
     assert not w.write_header.isVisibleTo(w)
     assert not ce.title_edit.isVisibleTo(w)
     bottom = ce.ribbon_bottom
     assert bottom.indexOf(w.total_word_count_label) == bottom.indexOf(ce.word_count_label) + 1
-    assert w.total_word_count_label.isVisibleTo(w)
-    assert w.total_word_count_label.text().startswith("Total: ")
-    assert r.lead.indexOf(w.sidebar_toggle_btn) >= 0 and w.sidebar_toggle_btn.isVisibleTo(w)
+    # … and the two are said by one quiet text in their place (E.9).
+    assert ce.status_line.isVisibleTo(w) and not w.total_word_count_label.isVisibleTo(w)
+    assert w.total_word_count_label.text().startswith("Total: ") and ce.status_line.text().endswith(" in all")
+    assert w.chapters_head.isAncestorOf(w.sidebar_toggle_btn) and w.sidebar_toggle_btn.isVisibleTo(w)
     # ◧ Panel stays on the bottom row.
     assert bottom.indexOf(ce.toggle_planner_btn) >= 0
     _done(app, w)
@@ -140,12 +141,12 @@ def test_the_bottom_rows_counts_and_total(app, tmp_path):
     _done(app, w)
 
 
-def test_every_shortcut_works_whichever_tab_shows(app, tmp_path):
+def test_every_shortcut_works_from_the_text(app, tmp_path):
+    from PyQt6 import sip
     from PyQt6.QtWidgets import QToolBar
     p = _project(tmp_path)
     w = _editor(app, p)
     ce = w.current_chapter_editor
-    wr.show_tab(w, wr.DRAFT, remember=False)
     keys = {a.shortcut().toString() for a in ce.actions() if a.shortcut().toString()}
     assert {"Ctrl+B", "Ctrl+I", "Ctrl+U", "Ctrl+R", "Ctrl+Shift+N", "Ctrl+Shift+H"} <= keys
     # Each is the toolbar's own action (kept, hidden), so one action per key.
@@ -153,8 +154,10 @@ def test_every_shortcut_works_whichever_tab_shows(app, tmp_path):
     assert not toolbar.isVisibleTo(w)
     for key in ("Ctrl+B", "Ctrl+R"):
         acts = [a for a in ce.actions() if a.shortcut().toString() == key]
-        assert len(acts) == 1 and acts[0] in toolbar.actions()
-    # Pressing Ctrl+B with Draft showing fires Bold.
+        # By address: Qt can hand one action back as two Python objects.
+        assert len(acts) == 1 and sip.unwrapinstance(acts[0]) in {
+            sip.unwrapinstance(a) for a in toolbar.actions()}
+    # Pressing Ctrl+B in the text fires Bold.
     fired = []
     bold = next(a for a in ce.actions() if a.shortcut().toString() == "Ctrl+B")
     bold.triggered.connect(lambda *_: fired.append(1))
@@ -168,17 +171,38 @@ def test_every_shortcut_works_whichever_tab_shows(app, tmp_path):
     _done(app, w)
 
 
+def test_a_plain_button_is_known_though_python_has_its_type_wrong(app, monkeypatch):
+    """Python knew U's button as a QMenu left from a closed editor, so U was
+    taken for a widget of the editor's and lost from Home."""
+    from PyQt6 import sip
+    from PyQt6.QtGui import QAction
+    from PyQt6.QtWidgets import QLabel, QMenu, QToolBar
+    bar = QToolBar()
+    act, again, other = QAction("U", bar), QAction("U", bar), QAction("I", bar)
+    bar.addAction(act)
+    label = QLabel("the editor's own", bar)
+    placed = bar.addWidget(label)
+    assert wr._same(wr._placed_widget(bar, placed), label)
+    menu = QMenu(bar)
+    monkeypatch.setattr(QToolBar, "widgetForAction", lambda self, a: menu)
+    assert wr._placed_widget(bar, act) is None              # the toolbar's own button
+    real = sip.unwrapinstance
+    monkeypatch.setattr(sip, "unwrapinstance", lambda o: real(act if o is again else o))
+    assert wr._same(act, again) and not wr._same(act, other) and not wr._same(act, None)
+
+
 # ── The tab last chosen ───────────────────────────────────────────────
 
-def test_the_last_tab_is_remembered_and_junk_means_home(app, tmp_path):
+def test_home_is_always_shown_and_the_last_tab_is_left_in_place(app, tmp_path):
     from src.ui import ui_kit
     p = _project(tmp_path)
     w = _editor(app, p)
-    w.current_chapter_editor.write_ribbon.bar.setCurrentIndex(1)       # the writer picks Review
-    assert ui_kit._settings().value(wr.TAB_KEY) == wr.REVIEW
+    ui_kit._settings().setValue(wr.TAB_KEY, wr.REVIEW)                # an app from before E.3
+    wr.show_tab(w, wr.DRAFT)                                          # its menu, not a tab
     w.open_chapter("m2")                                              # a new chapter editor
     app.processEvents()
-    assert w.current_chapter_editor.write_ribbon.current() == wr.REVIEW
+    assert w.current_chapter_editor.write_ribbon.current() == wr.HOME
+    assert ui_kit._settings().value(wr.TAB_KEY) == wr.REVIEW          # neither read nor written
     _done(app, w)
     for junk in ("Ribbon", "", 3):
         ui_kit._settings().setValue(wr.TAB_KEY, junk)
@@ -203,7 +227,8 @@ def test_the_draft_controls_follow_the_open_chapter_and_survive_switches(app, tm
     for _ in range(3):
         app.processEvents()
     assert w.write_header.isVisibleTo(w)
-    for widget in (w.sidebar_toggle_btn, w.total_word_count_label, w.draft_selector,
+    assert w.left_panel.isAncestorOf(w.sidebar_toggle_btn)   # ‹ List stays with the list (E.2)
+    for widget in (w.total_word_count_label, w.draft_selector,
                    w.drafts_menu_btn, w.compare_drafts_btn):
         assert w.write_header.isAncestorOf(widget) and widget.isVisibleTo(w), widget
     assert not w.new_draft_btn.isVisibleTo(w)            # D.7's hidden buttons stay hidden
@@ -271,6 +296,8 @@ def test_every_tab_fits_and_wraps_rather_than_cutting(app, tmp_path, size):
     p = _project(tmp_path)
     w = _editor(app, p, size)
     ce = w.current_chapter_editor
+    from src.ui import write_line                # E.3: as it is drawn when the line cannot be
+    write_line.fall_back(ce.write_ribbon)        # (the line itself: test_write_line.py)
     for tab in wr.TABS:
         wr.show_tab(w, tab, remember=False)
         for _ in range(4):
@@ -441,7 +468,9 @@ def test_the_harness_counts_the_shown_tab_and_reports_the_others(tmp_path):
     assert "error" not in report["screens"]["write_review"], report["screens"]["write_review"]
     counts = report["counts"]
     write = counts["screens"]["write"]
-    assert write["buttons"] == 12 and write["inner_tabs"] == 5   # 12: Details (27 Nov); 5: Tests (C.1, 28 Nov) and write["menu_items"] == 0
+    # E.3: 12 buttons and 5 tabs became 15 buttons and no tab; what the hidden
+    # tabs held (0 counted) is now behind buttons in view.
+    assert (write["buttons"], write["inner_tabs"], write["menu_items"]) == (15, 0, 52)
     tabs = counts["write_ribbon"]
     assert list(tabs) == list(wr.TABS)
     assert "🔍 Analyze ▾" in tabs["Review"]["shown"] and "⇅ Split View" in tabs["Draft"]["shown"]

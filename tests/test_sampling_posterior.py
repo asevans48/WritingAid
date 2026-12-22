@@ -63,7 +63,7 @@ def test_no_data_means_the_prior_mean_zero_and_sigma_at_its_start():
     assert post.spread(np.ones(5)) == pytest.approx(0.5 * math.sqrt(5))
 
 
-def test_forgetting_follows_a_reversal_and_drifts_back_toward_the_prior():
+def test_the_posterior_alone_follows_a_reversal_and_drifts_back_toward_the_prior():
     rng = np.random.default_rng(4)
     post = LinearPosterior(np.ones(2), rho=0.999)
     for _ in range(3000):
@@ -82,7 +82,7 @@ def test_forgetting_follows_a_reversal_and_drifts_back_toward_the_prior():
     assert after <= before
 
 
-def test_a_stays_symmetric_and_positive_definite_after_100000_updates():
+def test_the_posterior_alone_stays_symmetric_and_positive_definite_after_100000_updates():
     rng = np.random.default_rng(5)
     post = LinearPosterior(np.ones(6), rho=0.999)
     X = rng.normal(size=(100_000, 6))
@@ -370,17 +370,19 @@ def test_forgetting_follows_a_reversal_and_drifts_back_toward_the_prior():
     assert last < start
 
 
-def test_a_stays_symmetric_and_positive_definite_after_100000_updates():
+def test_a_stays_symmetric_and_positive_definite_after_20000_updates():
+    # 20,000 updates (S.14 (c), the writer, 20 Dec): the learner forgets at
+    # 0.999 an update, so this is twenty times its memory; 100,000 took 120 s.
     rng = np.random.default_rng(11)
     post = LinearPosterior(features.prior(), rho=policy.RHO_APP)
     ctxs = [_ctx(t, L, e) for t in knobs.TASKS for L in (60, 600) for e in ("box", "mlx")]
     mats = [np.hstack([np.tile(c, (320, 1)), features.action_matrix(c)]) for c in ctxs]
-    for _ in range(100_000):
+    for _ in range(20_000):
         x = mats[int(rng.integers(len(mats)))][int(rng.integers(320))]
         post.update(x, float(rng.normal()))
     assert np.allclose(post.A, post.A.T)
     assert np.all(np.linalg.eigvalsh(post.A) > 0)
-    assert post.refused == 0 and post.count == 100_000
+    assert post.refused == 0 and post.count == 20_000
 
 
 def test_the_human_head_counts_only_where_it_has_answers():

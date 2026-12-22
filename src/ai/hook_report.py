@@ -44,6 +44,7 @@ from typing import Any, Dict, List, Optional
 
 from src.ai import hook_retention as hr
 from src.data import answer_scores
+from src.ai import analysis_words
 from src.ai.analysis_reports import AnalysisKind, link_quotes
 from src.ai.chapter_analysis_agent import (
     _ANALYZER_REGISTRY, _BaseAnalyzer, ReportSection, is_local_llm,
@@ -52,8 +53,7 @@ from src.ai.chapter_analysis_agent import (
 KIND = AnalysisKind.HOOK
 LABEL = "Hook and retention"
 
-SYSTEM = ("You are an editor of video and podcast scripts. You judge what a viewer or "
-          "listener hears, not how it reads. You are honest and specific.")
+SYSTEM = analysis_words.SYSTEMS["hook"]        # S.11: in the prompt bank
 
 
 ARTICLE_KINDS = frozenset({"editorial_series", "journalism"})
@@ -68,11 +68,19 @@ def for_article(project: Any) -> bool:
         return False
 
 
+def for_paper(project: Any) -> bool:
+    """Academic writing: the report is the paper's Form (Z.16), with no lede
+    or kicker."""
+    from src.utils import paper_checks
+    return paper_checks.for_paper(project)
+
+
 def applies(project: Any) -> bool:
     """Offered for this project: a Video series or a Podcast; and (S.1) an
-    Editorial series or Journalism, its opening and ending as measures."""
+    Editorial series or Journalism, its opening and ending as measures; and
+    (Z.16) Academic writing, as Form."""
     from src.data import script_marks
-    return script_marks.applies(project) or for_article(project)
+    return script_marks.applies(project) or for_article(project) or for_paper(project)
 
 
 def _w(project: Any, key: str, plural: bool = False) -> str:
@@ -183,6 +191,21 @@ def fill_article(section: ReportSection, project: Any, res: "hr.Result") -> None
     n = len(section.findings)
     section.summary = (f"{n} measure{'s' if n != 1 else ''} to look at in the lede and the "
                        "kicker." if n else "The lede and the kicker: nothing to look at.")
+
+
+def add_form(section: ReportSection, project: Any, chapter: Any, text: str) -> None:
+    """Z.6: for a part with a form, its measures (``form_measures``) under
+    the lede's and the kicker's parts: sentences in the report, never flags
+    (nothing added to the findings, the metrics or the scorecard). A part
+    with no form: nothing changes."""
+    try:
+        from src.utils import form_measures as fm
+        extra = fm.lines(project, chapter, text)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"[hook report] the form's measures: {e}")
+        return
+    if extra:
+        section.narrative = ((section.narrative or "") + "\n\n" + "\n".join(extra)).strip()
 
 
 def fill(section: ReportSection, project: Any, res: "hr.Result") -> None:
@@ -374,12 +397,13 @@ def parse_model(reply: str) -> Dict[str, Any]:
 def ask_model(llm: Any, project: Any, text: str, promises: List[dict],
               compact: bool = False) -> Dict[str, Any]:
     prompt = model_prompt(project, text, promises, compact)
-    reply = llm.generate_text(prompt, SYSTEM, max_tokens=200, temperature=0.2)
+    system = analysis_words.system("hook", llm, project)
+    reply = llm.generate_text(prompt, system, max_tokens=200, temperature=0.2)
     reply = reply if isinstance(reply, str) else str(reply or "")
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     out = parse_model(reply)
-    out.update(prompt=prompt, system=SYSTEM, reply=reply)
+    out.update(prompt=prompt, system=system, reply=reply)
     return out
 
 
@@ -453,10 +477,16 @@ class HookAnalyzer(_BaseAnalyzer):
         section = ReportSection(report_type=self.report_type, chapter_title=chapter_title,
                                 chapter_index=chapter_index)
         chapter = self._find_chapter(chapter_title)
+        if for_paper(self.project):                # Z.16: the paper's Form, no lede or kicker
+            from src.utils import paper_checks
+            paper_checks.fill(section, self.project, chapter, self.manuscript)
+            return section
         prev, nxt = self._neighbours(chapter, chapter_index)
         res = hr.analyze(self.project, text, chapter_id=getattr(chapter, "id", "") or "",
                          has_previous=prev, has_next=nxt)
         fill(section, self.project, res)
+        if for_article(self.project):              # Z.6: the form's measures, under the two
+            add_form(section, self.project, chapter, text)
         if not for_article(self.project):          # G.5: the pacing map, in Pacing
             from src.ai import pacing_report
             pacing_report.add(section, self.project, text, res)

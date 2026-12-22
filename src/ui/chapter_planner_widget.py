@@ -6,7 +6,7 @@ from PyQt6.QtWidgets import (
     QScrollArea, QFrame, QTabWidget, QLineEdit, QCheckBox,
     QSlider, QSizePolicy
 )
-from PyQt6.QtCore import pyqtSignal, Qt, QPointF, QMimeData, QTimer
+from PyQt6.QtCore import pyqtSignal, Qt, QPointF, QMimeData
 from PyQt6.QtGui import QFont, QTextCursor, QPainter, QPen, QBrush, QColor, QPainterPath, QDrag, QPixmap
 from typing import Optional, Callable, List
 import threading
@@ -751,7 +751,7 @@ class ChapterPlannerWidget(QWidget):
         upper_layout.addWidget(header)
 
         # Info label
-        info_label = QLabel("Plan your chapter here. Planning data is NOT exported with your manuscript.")
+        info_label = self.info_label = QLabel("Plan your chapter here. Planning data is NOT exported with your manuscript.")
         info_label.setStyleSheet(text_style("ink_faint", 11, italic=True, extra="padding: 2px;"))
         info_label.setWordWrap(True)
         upper_layout.addWidget(info_label)
@@ -1324,7 +1324,9 @@ class ChapterPlannerWidget(QWidget):
         # Let user immediately rename by making combo editable and selecting text
         self.subject_combo.setEditable(True)
         self.subject_combo.lineEdit().editingFinished.connect(self._finish_subject_edit)
-        QTimer.singleShot(0, lambda: (self.subject_combo.lineEdit().selectAll(), self.subject_combo.lineEdit().setFocus()))
+        from src.ui.soon import soon
+        line = self.subject_combo.lineEdit()
+        soon(lambda: (line.selectAll(), line.setFocus()), line)
         self._on_plan_changed()
 
     def _remove_note_subject(self):
@@ -1359,7 +1361,9 @@ class ChapterPlannerWidget(QWidget):
             return
         self.subject_combo.setEditable(True)
         self.subject_combo.lineEdit().editingFinished.connect(self._finish_subject_edit)
-        QTimer.singleShot(0, lambda: (self.subject_combo.lineEdit().selectAll(), self.subject_combo.lineEdit().setFocus()))
+        from src.ui.soon import soon
+        line = self.subject_combo.lineEdit()
+        soon(lambda: (line.selectAll(), line.setFocus()), line)
 
     def _finish_subject_edit(self):
         """Commit the inline subject name edit."""
@@ -1546,7 +1550,8 @@ class ChapterPlannerWidget(QWidget):
             def _restore_focus():
                 title_edit.setFocus()
                 title_edit.selectAll()
-            QTimer.singleShot(0, _restore_focus)
+            from src.ui.soon import soon
+            soon(_restore_focus, title_edit)
 
     def _get_notes_data(self) -> list:
         """Return the current notes data, saving any in-progress edits."""
@@ -1706,7 +1711,8 @@ class ChapterPlannerWidget(QWidget):
         })
 
         if focus_title:
-            QTimer.singleShot(0, lambda: (title_edit.setFocus(), title_edit.selectAll()))
+            from src.ui.soon import soon
+            soon(lambda: (title_edit.setFocus(), title_edit.selectAll()), title_edit)
 
     def _get_subplot_data(self) -> list:
         """Return the current subplot data, saving any in-progress edits."""
@@ -2149,6 +2155,7 @@ class ChapterPlannerWidget(QWidget):
             )
 
         self._update_arc_widget()
+        getattr(self, "note_again", lambda: None)()       # E.9: the note, while there is no plan
 
     def _parse_outline_to_events(self, outline: str):
         """Parse a legacy text outline into events."""
@@ -3171,40 +3178,7 @@ RULES:
             if self._ai_history else [])
         context['planner_recent_turns'] = recent_turns
 
-        prompt = f"""USER QUESTION:
-{message}
-
-INSTRUCTIONS:
-You are the chapter-planner sub-agent. Help the user shape this chapter using the project context above (plot map, characters, worldbuilding, current outline, and any RAG-selected items relevant to the question).
-
-WHEN THE DISCUSSION CALLS FOR NEW BEATS:
-You may propose new story beats (the events shown on the chapter arc) by emitting one or more inline blocks the user reviews with Add / Skip cards. Use this exact tag and JSON shape:
-
-  <suggest_event>{{"text":"short beat name","description":"one or two sentences on what happens","stage":"exposition|rising|climax|falling|resolution","arc_position":<int 0-100>,"why":"why this beat belongs in the chapter"}}</suggest_event>
-
-Rules for suggestions:
-- Only suggest when the discussion genuinely calls for it (e.g. user asks "what should happen first?", "add a beat where Marcus confronts Lena", "what's missing from this chapter?"). Don't pad answers with suggestions.
-- For a series of beats (3-6 events covering opening → close), emit one <suggest_event> per beat in order. Cap at 6 per reply.
-- ``arc_position`` should be 0 (chapter open) → 100 (chapter end), spread sensibly across the suggested beats.
-- ``stage`` should match where the beat falls in the chapter's arc. For a single new beat slotted into an existing chapter, pick the stage that fits its position relative to the events already in the outline.
-- Use character names from the CHARACTERS context — don't invent characters.
-- The block goes inline in your reply; the rest of your reply stays normal prose so the user can read your reasoning before clicking Add.
-
-WHEN THE DISCUSSION CALLS FOR THEMES:
-You may also propose chapter-level themes the writing AI will use to anchor its prose (the writer + research agents pull these into the brief under THEMES TO LAND). Use this exact tag and JSON shape:
-
-  <suggest_theme>{{"title":"short theme label","description":"what the theme is about (1-2 sentences)","statement":"the argument the chapter makes (one sentence — e.g. 'loyalty has a cost when the cost is named')","motifs":["recurring image","phrase","object"]}}</suggest_theme>
-
-Rules for theme suggestions:
-- Suggest themes when the user asks "what is this chapter about underneath?", "what should this chapter say?", "give me themes to land", "what theme connects these beats?", or when reviewing the chapter outline reveals a thematic thread that's not yet named.
-- ``title`` is a short label (2-5 words) that becomes the entry in the chapter's themes field.
-- ``statement`` is the chapter's argument — what point the events make. Specific over generic ("Inheritance survives refusal" beats "Family is hard").
-- ``motifs`` (optional) are the recurring images/phrases/objects that signal the theme on the page.
-- Themes should grow out of the events / characters / tensions actually in scope for this chapter. Don't invent themes the chapter has no chance to land.
-- Cap at 3 theme suggestions per reply (themes earn their space; don't dilute by stacking five).
-- Same inline placement as event blocks — the rest of your reply explains your reasoning.
-
-Respond conversationally otherwise — quotes from the project, references to specific characters or plot events by name, and concrete actionable advice the user can adopt or refine."""
+        from src.ai import chat_kind; prompt = chat_kind.planner_prompt(message)   # S.16: its instructions from the prompt bank, moved to chat_kind word for word
 
         self._set_processing(True)
 

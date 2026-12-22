@@ -372,11 +372,13 @@ class SceneEditorDialog(QDialog):
         actions_box = QGroupBox(
             "Actions (per-shot beats inside this scene)")
         actions_layout = QVBoxLayout(actions_box)
-        actions_layout.addWidget(QLabel(
+        self._actions_about = QLabel(
             "Break the scene into discrete actions. Each action "
             "becomes one shot inside the video, or one image in the "
             "slide deck. Each action can link to characters and "
-            "locations the writer wants the backend to honor."))
+            "locations the writer wants the backend to honor.")
+        self._actions_about.setWordWrap(True)
+        actions_layout.addWidget(self._actions_about)
         self._actions_list = QListWidget()
         self._actions_list.itemDoubleClicked.connect(
             self._on_edit_action)
@@ -1010,9 +1012,8 @@ class SceneEditorDialog(QDialog):
         # noisy way to acknowledge.
         prev = self._copy_prompt_btn.text()
         self._copy_prompt_btn.setText("✓ Copied to clipboard")
-        from PyQt6.QtCore import QTimer
-        QTimer.singleShot(
-            1500, lambda: self._copy_prompt_btn.setText(prev))
+        from src.ui.soon import soon
+        soon(lambda: self._copy_prompt_btn.setText(prev), self._copy_prompt_btn, ms=1500)
 
     def _refresh_clip_list(self) -> None:
         self._clips_list.clear()
@@ -1549,6 +1550,10 @@ class SceneEditorDialog(QDialog):
             chapter_text=chapter_text,
             project=self._project,
             llm=llm)
+        from src.video_studio import studio_requests
+        said = studio_requests.tell()          # S.9: what a small model was not given
+        if said:
+            self._actions_about.setText(said)
         if not actions:
             QMessageBox.warning(
                 self, "AI extraction returned nothing",

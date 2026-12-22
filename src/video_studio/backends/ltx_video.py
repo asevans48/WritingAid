@@ -16,12 +16,11 @@ end-to-end today.
 
 from __future__ import annotations
 
-import importlib
 import shutil
 import sys
 from typing import List
 
-from . import _hf_token
+from . import _hf_token, installed
 from .base import (
     GenerationRequest, GenerationResult, InstallStep,
     MemoryRequirements, VideoBackend,
@@ -45,26 +44,18 @@ class LtxVideoBackend(VideoBackend):
 
     # ---- install detection ----
     def _has_diffusers(self) -> bool:
-        try:
-            importlib.import_module("diffusers")
-            return True
-        except Exception:
-            return False
+        return installed.has_diffusers()
 
     def _has_torch_with_gpu(self) -> bool:
-        try:
-            import torch  # noqa: F401
-            return torch.cuda.is_available() or (
-                hasattr(torch.backends, "mps")
-                and torch.backends.mps.is_available())
-        except Exception:
-            return False
+        return installed.has_torch_with_gpu()
 
     def is_installed(self) -> bool:
         # MPS works for LTX so we accept it (unlike heavier models
         # where we'd insist on CUDA). The studio's resource manager
         # still checks VRAM headroom at generate time.
-        return self._has_diffusers() and self._has_torch_with_gpu()
+        return installed.kept(
+            self.name,
+            lambda: self._has_diffusers() and self._has_torch_with_gpu())
 
     def install_instructions(self) -> str:
         lines = ["LTX-Video install:", ""]

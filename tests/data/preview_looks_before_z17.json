@@ -1,0 +1,761 @@
+{
+ "_about": "Z.17: each sample's parts (kind_samples.build, HOME a scratch folder) in each look of the five kinds other than Academic writing, as preview_pages made them before Z.17 added Paper: the HTML's sha256, the anchors, the paper and the header. Written 21 Dec 2026 by a scratch script with the code as it stood. 21 Dec, the test round: the 15 Print pages are drawn here in the tests' own theme (Light): each differs from the scratch script's only in one colour (#6b7280 for #94a3b8), and with the scratch script's settings all 42 pages still give the hashes first written.",
+ "pages": {
+  "novel|manuscript|c1": {
+   "html": "0e4279b52fd779efe0a1b24db4bc197db543c8a4ff056c751a3505e236d5d57e",
+   "anchors": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72.0,
+    36,
+    false
+   ],
+   "header": "Night Shift / "
+  },
+  "novel|manuscript|c2": {
+   "html": "043c4343480de610d9bf0d7202cb62eee5c1e9d99c8440914bbb276f3976a986",
+   "anchors": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72.0,
+    36,
+    false
+   ],
+   "header": "Night Shift / "
+  },
+  "novel|manuscript|c3": {
+   "html": "cb545bb346f008ff80c080955e029a644cfa517157597703535e52be226c2ae6",
+   "anchors": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72.0,
+    36,
+    false
+   ],
+   "header": "Night Shift / "
+  },
+  "novel|ebook|c1": {
+   "html": "34df89a0991d406a7eee539c727aa19831fe5c2c1d5c72e7999aefd59672afa8",
+   "anchors": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "paper": null,
+   "header": null
+  },
+  "novel|ebook|c2": {
+   "html": "0c75cb6f1a681059d40fd2e49531c4d3e42801597a8bdaf101538dd87f672992",
+   "anchors": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "paper": null,
+   "header": null
+  },
+  "novel|ebook|c3": {
+   "html": "d557aefb94455718b17c104337a234ddf5b938733ab1f19f4f3f661d06404bce",
+   "anchors": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "paper": null,
+   "header": null
+  },
+  "novel|print|c1": {
+   "html": "e74d03526e807a0799f95eaccccb1af8b0a87bcb3cce1e2a771c0f9758eb6a43",
+   "anchors": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "novel|print|c2": {
+   "html": "cafb00d55d0c38e92945fc136d127e71914137060a0b3df02f6cd823adc29541",
+   "anchors": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "novel|print|c3": {
+   "html": "b6cc314dac8b6c21f6f9affe565614646102bf8bd527c64bd0b3c1473e4e0e4e",
+   "anchors": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "video_series|script|c1": {
+   "html": "8895125da0ebf2dbf2f9b02b02c14a080d3af921189131d8d0f47c1651824741",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72,
+    0,
+    false
+   ],
+   "header": null
+  },
+  "video_series|script|c2": {
+   "html": "ba6eddebae872933a36b176b5f0b8ad20092554b729506fac1f3708e0e6309e0",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72,
+    0,
+    false
+   ],
+   "header": null
+  },
+  "video_series|script|c3": {
+   "html": "6974483341929ae59a700ccc7051df58bb567eecc97fbf6a254f8437c1d08e8b",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72,
+    0,
+    false
+   ],
+   "header": null
+  },
+  "video_series|columns|c1": {
+   "html": "052c6fccadf251a90b9fec99c867153efcff8e89181dff4bf22073bb2b385123",
+   "anchors": [
+    6,
+    8,
+    11,
+    11,
+    14,
+    16,
+    19,
+    22,
+    22,
+    22
+   ],
+   "paper": null,
+   "header": null
+  },
+  "video_series|columns|c2": {
+   "html": "c79257b2bb7bb25004e3ba11e8a711447b8bbdedf99186f75cebb9ac94c7d53d",
+   "anchors": [
+    6,
+    8,
+    11,
+    11,
+    14,
+    16,
+    19,
+    22,
+    22,
+    22
+   ],
+   "paper": null,
+   "header": null
+  },
+  "video_series|columns|c3": {
+   "html": "2eaa2d7a3a8f27141a70acdf7b4c5474848c48212af74e2e211d33f911214281",
+   "anchors": [
+    6,
+    8,
+    11,
+    11,
+    14,
+    16,
+    19,
+    22,
+    22,
+    22
+   ],
+   "paper": null,
+   "header": null
+  },
+  "video_series|prompter|c1": {
+   "html": "d25c4e40b5b3624493eea5260ee6b67305868793414efdfb9ff0b0dbedd59aa2",
+   "anchors": [
+    0,
+    1,
+    1,
+    5,
+    5,
+    9,
+    13,
+    13,
+    18,
+    18
+   ],
+   "paper": null,
+   "header": null
+  },
+  "video_series|prompter|c2": {
+   "html": "d25c4e40b5b3624493eea5260ee6b67305868793414efdfb9ff0b0dbedd59aa2",
+   "anchors": [
+    0,
+    1,
+    1,
+    5,
+    5,
+    9,
+    13,
+    13,
+    18,
+    18
+   ],
+   "paper": null,
+   "header": null
+  },
+  "video_series|prompter|c3": {
+   "html": "d25c4e40b5b3624493eea5260ee6b67305868793414efdfb9ff0b0dbedd59aa2",
+   "anchors": [
+    0,
+    1,
+    1,
+    5,
+    5,
+    9,
+    13,
+    13,
+    18,
+    18
+   ],
+   "paper": null,
+   "header": null
+  },
+  "video_series|print|c1": {
+   "html": "49e492c85200ff8410a565436dcdc394d87f175412af6cbe49039feddf2833c2",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "video_series|print|c2": {
+   "html": "8476a57d24e7cdc6516dcff59da64f1a66bd513d59ae7a5fb370dbd079b661e4",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "video_series|print|c3": {
+   "html": "d8037771b8c3e547917296db3d432efafb6a294525748d82464717c1b881d0d0",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "podcast|transcript|c1": {
+   "html": "e0b737fdebe0fbd8fd071d455c2c391f6f09a310af1ecefbffba8e3ac3d8f0ae",
+   "anchors": [
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72,
+    0,
+    false
+   ],
+   "header": null
+  },
+  "podcast|transcript|c2": {
+   "html": "fcaa99bc3006fdaf0f7900a8cee61c8b35b1d62352dcd459e8ee5aa4577a1010",
+   "anchors": [
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72,
+    0,
+    false
+   ],
+   "header": null
+  },
+  "podcast|transcript|c3": {
+   "html": "7a22a5e755b68f2d079499a1a52ee1b90ea2bf355708535b11a53f91ccc4506e",
+   "anchors": [
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    72,
+    0,
+    false
+   ],
+   "header": null
+  },
+  "podcast|prompter|c1": {
+   "html": "d25c4e40b5b3624493eea5260ee6b67305868793414efdfb9ff0b0dbedd59aa2",
+   "anchors": [
+    0,
+    1,
+    1,
+    5,
+    5,
+    9,
+    13,
+    13,
+    18,
+    18
+   ],
+   "paper": null,
+   "header": null
+  },
+  "podcast|prompter|c2": {
+   "html": "d25c4e40b5b3624493eea5260ee6b67305868793414efdfb9ff0b0dbedd59aa2",
+   "anchors": [
+    0,
+    1,
+    1,
+    5,
+    5,
+    9,
+    13,
+    13,
+    18,
+    18
+   ],
+   "paper": null,
+   "header": null
+  },
+  "podcast|prompter|c3": {
+   "html": "d25c4e40b5b3624493eea5260ee6b67305868793414efdfb9ff0b0dbedd59aa2",
+   "anchors": [
+    0,
+    1,
+    1,
+    5,
+    5,
+    9,
+    13,
+    13,
+    18,
+    18
+   ],
+   "paper": null,
+   "header": null
+  },
+  "podcast|print|c1": {
+   "html": "49e492c85200ff8410a565436dcdc394d87f175412af6cbe49039feddf2833c2",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "podcast|print|c2": {
+   "html": "8476a57d24e7cdc6516dcff59da64f1a66bd513d59ae7a5fb370dbd079b661e4",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "podcast|print|c3": {
+   "html": "d8037771b8c3e547917296db3d432efafb6a294525748d82464717c1b881d0d0",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "editorial_series|article|c1": {
+   "html": "c9ee2beabc4fe04c06b46f87ab4dd7a8cd7d3b443ad0adde05018e5d92578ab4",
+   "anchors": [
+    3,
+    4,
+    6,
+    7,
+    8,
+    8
+   ],
+   "paper": null,
+   "header": null
+  },
+  "editorial_series|article|c2": {
+   "html": "76ce98ab9263bf1c6d0009fd14cf94b9346dba247d22d4a4f616e91373188a1c",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "paper": null,
+   "header": null
+  },
+  "editorial_series|article|c3": {
+   "html": "16a225c33bca37391314fc63ae64021a9dd66f127a8d65413158397a9a5a8c91",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "paper": null,
+   "header": null
+  },
+  "editorial_series|print|c1": {
+   "html": "7e6692d0daa119ec66e160e7c547b9cf2c73149d3815c3b8da6d3fc9b7a0e4fc",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "editorial_series|print|c2": {
+   "html": "d7decbe7051be0fe6f60a4c24314a7c5dc4022118021c08d11ea0e65d13655e4",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "editorial_series|print|c3": {
+   "html": "3499d09be00626ff94836d7d2530b16272c9b04cc2e6cb924beb83ee1ccfd1b6",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "journalism|article|c1": {
+   "html": "c9ee2beabc4fe04c06b46f87ab4dd7a8cd7d3b443ad0adde05018e5d92578ab4",
+   "anchors": [
+    3,
+    4,
+    6,
+    7,
+    8,
+    8
+   ],
+   "paper": null,
+   "header": null
+  },
+  "journalism|article|c2": {
+   "html": "76ce98ab9263bf1c6d0009fd14cf94b9346dba247d22d4a4f616e91373188a1c",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "paper": null,
+   "header": null
+  },
+  "journalism|article|c3": {
+   "html": "16a225c33bca37391314fc63ae64021a9dd66f127a8d65413158397a9a5a8c91",
+   "anchors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "paper": null,
+   "header": null
+  },
+  "journalism|print|c1": {
+   "html": "7e6692d0daa119ec66e160e7c547b9cf2c73149d3815c3b8da6d3fc9b7a0e4fc",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "journalism|print|c2": {
+   "html": "d7decbe7051be0fe6f60a4c24314a7c5dc4022118021c08d11ea0e65d13655e4",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  },
+  "journalism|print|c3": {
+   "html": "3499d09be00626ff94836d7d2530b16272c9b04cc2e6cb924beb83ee1ccfd1b6",
+   "anchors": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paper": [
+    612.0,
+    792.0,
+    113.38582677165356,
+    0,
+    true
+   ],
+   "header": null
+  }
+ }
+}

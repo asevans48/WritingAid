@@ -282,7 +282,8 @@ class Groups:
             inner.setCurrentWidget(last.slot)
         bar = inner.tabBar()
         bar.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        bar.customContextMenuRequested.connect(lambda pos, i=inner: self._inner_menu(i, pos))
+        from src.ui.kept import kept
+        bar.customContextMenuRequested.connect(kept(inner, lambda pos: self._inner_menu(inner, pos)))
         group = Unit(self, key, label, inner, inner=inner)
         inner.currentChanged.connect(lambda index, g=group: self._inner_changed(g, index))
         for unit in units:
@@ -520,6 +521,7 @@ def _chat_follows(main_window: Any) -> None:
         chat_side.place(main_window)
     except Exception as e:
         print(f"[screen groups] chat: {e}")
+    from src.ui import screen_rows; screen_rows.refresh(main_window)   # E.2b: "in its own window"
 
 
 def install(main_window: Any) -> Optional[Groups]:

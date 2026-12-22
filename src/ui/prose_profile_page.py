@@ -23,16 +23,16 @@ used. No word of the old screen is changed; nothing is removed.
 from __future__ import annotations
 
 import html
-import threading
 from typing import Any, Callable, Dict, List, Optional
 
-from PyQt6.QtCore import QObject, Qt, QTimer
+from PyQt6.QtCore import QObject, Qt
 from PyQt6.QtWidgets import (
     QBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSizePolicy, QVBoxLayout, QWidget,
 )
 
 from src.data import prose_extras as px
 from src.ui import theme
+from src.ui.soon import soon
 
 CHIPS: Dict[str, List[str]] = {          # the writer may edit these (question N.14 (d))
     "tone": ["foreboding", "melancholic", "tense", "wry", "warm", "hopeful", "eerie", "playful"],
@@ -190,6 +190,9 @@ class RulesBox(QWidget):
         self._changed()
 
 
+BOOK_AFTER_MS = 50      # the page is drawn first, then the whole book is measured (SP.10)
+
+
 # ── The page ─────────────────────────────────────────────────────────────
 
 class Page(QObject):
@@ -200,7 +203,9 @@ class Page(QObject):
         self.w = widget
         self.snapshot = None
         self.book_rows: Dict[str, str] = {}
-        self._book_job: Optional[dict] = None
+        self._book_job: Any = None             # the task measuring the book, while it runs
+        self._book_soon = False                # it will be started in a moment
+        self._book_of: Any = None              # the project ``book_rows`` and the task are of
 
     # figures ─────────────────────────────────────────────────────────
     def refresh_tiles(self) -> None:
@@ -251,35 +256,39 @@ class Page(QObject):
         self._notes(chapter_text)
         self._start_book()
 
-    def _notes(self, chapter_text: str) -> None:
+    def _notes(self, chapter_text: str, chapter_id: Any = None, head: str = "") -> None:
+        """``chapter_id``: the part the text is of, when it is not the one
+        open in Write (PC.2); ``head``: a line above the notes."""
         bits = []
         pp = self.w.get_data()
         for rule, n in px.broken(pp, chapter_text):
             bits.append(f"<li><b style='color:{_c('error-words')}'>Do not write</b> “"
                         f"{html.escape(rule)}”: in this chapter {n} time{'s' if n != 1 else ''}"
                         f" (Find it with Ctrl+F in Write).</li>")
-        bits += self._scorecard_lines()
-        QTimer.singleShot(0, lambda: self._refit(self.notes))
+        bits += self._scorecard_lines(chapter_id)
+        soon(lambda: self._refit(self.notes), self.notes)
         if bits:
-            self.notes.setText(_s("<ul style='margin-left:-14px'>" + "".join(bits[:8]) + "</ul>"))
+            self.notes.setText(head + _s("<ul style='margin-left:-14px'>" + "".join(bits[:8])
+                                         + "</ul>"))
         else:
-            self.notes.setText(_s(f"<span style='color:{_c('text-soft')}'>Nothing to note: no "
-                                  "do-not-write word in this chapter, and no open issue from "
-                                  "the last readiness check.</span>"))
+            self.notes.setText(head + _s(f"<span style='color:{_c('text-soft')}'>Nothing to "
+                                         "note: no do-not-write word in this chapter, and no "
+                                         "open issue from the last readiness check.</span>"))
 
-    def _scorecard_lines(self) -> List[str]:
-        """The open chapter's problems and needs-work cells from the
-        scorecard's last check (no new check runs here)."""
+    def _scorecard_lines(self, chapter_id: Any = None) -> List[str]:
+        """The open chapter's (or ``chapter_id``'s, PC.2) problems and
+        needs-work cells from the scorecard's last check (no new check runs
+        here)."""
         try:
             mw = self.w.window()
             sc = getattr(getattr(mw, "grader_widget", None), "scorecard", None)
             me = getattr(mw, "manuscript_editor", None)
             ce = getattr(me, "current_chapter_editor", None)
             report = getattr(sc, "report", None)
-            if sc is None or report is None or ce is None:
+            if sc is None or report is None or (ce is None and chapter_id is None):
                 return []
             from src.ai import readiness as rd
-            cid = getattr(ce.chapter, "id", None)
+            cid = chapter_id or getattr(ce.chapter, "id", None)
             g = rd.grid(report)
             out = []
             for ch, cells in g.rows:
@@ -299,8 +308,10 @@ class Page(QObject):
 
     # against your voice ──────────────────────────────────────────────
     def _start_book(self) -> None:
-        """Measure the whole manuscript the same way, off the screen's
-        thread; shown beside the chapter."""
+        """Measure the whole manuscript the same way, in the background
+        (``background.py``, SP.10) once the page is drawn; shown beside the
+        chapter. It lands only while the project it is of is the one open, and
+        the page is there."""
         snap = self.snapshot
         if snap is None:
             self.voice_card_body.setText(_s(
@@ -309,40 +320,34 @@ class Page(QObject):
             return
         mw = self.w.window()
         project = getattr(mw, "current_project", None)
-        if project is None or self._book_job is not None:
+        if project is not self._book_of:               # another project's figures are not these
+            if self._book_job is not None:
+                self._book_job.stop()
+            self._book_job, self._book_of, self.book_rows = None, project, {}
+            from src.ai import prose_scope; prose_scope.forget()   # PC.1: the old one's figures
+        if project is None or self._book_busy():
             self._show_voice()
             return
-        try:
-            ms = project.get_main_manuscript() if hasattr(project, "get_main_manuscript") \
-                else project.manuscript
-            text = "\n\n".join((c.content or "") for c in ms.chapters)[:400_000]
-        except Exception:
-            text = ""
-        if not text.strip():
-            self._show_voice()
-            return
-        job: dict = {}
-        self._book_job = job
+        if not self._book_soon:
+            self._book_soon = True
+            soon(self._measure_book, self, self.w, ms=BOOK_AFTER_MS)
 
-        def work():
-            try:
-                from src.ai import prose_snapshot
-                job["snap"] = prose_snapshot.measure(project, text, "the whole manuscript", None)
-            except Exception as e:
-                job["error"] = str(e)
-        threading.Thread(target=work, daemon=True).start()
-        timer = QTimer(self)
+    def _measure_book(self) -> None:
+        """PC.1: the open subproject as a whole, every part counted (loaded
+        from disk when not open; no cut), part by part (``prose_scope``)."""
+        self._book_soon = False
+        project = getattr(self.w.window(), "current_project", None)
+        if project is None or project is not self._book_of or self._book_busy():
+            return                                     # closed, or another was opened
+        from src.ui import prose_levels
+        self._book_job = prose_levels.whole_beside(self, project)
 
-        def check():
-            if "snap" not in job and "error" not in job:
-                return
-            timer.stop()
-            self._book_job = None
-            book = job.get("snap")
-            self.book_rows = {r.label: r.value for r in (getattr(book, "rows", None) or [])}
-            self._show_voice()
-        timer.timeout.connect(check)
-        timer.start(200)
+    def _book_busy(self) -> bool:
+        """The whole is being measured (a run another one stopped is not)."""
+        job = self._book_job
+        if job is not None and getattr(job, "stopping", False):
+            self._book_job = job = None
+        return job is not None
 
     @staticmethod
     def _refit(label: Any) -> None:
@@ -357,6 +362,8 @@ class Page(QObject):
         if snap is None or not snap.rows:
             return
         rows = []
+        from src.ui import prose_levels
+        head = prose_levels.whole_heading(self._book_of)         # PC.1
         for r in snap.rows:
             whole = self.book_rows.get(r.label, "…")
             rows.append(f"<tr><td style='padding:3px 10px 3px 0; color:{_c('text-soft')}'>"
@@ -366,7 +373,7 @@ class Page(QObject):
         self.voice_card_body.setText(_s(
             f"<table><tr><td></td><td style='padding:0 10px; color:{_c('text-soft')}'>"
             f"This chapter</td><td style='padding:0 0 0 10px; color:{_c('text-soft')}'>"
-            "Your whole manuscript</td></tr>" + "".join(rows) + "</table>"
+            f"{html.escape(head)}</td></tr>" + "".join(rows) + "</table>"
             f"<p style='color:{_c('text-soft')}'>Your own voice is the book you have written: "
             "a chapter far from it is worth a look. A named author is compared only from their "
             "text in Dataset Curation's library (not yet offered here).</p>"))
@@ -423,6 +430,7 @@ def build(widget: Any, header: Any, description: Any) -> Optional[Page]:
 
         # Project and scope: the four rows, moved as they are.
         scope = _card("Project and scope")
+        page.scope_card, page.tiles = scope, tiles        # PC.2: Measuring ▾ and the breadcrumb
         for name in ("kind_row", "checks_row", "length_row", "voice_row"):
             r = getattr(widget, name, None)
             if r is not None:
@@ -512,6 +520,7 @@ def build(widget: Any, header: Any, description: Any) -> Optional[Page]:
         layout.insertWidget(max(0, i), tiles)
         layout.insertLayout(max(0, i) + 1, cols)
         _columns(widget, cols, [58, 42])
+        from src.ui import prose_levels; prose_levels.install(widget, page)   # PC.2: Measuring ▾
         page.refresh_tiles()
         return page
     except Exception as e:                       # the screen stays as it was built

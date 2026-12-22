@@ -253,7 +253,7 @@ def end(rec: Optional[Recording], text: str, *, llm: Any = None, temperature: fl
         verdict = verify.verify(rec.task, text or "", project=rec.project, finish=finish,
                                 private=private, **check_context)
         values = gauges.values()
-        ran = choice is not None and getattr(choice, "mode", "today") in ("shadow", "on")
+        ran = choice is not None and getattr(choice, "mode", "today") in ("shadow", "on", "another")
         line = {
             "episode": rec.episode, "generation": rec.generation, "step": 0,
             "engine": engine, "model": model, "task": rec.task, "family": "prose",

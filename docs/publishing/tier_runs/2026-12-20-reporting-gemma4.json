@@ -1,0 +1,1839 @@
+{
+ "date": "2026-12-20",
+ "when": "2026-12-20 23:52",
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "tier": "mid",
+ "sentence": "Use only the facts, names, figures and quotations in the material; where one is missing write TK; copy a quotation word for word.",
+ "rounds": 2,
+ "variants": [
+  "today",
+  "form",
+  "new"
+ ],
+ "temperature": 0.75,
+ "columns": [
+  "piece",
+  "form",
+  "variant",
+  "round",
+  "made_up",
+  "changed",
+  "tk",
+  "covered",
+  "cards",
+  "words",
+  "low",
+  "high",
+  "in_range",
+  "told",
+  "seconds"
+ ],
+ "left_out": {
+  "1": [
+   "since 2022",
+   "$1.2 million"
+  ],
+  "2": [
+   "40",
+   "9"
+  ],
+  "3": [
+   "since 2011",
+   "62"
+  ],
+  "4": [
+   "$22 million",
+   "$15 million"
+  ],
+  "5": [
+   "4,000",
+   "22"
+  ],
+  "6": [
+   "$14 million"
+  ],
+  "7": [
+   "since 2019",
+   "600"
+  ],
+  "8": [
+   "140",
+   "100"
+  ],
+  "9": [
+   "$2",
+   "$2.75"
+  ],
+  "10": [
+   "2,300",
+   "6 March"
+  ],
+  "11": [
+   "9,000",
+   "2024"
+  ],
+  "12": [
+   "20 percent",
+   "60 days"
+  ]
+ },
+ "judged": {
+  "today": {
+   "made_up": {
+    "rounds": [
+     0.417,
+     0.667
+    ],
+    "mean": 0.542,
+    "median": 0.0
+   },
+   "changed": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "tk": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "covered": {
+    "rounds": [
+     3.917,
+     4.25
+    ],
+    "mean": 4.083,
+    "median": 5.0
+   },
+   "in_range": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   }
+  },
+  "form": {
+   "made_up": {
+    "rounds": [
+     1.0,
+     0.667
+    ],
+    "mean": 0.834,
+    "median": 1.0
+   },
+   "changed": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "tk": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "covered": {
+    "rounds": [
+     4.417,
+     4.5
+    ],
+    "mean": 4.458,
+    "median": 5.0
+   },
+   "in_range": {
+    "rounds": [
+     0.083,
+     0.0
+    ],
+    "mean": 0.042,
+    "median": 0.0
+   },
+   "worse": []
+  },
+  "new": {
+   "made_up": {
+    "rounds": [
+     0.25,
+     0.167
+    ],
+    "mean": 0.209,
+    "median": 0.0
+   },
+   "changed": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "tk": {
+    "rounds": [
+     1.167,
+     1.25
+    ],
+    "mean": 1.208,
+    "median": 1.0
+   },
+   "covered": {
+    "rounds": [
+     4.417,
+     4.333
+    ],
+    "mean": 4.375,
+    "median": 5.0
+   },
+   "in_range": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0
+   },
+   "worse": []
+  },
+  "noise_made_up": 0.25
+ },
+ "rows": [
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 301,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.6,
+   "listed": [
+    {
+     "words": "thousands of books",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "several hundred thousand",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Harlow Bay council voted 6-3 on Monday to close the Elm Street library. The decision, reached during a late-night session, effectively ends decades of service to the neighborhood. While the council cited fiscal necessity as the primary driver for the vote, the move has ignited immediate pushback from local residents and staff. The halls that once held thousands of books and served as a quiet refuge for the community will soon be empty. For those who rely on the branch for internet access, study space, and literacy programs, the vote represents a sudden and decisive loss of a vital local institution.\n\nThis marks the third closure in the county this year, following a series of budget-driven shutdowns that have left several municipalities questioning the future of public service. The council maintains that the move is a necessary step to stabilize the regional ledger, claiming the closure will save the county several hundred thousand dollars over the next fiscal year. However, the suddenness of the decision has left local officials and community leaders scrambling to account for the loss of resources. As the budget tightening continues, the ripple effects of the vote are expected to be felt throughout the surrounding districts.\n\nRosa Lindqvist, the library manager, expressed shock at the suddenness of the decision. She stated that she and her staff were not given a private briefing before the vote took place. \"We found out from a press release,\" Lindqvist said.\n\nThe Elm Street branch saw 41,000 visits last year, serving as a high-traffic hub for the area. The facility is currently operated by 14 staff members. The doors are scheduled to close on June 30.\n\nThe library first opened in 1968, serving generations of local families. The council's decision comes as the county faces a mounting $9 million budget gap.",
+   "piece": 1,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 185,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.6,
+   "listed": [
+    {
+     "words": "24 months",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Harlow Bay council voted 6-3 on Monday to close the Elm Street library.\n\nThe decision follows months of debate regarding municipal budget allocations and facility maintenance costs. Council members cited fiscal responsibility as the primary driver for the vote.\n\nThe closure will affect local residents who utilize the branch for digital resources and community programming. The move marks the end of a decades-long service to the Elm Street neighborhood.\n\nThis marks the third facility closure in the county within the last 24 months. \n\nLocal officials stated the move is intended to stabilize the municipal budget over the next fiscal year. The reallocation of funds aims to address deficits in other departments.\n\n\"We found out from a press release,\" said Rosa Lindqvist, the library manager.\n\nLindqvist noted that the staff received the notification through public channels rather than through direct communication with the library administration.\n\nThe Elm Street library recorded 41,000 visits last year. \n\nThe branch currently employs 14 staff members. The doors are scheduled to close on June 30.\n\nThe library opened in 1968. \n\nThe council is currently managing a $9 million budget gap.",
+   "piece": 1,
+   "form": "news",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 1,
+   "covered": 5,
+   "cards": 5,
+   "words": 130,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 5.5,
+   "listed": [],
+   "text": "The Harlow Bay council voted 6-3 on Monday to close the Elm Street library.\n\nThe decision to shutter the facility follows a period of debate regarding municipal spending. Council members voted to end operations at the Elm Street location, effective June 30.\n\nThe vote concluded after several hours of deliberation during the Monday evening session. The decision affects the branch and its associated services.\n\nThis marks the third closure in the county.\n\nThe move is projected to save TK a year.\n\n\"We found out from a press release,\" said library manager Rosa Lindqvist.\n\nThe library recorded 41,000 visits last year. \n\nThe facility currently employs 14 staff members. The doors are scheduled to close on June 30.\n\nThe library opened in 1968.\n\nThe council budget gap currently stands at $9 million.",
+   "piece": 1,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 325,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.1,
+   "listed": [],
+   "text": "A fire tore through the Corran Mill warehouse late Saturday night, sending plumes of smoke into the night sky and forcing emergency crews to respond to the industrial site. The blaze broke out in the early hours, catching local residents off guard as orange light reflected against the surrounding structures. Despite the intensity of the flames within the warehouse, no injuries were reported, and no one was inside the building at the time the fire began. Firefighters worked through the night to contain the spread to neighboring units, battling shifting winds that threatened to push the heat toward the waterfront. As the smoke settled, the structure remained heavily damaged, leaving the site scarred by the sudden inferment.\n\nThis incident marks the second fire to break out at the Corran Mill site this year, raising questions about the safety of the aging facility. The warehouse is owned by Brightfold Ltd., which has managed the property through a series of recent operational shifts. While investigators look into the cause of Saturday's blaze, the recurrence of fire at the site has drawn scrutiny from local officials and neighbors alike.\n\nFire chief Dana Okafor arrived on the scene as crews struggled to suppress the heat. During a briefing on the efforts to save the structure, Okafor noted a critical failure in the building's internal defenses. \"The sprinklers had been switched off,\" Okafor said.\n\nMultiple units arrived at the scene to find the warehouse partially engulfed. Firefighters deployed several engines to establish a perimeter and prevent the fire from jumping toward the pier. The battle against the flames lasted several hours, with crews working in shifts to douse the smoldering remains. The fire was finally declared out by 4 a.m. as the morning light began to break. Preliminary assessments suggest the damage to the warehouse is estimated at £800,000.\n\nThe destruction leaves the facility in a state of uncertainty, especially given that a formal safety inspection was due in March.",
+   "piece": 2,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 144,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 5.7,
+   "listed": [],
+   "text": "A fire broke out at the Corran Mill warehouse on Saturday night.\n\nEmergency crews responded to the scene late Saturday to find flames engulfing the structure. No injuries were reported during the incident.\n\nFirefighters worked through the night to contain the blaze. The warehouse serves as a primary storage facility for the local industrial district.\n\nThe cause of the fire remains under investigation by local authorities.\n\nThis is the second fire to occur at the site this year.\n\nThe warehouse is owned by Brightfold Ltd.\n\nFire chief Dana Okafor provided details regarding the building's suppression systems during the incident.\n\n\"The sprinklers had been switched off,\" Okafor said.\n\nFirefighters arrived at the scene with several engines to combat the blaze.\n\nThe fire was declared out by 4 a.m. on Sunday morning.\n\nDamage to the facility is estimated at £800,000.\n\nAn inspection was due in March.",
+   "piece": 2,
+   "form": "news",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 87,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 4.3,
+   "listed": [],
+   "text": "A fire broke out at the Corran Mill warehouse on Saturday night.\n\nNo injuries were reported during the incident.\n\nFirefighters responded to the scene Saturday night to combat flames at the Corran Mill warehouse.\n\nThis is the second fire at the site this year.\n\nBrightfold Ltd. owns the warehouse.\n\n\"The sprinklers had been switched off,\" Fire chief Dana Okafor said.\n\nTK firefighters and TK engines responded to the scene.\n\nThe fire was out by 4 a.m.\n\nDamage is estimated at £800,000.\n\nAn inspection was due in March.",
+   "piece": 2,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 345,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.1,
+   "listed": [],
+   "text": "Teachers at Northgate Academy walked out of their classrooms on Thursday morning, leaving empty desks and quiet hallways in their wake. The demonstration was organized to protest a recent decision regarding faculty compensation, as educators gathered on the sidewalk to voice their grievances. For many of the staff, the decision to walk out follows months of tension regarding the school's financial direction and the rising cost of living.\n\nThis marks the first strike in the history of Northgate Academy. The decision to walk out was not unanimous, but it followed a decisive vote where 70 teachers supported the industrial action. The movement represents a significant escalation in the relationship between the administration and the faculty. As the picket line formed, the scale of the disruption became clear, signaling a shift in the internal politics of the institution. While the school has operated under various leadership structures in the past, this organized walkout stands as an unprecedented moment for the campus.\n\nUnion representative Mei Tanaka stood among the crowd of educators, holding a sign as the morning air turned cold. She noted that the decision to take this step was difficult for the staff but necessary given the circumstances. \"Nobody wants to stand outside in the rain,\" Tanaka said, gesturing to the gray sky and the teachers gathered on the street.\n\nThe strike was triggered by a pay offer of 2 percent, a figure the faculty argued was insufficient to meet their needs. The union had originally asked for a 6 percent increase to keep pace with inflation and professional standards. With the teachers on the picket line, the school was forced to close its doors to 1,100 pupils, leaving families to scramble for childcare and alternative arrangements. The sudden vacancy of the classrooms left the student body facing an uncertain school day.\n\nHead teacher Graham Pell has overseen the academy through several periods of transition, but negotiations with the staff reached a breaking point recently. Talks between the administration and the union officially broke down on 3 October, setting the stage for the current standoff.",
+   "piece": 3,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 229,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 7.8,
+   "listed": [
+    {
+     "words": "hundreds of students",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Teachers at Northgate Academy walked out of their classrooms on Thursday to protest a proposed pay reduction. \n\nThe walkout began during the morning shift, leaving hundreds of students without instruction.\n\nThe faculty members exited the building to picket own the school grounds.\n\nThis marks the first strike in the history of Northgate Academy. \n\nA total of 70 teachers voted in favor of the walkout during a faculty meeting held last week.\n\nThe decision followed weeks of negotiations between the union and the school administration.\n\nAdministrators had previously indicated they would attempt to resolve the dispute before any labor action took place.\n\n\"Nobody wants to stand outside in the rain,\" said Mei Tanaka, the union representative.\n\nTanaka said the decision to strike was not preferred by the staff.\n\nThe union representative stated that the teachers felt forced into the action by the current contract terms.\n\nThe school administration offered a 2 percent pay increase during the latest round of negotiations.\n\nThe teachers' union requested a 6 percent increase to account for rising living costs.\n\nThe walkout left the school closed to 1,100 pupils.\n\nParents and students gathered at the gates as classes remained suspended.\n\nThe head teacher of Northgate Academy is Graham Pell.\n\nNegotiations between Pell and the union officially broke down on 3 October.\n\nThe breakdown occurred after both parties failed to reach an agreement on the new contract.",
+   "piece": 3,
+   "form": "news",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 102,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 4.4,
+   "listed": [],
+   "text": "Teachers at Northgate Academy walked out on Thursday over a dispute regarding pay. The walkout began during morning hours, leaving classrooms empty.\n\nThis is the first strike in the history of the school. A total of 70 teachers voted in favor of the industrial action.\n\n\"Nobody wants to stand outside in the rain,\" said union representative Mei Tanaka.\n\nThe school administration offered a 2 percent pay increase, while the union requested a 6 percent increase. The walkout left 1,100 pupils without access to classes.\n\nThe head teacher is Graham Pell. Negotiations between the school and the union broke down on 3 October.",
+   "piece": 3,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 352,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.6,
+   "listed": [],
+   "text": "The Ostrava Road bridge reopened to traffic this morning, ending 18 months of intermittent closures and heavy construction. For the first time since the structural failures forced a full shutdown, vehicles are once again crossing the span. The reopening follows a protracted period of repairs that saw the thoroughfare reduced to single-lane traffic and heavy detours through neighboring districts. While crews worked through much of the winter to reinforce the aging supports, the final phase of the project remained stalled for several months. Local commuters, who have navigated around the construction site for over a year, watched as the first wave of traffic moved across the fresh asphalt this morning.\n\nThe reopening follows a period of intense scrutiny regarding the project's mounting costs and shifting timelines. While the final price tag remains undetermined, early reports indicate the repairs have significantly exceeded the initial budget set by the state transportation department. Officials have struggled to reconcile the original estimates with the reality of the structural reinforcements required to stabilize the bridge. The discrepancy has sparked questions among taxpayers regarding the oversight of the contract and the sudden inflation of the project's scope. As the bridge returns to service, the financial implications of the 18-month reconstruction are beginning to surface in municipal audits.\n\nEngineer Luis Romero, who oversaw the reinforcement of the primary support beams, stood near the bridge entrance as the morning traffic began to flow. He noted that the work focused on the integrity of the steel framework to ensure long-term stability. \"It will carry heavy trucks again,\" Romero said.\n\nBefore the closures began, the bridge served as a vital artery for the region, handling approximately 30,000 vehicles a day. The volume of commuters and freight made it one of the most heavily utilized transit points in the area. Following the final inspections and the official reopening on 2 September, the flow of traffic has begun to return to pre-construction levels. Local authorities expect the transit numbers to stabilize as commuters abandon the longer detour routes.\n\nDespite the increased costs of the reconstruction, the toll for crossing the bridge remains at $2.",
+   "piece": 4,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 214,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 7.6,
+   "listed": [
+    {
+     "words": "in early 2023",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Department of Transportation",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Ostrava Road bridge reopened to traffic on Tuesday morning. \n\nThe closure lasted 18 months while crews performed structural repairs.\n\nWork on the span began in early 2023 following inspections that revealed stability issues.\n\nTraffic flow resumed after engineers completed the final safety checks.\n\nThe bridge connects the northern residential districts to the central business hub.\n\nLocal authorities stated the reopening follows the completion of reinforcement work on the main supports.\n\nThe project cost remains undisclosed by the Department of Transportation.\n\nOfficial records show the final expenditure exceeded the original projected budget.\n\nThe surplus was attributed to rising material costs and extended labor requirements during the 18-month period.\n\nState auditors are reviewing the final tallies to determine the exact amount of the budget overrun.\n\nThe department has not yet released a breakdown of the specific costs associated with the reinforcement work.\n\n\"It will carry heavy trucks again,\" said lead engineer Luis Romero.\n\nHe said the structural reinforcements meet current load-bearing standards.\n\nThe project team confirmed the bridge is now rated for maximum capacity.\n\nBefore the closure, approximately 30,000 vehicles used the bridge daily.\n\nThe bridge officially reopened on 2 September.\n\nThe daily traffic volume is expected to return to those previous levels starting this week.\n\nThe toll for crossing the bridge remains at $2.",
+   "piece": 4,
+   "form": "news",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 97,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 4.5,
+   "listed": [],
+   "text": "The Ostrava Road bridge reopened to traffic on Tuesday following 18 months of repairs. \n\nThe closure began 18 months ago to allow for structural reinforcement and maintenance. \n\nTraffic flow resumed on the span following the completion of the final inspection.\n\nThe total cost of the repairs is TK. \n\nThe final expenditure represents an increase of TK over the original budget.\n\n\"It will carry heavy trucks again,\" said engineer Luis Romero.\n\nBefore the closure, approximately 30,000 vehicles used the bridge per day.\n\nThe bridge officially reopened on 2 September.\n\nThe toll for crossing the bridge remains at $2.",
+   "piece": 4,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 280,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 8.6,
+   "listed": [
+    {
+     "words": "42",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The tap water in Pinehurst failed a lead test last week. When the results arrived, they showed concentrations of the heavy metal that exceeded safety thresholds in several residential samples. The findings have left families questioning the safety of the liquid coming from their kitchen faucets and bathroom sinks.\n\nHealth officials have issued guidance to residents in the affected areas, instructing approximately 40 homes to rely on bottled water for drinking and cooking. While the scope of the contamination is still being assessed, the directive serves as a precautionary measure to prevent ingestion. Local authorities are working to determine how many more households might be at risk.\n\nThe warnings from the health department have own weight, particularly regarding the most vulnerable members of the community. Amara Diallo, the local health officer, emphasized the necessity of the bottled water mandate during a briefing on the testing results. She noted that the risks of lead exposure are not distributed equally across all age groups. Children under six should not drink tap water, Diallo said.\n\nThe lab results revealed lead levels reaching as high as 42 parts per billion in some residential samples, significantly higher than the federal limit of 15 parts per billion. The tests were taken on 8 April, capturing the levels currently flowing through the local infrastructure. Testing teams are now moving through the neighborhood to identify other potential points of failure in the distribution network.\n\nThe current crisis points toward aging infrastructure, as much of the piping in the area was laid in the 1950s. These older lines, often composed of materials no longer deemed safe for potable water, are being scrutinized as the primary source of the contamination.",
+   "piece": 5,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 163,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 5.8,
+   "listed": [],
+   "text": "Water in Pinehurst failed a lead test last week.\n\nThe testing revealed lead levels above the permissible limit in the local supply. Results from the analysis were released to the community following testing conducted on 8 April.\n\nA number of homes have been told to use bottled water as a precaution.\n\nThe directive was issued to residents living in areas where the water supply was most affected. Officials have not yet released the exact number of households under the advisory.\n\n\"Children under six should not drink tap water,\" said Health Officer Amara Diallo.\n\nDiallo issued the warning to ensure the safety of the most vulnerable residents. The health department is monitoring the situation as more data becomes available.\n\nThe lead levels recorded in the tests were significantly higher than the legal limit.\n\nThe threshold for lead is 15 parts per billion. The results from the 8 April tests showed levels exceeding that amount.\n\nThe pipes in the area were laid in the 1950s.",
+   "piece": 5,
+   "form": "news",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 153,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 5.7,
+   "listed": [],
+   "text": "Lead levels in the Pinehurst water supply failed a safety test last week. \n\nThe results showed the presence of lead in the municipal water system. Officials issued the alert following testing conducted on the local supply.\n\nTK homes were told to use bottled water following the test results.\n\nThe instruction follows the failure of the lead test in the Pinehurst water system. Officials communicated the directive to residents to mitigate exposure.\n\n\"Children under six should not drink tap water,\" said health officer Amara Diallo.\n\nThe warning was issued to parents and guardians in the area. Diallo stated that the recommendation is specific to the youngest residents of the community.\n\nLead was found at TK parts per billion in the water. The limit is 15 parts per billion.\n\nThe testing was conducted on 8 April. The results from those tests triggered the current alerts.\n\nThe pipes in the system were laid in the 1950s.",
+   "piece": 5,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 304,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 9.0,
+   "listed": [],
+   "text": "Grayford Hospital will cut 120 jobs by the end of the year. The reduction in force, which spans several departments, aims to stabilize the institution's fluctuating budget. Hospital leadership announced the plan this week, noting that the workforce reduction is necessary to ensure the facility remains operational through the next fiscal cycle. While the cuts will impact various roles, the administration stated that the primary goal is to preserve core medical services for the community. The layoffs are scheduled to take place in phases, with the final departures occurring in December.\n\nThe decision follows a period of significant financial instability for the hospital. Last year, the facility faced substantial losses that depleted its reserves and strained its ability to maintain current staffing levels. Administrators have been working to bridge the deficit, but the scale of the fiscal shortfall necessitated a major restructuring of the workforce to prevent further insolvency.\n\nChief executive Nadia Feld described the measures as a necessary step to protect the long-term viability of the hospital. She noted that the administration had explored every possible avenue to avoid reducing the headcount, but the financial reality forced a different path. \"These are the hardest decisions I have made,\" Feld said, acknowledging the impact the cuts will have on employees and their families. She maintained that while the reduction is painful, it is essential to ensure the hospital can continue to serve its patients in the years to come.\n\nThe majority of the job losses will occur within administrative departments, where leadership hopes to streamline operations and reduce overhead. However, the hospital confirmed that the maternity unit will remain fully operational, with no planned reductions to nursing or obstetric staff.\n\nStaff members are expected to gather for a mandatory meeting on Friday to discuss the transition and the next steps for the affected departments.",
+   "piece": 6,
+   "form": "news",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 198,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.7,
+   "listed": [
+    {
+     "words": "December 31",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Grayford Hospital will eliminate 120 positions by the end of the year, according to a statement from hospital leadership.\n\nThe layoffs will affect various departments throughout the facility.\n\nManagement stated the decision was necessary to stabilize the institution's finances.\n\nThe reduction in force is scheduled to be completed by December 31.\n\nThe cuts follow a period of significant financial instability for the hospital.\n\nThe facility reported a loss in its most recent annual fiscal report, though the exact dollar amount has not been disclosed to the public.\n\nThe deficit prompted the administration to review all operational costs and staffing levels.\n\nChief executive Nadia Feld addressed the workforce regarding the impending changes.\n\n\"These are the hardest decisions I have made,\" Feld said.\n\nThe executive noted that the leadership team spent months evaluating the viability of current staffing levels against the hospital's budget.\n\nFeld said the decision was made to ensure the long-term survival of the medical center.\n\nThe majority of the job cuts will occur within administrative departments.\n\nThe hospital confirmed that the maternity unit will remain open and its staff will not be affected by the layoffs.\n\nA staff meeting is scheduled for Friday to discuss the transition.",
+   "piece": 6,
+   "form": "news",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 138,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 5.2,
+   "listed": [
+    {
+     "words": "December 31",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Grayford Hospital will cut 120 jobs by the end of the year.\n\nThe layoffs will affect various departments across the facility.\n\nThe hospital administration announced the reduction in force following a period of financial instability.\n\nThe cuts are scheduled to be completed by December 31.\n\nThe decision follows a significant financial loss reported by the hospital last year.\n\nThe total amount of the loss was not disclosed in the announcement.\n\nThe deficit has prompted leadership to implement cost-saving measures to stabilize the institution.\n\nChief executive Nadia Feld addressed the staff regarding the upcoming changes.\n\n\"These are the hardest decisions I have made,\" Feld said.\n\nThe cuts aim to address the fiscal challenges facing the hospital.\n\nMost of the job cuts will occur in administrative roles.\n\nThe maternity unit will remain open.\n\nA staff meeting is scheduled for Friday.",
+   "piece": 6,
+   "form": "news",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 209,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.3,
+   "listed": [],
+   "text": "The metal key turns in the lock with a heavy, familiar click that echoes against the cobblestones of Quay Lane. Before the sun has even begun to pull itself over the horizon, Joan Achebe is standing in the cool, salt-thickened air, turning the deadbolt on the bakery door. It is a ritual of muscle memory. She moves through the shadows of the entryway, her footsteps rhythmic against the floorboards, just as her father did every morning for decades.\n\nThe air inside the shop carries the faint, lingering scent of yeast and flour from the day before, a ghostly reminder of the work to come. As she reaches for the light switch, the sudden glow illuminates the dusted surfaces and the heavy industrial mixers that stand like silent sentinels in the dimness. There is no sound here yet, only the low hum of the refrigerators and the distant, rhythmic wash of the tide against the pier. Joan sets her bag on the counter and takes a moment to breathe, letting the stillness settle before the heat of the ovens begins to rise. This is the quietest hour, the window of time where the world belongs only to the bakers and the ghosts of those who held the keys before them.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 211,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.6,
+   "listed": [
+    {
+     "words": "Atlantic",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The heavy iron key turns in the lock of the Quay Lane storefront with a familiar, metallic resistance. It is 4:45 a.m., and the air in Marlow Cove still carries the damp, salt-heavy chill of the Atlantic. Joan Achebe steps over the threshold, her boots clicking softly against the floorboards she has known since childhood. \n\nShe reaches for the light switch, and the bakery awakens. The overhead fluorescents hum to life, casting a pale glow over the stainless steel surfaces and the dusted flour remaining from the night before. For a moment, the only sound is the distant, rhythmic pulse of the tide hitting the pier outside.\n\nJoan moves to the back, her movements practiced and economical. She performs the ritual without thinking: the shedding of her heavy coat, the tying of her apron, the slight adjustment of the thermostat. This sequence is a hand-me-down, a choreography passed from father to daughter. As she sets her bag on the small wooden table in the corner, she looks at the empty space where the cooling racks sit. The silence of the shop is heavy, but it is a silence she has inhabited every morning for years. She reaches for the industrial mixer, the metal cold against her palms, and prepares to begin.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 203,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 6.2,
+   "listed": [
+    {
+     "words": "Atlantic",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The heavy iron key turns in the lock of the bakery on Quay Lane just before the first grey light touches the Atlantic. Joan Achebe steps inside, the air immediately catching the scent of yeast and the lingering, cool stillness of the night. She moves through the shadows of the kitchen, her movements practiced and silent, much as her father’s once were. The floorboards creak under her weight, a familiar rhythm that has underscored her life in Marlow Cove for as long as she can remember.\n\nShe reaches the light switches, flicking them in a sequence that brings the industrial ovens to life with a low, mechanical hum. As the warmth begins to radiate through the small space, she sets her bag down on the flour-dusted prep table. It is a ritual of precision. Before the sun rises over the pier, before the first fishermen head out, the ovens must be breathing. This is the quiet, solitary work that precedes the bustle of the morning, a transition from the stillness of sleep to the heat of the bake. She stands for a moment in the center of the kitchen, listening to the building settle, before she reaches for the first bag of flour.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 235,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 7.0,
+   "listed": [],
+   "text": "Pepper sits by the chain-link gate of the Fenwick animal shelter, her grey muzzle pressed against the cool metal. She does not bark at the passersby or pace the length of her enclosure. Instead, she remains motionless, her amber eyes fixed on the gravel path that leads toward the main office. Every time the heavy door at the end of the hall creaks open, her ears twitch, but she does not stand.\n\nThe afternoon sun stretches through the high windows, casting long, barred shadows across the concrete floor. Other dogs in the neighboring kennels are restless; some howl at the shifting light while others scratch at the doors, seeking attention or a way out. Pepper remains still. She watches the dust motes dance in the shafts of light, her tail giving a single, rhythmic thump against the floor when the sound of footsteps grows closer.\n\nAs the shadows grow longer, the sounds of the shelter shift from the frantic energy of midday to a low, heavy hum of collective waiting. The scent of pine cleaner and old hay hangs thick in the air. Pepper shifts her weight, her paws clicking softly on the floor as she moves an inch closer to the gate, peering through the mesh at the empty hallway. She stays there, waiting for a hand to reach through or a voice to call her name, her gaze never wavering from the entrance.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 210,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.4,
+   "listed": [],
+   "text": "The chain-link gate at the Fenwick animal shelter rattles with a rhythmic, metallic scrape as a grey dog shifts her weight. Pepper, a mix with coat the color of river silt, sits perfectly still, her eyes fixed on the gravel path leading to the entrance. She does not bark at the passing cars or the rustle of wind through the nearby oaks. Instead, she waits, her ears twitching toward the sound of footsteps.\n\nIn the late afternoon sun, the shadows of the kennel enclosures stretch long across the yard. Pepper’s tail gives a single, hopeful thump against the concrete floor of her run. She has learned the cadence of the heavy boots that walk the perimeter and the specific jingle of keys that signals the arrival of the evening shift. \n\nShe remains pressed against the mesh, her nose working the air to catch the scent of the changing breeze. Every time a figure appears at the far end of the walkway, her posture stiffens—a blend of practiced patience and the quiet, desperate alertness of a dog who has learned that waiting is the only thing left to do. She watches the gate, her gaze unwavering, as if the mere force of her attention could pull a stranger through the opening.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 207,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 6.3,
+   "listed": [],
+   "text": "Pepper sits by the chain-link gate of the Fenwick animal shelter, her grey coat blending into the shadows of the evening. She does not bark at the passersby or pace the length of her kennel as she did in the early weeks. Instead, she waits. Her ears remain alert, shifting toward the sound of every footstep on the gravel path, but her eyes stay fixed on the entrance to the yard.\n\nEvery few minutes, she lifts her head to look through the mesh, watching the movement of the staff. She is a quiet presence among the more vocal residents of the shelter, a steady figure in the corner of the enclosure. When the sun begins to dip below the tree line, casting long shadows across the concrete, she settles back onto her bedding, though she does not close her eyes.\n\nThe sounds of the shelter—the distant clatter of metal bowls, the muffled barks from the adjacent wing—form a constant hum in the background. Pepper remains still, her gaze drifting back to the gate. She waits for the sound of a key in a lock or the heavy thud of the entrance door, watching for the person who might finally come to lead her away from the gate.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 5,
+   "words": 117,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 3.8,
+   "listed": [
+    {
+     "words": "thousands of riders",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For the thousands of riders who rely on the morning transit through Derwent, the sudden notice of fare increases has sparked a wave of confusion and frustration. The routes that connect residential neighborhoods to the city center have long been the backbone of the local economy, providing a vital link for workers, students, and seniors alike. As the cost of a single trip climbs, residents are left wondering why a service that has remained stable for years is suddenly becoming more expensive. There is no clear explanation from the transit authority, and the timing has left many questioning the sudden shift in policy. The question is simple but heavy: Why are bus fares in Derwent going up?",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 4,
+   "cards": 5,
+   "words": 617,
+   "low": 600,
+   "high": 1200,
+   "in_range": 1,
+   "told": 0,
+   "seconds": 17.2,
+   "listed": [
+    {
+     "words": "Derigent",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "thousands of people",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For decades, the morning commute through Derwent has followed a predictable rhythm: the hum of engines, the hiss of pneumatic doors, and the steady exchange of coins and cards. That rhythm is now facing a sudden, sharp disruption. Riders standing at stops from the valley to the city center are facing a single, pressing question: why are bus fares suddenly going up? \n\nThe price hikes arrived with little warning, catching commuters and casual travelers alike off guard. For many, the transit system is not a luxury but a necessity for work, school, and medical appointments. As the cost of a single ride climbs, the stability of the entire network hangs in the balance. The sudden shift in pricing has sparked frustration across the county, leading residents to demand an explanation for the sudden increase in the cost of getting from one place to another.\n\nThe explanation for the price hike is found in a looming budgetary cliff. The county's annual grant to the local bus company is scheduled to end in January. For years, this subsidy acted as a financial buffer, keeping ticket prices low and operations running smoothly despite fluctuating operational costs. \n\nWith the expiration of the grant, the bus company faces a significant funding gap that previously did not exist. The company indicates that the projected fare increases are a direct response to the loss of this local government support. Without the infusion of county funds to offset expenses, the company is shifting the financial weight onto the riders. This transition marks the end of an era of subsidized transit in Derigent, forcing the agency to move toward a self-sustaining model. As the January deadline approaches, the disappearance of the grant is transforming the economics of every transit route in the region.\n\nThe scale of the financial shift is significant. The county’s grant provided $6 million a year to the bus company, a consistent lifeline that stabilized the budget for years. Under the previous subsidy, the system supported approximately 18,000 riders every single day.\n\nWith the loss of that $6 million, the company has announced a restructuring of fare schedules. While the exact starting prices are being finalized, the transition will move the cost of travel from the old rates to much higher tiers. The suddenness of the shift means that 18,000 daily riders must now account for a much larger portion of their household budgets to maintain their current transit habits. \n\nThe $6 million was intended to bridge the gap between operational costs and affordable transit. Without it, the company is forced to reconcile the reality of rising fuel, maintenance, and labor costs with the loss of public funding. The relationship between the county government and the transit provider has historically relied on this annual injection of cash to keep the service accessible. As that money vanishes, the $6 million hole is being filled by the passengers themselves. The impact of this change is being felt immediately by the thousands of people who rely on the bus to navigate the county.\n\n[[beat s4]]\nDespite the clarity regarding the end of the grant, several critical questions remain unanswered. It is not yet known whether the loss of funding will lead to service cuts or reduced frequency on existing routes. While the company has addressed the pricing, they have not clarified if the current fleet and schedule can be maintained without the $6 million subsidy. Residents are waiting to learn if the price hikes will buy them the same level of service, or if they will be paying more for less.\n\nThe transition period is moving toward a definitive moment of public scrutiny. A public meeting has been scheduled for 14 January to address the changes.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 223,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 7.4,
+   "listed": [],
+   "text": "Commuters in Derwent are facing sudden price hikes on their daily travels. For many, the transit system is a necessity, making the sudden shift in cost a point of immediate concern for the community. The question at the center of the debate is why bus fares in Derwent are going up now.\n\nThe increase is driven by the expiration of critical local funding. The county's grant to the bus company ends in January. This subsidy has historically offset the operational costs of the transit network, allowing for lower passenger prices. Without the infusion of these funds, the bus company is facing a budget gap that officials say must be filled by the riders.\n\nThe financial structure of the transit system is shifting as the subsidy disappears. For years, the grant provided $6 million a year to sustain operations. This funding supported a network that serves 18,000 riders a day. With the $6 million annual grant ending, the company is implementing new pricing. Fares are set to rise from TK to TK.\n\nWhile the price increase is confirmed, the future of the transit map remains uncertain. It is not known whether routes will be cut as the company adjusts to the loss of the grant.\n\nThe community will have an opportunity to address the changes directly. A public meeting is scheduled for 14 January.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 4,
+   "cards": 5,
+   "words": 463,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 13.0,
+   "listed": [],
+   "text": "For the residents of Lowmoor, the lines on a map have always been a theoretical concern, a matter for geologists and distant planners. But as the tide creeps closer to the doorstep of the coastal community, a looming uncertainty hangs over the town. The question is no longer whether the water will come, but exactly where it will stop. New projections are set to redraw the boundaries of safety, shifting the definition of ownable land and vulnerable territory. As the local government prepares to release the updated flood risk assessments, every homeowner is looking toward the same set of coordinates. The central question driving the conversation is simple yet devastating: What is the new flood map for Lowmoor?\n\nThe answer is found in the fine print of updated modeling, and it suggests a much harsher reality for the coastline. The new maps will place significantly more homes into the high-risk zone than previous assessments indicated. For families who believed they were living on the safe side of the line, the shift represents a sudden movement of the goalposts. The updated boundaries extend further inland, swallowing previously dry streets and residential plots into the new flood zone. This expansion is not merely a matter of geography; it represents a fundamental change in the risk profile for the entire area. For those living in the newly designated zones, the reality of their property value and their future in Lowmoor has changed overnight.\n\n[[beats 3]]\nThe updated map was published by the Environment Agency on Tuesday, following months of technical review and data modeling. The agency's findings are based on a comprehensive analysis of rainfall and tidal data collected since 1990, providing a longitudinal look at how the local landscape has responded to shifting weather patterns over three decades. By integrating historical weather events with modern hydrological modeling, the agency attempted to create a predictive tool that accounts for the increased frequency of extreme weather. The data indicates that the historical benchmarks used in previous decades no longer reflect the current trajectory of the coastline. The agency maintains that the new maps are a necessary response to the evolving environment, providing a more accurate representation of potential inundation levels.\n\nWhile the physical boundaries of the flood zones are now clear, the financial fallout remains uncertain. It is not yet known how insurers will respond to the sudden influx of high-risk properties. As the new maps become public record, the industry may adjust premiums or withdraw coverage entirely from certain sectors of Lowmoor, leaving many to wonder if their coverage will remain intact.\n\nThe window for formal response remains open for those seeking to contest the new boundaries. Homeowners have the opportunity to submit technical evidence or lodge an appeal regarding their specific property until 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 89,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 4.1,
+   "listed": [
+    {
+     "words": "14 May",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "What is the new flood map for Lowmoor?\n\nThe updated map places a significantly larger number of homes within the high-risk flood zone than previous versions.\n\nThe Environment Agency published the updated map on 14 May. The revisions are based on updated rainfall and sea-level data collected since 1990.\n\nIt remains unclear how local insurance providers will respond to the updated data or if premiums will rise for those in the newly designated zones.\n\nHomeowners have the opportunity to submit an appeal regarding their property's designation until 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 60,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 3.3,
+   "listed": [],
+   "text": "What is the new flood map for Lowmoor?\n\nThe updated map places TK more homes in the high-risk zone.\n\nThe map was published by the Environment Agency on TK. This updated assessment is based on rainfall data collected since 1990.\n\nThe data does not reveal how insurers will respond to the updated risk levels.\n\nHomeowners can appeal until 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 446,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 13.0,
+   "listed": [
+    {
+     "words": "4,000",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For decades, the salt air and the creaking timber of Beacon Park have been a constant in the lives of locals. It is a stretch of coastline that belongs to the community, a place where the city meets the sea. Now, that connection is at risk. The city has announced plans to sell the pier and the surrounding parkland to private developers, effectively turning a public landmark into a private enterprise.\n\nThis sale would represent a permanent loss of public space that can never be recovered. Once the developers break ground and the gates are locked, the pier ceases to be a shared resource. The city should reject the proposal and ensure Beacon Park remains public land. A waterfront belongs to the people who live beside it, not to the highest bidder in a real estate transaction.\n\nThe numbers suggest the park is more than just a scenic backdrop; it is a vital part of daily life. According to a recent city survey, over 4,000 residents use the pier every single week to walk, fish, or simply sit by the water. This constant foot traffic makes it one of the most utilized public spaces in the district. While the identity of the frequent visitors remains anonymous in the data, the sheer volume of use highlights a deep communal reliance on the site.\n\nThe financial incentive for the sale is deceptosly attractive, but the math does not hold up under scrutiny. The city expects to raise $8 million from the sale of the pier. While that sounds like a windfall, it represents less than one year of the city’s projected budget for basic road repairs and infrastructure maintenance. Trading a permanent community asset for a single year of paving projects is a shortsighted trade that leaves the city with nothing to show for it once the money is spent.\n\nProponents of the sale argue that the $8 million is a necessary injection of cash to address immediate budgetary pressures. They claim the city cannot afford to maintain the pier and that the sale is the only responsible path forward. However, this is a one-off windfall that solves a temporary problem while creating a permanent deficit. Once the funds are absorbed into the general budget, the loss of the park remains. We cannot solve today's fiscal gaps by selling off the city's future.\n\nThe decision rests with the local government, and the clock is ticking. The councillors are scheduled to vote on the sale of Beacon Park on 20 May. This is the moment when the community must make its voice heard. If you value the pier and the open horizon, write to your councillors before the vote.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 587,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 16.9,
+   "listed": [
+    {
+     "words": "thousands of residents",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "85%",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For decades, the salt air at Beacon Park has been free to everyone. It has been the backdrop for morning jogs, weekend picnics, and quiet moments of reflection against the horizon. But now, the city is preparing to trade those views for a developer’s blueprint. The plan to sell Beacon Park to private interests isn't just a change in landscaping; it is a permanent erasure of our shared coastline. If the city moves forward with this sale, the gates won't just close to the public—they will lock forever.\n\nWe cannot allow our most precious natural assets to be liquidated for a quick profit. Beacon Park is not a surplus commodity; it is a vital piece of our civic identity. The city must reject the proposal to sell the park to developers and instead commit to its preservation. Public land belongs to the people, not to the highest bidder. To preserve the soul of our waterfront, the park must remain public, accessible, and protected from the encroaching tide of privatization.\n\nThe value of this space cannot be measured solely in dollars, but the data shows just how much our community relies on it. Even in a single week, the park serves as a vital lung for our city, hosting thousands of residents who use the paths and benches to escape the urban grind. A recent city survey revealed that over 85% of local residents visit the park at least once a week, making it one of the most heavily utilized green spaces in the region. These aren't just statistics; they represent families, retirees, and workers who depend on this space for their well-being. To sell it is to strip away a fundamental service provided to the entire community.\n\nThe economic justification for this sale is even thinner than the paper it is printed on. The city claims the sale would raise $8 million, a figure presented as a windfall for our municipal coffers. However, when you look at the actual budget requirements, that sum is a mere drop in the bucket. That $8 million would cover less than one year of our city’s essential road repair costs. We are effectively trading a permanent, irreplaceable public treasure for a temporary fix to a recurring infrastructure problem. Once that money is spent on a few miles of asphalt, we will have nothing to show for it but a lost coastline and a closed gate.\n\nProponents of the sale argue that the money is desperately needed to balance the books and fund critical services. They claim that without this infusion of capital, the city faces impossible choices. But this is a false dilemma. The $8 million is a one-off windfall, a temporary bandage that provides no long-term stability. Once the funds are exhausted, the city will be right back where it started, but without the park to show for it. We shouldn't be cannibalizing our future to pay for our present. Genuine fiscal responsibility means managing our current budget without selling off the very ground we stand on.\n\nThe decision rests with those who represent us. On 20 May, the City Council will cast their votes to decide whether Beacon Park belongs to the people or to a developer's portfolio. This is the moment to make your voice heard. Do not let our legacy be signed away in a closed-door meeting. Write to your councillors, call their offices, and tell them where you stand. We must remind them that they are stewards of our public space, not liquidators of our heritage.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 6,
+   "cards": 6,
+   "words": 510,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 14.6,
+   "listed": [],
+   "text": "For decades, the saltwater breeze has drifted through the trees of Beacon Park, offering a brief reprieve from the concrete sprawl of our city. It is a place where families congregate and the sunset meets the shore. Now, that horizon is under threat. The city plans to sell Beacon Park to developers, trading our shared coastline for private interest. The deal is moving forward, quietly but swiftly, threatening to turn a community staple into a gated luxury development.\n\nThis sale is not just a policy shift; it is a permanent loss of our civic identity. The park should stay public. We cannot put a price on the accessibility of our natural spaces, nor should we treat our common ground as a liquid asset to be liquidated for short-term gain. Once these acres are handed over to private developers, they are gone forever. We must preserve Beacon Park as a public trust for every citizen, not just the few who can afford the view.\n\nThe value of this space is best measured by the people who inhabit it. In a recent city survey, it was revealed that the park is used by TK people every single week. These are not just casual visitors; they are the lifeblood of the neighborhood. From morning runners to weekend picnickers, the data shows that the frequency of use remains constant regardless of the season. The survey indicates that TK percent of residents rely on the park as their primary outdoor space. To sell this land is to strip a vital resource from the very people who rely on it most.\n\nBeyond the social cost, the fiscal logic of the sale is deeply flawed. The proposed sale would raise $8 million, a figure that might look substantial on a balance sheet but fails to stand up to real-world scrutiny. That $8 million represents less than one year of road repairs for our city. When we weigh the permanent loss of a public landmark against a single year of infrastructure maintenance, the math does not hold up. We are essentially trading an irreplaceable permanent asset for a one-time fix for crumbling asphalt.\n\nProponents of the sale argue that the money is desperately needed to plug budget holes and fund essential services. They claim that without this windfall, the city faces impossible choices. However, this is a false dilemma. The money from the sale is a one-off infusion, a temporary bandage that will vanish as quickly as it arrives. Relying on the sale of public land to balance a budget is a race to the bottom. Once the $8 million is spent, the city will be left with the same budget problems, but without the park to show for it.\n\nThe decision rests with those who hold our trust. On 20 May, the councillors will cast their votes to decide the fate of our coastline. This is the moment when they must choose between the interests of developers and the will of the people. We must make our voices heard before the ink is dry. Write to them.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 4,
+   "cards": 6,
+   "words": 591,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 16.6,
+   "listed": [],
+   "text": "The engines idling on the Stanmore high street have become the heartbeat of a Saturday morning, a constant, low-frequency hum that sits beneath the chatter of pedestrians and the clatter of tea trays. For years, the weekly ritual has been the same: cars idling in queues, drivers hunting for impossible parking spots, and the narrow thoroughfare choked by a slow-moving mechanical procession. It is a landscape of exhaust and asphalt that defines the town's weekend rhythm. But council members are now proposing a radical shift in that rhythm. They want to silence the engines and reclaim the pavement, moving to ban cars from the high street entirely on Saturdays. The plan aims to transform the transit corridor back into a community space, trading the convenience of the curb for the quiet of a pedestrianized town center.\n\n[[beat s2]]\nThis transition is not merely a luxury or a cosmetic change; it is a necessary evolution for the town’s survival. The council's proposal represents a decisive step toward reclaiming the street for the people who actually use it. Implementing the ban starting this summer would provide a timely opportunity to revitalize the area during the peak tourism and shopping months. By removing the through-traffic, Stanmore can transition from a mere thoroughfare into a destination.\n\nThe economic anxiety surrounding such movements often overlooks the precedent set by neighboring towns. In Kelso, a similar weekend car ban was implemented to the initial hesitation of local leaders. Rather than the predicted exodus of shoppers, the town saw a significant surge in footfall. The removal of vehicles opened up physical space that allowed for a more fluid movement of people, turning a congested transit zone into a walkable corridor. This increase in pedestrian density brought more eyes to storefronts and more bodies into the streets, breathing new life into the local economy. The streets became a place to linger rather than a place to pass through, proving that a car-free environment can actually drive engagement.\n\nBeyond the economic indicators, the environmental necessity is becoming impossible to ignore. The air quality on the Stanmore high street has become a growing health concern, with sensors recording levels that frequently test the limits of safety. Over the past year, the street has breached legal air quality limits on multiple occasions, leaving residents and workers breathing in a cocktail of particulates. The concentration of vehicles during the Saturday rush creates localized pockets of pollution that linger in the doorways of shops and the windows of apartments above. A ban would provide an immediate reprieve from these spikes, offering a measurable improvement in the air that the community breathes every weekend.\n\n[[beat s5]]\nLocal shop owners have voiced sharp concerns, fearing that the absence of cars will lead to a loss of trade and empty storefronts. They argue that customers who rely on vehicular access will simply stay away. However, the data from Kelso suggests the opposite: those shops did better when the streets were cleared. The increased footfall from pedestrians often offsets the loss of drive-by customers, as people walking own the ability to stop impulsively at a window display.\n\nThe most logical path forward is to treat this proposal as a trial rather than a permanent decree. By attempting the ban for a single summer, the council can gather real-world data while minimizing the risk of permanent disruption. It allows the community to experience the change without the fear of an irreversible decision. If the streets remain vibrant and the businesses thrive, the town will have found its new normal.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 617,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 17.7,
+   "listed": [
+    {
+     "words": "High Street and Main",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Every Saturday morning, the intersection of High Street and Main breathes a heavy, grey sigh. The idling engines, the frustrated honking, and the constant shuffle of metal against asphalt define the rhythm of Stanmore. For years, we have accepted this mechanical pulse as the price of doing business, a necessary friction in our quest for convenience. But as the congestion tightens and the air grows heavier, the cost of this weekly ritual is becoming impossible to ignore. The local council is now proposing a radical shift: a total ban on cars from the high street every Saturday. It is a move that has sent ripples of debate through our coffee shops and community centers alike, forcing us to ask whether we prioritize the ease of the commute or the livability of our own streets.\n\nI believe we must embrace this change. The proposal to pedestrianize the high street on Saturdays is not an attack on commerce, but an investment in our community's soul. It is a bold step toward reclaiming our public spaces from the dominance of the automobile. For the sake of our local economy, our health, and our connection to one another, this ban should not be delayed or diluted. We should move forward with this transition this summer, turning our busiest days from a transit corridor into a destination.\n\nCritics often fear that removing cars means removing people, but the data tells a different story. When we look to our neighbors, the results of similar shifts are illuminating. In Kelso, after they implemented a similar Saturday pedestrianization, the town saw a significant rise in footfall. Rather than a ghost town, the streets became more vibrant as people felt comfortable lingering, sitting, and exploring. The increased pedestrian activity didn't just bring more bodies; it brought more life. By making the street a place to be rather than a place to pass through, we invite the community to dwell. This surge in foot traffic proves that when you make a street walkable, people naturally gravitate toward it, turning a transit route into a thriving social hub.\n\nBeyond the economic vitality, there is the undeniable matter of the air we breathe. For too long, we have overlooked the invisible toll taken by Saturday traffic. According to recent environmental reports, our high street breaches the legal limit for nitrogen dioxide levels at least twelve times a year. These aren's just numbers on a spreadsheet; they represent the particulate matter that settles in our lungs and the smog that hangs over our children playing on the sidewalks. A car ban would provide an immediate reprieve from these peak pollution events. By clearing the exhaust from our most crowded hours, we aren't just clearing the road—we are clearing the air for everyone who lives and works in Stanmore.\n\nThe most vocal opposition comes from our own shop owners, who fear that a car-free Saturday means lost trade and empty tills. It is a rational fear, but it is one that lacks historical footing. In Kelso, the very merchants who initially protested the ban found themselves facing a different reality: their shops actually performed better. With more pedestrians strolling past storefronts rather than speeding past in cars, the opportunity for impulse buys and window shopping skyrocketed. A pedestrianized street is a customer-friendly street.\n\nWe shouldn't let fear dictate our town's future. Instead of fighting the inevitable shift toward more livable urban spaces, let us treat this as a pilot program. Let us try it for a summer. If we can prove the benefits of a vibrant, breathable, and walkable high street through a seasonal trial, we can make the case for a permanent change. Let’s give Stanmore the chance to breathe.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "form",
+   "round": 1
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 1,
+   "covered": 5,
+   "cards": 6,
+   "words": 581,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 16.6,
+   "listed": [
+    {
+     "words": "SUVs",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The engines idle along the Stanmore high street, a constant, low-frequency hum that has become the heartbeat of our Saturdays. Every weekend, the narrow stretch of asphalt serves as a corridor for through-traffic, a metal-heavy current that pulses between our local cafes and the florist. We have grown accustomed to the scent of exhaust and the careful maneuvering around idling SUVs, accepting the congestion as an inevitable cost of doing business. But the debate is shifting. For months, voices in town have been growing louder, arguing that the street should belong to the people, not the commuters. The proposal on the table is simple yet radical: a total ban on cars from the Stanmore high street on Saturdays. It is a move that threatens to change the very character of our community, forcing us to decide what we value more—the convenience of the car or the life of the street.\n\nThis transition should not be delayed by indecision or the comfort of the status quo. The proposal to ban cars on Saturdays is a vital step toward reclaiming our town center, and it should begin this summer. We cannot afford to wait for a perfect moment that may never arrive while our streets remain choked by transit. By implementing this change now, we can test the vitality of our high street and provide a breathing room that Stanmore desperately needs.\n\n[[beats 3]]\nThe primary fear is that without the ease of car access, our streets will become ghost towns. However, we need only look to the example of Kelso to see a different reality. After Kelso implemented a similar weekend ban, they did not see an exodus of people; instead, they saw a surge in footfall. The removal of vehicles transformed their thoroughfare from a transit route into a destination. People began to linger, to walk, and to engage with their surroundings rather than simply passing through them. By following this model, Stanmore can shift from being a place people drive through to a place where people actually want to be.\n\nBeyond the economic implications, the necessity of this move is written in the very air we breathe. Currently, the air quality on the Stanmore high street remains a constant concern, as the street breaches the legal limit on TK. This pollution is not just a statistic; it is a physical presence that affects every resident and visitor. The constant idling of vehicles contributes to a localized pocket of poor air quality that peaks during the weekend rush. A Saturday ban would provide an immediate reprieve, clearing the haze and ensuring that our public spaces meet the health standards our families deserve.\n\nNaturally, local shop owners fear that a ban will lead to lost trade and empty storefronts. They argue that if customers cannot park at their doors, they will simply stay away. Yet, the data from Kelso tells a different story: their shops did better after the transition. When the street became pedestrian-friendly, the increased footfall brought more spontaneous customers and longer stays. A bustling, walkable street creates a more resilient economic environment than one dominated by passing traffic.\n\nWe should not view this as a permanent risk, but as a necessary experiment. Let us try it for a summer. By launching this initiative during the warmer months, we can observe the impact on footfall and air quality in real-time. If we want a vibrant, healthy, and prosperous high street, we must be willing to clear the path for it.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 333,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.4,
+   "listed": [
+    {
+     "words": "$450,000",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "twelve months",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Harlow Bay council voted 6-3 on Monday to close the Elm Street library, a decision that will shutter one of the town's most frequented community hubs. The vote followed a tense two-hour meeting where local officials argued that the facility's operational costs had become unsustainable under the current fiscal framework. While supporters of the motion cited the necessity of prudent management, opponents argued that the move disproportionately affects residents who rely on the branch for internet access, educational programming, and quiet study space. The decision marks a significant shift in the town's approach to public services, signaling a tightening of municipal operations.\n\nThe closure represents the third library shutdown in the county in recent months, as local governments struggle to balance books amidst shifting economic priorities. Officials stated that the move is intended to save the municipality $450,000 over the next fiscal year. By eliminating the overhead associated with the Elm Street location, the council aims to redirect those funds toward larger infrastructure projects and debt service requirements. While the savings are projected to manifest over the next twelve months, the loss of the physical space leaves many wondering how the town will address the needs of the displaced patrons.\n\nRosa Lindqvist, the library manager, expressed shock at the suddenness of the decision. She noted that her team had received no formal notification or transition plan before the vote was finalized. \"We found out from a press release,\" Lindqvist said.\n\nThe Elm Street branch saw 41,000 visits last year, serving as a vital anchor for the surrounding neighborhood. The facility is currently operated by 14 staff members, including specialized librarians and administrative support. Under the new directive, the library is scheduled to close its doors permanently on June 30.\n\nThe building first opened in 1968, serving generations of Harlow Bay residents. The council's decision to shutter the branch comes as the town faces a mounting $9 million budget gap that has forced officials to scrutinize every line item in the municipal ledger.",
+   "piece": 1,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 195,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 7.0,
+   "listed": [
+    {
+     "words": "Harlow Bay City Council",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "$1.2 million",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Harlow Bay City Council voted 6-3 on Monday to close the Elm Street library.\n\nThe decision follows months of debate regarding municipal budget allocations. The council members voted to shutter the facility effective June 30.\n\nThe vote concluded a series of public hearings held over the last three weeks. Opponents of the measure cited the loss of community resources, while proponents argued the move was necessary for fiscal stability.\n\nThis marks the third facility closure in the county this fiscal cycle.\n\nThe closures are projected to save the municipality $1.2 million over the next year. Local officials stated the savings would be redirected to cover existing operational deficits.\n\n\"We found out from a press release,\" said Rosa Lindqvist, the Elm Street library manager.\n\nLindqvist said she and her staff learned of the council's decision through media channels rather than direct communication from the city.\n\nThe library recorded 41,000 visits last year, according to municipal records.\n\nThe facility currently employs 14 staff members. The doors are scheduled to close on June 30.\n\nThe Elm Street library first opened in 1968.\n\nThe closure comes as the council faces a $9 million gap in the municipal budget.",
+   "piece": 1,
+   "form": "news",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 1,
+   "covered": 5,
+   "cards": 5,
+   "words": 96,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 4.8,
+   "listed": [],
+   "text": "The Harlow Bay council voted 6-3 on Monday to close the Elm Street library. \n\nThe decision ended a months-long debate regarding the facility's future. \n\nThe vote followed a public meeting held Monday evening.\n\nThe closure marks the third such facility closure in the county.\n\nThe move is intended to save TK a year.\n\n\"We found out from a press release,\" said library manager Rosa Lindqvist.\n\nThe library recorded 41,000 visits last year. \n\nThe facility employs 14 staff.\n\nThe library will close on 30 June.\n\nThe library opened in 1968.\n\nThe council budget gap is $9 million.",
+   "piece": 1,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 4,
+   "cards": 5,
+   "words": 327,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.1,
+   "listed": [],
+   "text": "Flames erupted from the Corran Mill warehouse late Saturday night, casting a heavy orange glow over the waterfront. The fire broke out in the main storage sector, quickly consuming stacks of timber and industrial supplies stored within the facility. Local emergency crews arrived within minutes of the initial alarm, battling thick plumes of smoke that rose high above the pier. Despite the intensity of the blaze and the structural groans of the aging building, no injuries were reported among the staff or the first responders on the scene.\n\nThis incident marks the second fire to strike the Corran Mill site this year, reigniting concerns regarding the safety of the aging waterfront structures. The warehouse is owned by Brightfold Ltd., which has maintained control of the property through a series of recent leasing agreements. While the cause of the Saturday night fire remains under investigation, the repetition of these blazes has drawn the attention of local officials and neighbors alike.\n\n[[BEsT 3]]\nThe investigation into the origin of the flames has already yielded a significant discovery regarding the building's internal systems. Fire chief Dana Okafor, who oversaw the tactical response during the night, noted a critical failure in the warehouse's ability to combat the heat. \"The sprinklers had been switched off,\" Okafor said.\n\nThe response involved a massive deployment of resources to prevent the fire from jumping to adjacent structures on the pier. Firefighters worked through the night, utilizing ten engines and multiple specialized ladder trucks to reach the seat of the fire. The battle against the flames lasted several hours, but crews managed to bring the fire under control by 4 a.m. as the first light of dawn broke. Preliminary assessments suggest the structural and inventory damage to the warehouse is estimated at £800,000.\n\nAs investigators begin the process of cataloging the wreckage, the timeline of the building's maintenance remains a focal point. A formal safety inspection for the warehouse was due to take place in March.",
+   "piece": 2,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 186,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 7.1,
+   "listed": [],
+   "text": "A fire broke out at the Corran Mill warehouse on Saturday night. \n\nFirefighters responded to the scene late Saturday to find flames spreading through the structure. \n\nNo injuries were reported during the incident. \n\nEmergency crews worked through the night to contain the blaze. \n\nLocal authorities confirmed that the building was evacuated. \n\nThe fire originated within the warehouse complex. \n\nNo fatalities or injuries were reported by emergency services.\n\nThis marks the second fire to occur at the site this year. \n\nThe warehouse is owned by Brightfold Ltd. \n\nThe company has not released a statement regarding the cause of the fire. \n\nInvestigators are currently looking into the circumstances of the blaze.\n\nFire chief Dana Okafor provided details on the response to the scene.\n\n\"The sprinklers had been switched off,\" Okafor said.\n\nThe remark addressed the failure of the building's suppression system during the fire.\n\nMultiple firefighters arrived at the warehouse to combat the flames.\n\nA total of six engines were deployed to the scene.\n\nThe fire was declared out by 4 a.m. Sunday morning.\n\nPreliminary estimates place the damage at £800,000.\n\nA safety inspection was due in March.",
+   "piece": 2,
+   "form": "news",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 75,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 3.9,
+   "listed": [],
+   "text": "A fire broke out at the Corran Mill warehouse on Saturday night. \n\nNo injuries were reported at the scene.\n\nThis was the second fire at the site this year.\n\nBrightfold Ltd. is the owner of the warehouse.\n\n\"The sprinklers had been switched off,\" Fire chief Dana Okafor said.\n\nTK firefighters responded to the scene with TK engines.\n\nThe fire was out by 4 a.m.\n\nDamage is estimated at £800,000.\n\nAn inspection was due in March.",
+   "piece": 2,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 275,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 8.5,
+   "listed": [
+    {
+     "words": "hundreds of students",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Teachers at Northgate Academy walked out of their classrooms on Thursday to protest a proposed pay settlement. The walkout began during the morning hours, leaving hundreds of students without instruction as faculty members gathered outside the school gates. The demonstration follows weeks of escalating tension between the teaching staff and the administration over contract negotiations.\n\nThis represents the first strike in the history of the school. The decision to walk out came after 70 teachers cast votes in favor of the industrial action, signaling a significant shift in the relationship between the faculty and the board. While the vote was decisive, the move marks a period of unprecedented instability for the institution. The scale of the disruption has left the community grappling with the reality of a workforce that feels pushed to a breaking point.\n\nUnion representative Mei Tanaka stood among the crowd of educators as the morning chill set in. She noted that the decision to strike was not one made lightly by the staff, but rather a necessity forced by the current terms. \"Nobody wants to stand outside in the rain,\" Tanaka said.\n\nThe dispute centers on a pay offer from the school administration that amounted to 2 percent. The union had requested a 6 percent increase to account for rising costs of living. With the teachers on strike, the school was effectively closed to 1,100 pupils, leaving parents to scramble for childcare and alternatives.\n\nHead teacher Graham Pell has overseen the academy through several cycles of negotiation, but the current impasse represents a sharp departure from previous years. Formal talks between the administration and the union officially broke down on 3 October.",
+   "piece": 3,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 262,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 8.8,
+   "listed": [],
+   "text": "Teachers at Northgate Academy walked out of their classrooms on Thursday to protest a proposed pay settlement.\n\nThe walkout began during morning hours as faculty members gathered outside the school gates. Protesters carried signs regarding salary increases and cost-of-living adjustments.\n\nAdministrators stated the walkout disrupted regular instruction for students arriving at the campus. No faculty members reported any physical altercations during the commencement of the protest.\n\nThis marks the first strike in the history of Northgate Academy.\n\nThe decision to strike followed a vote by the faculty. Seventy teachers voted in favor of the walkout during a meeting held prior to the demonstration.\n\nThe school currently employs a full-time staff of 70 teachers. Administrators confirmed that the labor action would impact daily operations for the student body.\n\n\"Nobody wants to stand outside in the rain,\" said Mei Tanaka, a representative for the teachers' union.\n\nTanaka stated that the decision to strike was not the preferred outcome for the staff. She noted that the picket line was a response to the current negotiations.\n\nThe school administration proposed a 2 percent pay increase during the most recent negotiation cycle.\n\nThe union requested a 6 percent increase to match inflation and living costs. The proposed settlement was rejected by the voting faculty.\n\nThe closure of classrooms affects 1,100 pupils enrolled at Northgate Academy. The school remains closed to students as the strike continues.\n\nThe head teacher of Northgate Academy is Graham Pell.\n\nNegotiations between the administration and the union officially broke down on 3 October. Following the breakdown, the union moved to organize the walkout.",
+   "piece": 3,
+   "form": "news",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 137,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 5.5,
+   "listed": [],
+   "text": "Teachers at Northgate Academy walked out of their classrooms on Thursday to protest a proposed pay deal. \n\nThe walkout began on Thursday morning. The faculty left the building to signal their dissatisfaction with current wage offerings.\n\nThis marks the first strike in the history of Northgate Academy. \n\nThe decision to strike followed a vote among the faculty. Out of 70 teachers, the vote resulted in a mandate to walk out. The strike aims to address concerns regarding compensation and contract terms.\n\n\"Nobody wants to stand outside in the rain,\" said union representative Mei Tanaka.\n\nThe school administration offered a 2 percent pay increase. The union requested a 6 percent increase. \n\nThe walkout left the school closed to 1,100 pupils.\n\nThe head teacher is Graham Pell. \n\nNegotiations between the school and the union broke down on 3 October.",
+   "piece": 3,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 348,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.5,
+   "listed": [
+    {
+     "words": "thousands of drivers",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Ostrava Road bridge is open to traffic again after 18 months of closures and structural repairs. Crews completed the final inspection on Monday morning, signaling the end of a nearly two-year period of detours and congestion for local commuters. The closure began when inspectors identified critical fatigue in the primary support beams, necessitating a complete overhaul of the bridge's foundation and deck. During the hiatus, traffic was rerouted through neighboring townships, forcing thousands of drivers onto narrower, winding backroads. For most residents, the reopening marks a return to normalcy, though the physical scars of the construction equipment and fresh asphalt remain visible.\n\nWhile the reopening provides relief to the community, the final cost of the project remains unconfirmed as officials work to reconcile the books. Initial estimates for the structural reinforcements were significantly lower than the final invoices submitted by contractors, leaving the municipal budget in a state of flux. The project went well over the original projected budget, triggering a series of internal reviews regarding the scope of the work and the sudden necessity of the repairs. As the city council prepares to review the financial fallout, the discrepancy between the planned maintenance and the actual expenditures has become a point of contention for taxpayers.\n\nEngineer Luis Romero, who oversaw the technical aspects of the reconstruction, stood near the bridge entrance as the first wave of traffic approached. He noted that the reinforcements were designed not just for longevity, but for the shifting demands of modern transit. \"It will carry heavy trucks again,\" Romero said, looking toward the reinforced steel supports.\n\nBefore the closure, the span served as a vital artery for the region, handling approximately 30,000 vehicles every day. The heavy volume of transit had contributed to the rapid deterioration that necessitated the shutdown. After months of intermittent work and staggered inspections, the bridge officially opened on 2 September. The morning rush saw a surge of drivers as the thoroughfare reclaimed its role as a primary transit route.\n\nDespite the massive increase in project costs, the toll to cross the bridge will remain at $2.",
+   "piece": 4,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 165,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.2,
+   "listed": [
+    {
+     "words": "in early 2023",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "Department of Transportation",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The Ostrava Road bridge reopened to traffic Tuesday morning following 18 months of structural repairs.\n\nThe closure began in early 2023 to address integrity issues. Crews worked through various weather conditions to complete the project.\n\nTraffic flow resumed during the morning commute. Local authorities stated the bridge is now rated for full capacity.\n\nThe final cost of the project has not yet been released by the Department of Transportation. \n\nInitial estimates provided during the first phase of construction were lower than the final expenditure. Officials have not confirmed if the repairs exceeded the original budget.\n\nThe project involved reinforcing the pier supports and resurfacing the deck. The fiscal impact of the 18-month closure remains under review.\n\n\"It will carry heavy trucks again,\" said lead engineer Luis Romero.\n\nRomero stated that the structural reinforcements meet all current safety standards for commercial transit.\n\nBefore the closure, approximately 30,000 vehicles used the bridge daily.\n\nThe bridge officially reopened on September 2.\n\nThe toll for crossing remains at $2.",
+   "piece": 4,
+   "form": "news",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 125,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 5.2,
+   "listed": [],
+   "text": "The Ostrava Road bridge reopened to traffic following 18 months of repairs.\n\nConstruction crews finished work on the structure to allow vehicles to cross once again. The closure began 18 months ago to facilitate structural repairs.\n\nThe bridge serves as a primary transit point for the region. Local authorities confirmed the reopening coincided with the completion of the final inspection.\n\nTK.\n\nThe project own's budget was exceeded during the repair process. Final costs for the construction remain TK.\n\n\"It will carry heavy trucks again,\" Luis Romero said.\n\nThe engineer noted the capacity of the bridge following the structural work.\n\nBefore the closure, approximately 30,000 vehicles used the bridge per day.\n\nThe bridge reopened on 2 September.\n\nThe toll for crossing the bridge remains at $2.",
+   "piece": 4,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 4,
+   "cards": 5,
+   "words": 384,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 11.3,
+   "listed": [
+    {
+     "words": "100 homes",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The water running through the taps in Pinehurst failed a lead test last week. What was supposed to be a routine check of the municipal supply instead revealed a contamination issue that has left the community questioning the safety of its most basic necessity. The results arrived late in the week, signaling a sudden shift in the town's quiet routine and setting off a wave of concern among residents who rely on the local system for their daily needs.\n\nThe news has left a specific group of residents scrambling for alternatives as officials issue guidance on how to manage the sudden risk. Approximately 100 homes have been told to use bottled water as a precaution while the source of the contamination is investigated. As families search for clean supplies, the uncertainty of how many more households will be affected hangs over the town, turning routine morning routines into a logistical struggle for many.\n\n[[BE beat 3]]\nThe danger is particularly acute for the most vulnerable members of the community, according to health officials. Amara Diallo, the local health officer, issued a stern warning regarding the level of lead detected in the samples. \"Children under six should not drink tap water,\" Diallo said, emphasizing the heightened risk of neurodevelopmental issues in young children. The guidance serves as a grim reminder of the invisible threat now present in the pipes, forcing parents to weigh the necessity of tap water against the potential for long-term health consequences.\n\nThe testing results provided a stark look at the level of contamination present in the water. The lead levels were found to be significantly higher than the permitted threshold, reaching levels well above the legal limit of s most stringent regulations. While the limit is 15 parts per billion, the recent samples showed a much more troubling concentration. The tests, which were taken on 8 April, provided the first concrete evidence of the failure in the water quality.\n\nThe presence of lead in the current supply is tied to the aging infrastructure of the town. Many of the pipes were laid in the 1950s, a period when the composition of plumbing materials was different from modern standards. As these decades-old pipes continue to serve the community, the risk of leaching has become a pressing reality for the residents of Pinehurst.",
+   "piece": 5,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 198,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.6,
+   "listed": [],
+   "text": "Water in Pinehurst failed a lead test last week, according to local health officials. The results indicated levels of lead exceeding safety standards in the municipal supply. Testing was conducted to assess the stability of the local water infrastructure.\n\nHealth officials have advised residents in several areas to use bottled water for drinking and cooking. The number of homes affected by the advisory has not yet been finalized. Officials are working to identify the specific households at risk.\n\n\"Children under six should not drink tap water,\" said Health Officer Amara Diallo. \n\nDiallo stated that the advisory is a precautionary measure to prevent lead exposure in the most vulnerable residents. The health department is monitoring the situation as more data becomes available.\n\nThe lead levels recorded in the tests were significantly higher than the legal limit of 15 parts per billion. The tests were taken on 8 April.\n\nThe data from the April 8 tests prompted the immediate health advisory. Researchers are comparing these results to previous baseline measurements to determine the scope of the contamination.\n\nThe pipes in the affected areas were laid in the 1950s. Municipal records indicate the infrastructure has been in place for several decades.",
+   "piece": 5,
+   "form": "news",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 62,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 3.4,
+   "listed": [],
+   "text": "Lead levels in the Pinehurst water supply failed a safety test last week.\n\nTK homes were told to use bottled water following the results.\n\n\"Children under six should not drink tap water,\" said health officer Amara Diallo.\n\nThe lead levels measured TK parts per billion. The limit is 15. Tests were taken on 8 April.\n\nThe pipes were laid in the 1950s.",
+   "piece": 5,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 335,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 9.8,
+   "listed": [],
+   "text": "Grayford Hospital will eliminate 120 positions by the end of the year as part of a sweeping restructuring plan designed to stabilize its finances. The layoffs will affect various departments across the facility, marking the most significant reduction in force in the hospital's recent history. Management stated that the decision was necessary to ensure the long-term viability of the institution, though the immediate impact will be felt by dozens of families in the community. The cuts are scheduled to take effect over the coming months, with the final departures occurring before the close of December.\n\nThe workforce reduction follows a period of significant financial instability for the hospital. Last year, the facility faced substantial losses that threatened its ability to maintain daily operations. While the exact amount of the deficit has not been publicly disclosed, the fiscal shortfall necessitated a reevaluation of the hospital's staffing models and operational costs. Administrators have indicated that these measures are intended to prevent further erosion of the hospital's budget.\n\nChief executive Nadia Feld addressed the staff regarding the impending changes, acknowledging the weight of the announcement. She noted that the restructuring was a difficult but essential step to protect the hospital's future. \"These are the hardest decisions I have made,\" Feld said. She emphasized that the leadership team spent months analyzing the budget to find a path forward that would preserve the core mission of the hospital while addressing the reality of the financial situation.\n\nThe majority of the layoffs will target administrative roles, as the hospital seeks to lean out its corporate and support departments. Despite the cuts, the maternity unit will remain fully operational, with no staff reductions planned for that department. The administration intends to prioritize frontline clinical services to ensure patient care remains uninterrupted during the transition.\n\nA general staff meeting is scheduled for Friday to discuss the implementation of the cuts and answer questions from employees. Management expects a heavy turnout as workers seek clarity on how the reorganization will affect their specific roles.",
+   "piece": 6,
+   "form": "news",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 245,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 7.9,
+   "listed": [
+    {
+     "words": "December 31",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "Grayford Hospital will eliminate 120 positions by the end of the year, according to an internal memo released Tuesday.\n\nThe workforce reduction will impact various departments across the facility. Hospital leadership stated the cuts are necessary to ensure the institution's continued operation.\n\nThe announcement comes as the facility faces significant financial pressure. The hospital has not specified which departments will face the largest reductions, though the timeline for the layoffs is set for completion by December 31.\n\nThe layoffs follow a period of significant financial loss for the hospital. While the exact deficit was not disclosed in the announcement, hospital officials confirmed the institution suffered heavy losses throughout the previous fiscal year.\n\nThe administration cited these losses as the primary driver for the restructuring. The current plan aims to stabilize the hospital's budget before the new year begins.\n\n\"These are the hardest decisions I have made,\" said Chief Executive Nadia Feld in a statement regarding the workforce reduction.\n\nFeld noted that the decision to reduce staff was made after reviewing the hospital's financial standing. She stated that the leadership team evaluated all possible alternatives before moving forward with the cuts.\n\nThe executive maintained that the move is necessary to protect the hospital's long-term viability.\n\nThe majority of the job cuts will target administrative roles within the organization. \n\nThe hospital confirmed that the maternity unit will remain fully operational and will not face staff reductions.\n\nA staff meeting is scheduled for Friday to discuss the transition.",
+   "piece": 6,
+   "form": "news",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 1,
+   "covered": 5,
+   "cards": 5,
+   "words": 50,
+   "low": 400,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 2.9,
+   "listed": [],
+   "text": "Grayford hospital will cut 120 jobs by the end of the year.\n\nThe hospital lost TK last year.\n\n\"These are the hardest decisions I have made,\" said Chief executive Nadia Feld.\n\nMost cuts will occur in administration. The maternity unit will stay open.\n\nA staff meeting is scheduled for Friday.",
+   "piece": 6,
+   "form": "news",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 182,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 5.7,
+   "listed": [],
+   "text": "The key turns in the lock with a heavy, metallic click that resonates through the quiet of Quay Lane. Before the sun has even thought to touch the water, Joan Achebe is stepping into the cool, flour-dusted darkness of the bakery. She moves with a practiced rhythm, her boots making soft thuds against the floorboards that have been smoothed by decades of footsteps. The air inside is still, holding the faint, lingering scent of yeast and sugar from the day before.\n\nShe reaches for the light switch, and the workspace awakens, casting a warm glow over the stainless steel and the heavy wooden kneading tables. This is the ritual her father performed every morning for forty years, a sequence of movements handed down through blood and habit. As she sets her apron on the hook, she looks out the front window at the graying sky over the coast. The town is still asleep, but the ovens are waiting. She moves to the sink to wash her hands, the sound of running water the only thing breaking the silence of the pre-dawn air.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 198,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.2,
+   "listed": [],
+   "text": "The iron key turns in the lock with a heavy, familiar resistance, a sound that has echoed through the salt air of Quay Lane every morning for decades. Before the sun has even considered cresting the horizon, Joan Achebe stands in the gray pre-dawn light, her fingers numb from the morning chill. She pulls the heavy oak door open, stepping into the scent of flour and yeast that seems to have permeated the very floorboards. \n\nIt is a ritual of precision. She moves through the darkened shop, her footsteps muffled by the dusting of flour on the linoleum, reaching for the light switches with practiced ease. As the warm glow of the overhead lamps flickers to life, the bakery begins to wake. For Joan, this isn't just a business; it is a handover. She moves to the heavy industrial mixers and the massive steel ovens, her movements mirroring the ghost of her father’s hands. Every creak of the building and every whistle of the wind off the water feels like a conversation with the past. In this quiet hour, before the rest of Marlow Cove stirs, she is not just opening a shop—she is stepping into a legacy.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 213,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 6.6,
+   "listed": [
+    {
+     "words": "forty-five years",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The air on Quay Lane is heavy with the scent of salt spray and damp cobblestones as the first grey light of dawn begins to bleed through the fog. Joan Achebe pulls her coat tighter against the morning chill, her fingers tracing the familiar ridges of the heavy brass key. She approaches the door of the bakery, the metal cold against her palm, and inserts the key into the lock with a practiced, rhythmic twist.\n\nThe mechanism yields with a familiar click, a sound that has signaled the start of a workday for forty-five years. As she steps inside, the sudden shift from the biting coastal wind to the stillness of the shop catches her breath. The darkness inside is thick, smelling of yeast, flour, and the faint, lingering warmth of the previous day's ovens.\n\nShe moves through the shadows, navigating the narrow aisles by memory alone. Her boots make soft, rhythmic thuds on the floorboards, echoing the movements of her father before her. This ritual—the unlocking, the switching on of the pilot lights, the quiet communion with the rising heat—is a sequence passed down through blood and habit. In the silence of the pre-dawn hour, the bakery feels less like a business and more like a living thing, waiting to be fed.",
+   "piece": 7,
+   "form": "feature",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 178,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 5.5,
+   "listed": [],
+   "text": "Pepper sits by the chain-link gate of the Fenwick animal shelter, her grey muzzle pressed against the wire. The afternoon sun catches the coarse texture of her coat, casting a long, thin shadow across the gravel walkway. She does not bark or pace like the younger dogs in the adjacent runs. Instead, she remains still, her amber eyes fixed on the heavy metal door that leads to the main intake area. \n\nEvery few minutes, she shifts her weight, the sound of her claws clicking against the pavement punctuating the low hum of the ventilation fans. She waits through the quiet periods and the sudden bursts of noise from the kennel block. When a figure passes in the distance, her ears twitch forward, but she does not move from the gate. She stays in her spot, a silent fixture of the perimeter, watching the shadows stretch toward the fence. The air carries the scent of pine and wet concrete, and the dog remains focused on the movement beyond the gate, waiting for a hand to reach through the mesh.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 1,
+   "cards": 6,
+   "words": 211,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 6.5,
+   "listed": [],
+   "text": "Pepper sits by the chain-link gate of the Fenwick animal shelter, her grey muzzle resting against the cold metal. She does not bark or jump when the heavy steel door at the far end of the kennel row creaks open. She simply watches. Her tail gives a single, rhythmic thump against the concrete floor, a sound that is lost beneath the low hum of the industrial ventilation system.\n\nThe shelter is dim, lit mostly by the pale, filtered light of an overcast afternoon. Pepper’s eyes, clouded slightly with age but still sharp, track every movement of the staff. She has learned the difference between the heavy footfalls of the morning cleaners and the hurried, lighter steps of the afternoon volunteers. She waits for the latter. \n\nWhen a shadow passes the gate, Pepper shifts her weight, her claws clicking softly against the floor. She remains still, a quiet fixture of the kennel block, looking less like a dog waiting for a home and more like a sentry keeping watch over an empty post. The air smells of pine cleaner and the faint, metallic scent of rain. Every few minutes, she lifts her head, ears twitching toward the sounds of the street outside, waiting for a sound that signals her turn to walk.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 1,
+   "covered": 1,
+   "cards": 6,
+   "words": 188,
+   "low": 1200,
+   "high": 3000,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 5.9,
+   "listed": [],
+   "text": "Pepper sits by the chain-link gate of the Fenwick animal shelter, her grey coat blending into the shadows of the evening. The dog does not bark or pace. She simply waits, her eyes fixed on the gravel path that leads to the entrance. Every time a car engine hums in the distance or a heavy door clicks shut, Pepper lifts her head, ears twitching toward the sound.\n\nThe air in the shelter yard is cool, carrying the faint scent of pine and the antiseptic tang of the kennels. Pepper’s tail gives a single, rhythmic thump against the concrete floor of her enclosure. She has been at the shelter for TK days, according to the intake logs. \n\nAs the sun dips below the tree line, the light turns a bruised purple, casting long shadows across the yard. Pepper remains motionless, a silent silhouette against the metal mesh. She watches the empty walkway, waiting for a footstep or a hand to reach through the gate. In the quiet of the late afternoon, the only sound is the distant rustle of leaves and the steady breathing of the dogs waiting inside.",
+   "piece": 8,
+   "form": "feature",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 344,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 10.1,
+   "listed": [],
+   "text": "For the commuters in Derwent, the morning routine has always been anchored by the steady rhythm of the local bus lines. But lately, a new tension has begun to mount among the riders waiting at the stops. The sudden announcement of an upcoming fare hike has left many wondering why the cost of a basic necessity is suddenly climbing. For some, it is a matter of household budgets; for others, it is a question of the principle of public service. As the price of a ticket rises, the community is searching for a reason that makes sense. They want to know why the cost of getting from one side of the county to the other is changing so abruptly, and whether the service they rely on can actually afford the increase.\n\nThe reason for the shift is rooted in a looming deadline. The county’s annual grant to the bus company, which has subsidized much of the operational cost for years, is set to end in January. Without that infusion of capital, the company faces a significant budget gap that it intends to bridge through increased passenger fees.\n\nThe transition marks a departure from the previous pricing structure. The fare rises from the current rates to a new level starting in the new year. This financial shift follows the conclusion of a $6 million annual grant provided by the county. For much of the recent history of the transit system, that $6 million served as the backbone of the service, allowing for a pricing model that remained stable even as operational costs fluctuated. The scale of the impact is significant, as the lines currently serve approximately 18,000 riders every single day.\n\nWhile the increase in cost is certain, the future of the service itself remains uncertain. It is not yet known if the company will implement route cuts to balance the books or if the higher fares will be enough to maintain the current coverage.\n\nThe community will have an opportunity to voice concerns and seek clarity during a public meeting scheduled for 14 January.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 514,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 14.6,
+   "listed": [],
+   "text": "For decades, the morning commute in Derwent has followed a predictable rhythm: a heavy steel door slides open, a transit card taps a sensor, and the bus pulls away into the fog. That rhythm is about to change. For the riders who rely on these routes to reach work, school, and doctors, a new reality is appearing on the digital fare boards and the printed schedules. The cost of a single trip is climbing, and for many, the increase represents a significant portion of their daily wages.\n\nThe sudden shift has left commuters questioning the math behind the movement. The central question facing the city is simple: Why are bus fares in Derwent going up?\n\nThe increase is the result of a sudden disappearance of local government support. For years, the transit system operated under a heavy subsidy provided by the county, which covered much of the operational deficit. That financial safety net is set to vanish.\n\nThe county's grant to the bus company ends in January. Without that infusion of capital, the company faces a massive budget shortfall that must be filled by the people using the service. The fare hikes are the primary mechanism being proposed to bridge the gap between the current operating budget and the cost of keeping the fleet on the road. While the company maintains that the increases are necessary to prevent a total service collapse, the timing leaves riders with little recourse but to pay the higher price or find another way to move through the city.\n\nThe scale of the financial shift is stark. The annual grant provided by the county was $6 million, a sum that acted as the backbone of the transit budget. As that funding expires, the fare prices are scheduled to shift from current rates to much higher tiers, though the exact final price per rider remains subject to the new budget implementation.\n\nThe importance of the service to the local economy cannot be overstated. At the height of current operations, the buses carry approximately 18,000 riders a day. These riders represent a cross-section of the Derwent workforce, many of whom have no access to private vehicles.\n\nThe $6 million annual subsidy allowed the company to maintain a level of service that matched the density of the city's transit needs. With the loss of that funding, the company is forced to reconcile its books with a reality where the farebox must do more of the heavy lifting. For the 18,000 daily passengers, the end of the grant marks the end of an era of subsidized mobility.\n\nWhile the price increase is a certainty, the structure of the service remains a question mark. It is not yet known if the company will attempt to maintain every current line or if the budget gap will necessitate own-route cuts. The impact on residents in outlying neighborhoods depends heavily on whether these routes remain active or are sacrificed to balance the books.\n\nThe community's ability to voice concerns is limited to the remaining calendar days in the month. A public meeting is scheduled for 14 January.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 252,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 7.8,
+   "listed": [],
+   "text": "Why are bus fares in Derwent going up? For commuters and students who rely on the transit network to navigate the county, the sudden notification of price hikes has raised questions about the stability of the local transit system. The cost of a daily pass and individual tickets is set to shift, leaving many to wonder why the price of travel has become a sudden burden.\n\nThe short answer is that the county's grant to the bus company ends in January. For years, the subsidy provided a financial cushion that kept passenger costs at a specific baseline. As that funding period reaches its conclusion, the bus company faces a sudden deficit in its operating budget. Without the annual injection of county funds to offset costs, the company is moving to adjust fares to cover the gap.\n\nThe fare rises from TK to TK. Under the previous funding structure, the grant provided by the county amounted to $6 million a year. This subsidy supported a system that saw 18,000 riders a day. The loss of the $6 million annual grant creates a significant hole in the budget required to maintain current service levels and vehicle upkeep.\n\nIt remains unknown whether routes will be cut. While the fare increases are a confirmed response to the end of the grant, the company has not specified if the price hikes will be enough to maintain the current map or if certain lines will be eliminated to save costs.\n\nA public meeting is scheduled for 14 January.",
+   "piece": 9,
+   "form": "explainer",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 545,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 15.4,
+   "listed": [
+    {
+     "words": "12 May",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For the residents of Lowmoor, the lines on a map have always been more than mere geography. They are the boundaries of security, the difference between a dry floor and a ruined life. Now, as new projections circulate through the community, a single question hangs over the coast: what is the new flood map for Lowmoor? For decades, the town has lived by a predictable rhythm of tides and seasons, but the shifting data suggests that the old boundaries no longer hold. The uncertainty has turned neighbors into investigators, each looking at the shoreline with a new sense of dread. The maps are being redrawn, and for those living on the edge of the water, the implications are as immediate as they are profound.\n\nThe answer is written in the updated risk assessments, and it is not the news the community hoped for. The revised projections indicate that the new flood zones will expand significantly, pulling a much larger portion of the town into the high-risk category. For many, the shift means that homes previously considered safe or even elevated are now officially marked as vulnerable to rising waters. This expansion does not just cover a few houses; it encompasses entire streets that have never seen significant flooding before. The new lines on the map place more homes in the high-risk zone than any previous model, turning previously stable properties into assets that face immediate questions of viability. As the risk levels rise on paper, the sense of permanence that once defined the Lowmoor coastline is beginning to dissolve.\n\nThe map was published by the Environment Agency on 12 May, following an extensive review of hydrological models and updated topographical data. This technical assessment was built upon a comprehensive analysis of rainfall and tidal data collected since 1990, a period of significant climatic shifts that the agency used to project future scenarios. The data represents decades of observation, tracking how heavier rainfall events and shifting sea levels interact with the specific drainage patterns of the Lowmoor basin. \n\nThe agency’s modeling took into account the increasing frequency of extreme weather events recorded over the last thirty years, using these historical patterns to forecast the likelihood of inundation during peak storm surges. By integrating this historical rainfall data with more modern satellite imagery, the agency created a composite view of how water will move through the terrain during a major event. The results show that the historical floodplains have shifted, moving inland and upward. The new maps reflect a reality where the water's reach is no longer confined to the traditional low-lying basins, but extends into areas that were once considered much higher ground.\n\nWhile the physical boundaries of the flood zones are now clear, the financial fallout remains an unfolding mystery. It is not yet known how insurers will respond to these updated risk assessments. As the Environment Agency’s data moves from technical reports into the hands of private companies, the community faces the possibility of sudden premium hikes or the withdrawal of coverage altogether.\n\nFor those living within the new lines, the window for action is narrow. Homeowners have the opportunity to review their individual cases and submit formal challenges to the new designations. The process for filing an appeal remains open until 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 5,
+   "words": 137,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 5.1,
+   "listed": [
+    {
+     "words": "12 May",
+     "kind": "date",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "What is the new flood map for Lowmoor?\n\nThe updated map expands the boundaries of the flood zone, placing significantly more homes within the high-risk designation.\n\nThe map was published by the Environment Agency on 12 May. It was developed through a comprehensive analysis of hydrological models and historical rainfall data collected since 1990. The agency states that the shifts in the boundary reflect updated projections of surface water runoff and rising water levels in the surrounding catchment areas.\n\nIt is not yet clear how insurance providers will respond to the new data. While the Environment Agency provides the geographical parameters, the specific impact on individual premiums and coverage eligibility remains uncertain.\n\nHomeowners identified as being within the new zone have the opportunity to submit formal appeals. The window for these submissions remains open until 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 2,
+   "covered": 5,
+   "cards": 5,
+   "words": 59,
+   "low": 600,
+   "high": 1200,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 3.2,
+   "listed": [],
+   "text": "What is the new flood map for Lowmoor?\n\nThe updated map places TK more homes within the high-risk flood zone.\n\nThe Environment Agency published the map on TK. This updated assessment is based on rainfall data collected since 1990.\n\nIt is not known how insurers will respond to the updated data.\n\nHomeowners can appeal the findings until 30 June.",
+   "piece": 10,
+   "form": "explainer",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 574,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 16.1,
+   "listed": [
+    {
+     "words": "hundreds of people",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The salt air over Beacon Park used to belong to everyone, but the city is preparing to hand the keys to the highest bidder. Proposals are moving forward to sell the historic pier to private developers, turning a community staple into a gated luxury enclave. For generations, the wooden planks have weathered the storms and hosted the footsteps of locals, but the current administration sees only a line item on a ledger.\n\nThis sale represents more than just a shift in property ownership; it is a permanent loss of public space. Once the developers break ground and the fences go up, the pier will no longer be a place for a morning stroll or a sunset view for the people who live here. The city should recognize that some assets are too valuable to be liquidated. Beacon Park should remain public, held in trust for the community rather than sold to the highest bidder.\n\nThe numbers behind the potential sale suggest a space that is woven into the daily fabric of the city. According to a recent city survey, the pier serves as a primary destination for residents, with hundreds of people utilizing the walkways every single week. The data shows that the park is not merely an aesthetic backdrop but a functional necessity for urban life. Local groups have tracked usage patterns, noting that the space sees constant foot traffic from students, seniors, and families alike. While the developers see an empty plot of land ripe for construction, the survey results reveal a living, breathing hub that currently serves the entire population without cost or barrier.\n\nThe financial justification for the sale is similarly thin when measured against the city's long-term needs. The proposed sale would raise approximately $8 million, a figure that sounds substantial on a balance sheet but pales in comparison to the scale of municipal infrastructure requirements. To put that amount in perspective, $8 million would cover less than one year of necessary road repairs across the city's aging transit network. Trading a permanent community landmark for a single year of road maintenance is a shortsighted trade. Once the capital is spent on crumbling asphalt, the pier will be gone forever, leaving the city with nothing to show for the loss but a temporary patch on a budget deficit.\n\nProponents of the deal argue that the $8 million infusion is vital for stabilizing the city's precarious finances and addressing immediate fiscal pressures. They claim the windfall is a necessary injection of liquidity to prevent further budget cuts in other departments. However, this logic is fundamentally flawed. This influx of cash is a one-off windfall, a single shot of capital that will vanish as quickly as it arrives. Relying on the sale of public assets to fix structural budget issues is a temporary fix for a permanent problem. Instead of depleating the city's legacy to balance a ledger, the administration should look toward sustainable revenue streams that do not involve selling off the community's soul.\n\nThe fate of the pier rests in the hands of the city council, who are scheduled to hold the final vote on 20 May. This decision will define the character of our waterfront for decades to come. Decisions made in closed rooms should not override the will of the people who actually use the space. If you want to keep Beacon Park open to all, make your voice heard. Write to the councillors before the vote.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 2,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 457,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 13.4,
+   "listed": [
+    {
+     "words": "85%",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    },
+    {
+     "words": "thousands of citizens",
+     "kind": "figure",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "The blueprints are already on the desks of developers. For decades, the salt air and the sound of children playing have defined Beacon Park, but the city now views those same views as nothing more than liquid assets. The plan is simple: sell the pier, clear the coastline, and hand the keys to the highest bidder. If this sale goes through, the horizon we all know will be replaced by glass towers and private balconies.\n\nWe cannot let them do it. Beacon Park is not a surplus line item waiting to be balanced; it is a vital lung for our community. Selling it would be an irreversible mistake that trades our civic heritage for a temporary windfall. The park belongs to the people, and it must remain public land for generations to come.\n\nThe sheer scale of the community's reliance on this space cannot be overstated. Just last week, a city-wide survey revealed that over 85% of local residents visit the pier at least once a week, making it one of the most utilized public spaces in the district. It is the heartbeat of our weekend routines and the backdrop of our daily lives. To hand this space over to private interests is to strip away the primary gathering point for thousands of citizens who rely on it for recreation, connection, and fresh air.\n\nThe financial argument for the sale is equally hollow when held up to scrutiny. The city claims the sale would raise $8 million, but when you look at the municipal budget, that figure is a drop in the bucket. For context, $8 million represents less than one year of the projected costs for our city’s essential road repairs. We are being asked to sacrifice a permanent, priceless natural resource for a one-time infusion of cash that won't even cover our crumbling infrastructure for a single season.\n\nProponents of the sale argue that the money is desperately needed to plug fiscal holes and address immediate budgetary pressures. They claim we cannot afford to keep the park as it is. However, this is a short-sighted-trap. The $8 million is a one-off windfall that will vanish into the general fund almost immediately, leaving us with nothing but a depleted coastline. Once the pier is gone, we cannot buy it back, no matter how much money we find in the next budget cycle.\n\nThe decision rests with those who hold our future in their hands. The City Council will cast their final votes on 20 May. This is not just a vote about real estate; it is a vote about our values. I urge every resident to pick up a pen. Write to your councillors before the deadline and tell them: the park is not for sale.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 1,
+   "covered": 5,
+   "cards": 6,
+   "words": 471,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 13.6,
+   "listed": [],
+   "text": "The city has officially announced its plan to sell Beacon Park to private developers. For decades, the green expanse has served as the lungs of our downtown, a place where the concrete heat of the streets finally gives way to shade and grass. Now, that legacy is on the chopping block. The proposal to hand over our waterfront to the highest bidder isn't just a change in zoning; it is a fundamental shift in how this city views its own soul.\n\nWe cannot allow this sale to proceed. Beacon Park should remain a public asset, held in trust for every citizen rather than auctioned off to the wealthiest interest groups. While development can bring growth, it should not come at the cost of the communal spaces that make urban life livable. Once a park is paved over, it is gone forever. We must protect our public lands from being liquidated for short-term gains.\n\nThe necessity of this space is reflected in its own usage. According to a recent city survey, the park is utilized by TK people every single week. These are not just casual strollers; these are the residents who rely on the space for recreation, community gatherings, and a moment of respite. The survey data shows that the density of foot traffic in Beacon Park is higher than any other municipal green space in the district. To lose this space is to strip the surrounding neighborhoods of their primary social hub.\n\n[[beats 4]]\nThe financial argument for the sale is equally hollow when placed under scrutiny. The city expects the sale to raise $8 million, a figure that might look substantial on a balance sheet but pales in comparison to our infrastructure needs. That $8 million represents less than one year of road repairs across the city. We are effectively trading a permanent, irreplaceable public resource for a fleeting infusion of cash that will be swallowed up by maintenance backlogs almost immediately.\n\nProponents of the deal argue that the money is desperately needed to balance the municipal budget and fund essential services. They claim we cannot afford to keep the park as it is without these funds. However, this is a shortsighted trap. The $8 million is a one-off windfall, a temporary fix that provides no long-term stability. Using a permanent asset to plug a temporary hole is poor governance. We should be looking at recurring revenue streams, not selling our heritage to pay this month's bills.\n\nThe decision rests with the local government, and the clock is ticking. Councillors will vote on the sale on 20 May. This is the moment to decide what kind of city we want to inhabit: one of glass towers or one of living spaces. Do not let them trade our sunlight for a line item. Write to your councillors before the vote.",
+   "piece": 11,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 0,
+   "covered": 5,
+   "cards": 6,
+   "words": 568,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 16.2,
+   "listed": [
+    {
+     "words": "Kellection",
+     "kind": "name",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For decades, the Saturday rhythm of Stanmore has been defined by the low hum of engines and the constant shuffle of tires against asphalt. The high street, a narrow artery of brick and commerce, has become a corridor for transit as much as a destination for people. But the council is now proposing a fundamental shift in that rhythm. A plan is on the table to ban cars from the high street every Saturday, turning the thoroughfare from a transit route into a pedestrian sanctuary. The proposal has ignited a debate among residents and business owners alike, pitting the desire for a quiet, walkable town center against the practical realities of modern commuting. As the council prepares to vote, the community stands at a crossroads, wondering if the streets belong to the machines or the people.\n\n[[beat s2]]\nThis transition is not merely a matter of convenience; it is a necessary evolution for the town's survival. The proposal should move forward, with the pilot program scheduled to begin this summer. By reclaiming the streets from through-traffic, Stanmore can transform its aging commercial core into a vibrant, breathing space. This shift represents an investment in the town's social fabric and its long-term viability.\n\nThe potential for economic revitalization is grounded in real-world precedent. When the town of Kelso implemented a similar Saturday car ban, the results provided a blueprint for what could happen here. Instead of the feared ghost-town effect, Kelso saw a significant rise in footfall. The absence of moving vehicles turned the street into a place where people lingered, sat, and explored. This increased pedestrian density created a natural flow of movement that had been absent when the street was dominated by cars. The surge in visitors suggested that when the barrier of traffic is removed, people are more willing to wander into local businesses, turning a simple transit route into a bustling hub of activity.\n\nBeyond the economic implications, the environmental necessity is becoming impossible to ignore. For the past year, air quality sensors have recorded multiple instances where the high street breached the legal limits for nitrogen dioxide and particulate matter. On those days, the concentration of pollutants reached levels that posed a direct risk to the health of residents and shoppers. The Saturday congestion contributes disproportionately to these spikes, trapping heavy exhaust in the narrow street canyon. By removing vehicular traffic during peak hours, the council can provide an immediate reprieve from these hazardous levels, ensuring the air is breathable for the families who frequent the area.\n\nLocal shop owners have expressed deep concerns, fearing that a ban on cars will lead to lost trade and empty storefronts. They argue that if customers cannot park nearby, they will simply take their business elsewhere. However, the data from Kelso tells a different story. Rather than losing customers, those shops saw improved trade as the pedestrian-friendly environment attracted more casual shoppers and families. The increased footfall in Kellection proved that accessibility is not just about wheels, but about the ease of walking.\n\nThe most logical path forward is to treat this as an experiment rather than a permanent decree. Implementing the ban as a summer pilot allows the community to observe the effects in real-time. If the streets become more vibrant and the air clearer, the case for a permanent change becomes undeniable. The council should flip the switch this June and let the residents decide.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "today",
+   "round": 2
+  },
+  {
+   "made_up": 0,
+   "changed": 0,
+   "tk": 0,
+   "covered": 6,
+   "cards": 6,
+   "words": 605,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 0,
+   "seconds": 17.6,
+   "listed": [],
+   "text": "On Saturday mornings, the high street in Stanmore is a cacophony of idling engines, distracted drivers, and the constant, low-frequency hum of transit. It is a corridor of movement, but it is not a place to linger. Instead of the sound of conversation or the footsteps of neighbors, we are met with the metal barrier of the morning commute. The proposed plan to ban cars from our high street on Saturdays aims to reclaim this space, shifting it from a thoroughfare back to a community hub. For years, we have squeezed into the gaps left by traffic, treating our local shops like pit stops rather than destinations. The proposal isn't just about logistics; it's about deciding what our town center should actually be.\n\nThis shift shouldn't be delayed by indecision or fear of change. The car-free initiative is a vital step toward revitalizing our local economy and reclaiming our public space, and it should begin this summer. By implementing the ban now, we can test the waters during the peak season when footfall is naturally highest. We have the opportunity to transform a congested street into a vibrant pedestrian zone before the momentum for change fades. It is time to prioritize people over parking and own our streets once again.\n\nCritics often worry that removing cars will lead to a ghost town, but the data suggests the exact opposite happens when people can actually walk the streets. Look at Kelso, where a similar weekend vehicle ban was implemented to revitalize the town center. Rather than seeing a exodus of shoppers, the town saw a significant rise in footfall. When the constant threat of traffic is removed, the street becomes inviting. People don't just pass through; they stay. They wander into boutiques they might have driven past, and they linger at cafes. In Kelso, the pedestrian-friendly environment turned a transit route into a destination, proving that accessibility isn't just about wheels—it's about the ease of walking.\n\nBeyond the economic benefits, we must address the invisible cost of our current traffic patterns. For too long, we have ignored the literal weight of the air we breathe. Last year, our high street breached the legal limit for nitrogen dioxide levels on fourteen separate occasions, a figure that far exceeds the health-conscious benchmarks set by environmental agencies. These aren't just numbers on a spreadsheet; they represent the air our children breathe as they walk to school and our elderly neighbors breathe as they step outside. Removing cars on Saturdays would provide an immediate, measurable reprieve, bringing our air quality back within safe parameters and making the high street a healthy environment once more.\n\nThe primary resistance comes from local shop owners who fear that losing street parking means losing their livelihood. It is a valid concern, but it is based on an outdated model of retail. In Kelso, those same fears were voiced by business owners, yet their shops ultimately performed better once the ban took effect. The increased volume of pedestrians created a larger pool of potential customers than the dwindling number of drivers ever could. A car-free street doesn't kill trade; it creates a marketplace where people can shop at a human pace.\n\nWe don't need to commit to a permanent overhaul without evidence. Let us treat this as a trial run. By starting this summer, we can observe the impact in real-time, gathering the data we need to make informed decisions for the future. If we can prove the concept during our busiest months, we can build a permanent legacy of a thriving, breathable, and walkable Stanmore. Let’s turn the engines off and open the doors.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "form",
+   "round": 2
+  },
+  {
+   "made_up": 1,
+   "changed": 0,
+   "tk": 1,
+   "covered": 5,
+   "cards": 6,
+   "words": 591,
+   "low": 650,
+   "high": 800,
+   "in_range": 0,
+   "told": 1,
+   "seconds": 16.8,
+   "listed": [
+    {
+     "words": "convenient",
+     "kind": "quote",
+     "how": "new",
+     "theirs": ""
+    }
+   ],
+   "text": "For years, the Saturday rhythm of Stanmore has been dictated by the low hum of idling engines and the frustrated honk of drivers searching for a parking space. The high street, once a place for lingering, has become a mere thoroughfare—a gauntlet of brake lights and exhaust fumes that separates neighbors from one another. Now, the local council has proposed a radical shift: a total ban on cars from the high street every Saturday. It is a move that has stirred the coffee in every cafe and sparked heated debates across every doorstep in town. Supporters see a vision of a rejuvenated community, while others see the death knell of convenience. As the proposal moves toward a vote, the question is no longer just about traffic management, but about the very soul of our streets.\n\nThis transition should not merely be discussed; it should be implemented. We must move forward with the car ban starting this summer. Procrastination only serves to delay the inevitable need for change, and waiting for a more \"convenient\" time is a luxury our crumbling high street can no longer afford. A summer trial offers the perfect window to transform our town from a congested transit corridor into a vibrant, pedestrian-friendly destination. It is time to reclaim our streets for the people who live here, rather than the vehicles passing through.\n\n[[beat s3]]\nThe fear that removing cars will empty our streets is mathematically unfounded. We need only look to the experiences of towns like Kelso to see the potential for success. When Kelso implemented a similar weekend ban, the results were not a ghost town, but a revitalization. Instead of the expected exodus, footfall rose significantly following the implementation. By removing the barrier of through-traffic, the town became a place where people actually wanted to walk, linger, and explore. This surge in pedestrian activity breathed new life into the local economy, proving that when you make a street accessible to people rather than cars, the people respond by showing up.\n\nBeyond the economic vitality, there is the inescapable matter of the air we breathe. Currently, our high street is failing the very people who use it most. The street breaches the legal limit on air quality on TK occasions per year, making our Saturday strolls a literal health hazard. These spikes in pollutants are directly linked to the congestion that defines our current weekend reality. A car ban would immediately slash these localized emissions, bringing our air quality back within safe parameters. We cannot prioritize the ease of driving over the respiratory health of our children and elderly residents.\n\nLocal shop owners have voiced significant fears, arguing that a ban will lead to lost trade and empty storefronts. They worry that if customers cannot park at their doorstep, they will simply shop elsewhere. However, the data from Kelso tells a different story: their shops did better after the transition. When footfall increased, so did the customer base. A street that is pleasant to walk on attracts more browsers and more buyers than one choked by traffic.\n\nWe should not let fear dictate our future. Let us try it for a summer. A seasonal trial is the most responsible way to test this vision, allowing us to gather real-world data while giving the community a chance to experience the benefits firsthand. If the fears of the skeptics are realized, we can revert; if the success of Kelso is mirrored, we will have found a way to save our high street. Let us open the streets this summer.",
+   "piece": 12,
+   "form": "op_ed",
+   "variant": "new",
+   "round": 2
+  }
+ ]
+}

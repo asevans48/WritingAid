@@ -180,8 +180,11 @@ def first_plot_event(ctx: CheckContext) -> CheckOutput:
                        f"found by its words ({', '.join(keys)}).")
 
 
-HOOK_SYSTEM = ("You are a literary agent reading the opening pages of a submission. You are "
-               "honest and specific.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+HOOK_SYSTEM = _register("reading.hook", (
+    "You are a literary agent reading the opening pages of a submission. You are "
+    "honest and specific."))
 
 
 @check(name="hook", stage="structure", label="Hook and inciting incident", level="opening",
@@ -205,7 +208,9 @@ def hook(ctx: CheckContext) -> CheckOutput:
               "under 20 words>\n"
               "INCIDENT: YES or NO — <does the event that sets the story going happen here?>\n"
               "QUOTE: <the sentence where the story turns, copied exactly, or NONE>")
-    reply = ctx.llm.generate_text(prompt, HOOK_SYSTEM, max_tokens=160, temperature=0.2) or ""
+    from src.ai import reading_kind as rk          # S.17: from the bank, the house rules once
+    system = rk.system("reading.hook", HOOK_SYSTEM, ctx.llm, ctx.project, rk.LINES)
+    reply = ctx.llm.generate_text(prompt, system, max_tokens=160, temperature=0.2) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     found = {k.upper(): (v.strip()) for k, v in re.findall(

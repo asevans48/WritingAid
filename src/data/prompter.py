@@ -53,6 +53,7 @@ class Para:
     ``None`` among the words)."""
     speaker: str = ""
     items: List[Optional[Word]] = field(default_factory=list)
+    line: int = 0         # the script's line it is, from 0 (E.8)
 
     @property
     def words(self) -> List[Word]:
@@ -85,7 +86,7 @@ def paragraphs(project: Any, text: str, *, say: bool = False) -> Tuple[List[Para
     paras: List[Para] = []
     words = 0
     paused = 0.0
-    for ln in (text or "").replace("\r\n", "\n").split("\n"):
+    for number, ln in enumerate((text or "").replace("\r\n", "\n").split("\n")):
         # A heading or a scene break says nothing (``spoken_text`` leaves
         # them out); a break on its line still takes its time.
         bare = sm.CUE_RE.sub(" ", ln)
@@ -94,7 +95,7 @@ def paragraphs(project: Any, text: str, *, say: bool = False) -> Tuple[List[Para
         if not said and not cues:
             continue
         m = sre.match(bare)
-        para = Para(" ".join(m.group(2).upper().split()) if m else "")
+        para = Para(" ".join(m.group(2).upper().split()) if m else "", line=number)
         events = []                               # (words before it, is a pause, length)
         for c in cues:
             kind = sm.cue_kind(c)

@@ -25,6 +25,10 @@ import json
 import re
 from typing import Any, List, Optional, Tuple
 
+from src.ai import prompt_standard as ps
+from src.ai import request_budget as rb
+from src.ai import studio_kind
+from src.video_studio import studio_requests as sr     # S.9: each request by the model's room
 from src.video_studio.models import Scene, VideoStudio
 
 
@@ -33,6 +37,118 @@ from src.video_studio.models import Scene, VideoStudio
 # future; for now a sensible single-call budget.
 _MAX_SCENES_PER_CALL = 12
 _DEFAULT_SCENES_PER_CHAPTER = 6
+
+# S.22: the director's own lines around the project's material, word for word (in the
+# kind's words while ``kind_studio`` is on; a Novel's unchanged).
+SETTINGS_HEAD = ("SETTINGS (each location named in the chapter's planning, with\n"
+                 "worldbuilding atmosphere / features / climate so prompts render\n"
+                 "the place the writer described — not a generic stand-in):")
+NO_SETTINGS = "(none — invent settings only when chapter prose dictates)"
+
+# S.22: the director's system prompts, in the prompt bank where they are written,
+# word for word (read from it, with the house rules, while ``rules_studio`` is on).
+FILL_CHAPTER = ps.register("studio.fill_chapter", (
+    "You are a video-storyboard director. Given a chapter and "
+    "supporting context (plot, worldbuilding, characters from "
+    "the project's knowledge graph), produce a sequence of "
+    "scenes that visualizes the chapter as a short video "
+    "storyboard. Each scene is one shot or one beat of "
+    "continuous action — short enough to render as a clip of "
+    "a few seconds. Characters must be named with exactly the "
+    "names from the project context so they can be matched "
+    "back to character reference data. **Settings**: when a "
+    "scene takes place at a named location from the SETTINGS "
+    "block, your prompt MUST use that location's atmosphere, "
+    "climate, key features, and dangers from worldbuilding — "
+    "never invent generic scenery for a place the writer has "
+    "already described. Output strictly JSON matching the "
+    "schema. Do not include commentary."))
+FILL_PLAN = ps.register("studio.fill_plan", (
+    "You are a video-storyboard director. The writer has "
+    "already planned the scenes for this chapter — your job is "
+    "to enrich each ONE with a visual description and "
+    "text-to-video prompt grounded in the chapter prose and "
+    "the project's characters / worldbuilding. Output exactly "
+    "ONE scene per planned beat, in the order given. Do not "
+    "merge beats, do not insert beats, do not drop beats. "
+    "Names must match the planned beat names verbatim unless a "
+    "name is empty (in which case generate one). Character "
+    "names must be exactly as they appear in CHARACTERS below. "
+    "**Settings**: when a beat takes place at a named location "
+    "from the SETTINGS block, your prompt MUST use the "
+    "atmosphere, climate, key features, and dangers from that "
+    "location's worldbuilding entry — never invent generic "
+    "scenery for a place the writer has already described."))
+REWRITE = ps.register("studio.rewrite", (
+    "You refine a single scene description and video-generation "
+    "prompt. Keep the scene's intent unless the instruction "
+    "explicitly asks otherwise. Use the graph context to ground "
+    "characters and worldbuilding. Output strictly JSON with "
+    "keys: name, description, prompt, character_refs. The "
+    "prompt should be terse, visual, and ready for a "
+    "text-to-video model."))
+ACTIONS = ps.register("studio.actions", (
+    "You are a video-storyboard director breaking ONE scene "
+    "into discrete actions a video model can render as separate "
+    "shots. Each action is one continuous beat: a single move, "
+    "reveal, or reaction. Action names are 4-8 word verb "
+    "phrases (the kind that would label a storyboard panel). "
+    "Descriptions are 1-2 sentences of concrete visible "
+    "action — who does what, where, with what immediate "
+    "consequence. Character names must be VERBATIM from the "
+    "CHARACTERS block; location names must be VERBATIM from "
+    "the SETTINGS block. For prose_excerpt, copy the SHORTEST "
+    "verbatim span (1-3 sentences) from the PROSE block that "
+    "corresponds to this action — no paraphrasing, no edits. "
+    "If no prose covers the action, return an empty string. "
+    "Output strictly JSON."))
+ENRICH = ps.register("studio.enrich", (
+    "You are a video-storyboard director enriching ONE action's "
+    "visible detail. Use the CHARACTERS, SETTINGS, and RAG "
+    "blocks to fold concrete, named detail into the description "
+    "and scenery — appearance, clothing, atmosphere, sensory "
+    "anchors. Do NOT invent entities not present in those "
+    "blocks. Keep the writer's wording when present in PROSE; "
+    "expand only with details from the supplied context. Output "
+    "strictly JSON."))
+REFINE_IMAGE = ps.register("studio.refine_image", (
+    "You are an expert at writing prompts for text-to-"
+    "IMAGE generators (FLUX, SDXL, SD 3.5, DALL-E). Your "
+    "job is to translate the writer's structured scene "
+    "description into a vivid, concrete VISUAL prompt — "
+    "what the frame LOOKS LIKE, not what happens. Use "
+    "art-direction language:\n"
+    "  • subject(s) + pose + expression\n"
+    "  • composition + framing (close-up, wide, etc.)\n"
+    "  • lighting (key + fill + practicals, time of day)\n"
+    "  • materials + textures + color palette\n"
+    "  • atmosphere (haze, smoke, rain, dust)\n"
+    "  • art style (when the writer asked for one)\n"
+    "DO preserve every concrete detail from the source "
+    "(character appearance, setting features, props, "
+    "additional instructions). DO NOT add details the "
+    "writer didn't authorise. Keep it to 80-180 words. "
+    "Output ONLY the refined prompt — no preamble, no "
+    "lists, no quotes, no 'Here is…'."))
+REFINE_VIDEO = ps.register("studio.refine_video", (
+    "You are an expert at writing prompts for text-to-"
+    "VIDEO generators (LTX-Video, CogVideoX, Wan2.1, "
+    "Sora-class). Your job is to translate the writer's "
+    "structured scene description into a vivid, concrete "
+    "VISUAL + MOTION prompt — what the camera SEES and "
+    "how the action UNFOLDS. Use directorial language:\n"
+    "  • subject(s) + their motion across the clip\n"
+    "  • camera (static / dolly / pan / handheld), framing\n"
+    "  • lighting (key + fill + practicals, time of day)\n"
+    "  • atmosphere (haze, smoke, rain, dust)\n"
+    "  • action beats in order (if a sequence is supplied)\n"
+    "  • art style + look (when the writer asked for one)\n"
+    "DO preserve every concrete detail from the source "
+    "(character appearance, setting features, props, "
+    "additional instructions). DO NOT add details the "
+    "writer didn't authorise. Keep it to 120-220 words. "
+    "Output ONLY the refined prompt — no preamble, no "
+    "lists, no quotes, no 'Here is…'."))
 
 
 def generate_scenes_for_chapter(
@@ -79,7 +195,7 @@ def generate_scenes_for_chapter(
     if not chapter_text:
         return []
 
-    rag_context = _gather_rag_context(chapter_text, rag_system)
+    rag_context = studio_kind.found(project, _gather_rag_context(chapter_text, rag_system))  # S.22
     plot_context = _summarize_plot_context(chapter, project)
     # Focus character detail on the chapter's featured cast — they get
     # full appearance / personality / voice blocks; everyone else
@@ -318,29 +434,60 @@ def _llm_enrich_planned_beats(
     """Ask the LLM to flesh out each planned beat with description,
     visual prompt, and character_refs — without inventing new beats
     or dropping any. Returns a list shaped like the existing
-    _llm_generate_scenes output."""
+    _llm_generate_scenes output. S.9: more beats than one reply of the
+    model holds are asked for in rounds."""
+    counts = sr.rounds(llm, "studio scenes", len(planned_beats), sr.SCENE)
+    if len(counts) > 1:
+        out: List[dict] = []
+        read, at = 0, 0
+        for n in counts:
+            batch, at = planned_beats[at:at + n], at + n
+            got = _enrich_beats_once(
+                llm, chapter_title, chapter_text, batch, rag_context, plot_context,
+                character_context, settings_context, project, chapter)
+            read += bool(got)
+            out += got or [_bare_beat(b) for b in batch]
+        return out if read else []
+    return _enrich_beats_once(
+        llm, chapter_title, chapter_text, planned_beats, rag_context, plot_context,
+        character_context, settings_context, project, chapter)
+
+
+def _bare_beat(beat: dict) -> dict:
+    """A planned beat the model gave nothing for, as the plan has it."""
+    return {
+        "name": beat["name"],
+        "description": beat.get("hint", ""),
+        "prompt": (
+            beat.get("hint")
+            or f"Cinematic frame: {beat['name']}"),
+        "character_refs": [],
+    }
+
+
+def _enrich_beats_once(
+    llm: Any,
+    chapter_title: str,
+    chapter_text: str,
+    planned_beats: List[dict],
+    rag_context: str,
+    plot_context: str,
+    character_context: str,
+    settings_context: str,
+    project: Any,
+    chapter: Any,
+) -> List[dict]:
+    """One request of :func:`_llm_enrich_planned_beats`."""
+    prose = chapter_text.split()
     beats_block = "\n".join(
         f"  {i + 1}. {b['name']}"
         + (f"  ({b['hint']})" if b.get("hint") else "")
         for i, b in enumerate(planned_beats))
-    system_prompt = (
-        "You are a video-storyboard director. The writer has "
-        "already planned the scenes for this chapter — your job is "
-        "to enrich each ONE with a visual description and "
-        "text-to-video prompt grounded in the chapter prose and "
-        "the project's characters / worldbuilding. Output exactly "
-        "ONE scene per planned beat, in the order given. Do not "
-        "merge beats, do not insert beats, do not drop beats. "
-        "Names must match the planned beat names verbatim unless a "
-        "name is empty (in which case generate one). Character "
-        "names must be exactly as they appear in CHARACTERS below. "
-        "**Settings**: when a beat takes place at a named location "
-        "from the SETTINGS block, your prompt MUST use the "
-        "atmosphere, climate, key features, and dangers from that "
-        "location's worldbuilding entry — never invent generic "
-        "scenery for a place the writer has already described.")
+    system_prompt = studio_kind.system("studio.fill_plan", FILL_PLAN, llm, project)   # S.22
+    title_label, grounded, settings_head, no_settings = (studio_kind.words(project, x) for x in (
+        "Chapter title", "beat in the chapter prose", SETTINGS_HEAD, NO_SETTINGS))
     user_prompt = f"""
-Chapter title: {chapter_title}
+{title_label}: {chapter_title}
 
 PLANNED BEATS (one storyboard scene per item, in this order):
 {beats_block}
@@ -348,7 +495,7 @@ PLANNED BEATS (one storyboard scene per item, in this order):
 For each beat, produce:
   * name: the planned beat name (verbatim)
   * description: 1-2 sentences of narrative detail grounding the
-                 beat in the chapter prose
+                 {grounded}
   * prompt: 2-3 sentences of detailed visual prompt for a
             text-to-video model:
               - WHERE: name the location explicitly + drop in 2-3
@@ -368,16 +515,14 @@ CHARACTERS (use these names verbatim; appearance / voice details
 provided so prompts render likeness consistently):
 {character_context or "(none)"}
 
-SETTINGS (each location named in the chapter's planning, with
-worldbuilding atmosphere / features / climate so prompts render
-the place the writer described — not a generic stand-in):
-{settings_context or "(none — invent settings only when chapter prose dictates)"}
+{settings_head}
+{settings_context or no_settings}
 
 RAG CONTEXT (graph-aware project lookup):
 {rag_context or "(none)"}
 
-CHAPTER PROSE (first 2500 words):
-{" ".join(chapter_text.split()[:2500])}
+{sr.prose_head(len(prose))}
+{" ".join(prose)}
 
 Output schema (JSON):
 {{
@@ -391,11 +536,12 @@ Output schema (JSON):
   ]
 }}
 """.strip()
-    from src.ai import studio_context; user_prompt = studio_context.into("ai_fill", user_prompt, system_prompt, project=project, chapter=chapter, llm=llm, max_tokens=2400, before="CHAPTER PROSE (first")  # B.9
+    from src.ai import studio_context; user_prompt = studio_context.into("ai_fill", user_prompt, system_prompt, project=project, chapter=chapter, llm=llm, max_tokens=2400, before="CHAPTER PROSE (")  # B.9
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=2400, temperature=0.6)
+        raw = sr.ask(
+            llm, "studio scenes",
+            rb.Reply(per_item=sr.SCENE, items=len(planned_beats), format=60),
+            2400, user_prompt, system_prompt, 0.6)
     except Exception as e:
         print(f"[video_studio] beat enrichment failed: {e}")
         return []
@@ -439,15 +585,7 @@ Output schema (JSON):
     # intent.
     if len(cleaned) < len(planned_beats):
         for i in range(len(cleaned), len(planned_beats)):
-            beat = planned_beats[i]
-            cleaned.append({
-                "name": beat["name"],
-                "description": beat.get("hint", ""),
-                "prompt": (
-                    beat.get("hint")
-                    or f"Cinematic frame: {beat['name']}"),
-                "character_refs": [],
-            })
+            cleaned.append(_bare_beat(planned_beats[i]))
     return cleaned
 
 
@@ -509,31 +647,26 @@ def extract_actions_from_scene(
 
     # Optional RAG anchor — feeds the same retrieval the rest of the
     # director uses so action breakdowns stay grounded.
-    rag_context = _gather_rag_context(scene_prompt or scene_desc,
-                                       rag_system)
+    rag_context = studio_kind.found(project, _gather_rag_context(  # S.22
+        scene_prompt or scene_desc, rag_system))
 
-    system_prompt = (
-        "You are a video-storyboard director breaking ONE scene "
-        "into discrete actions a video model can render as separate "
-        "shots. Each action is one continuous beat: a single move, "
-        "reveal, or reaction. Action names are 4-8 word verb "
-        "phrases (the kind that would label a storyboard panel). "
-        "Descriptions are 1-2 sentences of concrete visible "
-        "action — who does what, where, with what immediate "
-        "consequence. Character names must be VERBATIM from the "
-        "CHARACTERS block; location names must be VERBATIM from "
-        "the SETTINGS block. For prose_excerpt, copy the SHORTEST "
-        "verbatim span (1-3 sentences) from the PROSE block that "
-        "corresponds to this action — no paraphrasing, no edits. "
-        "If no prose covers the action, return an empty string. "
-        "Output strictly JSON.")
+    # S.9: as many actions as one reply of the model holds
+    fits = sr.rounds(llm, "studio actions", max_actions, sr.ACTION)[0]
+    if fits < max_actions:
+        sr._say([f"This model's reply holds {fits} action{'s' if fits > 1 else ''} at a "
+                 f"time, not {max_actions}. A model with a longer reply, in Settings ▸ Task "
+                 "Routing, gives them all."])
+        max_actions = fits
+    span = f"3-{max_actions}" if max_actions >= 3 else f"1-{max_actions}" \
+        if max_actions > 1 else "1"
+    system_prompt = studio_kind.system("studio.actions", ACTIONS, llm, project)   # S.22
     user_prompt = f"""
 Scene name: {scene_name or "(unnamed)"}
 Scene description: {scene_desc or "(none)"}
 Scene visual prompt: {scene_prompt or "(none)"}
 Scene character refs: {", ".join(scene_chars) if scene_chars else "(none)"}
 
-Break this scene into 3-{max_actions} actions in the order they
+Break this scene into {span} actions in the order they
 play out. For each action emit:
   * name: 4-8 word verb phrase (storyboard label)
   * description: 1-2 sentences of concrete visible action
@@ -559,7 +692,7 @@ RAG CONTEXT:
 {rag_context or "(none)"}
 
 PROSE (grounding — copy verbatim spans into prose_excerpt):
-{" ".join((grounding_prose or "").split()[:2000])}
+{sr.grounding(grounding_prose)}
 
 Output schema (JSON):
 {{
@@ -577,9 +710,10 @@ Output schema (JSON):
 """.strip()
     user_prompt = studio_context.into("actions", user_prompt, system_prompt, project=project, card=scene, llm=llm, max_tokens=1800, before="PROSE (grounding")  # B.9
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=1800, temperature=0.5)
+        raw = sr.ask(
+            llm, "studio actions",
+            rb.Reply(per_item=sr.ACTION, items=max_actions, format=60),
+            1800, user_prompt, system_prompt, 0.5)
     except Exception as e:
         print(f"[video_studio] extract_actions LLM call failed: {e}")
         return []
@@ -677,22 +811,14 @@ def enrich_action_with_graphrag(
     # yet. Truncated at 600 chars internally by _gather_rag_context.
     query = " ".join([
         x for x in [a_name, a_desc, a_excerpt, scene_prompt] if x])
-    rag_context = _gather_rag_context(query, rag_system)
+    rag_context = studio_kind.found(project, _gather_rag_context(query, rag_system))  # S.22
 
     if not (char_context or settings_context or rag_context):
         # Nothing to enrich with — return early so we don't waste
         # an LLM call.
         return {}
 
-    system_prompt = (
-        "You are a video-storyboard director enriching ONE action's "
-        "visible detail. Use the CHARACTERS, SETTINGS, and RAG "
-        "blocks to fold concrete, named detail into the description "
-        "and scenery — appearance, clothing, atmosphere, sensory "
-        "anchors. Do NOT invent entities not present in those "
-        "blocks. Keep the writer's wording when present in PROSE; "
-        "expand only with details from the supplied context. Output "
-        "strictly JSON.")
+    system_prompt = studio_kind.system("studio.enrich", ENRICH, llm, project)   # S.22
     user_prompt = f"""
 ACTION
   name: {a_name or "(unnamed)"}
@@ -731,9 +857,9 @@ Output schema (JSON):
 }}
 """.strip()
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=900, temperature=0.4)
+        raw = sr.ask(
+            llm, "studio action enriched", rb.Reply(words=200, format=80),
+            900, user_prompt, system_prompt, 0.4)
     except Exception as e:
         print(f"[video_studio] enrich_action LLM call failed: {e}")
         return {}
@@ -838,50 +964,14 @@ def refine_visual_prompt(
     if target not in ("image", "video"):
         target = "image"
     if target == "image":
-        system_prompt = (
-            "You are an expert at writing prompts for text-to-"
-            "IMAGE generators (FLUX, SDXL, SD 3.5, DALL-E). Your "
-            "job is to translate the writer's structured scene "
-            "description into a vivid, concrete VISUAL prompt — "
-            "what the frame LOOKS LIKE, not what happens. Use "
-            "art-direction language:\n"
-            "  • subject(s) + pose + expression\n"
-            "  • composition + framing (close-up, wide, etc.)\n"
-            "  • lighting (key + fill + practicals, time of day)\n"
-            "  • materials + textures + color palette\n"
-            "  • atmosphere (haze, smoke, rain, dust)\n"
-            "  • art style (when the writer asked for one)\n"
-            "DO preserve every concrete detail from the source "
-            "(character appearance, setting features, props, "
-            "additional instructions). DO NOT add details the "
-            "writer didn't authorise. Keep it to 80-180 words. "
-            "Output ONLY the refined prompt — no preamble, no "
-            "lists, no quotes, no 'Here is…'.")
+        system_prompt = studio_kind.system("studio.refine_image", REFINE_IMAGE, llm)   # S.22
         user_lead = (
             "Translate this scene description into a vivid image "
             "prompt. Keep every named character + place + prop. "
             "Frame it as a still — pick one moment.\n\n"
             "SOURCE DETAIL:\n")
     else:
-        system_prompt = (
-            "You are an expert at writing prompts for text-to-"
-            "VIDEO generators (LTX-Video, CogVideoX, Wan2.1, "
-            "Sora-class). Your job is to translate the writer's "
-            "structured scene description into a vivid, concrete "
-            "VISUAL + MOTION prompt — what the camera SEES and "
-            "how the action UNFOLDS. Use directorial language:\n"
-            "  • subject(s) + their motion across the clip\n"
-            "  • camera (static / dolly / pan / handheld), framing\n"
-            "  • lighting (key + fill + practicals, time of day)\n"
-            "  • atmosphere (haze, smoke, rain, dust)\n"
-            "  • action beats in order (if a sequence is supplied)\n"
-            "  • art style + look (when the writer asked for one)\n"
-            "DO preserve every concrete detail from the source "
-            "(character appearance, setting features, props, "
-            "additional instructions). DO NOT add details the "
-            "writer didn't authorise. Keep it to 120-220 words. "
-            "Output ONLY the refined prompt — no preamble, no "
-            "lists, no quotes, no 'Here is…'.")
+        system_prompt = studio_kind.system("studio.refine_video", REFINE_VIDEO, llm)   # S.22
         user_lead = (
             "Translate this scene description into a vivid video "
             "prompt. Keep every named character + place + prop, "
@@ -890,9 +980,9 @@ def refine_visual_prompt(
             "SOURCE DETAIL:\n")
     user_prompt = user_lead + composed_prompt
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=max_tokens, temperature=0.5)
+        raw = sr.ask(
+            llm, "studio visual prompt", rb.Reply(words=180 if target == "image" else 220),
+            max_tokens, user_prompt, system_prompt, 0.5)
     except Exception as e:
         print(f"[video_studio] refine_visual_prompt failed: {e}")
         return composed_prompt
@@ -927,18 +1017,11 @@ def rewrite_scene(
     from src.ai import studio_context; chapter = studio_context.checked("rewrite", project, scene, chapter, llm)  # B.9: G.12 while on
     chapter_text = (
         (getattr(chapter, "content", "") or "") if chapter else "")
-    rag_context = _gather_rag_context(chapter_text, rag_system)
+    rag_context = studio_kind.found(project, _gather_rag_context(chapter_text, rag_system))  # S.22
     plot_context = _summarize_plot_context(chapter, project)
     char_context = _summarize_characters(project)
 
-    system_prompt = (
-        "You refine a single scene description and video-generation "
-        "prompt. Keep the scene's intent unless the instruction "
-        "explicitly asks otherwise. Use the graph context to ground "
-        "characters and worldbuilding. Output strictly JSON with "
-        "keys: name, description, prompt, character_refs. The "
-        "prompt should be terse, visual, and ready for a "
-        "text-to-video model.")
+    system_prompt = studio_kind.system("studio.rewrite", REWRITE, llm, project)   # S.22
     user_prompt = f"""
 Current scene:
   name: {scene.name}
@@ -964,9 +1047,9 @@ Return JSON only.
 """.strip()
     user_prompt = studio_context.into("rewrite", user_prompt, system_prompt, project=project, card=scene, llm=llm, max_tokens=600, before="Return JSON only.")  # B.9
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=600, temperature=0.6)
+        raw = sr.ask(
+            llm, "studio rewrite", rb.Reply(words=180, format=60),
+            600, user_prompt, system_prompt, 0.6)
     except Exception:
         return scene
     parsed = _safe_parse_json_object(raw)
@@ -1039,26 +1122,45 @@ def _llm_generate_scenes(
     project: Any = None,
     chapter: Any = None,
 ) -> List[dict]:
-    system_prompt = (
-        "You are a video-storyboard director. Given a chapter and "
-        "supporting context (plot, worldbuilding, characters from "
-        "the project's knowledge graph), produce a sequence of "
-        "scenes that visualizes the chapter as a short video "
-        "storyboard. Each scene is one shot or one beat of "
-        "continuous action — short enough to render as a clip of "
-        "a few seconds. Characters must be named with exactly the "
-        "names from the project context so they can be matched "
-        "back to character reference data. **Settings**: when a "
-        "scene takes place at a named location from the SETTINGS "
-        "block, your prompt MUST use that location's atmosphere, "
-        "climate, key features, and dangers from worldbuilding — "
-        "never invent generic scenery for a place the writer has "
-        "already described. Output strictly JSON matching the "
-        "schema. Do not include commentary.")
-    user_prompt = f"""
-Chapter title: {chapter_title}
+    """The scenes of a chapter with no plan. S.9: more than one reply of
+    the model holds are asked for in rounds, each from its own part of the
+    text."""
+    counts = sr.rounds(llm, "studio scenes", scene_count, sr.SCENE)
+    texts = sr.shares(chapter_text.split(), counts)
+    out: List[dict] = []
+    for i, (n, text) in enumerate(zip(counts, texts)):
+        out += _scenes_once(
+            llm, chapter_title, text, n, rag_context, plot_context, character_context,
+            settings_context, project, chapter,
+            f"CHAPTER PROSE (part {i + 1} of {len(counts)}; the scenes come from this part):"
+            if len(counts) > 1 else "")
+    return out
 
-Produce {scene_count} scenes that walk through this chapter as a
+
+def _scenes_once(
+    llm: Any,
+    chapter_title: str,
+    chapter_text: str,
+    scene_count: int,
+    rag_context: str,
+    plot_context: str,
+    character_context: str,
+    settings_context: str,
+    project: Any,
+    chapter: Any,
+    prose_head: str = "",
+) -> List[dict]:
+    """One request of :func:`_llm_generate_scenes`."""
+    prose = chapter_text.split()
+    prose_head = prose_head or sr.prose_head(len(prose))
+    system_prompt = studio_kind.system("studio.fill_chapter", FILL_CHAPTER, llm, project)   # S.22
+    title_label, produce, settings_head, no_settings = (studio_kind.words(project, x) for x in (
+        "Chapter title", f"Produce {scene_count} scenes that walk through this chapter as a",
+        SETTINGS_HEAD, NO_SETTINGS))
+    user_prompt = f"""
+{title_label}: {chapter_title}
+
+{produce}
 storyboard. Each scene needs:
   * name: 3-6 words, evocative title
   * description: 1-2 sentences of narrative beat
@@ -1083,16 +1185,14 @@ CHARACTERS (use these names verbatim; appearance / voice details
 provided so prompts render likeness consistently):
 {character_context or "(none)"}
 
-SETTINGS (each location named in the chapter's planning, with
-worldbuilding atmosphere / features / climate so prompts render
-the place the writer described — not a generic stand-in):
-{settings_context or "(none — invent settings only when chapter prose dictates)"}
+{settings_head}
+{settings_context or no_settings}
 
 RAG CONTEXT (graph-aware project lookup):
 {rag_context or "(none)"}
 
-CHAPTER PROSE (first 2500 words):
-{" ".join(chapter_text.split()[:2500])}
+{prose_head}
+{" ".join(prose)}
 
 Output schema (JSON):
 {{
@@ -1106,11 +1206,12 @@ Output schema (JSON):
   ]
 }}
 """.strip()
-    from src.ai import studio_context; user_prompt = studio_context.into("ai_fill", user_prompt, system_prompt, project=project, chapter=chapter, llm=llm, max_tokens=2200, before="CHAPTER PROSE (first")  # B.9
+    from src.ai import studio_context; user_prompt = studio_context.into("ai_fill", user_prompt, system_prompt, project=project, chapter=chapter, llm=llm, max_tokens=2200, before="CHAPTER PROSE (")  # B.9
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=2200, temperature=0.7)
+        raw = sr.ask(
+            llm, "studio scenes",
+            rb.Reply(per_item=sr.SCENE, items=scene_count, format=60),
+            2200, user_prompt, system_prompt, 0.7)
     except Exception as e:
         print(f"[video_studio] LLM scene gen failed: {e}")
         return []
@@ -1251,7 +1352,7 @@ def _summarize_plot_context(
         if planning is not None:
             desc = getattr(planning, "description", "") or ""
             if desc:
-                parts.append(f"Chapter intent: {desc[:400]}")
+                parts.append(f"{studio_kind.words(project, 'Chapter intent')}: {desc[:400]}")
             pov = getattr(planning, "pov_character", "") or ""
             if pov:
                 parts.append(f"POV: {pov}")

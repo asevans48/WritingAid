@@ -17,12 +17,11 @@ place that needs changing — the request/result shape is stable.
 
 from __future__ import annotations
 
-import importlib
 import shutil
 import sys
 from typing import List
 
-from . import _hf_token
+from . import _hf_token, installed
 from .base import (
     GenerationRequest, GenerationResult, InstallStep,
     MemoryRequirements, VideoBackend,
@@ -51,20 +50,10 @@ class Wan21Backend(VideoBackend):
 
     # -------- install detection --------
     def _has_diffusers(self) -> bool:
-        try:
-            importlib.import_module("diffusers")
-            return True
-        except Exception:
-            return False
+        return installed.has_diffusers()
 
     def _has_torch_with_gpu(self) -> bool:
-        try:
-            import torch  # noqa: F401
-            return torch.cuda.is_available() or (
-                hasattr(torch.backends, "mps")
-                and torch.backends.mps.is_available())
-        except Exception:
-            return False
+        return installed.has_torch_with_gpu()
 
     def _has_huggingface_cli(self) -> bool:
         """Accept either the modern ``hf`` binary or the legacy
@@ -79,7 +68,9 @@ class Wan21Backend(VideoBackend):
         # Conservative: only "installed" when we have the library
         # AND a usable accelerator. The user can install diffusers
         # without a GPU but generation would be unusably slow.
-        return self._has_diffusers() and self._has_torch_with_gpu()
+        return installed.kept(
+            self.name,
+            lambda: self._has_diffusers() and self._has_torch_with_gpu())
 
     def install_instructions(self) -> str:
         steps = ["WAN 2.1 install (do these in order):", ""]

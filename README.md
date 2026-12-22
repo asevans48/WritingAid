@@ -15,7 +15,8 @@ A comprehensive desktop application for writers to organize, develop, and enhanc
 - **Multiple Export Formats**: Export to DOCX, PDF, EPUB, Markdown, and more
 - **Version Control**: Track revisions and compare different versions of your chapters
 - **Subprojects**: A project holds several pieces of writing, each of its own kind (a novel, novellas, a podcast season, a video series…), listed under the project's title in the sidebar and gathered under group headings if you like. Characters, World and its timeline are the project's; each subproject can keep a plot of its own, bring in all or part of another's plot (linked, never copied), connect it to the project's timeline, show another subproject beside the one you write (read-only), and choose which other subprojects its AI reads. **File → Add a Project as a Subproject…** copies another project in, with a preview first; that project's own files are never changed
-- **Video Studio**: Plan a video as scene cards on a board, joined into a story order, with clips, stills, narration and slide decks for each part. Each subproject can have a Studio of its own (a video series shows it second in its tabs); a Studio can read another subproject's text, copy or link its cards, and a Studio already full of cards can be turned into a video series of its own, with a preview first and nothing moved on disk
+- **One List, One Page, One Panel**: The list at the left is the way to every screen, every subproject and every part, and it can be closed. One line of tools sits above the page, with the rest in four menus (Review, Insert, Draft, Tests), and the panel at the right has four tabs: Preview, Planner, Feedback and Chat. **Preview** shows the part you are writing as its export will look (a manuscript page, an e-book, a printed page; a script, a teleprompter or an article for the other kinds), and **Ctrl+K** finds any tool or screen by name
+- **Video Studio**: Plan a video as scene cards on a board, joined into a story order, with clips, stills, narration and slide decks for each part. Each subproject can have a Studio of its own (a video series lists it first of its screens); a Studio can read another subproject's text, copy or link its cards, and a Studio already full of cards can be turned into a video series of its own, with a preview first and nothing moved on disk
 
 ### 🌍 Comprehensive Worldbuilding
 Create and manage every aspect of your fictional world:
@@ -43,7 +44,7 @@ Create and manage every aspect of your fictional world:
 - **No AI Required**: The checking and revision tools all work without a model; a model, when set up, improves their judgement
 
 #### AI Agents
-- **Chat** (the General Assistant): Conversational AI that can create worldbuilding elements, answer questions, and provide feedback. Open it with the toolbar's Chat (Ctrl+B)
+- **Chat** (the General Assistant): Conversational AI that can create worldbuilding elements, answer questions, and provide feedback. Open it with the toolbar's Chat (Ctrl+Shift+C; Ctrl+B is Bold)
 - **Chapter Analysis**: Deep analysis of pacing, character development, and consistency
 - **Writing Assistant**: Helps write prose in your style with scene-by-scene guidance
 - **Image Generator**: Generate character portraits and scene visualizations
@@ -81,7 +82,7 @@ The AI can create worldbuilding elements directly through conversation:
 - **Rephrase**: Alternative wordings for a sentence, matched to your voice and learning from your ratings
 - **Overly Descriptive Statements**: Finds statements that tell instead of show and offers ways to expand them
 - **Style Checks**: Passive voice, adverbs, clichés, echoes, sticky sentences and more, with one-click fixes
-- **Writing Companion**: A side panel for the current chapter with where you left off, your notes, the next fixes to make, a reader's-eye view, story memory and your style sheet
+- **Writing Companion**: In the side panel's Feedback tab, for the current chapter: where you left off, your notes, the next fixes to make, a reader's-eye view, story memory and your style sheet
 - **Chapter and Manuscript Critique**: Graded critiques with progress tracked across revisions
 - **Path to Publishable** (planned): see [docs/publishing/](docs/publishing/README.md)
 
@@ -220,7 +221,7 @@ python main.py
 3. Or select a local model from Hugging Face
 
 #### Create Worldbuilding Elements via Chat
-Open the **General AI** tab and type natural requests:
+Open the **Chat** tab of the side panel and type natural requests:
 
 ```
 "Add a character named Sarah Chen, a cybersecurity expert in her 30s"
@@ -232,14 +233,14 @@ Open the **General AI** tab and type natural requests:
 The AI will create these elements automatically and add them to your project!
 
 #### Generate Character Images
-1. Go to the **Characters** tab
+1. Choose **Characters** in the list at the left
 2. Select a character or create a new one
 3. Fill in the "Physical Description" field
 4. Choose image type (Portrait or Full Body)
 5. Click **Generate Image**
 
 #### Analyze Your Writing
-1. Open a chapter in the **Manuscript** editor
+1. Open a chapter from the list at the left
 2. Switch to **Chapter Analysis** mode in the AI chat
 3. Ask questions like:
    - "Analyze the pacing of this chapter"
@@ -249,13 +250,13 @@ The AI will create these elements automatically and add them to your project!
 ### Managing Your Project
 
 #### Worldbuilding
-- Navigate to the **Worldbuilding** tab
+- Choose **World** in the list at the left
 - Each category (Characters, Places, Factions, etc.) has its own dedicated section
 - Add elements manually or ask the AI to create them
 - Elements are automatically linked and cross-referenced
 
 #### Manuscript Editing
-- Use the **Manuscript** tab for writing
+- Choose a chapter in the list to write it
 - Each chapter can have:
   - Planning notes and outline
   - Story events and beats
@@ -360,7 +361,7 @@ sudo apt-get install default-jre
 | [docs/AI_AGENTS_GUIDE.md](docs/AI_AGENTS_GUIDE.md) | The AI assistant's modes, with example requests |
 | [docs/IMAGE_GENERATION_SETUP.md](docs/IMAGE_GENERATION_SETUP.md) | Setting up image generation |
 | [docs/HUGGINGFACE_SETUP.md](docs/HUGGINGFACE_SETUP.md) | Hugging Face token for gated models |
-| [docs/multi_window_architecture.md](docs/multi_window_architecture.md) | How detachable tabs and secondary windows work |
+| [docs/multi_window_architecture.md](docs/multi_window_architecture.md) | How a screen opens in a window of its own |
 | [docs/FREEHAND_DRAWING.md](docs/FREEHAND_DRAWING.md) | Freehand drawing in the map builder |
 | [docs/MAP_BUILDER_IMPROVEMENTS.md](docs/MAP_BUILDER_IMPROVEMENTS.md) | Proposed map builder improvements (a backlog, not a description of what exists) |
 | [docs/publishing/](docs/publishing/README.md) | The plan for taking a manuscript to a publishable state |

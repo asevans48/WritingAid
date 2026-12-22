@@ -62,7 +62,7 @@ TIP = ("Keep a note, in this computer's own data folder, of which kinds of item 
        "ratings to themselves, or are kept on your own machines, are never noted. Not for "
        "this and Something missing change what that project finds at once; what is learned "
        "from the note changes what is found only once you choose Tuned from my use below.")
-FORGET = "Delete what was learned…"
+FORGET = "Delete what was learned about finding…"
 LOG_NAME = "found_log.jsonl"
 SIDE = "found"                         # <project>.found.json
 VERSION = 1

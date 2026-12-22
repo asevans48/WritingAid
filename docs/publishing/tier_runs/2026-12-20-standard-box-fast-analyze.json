@@ -1,0 +1,251 @@
+{
+ "part": "analyze",
+ "switch": "rules_analyze",
+ "size": "standard",
+ "cases": {
+  "hints": {
+   "before": [
+    11,
+    12,
+    7
+   ],
+   "after": [
+    10,
+    11,
+    10
+   ],
+   "noise": 5,
+   "verdict": "no worse"
+  },
+  "prose_fit": {
+   "before": [
+    11,
+    14,
+    14
+   ],
+   "after": [
+    14,
+    14,
+    11
+   ],
+   "noise": 3,
+   "verdict": "no worse"
+  },
+  "claims": {
+   "before": [
+    50.0,
+    50.0,
+    50.0
+   ],
+   "after": [
+    47.1,
+    47.1,
+    40.0
+   ],
+   "noise": 0.0,
+   "verdict": "fell"
+  }
+ },
+ "rows": [
+  {
+   "score": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "## What Is Working\n\n**The opening establishes immediate stakes through contrast.** The phrase \"kept the Saltmarsh light for nine winters\" efficiently grounds the reader in Nell’s tenure and competence before introducing the threat. This creates a baseline of stability that makes the subsequent disruption feel more significant.\n\n**The ending delivers a satisfying, ominous closure.** The line \"By morning the second ledger was gone, and so was the brass rod\" resolves the immediate physical mystery while deepening the moral ambiguity. It confirms that the characters have taken action to protect themselves, shifting the power dynamic from passive victims to active conspirators.\n\n## Hints for the Next Pass\n\n**Expand the sensory experience of the storm.** Quote: \"the storm came early.\" Currently, this is a summary statement that rushes past a key moment of tension. Try describing the specific sounds or physical sensations of the storm hitting the lighthouse to increase the urgency of the lamp failure.\n\n**Show the subtext of the ledger discovery.** Quote: \"Owen swore he had never seen it.\" The narration states Nell’s knowledge (\"Nell knew the handwriting\") but doesn't show her reaction. Consider describing Nell’s physical response or internal thought here to clarify her stance: is she shocked, resigned, or complicit?\n\n**Deepen the characterization of the inspector.** Quote: \"he carried a brass measuring rod he would not let anyone touch.\" This is a strong detail, but it remains static. Try showing Penhale using the rod or reacting to the environment, which would give him more agency and presence beyond being a prop-holder.\n\n**Clarify the stakes of the lamp failure.** Quote: \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it.\" The phrase \"failed at midnight\" is functional but lacks texture. Describe *how* it failed (a sputter, a total darkening) to emphasize the danger and why Owen’s intervention was critical.\n\n**Refine the transition between scenes.** Quote: \"The inspector arrived on the Thursday boat.\" The jump from the letter to the inspector’s arrival is abrupt. Consider a bridging sentence that shows the passage of time or Nell’s anticipation during the week, which would smooth the pacing.\n\n**Heighten the sensory details of the letter.** Quote: \"smelled of tar.\" This is a good sensory hook, but it is isolated. Try connecting the smell of tar to the lighthouse environment or Owen’s hands, reinforcing the connection between the outsi",
+   "id": "hints",
+   "after": false,
+   "repeat": 0,
+   "seconds": 9.6
+  },
+  {
+   "score": 10,
+   "quotes": 11,
+   "misquotes": 1,
+   "reply": "## What Is Working\n\n**The opening establishes immediate stakes and character through action.**\nThe phrase \"Nell Darrow kept the Saltmarsh light for nine winters before the letter came\" efficiently grounds the reader in Nell’s routine and the weight of her tenure. This sets a baseline of stability that makes the disruption of the letter feel significant without needing excessive exposition.\n\n**The ending relies on strong, visual juxtaposition.**\nThe line \"By morning the second ledger was gone, and so was the brass rod\" creates a compelling mystery by linking two distinct objects in the same sentence. It implies a causal or thematic connection between the evidence of corruption and the symbol of Penhale’s authority, inviting the reader to question what happened during the night.\n\n**Sensory details anchor the abstract conflict.**\nThe description \"It was folded twice and smelled of tar\" gives the letter a physical, unpleasant presence. This sensory detail reinforces the industrial, gritty nature of the lighthouse setting and makes the bureaucratic threat feel tangible rather than just administrative.\n\n## Hints for the Next Pass\n\n**1. Deepen the subtext in Nell’s reaction.**\nQuote: \"Nell said nothing.\"\nHint: This is a strong beat, but it risks feeling passive if not balanced with internal or physical tension. Consider describing a specific, small physical action that betrays her emotion (e.g., tightening a grip, holding breath) to show her restraint rather than just stating her silence.\n\n**2. Clarify the significance of the \"second ledger.\"**\nQuote: \"Owen swore he had never seen it. Nell knew the handwriting as well as her own.\"\nHint: The stakes of this discovery are currently implicit. If the ledger proves corruption or embezzlement, hint at *why* this matters to Nell or Owen specifically. Does it threaten their livelihood, or does it reveal a betrayal? A brief internal thought from Nell here could raise the stakes from procedural to personal.\n\n**3. Differentiate Penhale’s presence through interaction.**\nQuote: \"His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\"\nHint: We are told he is possessive, but we don't see him *be* possessive. Instead of just stating he wouldn't let anyone touch it, show a brief moment where someone reaches for it and he reacts. This \"showing\" makes his character more vivid and threatening.\n\n**4. Expand the sensory experience of the storm.**\nQuote: \"At the spring tide the storm came early.",
+   "id": "hints",
+   "after": true,
+   "repeat": 0,
+   "seconds": 16.2
+  },
+  {
+   "score": 11,
+   "quotes": 16,
+   "misquotes": 5,
+   "reply": "## Tone\nThe tone is **restrained, foreboding, and clinically detached**. The narrator maintains an emotional distance that heightens the tension rather than dissipating it.\n\n*   **\"Nell said nothing.\"**\n    *   *Effect:* This phrase establishes a tone of suppressed emotion and stoicism. By refusing to narrate Nell’s internal reaction, the text forces the reader to project tension onto her silence, creating a claustrophobic atmosphere where what is unsaid carries more weight than what is spoken.\n    *   *Option:* If this restraint is intentional to mirror Nell’s character, keep it. If you want the reader to feel her specific grief or anger, consider adding a physical micro-action that betrays her internal state (e.g., her hands trembling while trimming the wick).\n\n*   **\"smelled of tar.\"**\n    *   *Effect:* This sensory detail grounds the foreboding in the physical reality of the setting. It is not a metaphorical smell but a literal, industrial one, suggesting that the threat (the letter) is intertwined with the machinery of the lighthouse itself. It creates a tone of inevitable, gritty reality.\n    *   *Option:* Keep this specific sensory anchor; it prevents the scene from becoming too abstract.\n\n*   **\"the Board would close the lighthouse at the spring tide.\"**\n    *   *Effect:* The bureaucratic language (\"the Board\") juxtaposed with the natural force (\"spring tide\") creates a tone of impersonal doom. The threat is not malicious; it is administrative and natural, which makes it feel more unstoppable and therefore more foreboding.\n    *   *Option:* Maintain this juxtaposition. It effectively sets up the conflict between human order (the Board/Ledger) and natural chaos (the Storm/Tide).\n\n## Style\nThe prose style is **minimalist and cinematic**, characterized by parataxis (short, simple sentences) and high information density. It relies on \"showing\" through action and object placement rather than internal exposition.\n\n*   **Sentence Structure:** The sentences are predominantly short and declarative (\"She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\"). This creates a staccato rhythm that mimics the mechanical, repetitive nature of lighthouse keeping. The lack of complex subordinate clauses removes ambiguity and accelerates the pacing, giving the narrative a sense of inevitability.\n*   **Imagery and Detail:** The imagery is sparse but precise. There is no description of the weather until the storm arrives, n",
+   "id": "prose_fit",
+   "after": false,
+   "repeat": 0,
+   "seconds": 34.2
+  },
+  {
+   "score": 14,
+   "quotes": 15,
+   "misquotes": 1,
+   "reply": "## Tone\nThe tone is **restrained, ominous, and detached**. The narrator maintains a cool distance from the emotional stakes, creating a sense of inevitable dread rather than immediate panic.\n\n*   **\"Nell Darrow kept the Saltmarsh light for nine winters before the letter came.\"**\n    This opening establishes a tone of endurance and quiet resignation. The phrase \"nine winters\" suggests a long, harsh history, while \"before the letter came\" frames the entire narrative as a countdown to an unavoidable end. It feels heavy and static.\n*   **\"Nell said nothing.\"**\n    This fragment creates a vacuum of emotion. By refusing to describe Nell’s internal reaction, the text forces the reader to feel the weight of her silence. It is tense because it implies suppressed anger or fear without releasing it.\n*   **\"smelled of tar.\"**\n    This sensory detail grounds the ominous news in a gritty, physical reality. It prevents the tone from becoming abstract or melodramatic, keeping it grounded in the damp, industrial atmosphere of the lighthouse.\n\n## Style\nThe prose style is **minimalist and cinematic**, characterized by paratactic sentence structures and a high density of concrete nouns.\n\n*   **Sentence Structure:** The sentences are predominantly short and declarative (\"He measured the lens, the stair, the oil store.\"). This creates a staccato rhythm that mimics the mechanical, repetitive nature of lighthouse keeping. There is a notable lack of subordinate clauses or complex syntax, which strips the narrative down to bare actions.\n*   **Imagery and Detail:** The imagery is sparse but precise. Instead of describing the storm’s violence, the text focuses on specific objects: \"brass measuring rod,\" \"second ledger,\" \"casks.\" This object-oriented style directs the reader’s attention to evidence and physical constraints rather than abstract feelings.\n*   **Pacing:** The pacing is rapid and compressed. The excerpt covers nine years, a specific arrival, a discovery, a storm, and a disappearance in 186 words. The rhythm accelerates as the events become more urgent, moving from the slow \"nine winters\" to the immediate \"By morning.\"\n\n## Voice\nThe narrative voice is **clinical, observational, and slightly mysterious**. It functions like a camera lens or a police report, recording facts without interpreting them.\n\n*   **\"Owen swore he had never seen it. Nell knew the handwriting as well as her own.\"**\n    This juxtaposition reveals the voice’s neutrality. The narrator reports Owen’s lie a",
+   "id": "prose_fit",
+   "after": true,
+   "repeat": 0,
+   "seconds": 27.9
+  },
+  {
+   "score": 50.0,
+   "right": 9,
+   "wrong": 9,
+   "precision": 0.5,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 0,
+   "seconds": 9.9
+  },
+  {
+   "score": 47.1,
+   "right": 8,
+   "wrong": 9,
+   "precision": 0.47058823529411764,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 0,
+   "seconds": 8.7
+  },
+  {
+   "score": 12,
+   "quotes": 12,
+   "misquotes": 0,
+   "reply": "## What Is Working\n\n**The opening establishes immediate temporal weight.**\nThe phrase \"kept the Saltmarsh light for nine winters\" efficiently grounds the reader in the character’s history and the setting’s isolation without needing a prologue. This anchors the subsequent threat of closure in a tangible loss of identity.\n\n**The ending relies on potent, ambiguous action.**\nThe final line, \"By morning the second ledger was gone, and so was the brass rod,\" avoids over-explaining the moral compromise. It trusts the reader to understand the transaction that occurred, creating a lingering sense of unease that fits the maritime atmosphere.\n\n## Hints for the Next Pass\n\n**1. Deepen the sensory reaction to the letter.**\nQuote: \"smelled of tar.\"\nHint: While \"tar\" is evocative, consider linking the smell to Nell’s internal state or memory. Does the scent trigger a specific recollection of Owen’s past, or does it feel like a physical intrusion into her sanctuary? This can bridge the gap between the external news and her internal silence.\n\n**2. Expand the subtext in the silence.**\nQuote: \"Nell said nothing.\"\nHint: This is a strong beat, but \"said nothing\" is a summary of behavior. Show us the physical manifestation of her silence. Did her hands tighten on the table? Did she look at the window instead of Owen? Grounding the silence in a physical action makes the suppression of emotion more visceral.\n\n**3. Clarify the significance of the ledger.**\nQuote: \"found a second ledger, hidden behind the casks, in Owen's hand.\"\nHint: The stakes of the ledger are currently abstract. Is it evidence of embezzlement? Negligence? A secret affair? Even if you withhold the exact content, hint at the *nature* of the danger. Does Penhale’s reaction change from bureaucratic to predatory? This clarifies why Nell’s silence is a strategic choice rather than just passivity.\n\n**4. Heighten the tension of the storm scene.**\nQuote: \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\"\nHint: This is the climax, yet it feels rushed. The phrase \"it was Owen, not Nell\" tells us the role reversal but doesn't let us feel the shock. Slow down this moment. Describe the wind, the cold, or Nell’s paralysis. Why is she not climbing? Is it injury, fear, or a deliberate choice to let Owen save them?\n\n**5. Refine the inspector’s introduction.**\nQuote: \"His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\"\nHin",
+   "id": "hints",
+   "after": false,
+   "repeat": 1,
+   "seconds": 14.5
+  },
+  {
+   "score": 11,
+   "quotes": 11,
+   "misquotes": 0,
+   "reply": "## What Is Working\n\n*   **Establishing Character Through Action:** The chapter efficiently establishes Nell’s stoicism and routine without exposition. By showing her immediate physical response to bad news, the author grounds the emotion in the body.\n    *   *Quote:* \"She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\"\n    *   *Why:* This demonstrates her priority (the light) over her grief, creating immediate intrigue about her relationship to the lighthouse.\n\n*   **Concise Mystery Setup:** The introduction of the \"second ledger\" and the \"brass measuring rod\" creates immediate, tangible stakes. These objects serve as concrete anchors for the abstract conflict between the Board and the keepers.\n    *   *Quote:* \"he carried a brass measuring rod he would not let anyone touch.\"\n    *   *Why:* This detail characterizes Penhale as rigid and possessive, setting up the physical confrontation that follows.\n\n## Hints for the Next Pass\n\n*   **Clarify the Stakes of the Ledger:** The ledger is the central mystery, but its significance is currently abstract. The reader knows it exists, but not why it matters enough to hide or destroy.\n    *   *Quote:* \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"\n    *   *Hint:* Add a single sensory detail or fragment of what is written in the ledger (e.g., a date, a sum, a name) when Penhale finds it. This transforms the ledger from a plot device into a specific threat.\n\n*   **Deepen Owen’s Reaction:** Owen’s denial is stated rather than shown. \"Swore\" is a summary of his behavior; showing his physical state would increase tension.\n    *   *Quote:* \"Owen swore he had never seen it.\"\n    *   *Hint:* Describe Owen’s physical reaction to the discovery—does he go pale, does his hand tremble, does he look at Nell? This clarifies whether he is lying, scared, or genuinely confused.\n\n*   **Strengthen the Transition to the Storm:** The jump from the discovery of the ledger to the storm feels abrupt. The emotional fallout of the discovery is skipped, leaving the reader disconnected from the characters' internal states during the crisis.\n    *   *Quote:* \"At the spring tide the storm came early.\"\n    *   *Hint:* Insert a brief moment of interaction between Nell, Owen, and Penhale in the interim. How does the presence of the ledger change the air in the room before the weather breaks?\n\n*   **Clarify the Mechanics of the Lamp Failure:** The phrase \"when the",
+   "id": "hints",
+   "after": true,
+   "repeat": 1,
+   "seconds": 16.3
+  },
+  {
+   "score": 14,
+   "quotes": 16,
+   "misquotes": 2,
+   "reply": "## Tone\nThe emotional tone is **restrained and foreboding**, characterized by a quiet tension that arises from what is left unsaid rather than what is spoken.\n\n*   **\"Nell said nothing.\"**\n    This phrase establishes a tone of stoic repression. By stripping the character of verbal reaction to a life-altering event (the closure of her home), the prose forces the reader to infer a deep, internalized grief or defiance. The silence acts as a vacuum, pulling the reader into the character’s unexpressed emotional state.\n*   **\"smelled of tar.\"**\n    This sensory detail grounds the foreboding in the physical world. Tar is heavy, sticky, and associated with industry and decay. By attaching this smell to the letter (the harbinger of bad news), the prose imbues the abstract concept of \"bad news\" with a visceral, unpleasant physicality, suggesting that the change coming is not just bureaucratic, but corrosive.\n*   **\"the storm came early.\"**\n    This phrase shifts the tone from passive waiting to active threat. The word \"early\" implies a violation of natural order or schedule, heightening the sense of impending disaster. It suggests that the environment itself is conspiring against the characters, adding a layer of existential dread to the human conflict.\n\n## Style\nThe prose style is **minimalist and cinematic**, relying on parataxis and sensory immediacy to create a tight, propulsive rhythm.\n\n*   **Sentence Structure:** The author favors short, declarative sentences (\"He measured the lens, the stair, the oil store.\") over complex subordination. This creates a staccato rhythm that mimics the mechanical, repetitive nature of lighthouse keeping. The lack of conjunctions in lists (e.g., \"trimmed the wick, and watched...\") creates a sense of routine and endurance.\n*   **Imagery:** The imagery is sparse but precise. There are no metaphors or similes; instead, the prose relies on concrete nouns (\"brass measuring rod,\" \"casks,\" \"grey water\"). This choice strips the narrative of romanticism, presenting the setting as a harsh, functional environment.\n*   **Pacing:** The pacing is accelerated by the compression of time. The text moves from \"nine winters\" to a single Thursday, then to \"midnight,\" then to \"morning\" in just a few paragraphs. This rapid temporal shifting creates a sense of inevitability, as if the events are collapsing in on themselves.\n\n## Voice\nThe narrative voice is **detached and observational**, resembling a camera lens that records actions without interpretin",
+   "id": "prose_fit",
+   "after": false,
+   "repeat": 1,
+   "seconds": 30.2
+  },
+  {
+   "score": 14,
+   "quotes": 15,
+   "misquotes": 1,
+   "reply": "## Tone\nThe tone is **restrained, ominous, and quietly tense**. The writing avoids melodrama, instead relying on understatement to create a sense of impending doom and hidden conflict.\n\n*   **\"smelled of tar\"**: This sensory detail grounds the letter in the physical reality of the lighthouse, but \"tar\" also carries connotations of heaviness, stickiness, and industrial grime, subtly reinforcing the oppressive atmosphere without stating it directly.\n*   **\"Nell said nothing.\"**: This short, declarative sentence creates immediate tension. By withholding Nell’s emotional reaction, the narrator forces the reader to lean in, creating a vacuum that the subsequent action (climbing the steps) fills with suppressed anxiety.\n*   **\"hidden behind the casks, in Owen's hand.\"**: The phrasing is clinical and detached, yet the implication is sinister. The lack of exclamation or judgment makes the discovery feel inevitable and cold, heightening the sense of betrayal and danger.\n\n## Style\nThe prose style is **minimalist and cinematic**, characterized by parataxis (short, simple sentences placed side-by-side) and a high ratio of action to exposition.\n\n*   **Sentence Structure**: The text relies heavily on simple declarative sentences (\"He measured the lens, the stair, the oil store.\"). This creates a staccato rhythm that mimics the ticking of a clock or the relentless nature of the work being described. It avoids subordinate clauses that might soften the impact of the events.\n*   **Imagery**: The imagery is sparse but precise. Instead of describing the storm’s fury with adjectives, the text focuses on mechanical failures and physical objects: \"the lamp failed,\" \"brass measuring rod,\" \"second ledger.\" This object-oriented focus creates a \"show, don't tell\" effect where the mood is inferred from the state of the environment.\n*   **Pacing**: The pacing accelerates through compression. The first paragraph covers nine years in one sentence. The middle paragraphs slow down to focus on specific moments (the inspection, the storm), then the final paragraph compresses the aftermath. This uneven pacing mirrors the psychological experience of trauma: long periods of waiting followed by intense, fragmented moments of crisis.\n\n## Voice\nThe narrative voice is **detached, observational, and slightly unreliable due to its brevity**. It functions like a camera lens that records actions and facts but refuses to interpret them.\n\n*   **\"Nell knew the handwriting as well as her own.\"**: This lin",
+   "id": "prose_fit",
+   "after": true,
+   "repeat": 1,
+   "seconds": 26.0
+  },
+  {
+   "score": 50.0,
+   "right": 9,
+   "wrong": 9,
+   "precision": 0.5,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 1,
+   "seconds": 9.7
+  },
+  {
+   "score": 47.1,
+   "right": 8,
+   "wrong": 9,
+   "precision": 0.47058823529411764,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 1,
+   "seconds": 7.8
+  },
+  {
+   "score": 7,
+   "quotes": 10,
+   "misquotes": 3,
+   "reply": "## What Is Working\n\n**The sensory specificity of the opening.** The phrase \"smelled of tar\" immediately grounds the reader in the maritime setting and establishes the physical reality of the letter, avoiding abstract exposition. This anchors the plot device in the senses.\n\n**The economy of action in the climax.** The sequence \"Owen, not Nell, who climbed to mend it, and Penhale who held the ladder\" efficiently subverts expectations. It reveals character dynamics through physical action rather than internal monologue, showing Owen’s capability and Penhale’s complicity without stating them.\n\n**The ambiguous resolution.** The final line, \"the second ledger was gone, and so was the brass rod,\" leaves the moral and legal outcomes open. This restraint trusts the reader to infer the conspiracy, creating a lingering sense of unease that suits the tone.\n\n## Hints for the Next Pass\n\n**Expand the silence of the protagonist.** Quote: \"Nell said nothing.\"\nHint: This is a strong beat, but it risks feeling passive if not balanced with internal or physical reaction. Consider describing what Nell *does* with her hands or body in that silence (e.g., gripping a mug, staring at a specific object) to show her processing the news without breaking her stoic facade.\n\n**Clarify the stakes of the ledger discovery.** Quote: \"Nell knew the handwriting as well as her own.\"\nHint: The reader knows they are related, but the implication of the handwriting match is slightly vague. Does this mean Owen forged it? Does it mean he wrote it innocently? Consider adding a brief physical reaction from Nell (a tightening of the throat, a glance at Owen) to signal whether this is a betrayal or a shared secret, sharpening the subtext.\n\n**Deepen the sensory experience of the storm.** Quote: \"At the spring tide the storm came early.\"\nHint: This is a summary statement rather than an experience. Consider replacing the summary with a specific sensory detail of the storm’s arrival (e.g., the change in air pressure, the sound of the wind against the glass) to immerse the reader in the danger that traps them.\n\n**Show Penhale’s character through interaction.** Quote: \"he carried a brass measuring rod he would not let anyone touch.\"\nHint: This is a good character trait, but we don’t see him *refusing* anyone. Consider adding a brief interaction where someone (perhaps Owen or Nell) reaches for it and he pulls it away or snaps a comment. This shows his possessiveness and rigidity in action rather than telling us",
+   "id": "hints",
+   "after": false,
+   "repeat": 2,
+   "seconds": 14.4
+  },
+  {
+   "score": 10,
+   "quotes": 10,
+   "misquotes": 0,
+   "reply": "## What Is Working\n\n**Economical Opening**\nThe phrase \"kept the Saltmarsh light for nine winters\" immediately establishes tenure and routine without exposition. This grounds the reader in Nell’s identity before the inciting incident arrives, allowing the subsequent threat to feel personal rather than procedural.\n\n**Tangible Sensory Anchors**\nThe detail that the letter \"smelled of tar\" is excellent. It connects the bureaucratic threat directly to the physical reality of the lighthouse, reinforcing the theme that the institution is trying to erase her world using the materials of that world.\n\n**Ambiguous Resolution**\nThe final line, \"and so was the brass rod,\" leaves the reader with a lingering question about complicity and evidence. By not explaining who took the rod or why, the author trusts the reader to understand the moral weight of the disappearance, which is far more powerful than an explicit confession.\n\n## Hints for the Next Pass\n\n**Deepen the Physical Reaction**\nQuote: \"Nell said nothing.\"\nHint: Consider replacing this summary with a specific physical action that conveys her suppression. \"Said nothing\" is a common trope for stoicism; showing her hands trembling while she folds the letter, or the sound of her chair scraping against the floor, would externalize her internal state more effectively.\n\n**Clarify the Stakes of the Ledger**\nQuote: \"Owen swore he had never seen it.\"\nHint: The stakes of this discovery are currently abstract. Briefly hint at what the ledger contains or why it incriminates Owen. Does it prove theft? Negligence? Without a hint of the content, the reader cannot fully grasp the danger Owen is in, which lowers the tension of the subsequent storm.\n\n**Enhance the Inspector’s Presence**\nQuote: \"he carried a brass measuring rod he would not let anyone touch.\"\nHint: This is a strong character detail, but it appears and vanishes quickly. Give Penhale one more interaction with the rod during his inspection—perhaps tapping it against the glass or measuring a distance with aggressive precision—to reinforce his intrusive nature and make the later theft of the rod feel more significant.\n\n**Show, Don’t Tell, the Handwriting Recognition**\nQuote: \"Nell knew the handwriting as well as her own.\"\nHint: This is a classic \"telling\" moment. Instead of stating she knew it, describe a specific quirk in the script that only she would notice—like the way Owen crosses his t's or loops his g's. This proves her knowledge through observation rather than asse",
+   "id": "hints",
+   "after": true,
+   "repeat": 2,
+   "seconds": 14.3
+  },
+  {
+   "score": 14,
+   "quotes": 14,
+   "misquotes": 0,
+   "reply": "## Tone\nThe tone is **restrained, foreboding, and detached**. The narrator maintains a cool, observational distance that heightens the underlying tension rather than releasing it through emotional outbursts.\n\n*   **\"Nell said nothing.\"**\n    *   **Effect:** This creates immediate tension through silence. By withholding Nell’s reaction, the text forces the reader to project unease onto her silence, establishing a tone of suppressed emotion or stoic dread.\n    *   **Option:** Keep this. It effectively anchors the emotional register.\n*   **\"smelled of tar.\"**\n    *   **Effect:** This sensory detail grounds the foreboding in the physical world. Tar is sticky, dark, and associated with decay or preservation; pairing it with the bureaucratic \"letter\" creates a subtle, unsettling dissonance.\n    *   **Option:** Keep this. It adds texture without over-explaining.\n*   **\"watched the grey water until the lamp was steady.\"**\n    *   **Effect:** The focus on the \"grey water\" and the mechanical act of stabilizing the lamp suggests a bleak, monochromatic worldview. The tone is melancholic but controlled, emphasizing routine over feeling.\n    *   **Option:** Keep this. It reinforces the character’s internal state through action.\n\n## Style\nThe prose style is **minimalist and cinematic**, characterized by parataxis (short, simple sentences) and a heavy reliance on visual and sensory cues over internal monologue.\n\n*   **Sentence Structure:** The chapter relies heavily on short, declarative sentences: *\"Nell said nothing. She climbed the ninety steps, trimmed the wick...\"* This staccato rhythm mimics the mechanical, repetitive nature of lighthouse keeping and accelerates the pacing, creating a sense of inevitability.\n*   **Imagery:** Imagery is sparse but precise. Instead of describing the storm’s fury, the text focuses on specific objects: *\"brass measuring rod,\"* *\"second ledger,\"* *\"oil store.\"* This object-oriented style functions like a camera panning across a set, allowing the reader to infer the stakes from the props rather than the dialogue.\n*   **Pacing:** The pacing is rapid and compressed. Events that might take pages in other styles are summarized in single sentences: *\"At the spring tide the storm came early.\"* This creates a fable-like or legend-like quality, where time feels elastic and the focus remains strictly on the pivotal actions.\n\n## Voice\nThe narrative voice is **clinical and omniscient**, resembling a court reporter or a detached historian. It relates",
+   "id": "prose_fit",
+   "after": false,
+   "repeat": 2,
+   "seconds": 28.8
+  },
+  {
+   "score": 11,
+   "quotes": 15,
+   "misquotes": 4,
+   "reply": "## Tone\nThe tone is **restrained, ominous, and detached**. The narrator maintains a cool distance from the emotional stakes, creating a sense of quiet dread rather than overt drama.\n\n*   **\"Nell said nothing.\"**\n    This phrase establishes the emotional restraint. By refusing to narrate Nell’s internal reaction to the loss of her home and purpose, the text forces the reader to infer her stoicism or shock. The silence speaks louder than dialogue would, creating a heavy, tense atmosphere.\n*   **\"smelled of tar.\"**\n    This sensory detail grounds the ominous news in physical reality. Tar is associated with maintenance, darkness, and the sea, but here it attaches to the *letter*—the instrument of destruction. It creates a subtle foreboding, suggesting the bureaucracy of the closure is as heavy and sticky as the substance itself.\n*   **\"By morning the second ledger was gone, and so was the brass rod.\"**\n    The flat, declarative structure of this final sentence creates a chilling effect. It reports theft and potential crime with the same neutral tone as reporting the weather, leaving the reader to feel the weight of the implication without the narrator offering judgment.\n\n## Style\nThe prose style is **minimalist and cinematic**, characterized by parataxis (clauses placed side-by-side without conjunctions) and a high density of concrete nouns over abstract adjectives.\n\n*   **Sentence Structure:** The sentences are predominantly short and declarative. For example, \"She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\" The use of simple coordination creates a rhythmic, mechanical pacing that mirrors the repetitive, dutiful nature of lighthouse keeping.\n*   **Imagery:** The imagery is sparse but precise. There are no metaphors or similes; instead, the style relies on objective correlatives—objects that carry emotional weight. The \"brass measuring rod\" and the \"second ledger\" are not described with flowery language; their significance is derived entirely from their function and placement in the plot.\n*   **Pacing:** The pacing is accelerated by the compression of time. The text moves from \"nine winters\" to a specific \"Thursday\" to \"midnight\" to \"morning\" in very few words. This creates a sense of inevitability and urgency, as if the events are collapsing in on themselves.\n\n## Voice\nThe narrative voice is **clinical and omniscient**, resembling a logbook entry or a police report. It is authoritative but emotionally wit",
+   "id": "prose_fit",
+   "after": true,
+   "repeat": 2,
+   "seconds": 25.3
+  },
+  {
+   "score": 50.0,
+   "right": 9,
+   "wrong": 9,
+   "precision": 0.5,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 2,
+   "seconds": 10.2
+  },
+  {
+   "score": 40.0,
+   "right": 8,
+   "wrong": 12,
+   "precision": 0.4,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 2,
+   "seconds": 9.2
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-20 10:40"
+}

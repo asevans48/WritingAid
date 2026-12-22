@@ -437,6 +437,15 @@ SYSTEM = ("You adapt a writer's own work from one format into another, in the wr
           "voice. You keep every fact of the source and invent none: no new events, people, "
           "places, numbers, dates or quotes. You answer with the section only, then the "
           "NOT PLACED line.")
+from src.ai import prompt_standard as _ps                      # noqa: E402
+_ps.register("adaptation.draft", SYSTEM)                      # S.21: in the bank
+
+
+def system_for(llm: Any, project: Any = None) -> str:
+    """:data:`SYSTEM` as sent (S.21): from the bank with the rules for a
+    rewrite once while ``rules_rewording`` is on; :data:`SYSTEM` while off."""
+    from src.ai import rewording_kind as rk
+    return rk.system("adaptation.draft", SYSTEM, llm, project, rk.REWRITE)
 
 
 def family(project: Any, scope: Optional[str]) -> str:
@@ -580,7 +589,7 @@ def draft(llm: Any, project: Any, scope: Optional[str], chapter_ids: Sequence[st
                                   compact, piece=(k, len(pieces)))
             try:
                 reply = sp.generate(llm, prompt, min(3000, max(300, piece_words * 2)),
-                                    system=SYSTEM)
+                                    system=system_for(llm, project))
             except Exception:
                 if not out and not texts:
                     raise
@@ -618,7 +627,8 @@ def scene_pieces(llm: Any, project: Any, scope: Optional[str], brief: SceneBrief
     reply = min(3000, max(300, words * 2))
     room = rb.plan(llm, "adaptation", rb.Reply(tokens=reply)).room if llm is not None else 0
     fixed = cb.count_messages(llm, build_prompt(project, scope, replace(brief, text=""), index,
-                                                total, words, voice, compact), SYSTEM)
+                                                total, words, voice, compact),
+                                  system_for(llm, project))
     can = max(cb.SPLIT_LEAST, room - fixed) if room else 0
     if len(text) <= limit and (not can or cb.count(llm, text) <= can):
         return [(text, words)]

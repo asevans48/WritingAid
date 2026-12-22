@@ -205,6 +205,7 @@ class Result:
     requests: int = 0
     cut_back: int = 0                     # beats still cut after continuing, kept whole-sentence
     notes: List[str] = field(default_factory=list)
+    not_in_reporting: List[Any] = field(default_factory=list)   # Z.5: the whole draft's
 
     @property
     def words(self) -> int:
@@ -443,7 +444,9 @@ class Run:
         text, _n = eng.sharpen(k, text)
         if eng.way.again:
             from src.ai import draft_ask, draft_prompts
-            system = draft_prompts.system("draft.beat", eng.tier, self.project, task="long_form")
+            system = draft_prompts.system("draft.beat", eng.tier, self.project, task="long_form",
+                                          chapter=getattr(eng, "chapter", None),   # Z.3
+                                          where=eng.where())                       # Z.5
             text, asked = draft_ask.write_again(eng.llm, text, eng.own.text, system,
                                                 barred=eng.barred)
             eng.requests += asked
@@ -490,7 +493,16 @@ class Run:
             res.written.append({"index": k, "title": title, "words": len(text.split())})
         res.requests = eng.requests
         res.cut_back = eng.cut_back
+        res.not_in_reporting = self.not_in_reporting()              # Z.5
         return res
+
+    def not_in_reporting(self, k: Optional[int] = None) -> List[Any]:
+        """Z.5: what beat ``k`` (or every beat written) states that is not in
+        the part's cards as they stood before the draft ([] for a part whose
+        drafts are not checked)."""
+        texts = [self.texts.get(k, "")] if k is not None else \
+            [self.texts[i] for i in sorted(self.texts)]
+        return self.engine().not_in_reporting("\n\n".join(t for t in texts if t))
 
 
 # ── Into a chapter that is not open in the editor ───────────────────────
@@ -662,6 +674,8 @@ class Lander:
         self.added += 1
         from src.data import drafted_text
         drafted_text.record(self.project, ch.id, text, model=self.model, how="draft")
+        from src.ai import references_check                 # Z.15: a paper's marks linked
+        references_check.link_taken(self.project, ch, text)
 
     def undo(self) -> str:
         if self.before is None:

@@ -327,7 +327,7 @@ def _close(app, me):
 
 
 def _tips(tree):
-    return [tree.topLevelItem(i).toolTip(0) for i in range(tree.topLevelItemCount())]
+    return [r.toolTip(0) for r in tree.rows()]
 
 
 def test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them(app, tmp_path):
@@ -341,7 +341,7 @@ def test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them(app, tmp
     assert tips[0].startswith("Main manuscript — 2 chapter(s)")
     assert tips[1].startswith("Subproject — 1 episode(s)")  # J.2: was "Season"
     assert "Podcast: its own kind" in tips[1]
-    before = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
+    before = [r.text(0) for r in tree.rows()]
     for _ in range(2):
         me.switch_subproject(sid)
         app.processEvents()
@@ -350,7 +350,7 @@ def test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them(app, tmp
         app.processEvents()
     tree.rebuild()
     assert _tips(tree) == tips
-    assert [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())] == before
+    assert [r.text(0) for r in tree.rows()] == before
     menu, _actions = tree.manuscript_menu(sid)
     texts = [a.text() for a in menu.actions() if not a.isSeparator()]
     # J.2 (11 Dec): "subproject" in the sidebar's menus for every kind (was "Critique this season")
@@ -369,8 +369,9 @@ def test_kind_menu_sets_the_kind_and_undo_puts_it_back(app, tmp_path):
     menu, _ = tree.manuscript_menu(sid)
     sub = next(a.menu() for a in menu.actions() if a.text() == mku.KIND_MENU)
     entries = [a for a in sub.actions() if not a.isSeparator()]
-    assert [a.text() for a in entries] == ["Same as the project (Novel)", "Novel", "Video series",
-                                           "Podcast", "Editorial series", "Journalism"]
+    assert [a.text() for a in entries] == ["Same as the project (Novel)", "Novella", "Video series",
+                                           "Podcast", "Editorial series", "Journalism",
+                                           "Academic writing"]          # Z.11: last
     assert entries[0].isChecked() and all(a.isEnabled() for a in entries)
     entries[3].trigger()
     assert pk.kind_of(p, sid) == "podcast"
@@ -437,7 +438,7 @@ def test_new_novella_offers_the_kind_beside_the_name(app, tmp_path, monkeypatch)
     p.manuscript.chapters = []                              # no "move existing chapters?" box
     me = _editor(app, p)
     box = mku.NameAndKind(me, "New Novella", "Name it.", "Novella 2", p)
-    assert box.kind() == pk.NOVEL and box.kind_combo.count() == 5
+    assert box.kind() == pk.NOVEL and box.kind_combo.count() == 6     # Z.11: Academic writing
     assert box.kind_combo.isVisibleTo(box)
 
     def exec_(dlg):

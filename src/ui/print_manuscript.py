@@ -37,6 +37,13 @@ from src.ui.ui_kit import PALETTE  # one look (D.8)
 # ---------------------------------------------------------------------
 # HTML rendering — pure functions, no Qt dialogs
 # ---------------------------------------------------------------------
+#: The margins the printer is asked for, and Qt's own inside them: printing a
+#: document with no page size of its own, Qt adds 2 cm at each side and numbers
+#: the pages at the bottom right. Named for the preview (E.6).
+MARGIN_MM = 20
+QT_MARGIN_MM = 20
+
+
 _DOC_CSS = f"""
 <style>
   body {{
@@ -133,22 +140,42 @@ def single_chapter_html(chapter: Any) -> str:
     return f"<html><head>{_DOC_CSS}</head><body>{body}</body></html>"
 
 
+def plain_paragraphs(text: str) -> List[str]:
+    """A plain chapter's paragraphs, as they are printed: split on blank lines."""
+    return [p.strip() for p in text.split("\n\n") if p.strip()]
+
+
+def _same_words(html_content: str, content: str) -> bool:
+    """Typing changes ``content`` and not the HTML kept beside it, which a
+    draft gone back to leaves there: the old draft was printed without the
+    new words (found 19 Dec). Compared by letters, figures and punctuation,
+    without spaces or the ``*`` ``_`` ``#`` ``~`` the plain text marks
+    formatting with. No text to compare with means the HTML is all there is."""
+    if not content.strip():
+        return True
+    from PyQt6.QtGui import QTextDocument
+    doc = QTextDocument()
+    doc.setHtml(html_content)
+
+    def bare(text: str) -> str:
+        return "".join(c for c in text if not c.isspace() and c not in "*_#~\\\ufffc")
+    return bare(doc.toPlainText()) == bare(content)
+
+
 def _chapter_body_html(chapter: Any) -> str:
-    """Prefer the chapter's rich-text HTML if present; otherwise wrap
-    plain text in paragraph tags so it prints with paragraph spacing
-    rather than as a single wall of text."""
+    """Prefer the chapter's rich-text HTML while it says what the chapter
+    says; otherwise wrap plain text in paragraph tags so it prints with
+    paragraph spacing rather than as a single wall of text."""
     html_content = (getattr(chapter, "html_content", "") or "").strip()
-    if html_content:
+    if html_content and _same_words(html_content, getattr(chapter, "content", "") or ""):
         # The editor's html_content already includes markup; trust it.
         return html_content
     plain = (getattr(chapter, "content", "") or "").strip()
     if not plain:
         return '<p class="chapter-blank">(no content)</p>'
-    # Split on blank lines into paragraphs; preserve single-line
-    # breaks within a paragraph via <br>.
-    paragraphs = [p.strip() for p in plain.split("\n\n") if p.strip()]
+    # Preserve single-line breaks within a paragraph via <br>.
     rendered = []
-    for i, para in enumerate(paragraphs):
+    for i, para in enumerate(plain_paragraphs(plain)):
         escaped = html.escape(para).replace("\n", "<br>")
         cls = ' class="first"' if i == 0 else ""
         rendered.append(f"<p{cls}>{escaped}</p>")
@@ -213,7 +240,7 @@ def _print_html_with_dialog(
     layout = QPageLayout(
         QPageSize(QPageSize.PageSizeId.Letter),
         QPageLayout.Orientation.Portrait,
-        QMarginsF(20, 20, 20, 20),  # mm
+        QMarginsF(MARGIN_MM, MARGIN_MM, MARGIN_MM, MARGIN_MM),
         QPageLayout.Unit.Millimeter,
     )
     printer.setPageLayout(layout)

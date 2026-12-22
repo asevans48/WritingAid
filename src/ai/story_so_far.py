@@ -172,23 +172,43 @@ PROMPT = ("Summarise this chapter of the writer's story in three to five sentenc
 
 #: X.10: a summary's reply, and the most parts one chapter is read in.
 REPLY_WANT, MOST_PARTS = 400, 24
-SYSTEM = "You summarise a writer's chapter for their own notes. You never invent."
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+SYSTEM = _register("reading.so_far",
+                   "You summarise a writer's chapter for their own notes. You never invent.")
 
 
-def _parts(llm: Any, text: str, label: str) -> List[str]:
+class _Said:
+    """S.17: what is said around a part: the system prompt (from the bank,
+    the house rules once, ``rules_readings``), the ask, the part's tag and its
+    label's word in the kind's words (``kind_readings``). Both off: as before."""
+
+    def __init__(self, project: Any = None, llm: Any = None):
+        from src.ai import reading_kind as rk
+        self.system = rk.system("reading.so_far", SYSTEM, llm, project, rk.LETTER,
+                                lambda t: rk.words(project, t))
+        self.sized = rk.measured(SYSTEM, self.system)
+        self.ask = rk.words(project, PROMPT)
+        self.tag = rk.slots(project, "<chapter>")[1:-1]
+        self.word = rk.words(project, "Chapter")
+
+
+def _parts(llm: Any, text: str, label: str, said: Optional[_Said] = None) -> List[str]:
     """The chapter in parts of :data:`PART_CHARS` as before, or smaller ones
     when that does not fit the model (X.10: sized to the room, each ending
     at a paragraph where it can), so every part is read whole."""
     size = PART_CHARS
+    said = said or _Said()
+    tag, ask, system = said.tag, said.ask, said.sized
     try:
         from src.ai import context_budget as cb
         limit = cb.room(llm, REPLY_WANT)
         probe = text[:size]
-        used = cb.count_messages(llm, f"{label} (part 99 of 99):\n\n<chapter>\n{probe}\n"
-                                 f"</chapter>\n\n{PROMPT}", SYSTEM, None)
+        used = cb.count_messages(llm, f"{label} (part 99 of 99):\n\n<{tag}>\n{probe}\n"
+                                 f"</{tag}>\n\n{ask}", system, None)
         if limit and used > limit and len(probe) > 0:
-            fixed = cb.count_messages(llm, f"{label} (part 99 of 99):\n\n<chapter>\n\n"
-                                      f"</chapter>\n\n{PROMPT}", SYSTEM, None)
+            fixed = cb.count_messages(llm, f"{label} (part 99 of 99):\n\n<{tag}>\n\n"
+                                      f"</{tag}>\n\n{ask}", system, None)
             per_char = max(1e-6, (used - fixed) / len(probe))
             size = max(1000, int((limit - fixed) / per_char * 0.9))
             size = max(size, -(-len(text) // MOST_PARTS))
@@ -207,11 +227,13 @@ def _parts(llm: Any, text: str, label: str) -> List[str]:
     return parts or [text]
 
 
-def _ask(llm: Any, text: str, label: str, private: Sequence[str]) -> str:
+def _ask(llm: Any, text: str, label: str, private: Sequence[str],
+         said: Optional[_Said] = None) -> str:
     from src.ai import model_room, privacy
+    said = said or _Said()
     body = privacy.redact(text, private) if private else text
-    prompt = f"{label}:\n\n<chapter>\n{body}\n</chapter>\n\n{PROMPT}"
-    system = SYSTEM
+    prompt = f"{label}:\n\n<{said.tag}>\n{body}\n</{said.tag}>\n\n{said.ask}"
+    system = said.system
     try:
         out = llm.generate_text(prompt, system_prompt=system, temperature=0.2,
                                 max_tokens=model_room.fit(llm, prompt, system, REPLY_WANT)) or ""
@@ -244,13 +266,14 @@ def summary(project: Any, chapter: Any, llm: Any = None, store: Optional[Store] 
     if have is not None and (have.by == WRITER or (not again and not have.stale(chapter))):
         return have
     text = _text(chapter)
-    label = f"Chapter {getattr(chapter, 'number', '')}: {_s(getattr(chapter, 'title', ''))}"
+    said = _Said(project, llm)                              # S.17: as before with its switches off
+    label = f"{said.word} {getattr(chapter, 'number', '')}: {_s(getattr(chapter, 'title', ''))}"
     if llm is not None and _s(text):
         from src.ai import privacy
         private = privacy.terms(project)
-        parts = _parts(llm, text, label)
+        parts = _parts(llm, text, label, said)
         got = [_ask(llm, p, label + (f" (part {k} of {len(parts)})" if len(parts) > 1 else ""),
-                    private) for k, p in enumerate(parts, 1)]
+                    private, said) for k, p in enumerate(parts, 1)]
         made = " ".join(g for g in got if g)
         if made:
             strange = _strange_names(made, text, label)

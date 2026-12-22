@@ -1,0 +1,127 @@
+{
+ "part": "analyze",
+ "switch": "rules_analyze",
+ "size": "compact",
+ "cases": {
+  "hints": {
+   "before": [
+    7,
+    9
+   ],
+   "after": [
+    9,
+    9
+   ],
+   "noise": 2,
+   "verdict": "no worse"
+  },
+  "claims": {
+   "before": [
+    53.3,
+    53.3
+   ],
+   "after": [
+    61.5,
+    61.5
+   ],
+   "noise": 0.0,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "score": 7,
+   "quotes": 8,
+   "misquotes": 1,
+   "reply": "## What Is Working\n\n*   **Efficient World-Building:** The author establishes a sense of history and atmosphere through brief, tactile details. For example, \"It was folded twice and smelled of tar\" immediately grounds the reader in the setting and the physical reality of the correspondence.\n*   **Effective Characterization through Action:** The author uses character behavior to imply deep-seated relationships without over-explaining. When describing the inspector, \"he carried a brass measuring rod he would not let anyone touch\" effectively establishes his personality and the tension he brings to the household.\n\n## Hints for the Next Pass\n\n*   \"The Board would close the lighthouse at the spring tide.\" This sentence functions as a heavy plot catalyst, but it feels slightly detached from the emotional weight of nine years of service. Consider expanding the reaction to this news to show how the loss of the light affects Nell's identity before moving to the next paragraph.\n*   \"Nell said nothing.\" This is a very brief, blunt sentence. While it shows her stoicism, you might try expanding her physical response to the news to show the reader her internal state—does she feel a hollow emptiness or a sudden, sharp resolve?\n*   \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" The phrasing \"in Owen's hand\" is slightly ambiguous; does it mean the ledger was physically in his hand, or that the handwriting was his? If you meant the latter, you might try phrasing it to clarify that the ledger was *written* in his hand to avoid confusion with the physical act of holding it.\n*   \"Owen swore he had never seen it. Nell knew the handwriting ass well as her own.\" This is a moment of high tension that moves very quickly. You might try slowing the pacing here to let the betrayal or the mystery sink in, perhaps by describing the physical sensation of Nell recognizing the script.\n*   \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\" This sentence packs a lot of plot movement into one breath. To increase the stakes, you might try separating these actions to emphasize the chaos of the storm and the shifting roles between the characters.\n*   \"By morning the second ledger was gone, and so was the brass rod.\" This ending is a \"telling\" conclusion to a high-stakes event. You might try showing the aftermath through a sensory detail—the empty space where the rod sat or the silence where the ",
+   "id": "hints",
+   "after": false,
+   "repeat": 0,
+   "seconds": 14.3
+  },
+  {
+   "score": 9,
+   "quotes": 9,
+   "misquotes": 0,
+   "reply": "## What Is Working\n- The sense of history is established through concise, grounded detail. \"It was folded twice and smelled of tar.\"\n- The tension between characters is introduced through subtle, physical objects. \"he carried a brass measuring rod he would not let anyone touch.\"\n\n## Hints for the Next Pass\n- \"The Board would close the lighthouse at the spring tide.\" Consider expanding the emotional weight of this sentence. While it provides the inciting incident, adding a brief beat of reaction from Nell or Owen could better establish the stakes of their livelihood before the plot moves forward.\n- \"Nell said nothing.\" This is a very brief beat. You might try showing her physical reaction to the news—perhaps a specific task she performs to mask her emotion—to show the reader her internal state rather than just stating her silence.\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" This sentence is a bit crowded with prepositional phrases. You might try breaking this into two beats: the discovery of the ledger, followed by the realization of whose hand it was in, to heighten the shock.\n- \"Nell knew the handwriting as well as her own.\" This is a powerful piece of subtext. To make this hit harder, you might describe a specific characteristic of the handwriting (e.g., the slant or the pressure) to ground the connection between the siblings.\n- \"The relief boat could not land, and Penhale was trapped on the rock with them.\" This moves very quickly from the arrival to the storm. You might try expanding the sequence of the storm's arrival to build more dread before the characters are physically trapped.\n- \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\" This sentence packs a lot of character movement into one line. You might try separating these actions to emphasize the shifting roles and the physical danger of the moment.\n- \"By morning the second ledger was gone, and so was the brass rod.\" This ending is very efficient, but it leaves the \"how\" entirely to the reader's imagination. If you intended for the theft to be a mystery, this works; if you intended for it to be a character beat, you might try hinting at who took what to clarify the motive.\n\n## One Thing to Try\nFocus on expanding the sensory tension during the transition from the inspector's arrival to the storm. By slowing down the physical movements of the characters in the lighthouse, the sudden disappear",
+   "id": "hints",
+   "after": true,
+   "repeat": 0,
+   "seconds": 12.5
+  },
+  {
+   "score": 53.3,
+   "right": 8,
+   "wrong": 7,
+   "precision": 0.5333333333333333,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 0,
+   "seconds": 14.9
+  },
+  {
+   "score": 61.5,
+   "right": 8,
+   "wrong": 5,
+   "precision": 0.6153846153846154,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 0,
+   "seconds": 15.0
+  },
+  {
+   "score": 9,
+   "quotes": 9,
+   "misquotes": 0,
+   "reply": "## What Is Working\n\n*   **Efficient World-Building:** The author establishes a sense of history and atmosphere in very few words. For example, \"It was folded twice and smelled of tar\" immediately grounds the reader in the tactile, gritty reality of a maritime setting.\n*   **Compelling Mystery:** The introduction of a physical object as a catalyst for tension works well. When the text says, \"he carried a brass measuring rod he would not let anyone touch,\" it creates immediate character friction and curiosity about the inspector's motives.\n\n## Hints for the Next Pass\n\n*   \"The Board would close the lighthouse at the spring tide.\" This is a heavy piece of exposition delivered through dialogue. Consider showing the physical impact of this news on the characters' bodies or the atmosphere of the room to make the threat feel more visceral to the reader.\n*   \"Nell said nothing.\" This is a very brief character beat. Did she say nothing because of stoicism, anger, or fear? You might expand on her internal reaction or a specific physical gesture to show the reader her emotional state without losing her quiet nature.\n*   \"He measured the lens, the stair, the oil store.\" This list of actions feels a bit clinical. To increase the tension of the inspection, you might describe the sound of the brass hitting the stone or the rhythmic, intrusive nature of his movements to show how his presence disrupts their home.\n*   \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" This sentence structure is slightly confusing regarding who is holding the ledger. Did he find it in the hand of a dead man, or was it found in Owen's possession? Clarifying the physical placement of the object will prevent the reader from stumbling.\n*   \"Nell knew the handwriting as well as her own.\" This is a powerful moment of subtext. To heighten the stakes, you might explore whether this realization brings her dread or a sense of betrayal, making the connection between the ledger and the family more haunting.\n*   \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\" This sentence packs a lot of plot into one breath. You might try breaking this into two distinct movements—the failure of the light and the shifting of roles—to allow the reader to feel the chaos of the storm.\n*   \"By morning the second ledger was gone, and so was the brass rod.\" This ending is very abrupt. While the mystery is effective, you might ",
+   "id": "hints",
+   "after": false,
+   "repeat": 1,
+   "seconds": 14.0
+  },
+  {
+   "score": 9,
+   "quotes": 9,
+   "misquotes": 0,
+   "reply": "## What Is Working\n- The sense of history is established immediately through concise, heavy prose. For example: \"Nell Darrow kept the Saltmarsh light for nine winters before the letter came.\"\n- There is a strong sense of physical atmosphere and tactile detail. For example: \"It was folded twice and smelled of tar.\"\n\n## Hints for the Next Pass\n- \"The Board would close the lighthouse at the spring tide.\" Consider expanding the emotional weight of this sentence. It currently functions as a plot summary; adding a beat of reaction or a physical sensation could ground the stakes in the characters' reality.\n- \"Nell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\" This sequence moves very quickly through a significant emotional moment. You might try slowing the rhythm here to show how the news physically affects her before she moves to her work.\n- \"His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\" This is a strong character beat, but the transition into his arrival feels abrupt. You might try describing the sound of the boat or the visual of him stepping onto the dock to smooth the transition from the kitchen table to the arrival.\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" This sentence is slightly ambiguous regarding whether the ledger was found in Owen's possession or if it was simply \"in his hand\" (meaning his handwriting/style). If you meant the ledger belonged to him, you might clarify the phrasing to ensure the reader understands the physical location of the object versus the ownership.\n- \"Owen swore he had never seen it. Nell knew the handwriting as well as her own.\" This is a powerful moment of subtext. To heighten the tension, you might try showing Nell's internal reaction to seeing her own hand in the ledger to emphasize the betrayal or the mystery.\n- \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\" This sentence packs a lot of plot movement into one breath. You might try breaking this into two sentences to allow the shift in roles—the sudden reversal of the \"keeper\"—to land with more impact.\n- \"By morning the second ledger was gone, and so was the brass rod.\" This ending is very efficient, but it leaves the \"how\" entirely to the reader's imagination. If you want to lean into the mystery, you might try adding a subtle hint of the ph",
+   "id": "hints",
+   "after": true,
+   "repeat": 1,
+   "seconds": 13.7
+  },
+  {
+   "score": 53.3,
+   "right": 8,
+   "wrong": 7,
+   "precision": 0.5333333333333333,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 1,
+   "seconds": 15.0
+  },
+  {
+   "score": 61.5,
+   "right": 8,
+   "wrong": 5,
+   "precision": 0.6153846153846154,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 1,
+   "seconds": 15.1
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-20 12:49"
+}

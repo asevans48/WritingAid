@@ -43,6 +43,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QVBoxLayout, QWidget
 
 from src.ui.test_result_card import Card
+from src.ui.kind_words import kids
 
 ANALYZE, STYLE, CONSISTENCY = "analyze", "style", "consistency"
 FROM = {ANALYZE: "Review ▸ 🔍 Analyze", STYLE: "Review ▸ ✓ Checks",
@@ -181,8 +182,7 @@ def reveal(ce: Any) -> None:
         ce._show_right_panel(panel)
         from src.ui import companion_views
         companion_views.show_tests(panel)
-        bar = panel.scroll.verticalScrollBar()
-        bar.setValue(bar.minimum())
+        panel.to_top(True)                       # E.4
     except Exception as e:
         print(f"[review] {e}")
 
@@ -219,7 +219,7 @@ def _draw(panel: Any, box: QWidget) -> None:
         if w is not None:
             w.hide()
             w.setObjectName("")                   # never found again while it waits to go
-            for child in w.findChildren(QWidget):
+            for child in kids(w, QWidget):
                 child.setObjectName("")
             w.deleteLater()                       # a link may be calling from inside it
     run = panel._review_running

@@ -221,8 +221,11 @@ def paragraph_notes(project: Any, chapter: Any, paragraphs: Sequence[str],
 
 # The model as judge: keeps the quick notes that are real, drops the rest,
 # and adds at most one subtler note per paragraph.
-JUDGE_SYSTEM = ("You are a quiet, precise writing companion. You only speak up about real "
-                "problems a careful editor would flag; when in doubt, stay silent.")
+from src.ai.prompt_standard import register as _register   # S.17, S.19: in the bank where
+                                                            # written
+JUDGE_SYSTEM = _register("companion.judge", (
+    "You are a quiet, precise writing companion. You only speak up about real "
+    "problems a careful editor would flag; when in doubt, stay silent."))
 _JUDGE_CACHE: Dict[str, Tuple[List[int], Dict[int, str]]] = {}
 _LOCK = threading.Lock()
 
@@ -263,8 +266,9 @@ def parse_judgement(reply: str, notes: List[Note]) -> Tuple[List[int], Dict[int,
 
 
 def judge_notes(llm: Any, paragraphs: Dict[int, str], notes: List[Note],
-                context: str = "") -> List[Note]:
-    """Quick notes the model keeps, plus its own (one per paragraph at most)."""
+                context: str = "", project: Any = None) -> List[Note]:
+    """Quick notes the model keeps, plus its own (one per paragraph at most).
+    ``project``: the open one when not given (S.19: its words)."""
     key = hashlib.sha1(("\n".join(f"{i}:{p}" for i, p in sorted(paragraphs.items()))
                         + "|" + "|".join(n.text for n in notes)).encode("utf-8")).hexdigest()
     with _LOCK:
@@ -272,7 +276,9 @@ def judge_notes(llm: Any, paragraphs: Dict[int, str], notes: List[Note],
     if cached is None:
         try:
             from src.ai import companion_fit   # X.11: the reply planned
-            reply = llm.generate_text(judge_prompt(paragraphs, notes, context), JUDGE_SYSTEM,
+            from src.ai import companion_kind  # S.19: from the bank, the house rules once
+            reply = llm.generate_text(judge_prompt(paragraphs, notes, context),
+                                      companion_kind.judge_system(llm, project),
                                       max_tokens=companion_fit.judge_reply(llm), temperature=0.2)
         except Exception as e:
             print(f"[companion] judge failed: {e}")
@@ -295,7 +301,7 @@ def judge_context(project: Any, chapter: Any, text: str) -> str:
     open promises."""
     from src.ai.story_memory import prompt_block
     parts = []
-    memory = prompt_block(project, text, limit=6)
+    memory = prompt_block(project, text, limit=6, chapter=chapter)   # Z.3: its form
     if memory:
         parts.append(memory)
     from src.ai.style_sheet import prompt_block as style_sheet_block
@@ -332,9 +338,10 @@ class ReaderReport:
     source: str = ""
 
 
-READER_SYSTEM = ("You are an attentive first reader of a novel in progress — not an editor. "
-                 "You report honestly how the chapter reads: where your attention slipped, "
-                 "what you're wondering, and what moved you.")
+READER_SYSTEM = _register("reading.reader", (
+    "You are an attentive first reader of a novel in progress — not an editor. "
+    "You report honestly how the chapter reads: where your attention slipped, "
+    "what you're wondering, and what moved you."))
 
 
 def reader_prompt(text: str, title: str = "", memory: str = "") -> str:
@@ -383,15 +390,19 @@ def parse_reader(reply: str) -> ReaderReport:
 def reader_pass(llm: Any, project: Any, chapter: Any, text: str, compact: bool = False) -> ReaderReport:
     from src.ai.story_memory import prompt_block
     from src.ai import check_room, companion_fit   # X.11: the chapter whole when it fits, said when not
+    from src.ai import companion_kind               # S.19: from the bank, the kind's words
+    system = companion_kind.reader_system(llm, project)
     prompt, max_tokens, read = companion_fit.reader_request(
-        llm, text, getattr(chapter, "title", ""), prompt_block(project, text, limit=5), compact,
-        READER_SYSTEM)
-    asked = check_room.ask(llm, prompt, READER_SYSTEM, max_tokens, temperature=0.4)
+        llm, text, getattr(chapter, "title", ""),
+        prompt_block(project, text, limit=5, chapter=chapter), compact,   # Z.3: its form
+        system)
+    prompt = companion_kind.reader_prompt(project, prompt)
+    asked = check_room.ask(llm, prompt, system, max_tokens, temperature=0.4)
     reply = asked.text
     if asked.cut and "\n" in reply.strip():           # a cut last line is not a whole one
         reply = reply.strip().rsplit("\n", 1)[0]
     report = parse_reader(reply)
-    line = companion_fit.reader_line(llm, read, asked, prompt, READER_SYSTEM)
+    line = companion_fit.reader_line(llm, read, asked, prompt, system)
     if line:
         report.overall = check_room.with_line(report.overall, line).strip()
     # Quotes the model invented can't be jumped to; keep the note, drop the quote.
@@ -566,27 +577,35 @@ def three_fixes_quick(candidates: List[Dict[str, Any]]) -> List[Fix]:
     return out
 
 
-FIXES_SYSTEM = ("You are a trusted editor choosing what a writer should fix first. Substance "
-                "(story, character, clarity) beats polish.")
+FIXES_SYSTEM = _register("companion.fixes", (
+    "You are a trusted editor choosing what a writer should fix first. Substance "
+    "(story, character, clarity) beats polish."))
+_ISSUES = "These are the open issues in a chapter:"
+_PICK = "Pick the THREE that would most improve the chapter for a reader if fixed today. "
 
 
-def fixes_prompt(candidates: List[Dict[str, Any]], context: str = "", taste: str = "") -> str:
+def fixes_prompt(candidates: List[Dict[str, Any]], context: str = "", taste: str = "",
+                 project: Any = None) -> str:
+    from src.ai.companion_kind import words           # S.19: the kind's words (``kind_companion``)
     lines = [f"{n}. {c['label']}  «{_short(c['excerpt'], 140)}»" for n, c in enumerate(candidates, 1)]
     return ((f"{context.strip()}\n\n" if context.strip() else "")
             + (f"THE AUTHOR'S TASTE (rewrites they rated before — weigh what they care "
                f"about):\n{taste.strip()}\n\n" if taste.strip() else "")
-            + "These are the open issues in a chapter:\n\n" + "\n".join(lines) + "\n\n"
-            "Pick the THREE that would most improve the chapter for a reader if fixed today. "
-            "Answer exactly three lines:\nPICK <number> — <why it matters, under 15 words>")
+            + words(project, _ISSUES) + "\n\n" + "\n".join(lines) + "\n\n"
+            + words(project, _PICK)
+            + "Answer exactly three lines:\nPICK <number> — <why it matters, under 15 words>")
 
 
 def three_fixes(llm: Any, candidates: List[Dict[str, Any]], context: str = "",
-                taste: str = "") -> List[Fix]:
+                taste: str = "", project: Any = None) -> List[Fix]:
+    """``project``: the open one when not given (S.19: its words)."""
     shown = candidates[:25]
     if not shown:
         return []
     try:
-        reply = llm.generate_text(fixes_prompt(shown, context, taste), FIXES_SYSTEM,
+        from src.ai import companion_kind             # S.19: from the bank, the house rules once
+        reply = llm.generate_text(fixes_prompt(shown, context, taste, project),
+                                  companion_kind.fixes_system(llm, project),
                                   max_tokens=160, temperature=0.2)
     except Exception as e:
         print(f"[companion] fixes failed: {e}")
@@ -647,7 +666,9 @@ def suggest_fix_options(llm: Any, project: Any, chapter: Any, text: str, fix: Fi
                                                     before=text[:start], after=text[end:]))
     if not fix.sentence:
         fix.sentence = ctx.passage
-    raw = llm.generate_text(fix_rewrite_prompt(ctx, fix.text, fix.why), pc.SYSTEM_PROMPT,
+    from src.ai import companion_kind             # S.19: from the bank, the house rules once
+    raw = llm.generate_text(fix_rewrite_prompt(ctx, fix.text, fix.why),
+                            companion_kind.fix_system(llm, project),
                             max_tokens=700, temperature=0.6)
     found = [s for s in pc.parse_critique(raw).suggestions
              if " ".join(s.text.split()) != " ".join(ctx.passage.split())]

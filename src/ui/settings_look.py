@@ -33,6 +33,7 @@ from PyQt6.QtWidgets import (
 
 from src.ui import fonts
 from src.ui.styles import T
+from src.ui.kind_words import kids
 
 HEADING = Qt.ItemDataRole.UserRole + 7      # True on a heading row
 BADGE = Qt.ItemDataRole.UserRole + 8        # the small chip at a row's right
@@ -213,10 +214,10 @@ def _page_words(page: QWidget) -> str:
     """Every word a page shows, for the filter."""
     words: List[str] = []
     try:
-        for w in page.findChildren(QGroupBox):
+        for w in kids(page, QGroupBox):
             words.append(w.title())
         for cls in (QLabel, QCheckBox, QPushButton):
-            for w in page.findChildren(cls):
+            for w in kids(page, cls):
                 words.append(w.text())
     except Exception:
         pass
@@ -245,7 +246,7 @@ def features_badge(dlg: Any) -> str:
     try:
         if group is None or not hasattr(group, "findChildren"):
             return ""
-        boxes = group.findChildren(QCheckBox)
+        boxes = kids(group, QCheckBox)
         on = sum(1 for b in boxes if b.isChecked())
         return f"{on} on" if boxes else ""
     except Exception:
@@ -482,6 +483,24 @@ def filter_rows(dlg: Any, text: str) -> None:
 
 # ── The one call line ──────────────────────────────────────────────────
 
+def page_names() -> List[str]:
+    """The pages as the list names them, without building the dialog (E.10)."""
+    groups = [(MODEL_HEADING, MODEL_ROWS)] + GROUPS[1:]
+    return [name for _heading, rows in groups for name, _olds in rows]
+
+
+_wanted: List[str] = []                          # the page the next dialog opens on (E.10)
+
+
+def open_on(main_window: Any, name: str) -> None:
+    """Settings, at the page of that name."""
+    _wanted[:] = [name]
+    try:
+        main_window._show_settings()
+    finally:
+        _wanted.clear()
+
+
 def arrange(dlg: Any) -> bool:
     """Rebuild the page list as the mock. False (and the dialog as it was)
     if it cannot."""
@@ -560,6 +579,9 @@ def arrange(dlg: Any) -> bool:
         stack.setCurrentIndex(1)
         _title(dlg)
         dlg.keys_page = keys_page
+        row = find_row(dlg, _wanted.pop()) if _wanted else -1
+        if row > 0:
+            lst.setCurrentRow(row)
         return True
     except Exception as e:                        # Settings opens as it was
         print(f"[settings look] {e}")

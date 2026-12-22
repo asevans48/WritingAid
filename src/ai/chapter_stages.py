@@ -49,7 +49,7 @@ def stages(project: Any, scope: Optional[str]) -> Dict[str, str]:
     """{chapter id: stage} for one manuscript; chapters with none are left out."""
     from src.data import readiness_state as rs
     try:
-        m = rs.load(project)["manuscripts"].get(rs.scope_key(scope), {})
+        m = rs.view(project)["manuscripts"].get(rs.scope_key(scope), {})
         chapters = (m.get("chapters") or {}) if isinstance(m, dict) else {}
     except Exception:
         return {}

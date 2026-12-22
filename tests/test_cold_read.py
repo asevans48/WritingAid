@@ -214,7 +214,7 @@ def test_prompt_10_holds_the_passage_and_nothing_else_and_the_answers_parse(tmp_
     c3 = p.manuscript.chapters[2]
     res = cr.model_cold(llm, p, _passage(scene=1), c3, text=FERRY)
     (call,) = llm.calls
-    assert call["system"] == cp.COLD_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(cp.COLD_SYSTEM) and call["temperature"] == 0.2
     assert call["max_tokens"] == 700 and call["task_type"] == "character_cold"
     prompt = call["prompt"] + call["system"]
     assert "[3] Ewan came down the steps" in prompt

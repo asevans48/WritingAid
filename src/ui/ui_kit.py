@@ -1236,13 +1236,14 @@ def wrap_details(root: QWidget, min_chars: int = 48) -> int:
     width (the writer's rule: details wrap). Titles (``ElidedLabel``),
     labels in a ``FlowLayout`` row and pictures are left alone. Returns
     how many labels now wrap."""
+    from src.ui.kind_words import kids
     in_rows = set()
-    for lay in root.findChildren(FlowLayout):
+    for lay in kids(root, FlowLayout):
         for i in range(lay.count()):
             if lay.itemAt(i).widget() is not None:
                 in_rows.add(id(lay.itemAt(i).widget()))
     n = 0
-    for label in root.findChildren(QLabel):
+    for label in kids(root, QLabel):
         if label.wordWrap() or isinstance(label, ElidedLabel) or id(label) in in_rows \
                 or (label.pixmap() is not None and not label.pixmap().isNull()):
             continue

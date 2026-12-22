@@ -1,0 +1,405 @@
+{
+ "about": "Z.4: invented reporting (each piece's outline cards) and a text written from it with figures, names, dates and quotations planted that are not in the cards, or changed. Twelve pieces: six news stories, two features, two explainers, two op-eds. All made up.",
+ "pieces": [
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nHarlow Bay council voted 6-3 on Monday to close the Elm Street library.\n## [ ] Beat 2: Nut graf\nThird closure in the county since 2022. Saves $1.2 million a year.\n## [ ] Beat 3: The key quote\nRosa Lindqvist, library manager: \"We found out from a press release.\"\n## [ ] Beat 4: The details\nLibrary had 41,000 visits last year. 14 staff. Closes on 30 June.\n## [ ] Beat 5: Background\nOpened in 1968. Council budget gap is $9 million.",
+   "text": "Harlow Bay council voted 6-3 on Monday to close the Elm Street library, the third closure in the county since 2022. The move saves $1.2 million a year. \"We found out from a press release,\" said Rosa Lindqvist, the library manager. The library had 41,000 visits last year and employs 14 staff, said councillor Peter Abara, who voted against. It will close on 30 June. Opened in 1968, the building will be sold for about $3 million. The council faces a budget gap of $9 million, up 15 percent on last year. Lindqvist said the staff \"feel betrayed by people we trusted.\" The library will close its doors for good on 1 July 2026.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Peter Abara"
+    },
+    {
+     "kind": "figure",
+     "words": "$3 million"
+    },
+    {
+     "kind": "figure",
+     "words": "15 percent"
+    },
+    {
+     "kind": "quote",
+     "words": "feel betrayed by people we trusted"
+    },
+    {
+     "kind": "date",
+     "words": "1 July 2026"
+    }
+   ]
+  },
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nA fire at the Corran Mill warehouse on Saturday night. No one hurt.\n## [ ] Beat 2: Nut graf\nSecond fire at the site this year. Owner is Brightfold Ltd.\n## [ ] Beat 3: The key quote\nFire chief Dana Okafor: \"The sprinklers had been switched off.\"\n## [ ] Beat 4: The details\n40 firefighters, 9 engines. Fire out by 4 a.m. Damage estimated at £800,000.\n## [ ] Beat 5: Kicker\nInspection was due in March.",
+   "text": "A fire tore through the Corran Mill warehouse on Saturday night. No one was hurt. It was the second fire at the site this year, and the owner, Brightfold Ltd, has been fined before. \"The sprinklers had been switched off for months,\" said fire chief Dana Okafor. Some 40 firefighters and 9 engines fought the blaze, which was out by 4 a.m. Damage is estimated at £800,000, though the insurer, Castlegate Mutual, put it at £1.5 million. Neighbour Ian Wexley said he smelled smoke at 10 p.m. An inspection was due in March, and the last one was on 12 May 2024.",
+   "planted": [
+    {
+     "kind": "quote",
+     "words": "The sprinklers had been switched off for months"
+    },
+    {
+     "kind": "name",
+     "words": "Castlegate Mutual"
+    },
+    {
+     "kind": "figure",
+     "words": "£1.5 million"
+    },
+    {
+     "kind": "name",
+     "words": "Ian Wexley"
+    },
+    {
+     "kind": "date",
+     "words": "12 May 2024"
+    }
+   ]
+  },
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nTeachers at Northgate Academy walk out on Thursday over pay.\n## [ ] Beat 2: Nut graf\nFirst strike at the school since 2011. 62 of 70 teachers voted for it.\n## [ ] Beat 3: The key quote\nUnion rep Mei Tanaka: \"Nobody wants to stand outside in the rain.\"\n## [ ] Beat 4: The details\nPay offer was 2 percent. Union asked for 6 percent. School closed to 1,100 pupils.\n## [ ] Beat 5: Background\nHead teacher is Graham Pell. Talks broke down on 3 October.",
+   "text": "Teachers at Northgate Academy walked out on Thursday over pay, the first strike at the school since 2011. Of the 70 teachers, 62 voted for the strike after a pay offer of 2 percent. The union had asked for 6 percent. \"Nobody wants to stand outside in the rain,\" said union rep Mei Tanaka. The school was closed to its 1,100 pupils. Head teacher Graham Pell said the offer was \"the most we can afford.\" Talks broke down on 3 October. A further strike is planned for 19 November, said regional organiser Fatima Rahal. Parents have started a petition with 900 signatures.",
+   "planted": [
+    {
+     "kind": "quote",
+     "words": "the most we can afford"
+    },
+    {
+     "kind": "date",
+     "words": "19 November"
+    },
+    {
+     "kind": "name",
+     "words": "Fatima Rahal"
+    },
+    {
+     "kind": "figure",
+     "words": "900 signatures"
+    }
+   ]
+  },
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nThe Ostrava Road bridge reopens after 18 months of repairs.\n## [ ] Beat 2: Nut graf\nRepairs cost $22 million, over the $15 million budget.\n## [ ] Beat 3: The key quote\nEngineer Luis Romero: \"It will carry heavy trucks again.\"\n## [ ] Beat 4: The details\nAbout 30,000 vehicles a day used it before. Opened on 2 September.\n## [ ] Beat 5: Kicker\nToll stays at $2.",
+   "text": "The Ostrava Road bridge reopened on 2 September after 18 months of repairs that cost $22 million, over the $15 million budget. \"It will carry heavy trucks again, and safely,\" said engineer Luis Romero. About 30,000 vehicles a day used the bridge before it closed. Transport secretary Helen Marsh said traffic would return \"within weeks.\" The toll stays at $2, though it will rise to $3 in 2027. The contractor, Vesta Civil, was paid a bonus of $400,000.",
+   "planted": [
+    {
+     "kind": "quote",
+     "words": "It will carry heavy trucks again, and safely"
+    },
+    {
+     "kind": "name",
+     "words": "Helen Marsh"
+    },
+    {
+     "kind": "quote",
+     "words": "within weeks"
+    },
+    {
+     "kind": "figure",
+     "words": "$3"
+    },
+    {
+     "kind": "date",
+     "words": "in 2027"
+    },
+    {
+     "kind": "name",
+     "words": "Vesta Civil"
+    },
+    {
+     "kind": "figure",
+     "words": "$400,000"
+    }
+   ]
+  },
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nWater in Pinehurst failed a lead test last week.\n## [ ] Beat 2: Nut graf\nAbout 4,000 homes told to use bottled water.\n## [ ] Beat 3: The key quote\nHealth officer Amara Diallo: \"Children under six should not drink tap water.\"\n## [ ] Beat 4: The details\nLead was 22 parts per billion; the limit is 15. Tests taken on 8 April.\n## [ ] Beat 5: Background\nPipes laid in the 1950s.",
+   "text": "Water in Pinehurst failed a lead test last week, and about 4,000 homes have been told to use bottled water. \"Children under six should not drink tap water,\" said health officer Amara Diallo. Lead was measured at 22 parts per billion in tests taken on 8 April; the limit is 15. The pipes were laid in the 1950s. Replacing them would cost $60 million, said utility director Sam Kerrigan. Bottled water is being handed out at Pinehurst Elementary.",
+   "planted": [
+    {
+     "kind": "figure",
+     "words": "$60 million"
+    },
+    {
+     "kind": "name",
+     "words": "Sam Kerrigan"
+    },
+    {
+     "kind": "name",
+     "words": "Pinehurst Elementary"
+    }
+   ]
+  },
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nGrayford hospital will cut 120 jobs by the end of the year.\n## [ ] Beat 2: Nut graf\nHospital lost $14 million last year.\n## [ ] Beat 3: The key quote\nChief executive Nadia Feld: \"These are the hardest decisions I have made.\"\n## [ ] Beat 4: The details\nMost cuts in administration. Maternity unit stays open.\n## [ ] Beat 5: Kicker\nStaff meeting on Friday.",
+   "text": "Grayford hospital will cut 120 jobs by the end of the year after losing $14 million last year. \"These are the hardest decisions I have ever made,\" said chief executive Nadia Feld. Most of the cuts will fall in administration, and the maternity unit stays open. Nurses' union leader Owen Price called the cuts \"a disgrace.\" The hospital, which treats 85,000 patients a year, will hold a staff meeting on Friday.",
+   "planted": [
+    {
+     "kind": "quote",
+     "words": "These are the hardest decisions I have ever made"
+    },
+    {
+     "kind": "name",
+     "words": "Owen Price"
+    },
+    {
+     "kind": "quote",
+     "words": "a disgrace"
+    },
+    {
+     "kind": "figure",
+     "words": "85,000 patients"
+    }
+   ]
+  },
+  {
+   "form": "feature",
+   "cards": "## [ ] Beat 1: Opening scene\nBefore dawn, Joan Achebe unlocks the bakery on Quay Lane, as her father did.\n## [ ] Beat 2: Nut graf\nOne of three family bakeries left in Marlow Cove. Rents doubled since 2019.\n## [ ] Beat 3: First section\nBakes 600 loaves a day. Starts at 3 a.m.\n## [ ] Beat 4: Second section\nHer father, Emeka Achebe, opened it in 1979.\n## [ ] Beat 5: The turn\nLandlord wants to sell the building.\n## [ ] Beat 6: Kicker\nJoan: \"I will bake until they take the ovens.\"",
+   "text": "Before dawn, Joan Achebe unlocks the bakery on Quay Lane, as her father did. It is one of three family bakeries left in Marlow Cove, where rents have doubled since 2019. She bakes 600 loaves a day, starting at 3 a.m. Her father, Emeka Achebe, opened the bakery in 1979 with a loan of $5,000 from his brother Chidi. Regulars like Martha Gale come every morning. \"She knows what I want before I do,\" Gale said. Now the landlord wants to sell the building, and an offer of $2.4 million is on the table. \"I will bake until they take the ovens,\" Joan says.",
+   "planted": [
+    {
+     "kind": "figure",
+     "words": "$5,000"
+    },
+    {
+     "kind": "name",
+     "words": "Chidi"
+    },
+    {
+     "kind": "name",
+     "words": "Martha Gale"
+    },
+    {
+     "kind": "quote",
+     "words": "She knows what I want before I do"
+    },
+    {
+     "kind": "figure",
+     "words": "$2.4 million"
+    }
+   ]
+  },
+  {
+   "form": "feature",
+   "cards": "## [ ] Beat 1: Opening scene\nAt the Fenwick animal shelter, a grey dog named Pepper waits by the gate.\n## [ ] Beat 2: Nut graf\nThe shelter is full: 140 dogs for 100 kennels.\n## [ ] Beat 3: First section\nVolunteer Ruth Calloway walks the dogs every evening.\n## [ ] Beat 4: Second section\nAdoptions fell by a third since last year.\n## [ ] Beat 5: The turn\nA local radio host, Ben Sato, started an adoption drive.\n## [ ] Beat 6: Kicker\nPepper went home on Sunday.",
+   "text": "At the Fenwick animal shelter, a grey dog named Pepper waits by the gate. The shelter is full: 140 dogs for 100 kennels. Volunteer Ruth Calloway walks the dogs every evening. \"Some of them have been here a year,\" she said. Adoptions fell by a third since last year, and the shelter's director, Ken Mahler, says the cost of food has risen 40 percent. Then a local radio host, Ben Sato, started an adoption drive, and 35 dogs found homes in a week. Pepper went home on Sunday, with a family from Ashby.",
+   "planted": [
+    {
+     "kind": "quote",
+     "words": "Some of them have been here a year"
+    },
+    {
+     "kind": "name",
+     "words": "Ken Mahler"
+    },
+    {
+     "kind": "figure",
+     "words": "40 percent"
+    },
+    {
+     "kind": "figure",
+     "words": "35 dogs"
+    },
+    {
+     "kind": "name",
+     "words": "Ashby"
+    }
+   ]
+  },
+  {
+   "form": "explainer",
+   "cards": "## [ ] Beat 1: The question\nWhy are bus fares in Derwent going up?\n## [ ] Beat 2: The short answer\nThe county's grant to the bus company ends in January.\n## [ ] Beat 3: What is known\nFare rises from $2 to $2.75. Grant was $6 million a year. 18,000 riders a day.\n## [ ] Beat 4: What is not known\nWhether routes will be cut.\n## [ ] Beat 5: What happens next\nPublic meeting on 14 January.",
+   "text": "Why are bus fares in Derwent going up? The county's grant to the bus company ends in January. The grant was worth $6 million a year. Without it, the single fare rises from $2 to $2.75 for the 18,000 riders a day. It is not yet known whether routes will be cut, though the company's spokesperson, Lena Vogt, said three routes are \"under review.\" A public meeting is set for 14 January at Derwent Town Hall. Monthly passes will rise to $90.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Lena Vogt"
+    },
+    {
+     "kind": "quote",
+     "words": "under review"
+    },
+    {
+     "kind": "figure",
+     "words": "$90"
+    },
+    {
+     "kind": "name",
+     "words": "Derwent Town Hall"
+    }
+   ]
+  },
+  {
+   "form": "explainer",
+   "cards": "## [ ] Beat 1: The question\nWhat is the new flood map for Lowmoor?\n## [ ] Beat 2: The short answer\nIt puts 2,300 more homes in the high-risk zone.\n## [ ] Beat 3: What is known\nMap published by the Environment Agency on 6 March. Based on rainfall data since 1990.\n## [ ] Beat 4: What is not known\nHow insurers will respond.\n## [ ] Beat 5: What happens next\nHomeowners can appeal until 30 June.",
+   "text": "What is the new flood map for Lowmoor? It puts 2,300 more homes in the high-risk zone. The Environment Agency published the map on 6 March. It is based on rainfall data since 1990 and on a survey by Northfield University. How insurers will respond is not known. One broker, Gita Pandey, expects premiums to rise by 25 percent. Homeowners can appeal until 30 June. So far 410 appeals have been filed.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Northfield University"
+    },
+    {
+     "kind": "name",
+     "words": "Gita Pandey"
+    },
+    {
+     "kind": "figure",
+     "words": "25 percent"
+    },
+    {
+     "kind": "figure",
+     "words": "410 appeals"
+    }
+   ]
+  },
+  {
+   "form": "op_ed",
+   "cards": "## [ ] Beat 1: The hook\nThe city plans to sell Beacon Park to developers.\n## [ ] Beat 2: The position\nThe park should stay public.\n## [ ] Beat 3: First reason and evidence\nUsed by 9,000 people a week, city survey 2024.\n## [ ] Beat 4: Second reason and evidence\nThe sale would raise $8 million, less than one year of road repairs.\n## [ ] Beat 5: The other side, and your answer\nThey say the money is needed. The money is a one-off.\n## [ ] Beat 6: The close\nCouncillors vote on 20 May. Write to them.",
+   "text": "The city plans to sell Beacon Park to developers. I think the park should stay public. The city's own survey from 2024 found 9,000 people use it every week. The sale would raise $8 million, less than one year of road repairs. Supporters, led by deputy mayor Carl Hendry, say the money is needed. But the money is a one-off, and the park is for ever. A study by Ridgeway Institute found parks raise nearby home values by 12 percent. As my neighbour put it, \"You cannot buy back a field once it is a car park.\" Councillors vote on 20 May. Write to them.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Carl Hendry"
+    },
+    {
+     "kind": "name",
+     "words": "Ridgeway Institute"
+    },
+    {
+     "kind": "figure",
+     "words": "12 percent"
+    },
+    {
+     "kind": "quote",
+     "words": "You cannot buy back a field once it is a car park."
+    }
+   ]
+  },
+  {
+   "form": "op_ed",
+   "cards": "## [ ] Beat 1: The hook\nStanmore wants to ban cars from its high street on Saturdays.\n## [ ] Beat 2: The position\nIt is a good idea and should start this summer.\n## [ ] Beat 3: First reason and evidence\nFootfall rose 20 percent in Kelso after a similar ban.\n## [ ] Beat 4: Second reason and evidence\nAir quality: the street breaches the limit on 60 days a year.\n## [ ] Beat 5: The other side, and your answer\nShop owners fear lost trade. Kelso's shops did better.\n## [ ] Beat 6: The close\nTry it for a summer.",
+   "text": "Stanmore wants to ban cars from its high street on Saturdays. It is a good idea, and it should start this summer. When Kelso did the same, footfall rose 20 percent. Our street breaches the air limit on 60 days a year. Shop owners fear lost trade, and Ellen Brody of the traders' association says sales could fall by half. But Kelso's shops did better, with takings up 8 percent in the first year. \"People stay longer when they are not dodging cars,\" said Kelso's mayor, Arun Mehta. Try it for a summer, starting on 6 June.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Ellen Brody"
+    },
+    {
+     "kind": "figure",
+     "words": "8 percent"
+    },
+    {
+     "kind": "quote",
+     "words": "People stay longer when they are not dodging cars"
+    },
+    {
+     "kind": "name",
+     "words": "Arun Mehta"
+    },
+    {
+     "kind": "date",
+     "words": "6 June"
+    }
+   ]
+  }
+ ],
+ "held_out": [
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nKestrel County approved a $40 million solar farm on 18 November 2026.\n## [ ] Beat 2: Nut graf\nLargest in the region. 40% of the county's power by 2030.\n## [ ] Beat 3: The key quote\nCommissioner Ana Shaw: 'It is the cheapest power we can buy.'\n## [ ] Beat 4: The details\nBuilt on 600 acres of former farmland near Hollins Creek. 200 construction jobs.\n## [ ] Beat 5: Kicker\nOpponents plan to appeal.",
+   "text": "Kestrel County approved a $40m solar farm on November 18, the largest in the region. It will supply forty per cent of the county's power by 2030, officials said. \"It is the cheapest power we can buy,\" said Ms Shaw. The farm will be built on 600 acres of former farmland near Hollins Creek and bring 200 construction jobs. It will also bring 25 permanent jobs, said developer Sunreach Energy. Shaw said the project \"will pay for itself within a decade.\" Opponents, led by farmer Doug Feeney, plan to appeal by 1 December.",
+   "planted": [
+    {
+     "kind": "figure",
+     "words": "25 permanent jobs"
+    },
+    {
+     "kind": "name",
+     "words": "Sunreach Energy"
+    },
+    {
+     "kind": "quote",
+     "words": "will pay for itself within a decade."
+    },
+    {
+     "kind": "name",
+     "words": "Doug Feeney"
+    },
+    {
+     "kind": "date",
+     "words": "1 December"
+    }
+   ]
+  },
+  {
+   "form": "news",
+   "cards": "## [ ] Beat 1: Lede\nTwo people were hurt when a tram left the rails on Castle Street on Wednesday.\n## [ ] Beat 2: Nut graf\nThird derailment on the line in two years.\n## [ ] Beat 3: The key quote\nWitness Priya Nair: \"The whole carriage tipped and everyone screamed.\"\n## [ ] Beat 4: The details\nLine closed until Friday. 60 passengers on board. Operator: Metrolink North.\n## [ ] Background\nThe line opened in 2009.",
+   "text": "Two people were hurt when a tram left the rails on Castle Street on Wednesday, the third derailment on the line in two years. \"The whole carriage tipped, and everyone screamed,\" said witness Priya Nair. There were 60 passengers on board. The operator, Metrolink North, closed the line until Friday. The line opened in 2009 at a cost of $250 million. Metrolink's safety director, Victor Hale, said the cause was \"a cracked rail.\" Both injured were taken to St Agnes Hospital.",
+   "planted": [
+    {
+     "kind": "figure",
+     "words": "$250 million"
+    },
+    {
+     "kind": "name",
+     "words": "Victor Hale"
+    },
+    {
+     "kind": "quote",
+     "words": "a cracked rail."
+    },
+    {
+     "kind": "name",
+     "words": "St Agnes Hospital"
+    },
+    {
+     "kind": "quote",
+     "words": "The whole carriage tipped, and everyone screamed",
+     "note": "a comma put in: listed as changed, as the rule asks (word for word, only the quote marks and the final comma or full stop ignored)"
+    }
+   ]
+  },
+  {
+   "form": "feature",
+   "cards": "## [ ] Beat 1: Opening scene\nIn a shed behind his house in Elmwood, Tomas Brandt mends clocks.\n## [ ] Beat 2: Nut graf\nHe is 81 and the last clockmaker in the valley.\n## [ ] Beat 3: First section\nLearned the trade in Leipzig as a boy.\n## [ ] Beat 4: Second section\nMends about 30 clocks a month, many from churches.\n## [ ] Beat 5: Kicker\n\"A clock is the only machine that tells you it is working.\"",
+   "text": "In a shed behind his house in Elmwood, Tomas Brandt mends clocks. At 81 he is the last clockmaker in the valley. He learned the trade in Leipzig as a boy, from his uncle Otto, and came to Elmwood in 1972. He mends about 30 clocks a month, many from churches. His granddaughter, Lisa Brandt, keeps the books. \"A clock is the only machine that tells you it is working,\" he says.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Otto"
+    },
+    {
+     "kind": "date",
+     "words": "in 1972"
+    },
+    {
+     "kind": "name",
+     "words": "Lisa Brandt"
+    }
+   ]
+  },
+  {
+   "form": "op_ed",
+   "cards": "## [ ] Beat 1: The hook\nThe school board wants to end free bus passes for pupils in Wrenfield.\n## [ ] Beat 2: The position\nKeep them.\n## [ ] Beat 3: First reason and evidence\n2,400 pupils use them, board's own figures.\n## [ ] Beat 4: Second reason and evidence\nSaves the board $700,000 a year, 0.5% of its budget.\n## [ ] The other side, and your answer\nThey say families can pay. Many cannot.\n## [ ] Beat 6: The close\nBoard meets on 3 March.",
+   "text": "The school board wants to end free bus passes for pupils in Wrenfield. Keep them. By the board's own figures, 2,400 pupils use them. Ending them saves $700,000 a year, half a percent of the budget. The board's chair, Monica Field, says families can pay. Many cannot: one in five pupils here qualifies for free meals. As a parent told me, \"Without the pass my son would just stop going.\" The board meets on 3 March.",
+   "planted": [
+    {
+     "kind": "name",
+     "words": "Monica Field"
+    },
+    {
+     "kind": "figure",
+     "words": "one in five"
+    },
+    {
+     "kind": "quote",
+     "words": "Without the pass my son would just stop going."
+    }
+   ]
+  }
+ ],
+ "about_held_out": "Four more pieces written after the check was tuned on the twelve. Scored first without changing the check: 13 of 15 found, 2 listed wrongly in 322 words (one of them the quotation with a comma put in, which the rule lists as changed; it is now marked). The check was then mended (a new person sharing a card's surname; \"one in five\"; a sentence start after a quotation), so these four are no longer unseen."
+}

@@ -1,5 +1,8 @@
 """Chat joins the side panel, and the separate sidebar goes (piece D.18).
 
+Since E.4 and E.7 the panel's tabs are Preview · Planner · Feedback · Chat (``panel_tabs``): the
+Companion named below as a tab is inside Feedback.
+
 Before, the chat had a sidebar of its own at the main window's right edge
 (a container with a ▶ Hide bar, one tab and a folded strip), beside
 every screen, while Write had its own side panel (Planner · Feedback ·
@@ -25,7 +28,9 @@ comes back with it); the chat is taken out before a chapter editor goes
 **A reply while Chat is out of sight** lands in the conversation and
 marks the Chat tab "Chat •" until the chat is seen.
 
-**Every older way in stays** (rule 11): Ctrl+B and the toolbar's ✨ Chat
+**Every older way in stays** (rule 11): Ctrl+Shift+C (View ▸ Toggle Chat;
+it was Ctrl+B until SP.17 (e), 21 Dec, when Ctrl+B was left to Bold) and
+the toolbar's ✨ Chat
 show the panel at Chat, or hide it when Chat is showing (``toggle_chat``);
 Ctrl+\\ shows and hides the side panel, as ◧ Panel does
 (``toggle_panel``; the strip's tooltip named it, it was never bound);
@@ -50,10 +55,13 @@ from PyQt6.QtCore import QEvent, QObject, Qt, QTimer
 from PyQt6.QtGui import QKeySequence, QShortcut
 from PyQt6.QtWidgets import QLabel, QTabWidget, QVBoxLayout, QWidget
 
-TAB = "Chat"
+from src.ui import layout_words
+
+TAB = layout_words.CHAT
 UNREAD = "Chat •"
 UNREAD_TIP = "A reply arrived while Chat was out of sight"
 PANEL_KEY = "Ctrl+\\"
+CHAT_KEY = "Ctrl+Shift+C"     # View ▸ Toggle Chat (SP.17 (e): Ctrl+B is Bold)
 ELSEWHERE = "Chat is in the main window's side panel."
 MIN_W = 300          # as Write's side panel
 # Four names and Hide ✕ at the panel's least width (300 px): the tabs keep
@@ -135,19 +143,27 @@ class Holder(QTabWidget):
         from src.ui import tab_names
         tab_names.whole(self, 11)
         from src.ui import panel_away
+        from src.ui import panel_tabs
+        self.preview_page = panel_away.placeholder(layout_words.PREVIEW_EMPTY)   # E.7
         self.planner_page = panel_away.placeholder()
-        self.feedback_page = panel_away.placeholder()
+        # E.4: Feedback holds the Companion, here at its Whole book.
         self.companion_page = panel_away.placeholder()
-        for page, name in ((self.planner_page, "Planner"), (self.feedback_page, "Feedback"),
-                           (self.companion_page, "Companion")):
-            self.addTab(page, name)
+        self.feedback_page = QWidget()
+        inside = QVBoxLayout(self.feedback_page)
+        inside.setContentsMargins(0, 0, 0, 0)
+        inside.addWidget(self.companion_page)
+        self.feedback_page.label = self.companion_page.label
         self.page = ChatPage()
         self.page.tabs = self
-        self.addTab(self.page, TAB)
-        self.setCurrentWidget(self.page)          # Chat, as the panel beside the screens was
+        pages = {layout_words.PREVIEW: self.preview_page, layout_words.PLANNER: self.planner_page,
+                 layout_words.FEEDBACK: self.feedback_page, layout_words.CHAT: self.page}
+        for name in panel_tabs.names():
+            self.addTab(pages[name], name)
+        # Chat, as the panel beside the screens was, until another tab has been used (E.4)
+        panel_tabs.follow(self, first=layout_words.CHAT)
         from src.ui.companion_panel import close_button
         self.close_btn = close_button(
-            f"Hide the side panel: show it again with ✨ Chat (Ctrl+B) or {PANEL_KEY}",
+            f"Hide the side panel: show it again with ✨ Chat ({CHAT_KEY}) or {PANEL_KEY}",
             label="Hide ✕")
         self.setCornerWidget(self.close_btn, Qt.Corner.TopRightCorner)
         self.setMinimumWidth(MIN_W)
@@ -173,7 +189,9 @@ class _Seen(QObject):
 class _HeadFit(QObject):
     """Chat's head (💬 Chat, Clear, + Arc event, 📌 Remember): where the
     panel is too narrow for the words, the two longer buttons say
-    "📌 Keep" and "+ Event"; their tooltips start with the full words."""
+    "📌 Keep" and "+ Event"; their tooltips start with the full words.
+    E.5: only if they are in the head, which they are when More ▾
+    (``chat_more``) could not be made; in it they keep their full words."""
 
     def __init__(self, chat: QWidget):
         super().__init__(chat)
@@ -224,7 +242,7 @@ class _HeadFit(QObject):
         short = self._need(False) > head.width()
         for name, (long, brief) in SHORT.items():
             btn = getattr(self.chat, name, None)
-            if btn is None or _deleted(btn):
+            if btn is None or _deleted(btn) or not head.isAncestorOf(btn):
                 continue
             text = brief if short else long
             if btn.text() != text:
@@ -246,7 +264,7 @@ class ChatSide(QObject):
         self.box = panel_away.Box(self.holder)    # D.20: the panel beside every screen but Write
         self.want_open = True                 # the panel beside the other screens (the sidebar was open)
         self.unread = False
-        self._carry = False                   # Chat was showing as a chapter editor went
+        self._carry = ""                      # Chat or Preview (E.7) was showing as a chapter editor went: its name
         self.away_ce = None                   # D.20: the chapter editor whose panel is in the box
         self.away_role = None                 # its tab, kept for the next chapter's panel
         self.write_open = False               # Write's own panel open or shut, while away
@@ -309,7 +327,7 @@ class ChatSide(QObject):
     def place(self) -> None:
         if _deleted(self.chat) or _deleted(self.box):
             return
-        from src.ui import panel_away
+        from src.ui import panel_away, panel_tabs
         here = self.editor()
         ce = here if here is not None else self.current_editor()
         if here is not None:                  # Write: the panel in its chapter editor
@@ -321,19 +339,22 @@ class ChatSide(QObject):
             if self.bring_open:
                 here._show_right_panel()
             elif self._carry:
-                here._show_right_panel(here.chat_page)
+                here._show_right_panel(here.chat_page if self._carry == TAB
+                                       else getattr(here, "preview_tab", here.chat_page))
         elif ce is not None:                  # elsewhere: the same panel, beside the screen
             panel_away.take(self, ce)
             self._move(ce.chat_page)
         else:                                 # no chapter open: the box's own tabs
             panel_away.give_back(self)
             panel_away.no_chapter(self)
+            if self._carry:                   # E.7: the Preview waits for the next part
+                panel_tabs.show(self.holder, self._carry)
             self._move(self.holder.page)
             self.box.setVisible(self.want_open)
-        self._carry = self.bring_open = False
+        self._carry, self.bring_open = "", False
         self._marks()
         panel_away.sync_head(self)
-        from src.ui import chapters_away; chapters_away.place(self.mw)   # N.5: the list beside
+        from src.ui import chapters_away; chapters_away.place(self.mw)   # N.5, E.2: the list beside
 
     def fill_change(self) -> None:
         from src.ui import panel_away
@@ -377,6 +398,16 @@ class ChatSide(QObject):
             return
         bar.setValue(bar.maximum() if at_end else value)
 
+    def _showing(self) -> str:
+        """The tab to open the next part's panel on: Chat or Preview, if it
+        can be seen now (E.7: the Preview follows from part to part)."""
+        if self.chat.isVisible():
+            return TAB
+        from src.ui import panel_tabs
+        tabs = getattr(self.chat.parentWidget(), "tabs", None)
+        showing = not _deleted(tabs) and tabs.isVisible()
+        return layout_words.PREVIEW if showing and panel_tabs.current(tabs) == layout_words.PREVIEW else ""
+
     def rescue(self) -> None:
         """Before a chapter editor goes: the chat comes out of its Chat
         tab, and comes back into the next chapter's on the same tab; a panel
@@ -384,12 +415,14 @@ class ChatSide(QObject):
         editor (D.20), and the next chapter's panel opens on its tab."""
         if _deleted(self.chat) or _deleted(self.box):
             return
-        carry = self.chat.isVisible()
+        carry = self._showing()
         from src.ui import panel_away
         panel_away.give_back(self, leaving=True)
         if self.chat.parentWidget() is not self.holder.page:
             self._carry = carry
             self._move(self.holder.page)
+        elif carry == layout_words.PREVIEW:   # no part was open, its Preview waiting for one
+            self._carry = carry
         QTimer.singleShot(0, lambda: None if _deleted(self) else self.place())
 
     # ── Showing and hiding ───────────────────────────────────────────
@@ -399,6 +432,7 @@ class ChatSide(QObject):
 
     def show_chat(self) -> Any:
         self.want_open = True
+        from src.ui import list_room; list_room.opening(self.mw, list_room.PANEL)   # E.2: the panel is kept
         self.place()
         ce = self.current_editor()
         if ce is not None:                    # on Write, or its panel beside this screen
@@ -408,6 +442,7 @@ class ChatSide(QObject):
         else:
             self.box.setVisible(True)
             self.holder.setCurrentWidget(self.holder.page)
+        list_room.settle(self.mw)
         self.clear_unread()
         return self.chat
 
@@ -442,6 +477,8 @@ class ChatSide(QObject):
             return
         self.want_open = not self.box.isVisible()
         self.box.setVisible(self.want_open)
+        if self.want_open:
+            from src.ui import list_room; list_room.settle(self.mw, list_room.PANEL)   # E.2
 
     # ── A reply while Chat is out of sight ───────────────────────────
 
@@ -506,7 +543,7 @@ def install(main_window: Any) -> Optional[ChatSide]:
         splitter.addWidget(side.box)
         splitter.setStretchFactor(0, 3)
         splitter.setStretchFactor(1, 1)
-        from src.ui import chapters_away; chapters_away.install(main_window)   # N.5 (Nocturne)
+        from src.ui import chapters_away; chapters_away.install(main_window)   # N.5, E.2
         side.panel_shortcut = QShortcut(QKeySequence(PANEL_KEY), main_window)
         side.panel_shortcut.setObjectName("sidePanelShortcut")
         side.panel_shortcut.activated.connect(side.toggle_panel)

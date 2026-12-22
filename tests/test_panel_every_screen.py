@@ -20,6 +20,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from src.ui import panel_tabs  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(Path(__file__).parent))
@@ -30,7 +31,7 @@ from PyQt6.QtWidgets import QLabel, QMessageBox  # noqa: E402
 from test_tests_tab import EARLIER, PIER, FakeLLM, _quiet, _with_model  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parent.parent
-TABS = ["Planner", "Feedback", "Companion", "Chat"]
+TABS = ["Preview", "Planner", "Feedback", "Chat"]
 
 
 @pytest.fixture(scope="module")
@@ -190,7 +191,7 @@ def test_plot_characters_world_and_revise_show_the_whole_panel(app, window):
         _away(app, window, screen)
         assert side.box.isVisible() and ce.right_panel.parentWidget() is side.box
         assert ce.right_panel.isVisible() and _tabs(ce.right_panel) == TABS
-        assert ce.right_panel.currentWidget() is ce.companion.panel
+        assert panel_tabs.in_front(ce, ce.companion.panel)
         assert side.box.name.text() == "Chapter 2 · The Pier"           # the chapter last open
         assert side.box.change.isVisible() and side.box.change.text() == "Change ▾"
         assert window.chat_widget.parentWidget() is ce.chat_page        # Chat goes with it
@@ -226,7 +227,7 @@ def test_back_on_write_the_panel_is_the_chapters_again_one_of_each(app, window):
 def test_change_switches_the_chapter_without_going_to_write(app, window):
     side, ce = window.chat_side, _ce(window)
     _away(app, window)
-    ce.right_panel.setCurrentWidget(ce.companion.panel)
+    ce._show_right_panel(ce.companion.panel)
     menu = side.box.change.menu()
     menu.aboutToShow.emit()
     acts = menu.actions()
@@ -238,7 +239,7 @@ def test_change_switches_the_chapter_without_going_to_write(app, window):
     assert new is not ce and new.chapter.id == "c1"
     assert _screen(window) is window.characters_widget                 # still beside Characters
     assert new.right_panel.parentWidget() is side.box and side.box.isVisible()
-    assert new.right_panel.currentWidget() is new.companion.panel      # the same tab
+    assert panel_tabs.in_front(new, new.companion.panel)      # the same tab
     assert side.box.name.text() == "Chapter 1 · Low Tide"
     assert window.chat_widget.parentWidget() is new.chat_page
     _gone(app)
@@ -262,7 +263,7 @@ def _close_chapter(app, win):
 def test_with_no_chapter_open_the_panel_says_how_and_the_companion_shows_whole_book(app, window):
     from src.ui import companion_views as cv, panel_away
     side = window.chat_side
-    side.holder.setCurrentWidget(side.holder.companion_page)
+    side.holder.setCurrentWidget(side.holder.feedback_page)       # E.4: the Companion is in it
     _close_chapter(app, window)
     _away(app, window)
     assert _ce(window) is None
@@ -285,7 +286,7 @@ def test_with_no_chapter_open_the_panel_says_how_and_the_companion_shows_whole_b
     _settle(app)
     ce = _ce(window)
     assert ce is not None and ce.right_panel.parentWidget() is side.box
-    assert ce.right_panel.currentWidget() is ce.companion.panel        # the tab last used
+    assert panel_tabs.in_front(ce, ce.companion.panel)        # the tab last used
     assert side.book_panel is None and not side.holder.isVisible()
     _gone(app)
     assert _count(window, "CompanionPanel") == 1                       # one Companion
@@ -426,13 +427,12 @@ def test_open_in_the_companion_from_feedback_stays_beside_the_screen(app, window
     window.chat_side.hide_holder()
     _settle(app)
     assert not window.chat_side.box.isVisible()
-    view = ce.feedback_sources
-    view.refresh()
-    n = next(i for i, item in enumerate(view.items) if "point of view" in item.text)
-    view._link(f"open:{n}")
+    from src.ui import feedback_sources as fs
+    item = next(i for i in fs.companion_items(ce) if "point of view" in i.text)
+    fs.open_source(ce, item)                  # E.4: the Companion is in Feedback itself
     _settle(app)
     assert window.chat_side.box.isVisible()
-    assert ce.right_panel.currentWidget() is panel
+    assert panel_tabs.in_front(ce, panel)
     assert _screen(window) is window.characters_widget
 
 
@@ -523,7 +523,7 @@ def test_ctrl_b_backslash_and_hide_work_beside_any_screen(app, window):
     side, ce = window.chat_side, _ce(window)
     _away(app, window, window.worldbuilding_widget)
     assert side.box.isVisible()
-    side.toggle_chat()                                                 # Ctrl+B: Chat
+    side.toggle_chat()                                                 # Ctrl+Shift+C: Chat
     _settle(app)
     if not window.chat_widget.isVisible():
         side.toggle_chat()
@@ -586,6 +586,8 @@ def test_the_panel_beside_a_screen_fits(app, window, size, scale):
                        window.worldbuilding_widget, window.grader_widget):
             _away(app, window, screen)
             side.place()
+            if side.box.isHidden():              # E.2: no room for the list too, so the list stayed
+                side.toggle_panel()
             _settle(app, 4)
             box = side.box
             assert box.width() >= panel_away.LEAST_W and box.isVisible()
@@ -600,7 +602,7 @@ def test_the_panel_beside_a_screen_fits(app, window, size, scale):
             for area in ce.planner_widget.findChildren(QScrollArea):    # nothing sideways
                 if area.isVisible():
                     assert not area.horizontalScrollBar().isVisible()
-            beside = window.main_splitter.widget(0)                     # keeps its least width
+            beside = window.main_splitter.widget(2)                     # keeps its least width (E.2: after the list)
             beside.ensurePolished()
             assert beside.width() >= beside.minimumSizeHint().width()
         ce.chapter.title = "The Pier at the End of the Longest Night of the Whole Year"
@@ -612,6 +614,8 @@ def test_the_panel_beside_a_screen_fits(app, window, size, scale):
         ce.chapter.title = "The Pier"
         window.setFont(old)
         window.resize(1440, 900)
+        from src.ui import list_strip
+        list_strip.set_open(window.manuscript_editor, True)
         _settle(app)
 
 
@@ -624,6 +628,8 @@ def test_moving_the_panel_stores_nothing(app, window):
     _settle(app)
     folder = Path(window.project_path).parent
     before = {f.name: f.read_bytes() for f in folder.rglob("*") if f.is_file()}
+    sg.show(window, window.characters_widget)                          # J.1's project_title/last:
+    _settle(app)                                                       # the screen, not the panel
     keys = sorted(QSettings("WritingAid", "WritingAid").allKeys())
     for screen in (window.story_planning_widget, window.characters_widget,
                    window.manuscript_editor, window.worldbuilding_widget, window.manuscript_editor):
@@ -733,6 +739,6 @@ def test_the_harness_draws_the_panel_away_and_records_the_four_tabs():
     assert "D.20" in h.SCREENS["assistant"][1]
     base = json.loads((ROOT / "docs/publishing/screens_baseline.json").read_text())
     assert "D.20" in base["_about"] and "1 tab to 4" in base["_about"]
-    assert base["screens"]["assistant"]["buttons"] == 11   # A.10 (3 Dec): New, Delete, Compact
+    assert base["screens"]["assistant"]["buttons"] == 3    # E.5: 11, the rest in More ▾
     assert "A.10" in base["_about"]
     assert not any(name.startswith("panel_away") for name in base["screens"])

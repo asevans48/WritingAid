@@ -132,7 +132,7 @@ def _run(p, llm=None, index=1):
 
 
 def _arc_calls(llm):
-    return [c for c in llm.calls if c["system"] == cp.ARC_SYSTEM]
+    return [c for c in llm.calls if c["system"].startswith(cp.ARC_SYSTEM)]
 
 
 def _scenes(text=CHAPTER):
@@ -148,7 +148,7 @@ def test_prompts_6_and_7_are_in_the_registry_full_and_compact():
     scenes = [CHAPTER[a:b] for a, b in _scenes()]
     system, full = cp.arc_prompt("- Mara (protagonist): guarded", "Mara: lost her brother",
                                  scenes)
-    assert system == cp.ARC_SYSTEM
+    assert system.startswith(cp.ARC_SYSTEM)
     assert "WHAT HAPPENED BEFORE THIS CHAPTER:\nMara: lost her brother" in full
     assert "[scene 1] Mara's hands" in full and "[scene 2] Later, Mara laughed" in full
     assert "<strength 0-5>" in full and "ISSUE: AGAINST THE NOTES" in full
@@ -197,7 +197,7 @@ def test_the_report_with_a_model_shows_the_arc_and_the_models_notes(tmp_path, mo
     calls = _arc_calls(llm)
     assert len(calls) == 1
     call = calls[0]
-    assert call["system"] == cp.ARC_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(cp.ARC_SYSTEM) and call["temperature"] == 0.2
     assert "she sank the boat" not in call["prompt"]                # never the secret
     assert call["prompt"].index("- Mara") < call["prompt"].index("- Jonah")   # POV first
     assert "### The arc" in s.narrative and "<!-- emotion-arc n=2 cells=1:fear:4,2:joy:3 -->" \

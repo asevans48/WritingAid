@@ -16,6 +16,7 @@ import re
 from typing import Any, Dict, List, Sequence, Tuple
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "facts"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 16, "Check against the facts", "C.14",
@@ -49,6 +50,7 @@ def fact_line(n: int, fact: Dict[str, Any]) -> str:
     return head + (f" ({where})" if where else "") + (f" — \"{quote}\"" if quote else "")
 
 
+@tests_words.standard("facts", FACTS_SYSTEM)   # S.12
 def facts_prompt(facts: Sequence[Dict[str, Any]], numbered: str,
                  compact: bool = False, earlier: str = "") -> Tuple[str, str]:
     """(system, user) for prompt 16. ``facts``: already chosen, in the order

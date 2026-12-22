@@ -10,6 +10,10 @@ readers' notes itself (``tests/test_sources_list.py`` and
 * In fiction: each source's how-to-reach and notes, and an off-the-record
   source's name (a character's notes and secret are story material).
 * In any project: the readers' names on the readers' notes.
+* In any project: the turns of an interview brought in for a source (Z.9),
+  of eight words or more, but not the quotes the writer picked from it.
+* In any project: a reference's notes and file places brought in from a
+  ``.bib`` or ``.ris`` file (Z.12, ``references.private_values``).
 """
 
 from __future__ import annotations
@@ -70,5 +74,15 @@ def terms(project: Any) -> List[str]:
     else:
         out += _sources(project)
     out += _readers(project)
+    try:                                       # Z.12: a reference's notes and file places from a .bib
+        from src.data import references
+        out += references.private_values(project)
+    except Exception:
+        pass
+    try:                                       # Z.9: an interview's turns, as a source's notes
+        from src.data import interviews
+        out += interviews.private_values(project)
+    except Exception:
+        pass
     clean = {" ".join(v.split()) for v in out if v and len(" ".join(v.split())) >= 3}
     return sorted(clean, key=len, reverse=True)

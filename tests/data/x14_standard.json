@@ -1,66 +1,68 @@
 {
  "adaptation": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "analyze: character_check": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "analyze: claims": {
-  "bank": false,
+  "bank": true,
   "rules": "none",
   "kind_words": [],
   "ends": "instructions"
  },
  "analyze: hints": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "analyze: hook": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "analyze: plot_plan": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "analyze: promises": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "analyze: prose_fit": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "article package: headlines": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "article package: pitch": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "audio export: format for speech": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "beat questions": {
@@ -88,116 +90,80 @@
   "ends": "instructions"
  },
  "canon: fill an element": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "chapter digest": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "chapter planner: chat": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "character arc": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "book",
-   "novel"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "character interview": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "chat: chapter_focus": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "chat: general": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "chat: plot": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "book",
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "chat: search tools": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "chat: worldbuilding": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "chat: writer": {
   "bank": true,
-  "rules": "some",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "chats: compact": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "companion: fix options": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [
    "chapter",
    "fiction"
@@ -205,14 +171,14 @@
   "ends": "instructions"
  },
  "companion: judge notes": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "companion: reader pass": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [
    "chapter",
    "novel"
@@ -220,158 +186,107 @@
   "ends": "instructions"
  },
  "companion: three fixes": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [
    "chapter"
   ],
   "ends": "instructions"
  },
  "critique: canon": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: character": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: dialog": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction",
-   "manuscript"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: grammar": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: overall summary": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: pacing": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: plot": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: style": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: tension": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: voice": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "critique: worldbuilding": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "cross-manuscript continuity": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "manuscript",
-   "manuscripts"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "draft: beat": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "draft: ideas for the chapter": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "draft: ideas for the story": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "draft: interview": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "draft: mend": {
@@ -383,9 +298,7 @@
  "draft: outline": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapters"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "draft: sharpen": {
@@ -401,118 +314,99 @@
   "ends": "instructions"
  },
  "editorial letter": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "emotional arc": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "flag judge: grammar": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "flag judge: spelling": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "flag judge: style": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "loose threads": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "novel"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "older long-form writer: plan": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "older long-form writer: write": {
   "bank": true,
-  "rules": "some",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "open promises": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "opening hook": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "overly descriptive: chapter": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "overly descriptive: expand": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "overly descriptive: passage": {
-  "bank": false,
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "paper package: abstract": {
+  "bank": true,
   "rules": "none",
   "kind_words": [],
   "ends": "instructions"
  },
  "passage critique": {
-  "bank": false,
+  "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "passage pick": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "passage: rephrase": {
@@ -528,119 +422,93 @@
   "ends": "instructions"
  },
  "passage: suggest": {
-  "bank": false,
+  "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter",
-   "manuscript"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "personality snapshot": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
-  "ends": "material"
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
  },
  "plan from what was told": {
   "bank": true,
   "rules": "once",
-  "kind_words": [
-   "chapter"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "plot tab: discuss": {
   "bank": true,
-  "rules": "none",
-  "kind_words": [
-   "book",
-   "chapter",
-   "chapters"
-  ],
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "promise check": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "proofread": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
-  "ends": "material"
+  "ends": "instructions"
  },
  "read aloud: prepare for speech": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
-  "ends": "material"
+  "ends": "instructions"
  },
  "reader's eye": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "readiness judge": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "relationships": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "repetition judge": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "rephrase window": {
-  "bank": false,
+  "bank": true,
   "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "rephrase window: who speaks": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "rephrase: chat turn": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "research brief": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "chapters",
-   "fiction",
-   "manuscript"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "revise: chapter": {
@@ -662,266 +530,298 @@
   "ends": "instructions"
  },
  "scene moment": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "scene tension": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "search summary (older index)": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "series recap": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "story check": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "story memory: decisions": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "story so far": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: a card's actions": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: action summary": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: card chat": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: enrich an action": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: export tip": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: fill from a chapter": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: fill from the plan": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: find the passage": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: refine the prompt (image)": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: refine the prompt (video)": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: rewrite a card": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "studio: slide assistant": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "submission package: blurb": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [
-   "fiction",
    "novel"
   ],
   "ends": "instructions"
  },
  "submission package: query": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [
    "book",
-   "fiction",
    "novel"
   ],
   "ends": "instructions"
  },
  "submission package: synopsis": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [
-   "fiction",
    "novel"
   ],
   "ends": "instructions"
  },
  "summary export: plot": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: character test": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "book"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: cold": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: emotion": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
-  "ends": "instructions"
- },
- "tests tab: engage": {
-  "bank": false,
+  "bank": true,
   "rules": "none",
   "kind_words": [],
   "ends": "instructions"
  },
+ "tests tab: engage": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
  "tests tab: facts": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter",
-   "chapters"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: hook": {
-  "bank": false,
+  "bank": true,
   "rules": "none",
   "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: knows": {
-  "bank": false,
+  "bank": true,
   "rules": "none",
-  "kind_words": [
-   "chapter",
-   "fiction"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: narration": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapters"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
+ },
+ "tests tab: objections": {
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: pace": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: personality": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: pov": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: senses": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: setups": {
-  "bank": false,
+  "bank": true,
   "rules": "none",
   "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: tone": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: voice": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "book",
-   "fiction"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: wants": {
-  "bank": false,
+  "bank": true,
   "rules": "none",
-  "kind_words": [
-   "fiction"
-  ],
+  "kind_words": [],
   "ends": "instructions"
  },
  "tests tab: who": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "book"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "voice naming": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "voice reading": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "word suggestions": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "chapter"
-  ],
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
   "ends": "instructions"
  },
  "word suggestions: world words": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "world check": {
-  "bank": false,
-  "rules": "none",
+  "bank": true,
+  "rules": "once",
   "kind_words": [],
   "ends": "instructions"
  },
  "world: character profile": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "manuscript"
-  ],
-  "ends": "material"
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
  },
  "world: strengthen a field": {
-  "bank": false,
-  "rules": "none",
-  "kind_words": [
-   "manuscript"
-  ],
-  "ends": "material"
+  "bank": true,
+  "rules": "once",
+  "kind_words": [],
+  "ends": "instructions"
  }
 }

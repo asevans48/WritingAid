@@ -78,9 +78,11 @@ def report(analyzer: Any, prompt: str, system: str, project: Any = None) -> Tupl
     "Chapter:" label and the format after the chapter; never the chapter,
     the context or the findings). A Novel's prompt is unchanged but the
     anchor rule."""
+    from src.ai import critique_prompts                    # S.10: the standard
     system = anchor_once(system, prompt)
     if not prompt_mends.on("kind_checks") or prompt_mends.novel(project):
-        return prompt, system
+        return prompt, critique_prompts.sent(analyzer, system)
+    prompt = critique_prompts.report(analyzer, prompt, project)
     system = say(project, system)
     chapter = getattr(analyzer, "_x10_chapter", None)
     whole = chapter[0] if chapter else ""
@@ -92,7 +94,7 @@ def report(analyzer: Any, prompt: str, system: str, project: Any = None) -> Tupl
     first, nl, rest = prompt[lead:].partition("\n")
     if first.startswith("Chapter:"):
         prompt = prompt[:lead] + say(project, first) + nl + rest
-    return prompt, system
+    return prompt, critique_prompts.sent(analyzer, system)
 
 
 # ── The passage critique ─────────────────────────────────────────────

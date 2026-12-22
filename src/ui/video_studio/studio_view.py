@@ -325,7 +325,8 @@ def install(sw: Any, row1: Any, row2: Any, root: Any) -> Optional[StudioView]:
 
         def rebuild_too() -> None:
             original()
-            QTimer.singleShot(0, lambda: stack.currentIndex() == STUDIO and view.refresh())
+            from src.ui.soon import soon
+            soon(lambda: stack.currentIndex() == STUDIO and view.refresh(), stack, view)
         canvas._rebuild_all = rebuild_too
         sw.contentChanged.connect(lambda: stack.currentIndex() == STUDIO and
                                   QTimer.singleShot(0, view.refresh))

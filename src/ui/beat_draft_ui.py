@@ -228,6 +228,10 @@ class Writing:
             self.run.keep(bd.place_keeps(self.keeps, self.old_text or known, self.beats,
                                          written=old.get("texts")))
         self.ask_all = False
+        from src.ui import section_drafts_ui                # Z.15: once, in a paper
+        once = section_drafts_ui.first_line(self.project, self.chapter)
+        if once:
+            self.host.say(once)
         self.ask(0)
         return ""
 
@@ -647,8 +651,11 @@ class Writing:
         self.lander.add(text)
         self.next = k + 1
         self.words += len(text.split())
-        self.host.say(f"Beat {k + 1} of {n} is in the {self.host.word()}: "
-                      f"“{_s(self.beats[k].get('text'))}” ({len(text.split()):,} words).")
+        said = (f"Beat {k + 1} of {n} is in the {self.host.word()}: "
+                f"“{_s(self.beats[k].get('text'))}” ({len(text.split()):,} words).")
+        from src.ai import reporting_check                  # Z.5: always, with no setting
+        listed = reporting_check.section(self._not_in_reporting(k))
+        self.host.say(said + (f"\n\n{listed}" if listed else ""))
         if self.next >= n:
             self._finish()
         elif self.stopping:
@@ -657,6 +664,14 @@ class Writing:
                                  "on.")
         else:
             self.ask(self.next)
+
+    def _not_in_reporting(self, k: Optional[int] = None) -> List[Any]:
+        """Z.5: the check of beat ``k`` (or the whole draft) against the cards."""
+        try:
+            return self.run.not_in_reporting(k) if self.run is not None else []
+        except Exception as e:                              # noqa: BLE001
+            print(f"[beat draft] reporting check: {e}")
+            return []
 
     def _said_with_undo(self, words: str) -> None:
         if self.lander is not None and getattr(self.lander, "added", 0):
@@ -683,6 +698,10 @@ class Writing:
                                  "did not mark a place for it. Move it if it belongs elsewhere.")
         if n > 1:
             lines.append("Say “improve the transitions” to smooth where the beats meet.")
+        from src.ai import reporting_check                  # Z.5: above Undo all, always
+        listed = reporting_check.section(self._not_in_reporting())
+        if listed:
+            lines.append(listed)
         _written(self.owner)[getattr(self.chapter, "id", "")] = {
             "texts": [self.run.texts.get(k, "") for k in range(n)],
             "lander": self.lander, "chapter": self.chapter, "project": self.project,
@@ -1095,6 +1114,8 @@ class EditorLander:
             self.mw._on_content_changed()
         except Exception as e:                              # noqa: BLE001
             print(f"[beat draft] saved: {e}")
+        from src.ui import section_drafts_ui                # Z.15: a paper's marks linked
+        section_drafts_ui.link_taken(self.ce, self.project, self.chapter, text)
 
     def undo(self) -> str:
         fb = getattr(self, "_fallback", None)

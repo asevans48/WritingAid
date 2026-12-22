@@ -1,6 +1,6 @@
 """Semantic search system using embeddings, TF-IDF, and cosine similarity."""
 
-from typing import List, Dict, Optional, Tuple, Any, Callable
+from typing import List, Dict, Iterator, Optional, Tuple, Any, Callable
 from dataclasses import dataclass, field
 from enum import Enum
 import math
@@ -47,6 +47,8 @@ class TFIDFIndex:
         self.idf_cache: Dict[str, float] = {}
         self.vocab: set = set()
         self._dirty = True
+        # id → (its text, each word's share of it): counted once while the text is the same (SP.10)
+        self._counted: Dict[str, Tuple[str, Dict[str, float]]] = {}
 
     def add_document(self, chunk: DocumentChunk):
         """Add a document to the index."""
@@ -64,6 +66,7 @@ class TFIDFIndex:
         self.documents.clear()
         self.idf_cache.clear()
         self.vocab.clear()
+        self._counted.clear()
         self._dirty = True
 
     def _tokenize(self, text: str) -> List[str]:
@@ -96,18 +99,37 @@ class TFIDFIndex:
 
     def _rebuild_idf(self):
         """Rebuild IDF cache."""
+        for _ in self.idf_steps():
+            pass
+
+    def idf_steps(self) -> Iterator[None]:
+        """:meth:`_rebuild_idf`, stopping after each document, so that it can
+        be made a little at a time before anyone asks (SP.10). Each text's
+        words are counted once and kept until that text changes."""
         if not self._dirty:
             return
 
+        from src.ai.retrieval import kept_index     # SP.16: words kept from an earlier run
         self.vocab.clear()
         doc_freq: Dict[str, int] = {}
+        counted: Dict[str, Tuple[str, Dict[str, float]]] = {}
 
         # Count document frequency for each term
-        for chunk in self.documents.values():
-            tokens = set(self._tokenize(chunk.content))
-            self.vocab.update(tokens)
-            for token in tokens:
+        for doc_id, chunk in self.documents.items():
+            kept = self._counted.get(doc_id)
+            if kept is None or kept[0] != chunk.content:
+                words = kept_index.words_for(self, chunk.content)        # SP.16
+                if words is not None:
+                    kept = (chunk.content, words)
+                else:
+                    kept = (chunk.content, self._compute_tf(self._tokenize(chunk.content)))
+                    yield
+            counted[doc_id] = kept
+            self.vocab.update(kept[1])
+            for token in kept[1]:
                 doc_freq[token] = doc_freq.get(token, 0) + 1
+        self._counted = counted
+        yield
 
         # Compute IDF
         n_docs = len(self.documents)
@@ -118,13 +140,12 @@ class TFIDFIndex:
             }
 
         # Pre-compute TF-IDF vectors for all documents
-        for chunk in self.documents.values():
-            tokens = self._tokenize(chunk.content)
-            tf = self._compute_tf(tokens)
+        for doc_id, chunk in self.documents.items():
             chunk.tfidf_vector = {
                 term: tf_val * self.idf_cache.get(term, 0)
-                for term, tf_val in tf.items()
+                for term, tf_val in counted[doc_id][1].items()
             }
+            yield
 
         self._dirty = False
 

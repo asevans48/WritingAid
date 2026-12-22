@@ -422,9 +422,10 @@ class WorldPage(QWidget):
         self.secret.setWordWrap(True)
         self.secret.setStyleSheet(text_style("ink_faint"))
         lay.addWidget(self.secret)
-        if wp.sources_file:
+        if wp.sources_file or getattr(wp, "interviews_file", False):
             src_line = QLabel("The sources list is not brought: a person's linked source stays "
-                              "behind.")
+                              "behind." + (" So do the interviews brought in for its sources."
+                                           if getattr(wp, "interviews_file", False) else ""))
             src_line.setWordWrap(True)
             src_line.setStyleSheet(text_style("ink_faint"))
             lay.addWidget(src_line)
@@ -565,13 +566,16 @@ def gather_people_and_world(win: Any) -> None:
     project = getattr(win, "current_project", None) if win is not None else None
     if project is None:
         return
+    from src.ui import project_screens
     try:
-        project.characters = win.characters_widget.get_data()
+        if project_screens.filled(win, project_screens.CHARACTERS):    # SP.12
+            project.characters = win.characters_widget.get_data()
     except Exception as e:                       # noqa: BLE001 — a closed box: keep the project's
         print(f"[project add] characters: {e}")
     try:
-        wb = win.worldbuilding_widget.get_data()
-        project.worldbuilding = paw.keep_unshown(wb, project.worldbuilding)
+        if project_screens.filled(win, project_screens.WORLD):
+            wb = win.worldbuilding_widget.get_data()
+            project.worldbuilding = paw.keep_unshown(wb, project.worldbuilding)
     except Exception as e:                       # noqa: BLE001
         print(f"[project add] world: {e}")
 

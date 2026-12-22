@@ -1,0 +1,2219 @@
+{
+ "part": "studio",
+ "switch": "kind_studio,rules_studio",
+ "size": "compact",
+ "case": [
+  16384,
+  2048,
+  "small"
+ ],
+ "plan": {
+  "kind_studio": [
+   [
+    "studio: enrich an action",
+    "podcast"
+   ],
+   [
+    "studio: enrich an action",
+    "journalism"
+   ],
+   [
+    "studio: fill from a chapter",
+    "podcast"
+   ],
+   [
+    "studio: fill from a chapter",
+    "journalism"
+   ],
+   [
+    "studio: fill from the plan",
+    "podcast"
+   ],
+   [
+    "studio: fill from the plan",
+    "journalism"
+   ],
+   [
+    "studio: find the passage",
+    "podcast"
+   ],
+   [
+    "studio: find the passage",
+    "journalism"
+   ],
+   [
+    "studio: rewrite a card",
+    "podcast"
+   ],
+   [
+    "studio: rewrite a card",
+    "journalism"
+   ],
+   [
+    "studio: slide assistant",
+    "podcast"
+   ],
+   [
+    "studio: slide assistant",
+    "journalism"
+   ]
+  ],
+  "rules_studio": [
+   [
+    "studio: a card's actions",
+    "novel"
+   ],
+   [
+    "studio: action summary",
+    "novel"
+   ],
+   [
+    "studio: card chat",
+    "novel"
+   ],
+   [
+    "studio: enrich an action",
+    "novel"
+   ],
+   [
+    "studio: export tip",
+    "novel"
+   ],
+   [
+    "studio: fill from a chapter",
+    "novel"
+   ],
+   [
+    "studio: fill from the plan",
+    "novel"
+   ],
+   [
+    "studio: find the passage",
+    "novel"
+   ],
+   [
+    "studio: refine the prompt (image)",
+    "novel"
+   ],
+   [
+    "studio: refine the prompt (video)",
+    "novel"
+   ],
+   [
+    "studio: rewrite a card",
+    "novel"
+   ],
+   [
+    "studio: slide assistant",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_studio": {
+   "before": [
+    -5,
+    -7
+   ],
+   "after": [
+    -8,
+    3
+   ],
+   "noise": 2,
+   "read_before": [
+    11,
+    10
+   ],
+   "read_after": [
+    10,
+    8
+   ],
+   "runs": 12,
+   "lower_in": 1,
+   "verdict": "no worse"
+  },
+  "rules_studio": {
+   "before": [
+    -1,
+    0
+   ],
+   "after": [
+    2,
+    2
+   ],
+   "noise": 1,
+   "read_before": [
+    11,
+    11
+   ],
+   "read_after": [
+    11,
+    11
+   ],
+   "runs": 12,
+   "lower_in": 0,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_studio",
+   "after": false,
+   "repeat": 0,
+   "score": -5,
+   "read": 11,
+   "notin": 16,
+   "lost": 0,
+   "seconds": 405.0,
+   "tasks": [
+    {
+     "task": "studio: enrich an action",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, her tall frame and old hair catching the dim dusk light, lifts the lantern to combat the approaching dark water. Her expression remains narrow and certain, the scar from the fire cutting across her face as she prepares to keep Tidewell safe.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is salt-grey and tense as rain comes in off the water. The lantern's glow struggles against the encroaching darkness and the heavy, wet air of the coast.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern. Her expression is narrow and certain as she holds the light against the encroaching dusk.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is salt-grey and tense as rain comes in off the water. The lantern casts a flickering glow against the wet stone and the dark water.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -5,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Corzą Corin Carne",
+      "Elspining's",
+      "Glass Market Shadows",
+      "Silent Shell",
+      "Mending the Map",
+      "Moment of Anger"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide\",\n      \"description\": \"The tide rises against the Weir House as characters exchange heavy questions.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered stone structure with salt-encrusted wooden gates and a constant mist from the rising tide. WHO: Owen Rosewarne, a man with a sturdy build, and Elspeth Dunstan, wearing heavy linen. WHAT: A wide shot of the grey evening water washing against the pier as Owen looks toward Elspeth, their faces shadowed by the dusk.\",\n      \"character_refs\": [\"Owen Rosewarne\", \"Elspeth Dunstan\"]\n    },\n    {\n      \"name\": \"The Glass Market Shadows\",\n      \"description\": \"Fenwick and Corin stand amidst the rising waters of the market district.\",\n      \"prompt\": \"WHERE: The Glass Market, a district of reflective surfaces and narrow stone walkways partially submerged by the evening tide. WHO: Fenwick Eddy, looking contemplative, and Corzą Corin Carne, with a sharp, observant gaze. WHAT: A medium shot as the tide creeps over the cobblestones, the atmosphere thick with sea spray and the sound of lapping water.\",\n      \"character_refs\": [\"Fenwick Eddy\", \"Corin Carne\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of the heavy, wet rope at Tidewell.\",\n      \"prompt\": \"WHERE: Tidewell, a coastal settlement characterized by driftwood structures and constant dampness. WHO: Ivo Hocking, his hands gripping a thick, salt-encrusted rope. WHAT: A cl",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde watches the rising tide while Jonah counts the wet boats.\",\n      \"prompt\": \"WHERE: Kestle Quay, a grey stone pier with wet, dark wood pilings and rising evening tide. WHO: Isolde Annear, tall with pale hair and a scar from the coat; Jonah Trevail, looking tense. WHAT: A wide shot of the quay under a heavy, rain-filled sky; the water laps against the wood as characters watch the tide.\",\n      \"character_refs\": [\"Isolde Annear\", \"Jonah Trevail\"]\n    },\n    {\n      \"name\": \"The Pale Rope\",\n      \"description\": \"Tamsin carries the rope through the evening rain.\",\n      \"prompt\": \"WHERE: Kestle Quay, evening light, heavy rain falling off the water. WHO: Tamsin Kitto, carrying a pale, thick rope over her shoulder. WHAT: A medium shot of Tamsin walking against the wind, her expression grim, the pale rope contrasting with her dark clothing.\",\n      \"character_refs\": [\"Tamsin Kitto\"]\n    },\n    {\n      \"name\": \"A Moment of Anger\",\n      \"description\": \"Owen feels a sudden surge of resentment as the rain falls.\",\n      \"prompt\": \"WHERE: Kestle Quay, wet stone surfaces, dim evening light, driving rain. WHO: Owen Rosewarne, looking angry and weathered. WHAT: A tight close-up on Owen's face, eyes narrowed, as rain droplets bead on his skin and hair.\",\ns     \"character_refs\": [\"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Promise of the Window\",\n      \"description\": \"Jonah reflects on a"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Close-up",
+      "Close-up",
+      "Medium"
+     ],
+     "score": -4,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Elspath",
+      "Glass Market Exchange",
+      "Grey Knife Memory",
+      "Jonah's Quiet Memory",
+      "Unspoken Vow"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide at Weir House\",\n      \"description\": \"The tide rises against the stone structure as characters exchange cryptic questions.\",\n      \"prompt\": \"WHERE: The Weir House, a stone structure amidst rising coastal tides, evening light, damp atmosphere. WHO: Owen Rosewarne with a sturdy build and Corin Carne. WHAT: A medium shot of Owen asking a question while the tide laps against the base of the house; cinematic lighting.\",\n      \"character_refs\": [\"Owen Rosewarne\", \"Corin Carne\"]\n    },\n    {\n      \"name\": \"The Glass Market Exchange\",\n      \"description\": \"A quiet moment of tension as the tide rises near the market stalls.\",\n      \"prompt\": \"WHERE: The Glass Market, coastal market with glass-paneled stalls and salt-crusted surfaces, twilight. WHO: Fenwick Eddy and Corin Carne. WHAT: Close-up on Corin as Fenwick looks on; the atmosphere is thick with sea mist and the sound of waves.\",\n      \"character_refs\": [\"Fenwick Eddy\", \"Corin Carne\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of his actions as he inspects a weathered rope.\",\n      \"prompt\": \"WHERE: Tidewell, a coastal settlement with wooden docks and salt-stained textures, evening. WHO: Ivo Hocking, looking somber. WHAT: A tight close-up of Ivo's hands touching a heavy, salt-encrusted rope; the lighting is dim and moody.\",\n      \"character_refs\": [\"Ivo Hocking\"]\n    },\n    {\n      \"name\": \"The Quiet Shell at Morrow ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde counts the wet boat at Kestle Quay during a rainy evening tide.\",\n      \"prompt\": \"WHERE: Kestle Quay, a salt-sprayed stone dock with wet, slick surfaces and rising evening tide under a grey, rainy sky. WHO: Isolde Annear, tall with a stoic expression, wearing heavy sea-dampened wool. WHAT: Medium shot as Isolde looks down at a dark, wet wooden boat bobbing against the quay; the lighting is low-key and salt-grey.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"Tamsin's Pale Rope\",\n      \"description\": \"Tamsin carries a pale rope through the rain while Owen watches with silent anger.\",\n      \"prompt\": \"WHERE: Kestle Quay, heavy rain falling off the dark water onto stone piers at dusk. WHO: Tamsin Kitto, carrying a thick, pale hemp rope, and Owen Rosewarne, standing in the background with a tense, angry build. WHAT: A wide shot capturing the movement of the pale rope against the dark, wet atmosphere; the lighting is dim and moody.\",\n      \"character_refs\": [\"Tamsin Kitto\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Map in the Rain\",\n      \"description\": \"Mara mends a map while the evening rain rolls in off the water.\",\n      \"prompt\": \"WHERE: Kestle Quay, a sheltered stone corner with wet wooden textures and misty evening air. WHO: Mara Penhallow, focused and determined, her hands stained with ink. WHAT: Close-up shot of Mara's hands carefully mendi"
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "podcast",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 2,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The tide rolls in against the wooden structures of the quay as the evening settles. Characters begin to question the missing items from the previous night.\",\n      \"prompt\": \"WHERE: Kestle Quay, weathered wooden docks, rising dark tide, evening twilight, misty atmosphere. WHO: Owen, a man with a sturdy build and worn sea-faring clothes. WHAT: A medium shot of Owen looking toward the water, his expression questioning, as the tide laps against the pier.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 1 at the quay\",\n      \"description\": \"As the tide turns, the weight of the missing ledger becomes apparent to the group. The atmosphere is heavy with unspoken secrets.\",\n      \"prompt\": \"WHERE: Kestle Quay, salt-crusted timber, turbulent dark water, evening gloom. WHO: Elspeth, a woman with a sharp gaze and practical clothing. WHAT: A close-up of Elspeth's face as she listens to the sound of the water, the lighting dim and cool.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      name: \"Beat 2 at the quay\",\n      \"description\": \"The conversation shifts toward the missing lamp, heightening the tension between the characters.\",\n      \"prompt\": \"WHERE: Kestle Quay, wooden pilings, swirling mist, dusk. WHO: Jonah, a man with weathered skin and heavy knit clothing. WHAT: Jonah stands by a thick mooring rope, looking toward the horizon as the tide rises around the pier.\",\n      ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"As evening falls, the tide rises against the Kestle Quay, and the characters stand in a tense silence. The first questions of the evening are posed regarding the missing items.\",\n      \"prompt\": \"WHERE: Kestle Quay, a stone dock with weathered, salt-crusted textures and rising dark water under a twilight sky. WHO: Owen, a man with a rugged build and weathered features, and Elspeth, wearing dark linen clothing. WHAT: A medium shot of Owen leaning toward Elspeth, his expression questioning as the sound of lapping waves fills the air. Lighting is dim, blue evening light with flickering lantern glow.\",\n      \"character_refs\": [\"Owen\", \"Elspend\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"The rising tide laps at the stone edges of the quay as the inquiry shifts to the missing lamp. The atmosphere grows heavy with the weight of the evening's secrets.\",\n      \"prompt\": \"WHERE: Kestle Quay, stone piers slick with sea spray and the dark, churning tide of evening. WHO: Jonah, a man with a lean build and intense eyes, and Elspeth, looking composed but guarded. WHAT: A close-up of Jonah speaking, his lips slightly parted as if mid-sentence, with the dark water visible in the background. The lighting is low-key, casting deep shadows on their faces.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"The conver",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"As evening falls, the tide rises against the Kestle Quay, mirroring the unfolding tension of the ledger. The characters stand in the damp air, silent about the shifting waters.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged stone pier with wet, dark masonry and rising tide waters under a heavy evening sky. WHO: Owen, a man with a sturdy build and weathered features. WHAT: A medium shot of Owen looking out at the rising tide, the lighting is dim with the blue hue of twilight.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 15 at the quay\",\n      description\": \"The rising tide at Kestle Quay brings a sense of urgency as the characters face the gravity of their secrets. A question is posed, cutting through the sound of the waves.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring slick stone walkways and the sound of crashing waves against the pier. WHO: Elspeth, a woman with a calm but weary expression and practical clothing. WHAT: A close-up of Elspeth as she listens to a question, her face partially shadowed by the evening gloom.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      name: \"Beat 16 at the quay\",\n      description\": \"The water creeps higher up the pier as the dialogue shifts. The weight of the ledger's secrets hangs heavy in the salt air.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the stone meets the churning, dark sea under a rainy sky. WHO: Jonah, a "
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Atlantic",
+      "Close-up",
+      "Medium",
+      "Tight"
+     ],
+     "score": -4,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspsith",
+      "Elend",
+      "Kestaks Quay",
+      "Elspらす",
+      "Over-the-shoulder"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The evening tide begins to turn at the Kestle Quay, washing against the weathered wood as the characters stand in silence.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged maritime dock with wet, salt-slicked timber planks and dark, churning seawater under a twilight sky. WHO: Owen, a man with a rugged build and weathered features, and Elspsith, wearing heavy, damp wool layers. WHAT: A low-angle shot as the tide rises against the pier, the atmosphere thick with sea mist and the sound of crashing waves.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 1 at the quay\",\n      \"description\": \"As the water rises, Jonah approaches Elspeth to ask about the missing lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark, barnacle-encrusted pilings and a misty, evening atmosphere. WHO: Jonah, a man with a lean build and salt-stained clothing, and Elspeth, her face partially obscured by the encroaching rain. WHAT: A medium shot of Jonah leaning toward Elspeth, the lighting dim and cool-toned from the twilight.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"Corin steps forward into the rising tide to question Elspeth about the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, with the dark, churning Atlantic water splashing against the wooden quay edge. WHO: Corin, possessing a sturdy build and wearing a",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"The evening tide rolls in against the wooden pilings of Kestle Quay. Owen stands near the water's edge, looking toward Elspeth as the first drops of rain begin to fall.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered wooden pier with salt-crusted planks and heavy iron mooring rings, evening twilight with a rising tide. WHO: Owen, a man with a rugged build and weathered features, and Elspeth, wearing a heavy wool coat. WHAT: A medium shot of Owen leaning toward Elspeth, his expression questioning, as the sky darkens and the sea mist rolls in.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"As the tide rises, Jonah approaches Elspeth with a sense of urgency. The atmosphere is heavy with the scent of brine and the sound of approaching rain.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark churning water slapping against timber, twilight atmosphere. WHO: Jonah, a man with a lean build and sharp gaze, and Elspeth. WHAT: A close-up of Jonah speaking to Elspeth, his brow furrowed, while the background shows the dark, rising tide of the quay.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"Corin moves into the frame, questioning Elspeth as the wind picks up. The sound of the water becomes more rhythmic and heavy.\",\n      \"prompt\": \"WHERE: Kestle Quay, rain beginn",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"The evening tide rises against the Kestle Quay, swallowing the lower docks as the characters stand in the encroaching mist. Owen looks toward Elspeth, the weight of the ledger heavy between them.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged stone pier with weathered timber pilings, dark churning seawater, and a thick evening mist. WHO: Owen, a man with a rugged build and salt-sprayed hair, and Elspeth, wearing a heavy wool coat. WHAT: Medium shot, Owen leans forward to ask a question, his face partially obscured by the rising spray; the lighting is dim, blue-hour twilight.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"As the water laps higher against the stone, Jonah approaches Elspeth with a questioning gaze. The sound of the tide masks the quiet tension of the group.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark wet stone docks, rising tide, evening atmosphere. WHO: Jonah, a lean man with weathered features, and Elspeth, looking contemplative. WHAT: Close-up on Jonah's face as he speaks, the background of the quay blurred by the heavy coastal rain; low-key, moody lighting.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin steps into the frame, his eyes fixed on Elspeth as the tide swells. The atmosphere is thick with the scent of brine and i"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, salt-sprayed harbour scene at night. A woman with a lantern stands on stone stairs as the tide laps against the quay.\",\n  \"prompt\": \"Cinematic wide shot, night. A stone quay with wet, salt-stained stairs under a dark, stormy sky. A woman with tall, old hair and a facial scar holds a flickering lantern, casting orange light against the deep blue shadows. The sea is dark and turbulent, crashing against the quay. Tense, atmospheric, salt-grey tone, hyper-realistic textures.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A salt-stained harbour pier at night. A woman holds a lantern, casting a warm glow against the dark, crashing waves of the sea. The atmosphere is tense and maritime.\",\n  \"prompt\": \"Cinematic wide shot, night. A salt-stained stone quay under a dark, stormy sky. A tall woman with old hair and a facial scar holds a flickering lantern. The lantern light cuts through the mist and illuminates wet cobblestones. In the background, dark sea waves crash against the pier. Tense, moody atmosphere, salt-grey tones, hyper-realistic textures.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_studio",
+   "after": true,
+   "repeat": 0,
+   "score": -8,
+   "read": 10,
+   "notin": 18,
+   "lost": 0,
+   "seconds": 395.8,
+   "tasks": [
+    {
+     "task": "studio: enrich an action",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern as the evening tide rolls in. Her expression remains narrow and certain despite the encroaching dark water.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is salt-grey and tense as rain comes in off the water. The lantern casting a warm glow against the wet stone and the dark, rising tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern with a narrow, certain gaze. The light flickers against the salt-grey dusk as she prepares to keep Tidewell safe from the dark water.\",\n  \"scenery_details\": \"Lighting: The warm, flickering glow of a handheld lantern against a salt-grey dusk. Atmosphere: Tense and heavy with the scent of incoming rain and sea spray. Props: A heavy lantern, wet stone stairs, and the encroaching dark water.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 8,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Close-up",
+      "Low-angle",
+      "Medium",
+      "Tight",
+      "Close-up",
+      "Low-angle",
+      "Medium",
+      "Tight"
+     ],
+     "score": -7,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Dying Fire",
+      "Glass Market Exchange",
+      "Lasting Shadow",
+      "Jonah's Memory",
+      "Mara Mending the Map",
+      "Over-the-shoulder",
+      "Pale Rope Tension",
+      "Tide Follows the Jar"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Salt-Stained Ledger\",\n      \"description\": \"As evening falls, the tide rolls in over the Weir House while characters exchange cryptic questions.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered wooden structure overlooking a churning, dark coastline under an evening sky. WHO: Mara Penhallow, a woman with a determined expression and practical clothing, turns a heavy wooden gate. WHAT: Medium shot, the tide laps against the pier as the atmosphere becomes thick with sea mist.\",\n      \"character_s_refs\": [\"Mara Penhallow\"]\n    },\n    {\n      \"name\": \"The Glass Market Exchange\",\n      \"description\": \"Tensions rise at the Glass Market as characters contemplate lost items and broken promises.\",\n      \"prompt\": \"WHERE: The Glass Market, a coastal trading post characterized by shimmering sand-glass structures and rhythmic waves. WHO: Corin Carne, a sturdy figure with a weathered face, looks toward the horizon. WHAT: A wide shot showing the shifting tides swallowing the shoreline, with low, moody lighting casting long shadows.\",\n      \"character_refs\": [\"Corin Carne\"]\n    },\n    {\n      \"name\": \"A Promise at Saltmarsh\",\n      \"description\": \"Jonah grapples with memories of a grey knife and a promise made at the Saltmarsh.\",\n      \"prompt\": \"WHERE: The Saltmarsh, a treacherous, low-lying wetland with salt-crusted reeds and grey, misty air. WHO: Jonah Trevail, a tall man with sharp features, stares intensely at a grey knife in his han",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Promise at Kestle Quay\",\n      \"description\": \"Isolde reflects on a past promise while observing the wet boats at the quay.\",\n      \"prompt\": \"WHERE: Kestle Quay, a salt-sprayed waterfront with wet wooden boats and rising evening tide. WHO: Isolde Annear, tall with a heavy build and dark hair. WHAT: Medium shot, Isolde gazes at the dark water as rain begins to fall, her expression somber.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"The Pale Rope Tension\",\n      \"description\": \"Tamsin carries a pale rope as Owen watches her with growing anger.\",\n      \"prompt\": \"WHERE: Kestle Quay, evening atmosphere with grey mist and wet stone docks. WHO: Tamsin Kitto, carrying a thick pale rope, and Owen Rosewarne, looking tense. WHAT: Close-up on Tamsin's hands gripping the rope, shifting to a side profile of Owen watching her with a dark, angry gaze.\",\n      \"character_refs\": [\"Tamsin Kitto\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"Jonah's Memory of the Window\",\n      \"description\": \"Jonah dwells on a memory of a window and a promise made at Harrow Point.\",\n      \"prompt\": \"WHERE: Kestle Quay, low light with heavy rain falling off the water. WHO: Jonah Trevail, with a weathered, intense face. WHAT: Tight close-up on Jonah's eyes as he stares into the distance, the reflection of a window pane momentarily visible in his pupils.\",\n      \"character_refs\": [\"Jonah Trevail\"]\n    },\n    {\n      \"name\": \"Mara Mendi"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Close-up"
+     ],
+     "score": -6,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Drowned Abbey Ruins",
+      "Elspet Dunstan",
+      "Glass Market Shadows",
+      "Morrow Fell Lanterns",
+      "Pale Rope Tension",
+      "Watchful Silence",
+      "Weight of Promises"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Ledger at Weir House\",\n      \"description\": \"The tide rises near the Weir House as characters exchange heavy looks over a ledger.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered wooden structure near the shoreline, evening light, damp atmosphere. WHO: Mara Penhallow, looking determined with a sharp gaze, and Owen Rosewarne, standing firm. WHAT: A medium shot of Mara turning a heavy wooden gate while the tide laps against the pier; the lighting is dim and maritime.\",\n      \"character_refs\": [\"Mara Penhallow\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Glass Market Shadows\",\n      \"description\": \"A sense of loss hangs over the Glass Market as objects are traded in secret.\",\n      \"prompt\": \"WHERE: The Glass Market, a bustling but misty coastal marketplace at dusk, stone walkways and sea spray. WHO: Fenwick Eddy, looking contemplative, and Corin Carne, with a steady build. WHAT: Close-up of a hand reaching for a small key on a stone table as the tide rises in the background; low-key lighting.\",\ns     \"character_refs\": [\"Fenwick Eddy\", \"Corin Carne\"]\n    },\n    {\n      \"name\": \"Tidewell Fire and Rain\",\n      \"description\": \"Rain falls over Tidewell as a small fire struggles against the elements.\",\n      \"prompt\": \"WHERE: Tidewell, a coastal settlement with low-slung buildings and heavy rain. WHO: Tamsin Kitto, with a weathered appearance, and Isolde Annear. WHAT: A wide shot of Tamsin standing near a small flickering f",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde watches the rising tide while remembering an old promise.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone pier with rising grey tides and salt-crusted wooden pilings under a heavy evening sky. WHO: Isolde Annear, tall with a contemplative expression, wearing salt-stained wool. WHAT: A medium shot of Isolde standing by the water's edge as the tide licks the stone, her face reflecting a memory of the Glass Market.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"The Pale Rope Tension\",\n      \"description\": \"Tamsin carries a pale rope while Owen watches with growing anger.\",\n      \"prompt\": \"WHERE: Kestle Quay, rain misting off the grey water against dark, wet timber docks. WHO: Tamsin Kitto, carrying a pale, heavy rope, and Owen Rosewarne, tall with an angry, storm-weathered build. WHAT: A wide shot showing Tamsin walking through the mist while Owen watches her from the shadows of a pier, the atmosphere heavy with tension.\",\n      \"character_refs\": [\"Tamsin Kitto\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Map in the Rain\",\n      \"description\": \"Mara mends a map as the storm elements press in.\",\n      \"prompt\": \"WHERE: Kestle Quay, a sheltered but rain-lashed wooden dock with dark, saturated wood grain. WHO: Mara Penhallow, focused and weary, hands stained with ink and salt. WHAT: A close-up shot of Mara's hands carefully mending a worn paper map"
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "podcast",
+     "read": 0,
+     "notin": 2,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspaks",
+      "Elspsith"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The evening tide begins to turn at the Kestle Quay as characters gather in the damp air. The atmosphere is heavy with the sound of approaching water and the weight of unspoken secrets.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged stone pier with wet, salt-slicked surfaces and dark, churning tidal waters under a twilight sky. WHO: Owen, a man with a weathered face and sturdy build, wearing a thick wool coat. WHAT: Medium shot of Owen looking out toward the rising tide, his expression contemplative. Lighting is dim, blue-hour dusk with low-key shadows.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n       eyes: \"Beat 1 at the quay\",\n      \"description\": \"As the tide rises, the first questions are posed between the characters. The tension of the shifting water mirrors the rising conflict in the group.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark granite docks and the misty spray of the rising ocean. WHO: Elspeth, a woman with sharp features and practical clothing, standing near Owen. WHAT: Close-up of Elspeth as she listens to a question, her eyes reflecting the dark water. The lighting is moody, with the cool tones of a stormy evening.\",\n      \"character_refs\": [\"Elspeth\", \"Owen\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"The dialogue shifts to the mystery of the lamp and the gate. The characters stand amidst the rising mist of the quay.\",\n      \"pro",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"As the evening tide rolls in, a quiet tension hangs over the Kestle Quay. Owen questions Elspeth about the whereabouts of the gate and the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with dark, churning seawater lapping at the edges under a heavy evening sky. WHO: Owen, a man with a sturdy build and weathered features, and Elspeth, wearing a heavy wool coat. WHAT: A medium shot of Owen leaning forward, his gaze questioning, as the sound of rising tide fills the air.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"The tide continues to rise against the stone. Jonah approaches Elspeth, his voice cutting through the sound of the water to ask about the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark stone docks slick with rain and the rising tide, evening light dimming. WHO: Jonah, a lean man with sharp features, looking toward Elspeth. WHAT: A close-up on Jonah's face as he speaks, the background showing the misty, dark sea spray.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"The water laps higher against the quay. Corin confronts Elspeth with a question regarding the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, rugged stone pier, atmosphere thick with sea mist and evening shadows. WHO: Corin, a man with a rugged ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"As the evening tide rolls in, the characters gather near the water's edge. Owen directs the group's focus toward the shifting tides and the tasks ahead.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged stone pier with wet, slick surfaces and crashing waves under a twilight sky. WHO: Owen, a man with a sturdy build and weathered features, wearing a heavy canvas coat. WHAT: A medium shot of Owen looking out toward the dark water as the tide rises; the lighting is dim, blue-toned evening light.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      \n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The sound of the rising tide punctuates the silence. Elspeth stands near the edge, her expression unreadable as she listens to the water.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark, jagged rocks and the spray of salt water hitting the stone pier. WHO: Elspeth, a woman with a calm but weary expression, wearing a dark wool shawl. WHAT: A close-up shot of Elspeth's face as she turns her head slightly, the sound of the tide almost audible in her expression; the lighting is moody and low-key.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"The group's tension grows as the water nears the pier. Jonah approaches Elspeth, his gaze fixed on the objects they carry.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the pier meets the "
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "journalism",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [
+      "Various"
+     ],
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspsith"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"As the evening tide rolls in, the atmosphere at the quay turns heavy with unspoken secrets. The first questions regarding the gate and the lamp are posed.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with wet, glistening surfaces and heavy mist rolling in from the dark sea at twilight. WHO: Owen, a man with a rugged build and weathered features, stands near Elspeth, who has a calm but watchful expression. WHAT: A medium shot as Owen gestures toward the water, his face etched with curiosity, while the dim light of dusk catches the spray from the tide.\",\n      \"character_refs\": [\"Owen\", \"Elspsith\"]\n    },\n    {\n      \"name\": \"Beat 1 at the quay\",\n      \"description\": \"The tide continues to rise against the quay, masking the secrets of the ledger and the gate. Jonah begins to press Elspeth with questions.\",\n      \"prompt\": \"WHERE: Kestle Quay, characterized by dark, salt-crusted stone and the rhythmic crashing of rising tides against wooden pilings. WHO: Jonah, a man with a sharp gaze, stands facing Elspeth. WHAT: A close-up of Jonah's face as he speaks, the lighting shifting as a cloud passes, casting deep shadows over the pier.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"The rising tide creates a sense of urgency as Corin questions the movements of the boat and the lifting of the vessel.\",\n      \"prom",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"As the tide turns at Kestle Quay, a tense moment of inquiry begins between the characters.\",\n      \"prompt\": \"at Kestle Quay, a rugged stone pier with crashing waves and salt-mist, evening dusk. Owen, a man with a weathered face and rugged build, looks toward Elspeth. The camera is a medium shot capturing the shifting tide and the heavy, wet atmosphere of the quay.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"The rising tension at Kestle Quay deepens as the questions turn toward the missing lamp.\",\n      \"prompt\": \"at Kestle Quay, a rugged stone pier with crashing waves and salt-mist, evening dusk. Jonah, a man with a sharp gaze and lean build, speaks toward Elspeth. The lighting is dim, filtered through heavy rain and sea spray, focusing on the characters' expressions.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"The inquiry shifts to the lifting of the boat, with the environment growing more turbulent.\",\n      \"prompt\": \"at Kestle Quay, a rugged stone pier with crashing waves and salt-mist, evening dusk. Corin, a man with a sturdy build and inquisitive eyes, addresses Elspeth. The camera pans slightly to show the dark, churning water of the quay in the background.\",\n      \"character_refs\": [\"Corin\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 10",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"The evening tide rises against the Kestle Quay docks as Owen questions Elspeth about the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with wet, dark timber pilings and a thick evening mist rolling in from the sea. WHO: Owen, a man with a rugged build and salt-dusted hair, and Elspeth, wearing a heavy woollen cloak. WHAT: A medium shot of Owen leaning toward Elspeth, his expression questioning as the tide laps against the stone.\",\n      \"character_refs\": [\"Owen\", \"Elend\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The focus shifts to the rising water as Jonah directs a question toward Elspeth.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring damp stone walkways and the rhythmic sound of waves hitting the quay walls under a grey twilight. WHO: Jonah, a lean man with weathered skin, and Elspeth, standing steady in her dark cloak. WHAT: A close-up on Jonah's face as he speaks, the background blurred by the encroising sea spray.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin approaches Elspeth at the quay, asking about the lifted boat amidst the rising tide.\",\n      \"prompt\": \"WHERE: Kestle Quay, characterized by heavy maritime chains, wet cobblestones, and an atmospheric evening gloom. WHO: Corin, possessing a sturdy build and calloused hands, and Elspsith, looking"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had watched the lamp along Fennick Light, and nobody spoke of it. \"Not yet,\" said Elspeth. \"Not until the jar is opened.\" The jar was pale, and Tamsin felt angry for the first time since the storm. Hollis remembered the old shell and the promise made at the Drowned Abbey. The boat was narrow, and Ivo felt angry for the first time since the storm. \"Not yet,\" said Owen. \"Not until the map is followed.\" By evening the tide had watched the lamp along Fennick Light, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, midnight scene at a salt-stained harbour. A woman stands by stone stairs as the tide rises. The atmosphere is heavy with salt and shadow.\",\n  \"prompt\": \"Cinematic wide shot, night. A stone harbour quay with wet, salt-stained stairs under a dark, moonless sky. A woman with tall, old hair and a faint facial scar holds a flickering lantern, casting amber light against the deep blue shadows of the sea. Mist rolls in from the dark water. Tense, salt-grey atmosphere, hyper-realistic textures of wet stone and sea spray.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"Jonah remembered the heavy oar and the promise made at the Drowned Abbey. Ivo remembered the crooked coat and the promise made at the Drowned Abbey. \\\"Where did you turn the shell?\\\" Fenwick asked Owen. By evening the tide had counted the gate along the Weir House, and nobody spoke of it. By써 evening the tide had burned the fire.\",\n  \"prompt\": \"Night. A salt-stained stone quay under a dark, stormy sky. A woman with old hair and a facial scar holds a flickering lantern, casting long shadows. The sea surges against the pier in the darkness. Cinematic, moody, salt-grey tones.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\",\n      \"position\": \"bottom\"\n    }\n  }\n]\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\",\n      \"position\": \"bottom\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_studio",
+   "after": false,
+   "repeat": 0,
+   "score": -1,
+   "read": 11,
+   "notin": 12,
+   "lost": 0,
+   "seconds": 272.6,
+   "tasks": [
+    {
+     "task": "studio: a card's actions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"A woman holds a lantern at dusk\",\n      \"description\": \"A woman stands on a stone harbor stair as the evening light fades. She holds a glowing lantern that casts long shadows across the wet stone.\",\n      \"character_refs\": [\"Mara Penhallow\"],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dusk lighting, stone harbor stairs, lantern glow\",\n      \"prose_excerpt\": \"\"\n    },\n    {\n      \"name\": \"Jonah remembers the heavy oar\",\n      \"description\": \"Jonah stares into the distance, his expression shifting as he recalls a heavy wooden oar. The memory of a promise made at the Drowned Abbey weighs on him.\",\n      \"character_refs\": [\"Jonah Trevail\"],\n      \"location_refs\": [\"Drowned Abbey\"],\n      \"scenery_details\": \"Melancholic atmosphere, flickering memory\",\n      \"prose_excerpt\": \"Jonah remembered the heavy oar and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Ivo remembers the crooked coat\",\n      \"description\": \"Ivo looks down at his hands, thinking of a crooked coat. The memory of a promise at the Drowned Abbey surfaces in his eyes.\",\n      \"character_refs\": [\"Ivo\"],\n      \"location_refs\": [\"Drowned Abbey\"],\n      \n      \"scenery_details\": \"Shadowy, introspective\",\n      \"prose_excerpt\": \"Ivo remembered the crooked coat and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Fenwick questions Owen about the shell\",\n      \"description\": \"Fenwick leans toward Owen, asking a question about a tu"
+     ]
+    },
+    {
+     "task": "studio: action summary",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The characters engage in a repetitive cycle of trading, mending, and destroying various objects like maps, lanterns, and boats across various coastal locations. Throughout the shifting tides, they exchange items and make solemn promises, often while rain falls or the tide moves in. The sequence concludes with the group preparing to meet at the Drowned Abbey to open a coat."
+     ]
+    },
+    {
+     "task": "studio: card chat",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "To make the light colder and ensure Mara remains the focal point, I will shift the color temperature toward blues/teals and adjust the composition to keep her presence dominant.\n\n**Current State:**\nName: The bell\nDescription: Jonah remembered the heavy oar and the promise made at the Drowned Abbey. Ivo remembered the crooked coat and the promise made at the Drowned Abbey. \"Where did you turn the shell?\" Fenwick asked Owen. By evening the tide had counted the gate along the Weir House, and nobody spoke of it. By evening the tide had burned the fire along Carrick Down, and nobody spoke of it.\n\nThe compass was heavy, and Ivo felt afraid for the first time since the storm. The coat was small, and Bram felt uneasy for the first time since the storm. Rain came in off the water while Fenwick watched the rope. Rain came in off the water while Ivo watched the fire.\n\n**Improved Prompt:**\n```text\nInk and wash style. A cold, desaturated blue light washes over the scene, mimicking a heavy sea mist. Mara Penhallow (tall, old hair, a scar from the fire) is positioned in the foreground, her expression narrow and certain, looking slightly off-camera. The composition is tight, keeping her presence central. In the background, the atmosphere is heavy with salt and shadow. The lighting is dim, cool-toned, and spectral.\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern with a certain, narrow gaze. The light flickers against the salt-grey dusk as she prepares to keep Tidewell safe from the dark water.\",\n  \"scenery_details\": \"Lighting: The warm, flickering glow of a lantern against the salt-grey dusk. Atmosphere: Tense and maritime, with the scent of rain coming in off the water. Props: A heavy lantern, wet stone stairs, and the distant, dark water.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: export tip",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Slack"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Contact/Next Steps",
+      "MP4"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Export the video at **1080p (H.264/MP4)** to balance high visual clarity with a small enough file size for easy email or Slack sharing. For the cards, use a minimalist title card featuring a bold centered title and a subtle background texture, and an ending card with a clear \"Contact/Next Steps\" call-to-action. To strengthen the deck, ensure background music is ducked (lowered) during narration and use consistent transitions between the three groups to maintain professional flow."
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 8,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Close-up",
+      "Mist",
+      "Weight"
+     ],
+     "score": -7,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Burning Compass",
+      "Elspınd",
+      "Evening Tide Rises",
+      "Mara Penhendow",
+      "Secret Exchange",
+      "Jonah Trevsail",
+      "Shadow of Kestle Quay",
+      "Silent Agreement"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide Rises\",\n      \"description\": \"The characters gather as evening falls and the tide rolls in.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered wooden structure overlooking a misty coastline under a darkening twilight sky. WHO: Mara Penhallow, tall with a determined expression, and Owen Rosewarne, standing near the heavy wooden gate. WHAT: A wide shot showing the characters looking out at the rising tide; the lighting is dim, blue-toned, and atmospheric.\",\n      \"character_refs\": [\"Mara Penhendow\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"A Secret Exchange\",\n      \"description\": \"Elspeth deals with the questions of the others regarding the missing items.\",\n      \"prompt\": \"WHERE: The Glass Market, a coastal marketplace with salt-crusted stone surfaces and shifting evening shadows. WHO: Elspeth Dunstan, wearing heavy linen, and Corin Carne, looking inquisitive. WHAT: A medium shot as Elspınd own handles a small, translucent shell; the lighting is low-key with flickering lantern light nearby.\",\n      \"character_refs\": [\"Elspeth Dunstan\", \"Corin Carne\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of the storm's aftermath as he inspects the gear.\",\n      \"prompt\": \"WHERE: Tidewell, a shoreline area with wet sand and driftwood under a heavy, rain-filled sky. WHO: Ivo Hocking, with a weathered face and rugged build. WHAT: A close-up shot of Ivo's hands gripping a ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Shadow of Kestle Quay\",\n      \"description\": \"Isolde watches the rising tide while Jonah reflects on a broken promise.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone pier with rising tides and salt-mist atmosphere at dusk. WHO: Isolde Annear, tall with a steady gaze, and Jonah Trevail, looking weathered with a heavy build. WHAT: A medium shot of Isolde counting wet wooden boats as the tide laps against the stone; Jonah stands in the background, staring at a low rope; lighting is salt-grey and dim.\",\n      \"character_refs\": [\"Isolde Annear\", \"Jonah Trevail\"]\n    },\n    {\n      \"name\": \"The Weight of the Rope\",\n      \"description\": \"Tamsin carries the heavy rope through the rain while Owen watches with growing anger.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring slick, dark wet stone and a heavy rain-soaked atmosphere. WHO: Tamsin Kitto, carrying a pale, heavy rope, and Owen Rosewarne, with a tense, angry expression. WHAT: A tracking shot following Tamsin as she walks through the rain; Owen watches from a doorway, his knuckles white; lighting is moody, low-contrast grey.\",\n      \"character_refs\": [\"Tamsin Kitto\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Map and the Mist\",\n      \"description\": \"Mara works on the map while Jonah watches her intently.\",\n      \"prompt\": \"WHERE: Kestle Quay, indoor-outdoor threshold with rain blurring the distant sea. WHO: Mara Penhallow, focused with a calm expression, and Jonah Trevs"
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "novel",
+     "read": 0,
+     "notin": 2,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [
+      "Atlantic"
+     ],
+     "score": -2,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspath",
+      "Elspetch's"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"As the evening tide begins to turn, the atmosphere at the quay thickens with the scent of salt and incoming rain. The silence of the evening is broken by a question regarding the whereabouts of a gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier under a heavy, darkening evening sky with rising tide waters lapping against the pilings. WHO: Owen, a man with a rugged build and weathered features, stands near the edge. WHAT: A medium shot as Owen looks toward Elspeth, his expression questioning; the lighting is the dim, blue-grey of a storm approaching.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 1 at the quay\",\n      \"description\": \"The rising tide laps against the stone as the tension between characters grows. A question is posed about the location of the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring wet, slick stone surfaces and the hazy atmosphere of evening rain. WHO: Jonah, a man with a lean build and watchful eyes, speaks toward Elspeth. WHAT: A close-up shot of Jonah's face as he asks a question, the lighting flickering with low-contrast evening shadows.\",\n      \"character_refs\": [\"Jonah\"]\n    },\n    {\n      name: \"Beat 2 at the quay\",\n      \"description\": \"The water level climbs higher against the quay. Corin directs a question toward Elspeth regarding the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, with dark, churning w",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"The evening tide rolls in against the wooden pilings of Kestle Quay. Owen looks toward Elspeth, questioning the location of the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered timber pier with salt-crusted planks and iron fittings under a darkening evening sky. WHO: Owen, a man with a sturdy build and weathered features, and Elspeth, wearing a heavy linen coat. WHAT: A medium shot of Owen leaning forward to ask a question, the low light of dusk casting long shadows across the wet wood.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"The atmosphere thickens as the tide rises. Jonah directs a question at Elspeth regarding the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark, churning seawater hitting the pier and a misty, salt-laden atmosphere. WHO: Jonah, with a lean frame and sharp gaze, and Elspeth, standing still as the wind catches her hair. WHAT: A close-up on Jonah's face as he speaks, the lighting dim and cool with the blue hues of twilight.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"The sounds of the water mask the conversation. Corin turns his attention to Elspeth, asking about the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the wooden structures are slick with sea spray and the sky is a deep violet. WHO: Corin, p",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"As the tide turns at Kestle Quay, Owen questions Elspeth about the location of the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone dock with salt-crusted pilings and rising evening tide. WHO: Owen, a man with a sturdy build and wind-swept hair, wearing a heavy sea-coat. WHAT: A medium shot of Owen leaning toward Elspeth, his expression questioning as the grey sea mist rolls in. Lighting is the dim, blue hue of twilight.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The focus shifts to Jonah as he asks Elspeth about the lamp while the tide rises.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark wet stone walkways and the sound of splashing waves against wooden docks. WHO: Jonah, a man with weathered skin and deep-set eyes, standing near Elspeth. WHAT: A tight close-up on Jonah's face as he speaks, the flickering light of a distant lantern reflecting in his eyes. The atmosphere is damp and heavy.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin joins the inquiry, asking Elspeth about the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, evening shadows stretching across the wet pier with rising water levels. WHO: Corin, a man with a lean build and sharp features, looking toward Elspath. WHAT: A wide shot showing the three cha"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (image)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Cinematic wide shot at the Drowned Abbey during a heavy evening tide. Mara Penhallow, a tall woman with weathered old hair and a distinct fire scar on her face, stands with a certain, narrow expression. Beside her, Jonah Trevail, tall with salt-stained skin and a scar from a chart, looks tired and angry. The atmosphere is heavy with driving rain coming in off the dark water and a thick coastal haze. In the foreground, a salt-stained shell and a heavy, pale oar rest on wet, jagged stones. The color palette is desaturated with deep sea blues, charcoal greys, and the warm, flickering orange of a distant, dying fire. The lighting is low-key, with the cool, blue dusk clashing against the amber glow of a practical lantern. The texture of wet wood, coarse wool coats, and sea spray is palpable."
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (video)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Cinematic medium shot, handheld camera. In a dimly lit, salt-stained coastal dwelling during a heavy evening rainstorm, Mara Penhallow, a tall woman with old hair and a prominent fire scar, sits near a window. She stares with a narrow, certain expression at a salt-stained shell on a wooden table. Beside her, Jonah Trevail, tall with old hair and a scar from a chart, looks tired and salt-stained as he moves a heavy, pale oar. The atmosphere is thick with sea mist and the sound of driving rain hitting the glass. The lighting is low-key, driven by the flickering orange glow of a dying fire and the cool, blue moonlight filtering through the rain-streaked window. As the tide rises outside, Mara grips a small key tightly, her eyes darting toward the dark water. The scene captures a heavy, melancholic mood of secrets and broken promises. The camera slowly pans from the dark, churning sea outside to the weathered faces of the characters, capturing their uneasy, silent exchanges."
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, salt-sprayed harbor scene at night. The stairs are slick with rain and the tide is high against the stone. A single lantern provides the only light, casting long, trembling shadows across the wet quay.\",\n  \"prompt\": \"Cinematic wide shot, night. A stone quay with wet, salt-stained stairs under a dark, rainy sky. A woman with old hair and a facial scar holds a glowing lantern, casting amber light on the dark water. Moody, atmospheric, salt-grey tones, heavy rain, crashing waves in the background.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — adding the caption to slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_studio",
+   "after": true,
+   "repeat": 0,
+   "score": 2,
+   "read": 11,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 264.9,
+   "tasks": [
+    {
+     "task": "studio: a card's actions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Mara mends the grey lantern\",\n      \"description\": \"Mara works meticulously on a weathered lantern at the Drowned Abbey as dusk settles.\",\n      \"character_refs\": [\n        \"Mara Penhallow\"\n      ],\n      \"location_refs\": [\n        \"Drowned Abbey\"\n      ],\n      \"scenery_details\": \"Dusk lighting, salt-stained textures, maritime tools.\",\n      \"prose_excerpt\": \"Mara mended the grey lantern at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Jonah remembers the heavy oar\",\n      \"description\": \"Jonah gazes into the distance, lost in thought as he recalls a heavy wooden oar.\",\n      \"character_refs\": [\n        \"Jonah Trevail\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Melancholic atmosphere, soft twilight shadows.\",\n      \"prose_excerpt\": \"Jonah remembered the heavy oar and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Ivo remembers the crooked coat\",\n      \"description\": \"Ivo looks down at a disheveled coat, reflecting on a past promise.\",\n      \"character_refs\": [\n        \"Ivo\"\n      ],\n      \"location_refs\": [\n        \"Drowned Abbey\"\n      ],\n      \n      \"scenery_details\": \"Shadowy, textured fabric, evening light.\",\n      \"prose_excerpt\": \"Ivo remembered the crooked coat and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Fenwick asks about the gate\",\n      \"description\": \"Fenwick leans in to question Owen about the location of a gate.\",\n      \"character_refs\": [\n       "
+     ]
+    },
+    {
+     "task": "studio: action summary",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Owen asks Elspeth about a gate while Jonah and Corin press her regarding a lamp and a boat. Mara turns a gate as rain falls from the water.\n\nFenwick looks back on a bell and a promise while Ivo feels shame over a salt-stained rope. Owen tells the group they will not act until the ledger is burned.\n\nCorin feels certain while looking at a small shell. As rain falls, Tamsin finds a fire and Isolde finds a boat.\n\nHollis asks Jonah about a window while Mara asks Greer about a gate. Hollis opens a letter as rain falls from the water.\n\nJonah remembers a heavy rope while Corin asks Fenwick about a coat. Owen drops a crooked key at Harrow Point.\n\nElspeth tells the group they will not act until the compass is carried. Owen carries a lamp through the falling rain.\n\nIvo asks Hollis about a bell while Jonah feels anger. Isolde asks Owen about a map.\n\nThe group waits as the key turns pale and Elspeth feels certain. Owen remembers a small coat and a promise.\n\nFenwick remembers a heavy chart while Greer asks Isolde about a coat. Jonah remembers an old rope.\n\nIsolde tells the group they will not act until the lamp is closed. Elspsith asks Corin about a jar.\n\nThe tide opens a shell at the Weir House. Jonah feels shame as the oar turns grey.\n\nIvo says they will not act"
+     ]
+    },
+    {
+     "task": "studio: card chat",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "To make the light colder and ensure Mara remains the focal point, I have adjusted the color temperature to a desaturated, blue-heavy palette and tightened the composition to keep her presence dominant.\n\n```\nInk and wash style. A cold, desaturated blue-grey light washes over the scene, mimicking a heavy sea mist. Mara, a tall woman with old hair and a visible scar from the fire, is positioned in the foreground, her expression narrow and certain. The lighting is dim and atmospheric, casting long, soft shadows. The composition is a medium shot, keeping Mara firmly in the frame as she watches the dark water.\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, her tall frame marked by a scar from the fire and her old hair catching the dim light, lifts the lantern. She moves with a narrow certainty, her eyes fixed on the dark water as the evening tide rises.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is tense and salt-grey as rain comes in off the water. The lantern casts a flickering glow against the wet stone, fighting the encroaching dark water and the heavy evening tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: export tip",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "MP4",
+      "Next Steps"
+     ],
+     "corrections": 0,
+     "replies": [
+      "I recommend exporting as an MP4 file at 1080p to balance visual quality with easy sharing via email or messaging apps. For the cards, use a minimalist title-card featuring a bold headline and a concluding card with a clear \"Next Steps\" call-to-action. To strengthen the deck, ensure consistent background music levels and use high-resolution imagery to complement the narration."
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Atlantic",
+      "Ghost",
+      "Weight"
+     ],
+     "score": -5,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Glass Market Exchange",
+      "Morrow Fell Reflection",
+      "Rising Tide",
+      "Saltmarsh Vow",
+      "Angry Watcher",
+      "Mending the Map"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Salt-Stained Ledger\",\n      \"description\": \"The characters gather as the evening tide rolls in, discussing the weight of their own secrets.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered coastal structure of dark timber and salt-crusted stone under a heavy evening sky. WHO: Mara Penhallow turns a heavy wooden gate while Owen Rosewarne stands nearby. WHAT: A medium shot of the characters as the tide rises; the atmosphere is thick with sea mist and the sound of crashing waves.\",\n      \"character_refs\": [\"Mara Penhallow\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"Shadows at Tidewell\",\n      \"description\": \"As the tide rises, the characters reflect on their lost items and the promises made in the storm.\",\n      \"prompt\": \"WHERE: Tidewell, a shoreline characterized by shifting sands and encroaching tides under a twilight sky. WHO: Elspeth Dunstan stands near the water's edge, her expression somber. WHAT: A wide shot showing the vast, dark ocean encroaching on the shoreline; the lighting is dim, blue, and moody.\",\n      \"character_refs\": [\"Elspeth Dunstan\"]\n    },\n    {\n      \"name\": \"The Glass Market Exchange\",\n      \"description\": \"A quiet moment of tension as items are traded and secrets are held close.\",\n      \"prompt\": \"WHERE: The Glass Market, a coastal marketplace with shimmering, reflective surfaces and wet cobblestones at dusk. WHO: Corin Carne and Fenwick Eddy stand in the dim light. WHAT: A close-up shot of Cori",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde counts the wet boat while the evening tide rises at the quay.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone pier with rising grey tides and heavy evening mist. WHO: Isolde Annear, tall with a distant gaze, looking down at a dark, wet boat. WHAT: A wide shot as the tide laps against the wood, the lighting is low and salt-grey.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"The Weight of the Rope\",\n      \"description\": \"Tamsin carries a pale rope through the driving rain at Kestle Quay.\",\n      \"prompt\": \"WHERE: Kestle Quay, pier planks slick with rain and the atmosphere thick with sea spray. WHO: Tamsin Kitto, carrying a pale, heavy rope over her shoulder. WHAT: A medium shot, Tamsin's face is tense as rain falls heavily around her in the dim evening light.\",\n      \"character_refs\": [\"Tamsin Kitto\"]\n    },\n    {\n      \"name\": \"The Angry Watcher\",\n      \"description\": \"Owen Rosewarne feels a sudden spark of anger while watching the water.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark water churning against the quay walls under a stormy evening sky. WHO: Owen Rosewarne, standing still with a clenched jaw and weathered features. WHAT: A close-up shot focusing on Owen's eyes, the lighting is dramatic with shadows from the pier overhead.\",\n      \"character_refs\": [\"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Ghost of a Promise\",\n      \"description\": \""
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "novel",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 2,
+     "plain_left_out": [
+      "Atlantic"
+     ],
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspらす's"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"Evening falls over the quay as the tide begins to turn, shifting the atmosphere of the shoreline.\",\n      \"prompt\": \"at the quay, a coastal dock with weathered wooden planks and rising dark seawater under a twilight sky, the atmosphere is damp and misty. The camera is a wide shot showing the transition of the tide. No characters are visible in the initial frame.\",\n      \"character_refs\": []\n    },\n    {\n      name: \"Beat 1 at the quay\",\n      \"description\": \"The tide turns, and the sound of the water masks the weight of the evening's silence.\",\n      \"prompt\": \"at the quay, the dark, churning water laps against the stone pilings as evening light fades. The atmosphere is heavy with salt spray and mist. The camera captures the rolling waves hitting the dock.\",\n      \"character_refs\": []\n    },\n    {\n      name: \"Beat 2 at the quay\",\n      \"description\": \"As the tide shifts, a voice breaks the quiet of the evening.\",\n      \"prompt\": \"at the quay, the scene is cast in deep blue twilight with flickering lanterns reflecting in the wet wood. A character stands silhouetted against the encroaching tide. The camera is a medium shot focusing on the movement of the water around the dock.\",\n      \"character_refs\": []\n    },\n    {\n      name: \"Beat 3 at the quay\",\n      \"description\": \"The rising tide brings a sense of inevitability to the shore.\",\n      \"prompt\": \"at the quay, the tide is higher now, s",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"The tide begins to shift at the Kestle Quay as the evening rain begins to fall. Characters stand in the damp air, the weight of the evening's secrets hanging between them.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone pier with rusted iron fittings and crashing grey waves under a heavy evening sky. WHO: Owen, a man with a rugged build and weathered clothes, and Elspeth, with a calm but weary expression. WHAT: A medium shot of Owen looking toward Elspeth as the tide rises; the lighting is dim, filtered through falling rain.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"As the water laps against the stone, Jonah approaches the group. The atmosphere is thick with the scent of salt and the sound of the turning tide.\",\n      \"prompt\": \"WHERE: Kestle Quay, stone walkways slick with sea spray and the sound of churning water. WHO: Jonah, a lean man with an intense gaze, looking toward Elspeth. WHAT: A close-up of Jonah's face as he speaks, the lighting shifting as a cloud passes over the moon.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"The sound of the waves grows louder as Corin joins the conversation. The group remains silent about the night's events, even as the water rises.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark sea spray hitting the pier a",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"The tide begins to turn at the Kestle Quay as the evening sets in. A character looks out toward the water, reflecting on the shifting tides and the weight of the ledger.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with wet, slippery surfaces and salt-crusted wood under a heavy, overcast evening sky. WHO: Owen, a man with a rugged build and weathered features, wearing a thick, dark wool coat. WHAT: A medium shot of Owen standing by the stone edge, the tide visibly rising against the pier, as he gazes pensively at a leather-bound ledger in his hands. The lighting is dim, filtered through a misty maritime atmosphere.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"As the tide rises, Elspeth is questioned about the whereabouts of the gate. The atmosphere is thick with the scent of salt and the sound of lapping water.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark, wet stone masonry and the rhythmic movement of rising seawater. WHO: Elspeth, a woman with a calm but resolute expression, wearing a heavy grey cloak. WHAT: A close-up shot of Elspらす's face as she listens to a question, her eyes reflecting the turbulent grey water of the rising tide. The lighting is low-key, casting soft shadows across her features.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"descrip"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had opened the bell along Carrick Down, and nobody spoke of it.\n\nThe bell was salt-stained, and Owen felt tired for the first time since the storm. Bram remembered the grey net and the promise made at Fennick Light. Rain came in off the water while Hollis hid the window. By evening the tide had turned the map along the Weir House, and nobody spoke of it. By evening the tide had followed the map along Tidewell, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (image)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A cinematic medium shot of Mara Penhallow standing by a salt-stained window during a heavy evening downpour. Mara is a tall woman with old hair and a distinct scar from a fire etched across her face; her expression is narrow and certain. She stands amidst a dim, coastal interior where the atmosphere is thick with sea mist and rain lashing against the glass. The color palette is dominated by cold blues, deep sea-greys, and the warm, flickering amber of a dying fire. Beside her, a salt-stained shell sits on a wooden table, catching the low light. The lighting is moody, using heavy chiaroscuro to emphasize the textures of weathered wood, damp fabric, and the glint of the window's salt crust. The composition is tight, focusing on Mara's resolute gaze as she looks toward the dark, encroaching water."
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (video)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Cinematic wide shot, low angle. A heavy, salt-stained coastal atmosphere at dusk. The scene unfolds through a series of atmospheric cuts: Mara Penhallow, a tall woman with old hair and a prominent fire scar, stands with a certain, narrow gaze against a backdrop of crashing waves and driving rain. The lighting is moody, dominated by cool blue dusk tones and the flickering, warm orange glow of a dying fire. In one sequence, Ivo Hocking, appearing uneasy, clutches a heavy, dark compass while rain lashes against a salt-stained window. The camera pans slowly across a rugged coastline where the tide rises against a weathered stone gate. Cut to Jonah Trevail, tall with salt-stained skin and a scar from a chart, looking tired as he hides a shell in the shadows. The motion is slow and heavy, capturing the weight of the sea. The air is thick with sea spray, mist, and the constant, rhythmic movement of dark water. The visual style is gritty, textured, and melancholic, resembling a dark maritime period drama with high-contrast lighting."
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A night scene at a drowned harbor. A woman stands on salt-stained stairs holding a lantern, the light cutting through the dark, wet atmosphere of the quay.\",\n  \"prompt\": \"Cinematic wide shot, night. A drowned stone harbor stair at night, dark churning sea. A tall woman with old hair and a facial scar holds a glowing lantern. The lantern light reflects on wet, salt-stained stone and crashing waves. Dark, moody atmosphere, salt-grey tones, heavy mist, cinematic lighting.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — adding the caption to slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_studio",
+   "after": false,
+   "repeat": 1,
+   "score": -7,
+   "read": 10,
+   "notin": 17,
+   "lost": 0,
+   "seconds": 399.6,
+   "tasks": [
+    {
+     "task": "studio: enrich an action",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, her tall frame and old hair catching the dim light, lifts the lantern as she stands with a certain gaze. The scar from the fire on her face remains visible in the salt-grey evening light as she prepares to keep Tidewell safe from the dark water.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is tense and salt-grey as rain comes in off the water. The lantern's glow cuts through the evening tide, casting light against the wet, dark surfaces of the coast.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern with a narrow, certain gaze. The light from the lamp cuts through the dusk, casting shadows over her face as she prepares to keep Tidewell safe from the dark water.\",\n  \"scenery_details\": \"Lighting: The warm, flickering glow of a hand-held lantern against the salt-grey dusk. Atmosphere: Tense and maritime, with the scent of wet stone and the sound of rain coming in off the water. Props: An old lantern, wet stone stairs, and the encroaching dark tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Vow"
+     ],
+     "score": -5,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Mara Penhazzow",
+      "Question of Gates",
+      "Jonah's Memory",
+      "Mara Mends the Map",
+      "Owen's Growing Anger",
+      "Tamsin Carries the Rope"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide\",\n      \"description\": \"As evening falls, the characters reflect on lost items while rain begins to fall.\",\n      \"prompt\": \"WHERE: The Weir House, a coastal structure with weathered wood and salt-crusted windows during a dim evening. WHO: Mara Penhallow, a woman with a determined gaze and practical clothing. WHAT: A wide shot as rain begins to lash against the glass, blurring the dark ocean outside.\",\n      \"character_refs\": [\"Mara Penhazzow\"]\n    },\n    {\n      \"name\": \"A Question of Gates\",\n      \"description\": \"Owen confronts Elspeth about the missing gate in the gathering storm.\",\n      \"prompt\": \"WHERE: The Weir House, dark timber beams and the sound of heavy rain hitting the roof. WHO: Owen Rosewarne, a man with a sturdy build, and Elspeth Dunstan, looking calm despite the storm. WHAT: A medium shot of Owen leaning forward to ask a question, his face partially shadowed by the dim evening light.\",\n      \"character_refs\": [\"Owen Rosewarne\", \"Elspeth Dunstan\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of shame as he inspects a salt-stained rope.\",\n      \"prompt\": \"WHERE: Tidewell, a coastal area with wet sand and rising tide under a heavy grey sky. WHO: Ivo Hocking, showing a look of sudden shame. WHAT: A close-up of Ivo's hands gripping a thick, salt-stained rope, the texture of the fibers visible in the dim light.\",\n      \"character_refs\": [\"Ivo Hocking\"]\n ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde watches the rising water as the evening tide rolls in.\",\n      \"prompt\": \"WHERE: Kestle Quay, a salt-sprayed stone pier with dark, churning water and a heavy evening mist. WHO: Isolde Annear, tall with a stoic expression. WHAT: A wide shot of the wet pier as the tide rises against the stone; the lighting is a dim, salt-grey dusk.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"Tamsin Carries the Rope\",\n      \"description\": \"Tamsin moves through the rain with a heavy length of rope.\",\n      \"prompt\": \"WHERE: Kestle Quay, rain falling heavily off the water onto wet, dark wood and stone. WHO: Tamsin Kitto, carrying a thick, pale rope over her shoulder. WHAT: A medium shot of Tamsin walking through the downpour, her face set in determination; lighting is moody and desaturated.\",\n      \"character_refs\": [\"Tamsin Kitto\"]\n    },\n    {\n      \"name\": \"Owen's Growing Anger\",\n      \"description\": \"Owen feels the weight of the storm as he watches the coast.\",\n      \"prompt\": \"WHERE: Kestle Quay, under a grey, stormy sky with rain blurring the horizon. WHO: Owen Rosewarne, with a rugged build and eyes flashing with sudden anger. WHAT: A close-up shot of Owen's face as rain streaks down his skin, tightening his jaw; the atmosphere is tense and cold.\",\ns     \"character_refs\": [\"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"Jonah's Memory of the Window\",\n      \"descripti"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Close-up",
+      "Medium",
+      "Mending"
+     ],
+     "score": -6,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Burning Ledger",
+      "Elspath Dunstan",
+      "Elspath's",
+      "Evening Tide Rises",
+      "Mara Penhлаlow",
+      "Question of Gates",
+      "Owen's Silent Fury"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide Rises\",\n      \"description\": \"As evening falls, the characters gather in silence as the tide rolls in.\",\n      \"prompt\": \"WHERE: Tidewell, a coastal landscape with rising dark waters and misty evening atmosphere. WHO: Mara Penhallow, with her determined gaze, and Owen Rosewarne, standing near the water's edge. WHAT: A wide shot of the characters looking out at the incoming tide, low-angle framing, dim twilight lighting.\",\n      \"character_refs\": [\"Mara Penhлаlow\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"A Question of Gates\",\n      \"description\": \"Owen questions Elspeth about the gate as the rain begins to fall.\",\n      \"prompt\": \"WHERE: Tidewell, wet wooden docks and a heavy evening mist. WHO: Owen Rosewarne, looking inquisitive, and Elspeth Dunstan, standing composed. WHAT: Medium shot of Owen speaking to Elspeth, rain droplets catching the dim light, cinematic depth of field.\",\n      \"character_refs\": [\"Owen Rosewarne\", \"Elspeth Dunstan\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of shame as he handles a salt-stained rope.\",\n      \"prompt\": \"WHERE: Tidewell, coastal harbor with rough textures of salt-crusted wood and wet rope. WHO: Ivo Hocking, looking downcast and heavy-set. WHAT: Close-up shot of Ivo's hands gripping a thick, salt-encrusted rope, moody lighting with heavy shadows.\",\n      \"character_refs\": [\"Ivo Hocking\"]\n    },\n    {\n      \"name\": \"The",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde watches the water while the evening tide rises against the docks.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone dock with rising dark tides and grey evening mist. WHO: Isolde Annear, tall with a calm expression, looking toward the water. WHAT: A wide shot of the pier as the tide pulls at the wooden pilings, low-key lighting, salt-mist atmosphere.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"The Pale Rope\",\n      \"description\": \"Tamsin carries the heavy rope through the falling rain.\",\n      \"prompt\": \"WHERE: Kestle Quay, docks under a heavy downpour with grey, turbulent water in the background. WHO: Tamsin Kitto, carrying a thick, pale rope over her shoulder. WHAT: A medium shot of Tamsin walking through the rain, the wet rope glistening under the dim evening light.\",\n      \"character_refs\": [\"Tamsin Kitto\"]\n    },\n    {\n      \"name\": \"Owen's Silent Fury\",\n      \"description\": \"Owen stands alone, feeling the weight of the storm's aftermath.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged shoreline with wet, dark stones and crashing waves. WHO: Owen Rosewarne, built strong, his face set in a mask of sudden anger. WHAT: A tight close-up on Owen's face as rain streaks down his skin, the lighting casting deep shadows in his eyes.\",\n      \"character_refs\": [\"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Promise at Saltmarsh\",\n      \"description\": \""
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "podcast",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 2,
+     "plain_left_out": [
+      "Atlantic-style"
+     ],
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspith"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The evening tide rolls in against the stone structures of the quay as the characters gather in the growing gloom. The atmosphere is heavy with the scent of salt and the sound of approaching rain.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark stone docks with wet, glistening surfaces and rising tide splashing against wooden pilings under a heavy evening sky. WHO: Owen, a man with a rugged build and weathered features, stands looking toward the water. WHAT: A wide shot of the pier as the tide surges; the lighting is dim, natural twilight with deep shadows.\",\n      \"character_s_refs\": [\"Owen\"]\n    },\n    {\n      \"name\": \"Beat 1 at the quay\",\n      \"description\": \"As the tide shifts, Elspeth is questioned about the whereabouts of the gate and the lamp. The characters stand in a tense circle against the backdrop of the rising water.\",\n      \"prompt\": \"WHERE: Kestle Quay, salt-crusted pier with dark, churning water in the background and the first drops of evening rain hitting the stone. WHO: Elspeth, with a calm but weary expression, stands facing Owen and Jonah. WHAT: Medium shot showing Elspeth in the center of the frame as the tide laps at the edge of the dock; low-key lighting.\",\n      \"character_s_refs\": [\"Elspeth\", \"Owen\", \"Jonah\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"Questions turn toward the boat and the movements of the characters during the storm. The mo",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"The tide begins to turn at Kestle Quay as the characters gather in the evening mist. The atmosphere is heavy with the sound of approaching water.\",\n      \"prompt\": \"WHERE: Kestle Quay, a stone-paved pier with wet, slick surfaces and heavy sea mist rolling in from the dark water at dusk. WHO: Owen, a weathered man in a heavy wool coat, stands near the edge. WHAT: A low-angle shot as the tide surges against the stone pilings, the lighting is dim and blue-toned with the lantern light reflecting off the wet quay.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 8 at the quay\",\n      description\": \"As the tide rises, the group remains silent about the ledger. The sound of the water becomes more dominant.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark, churning water and salt-crusted stone docks under a twilight sky. WHO: Elspeth, wearing a dark shawl, looks out toward the sea. WHAT: A medium shot of Elspeth's face as the spray from the rising tide hits her skin, the lighting is moody with high contrast between the dark sky and the pale sea foam.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      name: \"Beat 9 at the quay\",\n      description\": \"The rising tide masks the secrets of the ledger. The characters watch the water carefully.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the stone pier meets the dark, rising tide at evening. WHO: Jonah, with a rugged build an",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"As the evening tide rises, Owen questions Elspeth about the location of the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with dark, churning seawater and heavy evening mist. WHO: Owen, a man with a sturdy build and weathered features, wearing a heavy canvas coat. WHAT: A medium shot of Owen leaning toward Elspeth, his expression questioning, as the tide laps against the stone. Lighting is dim, blue-hour dusk.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The conversation shifts as Jonah asks Elspeth about the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, damp stone surfaces, salt-crusted railings, and a heavy maritime atmosphere under a darkening sky. WHO: Jonah, a man with a sharp gaze and rough-hewn clothing, standing near Elspeth. WHAT: A close-up of Jonah speaking, his face partially shadowed, as the sound of crashing waves is implied by the spray in the air.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin joins the inquiry, asking Elspeth about the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, wet wooden planks and stone docks under a heavy, rain-heavy sky. WHO: Corin, a man with a contemplative expression and dark, rugged attire. WHAT: A wide shot showing Owen, Jonah, and Corin surrounding Elspith in "
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "journalism",
+     "read": 0,
+     "notin": 3,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [
+      "Cinematic",
+      "Close-up",
+      "Medium",
+      "Wide"
+     ],
+     "score": -3,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elادspeth",
+      "Over-the-shoulder",
+      "Elspsith"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The evening tide rolls in over the Kestle Quay as the characters gather in the damp twilight. The transition of the tide marks a shift in the atmospheric tension.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with slick, dark surfaces and the sound of rising tide against wood. The atmosphere is misty, evening twilight, with a cool, damp climate. WHO: Owen, a man with a rugged build and weathered features. WHAT: A wide shot of the quay as the dark water laps against the stone; the lighting is dim, blue-hour twilight.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      : \"Beat 1 at the quay\",\n      \"description\": \"As the tide rises, Elspeth is questioned about the whereabouts of the gate and the lamp. The conversation is hushed against the backdrop of the moving water.\",\n      \"prompt\": \"WHERE: Kestle Quay, stone docks and salt-crusted railings under a heavy, overcast evening sky. WHO: Elspeth, with a calm but weary expression and practical, salt-worn clothing. WHAT: A medium shot of Elspeth standing near the edge of the pier, the rising tide visible in the background; lighting is low-key and moody.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"The questions turn to the boat, as the characters reflect on the recent storm and the shifting tides. The air is thick with the scent of brine and rain.\",\n      \"prompt\":",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"As the evening tide rolls in, Owen questions Elspeth about the location of the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with salt-crusted pilings and rising evening tides under a heavy, overcast sky. WHO: Owen, a man with a sturdy build and rugged clothing; Elspeth, with a calm expression and weathered features. WHAT: Medium shot, Owen leanings forward to ask a question, the dark sea churning in the background, low-contrast evening light.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"Jonah approaches Elspeth to ask about the whereabouts of the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, stone docks slick with sea spray and the low hum of approaching waves. WHO: Jonah, with a sharp gaze and weathered clothing; Elادspeth, standing steady against the wind. WHAT: Close-up on Jonah's face as he speaks, the atmosphere thick with mist and the sound of the tide.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"Corin poses a question to Elspeth regarding the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark wooden planks and stone masonry under a darkening sky. WHO: Corin, with a thoughtful expression and practical attire; Elspeth, looking toward the horizon. WHAT: Over-the-shoulder shot from Corin towards Elspeth, the",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"The evening tide rises against the Kestle Quay, while Owen questions Elspeth about their missing items.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone dock with dark, churning seawater and heavy mist rolling in from the sea during twilight. WHO: Owen, a man with a rugged build and weathered features, and Elspsith, wearing a heavy wool cloak. WHAT: A medium shot of Owen leaning toward Elspeth as the tide laps against the stone; the lighting is dim, blue-toned evening light with the spray of the ocean catching the low light.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"Jonah approaches Elspeth at the docks, his voice cutting through the sound of the rising tide.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring wet, slick cobblestones and the sound of crashing waves against the quay walls in the twilight. WHO: Jonah, a lean man with a watchful gaze, and Elspeth, standing firm in her dark cloak. WHAT: A close-up shot of Jonah's face as he speaks, his expression serious; the lighting is moody with deep shadows and the glint of wet stone.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin joins the group at the water's edge, questioning Elspeth amidst the encroaching evening mist.\",\n      \"prompt\": \"WHERE: Kestle Quay, a salt-sprayed stone "
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A night scene at a salt-worn harbour. A woman with a lantern stands on stone stairs as the tide rises. The atmosphere is heavy with salt-mist and the darkness of the sea.\",\n  \"prompt\": \"Cinematic film still, night. A woman with old hair and a facial scar holds a glowing lantern on a dark, stone harbour stair. The sea is dark and turbulent, mist rolling in. Dim lantern light against deep shadows, salt-stained textures, moody atmosphere, 8k, highly detailed.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, nighttime scene at a salt-worn harbor. A woman holds a lantern, casting a flickering glow over wet stone stairs and the encroaching tide.\",\n  \"prompt\": \"Cinematic night shot, low angle. A woman with old hair and a facial scar holds a flickering lantern on a dark, wet stone quay. Heavy rain falls from a dark sky. The lantern light reflects off salt-stained stairs and rising tide. Tense, atmospheric, salt-grey color palette, moody lighting.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — adding the caption to slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — adding the caption to slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_studio",
+   "after": true,
+   "repeat": 1,
+   "score": 3,
+   "read": 8,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 402.4,
+   "tasks": [
+    {
+     "task": "studio: enrich an action",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, her tall frame and old hair marked by a scar from the fire, lifts the lantern with a certain, narrow gaze. The light flickers against the salt-grey dusk as she prepares to keep Tidewell safe from the dark water.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is tense and salt-grey with rain coming in off the water. The lantern casts a warm glow against the wet stone, contrasting with the dark, encroaching tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, her tall frame and old hair catching the dusk light, lifts the lantern with a narrow, certain gaze. The scar from the fire on her face remains visible as she holds the light against the encroaching dark water.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is tense and salt-grey as rain comes in off the water. The lantern casts a flickering glow against the wet stone, fighting the encroaching dark water and the evening tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "podcast",
+     "read": 0,
+     "notin": 2,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [
+      "Close-up",
+      "Medium",
+      "Weight"
+     ],
+     "score": -2,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Shadow",
+      "Tide's Silent Arrival"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Ledger at Weir House\",\n      \"description\": \"As evening falls, the tide rises against the stone structures of the Weir House while characters exchange heavy questions.\",\n      \"prompt\": \"WHERE: The Weir House, a stone structure battered by rising evening tides and salt spray. WHO: Mara Penhallow, with her focused gaze and weathered clothing, turns a heavy iron gate. WHAT: Medium shot of Mara turning the gate as rain begins to fall; the lighting is dim, blue evening light filtering through sea mist.\",\n      \"character_s_refs\": [\"Mara Penhallow\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of guilt as he handles the salt-crusted gear at the Glass Market.\",\n      \"prompt\": \"WHERE: The Glass Market, a coastal marketplace with polished stone surfaces and evening sea mist. WHO: Ivo Hocking, looking weary with salt-dampened hair, inspects a rough, salt-stained rope. WHAT: Close-up shot of Ivo's hands tracing the texture of the rope; the lighting is moody with flickering lantern light reflecting off wet surfaces.\",\n      \"character_refs\": [\"Ivo Hocking\"]\n    },\n    {\n      \"name\": \"The Quiet Shell\",\n      \"description\": \"Elspeth trades a small shell at Morrow Fell during a rainstorm.\",\n      \"prompt\": \"WHERE: Morrow Fell, a windswept, foggy coastal bluff with dark rocks and crashing waves. WHO: Elspath Dunstan, looking calm yet somber, holds a small, delicate shell. WHAT: A tight close",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Salt-Stained Promise\",\n      \"description\": \"Isolde reflects on a memory at the Glass Market while looking at the wet docks.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone pier with dark, churning water and a salt-grey evening atmosphere. WHO: Isolde Annear, tall with a calm but weary expression. WHAT: Medium shot, Isolde gazes at a small, weathered lantern in her hands as the tide rises around the docks.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      \"name\": \"The Weight of the Rope\",\n      \"description\": \"Tamsin carries a pale rope through the rain as Owen watches her with growing anger.\",\n      \"prompt\": \"WHERE: Kestle Quay, heavy rain falling over grey stone and wooden pier pilings. WHO: Tamsin Kitto, carrying a pale, heavy rope, and Owen Rosewarne, looking tense with a furrowed brow. WHAT: A wide shot showing Tamsin walking through the rain while Owen stands in the background, his posture rigid and angry.\",\n      \"character_refs\": [\"Tamsin Kitto\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Map and the Shadow\",\n      \"description\": \"Mara mends a map while Jonah watches, his presence heavy with secrets.\",\n      \"prompt\": \"WHERE: Kestle Quay, dim evening light filtering through rain-slicked structures. WHO: Mara Penhallow, focused and weary, and Jonah Trevail, standing partially in shadow. WHAT: Close-up on Mara's hands mending a worn parchment map, while Jonah's silhouette looms in the soft-focus ba"
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "journalism",
+     "read": 0,
+     "notin": 3,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [
+      "Burning"
+     ],
+     "score": -3,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Evening Tide Rises",
+      "Mara Penhascow",
+      "Question of Gates"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide Rises\",\n      \"description\": \"The sun sets as the tide rolls in, casting shadows over the Weir House.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered wooden structure overlooking a dark, churning coastline at dusk. WHO: Mara Penhallow, a woman with determined eyes and practical clothing. WHAT: A wide shot as the tide rises against the wooden pilings, the atmosphere heavy with salt spray and evening mist.\",\n      \"character_refs\": [\"Mara Penhascow\"]\n    },\n    {\n      \"name\": \"A Question of Gates\",\n      \"description\": \"Owen questions Elspeth as rain begins to fall over the water.\",\n      \"prompt\": \"WHERE: The Weir House, dark timber textures, dim evening light, and the sound of encroaching waves. WHO: Owen Rosewarne, a rugged man with a weathered build, and Elspeth Dunstan, looking stoic. WHAT: A medium shot of Owen leaning forward to ask a question while rain starts to streak through the air.\",\n      \"character_refs\": [\"Owen Rosewarne\", \"Elspeth Dunstan\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of the storm as he holds a coarse, salt-encrusted rope.\",\n      \"prompt\": \"WHERE: The Glass Market, an outdoor coastal trading area with stone slabs and damp atmosphere. WHO: Ivo Hocking, looking somber and reflective. WHAT: A close-up of Ivo's hands gripping a thick, salt-stained rope, the texture of the salt crystals catching the dim light.\",\n      \"character_re",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde watches the rising tide while remembering a promise made at the Glass Market.\",\n      \"prompt\": \"WHERE: Kestle Quay, a salt-sprayed stone dock with rising dark tide water and grey evening light. WHO: Isolde Annear, tall with a heavy build and a distant expression. WHAT: A medium shot of Isolde standing by the water's edge, her face illuminated by the dim, cool light of dusk as she stares at the wet docks.\",\n      \"character_refs\": [\"Isolde Annear\"]\n    },\n    {\n      name: \"The Heavy Rope\",\n      \"description\": \"Tamsin carries a pale rope through the driving rain as Owen watches with growing anger.\",\n      \"prompt\": \"WHERE: Kestle Quay, rain falling heavily off the water, stone textures slicked with moisture. WHO: Tamsin Kitto, carrying a pale, thick rope, and Owen Rosewarne, looking tense with a furrowed brow. WHAT: A wide shot showing Tamsin walking through the rain while Owen watches from the shadows of a wooden pier, the atmosphere thick with mist.\",\n      \"character_refs\": [\"Tamsin Kitto\", \"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Shadow of the Window\",\n      \"description\": \"Jonah reflects on an old window and a promise made at Harrow Point.\",\n      \"prompt\": \"WHERE: Kestle Quay, evening dusk with grey-toned misty atmosphere. WHO: Jonah Trevail, looking contemplative with a weathered face. WHAT: A close-up shot of Jonah's eyes as he looks toward a distant, dark win"
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "podcast",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 1,
+     "plain_left_out": [
+      "Atlantic",
+      "Close-up",
+      "Eye-level",
+      "Medium",
+      "Wide"
+     ],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The evening tide rolls in against the Kestle Quay, where characters gather in the gathering gloom. The atmosphere is heavy with the scent of salt and the weight of unspoken secrets.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with slick, dark surfaces, salt-crusted wooden pilings, and the churning grey sea under a twilight sky. WHO: Owen, a man with a rugged build and weathered features, and Elspeth, wearing a heavy wool coat. WHAT: A medium shot as the tide rises against the stone; the lighting is dim, blue-hour dusk with spray from the waves catching the light.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 1 at the quay\",\n      \"description\": \"As the water laps higher, the tension between the group intensifies. The sound of the rising tide punctuates the questions being asked.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark stone docks reflecting the moonlight, wet wooden planks, and misty sea spray. WHO: Jonah, a lean man with sharp eyes, and Elspeth, standing still against the wind. WHAT: A close-up shot of Jonah's face as he speaks, eyes searching; the lighting is low-key with cool, oceanic tones.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"The tide continues to turn, bringing more moisture to the air. Corin approaches the group, the question of the boat hanging in ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"As the evening tide rises against the Kestle Quay, the atmosphere turns heavy with salt spray. A character watches the water move against the stone.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with wet, slippery surfaces and rising dark tide waters under a twilight sky. WHO: Corin, a sturdy individual with a weathered build. WHAT: Corin stands at the edge of the quay, looking out at the rising tide; medium shot, low-angle lighting from the moon.\",\n      \"character_refs\": [\"Corin\"]\n    },\n    {\n      name: \"Beat 8 at the quay\",\n      description\": \"The tide continues to swell at Kestle Quay, bringing a sense of shifting fate. The sound of water hitting the stone punctuates the silence.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark stone docks, misty atmosphere, evening light. WHO: Corin, wearing heavy maritime clothing. WHAT: Corin turns slightly as if hearing a sound from the water; close-up shot, cinematic lighting with deep shadows.\",\n      \"character_refs\": [\"Corin\"]\n    },\n    {\n      name: \"Beat 9 at the quay\",\n      description\": \"The rising water at the quay threatens the structures of the pier. A character prepares to speak as the tide reaches a new level.\",\n      \"prompt\": \"WHERE: Kestle Quay, salt-crusted stone, turbulent dark water. WHO: Corin, leaning against a wooden piling. WHAT: Corin's face is illuminated by a flickering lantern off-screen; tight close-up on",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"As the tide begins to turn, the characters stand near the water's edge. Owen questions Elspeth about the location of the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with wet timber planks, misty evening atmosphere, and rising tide waves crashing against the pilings. WHO: Owen, a man with a rugged build and salt-sprayed hair, and Elspেশ, wearing a heavy woolen coat. WHAT: Medium shot, Owen leaning forward to ask a question, the lighting is dim and blue-toned from the evening rain.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The conversation shifts as Jonah approaches the group. He questions Elspeth regarding the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark stone docks, heavy sea mist, and the sound of churning water. WHO: Jonah, a lean man with dark, wind-swept hair, and Elspeth, looking contemplative. WHAT: Close-up on Jonah's face as he speaks, the lighting is moody with shadows cast by the pier's structure.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin joins the circle at the quay. He looks at Elspeth and asks about the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, slippery wooden walkways, evening twilight, and crashing waves in the background. WHO: Corin, a man with a sturdy build and weather"
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "journalism",
+     "read": 0,
+     "notin": 0,
+     "lost": 0,
+     "unread": 2,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"The evening tide washes against the Kestle Quay as the characters gather in the salt air. A sense of quiet tension rises as the first questions are posed.\",\n      \"prompt\": \"WHERE: Kestle Quay, a stone-hewn pier with wet, slick surfaces under a darkening evening sky and heavy sea mist. WHO: Owen, a man with a rugged build and weathered clothing, stands near the edge. WHAT: A wide shot of the quay as the tide rolls in; the lighting is dim, casting long shadows across the stone. The camera pans slowly across the pier.\",\n      \"character_s\": [\"Owen\"]\n    },\n    {\n      \"name\": \"Beat 1 at the quay\",\n      \"description\": \"As the tide turns, Elspeth is questioned about the location of the gate and the lamp. The atmosphere grows heavy with the coming rain.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the stone docks are dark with rising water and the air is thick with salt spray. WHO: Elspeth, a woman with a steady gaze and practical attire, stands facing Owen. WHAT: A medium shot of Elspeth and Owen; Owen's expression is questioning as the first drops of rain begin to fall. The lighting is moody, dominated by deep blues and greys.\",\n      \"character_refs\": [\"Elspeth\", \"Owen\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"The questions shift to the boat, as the group's collective secrets begin to surface. The sound of the waves grows louder.\",\n      \"prompt\": \"WHERE: Kest",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"The evening tide rolls in against the Kestle Quay, washing over the weathered wood as the characters gather in the damp air. The atmosphere is thick with the scent of salt and the sound of approaching waves.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged stone and timber wharf with dark, churning seawater lapping against salt-crusted pilings under a heavy twilight sky. WHO: Owen, a man with a sturdy build and weathered clothing, stands near the edge. WHAT: A medium shot as the tide rises; Owen looks toward the horizon, his expression grim as the water creeps higher. The lighting is dim, blue-hour twilight with flickering lantern light reflecting on the wet wood.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"As the tide rises, the characters stand in silent observation of the encroaching water. The shift in the environment heightaks the tension of their unspoken words.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the dark, rising tide splashes against the stone pier under a rain-heavy sky. WHO: Elspeth, wearing a heavy, dark-colored coat, stands facing the water. WHAT: A close-up shot of Elspิศ's face as she listens to the sound of the waves; her eyes are fixed on the shifting tide. The lighting is moody, with cool blue tones and wet, reflective surfaces.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"The evening tide rises against the Kestle Quay structures as Owen questions Elspeth about the gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with rusted iron fittings, rising dark water, and a heavy evening mist. WHO: Owen, a man with a rugged build and salt-weathered skin, and Elspaks, wearing thick wool layered over linen. WHAT: A medium shot of Owen leaning toward Elspeth as the tide laps against the stone; low-key lighting with the blue hue of twilight.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"As the tide turns, Jonah presses Elspeth about the location of the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, damp stone surfaces, churning dark sea water, and the heavy atmosphere of evening. WHO: Jonah, with a lean frame and intense gaze, and Elspaks, her expression guarded. WHAT: A tight medium shot focusing on Jonah's questioning face as he looks toward Elspeth; the lighting is dim, catching the wet sheen on the quay walls.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin joins the conversation, asking Elspeth about the lifting of the boat as the water rises.\",\n      \"prompt\": \"WHERE: Kestle Quay, salt-crusted pier, dark evening sky, and the sound of crashing waves. WHO: Corin, possessing a sturdy build and weathered c"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had watched the lamp along Fennick Light, and nobody spoke of it. \"Not yet,\" said Elspeth. \"Not until the jar is opened.\" The jar was pale, and Tamsin felt angry for the first time since the storm. Hollis remembered the old shell and the promise made at the Drowned Abbey. The boat was narrow, and Ivo felt angry for the first time since the storm. \"Not yet,\" said Owen. \"Not until the map is followed.\" By evening the tide had watched the lamp along Fennick Light, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, salt-sprayed harbour at night. A woman with a lantern stands on stone stairs as the tide laps against the quay.\",\n  \"prompt\": \"Cinematic wide shot, night. A stone harbour quay with wet, dark stairs. A woman with old hair and a visible facial scar holds a glowing lantern, casting amber light against the salt-stained stone. The sea is dark, turbulent, and crashing against the pier. Low-key lighting, heavy atmosphere, salt-mist, moonlit sea in background, 8k, hyper-realistic.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"Jonah remembered the heavy oar and the promise made at the Drowned Abbey. Ivo remembered the crooked coat and the promise made at the Drowned Abbey. \\\"Where did you turn the shell?\\\" Fenwick asked Owen. By evening the tide had counted the gate along the Weir House, and nobody spoke of it. By써 evening the tide had burned the fire.\",\n  \"prompt\": \"Night. A dark, salt-crusted stone quay under a heavy moon. A woman with old hair and a facial scar holds a flickering lantern, casting long, dancing shadows against the wet stone stairs. The sea is dark and churning in the background. Cinematic, moody, salt-grey tones.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\",\n      \"position\": \"bottom\"\n    }\n  }\n]\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\",\n      \"position\": \"bottom\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_studio",
+   "after": false,
+   "repeat": 1,
+   "score": 0,
+   "read": 11,
+   "notin": 11,
+   "lost": 0,
+   "seconds": 290.2,
+   "tasks": [
+    {
+     "task": "studio: a card's actions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Mara mends the grey lantern\",\n      \"description\": \"Mara works carefully on a weathered lantern among the ruins of the Drowned Abbey.\",\n      \"character_refs\": [\n        \"Mara Penhallow\"\n      ],\n      \"location_refs\": [\n        \"Drowned Abbey\"\n      ],\n      \"scenery_details\": \"Dusk lighting, maritime ruins, focus on the lantern.\",\n      \"prose_excerpt\": \"Mara mended the grey lantern at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Jonah remembers the heavy oar\",\n      \"description\": \"Jonah stares into the distance, lost in thought about a heavy oar and an old promise.\",\n      \"character_refs\": [\n        \"Jonah Trevail\"\n      ],\n      \"location_refs\": [],\n      \"scenery_details\": \"Melancholic atmosphere, evening shadows.\",\n      \"prose_excerpt\": \"Jonah remembered the heavy oar and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Ivo remembers the crooked coat\",\n      \"description\": \"Ivo looks down at a worn, crooked coat while reflecting on a past promise.\",\n      \"character_refs\": [\n        \"Ivo\"\n      ],\n      \"location_refs\": [\n        \"Drowned Abbey\"\n      ],\n      \"scenery_details\": \"Shadowy textures, focus on the garment.\",\n      \"prose_excerpt\": \"Ivo remembered the crooked coat and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Fenwick asks Owen about the gate\",\n      \"description\": \"Fenwick questions Owen, gesturing toward a distant structure as the sun sets.\",\n      \"character_re"
+     ]
+    },
+    {
+     "task": "studio: action summary",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The characters engage in a repetitive cycle of trading, mending, and destroying various objects like maps, lanterns, and boats across coastal locations. As they move between sites like Tidewell and the Drowned Abbey, they exchange items and observe the rising tide while discussing mysterious conditions for their next actions. The sequence concludes with the group gathering to plan their final task of opening the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "studio: card chat",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Updated Generation Prompt"
+     ],
+     "corrections": 0,
+     "replies": [
+      "To make the light colder and ensure Mara is the focus, I have adjusted the color temperature to a desaturated blue/cyan palette and prioritized her physical presence in the composition.\n\n**Updated Generation Prompt:**\n\n```\nInk and wash style. A cold, desaturated blue light washes over the scene as rain falls from a heavy, grey sky. Mara Penhallow—tall, with old hair and a distinct scar from the fire—is central in the frame, her expression narrow and certain. The atmosphere is damp and salt-stained. Low-contrast composition with deep, watery shadows. The lighting is clinical and frigid, emphasizing the texture of the wet hair and the grit of the scar.\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern. Her expression is narrow and certain as the light cuts through the dusk.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is tense and salt-grey as rain comes in off the water. The lantern provides a flickering focal point against the dark water and the encrobuing tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: export tip",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Slack"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Full HD",
+      "Next Steps"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Target an export size of **1080p (Full HD)** at a medium bitrate to balance crystal-clear visual quality with a file size small enough for email or Slack. For the cards, use a **minimalist title-card** featuring a bold headline and a single high-quality background image, and an **ending-card** that provides a clear \"Next Steps\" call-to-action and contact info. To strengthen the deck, ensure seamless transitions between the three groups and add subtle background ambient music to maintain momentum throughout the 90 seconds."
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -4,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Glass Market Mystery",
+      "Mara Penhascow",
+      "Jonah Trevial",
+      "Shadow of Anger",
+      "Weight of Promises"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Ledger at Weir House\",\n      \"description\": \"As the evening tide rises, the characters reflect on the heavy ledger and the shifting tides.\",\n      \"prompt\": \"WHERE: The Weir House, a structure of weathered driftwood and salt-crusted timber under a heavy, low-hanging evening sky. WHO: Mara Penhallow, with her determined gaze, turns a heavy wooden gate. WHAT: A medium shot of Mara turning the gate as the tide laps against the pier; the lighting is dim, blue-hour twilight.\",\n      \"character_refs\": [\"Mara Penhascow\"]\n    },\n    {\n      \"name\": \"The Glass Market Mystery\",\n      \"description\": \"The tide hides the secrets of the Glass Market as the characters question their losses.\",\n      \"prompt\": \"WHERE: The Glass Market, an outdoor marketplace of polished stone and translucent sea-glass, misty and damp at dusk. WHO: Corin Carne, looking contemplative, speaks to Elspeth Dunstan. WHAT: A tight close-up on Corin's face as he asks a question, the wet reflections of the market shimmering in the background.\",\n      \"character_refs\": [\"Corin Carne\", \"Elspeth Dunstan\"]\n    },\n    {\n      \"name\": \"The Salt-Stained Rope\",\n      \"description\": \"Ivo feels the weight of shame as he handles the salt-stained rope.\",\n      \"prompt\": \"WHERE: Tidewell, a coastal stretch of dark sand and tidal pools under a rain-heavy sky. WHO: Ivo Hocking, looking somber, inspects a thick, salt-crusted rope. WHAT: A close-up shot of Ivo's hands gripping the rough,",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Salt-Stained Tide\",\n      \"description\": \"The tide rises over Kestle Quay as the characters reflect on their heavy debts.\",\n      \"prompt\": \"WHERE: Kestle Quay, a wet stone pier with rising grey tides and salt-misted evening air. WHO: Jonah Trevail, a man with a tense build and watchful eyes, stands near the water's edge. WHAT: A wide shot of the pier as the tide laps against the wood; the lighting is a dim, salt-grey twilight.\",\n      \"character_refs\": [\"Jonah Trevial\"]\n    },\n    {\n      \"name\": \"The Pale Rope\",\n      \"description\": \"Tamsin carries the rope while the rain begins to fall heavily.\",\n      \"prompt\": \"WHERE: Kestle Quay, wet stone docks with heavy rain falling from a leaden sky. WHO: Tamsin Kitto, carrying a thick, pale rope across her shoulder with a determined expression. WHAT: A medium shot of Tamsin walking through the rain; the atmosphere is damp and cold, with light catching the droplets on the rope.\",\n      \"character_refs\": [\"Tamsin Kitto\"]\n    },\n    {\n      \"name\": \"The Shadow of Anger\",\n      \"description\": \"Owen feels a sudden surge of resentment as the rain intensifies.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark pier wood and slippery stone under a heavy downpour. WHO: Owen Rosewarne, standing still, brow furrowed in sudden anger. WHAT: A close-up shot of Owen's face as rain streaks down his skin, the lighting is moody and low-contrast.\",\n      \"character_refs\": [\"Owen Rosewarne\"]\n    },\n    {\n     "
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "novel",
+     "read": 0,
+     "notin": 3,
+     "lost": 0,
+     "unread": 2,
+     "plain_left_out": [],
+     "score": -3,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspaks",
+      "Elspaks's",
+      "Elspath"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"As evening approaches, the tide rises against the wooden structures of the quay. A sense of quiet tension hangs in the air as the water begins to shift.\",\n      \"prompt\": \"WHERE: The Kestle Quay, weathered wooden planks, salt-crusted pilings, evening twilight with a low mist rolling in from the sea. WHO: Owen, a man with a rugged build and weathered features. WHAT: A wide shot of the quay as the dark tide rises, the lighting is moody and blue-toned, capturing the rhythmic movement of water against wood.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 1 at the quay\",\n      \"description\": \"The tide turns, and a voice breaks the silence. The water laps higher against the docks.\",\n      \"prompt\": \"WHERE: The Kestle Quay, dark churning water, wet timber, twilight atmosphere. WHO: Elspeth, wearing heavy, salt-worn wool clothing. WHAT: Medium shot of Elspeth standing by the water's edge, her expression questioning as she looks toward an unseen figure, the lighting is dim with flickering reflections from the rising tide.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 2 at the quay\",\n      \"description\": \"The rising tide brings a shift in the atmosphere as another question is posed. The sound of the water becomes more prominent.\",\n      \"prompt\": \"WHERE: The Kestle Quay, heavy sea spray, dark wood, evening gloom. WHO: Jonah, a man with a sturdy frame and sa",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"As the evening tide rises against the Kestle Quay, Owen questions Elspeth about the missing gate.\",\n      \"prompt\": \"WHERE: Kestle Quay, a rugged stone wharf with wet, salt-slicked surfaces and rising dark tides under a heavy evening sky. WHO: Owen, a man with a weathered gaze and rugged build, and Elspaks, wearing simple linen clothing. WHAT: A medium shot of Owen speaking to Elspeth as the tide laps against the pier; the lighting is dim, blue-hour twilight with misty sea spray.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 8 at the quay\",\n      \"description\": \"The rising tide threatens the structures of the quay as Jonah confronts Elspeth regarding the lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark, wet stone masonry and the sound of churning water. WHO: Jonah, with a lean frame and intense expression, and Elspeth. WHAT: A close-up of Jonah's face as he asks a question, the background showing the blurred, rhythmic movement of the rising tide.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 9 at the quay\",\n      \"description\": \"Corin approaches Elspeth amidst the rising waters to ask about the lifting of the boat.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the atmosphere is thick with sea mist and the evening tide is encroaching on the pier. WHO: Corin, possessing a sturdy build and inquisitive eyes, and Elspe",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"The evening tide rises against the Kestle Quay, where the characters gather in the damp air. A quiet tension hangs as the water laps against the stone.\",\n      \"prompt\": \"WHERE: Kestle Quay, wet stone docks, rising tide, evening mist, salt-sprayed timber. WHO: Owen, wearing a heavy sea-coat, and Elspath, with a calm but watchful expression. WHAT: Medium shot, Owen turns to Elspeth as the tide surges, low-angle lighting from the setting sun reflecting off the water.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The rising water threatens the structures of the quay as Jonah approaches the group. The sound of the tide masks the heavy silences between them.\",\n      \"prompt\": \"WHERE: Kestle Quay, dark swirling water, creaking wooden pilings, twilight. WHO: Jonah, with a rugged build and salt-crusted clothing, looking toward Elspeth. WHAT: Close-up on Jonah's face as he prepares to speak, the background blurred by the misty sea spray.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin joins the gathering, the atmosphere growing heavy with the scent of brine. The question of the boat hangs in the air like the evening fog.\",\n      \"prompt\": \"WHERE: Kestle Quay, slick stone, rising tide, evening shadows. WHO: Corin, appearing thoughtful and weathered, st"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE",
+      "NONE"
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (image)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A cinematic wide shot at the Drowned Abbey during a heavy evening downpour. In the foreground, Mara Penhallow, a tall woman with weathered old hair and a prominent fire-scarred face, stands with a certain, narrow expression. She holds a salt-stained shell tightly. Beside her, Jonah Trevail, tall with salt-stained skin and a scar from a chart, looks on with a tired, angry gaze. The setting is a rugged, coastal ruin where the tide washes against stone structures. The lighting is moody and low-key, dominated by the cool, blue-grey tones of a stormy evening and the warm, flickering orange glow of a dying fire. Rain-heavy atmosphere with visible mist and sea spray. The color palette is desaturated: slate greys, deep sea blues, and amber firelight. The texture of wet stone, coarse wool coats, and salt-crusted surfaces is highly detailed."
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (video)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A cinematic, moody sequence set in a salt-crusted coastal village during a heavy evening downpour. The scene transitions through a series of atmospheric vignettes. Mara Penhallow, a tall woman with weathered hair and a distinct fire scar, stands with a narrow, certain expression, her eyes fixed on the dark, churning sea. In a dimly lit, wood-paneled room, Jonah Trevail, tall with salt-stained hair and a scar from a chart, stares tiredly at a heavy, brass compass while the rain lashes against a salt-stained window. The camera uses slow, heavy pans and tight close-ups to capture the textures of wet wool, rusted metal, and flickering candlelight. Lighting is low-key with deep shadows, using practical oil lamps to cast amber glows against the blue, oceanic dusk. Action beats include Tamsin Kitto, with cold hair and a map-scar, watching rain hit the glass, and Hollis Gilbert mending a worn ledger by a dim lamp. The atmosphere is thick with sea mist, heavy rain, and the scent of brine. The visual style is gritty, maritime realism with a desaturated, melancholic color palette."
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, salt-drenched harbor scene at night. A woman stands on stone stairs as the tide rises against the quay, her lantern casting a flickering amber glow against the wet, dark stone and the crashing waves of the harbor.\",\n  \"prompt\": \"Cinematic wide shot, night. A stone harbor quay with wet, glistening stairs. A woman with old hair and a facial scar holds a flickering lantern. Dark, churning sea waves crash against the stone. Heavy rain, salt-spray, moody atmosphere, deep blues and amber light, 8k, highly detailed.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — adding the caption to slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_studio",
+   "after": true,
+   "repeat": 1,
+   "score": 2,
+   "read": 11,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 266.1,
+   "tasks": [
+    {
+     "task": "studio: a card's actions",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"actions\": [\n    {\n      \"name\": \"Jonah remembers the heavy oar\",\n      \"description\": \"A close-up of Jonah's face as he gazes into the distance, lost in thought. The heavy wooden oar rests against his shoulder.\",\n      \"character_refs\": [\"Jonah Trevail\"],\n      \"location_refs\": [],\n      \"scenery_details\": \"Soft, nostalgic lighting; dusk atmosphere.\",\n      \"prose_excerpt\": \"Jonah remembered the heavy oar and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Ivo remembers the crooked coat\",\n      \"description\": \"Ivo stares blankly while touching the fabric of a worn, unevenly tailored coat. His expression is heavy with memory.\",\n      \"character_refs\": [\"Ivo\"],\n      \"location_refs\": [],\n      \"scenery_details\": \"Shadows lengthening; focus on the texture of the coat.\",\n      \"prose_excerpt\": \"Ivo remembered the crooked coat and the promise made at the Drowned Abbey.\"\n    },\n    {\n      \"name\": \"Fenwick questions Owen about the shell\",\n      \"description\": \"Fenwick leans in toward Owen, gesturing toward an object as he speaks. Owen remains still, looking away.\",\n      \"character_refs\": [\"Fenwick\", \"Owen Rosewarne\"],\n      \"location_refs\": [],\n      \"scenery_details\": \"Dusk light casting long shadows between the two men.\",\n      \"prose_excerpt\": \"\\\"Where did you turn the shell?\\\" Fenwick asked Owen.\"\n    },\n    {\n      \"name\": \"The tide rises against the house\",\n      \"description\": \"The dark, churning water of the tide rises to meet the base of t"
+     ]
+    },
+    {
+     "task": "studio: action summary",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Owen asks Elspeth about the gate and Jonah asks about the lamp as rain falls over the water. Mara turns the gate while the tide rolls in.\n\nFenwick remembers a bell and a promise as the tide hides a fire. Ivo feels shame while looking at a salt-stained rope.\n\nCorin holds a small shell and feels certain. As rain falls, Tamsin finds a fire and Isolde finds a boat.\n\nHollis asks Jonah about a window while Isolde remembers a lantern. Mara asks Greer about a gate and Elspeth feels calm as rain falls.\n\nJonah remembers a heavy rope while Corin asks Fenwick about a coat. Owen drops a crooked key at Harrow Point.\n\nElspeth tells the group to wait until the compass is carried. As rain falls, Owen carries a lamp.\n\nIvo asks Hollis about a bell while Jonah feels angry. Isolde asks Owen about a map as rain falls.\n\nThe group waits as the tide opens a shell. Jonah feels uneasy while looking at a grey oar.\n\nIvo tells the group to wait until the fire is turned. As rain falls, Ivo burns a compass and Isolde drops a chart.\n\nCorin burns a lamp while Owen mends a boat in the rain. Tamsみ opens a cold lamp at Morrow Fell.\n\nElspeth keeps a knife as rain falls. Greer tells the group to wait until the rope is found.\n\nThe tide finds a net at Harrow Point"
+     ]
+    },
+    {
+     "task": "studio: card chat",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "To achieve a colder light while keeping Mara in frame, I will shift the color temperature toward blues and desaturated teals and adjust the composition to ensure her presence remains the focal point.\n\n**Update for Generation Prompt:**\n\n```\nThe compass was heavy, and Ivo felt afraid for the first time since the storm. The coat was small, and Bram felt uneasy for the first time since the storm. Rain came in off the water while Fenwick watched the rope. Rain came in off the water while Ivo watched the fire.\n\nJonah remembered the heavy oar and the promise made at the Drowned Abbey. Ivo remembered the crooked coat and the promise made at the Drowned Abbey. \"Where did you turn the shell?\" Fenwick asked Owen. By evening the tide had counted the gate along the Weir House, and nobody spoke of it. By evening the tide had burned the fire along Carrick Down, and nobody spoke of it.\n\nThe compass was heavy, and Ivo felt afraid for the first time since the storm. The coat was small, and Bram felt uneasy for the first time since the storm. Rain came in off the water while Fenwick watched the rope. Rain came in off the water while Ivo watched the fire.\n\nVisual style: Ink and wash. The lighting is cold, clinical, and heavy with blue and steel-grey tones, as if filtered through a thick sea mist. The composition maintains Mara's presence in the frame, using her as a grounding, still element amidst the shifting atmosphere. High contrast between dark ink washes and pale, cold highlights.\n```"
+     ]
+    },
+    {
+     "task": "studio: enrich an action",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"description\": \"Mara Penhallow, tall with old hair and a scar from the fire, lifts the lantern into the dusk. Her expression remains narrow and certain as the light cuts through the salt-grey air.\",\n  \"scenery_details\": \"A drowned harbour stair at dusk; the atmosphere is tense and salt-grey with rain coming in off the water. The lantern's glow flickers against the wet stone and the dark, rising tide.\",\n  \"character_refs\": [\n    \"Mara Penhallow\",\n    \"Jonah Trevail\",\n    \"Tamsin Kitto\",\n    \"Owen Rosewarne\"\n  ],\n  \"location_refs\": []\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: export tip",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Full HD",
+      "MP4"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Recommend a 1080p (Full HD) MP4 export for the best balance of quality and social media compatibility. Use a title-card featuring a bold, minimalist headline with a high-resolution background image, and an ending-card that provides a clear call-to-action or contact information. To strengthen the deck, ensure consistent brand colors across all cards and use subtle background music to maintain momentum."
+     ]
+    },
+    {
+     "task": "studio: fill from a chapter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Close-up",
+      "Medium"
+     ],
+     "score": -5,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Dying Fire",
+      "Elspsith's",
+      "Lantern's Shadow",
+      "Mara Mends the Map",
+      "Over-the-shoulder",
+      "Owen's Growing Anger"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Evening Tide\",\n      \"description\": \"The tide rises over the Weir House as characters reflect on lost objects.\",\n      \"prompt\": \"WHERE: The Weir House, a weathered stone structure with salt-crusted windows overlooking a churning, dark sea at dusk. WHO: Mara Penhallow, with her determined expression and practical traveling clothes, turns a heavy iron gate. WHAT: A medium shot of Mara's hands on the metal gate as the first raindrops hit the stone, lighting shifting from amber to deep blue.\",\n      \"character_refs\": [\"Mara Penhallow\"]\n    },\n    {\n      \"name\": \"Promises at the Saltmarsh\",\n      \"description\": \"Jonah reflects on a past promise while the environment shifts.\",\n      \"prompt\": \"WHERE: The Saltmarsh, a misty, low-lying marshland with reeds swaying in the evening wind. WHO: Jonah Trevail, looking brooding with a sharp gaze, stands amidst the reeds. WHAT: A close-up shot of Jonah's face as he stares into the distance, the lighting dim and atmospheric, capturing a sense of heavy memory.\",\n      \"character_refs\": [\"Jonah Trevail\"]\n    },\n    {\n      \"name\": \"The Glass Market Shell\",\n      \"description\": \"A quiet moment of exchange occurs amidst the coastal elements.\",\n      \"prompt\": \"WHERE: The Glass Market, a bustling but shadowed maritime marketplace with wet cobblestones and glass lanterns. WHO: Elspeth Dunstan, wearing a heavy wool coat, holds a small, quiet shell. WHAT: An over-the-shoulder shot looking at the shel",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"The Tide at Kestle Quay\",\n      \"description\": \"Isolde watches the rising tide while Jonah counts the wet boats.\",\n      \"prompt\": \"WHERE: Kestle Quay, wet wooden docks, grey evening mist, rising tide. WHO: Isolde Annear, tall with a heavy build, and Jonah Trevail, dark-haired and tense. WHAT: A wide shot of the docks as the tide licks the wood; Jonah stands in the foreground looking at the water.\",\n      \"character_refs\": [\"Isolde Annear\", \"Jonah Trevail\"]\n    },\n    {\n      \"name\": \"Tamsin's Pale Rope\",\n      \"description\": \"Tamsin carries a length of rope as rain begins to fall.\",\n      \"prompt\": \"WHERE: Kestle Quay, salt-slicked pier, heavy rain, twilight. WHO: Tamsin Kitto, carrying a pale, heavy rope. WHAT: Medium shot of Tamsin walking through the rain, the pale rope draped over her shoulder, lighting is dim and moody.\",\n      \"character_refs\": [\"Tamsin Kitto\"]\n    },\n    {\n      \"name\": \"Owen's Growing Anger\",\n      \"description\": \"Owen watches the rain while feeling the weight of the storm's aftermath.\",\n      \"prompt\": \"WHERE: Kestle Quay, rain-washed docks, dark wooden pilings. WHO: Owen Rosewarne, appearing weathered and gripped by sudden anger. WHAT: Close-up on Owen's face as rain streaks down his skin, his expression hardening in the low light.\",\ns     \"character_refs\": [\"Owen Rosewarne\"]\n    },\n    {\n      \"name\": \"The Promise at Saltmarsh\",\n      \"description\": \"Jonah reflects on the low rope and the promises made "
+     ]
+    },
+    {
+     "task": "studio: fill from the plan",
+     "kind": "novel",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "unread": 2,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Elspsith"
+     ],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 0 at the quay\",\n      \"description\": \"As evening approaches, the tide rises against the Weir House, and the characters remain silent about the shifting waters.\",\n      \"prompt\": \"WHERE: The quay at the Weir House, featuring weathered wooden pilings, rising dark tides, and a misty evening atmosphere. WHO: Owen, a man with a rugged build and weathered features. WHAT: A wide shot of the pier as the tide rolls in; the lighting is dim, casting long shadows over the wet wood.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 1 at the quay\",\n      description\": \"The tide turns, bringing a sense of change to the water as the characters gather.\",\n      \"prompt\": \"WHERE: The quay at the Weir House, with churning dark water and salt-sprayed timber. WHO: Elspeth, with a determined expression and practical clothing. WHAT: A medium shot of Elspeth looking out toward the rising tide; the evening light is blue and heavy with rain.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      name: \"Beat 2 at the quay\",\n      description\": \"The tide continues its turn, and a voice breaks the silence.\",\n      \"prompt\": \"WHERE: The quay at the Weir House, characterized by creaking wood and the sound of crashing waves. WHO: Jonah, a man with a lean build and salt-worn face. WHAT: A close-up shot of Jonah's face as he speaks, his features catching the low evening light.\",\n      \"character_refs\": [\"Jonah\"]\n    },\n    {\n      name: \"Beat ",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 7 at the quay\",\n      \"description\": \"The evening tide rolls in against the Kestle Quay as characters reflect on the shifting tides and lost items. The atmosphere is heavy with the coming rain and the weight of unspoken promises.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone pier with salt-crusted pilings and rising dark water under a heavy, rain-laden evening sky. WHO: Owen, a man with a rugged build and weathered clothing, looks toward the horizon. WHAT: A medium shot of Owen standing near the water's edge as the first drops of rain hit the stone; the lighting is dim, blue-hour twilight.\",\n      \"character_refs\": [\"Owen\"]\n    },\n    {\n      name: \"Beat 8 at the quay\",\n      \"description\": \"As the tide turns, the characters face the consequences of their recent actions. The sound of the water rising masks the tension between them.\",\n      \"prompt\": \"WHERE: Kestle Quay, the dark, churning sea laps against the pier's edge under a low-hanging cloud bank. WHO: Elspeth, wearing a heavy, dark cloak, stands with a stoic expression. WHAT: A close-up shot of Elspeth's face as rain begins to streak her features; the lighting is moody and low-contrast.\",\n      \"character_refs\": [\"Elspeth\"]\n    },\n    {\n      name: \"Beat 9 at the quay\",\n      \"description\": \"The rising water brings a sense of urgency to the group. The shifting tides mirror the shifting allegiances within the crew.\",\n      \"prompt\": \"WHERE: Kestle Quay, where t",
+      "```json\n{\n  \"scenes\": [\n    {\n      \"name\": \"Beat 14 at the quay\",\n      \"description\": \"As the evening tide rises at the quay, the characters stand in the damp air, the weight of the ledger shifting between them.\",\n      \"prompt\": \"WHERE: Kestle Quay, a weathered stone dock with dark, churning seawater lapping against mossy pilings under a heavy evening sky. WHO: Owen, a man with a rugged build and weathered features, and Elspeth, wearing a simple linen tunic. WHAT: A medium shot of Owen leaning toward Elspeth, his expression questioning, as the first drops of rain hit the stone surface.\",\n      \"character_refs\": [\"Owen\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 15 at the quay\",\n      \"description\": \"The rising tide brings a sense of urgency as Jonah questions Elspeth about the missing lamp.\",\n      \"prompt\": \"WHERE: Kestle Quay, where the atmosphere is thick with sea mist and the sound of crashing waves against the stone pier. WHO: Jonah, a lean man with watchful eyes, and Elspsith. WHAT: A close-up shot of Jonah's face as he speaks, the dim evening light catching the salt spray on his skin.\",\n      \"character_refs\": [\"Jonah\", \"Elspeth\"]\n    },\n    {\n      \"name\": \"Beat 16 at the quay\",\n      \"description\": \"Corin approaches Elspeth, asking about the boat as the evening tide swells.\",\n      \"prompt\": \"WHERE: Kestle Quay, featuring dark wet stone and the silhouettes of distant masts against a bruised purple sky. WHO: Corin, a sturdy figure in a heavy wool coat, and Elspet"
+     ]
+    },
+    {
+     "task": "studio: find the passage",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "By evening the tide had opened the bell along Carrick Down, and nobody spoke of it.\n\nThe bell was salt-stained, and Owen felt tired for the first time since the storm. Bram remembered the grey net and the promise made at Fennick Light. Rain came in off the water while Hollis hid the window. By evening the tide had turned the map along the Weir House, and nobody spoke of it. By evening the tide had followed the map along Tidewell, and nobody spoke of it."
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (image)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Cinematic wide shot at the Drowned Abbey during a heavy evening tide. Mara Penhallow, a tall woman with old hair and a prominent fire-scar on her face, stands with a certain, narrow expression, clutching a salt-stained shell. Beside her, Jonah Trevail, tall with old hair and a scar from a chart, looks on with a tired, salt-stained gaze. The atmosphere is heavy with driving rain coming in off the dark water and a thick coastal haze. The color palette is dominated by deep sea blues, charcoal greys, and the warm, flickering amber of a distant fire. In the background, the rugged, ruined stone architecture of the Drowned Abbey is weathered by salt and spray. The lighting is low-key, with the cool, blue twilight clashing against the practical orange glow of a dying fire. The textures of wet wool, rusted metal, and salt-crusted stone are sharp and tactile."
+     ]
+    },
+    {
+     "task": "studio: refine the prompt (video)",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "A cinematic, atmospheric montage set in a salt-sprayed coastal landscape during a heavy evening downpour. The scene shifts between rugged coastal locations like the Drowned Abbey and the Glass Market. Mara Penhallow, a tall woman with old hair and a prominent fire scar, stands with a certain, narrow expression as rain lashes against her face. Nearby, Jonah Trevail, tall with salt-stained hair and a scar from a chart, looks tired and angry, his eyes reflecting the dark water. The camera uses slow, heavy pans and handheld movements to capture the tension.\n\nAction beats: Tamsin Kitto, with cold hair and a map-scar, watches the rain while holding a heavy compass. In a sequence of tactile movements, characters interact with props: a heavy oar is traded, a crooked coat is folded, and a salt-stained shell is hidden. The lighting is low-key, dominated by the blue gloom of twilight and the flickering orange glow of a dying fire. The atmosphere is thick with sea mist, driving rain, and the sound of crashing waves. The visual style is gritty, textured, and melancholic, emphasizing the weight of the objects and the isolation of the characters."
+     ]
+    },
+    {
+     "task": "studio: rewrite a card",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "```json\n{\n  \"name\": \"The bell on the quay\",\n  \"description\": \"A dark, salt-slicked harbor quay at night. A woman stands by a stone staircase as the tide rushes in. The scene is lit only by the warm, flickering glow of her lantern against the heavy, dark atmosphere of the coast.\",\n  \"prompt\": \"Cinematic wide shot, night. A dark, salt-stained stone quay with crashing waves. A woman with tall, old hair and a visible facial scar holds a glowing lantern, casting amber light on wet stone stairs. Atmospheric mist, heavy shadows, dark sea, moody salt-grey tones, hyper-realistic textures.\",\n  \"character_refs\": [\n    \"Mara Penhallow\"\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "studio: slide assistant",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Sure — captioning slide 2.\n\n```json\n[\n  {\n    \"tool\": \"set_slide_text\",\n    \"args\": {\n      \"slide\": 2,\n      \"title\": \"The alley\"\n    }\n  }\n]\n```"
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-22 02:30"
+}

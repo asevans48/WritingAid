@@ -259,7 +259,7 @@ def test_prompt_18_parses_one_tension_per_paragraph(tmp_path):
     user = llm.calls[0]["prompt"]
     assert "THE PASSAGE (paragraphs numbered):\n[1] Mara waited on the pier." in user
     assert "First, one line per paragraph:" in user and ppr.scale() in user
-    assert llm.calls[0]["system"] == ppr.PACE_SYSTEM
+    assert llm.calls[0]["system"].startswith(ppr.PACE_SYSTEM)
     assert llm.calls[0]["temperature"] == 0.2 and llm.calls[0]["max_tokens"] == 700
     assert "harbour pilot" not in user and "sank the boat" not in user
     assert res["tension"] == [2, 3, 2] and len(res["tension"]) == len(passage.paragraphs)
@@ -529,7 +529,8 @@ def test_reader_menu_holds_pacing_and_tension_after_hook(app, tmp_path):
     ed = _editor(app, p)
     try:
         row = ed.tests_row
-        assert [a.text() for a in row.reader.menu().actions()] == [
+        assert not row.objections.isVisible()            # Z.7: an argued form's only, hidden here
+        assert [a.text() for a in row.reader.menu().actions() if a.isVisible()] == [
             "Cold read", "Hook and opening", "Pacing and tension", "Reader engagement",   # C.17
             "Setups and payoffs"]                                                          # C.18
         assert row.pace.toolTip().startswith("Pacing and tension: how fast the highlight")

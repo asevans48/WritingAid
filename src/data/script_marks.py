@@ -505,6 +505,7 @@ def cue_list(project: Any, text: str) -> List[Cue]:
     words = 0
     last = 0
     paused = 0                     # G.6: the lengths of the breaks so far
+    pace = runtime.pace(project)   # read once, not at each cue (E.11)
     for k in marks(project, text):
         if k.what == HEADING:
             section = k.body
@@ -514,7 +515,7 @@ def cue_list(project: Any, text: str) -> List[Cue]:
         words += spoken_words(project, text[last:k.start])
         last = k.start
         out.append(Cue(k.kind, k.body, k.start, text.count("\n", 0, k.start) + 1,
-                       runtime.seconds(project, words) + paused, section, k.length))
+                       runtime.seconds(project, words, pace) + paused, section, k.length))
         paused += k.length
     return out
 

@@ -90,7 +90,10 @@ KINDS: Dict[str, Dict[str, Any]] = {
                   "section": ("Section", "Sections"), "length": ("words", "words"),
                   "audience": ("reader", "readers"),
                   "characters": ("Characters", "Characters"),
-                  "plot events": ("Plot events", "Plot events")},
+                  "plot events": ("Plot events", "Plot events"),
+                  # Z.11: read through ``word`` (Z.11b puts it on screen);
+                  # every kind but Academic writing reads it from here.
+                  "source": ("Source", "Sources")},
     },
     "video_series": {
         "label": "Video series",
@@ -126,10 +129,21 @@ KINDS: Dict[str, Dict[str, Any]] = {
                   "manuscript": ("Series", "Series"), "book": ("Collection", "Collections"),
                   "section": ("Section", "Sections"), "length": ("words", "words")},
     },
+    # Z.11: the sixth kind. Nonfiction (``ALWAYS_TRUE``), with Journalism's
+    # sources, links and claims; a thesis writer renames Section and Paper.
+    "academic": {
+        "label": "Academic writing",
+        "about": "Papers, essays and theses in sections, counted in words, with references.",
+        "words": {"chapter": ("Section", "Sections"), "novella": ("Paper", "Papers"),
+                  "main manuscript": ("Main paper", "Main papers"),
+                  "manuscript": ("Paper", "Papers"), "book": ("Collection", "Collections"),
+                  "section": ("Subsection", "Subsections"), "length": ("words", "words"),
+                  "source": ("Reference", "References")},
+    },
 }
-ORDER = ("novel", "video_series", "podcast", "editorial_series", "journalism")
+ORDER = ("novel", "video_series", "podcast", "editorial_series", "journalism", "academic")
 # Always a true story (no tick shown); the tick is offered for the others.
-ALWAYS_TRUE = ("editorial_series", "journalism")
+ALWAYS_TRUE = ("editorial_series", "journalism", "academic")
 TRUE_STORY_WORDS = {"characters": ("People", "People"),
                     "plot events": ("Timeline", "Timeline")}
 # The one-line note a model is given for each kind (F.0 §1). Novel: none,
@@ -143,6 +157,8 @@ PROMPT_LINES = {
                         "one part (a column or essay). It is nonfiction.",
     "journalism": "This project is journalism. Each 'chapter' below is one article. "
                   "It is nonfiction.",
+    "academic": "This project is academic writing. Each 'chapter' below is one section of "
+                "a paper. It is nonfiction: it argues from evidence and cites its sources.",
 }
 TRUE_STORY_LINE = "It tells a true story: the people and events in it are real."
 
@@ -193,6 +209,12 @@ _NONFICTION = {"readiness": _FICTION_ONLY, "style": frozenset({"sensory"}),
                                      "worldbuilding",
                                      "hook_retention"}),   # S.1: Lede & Kicker, unticked
                "genre_figures": False, "style_on": CLAIMS_ON}
+# Z.11: Academic writing starts as the other nonfiction kinds do, and with
+# passive voice off as well (usual in a Methods section): the style kind and
+# the readiness check. The claims check starts ticked.
+_ACADEMIC = dict(_NONFICTION, readiness=_FICTION_ONLY | {"passive"},
+                 style=frozenset({"sensory", "passive"}),
+                 style_on=CLAIMS_ON | {"overclaim"})     # Z.16: Claims too much, on to start
 CHECKS: Dict[str, Dict[str, Any]] = {
     "novel": {"readiness": frozenset(), "style": frozenset(), "reports": frozenset(),
               "genre_figures": True, "style_on": frozenset()},
@@ -200,6 +222,7 @@ CHECKS: Dict[str, Dict[str, Any]] = {
     "podcast": _TOLD,
     "editorial_series": _NONFICTION,
     "journalism": _NONFICTION,
+    "academic": _ACADEMIC,
 }
 
 

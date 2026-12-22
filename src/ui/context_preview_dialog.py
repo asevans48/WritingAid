@@ -175,7 +175,8 @@ def build_context_preview(parent,
         if current is None:
             return
         # Each pane is a QWidget wrapping a QTextEdit
-        edit = current.findChild(QTextEdit)
+        from src.ui.kind_words import kid
+        edit = kid(current, QTextEdit)
         if edit is None:
             return
         clipboard = QApplication.clipboard()

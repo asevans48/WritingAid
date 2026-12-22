@@ -435,8 +435,9 @@ def dress_builder(builder: Any, chapters: Callable[[], List[Any]]) -> Optional[E
         detail.show_element(element_by_id(builder, item.data(Qt.ItemDataRole.UserRole))
                             if item is not None else None)
     lst.currentItemChanged.connect(chosen)
-    lst.model().modelReset.connect(chosen)
-    lst.model().rowsInserted.connect(chosen)
+    from src.ui.kept import kept
+    lst.model().modelReset.connect(kept(lst, chosen))
+    lst.model().rowsInserted.connect(kept(lst, chosen))
 
     # A.1 part 1: when the list is filled again (a chat change, a load), the
     # same element stays chosen, by id, so a renamed one keeps its place.
@@ -461,9 +462,11 @@ def dress_builder(builder: Any, chapters: Callable[[], List[Any]]) -> Optional[E
                 break
         was["id"] = None
     from PyQt6.QtCore import QTimer
-    lst.model().modelAboutToBeReset.connect(before_reset)
-    lst.model().modelReset.connect(lambda: QTimer.singleShot(0, again))
+    lst.model().modelAboutToBeReset.connect(kept(lst, before_reset))
+    lst.model().modelReset.connect(kept(lst, lambda: QTimer.singleShot(0, again)))
     builder.element_detail = detail
+    from src.ui import world_as_of; world_as_of.install(detail)  # PC.9: As of ▾
+    from src.ui import over_the_story; over_the_story.install_detail(detail)  # PC.12: Over the story
     return detail
 
 

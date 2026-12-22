@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from src.ui import panel_tabs  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,12 +68,13 @@ def _menu_action(ed, text):
     return next(a for a in ed.checks_menu.actions() if a.text() == text)
 
 
-# ── The side panel: three tabs, old numbers still mean what they meant ──
+# ── The side panel: four tabs (E.7), old numbers still mean what they meant ──
 
 def test_the_side_panel_has_no_style_tab(app):
     ed = _editor(app)
     tabs = [ed.right_panel.tabText(i) for i in range(ed.right_panel.count())]
-    assert tabs[0] == "Planner" and tabs[1] == "Feedback" and tabs[2].startswith("Companion")
+    assert len(tabs) == 4 and tabs[:2] == ["Preview", "Planner"]
+    assert tabs[2].startswith("Feedback") and tabs[3] == "Chat"
     assert not hasattr(ed, "style_panel")
 
 
@@ -83,7 +85,7 @@ def test_each_old_tab_number_opens_the_tab_it_meant(app, old, name):
     want = {"planner": ed.planner_widget, "feedback": ed.feedback_widget,
             "companion": ed.companion.panel}[name]
     ed._show_right_panel(old)                       # the Style tab's 1 opens the Companion
-    assert ed.side_panel_open() and ed.right_panel.currentWidget() is want
+    assert ed.side_panel_open() and panel_tabs.in_front(ed, want)
     ed._show_right_panel(ed.feedback_widget)        # a widget is used as it is
     assert ed.right_panel.currentWidget() is ed.feedback_widget
 
@@ -103,7 +105,7 @@ def test_style_issues_panel_opens_every_style_issue_on_the_card_with_a_note_once
     monkeypatch.setattr(review_cards, "shift_held", lambda: True)
     _menu_action(ed, "Style issues panel…").trigger()
     queue, card = ed.companion.queue, ed.companion.panel.queue
-    assert ed.right_panel.currentWidget() is ed.companion.panel
+    assert panel_tabs.in_front(ed, ed.companion.panel)
     assert ed.companion.panel.sections["fixes"].is_open()
     assert queue.given == "Every style issue in this chapter"
     kinds = {e.item.kind for e in queue.entries}
@@ -227,7 +229,7 @@ def test_a_project_from_before_the_piece_opens_and_saves_unchanged(app):
     w.open_chapter(p.manuscript.chapters[0].id)
     ce = w.current_chapter_editor
     ce._show_right_panel(1)                          # the old Style tab's number
-    assert ce.right_panel.currentWidget() is ce.companion.panel
+    assert panel_tabs.in_front(ce, ce.companion.panel)
     ce._open_style_panel()
     app.processEvents()
     p.save_project(str(path))

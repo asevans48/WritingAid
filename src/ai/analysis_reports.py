@@ -41,6 +41,7 @@ from src.ai.chapter_analysis_agent import (
     ReportSection, ReportType, StyleAnalyzer, VoiceAnalyzer, is_local_llm,
 )
 from src.ai import analysis_prompts as prompts
+from src.ai import analysis_words
 
 
 class AnalysisKind(Enum):
@@ -137,8 +138,7 @@ class _Analysis(_BaseAnalyzer):
     what = "this analysis"
     scans: Tuple[type, ...] = ()
     shown = "The scan below is what can be shown without one."
-    system = ("You are an experienced fiction editor. Answer in Markdown with the "
-              "sections asked for, and quote the chapter exactly when you cite it.")
+    system = analysis_words.SYSTEMS["report"]        # S.11: in the prompt bank
 
     def run(self, text, chapter_title, chapter_index, genre, manuscript_context,
             rag_context, critique_context, llm) -> ReportSection:
@@ -194,14 +194,13 @@ class _Analysis(_BaseAnalyzer):
 
     def _ask(self, text, section, llm) -> None:
         from src.ai import analysis_fit
-        from src.ai.editorial_standards import with_standards
-        section.system_prompt = with_standards(self.system, self.compact)
+        section.system_prompt = analysis_words.report_system(self)
         narrative = analysis_fit.ask(self, text, section, llm)   # X.10: fitted to the model
         if narrative is None:
             section.summary = self.missing
             return
         section.narrative = narrative
-        self._record_call("Full report", "report", self.system, section.prompt,
+        self._record_call("Full report", "report", section.system_prompt, section.prompt,
                           section.narrative)
         section.summary = _first_line(section.narrative)
 

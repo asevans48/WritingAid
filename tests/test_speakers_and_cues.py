@@ -227,8 +227,8 @@ def test_the_counts_leave_cues_and_labels_out(app, tmp_path):
         assert me.total_word_count_label.text().startswith(f"Total: {2 * n:,} · ")
         tree = me.manuscript_tree
         tree.rebuild()
-        assert f"{2 * n:,} words" in tree.topLevelItem(0).toolTip(0)
-        assert f"{n:,} words, about" in tree.topLevelItem(0).child(0).toolTip(0)
+        assert f"{2 * n:,} words" in tree.rows()[0].toolTip(0)
+        assert f"{n:,} words, about" in tree.rows()[0].child(0).toolTip(0)
     finally:
         _close(app, me)
     row = [r for r in prose_snapshot.measure(p, SCRIPT * 20).rows if r.label == "Length"][0]

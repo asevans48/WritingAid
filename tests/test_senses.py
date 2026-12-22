@@ -192,7 +192,7 @@ def test_prompt_21_holds_only_the_sentences_with_a_sense_word_and_a_figure_leave
     llm = FakeLLM("1 | SIGHT\n2 | SOUND\n3 | SOUND\n4 | FIGURE\n5 | SIGHT\n")
     res = sn.model_senses(llm, p, _passage(), p.manuscript.chapters[1])
     call = llm.calls[0]
-    assert call["system"] == ps.SENSES_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(ps.SENSES_SYSTEM) and call["temperature"] == 0.2
     assert call["task_type"] == "character_senses" and len(llm.calls) == 1   # one call
     prompt = call["prompt"]
     assert prompt.splitlines()[:5] == [
@@ -327,7 +327,10 @@ def test_across_the_manuscript_is_worked_out_when_asked_and_kept_in_memory_only(
     from src.ui import tests_cards, tests_tab
     p = _project(tmp_path)
     ed = _editor(app, p)
-    files = {f.name: f.read_bytes() for f in tmp_path.iterdir() if f.is_file()}
+    def beside():                                # the app's own settings are kept here too (E.4)
+        return {f.name: f.read_bytes() for f in tmp_path.iterdir()
+                if f.is_file() and f.name != "window_geometry.ini"}
+    files = beside()
     try:
         _select_all(ed)
         res = tests_tab.run(ed, ct.SENSES)
@@ -345,7 +348,9 @@ def test_across_the_manuscript_is_worked_out_when_asked_and_kept_in_memory_only(
         assert len(sn._ACROSS) == 1
         assert sn.across(p, "c2", ed.editor.toPlainText()) is whole      # the same words
         assert ct.stored(p, "c2") == []
-        assert {f.name: f.read_bytes() for f in tmp_path.iterdir() if f.is_file()} == files
+        assert beside() == files
+        from src.ui import ui_kit
+        assert ui_kit._settings().allKeys() == ["layout/panel_tab"]      # the tab shown, no more
     finally:
         ed.close()
 

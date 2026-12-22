@@ -46,10 +46,11 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from src.ai import article_package as ap
+from src.ai import paper_package as pp
 from src.data import submission_store as store
 
 VIDEO, PODCAST = "video_series", "podcast"
-KINDS = (VIDEO, PODCAST) + ap.KINDS          # F.12: the article's package too
+KINDS = (VIDEO, PODCAST) + ap.KINDS + pp.KINDS   # F.12: the article's; Z.14: the paper's
 
 DOCS = {
     VIDEO: ("video_titles", "video_description", "video_tags", "video_timestamps",
@@ -58,6 +59,7 @@ DOCS = {
     PODCAST: ("podcast_title", "podcast_summary", "podcast_notes", "podcast_speakers",
               "podcast_guests", "podcast_transcript", "podcast_sounds"),    # G.7
     **{k: ap.DOCS for k in ap.KINDS},                                       # F.12
+    **{k: pp.DOCS for k in pp.KINDS},                                       # Z.14
 }
 LABELS = {
     "video_titles": "Title options", "video_description": "Description", "video_tags": "Tags",
@@ -69,18 +71,21 @@ LABELS = {
     "video_shots": "Shot list", "podcast_sounds": "Sound sheet",              # G.3
     "video_guests": "Guest sheet", "podcast_guests": "Guest sheet",          # G.7
     **ap.LABELS,                                                            # F.12
+    **pp.LABELS,                                                            # Z.14
 }
 # Read from the script, never drafted by a model; brought up to date by
 # themselves while the writer hasn't changed them.
 FACTS = frozenset({"video_timestamps", "video_cues", "podcast_speakers",
                    "podcast_transcript", "video_shots", "podcast_sounds"})
 NAMES = {VIDEO: "Video package", PODCAST: "Podcast package",
-         **{k: ap.NAME for k in ap.KINDS}}                                  # F.12
+         **{k: ap.NAME for k in ap.KINDS},                                  # F.12
+         **{k: pp.NAME for k in pp.KINDS}}                                  # Z.14
 ABOUT = {VIDEO: "Title options, description, tags, timestamps, thumbnail text, pinned "
                 "comment, the cue list and the shot list, for each video and for a series",
          PODCAST: "Episode title, summary, show notes with timestamps, the speakers, the "
                   "transcript and the sound sheet, for each episode and for a season",
-         **{k: ap.ABOUT for k in ap.KINDS}}                                 # F.12
+         **{k: ap.ABOUT for k in ap.KINDS},                                 # F.12
+         **{k: pp.ABOUT for k in pp.KINDS}}                                 # Z.14
 TITLE_CHARS = 60            # what a phone shows of a video title
 TAG_CHARS = 500             # YouTube's limit for all tags together
 
@@ -127,19 +132,20 @@ def name(project: Any) -> str:
 
 
 def drafts_with_model(doc: str) -> bool:
-    return is_media(doc) and doc not in FACTS and doc not in ap.NOT_DRAFTED
+    return is_media(doc) and doc not in FACTS and doc not in ap.NOT_DRAFTED \
+        and doc not in pp.NOT_DRAFTED                                       # Z.14
 
 
 def follows(doc: str) -> bool:
     """Brought up to date by itself while the writer hasn't changed it: the
     script's facts (F.11), an article's byline and date (F.12)."""
-    return doc in FACTS or doc in ap.FOLLOWS
+    return doc in FACTS or doc in ap.FOLLOWS or doc in pp.FOLLOWS          # Z.14: the title
 
 
 def made_from(project: Any) -> str:
     """What the package is filled in from, in the button's words: "script"
     for a video or podcast, "text" for an article (F.12)."""
-    return "text" if package_kind(project) in ap.KINDS else "script"
+    return "text" if package_kind(project) in ap.KINDS + pp.KINDS else "script"
 
 
 def _w(project: Any, key: str, plural: bool = False) -> str:
@@ -202,7 +208,11 @@ def parts(project: Any) -> List[Tuple[str, str]]:
     ("Season 2: whole season"), then each of its chapters ("3. Ash Road")."""
     out: List[Tuple[str, str]] = []
     many = _w(project, "manuscript")
+    whole_only = package_kind(project) in pp.KINDS          # Z.14: a paper, never its sections
     for scope, ms_name, ms in _manuscripts(project):
+        if whole_only:
+            out.append((store.scope_key(scope), ms_name))
+            continue
         out.append((store.scope_key(scope), f"{ms_name}: whole {many}"))
         for i, ch in enumerate(getattr(ms, "chapters", None) or [], 1):
             out.append((store.chapter_scope(ch.id), f"{i}. {chapter_title(project, ch, i)}"))
@@ -760,6 +770,7 @@ TEMPLATES = {
     "video_shots": shots, "podcast_sounds": shots,                          # G.3
     "video_guests": guest_sheet, "podcast_guests": guest_sheet,             # G.7
     **ap.TEMPLATES,                                                         # F.12
+    **pp.TEMPLATES,                                                         # Z.14
 }
 
 
@@ -774,6 +785,8 @@ def notes(doc: str, project: Any, scope: Optional[str] = None) -> str:
     out, what a site needs. Information only."""
     if doc in ap.LABELS:                      # F.12: an article's
         return ap.notes(doc, project, scope)
+    if doc in pp.LABELS:                      # Z.14: a paper's
+        return pp.notes(doc, project, scope)
     p = part(project, scope)
     from src.data import runtime
     bits = [f"{p.title or _what(p).capitalize()}: {runtime_line(p)}"]
@@ -914,6 +927,8 @@ def draft(llm: Any, doc: str, project: Any, scope: Optional[str] = None) -> Dict
     those)."""
     if doc in ap.LABELS:                      # F.12: an article's standfirst
         return ap.draft(llm, doc, project, scope)
+    if doc in pp.LABELS:                      # Z.14: a paper's abstract
+        return pp.draft(llm, doc, project, scope)
     if not drafts_with_model(doc):
         raise RuntimeError(f"the {label(doc).lower()} is read from the script, not drafted")
     if doc in NOT_PUBLISHED:                  # G.7: questions for the guest sheet

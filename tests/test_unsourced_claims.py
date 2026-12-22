@@ -215,8 +215,9 @@ def test_which_kinds_start_with_it_ticked(tmp_path):
         for true in (False, True):
             p = _project(tmp_path, kind, true=true)
             on = "claim" in check_switches.default_kinds(p)
-            assert on == (kind in ("journalism", "editorial_series")), (kind, true)
-            assert cf.applies(p) == (kind in ("journalism", "editorial_series") or true)
+            started = ("journalism", "editorial_series", "academic")    # Z.11: a paper's too
+            assert on == (kind in started), (kind, true)
+            assert cf.applies(p) == (kind in started or true)
     assert "claim" not in sc.DEFAULT_KINDS
     # A Novel's (and an older project's) starting ticks are exactly as before.
     old = _project(tmp_path, "novel")

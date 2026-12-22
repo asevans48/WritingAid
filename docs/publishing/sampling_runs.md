@@ -59,6 +59,14 @@ temperature moved either way depending on the request. **It cannot tell
 whether a reply is better to read:** that needs the writer's answers,
 which shadow (T.5) gathers.
 
+**20 Dec, at the app's own lengths (S.14, T.5 (a)).** 120 more at today's
+settings and 500 more explored, each allowed 2,000 tokens, 62 min. Offline
+(DR-PI), policy − today: +0.043 [+0.010, +0.086] on 901 eval replies: passed.
+Refitted; in shadow as before; no new A/B. Requests of 2,000 tokens are in range
+(furthest 2.6 spreads; it was 7.0). Messages of fewer than about 8 words or more than
+about 29, and the spoken and article kinds, are not.
+`tier_runs/2026-12-20-sampling-learn-chat-fast-app-lengths.json`.
+
 ## The other five kinds of task, on the box (`fast`)
 
 1,500 replies explored and 150 at today's settings for each (every level

@@ -33,10 +33,15 @@ TIP = ("For a script: the first 30 seconds (is there a hook, and a promise of wh
        "question or reveal (in minutes), the ends between {chapters}, and the close. "
        "Measured without a model; a model adds its judgement of the hook and the promise.")
 ARTICLE_LABEL = "Lede && Kicker"            # S.1: Editorial series and Journalism
+PAPER_LABEL = "Form"                        # Z.16: Academic writing
 ARTICLE_TIP = ("For an article: the opening (the lede: a question, a turn or a reveal, and "
                "what the {who} will get) and the ending (the kicker: does it come back to "
                "the lede?). Measures to look at, not issues: they were measured on scripts, "
                "and your own answers will score them. Measured without a model.")
+PAPER_TIP = ("For a paper, measured without a model: citations with no reference, references "
+             "not cited, the abstract against its length and what in it the paper does not "
+             "hold, and each section's length and empty outline cards. Each line goes to its "
+             "place.")
 PACING_TIP = ("Sentence rhythm, without the comparison with published novels (a script is "
               "not a novel). Pacing in minutes is in Hook & Retention.")
 
@@ -75,15 +80,16 @@ def follow(grader: Any) -> None:
             box.setChecked(_starts_on(kind))
         on = project is not None and hook_report.applies(project)
         article = on and hook_report.for_article(project)      # S.1: the lede and kicker
+        paper = on and hook_report.for_paper(project)          # Z.16: the paper's Form
         box.setVisible(on)
-        box.setText(ARTICLE_LABEL if article else "Hook && Retention")
+        box.setText(PAPER_LABEL if paper else ARTICLE_LABEL if article else "Hook && Retention")
         if on:
-            box.setToolTip((ARTICLE_TIP if article else TIP).format(
+            box.setToolTip((PAPER_TIP if paper else ARTICLE_TIP if article else TIP).format(
                 who=pk.word(project, "audience"), chapters=pk.word(project, "chapter", True)))
             boxes[hook_report.KIND] = box
         else:
             boxes.pop(hook_report.KIND, None)
-        _pacing_tip(grader, on and not article)
+        _pacing_tip(grader, on and not article and not paper)
     except Exception as e:
         print(f"[hook] box not set: {e}")
 

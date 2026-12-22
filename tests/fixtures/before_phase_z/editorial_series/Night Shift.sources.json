@@ -1,0 +1,41 @@
+{
+ "format_version": 1,
+ "sources": [
+  {
+   "id": "sac0bd64e812e",
+   "name": "Ana Shaw",
+   "type": "person",
+   "about": "Councillor, interviewed 12 Nov",
+   "date": "",
+   "reach": "555 0134 ext",
+   "on_record": true,
+   "notes": "behind the boathouse",
+   "added": "2026-12-20 21:56",
+   "changed": "2026-12-20 21:56"
+  },
+  {
+   "id": "s1154d205a4d3",
+   "name": "A council employee",
+   "type": "person",
+   "about": "Works in the water office",
+   "date": "",
+   "reach": "",
+   "on_record": false,
+   "notes": "never name her",
+   "added": "2026-12-20 21:56",
+   "changed": "2026-12-20 21:56"
+  },
+  {
+   "id": "sf3fc1107e9b5",
+   "name": "2025 water audit",
+   "type": "document",
+   "about": "Ashford County audit, section 4",
+   "date": "",
+   "reach": "",
+   "on_record": true,
+   "notes": "",
+   "added": "2026-12-20 21:56",
+   "changed": "2026-12-20 21:56"
+  }
+ ]
+}

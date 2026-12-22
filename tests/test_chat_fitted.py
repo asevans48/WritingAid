@@ -99,7 +99,10 @@ def _before():
 
 
 @pytest.mark.parametrize("key", sorted(_before()))
-def test_a_roomy_model_is_sent_what_it_was_before(big, key):
+def test_a_roomy_model_is_sent_what_it_was_before(big, key, monkeypatch):
+    from src.ai import prompt_mends          # S.23 and S.23b turned the batch on; the copies
+    monkeypatch.setattr(prompt_mends, "OFF",  # were made before S.15 (round 297)
+                        prompt_mends.OFF | prompt_mends.BATCH)
     name, case_key = key.split("|")
     c, o, t = case_key.split("/")
     _f, rec, _r = _run(big, name, (int(c), int(o), t))

@@ -18,6 +18,15 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.styles import T  # the theme's tokens (N.10)
 from src.ui.ui_kit import PALETTE, plain  # one look (D.8)
+from src.ai import prompt_standard as _ps
+
+#: The card's chat's opening (S.22: in the prompt bank, word for word; ``{mode}``
+#: is "scene" or "action beat").
+HEAD = _ps.register("studio.card_chat", (
+    "You are an AI creative director helping refine a video {mode}. "
+    "The user is iteratively improving the generation prompt and visual direction. "
+    "Be concise and specific. When suggesting changes, output the improved text "
+    "directly so it can be copied into the field.\n"))
 
 
 class _ConversationWorker(QThread):
@@ -35,6 +44,7 @@ class _ConversationWorker(QThread):
         self._llm_provider = llm_provider
         self._messages = messages
         self._system_prompt = system_prompt
+        self.lines: list[str] = []          # S.9: what was shortened, in words
 
     def run(self):
         try:
@@ -43,25 +53,18 @@ class _ConversationWorker(QThread):
                 self.error.emit("No LLM configured. Set up a model in Settings.")
                 return
 
-            # Build a single prompt from conversation history
-            history_text = ""
-            for msg in self._messages[:-1]:
-                role = msg["role"]
-                content = msg["content"]
-                if role == "user":
-                    history_text += f"\n\nUser: {content}"
-                else:
-                    history_text += f"\n\nAssistant: {content}"
-
-            current_user_msg = self._messages[-1]["content"]
-            full_prompt = history_text + f"\n\nUser: {current_user_msg}" if history_text else current_user_msg
-
-            response = llm.generate_text(
-                prompt=full_prompt,
-                system_prompt=self._system_prompt,
-                temperature=0.7,
-                max_tokens=1500,
-            )
+            # One prompt from the conversation; S.9: the oldest turns left
+            # out, then the card's details shortened, when the model's room
+            # is short (said after the answer)
+            from src.video_studio import studio_requests as sr
+            from src.ai import studio_kind; system = studio_kind.card_chat(self._system_prompt, HEAD, llm)  # S.22
+            turns = [f"\n\n{'User' if m['role'] == 'user' else 'Assistant'}: {m['content']}"
+                     for m in self._messages[:-1]]
+            full_prompt = sr.folded(llm, "studio card chat", sr.CHAT_REPLY, system,
+                                    turns, self._messages[-1]["content"])
+            response = sr.ask(llm, "studio card chat", sr.CHAT_REPLY, 1500, full_prompt,
+                              system, 0.7, table=(), system_table=sr.CHAT)
+            self.lines = sr.take_lines()
             self.finished.emit(response.strip())
         except Exception as exc:
             self.error.emit(str(exc))
@@ -209,10 +212,7 @@ class CreativeConversationPanel(QFrame):
         mode_label = "scene" if self._context_mode == "scene" else "action beat"
 
         parts = [
-            f"You are an AI creative director helping refine a video {mode_label}. "
-            "The user is iteratively improving the generation prompt and visual direction. "
-            "Be concise and specific. When suggesting changes, output the improved text "
-            "directly so it can be copied into the field.\n",
+            HEAD.replace("{mode}", mode_label),             # S.22: in the bank, word for word
             "CURRENT STATE:",
         ]
 
@@ -272,6 +272,8 @@ class CreativeConversationPanel(QFrame):
     def _on_response(self, response: str):
         self._messages.append({"role": "assistant", "content": response})
         self._append_to_history("AI", response)
+        for line in getattr(self._worker, "lines", None) or []:      # S.9
+            self._append_to_history("System", line)
         self._send_btn.setEnabled(True)
         self._apply_btn.setEnabled(True)
         self._status_label.setText("")

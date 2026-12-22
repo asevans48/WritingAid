@@ -64,15 +64,38 @@ def _compact(llm: Any) -> bool:
         return False
 
 
-def _system(project: Any) -> str:
+def _system(project: Any, llm: Any = None) -> str:
+    """S.17: from the bank (``reading.reader``), the app's words in the kind's
+    (``kind_readings``), the house rules once (``rules_readings``); with both
+    off, as before."""
+    from src.ai import reading_kind as rk
     from src.ai.companion import READER_SYSTEM
+    return rk.system("reading.reader", READER_SYSTEM, llm, project, rk.LETTER,
+                     lambda t: rk.words(project, _work(project, t)))
+
+
+def _work(project: Any, text: str) -> str:
     try:
         from src.models import project_kind as pk
         if project is not None and pk.kind_of(project) != pk.NOVEL:
-            return READER_SYSTEM.replace("of a novel in progress", "of a work in progress")
+            return text.replace("of a novel in progress", "of a work in progress")
     except Exception:
         pass
-    return READER_SYSTEM
+    return text
+
+
+#: Where the reader's own instructions start in ``companion.reader_prompt``
+#: (after the chapter's text): only these change, in the kind's words.
+_ASKED = "\n\nRead it as a reader would and answer in exactly these sections:"
+
+
+def _prompt(project: Any, text: str, title: str, memory: str) -> str:
+    from src.ai import companion, reading_kind as rk
+    prompt = companion.reader_prompt(text, title, memory)
+    if not rk.kinds(project):
+        return prompt
+    head, mark, ask = prompt.rpartition(_ASKED)
+    return head + rk.slots(project, mark + ask) if mark else prompt
 
 
 def text_hash(text: str) -> str:
@@ -103,13 +126,13 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str) -> Dict[str, A
     memory = ""
     try:
         from src.ai.story_memory import prompt_block
-        memory = prompt_block(project, text, limit=5)
+        memory = prompt_block(project, text, limit=5, chapter=chapter)   # Z.3: its form
     except Exception:
         pass
     title = getattr(chapter, "title", "") or ""
-    system = _system(project)
+    system = _system(project, llm)
     prompt, cap = context_budget.shrink_size(      # L.7: fewer only when it would not fit
-        llm, lambda n: companion.reader_prompt(_cut(text, n), title, memory), system,
+        llm, lambda n: _prompt(project, _cut(text, n), title, memory), system,
         start, REPLY, least=3000, actual=len(text))
     from src.ai import check_room                 # X.10: what was read, said on every path
     read = ""
@@ -167,7 +190,7 @@ def _scope_of(project: Any, chapter_id: str) -> Optional[str]:
 def _all(project: Any) -> Dict[str, Any]:
     try:
         from src.data import readiness_state as rs
-        store = rs.load(project).get(KEY)
+        store = rs.part(project, KEY)
     except Exception:
         return {}
     return store if isinstance(store, dict) else {}

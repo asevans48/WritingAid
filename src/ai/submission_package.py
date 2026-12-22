@@ -425,9 +425,11 @@ def _rule_of_thumb(genre: str, measure: str, value: float) -> str:
 
 # ── With a model ─────────────────────────────────────────────────────────
 
-SYSTEM = ("You help a novelist prepare a submission package. You write only from the facts "
-          "you are given: never invent events, characters, titles, sales or awards. Where a "
-          "fact is missing, keep the author's [bracketed] prompt as it is.")
+from src.ai.prompt_standard import register as _register   # S.19: in the bank where written
+SYSTEM = _register("package.book", (
+    "You help a novelist prepare a submission package. You write only from the facts "
+    "you are given: never invent events, characters, titles, sales or awards. Where a "
+    "fact is missing, keep the author's [bracketed] prompt as it is."))
 
 ASK = {
     "synopsis": ("Write a one-page synopsis (400 to 550 words). Present tense, third person, "
@@ -448,11 +450,15 @@ ASK = {
 
 
 def build_prompt(kind: str, f: Dict[str, Any], filled: str, voice: str = "",
-                 memory: str = "", compact: bool = False) -> str:
+                 memory: str = "", compact: bool = False,
+                 work: Optional[Dict[str, str]] = None) -> str:
+    """``work``: what another kind calls the work (S.19, ``companion_kind.work``;
+    None: "THE BOOK: …", as before)."""
     limit = 2500 if compact else 7000
     comps = "\n".join(f"- {c}" for c in f["comps"]) or "- none chosen"
-    parts = [f"THE BOOK: {f['title']}, a {_genre_phrase(f)} of {_words_about(f['words'])}, "
-             f"by {f['byline'] or '[Your name]'}.",
+    from src.ai.companion_kind import book_line       # S.19: the kind's words
+    parts = [book_line(f, work, f"THE BOOK: {f['title']}, a {_genre_phrase(f)} of "
+                                f"{_words_about(f['words'])}, by {f['byline'] or '[Your name]'}."),
              "THE AUTHOR'S FILLED-IN TEMPLATE (facts from their plan; [brackets] mark what "
              "they haven't filled in):\n" + filled[:limit]]
     if f["chapters"] and kind == "synopsis":
@@ -530,10 +536,15 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
         memory = story_memory.prompt_block(project, filled)
     except Exception:
         pass
-    prompt = build_prompt(kind, f, filled, voice, memory, compact)
+    from src.ai import companion_kind as ck           # S.19: the kind's words, the house rules
+    told = ck.work(project, scope)
+    prompt = build_prompt(kind, f, ck.template(kind, f, told, filled, project), voice, memory,
+                          compact, told)
+    from src.ai.chat_short import say as _kind
+    system = ck.package_system(llm, project, _kind(None, SYSTEM))
     asked = {"synopsis": 900, "query": 600, "blurb": 400, "audience": 300}[kind]
-    reply = generate(llm, prompt, asked)
-    room = _room_line(llm, kind, prompt, reply, asked)          # X.10
+    reply = generate(llm, prompt, asked, system=system)
+    room = _room_line(llm, kind, prompt, reply, asked, system)  # X.10
     if room.get("carried"):
         reply = room.pop("carried")
     if len(reply.split()) < 15:
@@ -562,7 +573,8 @@ def draft(llm: Any, kind: str, project: Any, scope: Optional[str] = None,
 DRAFT_WORDS = {"synopsis": 550, "query": 350, "blurb": 200}
 
 
-def _room_line(llm: Any, kind: str, prompt: str, reply: str, asked: int) -> Dict[str, str]:
+def _room_line(llm: Any, kind: str, prompt: str, reply: str, asked: int,
+               system: Optional[str] = None) -> Dict[str, str]:
     """X.10: when the model's longest reply is less than the draft needs, a
     draft cut at that limit is carried on (``"carried"``: the whole text);
     one still cut, or one that may have been held short, is said
@@ -574,14 +586,15 @@ def _room_line(llm: Any, kind: str, prompt: str, reply: str, asked: int) -> Dict
         from src.ai import check_room, model_room
         from src.ai import request_budget as rb
         need = rb.need(llm, rb.Reply(words=words))
-        got = check_room.held(llm, asked, prompt, SYSTEM)
+        sent = system is not None and system != _kind_system()   # S.19: what was sent, once
+        got = check_room.held(llm, asked, prompt, system if sent else SYSTEM)  # it differs
         if not got or got >= min(need, asked):     # the model gives what is asked
             return {}
         out: Dict[str, str] = {}
         finish = model_room.finish_of(llm)
         if finish == "length" or (not finish and model_room.looks_cut(reply)):
-            from src.ai.chat_short import say as _kind
-            text, _rounds, cut = model_room.carry_on(llm, prompt, _kind(None, SYSTEM), reply,
+            text, _rounds, cut = model_room.carry_on(llm, prompt,
+                                                     system if sent else _kind_system(), reply,
                                                      temperature=0.5, max_tokens=got,
                                                      finish=finish)
             out["carried"] = text.strip()
@@ -593,6 +606,12 @@ def _room_line(llm: Any, kind: str, prompt: str, reply: str, asked: int) -> Dict
     except Exception as e:                                  # noqa: BLE001
         print(f"[submission] room: {e}")
         return {}
+
+
+def _kind_system() -> str:
+    """The system prompt as sent before S.19 (X.13: the kind's words)."""
+    from src.ai.chat_short import say as _kind
+    return _kind(None, SYSTEM)
 
 
 # ── Comps the writer chose, and export ───────────────────────────────────

@@ -1405,11 +1405,9 @@ def _novel():
 
 
 def _editor(h: Any, p: Any, chapter: Any):
-    from src.ui import write_ribbon
     from src.ui.manuscript_editor import ChapterEditor
     ed = ChapterEditor(chapter, project=p)
     h._show_full(ed)
-    write_ribbon.show_tab(ed, "Tests", remember=False)
     return ed
 
 
@@ -1426,7 +1424,7 @@ def _interview(h: Any, name: str):
     from PyQt6.QtWidgets import QApplication, QSplitter
     from src.ai import character_interview as ci
     from src.ai import character_tests as ct
-    from src.ui import interview_chat, write_ribbon
+    from src.ui import interview_chat
     from src.ui.chat_widget import ChatWidget
     from src.ui.manuscript_editor import ChapterEditor
     app = QApplication.instance()
@@ -1453,7 +1451,6 @@ def _interview(h: Any, name: str):
     chat.setMinimumWidth(300)
     split.current_project = p                   # the window's project (a stand-in)
     h._show_full(split)
-    write_ribbon.show_tab(ed, "Tests", remember=False)
     if name == "interview_no_model":
         try:
             interview_chat.start(chat, p, p.characters[0], None, "c2")

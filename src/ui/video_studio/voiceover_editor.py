@@ -677,9 +677,8 @@ class VoiceoverEditorDialog(QDialog):
         # enforced by the position-changed handler so writers
         # hear the exact slice that will be muxed.
         if seg.in_point > 0:
-            QTimer.singleShot(
-                100, lambda: self._player.setPosition(
-                    int(seg.in_point * 1000)))
+            from src.ui.soon import soon
+            soon(lambda: self._player.setPosition(int(seg.in_point * 1000)), self._player, ms=100)
         self._player.play()
         self._playback_status.setText(
             f"Playing {path.name}…")

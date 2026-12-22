@@ -30,7 +30,10 @@ from PyQt6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QPushButton, QTextEdit, QVBoxLayout, QWidget,
 )
+from src.ai import prompt_standard as _ps
+from src.ai import request_budget as rb
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.video_studio import studio_requests     # S.9: each request by the model's room
 
 
 # A single light-yellow highlight format the editor reuses for both
@@ -344,7 +347,7 @@ class ChapterTextPickerDialog(QDialog):
         self._status_label.setText(
             f"<b>AI highlighted {wc:,} word(s).</b> Click "
             f"<b>Use AI highlight</b> to accept, or select different "
-            f"text to override.")
+            f"text to override. {' '.join(studio_requests.take_lines())}".rstrip())
 
     def _apply_highlight(self, start: int, end: int) -> None:
         """Paint a range as the AI's suggestion using QTextEdit's
@@ -446,6 +449,27 @@ def _words_suffix(ch: Any) -> str:
 # LLM helpers — kept module-level so the dialog stays UI-focused and
 # the LLM logic is easy to test independently.
 # ---------------------------------------------------------------------
+#: S.22: the picker's two system prompts, in the prompt bank, word for word.
+FIND_PASSAGE = _ps.register("studio.find_passage", (
+    "You are a story editor pinpointing which passage of the "
+    "chapter prose a particular scene depicts. You return ONLY "
+    "the exact prose — copied character-for-character so it can "
+    "be located by string search in the chapter. Pick a passage "
+    "between 60 and 350 words long. Do not paraphrase, "
+    "summarize, or rewrite. Do not include commentary, "
+    "explanations, or quote markers. If multiple passages could "
+    "match, pick the one that best fits the scene's prompt + "
+    "character_refs combination. If the scene clearly doesn't "
+    "appear in this chapter, output exactly: NONE"))
+ACTION_SUMMARY = _ps.register("studio.action_summary", (
+    "You write 2-3 sentence scene-action summaries for a "
+    "video storyboard. Focus on what HAPPENS visually: who "
+    "does what, where, and the immediate consequence. Skip "
+    "interior thoughts unless they directly motivate visible "
+    "action. Write in present tense, third person. Output ONLY "
+    "the summary — no labels, no quotes, no commentary."))
+
+
 def _ask_llm_to_find_passage(
     llm: Any, scene: Any, prose: str,
 ) -> str:
@@ -457,39 +481,26 @@ def _ask_llm_to_find_passage(
     scene_desc = (getattr(scene, "description", "") or "").strip()
     scene_prompt = (getattr(scene, "prompt", "") or "").strip()
     char_refs = list(getattr(scene, "character_refs", []) or [])
-    # Cap prose to ~6000 chars head + ~2500 chars tail. Long chapters
-    # would otherwise blow the model's context; we lose nothing by
-    # trimming the middle since scenes typically land near beats the
-    # writer described in the scene metadata.
-    prose_trim = _head_tail_trim(prose, head_chars=6000,
-                                 tail_chars=2500)
-    system_prompt = (
-        "You are a story editor pinpointing which passage of the "
-        "chapter prose a particular scene depicts. You return ONLY "
-        "the exact prose — copied character-for-character so it can "
-        "be located by string search in the chapter. Pick a passage "
-        "between 60 and 350 words long. Do not paraphrase, "
-        "summarize, or rewrite. Do not include commentary, "
-        "explanations, or quote markers. If multiple passages could "
-        "match, pick the one that best fits the scene's prompt + "
-        "character_refs combination. If the scene clearly doesn't "
-        "appear in this chapter, output exactly: NONE")
-    user_prompt = f"""
+    from src.ai import studio_kind                                     # S.22
+    project = studio_kind.open_project()
+    system_prompt = studio_kind.system("studio.find_passage", FIND_PASSAGE, llm, project)
+    last = studio_kind.words(project, "the scene isn't in this chapter.")
+
+    def build(prose_part: str) -> str:      # S.9: read whole, or in pieces, by the model's room
+        return f"""
 Scene name: {scene_name or "(unnamed)"}
 Scene description: {scene_desc or "(none)"}
 Scene visual prompt: {scene_prompt or "(none)"}
 Scene character refs: {", ".join(char_refs) if char_refs else "(none)"}
 
 CHAPTER PROSE:
-{prose_trim}
+{prose_part}
 
 Return the exact prose passage that depicts this scene, or NONE if
-the scene isn't in this chapter.
+{last}
 """.strip()
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=800, temperature=0.0)
+        raw = studio_requests.find_passage(llm, build, prose, system_prompt)
     except Exception as e:
         print(f"[picker] passage-find LLM call failed: {e}")
         return ""
@@ -508,22 +519,15 @@ def _ask_llm_for_action_summary(llm: Any, prose: str) -> str:
     """Turn a prose passage into 2-3 sentences of scene action."""
     if not prose.strip():
         return ""
-    # Action summaries don't need to read the whole 8 KB passage —
-    # the opening and closing carry the load.
-    capped = _head_tail_trim(prose, head_chars=3500, tail_chars=1500)
-    system_prompt = (
-        "You write 2-3 sentence scene-action summaries for a "
-        "video storyboard. Focus on what HAPPENS visually: who "
-        "does what, where, and the immediate consequence. Skip "
-        "interior thoughts unless they directly motivate visible "
-        "action. Write in present tense, third person. Output ONLY "
-        "the summary — no labels, no quotes, no commentary.")
+    from src.ai import studio_kind                                     # S.22
+    system_prompt = studio_kind.system("studio.action_summary", ACTION_SUMMARY, llm,
+                                       studio_kind.open_project())
     user_prompt = (
-        f"Prose passage:\n{capped}\n\nSummarize as scene action.")
+        f"Prose passage:\n{prose}\n\nSummarize as scene action.")
     try:
-        raw = llm.generate_text(
-            user_prompt, system_prompt,
-            max_tokens=300, temperature=0.5)
+        raw = studio_requests.ask(
+            llm, "studio action summary", rb.Reply(words=90), 300, user_prompt,
+            system_prompt, 0.5)
     except Exception as e:
         print(f"[picker] summary LLM call failed: {e}")
         return ""
@@ -537,24 +541,6 @@ def _ask_llm_for_action_summary(llm: Any, prose: str) -> str:
     out = re.sub(r"^```[a-zA-Z]*\n?", "", out)
     out = re.sub(r"\n?```$", "", out).strip()
     return out
-
-
-def _head_tail_trim(
-    s: str, head_chars: int, tail_chars: int,
-) -> str:
-    """Keep the head + tail, replace the middle with an ellipsis
-    notice. Used to fit long chapters into a single LLM call without
-    losing the structural opening + closing."""
-    if len(s) <= head_chars + tail_chars + 100:
-        return s
-    head = s[:head_chars].rstrip()
-    tail = s[-tail_chars:].lstrip()
-    omitted_chars = len(s) - head_chars - tail_chars
-    omitted_words = omitted_chars // 6  # rough chars-per-word average
-    return (
-        f"{head}\n\n"
-        f"[...middle of chapter omitted: ~{omitted_words} words...]\n\n"
-        f"{tail}")
 
 
 def _locate_passage(needle: str, haystack: str) -> tuple:

@@ -30,7 +30,8 @@ import os
 import re
 import shutil
 import threading
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
 
 
@@ -466,6 +467,7 @@ _SYLLABLE_OVERRIDES = {
 }
 
 
+@lru_cache(maxsize=50000)                      # a word is counted once (SP.4)
 def count_syllables(word: str) -> int:
     """English syllable estimate (vowel groups with common corrections)."""
     w = word.lower().replace("’", "'").split("'")[0]
@@ -519,6 +521,12 @@ class Readability:
 def readability(text: str) -> Optional[Readability]:
     """Flesch-Kincaid grade level and Flesch reading ease, or None when
     there's too little text for a meaningful score."""
+    kept = _readability(text or "")
+    return replace(kept) if kept is not None else None
+
+
+@lru_cache(maxsize=4)                          # the same text is not counted twice (SP.4)
+def _readability(text: str) -> Optional[Readability]:
     text = normalize_apostrophes(text or "")
     words = _WORD_RX.findall(text)
     if len(words) < 3:

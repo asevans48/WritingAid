@@ -195,8 +195,8 @@ def one_row(ribbon: Any) -> None:
             if sip.isdeleted(ribbon) or sip.isdeleted(ribbon.stack):
                 return
             row = ribbon.strip.layout()
-            if ribbon.stack.parentWidget() is ribbon.strip:
-                return
+            if ribbon.line is not None or ribbon.stack.parentWidget() is ribbon.strip:
+                return                           # E.3: the one line holds them
             ribbon.layout().removeWidget(ribbon.stack)
             ribbon.stack.setParent(ribbon.strip)
             row.addWidget(ribbon.stack)

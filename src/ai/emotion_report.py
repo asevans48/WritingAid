@@ -78,7 +78,7 @@ def ticked(project: Any) -> bool:
         return False
     try:
         from src.data import readiness_state as rs
-        return rs.load(project).get(TICK_KEY) is True
+        return rs.view(project).get(TICK_KEY) is True
     except Exception as e:
         print(f"[emotion] tick unreadable: {e}")
         return False

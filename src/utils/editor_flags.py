@@ -163,6 +163,9 @@ class FlagRules:
         from src.utils import ear_flags                    # F.5: checks for the ear
         from src.utils import claim_flags                  # F.8: a true story's claims
         kinds, claims = claim_flags.split(self, self._style_kinds)
+        from src.utils import house_style                  # Z.10: AP or Chicago
+        kinds, house = house_style.split(self, kinds)
+        from src.utils import overclaim; kinds = overclaim.split(self, kinds)   # Z.16: not for a Novel
         kinds, ear = ear_flags.split(kinds, self)     # G.8: off for a transcript
         key = (text, frozenset(kinds), sig)
         issues = self._style_cache.get(key)
@@ -198,6 +201,9 @@ class FlagRules:
             kept.append(i)
         if claims:                                # not judged as style (sources, not prose)
             kept += [i for i in claim_flags.issues(self, text)
+                     if (i.kind, _apos(i.text.strip().lower())) not in self._style_ignored]
+        if house:                                 # the writer chose AP or Chicago
+            kept += [i for i in house_style.issues(self, text, house)
                      if (i.kind, _apos(i.text.strip().lower())) not in self._style_ignored]
         if project is not None:
             kept += [i for i in ss.preference_issues(project, text)

@@ -34,9 +34,12 @@ MAX_WORDS = 3500
 MAX_WORDS_COMPACT = 1500
 REPLY_LARGE = 1800           # 8.3: tokens for a large model's outline of a whole chapter
 
-SYSTEM = ("You are a developmental editor making a reverse outline of a novel, one chapter "
-          "at a time. You record what the text does; you do not praise, judge the writer or "
-          "rewrite. You copy quoted words exactly from the chapter.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+SYSTEM = _register("reading.digest", (
+    "You are a developmental editor making a reverse outline of a novel, one chapter "
+    "at a time. You record what the text does; you do not praise, judge the writer or "
+    "rewrite. You copy quoted words exactly from the chapter."))
 
 # The Reader's pull scale (C.15's Hook and opening asks it of a passage too).
 PULL_SCALE = "1 a reader may stop here, 3 fine, 5 can't stop"
@@ -134,13 +137,15 @@ def read_chapter(llm: Any, chapter: Any, text: str, compact: bool = False) -> Di
     # 8.3: a whole chapter has more scenes to list; 900 tokens cut off 3 of 6
     # outlines of a 4,000-word chapter on the box, so a large model gets more.
     reply_tokens = REPLY_LARGE if start > MAX_WORDS else 900
+    from src.ai.chat_short import say as _kind   # X.13: the kind's words
+    from src.ai import reading_kind as rk        # S.17: from the bank, the house rules once
+    system = rk.system("reading.digest", SYSTEM, llm, None, rk.LINES, lambda t: _kind(None, t))
     prompt, cap = context_budget.shrink_size(
-        llm, lambda n: build_prompt(chapter, text, compact, cap=n), SYSTEM, start, reply_tokens,
-        least=150,
+        llm, lambda n: build_prompt(chapter, text, compact, cap=n), rk.measured(SYSTEM, system),
+        start, reply_tokens, least=150,
         actual=len(text.split()))
     from src.ai import check_room                 # X.10: a cut reply's last line is dropped
-    from src.ai.chat_short import say as _kind   # X.13: the kind's words
-    asked = check_room.ask(llm, prompt, _kind(None, SYSTEM), reply_tokens, temperature=0.2)
+    asked = check_room.ask(llm, prompt, system, reply_tokens, temperature=0.2)
     reply = asked.text
     if asked.cut and "\n" in reply.strip():
         reply = reply.strip().rsplit("\n", 1)[0]
@@ -178,7 +183,7 @@ class Digests:
         self.entries: Dict[str, Dict[str, Any]] = {}
         try:
             from src.data import readiness_state as rs
-            stored = rs.load(project).get(KEY, {})
+            stored = rs.part(project, KEY)
             entries = stored.get(rs.scope_key(scope), {}) if isinstance(stored, dict) else {}
             self.entries = {k: v for k, v in entries.items() if isinstance(v, dict)}
         except Exception:

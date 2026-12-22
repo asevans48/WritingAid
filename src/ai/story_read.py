@@ -49,6 +49,8 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional
 
+from src.ai import prompt_standard
+
 KINDS = ("character", "jump", "continuity")
 MAX_WORDS = 3500             # of the chapter, for cloud models
 MAX_WORDS_COMPACT = 1500     # for on-device models
@@ -60,6 +62,7 @@ SYSTEM = ("You are an experienced fiction editor reading one chapter of a novel 
           "established, jumps the text doesn't bridge, and facts that contradict each "
           "other. You quote the text exactly, you are specific, and you report nothing "
           "you cannot point to.")
+prompt_standard.register("judge.story", SYSTEM)              # S.13
 
 RUBRIC = (
     "Look for three kinds of problem:\n"
@@ -363,6 +366,7 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = No
     (the caller reports "could not check"). A finding against one of
     ``other``'s facts (G.12) carries it as ``"other"``."""
     cap = MAX_WORDS_COMPACT if compact else MAX_WORDS
+    system = prompt_standard.system("judge.story", llm, "lines", "rules_judges", project)   # S.13
     if not compact and _large(llm):
         # 8.3: a large model reads the whole chapter (up to WHOLE_CHAPTER
         # words), fewer only when that would not fit its known context (L.7).
@@ -371,13 +375,11 @@ def read_chapter(llm: Any, project: Any, chapter: Any, text: str, book: Any = No
         _prompt, cap = context_budget.shrink_size(
             llm, lambda n: "\n\n".join(t for _, t in sections(
                 project, chapter, text, book, compact, ledger, other, cap=n)),
-            SYSTEM, WHOLE_CHAPTER, 1100, least=MAX_WORDS_COMPACT, actual=len(text.split()))
+            system, WHOLE_CHAPTER, 1100, least=MAX_WORDS_COMPACT, actual=len(text.split()))
         parts = sections(project, chapter, text, book, compact, ledger, other, cap=cap)
     else:
         parts = sections(project, chapter, text, book, compact, ledger, other)
     prompt = "\n\n".join(t for _, t in parts)
-    from src.ai.chat_short import say as _kind      # X.13: the kind's words
-    system = _kind(project, SYSTEM)
     if compact and apart():
         reply = _ask_apart(llm, parts, system)       # X.13: a small model, two jobs apart
     else:

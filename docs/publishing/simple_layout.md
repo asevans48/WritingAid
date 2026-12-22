@@ -65,26 +65,27 @@ pictures.
 At 1440 wide, in Nocturne. The same parts in Light, plainly drawn.
 
 ```
-┌ PROJECT ──────────── ▾ ┬──────────────────────────────────┬ Preview · Planner · Feedback · Chat ┐
-│ Teller County          │ Arial 12  B I U  Normal ▾ Improve│ The Storm — 1. The Pier   Change ▾  │
-│ 3 subprojects · 84,210 │      Review ▾ Insert ▾ Draft ▾   │ Show as: Manuscript page ▾   Export…│
+┌ PROJECT   Screens ▾    ┬──────────────────────────────────┬ Preview · Planner · Feedback · Chat ┐
+│ 3 subprojects · 84,210 │ Arial 12  B I U  Normal ▾ Improve│ The Storm — 1. The Pier   Change ▾  │
+│ ‹ Prev          Next › │      Review ▾ Insert ▾ Draft ▾   │ Show as: Manuscript page ▾   Export…│
 ├────────────────────────┤      Tests ▾                     │ ┌─────────────────────────────┐     │
-│   Characters           ├──────────────────────────────────┤ │ Venn / THE STORM / 1        │     │
-│   World                │ THE STORM / 1. The Pier          │ │                             │     │
-│     Timeline           │                                  │ │        Chapter One          │     │
-│     Encyclopedia       │ The storm broke at dusk. Mara    │ │         The Pier            │     │
-│   Prose Profile        │ ran to the pier, where Dr. Voss  │ │                             │     │
-│   Visuals              │ waited…                          │ │     The storm broke at      │     │
-│ ▾ The Storm         12 │                                  │ │ dusk. Mara ran to the pier, │     │
-│   Plot                 │                                  │ │ where Dr. Voss waited…      │     │
-│   Revise               │                                  │ └─────────────────────────────┘     │
-│   Publish              │                                  │ page 1 of about 14                  │
-│   Studio               │                                  │                                     │
-│  ● 1. The Pier         │                                  │                                     │
-│    2. Low Water        │                                  │                                     │
-│ ▸ The Fall           5 │                                  │                                     │
+│ Teller County          ├──────────────────────────────────┤ │ Venn / THE STORM / 1        │     │
+│   Characters           │ THE STORM / 1. The Pier          │ │                             │     │
+│ ▾ World                │                                  │ │        Chapter One          │     │
+│     Timeline           │ The storm broke at dusk. Mara    │ │         The Pier            │     │
+│     Encyclopedia       │ ran to the pier, where Dr. Voss  │ │                             │     │
+│   Prose Profile        │ waited…                          │ │     The storm broke at      │     │
+│   Visuals              │                                  │ │ dusk. Mara ran to the pier, │     │
+│ ▾ The Storm         12 │                                  │ │ where Dr. Voss waited…      │     │
+│     Plot               │                                  │ └─────────────────────────────┘     │
+│     Revise             │                                  │ page 1 of about 14                  │
+│     Publish            │                                  │                                     │
+│     Studio             │                                  │                                     │
+│   ● 1. The Pier        │                                  │                                     │
+│     2. Low Water       │                                  │                                     │
+│ ▸ The Fall  NOVELLA  5 │                                  │                                     │
 │ ＋ New subproject…     │                                  │                                     │
-│ ‹ Prev   Next ›  + ↑ ↓ │ 67 words                 ◧ Panel │                                     │
+│ + ↑ ↓                  │ 67 words                 ◧ Panel │                                     │
 └────────────────────────┴──────────────────────────────────┴─────────────────────────────────────┘
 ```
 
@@ -158,12 +159,12 @@ Nothing is taken from it.
 
 | Today's tab | Its row |
 |---|---|
-| Characters, World, Prose Profile, Visuals (the project's line) | Four rows under the title card, with the tabs' own icons and words |
+| Characters, World, Prose Profile, Visuals (the project's line) | Four rows under the project's own row, the first of the tree (E.13; under the title card before it), with the tabs' own icons and words |
 | The card's links Timeline and Encyclopedia (J.1) | Two rows under World, set in |
 | The card's links Characters and World | The rows; the card's line of links is no longer drawn |
 | Write | The open subproject's row and its parts: choosing a part is Write on it |
 | Plot, Revise, Publish, Studio (the subproject's line) | Four rows under the open subproject, above its parts, in the order the tabs are in (so Studio first in a Video series, once B.3 is built) |
-| The project's name and the subproject's name at the head of each line | The title card and the open subproject's row, as J draws them |
+| The project's name and the subproject's name at the head of each line | The project's row and, under it, the open subproject's row (E.13) |
 
 - **A row takes its words, icon and place from its tab** (`tabText`,
   `tabIcon`, the bar's order), read again after every subproject
@@ -291,15 +292,17 @@ made by the code that makes the export, so the two cannot drift.
 | Novel | **Manuscript page** | `standard_manuscript`'s own figures (Times New Roman 12, double spaced, 1 inch margins, half-inch indents, the heading a third of the way down, "Surname / TITLE / page" at the top, # for a break) | Export ▸ Publisher Ready |
 | Novel | **E-book** | the chapter's XHTML and the style sheet `export_for_kindle` writes | Export for Kindle |
 | Novel | **Printed page** | `print_manuscript.single_chapter_html` | File ▸ Print… |
-| Video series, Podcast (E.8) | Script, Two columns, Teleprompter | `script_export`, `two_column_export.to_html`, `prompter_export.to_html` | that export |
-| Editorial series, Journalism (E.8) | Article | `article_export.to_html` | that export |
+| Video series (E.8) | Script, Two columns, Teleprompter, Printed page | `script_export`, `two_column_export.to_html`, `prompter_export.to_html` | that export |
+| Podcast (E.8) | Transcript, Teleprompter, Printed page (a podcast has no Two columns export: question E.8 (a)) | `script_export`, `prompter_export.to_html` | that export |
+| Editorial series, Journalism (E.8) | Article, Printed page | `article_export.to_html` | that export |
 
 - **The look shown first** follows the subproject's publishing route
   (`publishing_goal.route_for`: agent → Manuscript page; self → E-book),
   until the writer chooses one. The choice is remembered for the kind,
   in the app's settings, not in the project.
 - **It follows the writer.** It shows the part the panel names (E.7),
-  is made again 800 ms after typing stops, and keeps the paragraph the
+  is made again 800 ms after typing stops (2.5 seconds for a long Two
+  columns, which Qt lays out in one go; E.11), and keeps the paragraph the
   cursor is in in view (E.7b). It works only while its tab is showing; with the tab
   hidden it costs nothing.
 - **It is honest about what it is.** Printed page is exact: the same
@@ -340,7 +343,7 @@ the thing it explains.
 A screen's one-line subtitle under its title stays where
 [DESIGN.md](../design/DESIGN.md) draws one.
 
-## Find anything (E.10, built only if the writer says yes)
+## Find anything (E.10; the writer said yes on 18 December)
 
 One box, Ctrl+K, also Help ▸ Find anything… and the line under the
 list. The writer types part of a name; it lists every action that has
@@ -358,6 +361,62 @@ search away, and the list teaches where it is.
 - It is a new control: rule 13 needs the writer's yes (section 3,
   E (c)). Without it the phase is complete; E.9 leaves the list's hint
   as a tooltip.
+
+## What was built differently (E.11, 19 December)
+
+Each is told, with why, in the Outcome of its piece. The parts above
+are the plan; where the two differ, this holds.
+
+- **The list** is in the main window's own box on every screen, Write
+  too (E.2), not inside Write's page. The card's ▾ reads **Screens ▾**
+  (E.2b).
+- **The project is the top of the list** (E.13, the writer, 19 Dec: "the
+  project needs to be the top of the hierarchy"). The tree has one root, the
+  project's row. Under it, in this order: the project's screens, then every
+  subproject, group heading and "＋ New subproject…". From E.2b to E.13 the
+  project's rows were a small list of their own above the tree; that list is
+  still built, empty and never shown, until E.12. The card keeps PROJECT,
+  Screens ▾, ‹ List and the size line; the name is on the row only.
+  The project's row has no arrow and is always open: Screens ▾ folds the
+  project's screens and leaves the subprojects, which an arrow there could
+  not do. World has an arrow of its own.
+- **An empty first manuscript has no row** while the project has other
+  subprojects (E.13): the project's row stands for it, and its whole
+  right-click menu is in the project's, under **Main manuscript (empty) ▸**.
+  While it is the open one, Write, Plot, Revise, Publish and Studio are rows
+  under the project. One part, or a draft, and it has its row again.
+- **Prose Profile and Visuals** are under the project only (E.13): neither
+  has a choice of subproject to be opened with.
+- **A video series with nothing written opens on the Studio** (E.13, the
+  writer, 19 Dec): clicking its row to switch to it, or opening a project on
+  it. Clicking the row again shows Write. Every other click is as it was.
+- **A novella's chip says Novella** (E.13), also in a project where every
+  subproject is a Novel, and so does Kind ▸ (20 Dec). What is stored is
+  unchanged.
+- **A long name takes two lines** (20 Dec, `long_names.py`): whole words, the
+  chip on the second; when two are too few the end of the name is what
+  shows. A short name's row is as it was.
+- **One click on a part shows Write** (E.2b); it took two before.
+- **The room rule** uses 420 px or the screen's own least width,
+  whichever is more: 496 px in Nocturne, set by Attributions. Coming to
+  a screen with the list and the panel both open, the list stays.
+- **The line** (E.3): 🔊 Read Aloud is an entry with its own menu. When
+  the line is narrow the four menus fold first, then the font and size,
+  then the style and Improve.
+- **Feedback** (E.4) starts with your own entries, under + Feedback;
+  the small heading COMPANION is over the Companion's part.
+- **A section clicked by the writer** is as they left it; Next fixes is
+  never shut for being empty (E.4b).
+- **The chat's eleven buttons** (E.5): Send, 🎤 and More ▾ are in view.
+  Prompt height's entry says how many lines.
+- **Preview** (E.7): with it or Chat in front the panel stays open from
+  part to part; with Planner or Feedback it shuts, as before. With no
+  part open the panel starts on Chat until another tab has been used.
+- **The status line** (E.9) is text that can be clicked, with the
+  figures of what is selected while something is.
+- **Find anything** (E.10) was built on the writer's yes. It lists the
+  line's four menus and not Home's own tools, and no menu of the
+  writer's own words.
 
 ## What is stored
 
@@ -401,7 +460,7 @@ are its headings. The lines that are not obvious:
 |---|---|
 | Right-click a main tab ▸ Open … in Its Own Window | Right-click its row |
 | Drag the subproject's tabs into another order (never stored) | Gone; the rows have one order (E (p)) |
-| Ctrl+B (Toggle Chat), Ctrl+\ (the panel), ✨ Chat on the main toolbar | Unchanged |
+| Ctrl+B (Toggle Chat), Ctrl+\ (the panel), ✨ Chat on the main toolbar | Unchanged (Toggle Chat is Ctrl+Shift+C since SP.17 (e), 21 Dec: Ctrl+B is Bold) |
 | The main toolbar (name, Save, Export, Chat, Settings) | Unchanged (section 3, E (f)) |
 | Every menu of the menu bar, every right-click menu | Unchanged |
 | The breadcrumb over the page, and over each screen | Unchanged |
@@ -520,8 +579,10 @@ never changes git state (CLAUDE.md), so:
 - **The writer makes the branch** after J.14, from a commit that holds
   all of phase J, and says its name when starting E.1 ("Do E.1 on
   branch …").
-- **E.1 writes the name here:** `branch: (not made yet)`, and the
-  commit it was made at: `from: (not yet)`.
+- **E.1 writes the name here:** `branch: look_and_feel_v4`, and the
+  commit it was made at: `from: 863faaced6b6b8856b370d25f81f5dcad8848562`
+  (19 Dec, E.1). Phase SP (rounds 226 to 237) was not committed then; it
+  changes no screen, so the commit's layout is the one E.1 recorded.
 - **Every E session first runs** `git branch --show-current` (it reads
   git and changes nothing). If the answer is not the name above, it
   stops and says so.
@@ -560,7 +621,8 @@ never changes git state (CLAUDE.md), so:
 | E.9 | Fewer standing words | S–M, repeatable | E.2b, E.4b |
 | E.10 | Find anything (only on the writer's yes) | M | E.2b, E.3 |
 | E.11 | Sweep for phase E | M, repeatable | all |
-| E.12 | The old drawing taken out (only after the part 4 gate) | S–M | E.11 |
+| E.13 | The project at the top of the list (asked for 19 Dec; before E.12) | M | E.11 |
+| E.12 | The old drawing taken out (only after the part 4 gate) | S–M | E.11, E.13 |
 
 Each part ends with a gate the writer passes before the next starts
 ([checklist.md](checklist.md), section 2). No piece stores anything in

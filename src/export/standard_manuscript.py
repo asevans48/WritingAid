@@ -31,7 +31,7 @@ Reads the manuscript only; writes only the file it is given.
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -44,6 +44,13 @@ from src.utils.markdown_editor import get_line_style, inline_runs, is_scene_brea
 
 FONT = "Times New Roman"
 SIZE = Pt(12)
+# The page's figures, named in E.6 so that the preview
+# (``preview_pages``) is made from the same ones.
+SPACING = 2.0                     # double spaced
+INDENT = Inches(0.5)
+MARGIN = Inches(1)
+HEADER_SPACING = 1.0
+SCENE_BREAK = "#"
 CHAPTER_DROP = Inches(2.5)        # space above a chapter heading: about a third down
 TITLE_DROP = Inches(3)
 WORDS_DROP = Inches(3)
@@ -80,6 +87,36 @@ def chapter_heading_lines(chapter: Any, index: int) -> List[str]:
     return [_say(f"Chapter {number}"), title]
 
 
+def header_text(author: str, title: str) -> str:
+    """The running header, up to the page's number."""
+    name = surname(author)
+    return f"{name} / {title} / " if name else f"{title} / "
+
+
+#: What a paragraph of a chapter is on the page (``body_parts``).
+TEXT, CENTRED, OWN_TITLE = "text", "centred", "own title"
+
+
+def body_parts(content: str, heading_lines: Iterable[str]) -> Iterator[Tuple[str, Any]]:
+    """Each paragraph of a chapter, in order, as the page draws it: ``TEXT``
+    with its runs (words, bold, italic), ``CENTRED`` with its words (a scene
+    break, a heading), or ``OWN_TITLE``, the chapter's title again, which is
+    not drawn."""
+    from src.export.manuscript_exporter import _paragraphs
+    skip = {h.strip().lower() for h in heading_lines}
+    for para in _paragraphs(content):
+        if is_scene_break(para):
+            yield CENTRED, SCENE_BREAK
+            continue
+        style, text = get_line_style(para)
+        if style == MarkdownStyle.NORMAL:
+            yield TEXT, inline_runs(para)
+        elif text.strip().lower() in skip:
+            yield OWN_TITLE, ""
+        else:
+            yield CENTRED, text.strip()
+
+
 def _set_font(style_or_run_font) -> None:
     style_or_run_font.name = FONT
     style_or_run_font.size = SIZE
@@ -90,10 +127,10 @@ def _style(doc) -> None:
     _set_font(normal.font)
     normal.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
     pf = normal.paragraph_format
-    pf.line_spacing = 2.0
+    pf.line_spacing = SPACING
     pf.space_before = Pt(0)
     pf.space_after = Pt(0)
-    pf.first_line_indent = Inches(0.5)
+    pf.first_line_indent = INDENT
     pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
     # Chapter headings keep the Heading 1 style (Word's navigation pane and
     # the app's own import use it), drawn in the body font.
@@ -111,14 +148,14 @@ def _heading_style(doc, name: str) -> None:
     hpf = h1.paragraph_format
     hpf.alignment = WD_ALIGN_PARAGRAPH.CENTER
     hpf.first_line_indent = Inches(0)
-    hpf.line_spacing = 2.0
+    hpf.line_spacing = SPACING
     hpf.space_after = Pt(0)
     hpf.keep_with_next = True
 
 
 def _margins(section) -> None:
     for side in ("top_margin", "bottom_margin", "left_margin", "right_margin"):
-        setattr(section, side, Inches(1))
+        setattr(section, side, MARGIN)
 
 
 def _plain(doc, text: str = "", align=None, indent: bool = False, before=None):
@@ -158,20 +195,13 @@ def _number_from_one(section) -> None:
 
 
 def _body(doc, content: str, heading_lines: Iterable[str]) -> None:
-    from src.export.manuscript_exporter import _paragraphs
-    skip = {h.strip().lower() for h in heading_lines}
-    for para in _paragraphs(content):
-        if is_scene_break(para):
-            _plain(doc, "#", align=WD_ALIGN_PARAGRAPH.CENTER)
-            continue
-        style, text = get_line_style(para)
-        if style != MarkdownStyle.NORMAL:
-            if text.strip().lower() in skip:          # the chapter's own title, again
-                continue
-            _plain(doc, text.strip(), align=WD_ALIGN_PARAGRAPH.CENTER)
+    for what, said in body_parts(content, heading_lines):
+        if what == CENTRED:
+            _plain(doc, said, align=WD_ALIGN_PARAGRAPH.CENTER)
+        if what != TEXT:
             continue
         p = doc.add_paragraph()
-        for chunk, bold, italic in inline_runs(para):
+        for chunk, bold, italic in said:
             run = p.add_run(chunk)
             if bold:
                 run.bold = True
@@ -231,9 +261,8 @@ def write(manuscript: Any, output_path: str, kind: str = "Novel",
     hp = header.paragraphs[0] if header.paragraphs else header.add_paragraph()
     hp.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     hp.paragraph_format.first_line_indent = Inches(0)
-    hp.paragraph_format.line_spacing = 1.0
-    name = surname(author)
-    hp.add_run(f"{name} / {title} / " if name else f"{title} / ")
+    hp.paragraph_format.line_spacing = HEADER_SPACING
+    hp.add_run(header_text(author, title))
     _page_field(hp.add_run())
 
     within = 0                                    # a compilation numbers per part

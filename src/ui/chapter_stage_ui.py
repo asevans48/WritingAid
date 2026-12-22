@@ -189,8 +189,9 @@ def install_on_scorecard(sc: Any) -> None:
     panel's stage links do the same."""
     header = sc.table.verticalHeader()
     header.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+    from src.ui.kept import kept
     header.customContextMenuRequested.connect(
-        lambda pos: _row_menu(sc, header.logicalIndexAt(pos)))
+        kept(sc, lambda pos: _row_menu(sc, sc.table.verticalHeader().logicalIndexAt(pos))))
     sc.issues.stage_requested.connect(lambda what: _issues_link(sc, what))
 
 

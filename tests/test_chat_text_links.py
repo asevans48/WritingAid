@@ -115,3 +115,32 @@ def test_navigate_selects_passage_in_other_chapter(app):
                for s in ce.editor.extraSelections())
     MainWindow._navigate_to_passage(win, "c2", "a dragon burned the abbey")
     assert "wasn't found" in status[-1]
+
+
+def test_a_chapter_closed_while_its_passage_is_lit_stops_nothing(app, monkeypatch):
+    """The light is put out 2.5 seconds later. If the chapter had been left
+    by then the editor was gone, and the error closed the app (19 Dec)."""
+    from PyQt6 import sip
+    from PyQt6.QtCore import QTimer
+    from src.models.project import Chapter, WriterProject
+    from src.ui.main_window import MainWindow
+    from src.ui.manuscript_editor import ManuscriptEditor
+    proj = WriterProject(name="t")
+    proj.manuscript.chapters = [Chapter(id="c2", number=1, title="The Pier", content=TEXT)]
+    me = ManuscriptEditor(proj)
+    me.load_manuscript(proj.manuscript)
+    win = NS(current_project=proj, manuscript_editor=me,
+             tab_widget=NS(setCurrentWidget=lambda w: None),
+             statusBar=lambda: NS(showMessage=lambda *a: None))
+    later, real = [], QTimer.singleShot
+    monkeypatch.setattr(QTimer, "singleShot", staticmethod(
+        lambda ms, fn: later.append(fn) if ms == 2500 else real(ms, fn)))
+    for closed in (False, True):
+        later.clear()
+        MainWindow._navigate_to_passage(win, "c2", "dove off the pier into the black sea")
+        editor = me.current_chapter_editor.editor
+        lit = len(editor.extraSelections())
+        if closed:
+            sip.delete(editor)
+        later[-1]()
+        assert closed or len(editor.extraSelections()) == lit - 1

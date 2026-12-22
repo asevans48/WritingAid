@@ -177,6 +177,8 @@ def test_the_folded_character_menu_holds_the_interview_with_each_character(app, 
     ed.show()
     app.processEvents()
     try:
+        from src.ui import write_line
+        write_line.fall_back(ed.write_ribbon)     # E.3: the row as drawn when the line cannot be
         write_ribbon.show_tab(ed, "Tests", remember=False)
         row = ed.tests_row
         assert not row.folded and row.interview.isVisible()

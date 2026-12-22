@@ -335,7 +335,7 @@ def test_the_sidebar_has_no_outline_tab_and_outline_panel_is_the_planners(app, w
     ce = window.manuscript_editor.current_chapter_editor
     tabs = ce.right_panel
     assert [tabs.tabText(i) for i in range(tabs.count())] == [
-        "Planner", "Feedback", "Companion", "Chat"]
+        "Preview", "Planner", "Feedback", "Chat"]
     ce = window.manuscript_editor.current_chapter_editor
     cards = ce.planner_widget.outline_panel
     assert window.chat_widget.outline_panel is window.outline_panel

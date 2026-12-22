@@ -137,7 +137,8 @@ def _keep_typing(mw: Any, kind: str) -> None:
     project = mw.current_project
     if kind == "prose":
         w = getattr(mw, "prose_profile_widget", None)
-        if w is not None:
+        from src.ui import project_screens
+        if w is not None and project_screens.filled(mw, project_screens.PROSE):      # SP.12
             try:
                 project.prose_profile = w.get_data()
             except Exception as e:

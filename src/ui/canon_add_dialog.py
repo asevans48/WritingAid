@@ -385,12 +385,14 @@ class CanonAddDialog(QDialog):
                                      self._seed.get("description", ""))
         factory = self._llm_factory
         task_name = "character" if self.is_character else "worldbuilding"
+        project = self.project
 
         def work():
             llm = factory(task_name)
             if llm is None:
                 raise RuntimeError("no model is set up")
-            reply = llm.generate_text(prompt, cc.SYSTEM_PROMPT, max_tokens=700, temperature=0.4)
+            reply = llm.generate_text(prompt, cc.system_for(project, llm), max_tokens=700,
+                                      temperature=0.4)                       # S.20
             if (reply or "").startswith("Error generating text:"):
                 raise RuntimeError(reply.split(":", 1)[1].strip())
             if kind in ("term", "nickname"):

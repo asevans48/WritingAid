@@ -101,6 +101,8 @@ class PlotEventEditor(QDialog):
         basic_layout.addRow("Sort Order:", self.sort_order_spin)
         from src.ui import timeline_links_ui      # J.8: On the project's timeline
         timeline_links_ui._safe(timeline_links_ui.plot_row, self, basic_layout, "event")
+        from src.ui import change_points_ui       # PC.6: A point of change, In which part
+        change_points_ui._safe(change_points_ui.plot_tick, self, basic_layout)
 
         basic_group.setLayout(basic_layout)
         scroll_layout.addWidget(basic_group)
@@ -234,6 +236,8 @@ class PlotEventEditor(QDialog):
         self.stage_combo.setCurrentIndex(stage_map.get(self.event.stage, 1))
 
         # Set act combo (1-based to 0-based index)
+        if self.event.act > self.num_acts:               # S.6 (a): kept in its act unless moved
+            self.act_combo.addItem(f"Act {self.event.act} (taken out)", self.event.act)
         act_index = max(0, min(self.event.act - 1, self.act_combo.count() - 1))
         self.act_combo.setCurrentIndex(act_index)
 
@@ -294,6 +298,8 @@ class PlotEventEditor(QDialog):
             self.timeline_fields.save(self.event.id)
         from src.ui import timeline_links_ui      # J.8: connected, or added, on Save
         timeline_links_ui._safe(timeline_links_ui.commit_plot, self)
+        from src.ui import change_points_ui       # PC.6: marked, unmarked or placed on Save
+        change_points_ui._safe(change_points_ui.commit_plot_tick, self)
 
         self.accept()
 

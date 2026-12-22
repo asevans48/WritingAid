@@ -574,19 +574,19 @@ def tier_held(llm: Any, tier: str, mode: str, context: Optional[Dict[str, Any]] 
 # ── The Plot assistant (plot_manager._ask_plot_ai) ──────────────────
 
 def fit_plot(llm: Any, prompt: str, system: str, history: Sequence[Dict[str, Any]],
-             want: int = 1500) -> Tuple[str, List[Dict[str, Any]], int]:
+             want: int = 1500, chat: str = "plot") -> Tuple[str, List[Dict[str, Any]], int]:
     """(the user block, the earlier turns, the reply) for the Plot assistant,
     fitted to ``llm``: its blocks as parts, the open chapter cut last.
     ``OLD_WAY``: as before (``chat_fit.fit_history``, 1,500 tokens)."""
     from src.ai import chat_fit
     if OLD_WAY:
         _sys, history = chat_fit.fit_history(llm, prompt, system, history if isinstance(
-            history, list) else list(history or []), want, "plot")
+            history, list) else list(history or []), want, chat)
         return prompt, history, want
     pieces = split_at(prompt, PLOT)
     parts = [piece_part(f"b{i}", p, _head_of(p, PLOT)) for i, p in enumerate(pieces)]
     got = fit_request(llm, "plot", PLOT_REPLY, want, system=system, prompt=prompt,
-                      history=history, prompt_parts=parts, chat="plot")
+                      history=history, prompt_parts=parts, chat=chat)
     return got.prompt, got.history, got.max_tokens
 
 

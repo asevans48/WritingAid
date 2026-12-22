@@ -40,6 +40,7 @@ from PyQt6.QtWidgets import (
 
 from src.data import people_timeline as pt
 from src.models import project_kind as pk
+from src.ui.kind_words import kids
 
 FICTION_ONLY = ("Story Arc Engine", "Backstory")       # group titles start with these
 GROUP_TITLE = "Real person"
@@ -84,7 +85,7 @@ def apply_list(chars_widget: Any) -> None:
     """The list's heading and empty page in the project's words (and back)."""
     project = _project(chars_widget)
     w = words(project)
-    for lab in chars_widget.findChildren(QLabel):
+    for lab in kids(chars_widget, QLabel):
         if lab.property(_ORIGINAL) is None and lab.text() == "Characters":
             lab.setProperty(_ORIGINAL, "Characters")
         if lab.property(_ORIGINAL) == "Characters" and lab.text() != w["list"]:
@@ -98,7 +99,7 @@ def apply_list(chars_widget: Any) -> None:
 # ── A person's page ────────────────────────────────────────────────────
 
 def _fiction_groups(char_widget: QWidget):
-    return [g for g in char_widget.findChildren(QGroupBox)
+    return [g for g in kids(char_widget, QGroupBox)
             if any(g.title().startswith(t) for t in FICTION_ONLY)]
 
 
@@ -135,13 +136,14 @@ class PersonPart(QGroupBox):
         form.addRow("On the record:", self.record_edit)
 
         self.source_combo = QComboBox()
-        self.source_combo.setToolTip(
-            "Their source in the sources list (Revise ▸ Attributions ▸ Sources). Only the "
-            "link is kept here: how to reach them and your notes stay in the sources list, "
-            "on this computer.")
+        from src.ui import source_words                    # Z.11b: a paper's word
+        self.source_combo.setToolTip(source_words.say(
+            project, "Their source in the sources list (Revise ▸ Attributions ▸ Sources). "
+            "Only the link is kept here: how to reach them and your notes stay in the "
+            "sources list, on this computer."))
         self._fill_sources(stored["source"])
         self.source_combo.activated.connect(self._source_chosen)
-        form.addRow("Source:", self.source_combo)
+        form.addRow(source_words.say(project, "Source:"), self.source_combo)
 
         self.say_edit = None
         if spoken(project) or stored["say_as"]:
@@ -218,7 +220,7 @@ def hide_generate(char_widget: Any) -> None:
     if combo is not None:
         combo.setVisible(False)
         box = combo.parentWidget()
-        for lab in (box.findChildren(QLabel) if box is not None else []):
+        for lab in (kids(box, QLabel) if box is not None else []):
             if lab.text() == "Type:":
                 lab.setVisible(False)
 
@@ -231,7 +233,7 @@ def attach(char_widget: Any) -> Optional[PersonPart]:
     if not applies(project):
         return None
     try:
-        info = next(g for g in char_widget.findChildren(QGroupBox)
+        info = next(g for g in kids(char_widget, QGroupBox)
                     if g.title() == "Basic Information")
         layout = info.parentWidget().layout()
         part = PersonPart(char_widget, project)

@@ -1,6 +1,6 @@
 """Enhanced RAG system with semantic search and comprehensive worldbuilding support."""
 
-from typing import Callable, List, Dict, Optional, Any, Set, Tuple, TYPE_CHECKING
+from typing import Callable, Iterator, List, Dict, Optional, Any, Set, Tuple, TYPE_CHECKING
 from dataclasses import dataclass
 import contextlib
 import threading
@@ -82,10 +82,18 @@ class EnhancedRAGSystem:
         Each indexer is called independently so one failure doesn't
         prevent the rest from being indexed.
         """
+        for _ in self.rebuild_steps():
+            pass
+
+    def rebuild_steps(self) -> Iterator[None]:
+        """:meth:`rebuild_index`, stopping after each small part of it, so
+        that a project just opened can have its index built between one key
+        and the next (SP.6, ``retrieval/later.py``). Not to be searched
+        before the last step."""
         self.search_engine.clear()
         self._chapter_scope_by_id = {}
-        self._run_indexers()
-        self._build_graph()
+        yield from self._indexer_steps()
+        yield from self._graph_steps()
 
     def refresh_index(self) -> None:
         """Bring the index up to date without clearing it first (piece
@@ -121,6 +129,11 @@ class EnhancedRAGSystem:
 
     def _run_indexers(self) -> None:
         """Every indexer, each on its own (rebuild and refresh)."""
+        for _ in self._indexer_steps():
+            pass
+
+    def _indexer_steps(self) -> Iterator[None]:
+        """One step an indexer, and one a chapter of the text."""
         indexers = [
             self._index_worldbuilding_text,
             self._index_factions,
@@ -149,9 +162,10 @@ class EnhancedRAGSystem:
 
         for indexer in indexers:
             try:
-                indexer()
+                yield from indexer() or ()
             except Exception as e:
                 print(f"RAG indexer {indexer.__name__} failed: {e}")
+            yield
 
         if self.memory_manager:
             try:
@@ -162,6 +176,11 @@ class EnhancedRAGSystem:
     def _build_graph(self) -> None:
         """The knowledge graph and its co-occurrence tiers, from the
         project and the indexed items (rebuild and refresh)."""
+        for _ in self._graph_steps():
+            pass
+
+    def _graph_steps(self) -> Iterator[None]:
+        """The graph in one step, and one a passage for its tiers."""
         # Build the knowledge graph alongside the search index. Walks
         # the same Pydantic objects but extracts explicit relationships
         # (allies, controls, social_tie, etc.) so retrieved entities
@@ -170,6 +189,7 @@ class EnhancedRAGSystem:
             self.knowledge_graph.build_from_project(self.project)
         except Exception as e:
             print(f"RAG knowledge graph build failed: {e}")
+        yield
 
         # Co-occurrence scoring: walks the indexed chunks and tags
         # each edge with strong/moderate/weak based on how often its
@@ -178,7 +198,7 @@ class EnhancedRAGSystem:
         # can prioritize active relationships over dormant ones.
         try:
             docs = self.search_engine.tfidf_index.documents.values()
-            self.knowledge_graph.score_cooccurrences(docs)
+            yield from self.knowledge_graph.cooccurrence_steps(docs)
         except Exception as e:
             print(f"RAG cooccurrence scoring failed: {e}")
 
@@ -989,7 +1009,7 @@ Related Characters: {', '.join(chars) if chars else 'All'}
             out.append((scope, display, ch))
         return out
 
-    def _index_chapter_content(self):
+    def _index_chapter_content(self) -> Iterator[None]:
         """Index manuscript chapter prose so RAG can retrieve actual
         draft text — not just key points — when answering questions
         about chat / characters / worldbuilding / plot.
@@ -997,9 +1017,10 @@ Related Characters: {', '.join(chars) if chars else 'All'}
         Each chapter's prose is split into paragraph-aligned chunks
         (~600 tokens each). Source type is ``chapter_content`` so
         downstream consumers can filter or weight differently from
-        encyclopedia / planning entries if they want.
+        encyclopedia / planning entries if they want. A step a chapter.
         """
         for scope, display, ch in self._project_chapters():
+            yield
             content = getattr(ch, 'content', '') or ''
             if not content.strip():
                 continue

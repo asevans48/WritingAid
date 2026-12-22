@@ -472,6 +472,9 @@ def _find(project, row, query, room_tokens, llm, have, scope, upto, kinds, neigh
     held = _fold(have.text) if have is not None and have.text else ""
     private = privacy.terms(project)
     words = list(q.names) + list(q.terms)
+    from src.ai import world_as_of_context as wac         # PC.13: the world as of the part
+    asof = wac.lines_for(project, row.task, wac.part_of(
+        upto, have.chapter_ids if have is not None else ()), scope)
 
     picked: List[fd.Item] = []
     seen: set = set()
@@ -480,11 +483,17 @@ def _find(project, row, query, room_tokens, llm, have, scope, upto, kinds, neigh
 
     def item_of(r: Any, g: Any) -> fd.Item:
         text = (r.content or "").strip()
-        if g.item_chars:
+        extra = asof.get((r.source_type, str(r.source_id or ""))) if asof else None
+        limit = g.item_chars
+        if extra and limit:                     # PC.13: the as-of lines fit in the item's room
+            extra = wac.within(extra, limit // 2)
+            limit = max(limit - len(wac.extend("", extra)), limit // 2)
+        if limit:
             from src.ai import found_cut
-            if len(text) > g.item_chars:
-                text = around(text, words, lambda t: len(t) <= g.item_chars) or \
-                    found_cut.within_chars(text, g.item_chars)
+            if len(text) > limit:
+                text = around(text, words, lambda t: len(t) <= limit) or \
+                    found_cut.within_chars(text, limit)
+        text = wac.extend(text, extra) if extra else text
         via = ""
         if r.match_type == "graph_neighbor":
             try:

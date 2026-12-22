@@ -11,9 +11,9 @@ only once the writer makes one.
   the rows stay in the project's own order. Where a row's subproject
   belongs to a group not yet drawn, the group's heading is drawn there
   with all its members after it; an empty group is drawn at the end, so
-  it can be filled. A heading is a top-level row of its own kind
+  it can be filled. A heading is a row under the project (E.13) of its own kind
   (``GROUP``) in small capitals with the count of its members; its
-  members stay top-level rows below it (so every row action is as it
+  members stay rows beside it, below it (so every row action is as it
   was), and collapsing the heading hides them. Collapsed is remembered per
   project in the app's settings, not in the file.
 * **Made and changed from menus**, no new button: the title's right-click ▸
@@ -126,9 +126,8 @@ def arrange(tree: Any, project: Any) -> None:
     if not groups:
         return
     kind, scope_role, ms = _kind_role()
-    rows = []
-    while tree.topLevelItemCount():
-        rows.append(tree.takeTopLevelItem(0))
+    home = tree.home()                            # E.13: the project's row
+    rows = home.takeChildren()
     by_scope = {(r.data(0, scope_role) or None): r for r in rows if r.data(0, kind) == ms}
     shut = set(collapsed(project))
     drawn: set = set()
@@ -163,7 +162,7 @@ def arrange(tree: Any, project: Any) -> None:
         if g["id"] not in drawn:
             draw(g)
     for r in out:
-        tree.addTopLevelItem(r)
+        home.addChild(r)
     for r in out:                                 # Qt forgets expansion when items move
         if r.data(0, kind) == GROUP:
             r.setExpanded(r.data(0, GROUP_ID) not in shut)
@@ -182,7 +181,7 @@ def arrange(tree: Any, project: Any) -> None:
 def _hide_folded(tree: Any) -> None:
     """A member row is hidden while its group's heading is folded."""
     kind = _kind_role()[0]
-    items = [tree.topLevelItem(i) for i in range(tree.topLevelItemCount())]
+    items = tree.rows()
     open_ = {it.data(0, GROUP_ID): it.isExpanded() for it in items if it.data(0, kind) == GROUP}
     for it in items:
         gid = it.data(0, MEMBER_OF)
@@ -409,8 +408,8 @@ def drop(tree: Any, event: Any) -> bool:
             return True                           # rows do not reorder: nothing moves
         gid = item.data(0, GROUP_ID)
         scope = dragged[0].data(0, scope_role) or None
-        from PyQt6.QtCore import QTimer
-        QTimer.singleShot(0, lambda: move_to(tree, scope, gid))
+        from src.ui.soon import soon
+        soon(lambda: move_to(tree, scope, gid), tree)
         return True
     except Exception as e:                        # never escape a Qt event
         print(f"[subproject groups] drop: {e}")

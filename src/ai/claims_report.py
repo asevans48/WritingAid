@@ -33,6 +33,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from src.ai import analysis_words
 from src.ai.analysis_reports import AnalysisKind, link_quotes
 from src.ai.chapter_analysis_agent import (
     _ANALYZER_REGISTRY, _BaseAnalyzer, ReportSection, is_local_llm,
@@ -46,8 +47,7 @@ NOT_TRUE = ("The app never says whether a claim is true. It says whether a sourc
             "attached.")
 MAX_SENTENCES, MAX_SENTENCES_LOCAL = 40, 20
 
-SYSTEM = ("You are a fact-checker for a newspaper. You say which sentences state a "
-          "specific fact that needs a source. You do not judge whether it is true.")
+SYSTEM = analysis_words.SYSTEMS["claims"]        # S.11: in the prompt bank
 
 
 def applies(project: Any) -> bool:
@@ -172,12 +172,13 @@ MODEL_SCORE_LINE = (f"On marked passages {MODEL_SCORE[0]} of its {MODEL_SCORE[1]
 def ask_model(llm: Any, sentences: Sequence[str], compact: bool = False) -> Dict[str, Any]:
     limit = MAX_SENTENCES_LOCAL if compact else MAX_SENTENCES
     prompt = model_prompt(sentences, compact)
-    reply = llm.generate_text(prompt, SYSTEM, max_tokens=400, temperature=0.1)
+    system = analysis_words.system("claims", llm)
+    reply = llm.generate_text(prompt, system, max_tokens=400, temperature=0.1)
     reply = reply if isinstance(reply, str) else str(reply or "")
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())
     out = parse_model(reply, min(len(sentences), limit))
-    out.update(prompt=prompt, system=SYSTEM, reply=reply)
+    out.update(prompt=prompt, system=system, reply=reply)
     return out
 
 

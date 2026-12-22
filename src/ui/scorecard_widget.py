@@ -21,7 +21,7 @@ from __future__ import annotations
 import textwrap
 from typing import Any, Dict, List, Optional, Set
 
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QColor, QFont
 from PyQt6.QtWidgets import (
     QAbstractItemView, QComboBox, QHBoxLayout, QHeaderView, QLabel, QProgressBar, QSizePolicy,
@@ -30,6 +30,8 @@ from PyQt6.QtWidgets import (
 
 from src.models.project_kind import say as _say_kind
 from src.ui import revise_look  # N.8: Revise in Nocturne
+from src.ui import scorecard_visit
+from src.ui.soon import soon
 from src.ui.kind_words import app_text  # F.15: long labels in the kind's words
 from src.ui.ui_kit import (
     PALETTE, STAGE_COLOURS, CollapsibleSection, FlowLayout, empty_state, plain, primary_button,
@@ -81,6 +83,11 @@ class ScorecardWidget(QWidget):
         self._selected: Optional[str] = None       # chapter id whose issues are shown
         self._selected_checks: Optional[List[str]] = None   # None: every check
         self._column_checks: List[List[str]] = []  # check names under each column
+        self._drawn = None                         # what the grid was drawn from (SP.7)
+        self._marked = None                        # the row marked as chosen; None: none is yet
+        self._row_heights: List[int] = []          # each row's as the grid was drawn (SP.7)
+        self._fitting_kept = False                 # they are used: the grid was not drawn again
+        self._measured: Optional[Dict[int, List[int]]] = None   # column width → row heights, while filling (SP.10)
         self._followed: Optional[str] = None       # the chapter last followed from Write
         self.llm_factory = None                    # () → the analysis model, or None (2.3)
         self.model_size = None                     # () → (prompt size, where), unbuilt (L.3)
@@ -88,6 +95,7 @@ class ScorecardWidget(QWidget):
         self.llm_maker = None                      # () → a builder of the model, made on the GUI thread (8.1b)
         self.jobs = None                           # the app's job runner (8.1b; job_queue), or None
         self._model_run = False
+        self._visit_asked = False                  # a check is wanted for this visit (scorecard_visit)
         from PyQt6.QtCore import QTimer
         self._bg_timer = QTimer(self)              # judge changed chapters while writing (2.3)
         self._bg_timer.setInterval(5 * 60 * 1000)
@@ -213,12 +221,13 @@ class ScorecardWidget(QWidget):
         # Each click is handled once Qt has finished with it: opening a
         # chapter or redrawing the table inside the table's own mouse
         # handling can crash the app (a crash seen on double-click).
-        later = lambda fn: (lambda *a: QTimer.singleShot(0, lambda: fn(*a)))
+        from src.ui.kept import kept
+        later = lambda fn: (lambda *a: soon(lambda: fn(*a), self))
         self.table.cellDoubleClicked.connect(later(self._fix_cell))       # to the fix (2.2)
-        self.table.verticalHeader().sectionDoubleClicked.connect(later(self._choose_row))
+        self.table.verticalHeader().sectionDoubleClicked.connect(kept(self, later(self._choose_row)))
         self.table.cellClicked.connect(later(self._on_cell))
         self.table.verticalHeader().sectionClicked.connect(
-            later(lambda row: self._select_row(row, None)))
+            kept(self, later(lambda row: self._select_row(row, None))))
         self.table.setToolTip("Click a chapter to see what the checks found, or a cell for "
                               "one check. Double-click a cell to fix it in the chapter; "
                               "double-click a chapter's name for its detailed critique.")
@@ -283,7 +292,7 @@ class ScorecardWidget(QWidget):
         if project is None:
             self._show_empty("Open a project to see its path to publish.")
         elif self.isVisible():
-            self.refresh()
+            scorecard_visit.ask(self)              # one check for the visit (SP.10, 5)
         else:
             self._render(self._reports.get(self._scope_key()))
 
@@ -312,7 +321,7 @@ class ScorecardWidget(QWidget):
         if self.project is not None:
             self._follow_writing()
         if self.project is not None and self._task is None:
-            self.refresh()
+            scorecard_visit.ask(self)
 
     def _follow_writing(self) -> None:
         """Start on the manuscript and chapter open in Write, when that
@@ -596,6 +605,7 @@ class ScorecardWidget(QWidget):
     def refresh(self, force: bool = False, judge: bool = False, quiet: bool = False) -> None:
         """Check the chosen manuscript in the background (cached chapters
         are not checked again). ``judge``: with the model (2.3)."""
+        self._visit_asked = False                  # this is the check that was asked for
         if self.project is None:
             return
         if not judge and self.jobs is not None and self.jobs.is_running(self.scope()):
@@ -604,7 +614,9 @@ class ScorecardWidget(QWidget):
             # over a chapter the job has just judged.
             self.show_job()
             return
+        stopped = None
         if self._task is not None:
+            stopped = None if self._model_run else self._task
             self._task.stop()
         from src.ui.background import run_background
         project, scope = self.project, self.scope()
@@ -633,6 +645,7 @@ class ScorecardWidget(QWidget):
 
         def work(task):
             from src.ai import readiness as rd
+            scorecard_visit.after(stopped)         # what it finished is stored, and found
             scanner = rd.Scanner(project, base)
             llm = None
             if factory is not None:
@@ -725,6 +738,7 @@ class ScorecardWidget(QWidget):
 
     def _show_empty(self, text: str) -> None:
         self.report = None
+        self._drawn, self._marked = None, None                          # SP.7
         self.table.clear()
         self.table.setRowCount(0)
         self.table.setColumnCount(0)
@@ -898,7 +912,6 @@ class ScorecardWidget(QWidget):
 
     def _fill_grid(self, report) -> None:
         from src.ai import readiness as rd
-        from src.ui import chapter_stage_ui
         g = rd.grid(report)
         groups = g.stages()
         self.ribbon.setText(self._ribbon_html([s for s, _ in groups]))
@@ -914,51 +927,92 @@ class ScorecardWidget(QWidget):
         from src.ui import check_outcomes_ui
         self.issues.toned = check_outcomes_ui.toned_lines(self.project)       # 4.3
         toned = set(self.issues.toned)
+        # SP.7: the words and colours of every heading and row, then the grid
+        # itself only when one of them or a cell's own figures changed.
+        from src.ui import scorecard_stamp
+        say = scorecard_stamp.sayer(_say)
+        heads = [self._head(col, report, toned, say) for col in columns]
+        sides = [self._side(ch, say) for ch, _cells in g.rows]
+        self._rows = [ch for ch, _cells in g.rows]
+        stamp = scorecard_stamp.of(self, g, columns, heads, sides, toned, say)
+        again = stamp is None or stamp != self._drawn
+        if again:
+            self._drawn = None                                          # until it is all there
+            self._draw_grid(g, columns, heads, sides, toned)
+            self._drawn = stamp
+            self._mark_row(self._row_of(self._selected))                 # kept when a stage folds
+        from src.ui import series_columns; series_columns.add_columns(self)    # F.13
+        revise_look.share(self, g)                                              # N.8
+        self._fit_columns()
+        room = self.table.viewport().width()
+        self._fitting_kept, self._measured = not again, {}
+        try:
+            self._fit_height()                          # a resize it makes comes back to it
+        finally:
+            self._fitting_kept, self._measured = False, None
+        if again:
+            self._row_heights = [self.table.rowHeight(r) for r in range(self.table.rowCount())]
+        elif self.table.viewport().width() != room:     # a scroll bar was in the way until now
+            self._fit_columns()
+
+    def _head(self, col, report, toned, say) -> tuple:
+        """A column's heading: its words, (stage, label) for ``_fit_columns``,
+        its tooltip and its colour."""
+        from src.ai import readiness as rd
+        from src.ui import check_outcomes_ui
+        if col[0] == "check":
+            spec = col[1]
+            from src.data.runtime import header_unit      # F.15: "Episode length (min)"
+            shown = say(spec.label) + header_unit(self.project, spec.name)
+            group = rd.STAGE_LABELS.get(spec.stage, spec.stage)
+            tip = [spec.description]
+            if spec.threshold is not None:
+                tip.append(spec.threshold.describe())
+            if spec.name in report.left_out:
+                tip.append(f"Not in the figure: {report.left_out[spec.name]}.")
+            tip.append(check_outcomes_ui.header_tip(self.project, spec.name))   # 4.3
+            return (f"{group}\n{shown}", (group, shown), "\n\n".join(t for t in tip if t),
+                    PALETTE["ink_faint"] if spec.name in toned
+                    else STAGE_COLOURS.get(spec.stage, PALETTE["ink"]))
+        stage, specs = col[1], col[2]
+        return (f"{rd.STAGE_LABELS.get(stage, stage)} ▸\n"
+                f"{len(specs)} check{'s' if len(specs) != 1 else ''}", None,
+                "Click the stage in the ribbon above to see each check.",
+                STAGE_COLOURS.get(stage, PALETTE["ink"]))
+
+    @staticmethod
+    def _side(ch, say) -> tuple:
+        """A row's name with its stage (3.1), its tooltip, and whether it is
+        the whole manuscript's."""
+        from src.ai import readiness as rd
+        from src.ui import chapter_stage_ui
+        name = f"{ch.number}. {ch.title}" if ch.number else ch.title
+        whole = ch.chapter_id == rd.BOOK_ROW
+        if whole:                                # "Whole manuscript" is the app's name (F.1)
+            name = say(name)
+            tip = say(f"Checks of the whole manuscript ({ch.words:,} words). "
+                      "Click to see what they found, chapter by chapter.")
+        else:
+            tip = (f"{name}\n{ch.words:,} words"
+                   + say((" · the opening chapter" if ch.is_opening else "")
+                         + "\nDouble-click for this chapter's detailed critique."))
+        return chapter_stage_ui.row_name(name, ch), tip, whole
+
+    def _draw_grid(self, g, columns, heads, sides, toned) -> None:
+        from src.ui import check_outcomes_ui
+        self._marked = None                                             # no name is marked yet
         self.table.clear()
         self.table.setColumnCount(len(columns))
         self.table.setRowCount(len(g.rows))
-        for c, col in enumerate(columns):
-            if col[0] == "check":
-                spec = col[1]
-                from src.data.runtime import header_unit  # F.15: "Episode length (min)"
-                shown = _say(spec.label) + header_unit(self.project, spec.name)
-                item = QTableWidgetItem(f"{rd.STAGE_LABELS.get(spec.stage, spec.stage)}\n{shown}")
-                item.setData(Qt.ItemDataRole.UserRole,
-                             (rd.STAGE_LABELS.get(spec.stage, spec.stage), shown))
-                tip = [spec.description]
-                if spec.threshold is not None:
-                    tip.append(spec.threshold.describe())
-                if spec.name in report.left_out:
-                    tip.append(f"Not in the figure: {report.left_out[spec.name]}.")
-                tip.append(check_outcomes_ui.header_tip(self.project, spec.name))   # 4.3
-                item.setToolTip("\n\n".join(t for t in tip if t))
-                stage = spec.stage
-            else:
-                stage, specs = col[1], col[2]
-                item = QTableWidgetItem(f"{rd.STAGE_LABELS.get(stage, stage)} ▸\n"
-                                        f"{len(specs)} check{'s' if len(specs) != 1 else ''}")
-                item.setToolTip("Click the stage in the ribbon above to see each check.")
-            item.setForeground(QColor(PALETTE["ink_faint"] if col[0] == "check"
-                                      and col[1].name in toned
-                                      else STAGE_COLOURS.get(stage, PALETTE["ink"])))
+        for c, (words, data, tip, colour) in enumerate(heads):
+            item = QTableWidgetItem(words)
+            if data is not None:
+                item.setData(Qt.ItemDataRole.UserRole, data)
+            item.setToolTip(tip)
+            item.setForeground(QColor(colour))
             self.table.setHorizontalHeaderItem(c, item)
-        self._rows = [ch for ch, _cells in g.rows]
-        for r, (ch, cells) in enumerate(g.rows):
-            name = f"{ch.number}. {ch.title}" if ch.number else ch.title
-            if ch.chapter_id == rd.BOOK_ROW:     # "Whole manuscript" is the app's name (F.1)
-                name = _say(name)
-            head = QTableWidgetItem(chapter_stage_ui.row_name(name, ch))   # with its stage (3.1)
-            if ch.chapter_id == rd.BOOK_ROW:
-                font = head.font()
-                font.setItalic(True)
-                head.setFont(font)
-                head.setToolTip(_say(f"Checks of the whole manuscript ({ch.words:,} words). "
-                                     "Click to see what they found, chapter by chapter."))
-            else:
-                head.setToolTip(f"{name}\n{ch.words:,} words"
-                                + _say((" · the opening chapter" if ch.is_opening else "")
-                                       + "\nDouble-click for this chapter's detailed critique."))
-            self.table.setVerticalHeaderItem(r, head)
+        self._name_rows(sides)
+        for r, (_ch, cells) in enumerate(g.rows):
             by_name = {spec.name: res for spec, res in zip(g.columns, cells)}
             for c, col in enumerate(columns):
                 if col[0] == "check":
@@ -969,10 +1023,25 @@ class ScorecardWidget(QWidget):
                 else:
                     item = self._stage_cell(col[1], [(s, by_name.get(s.name)) for s in col[2]])
                 self.table.setItem(r, c, item)
-        from src.ui import series_columns; series_columns.add_columns(self)    # F.13
-        revise_look.share(self, g)                                              # N.8
-        self._fit_columns()
-        self._fit_height()
+
+    def _name_rows(self, sides) -> None:
+        """Every row's name, told to the table once: it measures all the rows
+        again each time it is told of one (SP.10)."""
+        model = self.table.model()
+        blocked = model.blockSignals(True)
+        try:
+            for r, (words, tip, whole) in enumerate(sides):
+                head = QTableWidgetItem(words)
+                if whole:
+                    font = head.font()
+                    font.setItalic(True)
+                    head.setFont(font)
+                head.setToolTip(tip)
+                self.table.setVerticalHeaderItem(r, head)
+        finally:
+            model.blockSignals(blocked)
+        if sides:
+            model.headerDataChanged.emit(Qt.Orientation.Vertical, 0, len(sides) - 1)
 
     def _fit_columns(self) -> None:
         """All columns the same width: at least wide enough for each check's
@@ -1025,14 +1094,13 @@ class ScorecardWidget(QWidget):
             item = QTableWidgetItem(reader_eye.marks(*reader_eye.counts(result)))
             item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             item.setForeground(QColor(PALETTE["ink_soft"]))
-            item.setToolTip(_say(f"{spec.label}: ▲ hooked · ▼ may stop. Information, not "
-                                 f"counted.\n{result.message}".strip()))
+            item.setToolTip(_say(_info_tip(spec, result)))
             return item
         if result.status == Status.INFO:            # information: its figure, no colour
             item = QTableWidgetItem(f"{result.measure:,.0f}" if result.measure is not None else "·")
             item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             item.setForeground(QColor(PALETTE["ink_soft"]))
-            item.setToolTip(_say(f"{spec.label}: information, not counted.\n{result.message}".strip()))
+            item.setToolTip(_say(_info_tip(spec, result)))
             return item
         text = "?" if result.status == Status.COULD_NOT_CHECK else str(result.count)
         if result.status == Status.NEEDS_MODEL and not result.found:
@@ -1091,14 +1159,28 @@ class ScorecardWidget(QWidget):
         and never more than about a third of the window, so the rest of the
         Critique stays in reach; then it scrolls with the chapter names and
         check names in view. Measured from the rows, so it grows with text
-        scaling."""
+        scaling. A grid that was not drawn again is fitted with the heights
+        its rows were drawn with, so that it stays as tall: they are a little
+        less once the names are marked (SP.7). While the grid is being filled
+        this comes back to itself three or four times, each time the table is
+        made another size; the rows are measured again only for another
+        column width (SP.10)."""
         t = self.table
-        t.resizeRowsToContents()
-        row_h = max(t.rowHeight(0) if t.rowCount() else 0, t.fontMetrics().height() + 6)
+        width = t.columnWidth(0)
+        if self._fitting_kept:
+            heights = self._row_heights
+        elif self._measured is not None and width in self._measured:
+            heights = self._measured[width]
+        else:
+            t.resizeRowsToContents()
+            heights = [t.rowHeight(r) for r in range(t.rowCount())]
+            if self._measured is not None:
+                self._measured = {width: heights}
+        row_h = max(heights[0] if heights else 0, t.fontMetrics().height() + 6)
         window = self.window().height() if self.window() is not None else 900
         fit = max(3, int(window * 0.34) // row_h - 2)
         shown = min(t.rowCount(), 12, fit)
-        rows = sum(t.rowHeight(r) for r in range(shown)) or t.fontMetrics().height() + 10
+        rows = sum(heights[:shown]) or t.fontMetrics().height() + 10
         header = max(t.horizontalHeader().sizeHint().height(), t.horizontalHeader().minimumHeight())
         wide = t.horizontalHeader().length() > t.viewport().width()
         bar = t.horizontalScrollBar().sizeHint().height() if wide else 0
@@ -1340,16 +1422,39 @@ class ScorecardWidget(QWidget):
                                        "will be read again by the next check with the model."))
 
     def _mark_row(self, row: int) -> None:
-        """The chosen chapter's name in bold on a tint; the others plain."""
-        for r in range(self.table.rowCount()):
-            head = self.table.verticalHeaderItem(r)
-            if head is None:
-                continue
-            font = head.font()
-            font.setBold(r == row)
-            head.setFont(font)
-            head.setBackground(QColor(PALETTE["primary_tint"]) if r == row else QColor(0, 0, 0, 0))
-            head.setForeground(QColor(PALETTE["primary_ink"] if r == row else PALETTE["ink"]))
+        """The chosen chapter's name in bold on a tint; the others plain.
+        Only the two that change are touched, or all of them once after the
+        grid is drawn, told to the table together: it measures every row for
+        each (SP.7)."""
+        t = self.table
+        if row == self._marked:
+            return
+        if self._marked is None:
+            model = t.model()
+            blocked = model.blockSignals(True)
+            try:
+                for r in range(t.rowCount()):
+                    head = t.verticalHeaderItem(r)
+                    if head is not None:
+                        self._mark(head, r == row)
+            finally:
+                model.blockSignals(blocked)
+            if t.rowCount():
+                model.headerDataChanged.emit(Qt.Orientation.Vertical, 0, t.rowCount() - 1)
+        else:
+            for r in (self._marked, row):
+                head = t.verticalHeaderItem(r) if r >= 0 else None
+                if head is not None:
+                    self._mark(head, r == row)
+        self._marked = row
+
+    @staticmethod
+    def _mark(head, chosen: bool) -> None:
+        font = head.font()
+        font.setBold(chosen)
+        head.setFont(font)
+        head.setBackground(QColor(PALETTE["primary_tint"]) if chosen else QColor(0, 0, 0, 0))
+        head.setForeground(QColor(PALETTE["primary_ink"] if chosen else PALETTE["ink"]))
 
     def selected_row(self) -> int:
         return self._row_of(self._selected)
@@ -1380,6 +1485,14 @@ class ScorecardWidget(QWidget):
         ch = self._row_report(row)
         if ch is not None and ch.chapter_id != BOOK_ROW:
             self.chapter_chosen.emit(ch.scope, ch.chapter_id)
+
+
+def _info_tip(spec, result) -> str:
+    """The tooltip of a cell that is information only, before the kind's words."""
+    if getattr(spec, "display", "") == "marks":                         # P.7
+        return (f"{spec.label}: ▲ hooked · ▼ may stop. Information, not "
+                f"counted.\n{result.message}".strip())
+    return f"{spec.label}: information, not counted.\n{result.message}".strip()
 
 
 def _wrap_to(text: str, fm, width: int) -> List[str]:

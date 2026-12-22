@@ -300,21 +300,24 @@ def test_use_for_character_saves_only_the_character_setting(tmp_path, monkeypatc
 
 # ── The tab ────────────────────────────────────────────────────────────
 
-def test_write_has_five_tabs_and_the_tests_row(app, tmp_path):
+def test_write_has_five_pages_and_the_tests_menu(app, tmp_path):
     from src.ui import write_ribbon
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:
         assert write_ribbon.TABS == ("Home", "Review", "Insert", "Draft", "Tests")
         assert ed.write_ribbon.bar.count() == 5
-        write_ribbon.show_tab(ed, "Tests", remember=False)
+        line = ed.write_ribbon.line               # E.3: a menu, read from the page
+        line.fill("Tests")
+        shown = [a.text() for a in line.menus["Tests"].actions()]
         app.processEvents()
         row = ed.tests_row
         texts = [w.text() for w in (row.emotion, row.personality, row.voice, row.interview,
                                     row.change)]
         assert texts == ["🎭 Emotion", "🧠 Personality", "🗣 Voice ▾", "🎤 Interview ▾",
                          "⇄ Change…"]
-        assert all(w.isVisible() for w in (row.emotion, row.personality, row.voice, row.change))
+        assert [t.replace(" ▾", "") for t in texts] == [shown[i] for i in (0, 1, 2, 5, 7)]
+        assert shown[3:5] == ["🎬 Scene", "👁 Reader"] and shown[6] == "Model: none"
         # C.2 built the interview: the button is no longer greyed.
         assert row.interview.isEnabled() and "Built in C.2" not in row.interview.toolTip()
         assert row.model.text() == "Model: none"
@@ -619,15 +622,18 @@ def test_lines_out_of_voice_and_personality_with_a_model(app, tmp_path, monkeypa
 
 
 def test_a_true_story_hides_the_character_tests_and_says_why(app, tmp_path):
-    from src.ui import write_ribbon, tests_tab
+    from src.ui import tests_tab
     p = _project(tmp_path, kind="journalism")
     ed = _editor(app, p)
     try:
-        write_ribbon.show_tab(ed, "Tests", remember=False)
+        line = ed.write_ribbon.line               # E.3: a menu, read from the page
+        line.fill("Tests")
+        shown = [a.text() for a in line.menus["Tests"].actions()]
         app.processEvents()
         row = ed.tests_row
         assert not row.emotion.isVisible() and not row.voice.isVisible()
-        assert row.hidden_why.isVisible() and "true story" in row.hidden_why.text()
+        assert not any(x in " ".join(shown) for x in ("Emotion", "Personality", "Voice", "Interview"))
+        assert row.hidden_why.text() in shown and "true story" in row.hidden_why.text()
         assert tests_tab.run(ed, ct.EMOTION) is None
         assert "true story" in ed.companion.panel.tests_label.text()
     finally:
@@ -640,6 +646,8 @@ def test_the_tab_fits_at_1024_by_600_and_at_150_percent(app, tmp_path):
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:
+        from src.ui import write_line
+        write_line.fall_back(ed.write_ribbon)     # E.3: the row as drawn when the line cannot be
         write_ribbon.show_tab(ed, "Tests", remember=False)
         full = {w: w.text() for w in (ed.tests_row.emotion, ed.tests_row.personality,
                                       ed.tests_row.voice, ed.tests_row.interview,

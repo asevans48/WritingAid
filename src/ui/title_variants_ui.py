@@ -39,6 +39,7 @@ from src.ai import media_package as mp
 from src.data import fit_length
 from src.data import submission_store as store
 from src.data import title_variants as tv
+from src.ui import article_drafts_ui
 from src.ui.ui_kit import PALETTE
 
 TOOL = "Fit to length"
@@ -195,6 +196,9 @@ class VariantsPart(QWidget):
                 if line:
                     facts.append(line)
             row = head + "<br>" + _soft(_esc(" · ".join(facts)))
+            extra = article_drafts_ui.row_extra(self, doc, var, p.text)     # Z.8
+            if extra:
+                row += "<br>" + _soft(extra)
             got = answers.get(var)
             if got:
                 row += "<br>" + self._model_line(i, var, got, model)
@@ -211,6 +215,9 @@ class VariantsPart(QWidget):
             elif spv.ai_available():
                 tail.append(f"<a href='ask'>Ask the model whether the {_esc(what)} delivers "
                             f"each</a>")
+        suggest = article_drafts_ui.tail(self, doc) if p.text.strip() else ""    # Z.8
+        if suggest:
+            tail.append(suggest if "href" in suggest else _faint(suggest))
         if tail:
             rows.append(" · ".join(tail))
         return "<br><br>".join(rows[:1]) + "<br>" + "<br><br>".join(rows[1:])
@@ -285,6 +292,8 @@ class VariantsPart(QWidget):
                 self.another()
             elif kind == "ask":
                 self.ask_model()
+            elif kind == "suggest":                                         # Z.8
+                article_drafts_ui.suggest(self)
             elif kind == "score":
                 i, said = arg.split(":")
                 self.score(int(i), said)
@@ -303,6 +312,9 @@ class VariantsPart(QWidget):
             return False
         v._timer.stop()
         text = v.editor.toPlainText()
+        vs = tv.variants(v.kind, text)
+        if 0 <= index < len(vs):
+            article_drafts_ui.used(self, vs[index])                         # Z.8
         ok = store.set_use(v.project, v.scope, v.kind, tv.use_value(v.kind, text, index),
                            text=text if text != store.text(v.project, v.scope, v.kind) else None)
         self.refresh()

@@ -246,6 +246,9 @@ def test_notes_and_readers_eye_show_no_empty_box_and_no_greyed_buttons(app):
     panel.show()
     try:
         app.processEvents()
+        assert not panel.notes_status.isVisible()                        # E.4b: shut while empty
+        panel.set_all_open(True)
+        app.processEvents()
         assert panel.notes_status.isVisible() and not panel.notes_list.isVisible()
         for b in (panel.go_btn, panel.fix_note_btn, panel.ask_btn, panel.dismiss_btn,
                   panel.act_btn):
@@ -367,6 +370,7 @@ def test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons(
         from src.ai.companion import Note
         panel.set_notes([Note("pov", "A slip", 0, "w")])
         panel.notes_list.setCurrentRow(0)
+        panel.sections["reader"].set_open(True)                         # E.4b: empty, so shut
         assert h.count_widget(panel)["buttons"] == 15                   # with a note, as before
         assert panel.views.current() == 0                               # counting put it back
     finally:
@@ -428,7 +432,7 @@ def test_cards_fit_a_narrow_panel_actions_under_their_row(app, tmp_path, monkeyp
         panel = ed.companion.panel
         narrowed = []
         for width in (300, 900):
-            panel.setFixedWidth(width)
+            ed.right_panel.setFixedWidth(width)           # E.4: the panel scrolls as one tab
             for _ in range(6):
                 app.processEvents()
             card = _cards(panel)[0]

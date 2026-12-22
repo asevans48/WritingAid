@@ -1,33 +1,32 @@
-"""The chapters list beside every screen (piece N.5).
+"""The list beside every screen (pieces N.5 and E.2).
 
-The writer's answer to question e (30 Nov 2026): the chapters list sits at
-the left of Story, Revise, Publish and Studio as it does on Write, when
-the window is 1280 px wide or more. In Nocturne only: Light is today's app.
+N.5 (the writer's answer to question e, 30 Nov 2026) put the chapters list
+beside the other screens in Nocturne, in a window 1280 px wide or more. E.2
+(15 Dec, "one list, one page, one panel") has it there always: in both
+themes, at every width, beside Write too.
 
-**One list, moved** (as D.20 moves the side panel, ``panel_away``). The
-list is Write's own ``left_panel`` (the head card, Prev / Next, the tree,
-the add and move buttons, the goal's bar). Away from Write it is moved,
-whole, into the box at the main window's left edge, and back into Write's
-splitter when Write shows, at the width it had. Nothing is built twice.
+**One list, moved once.** The list is Write's own ``left_panel`` (the
+project's card with ‹ List, Prev / Next, the tree, the add and move buttons,
+the goal's foot). ``install`` moves it, whole, into the box at the main
+window's left edge, and there it stays, at the width the writer gave it.
+Nothing is built twice. Closed, it leaves a strip (``list_strip``); where
+there is no room for it, a screen and the side panel, ``list_room`` says
+which gives way.
 
-* Choosing a chapter in it away from Write makes it the open chapter, as
-  it always did (the side panel follows, as Change ▾ makes it).
-* Double-clicking a chapter there goes to Write on it.
-* Below 1280 px wide, with Write in its own window, or when the writer
-  hid the list in Write (‹ Chapters), it stays in Write.
+* Choosing a chapter in it away from Write opens it, on Write (E.2b: the
+  list is the way to every screen, and a part is Write on it). The side
+  panel's Change ▾ opens another part and stays on the screen in front.
+* With Write in its own window the list stays in the main window.
+* A ``ManuscriptEditor`` with no main window (tests, the harness) keeps the
+  list in its own splitter.
 """
 
 from __future__ import annotations
 
-from typing import Any, List, Optional
+from typing import Any, Optional
 
 from PyQt6.QtCore import QEvent, QObject
 from PyQt6.QtWidgets import QVBoxLayout, QWidget
-
-from src.ui import theme
-from src.ui.styles import T
-
-WIDE_ENOUGH = 1280
 
 
 def _deleted(obj: Any) -> bool:
@@ -39,7 +38,7 @@ def _deleted(obj: Any) -> bool:
 
 
 class Box(QWidget):
-    """The left edge's box that holds the list away from Write."""
+    """The left edge's box that holds the list."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -51,7 +50,7 @@ class Box(QWidget):
 
 
 class _Watch(QObject):
-    """Places the list again when the main window changes width."""
+    """Sees to the room again when the main window changes width."""
 
     def __init__(self, main_window: Any):
         super().__init__(main_window)
@@ -64,22 +63,32 @@ class _Watch(QObject):
 
 
 def install(main_window: Any) -> Optional[Box]:
-    """The side panel's call line (``chat_side.install``): Nocturne only."""
-    if not theme.is_nocturne():
-        return None
+    """The side panel's call line (``chat_side.install``)."""
     try:
+        from src.ui import list_strip
+        me = getattr(main_window, "manuscript_editor", None)
         splitter = main_window.main_splitter
-        box = Box()
-        splitter.insertWidget(0, box)
-        for i, stretch in enumerate((0, 3, 1)):
+        strip, box = list_strip.Strip(me), Box()
+        splitter.insertWidget(0, strip)
+        splitter.insertWidget(1, box)
+        for i, stretch in enumerate((0, 0, 3, 1)):
             if i < splitter.count():
                 splitter.setStretchFactor(i, stretch)
+        for i in (0, 1):                         # dragged to nothing, it would have no way back
+            splitter.setCollapsible(i, False)
         main_window.chapters_away = box
+        from src.ui import list_room
+        splitter.splitterMoved.connect(lambda *_: list_room.dragged(main_window))
+        if me is not None:
+            me.list_strip = strip
         main_window._chapters_watch = _Watch(main_window)
         main_window.installEventFilter(main_window._chapters_watch)
-        tree = getattr(getattr(main_window, "manuscript_editor", None), "manuscript_tree", None)
+        tree = getattr(me, "manuscript_tree", None)
         if tree is not None:
-            tree.itemDoubleClicked.connect(lambda *_: _to_write(main_window))
+            tree.itemDoubleClicked.connect(lambda item, _c: _is_screen(item) or _to_write(main_window))
+        place(main_window)
+        if me is not None and not list_strip.wanted_open():
+            list_strip.set_open(me, False)       # closed when the app was last used
         return box
     except Exception as e:
         print(f"[chapters away] not installed: {e}")
@@ -106,67 +115,53 @@ def _current(main_window: Any) -> Any:
 
 
 def wanted_away(main_window: Any) -> bool:
-    """Whether the list belongs beside the screen now."""
+    """Whether the list belongs in the main window's box: whenever there is
+    a list (E.2; N.5 asked for Nocturne and 1280 px)."""
     me = getattr(main_window, "manuscript_editor", None)
-    panel = getattr(me, "left_panel", None)
-    if me is None or _deleted(panel) or not theme.is_nocturne():
-        return False
-    return (main_window.width() >= WIDE_ENOUGH and _current(main_window) is not me
-            and not _write_out(main_window))
+    return me is not None and not _deleted(getattr(me, "left_panel", None))
 
 
 def place(main_window: Any) -> None:
-    """Put Write's chapters list where it belongs: beside the screen, or in
-    Write. Called whenever the side panel is placed, and on a resize."""
+    """Put the list in the main window's box (once), and see that there is
+    room. Called whenever the side panel is placed, and on a resize."""
     box = getattr(main_window, "chapters_away", None)
-    me = getattr(main_window, "manuscript_editor", None)
-    if box is None or _deleted(box) or me is None:
+    if box is None or _deleted(box) or not wanted_away(main_window):
         return
-    panel = getattr(me, "left_panel", None)
-    splitter = getattr(me, "_write_splitter", None)
-    if _deleted(panel) or _deleted(splitter):
-        return
-    try:
-        away = wanted_away(main_window)
-        here = panel.parentWidget() is box
-        if away and not here:
-            if not panel.isVisibleTo(me):          # the writer hid it (‹ Chapters): it stays
-                box.setVisible(False)
-                return
-            me._chapters_sizes = splitter.sizes()
+    me = main_window.manuscript_editor
+    panel = me.left_panel
+    from src.ui import list_room, list_strip
+    if panel.parentWidget() is not box:
+        shown = not panel.isHidden()
+        try:
             box.layout().addWidget(panel)
-            panel.setVisible(True)
             box.setMinimumWidth(panel.minimumSizeHint().width())
             box.setMaximumWidth(panel.maximumWidth())
-            box.setVisible(True)
-        elif not away and here:
-            splitter.insertWidget(0, panel)
-            sizes: List[int] = getattr(me, "_chapters_sizes", []) or []
-            if len(sizes) == splitter.count():
-                splitter.setSizes(sizes)
-            box.setVisible(False)
-        elif not away:
-            box.setVisible(False)
-    except Exception as e:                       # never lose the list: put it back
-        print(f"[chapters away] {e}")
-        try:
-            if panel.parentWidget() is box:
+        except Exception as e:                   # never lose the list: put it back
+            print(f"[chapters away] {e}")
+            splitter = getattr(me, "_write_splitter", None)
+            if not _deleted(splitter) and panel.parentWidget() is box:
                 splitter.insertWidget(0, panel)
-            box.setVisible(False)
-        except Exception:
-            pass
+        panel.setVisible(shown)
+        list_strip.sync(me)
+    list_room.settle(main_window)
+
+
+def _is_screen(item: Any) -> bool:
+    from src.ui import manuscript_tree, project_root, screen_rows
+    return item.data(0, manuscript_tree.KIND) in (screen_rows.SCREEN, project_root.PROJECT)
 
 
 def _to_write(main_window: Any) -> None:
     """A double-click on a chapter beside another screen goes to Write."""
     box = getattr(main_window, "chapters_away", None)
     me = getattr(main_window, "manuscript_editor", None)
-    if box is None or me is None or getattr(me, "left_panel", None) is None:
+    if box is None or me is None or _deleted(getattr(me, "left_panel", None)):
         return
     if me.left_panel.parentWidget() is not box:
         return
     try:
-        from src.ui import screen_groups
-        screen_groups.show(main_window, me)
+        from src.ui import list_room, screen_groups
+        if not list_room.on_write(main_window):
+            screen_groups.show(main_window, me)
     except Exception as e:
         print(f"[chapters away] to Write: {e}")

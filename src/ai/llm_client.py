@@ -327,9 +327,12 @@ class LLMClient:
 
         try:
             import sys
+            from src.utils.heavy_imports import load_quietly
+            load_quietly("torch")
             import torch
             from src.ai.mlx_utils import ensure_torchvision_usable
             ensure_torchvision_usable()
+            load_quietly("transformers:AutoTokenizer")
             from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
 
             # Increase recursion limit to prevent stack overflow

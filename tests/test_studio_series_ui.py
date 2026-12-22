@@ -407,6 +407,7 @@ def main_window(app, monkeypatch):
 def _open(app, win, path):
     win.current_project = WriterProject.load_project(str(path))
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     return win.current_project
 

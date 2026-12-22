@@ -143,6 +143,20 @@ At 1440 wide, in Nocturne. The same widgets in Light, plainly drawn.
   "＋ New subproject…". No chip, no group, and none of phase J's other
   controls: there is nothing to bring in or read from.
 
+*19 Dec (phase E, E.2 and E.2b): the list is beside every screen, in both
+themes at every width, and can be closed (‹ List, List ›). The card's line
+of links is no longer drawn: Characters, World, Timeline, Encyclopedia,
+Prose Profile and Visuals are rows under the card, opened and closed by
+Screens ▾, and Plot, Revise, Publish and Studio are rows under the open
+subproject, above its parts. A click on a part shows Write. The design is in
+[simple_layout.md](simple_layout.md).*
+
+*19 Dec (E.13): the project is the first row of the tree and everything is
+under it, its screens first. A first manuscript with nothing in it has no
+row while there are other subprojects; the project's row stands for it. A
+novella's chip says Novella in every project; `Subproject.kind` is as it
+was.*
+
 ## What follows the subproject, and what is the project's
 
 | The project's (the same whichever subproject is open) | The subproject's (changes when another is opened) |
@@ -181,6 +195,11 @@ from the start. Every card is still in the project file's one
 `video_studio`; `<project>.studios.json` says which Studio a card is in.
 In a Video series the line reads Write · Studio · Plot · Revise ·
 Publish (B.3).*
+
+*19 Dec (phase E, E.2b): the two lines of tabs are gone from the window.
+The same table is now the list itself: the project's screens are rows under
+its card, the open subproject's are rows under its own, above its parts
+(Studio first in a Video series). What follows a switch is unchanged.*
 
 ## Stored: two new files, written only when used
 
@@ -545,6 +564,6 @@ Each is in the checklist's section 3 with a recommendation.
   Nothing is lost; nothing tidies them.
 - **`critique_history.json` and `critique_resume.json` are named by
   folder,** so two projects saved in one folder share them (R.7 moved
-  the others).
+  the others). *(Mended 20 Dec, S.4: each project has its own.)*
 - **`chapter_move.py`'s note** says the Video Studio lists only the main
   manuscript's chapters; the code lists the open one's.

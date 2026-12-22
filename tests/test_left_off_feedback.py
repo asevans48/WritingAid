@@ -19,6 +19,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QTabWidget
 
 from src.ai.companion import Note, ReaderReport
+from src.ui import panel_tabs  # noqa: E402
 from src.data import companion_state as cs
 from src.data import readiness_state as rs
 from src.models.project import Chapter, Manuscript, StoryEvent, WriterProject
@@ -95,8 +96,8 @@ def _settle(app, n=4):
 
 # ── 1. "Where you left off" on the ribbon ──────────────────────────────
 
-def test_details_sits_after_draft_and_the_blue_line_is_gone(app, tmp_path):
-    """The writer's follow-up (27 Nov): Details beside Draft; no blue line,
+def test_details_is_kept_and_the_blue_line_is_gone(app, tmp_path):
+    """The writer's follow-up (27 Nov): no blue line,
     no left-off words on the ribbon (they stay in the Companion)."""
     import src.ui.left_off_ribbon as lor
     p = _project(tmp_path)
@@ -110,17 +111,11 @@ def test_details_sits_after_draft_and_the_blue_line_is_gone(app, tmp_path):
     assert btn.text() == "Companion" and btn.toolTip().startswith("Companion")
     assert btn.accessibleName() == "Companion" and btn.accessibleDescription()
     assert btn.objectName() == "writeRibbonDetails"        # found by its old name still
-    bar = ribbon.bar
-    for tab in wr.TABS:
-        ribbon.show_tab(tab, remember=False)
-        _settle(app)
-        assert not banner.isVisible()                     # never shown
-        assert btn.isVisible()
-        draft_right = bar.mapTo(ribbon, bar.tabRect(bar.count() - 1).topRight()).x()
-        x = btn.mapTo(ribbon, btn.rect().topLeft()).x()
-        assert 0 <= x - draft_right <= 16                  # right after Draft
-        y = btn.mapTo(ribbon, btn.rect().topLeft()).y()
-        assert abs(y - bar.mapTo(ribbon, bar.rect().topLeft()).y()) <= 6
+    # E.3: built, and not drawn: ◧ Panel opens the same panel and is drawn as
+    # on while it is open.
+    _settle(app)
+    assert not banner.isVisible() and not btn.isVisible()
+    assert ce.details_tab is btn and ce.toggle_planner_btn.isVisible()
     ce.companion.refresh_left_off()
     _settle(app)
     assert not banner.isVisible()
@@ -136,8 +131,8 @@ def test_details_toggles_the_panel_and_shows_it_is_open(app, tmp_path):
     assert not btn.isChecked()
     btn.click()
     _settle(app)
-    assert ce.side_panel_open() and ce.right_panel.currentWidget() is ce.companion.panel
-    assert btn.isChecked()                                # underlined while open
+    assert ce.side_panel_open() and panel_tabs.in_front(ce, ce.companion.panel)
+    assert btn.isChecked() and ce.toggle_planner_btn.isChecked()   # ◧ Panel as on (E.3)
     btn.click()
     _settle(app)
     assert not ce.side_panel_open() and not btn.isChecked()
@@ -153,7 +148,7 @@ def test_the_old_details_button_still_works(app, tmp_path):
     ce = w.current_chapter_editor
     banner = ce.companion_banner
     banner.details_btn.click()
-    assert ce.side_panel_open() and ce.right_panel.currentWidget() is ce.companion.panel
+    assert ce.side_panel_open() and panel_tabs.in_front(ce, ce.companion.panel)
     assert banner.details_btn.text() == "Hide details"
     banner.details_btn.click()
     assert not ce.side_panel_open() and banner.details_btn.text() == "Details"
@@ -204,7 +199,7 @@ def test_side_panel_tab_names_are_measured_as_drawn_and_whole(app, tmp_path):
         w = _editor(app, p, size=size)
         ce = w.current_chapter_editor
         ce._show_right_panel(ce.feedback_widget)
-        ce.right_panel.setTabText(ce.right_panel.indexOf(ce.companion.panel), "Companion (3)")
+        panel_tabs.count(ce, ce.companion.panel, 3)            # E.4: Feedback (3)
         _settle(app, 6)
         bar = ce.right_panel.tabBar()
         assert bar.font().pixelSize() == 11              # the bar's font is the tabs' font
@@ -309,7 +304,8 @@ def test_feedback_tab_keeps_its_own_and_lists_three_sources(app, tmp_path):
     entry = fw._entry_widgets[0]["frame"]
     assert entry.mapTo(fw.container, entry.rect().topLeft()).y() < \
         view.mapTo(fw.container, view.rect().topLeft()).y()
-    assert all(s.isVisible() for s in view.sections.values())
+    assert [s.isVisible() for s in view.sections.values()] == [False, True, True]
+    assert ce.companion.panel.isVisible()                # E.4: the Companion itself is there
     _done(app, w)
 
 
@@ -323,21 +319,24 @@ def test_companion_notes_and_readers_eye_with_go_to_and_open(app, tmp_path):
     panel.set_reader_report(ReaderReport(dips=[("burned the letter", "Rushed.")],
                                          questions=["Who sent it?"]))
     view.refresh()
-    items = [i for i in view.items if i.source == fs.COMPANION]
+    _settle(app)
+    # E.4: they are in the Companion's own sections, in this tab, and not
+    # listed a second time under "From the Companion".
+    assert not [i for i in view.items if i.source == fs.COMPANION]
+    assert "(2)" in panel.sections["notes"].header.text() and panel.notes_list.isVisible()
+    assert "Rushed." in panel.reader_view.toPlainText() and panel.reader_view.isVisible()
+    panel.notes_list.setCurrentRow(0)
+    panel.go_btn.click()
+    assert ce.editor.textCursor().selectedText() == "It was very, very cold"
+    # What collects them still can, and "Open in the Companion" lands.
+    items = fs.companion_items(ce)
     assert [i.kind for i in items][:2] == ["Notes as you write"] * 2
     assert any(i.kind.startswith("Reader's eye") and i.text == "Rushed." for i in items)
-    assert "(4)" in view.sections[fs.COMPANION].header.text()
-    n = view.items.index(items[0])
-    view._link(f"go:{n}")
-    assert ce.editor.textCursor().selectedText() == "It was very, very cold"
-    ce._show_right_panel(ce.feedback_widget)
-    view._link(f"open:{n}")
-    assert ce.right_panel.currentWidget() is panel
-    assert panel.notes_list.currentRow() == 0
-    panel._dismiss_note()                                 # dismissed in the Companion …
-    ce._show_right_panel(ce.feedback_widget)
-    view.refresh()
-    assert not any(i.text.endswith("The point of view slips.") for i in view.items)
+    ce._show_right_panel(ce.planner_widget)
+    fs.open_source(ce, items[0])
+    assert panel_tabs.in_front(ce, panel) and panel.notes_list.currentRow() == 0
+    panel._dismiss_note()
+    assert not any(i.text.endswith("The point of view slips.") for i in fs.companion_items(ce))
     _done(app, w)
 
 
@@ -471,6 +470,7 @@ def test_a_damaged_file_means_nothing_to_show(app, tmp_path):
 
 def test_headings_fold_and_remember(app, tmp_path):
     p = _project(tmp_path)
+    _store_readiness(p, "m1", TEXT)                  # E.4b: an empty one is shut already
     w = _editor(app, p)
     ce, view = _feedback(app, w)
     view.sections[fs.CRITIQUE].header.click()
@@ -478,7 +478,7 @@ def test_headings_fold_and_remember(app, tmp_path):
     _done(app, w)
     w = _editor(app, p)
     ce, view = _feedback(app, w)
-    assert not view.sections[fs.CRITIQUE].is_open() and view.sections[fs.COMPANION].is_open()
+    assert not view.sections[fs.CRITIQUE].is_open() and fs._closed() == {fs.CRITIQUE}
     _done(app, w)
 
 

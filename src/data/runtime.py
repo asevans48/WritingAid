@@ -289,14 +289,15 @@ def timed_words(project: Any, text: str) -> int:
 
 # ── Minutes ────────────────────────────────────────────────────────────
 
-def minutes(project: Any, words: int) -> float:
-    return max(0, words) / float(pace(project) or DEFAULT_PACE)
+def minutes(project: Any, words: int, at: int = 0) -> float:
+    """``at``: the pace, from a caller that read it for many lines (E.11)."""
+    return max(0, words) / float(at or pace(project) or DEFAULT_PACE)
 
 
-def seconds(project: Any, words: int) -> int:
+def seconds(project: Any, words: int, at: int = 0) -> int:
     """The time ``words`` take at the pace, rounded to the second (F.11's
     timestamps)."""
-    return int(round(minutes(project, words) * 60))
+    return int(round(minutes(project, words, at) * 60))
 
 
 def fmt_minutes(m: float) -> str:

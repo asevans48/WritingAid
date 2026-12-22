@@ -62,7 +62,7 @@ def default_call(project: Any, scope: Optional[str]) -> str:
 
 def stored_call(project: Any, scope: Optional[str]) -> str:
     try:
-        entry = rs.load(project)["manuscripts"].get(rs.scope_key(scope), {})
+        entry = rs.view(project)["manuscripts"].get(rs.scope_key(scope), {})
         value = entry.get(KEY) if isinstance(entry, dict) else None
         return value.strip() if isinstance(value, str) else ""
     except Exception:

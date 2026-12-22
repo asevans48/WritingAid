@@ -38,6 +38,7 @@ class ImageGenerationAgent:
         # Image generation backend (lazy loaded)
         self._image_generator = None
         self._prompt_llm: Optional[LLMClient] = None
+        self.last_refusal = ""        # PC.11b: why the last picture was not sent, if it was not
 
     def _get_huggingface_token(self) -> Optional[str]:
         """Get HuggingFace token from secure storage, config, or environment.
@@ -97,25 +98,11 @@ class ImageGenerationAgent:
             provider_str = self.settings.get("prompt_llm_provider", "local")
 
             if provider_str == "local":
-                # Use local SLM for prompt enhancement
-                from src.config.ai_config import get_ai_config
-                ai_config = get_ai_config()
-                ai_settings = ai_config.get_settings()
-
-                model_id = self.settings.get("prompt_llm_model_id", "")
-                if not model_id:
-                    # Fallback to default local model
-                    from src.ai.agent_suite import get_default_local_model
-                    model_id = get_default_local_model()
-
-                from src.ai.llm_client import HuggingFaceConfig
-                hf_config = HuggingFaceConfig(
-                    model_id=model_id,
-                    device="auto",
-                    quantization="4bit" if "4bit" in model_id else "8bit",
-                    trust_remote_code=ai_settings.get("local_model_trust_remote_code", True)
-                )
-                self._prompt_llm = LLMClient(provider=LLMProvider.HUGGINGFACE, hf_config=hf_config)
+                # PC.11c: Local SLM is a model on this computer, already on disk,
+                # loaded now and let go after the enhance; never Hugging Face's
+                # online service, never downloaded. None: the prompt as written.
+                from src.ai import prompt_model
+                self._prompt_llm = prompt_model.local(self.settings)
             else:
                 # Use cloud provider
                 from src.ai.provider_names import provider_for_name
@@ -125,6 +112,23 @@ class ImageGenerationAgent:
         return self._prompt_llm
 
     def enhance_prompt(self, base_prompt: str, character: Optional[Character] = None) -> str:
+        """Enhance image prompt using LLM; a prompt model on this computer is
+        let go afterwards (PC.11c)."""
+        try:
+            return self._enhance_prompt_now(base_prompt, character)
+        finally:
+            self._let_go_prompt_llm()
+
+    def _let_go_prompt_llm(self) -> None:
+        """PC.11c: a local prompt model is unloaded and no longer held, before
+        the picture model is asked for; an online client is kept as before."""
+        from src.ai import prompt_model
+        llm = self._prompt_llm
+        if llm is not None and prompt_model.is_local(llm):
+            self._prompt_llm = None
+            prompt_model.let_go(llm)
+
+    def _enhance_prompt_now(self, base_prompt: str, character: Optional[Character] = None) -> str:
         """Enhance image prompt using LLM.
 
         Args:
@@ -144,6 +148,9 @@ class ImageGenerationAgent:
         if not llm:
             logger.info("Prompt enhancement disabled, returning base prompt")
             logger.info("=" * 60)
+            return base_prompt
+        from src.ai import picture_sends                  # PC.11b: asks first; private stays
+        if not picture_sends.may_enhance(llm):
             return base_prompt
 
         # Build context from character if provided
@@ -207,18 +214,20 @@ General Rules:
 4. Keep it under 150 words
 5. Do NOT add NSFW content
 6. GENRE CONSISTENCY: Fantasy stays fantasy, sci-fi stays sci-fi, historical stays historical
-{character_context}"""
+{picture_sends.clean(character_context)}"""
 
         try:
             logger.info(f"Calling LLM for prompt enhancement (provider: {self.settings.get('prompt_llm_provider', 'local')})")
             logger.info(f"LLM model: {self.settings.get('prompt_llm_model_id', 'default')}")
 
             response = llm.generate_text(
-                prompt=base_prompt,
+                prompt=picture_sends.clean(base_prompt),
                 system_prompt=system_prompt,
                 temperature=0.7,
                 max_tokens=200
             )
+            if not picture_sends.usable_reply(response):   # PC.11b: never draw the guard's answer
+                return base_prompt
 
             enhanced = response.strip()
             logger.info(f"Enhanced prompt: {enhanced}")
@@ -320,7 +329,9 @@ General Rules:
         self,
         scene_description: str,
         style: str = "",
-        save_path: Optional[Path] = None
+        save_path: Optional[Path] = None,
+        seed: Optional[int] = None,
+        enhance: bool = True,
     ) -> Optional[Path]:
         """Generate scene visualization focused on STORY ELEMENTS.
 
@@ -353,15 +364,23 @@ General Rules:
         # Combine
         prompt = ", ".join(prompt_parts)
 
-        # Enhance prompt with story-focused system prompt
-        enhanced_prompt = self._enhance_scene_prompt(prompt)
+        # Enhance prompt with story-focused system prompt (PC.11: a variation
+        # is sent as written, with its original's seed, so it stays close)
+        enhanced_prompt = self._enhance_scene_prompt(prompt) if enhance else prompt
 
         logger.info("Generating scene image (story-focused)")
         logger.debug(f"Enhanced prompt: {enhanced_prompt}")
 
-        return self._generate_image(prompt=enhanced_prompt, save_path=save_path)
+        return self._generate_image(prompt=enhanced_prompt, save_path=save_path, seed=seed)
 
     def _enhance_scene_prompt(self, base_prompt: str) -> str:
+        """Enhance scene prompt; a local prompt model let go after (PC.11c)."""
+        try:
+            return self._enhance_scene_prompt_now(base_prompt)
+        finally:
+            self._let_go_prompt_llm()
+
+    def _enhance_scene_prompt_now(self, base_prompt: str) -> str:
         """Enhance scene prompt with story-focused guidance.
 
         Args:
@@ -379,6 +398,9 @@ General Rules:
         if not llm:
             logger.info("Prompt enhancement disabled, returning base prompt")
             logger.info("=" * 60)
+            return base_prompt
+        from src.ai import picture_sends                  # PC.11b: asks first; private stays
+        if not picture_sends.may_enhance(llm):
             return base_prompt
 
         style = self.settings.get("prompt_enhancement_style", "detailed")
@@ -428,11 +450,13 @@ Keep it under 150 words. Focus on VISUAL storytelling."""
             logger.info(f"Calling LLM for scene prompt enhancement")
 
             response = llm.generate_text(
-                prompt=base_prompt,
+                prompt=picture_sends.clean(base_prompt),
                 system_prompt=system_prompt,
                 temperature=0.7,
                 max_tokens=200
             )
+            if not picture_sends.usable_reply(response):   # PC.11b: never draw the guard's answer
+                return base_prompt
 
             enhanced = response.strip()
             logger.info(f"Enhanced scene prompt: {enhanced}")
@@ -448,7 +472,8 @@ Keep it under 150 words. Focus on VISUAL storytelling."""
         self,
         prompt: str,
         save_path: Optional[Path] = None,
-        associated_id: Optional[str] = None
+        associated_id: Optional[str] = None,
+        seed: Optional[int] = None,
     ) -> Optional[Path]:
         """Internal method to generate image using configured backend.
 
@@ -460,6 +485,15 @@ Keep it under 150 words. Focus on VISUAL storytelling."""
         Returns:
             Path to generated image or None if failed
         """
+        # PC.11b: a project kept on the writer's own machines never sends a
+        # picture's prompt to an online backend; private values never go.
+        from src.ai import picture_sends
+        self.last_refusal = picture_sends.refused(settings=self.settings)
+        if self.last_refusal:
+            logger.warning(self.last_refusal)
+            return None
+        prompt = picture_sends.clean(prompt)
+
         provider_str = self.settings.get("image_provider", "local_mlx" if can_use_mlx() else "local_torch")
         provider = ImageGenProvider(provider_str)
 
@@ -481,7 +515,8 @@ Keep it under 150 words. Focus on VISUAL storytelling."""
             "duplicate, clone, copy"
         )
         negative_prompt = self.settings.get("image_negative_prompt", default_negative)
-        seed = self.settings.get("image_seed", -1)
+        if seed is None or seed < 0:                 # PC.11: a variation passes its original's
+            seed = self.settings.get("image_seed", -1)
 
         if seed == -1:
             import random
@@ -756,6 +791,8 @@ Keep it under 150 words. Focus on VISUAL storytelling."""
     ) -> Optional[Path]:
         """Generate image using PyTorch (NVIDIA/CPU)."""
         try:
+            from src.utils.heavy_imports import load_quietly
+            load_quietly("torch", "diffusers")
             import torch
             import gc
             from diffusers import DiffusionPipeline

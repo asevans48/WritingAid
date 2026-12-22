@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSizePolicy,
@@ -47,6 +47,10 @@ _STAGE_NAMES = {
     "falling_action": "Falling Action",
     "resolution":     "Resolution",
 }
+
+
+#: Over the events of an act the story no longer has (S.6 (a)).
+TAKEN_OUT = "In an act you have taken out"
 
 
 def _stage_order(stage: str) -> int:
@@ -123,12 +127,12 @@ class _EventCard(QFrame):
 
         # Title row: title + stage chip
         title_row = QHBoxLayout()
-        title_label = QLabel(event.title or "(untitled event)")
+        from src.ui.plot.kept_words import KeptWords     # SP.7: its height worked out once
+        title_label = KeptWords(event.title or "(untitled event)")
         title_font = QFont()
         title_font.setBold(True)
         title_font.setPointSize(11)
         title_label.setFont(title_font)
-        title_label.setWordWrap(True)
         title_row.addWidget(title_label, stretch=1)
 
         chip = QLabel(_STAGE_NAMES.get(event.stage, event.stage))
@@ -160,8 +164,7 @@ class _EventCard(QFrame):
         if desc:
             if len(desc) > 160:
                 desc = desc[:160].rstrip() + "…"
-            desc_label = QLabel(desc)
-            desc_label.setWordWrap(True)
+            desc_label = KeptWords(desc)
             desc_label.setStyleSheet(
                 f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             body.addWidget(desc_label)
@@ -227,7 +230,8 @@ class PlotTimelineWidget(QWidget):
 
     Pure view: mutations are emitted as signals; the parent owns
     ``freytag_pyramid.events`` and applies the change, then calls
-    ``set_events(...)`` to refresh.
+    ``set_events(...)`` to refresh. The cards on screen are kept while
+    what they are drawn from is the same (SP.7, ``plot_stamp``).
     """
 
     add_event_requested = pyqtSignal(int)           # act_number
@@ -243,6 +247,11 @@ class PlotTimelineWidget(QWidget):
         self._num_acts: int = 3
         self._act_names: List[str] = ["Act I", "Act II", "Act III"]
         self._selected_event_id: Optional[str] = None
+        self._drawn = None                               # SP.7: what the cards were built from
+        self._settled = QTimer(self)                     # SP.7: gone with the widget
+        self._settled.setSingleShot(True)
+        self._settled.setInterval(0)                     # once the layouts asked for are done
+        self._settled.timeout.connect(self._render)
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -271,9 +280,9 @@ class PlotTimelineWidget(QWidget):
         num_acts: int,
         act_names: List[str],
     ) -> None:
-        """Replace the rendered events. Triggers a full rebuild — the
-        list is short enough (typically <100 beats) that incremental
-        diffing isn't worth the complexity."""
+        """Replace the rendered events. A full rebuild when anything the
+        cards show has changed, and none when nothing has (SP.7); no
+        diffing in between."""
         self._events = list(events or [])
         self._num_acts = max(1, int(num_acts or 1))
         self._act_names = list(act_names or [])
@@ -320,6 +329,16 @@ class PlotTimelineWidget(QWidget):
                 self._clear_nested(child)
 
     def _render(self) -> None:
+        from src.ui.plot import plot_stamp               # SP.7
+        self._settled.stop()
+        stamp = plot_stamp.of(self)
+        if stamp is not None and stamp == self._drawn:
+            return                                       # the cards on screen are these
+        self._drawn = None                               # until every card is built
+        self._build_cards()
+        self._drawn = stamp
+
+    def _build_cards(self) -> None:
         self._clear_layout()
         from src.ui.plot import timeline_by_date      # F.9: a true story's Timeline, by date
         self._timeline_extra = None
@@ -344,6 +363,11 @@ class PlotTimelineWidget(QWidget):
         # event" button. Lets the writer build out structure top-down.
         for act_num in range(1, self._num_acts + 1):
             self._render_act_section(act_num, by_act.get(act_num, []))
+        # Fewer acts than the events are in (S.6 (a)): listed, never moved.
+        out = [ev for act in sorted(a for a in by_act if a > self._num_acts)
+               for ev in by_act[act]]
+        if out:
+            self._render_act_section(self._num_acts + 1, out, taken_out=True)
 
         self._content_layout.addStretch()
 
@@ -366,7 +390,11 @@ class PlotTimelineWidget(QWidget):
         self,
         act_num: int,
         events_in_act: List[PlotEvent],
+        taken_out: bool = False,
     ) -> None:
+        """One act: its heading, its events, "+ Add event". ``taken_out``: the
+        events of every act the story no longer has, under one heading with the
+        act they are still in over them, and no "+ Add event" (S.6 (a))."""
         from src.ui.plot import timeline_by_date
         # Section header
         header_row = QHBoxLayout()
@@ -374,6 +402,9 @@ class PlotTimelineWidget(QWidget):
         name = (self._act_names[act_num - 1]
                 if act_num <= len(self._act_names)
                 else f"Act {act_num}")
+        if taken_out:
+            from src.models import project_kind as pk
+            name = pk.say(None, TAKEN_OUT)
         header = QLabel(f"━━ {name} ━━")
         header_font = QFont()
         header_font.setBold(True)
@@ -437,17 +468,18 @@ class PlotTimelineWidget(QWidget):
         # renders.
         by_stage: dict = {}
         for ev in events_in_act:
-            by_stage.setdefault(ev.stage, []).append(ev)
-        show_stage_headers = len(by_stage) > 1
+            by_stage.setdefault((ev.act, ev.stage), []).append(ev)
+        show_stage_headers = len(by_stage) > 1 or taken_out
 
         # Event cards, grouped by stage where applicable. The
         # ``idx`` badge counts across the whole act so users see a
         # continuous 1..N sequence per act.
         idx = 0
-        for stage, stage_events in by_stage.items():
+        for (act, stage), stage_events in by_stage.items():
             if show_stage_headers:
+                of_act = f"Act {act} · " if taken_out else ""
                 sub_header = QLabel(
-                    f"   ─ {_STAGE_NAMES.get(stage, stage)} ─")
+                    f"   ─ {of_act}{_STAGE_NAMES.get(stage, stage)} ─")
                 sub_font = QFont()
                 sub_font.setBold(True)
                 sub_font.setPointSize(11)
@@ -480,8 +512,12 @@ class PlotTimelineWidget(QWidget):
                 if getattr(self, "_timeline_extra", None):        # F.9: dates on the cards
                     timeline_by_date.decorate(card, self._timeline_extra[0], ev,
                                               self._timeline_extra[1])
+                from src.ui import change_points_ui    # PC.6: its mark and right-click
+                change_points_ui._safe(change_points_ui.decorate_card, self, card)
                 place(card)
 
+        if taken_out:
+            return
         # Per-act add button
         add_btn = QPushButton(f"+ Add event to {name}")
         add_btn.setStyleSheet(
@@ -501,12 +537,19 @@ class PlotTimelineWidget(QWidget):
         place(add_btn)
 
     def resizeEvent(self, event) -> None:  # type: ignore[override]
+        """One column or two, by the room (N.9). Plot is given the whole
+        window for a moment each time it is shown, before the side panel
+        takes its place: the cards wait for the layouts already asked for
+        (SP.7), so a width that comes and goes builds nothing, and one
+        that stays builds them in the same turn, as before."""
         super().resizeEvent(event)
-        from src.ui import story_look                    # N.9: one column or two, by the room
-        if hasattr(self, "_across") and story_look.columns(self.width()) != self._across:
-            from PyQt6.QtCore import QTimer
-            self._across = story_look.columns(self.width())
-            QTimer.singleShot(0, self._render)
+        from src.ui import story_look
+        if not hasattr(self, "_across"):
+            return
+        if story_look.columns(self.width()) != self._across:
+            self._settled.start()
+        else:
+            self._settled.stop()
 
     def _on_card_selected(self, event_id: str) -> None:
         self._selected_event_id = event_id

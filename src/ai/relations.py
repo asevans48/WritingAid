@@ -277,7 +277,7 @@ def prompt_for(llm: Any, project: Any, chapter: Any, text: str, a: str, b: str,
     assumes = [x for x in assumes_in(project, chapter.id, text, a, b) if x["current"]]
     names = _variants(project, a) + _variants(project, b)
     label = _label(project, chapter, index)
-    system = pr.RELATION_SYSTEM
+    system = pr.relation_prompt(cards, a, b, label, "", assumes, compact)[0]   # S.12: as sent
     build = lambda n: pr.relation_prompt(cards, a, b, label, _excerpt(text, names, n),  # noqa
                                          assumes, compact)[1]
     user, cap = context_budget.shrink_size(llm, build, system, _start(llm, compact), REPLY,

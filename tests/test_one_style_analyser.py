@@ -56,7 +56,7 @@ def test_stored_names_of_the_style_checks_are_unchanged():
                              "transition", "pronoun", "alliteration", "acronym",
                              "homonym", "sensory", "sentence_structure", "vague",
                              "breath", "hard_to_say", "say_aloud", "misheard", "lost_thread",
-                             "claim"}
+                             "claim", "house_style", "overclaim"}       # Z.10, Z.16
 
 
 def test_empty_text_still_gives_empty_stats():

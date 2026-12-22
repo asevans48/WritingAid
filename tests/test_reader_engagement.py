@@ -262,7 +262,7 @@ def test_prompt_19_parses_one_mark_per_paragraph_and_drops_quotes_not_in_the_tex
     llm = FakeLLM(REPLY)
     res = re_.model_engage(llm, p, _passage(), p.manuscript.chapters[1], text=PIER)
     system, user = llm.calls[0]["system"], llm.calls[0]["prompt"]
-    assert system == pe.ENGAGE_SYSTEM and "ordinary reader" in system
+    assert system.startswith(pe.ENGAGE_SYSTEM) and "ordinary reader" in system
     assert "P: <number> | HELD, DRIFTED or SKIMMED" in user and "up to 3" in user
     assert pe.pull_scale() in user and "Quote only words that are in the passage." in user
     assert "sank the boat" not in user and "harbour pilot" not in user        # nothing private
@@ -497,7 +497,8 @@ def test_reader_menu_holds_reader_engagement_after_pacing(app, tmp_path):
     ed = _editor(app, p)
     try:
         row = ed.tests_row
-        assert [a.text() for a in row.reader.menu().actions()] == [
+        assert not row.objections.isVisible()            # Z.7: an argued form's only, hidden here
+        assert [a.text() for a in row.reader.menu().actions() if a.isVisible()] == [
             "Cold read", "Hook and opening", "Pacing and tension", "Reader engagement",
             "Setups and payoffs"]                                                    # C.18
         assert row.engage.toolTip().startswith("Reader engagement: where a reader is held")

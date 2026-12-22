@@ -127,7 +127,7 @@ def test_the_settings_rows_off_greyed_and_written_only_when_changed(qapp):
     dlg = _settings_host(qapp)
     assert dlg.tune_sampling_cb.text() == "Tune the model's settings from my use"
     assert dlg.reply_questions_cb.text() == "Ask me about replies in the chat"
-    assert dlg.forget_sampling_btn.text() == "Delete what was learned…"
+    assert dlg.forget_sampling_btn.text() == "Delete what was learned about settings…"
     assert not dlg.tune_sampling_cb.isChecked() and not dlg.reply_questions_cb.isChecked()
     assert not dlg.reply_questions_cb.isEnabled()
     for w in (dlg.tune_sampling_cb, dlg.reply_questions_cb, dlg.forget_sampling_btn):
@@ -309,7 +309,7 @@ def test_the_question_goes_under_the_reply_as_links_with_tooltips(qapp, monkeypa
     html_ = mw.chat_widget.chat_history.toHtml()
     for key, label, tip in rf.ANSWERS:
         assert f"howwas:1:{key}" in html_ and tip.startswith(label)
-    assert "howwas:1:not_now" in html_ and "Show another way" not in text   # PAIRS is off
+    assert "howwas:1:not_now" in html_ and "Show another way" not in text   # nothing to ask again with
     # the tooltip is on the link itself
     from PyQt6.QtGui import QTextCursor
     doc = mw.chat_widget.chat_history.document()

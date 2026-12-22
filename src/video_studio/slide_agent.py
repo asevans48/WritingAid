@@ -19,6 +19,7 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from src.ai import prompt_standard as _ps
 from src.video_studio.models import (
     CHAPTER_TRANSITIONS, SlideDeckProject, SlideGroup, SlidePage,
     TitleCard,
@@ -478,19 +479,25 @@ def _tool_signature(tool: Dict[str, Any]) -> str:
     return ", ".join(parts) if parts else "(no args)"
 
 
+#: The slide assistant's opening (S.22: in the prompt bank, ``studio.slides``).
+HEAD = _ps.register("studio.slides", "\n".join([
+    "You are a slide-deck editing assistant inside a video-book / "
+    "audiobook tool. You help the user CREATE and EDIT slides by "
+    "emitting tool calls.",
+    "",
+    "Respond with a short sentence for the user, then a JSON array "
+    "of the actions to apply, wrapped in a ```json fenced block. "
+    "Use ONLY these tools and argument names. Omit any argument to "
+    "accept its default. Colors are #RRGGBB hex. Slide/group "
+    "numbers are 1-based (see the deck state).",
+]))
+
+
 def build_agent_system_prompt(deck: SlideDeckProject) -> str:
     """System prompt that teaches a small model the tools + the strict
     JSON action format, and gives it the current deck state."""
     lines: List[str] = [
-        "You are a slide-deck editing assistant inside a video-book / "
-        "audiobook tool. You help the user CREATE and EDIT slides by "
-        "emitting tool calls.",
-        "",
-        "Respond with a short sentence for the user, then a JSON array "
-        "of the actions to apply, wrapped in a ```json fenced block. "
-        "Use ONLY these tools and argument names. Omit any argument to "
-        "accept its default. Colors are #RRGGBB hex. Slide/group "
-        "numbers are 1-based (see the deck state).",
+        HEAD,                                   # S.22: in the prompt bank, word for word
         "",
         "TOOLS:",
     ]

@@ -40,6 +40,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from src.ai import prompt_standard
+
 END = "end"
 
 #: How a trait shows when a character speaks: one plain line each. Only
@@ -469,7 +471,7 @@ def speech_entry(b: Block, profile: Any) -> str:
             habits.append("swears")
         if p.favourite_words:
             habits.append("favourite words: " + ", ".join(p.favourite_words[:6]))
-        parts.append(f"  In the manuscript ({len(p.lines)} lines): " + "; ".join(habits))
+        parts.append(f"  {prompt_standard.words(None, 'In the manuscript')} ({len(p.lines)} lines): " + "; ".join(habits))
     if b.lines:
         parts.append(f"  Sounds like ({MANNER}): "
                      + " / ".join(f"“{_short(l, 70)}”" for l in b.lines[:3]))
@@ -535,7 +537,8 @@ def test_prompt(character: Any, b: Block, known: str, situation: str,
               "Spoken words only: no actions, no narration, no quotation marks, each",
               "under 30 words. Then one line:",
               "WHY: <under 25 words: which of their habits you used>"]
-    return cp.test_system(b.name), "\n".join(parts)
+    from src.ai import tests_words                           # S.12: the standard
+    return tests_words.sent("character_test", cp.test_system(b.name), "\n".join(parts), compact)
 
 
 def point_of(project: Any, chapter: Any) -> Tuple[Optional[str], str]:

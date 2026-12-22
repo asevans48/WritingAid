@@ -41,6 +41,7 @@ from PyQt6.QtWidgets import QBoxLayout, QFrame, QHBoxLayout, QLabel, QVBoxLayout
 
 from src.ai import character_tests as ct
 from src.ui.ui_kit import PALETTE, ElidedLabel, FitLabel, relayout, status_chip, text_style
+from src.ui.kind_words import kids
 
 OPEN_NEWEST = 1                  # the newest result is open
 FOLDED = 2                       # the next two show their head and a summary
@@ -457,7 +458,7 @@ class RunningCard(Card):
             from src.ui import tests_cards
             tests_cards.on_link(panel, href)
         super().__init__(link)
-        title = ct.TITLES.get(run.get("kind"), "")
+        title = run.get("test_title") or ct.TITLES.get(run.get("kind"), "")   # Z.16
         who = run.get("short") or run.get("model") or "the model"
         self.set_head(" ".join(b for b in (SIGNS.get(run.get("kind"), ""), title) if b), who)
         what, chapter = run.get("what") or "", run.get("title") or ""
@@ -547,7 +548,7 @@ def _draw(panel: Any, box: QWidget, text: str) -> None:
         if w is not None:
             w.hide()
             w.setObjectName("")                   # never found again while it waits to go
-            for child in w.findChildren(QWidget):
+            for child in kids(w, QWidget):
                 child.setObjectName("")
             w.deleteLater()                       # a link may be calling from inside it
     cards = tests_cards.top(panel)                # L.4: a second reading shares its card

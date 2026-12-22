@@ -505,6 +505,7 @@ def test_in_the_window_the_status_bar_says_it_with_undo_until_the_writers_save(
     path, _p = _setup(tmp_path)
     win.current_project = WriterProject.load_project(str(path))
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     p = win.current_project
     sw = win.video_studio_widget

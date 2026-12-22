@@ -481,61 +481,38 @@ class _ExportWorker(QThread):
             f.write(audio)
 
     def _format_for_speech(self, text: str) -> str:
-        """Use the LLM to format text for natural speech output.
-
-        Creates an LLMClient the same way ChatWorker does (via settings)
-        to safely share the MLXModelCache without Metal threading issues.
-        """
+        """The chunk made ready to be spoken by the model Read Aloud uses
+        (``tts_service.speech_client``, built once for the export): whole
+        when it fits the model, else in pieces; a piece not given back
+        whole is read as written (``speech_pieces``). X.1 (b): the import
+        this used named a file that was never there, so nothing was sent."""
+        from src.services import speech_pieces, tts_service
         try:
-            from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-            from src.services.ai_config_service import get_ai_config
-
-            ai_config = get_ai_config()
-            settings = ai_config.get_settings()
-
-            prefer_local = settings.get("prefer_local_model", False)
-            enable_local = settings.get("enable_local_models", False)
-            local_model_id = settings.get("local_model_id", "")
-
-            if prefer_local and enable_local and local_model_id:
-                is_mlx = "mlx" in local_model_id.lower()
-                hf_config = HuggingFaceConfig(
-                    model_id=local_model_id,
-                    use_local=True,
-                    device=settings.get("local_model_device", "auto"),
-                    quantization=settings.get("local_model_quantization", "none") if settings.get("local_model_quantization") != "none" else None,
-                    trust_remote_code=settings.get("local_model_trust_remote_code", False)
-                )
-                provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
-                llm = LLMClient(provider=provider, hf_config=hf_config)
-            else:
-                default_provider = settings.get("default_llm", "claude")
-                api_key = ai_config.get_api_key(default_provider)
-                if not api_key:
-                    return text
-                from src.ai.provider_names import provider_for_name
-                provider = provider_for_name(default_provider)
-                llm = LLMClient(
-                    provider=provider,
-                    api_key=api_key,
-                    model=ai_config.get_model(default_provider)
-                )
-
-            system = "You reformat text for speech. Output only the reformatted text, nothing else."
-            prompt = (
+            if not hasattr(self, "_speech_llm"):
+                self._speech_llm = tts_service.speech_client()
+            llm = self._speech_llm
+            if llm is None:
+                return text
+            from src.ai import rewording_kind as rk      # S.21: the bank, the house rules once
+            system = rk.system("speech.audio_export", rk.AUDIO_SYSTEM, llm)
+            instructions = (
                 "Reformat the following text for text-to-speech output. "
                 "Expand abbreviations (Dr. -> Doctor, Mr. -> Mister, etc.), "
                 "spell out numbers (42 -> forty-two), remove markdown formatting. "
                 "Do NOT change the meaning, remove content, summarize, or add content. "
                 "Output ONLY the complete reformatted text.\n\n"
-                f"{text}"
             )
-            # max_tokens must be generous — reformatted text is at least as long
-            formatted = llm.generate_text(prompt=prompt, system_prompt=system,
-                                          max_tokens=max(len(text), 2000),
-                                          temperature=0.1)
-            return formatted if formatted else text
-        except Exception:
+            instructions, tail = rk.format_last(instructions, rk.AUDIO_FORMAT)   # S.21
+            said = speech_pieces.enhance(
+                llm, text, instructions, system, max(len(text), 2000),
+                lambda p, n: llm.generate_text(prompt=p, system_prompt=system, max_tokens=n,
+                                               temperature=0.1),
+                tail=tail, clean=rk.spoken((system, instructions, tail))) or text
+            if len(said) > ENGINE_CHUNK_SIZES.get(self.engine, 400) + 50:
+                return text                      # too long for the voice, which would drop its end
+            return said
+        except Exception as e:
+            print(f"[AudioExport] read as written ({type(e).__name__}): {e}")
             return text
 
     def _generate_audio(self, text: str):
@@ -809,8 +786,8 @@ class ExportAudioDialog(QDialog):
 
         self.format_cb = QCheckBox("Format text for speech (expand abbreviations, add pauses)")
         self.format_cb.setToolTip(
-            "Uses the local AI model to reformat text for natural speech.\n"
-            "Expands abbreviations, spells out numbers, adds breathing pauses.\n"
+            "Asks your default model (Settings ▸ Models), as Read Aloud does, to\n"
+            "reformat the text for natural speech: abbreviations and numbers in words.\n"
             "Slower but produces more natural results."
         )
         options_layout.addWidget(self.format_cb)

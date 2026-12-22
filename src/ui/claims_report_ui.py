@@ -75,7 +75,8 @@ def follow(grader: Any) -> None:
         on = project is not None and claims_report.applies(project)
         box.setVisible(on)
         if on:
-            box.setToolTip(TIP.format(chapter=pk.word(project, "chapter")))
+            from src.ui import source_words      # Z.11b: "a reference is attached: cited"
+            box.setToolTip(source_words.say(project, TIP.format(chapter=pk.word(project, "chapter"))))
             boxes[claims_report.KIND] = box
         else:
             boxes.pop(claims_report.KIND, None)

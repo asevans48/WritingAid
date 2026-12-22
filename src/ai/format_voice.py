@@ -38,7 +38,8 @@ from src.models import project_kind as pk
 WRITTEN, SPOKEN, ARTICLE = "written", "spoken", "article"
 ORDER = (WRITTEN, SPOKEN, ARTICLE)
 _FAMILY = {"novel": WRITTEN, "video_series": SPOKEN, "podcast": SPOKEN,
-           "editorial_series": ARTICLE, "journalism": ARTICLE}
+           "editorial_series": ARTICLE, "journalism": ARTICLE,
+           "academic": ARTICLE}             # Z.11: the article voice for now (Z (l))
 NAMES = {WRITTEN: "written voice", SPOKEN: "spoken voice", ARTICLE: "article voice"}
 SHORT = {WRITTEN: "Written", SPOKEN: "Spoken", ARTICLE: "Article"}
 _DONE = {WRITTEN: "written", SPOKEN: "said", ARTICLE: "written"}

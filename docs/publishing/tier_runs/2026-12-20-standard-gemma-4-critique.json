@@ -1,0 +1,131 @@
+{
+ "part": "critique",
+ "switch": "rules_critique",
+ "size": "compact",
+ "cases": {
+  "pacing": {
+   "before": [
+    8,
+    9
+   ],
+   "after": [
+    8,
+    8
+   ],
+   "noise": 1,
+   "verdict": "no worse"
+  },
+  "character": {
+   "before": [
+    3,
+    5
+   ],
+   "after": [
+    7,
+    5
+   ],
+   "noise": 2,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "score": 8,
+   "format": true,
+   "rules": 8,
+   "quotes": 8,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT\nThe cadence is brisk and efficient, utilizing a high variety score to move through time rapidly. It functions more as a narrative summary than a real-time scene, creating a sense of inevitable momentum.\n\n2. SCENE-BY-SCENE PACING\n- \"the Board would close the lighthouse at the spring tide.\" | cruise | This provides a steady, informative beat that establishes the stakes without stalling the momentum.\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" | sprint | The sudden density of information accelerates the tension, effectively shifting the story from procedural to conspiratorial.\n- \"By morning the second ledger was gone, and so was the brass rod.\" | sprint | This rapid-fire resolution provides a sharp, punchy conclusion to the chapter's movement.\n\n3. WHERE PACING WORKS\n- The sentence variety (90.60) prevents the summary-heavy prose from feeling repetitive or monotonous.\n- The transition from the domestic setting to the storm-driven climax maintains a controlled escalation of tension.\n\n4. WHERE PACSING SLIPS\n- \"The inspector arrived on the Thursday boat.\" | drag | This sentence feels like a flat transition that lacks the weight of the preceding emotional beats; consider adding a sensory detail to ground the arrival.\n- \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\" | drag | This sentence attempts to pack too much narrative movement into a single breath, flattening the tension of the crisis; consider breaking this into two distinct movements to emphasize the chaos of the failure.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n- **[MAJOR]**\n• Passage: \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\"\n• How to strengthen: Split this into two sentences to separate the physical action of the climb from the tension of Penhale's involvement.\n- **[MINOR]**\n• Passage: \"The inspector arrived on the Thursday boat.\"\n• How to strengthen: Infuse this beat with more atmospheric weight to prevent the shift from the \"nine winters\" setup to the present action from feeling too abrupt.\n- **[MINOR]**\n• Passage: \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"\n• How to strengthen: Clarify the phrasing to ensure the reader understands if the ledger was found *in* the hand or *near* the hand to avoid a momentary logic lag.",
+   "id": "pacing",
+   "after": false,
+   "repeat": 0,
+   "seconds": 14.9
+  },
+  {
+   "score": 8,
+   "format": true,
+   "rules": 8,
+   "quotes": 8,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT\nThe prose maintains a steady, rhythmic pulse that leans heavily into short, declarative sentences. This creates a clipped, efficient cadence that mirrors the mechanical nature of lighthouse upkeep.\n\n2. SCENE-BY-SCENE PACING\n- \"the Board would close the lighthouse at the spring tide.\" | cruise | This provides a necessary narrative beat to establish the stakes without breaking the flow.\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" | sprint | The sudden shift in tension works to accelerate the plot toward the midpoint.\n- \"By morning the second ledger was gone, and so was the brass rod.\" | sprint | This rapid-fire resolution provides a sharp, punchy conclusion to the chapter's rising action.\n\n3. WHERE PACING WORKS\n- The sentence variety score of 90.60 ensures that despite the short word counts, the prose does not feel repetitive or monotonous.\n- The transition from the domesticity of the kitchen table to the tension of the storm is handled with efficient, lean prose that prevents the plot from dragging.\n\n4. WHERE PACSING SLIPS\n- \"The inspector arrived on the Thursday boat.\" | drag | This sentence feels overly functional and lacks the atmospheric weight established in the opening lines. Consider expanding the sensory details to bridge the gap between the letter and the arrival.\n- \"He measured the lens, the stair, the oil store.\" | drag | This list-like structure feels too clinical for a rising action beat. You might vary the sentence structure to reflect the inspector's intrusive presence.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n- **[MINOR]**\n    • Passage: \"The inspector arrived on the Thursday boat.\"\n    • How to strengthen: Infuse more character-driven observation or atmospheric detail to prevent the arrival from feeling like a mere checklist item.\n- **[MINOR]**\n    • Passage: \"He measured the lens, the stair, the oil store.\"\n    • How to strengthen: Combine these actions or vary the sentence length to prevent the rhythm from becoming too repetitive during the inspection sequence.\n- **[MAJOR]**\n    • Passage: \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"\n    • How to strengthen: Slow down the pacing here by separating the discovery from the implication to allow the shock of the \"hidden\" ledger to land with the reader.",
+   "id": "pacing",
+   "after": true,
+   "repeat": 0,
+   "seconds": 12.9
+  },
+  {
+   "score": 3,
+   "format": true,
+   "rules": 3,
+   "quotes": 4,
+   "misquotes": 1,
+   "reply": "## Owen Darrow\nOwen appears as a man who might be hiding secrets or acting impulsively. He takes charge of the lamp during the storm, showing a practical, hands-on nature.\n**On track:**\n- Personality (Warm) — \"[No direct warmth shown, but he reads the letter aloud at the table.]\"\n\n**Drift:**\n- Personality (Careless with money) — \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" — The ledger suggests a potential for financial dishonesty or secrecy rather than simple carelessness.\n\n**Voice:**\n- N/A — Owen has no dialogue in this passage.\n\n**Arc position:**\n- On course — The tension regarding the ledger sets up his potential for conflict or growth.\n\n**Recommendations:**\n- Update the record to include potential financial secrecy or clarify if the \"second ledger\" is meant to reflect his carelessness.\n\n\n## Nell Darrow\nNell is a silent, stoic figure who maintains her duties despite the threat of the lighthouse closing. She observes the tension between her brother and the inspector without interference.\n**On track:**\n- Personality (Silent) — \"Nell said nothing.\"\n\n**Voice:**\n- Fits: \"Nell said nothing.\" matches her silent personality.\n\n**Arc position:**\n- on course: her quiet competence establishes her baseline before the conflict escalates.\n\n\n## Ambrose Penhale\nAmbrose Penhale presents as a meticulous and detached figure who focuses on measurement and order. He remains physically involved in tasks but maintains a clinical distance from the inhabitants.\n**On track:**\n- Exact — \"He measured the lens, the stair, the oil store.\"\n\n**Voice:**\n- N/A — The character has no dialogue in this passage.\n\n**Arc position:**\n- on course — The character is being established through his precise, observational actions.\n\n*(The model read the passages where each one appears, not all of the text.)*",
+   "id": "character",
+   "after": false,
+   "repeat": 0,
+   "seconds": 11.0
+  },
+  {
+   "score": 7,
+   "format": true,
+   "rules": 7,
+   "quotes": 7,
+   "misquotes": 0,
+   "reply": "## Owen Darrow\nOwen is a passive participant in the family business who appears to have a secret connection to a hidden ledger. He reacts to crisis by taking physical action to mend the lamp.\n**Drift:**\n- Personality (careless with money) — \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" — the ledger suggests a more calculated or secretive relationship with finances than mere carelessness.\n\n**Voice:**\n- Mostly fits: \"Owen swore he had never seen it.\"\n\n**Arc position:**\n- On course: the tension between his outward persona and the hidden ledger creates an active mystery.\n\n**Recommendations:**\n- Update the character record to include a potential inclination toward secrecy or financial deception to account for the ledger.\n\n\n## Nell Darrow\nNell Darrow is a quiet, observant presence who maintains her duties despite the news of the lighthouse closing. She reacts to conflict through silence and action rather than words.\n**On track:**\n- Personality (Silent) — \"Nell said nothing.\"\n- Personality (dutiful) — \"She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\"\n\n**Voice:**\n- Fits: \"Nell said nothing.\" matches her silent personality.\n\n**Arc position:**\n- On course: her quiet competence and stoicism are established through her routine.\n\n\n## Ambrose Penhale\nAmbrose Penhale presents as a meticulous and detached figure who focuses on measurement and physical order. His actions suggest a man who prioritizes his tools and observations over social interaction.\n**On track:**\n- Exact — \"He measured the lens, the stair, the oil store.\"\n\n**Voice:**\n- N/A — \"The inspector arrived on the Thursday boat.\" (No dialogue present)\n\n**Arc position:**\n- on course — The character is introduced through his specific, cold behaviors.\n\n*(The model read the passages where each one appears, not all of the text.)*",
+   "id": "character",
+   "after": true,
+   "repeat": 0,
+   "seconds": 11.5
+  },
+  {
+   "score": 9,
+   "format": true,
+   "rules": 9,
+   "quotes": 9,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT\nThe chapter utilizes a high-velocity, compressed cadence that pushes the narrative through years of history and a crisis in under 200 words. While the sentence variety is high, the density of events creates a \"sprint\" rhythm that feels more like a summary than an immersive opening.\n\n2. SCENE-BY-SCENE PACING\n- \"The inspector arrived on the Thursday boat.\" (cadence: sprint) This suits the transition from setup to conflict, though it moves with startling abruptness.\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" (cadence: sprint) This accelerates the tension, but the lack of breath between the discovery and the reaction makes the shock feel muted.\n- \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it...\" (cadence: sprint) This serves the rising action, though the compression of the storm's arrival makes the stakes feel compressed rather than earned.\n\n3. WHERE PACING WORKS\n- The sentence variety score of 90.60 ensures that even with short, punchy sentences, the prose does not feel repetitive or \"staccato.\"\n- The movement from the \"nine winters\" setup to the immediate crisis provides a clear, driving momentum that prevents the reader from settling too comfortably.\n\n4. WHERE PACING SLIPS\n- \"The inspector arrived on the Thursday boat.\" The transition from the domestic setup to the arrival of the antagonist happens too rapidly, losing the tension of the \"nine winters\" setup. Consider expanding the arrival to allow the weight of the inspection to settle.\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" The pacing here collapses the discovery and the tension into a single beat. You might slow the moment of discovery to let the reader feel the physical tension of the \"hidden\" object.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n- **[MAJOR]**\n• Passage: \"The inspector arrived on the Thursday boat. His name was Ambrose Penhale and he carried a brass measuring rod he would not let anyone touch.\"\n• How to strengthen: Break this into two distinct movements to prevent the character introduction from feeling like a list of facts; allow the \"brass measuring rod\" to be an established physical presence before the inspection begins.\n- **[MAJOR]**\n• Passage: \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand. Owen swore he had never seen it.\"\n• How to strengthen: Introduce a beat of silence or",
+   "id": "pacing",
+   "after": false,
+   "repeat": 1,
+   "seconds": 15.8
+  },
+  {
+   "score": 8,
+   "format": true,
+   "rules": 8,
+   "quotes": 8,
+   "misquotes": 0,
+   "reply": "1. RHYTHM SNAPSHOT\nThe prose maintains a steady, rhythmic pulse that mirrors the mechanical nature of lighthouse life. The sentence variety is high, allowing the narrative to move through time with a controlled, efficient cadence.\n\n2. SCENE-BY-SCENE PACING\n- \"the Board would close the lighthouse at the spring tide.\" | cruise | This provides a stable narrative foundation, establishing the stakes without rushing the emotional weight.\n- \"The inspector arrived on the Thursday boat.\" | sprint | The sudden shift in subject matter accelerates the tension, effectively transitioning from domestic life to external conflict.\n- \"By morning the second ledger was gone, and so was the brass rod.\" | sprint | This rapid-fire resolution provides a sharp, percussive end to the chapter's rising action.\n\n3. WHERE PACING WORKS\n- The balance of sentence lengths prevents the summary-heavy prose from feeling monotonous.\n- The transition from the domestic \"kitchen table\" to the atmospheric \"ninety steps\" creates a natural ebb and flow of tension.\n\n4. WHERE PACING SLIPS\n- \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" | drag | This sentence attempts to pack too much plot movement into a single breath, causing the discovery to feel unearned. Consider breaking the discovery into two beats to let the tension of the \"hidden\" object breathe.\n- \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\" | drag | The density of the clause slows the momentum of the storm's climax. You might consider separating the failure of the lamp from the physical action of the climb to sharpen the urgency.\n\n5. CONTINUITY\nN/A — adjacent context unavailable.\n\n6. NEXT REVISION PASS\n- **[MAJOR]**\n    • Passage: \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\"\n    • How to strengthen: Separate the discovery of the ledger from the physical location to prevent the sentence from feeling cluttered and to allow the shock of the \"hidden\" element to land.\n- **[MAJOR]**\n    • Passage: \"When the lamp failed at midnight it was Owen, not Nell, who climbed to mend it, and Penhale who held the ladder.\"\n    • How to strengthen: Break this into two distinct movements—the failure and the response—to prevent the climax from feeling like a list of events.\n- **[MINOR]**\n    • Passage: \"The inspector arrived on the Thursday boat. His name was Ambrose Penhale and he carried a brass measuring rod he ",
+   "id": "pacing",
+   "after": true,
+   "repeat": 1,
+   "seconds": 14.6
+  },
+  {
+   "score": 5,
+   "format": true,
+   "rules": 5,
+   "quotes": 6,
+   "misquotes": 1,
+   "reply": "## Owen Darrow\nOwen Darrow is presented as a man with a potential secret connection to a hidden ledger. His actions during the storm suggest a practical, if perhaps opportunistic, nature.\n**On track:**\n- Personality (warm) — \"[No dialogue provided to verify warmth]\"\n\n**Drift:**\n- Personality (careless with money) — \"In the oil store he found a second ledger, hidden behind the casks, in Owen's hand.\" This implies a capacity for deception or financial secrecy rather than simple carelessness.\n\n**Voice:**\n- N/A — No dialogue is present in this passage.\n\n**Arc position:**\n- On course — The tension regarding the ledger establishes a baseline for his character's motivations.\n\n**Recommendations:**\n- If the ledger is meant to represent his carelessness with money, clarify if the contents suggest he was squandering funds or hiding them.\n\n\n## Nell Darrow\nNell is a silent, stoic presence who performs her duties with quiet resolve. She reacts to the threat of the lighthouse closing and the discovery of the ledger with controlled, wordless action.\n**On track:**\n- Personality (Silent) — \"Nell said nothing.\"\n- Personality (Dutiful) — \"She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\"\n\n**Voice:**\n- Fits: \"Nell said nothing.\" matches her silent personality.\n\n**Arc position:**\n- On course: her quiet competence establishes her baseline before the conflict escalates.\n\n\n## Ambrose Penhale\nAmbrose Penhale presents as a meticulous and detached figure who focuses on measurement and order. His actions suggest a man driven by a quiet, observational curiosity.\n**On track:**\n- Exact — \"He measured the lens, the stair, the oil store.\"\n- Curious — \"In the oil store he found a second ledger, hidden behind the casks...\"\n\n**Voice:**\n- N/A — The character has no dialogue in this passage.\n\n**Arc position:**\n- On course — The character is being established through action rather than dialogue.\n\n*(The model read the passages where each one appears, not all of the text.)*",
+   "id": "character",
+   "after": false,
+   "repeat": 1,
+   "seconds": 12.1
+  },
+  {
+   "score": 5,
+   "format": true,
+   "rules": 5,
+   "quotes": 5,
+   "misquotes": 0,
+   "reply": "## Owen Darrow\nOwen Darrow appears to be an active participant in the family's crisis, taking charge of the lamp when it fails. He is also implicated in a potential deception regarding a hidden ledger.\n**On track:**\n- Personality: Warm — \"Her brother Owen read it aloud at the kitchen table\"\n\n**Drift:**\n- Personality (careless with money) — The text does not show his financial habits, though the hidden ledger suggests a different kind of carelessness or secrecy.\n\n**Voice:**\n- N/A — Owen has no dialogue in this passage.\n\n**Arc position:**\n- On course — The tension regarding the ledger establishes a baseline for his character's reliability.\n\n**Recommendations:**\n- Update the character record to include potential traits of secrecy or deception if the ledger plot is intended to be his primary driver.\n\n\n## Nell Darrow\nNell Darrow remains quiet and focused on her duties despite the news of the lighthouse closure. She maintains her routine and observes the situation without outward protest.\n**On track:**\n- Personality (Silent, dutiful, stubborn) — \"Nell said nothing. She climbed the ninety steps, trimmed the wick, and watched the grey water until the lamp was steady.\"\n\n**Voice:**\n- Fits: \"Nell said nothing.\"\n\n**Arc position:**\n- on course: her quiet adherence to her routine establishes her baseline personality.\n\n\n## Ambrose Penhale\nAmbrose Penhale presents as a meticulous and detached figure who focuses on measurement and order. He maintains a physical distance from others through his attachment to his tools.\n**On track:**\n- Exact — \"He measured the lens, the stair, the oil store.\"\n\n**Voice:**\n- N/A — \"The inspector arrived on the Thursday boat.\" (No dialogue present)\n\n**Arc position:**\n- On course — The character establishes a baseline of cold, observant behavior.\n\n*(The model read the passages where each one appears, not all of the text.)*",
+   "id": "character",
+   "after": true,
+   "repeat": 1,
+   "seconds": 11.4
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-20 12:47"
+}

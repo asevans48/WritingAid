@@ -246,7 +246,9 @@ def ask(llm: Any, project: Any, character: Any, scope: Optional[str], point: str
     p = cp.PROMPTS["interview"]
     asked = cp.ooc_question(question) if ooc else question
     from src.ai import chat_fit                 # L.7: shortened only when it does not fit
-    system, history = chat_fit.fit_history(llm, asked, system_for(m, ooc), history_for(turns, ooc),
+    from src.ai import people_kind              # S.18: the bank and the house rules, once
+    said = people_kind.interview(system_for(m, ooc), m["name"], m["point"], ooc, llm, project)
+    system, history = chat_fit.fit_history(llm, asked, said, history_for(turns, ooc),
                                            p.max_tokens, "interview")
     if ooc:
         reply = llm.generate_text(prompt=asked,

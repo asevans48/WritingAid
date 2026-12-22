@@ -12,6 +12,8 @@ critique, Rephrase, the editor's two search windows), each a full
   marks its own index stale); the next use refreshes it;
 * :func:`adopt`: the main window's own index becomes the project's, so
   the chat and the screens share one;
+* while the main window's is still being built (``later``, SP.6),
+  :func:`for_project` finishes it and :func:`touch` is remembered;
 * :func:`forget`: drop it (a project closed or replaced);
 * :func:`lock`: held while a search runs, so a refresh on another
   thread never changes the index under it.
@@ -32,6 +34,8 @@ from __future__ import annotations
 
 import threading
 from typing import Any, Dict, List, Optional
+
+from src.ai.retrieval import later
 
 #: Projects kept at most; the oldest is let go past this.
 KEEP = 4
@@ -77,6 +81,7 @@ def for_project(project: Any) -> Any:
     """The project's one index (an ``EnhancedRAGSystem``), up to date."""
     if project is None:
         return None
+    later.ready(project)                             # SP.6: never one half built
     with _guard:
         e = _entry(project)
         if e is None:
@@ -151,6 +156,7 @@ def adopt(project: Any, rag: Any) -> None:
 
 def touch(project: Any) -> None:
     """Mark the project's index changed: the next use refreshes it."""
+    later.touched(project)                           # SP.6: while it is being built
     with _guard:
         e = _entry(project)
         if e is not None:
@@ -172,6 +178,8 @@ def refresh(project: Any, rag: Any) -> None:
     done (the main window's lazy refresh)."""
     with lock(project):
         rag.refresh_index()
+    from src.ai.retrieval import kept_index         # SP.16: what changed, kept in a quiet turn
+    kept_index.keep(project, rag)
     with _guard:
         e = _entry(project)
         if e is not None and e.rag is rag:

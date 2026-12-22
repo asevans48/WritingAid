@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "project_name": "Night Shift",
+  "subproject": {
+    "id": "97384cec",
+    "name": "The Fall",
+    "description": "",
+    "kind": "novella",
+    "manuscript": {
+      "title": "The Fall",
+      "author": "",
+      "chapters": [
+        {
+          "id": "f1",
+          "number": 1,
+          "title": "Low Tide",
+          "content": "",
+          "html_content": "",
+          "file_path": "subprojects/97384cec/chapters/chapter_001/revision_001.md",
+          "folder_path": "subprojects/97384cec/chapters/chapter_001",
+          "active_revision_number": 1,
+          "plan": "",
+          "plan_file_path": null,
+          "planning": {
+            "outline": "",
+            "events": [],
+            "description": "",
+            "todos": [],
+            "notes": [],
+            "subplot_notes": [],
+            "feedback": {
+              "entries": []
+            },
+            "scene_list": [],
+            "characters_featured": [],
+            "locations": [],
+            "themes": [],
+            "pov_character": "",
+            "timeline_position": "",
+            "tone": "",
+            "voice": "",
+            "style": "",
+            "pacing": ""
+          },
+          "revisions": [
+            {
+              "revision_number": 1,
+              "content": "",
+              "html_content": "",
+              "file_path": "subprojects/97384cec/chapters/chapter_001/revision_001.md",
+              "timestamp": "2026-12-20T21:56:19.599035",
+              "notes": "Initial",
+              "word_count": 64,
+              "parent_revision_number": null,
+              "label": "",
+              "is_original": false
+            }
+          ],
+          "annotations": [],
+          "notes": "",
+          "word_count": 0,
+          "folder_root": "subprojects/97384cec/chapters",
+          "created_at": "2026-12-20T21:56:19.598004",
+          "updated_at": "2026-12-20T21:56:19.598005"
+        }
+      ],
+      "total_word_count": 0,
+      "folder_root": "subprojects/97384cec/chapters",
+      "created_at": "2026-12-20T21:56:19.597844",
+      "updated_at": "2026-12-20T21:56:19.597844"
+    },
+    "created_at": "2026-12-20T21:56:19.597841",
+    "updated_at": "2026-12-20T21:56:19.597841"
+  },
+  "draft_ids": [],
+  "plot_shared": false,
+  "plot": {
+    "freytag_pyramid": {
+      "exposition": "",
+      "rising_action": "",
+      "climax": "",
+      "falling_action": "",
+      "resolution": "",
+      "num_acts": 3,
+      "act_names": [
+        "Act I",
+        "Act II",
+        "Act III"
+      ],
+      "events": []
+    },
+    "main_plot": "",
+    "subplots": [],
+    "themes": [],
+    "promises": [],
+    "tensions": [],
+    "theme_details": []
+  },
+  "studio": {
+    "own": true,
+    "look": {
+      "backend_preference": "",
+      "grid_cols": 6,
+      "grid_rows": 8,
+      "default_duration_seconds": 8.0,
+      "style_preset": "",
+      "style_description": "",
+      "use_ai_prompt_refinement": true,
+      "active_chapter_id": ""
+    },
+    "cards": []
+  }
+}

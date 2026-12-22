@@ -199,7 +199,7 @@ def test_prompt_11_holds_the_goals_first_and_nothing_private_and_its_blocks_pars
     llm = FakeLLM(REPLY)
     res = ws.model_wants(llm, p, _exchange(), p.manuscript.chapters[1])
     call = llm.calls[0]
-    assert call["system"] == cp.WANTS_SYSTEM and call["temperature"] == 0.2
+    assert call["system"].startswith(cp.WANTS_SYSTEM) and call["temperature"] == 0.2
     assert call["max_tokens"] == 700 and call["task_type"] == "character_wants"
     prompt = call["prompt"]
     assert "- Mara (protagonist): wants: to keep her brother home; drives: fear of being " \

@@ -150,6 +150,11 @@ def load(chapter_editor: Any) -> None:
     if panel is None or chapter is None:
         return
     planner._outline_chapter = chapter
+    planner._outline_project = getattr(chapter_editor, "project", None)   # Z.2
+    try:
+        from src.ui import part_form_ui; part_form_ui.planner_loaded(chapter_editor, panel)   # Z.2
+    except Exception as e:                        # never break the Planner
+        print(f"[planner] form link: {e}")
     panel.load_chapter(getattr(chapter, "id", None), getattr(chapter, "title", "") or "",
                        outline_for(chapter))
 
@@ -232,6 +237,11 @@ def _card_extras(planner: Any, card: _BeatCard, index: int, beat: _Beat) -> None
     state = {"title": beat.title}
     card.title_edited.connect(partial(_title_edited, planner, state))
     card.body_edited.connect(partial(_body_edited, planner, state))
+    from src.ui import part_form_ui   # Z.2: a form's card shows what goes in it, in grey
+    part_form_ui.card_hint(getattr(planner, "_outline_project", None),
+                           getattr(planner, "_outline_chapter", None), card, beat)
+    from src.ui import card_sources   # Z.4: Add from a source ▸, a true story only
+    card_sources.attach(getattr(planner, "_outline_project", None), card)
     row = _row_for(planner, beat.title)
     if row is None:
         return

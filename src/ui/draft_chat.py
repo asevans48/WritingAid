@@ -137,6 +137,10 @@ class Flow:
         lines = [self.brief.as_words()]
         if self.session.target == "chapter_draft":
             lines.append(drafted_text.voice_ready(self.project).words)
+        from src.ui import section_drafts_ui                # Z.15: once, in a paper
+        once = section_drafts_ui.first_line(self.project, getattr(self, "chapter", None))
+        if once:
+            lines.append(once)
         self.host.say("\n\n".join(lines))
         self.save()
         self.blocks()
@@ -989,6 +993,8 @@ class WindowHost(Host):
             mode = "replace_chapter" if (chapter.content or "").strip() else "append_to_chapter"
             writer_insert.insert(self.mw, ce, text, mode)
             drafted_text.record(self.project, chapter.id, text, how="draft")
+            from src.ui import section_drafts_ui            # Z.15: a paper's marks linked
+            section_drafts_ui.link_taken(ce, self.project, chapter, text)
             return f"The draft is in {getattr(chapter, 'title', '') or 'the chapter'}; your " \
                    "text before it is kept as a revision (Ctrl+Z also takes it back)."
         from pathlib import Path
@@ -1066,7 +1072,8 @@ def _show_window(mw: Any, flow: Flow, beat: int, versions: List[Any]) -> None:
     win.show_beat(beat, len(beats), beats[beat].get("text", "") if beat < len(beats) else "",
                   versions, start=beat_choice.typed(flow.session, beat), measure=measure,
                   on_typing=lambda b, t: beat_choice.keep_typing(flow.session, b, t),
-                  own_lines=own_lines)
+                  own_lines=own_lines,
+                  reporting=(eng.not_in_reporting if eng is not None else None))   # Z.5
     win.show()
     win.raise_()
 

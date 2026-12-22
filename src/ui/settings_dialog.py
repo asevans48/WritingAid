@@ -1865,6 +1865,8 @@ class SettingsDialog(QDialog):
         provider_map = {"local": 0, "claude": 1, "chatgpt": 2, "gemini": 3}
         current_provider = settings.get("prompt_llm_provider", "local")
         self.prompt_llm_provider.setCurrentIndex(provider_map.get(current_provider, 0))
+        from src.ai.prompt_model import TOOLTIP as _LOCAL_SLM_TIP   # PC.11c: on this computer
+        self.prompt_llm_provider.setItemData(0, _LOCAL_SLM_TIP, Qt.ItemDataRole.ToolTipRole)
         prompt_layout.addRow("Provider:", self.prompt_llm_provider)
 
         self.prompt_llm_model = QComboBox()

@@ -91,7 +91,7 @@ def intended_keys(project: Any) -> Set[str]:
         keys: Set[str] = set()
         if stamp is not None:
             from src.data import readiness_state as rs
-            d = rs.load(project).get("dismissed")
+            d = rs.view(project).get("dismissed")
             if isinstance(d, dict):
                 keys = {k for k, v in d.items() if isinstance(v, dict)}
         if len(_cache) > 50:

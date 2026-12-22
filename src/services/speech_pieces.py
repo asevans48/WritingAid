@@ -18,7 +18,7 @@ No Qt here.
 
 from __future__ import annotations
 
-from typing import Any, Callable, List
+from typing import Any, Callable, List, Optional
 
 from src.ai import context_budget as cb
 from src.ai import request_budget as rb
@@ -49,10 +49,19 @@ def piece_tokens(llm: Any, instructions: str, system: str) -> int:
 
 
 def enhance(llm: Any, text: str, instructions: str, system: str, want: int,
-            ask: Callable[[str, int], str]) -> str:
+            ask: Callable[[str, int], str], tail: str = "",
+            clean: Optional[Callable[[str, str], str]] = None) -> str:
     """``text`` marked for speech: whole as before when it fits, else in
     pieces joined. ``ask(prompt, max_tokens)`` sends one request;
-    ``instructions`` come before the text in each prompt."""
+    ``instructions`` come before the text in each prompt. S.21: ``tail``
+    (the format, when it is said last) comes after it, and ``clean(reply,
+    piece)`` takes out of a reply what must never be read aloud; with
+    neither, every request and reply is as before."""
+    if tail or clean is not None:
+        def asked(p: str, n: int, piece: str) -> str:
+            reply = ask(p, n)
+            return clean(reply, piece) if clean is not None and reply else reply
+        return _enhance(llm, text, instructions, system, want, asked, tail)
     prompt = instructions + text
     budget = rb.plan(llm, TASK, reply_for(llm, text))
     if budget.enough and budget.fits(prompt, system):
@@ -66,6 +75,26 @@ def enhance(llm: Any, text: str, instructions: str, system: str, want: int,
     for piece in pieces:
         b = rb.plan(llm, TASK, reply_for(llm, piece))
         out.append(_given(ask(instructions + piece, b.reply_tokens), piece))
+    return "\n\n".join(out)
+
+
+def _enhance(llm: Any, text: str, instructions: str, system: str, want: int,
+             ask: Callable[[str, int, str], str], tail: str) -> str:
+    """:func:`enhance` with the format after the text (S.21): the same
+    fitting, with the format counted as part of the instructions."""
+    prompt = instructions + text + tail
+    budget = rb.plan(llm, TASK, reply_for(llm, text))
+    if budget.enough and budget.fits(prompt, system):
+        give = max(budget.reply_tokens, min(int(want), rb.output_limit(llm) or int(want),
+                                            max(1, budget.context // 2)))
+        if cb.count_messages(llm, prompt, system) <= cb.room(llm, give):
+            return _given(ask(prompt, give, text), text)
+        return _given(ask(prompt, budget.reply_tokens, text), text)
+    pieces = cb.pieces(text, piece_tokens(llm, instructions + tail, system), llm) or [text]
+    out: List[str] = []
+    for piece in pieces:
+        b = rb.plan(llm, TASK, reply_for(llm, piece))
+        out.append(_given(ask(instructions + piece + tail, b.reply_tokens, piece), piece))
     return "\n\n".join(out)
 
 

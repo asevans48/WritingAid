@@ -29,7 +29,13 @@ def words_text(chapter_editor: Any, words: int) -> str:
         text = None
     if text is not None and runtime.timed(project):    # F.4: the spoken words
         words = runtime.shown_words(project, words, runtime.timed_words(project, text))
-    return runtime.words_label(project, words, text)
+    try:                                               # Z.2: the part's own length or its form's
+        from src.ui import part_form_ui
+        line = part_form_ui.words_label(project, getattr(chapter_editor, "chapter", None),
+                                        words, text)
+    except Exception:
+        line = None
+    return line or runtime.words_label(project, words, text)
 
 
 def total_text(manuscript_editor: Any, total: int) -> str:

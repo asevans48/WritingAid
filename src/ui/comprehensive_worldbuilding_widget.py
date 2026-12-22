@@ -119,6 +119,7 @@ class ComprehensiveWorldBuildingWidget(QWidget):
             ("Maps", "maps_widget", MapBuilderWidget),
             ("Encyclopedia", "encyclopedia_widget", EncyclopediaWidget),
         ]
+        from src.ui import world_changes_page; sections.append(world_changes_page.SECTION)  # PC.8
 
         for display_name, attr_name, widget_class in sections:
             widget = widget_class()

@@ -15,6 +15,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QDialog, QDialogButtonBox, QGroupBox, QLabel, QVBoxLayout, QWidget,
 )
+from src.ui.kind_words import kids
 
 KEY = "video_studio/side_panel_open"
 
@@ -56,9 +57,9 @@ def install(studio) -> None:
 
 def _texts(studio, title: str):
     """The labels' text in the panel's box called ``title``."""
-    for box in studio.findChildren(QGroupBox):
+    for box in kids(studio, QGroupBox):
         if box.title() == title:
-            return [(lbl.text(), lbl.textFormat()) for lbl in box.findChildren(QLabel)
+            return [(lbl.text(), lbl.textFormat()) for lbl in kids(box, QLabel)
                     if lbl.text().strip()]
     return []
 

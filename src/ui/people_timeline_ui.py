@@ -90,7 +90,8 @@ def apply_plot(pm: Any, project: Any) -> None:
             tabs.setTabText(0, want)
     page = tabs.widget(0) if tabs is not None and tabs.count() else None
     if page is not None:
-        for lab in page.findChildren(QLabel):
+        from src.ui.kind_words import kids
+        for lab in kids(page, QLabel):
             original = lab.property(_ORIGINAL)
             if original is None:
                 if lab.text() not in ("Plot Events",) and not lab.text().startswith("Timeline view"):
@@ -100,9 +101,11 @@ def apply_plot(pm: Any, project: Any) -> None:
             if original == "Plot Events":
                 want = pk.word(project, "plot events", capital=True) if true else original
             else:
-                want = pk.say(project, "What happened, in the order it happened. Edit an event "
-                              "to give it a date, the chapters that tell it and its "
-                              "sources.") if true else original           # F.15: the kind's word
+                from src.ui import source_words                # Z.11b: a paper's word
+                want = source_words.say(project, pk.say(
+                    project, "What happened, in the order it happened. Edit an event "
+                    "to give it a date, the chapters that tell it and its "
+                    "sources.")) if true else original           # F.15: the kind's word
             if lab.text() != want:
                 lab.setText(want)
     timeline = getattr(pm, "event_timeline", None)

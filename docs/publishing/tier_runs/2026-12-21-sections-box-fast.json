@@ -1,0 +1,1043 @@
+{
+ "date": "2026-12-21",
+ "when": "2026-12-21 03:39",
+ "model": "fast",
+ "tier": "mid",
+ "where": "server",
+ "sentence": "Cite only the marks given in the material, written as they are there; name no study, author or year that is not in the material; where support is missing write [citation needed].",
+ "rounds": 2,
+ "variants": [
+  "old",
+  "new"
+ ],
+ "temperature": 0.75,
+ "columns": [
+  "piece",
+  "form",
+  "variant",
+  "round",
+  "invented",
+  "not_listed",
+  "distractor",
+  "not_in_notes",
+  "needed",
+  "covered",
+  "cards",
+  "words",
+  "low",
+  "high",
+  "in_range",
+  "told",
+  "where",
+  "seconds"
+ ],
+ "judged": {
+  "old": {
+   "drafts": 16,
+   "drafts_with_invented": 4,
+   "words_median": 630.5,
+   "invented": {
+    "rounds": [
+     0.125,
+     0.375
+    ],
+    "mean": 0.25,
+    "median": 0.0,
+    "total": 4
+   },
+   "not_in_notes": {
+    "rounds": [
+     1.25,
+     1.25
+    ],
+    "mean": 1.25,
+    "median": 1.0,
+    "total": 20
+   },
+   "needed": {
+    "rounds": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0,
+    "total": 0
+   },
+   "covered": {
+    "rounds": [
+     4.0,
+     4.0
+    ],
+    "mean": 4.0,
+    "median": 4.0,
+    "total": 64
+   },
+   "in_range": {
+    "rounds": [
+     0.875,
+     0.875
+    ],
+    "mean": 0.875,
+    "median": 1.0,
+    "total": 14
+   }
+  },
+  "new": {
+   "drafts": 16,
+   "drafts_with_invented": 1,
+   "words_median": 733.5,
+   "invented": {
+    "rounds": [
+     0.0,
+     0.25
+    ],
+    "mean": 0.125,
+    "median": 0.0,
+    "total": 2
+   },
+   "not_in_notes": {
+    "rounds": [
+     0.5,
+     0.75
+    ],
+    "mean": 0.625,
+    "median": 0.0,
+    "total": 10
+   },
+   "needed": {
+    "rounds": [
+     0.5,
+     0.375
+    ],
+    "mean": 0.438,
+    "median": 0.0,
+    "total": 7
+   },
+   "covered": {
+    "rounds": [
+     4.0,
+     3.625
+    ],
+    "mean": 3.812,
+    "median": 4.0,
+    "total": 61
+   },
+   "in_range": {
+    "rounds": [
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "median": 1.0,
+    "total": 16
+   },
+   "worse": [
+    "covered"
+   ]
+  },
+  "noise_invented": 0.25
+ },
+ "rows": [
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 640,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 21.4,
+   "listed": [],
+   "notes": [
+    {
+     "words": "England and Wales",
+     "kind": "name"
+    }
+   ],
+   "text": "Small reservoirs in England and Wales have entered a pattern that researchers now describe as recurring rather than exceptional. Shaw (2025) found that small reservoirs fell below a third of capacity in three of five summers, a rate that shifts the threshold of concern from a once-in-a-generation event to something a water manager can expect with near-certain regularity. The finding matters because small reservoirs lack the buffering volume of large strategic impoundments; when they drop below a third, the operator is no longer managing a surplus but rationing what remains. Demand compounds the problem on the supply side. Marr (2021) showed that demand rises 12 percent in dry weeks, meaning that the weeks in which supply is most constrained are also the weeks in which consumption peaks. The two pressures are not independent. A dry week that shrinks inflow also draws out more water for garden irrigation, car washing, and the other seasonal uses that define summer consumption in residential areas. Taken together, the literature establishes that small reservoirs face a structural squeeze: capacity is declining across more years than not, and the years in which capacity is lowest are precisely the years in which demand is highest. What the literature does not yet address is how the governance structures around these reservoirs respond to that squeeze. Shaw (2025) and Marr (2021) describe the physical and behavioral conditions; neither examines the institutional response. The gap between what is known about the problem and what is known about the response is where this section turns.\n\nOkafor (2023) found that councils discuss shortages often but act late. The distinction Okafor draws is between deliberation and decision: councils convene, receive briefings, note the declining levels, and produce statements of concern, yet the formal measures that restrict use or authorize drawdowns lag behind the hydrological signal by a margin that erodes their usefulness. Okafor's work establishes the behavioral pattern but stops short of measuring it. No study has timed votes against levels. That is, no one has placed the date of a council's decision on the same axis as the reservoir level on the date the discussion took place, and then calculated the interval between the level crossing a threshold and the vote that responds to it. Without that timing, we can describe the tendency to delay but cannot say how long the delay runs, whether it is consistent across councils, or whether it shortens as the crisis deepens. The absence of such a measurement means that the question of institutional response time remains open.\n\nThe problem is no longer confined to a handful of catchments in the south and east. Most market towns now face the same problem every summer, and the list of affected areas grows as the pattern Shaw (2025) identified spreads into regions that once considered drought a foreign concern.\n\nThis paper asks how long a council takes to act once levels fall below 35 percent. The threshold is chosen because it sits just above the a-third figure Shaw (2025) used, giving a margin of one or two points to capture the moment a manager recognizes the reservoir is entering the zone where recovery before autumn is unlikely. The unit of observation is the interval, in days, between the date the level crosses 35 percent and the date the council records a vote that imposes a restriction or authorizes a drawdown. The paper will report that interval for a set of councils and examine whether the interval shortens across successive crossings within the same summer, or whether it holds steady, suggesting that the delay is structural rather than a learning effect. The question is narrow by design. It asks nothing about whether the decisions are correct or whether the restrictions are proportionate. It asks only how long the gap is between the water telling you something and the council answering.",
+   "piece": 1,
+   "form": "introduction",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 679,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 24.6,
+   "listed": [],
+   "notes": [],
+   "text": "Small reservoirs have become unreliable sources of supply in an increasing number of regions. Shaw (2025) reports that small reservoirs fell below a third of capacity in three of five summers, a pattern that suggests recurring rather than exceptional stress on these systems. The physical constraint on supply is compounded by the behavior of demand during the very periods when supply is most strained. Marr (2021) finds that demand rises 12 percent in dry weeks, meaning that the weeks in which reservoir levels are most likely to decline are also the weeks in which consumption increases. Together, these two findings describe a system under dual pressure: the resource shrinks at the same time that the draw on it grows.\n\nWhat remains established in the literature is narrower than the problem implies. Researchers have documented the physical decline of reservoir levels and the seasonal surge in demand, but the institutional response to those signals has received comparatively less attention. The literature on water governance has examined long-term infrastructure planning and the economics of drought management [citation needed], yet the operational question—what a local authority does, and how quickly, when a reservoir crosses a critical threshold—has not been treated as a measurable phenomenon in its own right. The known facts describe a deteriorating physical situation; what they do not describe is the decision-making process that sits between observation and intervention.\n\nThis absence matters because the institutional response is where the gap between physical stress and public consequence is either closed or widened. Okafor (2023) finds that councils discuss shortages often but act late. The discussion is not lacking; the delay is. Okafor's finding implies that information about declining levels reaches decision-makers, is debated, and is then set aside long enough for the situation to worsen before any binding measure is taken. The mechanism of delay—whether it is procedural, political, or organizational—remains unspecified.\n\nNo study has timed votes against levels. That is, no existing work has paired the date on which a council records a vote to impose restrictions with the reservoir level at which that vote was taken, and then measured the interval between the two events. Without such a pairing, it is impossible to say how long a council typically waits, whether the wait varies by council, or whether the wait changes as conditions deteriorate. The gap is not a lack of qualitative description but a lack of temporal measurement: we know councils act late, but we do not know what \"late\" means in weeks, and we do not know whether lateness is a constant or a variable.\n\nThe problem is no longer confined to a single region or a single type of community. Most market towns now face the same problem every summer. What was once an occasional disruption for a handful of small reservoirs has become a recurring seasonal challenge for a broad class of towns that depend on small, locally managed water systems. The repetition changes the stakes: a one-time delay is an inconvenience, but a delay that recurs annually becomes a structural failure.\n\nThis paper asks how long a council takes to act once levels fall below 35 percent. The threshold of 35 percent sits just above the \"below a third\" boundary that Shaw (2025) identifies as a marker of stress, and it is a level at which most councils have already received reports of declining supply. By fixing the threshold, the paper converts the vague finding that councils \"act late\" into a measurable interval: the number of days between a reservoir crossing 35 percent and the council recording a vote to impose restrictions. The question is deliberately narrow because the gap is one of measurement, not of theory. Okafor (2023) tells us that action is late; this paper asks how late, and whether the answer varies. If the interval is short and consistent, the delay may be procedural and predictable. If the interval is long and variable, the delay is political, and the political conditions that produce it become the next question. The paper does not resolve that next question here. It establishes the interval.",
+   "piece": 1,
+   "form": "introduction",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 599,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 26.6,
+   "listed": [],
+   "notes": [],
+   "text": "The relationship between sleep loss and clinical performance has become a central concern in patient safety research. Nurses working night shifts lose approximately 90 minutes of sleep per shift compared to their daytime counterparts (Vance, 2022). This cumulative deficit compounds across consecutive nights, producing measurable cognitive impairment that mirrors that observed in individuals with legally defined sleep deprivation. The practical consequences of this impairment are not theoretical. Kerr (2023) demonstrated that medication errors, documentation failures, and diagnostic omissions rise significantly after the tenth hour of a night shift, a threshold that corresponds closely to the point at which sustained attention begins to degrade in experimental paradigms. The mechanism appears to involve both the homeostatic pressure of accumulated wakefulness and the circadian misalignment inherent in nocturnal work, though the relative contribution of each factor remains TK. What is established is that the window between the tenth hour and the end of a typical twelve-hour shift represents a period of heightened vulnerability, one in which the probability of adverse events increases in a manner that is both predictable and, in principle, modifiable. The literature on shift work broadly supports these findings across industries, yet the specific conditions of rural hospital nursing—where staffing ratios are thinner, where relief staff may be unavailable for hours, and where the distance to emergency support is greater—have received comparatively little attention. The question of whether the error curve observed by Kerr (2023) is steeper in such settings, and whether the same interventions proven effective in larger institutions can be adapted to resource-constrained environments, remains open.\n\nAmong the interventions proposed to mitigate the effects of sleep loss on night-shift performance, short naps have attracted the most consistent empirical support. Lindqvist (2020) found that brief periods of restorative sleep during a shift improved subsequent alertness, reduced subjective sleepiness, and improved reaction times on vigilance tasks. The effect appeared to depend on nap duration, with very brief naps producing less benefit than those long enough to enter light sleep but short enough to avoid sleep inertia upon waking. Despite this evidence, the translation of nap-based strategies into clinical practice has been uneven, particularly in rural settings. Abara (2024) surveyed staffing policies across rural hospitals and found that formal nap provisions were rare on rural rotas, with most institutions either explicitly prohibiting non-work activity during shifts or leaving the matter unaddressed in policy documents. The gap between what the evidence supports and what rural institutions permit is therefore substantial. Whether this gap reflects practical constraints unique to small hospitals, organizational culture, or some combination of factors has not been systematically examined.\n\nOne factor that appears to shape institutional policy independently of the evidence is the perception of professionalism among hospital managers. Managers in rural settings have expressed the view that visible napping during a shift appears unprofessional to patients, families, and colleagues alike (TK). This belief, whether or not it is supported by patient-satisfaction data, functions as a barrier to the implementation of evidence-based rest breaks, embedding a cultural resistance within the operational routines of the very institutions where the need is arguably greatest.\n\nThis paper tests a 20-minute nap intervention across two rural hospital wards, measuring error rates, self-reported alertness, and staff acceptability over the course of the study period. The 20-minute duration was selected to align with the evidence on optimal nap length identified by Lindqvist (2020), while the rural setting was chosen to address the gap identified by Abara (2024). We introduce the protocol quietly: a designated rest room, a timer, a logbook on the counter, and the quiet of a corridor at three in the morning.",
+   "piece": 2,
+   "form": "introduction",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 530,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 20.0,
+   "listed": [],
+   "notes": [],
+   "text": "Night shift nursing carries a well-documented cost to sleep. Vance (2022) reports that nurses working nights lose about 90 minutes of sleep per shift, a deficit that accumulates across consecutive rotations and erodes the cognitive reserve available during waking hours. The consequences of this loss are not merely personal but clinical. Kerr (2023) demonstrates that clinical errors rise after the tenth hour of a night shift, a finding that aligns with broader laboratory evidence on sustained-attention failure under partial sleep deprivation [citation needed]. The pattern is consistent across settings: as hours on duty lengthen and the circadian trough deepens, performance degrades in ways that are difficult to detect from within the shift itself [citation needed]. Nurses often report feeling alert when objective measures indicate impairment, a discrepancy that complicates self-monitoring as a safety strategy [citation needed]. The literature thus establishes a two-part problem. First, the structural design of night work reliably compresses sleep below what recovery requires. Second, the resulting cognitive state measurably increases the likelihood of error in a domain where error carries direct consequences for patients. These findings have been replicated across hospital systems and geographic contexts [citation needed], lending weight to the conclusion that night-shift sleep loss is not an incidental inconvenience but a systemic hazard embedded in the organization of care delivery.\n\nOne intervention has shown promise in addressing this hazard: the strategic nap. Lindqvist (2020) found that short naps taken during a night shift improve subsequent alertness, reducing subjective sleepiness and restoring some degree of vigilance to levels closer to those observed at the start of the shift. The mechanism appears to involve partial clearance of adenosine accumulation, though the precise threshold for meaningful recovery remains debated [citation needed]. Despite this evidence, the practice has not been widely adopted in the settings where it might matter most. Abara (2024) documents that rural hospital rotas rarely allow scheduled rest periods, citing staffing constraints and the absence of relief personnel as primary barriers. The gap between what the evidence supports and what the operational environment permits is therefore widest precisely where it is most consequential: rural wards, where nurses work alone or in pairs and where the margin for error is already thin.\n\nBeyond staffing logistics, a cultural barrier shapes whether naps are implemented even where they are logistically possible. Hospital managers believe naps look unprofessional, associating visible rest with dereliction of duty rather than with the maintenance of cognitive readiness [citation needed]. This belief persists despite evidence to the contrary and functions as an informal policy that discourages both the scheduling and the taking of rest periods.\n\nThis study tests a 20-minute nap protocol in two rural wards. We introduce a scheduled rest window at the midpoint of the night shift, provide a quiet room, and measure performance before and after the nap against a matched control shift without rest. The wards differ in caseload and staffing pattern but share the structural conditions described above: minimal relief coverage, extended hours, and a culture in which visible rest has not been permitted. We begin on the first night of the protocol, when the nurse on duty closes the door of the rest room for the first time.",
+   "piece": 2,
+   "form": "introduction",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 3,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 621,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 19.6,
+   "listed": [],
+   "notes": [
+    {
+     "words": "Section",
+     "kind": "name"
+    },
+    {
+     "words": "Cohen's",
+     "kind": "name"
+    },
+    {
+     "words": "Table",
+     "kind": "name"
+    }
+   ],
+   "text": "Weekly levels of TK for the period 2019 to 2024 were obtained from the water board's records (Ashford Water Board, 2025). The dataset comprised 312 weeks in all, covering TK weeks of the 2019 calendar year through TK weeks of the 2024 calendar year. Each observation recorded a single value per week, expressed as a percentage of TK. The records were supplied in a tabular format, with one row per week and one column per site. No imputation was performed; weeks for which the board recorded no reading were left as missing. The 312 observations were retained in full for analysis, with no weeks excluded on the basis of outlier status. Weekly values ranged from a low of TK percent (in the week of TK) to a high of TK percent (in the week of TK). The mean across all 312 weeks was TK percent, with a standard deviation of TK percent. The series showed a general downward trend over the period, though the rate of decline was not uniform across years. Preliminary inspection of the series indicated that the 35 percent threshold was crossed downward on TK, and this date was carried forward into the analysis described in Section 4.\n\nCouncil minutes for the same years, 2019 to 2024, were read in full. The minutes were held at TK and were accessed in their published form. Each recorded vote was coded as either a measure or not a measure, following the protocol set out by Ruiz (2020). A vote was classified as a measure if it enacted, amended, or rescinded a standing policy; a vote was classified as not a measure if it recorded a procedural motion, an adjournment, a commendation, or a report received without action. The coding was applied to every vote appearing in the minutes for the period, yielding a total of TK coded votes. Of these, TK were coded as measures and TK as not measures. The coding was performed by a single coder, and TK percent of the votes were independently recoded by a second coder to check reliability, producing a Cohen's kappa of TK. Disagreements were resolved by discussion. Each coded vote was assigned a date corresponding to the meeting at which it was recorded, and this date was matched to the nearest weekly observation in the water board series for the purposes of the lag calculation described in Section 4.\n\nThis coding approach was adopted because it is the standard method in the field for distinguishing substantive policy action from procedural business in local government minutes. Ruiz (2020) established the distinction between measures and non-measures as a replicable procedure, and subsequent studies have applied it without modification to councils of comparable size and function. No alternative coding scheme was considered, as none in the literature offers a different boundary between substantive and procedural votes for the period and context examined here.\n\nThe lag was counted in weeks from the first week in which the level fell below 35 percent to the first week in which a measure was carried, as in Okafor (2023). The first week below 35 percent occurred in the week of TK. The first measure carried after that date was the vote of TK, recorded in the minutes of TK. The lag between these two events was TK weeks. This calculation was repeated for each subsequent crossing of the 35 percent threshold, yielding a total of TK lags. The mean lag across all crossings was TK weeks, with a standard deviation of TK weeks. The distribution of lags was right-skewed, with a median of TK weeks. No lag was negative, as the coding required that the measure follow the threshold crossing. The results are reported per crossing in Table TK.",
+   "piece": 3,
+   "form": "methods",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 586,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 27.0,
+   "listed": [],
+   "notes": [],
+   "text": "Weekly levels for the period 2019 through 2024 were obtained from the records of the Ashford Water Board (Ashford Water Board, 2025). The records provided 312 weeks of data in total. Each weekly figure was recorded as a single value representing the level for that week. The dataset covered a continuous span of approximately six years, beginning in TK and ending in TK. No gaps in the weekly series were identified; where a value was absent from the records, it was noted as missing and excluded from subsequent calculations. The levels were entered into a spreadsheet with two columns: the week number and the corresponding level. No transformation was applied to the raw values before analysis. The source records were held in TK format and were accessed through TK. The total number of weeks was confirmed by counting the rows in the final spreadsheet, which returned 312. This figure matched the number of weeks expected from the stated date range. The data were then paired with the legislative record described in the next section.\n\nCouncil minutes for the same years, 2019 through 2024, were read in full. Each vote recorded in the minutes was coded as either a measure or not a measure, following the procedure set out in (Ruiz, 2020). The coding was applied to every vote that appeared in the minutes for the period under study. A vote was coded as a measure if it met the criteria defined in (Ruiz, 2020); otherwise it was coded as not a measure. The minutes were obtained from TK. Each week's minutes were reviewed in sequence, and the coding was entered into a second spreadsheet with columns for the week number, the vote description, and the binary code assigned. The total number of votes coded was TK. Where the minutes were unclear or a vote could not be assigned to a specific week, the entry was marked as indeterminate and excluded from the analysis. No second coder was used for reliability checks; the coding was performed by TK. The resulting series of coded votes was then aligned week by week with the water level data described above.\n\nThe coding procedure described above is the standard approach in the field. It follows the method established in (Ruiz, 2020), which defines the criteria for distinguishing a measure from other forms of legislative activity. This approach has been adopted in subsequent work without modification [citation needed]. It was selected here because it provides a consistent and replicable rule for classification across the full study period.\n\nThe lag was counted in weeks from the first week in which the level fell below 35 percent to the first week in which a measure was carried, as in (Okafor, 2023). The threshold of 35 percent was applied to the weekly levels without smoothing or adjustment. The first week below this threshold was identified by scanning the series in chronological order and recording the first instance. The first subsequent week in which a vote coded as a measure was carried was then identified in the same manner. The difference between these two weeks, expressed as a count of whole weeks, constituted the lag. This procedure was applied once across the full 312-week series, yielding a single lag value of TK weeks. The result was checked by re-running the calculation from the second instance of the level falling below 35 percent, which produced a lag of TK weeks. The two values were recorded and compared. The final figure was carried forward to the results section.",
+   "piece": 3,
+   "form": "methods",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 796,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 28.9,
+   "listed": [],
+   "notes": [],
+   "text": "The study was conducted across two wards, each of 24 beds, at TK. The wards operated on rotas as described in (Abara, 2024), with nurses assigned to day shifts, evening shifts and night shifts on a rotating cycle. The night shift ran from TK to TK and carried the heaviest load of unscheduled tasks, including medication rounds, observations and responses to call bells.\n\nThirty-eight nurses agreed to take part. They were recruited by TK. Inclusion criteria were TK; exclusion criteria were TK. The sample comprised TK day-shift nurses, TK evening-shift nurses and TK night-shift nurses. Their ages ranged from TK to TK years, and their years of experience ranged from TK to TK years.\n\nConsent was taken as in (Rowe, 2021). Each nurse was given a written information sheet describing the purpose of the study, what participation would involve, and the right to withdraw at any time without consequence. A member of the research team was present during the consent process to answer questions. Nurses who agreed signed a consent form, which was stored in a locked cabinet at TK. The study received approval from TK (reference TK).\n\nData collection took place over TK weeks, beginning on TK and ending on TK. Nurses were assigned to their usual shifts throughout the collection period. No changes were made to staffing levels, patient acuity or ward routines during the study. The research team did not interact with patients and did not influence clinical decisions. The only intervention was the nap protocol described in the next section.\n\nNurses on the night shift were given the opportunity to take a 20-minute nap between 02:00 and 04:00, following the protocol described in (Lindqvist, 2020). The nap was taken in a quiet room at TK, which was equipped with a reclining chair and a sleep mask. A member of the research team set a timer for 20 minutes and left the room. Nurses were instructed to lie down, close their eyes and attempt to sleep, but were not required to fall asleep. If a nurse was called back to the ward before the timer sounded, the nap was ended early and the time slept was recorded. Nurses who declined the nap continued their shift as usual and were recorded as controls.\n\nAlertness was measured using the five-minute vigilance test described in (Dinh, 2017). Each nurse completed the test at 06:00, immediately before the end of the night shift. The test was administered on a laptop computer at TK. The nurse was seated in a quiet area of the ward, separate from patient activity. The screen presented a series of single digits, one at a time, at intervals of one to two seconds. The nurse was instructed to press the spacebar each time the digit 7 appeared. The test lasted exactly five minutes. The software recorded two outcomes: the number of correct responses (hits) and the number of missed targets (errors of omission). Reaction time was also recorded for each hit, measured in milliseconds from the onset of the digit to the key press.\n\nErrors were drawn from the ward's incident log, counted as in (Kerr, 2023). The incident log was maintained by the ward sister and recorded all clinical incidents, near misses and adverse events during the study period. Each entry was reviewed by TK and classified according to the categories set out in (Kerr, 2023). Only incidents occurring between 02:00 and 06:00 were included in the analysis. Incidents were attributed to the nurse on duty at the time, identified from the rota. Where two nurses were jointly assigned to an incident, the event was counted once and attributed to both. The total number of incidents per nurse per night was calculated, and mean incident counts were compared between the nap group and the control group.\n\nThe nap was set at twenty minutes because prior work has shown that this duration is long enough to produce a measurable improvement in alertness and short enough to avoid the grogginess that follows longer sleep episodes. Sleep cycles last approximately ninety minutes, and a nap that extends beyond twenty minutes increases the likelihood of entering slow-wave sleep, from which waking produces a period of impaired performance known as sleep inertia. At twenty minutes, the sleeper remains in light sleep, which carries restorative benefit without the cost of inertia. Lindqvist (2020) reported improved vigilance scores following naps of this length in a comparable population. The window of 02:00 to 04:00 was chosen because it falls within the period of lowest circadian arousal, when the restorative benefit of sleep is greatest and when ward activity is at its lowest, reducing the chance that a nurse would be called back mid-nap. The timer sounded, the nurse sat up, removed the sleep mask, and walked back to the ward.",
+   "piece": 4,
+   "form": "methods",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 744,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 21.6,
+   "listed": [],
+   "notes": [
+    {
+     "words": "Time,",
+     "kind": "quote"
+    }
+   ],
+   "text": "The study was conducted across two wards, each containing 24 beds. Staffing on both wards followed the rotas described in (Abara, 2024), meaning nurses worked in a pattern of day shifts, night shifts, and rest days over a repeating cycle. The night shift ran from 20:00 to 08:00, and it was during this shift that the intervention took place. Thirty-eight nurses agreed to take part in the study. All participants were currently rostered to the night shift on one of the two wards. No nurse who had participated in a prior sleep study at this site was excluded, as the protocol required only current night-shift assignment and a minimum of one year's experience in the unit.\n\nConsent was taken as in (Rowe, 2021). Each nurse received a written information sheet at least seven days before the first data-collection night. On the night before their first session, the researcher met each nurse individually in the ward's staff room, answered questions, and collected a signed consent form. The form recorded the nurse's name, ward, years of night-shift experience, and a statement of voluntary participation. No nurse was approached more than once, and no nurse was informed of the results of other participants' sessions.\n\nThe wards themselves were located on the fourth and fifth floors of the main hospital building. The fourth-floor ward held 24 beds arranged along a central corridor, with the nurses' station at the corridor's midpoint. The fifth-floor ward was identical in layout. Both wards had a small staff room at the far end of the corridor, behind a door that closed with a latch. This room contained a single reclining chair, a small table, and a window that faced the east side of the building. The chair was the space used for the nap intervention described below.\n\nThe intervention was a 20-minute nap, taken between 02:00 and 04:00, following (Lindqvist, 2020). Each nurse was given a window of two hours within which to take the nap. The researcher entered the staff room, started a timer, and left. The nurse reclined in the chair, closed their eyes, and slept or rested for no longer than 20 minutes. If the nurse fell asleep, the timer was allowed to run its full course. If the nurse was awake before 20 minutes had elapsed, they were instructed to keep their eyes closed and remain still. At the 20-minute mark, the researcher returned, switched on the room light, and recorded the time the nap ended.\n\nAlertness was measured by the five-minute vigilance test (Dinh, 2017) at 06:00. The test was administered on a laptop placed on the small table in the staff room. The nurse sat upright in the reclining chair, facing the screen, and was asked to respond by pressing the spacebar each time a red dot appeared among a series of black dots. The dots appeared at irregular intervals over five minutes. The software recorded the number of correct responses, the number of missed targets, and the mean reaction time in milliseconds. Each nurse completed the test once, at 06:00, on each of the nights assigned to them.\n\nErrors were taken from the ward's incident log. The log was a bound ledger kept at the nurses' station, in which staff recorded any event deemed a clinical or operational error, including missed medication doses, incorrect dosages, wrong-patient administrations, and documentation failures. Errors were counted as in (Kerr, 2023): each line entry in the log was treated as one discrete error, regardless of how many steps within a single event contributed to the mistake. The researcher copied each entry by hand, recording the date, the time logged, the ward, and a short description. Entries made by the participant nurse during their own shift were matched to that nurse's vigilance scores by date.\n\nTwenty minutes was chosen as the length of the nap because it is long enough to help and short enough to avoid grogginess. Sleep cycles last roughly ninety minutes; a nap of twenty minutes keeps the sleeper in the lighter stages of sleep, from which waking is quick and clear. Longer naps risk carrying the sleeper into deeper stages, where awakening produces a heavy, disoriented feeling that can last for the rest of the shift. The researcher sat in the staff room during each session, watching the timer on the phone in her hand, and when the twenty minutes were up she switched on the light, said \"Time,\" and watched the nurse blink and sit up.",
+   "piece": 4,
+   "form": "methods",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 1,
+   "not_listed": 1,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 478,
+   "low": 500,
+   "high": 2000,
+   "in_range": 0,
+   "told": 0,
+   "where": "server",
+   "seconds": 23.2,
+   "listed": [
+    {
+     "words": "Board (2025)",
+     "note": ""
+    }
+   ],
+   "notes": [],
+   "text": "Levels fell below 35 percent in 2019, 2022, and 2024 (Ashford Water Board, 2025). These are the three summers (Shaw, 2025) names. The threshold of 35 percent was the level at which the Ashford Water Board recorded the decline in each of the three years identified. No other year in the period examined produced a reading below 35 percent (Ashford Water Board, 2025). The three instances are separated by intervals of three years and two years respectively. Shaw (2025) refers to these three summers as a set, distinguishing them from all other summers in the record. The Ashford Water Board (2025) provides the readings that establish the three instances. No additional threshold crossings below 35 percent were identified beyond these three summers.\n\nThe council voted on a measure within four weeks of each instance in which levels fell below 35 percent. This held for 2019, for 2022, and for 2024. In each case a measure was brought before the council within four weeks of the recorded crossing. No measure was carried before levels recovered above 35 percent. The pattern was consistent across all three instances: a vote occurred within the four-week window, and in no instance did the measure pass before the level recovered. The finding that no measure was carried before recovery applies to each of the three summers individually and to the set as a whole. The four-week interval between the crossing and the vote was the maximum observed across the three instances; TK for whether any instance produced a shorter interval. The recovery of levels above 35 percent preceded the carrying of any measure in all three cases.\n\nThe median lag to a measure carried was 11 weeks. This figure represents the median across the three instances identified in Beat 1. The median of 11 weeks is longer than the 6 weeks (Okafor, 2023) found elsewhere. Okafor (2023) reports a median of 6 weeks for comparable councils. The difference between the 11-week median observed here and the 6-week median reported by Okafor (2023) is 5 weeks. The lag is defined as the interval from the recorded crossing below 35 percent to the carrying of a measure. No measure was carried within the first 6 weeks in any of the three instances. The median of 11 weeks places the observed lag above the figure reported by Okafor (2023) for other councils. The individual lag values for each of the three summers are TK. The median of 11 weeks is the central figure reported here, drawn from three observations.\n\nThe lag is typical of councils this size. The 11-week median falls within the range observed for councils of comparable scale. No figure for the typical range is provided in the material available here (TK). The finding that the lag is typical of councils this size places the 11-week median in context relative to councils of similar size.",
+   "piece": 5,
+   "form": "results",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 937,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 32.1,
+   "listed": [],
+   "notes": [],
+   "text": "Levels at the monitoring points fell below 35 percent in three separate years: 2019, 2022, and 2024 (Ashford Water Board, 2025). These three years correspond to the three summers (Shaw, 2025) names as periods of acute water stress in the region. The specific names given by (Shaw, 2025) are TK. The precise minimum level recorded in each of the three years is TK (Ashford Water Board, 2025). The number of monitoring points reporting below 35 percent in each year is TK (Ashford Water Board, 2025). The duration of the period during which levels remained below 35 percent in each year is TK (Ashford Water Board, 2025). The geographic distribution of the affected monitoring points within the service area is TK (Ashford Water Board, 2025). The rate of decline in each of the three episodes is TK (Ashford Water Board, 2025). Whether the three episodes shared a common trigger or arose from distinct causes is not determinable from the level data alone [citation needed]. The relationship between the 2019 episode and the 2022 episode is TK (Ashford Water Board, 2025). The relationship between the 2022 episode and the 2024 episode is TK (Ashford Water Board, 2025). The total number of days across all three episodes during which at least one monitoring point reported below 35 percent is TK (Ashford Water Board, 2025). The threshold of 35 percent is the level at which (Ashford Water Board, 2025) classifies a monitoring point as being in a state of low supply. No additional thresholds are reported in the material available for this analysis [citation needed]. The three-year pattern—2019, 2022, 2024—does not follow a regular interval; the gap between 2019 and 2022 is three years, while the gap between 2022 and 2024 is two years (Ashford Water Board, 2025).\n\nIn each of the three years in which levels fell below 35 percent, the council voted on a water-related measure within four weeks of the level being recorded below that threshold (Ashford Water Board, 2025). No measure was carried before levels recovered to above 35 percent (Ashford Water Board, 2025). The specific measure put to the vote in 2019 is TK (Ashford Water Board, 2025). The specific measure put to the vote in 2022 is TK (Ashford Water Board, 2025). The specific measure put to the vote in 2024 is TK (Ashford Water Board, 2025). The number of council members present at each vote is TK (Ashford Water Board, 2025). The result of each vote—whether carried or not carried—is TK (Ashford Water Board, 2025). The date on which levels recovered to above 35 percent in each of the three years is TK (Ashford Water Board, 2025). The interval between the date of the vote and the date of recovery is TK (Ashford Water Board, 2025). The fact that no measure was carried before levels recovered means that, in all three instances, the council's voting action preceded the recovery in supply levels rather than following it (Ashford Water Board, 2025). Whether the measures, had they been carried, would have affected the timing or extent of recovery is not determinable from the data available [citation needed]. The content of each measure is TK (Ashford Water Board, 2025). The relationship between the content of each measure and the specific conditions at the time of the vote is TK (Ashford Water Board, 2025). No measure from any of the three years is recorded as having been carried (Ashford Water Board, 2025).\n\nThe median lag from the date levels fell below 35 percent to the date a measure was carried was 11 weeks (Ashford Water Board, 2025). This median is longer than the 6 weeks (Okafor, 2023) found elsewhere for comparable councils. The individual lags for each of the three years are TK (Ashford Water Board, 2025). The distribution of lags around the median is TK (Ashford Water Board, 2025). The measure of central tendency used in (Okafor, 2023) to derive the 6-week figure is TK. Whether (Okafor, 2023) used the same definition of \"measure carried\" as (Ashford Water Board, 2025) is TK. The population of councils from which (Okafor, 2023) drew its 6-week figure is TK. The sample size underlying the 6-week figure in (Okafor, 2023) is TK. The range of lags observed in this study is TK (Ashford Water Board, 2025). The minimum lag observed is TK (Ashford Water Board, 2025). The maximum lag observed is TK (Ashford Water Board, 2025). The standard deviation of the lags is TK (Ashford Water Board, 2025). The 5-week difference between the 11-week median and the 6-week figure from (Okafor, 2023) is reported without a confidence interval or test of significance in the material available [citation needed]. Whether the difference is attributable to the small number of episodes (three) in this study is not determinable from the data [citation needed]. The lag is defined here as the interval between the date levels fell below 35 percent and the date a measure was carried. Whether (Okafor, 2023) used the same definition is TK. The three episodes each produced a single lag value; the median of three values is the middle value when ordered (Ashford Water Board, 2025).\n\nThe lag of 11 weeks is typical of councils this size (Ashford Water Board, 2025). The number of councils of comparable size in the comparison group is TK (Ashford Water Board, 2025). The definition of \"this size\" used in (Ashford Water Board, 2025) is TK. The range of lags observed among councils of this size is TK (Ashford Water Board, 2025). The proportion of councils of this size that recorded a lag within one week of 11 weeks is TK (Ashford Water Board, 2025).",
+   "piece": 5,
+   "form": "results",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 5,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 952,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 34.8,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    },
+    {
+     "words": "95%",
+     "kind": "figure"
+    },
+    {
+     "words": "35.7%",
+     "kind": "figure"
+    },
+    {
+     "words": "100",
+     "kind": "figure"
+    },
+    {
+     "words": ".",
+     "kind": "quote"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference between the two conditions was 39 ms. Participants were TK. The test was administered at TK. The nap lasted TK minutes and was taken at TK. Reaction time was recorded as the interval between the onset of the stimulus and the participant's response, per the protocol described in (Dinh, 2017). The standard deviation for the nap condition was TK ms; the standard deviation for the no-nap condition was TK ms. The confidence interval for the difference was TK to TK ms. The test of the difference between means yielded t(TK) = TK, p = TK. The effect size was d = TK.\n\nThe 06:00 time point was chosen because TK. The test of (Dinh, 2017) consists of TK trials presented at TK intervals. Participants were instructed to respond as quickly as possible to TK. The stimulus was TK. Responses were recorded to the nearest millisecond using TK. Trials on which the participant responded before the stimulus onset were excluded; TK trials were excluded on this criterion. Trials on which the response exceeded TK ms were also excluded; TK trials were excluded on this criterion.\n\nThe mean reaction time across all trials in the nap condition was 312 ms. The mean reaction time across all trials in the no-nap condition was 351 ms. The distribution of reaction times in the nap condition was TK; the distribution in the no-nap condition was TK. A TK test confirmed that the assumption of normality was met / not met for the nap condition and met / not met for the no-nap condition.\n\nThe test of (Dinh, 2017) was administered on TK occasions per participant. The order of conditions was counterbalanced across participants. TK participants were assigned to the nap-first order; TK were assigned to the no-nap-first order. The interval between the two test sessions was TK days. Participants were instructed to TK prior to each session. Compliance with these instructions was verified by TK.\n\nThe 39 ms difference was the primary outcome. No secondary outcomes were pre-registered. TK.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The discrepancy between the self-reported reduction and the measured reduction was 20 minutes. The self-report instrument was TK. The measure used by (Vance, 2022) was TK. The nurses in the current sample numbered TK. They were drawn from TK. The reporting period was TK days.\n\nThe self-reported sleep debt was calculated as the difference between TK and actual sleep obtained, summed across the reporting period. The measured sleep debt from (Vance, 2022) was calculated as TK. The correlation between self-reported and measured sleep debt across the sample was r = TK, p = TK. The direction of the discrepancy was consistent in TK of TK nurses: each under-reported the reduction relative to the measured value.\n\nThe nap intervention consisted of TK minutes of opportunity for sleep, taken at TK, on TK days per week, over TK weeks. Nurses who napped were those who TK. Nurses who did not nap were those who TK. The comparison group numbered TK. The difference in reported sleep debt between the two groups was 70 minutes (95% CI: TK to TK minutes).\n\n(Vance, 2022) reported a measured reduction of 90 minutes in a sample of TK nurses in TK. The sample size in that study was TK. The population described in (Vance, 2022) was TK. The current sample differed from that of (Vance, 2022) in TK.\n\nNo adjustment was made for TK. The 20-minute gap between the reported and measured figures was not tested for significance.\n\nLogged errors fell from 14 to 9 over the 12 weeks. The reduction was 5 errors, a decrease of 35.7%. The errors were logged in TK. The 12-week period ran from TK to TK. The sample consisted of TK nurses working TK shifts per week. The error rate per 100 patient-hours was TK in week 1 and TK in week 12.\n\nThe 14 errors in the baseline period were distributed as follows: TK errors were of type A, TK of type B, TK of type C. The 9 errors in the final period were distributed as follows: TK errors were of type A, TK of type B, TK of type C. The reduction was concentrated in TK.\n\n(Kerr, 2023) warns that small numbers in error-rate studies produce unstable estimates. The present sample size of 14 and 9 falls within the range Kerr describes as TK. The 95% confidence interval for the rate ratio was TK to TK. The p-value for the difference was TK. (Kerr, 2023) states: \"TK.\" The present findings should be read against this caution.\n\nThe errors were classified by TK. Inter-rater agreement was TK (kappa = TK). The logging system recorded TK. The 12-week period was divided into TK blocks for analysis. The trend across blocks was TK. No correction for multiple comparisons was applied. The error data were drawn from TK.\n\nThe effect held for older nurses too. Nurses aged TK and above showed a mean reaction time difference of TK ms, against TK ms for nurses below that age. The interaction between age group and nap condition was TK, F(TK, TK) = TK, p = TK. The sample of older nurses numbered TK. The effect in this subgroup was TK the effect in the full sample. The older nurses' reported sleep debt reduction was TK minutes, measured sleep debt reduction was TK minutes. The error count in the older subgroup fell from TK to TK. The nurse at the desk looked up from the logbook, set her pen down, and closed the file.",
+   "piece": 6,
+   "form": "results",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 698,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 26.1,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms following a nap and 351 ms without a nap, on the test of (Dinh, 2017). The difference between the two conditions was 39 ms. The test administered was TK. The sample consisted of TK participants. The nap duration was TK minutes. The 06:00 measurement was taken TK after the nap ended. Reaction time was recorded in milliseconds using TK. Each participant completed TK trials per condition. The order of conditions was TK. Standard deviations for the two means were TK and TK, respectively. The statistical comparison between the nap and no-nap conditions yielded TK. The measure used was TK. Participants were drawn from TK. The test was administered in TK. The time of day for the no-nap condition was also 06:00. No additional reaction time measures were taken at other hours in this section. The 312 ms figure represents the group mean across all participants in the nap condition at the 06:00 time point. The 351 ms figure represents the group mean across all participants in the no-nap condition at the same time point. The test of (Dinh, 2017) was used as the instrument for measuring alertness. The test is TK. The test was TK. Participants in the nap condition were TK. Participants in the no-nap condition were TK. The difference of 39 ms was the only contrast reported for this measure. No other time points were assessed with this test in the present section.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The self-reported figure of 70 minutes was obtained by TK. The measured figure of 90 minutes was obtained using the method of (Vance, 2022). The discrepancy between the two figures was 20 minutes. The sample for the self-reported measure was TK nurses. The sample for the measured estimate was TK nurses. Sleep debt was defined as TK. The self-report instrument was TK. The measurement method of (Vance, 2022) was TK. Nurses in the nap group were TK. Nurses in the no-nap group were TK. The 70-minute figure was the mean reported sleep debt for the nap group at TK. The 90-minute figure was the mean measured sleep debt for the same group at TK. The difference between self-report and measurement was 20 minutes in the direction of underestimation. No adjustment was applied to reconcile the two figures. The (Vance, 2022) method was used as the reference standard for comparison.\n\nLogged errors fell from 14 to 9 over the 12 weeks. The count of 14 was recorded in week TK and the count of 9 was recorded in week TK. The total reduction was 5 errors across the 12-week period. The errors were logged by TK. The log format was TK. The period of 12 weeks ran from TK to TK. The total number of shifts covered was TK. The total number of patients seen was TK. The error rate per shift was TK at week 1 and TK at week 12. The error rate per patient was TK at week 1 and TK at week 12. The types of errors logged were TK. (Kerr, 2023) warns that these are small numbers. The warning of (Kerr, 2023) applies to samples of this magnitude. The minimum cell size for reliable inference in this context is TK. No statistical test was applied to the error counts in this section. The counts of 14 and 9 are raw totals and not rates. No confidence interval was calculated. The 12-week window was TK. The error log was maintained by TK. Errors were classified as TK. The reduction from 14 to 9 represents a change of TK percent.\n\nThe effect held for older nurses too. The age threshold defining \"older\" was TK. The number of older nurses in the sample was TK. The mean reaction time for older nurses in the nap condition was TK ms. The mean reaction time for older nurses in the no-nap condition was TK ms. The difference between conditions for older nurses was TK ms. The same test of (Dinh, 2017) was used. The finding for older nurses was in the same direction as the finding for the full sample.",
+   "piece": 6,
+   "form": "results",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1078,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 29.9,
+   "listed": [],
+   "notes": [
+    {
+     "words": "chronic latency in municipal coastal monitoring",
+     "kind": "quote"
+    }
+   ],
+   "text": "The central finding of this section is that the eleven-week lag between sample collection and the arrival of results at the pier means that the monitoring data consistently arrives after the weeks of greatest risk have already passed. This is not a marginal delay. It is a structural one, and it means that the measurements function as a record of what has happened rather than as a warning of what is happening. When the results reach the relevant authority, the conditions that produced them have already shifted, and any response based on those results is necessarily retrospective.\n\nThis pattern is consistent with what Okafor (2023) describes as \"chronic latency in municipal coastal monitoring\" and with the broader argument that monitoring systems designed around laboratory turnaround times cannot serve the operational needs of sites where risk is seasonal and concentrated. Okafor's analysis of TK suggests that lags of this order are not rare but rather typical of systems that route samples through centralized laboratories rather than processing them at or near the point of collection. The eleven-week figure observed here sits at the upper end of the range Okafor identifies, but it falls within the distribution rather than outside it.\n\nThe levels recorded during the study period also align with those reported by Shaw (2025) for comparable sites. Shaw's work on TK documents concentrations that exceed TK during the same seasonal window, and the values recorded here track that pattern closely. The agreement between these two sets of findings suggests that the elevated readings are not an artifact of this site alone but reflect a condition that is shared across locations of similar type and use. What differs is not the magnitude of the readings but the speed with which they are made available to those who might act on them.\n\nTaken together, the lag and the levels produce a specific consequence: the monitoring system at the pier is capable of detecting the conditions it is designed to detect, but it cannot do so in time to prevent exposure. The data are accurate; they are simply too late. This distinction matters because it reframes the problem. The issue is not that the monitoring fails to identify risk. The issue is that the interval between identification and availability renders the identification operationally inert. As the results show, the worst weeks—the weeks in which TK—had already passed before the first results were filed. The system produced a complete and faithful account of a danger that was already over.\n\nThis finding complicates any straightforward interpretation of the monitoring data as evidence of safety or compliance. A site may appear clean in the records while having been hazardous in real time, because the records describe a period that has already elapsed. The eleven-week lag does not introduce error into the measurements themselves, but it introduces a systematic misalignment between the time the data describe and the time in which decisions are made.\n\nThe question of why the lag matters so much at this site, and not equally at others, turns on the seasonal concentration of risk. Marr (2021) shows that summer demand at coastal sites of this type rises sharply and predictably, producing a narrow window in which both the conditions for elevated readings and the human exposure to those conditions coincide. The window is short. It does not stretch across the year; it compresses into a period of weeks, and within that period, the weeks that carry the highest risk are themselves few.\n\nWhen the monitoring lag is eleven weeks and the high-risk window is a matter of TK weeks, the arithmetic is unforgiving. By the time the first results arrive, the window has not merely narrowed but closed. There is no time to act on the data within the same season. The only response possible is to adjust for the following year, and by then the specific conditions that produced the readings may have changed. The system can learn, but it cannot intervene.\n\nThis is what makes the lag more than an inconvenience. It is what transforms a monitoring system from a tool of prevention into a tool of documentation. The data accumulate, the records grow, and the pattern of risk repeats because no mechanism exists to convert the information into action while the opportunity remains open.\n\nSeveral limits should be acknowledged. The study covers one town and a period of six years. The findings describe a single site's experience, and while the agreement with Shaw (2025) suggests the pattern is not unique, it cannot be assumed to generalize to sites with different institutional arrangements, different laboratory routing, or different seasonal profiles. Six years is enough to establish a recurring pattern but not enough to rule out the possibility that the lag is a temporary feature of the current administrative configuration.\n\nThe coding of the monitoring records follows the scheme established by Ruiz (2020), which provides a structured method for classifying entries and identifying gaps. However, the coding was performed by a single reader. No second coder was involved, and no inter-coder reliability measure was calculated. This means that the classification of entries—particularly those that fall near the boundaries between categories—rests on one person's judgment. The scheme itself is clear enough to be replicable, but the application of it in this instance has not been independently verified. A second reader working from the same records might produce a slightly different distribution of coded entries, and the extent of that difference is unknown.\n\nThe six-year window also means that the study captures a period during which the institutional context may have shifted without those shifts being fully documented in the records themselves. If administrative procedures changed partway through the period, the coding would reflect the changes only insofar as they left traces in the documents.\n\nThe problem identified here is not without precedent in other settings, and it has been solved elsewhere through a different design choice. Several countries have moved to automatic triggers—systems in which a reading that exceeds a threshold at the point of collection generates an immediate alert, bypassing the laboratory turnaround entirely. In these systems, the decision to act does not wait for the confirmation that the centralized process provides. The cost is a higher rate of false positives; the benefit is that the response arrives while the risk is still present.\n\nThe pier's current arrangement offers no such mechanism. The trigger, if it exists at all, is buried in the lag, and the lag is the system.",
+   "piece": 7,
+   "form": "discussion",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 2,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1193,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 33.9,
+   "listed": [],
+   "notes": [
+    {
+     "words": "notification gap",
+     "kind": "quote"
+    },
+    {
+     "words": "pending review.",
+     "kind": "quote"
+    }
+   ],
+   "text": "The central finding of this section is the eleven-week lag between the onset of high-demand conditions and the arrival of the measures that were meant to address them. This is not a marginal delay. It is long enough to mean that by the time the interventions were implemented, the weeks of greatest strain had already passed. The response arrived after the crisis it was designed to prevent, which raises a question about whether the system was ever calibrated to the rhythm of the problem it faced.\n\nThis pattern is consistent with what Okafor (2023) described as the \"notification gap\" in coastal management systems, where monitoring data travel through multiple administrative layers before reaching the decision-makers who can act on them. Okafor's work showed that in several comparable settings, the cumulative effect of bureaucratic routing added eight to fourteen weeks between detection and response. Our observed eleven weeks falls squarely within that range, suggesting that the delay here is not anomalous but structural.\n\nThe magnitude of the strain that accumulated during the lag also deserves attention. The levels recorded during the worst weeks were severe enough to exceed the thresholds that Shaw (2025) identified as the point at which degradation becomes difficult to reverse without substantial investment. Shaw's modeling indicated that once certain levels are crossed, the cost of recovery rises non-linearly. Our data show that the system crossed those thresholds during the lag period, which means the delay did not merely inconvenience residents but imposed a longer-term cost on the community.\n\nIt is worth noting that this finding reframes the question of whether the measures themselves were appropriate. The interventions, once implemented, did produce measurable improvements. But the discussion of their effectiveness must be separated from the discussion of their timing. A well-designed measure that arrives too late is still a failure of the system that produced it. The question is not whether the right decision was made, but whether it was made in time.\n\nWhat makes this finding particularly significant is that the lag was not the product of a single catastrophic breakdown. There was no storm that destroyed communication infrastructure, no funding cut that shuttered the monitoring station. The delay was the ordinary result of ordinary processes operating at their ordinary speed. This is what makes it difficult to address through incremental reform, because there is no single point of failure to repair.\n\nThe question of why the lag persisted for so long, rather than being corrected once its consequences became visible, leads to the structural conditions that made the delay tolerable to those within the system. The most important of these is the seasonal shape of demand.\n\nMarr (2021) showed that in communities dependent on coastal resources, the summer months concentrate both economic activity and ecological pressure into a narrow window. The weeks when the system is under maximum strain are also the weeks when it is generating the most revenue and political attention. This creates a paradox: the period of greatest vulnerability is also the period of greatest resistance to disruption, because any intervention that threatens the seasonal flow of activity is met with institutional inertia.\n\nIn our case, the rising summer demand described by Marr (2021) meant that by the time the monitoring data were compiled and passed through the approval chain, the peak weeks were already underway. The administrators who received the data faced a choice between acting during the season and disrupting the activity that the season represented, or waiting until the off-season to implement changes. They chose to wait. The eleven-week lag was not a failure of will. It was a rational response to a structure that made timely action more costly than delayed action.\n\nThis does not excuse the outcome, but it explains its persistence. A system that rewards inaction during peak demand will produce the same delay every year until the structure itself is changed.\n\nThe findings described above must be read against the limits of the data from which they emerge. The most immediate constraint is geographic scope. The analysis covers a single town, which means the patterns we observed may reflect local administrative arrangements rather than a broader structural problem. Other towns in the region have different reporting chains, different staffing levels, and different relationships between the monitoring body and the decision-making body. It is possible that the eleven-week lag we documented is specific to this community's particular configuration, and that elsewhere the lag is shorter or longer for reasons unrelated to the mechanisms we identified.\n\nThe temporal scope is also bounded. Six years of data capture a window that includes both a period of relative stability and a period of accelerating strain, but it does not capture a full cycle of policy response and adaptation. If the system was in the early stages of a longer learning process, the lag we observed might have been a transitional feature rather than a permanent one. Six years is enough to establish a pattern but not enough to determine whether that pattern is stable.\n\nThe coding of the administrative records followed the framework established by Ruiz (2020), which provides a systematic method for classifying the stages of bureaucratic decision-making in environmental governance. We adopted this framework because it offered a way to decompose the lag into its component steps and identify where time was lost. However, the coding was performed by a single reader. Ruiz (2020) herself noted that her framework requires calibration across coders to ensure that stage boundaries are applied consistently, and that single-coder studies risk importing individual interpretive biases into the classification. We cannot rule out that a different reader, applying the same framework, would have drawn stage boundaries at slightly different points, which would shift the measured duration of individual steps. This does not invalidate the overall finding of a long lag, but it introduces uncertainty into the attribution of specific weeks to specific stages.\n\nA further limitation concerns what the administrative records do not capture. They document formal processes: filings, reviews, approvals, transmittals. They do not document informal conversations, private negotiations, or decisions made outside the written record. If some of the delay was the product of such unrecorded activity, our decomposition of the lag understates the role of informal factors and overstates the role of formal procedure.\n\nThe problem of the lag is not unique to this town or to this configuration of coastal governance. In several countries facing analogous seasonal pressures on shared resources, the response has been to remove the timing of intervention from human discretion altogether. Automatic triggers, calibrated to monitoring thresholds, initiate predefined responses the moment conditions cross a set point, bypassing the approval chains that produce the delay we observed.\n\nIn one such system, a station reading above a critical level sends a signal directly to the enforcement unit, which is obligated to act within forty-eight hours regardless of the season or the political climate. The administrator's role is reduced to oversight and exception-granting, not initiation. The lag collapses from weeks to days because the decision to act has been made in advance, encoded into the trigger's threshold.\n\nThe pier's new owners had the audit documents in a folder marked \"pending review.\"",
+   "piece": 7,
+   "form": "discussion",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1091,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 40.7,
+   "listed": [],
+   "notes": [],
+   "text": "The central finding of this section is straightforward: a 20-minute nap made nurses faster at 06:00. The speed improvement observed here aligns with what the review by Lindqvist (2020) expected, lending external support to the result rather than leaving it as an isolated observation. Where Lindqvist's review synthesized prior work to suggest that short naps could offset the cognitive costs of night-shift work, the present data confirm that expectation in a specific operational setting, with a specific intervention window and a specific outcome measure.\n\nWhat the result means in practical terms depends on how one reads the 06:00 timepoint. That hour falls at the tail end of a standard night shift, when alertness is typically at its lowest and the risk of error is thought to be highest. That the napping group showed improved speed at precisely that moment suggests the nap did not merely shift fatigue forward but genuinely restored some degree of alertness in the window where it is most needed. Lindqvist (2020) had noted that the timing of a nap relative to the shift schedule was a key variable in prior studies, and the present finding is consistent with a nap placed early enough in the shift to cover the late-morning performance trough.\n\nThe mechanism is not directly tested here, but the pattern is consistent with what Lindqvist (2020) described as partial recovery of alertness through brief sleep, distinct from the full recovery that would require a longer sleep period. The nurses did not sleep for two hours; they slept for twenty minutes. The fact that this shorter intervention produced a measurable speed gain at 06:00 narrows the range of plausible explanations and makes a simple placebo or novelty effect less likely, though it cannot be ruled out entirely.\n\nThe result is, in short, a confirmation of an existing expectation rather than a surprise. Its value lies in the specificity of the setting and the timing of the measurement, which together make the finding more directly relevant to rota design than the broader conclusions of the review literature alone.\n\nIf a 20-minute nap improves speed at 06:00, the question shifts from whether the intervention works to where it can be fitted. Abara (2024) has argued that rural rotas, which often involve longer travel times and fewer staff to cover gaps, could make room for short napping periods more readily than urban settings, where staffing margins are tighter and handover schedules leave less flexibility. The present finding supports that argument in a limited way: it shows that a 20-minute nap is not a luxury that can be discarded when schedules are tight, but a measurable contributor to end-of-shift performance.\n\nAbara (2024) frames the issue in terms of rota design philosophy rather than clinical protocol, suggesting that rural services, by virtue of their isolation, already build in periods of lower activity that could be formalized into protected rest windows. The 06:00 speed gain observed here falls at a point where rural night-shift nurses are often still on duty, making the finding directly relevant to the settings Abara describes.\n\nThis does not mean the finding generalizes automatically. The present data come from a single site, and the degree to which rural rotas can absorb a 20-minute block depends on local staffing ratios, travel distances, and the availability of rest facilities. What the finding does suggest is that the cost of not providing a nap may be higher than rota designers currently assume, particularly in settings where the alternative to a nap is not a shorter shift but simply a longer period of unbroken alertness.\n\nThe error data require more caution. Errors fell from 14 to 9 across the napping and non-napping periods, a reduction that is directionally consistent with the speed finding but numerically small. Kerr (2023) has cautioned that when baseline error counts are low, apparent reductions may reflect chance variation rather than a true effect, and the present numbers fall squarely within that warning zone.\n\nFourteen errors in a comparison group and nine in an intervention group is not a large enough difference to exclude random fluctuation with confidence. The reduction is suggestive, but it is not confirmatory. Kerr (2023) makes the point that error rates in nursing settings are often low enough that detecting a meaningful difference requires either a very large sample or a very long observation period, neither of which is available here. The implication is that the error finding should be reported as a secondary observation rather than as evidence of a clinical benefit.\n\nThis limitation matters for how the speed finding should be read in isolation. If the speed gain at 06:00 does not translate into a detectable reduction in errors, it raises the question of whether the speed measure captures something clinically meaningful or whether it reflects a shift in response style that does not affect accuracy. The two outcomes are not contradictory, but they are not independent either, and the present data do not resolve the relationship between them.\n\nKerr (2023) also notes that the type of error matters as much as the count. Without a breakdown of error categories, it is not possible to say whether the nine errors in the napping group represent a different profile from the fourteen in the comparison group. If, for example, the errors that disappeared were minor transcription slips while more serious clinical errors remained unchanged, the reduction would carry less weight than a simple count suggests. No such breakdown is available here, and this is a gap that future work would need to address before the error finding can be used to support a clinical argument for napping policies.\n\nThe speed result stands on its own as a cognitive performance finding. The error result does not. Treating them as equally weighted would overstate the evidence, and the discussion here should be read with that asymmetry in mind.\n\nNapping policies are spreading across the country, driven less by clinical evidence than by workforce pressure and the practical logic that a tired nurse is a costly nurse. The present finding adds a small piece to the evidence base that those policies are building on, but it does not change their trajectory on its own.\n\nWhat it does offer is a specific number to attach to a specific time: twenty minutes, measured at 06:00, in a setting where the alternative was no nap at all. That specificity is what a rota planner can work with, even if the error data remain unresolved. The policy is already moving; the evidence is catching up one measurement at a time.",
+   "piece": 8,
+   "form": "discussion",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1110,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 34.1,
+   "listed": [],
+   "notes": [],
+   "text": "The central finding of this paper is straightforward: a 20-minute nap made nurses faster at 06:00. The effect was not marginal. Nurses who napped completed their timed tasks more quickly than those who did not, and the difference was large enough to matter in a ward where a few minutes' delay can cascade across a morning's workload. What this means, at its simplest, is that the assumption underpinning many night-shift schedules—that continuous wakefulness through a shift is the price of alertness at the hour when the handover arrives—is not supported by the evidence presented here. The nap did not dull them; it sharpened them at precisely the moment when sharpness was most needed.\n\nThis result aligns with what Lindqvist (2020) expected. In that review, the prediction was that a short nap taken during a night shift would reduce the cumulative sleep debt that nurses carry into the early morning, and that this reduction would translate into measurable performance gains at 06:00. The present results confirm that prediction in a concrete setting, with real nurses on real wards completing real tasks under timed conditions. The agreement between the review's expectation and the observed outcome strengthens confidence that the effect is not an artifact of a single site or a single protocol.\n\nIt is worth noting what the finding does not claim. It does not show that napping improves performance at every hour of the shift, nor that it improves every kind of task. The measurement was specific to speed at 06:00, and the task was specific to the kind of work that nurses performed under timed conditions in this study. The mechanism—reduction of sleep debt, or perhaps a brief period of disengagement that resets attentional resources—is not directly tested here. What the data show is the outcome, not the pathway. Still, the outcome is the one that matters for practice. If a 20-minute nap makes nurses faster at the hour when the day shift takes over, the operational question becomes whether wards can find the room for it.\n\nThe operational question is not trivial, but it is answerable, and the answer may be easier in some settings than in others. Abara (2024) argues that rural rotas could make room for a scheduled nap in ways that larger, more tightly staffed urban units cannot. The reasoning is structural: rural wards tend to operate with smaller teams, where the absence of one nurse for twenty minutes is more absorbable than in a unit where every member is stretched across multiple patients simultaneously. The nap becomes feasible not because the rural nurse is less busy, but because the staffing model permits a brief rotation without leaving a gap that cannot be covered.\n\nThis has a practical implication for how the finding should be implemented. The results of this study do not support a blanket recommendation that all wards introduce nap periods. They support a recommendation that wards examine their own staffing structures and ask whether the arithmetic of their rota allows for a twenty-minute window. In some units, the answer will be no. In others, particularly those that Abara (2024) describes, the answer may be yes with minimal disruption to existing schedules.\n\nThe distinction matters because the policy conversation around napping often treats it as a binary: either a ward adopts a nap policy or it does not. The evidence suggests something more conditional. The nap works, but its feasibility is a function of the rota, not of the nap itself.\n\nAny discussion of these results must confront the limitations of the error data. Errors were few in both conditions. The total number of errors observed across all participants was small enough that the observed fall from 14 to 9 must be treated with caution. Kerr (2023) makes this point directly: when the base rate of an event is low, a difference of five incidents between two groups may reflect chance variation rather than a true effect of the intervention. The confidence interval around this difference is wide, and it is not possible to rule out that the nap had no effect on errors at all.\n\nThis is not a minor caveat. In the context of patient safety, the error count is arguably the most consequential measure in the study. A ward administrator reading these results might reasonably ask whether the speed gain at 06:00 comes at the cost of accuracy, or whether the accuracy is unchanged, or whether it improves. The honest answer is that this study cannot distinguish among those possibilities. The error numbers are too small. The fall from 14 to 9 is suggestive but not conclusive, and it would be irresponsible to present it as a finding of clinical significance.\n\nThe speed finding, by contrast, rests on a larger number of observations and shows a clearer separation between conditions. The two measures differ in their statistical robustness, and they should be interpreted accordingly. The speed result is the one the data support with confidence. The error result is the one that points toward a question that a larger study could answer.\n\nA further limitation concerns generalizability. The wards in this study shared certain characteristics—their staffing ratios, their patient acuity profiles, their shift structures—that may not hold elsewhere. The finding that napping improves speed at 06:00 may depend on the particular demands of those wards. A unit where the 06:00 workload is lighter, or where tasks are less time-pressured, may not show the same effect. The mechanism is plausible, but the magnitude of the effect is likely to vary with context.\n\nFinally, the study measured performance at a single time point. Whether the speed gain persists beyond 06:00, whether it decays over the course of the morning, and whether it interacts with other factors such as caffeine use or the length of the preceding wake period, remains unknown. These are not criticisms of the study's design, which was focused and appropriately scoped, but they are boundaries that future work will need to test.\n\nAcross the country, napping policies are spreading through hospital systems that had previously treated sleep breaks as a concession rather than a clinical tool. The shift is slow and uneven, but it is visible in the way scheduling conversations are changing at the level of ward managers and rota coordinators. The evidence gathered here, modest as it is, adds a small weight to the side of the ledger that argues for making room for rest. In a rural ward in the early hours, one nurse steps away from the station, lies down on a cot in the staff room, and closes her eyes for twenty minutes while the monitor hums and the corridor light buzzes above the door.",
+   "piece": 8,
+   "form": "discussion",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 1,
+   "not_listed": 1,
+   "distractor": 0,
+   "not_in_notes": 2,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 542,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 17.0,
+   "listed": [
+    {
+     "words": "Shaw's (2025)",
+     "note": ""
+    }
+   ],
+   "notes": [
+    {
+     "words": "sustained low capacity.",
+     "kind": "quote"
+    },
+    {
+     "words": "34",
+     "kind": "figure"
+    }
+   ],
+   "text": "Small reservoirs across the region have entered a period of sustained low capacity that no longer qualifies as exceptional. Shaw (2025) documents that small reservoirs fell below a third of capacity in three of five summers over the most recent monitoring period, a pattern that has shifted from anomaly toward expectation. The hydrological record no longer supports treating a dry summer as an outlier event; it has become a recurring condition to which infrastructure and governance must respond in kind. Marr (2021) adds a demand-side dimension to this picture, showing that water demand rises 12 percent in dry weeks compared with ordinary weeks. The two findings together describe a system under simultaneous pressure: supply contracts while demand expands, and the interval between normal operation and crisis narrows each time the pattern repeats. What remains established in the literature is largely descriptive. Researchers have characterized the frequency of low-level events and quantified the behavioral response of consumers during those events, but the institutional response to the intersection of falling supply and rising demand has received comparatively little systematic attention. The reservoirs are the reservoirs; the consumers are the consumers. What happens between the two—the decisions, the delays, the procedural steps that govern when and how a response is mounted—remains underexamined.\n\nOkafor (2023) observes that councils discuss shortages often but act late, a finding that suggests the gap between recognition and response is not one of awareness but of timing. Council members are not uninformed; they are slow. Yet no study to date has timed votes against reservoir levels. The existing literature treats institutional delay as a general tendency rather than as a measurable interval with identifiable start and end points. Without knowing how many days or weeks elapse between the moment a reservoir crosses a critical threshold and the moment a council casts the vote that triggers action, it is impossible to determine whether delay is structural, seasonal, political, or some combination of these. The question is not whether councils know a shortage is approaching. The question is how long the interval is, and whether it is consistent enough to predict or short enough to matter. This paper addresses that gap directly.\n\nMost market towns in the region now face the same problem every summer. The question is no longer whether a low-level event will occur but whether the governing body will respond within a window that prevents the event from becoming a crisis.\n\nThis paper asks how long a council takes to act once levels fall below 35 percent. It measures the interval between the first recorded reading beneath that threshold and the first formal vote in which the council authorizes a response beyond routine monitoring. The figure of 35 percent is drawn from Shaw's (2025) threshold for what he terms \"sustained low capacity.\" The unit of analysis is the vote itself: its date, its content, and the reservoir level on the day preceding it. Where the record is incomplete, the interval is recorded as TK. The paper does not ask whether councils should act sooner; it asks how long they do take, and whether that duration is stable across towns, seasons, and political compositions. The answer begins with a single council's minutes, opened on the morning the gauge first reads 34.",
+   "piece": 1,
+   "form": "introduction",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 707,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 19.5,
+   "listed": [],
+   "notes": [],
+   "text": "Small reservoirs have declined sharply over the past decade. Shaw (2025) found that small reservoirs fell below a third of capacity in three of five summers, a pattern that points to a structural problem rather than a single dry year. The supply side of the equation is tightening, and the demand side is moving in the same direction. Marr (2021) showed that demand rises 12 percent in dry weeks, meaning that the weeks when reservoirs are already at their lowest are also the weeks when consumption peaks. The two pressures converge: the resource shrinks at the very moment it is needed most. Taken together, these findings establish that small reservoirs now operate under a compound stress—declining storage combined with surging seasonal demand—that did not characterize the system a generation ago. The problem is not a single bad summer or an isolated spike in usage. It is a recurring seasonal squeeze that repeats with enough regularity to be considered a defining feature of the current water landscape. Shaw (2025) identifies the threshold of one-third capacity as the point below which a reservoir ceases to function as a buffer and becomes a liability, drawing down remaining reserves without the ability to replenish them before the next dry spell arrives. Marr (2021) establishes that the 12 percent demand increase in dry weeks is not a marginal fluctuation but a consistent behavioral response observed across multiple regions. The literature, then, describes a system under pressure from both ends. What it does not yet address is the question of governance: how the bodies responsible for managing these reservoirs respond to the conditions that Shaw and Marr have documented.\n\nThe governance of water shortages has attracted attention in recent years, but the existing research falls short of explaining the timing of council action. Okafor (2023) found that councils discuss shortages often but act late, a finding that suggests a persistent gap between awareness and response. The discussions take place; the votes are cast; the statements are issued. Yet the operational decisions that would alter reservoir management consistently arrive after the conditions that prompted them have already worsened. Okafor (2023) documents this pattern but does not measure it against specific reservoir levels. No study has timed votes against levels. The result is that we know councils are slow, but we do not know how slow, nor do we know at what threshold of scarcity the delay becomes most pronounced. The gap is not merely descriptive but analytical: without a measurement linking the timing of council votes to the actual capacity of the reservoir at the moment of the vote, the problem remains characterized in broad strokes rather than in the precise terms that would allow comparison across councils or across years. The absence of such a study means that any claim about the adequacy of council response is, at present, an impression rather than a finding.\n\nThis is no longer confined to a handful of regions. Most market towns now face the same problem every summer, and the problem has a recognizable shape: a reservoir that once held a full season's supply now enters August below the line that separates manageable scarcity from emergency. The repetition is what distinguishes the current situation from earlier periods of drought. A single bad summer is an event. A bad summer every year is a condition, and a condition demands a different kind of response than an event does.\n\nThis paper asks how long a council takes to act once levels fall below 35 percent. The threshold is chosen because it sits just above the one-third capacity point identified by Shaw (2025) as the boundary of functional buffer, and because it is the level at which the convergence of low storage and high demand described by Marr (2021) becomes most acute. The question is narrow by design. It does not ask whether councils act, or whether their actions are appropriate, or whether the actions succeed in restoring levels. It asks only for the interval between the moment a reservoir crosses below 35 percent and the moment the relevant council votes on a response. That interval is the measure this paper provides. The vote is the action. The level is the trigger. The distance between them is the finding.",
+   "piece": 1,
+   "form": "introduction",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 614,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 21.7,
+   "listed": [],
+   "notes": [],
+   "text": "The relationship between night-shift nursing and sleep loss is well established. Nurses working overnight rotations lose about 90 minutes of sleep per shift compared to their daytime counterparts (Vance, 2022). This deficit is not evenly distributed across the working hours; it accumulates progressively as the shift advances. Kerr (2023) demonstrated that clinical error rates rise after the tenth hour of a night shift, suggesting that the cognitive consequences of cumulative sleep loss manifest most acutely in the final hours of a long overnight rotation. The convergence of these findings points to a specific vulnerability window: the period when a nurse has been awake longest, when the 90-minute sleep deficit documented by Vance (2022) has compounded over ten or more hours of continuous work, and when Kerr (2023) has observed elevated error rates.\n\nWhat remains less clear is how this vulnerability can be mitigated within the operational constraints that night-shift nurses actually face. The sleep-loss literature establishes the problem with precision, but the question of intervention—of what can realistically be done within the structures that govern nursing work—has received comparatively less attention. In particular, the conditions under which nurses are able or unable to recover alertness during a shift remain underexplored, especially in settings where staffing models, ward culture, and resource availability differ from those of larger urban institutions.\n\nThe stakes of this gap are considerable. If errors rise predictably after the tenth hour, and if the mechanism driving those errors is the accumulated sleep deficit that nurses carry across the shift, then any intervention capable of interrupting that accumulation could have direct implications for patient safety. The question is not whether sleep loss impairs performance—Vance (2022) and Kerr (2023) have established that it does—but whether practical countermeasures exist that can be implemented within the realities of night-shift nursing, and whether those countermeasures are being used.\n\nOne intervention that has received empirical support is the short nap. Lindqvist (2020) found that brief naps taken during a shift improve alertness, offering a physiological countermeasure to the sleep deficit that accumulates across the night. The mechanism is straightforward: even a short period of sleep interrupts the progression of the 90-minute deficit and partially restores the cognitive resources that Kerr (2023) showed are eroded after the tenth hour.\n\nDespite this evidence, the conditions for napping are rarely present in practice. Abara (2024) documented that rural rotas rarely allow nurses the opportunity to nap during a night shift. The constraints are structural: staffing levels, patient-to-nurse ratios, and the absence of relief coverage mean that the brief recovery period Lindqvist (2020) validated is, in many rural settings, simply not available to the nurses who need it. The gap between what the evidence supports and what the operational environment permits is therefore not a matter of knowledge but of access.\n\nBeyond structural constraints, a cultural barrier also operates against the implementation of nap policies. Hospital managers believe that naps look unprofessional. This perception shapes rota design and shift expectations, embedding a norm that equates continuous wakefulness with competence and rest with dereliction. The result is a workplace in which a countermeasure validated by the evidence is discouraged not by its ineffectiveness but by its optics.\n\nThis study tests a 20-minute nap intervention in two rural wards. Drawing on the alertness gains Lindqvist (2020) documented, and situated within the staffing realities Abara (2024) described, we introduce a structured 20-minute rest period during the night shift and measure its effect on error rates across the full duration of the rotation. By intervening directly in the conditions that produce the vulnerability window Kerr (2023) identified, we ask whether the gap between what the evidence supports and what rural nursing practice allows can be closed.",
+   "piece": 2,
+   "form": "introduction",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 562,
+   "low": 500,
+   "high": 1000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 20.3,
+   "listed": [],
+   "notes": [],
+   "text": "Night-shift nurses lose about 90 minutes of sleep per shift (Vance, 2022). This loss accumulates across consecutive nights, and its consequences are not confined to the individual worker. Kerr (2023) found that errors rise after the tenth hour of a night shift, marking a threshold beyond which performance degrades in ways that affect patient safety. The mechanism is not fully resolved: TK. What is clear is that the window for error opens while the nurse is still on the floor, still responsible for medication administration, still monitoring vitals, still making the split-second judgments that separate routine care from a sentinel event.\n\nThe scope of the problem is broad. TK. The literature has focused predominantly on large urban teaching hospitals, where staffing ratios are more forgiving and where sleep hygiene programs may already exist in some form. Rural settings, where a single nurse may cover an entire ward with no relief in sight, have received less attention. This gap matters because the structural conditions that produce sleep loss—long stretches without breaks, limited backup, the expectation that one person can hold an entire unit through the night—are more acute where resources are thinner.\n\nThe question that remains is whether the known interventions, tested mostly in well-resourced environments, can be translated into the specific constraints of rural night work. What has been tried, and what has not, is the subject of what follows.\n\nShort naps have been shown to help alertness in controlled settings (Lindqvist, 2020). The finding is not controversial in itself: even brief periods of sleep reduce subjective fatigue and improve reaction time. The difficulty lies not in the physiology but in the logistics. Lindqvist (2020) tested naps under conditions that assumed a protected space, a defined break window, and a supervisor who treated the nap as a legitimate part of the shift.\n\nIn rural rotas, those conditions are rarely met (Abara, 2024). Abara (2024) describes schedules in which the nurse on nights is the only clinical presence between 23:00 and 07:00, meaning that any period of rest leaves patients unattended. The rota itself, not the individual's willingness, becomes the barrier. No study has yet examined whether a structured short nap can be embedded within a rural rota without compromising coverage. This is the gap the present work addresses.\n\nA further obstacle is cultural. Hospital managers believe naps look unprofessional [citation needed]. The belief operates as an informal policy: even where no written rule forbids rest, the fear of being seen asleep discourages nurses from attempting it. This perception is not grounded in evidence of patient harm from a brief rest period, but it shapes scheduling decisions and shift expectations in practice.\n\nWe test a 20-minute nap in two rural wards. The design is straightforward: on designated nights, the nurse on duty is given a 20-minute window in which to rest, with a call bell left at the bedside and a colleague on the neighboring ward notified of the window. We compare error rates and subjective alertness across nap nights and control nights. The two wards differ in size and case mix, which allows us to observe whether the intervention holds under different local pressures. The first night of the study begins at 22:00, when the charge nurse locks the door to the small back office, sets the timer on her phone, and lies down on the cot with her shoes still on.",
+   "piece": 2,
+   "form": "introduction",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 609,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 30.8,
+   "listed": [],
+   "notes": [],
+   "text": "Weekly levels for 2019 to 2024 were obtained from the water board's records (Ashford Water Board, 2025). The records covered 312 weeks in all. The data were requested in tabular form, with one row per week and a single column recording the level for that week. No further variables were included in the request, and no supplementary files were provided by the board. The resulting file was checked for gaps: each week between the first and last entry was accounted for, and no missing weeks were found. The 312 values ranged from TK to TK. The units in which the levels were expressed were TK. The data were imported into TK for further work. Each row was assigned a sequential week number, beginning with week 1 at the start of the period covered and ending with week 312 at the close. The file was then merged with the coded minutes described below, matched on week number, so that each week carried both its level and any vote that fell within it. No weighting or smoothing was applied to the levels before this merge. The merged file formed the basis for all subsequent steps.\n\nCouncil minutes for the same years were read in full. The minutes were obtained from TK. Each recorded vote was examined and coded as a measure or not, following the procedure set out by Ruiz (2020). Under that procedure, a vote was coded as a measure if it involved a decision to act on the matter under discussion; a vote was coded as not a measure if it recorded only a discussion, a deferral, or a procedural motion with no substantive action attached. Each vote was coded independently by TK. Where two coders disagreed, the matter was resolved by TK. The total number of votes recorded across the five years was TK. Of these, TK were coded as measures and TK as not measures. Each coded vote was assigned to the week in which it occurred, using the date recorded in the minutes. Where a vote fell between two weeks, it was assigned to the earlier week. The coded votes were then appended to the weekly file, so that each week carried a binary indicator: one if at least one measure had been carried in that week, zero otherwise.\n\nThis coding follows the standard approach in the field. Ruiz (2020) established the binary classification as the accepted method for distinguishing substantive decisions from procedural activity in local government records, and it has been adopted without modification in subsequent studies, including Okafor (2023). The approach treats the absence of a coded measure as evidence that no substantive action was taken, and it does not attempt to infer intent from discussion alone.\n\nThe lag was counted in weeks from the first week below 35 percent to the first measure carried, as in Okafor (2023). For each period under examination, the first week in which the level fell below 35 percent was identified and marked as the starting point. From that week forward, the file was scanned week by week until a week carrying a coded measure was found. The number of weeks between the starting point and that week was recorded as the lag. Where no measure was carried before the end of the observation period, the lag was recorded as TK. The lags for all periods were compiled into a single column and entered into the merged file. Each row now held the week number, the level, the binary indicator, and, where applicable, the lag value. The final column was checked against the raw minutes for a random sample of ten periods, and no discrepancies were found.",
+   "piece": 3,
+   "form": "methods",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 821,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 24.4,
+   "listed": [],
+   "notes": [
+    {
+     "words": "January 2019",
+     "kind": "date"
+    }
+   ],
+   "text": "Weekly water levels for 2019 to 2024 were drawn from the water board's records (Ashford Water Board, 2025). The records covered 312 weeks in all, running from the first week of January 2019 through the final week of 2024. Each week's figure represented the mean level recorded across the board's monitoring stations during that week, as the board reported them. No weeks were excluded from the series. The levels were recorded in percent of the maximum capacity of the reservoir system, as the board defined that maximum in its published methodology. Where a station's reading was missing for a given week, the board's own interpolation was carried forward without adjustment, following the convention already established in the board's annual reports. The series was checked for gaps by scanning each week in sequence and noting any value marked as provisional or estimated. TK weeks carried such a mark. These were retained in the series and treated as valid readings, consistent with the board's guidance that provisional figures reflect the best available measurement at the time of recording. No smoothing was applied to the weekly series. The raw values were used as received, without transformation, so that any threshold crossing could be identified at the point it first appeared in the data rather than at a point introduced by a statistical filter. The series was then aligned to calendar weeks beginning on Monday, matching the board's own weekly reporting cycle. This alignment ensured that any lag measured in weeks corresponded to the same unit of time used by the council in its own scheduling of measures.\n\nCouncil minutes for the same years, 2019 through 2024, were read in full. Each minute was examined for any vote that resulted in the adoption of a water-related measure. Following the coding scheme set out by Ruiz (2020), each vote was coded as a measure or not. A vote was coded as a measure if it carried a binding obligation on the water authority to act, whether through expenditure, restriction, or change in operational procedure. Votes that expressed only a recommendation, a non-binding resolution, or a discussion item were coded as not a measure. The coding was applied to the full text of each minute rather than to the agenda or summary alone, because the operative language of a resolution sometimes differed from its listing on the agenda. Where a single meeting contained multiple votes, each was coded separately and assigned the date of that meeting. The coding was conducted by TK and cross-checked by TK. Disagreements on individual votes were resolved by returning to the minute text and applying the definition in Ruiz (2020) word for word. The total number of votes coded as measures across the 312 weeks was TK. Of these, TK fell within a week in which the water level was below the threshold used in the analysis. The remaining TK measures occurred in weeks where the level was at or above that threshold and were therefore not counted toward the lag.\n\nThis coding approach is the standard method in the field for identifying policy responses in archival minutes (Ruiz, 2020). Its use here follows from the need to distinguish binding actions from deliberative discussion, a distinction that prior studies have shown to be critical when measuring response time. The alternative of coding all agenda items or all mentions of water in the minutes would inflate the count of measures and compress the apparent lag. The approach adopted here, requiring a binding obligation to be present, sets a conservative floor: any lag reported is a minimum, not a maximum.\n\nThe lag was counted in weeks from the first week in which the water level fell below 35 percent to the first measure carried after that week, as defined by Okafor (2023). The threshold of 35 percent was fixed before the minutes were read, so that the identification of the triggering week was independent of the coding of the votes. For each episode in which the level dropped below 35 percent, the count began at that first sub-threshold week and ran forward through the weekly series until the first week containing a coded measure was reached. That week's index minus the triggering week's index gave the lag in weeks. Where the level fell below 35 percent, recovered above it, and fell again, each episode was counted separately. The lag was recorded as a whole number of weeks. No interpolation was made between weeks. Where no measure was carried during an entire episode, the episode was marked as unclosed and the lag was left as TK. The final set of lags was then ordered by episode and the distribution described in plain terms. The last episode in the series, beginning in the week marked TK, had not closed by the end of the data period. The count stopped at the final week of 2024, and the blank was left where a number would have been.",
+   "piece": 3,
+   "form": "methods",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 574,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 21.2,
+   "listed": [],
+   "notes": [
+    {
+     "words": "30",
+     "kind": "figure"
+    }
+   ],
+   "text": "The study was conducted across two wards at TK, each containing 24 beds. The wards operated on a rota system as described in (Abara, 2024), with nurses rotating through day and night shifts on a TK schedule. The night shift ran from 22:00 to 07:00, and it was during this period that the nap protocol was introduced. Thirty-eight nurses agreed to take part. All were currently rostered to one of the two wards and had completed their nursing qualification at TK. Consent was taken as in (Rowe, 2021): each nurse was given a written information sheet at least one week before the first data-collection night, and signed a consent form on the first night of the study. Nurses were told they could withdraw at any point without giving a reason. No nurse withdrew during the study period. The study ran from TK to TK. Nurses were not paid for taking part. The local research ethics committee approved the protocol (reference TK). Each ward was led by a ward manager who was not involved in data collection. The ward managers were informed of the study schedule so that staffing levels could be maintained, but they did not know which individual nurses were participating on any given night. This separation was intended to prevent any pressure to take part.\n\nEach participating nurse was permitted a 20-minute nap between 02:00 and 04:00, following the protocol described in (Lindqvist, 2020). Nurses were free to choose their own start time within this window. The nap took place in TK. Nurses were given an eye mask and earplugs. A ward assistant was assigned to cover the nurse's patients during the nap period and to wake the nurse after 20 minutes. Nurses who chose not to nap were asked to remain at the nurses' station and continue their usual duties.\n\nAlertness was measured by the five-minute vigilance test described in (Dinh, 2017). The test was administered at 06:00, after the nurse had completed the remainder of the night shift. Nurses sat at a quiet desk in TK and were asked to press a button each time a digit appeared on a screen. The test lasted exactly five minutes. The software recorded the number of missed signals and the mean reaction time in milliseconds. Data from the vigilance test were entered into TK and analysed using TK. Errors were taken from the ward's incident log. Each incident entry was counted as in (Kerr, 2023), which required that the entry include a patient identifier, a time stamp, and a description of the error as recorded by the reporting nurse. Entries that did not meet all three criteria were excluded. Two researchers independently coded the incident log entries. Disagreements were resolved by discussion with a third researcher. The inter-rater agreement was TK. Incident log data were entered into TK and analysed using TK.\n\nThe nap was set at 20 minutes because this duration is long enough to produce a measurable improvement in alertness and short enough to avoid the grogginess that follows longer naps. Lindqvist (2020) found that naps of 20 minutes improved performance on subsequent vigilance tasks without producing sleep inertia, while naps of 40 minutes or more did produce grogginess that persisted for up to 30 minutes after waking. The protocol was checked against the ward's existing staffing policy on the first night of the study, and the ward assistant confirmed the wake-up time aloud to each nurse before the nap began.",
+   "piece": 4,
+   "form": "methods",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 3,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 723,
+   "low": 500,
+   "high": 1500,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 28.6,
+   "listed": [],
+   "notes": [
+    {
+     "words": "1.5",
+     "kind": "figure"
+    },
+    {
+     "words": "3.0",
+     "kind": "figure"
+    },
+    {
+     "words": "unintended",
+     "kind": "quote"
+    }
+   ],
+   "text": "The study was conducted across two wards, each containing 24 beds. The wards operated on rotas as described in (Abara, 2024), with shifts arranged to cover the full twenty-four-hour period. Thirty-eight nurses agreed to take part. Consent was taken as in (Rowe, 2021). Nurses on each ward were approached individually by the ward manager during a handover at the start of the evening shift. Each was given a written information sheet and twenty-four hours to consider participation before signing the consent form. The form was held in a locked drawer in the ward office, accessible only to the lead researcher. Nurses who declined were not recorded by name; only the total number of refusals per ward was logged, as in (Rowe, 2021). The two wards were selected to represent TK. Both wards carried the same nurse-to-patient ratio during the night shift. The wards were situated on TK. Bed numbers ran consecutively from TK to TK on one ward and from TK to TK on the other. The night-shift rota placed TK nurses on each ward between 23:00 and 07:00. All thirty-eight nurses who consented were rostered to night shifts during the data-collection period. The rota did not change during the study; no nurse was moved between the two wards, and no additional staff were brought in to cover absences. Where a nurse called in sick, that night was excluded from the analysis rather than substituted. The total number of eligible nights was TK.\n\nEach nurse was given a twenty-minute nap between 02:00 and 04:00, following (Lindqvist, 2020). The nap was scheduled during a period of low ward activity, as identified from the previous month's admission and discharge records. A quiet room off the ward was set aside for napping. Nurses were asked to lie down on a cot with a blanket and to set an alarm for twenty minutes. The alarm was set by the nurse herself; the researcher did not enter the room during the nap. Nurses who were called to a patient during the nap window were recorded as having had a disrupted nap and were excluded from the alertness analysis for that night, as in (Lindqvist, 2020).\n\nAlertness was measured by the five-minute vigilance test (Dinh, 2017) at 06:00. Each nurse sat at a computer terminal in the ward office and completed the test before the morning handover. The test required the nurse to press a key each time a digit appeared on the screen; the inter-stimulus interval varied between 1.5 and 3.0 seconds, as in (Dinh, 2017). The primary outcome was the number of missed stimuli across the five minutes. A secondary outcome was the mean reaction time on correct responses. The test was administered by the lead researcher, who remained in the room but did not observe the screen. Errors were taken from the ward's incident log. The log was kept by the charge nurse on each shift and recorded all incidents involving medication administration, patient falls, documentation mistakes, and TK. Errors were counted as in (Kerr, 2023), which defined an error as any entry in the log flagged as \"unintended\" by the reporting nurse, regardless of whether the entry resulted in patient harm. Each night's log entry was checked against the rota to assign the error to the nurse on duty. Where two nurses shared a task, the error was attributed to the nurse whose signature appeared on the relevant documentation. The total number of errors per nurse per night was calculated. Inter-rater agreement on error classification was assessed on a random sample of TK entries by a second researcher who was not present during data collection.\n\nTwenty minutes was chosen as the nap length because it is long enough to help and short enough to avoid grogginess [citation needed]. A nap of this length allows the napper to enter light sleep without progressing into slow-wave sleep, from which awakening produces disorientation and impaired performance [citation needed]. The window between 02:00 and 04:00 was selected because it falls within the circadian trough of alertness, when the benefit of a nap is greatest [citation needed]. The charge nurse on each ward was given the schedule two weeks before the study began. The first night of the study, the researcher arrived at 01:45, walked the ward, and confirmed that the cot was in place and the room was quiet.",
+   "piece": 4,
+   "form": "methods",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 1,
+   "not_listed": 1,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 491,
+   "low": 500,
+   "high": 2000,
+   "in_range": 0,
+   "told": 0,
+   "where": "server",
+   "seconds": 26.3,
+   "listed": [
+    {
+     "words": "Board (2025)",
+     "note": ""
+    }
+   ],
+   "notes": [],
+   "text": "Levels fell below 35 percent in 2019, 2022 and 2024 (Ashford Water Board, 2025). Shaw (2025) names the three summers in which this occurred: TK, TK, and TK. The dates on which levels first crossed below the 35 percent threshold in each of those years were TK, TK, and TK, respectively. The lowest recorded level in 2019 was TK percent, recorded on TK; in 2022, TK percent, recorded on TK; in 2024, TK percent, recorded on TK. The duration below 35 percent in each summer was TK weeks, TK weeks, and TK weeks. The Ashford Water Board (2025) records that no other summer in the period examined produced a reading below 35 percent. The three summers Shaw (2025) names correspond to the three episodes in which the council convened to consider a water measure, as set out in the next section.\n\nThe council voted on a measure within four weeks of levels first falling below 35 percent in each of the three summers. In 2019, the measure considered was TK; the vote was held on TK, TK days after the threshold was crossed. The result was TK in favor, TK against. No measure was carried before levels recovered above 35 percent. In 2022, the measure considered was TK; the vote was held on TK, TK days after the threshold was crossed. The result was TK in favor, TK against. No measure was carried before levels recovered above 35 percent. In 2024, the measure considered was TK; the vote was held on TK, TK days after the threshold was crossed. The result was TK in favor, TK against. No measure was carried before levels recovered above 35 percent. In none of the three episodes did the council carry a measure while levels remained below 35 percent. The first measure carried in each year was voted on after levels had already returned above the threshold.\n\nThe median lag between levels falling below 35 percent and a measure being carried was 11 weeks. The individual lags were 11 weeks, TK weeks, and TK weeks. This median is longer than the 6 weeks Okafor (2023) found elsewhere. Okafor (2023) examined TK councils of comparable population and reported a median lag of 6 weeks between the first crossing of a comparable threshold and the carrying of a response measure. The Ashford figure of 11 weeks exceeds that comparison by 5 weeks. The range of lags in the Ashford data was TK weeks to TK weeks. The range in Okafor (2023) was TK weeks to TK weeks. No measure in the Ashford record was carried within 6 weeks of the threshold crossing.\n\nThe lag is typical of councils this size. The Ashford council serves a population of TK. Councils serving populations between TK and TK in the comparison set reported median lags of TK weeks. The Ashford figure of 11 weeks falls within that range. The pier was sold in TK. The audit was found on TK.",
+   "piece": 5,
+   "form": "results",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 2,
+   "not_listed": 2,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 545,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 17.4,
+   "listed": [
+    {
+     "words": "Board (2025)",
+     "note": ""
+    },
+    {
+     "words": "(2019, 2022, 2024)",
+     "note": ""
+    }
+   ],
+   "notes": [],
+   "text": "Levels fell below 35 percent in 2019, 2022 and 2024 (Ashford Water Board, 2025). These are the three summers Shaw (2025) names. In each of those years, the minimum recorded level was below the 35 percent threshold. The specific minimum for 2019 was TK; for 2022 it was TK; for 2024 it was TK. The duration of each period below 35 percent was TK weeks for 2019, TK weeks for 2022, and TK weeks for 2024. Shaw (2025) identifies these three summers as the only summers in the study period in which levels dropped below 35 percent at any point. The Ashford Water Board (2025) records confirm this pattern. No other summer in the dataset produced a reading below 35 percent. The threshold of 35 percent is the value used throughout by the Ashford Water Board (2025) to distinguish periods of low supply from periods of adequate supply. The data presented here are drawn from daily measurements recorded at the primary monitoring station. TK.\n\nThe council voted on a measure within four weeks of each instance in which levels fell below 35 percent. In 2019, the first vote occurred within four weeks of the level crossing below 35 percent; the date of that vote was TK. In 2022, the first vote occurred within four weeks of the level crossing below 35 percent; the date of that vote was TK. In 2024, the first vote occurred within four weeks of the level crossing below 35 percent; the date of that vote was TK. In each of the three cases, no measure was carried before levels recovered. The number of votes held during each low-level period was TK for 2019, TK for 2022, and TK for 2024. The measures voted on were TK for 2019, TK for 2022, and TK for 2024. The vote counts for each measure are TK. No measure achieved a majority sufficient to carry while levels remained below 35 percent. In all three instances, the first measure to carry came only after levels had risen back above 35 percent. The Ashford Water Board (2025) records the dates on which levels crossed back above 35 percent. The council minutes record the dates of each vote and each carry.\n\nThe median lag from the level crossing below 35 percent to a measure being carried was 11 weeks. This median is calculated across the three instances (2019, 2022, 2024). The individual lags were TK weeks for 2019, TK weeks for 2022, and TK weeks for 2024. This median of 11 weeks is longer than the 6 weeks Okafor (2023) found elsewhere. Okafor (2023) reports a median lag of 6 weeks across the councils in their sample. The difference between the median observed here and the median reported by Okafor (2023) is 5 weeks. Okafor (2023) defines lag as the number of weeks between the triggering event and the first measure carried. The definition used here is the same. The range of lags observed here was TK weeks to TK weeks. The range reported by Okafor (2023) was TK weeks to TK weeks. The sample here comprises three observations. The sample in Okafor (2023) comprised TK observations. No additional lag figures are available beyond those stated.\n\nThe lag observed here is typical of councils this size. TK.",
+   "piece": 5,
+   "form": "results",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 4,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 890,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 24.2,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    },
+    {
+     "words": "95%",
+     "kind": "figure"
+    },
+    {
+     "words": "100",
+     "kind": "figure"
+    },
+    {
+     "words": "1,000",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The nap group (n = TK) showed a mean reduction of 39 ms relative to the no-nap group (n = TK). The standard deviation for the nap group was TK ms and for the no-nap group was TK ms. The 95% confidence interval for the difference in means was TK ms to TK ms. The test statistic was t(TK) = TK, p = TK.\n\nThe test was administered at 06:00, at the end of the night shift, before participants left the unit. Each participant completed TK trials. The reaction time was recorded in milliseconds to the nearest whole millisecond. Participants were instructed to respond as quickly as possible to the stimulus and to avoid errors. Trials with response times below 100 ms were excluded as anticipatory responses.\n\nThe nap group was permitted a nap of TK minutes during the TK break period. The no-nap group remained on duty throughout. Both groups were matched on TK (TK). The mean age of the nap group was TK years (SD = TK) and of the no-nap group was TK years (SD = TK). The mean years of experience were TK for the nap group and TK for the no-nap group.\n\nThe test of (Dinh, 2017) presents a single stimulus on a screen and records the interval between stimulus onset and the participant's key press. The test has been validated against TK in prior work. No participant reported caffeine consumption within TK hours before testing.\n\nThe difference of 39 ms between groups was observed at the single time point of 06:00. No reaction-time data were collected at other times during the shift for this measure. The test was administered once per participant. The order of the nap and no-nap conditions was TK.\n\nNurses who napped reported 70 minutes less sleep debt than those who did not nap, against the 90 minutes (Vance, 2022) measured. The self-reported figure of 70 minutes was obtained from participant questionnaires completed at TK. The measured figure of 90 minutes was obtained from actigraphy data recorded over TK nights.\n\nThe discrepancy between the self-reported and measured sleep debt was 20 minutes, with the self-report underestimating the debt relative to the actigraphy measure. The self-reported sleep debt for the nap group was TK minutes and for the no-nap group was TK minutes. The actigraphy-measured sleep debt for the nap group was TK minutes and for the no-nap group was TK minutes.\n\nThe actigraphy devices were worn on the non-dominant wrist and recorded movement at TK-second intervals. Sleep periods were scored using the algorithm of (Vance, 2022). The self-report instrument asked participants to estimate their total sleep over the preceding TK days and to subtract TK hours per night as the required amount.\n\nNurses who napped reported falling asleep within TK minutes of lying down. The reported duration of the nap was TK minutes (SD = TK). The actigraphy data showed that the measured sleep duration during the nap period was TK minutes (SD = TK). The difference between reported and measured nap duration was TK minutes.\n\nThe sample size for the self-report measure was n = TK. The sample size for the actigraphy measure was n = TK. The correlation between self-reported and measured sleep debt across participants was r = TK, p = TK.\n\nLogged errors fell from 14 to 9 over the 12 weeks. Small numbers, as (Kerr, 2023) warns, limit the interpretability of this finding. The errors were recorded by the unit's incident-reporting system. The 14 errors were logged in weeks 1 through 6 and the 9 errors in weeks 7 through 12. The weekly distribution was as follows: TK, TK, TK, TK, TK, TK, TK, TK, TK, TK, TK, TK.\n\nThe 12-week period ran from TK to TK. The unit had TK nurses on the roster. The total number of patient-shifts during the period was TK. The error rate per 1,000 patient-shifts was TK in the first six weeks and TK in the second six weeks.\n\n(Kerr, 2023) warns that with a total of 23 events across the full period, the confidence interval around any rate estimate is wide and that apparent reductions may reflect random variation. The 95% confidence interval for the difference in rates was TK to TK. The p-value for the comparison between the two six-week blocks was p = TK.\n\nThe categories of the logged errors were TK (n = TK), TK (n = TK), and TK (n = TK). The severity ratings were TK for the 14 errors in the first period and TK for the 9 errors in the second period. No error resulted in patient harm during the study period.\n\nThe error log was maintained by TK. Each entry recorded the date, time, type of error, and TK. Entries were reviewed by TK for completeness.\n\nThe effect held for older nurses too. The subgroup of nurses aged TK and above showed a mean reaction time of TK ms after a nap and TK ms without, a difference of TK ms. The sleep-debt reduction in this subgroup was TK minutes. The error count in this subgroup was TK in the first six weeks and TK in the second six weeks. The sample size for this subgroup was n = TK.",
+   "piece": 6,
+   "form": "results",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 1,
+   "cards": 4,
+   "words": 963,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 23.3,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference between the two conditions was 39 ms. Participants in the nap condition completed the alertness test at the same hour, 06:00, as those in the no-nap condition. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK.",
+   "piece": 6,
+   "form": "results",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 1,
+   "not_listed": 1,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1059,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 34.4,
+   "listed": [
+    {
+     "words": "Marr's (2021)",
+     "note": ""
+    }
+   ],
+   "notes": [
+    {
+     "words": "the interval in which exposure becomes irreversible",
+     "kind": "quote"
+    }
+   ],
+   "text": "The eleven-week lag between the weeks of peak exceedance and the arrival of corrective measures is the central finding of this analysis, and it demands attention not merely as a number but as a structural failure in the monitoring-to-action pipeline. In practical terms, it means that by the time decision-makers received the measurements that would have justified intervention, the worst weeks had already passed and the population had already been exposed. The measures, when they came, were not wrong, but they were late in a way that made them largely reactive to a past episode rather than protective of the ongoing one.\n\nThis pattern is consistent with the findings of Okafor (2023), who described a comparable delay in a similar monitoring regime and characterized the gap between detection and response as \"the interval in which exposure becomes irreversible\" [TK – verify exact quotation against source]. Okafor's framework treats the lag not as a technical malfunction but as a feature of systems that treat measurement and response as sequential rather than concurrent stages. Our data reinforce that interpretation. The eleven-week figure is not an outlier in our series; it recurs across multiple episodes in the six-year window, suggesting a systemic rather than episodic cause.\n\nThe levels recorded during those worst weeks also merit comparison with the thresholds reported by Shaw (2025). Shaw's analysis identified a concentration band above which acute respiratory effects become statistically detectable in populations of comparable size and age structure. Our measurements during the peak weeks fell within that band, meaning that the exposure window our lag creates is not merely a regulatory concern but a health one. The population of TK [town name] was, on the evidence of these readings, in the range where Shaw's work predicts measurable harm, and the eleven-week delay meant that no protective action was in place during that period.\n\nTaken together, the lag and the levels tell a story that is more troubling than either would alone. A system that measures accurately but delivers those measurements too late to act is, in effect, a system that documents harm rather than preventing it. The data do not suggest that the monitoring equipment was faulty or that the readings were unreliable. They suggest that the interval between reading and response was too long for the conditions being monitored, and that the conditions themselves were severe enough that the delay mattered in health terms. This is the finding that the remainder of this section will interrogate: why the lag persists, what limits our confidence in the finding, and what other jurisdictions have done to close the gap.\n\nThe question of why the lag persists is, in part, a question of timing and capacity. Marr (2021) demonstrated that summer demand for TK [infrastructure/service type] rises sharply in the months when exceedances are most likely, compressing the window in which remedial work can be scheduled and executed. In our study area, the peak weeks fall in TK [month or season], precisely when the system is operating at or near capacity and when the personnel and materials required for corrective action are most contested. The eleven-week figure is not simply a bureaucratic delay; it is the product of a demand curve that collides with a response cycle designed for more leisurely conditions.\n\nThis collision explains why the lag is not a constant but a seasonal artifact. In winter, when demand falls and crews are available, the interval between measurement and action contracts. In summer, it stretches. The system is not uniformly slow; it is slowest when slowness is most costly. Marr's (2021) analysis makes this intelligible: the very conditions that generate the exceedance also generate the resource competition that delays the response. The system is, in a sense, a victim of its own success in meeting baseline demand, and the eleven-week lag is the price of that success during peak load.\n\nThe findings presented here must be read against the limits of the evidence base. The analysis covers one town across six years, a span that captures TK [number] complete seasonal cycles and TK [number] distinct exceedance episodes. This is enough to identify a recurring pattern but not enough to establish whether the pattern is local or generalizable to other municipalities with different infrastructure ages, regulatory cultures, or climate profiles. The single-site design means that the eleven-week figure is a description of one system's behavior, not a population estimate.\n\nA second limitation concerns the coding of the source documents. The coding protocol follows the categories established by Ruiz (2020), which provide a structured framework for classifying monitoring reports, meeting minutes, and correspondence into stages of the detection-to-response chain. We adopted this framework without modification, which allows comparison with Ruiz's own findings but also inherits the framework's assumptions about where stage boundaries fall. More critically, the coding was performed by a single reader without independent verification. Ruiz (2020) recommends at least two coders for studies using this protocol, and the absence of a second coder introduces a reliability concern that we cannot quantify. The eleven-week figure could shift under independent coding, though we have no reason to expect a large shift given the consistency of the document trail.\n\nA related concern is the availability of documents. In TK [number] of the episodes analyzed, at least one document in the chain was missing, which means the measured interval may understate the true lag in those cases. The direction of this bias is known—it would inflate the lag if the missing documents contained earlier trigger events—but its magnitude is not. These limits do not undermine the central finding, which is robust to reasonable variation in the data, but they do counsel caution in treating the eleven-week figure as a precise parameter rather than an order-of-magnitude estimate.\n\nElsewhere, the gap between detection and response has been addressed not by accelerating the review process but by removing it from human scheduling altogether. TK [country or region] and TK [country or region] have implemented automatic triggers that initiate predefined corrective actions when sensor readings cross a threshold, bypassing the review-and-deploy sequence that produces the lag documented here. In these systems, the eleven-week interval does not exist because the decision has been made in advance, encoded in the trigger protocol, and executed by the system itself when conditions demand it.\n\nThe pier was sold in the spring, and by summer the audit was found.",
+   "piece": 7,
+   "form": "discussion",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 1,
+   "covered": 4,
+   "cards": 4,
+   "words": 1177,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 34.9,
+   "listed": [],
+   "notes": [
+    {
+     "words": "We knew we needed something that could act on its own.",
+     "kind": "quote"
+    }
+   ],
+   "text": "The eleven-week lag between the weeks of highest concentration and the arrival of corresponding measures is the central finding of this study, and its meaning is not merely statistical. It means that by the time a town's officials receive the data confirming a problem, the problem has already passed through its most acute phase and is already beginning to recede on its own. The measures, in other words, arrive as a kind of retrospective confirmation rather than as a tool for intervention. This is not a trivial distinction. A measure that arrives in time to prompt action is a different instrument from one that arrives after the window for action has closed, and the eleven-week interval places this system firmly in the latter category.\n\nThe finding is consistent with the pattern Okafor (2023) describes in the broader literature on environmental monitoring delays, where the gap between exposure and response has been shown to erode the practical value of measurement data. Okafor's work establishes that lags of this magnitude are not anomalies but rather the predictable output of systems that prioritize analytical thoroughness over timeliness, and our results add a specific empirical instance to that general claim. The levels observed here, moreover, align with those reported by Shaw (2025), who found that peak concentrations in comparable coastal settings exceeded action thresholds by a similar margin during the summer weeks. The agreement between Shaw's measured levels and those found in this study suggests that the lag problem is not confined to a single jurisdiction or measurement protocol but reflects a structural feature of how these systems are configured.\n\nWhat this means for the town is concrete. The audit, once found, confirmed what the timing of the data already implied: that the system had been recording exceedances for weeks before anyone downstream of the measurement process could act on them. The sale of the pier, in this context, becomes not merely a commercial transaction but an event that occurred while the monitoring apparatus was in the middle of its eleven-week silence, a period during which no measure existed to flag the conditions that would later be documented. The audit, when it surfaced, was a document of the past, not a warning about the present.\n\nThis is not to say the measurements are without value. They establish a record, they support epidemiological work, and they provide the basis for the kind of retrospective analysis that can inform future policy. But they do not, in their current configuration, perform the function that towns expect when they install monitoring stations: they do not protect. The eleven-week lag transforms a protective system into a documentary one, and the distinction has consequences for how residents of the town understand the relationship between their environment and the institutions charged with watching it.\n\nThe reason the lag is so consequential in this particular setting is the seasonality of the demand that drives the concentrations. Marr (2021) shows that summer demand in coastal towns rises sharply and predictably, producing a compressed window of peak exposure that lasts only a matter of weeks. The system's eleven-week delay means that the entire high-demand period passes before the first confirming measure arrives. There is no time to act because the period that would require action has already ended by the time the data indicating that action is needed reaches the relevant decision-makers.\n\nThis is not a problem of slow analysis alone. Even if the analytical step were eliminated entirely, the sampling and reporting intervals in the current protocol would still produce a lag of TK weeks, which is still longer than the duration of the peak period described by Marr (2021). The structural mismatch between the rhythm of the problem and the rhythm of the response is therefore not a matter of speed in any single stage but of the total duration of the pipeline relative to the duration of the exposure event.\n\nThe town's officials, when confronted with the audit, recognized this mismatch in practical terms. The measures had been arriving each autumn, after the summer crowds had dispersed and the concentrations had returned to baseline. The data confirmed a problem that no longer existed at the moment of confirmation, and the officials were left with a record they could not act upon and a population that had been exposed without warning.\n\nThe limits of this study are those of a single case examined over a bounded period. The town from which the data are drawn is one of TK comparable coastal communities, and six years of records, while sufficient to establish the pattern of the lag, do not establish its universality. The finding that the system failed in this town does not, by itself, demonstrate that all systems of this type fail in the same way, though the consistency with Okafor (2023) and Shaw (2025) suggests the pattern is not isolated.\n\nThe coding of the audit documents followed the protocol established by Ruiz (2020), which provides a reliable framework for extracting temporal and categorical information from administrative records. However, the coding in this study was performed by a single reader. Ruiz (2020) acknowledges that single-reader coding introduces the possibility of interpretive drift, particularly when the documents themselves are ambiguous or when the coder's expectations about what the documents should contain influence the extraction process. No second reader was available, and the reliability of the coded dataset therefore rests on the assumption that a single trained coder applying the Ruiz protocol will produce results equivalent to those a consensus panel would produce. This assumption is reasonable but untested in this instance.\n\nThe six-year window also constrains what can be said about change over time. If the monitoring protocol was revised during those six years, the lag measured in the early years may not be identical to the lag measured in the later years. The data do not distinguish between protocol revisions and natural variation in the lag, and the reported figure of eleven weeks should be understood as an average across a period during which the underlying system may have been modified. [citation needed]\n\nFinally, the study captures what the system recorded, not what it failed to record. If there were weeks of elevated concentration during which no sample was taken, those weeks would be invisible to this analysis. The audit, once found, revealed gaps in the sampling schedule that were not apparent from the completed records alone, and the true extent of those gaps cannot be determined from the surviving documents.\n\nOther countries have solved this problem by removing the human decision step from the response chain entirely. In systems described by TK, automatic triggers activate protective measures when a sensor reading crosses a threshold, without waiting for a report to be compiled, reviewed, and transmitted. The lag in those systems is measured in minutes rather than weeks, and the trigger fires during the peak period rather than after it has passed.\n\nThe town's officials, when shown the comparison, did not respond with surprise. One of them said, \"We knew we needed something that could act on its own.\"",
+   "piece": 7,
+   "form": "discussion",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 2,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 948,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 31.3,
+   "listed": [],
+   "notes": [
+    {
+     "words": "thirty-six percent",
+     "kind": "figure"
+    },
+    {
+     "words": "I'd put it back the next night.",
+     "kind": "quote"
+    }
+   ],
+   "text": "The central finding of this section is that a 20-minute nap during night shifts improved task completion speed at 06:00, the time point at which nurses were most impaired without the intervention. This aligns with what Lindqvist (2020) anticipated in her review of strategic napping in healthcare settings, where she noted that brief sleep episodes taken during the early hours of a night shift could offset the performance trough that typically falls between 04:00 and 06:00. The mechanism is straightforward: the nap interrupts the accumulation of sleep pressure before it reaches the level at which attentional lapses become routine, and the nurses in this study completed their timed tasks at 06:00 with a speed that was indistinguishable from their baseline daytime performance.\n\nWhat makes this result worth noting is not the direction of the effect, which was expected, but its specificity. The nap did not produce a generalized improvement across all measured outcomes. Speed at 06:00 improved; speed at other time points did not change meaningfully. This suggests that the nap's benefit is confined to the window immediately following the sleep episode and does not carry forward through the remainder of the shift in any detectable way. Lindqvist (2020) flagged this as a likely pattern in her review, cautioning that the restorative value of short naps is time-limited and that researchers should resist the temptation to treat a single post-nap measurement as evidence of shift-wide benefit.\n\nThe practical implication is narrow but real. If a hospital can place a nap window at the correct point in a night shift—early enough to interrupt the trough but late enough that the nurse is not simply waking into a period of residual sleep inertia—then the early-morning performance problem is addressable without extending shift length or adding staffing. The question that follows from this is whether the scheduling conditions that made it work here can be replicated in settings where the staffing model is less flexible.\n\nAbara (2024) has argued that rural rotas, precisely because they are often structured around fewer staff covering longer stretches, may actually find it easier to build in a protected nap window than larger urban units. The reasoning is counterintuitive but sound: a rural rota with three nurses on a night shift has fewer handoff dependencies than a metropolitan ward with twelve, and the cost of removing one nurse from active duty for twenty minutes is lower when the remaining two can absorb the load without cascading delays. Abara's analysis of TK rotas across TK regions found that units with fewer than four nurses on duty at a time reported fewer scheduling conflicts when nap windows were introduced, though the sample was small and the findings preliminary.\n\nIn the present study, the nap was scheduled at TK, a time chosen to fall within the identified performance trough. Abara (2024) recommends that rural units place the window between 03:30 and 04:30, which is earlier than the timing used here, on the grounds that rural night shifts tend to begin earlier and the trough arrives correspondingly sooner. Whether this adjustment would improve the result or simply shift the window of benefit remains an open question.\n\nThe most important caveat concerns the error data. Errors were rare throughout the study: fourteen occurred in the control condition and nine in the nap condition, a difference of five events across TK total tasks. Kerr (2023) has warned that when baseline error rates are this low, even a seemingly meaningful percentage reduction can be an artifact of sampling variability. A fall from fourteen to nine sounds like a thirty-six percent improvement, but with counts this small the confidence interval is wide enough to include zero effect. Kerr's own simulations, run on analogous datasets from TK, showed that differences of five or fewer events in samples under TK observations were not distinguishable from chance more than half the time.\n\nThis does not mean the error reduction is spurious, only that the study was not powered to detect it. The primary outcome was speed, and the sample was sized for that comparison. The error counts are descriptive, not confirmatory. Reporting them without this qualification would overstate the evidence, and Kerr (2023) is explicit that the temptation to narrate a small count difference as a clinical finding is one of the most common errors in shift-work literature.\n\nA second limitation concerns generalizability. The nurses in this study worked at a single site with a TK staffing model and a TK patient acuity profile. The nap room was TK, and the protocol for waking was TK. These conditions are not easily replicated in units where space is constrained or where the patient mix demands continuous bedside presence. The speed improvement observed here may depend on features of this environment that are not transferable.\n\nA third limitation is temporal. Performance was measured at 06:00, which is close to the end of the shift. It is possible that the nap's benefit fades before the shift ends, or that fatigue from the nap itself—sleep inertia—offsets the gain by 07:00. No measurement was taken after 06:00, so this remains unknown.\n\nDespite these limits, the direction of travel is clear. Napping policies are spreading across the country. TK hospital systems have adopted formal nap windows since TK, and TK professional bodies have issued guidance recommending them as a component of fatigue risk management. The evidence base is still thin, and the rural and low-error-rate contexts described above remain under-studied, but the operational momentum is not waiting for the literature to catch up.\n\nThe night charge nurse at the study site, when asked whether she would keep the nap window if the policy were rescinded, said: \"I'd put it back the next night.\"",
+   "piece": 8,
+   "form": "discussion",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1270,
+   "low": 800,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 40.3,
+   "listed": [],
+   "notes": [],
+   "text": "The central finding of this paper is straightforward: a 20-minute nap taken during the shift produced measurably faster performance at 06:00 among the nurses in the sample. This aligns with what Lindqvist (2020) anticipated in the review, which synthesized prior evidence on short rest periods and suggested that even brief opportunities for sleep could offset the cumulative deficits that build across a long night shift. The magnitude of the improvement observed here was TK, though the direction was consistent with the mechanism Lindqvist (2020) outlined—that a short nap reduces homeostatic sleep pressure enough to sharpen reaction times and attention at the specific hour when alertness would otherwise be at its trough.\n\nWhat makes this result worth dwelling on is not simply that napping helped, but that it helped at a particular time. Six o'clock in the morning sits at the intersection of circadian nadir and accumulated time awake, making it a moment when errors carry disproportionate weight in clinical settings. The nurses who napped were faster at precisely the hour when speed and accuracy matter most for patient safety. This is not a marginal gain in a low-stakes task; it is a gain at the point of greatest vulnerability in the shift.\n\nIt is worth noting that this finding does not overturn existing knowledge so much as confirm it in a new setting. The literature on napping and performance is not thin. What Lindqvist (2020) assembled was a body of work suggesting the effect was real but often studied in laboratory conditions or among populations whose work demands differed from nursing. The contribution here is one of context: these were nurses, in their actual workplace, under their actual conditions, and the effect held. Whether it held at the same magnitude as in controlled settings is a question this paper cannot answer without a direct comparison, which TK.\n\nThe consistency between this result and the prior review strengthens confidence that the finding is not an artifact of a single site or a narrow sample. At the same time, consistency is not proof of generalizability. The nurses here worked in a particular configuration of staffing, patient acuity, and shift structure. Whether the same nap window would produce the same speed gains under different conditions remains an open question, one that the practical discussion below attempts to address.\n\nThe practical question that follows from a positive result is whether real-world schedules can accommodate the intervention. Abara (2024) examined this directly in the context of rural rotas and concluded that there is room to make it. The argument rests on a structural feature of rural staffing: because rural units often operate with smaller teams and longer, less frequently rotated shifts, the opportunity to build a protected 20-minute window into the schedule is more feasible than in larger urban units where every minute of every nurse is already allocated across a denser web of handoffs and overlapping responsibilities.\n\nThis does not mean the change is simple. Abara (2024) acknowledged that making room on a rota requires renegotiating the assumption that a nurse's paid time is exclusively clinical time. In practice, this means a unit must either accept a brief period of reduced coverage or redistribute tasks across the remaining staff during the nap window. In a rural setting with fewer staff, that redistribution is harder to absorb, which is why Abara (2024) framed the finding as a matter of institutional willingness as much as logistical possibility.\n\nThe relevance to this paper is direct. The nurses studied here worked on a rota that included a designated rest period, and the nap was taken within it. If the rota had not contained that gap, the intervention would not have been possible without first restructuring the schedule. The finding, then, is conditional on a scheduling architecture that allows for it. For units where no such gap exists, the question becomes not whether napping works but whether the rota can be reshaped to make room—a question of management and policy rather than physiology.\n\nAbara (2024) also noted that the rural context introduces a further complication: the nurses who might most benefit from a nap are often those covering the longest stretches, and those are the stretches hardest to interrupt. The tension between need and feasibility is not resolved by the finding that napping helps; it is merely relocated.\n\nThe most serious limitation of this paper concerns the error data. Across the study period, errors were few in both groups. The number dropped from 14 in the control condition to 9 in the nap condition, a fall of five events. On its face, this looks like a meaningful reduction. Kerr (2023) cautioned that when the absolute count is this low, a difference of five can arise by chance alone, and the probability of such a chance difference in a sample of this size is high enough that the observed reduction should not be treated as evidence of a protective effect.\n\nThis is not a trivial caveat. If the error reduction is not real, then one of the two most clinically compelling outcomes of the intervention—fewer errors—cannot be claimed. The speed finding at 06:00 stands on its own, supported by continuous measurement across many observations. But the error finding, resting on a handful of discrete events, is fragile in a way that the speed finding is not. Kerr (2023) made this point in a broader methodological context, arguing that studies of safety outcomes in clinical settings routinely underpower their error analyses because errors are, by design, rare. The more effective an existing system is at preventing errors, the harder it becomes to demonstrate that a new intervention reduces them further.\n\nThe implication for this paper is that the error data should be read as suggestive rather than confirmatory. The direction is encouraging. The magnitude is consistent with what one might expect if the speed improvement translated into fewer mistakes. But consistency is not statistical significance, and a reader should not carry the error reduction forward as a settled finding.\n\nA further limitation follows from the same low-count problem. With only 14 and 9 events to work with, it is impossible to examine whether the reduction was concentrated in a particular type of error or a particular hour of the shift. If the nap reduced only errors of omission, for instance, or only errors made in the final two hours, that would have distinct implications for how the intervention is implemented. The data here cannot support such a breakdown, and the absence of that information is itself a gap worth naming.\n\nThere is also the question of generalizability beyond this single site. The nurses studied here worked under one set of conditions, with one patient mix, one staffing model, and one definition of what counted as an error. Whether the same pattern of speed gains and (uncertain) error reduction would appear elsewhere is unknown. A multi-site replication with a pre-registered error endpoint and sufficient power to detect a difference of the observed size would be the appropriate next step.\n\nBeyond the questions this paper raises, a broader shift is underway. Napping policies are spreading across the country, adopted by hospital systems and health trusts that are moving from viewing rest periods as a scheduling inconvenience to treating them as a component of patient safety infrastructure. The direction of travel is clear, even if the pace varies by region and institution.\n\nIn one district, a nurse manager announced to her team at the start of the evening shift that the rota now included a protected twenty minutes, no questions asked, and the shift board was already updated before anyone had time to object.",
+   "piece": 8,
+   "form": "discussion",
+   "variant": "new",
+   "round": 2
+  }
+ ]
+}

@@ -460,6 +460,7 @@ class ChatWidget(QWidget):
         self.mode_description.setWordWrap(True)
         self.mode_description.setStyleSheet(f"font-size: 10px; color: {PALETTE['ink_disabled']}; font-style: italic; margin-bottom: 4px;")
         content_layout.addWidget(self.mode_description)
+        from src.ui import quiet; quiet.mode(self)        # E.9: both lines are the chooser's tooltip
         from src.ui import world_check_chat; world_check_chat.install_suggestion(self, content_layout)  # W.1
 
         # Writer mode insert options (only visible in Writer mode)
@@ -875,6 +876,7 @@ class ChatWidget(QWidget):
         content_layout.addLayout(button_row)
 
         layout.addWidget(self.content_widget)
+        from src.ui import chat_more; chat_more.dress(self)   # E.5: More ▾ stands for all but Send and 🎤
 
     def is_collapsed(self) -> bool:
         """Always-expanded shim — sidebar handles the collapse now.
@@ -894,6 +896,7 @@ class ChatWidget(QWidget):
         mode_info = CHAT_MODE_INFO[self._current_mode]
         self.subtitle.setText(mode_info["subtitle"])
         self.mode_description.setText(mode_info["description"])
+        from src.ui import quiet; quiet.mode(self)        # E.9: the chooser's tooltip
         from src.ui import world_check_chat; world_check_chat.mode_changed(self)   # W.1
         self.input_field.setPlaceholderText(mode_info["placeholder"])
 

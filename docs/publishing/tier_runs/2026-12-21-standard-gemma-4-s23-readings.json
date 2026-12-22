@@ -1,0 +1,1732 @@
+{
+ "part": "readings",
+ "switch": "kind_readings,rules_readings",
+ "size": "compact",
+ "case": [
+  16384,
+  2048,
+  "small"
+ ],
+ "plan": {
+  "kind_readings": [
+   [
+    "loose threads",
+    "podcast"
+   ],
+   [
+    "loose threads",
+    "journalism"
+   ],
+   [
+    "reader's eye",
+    "podcast"
+   ],
+   [
+    "reader's eye",
+    "journalism"
+   ],
+   [
+    "story so far",
+    "podcast"
+   ],
+   [
+    "story so far",
+    "journalism"
+   ],
+   [
+    "scene moment",
+    "podcast"
+   ],
+   [
+    "scene moment",
+    "journalism"
+   ],
+   [
+    "cross-manuscript continuity",
+    "podcast"
+   ],
+   [
+    "cross-manuscript continuity",
+    "journalism"
+   ]
+  ],
+  "rules_readings": [
+   [
+    "chapter digest",
+    "novel"
+   ],
+   [
+    "editorial letter",
+    "novel"
+   ],
+   [
+    "loose threads",
+    "novel"
+   ],
+   [
+    "open promises",
+    "novel"
+   ],
+   [
+    "opening hook",
+    "novel"
+   ],
+   [
+    "reader's eye",
+    "novel"
+   ],
+   [
+    "scene tension",
+    "novel"
+   ],
+   [
+    "series recap",
+    "novel"
+   ],
+   [
+    "story so far",
+    "novel"
+   ],
+   [
+    "scene moment",
+    "novel"
+   ],
+   [
+    "cross-manuscript continuity",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_readings": {
+   "before": [
+    2,
+    1
+   ],
+   "after": [
+    9,
+    8
+   ],
+   "noise": 1,
+   "read_before": [
+    10,
+    10
+   ],
+   "read_after": [
+    10,
+    10
+   ],
+   "runs": 10,
+   "lower_in": 0,
+   "verdict": "no worse"
+  },
+  "rules_readings": {
+   "before": [
+    -10,
+    6
+   ],
+   "after": [
+    0,
+    3
+   ],
+   "noise": 16,
+   "read_before": [
+    11,
+    11
+   ],
+   "read_after": [
+    10,
+    11
+   ],
+   "runs": 11,
+   "lower_in": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_readings",
+   "after": false,
+   "repeat": 0,
+   "score": 2,
+   "read": 10,
+   "notin": 8,
+   "lost": 0,
+   "seconds": 100.3,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of a character's emotion amidst the ritualistic repetition created an immediate sense of guilt and stakes.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The repetitive sentence structures began to feel like a list of logistics rather than a narrative progression.\n- \"The jar was small, and Jonah felt ashamed\" — Because the \"felt [emotion] for the first time since the storm\" structure repeats so frequently, the emotional impact began to level out.\n\nQUESTIONS:\n- Is the \"storm\" a literal weather event or a metaphorical turning point for these characters?\n- Are the characters performing these tasks as a ritual to prevent something, or as a consequence of something already done?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed with a sense of eerie peace, suggesting that destruction is a form of resolution for these people.\n- \"The bell was broken, and Corin felt angry\" — This felt sharp and sudden, providing a necessary jolt of friction against the more passive emotional beats.\n\nOVERALL:\nThe script reads like a rhythmic, hypnotic incantation that builds a haunting atmosphere through repetition, though the density of the cyclical structure makes it difficult to track individual character arcs."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of shame and the physical texture of the salt makes the stakes feel heavy.\n\nDIPS:\n- \"By evening the tide had lost the jar along Tidewell\" — The repetitive structure of the \"By evening...\" sentences begins to feel like a rhythmic loop that obscures the plot.\n- \"The jar was small, and Jonah felt ashamed\" — Because so many characters feel different emotions at the same frequency, the specific emotional beats start to lose their individual impact.\n\nQUESTIONS:\n- Is this a story about a specific event, or is it a ritualistic cycle of loss and movement?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed well because it is a counter-intuitive emotional response; it suggests a strange peace in destruction.\n\nOVERALL:\nThe piece reads like a haunting, rhythmic litany that evokes a sense of maritime folklore and inevitable loss."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter follows a shifting group of characters including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Bram. Characters engage in various actions such as mending, burning, dropping, or trading objects like maps, lamps, and letters at locations like Tidewell, Morrow Fell, and the Weir House. Throughout the narrative, characters experience various emotions for the first time since a storm, such as feeling certain, ashamed, or angry. By the end, many objects have been lost, moved, or destroyed, and several characters remain focused on completing tasks or keeping secrets. The story leaves open the resolution of various promises made at different locations and the ultimate fate of the characters' tasks.",
+      "Characters including Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth engage in various actions involving objects like maps, lanterns, and letters across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the chapter, characters exchange cryptic dialogue regarding the timing of certain tasks and reflect on promises made at various sites. By the end, various objects have been burned, lost, or traded by the tide, and characters experience shifting emotions like being glad, afraid, or calm for the first time since the storm. The chapter ends with Tamsin at the Drowned Abbey, leaving the resolution of the characters' tasks and the significance of their promises open.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Ivo, Fenwick, Bram, Greer, Tamsin, Hollis, and others engage in a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the chapter, characters exchange \"not yet\" statements and reflect on promises made at locations such as Carrick Down, Tidewell, and the Drowned Abbey. By the end, various items have been lost, traded, or mended by the tide, and the characters experience shifting emotions like anger, shame, and calm for the first time since the storm. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Gregor engage in a series of repetitive actions involving objects like lamps, maps, and letters across various locations. Throughout the chapter, characters exchange questions about the handling of objects and make various promises at locations such as the Weir House, Tidewell, and Morrow Fell. By the end, various items have been lost, burned, or mended, and characters experience shifting emotions like shame, certainty, or anger for the first time since a storm. The chapter concludes with Ivo's actions remaining unfinished as the tide continues to move through the various locations.",
+      "The chapter follows various characters including Corin, Ivo, Tamsin, Elspeth, Mara, and others as they move objects like maps, letters, and lamps between locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the narrative, characters exchange items, make promises, and experience shifting emotions like fear, calmness, or anger for the first time since a storm. By the end, many objects have been burned, lost, or traded by the tide, and characters like Corin and Tamsin reflect on past promises and current tasks. The story remains open as characters continue to hold objects or wait to complete specific actions, such as mending or counting.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Bram, Fenwick, Ivo, Greer, Tamsin, Hollis, and others engage in a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the chapter, characters exchange \"not yet\" statements and reflect on promises made at locations such as Tidewell, Carrick Down, and the Drowned Abbey. By the end, various items like the map, the oar, and the compass have been moved, lost, or traded by the tide, leaving characters feeling various emotions for the first time since the storm. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Various characters conclude a series of ritualistic exchanges involving objects like maps, letters, and boats. Elspeth suggests opening the coat at the Drowned Abbey to conclude the sequence. The mood is somber and cyclical, leaving the ultimate purpose of their tasks unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The characters Fenwick, Tamsin, Corin, and Elspeth conclude a series of repetitive tasks involving various objects and locations. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their ritualistic actions unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "The jar was old, and Quill felt felt certain for the first time since the storm.",
+      "the jar was narrow, and Jonah felt certain for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"Juno carried the wet window at the Weir House\" vs \"Vesna remembered the low gate and the promise made at the Weir House\" vs \"the jar was narrow, and Jonah felt certain for the first time since the storm\" vs \"The jar was old, and Quill felt felt certain for the first time since the storm.\""
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "the jar was narrow",
+      "the jar was old"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the jar was narrow\" vs \"the jar was old\" vs \"the low gate and the promise made at the Weir House\" vs \"the wet window at the Weir House\" vs \"the patient knife and the promise made at the Weir House\" (The location shifts from a place of a promise to a physical object/structure containing items like a window or gate, and the nature of the \"promise\" and the \"jar\" fluctuates between being a location and an object)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": true,
+   "repeat": 0,
+   "score": 9,
+   "read": 10,
+   "notin": 1,
+   "lost": 0,
+   "seconds": 109.4,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of a character's shame and the physical texture of the rope created an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The repetitive structure of the \"By evening...\" sentences began to feel like a rhythmic loop rather than progressing the story.\n- \"When did you trad the window?\" — The fragmented, almost glitchy nature of the dialogue (like \"trad\" or \"h\") made me pause to wonder if I had missed a word or if the text was broken.\n\nQUESTIONS:\n- Is the \"storm\" a literal weather event or a metaphorical catalyst for the characters' current states?\n- Are the characters interacting in real-time, or is this a collection of fragmented memories being recounted?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This felt surreal; the juxtaposition of a broken object and a sense of calm was unsettling and made me wonder about the cost of their peace.\n\nOVERALL:\nThe episode reads like a haunting, cyclical incantation that prioritizes mood and ritual over traditional narrative clarity."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger\" — The rhythmic, cyclical nature of the prose creates an immediate sense of ritual.\n- \"Not until the ledger is burned.\" — This introduces a high-stakes tension that contrasts with the repetitive structure.\n\nDIPS:\n- \"By evening the tide had lost the key\" — The sheer volume of repetitive sentence structures makes it difficult to track specific plot movements.\n- \"The jar was small, and Jonah felt ashamed\" — Because the emotional beats follow the exact same template, the \"shame\" starts to feel like a mechanical function rather than a lived emotion.\n\nQUESTIONS:\n- Is this a story about a specific event, or is it an atmospheric study of a recurring cycle?\n- Who are these people to each other, and why does the \"storm\" serve as the singular anchor for their collective memory?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This felt slightly dissoned; the juxtaposition of brokenness and calmness is intriguing but felt a bit too sudden to land.\n- \"The bell was salt-stained, and Owen felt tired\" — This landed well because it captured a sense of exhaustion that felt more human than the more dramatic emotional shifts.\n\nOVERALL:\nThe piece reads like a haunting, recursive loop that captures the feeling of grief or ritual through a hypnotic, almost incantatory prose style."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Gregor interact through various actions involving objects like lamps, gates, and maps across locations such as Tidewell, Morrow Fell, and the Weir House. Throughout the episode, characters exchange items, make promises, and express various emotions like shame, certainty, and anger for the first time since the storm. By the end, several objects have been burned, lost, or traded, and characters like Elspeth, Ivo, and Hollis experience shifting feelings of being calm, uneasy, or afraid. The episode concludes with Ivo's actions remaining unfinished as the tide continues to move through the various locations.",
+      "The characters Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth engage in various tasks involving objects like maps, lanterns, and boats across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the episode, characters trade, hide, or burn items like the salt-stained letter, the crooked bell, and the heavy chart while reflecting on promises made at different sites. By the end, various items have been lost, burned, or moved by the tide, and characters experience shifting emotions of being calm, afraid, or certain for the first time since the storm. The episode ends with Tamsin and Corin interacting as Corin finds an old map at Kestle Quay.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Ivo, Corin, Fenwick, Bram, Greer, Tamsin, Hollis, and Hollis are present as they trade, mend, and lose various items like keys, maps, and boats across locations such as Tidewell, Kestle Quay, and the Drowned Abbey. Throughout the episode, characters experience shifting emotions—including anger, shame, and calm—for the first time since the storm. By the end, many items have been lost to the tide or traded, and the characters have fulfilled or delayed various promises made at locations like Carrick Down and the Weir House. The episode concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The story follows a group including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, and Greer through a series of repetitive actions involving objects like lamps, gates, and maps at various locations. Characters exchange items, make promises at specific locations, and express various emotions such as shame, certainty, or anger for the first time since a storm. By the end, various objects have been lost, burned, or traded, and characters like Ivo, Owen, and Hollis are left in states of unease or reflection. The narrative remains cyclical and fragmented, leaving the ultimate resolution of the characters' tasks and the significance of the storm unresolved.",
+      "The story features Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth. Characters engage in various actions involving objects like maps, lanterns, and boats at locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. By the end, various characters experience shifting emotions like being glad, afraid, or calm for the first time since a storm. The narrative concludes with Corin finding an old map at Kestle Quay and remembering a promise made at Morrow Fell.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Ivo, Corin, Fenwick, Bram, Greer, Tamsin, Hollis, and others interact through a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the story, characters experience shifting emotions such as tiredness, anger, or calmness for the first time since a storm. By the end, various items like the map, the oar, and the letter have been traded, burned, or lost along different coasts, and the characters' emotional states have shifted again. The story concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Characters Fenwick, Tamsin, Corin, and Elspeth conclude a series of repetitive tasks and exchanges. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their tasks unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Characters Fenwick, Tamsin, Corin, and Elspeth conclude a series of repetitive tasks and exchanges. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their actions unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\"\n[CONFLICT] Carrick Down — The Lantern Coast vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONSISTENT] Fennick Light — remains a location associated with the tide and the sea (\"the tide had carried the rope along Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\")\n[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay: \"the promise made at Fennick Light\" vs \"the promise made at Fennick Light\" (Note: While the text is consistent, the prompt asks to compare the presence of the location; the location serves as a site of a past promise in both seasons, but the specific nature of the \"promise\" is not defined, maintaining consistency in its role as a memory-anchor.)\n[CONFLICT] Fennick Light — none",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (The location shifts from being the site of a promise to the location where objects like the net and the knife are remembered/held, but the RECORD defines it as a \"place type: forest\" while the text treats it as a location for promises/objects).\n[CONFLICT] Weir House — RECORD vs The Lantern Coast: \"The jar was narrow\" vs \"Corin followed the broken jar at Harrow Point\" (The jar is a physical object in the record but is broken/located elsewhere in the first book).\n[CONFLICT] Weir House — Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (In Voices, it is a site of memory/promises, whereas in Harbour Notes, it is the site of a gate/object interaction).\n\n[Note: Because the RECORD defines Weir House as a \"place type: forest\" but the books treat it as a location for promises/objects without mentioning a forest, there is a fundamental conflict between the established canon and the narrative text.]\n\n[CONFLICT] Weir House — RECORD vs The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"place type: forest\" vs \"the promise made at the Weir House\" (The record defines the setting as a forest, while the books treat it as a location for promises/objects without establishing the forest setting)."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" where the location's nature shifts from a place of promise to a location for carrying objects (\"Juno carried the wet window at the Weir House\")\n[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" where the location's identity as a \"forest\" in the record is never reflected in the text."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": false,
+   "repeat": 0,
+   "score": -10,
+   "read": 11,
+   "notin": 21,
+   "lost": 0,
+   "seconds": 119.4,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Elspath",
+      "Establishes",
+      "The fire wass salt-stained, and Bram felt",
+      "The salt-stained gate at Harrow Point. \\",
+      "The shell was small, and Corind felt",
+      "Where did you h the gate? \\"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SCENE | point-of-view character | what happens, under 25 words | what the scene changes for the story, under 15 words, or NONE if it changes nothing | \"the scene's first 5 to 10 words\"\n---|---|---|---|---\nSCENE | Ivo | Ivo feels shame as the rope is salt-stained. | NONE | \"The rope was salt-stained, and Ivo felt\"\nSCENE | Corin | Corin feels certainty as the shell is small. | NONE | \"The shell was small, and Corind felt\"\nSCENE | Elspeth | Elspeth feels calm as the lantern is cold. | NONE | \"The lantern was cold, and Elspeth felt\"\nSCENE | Jonah | Jonah feels anger as the fire is quiet. | NONE | \"The fire was quiet, and Jonah felt\"\nSCENE | Elspeth | Elspeth feels certain as the key is pale. | NONE | \"The key was pale, and Elspeth felt\"\nSCENE | Jonah | Jonah feels ashamed as the jar is small. | NONE | \"The jar was small, and Jonah felt\"\nSCENE | Jonah | Jonah feels uneasy as the oar is grey. | NONE | \"The oar was grey, and Jonah felt\"\nSCENE | Bram | Bram feels calm as the boat is broken. | NONE | \"The boat was broken, and Bram felt\"\nSCENE | Isolde | Isolde feels glad as the key is heavy. | NONE | \"The key was heavy, and Isolde felt\"\nSCENE | Hollis | Hollis feels angry as the ledger is dark. | NONE | \"The ledger was dark, and Hollis felt\"\nSCENE | Mara | Mara feels ashamed as the map is old. | NONE | \"The map was old, and Mara felt\"\nSCENE | Isolde | Isolde feels uneasy as the lamp is patient. | NONE | \"The lamp was patient, and Isolde felt\"\nSCENE | Owen | Owen feels tired as the bel"
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Consider",
+      "Explore"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | The central conflict provides a clear, driving tension for the narrative. | The Narrow Compass\nWORKS | The dual perspectives offer a clear framework for character-driven mystery. | The Narrow Compass\n\nISSUE | Plot | The central events remain static across all chapters. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | The lack of progression may cause the reader to feel the story is stalled. | Consider introducing incremental shifts in the ledger discovery or the boat loss to build momentum.\n\nISSUE | Characterisation | Jonah's arc lacks internal or external change. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow La"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | Juno finding something under the boat"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — The repetitive structure obscures the narrative and prevents any meaningful question from forming.\nINCIDENT: NO — There is no progression of plot, only a circular loop of atmospheric fragments.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The physical sensation of the salt and the sudden introduction of shame created an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key\" — The repetitive structure of the \"By evening...\" sentences began to feel like a ritual rather than a narrative, making it harder to track individual actions.\n- \"The jar was small, and Jonah felt ashamed\" — Because the emotional beats (ashamed, certain, calm) repeat so frequently with different characters, they began to lose their individual weight.\n\nQUESTIONS:\n- Is the \"storm\" a literal event or a metaphorical state of being that governs these characters?\n- Are the characters trapped in a loop of ritualistic tasks, or is this a record of a journey being completed?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed with a sense of eerie resignation, as if breaking something was a necessary step toward peace.\n- \"The bell was broken, and Corin felt angry\" — This felt sharper and more visceral than the \"calm\" beats, providing a momentary jolt of tension.\n\nOVERALL:\nThe chapter reads like a hypnotic, rhythmic incantation that builds a heavy sense of dread through repetition and ritual."
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Character",
+      "Constant",
+      "Emotional",
+      "Questions",
+      "Repetitive",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 2 | Questions about lost items and shifting tides create background worry.\nTENSION | 2 | 2 | Character uncertainty and broken objects introduce a low level of unease.\nTENSION | 3 | 2 | Repetitive delays and shifting tasks maintain a low, questioning tension.\nTENSION | 4 | 2 | The cycle of movement and \"not yet\" keeps stakes own the background.\nTENSION | 5 | 2 | Emotional shifts and lost items create a low, restless atmosphere.\nT�ENSION | 6 | 2 | Repetitive dialogue and shifting locations maintain a low level of tension.\nTENSION | 7 | 2 | Constant movement and shifting tasks create a low, restless background.\nTENSION | 8 | 2 | The cycle of closing and hiding maintains a low, lingering tension."
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Carricks Down"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Tamsin Kitto turned the broken chart at Carrick Down. Mara Penhallow and Owen Rosewarne spoke of mended ropes and dropped lamps. They spoke of keys being traded and bells being carried. Mara Penhallow said it would not happen until the key was traded. Owen Rosewarne said it would not happen until the oar was turned.\n\nJonah Trevail kept the narrow net at Harrow Point. Rain came in off the water while Owen Rosewarne hid the chart. The tide found the knife along Carrick Down and the fire along Harrow Point. Nobody spoke of these things. Mara Penhallow asked why the gate was turned.\n\nJonah Trevail traded the patient jar at the Weir House and lost the dark knife at Tidewell. Owen Rosewarne asked Tamsin Kitto where the net was lifted. Rain came in off the water while Owen Rosewarne carried the gate. Mara Penhallow remembered the small fire and the promise made at Tidewell. The shell was dark. Jonah Trevail felt certain for the first time since the storm.\n\nThe tide burned the gate along the Lantern Stair. Jonah Trevail hid the crooked map at the Weir House. He said it would not happen until the bell was carried. The rope was pale. Tamsin Kitto felt certain for the first time since the storm. Rain came in off the water while Tamsin Kitto hid the compass.\n\nTamsin Kitto asked Mara Penhallow why the shell was lo. The tide traded the bell along the Lantern Stair. Owen Rosewarne hid the broken key at Carricks Down. Jonah Trevail remembered the narrow compass and the promise made at Tidewe"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Gregor interact through a series of repetitive questions, memories of promises, and actions involving various objects like lamps, maps, and boats. Throughout the chapter, characters exchange items, burn objects, and reflect on their emotional states since a past storm. By the end, various objects have been lost, mended, or burned at locations such as Tidewell, the Weir House, and the Glass Market. The chapter concludes with Ivo beginning a thought or action, leaving the resolution of the characters' movements and the fate of the remaining objects open.",
+      "The chapter follows various characters including Corin, Ivo, Tamsin, Elspeth, Mara, and others as they move objects like maps, letters, and lamps between locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Characters engage in repetitive actions like mending, burning, or hiding items while making various promises and expressing emotions ranging from calm to afraid. By the end, many items have been moved or lost to the tide, and characters like Corin and Tamsin reflect on the consequences of their actions. The chapter ends mid-sentence with Tamsin, leaving her final actions and thoughts open.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Bram, Fenwick, Ivo, Greer, Tamsin, Hollis, and others engage in a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the chapter, characters trade, mend, or lose items while making various \"not yet\" promises and reflecting on past promises. By the end, the characters have experienced shifting emotions—ranging from anger and shame to calm and certainty—and various objects have been moved or lost along the tide. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Various characters exchange cryptic instructions regarding the handling of objects like maps, letters, and boats. Elspeth suggests opening the coat at the Drowned Abbey to conclude the sequence. The mood is somber and repetitive, leaving the true purpose of the characters' tasks unresolved."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Greer remembered... the promise made at the Weir House",
+      "Juno remembered... the promise made at the Weir House",
+      "The jar was narrow... Bram remembered the cold knife and the promise made at the Glass Market",
+      "Vesna remembered... the promise made at the Weir House"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\"\n[CONFLICT] Fennick Light — The Lantern Coast vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (The RECORD defines Weir House as a \"place type: forest,\" but the books treat it as a location where promises are made, and the internal logic of the RECORD suggests the \"promise made at the Glass Market\" is the actual event, creating a contradiction in whether the promise was made at the House or the Market).\n[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (The RECORD states \"The jar was narrow... Bram remembered the cold knife and the promise made at the Glass Market,\" yet the books attribute the promise to the House: \"Greer remembered... the promise made at the Weir House\" vs \"Juno remembered... the promise made at the Weir House\" vs \"Vesna remembered... the promise made at the Weir House\")."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": true,
+   "repeat": 0,
+   "score": 0,
+   "read": 10,
+   "notin": 10,
+   "lost": 0,
+   "seconds": 114.9,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 0,
+     "notin": 1,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [
+      "RuntimeError: the model's outline couldn't be read (To fit the model, it read the first 1,500 of 12,048 words. A model with more room, in Settings ▸ Task Routing, reads it whole.)"
+     ],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SCENE | point-of-view character | what happens, under 25 words | what the scene changes for the story, under 15 words, or NONE if it changes nothing | \"the scene's first 5 to 10 words\"\n---|---|---|---|---\nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCENE | POV | | | \nSCE"
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Consider"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | The central conflict of the debt and the key provides a clear, driving mystery. | The Narrow Compass\nWORKS | The dual perspectives of Mara and Jonah offer a balanced look at the unfolding crisis. | The Narrow Compass\n\nISSUE | Plot | The central events remain static across all chapters, with the ledger and the boat loss repeating. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter; The Small Shell; The Salt-Stained Lamp; The Broken Fire; The Wet Boat; The Dark Window; The Patient Net; The Quiet Shell; The Pale Boat; The Crooked Jar; The Low Net; The Narrow Window; The Low Bell; The Quiet Rope; The Grey Compass; The Narrow Ledger; The Pale Bell; The Quiet Ledger; The Grey Net; The Grey Key; The Patient Boat; The Narrow Oar; The Narrow Lamp; The Small Shell; The Crooked Fire; The Pale Key | The lack of progression may cause the reader to feel the story is looping or stalled. | Consider varying the consequences of the ledger and the boat loss to drive the narrative forward.\n\nCANNOT | The prose, dialogue, and sensory depth of the setting."
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | Juno finding something under the boat"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — The repetitive, circular structure obscures the central conflict and prevents a clear question from forming.\nINCIDENT: NO — There is no clear inciting incident, only a series of repetitive, rhythmic movements.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of a character feeling shame for the first time creates an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key along\" — The repetitive sentence structure makes it difficult to track which objects are being lost or moved.\n- \"By evening the tide had opened the shell along\" — The cyclical nature of the prose makes the geography and the sequence of events feel blurry.\n\nQUESTIONS:\n- Is the \"storm\" a literal weather event or a metaphorical turning point for these characters?\n- Are these characters working toward a shared goal, or are they sabotaging one another through these ritualistic exchanges?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed with a sense of eerie resignation, as if destruction is a relief.\n- \"The bell was broken, and Corin felt angry\" — This felt sharp and provided a sudden shift in the emotional temperature of the prose.\n\nOVERALL:\nThe chapter reads like a rhythmic, haunting incantation that prioritizes mood and ritual over linear progression."
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 7,
+     "lost": 0,
+     "score": -6,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Conflicting",
+      "Final",
+      "Multiple",
+      "Questions",
+      "Rising",
+      "Tensions",
+      "Tiredness"
+     ],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 2 | Questions about the gate and ledger create background worry\nTENSION | 2 | 2 | Broken keys and uneasy feelings establish low-level tension\nTENSION | 3 | 3 | Conflicting instructions and shifting tasks drive the conflict\nTENSION | 4 | 3 | Rising stakes through lost items and urgent commands\nTENSION | 5 | 2 | Tiredness and lost items create a low, weary tension\nTENSION | 6 | 3 | Multiple characters face urgent, conflicting directives\nTENSION | 7 | 3 | Tensions rise through lost items and urgent, repetitive commands\nTENSION | 8 | 3 | Final decisions and closing actions drive the scene's momentum"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Tamsin Kitto turned the broken chart at Carrick Down. Mara Penhallow and Owen Rosewarne spoke of ropes, lamps, and bells. They spoke of keys and oars. Jonah Trevail kept the narrow net at Harrow Point. Rain came in off the water while Owen Rosewarne hid the chart. By evening the tide found the knife along Carrick Down. By evening the tide lifted the fire along Harrow Point. Nobody spoke of it. \n\nJonah Trevail traded the patient jar at the Weir House. He lost the dark knife at Tidewell. Owen Rosewarne asked Tamsin Kitto where she lifted the net. Rain came in off the water while Owen Rosewarne carried the gate. Mara Penhallow remembered the small fire and the promise made at Tidewell. The shell was dark. Jonah Trevail felt certain for the first time since the storm. By evening the tide burned the gate along the Lantern Stair. Nobody spoke of it. Jonah Trevail hid the crooked map at the Weir House. He said it was not yet time until the bell was carried. The rope was pale. Tamsin Kitto felt certain for the first time since the storm. Rain came in off the water while Tamsin Kitto hid the compass.\n\nTamsin Kitto asked Mara Penhallow when she lo the shell. By evening the tide traded the bell along the Lantern Stair. Nobody spoke of it. Owen Rosewarne hid the broken key at Carrick Down. Jonah Trevail remembered the narrow compass and the promise made at Tidewell. Owen Rosewarne asked Tamsin Kitto where she turned the bell. The oar was crooked. Jonah Trevail felt angry for the first ti"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Bram, Tamsin, Isolde, Hollis, Greer, and Gregor engage in a series of repetitive actions involving objects like lamps, gates, and ledgers at various locations including the Weir House, Tidewell, and Morrow Fell. Throughout the chapter, characters exchange questions about the handling of objects and make various promises or statements regarding when certain tasks must be completed. By the end, various items have been burned, lost, mended, or traded, and characters experience shifting emotions such as being certain, ashamed, or angry for the first time since the storm. The chapter ends mid-sentence with Ivo, leaving the final actions and the resolution of the various promises and questions open.",
+      "The characters Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth engage in various actions involving objects like maps, lanterns, and letters across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the chapter, characters exchange dialogue regarding the timing of certain tasks and reflect on promises made at various sites. By the end, various items have been burned, lost, or traded by the tide, and characters experience shifting emotions like being glad, afraid, or calm for the first time since the storm. The chapter ends with Tamsin and Corin interacting as Corin finds an old map at Kestle Quay.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Ivo, Fenwick, Bram, Greer, Tamsin, Hollis, and Hollis are present as they exchange objects and make various promises at locations like Tidewell, Carrick Down, and the Drowned Abbey. Throughout the chapter, characters trade, lose, or mend items such as keys, maps, boats, and letters while reflecting on past promises. By the end, various items have been moved or lost along the coast, and characters experience shifting emotions like anger, shame, or calm for the first time since the storm. Elspeth suggests that they will open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Elspeth suggests opening the coat at the Drowned Abbey. The characters have completed various tasks involving maps, letters, and tools. The mood is somber and the resolution of the storm's aftermath remains unresolved."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (In The Lantern Coast, the promise is linked to a coat, whereas in Voices of the Quay, it is linked to a net, a key, and a knife)\n[CONFLICT] Weir House — Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (In Voices of the Quay, the promise is linked to a net, a key, and a knife, whereas in Harbour Notes, it is linked to a gate)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": false,
+   "repeat": 1,
+   "score": 1,
+   "read": 10,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 106.3,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of a character's shame and a physical object creates an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The repetitive structure of the \"By evening\" sentences makes it difficult to track which events are happening and where.\n- \"Rain came in off the water while Tamsin found the fire\" — The rhythmic repetition of the weather and the tide begins to feel like a loop rather than a progression.\n\nQUESTIONS:\n- Is this a story about a specific sequence of events, or is it a ritualistic cycle where the characters are trapped in a loop?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed with a sense of eerie peace, as if failure or destruction brings a strange relief to the characters.\n\nOVERALL:\nThe chapter feels like a haunting, rhythmic incantation that leaves me wondering if the characters are moving through a story or circling a drain."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "certainty"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of shame and the physical texture of the salt creates an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the jar along Tidewell\" — The repetitive structure of the \"By evening...\" sentences begins to feel like a rhythmic loop rather than progressing the story.\n- \"The jar was small, and Jonah felt ashamed\" — Because the emotional beats (ashamed, certain, calm) repeat so frequently with different characters, they start to lose their individual weight.\n\nQUESTIONS:\n- Who is the central authority in this group, and are they protecting these objects or hiding them from each other?\n\nBEATS:\n- \"The bell was broken, and Corin felt angry\" — This landed with a sharp, sudden jolt because it broke the cycle of \"calm\" and \"certainty\" established in previous paragraphs.\n\nOVERALL:\nThe piece reads like a haunting, cyclical ritual where the weight of the objects and the shifting tides create a heavy sense of inevitable loss."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Gregor interact through various tasks involving objects like lamps, maps, and boats across locations such as Tidewell, the Weir House, and Morrow Fell. Throughout the chapter, characters exchange questions about the handling of these items and make various promises or statements regarding when certain actions should be completed. By the end, various objects have been burned, lost, mended, or traded, and characters experience shifting emotions like shame, certainty, or anger for the first time since a storm. The chapter concludes with Ivo in the middle of an action, leaving the final outcome of the sequence and the resolution of the characters' tasks open.",
+      "Characters including Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth engage in various actions involving objects like maps, lanterns, and letters across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the chapter, characters exchange cryptic phrases regarding the timing of certain tasks and reflect on promises made at various sites. By the end, various items have been burned, lost, or traded by the tide, and characters experience shifting emotions like being glad, afraid, or calm for the first time since the storm. The chapter ends with Tamsin and Corin interacting as Corin finds an old map at Kestle Quay.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Bram, Fenwick, Ivo, Greer, Tamsin, Hollis, and others engage in a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the chapter, characters exchange \"not yet\" statements and reflect on promises made at locations such as Tidewell, Carrick Down, and the Drowned Abbey. By the end, the characters have experienced various emotional shifts—including anger, shame, and calm—while various items are lost, traded, or mended by the tide. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Gregor interact through various tasks involving objects like lamps, maps, and boats. Throughout the chapter, characters exchange questions about their actions and make various promises at locations such as the Weir House, Tidewell, and Morrow Fell. By the end, various items have been lost, burned, or traded, and characters experience shifting emotions like shame, certainty, or anger for the first time since a storm. The chapter concludes with Ivo's actions remaining unfinished as the narrative cuts off.",
+      "Characters including Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth engage in various actions involving objects like maps, lanterns, and letters across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the chapter, characters exchange dialogue regarding the timing of certain tasks and reflect on promises made at various sites. By the end, various items have been burned, lost, or traded by the tide, and characters experience shifting emotions like being glad, afraid, or calm for the first time since the storm. The chapter ends with Tamsin beginning an action or thought, leaving the sequence of events and the resolution of the characters' tasks open.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Bram, Fenwick, Ivo, Greer, Tamsin, Hollis, and others engage in a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the chapter, characters exchange \"not yet\" statements and reflect on promises made at locations such as Tidewell, Carrick Down, and the Drowned Abbey. By the end, various items like the map, the oar, and the compass have been moved, lost, or traded by the tide, leaving characters feeling various emotions for the first time since the storm. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Various characters complete ritualistic tasks involving objects like maps, letters, and boats at various coastal locations. Elspeth suggests opening the coat at the Drowned Abbey to conclude the sequence of actions. The mood is somber and cyclical, leaving the ultimate purpose of these tasks unresolved."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Characters including Fenwick, Tamsin, Corin, and Elspeth conclude a series of ritualistic exchanges involving various objects and locations. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their tasks unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"Juno carried the wet window at the Weir House\" vs \"Vesna remembered the low gate and the promise made at the Weir House\": The location shifts from a site of a promise to a physical location where objects are carried or gates are remembered, with no established status as a \"forest\" per the record."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "the jar is mended",
+      "the jar was dropped",
+      "the jar was narrow",
+      "the jar was old"
+     ],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the jar was narrow\" vs \"the jar was old\" vs \"the jar was dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs \"the jar is mended\" vs \"the jar is dropped\" vs \"the jar is hid\" vs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_readings",
+   "after": true,
+   "repeat": 1,
+   "score": 8,
+   "read": 10,
+   "notin": 2,
+   "lost": 0,
+   "seconds": 101.5,
+   "tasks": [
+    {
+     "task": "loose threads",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of a character's shame and the physical texture of the rope creates an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The repetitive sentence structure makes it difficult to track which objects are moving and where they are going.\n- \"The jar was small, and Jonah felt ashamed\" — The constant cycling through \"felt [emotion] for the first time since the storm\" begins to feel like a rhythmic placeholder rather than a character beat.\n\nQUESTIONS:\n- Is the \"storm\" a literal weather event or a metaphorical turning point for these people?\n- Are these characters working together toward a single goal, or are they trapped in a cycle of conflicting promises?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed strangely; the juxtaposition of destruction and calmness felt more like a mathematical equation than a human emotion.\n\nOVERALL:\nThe episode feels like a haunting, rhythmic ritual that builds a sense of atmospheric dread through repetition, even as the specific plot movements remain elusive."
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger\" — The rhythmic, repetitive structure creates a hypnotic, ritualistic sense of mystery.\n\nDIPS:\n- \"By evening the tide had lost the key\" — The sheer volume of repetitive phrasing makes it difficult to track which character is doing what.\n- \"The jar was small, and Jonah felt ashamed\" — The formulaic structure of the emotional beats begins to feel like a list rather than a narrative.\n\nQUESTIONS:\n- Who is the primary witness to these events, and is this a history being reconstructed or a ritual being performed?\n\nBEATS:\n- \"The bell was broken, and Corin felt angry\" — It lands with a sense of mounting tension, though the repetition makes the emotion feel more like a structural requirement than a sudden burst of feeling.\n\nOVERALL:\nThe piece reads like a haunting, circular incantation that leaves me feeling as though I am wandering through a fog of names, places, and lost objects."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Gregor"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The characters Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, Greer, and Gregor interact through a series of questions, promises, and actions involving various objects like lamps, maps, and letters. Throughout the episode, characters perform tasks such as mending, burning, or losing items at locations like the Weir House, Tidewell, and Morrow Fell. By the end, various objects have been traded, lost, or burned, and characters experience shifting emotions like being certain, ashamed, or angry for the first time since the storm. The episode concludes with Ivo's actions remaining unfinished as the narrative cuts off.",
+      "The characters Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and Elspeth engage in various tasks involving objects like maps, lanterns, and boats across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Throughout the episode, characters trade, hide, or burn items like the salt-stained letter, the compass, and the ledger while reflecting on promises made at various sites. By the end, many characters experience shifts in emotion—feeling calm, afraid, glad, or tired—as objects like the bell, the window, and the coat are moved or lost to the tide. The episode concludes with Tamsin beginning a thought as Corin finds an old map at Kestle Quay.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Ivo, Corin, Fenwick, Bram, Greer, Tamsin, Hollis, and Hollis are present as they exchange items and make promises at various locations like Tidewell, Kestle Quay, and the Drowned Abbey. Various objects such as the ledger, the key, the net, and the map are traded, lost, or mended as characters experience shifting emotions like anger, shame, and calm. By the end, the characters have completed several tasks, such as the tide finding the compass at the Saltmarsh and the coat being opened at the Drowned Abbey. The episode concludes with Elspeth suggesting they open the coat at the Drowned Abbey next time."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The story follows a group including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Tamsin, Isolde, Hollis, Bram, and Greer through a series of repetitive actions involving objects like lamps, gates, and maps. Various characters trade, burn, or lose items at locations such as the Weir House, Tidewell, and Morrow Fell while reflecting on promises made since a storm. By the end, many objects have been lost, burned, or mended, and characters experience shifting emotions like being certain, ashamed, or calm. The narrative remains cyclical and fragmented, leaving the ultimate resolution of the characters' tasks and the mystery of the storm open.",
+      "The story follows various characters including Corin, Owen, Greer, Tamsin, Ivo, Mara, Elspeth, Fenwick, and others as they interact with objects like maps, lanterns, and boats across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Through a series of repetitive actions involving mending, burning, and carrying, characters experience shifting emotions like fear, calmness, and anger for the first time since a storm. By the end, various items have been lost, traded, or burned by the tide, and characters like Corin and Tamsin reflect on promises made at different locations. The narrative remains cyclical and fragmented, leaving the ultimate purpose of the tasks and the resolution of the characters' fates open.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Ivo, Corin, Fenwick, Bram, Greer, Tamsin, Hollis, and others navigate a series of repetitive actions involving objects like keys, maps, and boats across various locations. Throughout the story, characters exchange dialogue regarding when certain tasks will be completed and reflect on past promises. By the end, various items have been traded, lost, or mended by the tide, and characters experience shifting emotions such as being tired, angry, or calm for the first time since a storm. The story concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Characters Fenwick, Tamsin, Corin, and Elspeth conclude a series of repetitive tasks and exchanges. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their actions unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Characters Fenwick, Tamsin, Corin, and Elspeth conclude a series of repetitive tasks and exchanges. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their actions unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\"\n[CONFLICT] Carrick Down — The Lantern Coast vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONSISTENT] Fennick Light — remains a location associated with tidal movements and promises (\"the promise made at Fennick Light\" vs \"the promise made at Fennick Light\")\n[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: The actions occurring at the location shift from rope-related to memory-based to repair-based (\"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\")",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (The location shifts from a site of a promise to a location where objects like a net and a window are carried/kept).\n[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (In The Lantern Coast, the promise is associated with a coat, whereas in Voices of the Quay, it is associated with a net and a knife).\n[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (The nature of the promise shifts from being a memory of a coat to a memory of a net/knife to a memory of a gate)."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"Greer remembered the salt-stained coat and the promise made at the Weir House\" vs \"Juno remembered the cold net and the promise made at the Weir House\" vs \"Odile remembered the patient knife and the promise made at the Weir House\" vs \"Vesna remembered the low gate and the promise made at the Weir House\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": false,
+   "repeat": 1,
+   "score": 6,
+   "read": 11,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 106.3,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "The shell was small, and Corind felt"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SCENE | point-of-view character | what happens, under 25 words | what the scene changes for the story, under 15 words, or NONE if it changes nothing | \"the scene's first 5 to 10 words\"\n---|---|---|---|---\nSCENE | Ivo | Ivo feels shame as the rope is salt-stained. | NONE | \"The rope was salt-stained, and Ivo felt\"\nSCENE | Corin | Corin feels certainty as the shell is small. | NONE | \"The shell was small, and Corind felt\"\nSCENE | Elspeth | Elspeth feels calm as the lantern is cold. | NONE | \"The lantern was cold, and Elspeth felt\"\nSCENE | Jonah | Jonah feels anger as the fire is quiet. | NONE | \"The fire was quiet, and Jonah felt\"\nSCENE | Elspeth | Elspeth feels certain as the key is pale. | NONE | \"The key was pale, and Elspeth felt\"\nSCENE | Jonah | Jonah feels ashamed as the jar is small. | NONE | \"The jar was small, and Jonah felt\"\nSCENE | Jonah | Jonah feels uneasy as the oar is grey. | NONE | \"The oar was grey, and Jonah felt\"\nSCENE | Corin | Corin feels calm as the boat is broken. | NONE | \"The boat was broken, and Bram felt\"\nSCENE | Isolde | Isolde feels glad as the key is heavy. | NONE | \"The key was heavy, and Isolde felt\"\nSCENE | Hollis | Hollis feels angry as the ledger is dark. | NONE | \"The ledger was dark, and Hollis felt\"\nSCENE | Mara | Mara feels ashamed as the map is old. | NONE | \"The map was old, and Mara felt\"\nSCENE | Isolde | Isolde feels uneasy as the lamp is patient. | NONE | \"The lamp was patient, and Isolde felt\"\nSCENE | Owen | Owen feels tired as the b"
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Consider",
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | The central conflict and mystery elements provide a clear, driving tension for the narrative. | The Narrow Compass\nWORKS | The interplay between Mara and Jonah establishes a clear emotional arc. | The Narrow Compass\n\nISSUE | Plot | The repetitive nature of the chapter outcomes suggests a static narrative progression. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter | The reader may feel the story is stalling without new developments. | Consider introducing incremental shifts in the ledger discovery or the boat loss to advance the plot.\n\nISSUE | Characterisation | Jonah's arc is noted as \"changes nothing\" across all chapters. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window; The Salt-Stained Letter | A lack of character change may make the second POV feel static. | Consider how the loss of the boat might impact Jonah's decisions or his relationship with Mara.\n\nCANNOT | The prose, dialogue, and sensory details of the setting. | N/A"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | What Juno found under the boat."
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — The repetitive structure and lack of narrative momentum prevent a compelling question from forming.\nINCIDENT: NO — No central event occurs; the text functions as a circular, rhythmic exercise rather than a story.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of a character feeling shame for the first time since a storm creates an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The repetitive structure of the \"By evening the tide...\" sentences starts to feel like a ritual rather than a narrative, making it hard to track specific movements.\n- \"The jar was small, and Jonah felt ashamed\" — Because so many characters feel different emotions at the same frequency, the emotional beats begin to blur together.\n\nQUESTIONS:\n- Is this a story about a physical journey, or is it a ritualistic poem where the characters are moving through a cycle of grief or penance?\n\nBEATS:\n- \"The boat was dark, and Corin felt afraid\" — This landed with a sense of dread, as it felt like the stakes were finally shifting from shame to fear.\n\nOVERALL:\nThe chapter reads like a hypnotic, rhythmic incantation that obscures the physical plot in favor of a heavy, tidal atmosphere."
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 2 | repetitive questions and shifting objects create a low-level mystery\nTENSION | 2 | 2 | shifting locations and broken items introduce a sense of unease\nTENSION | 3 | 2 | repetitive dialogue and shifting tasks maintain a low, questioning pulse\nTENSION | 4 | 2 | characters move objects while waiting for uncertain future events\nTENSION | 5 | 2 | characters express fatigue and sadness amidst repetitive, cyclical actions\nTENSION | 6 | 2 | repetitive dialogue and shifting tasks maintain a low, questioning pulse\nTENSION | 7 | 2 | characters trade items while waiting for the next inevitable step\nTENSION | 8 | 2 | the cycle of hiding and losing items continues the mystery"
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Tamsin Kitto turned the broken chart at Carrick Down. Mara Penhallow and Owen Rosewarne spoke of mending ropes and trading keys. They spoke of carrying bells and turning oars. At Carrick Down, the tide found a knife. At Harrow Point, Jonah Trevail kept a narrow net while rain came in off the water. By evening, the tide lifted the fire at Harrow Point. Nobody spoke of it.\n\nJonah Trevail traded a patient jar at the Weir House and lost a dark knife at Tidewell. He felt certain for the first time since the storm. Mara Penhallow remembered the small fire and the promise made at Tidewell. As the tide burned the gate along the Lantern Stair, Jonah Trevail hid a crooked map at the Weir House. He waited for the bell to be carried. The rope was pale. Tamsin Kitto felt certain for the first time since the storm. Rain fell while Tamsin Kitto hid the compass.\n\nTamsin Kitto asked Mara Penhallow about the shell. The tide traded the bell along the Lantern Stair. Owen Rosewarne hid a broken key at Carrick Down. Jonah Trevail remembered the narrow compass and the promise made at Tidewell. The oar was crooked. Jonah Trevail felt angry for the first time since the storm. The tide counted the lamp along Kestle Quay. Rain came in off the water while Owen Rosewarne kept the map. The tide traded the lamp along Fennick Light.\n\nThe ledger has been found and the debt is known. The boat is lost. Mara Penhallow trusts her brother less. The key will open the Weir House. The promise remains at Greywater."
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "not yet",
+      "not yet"
+     ],
+     "corrections": 0,
+     "replies": [
+      "The chapter follows various characters, including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Bram, Isolde, Hollis, Tamsin, Greer, and Bram, as they engage in repetitive actions involving objects like lamps, maps, and letters across locations such as Tidewell, the Weir House, and Morrow Fell. Throughout the narrative, characters exchange questions about lost or moved items and make various promises or statements regarding when certain tasks must be completed. By the end, many objects have been burned, lost, or traded, and characters experience shifting emotions like shame, certainty, or anger for the first time since a storm. The sequence of events remains cyclical and fragmented, leaving the ultimate resolution of the characters' tasks and the significance of the storm unresolved.",
+      "The chapter follows various characters including Corin, Ivo, Tamsin, Elspeth, Mara, and others as they move objects like maps, letters, and lamps between locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Characters engage in repetitive actions of mending, burning, or hiding items while frequently stating \"not yet\" regarding specific conditions. By the end, many characters have experienced shifts in emotion—such as feeling calm, afraid, or certain—for the first time since a storm, and various items have been lost or moved by the tide. The narrative remains fragmented with many promises made at different locations and many tasks still unfulfilled.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Ivo, Fenwick, Bram, Greer, Tamsin, Hollis, and others move through various locations including Tidewell, Carrick Down, and the Drowned Abbey while engaging in repetitive actions with objects like keys, maps, and boats. Throughout the chapter, characters exchange \"not yet\" promises and reflect on past promises made at various locations. By the end, the characters have experienced shifting emotions—ranging from anger and shame to calm and certainty—and various objects have been lost, traded, or mended by the tide. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Various characters complete tasks involving maps, letters, and nautical objects across several coastal locations. Elspeth suggests opening the coat at the Drowned Abbey, leaving the ultimate purpose of their ritualistic actions unresolved. The mood is somber and cyclical."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\"\n[CONFLICT] Fennick Light — The Lantern Coast vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the low gate and the promise made at the Weir House\" vs \"the cold net and the promise made at the Weir House\" vs \"the patient knife and the promise made at the Weir House\" vs \"the low gate and the promise made at the Weir House\" (The text shifts between the Weir House being a location where promises are made and the object of the promise itself, while the RECORD defines it as a place type: forest)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_readings",
+   "after": true,
+   "repeat": 1,
+   "score": 3,
+   "read": 11,
+   "notin": 8,
+   "lost": 0,
+   "seconds": 111.9,
+   "tasks": [
+    {
+     "task": "chapter digest",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "The shell was small, and Corind felt certain",
+      "The various objects and promises"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SCENE | point-of-view character | what happens, under 25 words | what the scene changes for the story, under 15 words, or NONE if it changes nothing | \"the scene's first 5 to 10 words\"\nSCENE | Ivo | Ivo feels ashamed as the tide follows the ledger and the rope is salt-stained. | NONE | \"By evening the tide had followed the ledger\"\nSCENE | Corin | Corin feels certain as the shell is small. | NONE | \"The shell was small, and Corind felt certain\"\nSCENE | Elspeth | Elspeth feels calm as the lantern is cold. | NONE | \"The lantern was cold, and Elspeth felt calm\"\nSCENE | Jonah | Jonah feels angry as the fire is quiet. | NONE | \"The fire was quiet, and Jonah felt angry\"\nSCENE | Elspeth | Elspeth feels certain as the key is pale. | NONE | \"The key was pale, and Elspeth felt certain\"\nSCENE | Jonah | Jonah feels ashamed as the jar is small. | NONE | \"The jar was small, and Jonah felt ashamed\"\nSCENE | Jonah | Jonah feels uneasy as the oar is grey. | NONE | \"The oar was grey, and Jonah felt uneasy\"\nSCENE | Bram | Bram feels calm as the boat is broken. | NONE | \"The boat was broken, and Bram felt calm\"\nSCENE | Isolde | Isolde feels glad as the key is heavy. | NONE | \"The key was heavy, and Isolde felt glad\"\nSCENE | Hollis | Hollis feels angry as the ledger is dark. | NONE | \"The ledger was dark, and Hollis felt angry\"\nSCENE | Mara | Mara feels ashamed as the map is old. | NONE | \"The map was old, and Mara felt ashamed\"\nSCENE | Isolde | Isolde feels uneasy as the lamp is patient. | NONE | "
+     ]
+    },
+    {
+     "task": "editorial letter",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Consider"
+     ],
+     "corrections": 0,
+     "replies": [
+      "WORKS | The central conflict between Mara and Jonah creates immediate tension. | The Narrow Compass\nWORKS | The interplay between the ledger and the key provides a clear mystery. | The Grey Key\n\nISSUE | Plot | The repetitive nature of the chapter events may stall momentum. | The Narrow Compass; The Old Gate; The Bright Oar | The reader may feel the story is looping rather than progressing. | Consider varying the consequences of the ledger and the boat loss to drive the plot forward.\n\nISSUE | Structure | The identical outcomes across all chapters suggest a static narrative arc. | The Narrow Compass; The Old Gate; The Bright Oar; The Crooked Window | The reader might lose interest if the stakes do not escalate. | Could the loss of the boat or the discovery of the ledger evolve through different stages?\n\nCANNOT | The prose and sensory details of the setting | The entire manuscript"
+     ]
+    },
+    {
+     "task": "loose threads",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "NONE"
+     ]
+    },
+    {
+     "task": "open promises",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PROMISE | 1 | \"Next time on Voices of the Quay, we'll hear what Juno found under the boat.\" | Juno finding something under the boat"
+     ]
+    },
+    {
+     "task": "opening hook",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOK: NO — The repetitive structure and lack of narrative momentum fail to raise a compelling question.\nINCIDENT: NO — No clear inciting incident occurs within this cyclical, fragmented text.\nQUOTE: NONE"
+     ]
+    },
+    {
+     "task": "reader's eye",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The rope was salt-stained, and Ivo felt ashamed\" — The sudden introduction of shame and the physical texture of the salt-stained rope created an immediate sense of consequence.\n\nDIPS:\n- \"By evening the tide had lost the key along the Glass Market\" — The repetitive structure of the \"By evening...\" sentences began to feel like a rhythmic loop rather than progressing the plot.\n- \"By evening the tide had opened the shell along the Weir House\" — The sheer volume of characters and shifting locations made it difficult to track who was where.\n\nQUESTIONS:\n- Is the circular, ritualistic nature of the dialogue a reflection of the characters' own psychological states or a literal mechanism of their world?\n\nBEATS:\n- \"The boat was broken, and Bram felt calm\" — This landed with a strange, unsettling weight because the juxtaposition of a broken object and a feeling of calm felt unnatural.\n\nOVERALL:\nThe chapter reads like a rhythmic, haunting incantation that leaves me feeling disoriented by its shifting tides of names and objects."
+     ]
+    },
+    {
+     "task": "scene tension",
+     "kind": "novel",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Finality",
+      "Lifting",
+      "Questions",
+      "Repeated",
+      "Tiredness"
+     ],
+     "corrections": 0,
+     "replies": [
+      "TENSION | 1 | 2 | Questions about the gate and ledger create background worry.\nTENSION | 2 | 2 | Broken keys and uneasy feelings establish a low-level tension.\nTENSION | 3 | 2 | Repeated delays and shifting objects maintain a low, questioning tone.\nTENSION | 4 | 2 | Lifting bells and carrying windows create a sense of movement.\nTENSION | 5 | 2 | Tiredness and lost items suggest a low, lingering unease.\nTENSION | 6 | 2 | Repeated refusals and hidden items maintain a low, repetitive tension.\nTENSION | 7 | 2 | Lost items and heavy knives create a low, restless atmosphere.\nTENSION | 8 | 2 | Finality in closing items and burning maps maintains low tension."
+     ]
+    },
+    {
+     "task": "series recap",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Tamsin Kitto turned the broken chart at Carrick Down. Mara Penhallow and Owen Rosewarne spoke of ropes, lamps, and bells. They spoke of keys and oars. Jonah Trevail kept the narrow net at Harrow Point. Rain came in off the water while Owen Rosewarne hid the chart. By evening the tide found the knife along Carrick Down, but nobody spoke of it. By evening the tide lifted the fire along Harrow Point, and nobody spoke of it. \n\nJonah Trevail traded the patient jar at the Weir House. He lost the dark knife at Tidewell. Owen Rosewarne asked Tamsin Kitto where she lifted the net. Rain came in off the water while Owen Rosewarne carried the gate. Mara Penhallow remembered the small fire and the promise made at Tidewell. The shell was dark. Jonah Trevail felt certain for the first time since the storm. \n\nBy evening the tide burned the gate along the Lantern Stair, and nobody spoke of it. Jonah Trevail hid the crooked map at the Weir House. He said it was not yet time until the bell is carried. The rope was pale. Tamsin Kitto felt certain for the first time since the storm. Rain came in off the water while Tamsin Kitto hid the compass. Tamsin Kitto asked Mara Penhallow when she lo the shell. By evening the tide traded the bell along the Lantern Stair, and nobody spoke of it. Owen Rosewarne hid the broken key at Carrick Down. Jonah Trevail remembered the narrow compass and the promise made at Tidewell. Owen Rosewarne asked Tamsin Kitto where she turned the bell. \n\nThe oar was crooked. Jon"
+     ]
+    },
+    {
+     "task": "story so far",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 3,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The chapter consists of a series of fragmented actions and memories involving characters including Owen, Elspeth, Jonah, Corin, Mara, Fenwick, Ivo, Bram, Hollis, Tamsin, Isolde, Greer, and others. Characters exchange questions about objects like gates, lamps, and ledgers, while many perform tasks such as mending, burning, or dropping items at various locations like Tidewell, Morrow Fell, and the Weir House. By the end, various characters have experienced shifting emotions—such as being certain, ashamed, or angry—for the first time since a storm, and several items have been lost, traded, or mended. The narrative remains cyclical and fragmented, leaving the resolution of the promises made at various locations and the ultimate purpose of the characters' actions open.",
+      "The chapter follows a series of fragmented actions involving Corin, Owen, Greer, Ivo, Tamsin, Mara, Fenwick, Hollis, Elspeth, Isolde, Bram, Jonah, and others as they interact with various objects like maps, lanterns, and letters across locations such as the Drowned Abbey, Morrow Fell, and Kestle Quay. Characters engage in repetitive tasks like mending, burning, or carrying items, often accompanied by phrases regarding promises made at specific locations or the tide moving at evening. By the end, various characters have experienced shifting emotions—such as feeling calm, afraid, or certain—while objects like the window, the coat, and the ledger have been moved, traded, or lost. The narrative remains cyclical and fragmented, leaving the ultimate purpose of the characters' actions and the resolution of their promises open.",
+      "Isolde, Elspeth, Mara, Owen, Jonah, Corin, Ivo, Fenwick, Bram, Greer, Tamsin, Hollis, and Hollis are present as they exchange items and make various promises at locations like Tidewell, Carrick Down, and the Drowned Abbey. Characters engage in repetitive actions such as mending, burning, or trading objects like keys, maps, and boats while discussing conditions for future actions. By the end, various objects have been lost, traded, or hidden along different coasts, and characters experience shifting emotions like anger, shame, or calm for the first time since a storm. The chapter concludes with Elspeth suggesting they open the coat at the Drowned Abbey."
+     ]
+    },
+    {
+     "task": "scene moment",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Elspeth suggests opening the coat at the Drowned Abbey. The characters have completed various tasks involving maps, letters, and nautical objects. The mood is somber and repetitive, leaving the ultimate purpose of their promises and the meaning of the storm unresolved."
+     ]
+    },
+    {
+     "task": "cross-manuscript continuity",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 7,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "[CONFLICT] Carrick Down — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had mended the shell along Carrick Down\" vs \"Nye opened the broken fire at Carrick Down\" vs \"the promise made at Carrick Down\"",
+      "[CONFLICT] Fennick Light — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the tide had carried the rope along Fennick Light\" vs \"the promise made at Fennick Light\" vs \"Zillah mended the wet rope at Fennick Light\"",
+      "[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (In The Lantern Coast, the promise is linked to a salt-stained coat, whereas in Voices of the Quay, it is linked to a cold net and a patient knife)\n[CONFLICT] Weir House — The Lantern Coast vs Voices of the Quay vs Harbour Notes: \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" vs \"the promise made at the Weir House\" (The location shifts from a site of a promise to a location where characters carry objects like \"the wet window\")"
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-21 22:07"
+}

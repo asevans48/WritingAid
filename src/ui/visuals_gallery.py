@@ -26,7 +26,7 @@ CARD_W, CARD_H, PIC_H = 128, 150, 96
 
 KINDS = {"cover_art": "Cover", "cover": "Cover", "character_portrait": "Portrait",
          "character": "Portrait", "scene_illustration": "Scene", "scene": "Scene",
-         "location": "Place", "map": "Map"}
+         "location": "Place", "map": "Map", "imported": "From a file"}   # PC.10: a picture brought in
 
 
 def _c(token: str) -> str:
@@ -58,6 +58,7 @@ def facts(widget: Any, image: Any) -> str:
                     if getattr(c, "id", None) == aid), None)
         if who is not None and getattr(who, "name", ""):
             bits.append(f"for {who.name}")
+    from src.ui import picture_variations; bits += picture_variations.facts_more(widget, image)   # PC.11
     return " · ".join(bits)
 
 
@@ -71,7 +72,10 @@ class GalleryCard(QStyledItemDelegate):
         return QSize(CARD_W, CARD_H)
 
     def paint(self, painter, option, index):                  # noqa: N802 (Qt)
-        from src.ui.video_studio.scene_strip import thumb
+        from src.ui.video_studio.scene_strip import _THUMBS, thumb
+        from src.ui import picture_variations as pv          # PC.11: headings, variations smaller
+        if pv.paint_heading(painter, option, index):
+            return
         image = image_of(self.widget, index.data(Qt.ItemDataRole.UserRole))
         p = painter
         p.save()
@@ -81,9 +85,11 @@ class GalleryCard(QStyledItemDelegate):
         p.setPen(QPen(QColor(_c("primary") if chosen else _c("border")), 2 if chosen else 1))
         p.setBrush(QColor(_c("card")))
         p.drawRoundedRect(r, 8, 8)
-        pic = QRectF(r.left() + 6, r.top() + 6, r.width() - 12, PIC_H)
-        pm = thumb(getattr(image, "image_path", "") if image else "",
-                   int(pic.width()), int(pic.height()))
+        pic = pv.pic_rect(index, r, PIC_H)
+        from src.ui import quiet_pictures                   # SP.12: read in a moment
+        file, w, h = pv.file_of(self.widget, image), int(pic.width()), int(pic.height())
+        key = f"{file}|{w}x{h}"
+        pm = quiet_pictures.get(_THUMBS, key, file, lambda: thumb(file, w, h), self)
         p.save()
         path = QPainterPath()
         path.addRoundedRect(pic, 5, 5)
@@ -95,7 +101,8 @@ class GalleryCard(QStyledItemDelegate):
         else:
             p.fillRect(pic, QColor(_c("field")))
             p.setPen(QColor(_c("text-faint")))
-            p.drawText(pic, int(Qt.AlignmentFlag.AlignCenter), "no picture")
+            p.drawText(pic, int(Qt.AlignmentFlag.AlignCenter),
+                       "" if quiet_pictures.coming(key) else "no picture")
         p.restore()
         name_font = QFont(option.font)
         name_font.setWeight(QFont.Weight.DemiBold)
@@ -111,7 +118,8 @@ class GalleryCard(QStyledItemDelegate):
             small = QFont(fonts.family("metric"))
             small.setPixelSize(max(9, fonts.px("metric") - 1))
             p.setFont(small)
-            word = kind_word(image)
+            word = QFontMetrics(small).elidedText(pv.chip_word(index, kind_word(image)),
+                                                  Qt.TextElideMode.ElideRight, int(r.width()) - 22)
             w = QFontMetrics(small).horizontalAdvance(word) + 10
             chip = QRectF(r.left() + 6, pic.bottom() + 24, w, 16)
             p.setPen(Qt.PenStyle.NoPen)

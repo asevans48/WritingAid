@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "studios": {
+  "97384cec": {
+   "own": true,
+   "look": {
+    "backend_preference": "",
+    "grid_cols": 6,
+    "grid_rows": 8,
+    "default_duration_seconds": 8.0,
+    "style_preset": "",
+    "style_description": "",
+    "use_ai_prompt_refinement": true,
+    "active_chapter_id": ""
+   }
+  }
+ }
+}

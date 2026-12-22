@@ -215,8 +215,8 @@ def open_plan(ce: Any) -> bool:
         planner = getattr(ce, "planner_widget", None)
         if planner is None:
             return False
-        ce._show_right_panel(planner)
         edit = getattr(planner, "tone_edit", None)
+        ce._show_right_panel(edit if edit is not None else planner)   # E.4: its inner tab too
         if edit is not None:
             edit.setFocus()
         return True

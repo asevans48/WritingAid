@@ -94,6 +94,24 @@ baseline's hybrid `kinds` entries (decision 39). Linked cards add a group
 to the strip and a box to the Board's side panel only where something is
 linked. In a Video series the Studio's tab is second (B.3).*
 
+## The frame since phase E (19 December 2026)
+
+[simple_layout.md](simple_layout.md); the tables above are history. The
+counts the harness checks are in `screens_baseline.json`; the last ones from
+before the phase are in `tests/data/before_phase_e/counts.json`.
+
+| Where | What is there |
+|---|---|
+| The list, at the left of every screen | The project's card (Screens ▾, ‹ List); Prev, Next; then one tree, the project at its top (E.13; a long name on two lines) and everything under it: Characters, World (Timeline, Encyclopedia), Prose Profile, Visuals; each subproject, the open one with Plot, Revise, Publish, Studio and its parts; ＋ New subproject…; add and move; the daily target; Find anything… |
+| Write | One line of tools: font, size, B, I, U, the style, Improve, Review ▾, Insert ▾, Draft ▾, Tests ▾. The page. One quiet status line and ◧ Panel |
+| The side panel, at the right of every screen | Preview (Show as:, Export…), Planner (its five tabs), Feedback (your entries, the Companion's three views, the Critique, Improve, readers, Analysis), Chat (the chats, Mode, the box, Send, 🎤, More ▾) |
+| Preview's looks | Novel: Manuscript page, E-book, Printed page. Video series: Script, Two columns, Teleprompter, Printed page. Podcast: Transcript, Teleprompter, Printed page. Editorial series and Journalism: Article, Printed page |
+| Find anything (Ctrl+K, Help ▸, the line under the list) | One box over the window: every menu entry, tool, screen, panel tab and Settings page by its words, with where it lives |
+
+Top-level tabs drawn: **0** (9 before). Where everything a writer could do
+went is in `tests/data/layout_capabilities.json`, 259 lines, each with its
+test.
+
 ## Right-click menus in the Write tab
 
 | Where | Top-level entries | Items in all |
@@ -171,6 +189,9 @@ The right-click menu itself has 12 to 22 items.
   annotations are the writer's own, while Companion's notes are the app's.
 
 ## Which screens can be detached today
+
+*19 Dec (phase E): every one of them, from its row in the list (right-click ▸
+Open … in Its Own Window).*
 
 - **Every top-level tab**, but only with View → Multi-Window Mode switched on:
   right-click the tab, then Create New Window. The last tab cannot be detached,

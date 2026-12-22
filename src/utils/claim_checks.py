@@ -46,10 +46,15 @@ NOT_TRUE = "The app does not say whether it is true."
 # What was found, in the words the message uses (one sentence can hold several).
 FIGURE, DATE, QUOTE, ATTRIBUTED, SUPERLATIVE, ALLEGATION = (
     "figure", "date", "quote", "attributed", "superlative", "allegation")
-WHAT_WORDS = {FIGURE: "figure", DATE: "date", QUOTE: "quote",
+TO_COME = "to_come"                 # Z.5: a journalist's TK, a fact still to come
+TO_COME_NOTE = "TK: to come. A fact still to be put in before this goes out."
+NEEDED = "citation_needed"          # Z.15: a paper's [citation needed], underlined as TK is
+NEEDED_NOTE = ("Citation needed: a reference still to be put in before this goes out "
+               "(Insert ▾ ▸ Citation…).")
+WHAT_WORDS = {FIGURE: "figure", DATE: "date", QUOTE: "quote", TO_COME: "to come",
               ATTRIBUTED: "claim credited in the text", SUPERLATIVE: "superlative",
-              ALLEGATION: "allegation against a named person"}
-ORDER = (ALLEGATION, QUOTE, FIGURE, SUPERLATIVE, DATE, ATTRIBUTED)
+              ALLEGATION: "allegation against a named person", NEEDED: "citation needed"}
+ORDER = (ALLEGATION, QUOTE, FIGURE, SUPERLATIVE, DATE, ATTRIBUTED, TO_COME, NEEDED)
 
 # Measured on benchmark/nonfiction/claims.json (scripts/score_claims.py, 27 Nov
 # 2026): flags right of flags made, and the clean passages' rate per 1,000
@@ -84,6 +89,12 @@ class Claim:
 def message_for(what: List[str]) -> str:
     """"No source attached to this figure and superlative. The app does not
     say whether it is true." (an allegation says so first)."""
+    if TO_COME in what:                              # Z.5: TK reads "to come", first
+        rest = [w for w in what if w != TO_COME]
+        return TO_COME_NOTE + (" " + message_for(rest) if rest else "")
+    if NEEDED in what:                               # Z.15: likewise [citation needed]
+        rest = [w for w in what if w != NEEDED]
+        return NEEDED_NOTE + (" " + message_for(rest) if rest else "")
     parts = [WHAT_WORDS[w] for w in ORDER if w in what]
     if not parts:
         parts = ["claim"]
@@ -310,6 +321,10 @@ def _hits(sentence: str, names: Sequence[str] = ()) -> List[Tuple[int, int, str]
     for rx in SUPERLATIVE_RES:
         for m in rx.finditer(sentence):
             out.append((m.start(), m.end(), SUPERLATIVE))
+    for m in _TK.finditer(sentence):                 # Z.5: TK left in a draft
+        out.append((m.start(), m.end(), TO_COME))
+    for m in _NEEDED.finditer(sentence):             # Z.15: [citation needed] left in one
+        out.append((m.start(), m.end(), NEEDED))
     acc = _ACCUSE.search(sentence)
     if acc is not None:
         name = _named_person(sentence, names)
@@ -322,7 +337,9 @@ def _hits(sentence: str, names: Sequence[str] = ()) -> List[Tuple[int, int, str]
 # The writer's own account ("I have written this column for twelve years"):
 # first-hand, not a claim to source; a quote or an allegation in it still is.
 _FIRST_PERSON = re.compile(r"(?<![“\"'‘])\b(?:I|I'm|I've|I'd|I'll|my|me|myself)\b")
-_OWN_ACCOUNT_OK = (QUOTE, ALLEGATION)
+_OWN_ACCOUNT_OK = (QUOTE, ALLEGATION, TO_COME, NEEDED)
+_TK = re.compile(r"\bTK\b")
+_NEEDED = re.compile(r"\[citation needed\]", re.I)
 
 
 def _own_account(sentence: str) -> bool:
@@ -347,7 +364,8 @@ def find(paragraph: str, names: Sequence[str] = ()) -> List[Claim]:
         if not hits:
             continue
         what = sorted({h[2] for h in hits}, key=ORDER.index)
-        if sentence.rstrip("\"”’')] ").endswith("?") and QUOTE not in what:
+        if sentence.rstrip("\"”’')] ").endswith("?") and QUOTE not in what \
+                and TO_COME not in what and NEEDED not in what:
             continue                                 # a question asks; it does not claim
         start = s0 + min(h[0] for h in hits)
         end = s0 + max(h[1] for h in hits)

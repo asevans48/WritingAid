@@ -53,6 +53,8 @@ panel = QWidget(); lay = QVBoxLayout(panel)
 lay.addWidget(QLabel("Chapters")); lay.addWidget(QLabel("the tree"))
 panel.setMaximumWidth(250)
 me.left_panel = panel
+from PyQt6.QtWidgets import QToolButton
+me.sidebar_toggle_btn = QToolButton()
 me._write_splitter.addWidget(panel); me._write_splitter.addWidget(QWidget())
 other = QWidget()
 
@@ -65,40 +67,40 @@ mw.setCentralWidget(mw.main_splitter)
 state = {"screen": me, "out": False}
 mw.screen_groups = SimpleNamespace(current_screen=lambda: state["screen"])
 mw.chat_side = SimpleNamespace(write_out=lambda: state["out"])
-from src.ui import chapters_away, write_frame
+from src.ui import chapters_away, list_strip, write_frame
 """
 
 
-def test_the_list_moves_beside_another_screen_and_back():
+@pytest.mark.parametrize("theme", ["nocturne", "light"])
+def test_the_list_is_beside_every_screen_at_every_width(theme):
+    """N.5 had it beside the others in Nocturne from 1280 px; E.2 has it in
+    the main window's box always, beside Write too, in both themes."""
     got = _run(STAND_IN + """
+list_strip.install(me)
 box = chapters_away.install(mw)
 mw.resize(1440, 900); mw.show(); app.processEvents()
-where = lambda: "box" if panel.parentWidget() is box else "write"
-seen = [where()]
-state["screen"] = other; chapters_away.place(mw); seen.append([where(), box.isVisible()])
-state["screen"] = me; chapters_away.place(mw); seen.append([where(), box.isVisible()])
-state["screen"] = other; mw.resize(1200, 800); app.processEvents(); chapters_away.place(mw); seen.append(where())
-mw.resize(1440, 900); app.processEvents(); seen.append(where())                 # a resize places it
-state["out"] = True; chapters_away.place(mw); seen.append(where())              # Write in its own window
-state["out"] = False; panel.setVisible(False); state["screen"] = me; chapters_away.place(mw)
-state["screen"] = other; chapters_away.place(mw); seen.append([where(), box.isVisible()])   # hidden by the writer
+look = lambda: [panel.parentWidget() is box, box.isVisible(), me.list_strip.isVisible()]
+seen = [look()]
+state["screen"] = other; chapters_away.place(mw); seen.append(look())
+mw.resize(1000, 700); app.processEvents(); chapters_away.place(mw); seen.append(look())
+state["out"] = True; chapters_away.place(mw); seen.append(look())               # Write in its own window
+state["out"] = False; panel.setVisible(False); chapters_away.place(mw); seen.append(look())   # closed
+state["screen"] = me; chapters_away.place(mw); seen.append(look())
+panel.setVisible(True); seen.append(look())
 print(json.dumps(seen))
-""")
-    assert got == ["write", ["box", True], ["write", False], "write", "box", "write", ["write", False]]
+""", theme=theme)
+    shown, shut = [True, True, False], [True, False, True]
+    assert got == [shown, shown, shown, shown, shut, shut, shown]
 
 
-def test_light_never_moves_the_list_or_dresses_the_frame():
+def test_light_is_not_dressed_by_the_frame():
     got = _run(STAND_IN + """
-box = chapters_away.install(mw)
 before = panel.styleSheet()
 write_frame.dress_chapters(me)
-state["screen"] = other
-mw.resize(1440, 900); mw.show(); app.processEvents()
-print(json.dumps([box is None, panel.styleSheet() == before, hasattr(me, "chapters_head"),
-                  mw.main_splitter.count(), hasattr(me, "goal_foot")]))
+print(json.dumps([panel.styleSheet() == before, hasattr(me, "chapters_head"), hasattr(me, "goal_foot")]))
 """, theme="light")
     # the daily target in Light too (2 Dec); J.1 (10 Dec): the project's title card too
-    assert got == [True, True, True, 2, True]
+    assert got == [True, True, True]
 
 
 def test_the_head_card_shows_the_project_and_its_size_and_keeps_the_words():

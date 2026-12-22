@@ -6,8 +6,11 @@ next run of the same scope is compared with the previous one: issues
 fixed, issues new, counts and metric trends — so a revision pass shows
 what it actually improved.
 
-Stored as JSON next to the project file (``critique_history.json``), or
-under ``~/.creativeos/critique_history/`` for unsaved projects.
+Stored as JSON next to the project file and named after it
+(``<project>.critique_history.json``, round 242), or under
+``~/.creativeos/critique_history/`` for unsaved projects. Until a project
+has its own file, what the folder's old shared ``critique_history.json``
+holds of it is read (``critique_files``); that file is never written again.
 """
 
 from __future__ import annotations
@@ -19,6 +22,7 @@ from typing import Any, Dict, List, Optional
 
 from src.data import safe_store
 
+LEGACY_NAME = "critique_history.json"     # shared by the folder, before round 242
 MAX_RUNS_PER_SCOPE = 20
 _STOP = set("""the a an and or but of to in on at by for with from as is was were be been are it
 its this that these those not no so than then into about over chapter""".split())
@@ -39,11 +43,18 @@ TRACKED_METRICS = {
 
 
 def history_path(project: Any) -> Path:
-    pp = getattr(project, "project_path", "") or ""
-    if pp:
-        return Path(pp).parent / "critique_history.json"
-    name = re.sub(r"[^\w-]+", "_", getattr(project, "name", "") or "untitled")
-    return Path.home() / ".creativeos" / "critique_history" / f"{name}.json"
+    """Where this project's history is written."""
+    from src.data import state_files
+    return state_files.own_path(project, "critique_history", "critique_history")
+
+
+def _from_before(project: Any) -> Dict[str, Any]:
+    """What the folder's old shared file holds of this project (read only)."""
+    from src.data import critique_files, state_files
+    old = critique_files.old_path(project, LEGACY_NAME)
+    if old is None:
+        return {}
+    return critique_files.mine(project, state_files.read_legacy(old, {}, expect=dict))
 
 
 def _titles(report: Any) -> List[str]:
@@ -175,12 +186,28 @@ def compare(prev: Dict[str, Any], cur: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def load(project: Any) -> Dict[str, List[Dict[str, Any]]]:
-    # Missing → {}. Unreadable → set aside and the writer told, then {}
-    # (never saved over: see safe_store).
+    # Missing → what the old shared file holds of it, else {}. Unreadable →
+    # set aside and the writer told (never saved over: see safe_store).
     try:
-        return safe_store.load(history_path(project), {}, expect=dict)
+        own = history_path(project)
+        if own.exists():
+            return safe_store.load(own, {}, expect=dict)
+        return _from_before(project)
     except Exception as e:
         print(f"[critique-history] could not load: {e}")
+        return {}
+
+
+def view(project: Any) -> Dict[str, List[Dict[str, Any]]]:
+    """The same for looking only: nothing is moved or told (Feedback)."""
+    try:
+        from src.data import state_files
+        own = history_path(project)
+        if own.exists():
+            return state_files.read_legacy(own, {}, expect=dict)
+        return _from_before(project)
+    except Exception as e:
+        print(f"[critique-history] could not read: {e}")
         return {}
 
 

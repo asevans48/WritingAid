@@ -1237,6 +1237,7 @@ class ChatWorker(QThread):
             from src.ai import house_rules; system_prompt = f"{system_prompt}\n\n{'='*60}\n{house_rules.block('writer' if self.mode == 'writer' else 'chat', self.plan.tier, self.context.get('_project'))}"   # A.6: the house rules
             history = self.context.get('conversation_history') or []
             from src.ai import chat_fit, chat_parts; system_prompt, history, effective_max_tokens = chat_parts.fit_chat(self, llm, self.mode, self.message, system_prompt, history, effective_max_tokens, base_max_tokens, self.context)   # X.11: every block fitted, the reply first (was L.7's turns and chapter only)
+            from src.ai import chat_kind; system_prompt = chat_kind.system(self.context.get('_project'), system_prompt)   # S.16: the app's lines and the tools' notes in the kind's words (kind_chats), after the fitting, which reads the blocks' headings
             from src.ai import chat_sessions; self.usage = chat_sessions.measure(llm, self.message, system_prompt, history)   # 3 Dec: the green figure
             from src.ai.sampling import capture as _sampling; _rec = _sampling.start("chat" if self.mode != "writer" else "writer", self.context.get('_project'))   # T.1: numbers about the chat's reply, only while the log is allowed (Write mode's JSON is not prose)
             from src.ai.sampling import controller as _tuned; _choice = _tuned.settings_for("chat" if self.mode != "writer" else "writer", llm=llm, context={"temperature": settings.get("temperature", 0.7), "prompt": self.message, "max_tokens": effective_max_tokens}, rec=_rec)   # T.5: today's settings unless tuning is ticked and the chat is on for this model; shadow logs what it would use
@@ -1274,6 +1275,7 @@ class ChatWorker(QThread):
                 self.error.emit(adapter.failure_words(response))
                 return
             self.last_finish = getattr(llm, "last_finish", "") or ""; self.reply_tokens = effective_max_tokens   # A.38: was the reply cut?
+            from src.ui import another_way; another_way.keep(self, response, llm=llm, system_prompt=system_prompt, history=history, max_tokens=effective_max_tokens, temperature=settings.get("temperature", 0.7), go_on=effective_continue, lookups=uses_lookups, reading=reading, web=web, choice=_choice)   # T (k): what Show another way sends again (nothing unless the reply was logged)
             self.finished.emit(response, system_prompt)
 
         except Exception as e:
@@ -1448,6 +1450,7 @@ class MainWindow(QMainWindow):
     """Main application window with all features."""
 
     project_changed = pyqtSignal()
+    from src.ai.retrieval.later import Door as _Door; _rag_system = _Door()   # SP.6: reading it finishes the index
 
     def __init__(self):
         """Initialize main window."""
@@ -1552,7 +1555,7 @@ class MainWindow(QMainWindow):
         self._focused_beat_ai: Dict[str, dict] = {}
 
         # RAG system for semantic context retrieval
-        self._rag_system: Optional[EnhancedRAGSystem] = None
+        self._rag_system = None
         self._rag_initialized = False
         # Set whenever any edit widget signals content_changed. The
         # next chat retrieval sees the flag, rebuilds the search index
@@ -1763,6 +1766,7 @@ class MainWindow(QMainWindow):
         from src.ui import screen_lines   # the project's line, then the subproject's (decision 37)
         self.main_splitter.addWidget(screen_lines.install(self) or self.tab_widget)
         from src.ui import chat_side; chat_side.install(self)
+        from src.ui import screen_rows; screen_rows.install(self)   # E.2b: the screens are rows of the list
 
         main_layout.addWidget(self.main_splitter)
 
@@ -1926,7 +1930,7 @@ class MainWindow(QMainWindow):
         view_menu = menubar.addMenu("&View")
 
         toggle_chat_action = QAction("Toggle &Chat", self)
-        toggle_chat_action.setShortcut(QKeySequence("Ctrl+B"))
+        toggle_chat_action.setShortcut(QKeySequence("Ctrl+Shift+C"))  # SP.17 (e): Ctrl+B is Bold
         toggle_chat_action.triggered.connect(self._toggle_chat)
         view_menu.addAction(toggle_chat_action)
 
@@ -2043,6 +2047,7 @@ class MainWindow(QMainWindow):
         help_menu.addAction(import_json_action)
 
         notify.install_menu(help_menu, self)   # Help ▸ Recent messages (D.9)
+        from src.ui import find_anything; find_anything.install(help_menu, self)   # E.10: Ctrl+K
 
         help_menu.addSeparator()
 
@@ -2081,7 +2086,7 @@ class MainWindow(QMainWindow):
 
         # AI toggle
         ai_action = QAction(f"{get_icon('ai')} Chat", self)   # D.16
-        ai_action.setToolTip("Show or hide Chat (Ctrl+B)")
+        ai_action.setToolTip("Show or hide Chat (Ctrl+Shift+C)")
         ai_action.triggered.connect(self._toggle_chat)
         toolbar.addAction(ai_action)
 
@@ -2154,6 +2159,7 @@ class MainWindow(QMainWindow):
 
     def _toggle_window_visibility(self):
         """Toggle main window visibility."""
+        self._put_away = self.isVisible()   # hidden, not closed: leaving.still_there
         if self.isVisible():
             self.hide()
         else:
@@ -2359,6 +2365,7 @@ class MainWindow(QMainWindow):
         )
 
         if file_path:
+            from src.ui import project_screens; project_screens.opening(self, file_path)   # SP.12: which one is opening
             try:
                 self.current_project = WriterProject.load_project(file_path)
                 self._load_project_into_ui()
@@ -2367,26 +2374,26 @@ class MainWindow(QMainWindow):
                 # Remember this project for next startup
                 self.ai_config.set_last_project_path(file_path)
             except Exception as e:
+                project_screens.not_opened(self)
                 QMessageBox.critical(
                     self,
                     "Error Opening Project",
                     f"Failed to open project:\n{str(e)}"
                 )
 
-    def _save_project(self):
-        """Save current project."""
+    def _save_project(self) -> bool:
+        """Save current project. True when it was saved."""
         if not self.current_project:
-            return
+            return False
 
         if self.current_project.project_path:
-            self._save_to_path(self.current_project.project_path)
-        else:
-            self._save_project_as()
+            return self._save_to_path(self.current_project.project_path)
+        return self._save_project_as()
 
-    def _save_project_as(self):
-        """Save project to new location."""
+    def _save_project_as(self) -> bool:
+        """Save project to new location. True when it was saved."""
         if not self.current_project:
-            return
+            return False
 
         file_path, _ = QFileDialog.getSaveFileName(
             self,
@@ -2397,8 +2404,7 @@ class MainWindow(QMainWindow):
 
         from src.ui.save_location import choose_save_path
         file_path = choose_save_path(self, file_path)
-        if file_path:
-            self._save_to_path(file_path)
+        return bool(file_path) and self._save_to_path(file_path)
 
     def _open_project_checkpoints(self):
         """Open the whole-project checkpoints dialog (snapshot /
@@ -2423,16 +2429,12 @@ class MainWindow(QMainWindow):
                 "directory on disk.")
             return
 
-        # Best-effort save before opening so any in-memory edits
-        # land in the snapshot. Failures are non-fatal — the
-        # dialog still opens, the user just won't see the very
-        # latest edits in a new checkpoint until they save.
-        try:
-            self._collect_project_data()
-            self.current_project.save_project(
-                self.current_project.project_path)
-        except Exception as e:
-            print(f"[checkpoints] save before open failed: {e}")
+        # Saved before opening so any in-memory edits land in the
+        # snapshot; a save that failed is said, and the writer
+        # chooses whether to open the dialog without it (20 Dec).
+        from src.ui import leaving
+        if not leaving.for_checkpoints(self):
+            return
 
         from pathlib import Path as _P
         project_dir = _P(self.current_project.project_path).parent
@@ -2487,8 +2489,8 @@ class MainWindow(QMainWindow):
                 f"({e}). Close and re-open the project to see "
                 f"the restored state.")
 
-    def _save_to_path(self, file_path: str):
-        """Save project to specified path."""
+    def _save_to_path(self, file_path: str) -> bool:
+        """Save project to specified path. True when it was saved."""
         try:
             self._collect_project_data()
             self.current_project.save_project(file_path)
@@ -2502,12 +2504,14 @@ class MainWindow(QMainWindow):
             from src.ui import draft_chat; draft_chat.saved_as(self, file_path)   # A.24: the drafting session too
             from src.ai import draft_capture; draft_capture.pick_up(self.current_project)   # A.26: your revisions of drafted beats
             from src.ui import beside_window; beside_window.saved(self)   # J.9: Beside shows what is there now
+            return True
         except Exception as e:
             QMessageBox.critical(
                 self,
                 "Error Saving Project",
                 f"Failed to save project:\n{str(e)}"
             )
+            return False
 
     def _flush_video_studio_autosave(self):
         """Force an immediate save, cancelling any pending
@@ -5280,99 +5284,7 @@ class MainWindow(QMainWindow):
 
     def _load_project_into_ui(self):
         """Load current project data into UI widgets."""
-        if not self.current_project:
-            return
-
-        # Prevent auto-save from triggering during UI population
-        # (loading chapters fires chapter_switched signals)
-        self._loading_project = True
-        from src.ui import beside_window; beside_window.close_for(self)   # J.9: Beside closes with the project
-        from src.ui import chat_sessions_ui; chat_sessions_ui.attach(self)   # 3 Dec: the project's chats
-        from src.ui import writer_state; writer_state.reset(self)   # A.11: no Write mode progress carried from the last project
-
-        # Set project reference on manuscript editor for RAG
-        self.manuscript_editor.set_project(self.current_project)
-
-        self.worldbuilding_widget.set_project(self.current_project)
-        self.worldbuilding_widget.load_data(self.current_project.worldbuilding)
-        self.characters_widget.set_project(self.current_project)
-        self.characters_widget.load_data(self.current_project.characters)
-        from src.ui import subproject_plot_ui; subproject_plot_ui.load(self)   # J.6: the open subproject's plot, noted
-        # Push character names into the plot widget so the Tension /
-        # Plot Event editors (which let the user pick which characters
-        # are involved) can populate their multi-select lists from
-        # the actual roster instead of starting empty. We refresh
-        # this on every characters_widget change too — see
-        # _push_characters_to_plot_widget below.
-        self._push_characters_to_plot_widget()
-        self.manuscript_editor.load_manuscript(self.current_project.manuscript)
-        self.image_generator.load_data(self.current_project.generated_images)
-        # Update characters for image generation
-        self.image_generator.set_characters(self.current_project.characters)
-        # Pull worldbuilding + plot data into the image generator
-        # so its '+ Lookup place…' / '+ Lookup plot beat…' pickers
-        # have project content to surface.
-        try:
-            wb = getattr(self.current_project, "worldbuilding", None)
-            self.image_generator.set_places(
-                getattr(wb, "places", []) if wb else [])
-        except Exception:
-            self.image_generator.set_places([])
-        try:
-            sp = getattr(
-                self.current_project, "story_planning", None)
-            pyramid = (getattr(sp, "freytag_pyramid", None)
-                       if sp else None)
-            events = (getattr(pyramid, "events", [])
-                      if pyramid else [])
-            self.image_generator.set_plot_events(events)
-        except Exception:
-            self.image_generator.set_plot_events([])
-        self.agent_manager.load_data(self.current_project.agent_contacts)
-        self.agent_manager.set_project(self.current_project)  # publishing route (1.1)
-        self.prose_profile_widget.set_project(self.current_project)   # F.1: Kind row
-        self.prose_profile_widget.load_data(self.current_project.prose_profile)
-        self.attributions_tab.set_manuscript(self.current_project.manuscript)
-
-        # Set up grader widget with project reference and content provider
-        self.grader_widget.set_project(self.current_project)
-        self.grader_widget.set_content_provider(self.manuscript_editor.get_current_chapter_info)
-        self.grader_widget.scorecard.set_live_source(self.manuscript_editor)   # scorecard (2.1)
-        self.grader_widget.scorecard.issues.show_requested.connect(self.revision.show_passage)
-        self.grader_widget.scorecard.issues.companion_requested.connect(self.revision.open_fixes)
-
-        # Wire the project into the Video Studio. The studio reads
-        # project.video_studio (creating it on first use) and uses
-        # the manuscript chapter list for AI scene generation.
-        try:
-            self.video_studio_widget.set_project(self.current_project)
-        except Exception as e:
-            print(f"[video_studio] set_project failed: {e}")
-
-        # Update chat widget with characters for POV selection
-        if self.current_project.characters:
-            self.chat_widget.set_characters(self.current_project.characters)
-
-        # Set project name for training data metadata
-        self.chat_widget.set_project_name(self.current_project.name)
-
-        # Plot tab's Discuss-with-AI banner needs a kick after project
-        # load — its initial pre-flight ran before this project was
-        # available, so without this refresh it would still display
-        # the empty-context state.
-        try:
-            self.story_planning_widget.refresh_ai_status()
-        except Exception as e:
-            print(f"[plot-ai] refresh after load failed: {e}")
-
-        # Initialize/refresh RAG system for semantic context retrieval
-        self._init_rag_system()
-
-        # Generate AI project summary if stale (runs in background)
-        self._update_project_summary()
-
-        self._loading_project = False
-        self.project_changed.emit()
+        from src.ui import project_screens; project_screens.load(self)   # SP.12: each screen on its own, and which hold this project
 
     def _build_video_studio_llm_client(self):
         """Build an LLMClient on demand using the user's current AI
@@ -5401,9 +5313,10 @@ class MainWindow(QMainWindow):
             return
 
         try:
-            if not self._rag_system:
+            from src.ai.retrieval import later; from src.ui import index_turns   # SP.6: built once the project is on screen
+            llm_client = later.client(self)
+            if llm_client is None:
                 # Try to create an LLM client for embedding support (optional)
-                llm_client = None
                 try:
                     from src.ai import default_models
                     llm_client = default_models.embeddings(
@@ -5411,22 +5324,12 @@ class MainWindow(QMainWindow):
                 except Exception:
                     pass  # RAG will work with TF-IDF only
 
-                # Initialize RAG — works without LLM (TF-IDF + keyword search)
-                self._rag_system = EnhancedRAGSystem(
-                    project=self.current_project,
-                    llm_client=llm_client
-                )
-            else:
-                # Update project reference for existing RAG system
-                self._rag_system.project = self.current_project
-
-            # Rebuild index with current project data (including encyclopedia)
-            self._rag_system.rebuild_index()
-            from src.ai.retrieval import index as _ri; _ri.adopt(self.current_project, self._rag_system)   # X.4: the screens share this index
+            # Works without LLM (TF-IDF + keyword search). Whoever reads
+            # ``_rag_system`` before it is built finishes it first; built, it
+            # is the screens' index too (X.4: retrieval.index.adopt).
             self._rag_initialized = True
-            # Just-built — no pending edits to fold in yet.
-            self._rag_dirty = False
-            print("RAG system initialized successfully")
+            self._rag_dirty = False           # an edit from here on is folded in at the next search
+            index_turns.start(self, EnhancedRAGSystem(project=self.current_project, llm_client=llm_client))
 
         except Exception as e:
             print(f"Failed to initialize RAG system: {e}")
@@ -5481,7 +5384,7 @@ class MainWindow(QMainWindow):
                         print(f"Project summary generation failed: {e}")
 
             self._summary_worker = _SummaryWorker(summarizer, self.current_project)
-            self._summary_worker.start()
+            from src.ui import background; background.start(self._summary_worker)   # E.11: kept until done; another project opened dropped it while it ran
 
         except Exception as e:
             print(f"Project summary setup failed: {e}")
@@ -5539,6 +5442,9 @@ class MainWindow(QMainWindow):
         every manuscript, since the world is shared. Projects without
         novellas are unaffected (no filter).
         """
+        from src.ai.retrieval import later
+        if later.scope_later(self):           # SP.6: set when the index is built
+            return
         rag = getattr(self, "_rag_system", None)
         project = self.current_project
         if rag is None or not hasattr(rag, "chapter_scope_filter"):
@@ -5787,8 +5693,7 @@ class MainWindow(QMainWindow):
         )
 
         if reply == QMessageBox.StandardButton.Save:
-            self._save_project()
-            return True
+            from src.ui import leaving; return leaving.saved(self)   # 20 Dec: go on only when it was saved
         elif reply == QMessageBox.StandardButton.Discard:
             return True
         else:
@@ -5803,7 +5708,7 @@ class MainWindow(QMainWindow):
             self.setWindowTitle(window_title)
 
             # Update characters in image generator when characters change
-            characters = self.characters_widget.get_data()
+            from src.ui import project_screens; characters = project_screens.characters(self)   # SP.12: the project's, while it is not filled
             self.image_generator.set_characters(characters)
 
             # Mark RAG index + knowledge graph stale. Next retrieval
@@ -5834,7 +5739,7 @@ class MainWindow(QMainWindow):
         from src.ui import chat_side; chat_side.place(self)   # D.18: Chat in Write's panel, or alone
 
     def _toggle_chat(self):
-        """Ctrl+B and the toolbar's ✨ Chat: the side panel at Chat, or hidden
+        """Ctrl+Shift+C and the toolbar's ✨ Chat: the side panel at Chat, or hidden
         when Chat is showing (D.18)."""
         from src.ui import chat_side; chat_side.toggle_chat(self)
 
@@ -5862,16 +5767,16 @@ class MainWindow(QMainWindow):
             )
             return
 
-        from PyQt6.QtCore import QTimer
+        from src.ui.soon import soon
 
         def on_result(text: str):
-            QTimer.singleShot(0, lambda: self._handle_voice_result(text))
+            soon(lambda: self._handle_voice_result(text), self)
 
         def on_error(msg: str):
-            QTimer.singleShot(0, lambda: self._on_voice_error(msg))
+            soon(lambda: self._on_voice_error(msg), self)
 
         def on_listening(active: bool):
-            QTimer.singleShot(0, lambda: self._update_mic_state(active))
+            soon(lambda: self._update_mic_state(active), self)
 
         stt.on_result = on_result
         stt.on_error = on_error
@@ -5947,8 +5852,8 @@ class MainWindow(QMainWindow):
         if not ai_text or not ai_text.strip():
             notify.empty(
                 self, "No AI response",
-                "Ask the AI for an event idea first, then click "
-                "+ Arc event.")
+                "Ask the AI for an event idea first, then choose "
+                "+ Arc event in the chat's More ▾.")
             return
         if not self.current_project:
             notify.empty(
@@ -6267,10 +6172,11 @@ class MainWindow(QMainWindow):
             added = [d for d in decisions or []
                      if story_memory.add(project, d, source="chat", suggested=True)]
             if added and project is self.current_project:
+                from src.ui import layout_words
                 self._story_memory_changed(
                     f"💡 Suggested for Story memory: {added[0]}" +
                     (f" (+{len(added) - 1} more)" if len(added) > 1 else "") +
-                    " — keep it in the chapter's Companion tab.")
+                    f" — {layout_words.KEEP_IT}")
 
         run_background(work, done)
 
@@ -7257,7 +7163,8 @@ class MainWindow(QMainWindow):
         from src.ai import context_plan; _cp = context_plan.for_chat(mode, user_message)   # A.7: the amounts by the model's tier, what the message names first
         try:
             from src.ai.story_memory import prompt_block
-            context['story_memory'] = prompt_block(self.current_project, user_message)
+            from src.data.part_forms import open_part   # Z.3: the open part's form
+            context['story_memory'] = prompt_block(self.current_project, user_message, chapter=open_part(self))
         except Exception as e:
             print(f"[memory] {e}")
         # Worldbuilding chat reads every manuscript; all other chat modes
@@ -8210,7 +8117,7 @@ class MainWindow(QMainWindow):
         names: list = []
         try:
             if hasattr(self, 'characters_widget'):
-                live = self.characters_widget.get_data() or []
+                from src.ui import project_screens; live = project_screens.characters(self)   # SP.12
                 names.extend(getattr(c, 'name', '') for c in live
                               if getattr(c, 'name', ''))
         except Exception as e:
@@ -9894,7 +9801,7 @@ class MainWindow(QMainWindow):
         a.triggered.connect(lambda: self._run_manuscript_critique(None, False))
         novellas = [sp for sp in (getattr(project, "subprojects", None) or [])]
         if novellas:
-            sub = menu.addMenu("Critique Subproject")  # J.2: was "Critique Novella"
+            sub = menu.addMenu("Critique Subproject"); sub.setProperty("writersWords", True)  # J.2, E.10
             for sp in novellas:
                 act = sub.addAction(f"“{sp.name}”…")
                 act.setEnabled(bool(sp.manuscript.chapters))
@@ -10113,7 +10020,6 @@ class MainWindow(QMainWindow):
             return
         from PyQt6.QtGui import QTextCursor, QTextCharFormat, QColor
         from PyQt6.QtWidgets import QTextEdit
-        from PyQt6.QtCore import QTimer
         cursor = editor.textCursor()
         cursor.setPosition(hit[0])
         cursor.setPosition(hit[1], QTextCursor.MoveMode.KeepAnchor)
@@ -10129,8 +10035,9 @@ class MainWindow(QMainWindow):
         sel.format = fmt
         previous = editor.extraSelections()
         editor.setExtraSelections(previous + [sel])
-        QTimer.singleShot(2500, lambda: editor.setExtraSelections(
-            [s for s in editor.extraSelections() if s.cursor != sel.cursor]))
+        from src.ui.soon import soon          # its chapter may be closed by then
+        soon(lambda: editor.setExtraSelections(
+            [s for s in editor.extraSelections() if s.cursor != sel.cursor]), editor, ms=2500)
 
     # ── Chat-driven project actions ──────────────────────────────
 
@@ -12939,6 +12846,7 @@ class MainWindow(QMainWindow):
             event.ignore()
         else:
             from src.ui import draft_worker; draft_worker.stop_all(self)   # A.24: a draft still running
+            from src.ui import spare_editor; spare_editor.let_go_of(self)   # SP.17: the editor built ahead
             # Stop speech-to-text and unload model
             try:
                 stt = get_stt_service()

@@ -312,13 +312,14 @@ screen, is in [Screens](#screens).
   **150% text scaling**; it is also checked at 1440 × 900 and 2560 × 1440.
   The mocks are drawn at 1100 to 1600 wide and scroll like web pages; where
   a mock does not fit, the 1024 × 600 arrangement in this file wins.
-- **The main tabs on two lines** (decision 37, the writer's request of
-  11 Dec; five groups before it): the project's line (its name, then
-  Characters · World · Prose Profile · Visuals) over the open
-  subproject's (its name, then Write · Plot · Revise · Publish · Studio).
-  In a Video series subproject the Studio's tab is second (Write · Studio
-  · Plot · Revise · Publish; B.3, decision 39); the tab is moved, not
-  added. No new top-level tabs or screens beyond these.
+- **No tabs above the screens** (decision 41, phase E, 19 Dec; two lines of
+  tabs before it, decision 37). The list at the left is the way to every
+  screen: the project's (Characters · World, with Timeline and Encyclopedia
+  under it · Prose Profile · Visuals) under its card, the open subproject's
+  (Plot · Revise · Publish · Studio) under its row, above its parts. Write is
+  the subproject's row and its parts. In a Video series the Studio's row is
+  first (B.3, decision 39). No new screens. **The mocks draw tabs here; the
+  app differs from them at the writer's request.**
 - **No new features.** The writer, 30 Nov: "we don't need to build any
   new features. we want to get close to the look and feel". A box a mock
   shows for something the app does not have is left out, and the boxes
@@ -509,8 +510,8 @@ it can get, so there are two sets and the app picks one when it opens:
   wider face never cuts a word.
 
 **Two sizes of tab, not three:** main tabs one size; every inner tab row
-(the ribbon, the side panel, Story's and Revise's screens) one size
-smaller. All
+(the side panel, Plot's and Revise's screens) one size smaller. Since
+phase E no main tabs are drawn. All
 tabs use the same 2 px underline.
 
 **Small capitals** are set in capitals by the font (not by rewriting the
@@ -530,45 +531,57 @@ side panels, 12 px inside cards and dialogs, 16 px inside group boxes.
 Buttons and fields are at least 28 px tall.
 
 **The window, top to bottom:** the system's own title bar and menu bar
-(File, Edit, View, Review, Export, Help); the main tabs on two lines; the
-screen; the status line.
+(File, Edit, View, Review, Export, Help); the main toolbar; the list, the
+screen and the side panel side by side; the status line.
 
-**The two lines of tabs** (decision 37):
-
-```
- Teller County     Characters   World   Prose Profile   Visuals
- Night Shift       Write   Plot   Revise   Publish   Studio
-```
-
-With a Video series open the second line reads `Write   Studio   Plot
-Revise   Publish` (B.3): the same tab, moved.
-
-The first line is the project's: what every subproject shares. The second
-is the open subproject's, and follows it. Each starts with a name in the
-group-title face (`text`), both names one width (220 px at most, then
-elided) so the two lines' tabs start in one column; with one manuscript
-the second name is left blank. Only one line shows a chosen tab. The
-project's line is the main tabs' size with less height (7 px above, 8 px
-below the words). Right-click on either line: the screen in its own
-window, as before. The mocks draw the menus inside a custom title bar. That
-is not taken: on macOS the menu bar belongs to the system, and a
+**The frame** (phase E, decision 41: one list, one page, one panel). The
+list and the panel are beside every screen, in both themes, at every width,
+and each can be closed. Where a mock shows a row of tabs above the screens,
+the ribbon's five tabs or four tabs of other names on the panel, this is
+what the app has instead. The mocks draw the menus inside a custom title
+bar. That is not taken: on macOS the menu bar belongs to the system, and a
 hand-drawn title bar loses window snapping and full-screen behaviour.
 
-**Write, left to right:**
-
-1. **The chapters list** (240 px; hidden with "‹ Chapters"). The
-   project's title card (since J.1, in both themes): PROJECT in small
-   capitals, the project's name, its size in mono, and the links
-   Characters · World · Timeline · Encyclopedia; Prev / Next; the tree,
-   one row per subproject, each with its word count right-aligned in
-   mono and, only when the project mixes kinds, a kind chip; the open
-   subproject's row with a 3 px violet bar at its left; the selected row
-   filled violet; "＋ New subproject…" as the last row; add and move
-   buttons at the foot.
-2. **The text.** The ribbon (Home, Review, Insert, Draft, Tests) with its
-   tools on the same row; the page; the status line in mono.
+1. **The list** (240 px at first, about 165 at the least). The project's
+   title card: PROJECT in small capitals with **Screens ▾** and **‹ List**
+   on its line, its size in mono. Prev / Next. The tree, with one root, the
+   project's own row, which has no arrow and is always open (E.13, 19 Dec:
+   the project is the top of the hierarchy). Under it the project's screens,
+   one row each with the theme's line icon (Timeline and Encyclopedia under
+   World, which folds); Screens ▾ opens and closes them (closed at first in
+   a window under 700 px tall). Then one row per subproject, each with its
+   word count right-aligned in mono and a kind chip (on a novella always, on
+   the others only when the project mixes kinds); the open subproject's row
+   with a 3 px violet bar at its left, its screens first under it and then
+   its parts; "＋ New subproject…" as the last row. A first manuscript with
+   nothing in it has no row beside other subprojects; the project's row
+   stands for it. Then add
+   and move buttons, the daily goal (a quiet link, **Set a daily target…**,
+   until there is one) and **Find anything…** with its keys at the foot.
+   One row is filled violet: the screen in front, or on Write the open part.
+   With another screen in front the open part has a 6 px violet dot. A
+   screen in its own window keeps its row, with "in its own window" after
+   its name where there is room. Right-click a row: its own window.
+   Closed, the list leaves a strip 50 px wide with **List ›**.
+2. **The screen.** On Write: **one line of tools**, then the page. The line
+   has the font, its size, B, I, U, the style and ✨ Improve, then **Review ▾
+   · Insert ▾ · Draft ▾ · Tests ▾**; it never wraps. Too narrow, the four
+   fold into **More ▾**, then the font and its size, then the style and
+   Improve. The status line is one quiet text, "67 words · 84,210 in all";
+   a click opens the reading figures beside it.
 3. **The side panel** (340 to 420 px on a wide window; today's share of the
-   width otherwise): Planner, Feedback, Companion, Chat.
+   width otherwise), four tabs: **Preview · Planner · Feedback · Chat**. The
+   Companion is inside Feedback, under a small heading of its own; a section
+   with nothing in it is shut. The chat's head has one button, More ▾.
+
+**Room.** Where the list, a screen and the panel do not fit together (in
+Nocturne at 1024 px), opening one of the two closes the other.
+
+**The Preview's sheet.** The page as its export will look, on the panel's
+ground: a sheet in the page's token colour (white in both themes) with a
+thin border and no picture of a device round it, its words never under 9 px;
+over it "Show as:" with its chooser and Export…, under it the page's number
+in `text-soft`. E-book and the other looks with no pages are one column.
 
 **The page.** A white sheet with 12 px corners on the dark `canvas`: in
 Nocturne the page is **white with black text** (the writer's choice, 1
@@ -846,14 +859,14 @@ folder has `screen.png` and `code.html`).
 **Not drawn in any mock.** These take the parts and tokens above and keep
 their present arrangement: the Planner, Feedback and Chat tabs of the side
 panel; the Improve window; the hover card and the right-click menu; the
-Review, Insert, Draft and Tests ribbons; New Project; the Training Studio
+Review, Insert, Draft and Tests menus (E.3); New Project; the Training Studio
 and Model Hub; the map builder; every export and import box; the launcher.
 
 **Where the mocks disagree with each other,** one answer:
 
 | The mocks show | Here |
 |---|---|
-| Three different top bars | The system title bar and menu bar, then the main tabs on two lines |
+| Three different top bars | The system title bar and menu bar, then the main toolbar; no tabs (phase E) |
 | The chapters list on every screen, in two layouts | On every screen, in the first layout, when the window is 1280 px wide or more; on Write only below that (the writer's yes to question e, 30 Nov) |
 | Inner tabs as underlined words on some screens and filled pills on others | Underlined words everywhere |
 | The daily goal's bar in emerald on some screens and violet on others | Emerald |
@@ -877,31 +890,38 @@ screen's right-hand column first.
 A box named here holds what the app already shows on that screen. Where
 the app has nothing for a box, the box is left out.
 
-**Write**
+**Write** (the frame is the same round every screen; phase E)
 
 ```
-┌ chapters list 240 ┬──────────── the text ───────────────┬ side panel 340–420 ┐
-│ PROJECT           │ ‹ Chapters   Home Review Insert Draft Tests   tools ···  │
-│  name · size      ├──────────────────────────────────────┤ Planner Feedback  │
-│  Characters·World │ PART / Chapter title      target · % │ Companion Chat  ✕ │
-│  Timeline·Encycl. │ ┌──────────── page ───────────────┐  │ chapter · words   │
-│ ‹ Prev    Next ›  │ │                                 │  │ [This chapter|    │
-│▌▾ Part [KIND]  2  │ │    text column, 720 at most,    │  │  Whole book|      │
-│  ● Chapter 1  67w │ │    centred                      │  │  Results]         │
-│ ▸ Part [KIND]  3  │ │                                 │  │ ┌ WHERE YOU LEFT ┐│
-│ ＋ New subproject…│ │                                 │  │ └────────────────┘│
-│                   │ └─────────────────────────────────┘  │ ┌ NEXT FIXES  3  ┐│
-│ [+ Chapter] [↑][↓]│                                      │ │ [Find the next ]││
-│ Daily goal ▬▬▬▬░░ │                                      │ └────────────────┘│
-├───────────────────┴──────────────────────────────────────┴───────────────────┤
-│ Words · Total · grade · reading ease · grammar status                 Panel  │
-└──────────────────────────────────────────────────────────────────────────────┘
+┌ PROJECT  Screens ▾ ‹ List ┬─────────────── the text ──────────────┬ side panel 340–420 ┐
+│ 3 subprojects · 84,210    │ Arial 12  B I U  Normal ✨ Improve     │ Preview Planner    │
+│ ‹ Prev           Next ›   │ Review ▾ Insert ▾ Draft ▾ Tests ▾     │ Feedback Chat    ✕ │
+│ Teller County             ├───────────────────────────────────────┤ Show as: Manuscr… ▾│
+│   Characters              │ PART / Chapter title       target · % │            Export… │
+│ ▾ World                   │ ┌──────────── page ────────────────┐  │ ┌────────────────┐ │
+│     Timeline              │ │                                  │  │ │ Venn / STORM / 1│ │
+│     Encyclopedia          │ │    text column, 720 at most,     │  │ │                │ │
+│   Prose Profile           │ │    centred                       │  │ │  Chapter One   │ │
+│   Visuals                 │ │                                  │  │ │                │ │
+│▌▾ Part [KIND]         2   │ │                                  │  │ │   The storm    │ │
+│     Plot                  │ │                                  │  │ │ broke at dusk. │ │
+│     Revise                │ │                                  │  │ │                │ │
+│     Publish               │ │                                  │  │ └────────────────┘ │
+│     Studio                │ │                                  │  │ page 1 of about 14 │
+│     Chapter 1        67w  │ │                                  │  │                    │
+│ ▸ Part [KIND]         3   │ │                                  │  │                    │
+│ ＋ New subproject…        │ └──────────────────────────────────┘  │                    │
+│ [+ Chapter] [↑][↓]        │ 67 words · 84,210 in all     ◧ Panel  │                    │
+│ Set a daily target…       │                                       │                    │
+│ Find anything… ⌘K         │                                       │                    │
+└───────────────────────────┴───────────────────────────────────────┴────────────────────┘
 ```
 
 - Since J.1 the list's head is the project's title card (Components,
-  *Title card*), its rows are the subprojects, a kind chip shows only in
-  a project of more than one kind, and the open subproject's row has the
-  violet bar at its left. The card and rows are the same beside every
+  *Title card*); since E.13 its name is the first row of the tree, with
+  everything else under it. A kind chip shows on every novella, and on
+  the others only in a project of more than one kind; the open
+  subproject's row has the violet bar at its left. The card and rows are the same beside every
   screen. Since J.4 a group's heading (Components, *Group heading*) can
   stand over its members, in small capitals.
 - The add and move buttons sit at the foot of the chapters list, with the
@@ -911,7 +931,8 @@ the app has nothing for a box, the box is left out.
 - The line above the page names the part and the chapter at the left and,
   at the right in mono, the chapter's target and how far along it is when
   the chapter has a target (question o). It is text, not a control.
-- The ribbon's tools sit on the tab row, at the right.
+- The line of tools replaced the ribbon's tab row (E.3). Its pages are still
+  where a tool is added, and each is read as its menu opens.
 
 **Revise ▸ Critique**
 

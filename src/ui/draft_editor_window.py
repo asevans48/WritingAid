@@ -959,4 +959,6 @@ class DraftEditorWindow(QMainWindow):
             elif reply == QMessageBox.StandardButton.Cancel:
                 event.ignore()
                 return
+            else:
+                self.panel._set_dirty(False)      # let go: a later Save of the project leaves it out
         super().closeEvent(event)

@@ -16,6 +16,7 @@ import re
 from typing import Dict, Sequence, Tuple
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "senses"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 21, "Senses", "C.11", cp.READING_TEMPERATURE,
@@ -29,6 +30,7 @@ SENSES_SYSTEM = ("You sort words for a fiction editor. For each numbered phrase,
                  "touches in the scene, or is a figure of speech.")
 
 
+@tests_words.standard("senses", SENSES_SYSTEM)   # S.12
 def senses_prompt(phrases: Sequence[str]) -> Tuple[str, str]:
     """(system, user) for prompt 21: each phrase is a sentence with its sense
     word in capitals (``senses.phrases``)."""

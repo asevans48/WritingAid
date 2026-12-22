@@ -95,7 +95,9 @@
   "say_aloud": "#059669",
   "misheard": "#b45309",
   "lost_thread": "#be185d",
-  "claim": "#dc2626"
+  "claim": "#dc2626",
+  "house_style": "#0f766e",
+  "overclaim": "#c2410c"
  },
  "CHART_COLOURS": {
   "teal": "#14b8a6",
@@ -189,7 +191,9 @@
   "say_aloud": "#059669",
   "misheard": "#b45309",
   "lost_thread": "#be185d",
-  "claim": "#dc2626"
+  "claim": "#dc2626",
+  "house_style": "#0f766e",
+  "overclaim": "#c2410c"
  },
  "GAP": [
   6,

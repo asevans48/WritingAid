@@ -204,8 +204,7 @@ def reveal(ce: Any) -> None:
         section = panel.tests_section
         if not section.is_open():
             section.set_open(True)
-        bar = panel.scroll.verticalScrollBar()
-        bar.setValue(bar.minimum())
+        panel.to_top(True)                       # E.4
     except Exception as e:
         print(f"[tests] {e}")
 
@@ -256,7 +255,7 @@ def _running_html(run: Dict[str, Any]) -> str:
     if run.get("waiting"):
         wait = "<br>" + _faint("Waiting for the on-device model: another program is using it "
                                "(one model at a time). This starts when it ends.")
-    return (f"<p style='margin:0 0 8px 0'><b>{_e(ct.TITLES.get(run.get('kind'), ''))}</b> · "
+    return (f"<p style='margin:0 0 8px 0'><b>{_e(run.get('test_title') or ct.TITLES.get(run.get('kind'), ''))}</b> · "
             f"reading {_e(read)} with {_e(run.get('short') or run.get('model') or 'the model')}"
             f"… {_small_link('cancel', 'Cancel')}{wait}"
             + ("<br>" + _faint(_e(f"A second reading, to show beside {run['beside']}'s."))
@@ -411,6 +410,9 @@ def _body_lines(panel: Any, res: Dict[str, Any], text: str = "") -> List[str]:
     elif kind == ct.SETUPS:                      # C.18
         from src.ui import setups_card
         body += setups_card.lines(panel, res, text)
+    elif kind == ct.OBJECTIONS:                  # Z.7: A reader who disagrees
+        from src.ui import objections_ui
+        body += objections_ui.lines(panel, res)
     return body
 
 

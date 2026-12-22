@@ -42,7 +42,8 @@ def summary(project: Any) -> str:
     off = kind_checks.readiness_off(project) & {s.name for s in rd.checks_for()}
     on = total - len(off)
     label = pk.label(pk.kind_of(project))
-    art = "" if pk.kind_of(project) == "journalism" else ("an " if label[0] in "AEIOU" else "a ")
+    art = "" if pk.kind_of(project) in ("journalism", "academic") \
+        else ("an " if label[0] in "AEIOU" else "a ")          # Z.11: "as Academic writing starts"
     how = ("set by you" if kind_checks.stored_off(project) is not None
            else f"as {art}{label} starts")
     return f"{on} of {total} on, {how}"
@@ -116,6 +117,7 @@ class ChecksRow(QWidget):
         plain.addWidget(self.reset_link)
         self.panel.setVisible(False)
         lay.addWidget(self.panel)
+        from src.ui import house_style_ui; house_style_ui.attach(self)   # Z.10
         self._fill()
 
     @staticmethod
@@ -162,6 +164,7 @@ class ChecksRow(QWidget):
             answer_scores_ui.fill_figures(self)                      # M.2
         finally:
             self._filling = False
+            from src.ui import house_style_ui; house_style_ui.load(self)  # Z.10: a kind change too
 
     def toggle(self) -> None:
         self.panel.setVisible(not self.panel.isVisible())

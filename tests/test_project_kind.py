@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))     # test_project_compat
 KEYS = (pk.KIND_KEY, pk.WORDS_KEY, pk.TRUE_KEY)
 WORDS = {"novel": "Chapter", "video_series": "Video", "podcast": "Episode",
-         "editorial_series": "Part", "journalism": "Article"}
+         "editorial_series": "Part", "journalism": "Article",
+         "academic": "Section"}                                   # Z.11
 
 
 @pytest.fixture(autouse=True)
@@ -79,11 +80,14 @@ def _close(app, me):
 
 
 def _shown(root):
-    """Every button, group title and short label under ``root``."""
+    """Every button, group title and short label under ``root``, and in
+    Write's list, which is in the window's own box since E.2."""
     from PyQt6.QtWidgets import QAbstractButton, QGroupBox, QLabel
     return ([b.text() for b in root.findChildren(QAbstractButton)]
             + [g.title() for g in root.findChildren(QGroupBox)]
-            + [lab.text() for lab in root.findChildren(QLabel)])
+            + [lab.text() for lab in root.findChildren(QLabel)]
+            + (_shown(root.left_panel) if hasattr(root, "left_panel")
+               and not root.isAncestorOf(root.left_panel) else []))
 
 
 # ── The file ──────────────────────────────────────────────────────────
@@ -237,6 +241,27 @@ def test_the_true_story_tick_and_the_prompt_line():
 
 # ── Screens ───────────────────────────────────────────────────────────
 
+def test_a_widget_handed_back_as_a_label_is_passed_over(app, tmp_path):
+    """E.11: PyQt can hand back an older Python object for a newer widget at
+    the same address; asking a frame for a label's words ended the app."""
+    from PyQt6 import sip
+    from PyQt6.QtWidgets import QFrame, QLabel, QWidget
+    from src.ui import kind_words
+
+    class Root(QWidget):
+        def findChildren(self, kind, *_a):                         # noqa: N802
+            return [taken_for_a_label, label] if kind is QLabel else []
+    root = Root()
+    taken_for_a_label, label = sip.cast(QFrame(root), QLabel), QLabel("Chapters", root)
+    pk.set_current(_project(tmp_path, "podcast"))
+    try:
+        assert kind_words.kids(root, QLabel) == [label]           # reading it may crash, or not
+        kind_words.relabel(root)
+        assert label.text() == "Episodes"
+    finally:
+        pk.set_current(None)
+
+
 @pytest.mark.parametrize("kind", list(WORDS))
 def test_each_kind_shows_its_words_on_write_the_tree_the_menus_and_an_export(app, tmp_path, kind):
     from PyQt6.QtWidgets import QMenu
@@ -257,11 +282,11 @@ def test_each_kind_shows_its_words_on_write_the_tree_the_menus_and_an_export(app
             assert "Chapters" not in shown
         tree = me.manuscript_tree
         tree.rebuild()
-        texts = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
+        texts = [r.text(0) for r in tree.rows()]
         # J.1 (10 Dec): the add row is in the project's words, whatever is open
         assert texts[-1] == "＋ New subproject…"
-        assert f"chapter(s)" in tree.topLevelItem(0).toolTip(0) if kind == "novel" else \
-            f"{pk.word(p, 'chapter')}(s)" in tree.topLevelItem(0).toolTip(0)
+        assert f"chapter(s)" in tree.rows()[0].toolTip(0) if kind == "novel" else \
+            f"{pk.word(p, 'chapter')}(s)" in tree.rows()[0].toolTip(0)
         menu, _acts = tree.manuscript_menu(None)
         entries = [a.text() for a in menu.actions() if not a.isSeparator()]
         assert pk.say(p, "Turn main manuscript into a subproject…") in entries   # J.2
@@ -314,7 +339,7 @@ def test_a_renamed_word_shows_everywhere_and_survives_save_and_reopen(app, tmp_p
         kind_words.relabel(me)
         assert "Shows" in _shown(me)
         me.manuscript_tree.rebuild()
-        tip = me.manuscript_tree.topLevelItem(0).toolTip(0)
+        tip = me.manuscript_tree.rows()[0].toolTip(0)
         assert "show(s)" in tip and "chapter" not in tip
         # Back to a Novel: every original comes back.
         pk.set_kind(q, "novel")
@@ -507,9 +532,15 @@ def test_the_main_window_follows_the_kind_and_changing_it_back(app, main_window,
     assert "Night Shift (Podcast)" in win.windowTitle()
     me = win.manuscript_editor
     tree = me.manuscript_tree
-    texts = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
+    texts = [r.text(0) for r in tree.rows()]
     assert texts[-1] == "＋ New subproject…"                  # J.1: the project's words
     assert "Episodes" in _shown(me)
+    # What is put in the list later is said in the kind's words when a part opens (E.2, E.11).
+    from PyQt6.QtWidgets import QLabel
+    late = QLabel("Chapters", me.left_panel)
+    me.chapter_switched.emit()
+    assert late.text() == "Episodes"
+    late.setParent(None)
     row = win.prose_profile_widget.kind_row
     assert row.kind_combo.currentData() == "podcast"
     # Changed in the Prose Profile: the screens follow, nothing reloaded.
@@ -518,7 +549,7 @@ def test_the_main_window_follows_the_kind_and_changing_it_back(app, main_window,
     assert pk.kind_of(win.current_project) == "novel"
     assert "Chapters" in _shown(me) and "Episodes" not in _shown(me)
     assert "(Podcast)" not in win.windowTitle()
-    texts = [tree.topLevelItem(i).text(0) for i in range(tree.topLevelItemCount())]
+    texts = [r.text(0) for r in tree.rows()]
     assert texts[-1] == "＋ New subproject…"                    # J.1: the project's words
     # File ▸ New Project: the kind chosen in the box.
     from src.ui import new_project_box

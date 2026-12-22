@@ -4,6 +4,7 @@ buttons, with every feature still reachable."""
 import os
 
 import pytest
+from src.ui import panel_tabs  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -55,7 +56,7 @@ def test_checks_menu_controls_modes(editor):
     acts["style"].setChecked(True)
     assert editor.editor.get_style_mode() == CheckMode.ON_DEMAND
     # D.6: switching Style on opens the Style tab's list, now the Companion's card.
-    assert editor.right_panel.currentWidget() is editor.companion.panel
+    assert panel_tabs.in_front(editor, editor.companion.panel)
     assert editor.companion.queue.given == "Every style issue in this chapter"
     acts["style"].setChecked(False)
     assert editor.editor.get_style_mode() == CheckMode.OFF

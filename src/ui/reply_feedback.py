@@ -33,7 +33,10 @@ days. An unanswered question is no signal.
 Nothing leaves the numbers: no text of the reply or the question is
 stored, only a number and a label on an episode id.
 
-"Show another way" (question T (k)) is behind :data:`PAIRS` (False).
+**Show another way** (question T (k), answered yes 18 Dec; on since round
+241) stands after *Not now* where the reply can be asked for again
+(``another_way.offered``); following it writes the same message's reply
+once more and the writer keeps one (``src/ui/another_way.py``).
 """
 
 from __future__ import annotations
@@ -49,7 +52,7 @@ SCHEME = "howwas:"
 KIND = "reply"                         # asking.may_ask's kind for this question
 LEAST_WORDS = 40
 CHANCE = 0.25                          # a reply neither tried nor among the least sure (T.5)
-PAIRS = False                          # "Show another way" (question T (k))
+PAIRS = True                           # "Show another way" (question T (k): yes, 18 Dec)
 
 LEAD = "How was this reply?"
 ANSWERS: List[Tuple[str, str, str]] = [
@@ -189,13 +192,13 @@ def _style() -> Tuple[str, str, str]:
     return quiet, link, soft
 
 
-def question_html(i: int) -> str:
+def question_html(i: int, another: bool = False) -> str:
     quiet, link, soft = _style()
     parts = [f"<a style='{link}' href='{SCHEME}{i}:{key}' title='{html.escape(tip, True)}'>"
              f"{html.escape(label)}</a>" for key, label, tip in ANSWERS]
     tail = (f" &nbsp;&nbsp; <a style='{soft}' href='{SCHEME}{i}:not_now' "
             f"title='{html.escape(NOT_NOW_TIP, True)}'>{NOT_NOW}</a>")
-    if PAIRS:
+    if PAIRS and another:
         tail += (f" &nbsp;·&nbsp; <a style='{soft}' href='{SCHEME}{i}:another' "
                  f"title='{html.escape(ANOTHER_TIP, True)}'>{ANOTHER}</a>")
     return (f"<p style='{quiet}'>{html.escape(LEAD)} " + " &nbsp;·&nbsp; ".join(parts)
@@ -261,20 +264,22 @@ def _replace(chat: Any, where: Optional[Tuple[int, int, str]],
         return None
 
 
-def show(chat: Any, generation_id: str, project: Any = None, found_reply: Any = None) -> int:
+def show(chat: Any, generation_id: str, project: Any = None, found_reply: Any = None,
+         again: Any = None) -> int:
     """Put the question under the latest reply (after anything queued
-    before it); returns its number."""
+    before it); returns its number. ``again``: what *Show another way*
+    needs (``another_way.offered``), None when it is not offered."""
     i = int(getattr(chat, "_feedback_n", 0) or 0) + 1
     chat._feedback_n = i
     q = {"i": i, "gen": generation_id, "project": project, "reply": found_reply,
-         "done": False, "where": None}
+         "done": False, "where": None, "again": again}
     chat._feedback_q = q
 
     def put():
         try:
             if _gone(chat) or getattr(chat, "_feedback_q", None) is not q:
                 return
-            q["where"] = _put(chat, question_html(i))
+            q["where"] = _put(chat, question_html(i, bool(again)))
         except Exception as e:                               # never let a slot raise
             print(f"[reply feedback] question: {e}")
     try:
@@ -325,7 +330,8 @@ def under(mw: Any, text: str, message: str = "") -> None:
                 found_reply = marks.last_reply(project)
             except Exception:                                # noqa: BLE001
                 pass
-            show(chat, gen, project, found_reply)
+            from src.ui import another_way
+            show(chat, gen, project, found_reply, another_way.offered(mw, text, message))
             asking.asked(KIND)
     except Exception as e:                                   # noqa: BLE001
         print(f"[reply feedback] {e}")
@@ -376,6 +382,7 @@ def at_send(mw: Any, message: str, mode: str = "general") -> None:
         chat = getattr(mw, "chat_widget", None)
         if _gone(chat):
             return
+        chat._another = None                                 # T (k): not chosen, the first reply stands
         q = getattr(chat, "_feedback_q", None)
         if q is not None:
             if not q["done"]:
@@ -427,8 +434,13 @@ def answer(chat: Any, i: int, what: str) -> str:
         q["done"] = True
         asking.not_now(KIND)
         words_ = QUIET
-    elif what == "another" and PAIRS:
-        return ""                                            # question T (k): not built yet
+    elif what == "another" and PAIRS and q.get("again"):
+        from src.ui import another_way
+        words_ = another_way.start(chat, q)
+        if not words_:                                       # it could not begin: the question stays
+            return ""
+        q["done"] = True                                     # taken up: not left unanswered
+        asking.answered(KIND)
     else:
         return ""
     got = _replace(chat, q.get("where"), note_html(words_))

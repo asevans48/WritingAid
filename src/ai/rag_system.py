@@ -18,6 +18,16 @@ class ContextChunk:
     relevance_score: float = 0.0
 
 
+#: The search summary's instructions, word for word as they were written in
+#: ``summarize_context`` (S.20: registered in the prompt bank).
+SUMMARY_SYSTEM = """You are helping a writer by summarizing relevant context from their project.
+            Provide a concise, useful summary that highlights the most important details the writer should remember.
+            Focus on information that would be helpful while writing a specific scene or chapter."""
+SUMMARY_JOB = "search.summary"
+from src.ai import prompt_standard as _ps                     # noqa: E402
+_ps.register(SUMMARY_JOB, SUMMARY_SYSTEM)
+
+
 class RAGSystem:
     """RAG system for retrieving relevant context from project data."""
 
@@ -470,9 +480,9 @@ Story Relevance: {place.story_relevance}
 
         # If LLM client available, summarize
         if self.llm_client:
-            system_prompt = """You are helping a writer by summarizing relevant context from their project.
-            Provide a concise, useful summary that highlights the most important details the writer should remember.
-            Focus on information that would be helpful while writing a specific scene or chapter."""
+            from src.ai import world_kind     # S.20: as before while its switches are off
+            system_prompt = world_kind.system(SUMMARY_JOB, SUMMARY_SYSTEM, self.llm_client,
+                                              self.project, world_kind.EVERY)
 
             prompt = f"""
             The writer is looking up information about: "{query}"

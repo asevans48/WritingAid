@@ -143,6 +143,41 @@ def get_genre_voice(genre_key: str, engine_key: str) -> Optional[str]:
     return candidates[0] if candidates else None
 
 
+def speech_client() -> Optional[object]:
+    """The model that prepares text for speech (Read Aloud's and the audio
+    export's): the local model when it is the one preferred, else the
+    default online one; None when there is neither."""
+    from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
+    from src.config.ai_config import get_ai_config
+
+    ai_config = get_ai_config()
+    settings = ai_config.settings
+
+    prefer_local = settings.get("prefer_local_model", False)
+    enable_local = settings.get("enable_local_models", False)
+    local_model_id = settings.get("local_model_id", "")
+
+    if prefer_local and enable_local and local_model_id:
+        is_mlx = "mlx" in local_model_id.lower()
+        hf_config = HuggingFaceConfig(
+            model_id=local_model_id, use_local=True,
+            device=settings.get("local_model_device", "auto"),
+            quantization=settings.get("local_model_quantization", "none") if settings.get("local_model_quantization") != "none" else None,
+            trust_remote_code=settings.get("local_model_trust_remote_code", False),
+        )
+        provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
+        return LLMClient(provider=provider, hf_config=hf_config)
+    default_provider = settings.get("default_llm", "claude")
+    api_key = ai_config.get_api_key(default_provider)
+    if not api_key:
+        return None
+    from src.ai.provider_names import provider_for_name
+    return LLMClient(
+        provider=provider_for_name(default_provider), api_key=api_key,
+        model=ai_config.get_model(default_provider),
+    )
+
+
 def enhance_text_for_speech(text: str, genre_key: str = "") -> str:
     """Use the configured LLM to add natural pauses to text for TTS.
 
@@ -154,37 +189,9 @@ def enhance_text_for_speech(text: str, genre_key: str = "") -> str:
         return text
 
     try:
-        from src.ai.llm_client import LLMClient, LLMProvider, HuggingFaceConfig
-        from src.config.ai_config import get_ai_config
-
-        ai_config = get_ai_config()
-        settings = ai_config.settings
-
-        prefer_local = settings.get("prefer_local_model", False)
-        enable_local = settings.get("enable_local_models", False)
-        local_model_id = settings.get("local_model_id", "")
-
-        if prefer_local and enable_local and local_model_id:
-            is_mlx = "mlx" in local_model_id.lower()
-            hf_config = HuggingFaceConfig(
-                model_id=local_model_id, use_local=True,
-                device=settings.get("local_model_device", "auto"),
-                quantization=settings.get("local_model_quantization", "none") if settings.get("local_model_quantization") != "none" else None,
-                trust_remote_code=settings.get("local_model_trust_remote_code", False),
-            )
-            provider = LLMProvider.MLX_LOCAL if is_mlx else LLMProvider.HUGGINGFACE_LOCAL
-            llm = LLMClient(provider=provider, hf_config=hf_config)
-        else:
-            default_provider = settings.get("default_llm", "claude")
-            api_key = ai_config.get_api_key(default_provider)
-            if not api_key:
-                return text
-            from src.ai.provider_names import provider_for_name
-            provider = provider_for_name(default_provider)
-            llm = LLMClient(
-                provider=provider, api_key=api_key,
-                model=ai_config.get_model(default_provider),
-            )
+        llm = speech_client()
+        if llm is None:
+            return text
 
         genre_hint = ""
         if genre_key:
@@ -194,7 +201,8 @@ def enhance_text_for_speech(text: str, genre_key: str = "") -> str:
                     f"This is for {genre_info.get('label', genre_key)} narration "
                     f"({genre_info.get('description', '')}). ")
 
-        system = "You reformat text for text-to-speech narration. Output ONLY the reformatted text."
+        from src.ai import rewording_kind as rk          # S.21: the bank, the house rules once
+        system = rk.system("speech.read_aloud", rk.READ_ALOUD_SYSTEM, llm)
         prompt = (
             f"{genre_hint}Reformat this text so a TTS engine will read it with "
             "natural prosody. Add commas where a narrator would naturally pause "
@@ -207,10 +215,14 @@ def enhance_text_for_speech(text: str, genre_key: str = "") -> str:
         )
         # X.9: whole as before when it fits the model, else in pieces joined
         from src.services import speech_pieces
+        # S.21: the format after the text, and never read aloud (off: as before)
+        instructions, tail = rk.format_last(prompt[:len(prompt) - len(text)],
+                                            rk.READ_ALOUD_FORMAT)
         return speech_pieces.enhance(
-            llm, text, prompt[:len(prompt) - len(text)], system, max(len(text) + 200, 2000),
+            llm, text, instructions, system, max(len(text) + 200, 2000),
             lambda p, n: llm.generate_text(prompt=p, system_prompt=system, max_tokens=n,
-                                           temperature=0.2))
+                                           temperature=0.2),
+            tail=tail, clean=rk.spoken((system, instructions, tail)))
     except Exception as e:
         print(f"[TTS] enhance_text_for_speech failed: {e}")
         return text

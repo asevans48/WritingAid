@@ -663,9 +663,12 @@ def mentioned_block(project: Any, scope: Optional[str], chapter: Any, text: str)
 
 # ── With the writer's model ─────────────────────────────────────────────
 
-SYSTEM = ("You help the maker of a series keep the promises made to the audience. You only "
-          "report promises whose exact words are in the text you are given. You never "
-          "invent.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+SYSTEM = _register("reading.promises", (
+    "You help the maker of a series keep the promises made to the audience. You only "
+    "report promises whose exact words are in the text you are given. You never "
+    "invent."))
 MAX_TOKENS = 500
 _PART_CHARS, _PART_CHARS_LOCAL = 5000, 1800
 _MAX_PARTS, _MAX_PARTS_LOCAL = 8, 4
@@ -737,14 +740,17 @@ def ask_model(llm: Any, project: Any, said: SaidBefore, now: str) -> List[Promis
     local = sp._is_local(llm)
     with pk.as_manuscript(project, said.scope):
         what = pk.word(project, "chapter", plural=True)
+    from src.ai import reading_kind as rk          # S.17: from the bank, the house rules once
+    system = rk.system("reading.promises", SYSTEM, llm, project, rk.LINES)
     from src.ai import promises_fit                # X.10 (B5): each part's opening and close
     if promises_fit.OLD_WAY:
         prompt, chosen, read, tokens = build_prompt(series, now, what, local), series, "", \
             MAX_TOKENS
     else:
-        prompt, chosen, read, tokens = promises_fit.fit(llm, series, now, what, local)
+        prompt, chosen, read, tokens = promises_fit.fit(llm, series, now, what, local,
+                                                        system=system)
     from src.ai import check_room
-    reply = sp.generate(llm, prompt, tokens, system=SYSTEM)
+    reply = sp.generate(llm, prompt, tokens, system=system)
     name = answer_scores.model_name(llm) or "model"
     found = parse_reply(reply, chosen, local)
     if not found and "NONE" not in reply.upper():

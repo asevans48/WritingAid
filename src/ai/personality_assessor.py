@@ -7,7 +7,28 @@ tracks changes across chapters, and provides structured snapshots.
 import logging
 from typing import Optional, List
 
+from src.ai import prompt_standard as _ps
+
 logger = logging.getLogger(__name__)
+
+#: S.18: the snapshot's instructions in the prompt bank (registered word for
+#: word where they are written, below), and where their format starts.
+JOB = "character.snapshot"
+FORMAT_AT = "Provide your analysis in this exact format:"
+
+SYSTEM = _ps.register(JOB, (
+    "You are a literary character analyst. Analyze how a character's personality "
+    "manifests in the given chapter text. Be specific and cite brief examples from "
+    "the text (quote short phrases).\n\n"
+    "Provide your analysis in this exact format:\n"
+    "TRAITS ACTIVE: comma-separated list of personality traits visible in this chapter\n"
+    "EMOTIONAL STATE: their dominant emotional state in this chapter\n"
+    "BEHAVIOR EXAMPLES: 2-3 specific examples of how their personality shows "
+    "(quote brief text snippets)\n"
+    "GROWTH NOTES: any changes from their baseline personality, or 'No significant change' "
+    "if they remain consistent\n"
+    "FULL ASSESSMENT: a 2-3 paragraph analysis of the character in this chapter"
+))
 
 
 def assess_personality(
@@ -35,23 +56,18 @@ def assess_personality(
     """
     from src.models.project import PersonalitySnapshot
 
-    # Build the system prompt
-    system_prompt = (
-        "You are a literary character analyst. Analyze how a character's personality "
-        "manifests in the given chapter text. Be specific and cite brief examples from "
-        "the text (quote short phrases).\n\n"
-        "Provide your analysis in this exact format:\n"
-        "TRAITS ACTIVE: comma-separated list of personality traits visible in this chapter\n"
-        "EMOTIONAL STATE: their dominant emotional state in this chapter\n"
-        "BEHAVIOR EXAMPLES: 2-3 specific examples of how their personality shows "
-        "(quote brief text snippets)\n"
-        "GROWTH NOTES: any changes from their baseline personality, or 'No significant change' "
-        "if they remain consistent\n"
-        "FULL ASSESSMENT: a 2-3 paragraph analysis of the character in this chapter"
-    )
+    system_prompt = SYSTEM
+    # S.18: from the bank, in the kind's words, the house rules once, and the
+    # format after the chapter (``people_kind``; as before while its switches are off).
+    from src.ai import people_kind as _pk
+    said = lambda t: _pk.words(None, t)
+    system_prompt, tail = _pk.split_format(_pk.own(JOB, system_prompt, llm_client), FORMAT_AT)
+    system_prompt = _pk.rules(said(system_prompt), _pk.CRITIQUE, llm_client)
+    tail = said(tail)
 
     # Build the user prompt with character context
-    prompt_parts = [f'Analyze the character "{character.name}" in this chapter.']
+    prompt_parts = [said("Analyze the character ") + f'"{character.name}"'
+                    + said(" in this chapter.")]
 
     # Include known personality info
     char_info = []
@@ -102,13 +118,15 @@ def assess_personality(
     lead = list(prompt_parts)
     prompt_parts.append(f"CHAPTER {chapter_number}: {chapter_title}\n\n{text_sample}")
 
+    if tail:
+        prompt_parts.append(tail)
     prompt = "\n\n".join(prompt_parts)
     # X.11: the whole chapter when the model's room allows, else its opening
     # and close, and the reply planned first; the snapshot says what was read.
     from src.ai import character_fit
     prompt, max_tokens, read_line = character_fit.snapshot_request(
         llm_client, system_prompt, lead, f"CHAPTER {chapter_number}: {chapter_title}",
-        chapter_content, prompt)
+        chapter_content, prompt, tail=tail)
 
     try:
         response = llm_client.generate_text(

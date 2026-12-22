@@ -1,0 +1,33 @@
+{
+ "format_version": 1,
+ "series": {
+  "chapters": {
+   "c1": {
+    "status": "published",
+    "link": "https://example.com/night-shift/cold-case"
+   }
+  }
+ },
+ "people": {
+  "walt": {
+   "role": "Fisherman who saw the truck",
+   "on_record": "yes",
+   "source": "s1ef0631c2106",
+   "say_as": "WALT OH-ber"
+  }
+ },
+ "events": {
+  "e1": {
+   "date": "2026-11-18",
+   "chapters": [
+    "c1"
+   ]
+  },
+  "e2": {
+   "date": "2026-11-24",
+   "chapters": [
+    "c3"
+   ]
+  }
+ }
+}

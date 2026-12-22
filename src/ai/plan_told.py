@@ -229,12 +229,19 @@ def prompt_parts(told: str, chapter_label: str, known: Sequence[str] = (),
         parts.append(cb.Part("names", f"Names the project already holds: {names}.", cb.KNOWN,
                              "the names the project holds", keep="start"))
     if story:
-        head = ("The story before this chapter, so you know who and what the writer means "
-                "(never add any of it to the beats):\n")
+        head = _said("The story before this chapter, so you know who and what the writer "
+                     "means (never add any of it to the beats):") + "\n"
         parts.append(cb.Part("story", head + story, cb.WIDER, "the story before this chapter",
                              head=head, keep="end"))
-    parts.append(cb.Part("format", _FORMAT))
+    parts.append(cb.Part("format", _said(_FORMAT)))
     return parts
+
+
+def _said(text: str) -> str:
+    """S.15: the app's own ``text`` in the open project's kind's words (a
+    Novel's, and any with ``kind_drafting`` off, unchanged)."""
+    from src.ai import prompt_standard
+    return prompt_standard.words(None, text, switch="kind_drafting")
 
 
 _FORMAT = ("Return JSON only, in this shape:\n"

@@ -253,6 +253,8 @@ class LocalEmbedder(Embedder):
         from src.ai import device_lock
         self._took_lock = not device_lock.held()
         device_lock.acquire()
+        from src.utils.heavy_imports import load_quietly
+        load_quietly("torch", "transformers:AutoTokenizer")
         import torch
         from transformers import AutoModel, AutoTokenizer
         self._tok = AutoTokenizer.from_pretrained(self.model_id, local_files_only=True)

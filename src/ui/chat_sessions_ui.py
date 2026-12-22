@@ -41,8 +41,8 @@ def install(chat: Any, header_layout: Any, layout: Any) -> None:
     chat._shown = []
     chat.usage_label = QLabel("")
     chat.usage_label.setObjectName("chatUsage")
-    chat.usage_label.setStyleSheet(f"QLabel {{ background: transparent; color: {PALETTE['success']}; "
-                                   "font-size: 10px; padding: 0 2px; }}")
+    chat.usage_label.setStyleSheet(f"QLabel {{ background: transparent; color: {PALETTE['success_ink']}; "
+                                   "font-size: 10px; padding: 0 2px; }")
     chat.usage_label.setToolTip(
         "This chat's context: the tokens it takes now (its last request and reply) over "
         "the model's whole context (Settings ▸ Models). Near three quarters the chat is "
@@ -426,9 +426,7 @@ def _summariser():
 
     def ask(prompt: str) -> str:
         from src.ai import compact_fit   # X.11: in rounds when one request would not fit
-        return compact_fit.summarise(client, prompt,
-                                     "You summarise conversations. Be concise and specific. "
-                                     "Use names and details.",
+        return compact_fit.summarise(client, prompt, cs.summary_system(client),   # S.20
                                      500, temperature=0.2, task_type="chat_compaction")
     return ask
 

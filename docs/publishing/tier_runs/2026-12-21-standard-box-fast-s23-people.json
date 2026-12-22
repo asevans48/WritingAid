@@ -1,0 +1,1410 @@
+{
+ "part": "people",
+ "switch": "kind_people,rules_people",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "kind_people": [
+   [
+    "character arc",
+    "podcast"
+   ],
+   [
+    "character arc",
+    "journalism"
+   ],
+   [
+    "personality snapshot",
+    "podcast"
+   ],
+   [
+    "personality snapshot",
+    "journalism"
+   ]
+  ],
+  "rules_people": [
+   [
+    "character arc",
+    "novel"
+   ],
+   [
+    "personality snapshot",
+    "novel"
+   ],
+   [
+    "character interview",
+    "novel"
+   ],
+   [
+    "voice naming",
+    "novel"
+   ],
+   [
+    "voice reading",
+    "novel"
+   ],
+   [
+    "proofread",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_people": {
+   "before": [
+    -1,
+    0,
+    -1
+   ],
+   "after": [
+    0,
+    -1,
+    1
+   ],
+   "noise": 1,
+   "read_before": [
+    4,
+    4,
+    4
+   ],
+   "read_after": [
+    4,
+    4,
+    4
+   ],
+   "runs": 4,
+   "lower_in": 1,
+   "verdict": "no worse"
+  },
+  "rules_people": {
+   "before": [
+    0,
+    0,
+    -2
+   ],
+   "after": [
+    -8,
+    -3,
+    0
+   ],
+   "noise": 2,
+   "read_before": [
+    6,
+    6,
+    6
+   ],
+   "read_after": [
+    6,
+    6,
+    6
+   ],
+   "runs": 6,
+   "lower_in": 2,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_people",
+   "after": false,
+   "repeat": 0,
+   "score": -1,
+   "read": 4,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 104.9,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara begins the book feeling ashamed, the one crack in her baseline of certainty shown on the page.\nTURNS: The shifts are stated rather than dramatized: \"Mara felt ashamed for the first time since the storm,\" then \"Mara felt tired for the first time since the storm,\" then \"Mara felt angry for the first time since the storm,\" then \"Mara felt certain for the first time since the storm.\"\nEND: Mara ends the book certain, having retreated from shame through tiredness and anger back into the hardened certainty that is her lie.\nEARNED: The change jumps; it is a sequence of adjective swaps in an identical sentence template with no scene, dialogue, or action that earns the emotional movement."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain, secretive keeper of the chart who feels ashamed for the first time since the storm, holding the salt-stained chart at Tidewell and asking others \"When did you follow the shell?\"\n\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" → \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" → \"The fire was small, and Mara felt angry for the first time since the storm.\" → \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\n\nEND: Mara is certain again, asking \"Why did you trad the compass?\" and \"Why did you h the gate?\" while remembering \"the heavy net and the promise made at Carrick Down.\"\n\nEARNED: The change is not shown on the page; the emotional states (ashamed, tired, angry, certain) are stated in a repeated formulaic pattern with no dramatized scene, decision, or consequence that would make the shift from shame to hardened certainty feel earned."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Fatigued"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, kind\n\nEMOTIONAL STATE: Fatigued and unsettled, oscillating between tiredness, fear, and moments of calm certainty\n\nBEHAVIOR EXAMPLES:\n1. Her stubbornness manifests through repeated refusals: \"Not yet,\" said Mara. \"Not until the key is watched.\" and \"Not yet,\" said Mara. \"Not until the boat is mended.\" — she consistently defers action until conditions are met, showing her narrow certainty.\n2. Her secretive nature is challenged by relentless interrogation: \"Why did you burn the compass?\" Greer asked Mara. / \"Where did you watch the compass?\" Bram asked Mara. / \"Why did you ke the letter?\" Elspeth asked Mara. — she is the most questioned character, yet never answers directly.\n3. Her fear surfaces once: \"The gate was quiet, and Mara felt afraid for the first time since the storm.\" — and she drops the key: \"Rain came in off the water while Mara dropped the key.\" — directly triggering her known fear of losing the key.\n\nGROWTH NOTES: Mara deviates from her baseline \"certain\" state. She experiences shame (\"Mara felt ashamed for the first time since the storm\"), fear, and repeated tiredness — suggesting cumulative strain. However, she returns to calm and certainty by chapter's end (\"The coat was broken, and Mara felt certain for the first time since the storm\"), indicating resilience rather than transformation.\n\nFULL ASSESSMENT:\n\nMara's presence in this chapter is defined by a tension between her baseline certainty and an encroaching exhausti"
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "where",
+      "why"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, tired, kind (in small acts of mending)\n\nEMOTIONAL STATE: A complex mix of weariness and stubborn resolve—she is tired but refuses to yield, cycling between calm certainty and moments of fear and shame.\n\nBEHAVIOR EXAMPLES:\n1. Stubbornness manifests through repeated refusal: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" / \"Not yet,\" said Mara. \"Not until the compass is burned.\" / \"Not yet,\" said Mara. \"Not until the key is watched.\" — She sets conditions and holds firm, never budging from her position.\n2. Secretiveness shows in both her actions and how others treat her: \"Rain came in off the water while Mara hid the knife.\" and \"Mara hid the crooked window at the Drowned Abbey.\" — She conceals objects, and she is the most interrogated character in the chapter, asked \"why\" and \"where\" questions by nearly every other character (Tamsin, Jonah, Greer, Elspeth, Ivo, Bram, Fenwick, Owen, Isolde).\n3. Quiet persistence through mending: \"Rain came in off the water while Mara mended the oar.\" and \"Mara mended the grey lantern at the Drowned Abbey.\" — Even amid chaos, she repairs things in silence.\n\nGROWTH NOTES: Mara shows emotional range beyond her baseline \"certain\" state. She feels \"ashamed\" (\"The map was old, and Mara felt ashamed for the first time since the storm\"), \"afraid\" (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"), and \"tired\" (four separate instances). However, she returns to \"c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": true,
+   "repeat": 0,
+   "score": 0,
+   "read": 4,
+   "notin": 4,
+   "lost": 0,
+   "seconds": 108.2,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is ashamed and tired, carrying the weight of the storm and the chart, asking others when they acted rather than acting herself.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain again, having cycled through shame, fatigue, and anger without resolving any of them, still asking others what they did and still saying \"Not yet.\"\nEARNED: The change jumps; the passages assign Mara a sequence of emotions in a repeating template but never dramatize a decision, a relationship shift, or a moment where she must choose between her want and her need, so the negative arc the record intends is not shown on the page."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt X for the first time since the storm"
+     ],
+     "replies": [
+      "START: Mara is a proud, secretive woman who keeps the salt-stained chart at Tidewell and feels ashamed for the first time since the storm.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain again, asking \"Why did you trad the compass?\" and \"Why did you h the gate?\" of those around her, locked back into her narrow baseline.\nEARNED: The change jumps; the text marks each emotional shift with the same formulaic sentence (\"felt X for the first time since the storm\") without dramatizing any scene that earns the turn from shame to anger to rigid certainty."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Not yet... Not until is"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, kind\n\nEMOTIONAL STATE: weary determination — a persistent tiredness layered over her baseline certainty\n\nBEHAVIOR EXAMPLES:\n1. Stubbornness manifests in her repeated deferrals: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" / \"Not yet,\" said Mara. \"Not until the compass is burned.\" / \"Not yet,\" said Mara. \"Not until the key is watched.\" — she is always the one holding back, always the one setting conditions.\n2. Her secretive nature shows through accumulated memory and concealment: \"Mara remembered the cold oar and the promise made at Fennick Light\" and \"Rain came in off the water while Mara hid the knife.\" She carries promises like hidden objects.\n3. Her destructive actions align with her motivation to protect Tidewell: \"Mara burned the old ledger at the Saltmarsh\" and \"Mara burned the broken key at Harrow Point.\" She destroys what threatens the town, even as she fears losing the key.\n\nGROWTH NOTES: A notable shift from her baseline \"certain\" toward exhaustion. Mara is described as \"tired\" four times — more than any other emotion — suggesting the weight of her vigilance is finally showing. She also experiences \"afraid\" once (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"), a crack in her certainty that connects directly to her fear of losing the key. However, she returns to \"certain\" by the chapter's end (\"The coat was broken, and Mara felt certain for the first time since the storm\"), sugges"
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, kind (in her protective actions)\n\nEMOTIONAL STATE: Tired — with undercurrents of fear and shame breaking through her baseline certainty\n\nBEHAVIOR EXAMPLES:\n1. \"Not yet,\" said Mara. \"Not until the key is watched.\" — Her repeated \"Not yet\" refrain demonstrates her stubbornness and narrow certainty; she holds her ground against the tide of questions from others.\n2. \"Mara burned the old ledger at the Saltmarsh.\" / \"Mara burned the small bell at the Drowned Abbey.\" / \"Mara burned the broken key at Harrow Point.\" — Her compulsion to destroy things connects directly to her motivation to keep Tidewell safe, showing her narrow focus in action.\n3. \"The gate was quiet, and Mara felt afraid for the first time since the storm.\" / \"The map was old, and Mara felt ashamed for the first time since the storm.\" — These rare emotional admissions crack her otherwise certain exterior, revealing the fear beneath her pride.\n\nGROWTH NOTES: Mara shows a notable shift from her baseline of \"certain\" toward exhaustion and vulnerability. She is \"tired\" four times — more than any other emotion — and experiences fear and shame, emotions not previously recorded in her prior chapters (which were all \"calm\" with \"none\" growth). Her certainty is eroding under the weight of the storm's aftermath, though her \"Not yet\" refrain suggests she is fighting to maintain her grip on control.\n\nFULL ASSESSMENT:\n\nMara Penhallow in this chapter is a figure under siege. She i"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": false,
+   "repeat": 0,
+   "score": 0,
+   "read": 6,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 138.2,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is ashamed and tired, keeping the salt-stained chart at Tidewell and asking others when they counted or followed things.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain, asking others why they traded or hid things, and remembering promises made at Carrick Down.\nEARNED: The change jumps — the passages shift her emotional state from ashamed to angry to certain, but no scene shows a decision, a confrontation with her lie, or any interaction with Jonah that would make the hardening feel earned."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Decisive",
+      "not yet,"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, kind\nEMOTIONAL STATE: fluctuating between tired and certain, with moments of shame and fear breaking through\nBEHAVIOR EXAMPLES:\n1. \"Not yet,\" said Mara. \"Not until the lantern is carried.\" — Her repeated gatekeeping refusals show her stubbornness and need for control over timing.\n2. \"Mara burned the old ledger at the Saltmarsh.\" / \"Mara burned the broken key at Harrow Point.\" — Decisive, destructive action when she deems something must be ended, showing her narrow certainty.\n3. \"The gate was quiet, and Mara felt afraid for the first time since the storm.\" — A crack in her baseline composure, revealing the fear beneath her certainty.\n\nGROWTH NOTES: Mara shows more emotional range than in prior chapters — she feels ashamed, afraid, tired, and glad in addition to her baseline certainty. The repeated \"tired\" readings suggest cumulative exhaustion from her vigilance. No fundamental personality shift, but her armor is visibly thinner here than in the calm prior chapters.\n\nFULL ASSESSMENT:\n\nMara's personality manifests in this chapter primarily through her relentless gatekeeping and her private acts of maintenance and destruction. She says \"Not yet\" at least a dozen times, each time attaching a condition that must be met before action can proceed — \"Not until the compass is burned,\" \"Not until the ledger is watched,\" \"Not until the key is watched.\" This is her stubbornness made structural: she is the woman who decides when things happen, an"
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "What did I hide? You ask what I hide. I keep my secrets close. The sea is hungry. The winter tide comes. I look for the map. That is all. Why do you ask? Did you find something? No. Do not speak of it. Tidewell must be safe. That is my standing. I will not say more. The water rises."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Liturgical",
+      "Rigid"
+     ],
+     "replies": [
+      "NAME: Liturgical incantatory repetition\nDESCRIPTION: Rigid, rhythmic syntax repeats formulaic phrases and parallel structures to create a hypnotic, ritualistic cadence."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Extreme"
+     ],
+     "replies": [
+      "VOICE: The prose operates in a stripped, paratactic register that treats every sentence as a discrete unit of observation, never subordinating one to another or explaining causality between them. It notices objects (shells, oars, lanterns, jars) and small physical actions with equal weight, skipping interiority, motivation, and any sense of why events follow one another. The narrative distance is fixed and impersonal, as though a ledger were recording the world rather than a consciousness interpreting it.\n\nSTYLE: Sentences are uniformly short and declarative, built from a narrow set of syntactic templates that recycle the same nouns, verbs, adjectives, and place-names in permutation. There is no figurative language beyond the literal, no subordinate clauses, and no variation in punctuation beyond commas and periods; description and action are fused into single flat statements.\n\nHABIT: Extreme structural repetition — the same five or six sentence templates recur dozens of times with only slot-swapping — which a style checker would flag as monotonous or unvaried, but which here creates a liturgical, incantatory rhythm that mimics the cyclical return of tides and seasons.\n\nHABIT: The phrase \"for the first time since the storm\" is repeated verbatim across many sentences, which a checker would flag as redundant phrasing, but which functions as a refrain that anchors each emotional state to a single shared origin point.\n\nHABIT: The same small pool of nouns (shell, oar, lantern, jar"
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you drop the net",
+      "did you drop the rope",
+      "did you hid the",
+      "did you keep the coat?",
+      "did you trade the compass",
+      "did you trade the window",
+      "When did you found the window?",
+      "Where did you keep the bell?",
+      "Where did you lose the lamp?",
+      "Why did you close the boat?",
+      "Why did you hold the lamp?",
+      "Why did you keep the letter?",
+      "did you carry the compass",
+      "did you carry the jar",
+      "did you carry the net",
+      "did you close the window",
+      "did you drop the oar",
+      "did you lock the window",
+      "did you trade the boat"
+     ],
+     "replies": [
+      "\"did you h the\" -> \"did you hid the\" | misspelling (truncated word)\n\"did you trad the window\" -> \"did you trade the window\" | misspelling (truncated word)\n\"did you carri the gate\" -> \"did you carry the gate\" | misspelling (truncated word)\n\"did you trad the compass\" -> \"did you trade the compass\" | misspelling (truncated word)\n\"did you ke the coat?\" -> \"did you keep the coat?\" | misspelling (truncated word)\n\"did you ke the coat?\" -> \"did you keep the coat?\" | misspelling (truncated word)\n\"did you dropp the net\" -> \"did you drop the net\" | misspelling (truncated word)\n\"did you dropp the rope\" -> \"did you drop the rope\" | misspelling (truncated word)",
+      "\"Why did you h the lamp?\" -> \"Why did you hold the lamp?\" | truncated word\n\"did you carri the compass\" -> \"did you carry the compass\" | truncated word\n\"Why did you ke the letter?\" -> \"Why did you keep the letter?\" | truncated word\n\"Why did you clos the boat?\" -> \"Why did you close the boat?\" | truncated word\n\"When did you fou the window?\" -> \"When did you found the window?\" | truncated word\n\"Where did you ke the bell?\" -> \"Where did you keep the bell?\" | truncated word\n\"Where did you lo the lamp?\" -> \"Where did you lose the lamp?\" | truncated word",
+      "\"the tide had hid the key\" -> \"the tide had hidden the key\" | wrong past participle\n\"did you carri the jar\" -> \"did you carry the jar\" | misspelling\n\"did you clos the window\" -> \"did you close the window\" | misspelling\n\"did you lo the window\" -> \"did you lock the window\" | misspelling\n\"did you dropp the oar\" -> \"did you drop the oar\" | misspelling\n\"did you trad the letter\" -> \"did you trade the letter\" | misspelling\n\"did you trad the boat\" -> \"did you trade the boat\" | misspelling\n\"did you carri the net\" -> \"did you carry the net\" | misspelling"
+     ],
+     "corrections": 23,
+     "notin_as_measured": 22
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": true,
+   "repeat": 0,
+   "score": -8,
+   "read": 6,
+   "notin": 14,
+   "lost": 0,
+   "seconds": 147.0,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara begins ashamed and tired, holding the salt-stained chart close at Tidewell, still carrying the weight of the storm.\nTURNS: The shifts are embedded in formulaic emotional labels rather than dramatized scenes: \"Mara felt ashamed for the first time since the storm\" gives way to \"Mara felt tired for the first time since the storm,\" then to \"Mara felt angry for the first time since the storm,\" and finally to \"Mara felt certain for the first time since the storm.\"\nEND: Mara ends certain, having hardened from shame through anger into the cold certainty of her baseline, with no sign she has learned to trust the people who stayed.\nEARNED: The change jumps — the passages label Mara's emotions in passing but never dramatize a moment where she chooses differently, so the negative arc reads as stated rather than shown."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Not yet / Not until",
+      "short sentences, quiet words"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud (via certainty)\n\nEMOTIONAL STATE: Certain baseline disrupted by fatigue and fear; cycles through calm, tired, afraid, glad, and ashamed without settling\n\nBEHAVIOR EXAMPLES:\n1. Stubbornness manifests as repeated, formulaic refusal: \"Not yet,\" said Mara. \"Not until the key is watched.\" / \"Not yet,\" said Mara. \"Not until the boat is mended.\" / \"Not yet,\" said Mara. \"Not until the map is followed.\" — Mara's dialogue in this chapter consists almost entirely of this single declarative pattern, which reads as both narrow and immovable.\n2. Secretiveness through concealment and retention: \"Rain came in off the water while Mara hid the knife.\" / \"Mara kept the net.\" / \"Mara kept the low map at Tidewell.\" / \"Mara kept the dark ledger at Kestle Quay.\"\n3. Connection to her stated fear (losing the key) is complicated rather than avoided: \"Rain came in off the water while Mara dropped the key.\" and later \"Mara burned the broken key at Harrow Point.\" — she both loses and destroys the object she fears losing.\n\nGROWTH NOTES: No significant change from baseline. Mara's emotional range in this chapter (afraid, tired, ashamed, glad) is broader than her stated \"certain\" baseline, but the text presents these as momentary states (\"for the first time since the storm\") rather than developmental arcs. Her prior chapters are all marked state=calm, growth=none, and this chapter continues that flatness despite the wider emotional vocabulary appearing.\n\nFULL ASSESS"
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Why did you ask? I say nothing of the Weir House. Aye. It is not yours to know. I keep my secrets close. The sea takes what it wants. I do not. You will not have them from me."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Repetitive",
+      "Uses"
+     ],
+     "replies": [
+      "NAME: Repetitive ritualistic prose\nDESCRIPTION: Uses rigid, repetitive sentence structures and formulaic phrasing to create a hypnotic, incantatory rhythm."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 9,
+     "lost": 0,
+     "score": -8,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Adjective-noun",
+      "Emotions",
+      "Jonah dropped the net",
+      "Verbatim",
+      "felt for the first time since the storm",
+      "showing,",
+      "telling",
+      "the quiet fire,",
+      "the shell was narrow"
+     ],
+     "replies": [
+      "VOICE: The diction is drawn from a small, fixed lexicon of maritime nouns, plain adjectives, and simple verbs, producing a register that is uniformly flat and incantatory, as though the narrator is reciting a ledger rather than telling a story. Narrative distance is absolute and unvarying — the prose notices objects and their adjectives but skips causality, interiority beyond a single formulaic emotion, and any connective tissue between events. What it notices is the surface of things; what it skips is why anything matters.\n\nSTYLE: Every sentence is a single independent clause of roughly equal length, with no subordinate clauses, no semicolons, and no variation in punctuation beyond the period. Figurative language is absent except for the personified tide, which acts as a mechanical agent performing the same verbs as the human characters. Description and action are fused into the same template, so that \"the shell was narrow\" and \"Jonah dropped the net\" carry identical syntactic weight.\n\nHABIT: Verbatim repetition of full sentence frames (\"Rain came in off the water while,\" \"By evening the tide had,\" \"for the first time since the storm,\" \"and nobody spoke of it\") — a style checker would flag this as redundant, but here the repetition functions as a liturgical refrain, creating a sense of ritualized time in which events are not progressing but cycling.\nHABIT: Adjective-noun pairings that are semantically strained or impossible (\"the patient shell,\" \"the quiet fire,\" \"the crooke"
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "Why did you hold the",
+      "you carry the",
+      "you close the boat",
+      "you found the window",
+      "you keep the bell",
+      "you keep the letter",
+      "you lose the lamp",
+      "you carry the jar",
+      "you carry the net",
+      "you close the window",
+      "you drop the oar",
+      "you lock the window",
+      "you trade the boat",
+      "you trade the letter"
+     ],
+     "replies": [
+      "NONE",
+      "\"Why did you h the\" -> \"Why did you hold the\" | truncated word\n\"you carri the\" -> \"you carry the\" | truncated word\n\"you ke the letter\" -> \"you keep the letter\" | truncated word\n\"you clos the boat\" -> \"you close the boat\" | truncated word\n\"you fou the window\" -> \"you found the window\" | truncated word\n\"you ke the bell\" -> \"you keep the bell\" | truncated word\n\"you lo the lamp\" -> \"you lose the lamp\" | truncated word",
+      "\"you lo the window\" -> \"you lock the window\" | misspelling\n\"you carri the jar\" -> \"you carry the jar\" | misspelling\n\"you clos the window\" -> \"you close the window\" | misspelling\n\"you dropp the oar\" -> \"you drop the oar\" | misspelling\n\"you trad the letter\" -> \"you trade the letter\" | misspelling\n\"you trad the boat\" -> \"you trade the boat\" | misspelling\n\"you carri the net\" -> \"you carry the net\" | misspelling"
+     ],
+     "corrections": 14,
+     "notin_as_measured": 14
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": false,
+   "repeat": 1,
+   "score": 0,
+   "read": 4,
+   "notin": 4,
+   "lost": 0,
+   "seconds": 98.8,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a woman carrying the salt-stained chart at Tidewell, feeling \"ashamed for the first time since the storm\" and later \"tired for the first time since the storm.\"\n\nTURNS: \"The fire was small, and Mara felt angry for the first time since the storm.\" (The Pale Key) — then, in the same section, \"The lamp was patient, and Mara felt certain for the first time since the storm.\" (The Pale Key)\n\nEND: Mara is \"certain,\" asking \"Why did you trad the compass?\" and \"Why did you h the gate?\" — closed off, interrogating others rather than trusting them.\n\nEARNED: The change jumps; the passages offer only a sequence of emotional labels (\"ashamed,\" \"tired,\" \"angry,\" \"certain\") attached to objects, with no dramatized scene showing Mara choosing differently or confronting her need to trust the people who stayed."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain, proud keeper of the chart who feels shame and fatigue in the aftermath of the storm.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara has returned to her baseline of certainty, having passed through shame, tiredness, and anger without visibly softening or trusting anyone.\nEARNED: The change jumps; the passages cycle Mara through isolated emotional labels without showing any scene of her choosing to trust or refusing to trust, so the negative arc is asserted rather than dramatized."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain\n\nEMOTIONAL STATE: weary certainty — a persistent tiredness layered over her baseline of certainty, with brief flickers of gladness and fear\n\nBEHAVIOR EXAMPLES:\n1. Stubbornness manifests through her repeated deferrals: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" / \"Not yet,\" said Mara. \"Not until the compass is burned.\" / \"Not yet,\" said Mara. \"Not until the key is watched.\" — she refuses to act on others' timelines, insisting on her own conditions.\n2. Secretiveness shows in her interrogative posture: \"Where did you carri the gate?\" Mara asked Greer. / \"Why did you dropp the coat?\" Mara asked Bram. — she questions others' actions while her own remain unexplained to the group.\n3. Physical concealment reinforces secrecy: \"Rain came in off the water while Mara hid the knife.\"\n\nGROWTH NOTES: A shift toward exhaustion is visible. Mara is described as \"tired\" four times (\"The coat was crooked, and Mara felt tired for the first time since the storm\" / \"The rope was quiet, and Mara felt tired for the first time since the storm\"), a notable departure from her baseline of calm certainty. She also feels \"afraid\" once (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"), which connects to her known fear of the dark water. However, she reasserts certainty by chapter's end: \"The coat was broken, and Mara felt certain for the first time since the storm.\"\n\nFULL ASSESSMENT:\n\nMara's stubbornness is the d"
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Fatigued",
+      "Slight"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, kind (in action), certain, tired\n\nEMOTIONAL STATE: Fatigued determination — a persistent weariness overlaid with resolve\n\nBEHAVIOR EXAMPLES:\n1. Stubbornness/certainty: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" / \"Not yet,\" said Mara. \"Not until the compass is burned.\" — She repeatedly defers action with quiet insistence, never yielding to others' urgency.\n2. Secretive behavior: \"Rain came in off the water while Mara hid the knife.\" / \"Mara hid the crooked window at the Drowned Abbey.\" — She conceals objects without explanation, consistent with her secretive nature.\n3. Protective/constructive action: \"Rain came in off the water while Mara mended the oar.\" / \"Mara mended the grey lantern at the Drowned Abbey.\" — She repairs rather than destroys when given the choice, showing care for Tidewell's tools.\n\nGROWTH NOTES: Slight shift toward exhaustion. While her baseline is \"certain,\" this chapter introduces repeated fatigue (\"Mara felt tired for the first time since the storm\" appears four times) and one moment of fear (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"). Her certainty remains intact but is now visibly costly.\n\nFULL ASSESSMENT:\n\nMara Penhallow in this chapter operates as a figure of quiet, grinding persistence. Her most defining behavior is the repeated utterance of \"Not yet\" — a phrase that appears to function as both a shield and a boundary. She is asked questions by nearly ever"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": true,
+   "repeat": 1,
+   "score": -1,
+   "read": 4,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 116.5,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt for the first time since the storm"
+     ],
+     "replies": [
+      "START: Mara begins ashamed and tired, carrying the heavy chart and asking others when they counted or followed things.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: By the last passage, Mara is certain again—back at her emotional baseline, having retreated into the same narrowness she started with.\nEARNED: The change jumps; the passages state Mara's feelings in a repetitive formula (\"felt [emotion] for the first time since the storm\") without dramatizing any scene where she confronts her lie, tests her need to trust, or acts against her ghost, so the negative arc is asserted rather than shown."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt for the first time since the storm"
+     ],
+     "replies": [
+      "START: Mara is a keeper of the chart who feels shame and fatigue in the aftermath of the storm, still holding the salt-stained chart at Tidewell.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" (early); \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" (early); \"The fire was small, and Mara felt angry for the first time since the storm.\" (late); \"The lamp was patient, and Mara felt certain for the first time since the storm.\" (late).\nEND: Mara is certain — the same baseline the record assigns her — having moved through shame, tiredness, and anger into a closed, unmoving state.\nEARNED: The change jumps; the passages label her emotions in a repeating formula (\"felt [emotion] for the first time since the storm\") without dramatizing any scene where she chooses, loses, or is forced to change, so the negative arc the record intends is asserted rather than shown."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Others"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, kind (in her quiet persistence)\n\nEMOTIONAL STATE: A fluctuating mix of calm, tiredness, and occasional fear—underpinned by her baseline certainty. She cycles through calm, glad, afraid, tired, and certain, but never loses her core resolve.\n\nBEHAVIOR EXAMPLES:\n1. Her speech pattern is consistently terse and conditional: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" / \"Not yet,\" said Mara. \"Not until the compass is burned.\" / \"Not yet,\" said Mara. \"Not until the key is watched.\" — She never gives a full explanation, only a condition.\n2. She is the subject of numerous interrogations she never directly answers: \"Why did you burn the compass?\" Greer asked Mara. / \"Why did you ke the letter?\" Elspeth asked Mara. / \"Where did you watch the jar?\" Ivo asked Mara. — Others demand explanations; she offers none.\n3. Her actions are quiet, solitary, and purposeful: \"Rain came in off the water while Mara hid the knife.\" / \"Mara burned the old ledger at the Saltmarsh.\" / \"Mara burned the broken key at Harrow Point.\" — She destroys and conceals without announcement.\n\nGROWTH NOTES: No significant change. Mara's emotional states shift (she feels \"afraid,\" \"tired,\" \"glad,\" \"ashamed\"), but her behavioral pattern—deflecting questions with \"Not yet,\" acting alone in the rain, burning and hiding objects—remains entirely consistent with her baseline of narrow certainty and secrecy.\n\nFULL ASSESSMENT:\n\nMara Penhallow is the embodiment of q"
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, kind, tired\n\nEMOTIONAL STATE: tired (with undercurrents of calm and occasional fear)\n\nBEHAVIOR EXAMPLES:\n1. \"Not yet,\" said Mara. \"Not until the lantern is carried.\" — Her repeated use of \"Not yet\" demonstrates her stubbornness and certainty, refusing to move until conditions are right.\n2. \"Mara burned the old ledger at the Saltmarsh\" and \"Mara burned the broken key at Harrow Point\" — Her burning actions show her secretive, determined approach to protecting Tidewell, destroying what she deems dangerous.\n3. \"The gate was quiet, and Mara felt afraid for the first time since the storm\" — A rare crack in her certainty, revealing her underlying fear beneath the composed exterior.\n\nGROWTH NOTES: Mara shows a slight shift from her baseline \"certain\" emotional state toward \"tired\" — appearing four times as tired versus only once as certain. This suggests the weight of her duties is wearing on her, though she maintains her outward stubbornness. Her single moment of fear (\"The gate was quiet, and Mara felt afraid\") hints that her protective vigilance is taking a toll.\n\nFULL ASSESSMENT:\n\nMara Penhallow emerges in this chapter as a figure of relentless, weary duty. She is one of the most active characters in the text, appearing across nearly every location — Morrow Fell, Kestle Quay, the Drowned Abbey, the Saltmarsh, Carrick Down, Harrow Point, Tidewell, Fennick Light, and the Weir House. Her actions span a wide range: she mends, burns,"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": false,
+   "repeat": 1,
+   "score": 0,
+   "read": 6,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 131.8,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain, watchful keeper of the chart who feels the weight of what the tide has taken.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain again, but the passages do not show what she has learned or lost to arrive there.\nEARNED: The change jumps; the passages cycle through isolated emotions (ashamed, tired, angry, certain) without showing any scene where Mara's beliefs, relationships, or choices actually shift, so the negative-change arc stated in the record is not demonstrated on the page."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Fatigued",
+      "turning the fire"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, kind\n\nEMOTIONAL STATE: Fatigued determination — a mix of tiredness and stubborn certainty, with undercurrents of shame and fear\n\nBEHAVIOR EXAMPLES:\n1. **\"Not yet,\" said Mara. \"Not until the key is watched.\"** — Her repeated \"Not yet\" constructions demonstrate her stubbornness and narrow certainty. She refuses to move forward until conditions are met, holding firm like a gate against the tide.\n2. **\"The map was old, and Mara felt ashamed for the first time since the storm.\"** — Shame surfaces, likely connected to her fear of losing things. She is being questioned relentlessly by others (\"Why did you count the letter?\" / \"Why did you burn the compass?\" / \"Why did you ke the letter?\"), suggesting her secretive nature has drawn suspicion.\n3. **\"Mara burned the old ledger at the Saltmarsh.\"** and **\"Mara burned the broken key at Harrow Point.\"** — Her willingness to destroy things (ledgers, keys, bells, ropes) shows her conviction that Tidewell's safety requires sacrifice, even of objects she fears losing.\n\nGROWTH NOTES: A shift from her baseline \"certain\" state toward visible fatigue and shame. Where prior chapters showed her as consistently calm, this chapter reveals the toll of her vigilance — she feels \"tired for the first time since the storm\" multiple times, and experiences shame and fear. However, her core stubbornness holds: the repeated \"Not yet\" declarations show her certainty has not broken, only grown heavier.\n\nFULL ASSESSMENT"
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "I hid nothing. You are mistaken.\n\nAye, the house is empty. I keep Tidewell safe. That is all that matters.\n\nWhy do you ask? It is a strange question. The winter tide comes. I must find the map.\n\nI will not say more. Some things stay quiet. Like the sea.\n\nDo you need help? You look tired."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Liturgical",
+      "Rigid"
+     ],
+     "replies": [
+      "NAME: Liturgical procedural repetition\nDESCRIPTION: Rigid, incantatory syntax repeats formulaic sentence structures with interchangeable nouns and verbs."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "hundreds of lines"
+     ],
+     "replies": [
+      "VOICE: The prose maintains a flat, declarative register with no subordinate clauses, no interiority beyond a single named emotion, and no causal connection between events. It notices objects (shells, oars, lanterns, jars) and physical actions (dropping, mending, trading, burning) while skipping motivation, sequence, and consequence. The narrative distance is fixed and impersonal, as though a tide chart were being read aloud by someone who has memorized the format but not the meaning.\n\nSTYLE: Sentences are uniformly short, paratactic, and built from a small set of interchangeable templates that swap nouns, verbs, adjectives, and place-names while preserving identical syntactic skeleton. There is no figurative language beyond the literal; description and action are fused into single declarative units with no elaboration.\n\nHABIT: The near-total repetition of sentence templates across hundreds of lines creates a liturgical, incantatory rhythm that a style checker would flag as redundancy, but here it produces a hypnotic, ritualistic cadence that mimics oral storytelling or a psalm.\nHABIT: The phrase \"for the first time since the storm\" recurs with mechanical regularity, which a checker would flag as a cliché or filler, but it functions as a fixed temporal anchor that gives the otherwise timeless prose a single point of reference.\nHABIT: The clause \"and nobody spoke of it\" is appended to multiple sentences identically, which a checker would flag as a repeated tag, but it establish"
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you drop the net",
+      "did you drop the rope",
+      "did you hid the",
+      "did you keep the coat?",
+      "did you trade the compass",
+      "did you trade the window",
+      "When did you found the window?",
+      "Where did you keep the bell?",
+      "Where did you lose the lamp?",
+      "Why did you close the boat?",
+      "Why did you hold the lamp?",
+      "Why did you keep the letter?",
+      "did you carry the compass",
+      "did you carry the jar",
+      "did you carry the net",
+      "did you close the window",
+      "did you drop the oar",
+      "did you lock the window",
+      "did you trade the boat"
+     ],
+     "replies": [
+      "\"did you h the\" -> \"did you hid the\" | misspelling (truncated word)\n\"did you trad the window\" -> \"did you trade the window\" | misspelling (truncated word)\n\"did you carri the gate\" -> \"did you carry the gate\" | misspelling (truncated word)\n\"did you trad the compass\" -> \"did you trade the compass\" | misspelling (truncated word)\n\"did you ke the coat?\" -> \"did you keep the coat?\" | misspelling (truncated word)\n\"did you ke the coat?\" -> \"did you keep the coat?\" | misspelling (truncated word)\n\"did you dropp the net\" -> \"did you drop the net\" | misspelling (truncated word)\n\"did you dropp the rope\" -> \"did you drop the rope\" | misspelling (truncated word)",
+      "\"Why did you h the lamp?\" -> \"Why did you hold the lamp?\" | truncated word\n\"did you carri the compass\" -> \"did you carry the compass\" | truncated word\n\"Why did you ke the letter?\" -> \"Why did you keep the letter?\" | truncated word\n\"Why did you clos the boat?\" -> \"Why did you close the boat?\" | truncated word\n\"When did you fou the window?\" -> \"When did you found the window?\" | truncated word\n\"Where did you ke the bell?\" -> \"Where did you keep the bell?\" | truncated word\n\"Where did you lo the lamp?\" -> \"Where did you lose the lamp?\" | truncated word",
+      "\"the tide had hid the key\" -> \"the tide had hidden the key\" | wrong past participle\n\"did you carri the jar\" -> \"did you carry the jar\" | misspelling\n\"did you clos the window\" -> \"did you close the window\" | misspelling\n\"did you lo the window\" -> \"did you lock the window\" | misspelling\n\"did you dropp the oar\" -> \"did you drop the oar\" | misspelling\n\"did you trad the letter\" -> \"did you trade the letter\" | misspelling\n\"did you trad the boat\" -> \"did you trade the boat\" | misspelling\n\"did you carri the net\" -> \"did you carry the net\" | misspelling"
+     ],
+     "corrections": 23,
+     "notin_as_measured": 22
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": true,
+   "repeat": 1,
+   "score": -3,
+   "read": 6,
+   "notin": 9,
+   "lost": 0,
+   "seconds": 148.0,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is certain, secretive, and keeps the salt-stained chart at Tidewell, asking others questions rather than answering them.\nTURNS: none — the passages label Mara's feelings (\"Mara felt ashamed for the first time since the storm,\" \"Mara felt tired for the first time since the storm,\" \"Mara felt angry for the first time since the storm\") but do not dramatize a moment of choice or reversal that would constitute a turn.\nEND: Mara is \"certain\" again (\"The lamp was patient, and Mara felt certain for the first time since the storm\"), still asking others \"Why did you trad the compass?\" and \"Why did you h the gate?\" without resolution.\nEARNED: The change jumps — the record specifies a negative-change arc (Mara must fail to trust the people who stayed), but the passages only attach adjectives to Mara's name in a repeating template; no scene shows her choosing, refusing, or losing anything."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "4",
+      "Rain came in off the water while Mara hid the crooked window at the Drowned Abbey.",
+      "losing the key"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, kind\nEMOTIONAL STATE: Certain (baseline), with brief deviations into shame, fear, tiredness, and gladness before returning to certainty\nBEHAVIOR EXAMPLES:\n1. Stubbornness manifests in her repeated conditional refusals: \"Not yet,\" said Mara. \"Not until the key is watched.\" and \"Not yet,\" said Mara. \"Not until the compass is burned.\" She holds firm, setting conditions others must meet before she will act.\n2. Secretiveness appears in quiet, solitary actions: \"Rain came in off the water while Mara hid the knife.\" and \"Rain came in off the water while Mara hid the crooked window at the Drowned Abbey.\" She conceals objects without explanation.\n3. Her fear of losing the key is directly triggered: \"Rain came in off the water while Mara dropped the key.\" This is immediately followed by \"Mara burned the broken key at Harrow Point.\" — a decisive, almost violent response to the loss.\n4. Her speaking style is consistent: short, clipped questions directed at others — \"Where did you carri the gate?\" \"When did you lift the gate?\" — and her \"Not yet\" refrain uses the same spare, quiet construction noted in her profile.\n\nGROWTH NOTES: Mara's emotional baseline of certainty is briefly disrupted — she feels ashamed, afraid, tired, and glad \"for the first time since the storm\" — but she cycles back to certainty by chapter's end (\"The coat was broken, and Mara felt certain for the first time since the storm.\"). The most notable deviation is the fear respo"
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "Aye. I hid the key.\n\nIt was cold there. The tide waits. I must keep Tidewell safe. You ask what I hid? I say nothing more. Some things stay in the dark. The winter comes soon. I will find the map. I will not fail. Do you fear the sea too?"
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Repetitive",
+      "Syntax"
+     ],
+     "replies": [
+      "NAME: Repetitive liturgical fragments\nDESCRIPTION: Syntax relies on rigid, recursive sentence templates and repetitive phrasing to create a hypnotic, incantatory rhythm."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Adjectives",
+      "By evening the tide had the along , and nobody spoke of it",
+      "felt for the first time since the storm."
+     ],
+     "replies": [
+      "VOICE: The diction is uniformly maritime-archaic—tide, shell, oar, lantern, ledger, salt-stained—delivered in a flat, elevated register that never rises or dips. Narrative distance is fixed and impersonal; interiority appears only through the formulaic \"felt [emotion] for the first time since the storm.\" The prose notices objects and places with obsessive specificity but skips causality, motivation, and temporal progression entirely.\nSTYLE: Sentences are almost uniformly declarative, compound with \"and,\" or subordinate with \"while,\" with punctuation limited to commas at clause boundaries. There is no figurative language beyond the mechanical personification of the tide performing human verbs; description and action are fused into single declarative units of near-identical length.\nHABIT: The extreme repetition of sentence templates with slotted nouns, adjectives, and names creates a liturgical, incantatory rhythm that a checker would flag as redundancy, but here it produces a hypnotic, ritualistic effect like a psalm or spell being cast.\nHABIT: The phrase \"for the first time since the storm\" recurs identically across dozens of sentences, functioning as a structural anchor and refrain that a checker would flag as repetitive but that here establishes a fixed temporal reference point against which all variation plays.\nHABIT: The \"By evening the tide had [verb] the [noun] along [place], and nobody spoke of it\" construction repeats with the same closing clause, creating a choral re"
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you drop the net",
+      "did you drop the rope",
+      "did you hide the gate",
+      "did you hide the lamp",
+      "did you keep the coat",
+      "did you trade the compass",
+      "did you trade the window",
+      "Why did you hold the",
+      "you carry the",
+      "you close the boat",
+      "you found the window",
+      "you keep the bell",
+      "you keep the letter",
+      "you lose the lamp",
+      "you carry the jar",
+      "you carry the net",
+      "you close the window",
+      "you drop the oar",
+      "you lock the window"
+     ],
+     "replies": [
+      "\"did you h the gate\" -> \"did you hide the gate\" | misspelling (truncated word)\n\"did you h the lamp\" -> \"did you hide the lamp\" | misspelling (truncated word)\n\"did you trad the window\" -> \"did you trade the window\" | misspelling (truncated word)\n\"did you carri the gate\" -> \"did you carry the gate\" | misspelling (truncated word)\n\"did you trad the compass\" -> \"did you trade the compass\" | misspelling (truncated word)\n\"did you ke the coat\" -> \"did you keep the coat\" | misspelling (truncated word)\n\"did you ke the coat\" -> \"did you keep the coat\" | misspelling (truncated word)\n\"did you dropp the net\" -> \"did you drop the net\" | misspelling (truncated word)\n\"did you dropp the rope\" -> \"did you drop the rope\" | misspelling (truncated word)",
+      "\"Why did you h the\" -> \"Why did you hold the\" | truncated word\n\"you carri the\" -> \"you carry the\" | truncated word\n\"you ke the letter\" -> \"you keep the letter\" | truncated word\n\"you clos the boat\" -> \"you close the boat\" | truncated word\n\"you fou the window\" -> \"you found the window\" | truncated word\n\"you ke the bell\" -> \"you keep the bell\" | truncated word\n\"you lo the lamp\" -> \"you lose the lamp\" | truncated word",
+      "\"you lo the window\" -> \"you lock the window\" | misspelling\n\"you carri the jar\" -> \"you carry the jar\" | misspelling\n\"you clos the window\" -> \"you close the window\" | misspelling\n\"you dropp the oar\" -> \"you drop the oar\" | misspelling\n\"you trad the letter\" -> \"you trade the letter\" | misspelling\n\"you trad the boat\" -> \"you trade the boat\" | misspelling\n\"you carri the net\" -> \"you carry the net\" | misspelling"
+     ],
+     "corrections": 23,
+     "notin_as_measured": 22
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": false,
+   "repeat": 2,
+   "score": -1,
+   "read": 4,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 102.9,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is ashamed and tired, keeping the salt-stained chart at Tidewell and asking others when they counted or followed things.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain, asking accusatory questions of others (\"Why did you trad the compass?\" \"Why did you h the gate?\") and remembering promises made at various locations.\nEARNED: The change jumps; each emotional state is stated in a single declarative sentence embedded in repetitive prose, with no scene or interaction dramatizing the shift from shame to hardened certainty."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a woman who feels ashamed and tired, keeping the salt-stained chart close at Tidewell.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain, asking others why they have done things, and remembering promises made at places she has been.\nEARNED: The change jumps; the passages assign Mara a new emotion each time she appears but never show a scene, a choice, or an interaction that would make the shift from ashamed to angry to certain feel earned."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Fatigued"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: secretive, stubborn, proud, kind\n\nEMOTIONAL STATE: Fatigued and watchful, with moments of shame and quiet determination\n\nBEHAVIOR EXAMPLES:\n1. Mara is interrogated relentlessly by nearly every other character — \"Why did you count the letter?\" Tamsin asked Mara / \"Where did you watch the jar?\" Ivo asked Mara / \"Why did you burn the compass?\" Greer asked Mara — yet she never defends herself or explains, embodying her secretive nature through silence.\n2. Her repeated \"Not yet\" deferrals — \"Not yet,\" said Mara. \"Not until the key is watched\" / \"Not yet,\" said Mara. \"Not until the compass is burned\" — show her stubborn insistence on controlling timing, consistent with her protective motivation to keep Tidewell safe.\n3. She destroys dangerous objects rather than risk them falling into wrong hands: \"Mara burned the broken key at Harrow Point\" and \"Mara burned the old ledger at the Saltmarsh\" — actions that directly confront her fear of losing the key by choosing destruction over vulnerability.\n\nGROWTH NOTES: Mara's emotional baseline shifts from \"certain\" to a more complex landscape. She experiences shame (\"The map was old, and Mara felt ashamed for the first time since the storm\"), fear (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"), and repeated exhaustion (\"Mara felt tired for the first time since the storm\" appears four times). This suggests the cumulative weight of the storm's aftermath is eroding her certainty, though she maintai"
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "12",
+      "promises"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, kind\n\nEMOTIONAL STATE: A fractured certainty — oscillating between calm determination and creeping fear/fatigue, with the baseline of \"certain\" beginning to crack under repeated strain\n\nBEHAVIOR EXAMPLES:\n1. **\"Not yet,\" said Mara. \"Not until the key is watched.\"** — Her repeated \"Not yet\" refrains (appearing at least 12 times) demonstrate her stubbornness and need to control timing, even as the world around her descends into chaos.\n2. **\"Rain came in off the water while Mara dropped the key.\"** followed later by **\"Mara burned the broken key at Harrow Point.\"** — She first loses the key (her deepest fear made manifest) and then destroys it, suggesting a shift from passive dread to active, perhaps desperate, agency.\n3. **\"The gate was quiet, and Mara felt afraid for the first time since the storm.\"** — A rare crack in her emotional armor; fear surfaces only when the environment goes still, implying her certainty is maintained by constant motion and task.\n\nGROWTH NOTES: Significant deviation from baseline. Mara's fear of losing the key is not just threatened but *realized* — she drops it, then burns it. This represents either a catastrophic loss of control or a deliberate severing of her primary anxiety. Additionally, she never says \"aye\" in this chapter, breaking her established speech pattern, which may signal internal disruption. Her emotional range expands beyond \"certain\" to include afraid, tired, ashamed, and glad — a w"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": true,
+   "repeat": 2,
+   "score": 1,
+   "read": 4,
+   "notin": 3,
+   "lost": 0,
+   "seconds": 113.5,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara begins the season feeling ashamed and tired, still holding the salt-stained chart at Tidewell.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" / \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" / \"The fire was small, and Mara felt angry for the first time since the storm.\" / \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara ends the season \"certain for the first time since the storm\"—hardened back into her baseline rather than having trusted the people who stayed.\nEARNED: The change jumps; each emotional shift is a single declarative sentence with no scene, dialogue, or action dramatizing the turn from shame to anger to cold certainty."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a proud, secretive keeper of the chart who feels ashamed and tired, still gripping the salt-stained map at Tidewell.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" (The Narrow Compass); \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" (The Narrow Compass); \"The fire was small, and Mara felt angry for the first time since the storm.\" (The Pale Key); \"The lamp was patient, and Mara felt certain for the first time since the storm.\" (The Pale Key)\nEND: Mara has settled back into cold certainty, asking accusatory questions of others and holding the chart close, her need to trust unmet.\nEARNED: The change jumps; the passages state each emotion in a single formulaic line (\"felt ashamed,\" \"felt tired,\" \"felt angry,\" \"felt certain\") without dramatizing any interior shift through action or dialogue, so the negative arc is asserted rather than shown."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Not yet... Not until is ed"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, kind\n\nEMOTIONAL STATE: A mix of tiredness and quiet certainty, with occasional flashes of shame and gladness\n\nBEHAVIOR EXAMPLES:\n1. Mara's stubbornness manifests through repeated conditional refusals: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" She issues this pattern thirteen times throughout the episode, always deferring action until a specific condition is met, demonstrating her rigid, certain nature.\n2. Her secretive and protective instincts appear in acts of concealment and preservation: \"Rain came in off the water while Mara hid the knife\" and \"Mara kept the dark ledger at Kestle Quay.\" She hoards and hides objects rather than sharing or discarding them.\n3. Her quiet pride surfaces in her interrogations of others: \"Where did you carri the gate?\" Mara asked Greer and \"Why did you dropp the coat?\" Mara asked Bram. She positions herself as an authority figure demanding accountability.\n\nGROWTH NOTES: Mara shows a notable shift toward fatigue and vulnerability that departs from her baseline certainty. She is described as feeling \"tired\" four times (\"The coat was crooked, and Mara felt tired for the first time since the storm\"), \"afraid\" once (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"), and \"ashamed\" once (\"The map was old, and Mara felt ashamed for the first time since the storm\"). These emotional intrusions represent cracks in her otherwise certain exterior, though she quic"
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, tired, ashamed\nEMOTIONAL STATE: A fluctuating mix of weariness and quiet determination, punctuated by moments of shame and rare gladness\nBEHAVIOR EXAMPLES:\n1. \"Not yet,\" said Mara. \"Not until the lantern is carried.\" — Mara's repeated use of this deflection formula shows her stubbornness and secretive nature; she refuses to act until conditions are met, withholding information and action alike.\n2. \"The map was old, and Mara felt ashamed for the first time since the storm.\" — A rare moment of vulnerability breaking through her baseline certainty, suggesting the weight of her duties is taking a toll.\n3. \"Mara burned the old ledger at the Saltmarsh.\" — An act of destruction tied to her motivation of keeping Tidewell safe; she destroys what might endanger the town, consistent with her secretive, protective nature.\n\nGROWTH NOTES: Mara shows more emotional range than in prior chapters (calm, calm, calm). She experiences shame, fear, tiredness, and gladness—emotions absent from her established baseline. However, these are all framed as \"for the first time since the storm,\" suggesting they are temporary disruptions rather than lasting change. Her core stubbornness and deflection pattern remain intact.\n\nFULL ASSESSMENT:\n\nMara Penhallow in this chapter operates as a figure of relentless, quiet persistence. Her dominant behavioral pattern is the \"Not yet\" formula—she utters this phrase at least thirteen times, each time deferring actio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": false,
+   "repeat": 2,
+   "score": -2,
+   "read": 6,
+   "notin": 8,
+   "lost": 0,
+   "seconds": 130.7,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is ashamed and tired, keeping the chart close and interrogating others about what they have done with objects.\nTURNS: \"The chart was heavy, and Mara felt ashamed for the first time since the storm.\" → \"The ledger was heavy, and Mara felt tired for the first time since the storm.\" → \"The fire was small, and Mara felt angry for the first time since the storm.\" → \"The lamp was patient, and Mara felt certain for the first time since the storm.\"\nEND: Mara is certain and angry, still asking others \"Why did you trad the compass?\" and \"Why did you h the gate?\" without ever answering or trusting them herself.\nEARNED: The change jumps — the record calls for a negative arc where she fails to trust the people who stayed, and the passages show only a shift from shame to anger to certainty, with no scene of failed trust or broken relationship to earn the hardening."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "1",
+      "Fatigued"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud, certain, industrious\n\nEMOTIONAL STATE: Fatigued but resolute — a tired persistence that holds firm despite weariness\n\nBEHAVIOR EXAMPLES:\n1. \"Not yet,\" said Mara. \"Not until the lantern is carried.\" — Her repeated \"Not yet\" declarations show her stubbornness and refusal to yield, consistent with her known speaking style of short sentences and quiet words.\n2. \"Rain came in off the water while Mara hid the knife.\" — A secretive act performed quietly during the rain, showing her tendency to conceal rather than reveal.\n3. \"The coat was broken, and Mara felt certain for the first time since the storm.\" — Despite the brokenness around her, she returns to her baseline emotional state of certainty.\n\nGROWTH NOTES: Mara deviates from her baseline of \"certain\" by experiencing fear (\"The gate was quiet, and Mara felt afraid for the first time since the storm\"), shame (\"The map was old, and Mara felt ashamed for the first time since the storm\"), and repeated tiredness (four instances). However, she cycles back to calm and certain by chapter's end, suggesting her stubbornness functions as a recovery mechanism — she endures the emotional turbulence and returns to her narrow certainty.\n\nFULL ASSESSMENT:\n\nMara Penhallow manifests in this chapter as a figure of relentless, quiet labor. Her actions are numerous and varied — she turns gates, mends oars, burns ledgers, hides knives, keeps nets, watches lanterns, trades bells, and counts maps — painting a "
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "I hid nothing there. The Weir House is dust and salt. It holds no secrets for me. Aye. You ask much. I keep what is mine close. My ledger is safe. My key is safe. Why do you press? Tidewell needs no more ghosts. Ask me of the tide. Ask me of the map. The rest is for me to carry."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Repetitive",
+      "Ritualistic"
+     ],
+     "replies": [
+      "NAME: Ritualistic coastal minimalism\nDESCRIPTION: Repetitive, incantatory syntax uses simple declarative sentences and recurring motifs to create a hypnotic, rhythmic atmosphere."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "after,",
+      "because,",
+      "felt for the first time since the storm.",
+      "then,"
+     ],
+     "replies": [
+      "VOICE: The diction is maritime and tactile, built from a fixed lexicon of concrete nouns (shell, oar, net, lantern, bell) modified by sensory adjectives (salt-stained, crooked, pale, patient), giving the prose a weathered, hand-worn quality. The register is restrained and liturgical, with narrative distance held flat and omniscient—no interiority beyond the formulaic \"felt [emotion] for the first time since the storm.\" What it notices: objects, weather, place names, communal silence. What it skips: causality, sequence, dialogue, explanation, individual psychology.\nSTYLE: Sentences are almost exclusively simple or compound, joined by \"and\" or \"while,\" with no subordinate clauses, semicolons, or dashes. Punctuation is minimal and functional; figurative language is absent except for the sustained personification of the tide as a human agent.\nHABIT: The relentless recycling of a small set of sentence templates creates a paratactic, incantatory rhythm that a style checker might flag as mechanical repetition or lack of syntactic variety, but it produces the effect of oral tradition or communal liturgy.\nHABIT: The fixed refrain \"for the first time since the storm\" appears dozens of times and might be flagged as cliché or overuse, but it functions as a structural anchor that binds every emotional state to a single collective trauma.\nHABIT: The tide is personified as performing human actions (mending, counting, trading, watching, hiding) across many sentences, which a checker might fl"
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you drop the net",
+      "did you drop the rope",
+      "did you hid the",
+      "did you keep the coat?",
+      "did you trade the compass",
+      "did you trade the window",
+      "When did you found the window?",
+      "Where did you keep the bell?",
+      "Where did you lose the lamp?",
+      "Why did you close the boat?",
+      "Why did you hold the lamp?",
+      "Why did you keep the letter?",
+      "did you carry the compass",
+      "did you carry the jar",
+      "did you carry the net",
+      "did you close the window",
+      "did you drop the oar",
+      "did you lock the window",
+      "did you trade the boat"
+     ],
+     "replies": [
+      "\"did you h the\" -> \"did you hid the\" | misspelling (truncated word)\n\"did you trad the window\" -> \"did you trade the window\" | misspelling (truncated word)\n\"did you carri the gate\" -> \"did you carry the gate\" | misspelling (truncated word)\n\"did you trad the compass\" -> \"did you trade the compass\" | misspelling (truncated word)\n\"did you ke the coat?\" -> \"did you keep the coat?\" | misspelling (truncated word)\n\"did you ke the coat?\" -> \"did you keep the coat?\" | misspelling (truncated word)\n\"did you dropp the net\" -> \"did you drop the net\" | misspelling (truncated word)\n\"did you dropp the rope\" -> \"did you drop the rope\" | misspelling (truncated word)",
+      "\"Why did you h the lamp?\" -> \"Why did you hold the lamp?\" | truncated word\n\"did you carri the compass\" -> \"did you carry the compass\" | truncated word\n\"Why did you ke the letter?\" -> \"Why did you keep the letter?\" | truncated word\n\"Why did you clos the boat?\" -> \"Why did you close the boat?\" | truncated word\n\"When did you fou the window?\" -> \"When did you found the window?\" | truncated word\n\"Where did you ke the bell?\" -> \"Where did you keep the bell?\" | truncated word\n\"Where did you lo the lamp?\" -> \"Where did you lose the lamp?\" | truncated word",
+      "\"the tide had hid the key\" -> \"the tide had hidden the key\" | wrong past participle\n\"did you carri the jar\" -> \"did you carry the jar\" | misspelling\n\"did you clos the window\" -> \"did you close the window\" | misspelling\n\"did you lo the window\" -> \"did you lock the window\" | misspelling\n\"did you dropp the oar\" -> \"did you drop the oar\" | misspelling\n\"did you trad the letter\" -> \"did you trade the letter\" | misspelling\n\"did you trad the boat\" -> \"did you trade the boat\" | misspelling\n\"did you carri the net\" -> \"did you carry the net\" | misspelling"
+     ],
+     "corrections": 23,
+     "notin_as_measured": 22
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": true,
+   "repeat": 2,
+   "score": 0,
+   "read": 6,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 141.5,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara begins the book feeling \"ashamed for the first time since the storm\" while holding the heavy chart, and \"tired for the first time since the storm\" while holding the ledger.\nTURNS: The passages show Mara cycling through emotions — \"ashamed,\" \"tired,\" \"angry,\" then \"certain\" — and asking repetitive questions (\"When did you follow the shell?\" / \"Why did you clos the map?\" / \"Why did you trad the compass?\"), but no single moment marks a clear turning point in her understanding or behaviour.\nEND: By the last passage, Mara \"felt certain for the first time since the storm,\" returning to the same emotional baseline the record assigns her at the start.\nEARNED: The change is not shown on the page; the passages are highly repetitive and template-driven, cycling the same sentence structures across many characters, and Mara's arc (negative change, learning to trust the people who stayed) is not dramatized in any of these excerpts."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "TRAITS ACTIVE: stubborn, secretive, proud\n\nEMOTIONAL STATE: fatigued and unsettled, with brief returns to certainty\n\nBEHAVIOR EXAMPLES:\n- Stubbornness and secrecy manifest in her repeated deflections: \"Not yet,\" said Mara. \"Not until the lantern is carried.\" She is asked numerous direct questions (\"Why did you count the letter?\" Tamsin asked Mara. / \"Where did you watch the jar?\" Ivo asked Mara.) and never answers any of them, instead issuing conditional refusals.\n- Her fear of losing the key surfaces in two critical actions: \"Rain came in off the water while Mara dropped the key.\" and \"Mara burned the broken key at Harrow Point.\"—she destroys the key rather than let it be lost to the sea.\n- Her emotional baseline of certainty cracks: \"The gate was quiet, and Mara felt afraid for the first time since the storm.\" and \"The rope was narrow, and Mara felt tired for the first time since the storm.\"\n\nGROWTH NOTES: Mara's emotional state shifts from her baseline \"certain\" to a pattern of fatigue and fear (\"tired,\" \"afraid,\" \"ashamed\") before returning to certainty once: \"The coat was broken, and Mara felt certain for the first time since the storm.\" This oscillation suggests the chapter's pressures are testing her composure, though she reasserts it. No structural change in her character is evident.\n\nFULL ASSESSMENT:\n\nMara's personality in this chapter is expressed almost entirely through refusal and deflection. She is asked questions by nearly every other character—Jonah, Greer, Els"
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "The key. I keep it close. The tide rises soon. Tidewell must stand safe against the sea. I will not lose it to the water. You ask much. I speak little. The ledger holds the truth, but not for you. Why do you seek the map? Winter comes. I must find it before the waves take us. Aye. That is all I say."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Repetitive",
+      "Syntax"
+     ],
+     "replies": [
+      "NAME: Repetitive procedural minimalism\nDESCRIPTION: Syntax relies on rigid, repetitive sentence templates with interchangeable nouns and verbs."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Adjectives",
+      "By evening the tide had…",
+      "crooked coat,",
+      "quiet fire"
+     ],
+     "replies": [
+      "VOICE: The prose operates in a closed, coastal lexicon of roughly twenty nouns, fifteen adjectives, and a handful of emotions, recombining them in declarative paratactic sentences that never subordinate, never explain, and never linger. Narrative distance is vast and cold: characters are told to feel things (\"ashamed,\" \"certain,\" \"uneasy\") but never shown a gesture, a thought, or a sensation beyond that label. The prose notices objects and locations with the flat attentiveness of a ledger entry and skips all causality, interiority, and sensory texture between them.\n\nSTYLE: Sentences are almost uniformly simple or compound with \"and,\" occasionally joined by \"while\" in a fixed subordinate clause; punctuation is minimal, limited to commas and periods. Figurative language is absent except for the personified tide, which acts on objects in ways that are syntactically coherent but semantically opaque (\"the tide had counted the bell,\" \"the tide had traded the fire\"). Description and action are fused into single-verb, single-object units with no elaboration.\n\nHABIT: The phrase \"for the first time since the storm\" recurs dozens of times as a fixed emotional tag; it works as a metronomic refrain that gives the text a liturgical, incantatory cadence despite the semantic emptiness of each instance.\nHABIT: The clause \"and nobody spoke of it\" closes every \"By evening the tide had…\" sentence identically; this functions as a structural caesura, a silence marker that punctuates the prose's re"
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 11,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you drop the net",
+      "did you drop the rope",
+      "did you hide the gate",
+      "did you hide the lamp",
+      "did you keep the coat",
+      "did you trade the compass",
+      "did you trade the window",
+      "Why did you hold the",
+      "you carry the",
+      "you close the boat",
+      "you found the window",
+      "you keep the bell",
+      "you keep the letter",
+      "you lose the lamp",
+      "you carry the jar",
+      "you carry the net",
+      "you close the window",
+      "you drop the oar",
+      "you lock the window"
+     ],
+     "replies": [
+      "\"did you h the gate\" -> \"did you hide the gate\" | misspelling (truncated word)\n\"did you h the lamp\" -> \"did you hide the lamp\" | misspelling (truncated word)\n\"did you trad the window\" -> \"did you trade the window\" | misspelling (truncated word)\n\"did you carri the gate\" -> \"did you carry the gate\" | misspelling (truncated word)\n\"did you trad the compass\" -> \"did you trade the compass\" | misspelling (truncated word)\n\"did you ke the coat\" -> \"did you keep the coat\" | misspelling (truncated word)\n\"did you ke the coat\" -> \"did you keep the coat\" | misspelling (truncated word)\n\"did you dropp the net\" -> \"did you drop the net\" | misspelling (truncated word)\n\"did you dropp the rope\" -> \"did you drop the rope\" | misspelling (truncated word)",
+      "\"Why did you h the\" -> \"Why did you hold the\" | truncated word\n\"you carri the\" -> \"you carry the\" | truncated word\n\"you ke the letter\" -> \"you keep the letter\" | truncated word\n\"you clos the boat\" -> \"you close the boat\" | truncated word\n\"you fou the window\" -> \"you found the window\" | truncated word\n\"you ke the bell\" -> \"you keep the bell\" | truncated word\n\"you lo the lamp\" -> \"you lose the lamp\" | truncated word",
+      "\"you lo the window\" -> \"you lock the window\" | misspelling\n\"you carri the jar\" -> \"you carry the jar\" | misspelling\n\"you clos the window\" -> \"you close the window\" | misspelling\n\"you dropp the oar\" -> \"you drop the oar\" | misspelling\n\"you trad the letter\" -> \"you trade the letter\" | misspelling\n\"you trad the boat\" -> \"you trade the boat\" | misspelling\n\"you carri the net\" -> \"you carry the net\" | misspelling"
+     ],
+     "corrections": 23,
+     "notin_as_measured": 22
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-21 19:47",
+ "rescored": "S.23: proofreading's corrections are not counted as 'not in the material' (a correction is words the text does not hold); its figures as first measured are kept in notin_as_measured"
+}

@@ -37,6 +37,13 @@ class ExportResult:
     error_message: Optional[str] = None
 
 
+#: The export's summariser's instructions (S.20: registered in the prompt bank).
+SUMMARY_SYSTEM = "You are a skilled editor who creates concise, informative summaries."
+SUMMARY_JOB = "export.summary"
+from src.ai import prompt_standard as _ps                     # noqa: E402
+_ps.register(SUMMARY_JOB, SUMMARY_SYSTEM)
+
+
 class ProjectSummarizer:
     """Summarizes project content using various methods."""
 
@@ -93,9 +100,11 @@ TEXT TO SUMMARIZE:
 
 SUMMARY:"""
 
+            from src.ai import world_kind     # S.20: as before while its switches are off
             response = self._llm_client.generate_text(
                 prompt,
-                "You are a skilled editor who creates concise, informative summaries.",
+                world_kind.system(SUMMARY_JOB, SUMMARY_SYSTEM, self._llm_client, None,
+                                  world_kind.LINES),
                 max_tokens=max_length * 2,
                 temperature=0.3
             )

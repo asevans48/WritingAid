@@ -41,6 +41,7 @@ from PyQt6.QtGui import QAction, QColor, QFont, QKeySequence, QTextCharFormat, Q
 from PyQt6.QtWidgets import QApplication, QMenu
 
 from src.data import script_marks as sm
+from src.ui.layout_words import WRITERS_WORDS
 
 MENU = "🎬 Cue or speaker"
 KEYS = "Ctrl+Shift+K"
@@ -236,6 +237,7 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
 
     speakers = menu.addMenu(SPEAKER_MENU)
     speakers.setToolTipsVisible(True)
+    speakers.setProperty(WRITERS_WORDS, True)
     current = sm.speaker_of(project, cur.block().text())
     now = current.name.upper() if current is not None else ""
     for shown, label in sm.choices(project):
@@ -255,6 +257,7 @@ def fill(ce: Any, menu: QMenu, position: Optional[QPoint] = None) -> QMenu:
     cues = sm.cue_list(project, ce.editor.toPlainText())
     listed = menu.addMenu(f"Cue list ({len(cues)})")
     listed.setToolTipsVisible(True)
+    listed.setProperty(WRITERS_WORDS, True)
     if not cues:
         listed.addAction(_say(project, "No cues in this chapter yet")).setEnabled(False)
     for c in cues:

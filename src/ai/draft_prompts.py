@@ -133,19 +133,22 @@ def register() -> None:
 register()
 
 
-def system(job: str, tier: str, project=None, task: str = "interview") -> str:
+def system(job: str, tier: str, project=None, task: str = "interview", chapter=None,
+           where=None) -> str:
     """The job's prompt for the tier, with the house rules of ``task``
     (``interview``, ``ideas`` or ``outline``).
 
     X.12: the beat's form follows the kind (``prompt_mends.beat_system``);
     with ``format_last`` a prose job's format is said in its request, not
-    here; every word in the project's words (a Novel's unchanged)."""
+    here; every word in the project's words (a Novel's unchanged).
+    Z.3: ``chapter``, the part drafted, for its form's line. Z.5:
+    ``where`` the model is ("server", "local"; ``prompt_mends.BEAT_OFF``)."""
     from src.ai import house_rules, prompt_mends as pm
     text = prompt_bank.get(job, tier)
     if job in FORMATS and pm.on("format_last"):
         text = text.replace(FORMATS[job], "")
     if job == "draft.beat":
-        text = pm.beat_system(text, project)
+        text = pm.beat_system(text, project, chapter, tier, where)   # Z.3 form; Z.5 where
     if job in GENRE_JOBS and project is not None:      # A.51: no card, no change
         text = _with_genre(text, job, tier, project)
     return pm.say(project, house_rules.with_rules(text, task, tier, project))

@@ -289,7 +289,7 @@ def test_prompt_15_holds_no_dialogue_and_no_name_and_its_answers_parse(tmp_path,
     monkeypatch.setattr(wn, "samples", spy)
     res = wn.model_narration(llm, p, passage, ch, text=ch.content)
     sent = llm.calls[0]
-    assert sent["system"] == pn.NARRATION_SYSTEM and sent["temperature"] == 0.2
+    assert sent["system"].startswith(pn.NARRATION_SYSTEM) and sent["temperature"] == 0.2
     part = sent["prompt"].split("PASSAGES WITH THE NAMES REMOVED (numbered):")[1]
     assert '"' not in part.split("For each")[0]               # no dialogue
     assert "Mara" not in part and "Jonah" not in part and "Quell" not in part

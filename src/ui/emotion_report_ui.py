@@ -93,8 +93,8 @@ def _toggled(grader: Any, on: bool) -> None:
         else:
             # None unticks every box while it walks the list: take this one
             # out after that walk, never during it.
-            from PyQt6.QtCore import QTimer
-            QTimer.singleShot(0, lambda g=grader: _sync(g))
+            from src.ui.soon import soon
+            soon(lambda: _sync(grader), grader)
         er.remember_tick(getattr(grader, "project", None), on)
     except Exception as e:                     # never let it escape a Qt slot
         print(f"[emotion] tick not kept: {e}")

@@ -1,0 +1,1199 @@
+{
+ "part": "drafting",
+ "switch": "kind_drafting",
+ "size": "compact",
+ "case": [
+  16384,
+  2048,
+  "small"
+ ],
+ "plan": {
+  "kind_drafting": [
+   [
+    "draft: ideas for the chapter",
+    "podcast"
+   ],
+   [
+    "draft: ideas for the chapter",
+    "journalism"
+   ],
+   [
+    "draft: ideas for the story",
+    "podcast"
+   ],
+   [
+    "draft: ideas for the story",
+    "journalism"
+   ],
+   [
+    "draft: interview",
+    "podcast"
+   ],
+   [
+    "draft: interview",
+    "journalism"
+   ],
+   [
+    "draft: outline",
+    "podcast"
+   ],
+   [
+    "draft: outline",
+    "journalism"
+   ],
+   [
+    "plan from what was told",
+    "podcast"
+   ],
+   [
+    "plan from what was told",
+    "journalism"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_drafting": {
+   "before": [
+    -237,
+    -238
+   ],
+   "after": [
+    -162,
+    -222
+   ],
+   "noise": 1,
+   "read_before": [
+    10,
+    10
+   ],
+   "read_after": [
+    10,
+    10
+   ],
+   "runs": 10,
+   "lower_in": 0,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_drafting",
+   "after": false,
+   "repeat": 0,
+   "score": -237,
+   "read": 10,
+   "notin": 247,
+   "lost": 0,
+   "seconds": 269.2,
+   "tasks": [
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "As Jonah attempts to secure the key, Xavi Hocking arrives at Tidewell to trade for the shell, forcing Jonah to hide his progress.",
+      "Jonah is salt-stained and angry; Jonah wants to find the ledger before the winter tide."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"subtext\", \"text\": \"Jonah confronts Zillah about the ledger, but their conversation remains entirely focused on the salt-stains on the desk.\", \"rests_on\": \"The ledger was salt-stained, and Tamsin felt uneasy.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"complication\", \"text\": \"As Jonah attempts to secure the key, Xavi Hocking arrives at Tidewell to trade for the shell, forcing Jonah to hide his progress.\", \"rests_on\": \"Jonah is salt-stained and angry; Jonah wants to find the ledger before the winter tide.\", \"serves\": \"the payoff\", \"adds\": [\"Xavi Hocking\"]}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "The bright lantern casting long, distorted shadows across the rising tide at Morrow Fell.",
+      "The realization that the key being hid at the Lantern Stair was not an act of protection, but a catalyst for the coming storm."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"subtext\", \"text\": \"Jonah stares at the salt-stained ledger, thinking of the promise made at Morrow Fell, but only asks Tamsin if the tide is coming in.\", \"rests_on\": \"The ledger was salt-stained, and Tamsin felt uneasy for the first time since the storm.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"image\", \"text\": \"The bright lantern casting long, distorted shadows across the rising tide at Morrow Fell.\", \"rests_on\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"reversal\", \"text\": \"The realization that the key being hid at the Lantern Stair was not an act of protection, but a catalyst for the coming storm.\", \"rests_on\": \"Not until the key is hid.\", \"serves\": \"the payoff\", \"adds\": []}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A character discovers the lantern's glass is etched with microscopic, coded text visible only when lit.",
+      "An old oar is revealed to be hollowed out to hide a heavy, metallic object within its shaft.",
+      "The ledger is found to be incomplete, with several pages surgically removed from the binding."
+     ],
+     "replies": [
+      "```json\n{\n  \"ideas\": [\n    {\n      \"kind\": \"The lantern subplot\",\n      \"text\": \"A character discovers the lantern's glass is etched with microscopic, coded text visible only when lit.\",\n      \"rests_on\": \"The lantern subplot\",\n      \"serves\": \"a thread\",\n      \"adds\": [\"etched glass\"]\n    },\n    {\n      \"kind\": \"The ledger subplot\",\n      \"text\": \"The ledger is found to be incomplete, with several pages surgically removed from the binding.\",\n      \"rests_on\": \"The ledger subplot\",\n      \"serves\": \"the payoff\",\n      \"adds\": [\"missing pages\"]\n    },\n    {\n      \"kind\": \"The oar subplot\",\n      \"text\": \"An old oar is revealed to be hollowed out to hide a heavy, metallic object within its shaft.\",\n      \"rests_on\": \"The oar subplot\",\n      \"serves\": \"a thread\",\n      \"adds\": [\"a hollowed shaft\", \"a hidden object\"]\n    }\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "An entry in the ledger describes a transaction for an object that has not yet been discovered.",
+      "The weight of the oar reveals it is hollowed out to conceal a fragile map.",
+      "the ledger subplot",
+      "the oar subplot"
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"The lantern subplot\", \"text\": \"The writer discovers the lantern's wick is made of a material not found in this century.\", \"rests_on\": \"the lantern subplot\", \"serves\": \"a thread\", \"adds\": [\"a non-contemporary material\"]}, {\"kind\": \"The ledger subplot\", \"text\": \"An entry in the ledger describes a transaction for an object that has not yet been discovered.\", \"rests_on\": \"the ledger subplot\", \"serves\": \"the payoff\", \"adds\": [\"a prophetic transaction\"]}, {\"kind\": \"the oar subplot\", \"text\": \"The weight of the oar reveals it is hollowed out to conceal a fragile map.\", \"rests_on\": \"the oar subplot\", \"serves\": \"a thread\", \"adds\": [\"a hidden map\"]}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The scene at the quay.",
+      "The scene where Mara finds the ledger and Jonah lies about it.",
+      "The writer's reply.",
+      "To establish the structural shift for the episode's conclusion.",
+      "To pinpoint the exact narrative beat for the payoff."
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"At the end of this episode, how does the situation change for Jonah Trevail?\", \"why\": \"To establish the direction of the negative change arc for the protagonist.\", \"choices\": [{\"text\": \"Jonah's restlessness turns into a desperate need to find the ledger.\", \"rests_on\": \"Jonah's traits: restless; wants: To find the ledger before the winter tide.\"}, {\"text\": \"Jonah's pride is wounded by a secret revealed at Harrow Point.\", \"rests_on\": \"Jonah's traits: proud; the setting: Harrow Point.\"}, {\"text\": \"Jonah's need to trust the people who stayed is tested by a betrayal.\", \"rests_on\": \"Jonah's needs: To trust the people who stayed.\"}]}],\n \"answers\": {\"payoff_turns\": {\"status\": \"unsure\", \"answer\": \"\"}}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"At the end of this episode, how does the situation change for Jonah Trevail?\",\n   \"why\": \"To establish the structural shift for the episode's conclusion.\",\n   \"choices\": [\n    {\n     \"text\": \"Mara finds the ledger and Jonah lies about it.\",\n     \"rests_on\": \"The writer's reply.\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To pinpoint the exact narrative beat for the payoff.\",\n   \"choices\": [\n    {\n     \"text\": \"The scene where Mara finds the ledger and Jonah lies about it.\",\n     \"rests_on\": \"The writer's reply.\"\n    },\n    {\n     \"text\": \"The scene at the quay.\",\n     \"rests_on\": \"The writer's reply.\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  },\n  \"payoff_moment\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  }\n }\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The final scene at the quay.",
+      "The moment Jonah lies about the ledger.",
+      "To define the narrative arc and the shift in stakes.",
+      "To identify the specific emotional or narrative peak.",
+      "the writer's reply"
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"What is different at the end of this article from its start: for someone, between people, in what is known, or in what is at stake?\", \"why\": \"To establish the direction of the negative arc for Jonah Trevail.\", \"choices\": [{\"text\": \"The shift is in Jonah's internal state (e.g., moving from restless to certain).\", \"rests_on\": \"Jonah's arc is defined as negative change.\"}, {\"text\": \"The shift is in the stakes of the ledger (e.g., the threat of the winter tide becomes imminent).\", \"rests_on\": \"Jonchant's drive is to find the ledger before the winter tide.\"}, {\"text\": \"The shift is in the relationships between the characters (e.g., the tension between Jonah and the others).\", \"rests_on\": \"The tone is tense and Jonah's need is to trust the people who stayed.\"}]}],\n \"answers\": {}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"What is different at the end of this article from its start: for someone, between people, in what is known, or in what is at stake?\",\n   \"why\": \"To define the narrative arc and the shift in stakes.\",\n   \"choices\": [\n    {\n     \"text\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To identify the specific emotional or narrative peak.\",\n   \"choices\": [\n    {\n     \"text\": \"The moment Jonah lies about the ledger.\",\n     \"rests_on\": \"the writer's reply\"\n    },\n    {\n     \"text\": \"The final scene at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  },\n  \"payoff_moment\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  }\n }\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 33,
+     "lost": 0,
+     "score": -32,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Fennick Light / Drowned Abbey",
+      "Harrow Point / Morrow Fell",
+      "Jonah Trevail remembers the bright lantern and the promise.",
+      "Mara feels anger as the oar is counted.",
+      "Mara feels angry for the first time.",
+      "Mara sets the condition for the window.",
+      "Mara's anger and the small window.",
+      "Owen Rosewarne remembered the narrow window and the promise made at Fennick Light. \\",
+      "Owen feels glad despite the heavy chart.",
+      "Owen feels glad for the first time.",
+      "Owen remembers the wet letter at Kestle Quay.",
+      "Owen remembers the window at Fennick Light.",
+      "Owen watches the boat in the rain.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Tamsin Kitto feels uneasy for the first time.",
+      "Tamsin feels uneasy as Jonah holds the secret.",
+      "Tamsin hides the knife in the rain."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as Jonah holds the secret.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"Jonah Trevail remembers the bright lantern and the promise.\", \"end\": \"Tamsin Kitto feels uneasy for the first time.\", \"leaves\": \"Tamsin's unease and the salt-stained ledger.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point / Morrow Fell\", \"when\": \"Week 4\", \"outcome\": \"The tide carries the oar and Mara sets a condition.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"The tide has closed the coat at Harrow Point.\", \"end\": \"Mara sets the condition for the window.\", \"leaves\": \"The movement of the oar and Mara's words.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise m"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 63,
+     "lost": 0,
+     "score": -62,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "300",
+      "400",
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Evening",
+      "Fennick Light / Drowned Abbey",
+      "Harrow Point / Morrow Fell",
+      "Mara feels angry for the first time since the storm.",
+      "Mara sets a condition for the window.",
+      "Mara's sudden anger.",
+      "Owen Rosewarne remembered the narrow window at Fennick Light. \\",
+      "Owen feels glad for the first time since the storm.",
+      "Owen remembers the window at Fennick Light.",
+      "Owen watches the boat in the rain.",
+      "Owen's unexpected gladness.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Rainy evening",
+      "Tamsin feels uneasy for the first time since the storm.",
+      "Tamsin hides the knife in the rain."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy for the first time since the storm.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The article begins in Week 4.\", \"end\": \"Tamsin feels uneasy for the first time since the storm.\", \"leaves\": \"Tamsin's unease and the salt-stained ledger.\", \"words\": 300, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point / Morrow Fell\", \"when\": \"Evening\", \"outcome\": \"Mara sets a condition for the window.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"The tide has closed the coat at Harrow Point.\", \"end\": \"Mara sets a condition for the window.\", \"leaves\": \"The tension of the watched window.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Rain came in ",
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembers the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Greywater\", \"when\": \"Week 4\", \"outcome\": \"Jonah and Tamsin remain uneasy regarding the ledger.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The story begins in Week 4.\", \"end\": \"Tamsin feels uneasy for the first time since the storm.\", \"leaves\": \"Tamsin's unease and the salt-stained ledger.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening thed tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point, Morrow Fell\", \"when\": \"Week 4\", \"outcome\": \"Mara sets a condition for the window.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"Tamsin is uneasy; the ledger is salt-stained.\", \"end\": \"Mara sets the condition for the window.\", \"leaves\": \"The tension of the watched window.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Rain came in off "
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 45,
+     "lost": 0,
+     "score": -44,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A series of promises and movements across various locations as characters interact with objects like ropes, knives, and charts. The tide turns and shifts the landscape as characters face their own feelings of shame, anger, and gladness since the storm.",
+      "Actions are taken with objects and memories of promises.",
+      "Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\",
+      "Corin feels ashamed and Hollis feels angry.",
+      "Corin remembered the patient boat and the promise made at Tidewell. Ivo counted the wet chart at the Lantern Stair. Greer asked Mara, \\",
+      "Elspeth says, \\",
+      "Fenwick said, \\",
+      "Glass Market and Kestle Quay",
+      "Glass Market and Weir House",
+      "Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\",
+      "Greer said, \\",
+      "Greywater and Saltmarsh",
+      "Greywater and Tidewell",
+      "Harrow Point and Tidewell",
+      "Hollis remembered the small jar and the promise made at Harrow Point. Corin said, \\",
+      "Isolde said, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Fenwick asked Hollis, \\",
+      "Jonah dropped the crooked oar at Greywater. Ivo followed the small oar at Tidewell. Rain came in off the water while Owen mended the oar. Tamsin asked Mara, \\",
+      "Jonah feels calm and Bram feels glad."
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"A series of promises and movements across various locations as characters interact with objects like ropes, knives, and charts. The tide turns and shifts the landscape as characters face their own feelings of shame, anger, and gladness since the storm.\",\n  \"beats\": [\n    {\n      \"title\": \"Promises and the mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\\"Why did you clos the knife?\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"The characters reflect on promises and objects.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The net, the fire, and the key\",\n      \"happens\": \"Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"Actions are taken with objects and memories of promises.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The bell and the boat\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\" Bram fo"
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 85,
+     "lost": 0,
+     "score": -84,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "A series of interactions and movements among the characters as they deal with promises, objects, and the aftermath of a storm. The characters exchange words of delay and reflection as they navigate their tasks and memories.",
+      "Actions are taken at different locations while memories of promises surface.",
+      "Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\",
+      "By evening the tide had turned the gate along the Glass Market, and nobody spoke of it. Mara remembered the quiet window and the promise made at Fennick Light. By evening the tide had kept the knife along Kestle Quay, and nobody spoke of it. Rain came in off the water while Ivo turned the letter. Owen said, \\",
+      "Corin feels ashamed and Hollis feels angry for the first time since the storm.",
+      "Elspeth says, \\",
+      "Fenwick said, \\",
+      "Glass Market, Kestle Quay, Tidewell, and Harrow Point",
+      "Glass Market, Weir House, and the water",
+      "Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\",
+      "Greer said, \\",
+      "Greywater and Saltmarsh",
+      "Greywater, Tidewell, Lantern Stair, and Harrow Point",
+      "Hollis remembered the small jar and the promise made at Harrow Point. Corin said, \\",
+      "Isolde remembered the bright lamp and the promise made at Tidewell. Corin remembered the patient boat and the promise made at Tidewell. Ivo counted the wet chart at the Lantern Stair. Greer asked Mara, \\",
+      "Isolde said, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Fenwick asked Hollis, \\",
+      "Jonah dropped the crooked oar at Greywater. Ivo followed the small oar at Tidewell. Rain came in off the water while Owen mended the oar. Tamsin asked Mara, \\",
+      "Jonah feels calm and Bram feels glad for the first time since the storm."
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"A series of interactions and movements among the characters as they deal with promises, objects, and the aftermath of a storm. The characters exchange words of delay and reflection as they navigate their tasks and memories.\",\n  \"beats\": [\n    {\n      \"title\": \"Promises and delays\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\\"Why did you clos the knife?\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"The characters reflect on past promises and current delays.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"Tasks at the coast\",\n      \"happens\": \"Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"Actions are taken at different locations while memories of promises surface.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The tide and the gate\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\" Bram found the crooked ga",
+      "```json\n{\n  \"description\": \"A series of interactions and movements between characters as they deal with ropes, knives, and promises made at various markets and points. The tide turns and the characters face their own feelings of shame, anger, and gladness since the storm.\",\n  \"beats\": [\n    {\n      \"title\": \"The mending of the rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\\"Why did you clos the knife?\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"The characters reflect on past promises and questions.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The tide at Glass Market\",\n      \"happens\": \"Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"Actions are taken at different locations.\",\n      \"stage\": \"rising\"\n    },\n    {\n      \"title\": \"The evening tide\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\" Bram found the crooked gate at the Weir Hou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_drafting",
+   "after": true,
+   "repeat": 0,
+   "score": -162,
+   "read": 10,
+   "notin": 172,
+   "lost": 0,
+   "seconds": 195.6,
+   "tasks": [
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A heavy, salt-crusted shell is placed on the edge of the pier, catching the spray as the tide pulls away.",
+      "Jonah traded the shell",
+      "The key stays at the Weir House / Ursa is secretive",
+      "When Ursa speaks to Xavi about the rising tide, she is actually asking if the key is hidden safely."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"complication\", \"text\": \"Jonah finds the salt-stained ledger at Tidewell only to realize it has been partially destroyed by the tide, obscuring the names within.\", \"rests_on\": \"The ledger stays at the Weir House / The ledger is salt-stained\", \"serves\": \"a complication on the way to the payoff\", \"adds\": []}, {\"kind\": \"subtext\", \"text\": \"When Ursa speaks to Xavi about the rising tide, she is actually asking if the key is hidden safely.\", \"rests_on\": \"The key stays at the Weir House / Ursa is secretive\", \"serves\": \"a line of subtext (what a person will not say)\", \"adds\": []}, {\"kind\": \"image\", \"text\": \"A heavy, salt-crusted shell is placed on the edge of the pier, catching the spray as the tide pulls away.\", \"rests_on\": \"Jonah traded the shell\", \"serves\": \"an image or object that carries the episode's meaning\", \"adds\": []}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "The sight of the bright lantern at Greywater reflecting on the rising tide as Jonah waits for the key to be hidden.",
+      "The silence between characters when they realize the 'key' and the 'ledger' are the same thing."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"complication\", \"text\": \"Jonah discovers the salt-stained ledger is missing pages that correspond to the locations in the bright chart.\", \"rests_on\": \"The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"serves\": \"a complication on the way to the payoff\", \"adds\": []}, {\"kind\": \"image\", \"text\": \"The sight of the bright lantern at Greywater reflecting on the rising tide as Jonah waits for the key to be hidden.\", \"rests_on\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater.\", \"serves\": \"an image or object that carries the article's meaning\", \"adds\": []}, {\"kind\": \"subtext\", \"text\": \"The silence between characters when they realize the 'key' and the 'ledger' are the same thing.\", \"rests_on\": \"Not until the key is hid.\", \"serves\": \"a line of subtext (what a person will not say)\", \"adds\": []}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "An anonymous courier delivers a ledger filled with names and dates that match the current season's movements.",
+      "While cleaning a boat, a character finds an oar with strange, hand-carved notches that don't match the wood's grain.",
+      "inciting incident",
+      "symbolic object"
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"subtle introduction\", \"text\": \"A character discovers a heavy, rusted iron lantern in an attic, its glass cracked but the wick strangely preserved.\", \"rests_on\": \"The lantern subplot\", \"serves\": \"a thread\", \"adds\": [\"a character own an old house\", \"an antique lantern\"]}, {\"kind\": \"inciting incident\", \"text\": \"An anonymous courier delivers a ledger filled with names and dates that match the current season's movements.\", \"rests_on\": \"The ledger subplot\", \"serves\": \"the payoff\", \"adds\": [\"a courier\", \"a ledger of names\"]}, {\"kind\": \"symbolic object\", \"text\": \"While cleaning a boat, a character finds an oar with strange, hand-carved notches that don't match the wood's grain.\", \"rests_on\": \"The oar subplot\", \"serves\": \"a thread\", \"adds\": [\"a boat\", \"a carved oar\"]}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "The ledger is revealed to be a collection of debts owed to the writer's own family, rather than a merchant's record.",
+      "The oar is found to be carved from a wood that does not belong to any local grove.",
+      "the ledger subplot",
+      "the oar subplot"
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"The lantern subplot\", \"text\": \"A character discovers the light source is not fueled by oil, but by a rhythmic, ticking mechanism hidden in the base.\", \"rests_on\": \"the lantern subplot\", \"serves\": \"a thread\", \"adds\": [\"a mechanical component to the lantern\"]}, {\"kind\": \"The ledger subplot\", \"text\": \"The ledger is revealed to be a collection of debts owed to the writer's own family, rather than a merchant's record.\", \"rests_on\": \"the ledger subplot\", \"serves\": \"the payoff\", \"adds\": [\"a personal connection to the debts\", \"the writer's family lineage\"]}, {\"kind\": \"The oar subplot\", \"text\": \"The oar is found to be carved from a wood that does not belong to any local grove.\", \"rests_on\": \"the oar subplot\", \"serves\": \"a thread\", \"adds\": [\"an exotic wood type\"]}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 8,
+     "lost": 0,
+     "score": -7,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The moment occurs at the quay.",
+      "The moment occurs when Jonah tells his lie.",
+      "The moment occurs when Mara finds the ledger.",
+      "The shift is in the stakes of their relationship as they reach the quay.",
+      "The shift is in the tension between Mara and Jonah due to the discovery of the ledger.",
+      "The shift is in what is known to Mara versus what Jonah is hiding.",
+      "To establish the shift in status or relationship caused by the discovery.",
+      "To pinpoint the emotional or narrative climax."
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"What is different at the end of this episode from its start: for someone, between people, in what is known, or in what is at stake?\", \"why\": \"To define the direction of the negative change arc for Jonah Trevail.\", \"choices\": [{\"text\": \"Jonah's restlessness shifts into a specific, desperate action to find the ledger.\", \"rests_on\": \"Jonah's traits: restless; wants: To find the ledger before the winter tide.\"}, {\"text\": \"The tension between Jonah and the people who stayed escalates as secrets are revealed.\", \"rests_on\": \"Jonah's needs: To trust the people who stayed.\"}, {\"text\": \"The salt-grey tone shifts as the weight of the 'harbour forgets nothing' lie settles on Jonah.\", \"rests_on\": \"Jonah's lie: That the harbour forgets nothing and forgives nothing.\"}]}],\n \"answers\": {\"payoff_turns\": {\"status\": \"unsure\", \"answer\": \"\"}}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"What is different at the end of this episode from its start: for someone, between people, in what is known, or in what is at stake?\",\n   \"why\": \"To establish the shift in status or relationship caused by the discovery.\",\n   \"choices\": [\n    {\n     \"text\": \"The shift is in the tension between Mara and Jonah due to the discovery of the ledger.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it.\"\n    },\n    {\n     \"text\": \"The shift is in what is known to Mara versus what Jonah is hiding.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it.\"\n    },\n    {\n     \"text\": \"The shift is in the stakes of their relationship as they reach the quay.\",\n     \"rests_on\": \"it ends at the quay.\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To pinpoint the emotional or narrative climax.\",\n   \"choices\": [\n    {\n     \"text\": \"The moment occurs when Mara finds the ledger.\",\n     \"rests_on\": \"Mara finds the ledger.\"\n    },\n    {\n     \"text\": \"The moment occurs when Jonah tells his lie.\",\n     \"rests_on\": \"Jonah lies about it.\"\n    },\n    {\n     \"text\": \"The moment occurs at the quay.\",\n     \"rests_on\": \"it ends at the quay.\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  },\n  \"payoff_moment\": {\n   \"status\": \""
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The final scene at the quay.",
+      "The moment Jonah lies about the ledger.",
+      "To define the narrative arc and the shift in stakes.",
+      "To pinpoint the emotional or narrative climax.",
+      "the writer's reply"
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"What is different at the end of this article from its start: for someone, between people, in what is known, or in what is at stake?\", \"why\": \"To establish the direction of the negative arc for Jonah Trevail.\", \"choices\": [{\"text\": \"The stakes shift from the ledger to the safety of Fennick Light.\", \"rests_on\": \"Jonah's wants and drives.\"}, {\"text\": \"A relationship between Jonah and another character changes.\", \"rests_on\": \"Jonah's need to trust the people who stayed.\"}, {\"text\": \"The tension between the secret and the truth escalates.\", \"restss_on\": \"Jonah's secretive trait.\"}]}],\n \"answers\": {}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"What is different at the end of this article from its start: for someone, between people, in what is known, or in what is at stake?\",\n   \"why\": \"To define the narrative arc and the shift in stakes.\",\n   \"choices\": [\n    {\n     \"text\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To pinpoint the emotional or narrative climax.\",\n   \"choices\": [\n    {\n     \"text\": \"The moment Jonah lies about the ledger.\",\n     \"rests_on\": \"the writer's reply\"\n    },\n    {\n     \"text\": \"The final scene at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  },\n  \"payoff_moment\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  }\n }\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 31,
+     "lost": 0,
+     "score": -30,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Jonah remembers the promise at Greywater.",
+      "Mara feels anger as the oar is counted.",
+      "Mara's anger is established.",
+      "Owen Rosewarne remembered the narrow window at Fennick Light. \\",
+      "Owen feels a strange gladness.",
+      "Owen feels glad despite the heavy chart.",
+      "Owen watches the boat in the rain.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Tamsin feels uneasy as Jonah holds the secret.",
+      "Tamsin hides the knife in the rain.",
+      "Tamsin issues a warning.",
+      "Tamsin sets a condition for the loss.",
+      "Tamssins's unease is established.",
+      "The coat is closed at Harrow Point.",
+      "The heavy weight of the chart.",
+      "The impending loss of the coat.",
+      "The map is turned and secrets remain."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as Jonah holds the secret.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"Jonah remembers the promise at Greywater.\", \"end\": \"Tamssins's unease is established.\", \"leaves\": \"The tension of the hidden key.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point\", \"when\": \"Week 4\", \"outcome\": \"The tide moves the objects silently.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"The coat is closed at Harrow Point.\", \"end\": \"The oar is carried to Morrow Fell.\", \"leaves\": \"The silence of the tide.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Rain came in off the water while Tamsin Kitto counted the oar. The window was small, "
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 38,
+     "lost": 0,
+     "score": -37,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Evening",
+      "Fennick Light, Drowned Abbey",
+      "Harrow Point, Morrow Fell",
+      "Mara feels anger for the first time since the storm.",
+      "Mara feels angry for the first time since the storm.",
+      "Mara is angry from the previous beat.",
+      "Mara issues a warning about the window.",
+      "Mara sets a condition for the window.",
+      "Mara's sudden anger and the small window.",
+      "Owen Rosewarne remembered the narrow window and the promise made at Fennick Light. \\",
+      "Owen feels glad despite the heavy chart.",
+      "Owen feels glad for the first time since the storm.",
+      "Owen feels glad from the previous beat.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Rainy evening",
+      "Tamsin feels uneasy as the ledger is salt-stained.",
+      "Tamsin feels uneasy for the first time since the storm."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Greywater\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as the ledger is salt-stained.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The article begins with Jonah remembering a promise.\", \"end\": \"Tamsin feels uneasy for the first time since the storm.\", \"leaves\": \"The tension of the salt-stained ledger.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point, Morrow Fell\", \"when\": \"Evening\", \"outcome\": \"Mara sets a condition for the window.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"Tamsin is uneasy from the previous beat.\", \"end\": \"Mara issues a warning about the window.\", \"leaves\": \"The silent tide and Mara's warning.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Ra"
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 38,
+     "lost": 0,
+     "score": -37,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Actions at Greywater and Saltmarsh occur alongside memories of promises.",
+      "Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\",
+      "By evening the tide had turned the gate along the Glass Market, and nobody spoke of it. Mara remembered the quiet window and the promise made at Fennick Light. By evening the tide had kept the knife along Kestle Quay, and nobody spoke of it. Rain came in off the water while Ivo turned the letter. Jonah said, \\",
+      "Corin feels ashamed and Hollis feels angry for the first time since the storm.",
+      "Elspeth says, \\",
+      "Fenwick said, \\",
+      "Glass Market, Kestle Quay, Tidewell, Harrow Point",
+      "Glass Market, Weir House",
+      "Greer asked Mara, \\",
+      "Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\",
+      "Greer said, \\",
+      "Greywater and Saltmarsh",
+      "Greywater, Tidewell, Lantern Stair",
+      "Hollis remembered the small jar and the promise made at Harrow Point. Corin said, \\",
+      "Isolde said, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Fenwick asked Hollis, \\",
+      "Jonah dropped the crooked oar at Greywater. Ivo followed the small oar at Tidewell. Rain came in off the water while Owen mended the oar. Tamsin asked Mara, \\",
+      "Jonah feels calm and Bram feels glad for the first time since the storm.",
+      "Jonah remembered the grey oar and the promise made at Harrow Point. By evening the tide had traded the fire along Tidewell, and nobody spoke of it. Greer mended the dark oar at Harrow Point. Tamsin said, \\"
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"The characters deal with mending ropes, gates, and oars while making promises and facing the aftermath of a storm. As secrets are shared and objects are traded, feelings of shame, anger, and gladness shift among the group.\",\n  \"beats\": [\n    {\n      \"title\": \"The mending of the rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\\"Why did you clos the knife?\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"The characters reflect on past promises and questions.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The patient net and the low fire\",\n      \"happens\": \"Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"Actions at Greywater and Saltmarsh occur alongside memories of promises.\",\n      \"stage\": \"rising\"\n    },\n    {\n      \"title\": \"The tide and the boat\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\" Bram found the crooke"
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 38,
+     "lost": 0,
+     "score": -37,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A series of interactions and reflections involving characters as they deal with promises, objects, and the aftermath of a storm. The characters exchange words of delay and resolve while navigating their own feelings of shame, anger, and relief.",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. \\",
+      "By evening the tide had turned the gate along the Glass Market, and nobody spoke of it. Mara remembered the quiet window and the promise made at Fennick Light. By evening the tide had kept the knife along Kestle Quay, and nobody spoke of it. Rain came in off the water while Ivo turned the letter. Jonah said, \\",
+      "Corin feels ashamed and Hollis feels angry for the first time since the storm.",
+      "Elspeth says, \\",
+      "Fenwick asked Corin. Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\",
+      "Fenwick said, \\",
+      "Glass Market and the Weir House",
+      "Glass Market, Kestle Quay, Tidewell, and Harrow Point",
+      "Greer feels glad for the first time since the storm.",
+      "Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\",
+      "Greer said, \\",
+      "Greywater and Saltmarsh",
+      "Greywater, Tidewell, the Lantern Stair, and Harrow Point",
+      "Hests Gilbert",
+      "Hollis remembered the small jar and the promise made at Harrow Point. Corin said, \\",
+      "Isolde remembered the bright lamp and the promise made at Tidewell. Corin remembered the patient boat and the promise made at Tidewell. Ivo counted the wet chart at the Lantern Stair. Greer asked Mara, \\",
+      "Isolde said, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Fenwick asked Hollis, \\",
+      "Jonah dropped the crooked oar at Greywater. Ivo followed the small oar at Tidewell. Rain came in off the water while Owen mended the oar. Tamsin asked Mara, \\"
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"A series of interactions and reflections involving characters as they deal with promises, objects, and the aftermath of a storm. The characters exchange words of delay and resolve while navigating their own feelings of shame, anger, and relief.\",\n  \"beats\": [\n    {\n      \"title\": \"The mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\\"Why did you clos the knife?\\\" Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\",\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"The characters reflect on past promises and current actions.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The tide at Glass Market\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. \\\"Where did you turn the boat?\\\" Fenwick asked Corin. Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\\"Why did you dropp the rope?\\\" Owen said, \\\"Not yet. Not until the rope is found.\\\" The letter was grey, and Greer felt glad for "
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_drafting",
+   "after": false,
+   "repeat": 1,
+   "score": -238,
+   "read": 10,
+   "notin": 248,
+   "lost": 0,
+   "seconds": 269.7,
+   "tasks": [
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "As the tide drops the map, the physical weight of the salt-soaked paper makes it impossible to fold, forcing the characters to face its contents immediately.",
+      "Tamsim Kitto followed the bright chart at Morrow Fell.",
+      "The light from the lantern at Morrow Fell flickers rhythmically, casting a pulse like a heartbeat against the rising tide."
+     ],
+     "replies": [
+      "{\"ideas\": [{\"kind\": \"subtext\", \"text\": \"Jonah asks about the ledger, but his eyes remain fixed on the salt-stained texture of the paper, as if tracing the cracks of a broken promise.\", \"rests_on\": \"The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"image\", \"text\": \"The light from the lantern at Morrow Fell flickers rhythmically, casting a pulse like a heartbeat against the rising tide.\", \"rests_on\": \"Tamsim Kitto followed the bright chart at Morrow Fell.\", \"serves\": \"the payoff\", \"adds\": []}, {\"kind\": \"complication\", \"text\": \"As the tide drops the map, the physical weight of the salt-soaked paper makes it impossible to fold, forcing the characters to face its contents immediately.\", \"rests_on\": \"By evening the tide had dropped the map along Carrick Down, and nobody spoke of it.\", \"serves\": \"a complication on the way to the payoff\", \"adds\": []}]}"
+     ]
+    },
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "The bright lantern at the Weir House casting a flickering, distorted shadow across the salt-stained ledger.",
+      "The ledger was salt-stained, and Tamsin felt uneasy.",
+      "Zillah Keast arrives at the docks to inspect the empty space where the oar was once kept."
+     ],
+     "replies": [
+      "{\"ideas\": [{\"kind\": \"subtext\", \"text\": \"Jonah asks about the ledger, but he is actually listening for the sound of the tide hitting the stones.\", \"rests_on\": \"The ledger was salt-stained, and Tamsin felt uneasy.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"image\", \"text\": \"The bright lantern at the Weir House casting a flickering, distorted shadow across the salt-stained ledger.\", \"rests_on\": \"The ledger was salt-stained, and Tamsin felt uneasy.\", \"serves\": \"the payoff\", \"adds\": []}, {\"kind\": \"unused\", \"text\": \"Zillah Keast arrives at the docks to inspect the empty space where the oar was once kept.\", \"rests_on\": \"By evening the tide had closed the coat along Harrow...\", \"serves\": \"a thread\", \"adds\": [\"Zillah Keast\"]}]}"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A character discovers the lantern's glass is etched with microscopic, encoded names.",
+      "An oar is found to be weighted unnaturally, containing a hollow cavity for waterproofed goods.",
+      "The ledger is found to be missing its final three pages, which were neatly excised with a razor."
+     ],
+     "replies": [
+      "```json\n{\n  \"ideas\": [\n    {\n      \"kind\": \"The lantern subplot\",\n      \"text\": \"A character discovers the lantern's glass is etched with microscopic, encoded names.\",\n      \"rests_on\": \"The lantern subplot\",\n      \"serves\": \"a thread\",\n      \"adds\": []\n    },\n    {\n      \"kind\": \"The ledger subplot\",\n      \"text\": \"The ledger is found to be missing its final three pages, which were neatly excised with a razor.\",\n      \"rests_on\": \"The ledger subplot\",\n      \"serves\": \"the payoff\",\n      \"adds\": []\n    },\n    {\n      \"kind\": \"The oar subplot\",\n      \"text\": \"An oar is found to be weighted unnaturally, containing a hollow cavity for waterproofed goods.\",\n      \"rests_on\": \"The oar subplot\",\n      \"serves\": \"a thread\",\n      \"adds\": []\n    }\n  ]\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "An old, notched oar is found to contain a hidden compartment used for passing secrets.",
+      "The lantern's specific light pattern is revealed to be a signal for someone approaching from the water.",
+      "the lantern subplot",
+      "the oar subplot"
+     ],
+     "replies": [
+      "{\"ideas\": [{\"kind\": \"The ledger subplot\", \"text\": \"The writer discovers a discrepancy in the ledger that suggests a repeated, small theft over many years.\", \"rests_on\": \"the ledger subplot\", \"serves\": \"the payoff\", \"adds\": []}, {\"kind\": \"The oar subplot\", \"text\": \"An old, notched oar is found to contain a hidden compartment used for passing secrets.\", \"rests_on\": \"the oar subplot\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"The lantern subplot\", \"text\": \"The lantern's specific light pattern is revealed to be a signal for someone approaching from the water.\", \"rests_on\": \"the lantern subplot\", \"serves\": \"a thread\", \"adds\": []}]}"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 8,
+     "lost": 0,
+     "score": -7,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The discovery of the ledger changes the stakes of the truth between Mara and Jonah.",
+      "The final confrontation at the quay.",
+      "The known reality of their situation is upended by the ledger's contents.",
+      "The moment Jonah tells the lie regarding the ledger.",
+      "The realization when Mara first sees the ledger.",
+      "The tension between Mara and Jonah shifts from partnership to deception.",
+      "To define the shift in status or relationship caused by the discovery.",
+      "To pinpoint the emotional or narrative climax."
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"What is different at the end of this episode from its start: for someone, between people, in what is known, or in what is at stake?\", \"why\": \"To establish the direction of the negative change arc for Jonah Trevail.\", \"choices\": [{\"text\": \"Jonah's pride is broken by a new truth.\", \"rests_on\": \"Jonah is proud, kind, restless, secretive; arc: negative change\"}, {\"text\": \"The tension between the characters shifts from external to internal.\", \"rests_on\": \"Tone: tense, salt-grey; Jonah's restlessness\"}, {\"text\": \"The stakes of the winter tide become imminent.\", \"rests_on\": \"Jonah wants: To find the ledger before the winter tide.\"}]}],\n \"answers\": {\"payoff_turns\": {\"status\": \"unsure\", \"answer\": \"\"}}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"What is different at the end of this episode from its start: for someone, between people, in what is known, or in what is at stake?\",\n   \"why\": \"To define the shift in status or relationship caused by the discovery.\",\n   \"choices\": [\n    {\n     \"text\": \"The discovery of the ledger changes the stakes of the truth between Mara and Jonah.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it.\"\n    },\n    {\n     \"text\": \"The tension between Mara and Jonah shifts from partnership to deception.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it.\"\n    },\n    {\n     \"text\": \"The known reality of their situation is upended by the ledger's contents.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it.\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To pinpoint the emotional or narrative climax.\",\n   \"choices\": [\n    {\n     \"text\": \"The moment Jonah tells the lie regarding the ledger.\",\n     \"rests_on\": \"Jonah lies about it.\"\n    },\n    {\n     \"text\": \"The final confrontation at the quay.\",\n     \"rests_on\": \"it ends at the quay.\"\n    },\n    {\n     \"text\": \"The realization when Mara first sees the ledger.\",\n     \"rests_on\": \"Mara finds the ledger.\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the qu"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The final scene at the quay.",
+      "The moment Jonah lies about the ledger.",
+      "To define the narrative arc and the shift in stakes.",
+      "To pinpoint the emotional or narrative climax.",
+      "the writer's reply"
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"What is different at the end of this article from its start: for someone, between people, in what is known, or in what is at stake?\", \"why\": \"To establish the trajectory of the negative arc for Jonah Trevail.\", \"choices\": [{\"text\": \"The stakes shift from the ledger to the safety of Fennick Light.\", \"rests_on\": \"Jonah's wants/drives\"}, {\"text\": \"The tension between the characters shifts from secrets to a shared realization.\", \"rests_on\": \"Jonations's need to trust\"}, {\"text\": \"Jonah's internal state shifts from restless to a different kind of tension.\", \"rests_on\": \"Jonah's traits\"}]}],\n \"answers\": {}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"What is different at the end of this article from its start: for someone, between people, in what is known, or in what is at stake?\",\n   \"why\": \"To define the narrative arc and the shift in stakes.\",\n   \"choices\": [\n    {\n     \"text\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To pinpoint the emotional or narrative climax.\",\n   \"choices\": [\n    {\n     \"text\": \"The moment Jonah lies about the ledger.\",\n     \"rests_on\": \"the writer's reply\"\n    },\n    {\n     \"text\": \"The final scene at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  },\n  \"payoff_moment\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  }\n }\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 66,
+     "lost": 0,
+     "score": -65,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Evening",
+      "Mara feels anger as the window remains small.",
+      "Mara feels angry for the first time since the storm.",
+      "Mara sets a condition for the window being watched.",
+      "Mara sets the stakes for the window.",
+      "Mara's anger and the counting of the oar.",
+      "Owen Rosewarne asked Owen Rosewarne. Mara Penhallow carried the quiet lamp at the Drowned Abbey. The chart was heavy, and Owen Rosewarne felt glad for the first름 time since the storm.",
+      "Owen Rosewarne remembered the narrow window at Fennick Light. \\",
+      "Owen feels glad despite the heavy chart.",
+      "Owen feels glad for the first time since the storm.",
+      "Owen remembers the promise at Kestsle Quay.",
+      "Owen remembers the window at Fennick Light.",
+      "Owen watches the boat in the rain.",
+      "Owen's sudden gladness and the heavy chart.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Rainy evening",
+      "Tamsin establishes the necessity of losing the coat.",
+      "Tamsin feels uneasy as Jonah keeps the key hidden."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as Jonah keeps the key hidden.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The story begins in Week 4 with Jonah's memory.\", \"end\": \"Tamsin feels uneasy for the first time since the storm.\", \"leaves\": \"Tamsin's unease and the salt-stained ledger.\", \"words\": 0, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point\", \"when\": \"Evening\", \"outcome\": \"Mara sets a condition for the window being watched.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"The tide has closed the coat at Harrow Point.\", \"end\": \"Mara sets the stakes for the window.\", \"leaves\": \"The tension of the watched window.\", \"words\": 0, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Rain ",
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as Jonah holds the secret.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The episode begins with Jonah remembering the lantern.\", \"end\": \"Tamsin is uneasy and the ledger is salt-stained.\", \"leaves\": \"The tension of the hidden key and the ledger.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point / Morrow Fell\", \"when\": \"Week 4\", \"outcome\": \"The tide moves the objects and Mara sets a condition.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"Tamsin is uneasy at Tidewell.\", \"end\": \"The oar is carried along Morrow Fell.\", \"leaves\": \"The shifting tide and Mara's warning.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. R"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 37,
+     "lost": 0,
+     "score": -36,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "300",
+      "400",
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Evening",
+      "Fennick Light, Drowned Abbey",
+      "Harrow Point, Morrow Fell",
+      "Mara feels anger as the oar is counted.",
+      "Mara feels anger at the small window.",
+      "Owen Rosewarne remembered the narrow window and the promise made at Fennick Light. \\",
+      "Owen feels glad at the Drotto Abbey.",
+      "Owen feels glad despite the heavy chart.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Rain falls as Owen watches the boat.",
+      "Rainy evening",
+      "Tamsin feels uneasy as Jonah holds the secret.",
+      "Tamsin hides the knife as rain falls.",
+      "Tamsin issues a warning about the coat.",
+      "Tamsin sets a new condition for the lost coat."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Greywater\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as Jonah holds the secret.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The story begins in Week 4.\", \"end\": \"Tamssins's unease is established.\", \"leaves\": \"The tension of the hidden key.\", \"words\": 300, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point, Morrow Fell\", \"when\": \"Evening\", \"outcome\": \"The tide moves objects and Mara sets a condition.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"The tide has closed the coat at Harrow Point.\", \"end\": \"The oar is carried at Morrow Fell.\", \"leaves\": \"The requirement to watch the window.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Rain came in off the water while Tamsin Kitto cou"
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 44,
+     "lost": 0,
+     "score": -43,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "As the tide mends the bell and turns the gate, various characters face promises and secrets from the Glass Market, Saltmarsh, and Tidewell. Through shifting objects like the shell, the compass, and the oar, they navigate feelings of shame, anger, and gladness since the storm.",
+      "Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asks Hollis, \\",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asks Corin, \\",
+      "Corin feels ashamed and Hollis feels angry for the first time since the storm.",
+      "Corin remembered the patient boat and the promise made at Tidewell. Ivo counted the wet chart at the Lantern Stair. Greer asks Mara, \\",
+      "Elspeth says, \\",
+      "Fenwick says, \\",
+      "Glass Market and Kestle Quay",
+      "Glass Market and the Weir House",
+      "Greer feels glad for the first time since the storm.",
+      "Greer remembered the bright map and the promise made at the Glass Market. Isolde asks Mara, \\",
+      "Greer says, \\",
+      "Greywater and Saltmarsh",
+      "Greywater and Tidewell",
+      "Harrow Point and Tidewell",
+      "Hollis remembered the small jar and the promise made at Harrow Point. Corin says, \\",
+      "Isolde says, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Fenwick asks Hollis, \\",
+      "Jonah dropped the crooked oar at Greywater. Ivo followed the small oar at Tidewell. Rain came in off the water while Owen mended the oar. Tamsin asks Mara, \\",
+      "Jonah feels calm and Bram feels glad for the first time since the storm."
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"As the tide mends the bell and turns the gate, various characters face promises and secrets from the Glass Market, Saltmarsh, and Tidewell. Through shifting objects like the shell, the compass, and the oar, they navigate feelings of shame, anger, and gladness since the storm.\",\n  \"beats\": [\n    {\n      \"title\": \"Promises and the mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asks Mara, \\\"Why did you clos the knife?\\\" Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\",\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"The characters reflect on past promises and current actions.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The tide at the Glass Market\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asks Corin, \\\"Where did you turn the boat?\\\" Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asks Hollis, \\\"Why did you dropp the rope?\\\" Owen says, \\\"Not yet. Not until the rope is found.\\\""
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 75,
+     "lost": 0,
+     "score": -74,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "A series of interactions and movements among the characters as they deal with various objects and promises. The tide turns and shifts, leaving characters feeling shame, anger, or gladness for the first time since the storm.",
+      "Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\",
+      "By evening the tide had traded the fire along Tidewell, and nobody spoke of it. Greer mended the dark oar at Harrow Point. Tamsin asked, \\",
+      "Corin said, \\",
+      "Elspeth says, \\",
+      "Fenwick said, \\",
+      "Glass Market and Kestle Quay",
+      "Greer asked Mara, \\",
+      "Greer said, \\",
+      "Greywater and Saltmarsh",
+      "Isolde asked Mara, \\",
+      "Isolde said, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Tamsin asked Hollis, \\",
+      "Jonah said, \\",
+      "Owen says, \\",
+      "Rain came in off the water while Jonah lifted the net. Mara said, \\",
+      "Tamsin asked Mara, \\",
+      "Tamsin asked, \\",
+      "The article ends."
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"A series of interactions and movements among the characters as they deal with various objects and promises. The tide turns and shifts, leaving characters feeling shame, anger, or gladness for the first time since the storm.\",\n  \"beats\": [\n    {\n      \"title\": \"The mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\"\n      ],\n      \"where\": \"not specified\",\n      \"outcome\": \"Greer remembered the bright map and the promise made at the Glass Market.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The knife and the net\",\n      \"happens\": \"Isolde asked Mara, \\\"Why did you clos the knife?\\\" Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Isolde Annear\",\n        \"Mara Penhallow\",\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"The characters reflect on past promises and actions.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The bell and the boat\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\"\",\n      \"who\": [\n        \"Fenwick Eddy\",\n        \"Corin Carne\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"Bram found ",
+      "```json\n{\n  \"description\": \"A series of interactions and movements between characters as they deal with promises, objects, and the aftermath of a storm. The characters exchange words of delay and reflection as they navigate their tasks and memories.\",\n  \"beats\": [\n    {\n      \"title\": \"The mending of the rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\" Greer remembered the bright map and the promise made at the Glass Market. Isolde asked Mara, \\\"Why did you clos the knife?\\\" Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Elspeth Dunstan\",\n        \"Greer Faull\",\n        \"Isolde Annear\",\n        \"Mara Penhallow\",\n        \"Fenwick Eddy\",\n        \"Ivo Hocking\",\n        \"Bram Bolitho\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"The characters reflect on past promises and current tasks.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The tide at the Glass Market\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\" Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\\"Why did you dropp the rope?\\\" Owen said, \\\"Not yet. Not until the rope is found.\\\" The letter was grey, and Greer felt glad for the first tim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_drafting",
+   "after": true,
+   "repeat": 1,
+   "score": -222,
+   "read": 10,
+   "notin": 232,
+   "lost": 0,
+   "seconds": 249.9,
+   "tasks": [
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Alder Lanyon mending the oar and Jonah's focus on the key.",
+      "Instead of seeking the key, Jonah focuses entirely on the broken oar, treating the physical repair as a distraction from the secret.",
+      "The salt-stained ledger sits on a table, its stains resembling the rising tide at Carrick Down.",
+      "the salt-stained ledger and the tide at Carrick Down."
+     ],
+     "replies": [
+      "{\"ideas\": [{\"kind\": \"subtext\", \"text\": \"Jonah asks about the ledger, but the silence regarding the missing key at the Lantern Stair hangs between them.\", \"rests_on\": \"Jonah's need to find the ledger and the mention of the key being hid.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"image\", \"text\": \"The salt-stained ledger sits on a table, its stains resembling the rising tide at Carrick Down.\", \"rests_on\": \"the salt-stained ledger and the tide at Carrick Down.\", \"serves\": \"the payoff\", \"adds\": []}, {\"kind\": \"reversal\", \"text\": \"Instead of seeking the key, Jonah focuses entirely on the broken oar, treating the physical repair as a distraction from the secret.\", \"rests_on\": \"Alder Lanyon mending the oar and Jonah's focus on the key.\", \"serves\": \"a thread\", \"adds\": []}]}"
+     ]
+    },
+    {
+     "task": "draft: ideas for the chapter",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Jonah's memory of the bright lantern and the promise at Greywater.",
+      "Jonah's want to find the ledger before the winter tide.",
+      "The heavy tension of the winter tide approaching the coast as the characters prepare for the ledger's discovery.",
+      "When Jonah asks about the key, the silence between them carries the weight of the promise made at Greywater."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"image\", \"text\": \"The sight of the salt-stained ledger being handled by hands that do not belong to the people who made the promises.\", \"rests_on\": \"The ledger being found at Tidewell.\", \"serves\": \"the payoff\", \"adds\": []}, {\"kind\": \"subtext\", \"text\": \"When Jonah asks about the key, the silence between them carries the weight of the promise made at Greywater.\", \"rests_on\": \"Jonah's memory of the bright lantern and the promise at Greywater.\", \"serves\": \"a thread\", \"adds\": []}, {\"kind\": \"unused\", \"text\": \"The heavy tension of the winter tide approaching the coast as the characters prepare for the ledger's discovery.\", \"rests_on\": \"Jonah's want to find the ledger before the winter tide.\", \"serves\": \"the payoff\", \"adds\": []}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A character finds a name in the ledger that matches a name on a modern memorial plaque.",
+      "An oar is found to be weighted with lead, suggesting it was used as a makeshift tool or weapon in the past."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"The lantern subplot\", \"text\": \"A character discovers the lantern's fuel source is actually a rare, caustic resin used to seal old shipments.\", \"rests_on\": \"The lantern subplot\", \"serves\": \"a thread\", \"adds\": [\"a chemical property of the resin\", \"an implication of historical smuggling\"]}, {\"kind\": \"The ledger subplot\", \"text\": \"A character finds a name in the ledger that matches a name on a modern memorial plaque.\", \"rests_on\": \"The ledger subplot\", \"serves\": \"the payoff\", \"adds\": [\"a connection to a local landmark\"]}, {\"kind\": \"The oar subplot\", \"text\": \"An oar is found to be weighted with lead, suggesting it was used as a makeshift tool or weapon in the past.\", \"rests_on\": \"The oar subplot\", \"serves\": \"a thread\", \"adds\": [\"a history of improvised tools\"]}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: ideas for the story",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "An old oar is revealed to be carved from the same wood as a shipwreck mentioned in a local legend.",
+      "The ledger is found to be written in a cipher that changes depending on the light used to read it."
+     ],
+     "replies": [
+      "```json\n{\"ideas\": [{\"kind\": \"The lantern subplot\", \"text\": \"A character discovers the lantern's wick is made of a material that shouldn't exist in this era.\", \"rests_on\": \"The lantern subplot\", \"serves\": \"a thread\", \"adds\": [\"a strange material source\"]}, {\"kind\": \"The ledger subplot\", \"text\": \"The ledger is found to be written in a cipher that changes depending on the light used to read it.\", \"rests_on\": \"The ledger subplot\", \"serves\": \"the payoff\", \"adds\": [\"the cipher mechanism\"]}, {\"kind\": \"The oar subplot\", \"text\": \"An old oar is revealed to be carved from the same wood as a shipwreck mentioned in a local legend.\", \"rests_on\": \"The oar subplot\", \"serves\": \"a thread\", \"adds\": [\"a connection to a shipwreck\"]}]}\n```"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "It ends at the quay.",
+      "To determine the structural placement of the payoff.",
+      "To establish the progression of the central conflict.",
+      "the writer's reply"
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"As the episode progresses, how does the status of the 'ledger' change for Jonah Trevail?\", \"why\": \"To establish the stakes of the negative arc for the protagonist.\", \"choices\": [{\"text\": \"Jonah Trevail successfully secures the ledger, but at the cost of his own peace.\", \"rests_on\": \"Jonah Trevail wants to find the ledger before the winter tide.\"}, {\"text\": \"The ledger is lost or moved, increasing the pressure on Jonah Trevail's mission.\", \"rests_on\": \"Jonah Trevail wants to find the ledger before the winter tide.\"}, {\"text\": \"The ledger is revealed to be something other than what Jonah Trevail believed it to be.\", \"rests_on\": \"Jonah Trevail wants to find the ledger before the winter tide.\"}]}],\n \"answers\": {\"payoff_turns\": {\"status\": \"unsure\", \"answer\": \"\"}}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"As the episode progresses, how does the status of the 'ledger' change for Jonah Trevail?\",\n   \"why\": \"To establish the progression of the central conflict.\",\n   \"choices\": [\n    {\n     \"text\": \"Mara finds the ledger and Jonah lies about it.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To determine the structural placement of the payoff.\",\n   \"choices\": [\n    {\n     \"text\": \"It ends at the quay.\",\n     \"rests_on\": \"the writer's reply\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it;\"\n  },\n  \"payoff_moment\": {\n   \"status\": \"given\",\n   \"answer\": \"it ends at the quay.\"\n  }\n }\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: interview",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "score": -5,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "The moment occurs at the quay.",
+      "The moment occurs when Jonah lies to Mara.",
+      "The tension escalates through Mara's discovery of the ledger.",
+      "The tension escalates through the betrayal of Jonah lying about the ledger.",
+      "To determine the structural pivot of the article.",
+      "To pinpoint the emotional climax for the reader."
+     ],
+     "replies": [
+      "```json\n{\"questions\": [{\"gap\": \"payoff_turns\", \"ask\": \"How does the situation shift by the end of this article: does the tension escalate through a new discovery, a betrayal, or a change in the characters' understanding of the ledger/map?\", \"why\": \"To define the direction of the negative arc and the tension of the salt-grey tone.\", \"choices\": [{\"text\": \"The stakes increase as the physical objects (the shell, the map) move closer to being found.\", \"rests_on\": \"the plan\"}, {\"text\": \"The tension shifts from external secrets to internal conflict as Jonah's restlessness grows.\", \"rests_on\": \"the plan\"}, {\"text\": \"The shift is a quiet realization that the tide has changed the landscape of their secrets.\", \"restsaks_on\": \"the plan\"}]}],\n \"answers\": {}}\n```",
+      "```json\n{\n \"questions\": [\n  {\n   \"gap\": \"payoff_turns\",\n   \"ask\": \"How does the situation shift by the end of this article: does the tension escalate through a new discovery, a betrayal, or a change in the characters' understanding of the ledger/map?\",\n   \"why\": \"To determine the structural pivot of the article.\",\n   \"choices\": [\n    {\n     \"text\": \"The tension escalates through the betrayal of Jonah lying about the ledger.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n    },\n    {\n     \"text\": \"The tension escalates through Mara's discovery of the ledger.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n    }\n   ]\n  },\n  {\n   \"gap\": \"payoff_moment\",\n   \"ask\": \"Where does the reader get that: which scene, or which line?\",\n   \"why\": \"To pinpoint the emotional climax for the reader.\",\n   \"choices\": [\n    {\n     \"text\": \"The moment occurs when Jonah lies to Mara.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n    },\n    {\n     \"text\": \"The moment occurs at the quay.\",\n     \"rests_on\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n    }\n   ]\n  }\n ],\n \"answers\": {\n  \"payoff_turns\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  },\n  \"payoff_moment\": {\n   \"status\": \"given\",\n   \"answer\": \"Mara finds the ledger and Jonah lies about it; it ends at the quay.\"\n  }\n }\n}\n```"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 34,
+     "lost": 0,
+     "score": -33,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Fennick Light/Drowned Abbey",
+      "Harrow Point/Morrow Fell",
+      "Jonah and Tamsin reflect on secrets and the ledger.",
+      "Mara feels anger as the window is revealed as small.",
+      "Mara's anger surfaces as the window is assessed.",
+      "Owen Rosewarne remembered the narrow window at Fennick Light. \\",
+      "Owen feels a sense of gladness despite the heavy chart.",
+      "Owen finds gladness while Mara carries the lamp.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Tamsin establishes the necessity of losing the coat.",
+      "Tamsin feels uneasy as the ledger remains salt-stained.",
+      "Tamsin sets a condition regarding the lost coat.",
+      "The episode ends with a silent, turned map.",
+      "The focus is on the lost coat and the window.",
+      "The focus shifts to the window and the coast.",
+      "The heavy chart and the mended gate remain.",
+      "The heavy chart and the mended gate."
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembers the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Taksin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy as the ledger remains salt-stained.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The state of the previous episode's end.\", \"end\": \"Jonah and Tamsin reflect on secrets and the ledger.\", \"leaves\": \"The tension of the hidden key and the ledger.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point/Morrow Fell\", \"when\": \"Week 4\", \"outcome\": \"The window's status becomes a new point of tension.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"The tension from the hidden key remains.\", \"end\": \"The tide moves the oar and Mara sets a condition.\", \"leaves\": \"The focus shifts to the window and the coast.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promis"
+     ]
+    },
+    {
+     "task": "draft: outline",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 34,
+     "lost": 0,
+     "score": -33,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "500",
+      "By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\",
+      "Evening",
+      "Fennick Light / Drowned Abbey",
+      "Harrow Point / Morrow Fell",
+      "Mara feels angry for the first time since the storm.",
+      "Mara feels angry.",
+      "Mara has set a condition; the tide is moving.",
+      "Mara is angry; Tamsin is counting the oar.",
+      "Mara sets a condition for the window.",
+      "Mara's anger and Tamsin counting the oar.",
+      "Mara's demand and the rising tide.",
+      "Owen Rosewarne remembered the narrow window and the promise made at Fennick Light. \\",
+      "Owen feels glad for the first time since the storm.",
+      "Owen feels glad.",
+      "Owen is glad; Mara is carrying the lamp.",
+      "Owen's gladness and Mara carrying the lamp.",
+      "Rain came in off the water while Owen Rosewarne watched the boat. Owen Rosewarne remembered the bright window and the promise made at Kestle Quay. \\",
+      "Rain came in off the water while Tamsin Kitto hid the knife. \\",
+      "Rainy evening"
+     ],
+     "replies": [
+      "```json\n{\"beats\": [{\"title\": \"Tobin Dunstan found the lamp\", \"happens\": \"Jonah Trevail remembered the bright lantern and the promise made at Greywater. \\\"Not yet,\\\" said Jonah Trevail. \\\"Not until the key is hid.\\\" The ledger was salt-stained, and Tamsin Kitto felt uneasy for the first time since the storm.\", \"who\": [\"Jonah Trevail\", \"Tamsin Kitto\"], \"where\": \"Tidewell\", \"when\": \"Week 4\", \"outcome\": \"Tamsin feels uneasy for the first time since the storm.\", \"stage\": \"rising\", \"work\": \"setup\", \"start\": \"The article begins in Week 4.\", \"end\": \"Tamsin is uneasy.\", \"leaves\": \"Tamsin's unease and the salt-stained ledger.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Alder Lanyon mended the oar\", \"happens\": \"By evening the tide had closed the coat along Harrow Point, and nobody spoke of it. By evening the tide had carried the oar along Morrow Fell, and nobody spoke of it. \\\"Not yet,\\\" said Mara Penhallow. \\\"Not until the window is watched.\\\"\", \"who\": [\"Mara Penhallow\"], \"where\": \"Harrow Point / Morrow Fell\", \"when\": \"Evening\", \"outcome\": \"Mara sets a condition for the window.\", \"stage\": \"rising\", \"work\": \"complicates\", \"start\": \"Tamsin is uneasy; the ledger is salt-stained.\", \"end\": \"Mara sets a condition for the window.\", \"leaves\": \"Mara's demand and the rising tide.\", \"words\": 500, \"payoff\": false}, {\"title\": \"Quill Annear lost the compass\", \"happens\": \"Owen Rosewarne remembered the wet letter and the promise made at Kestle Quay. Rain came in off the water while Tamsin Kitto count"
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 109,
+     "lost": 0,
+     "score": -108,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [
+      "Bram finds the crooked gate.",
+      "Bram remembers the old key and the promise made at the Saltmarsh.",
+      "Corin feels ashamed for the first time since the storm.",
+      "Corin finds the chart as rain comes in off the water.",
+      "Corin is asked where he turned the boat.",
+      "Elspeth says, \\",
+      "Fenwick asked Corin, \\",
+      "Greer asked Hollis, \\",
+      "Greer feels glad for the first time since the storm.",
+      "Greer remembers the bright map and the promise made at the Glass Market.",
+      "Hollis feels angry for the first time since the storm.",
+      "Hollis is asked why he dropped the rope.",
+      "Isolde asked Mara, \\",
+      "Isolde remembers the bright lamp and the promise made at Tidewell.",
+      "Isolde said, \\",
+      "Ivo counts the low fire.",
+      "Ivo follows the small oar.",
+      "Mara is asked why she closed the knife.",
+      "Mara is asked why she opened the fire.",
+      "Owen mends the oar as rain comes in off the water."
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"The characters face various promises and tasks involving tools like ropes, knives, and charts. As the tide turns and rain falls, secrets are held and feelings of shame, anger, and gladness surface.\",\n  \"beats\": [\n    {\n      \"title\": \"The mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\"\n      ],\n      \"where\": \"unknown\",\n      \"outcome\": \"The rope is not yet mended.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The bright map\",\n      \"happens\": \"Greer remembered the bright map and the promise made at the Glass Market.\",\n      \"who\": [\n        \"Greer Faull\"\n      ],\n      \"where\": \"the Glass Market\",\n      \"outcome\": \"Greer remembers the bright map and the promise made at the Glass Market.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The closed knife\",\n      \"happens\": \"Isolde asked Mara, \\\"Why did you clos the knife?\\\"\",\n      \"who\": [\n        \"Isolde Annear\",\n        \"Mara Penhallow\"\n      ],\n      \"where\": \"unknown\",\n      \"outcome\": \"Mara is asked why she closed the knife.\",\n      \"stage\": \"rising\"\n    },\n    {\n      \"title\": \"The patient net\",\n      \"happens\": \"Fenwick burned the patient net at Greywater.\",\n      \"who\": [\n        \"Fenwick Eddy\"\n      ],\n      \"where\": \"Greywater\",\n      \"outcome\": \"The patient net is burned.\",\n      \"stage\": \"rising\"\n    },\n    {\n      \"title\": \"The low fire\",\n      \"happens\": \"Ivo counted the low fire ",
+      "```json\n{\n  \"description\": \"A series of promises and movements between characters as they deal with objects like ropes, knives, and charts. The tide turns and secrets are kept as characters face their own feelings since the storm.\",\n  \"beats\": [\n    {\n      \"title\": \"The mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\"\",\n      \"who\": [\n        \"Elspeth Dunstan\"\n      ],\n      \"where\": \"unknown\",\n      \"outcome\": \"The rope is not yet mended.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The bright map\",\n      \"happens\": \"Greer remembered the bright map and the promise made at the Glass Market.\",\n      \"who\": [\n        \"Greer Faull\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"Greer remembers the bright map and the promise made at the Glass Market.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The closed knife\",\n      \"happens\": \"Isolde asked Mara, \\\"Why did you clos the knife?\\\"\",\n      \"who\": [\n        \"Isolde Annear\",\n        \"Mara Penhallow\"\n      ],\n      \"where\": \"unknown\",\n      \"outcome\": \"Mara is asked why she closed the knife.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The patient net\",\n      \"happens\": \"Fenwick burned the patient net at Greywater.\",\n      \"who\": [\n        \"Fenwick Eddy\"\n      ],\n      \"where\": \"Greywater\",\n      \"outcome\": \"The patient net is burned.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The low fire\",\n      \"happens\": \"Ivo counted the "
+     ]
+    },
+    {
+     "task": "plan from what was told",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 33,
+     "lost": 0,
+     "score": -32,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "A series of interactions and memories involving various characters as they deal with promises, objects, and the aftermath of a storm. The article follows the movements of characters like Elspeth, Greer, Fenwick, and others as they navigate their own tasks and secrets.",
+      "Bram found the crooked gate at the Weir House. Rain came in off the water while Corin found the chart. Greer asked Hollis, \\",
+      "By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\",
+      "Corin said, \\",
+      "Elspeth says, \\",
+      "Fenwick said, \\",
+      "Greer asked Mara, \\",
+      "Greer said, \\",
+      "Greywater and Saltmarsh",
+      "Harrow Point and Tidewell",
+      "Isolde asked Mara, \\",
+      "Isolde said, \\",
+      "Jonah counted the salt-stained rope at Harrow Point. Fenwick asked Hollis, \\",
+      "Jonah remembered the grey oar and the promise made at Harrow Point. By evening the tide had traded the fire along Tidewell, and nobody spoke of it. Greer mended the dark oar at Harrow Point. Tamsin asked, \\",
+      "Jonah said, \\",
+      "Owen says, \\",
+      "Rain came in off the water while Jonah lifted the net. Mara said, \\",
+      "Rain came in off the water while Owen mended the oar. Tamsin asked Mara, \\",
+      "The article ends.",
+      "The bell and the boat"
+     ],
+     "replies": [
+      "```json\n{\n  \"description\": \"A series of interactions and memories involving various characters as they deal with promises, objects, and the aftermath of a storm. The article follows the movements of characters like Elspeth, Greer, Fenwick, and others as they navigate their own tasks and secrets.\",\n  \"beats\": [\n    {\n      \"title\": \"The mended rope\",\n      \"happens\": \"Elspeth says, \\\"Not yet. Not until the rope is mended.\\\"\",\n      \"who\": [\n        \"Elspeth\"\n      ],\n      \"where\": \"not specified\",\n      \"outcome\": \"Greer remembered the bright map and the promise made at the Glass Market.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The knife and the net\",\n      \"happens\": \"Isolde asked Mara, \\\"Why did you clos the knife?\\\" Fenwick burned the patient net at Greywater. Ivo counted the low fire at the Saltmarsh. Bram remembered the old key and the promise made at the Saltmarsh.\",\n      \"who\": [\n        \"Isolde\",\n        \"Mara\",\n        \"Fenwick\",\n        \"Ivo\",\n        \"Bram\"\n      ],\n      \"where\": \"Greywater and Saltmarsh\",\n      \"outcome\": \"The characters reflect on past promises and actions.\",\n      \"stage\": \"exposition\"\n    },\n    {\n      \"title\": \"The bell and the boat\",\n      \"happens\": \"By evening the tide had mended the bell along the Glass Market, and nobody spoke of it. Fenwick asked Corin, \\\"Where did you turn the boat?\\\"\",\n      \"who\": [\n        \"Fenwick\",\n        \"Corin\"\n      ],\n      \"where\": \"Glass Market\",\n      \"outcome\": \"Bram found the crooked "
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-21 19:22"
+}

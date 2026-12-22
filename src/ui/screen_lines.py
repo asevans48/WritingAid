@@ -14,6 +14,10 @@ subproject's name (shown only when the project has more than one). Write,
 Plot (today's shared plot; J.5 and J.6 give each subproject its own),
 Revise (Critique, Attributions), Publish and Studio (Video Studio).
 
+**Since E.2b both lines are built and not drawn** (``set_drawn``): each
+screen is a row of the list at the left (``screen_rows``), read from these
+tabs. They are drawn again when the rows cannot be made.
+
 Only one line shows a chosen tab: choosing a screen on one line leaves the
 other with none chosen. The screens are the same widgets in the same
 ``tab_widget`` (``screen_groups`` still owns them): the project's four are
@@ -98,6 +102,7 @@ class Lines:
         self.groups = groups
         self.tabs = groups.tabs
         self._syncing = False
+        self.drawn = True                  # E.2b: the list's rows stand in for the tabs
         self.keys: List[str] = []          # the project bar's tabs after the blank one
         self.holder = QWidget()
         self.holder.setObjectName(HOLDER)
@@ -158,7 +163,7 @@ class Lines:
                 index = self.bar.addTab(text)
                 self.bar.setTabToolTip(index, tip)
             self.tabs.setCornerWidget(self.sub_name, Qt.Corner.TopLeftCorner)
-            self.sub_name.show()
+            self.sub_name.setVisible(self.drawn)
         finally:
             self._syncing = False
         self.follow()
@@ -213,12 +218,12 @@ class Lines:
         self.project_name.setText(name)
         self.project_name.setToolTip(PROJECT_TIP.format(name=name or "This project", one=one)
                                      if name else "")
-        self.project_name.setVisible(bool(name))
+        self.project_name.setVisible(bool(name) and self.drawn)
         self.sub_name.setText(sub)
         self.sub_name.setToolTip(SUBPROJECT_TIP.format(one=one) if sub else "")
         # Both names take one width, so the two lines' tabs start in one
         # column; with no subproject's name, line 2 keeps the room blank.
-        self.sub_name.setVisible(bool(sub or name))
+        self.sub_name.setVisible(bool(sub or name) and self.drawn)
         for label in (self.project_name, self.sub_name):
             label.shared = 0                            # measured as it is
         width = min(NAME_W, max(_natural(self.project_name, name), _natural(self.sub_name, sub)))
@@ -229,6 +234,21 @@ class Lines:
         from PyQt6.QtCore import QEvent
         from PyQt6.QtWidgets import QApplication
         QApplication.sendEvent(self.tabs, QEvent(QEvent.Type.LayoutRequest))   # the corner again
+        from src.ui import screen_rows; screen_rows.refresh(self.mw)   # E.2b: the rows are the tabs
+
+    def set_drawn(self, drawn: bool) -> None:
+        """Draw both lines, or leave them built and hidden (E.2b: each screen
+        is a row of the list; the lines come back if the rows cannot be made)."""
+        self.drawn = drawn
+        self.row.setVisible(drawn)
+        self.tabs.tabBar().setVisible(drawn)
+        # Qt counts a hidden bar in the window's least height (50 px in Nocturne;
+        # E.11: the Studio did not fit a screen 600 px tall).
+        self.tabs.tabBar().setStyleSheet("" if drawn else _NO_ROOM)
+        self.refresh()
+
+
+_NO_ROOM = "QTabBar::tab { height: 0; min-height: 0; padding: 0; margin: 0; border: none; }"
 
 
 def _natural(label: Any, text: str) -> int:
@@ -318,6 +338,7 @@ def retitle(main_window: Any, key: str, label: str, tip: str = "") -> None:
         lines.bar.setTabText(i, label)
     if tip:
         lines.bar.setTabToolTip(i, tip)
+    from src.ui import screen_rows; screen_rows.refresh(main_window)   # E.2b
 
 
 def project_screens(main_window: Any) -> List[Any]:

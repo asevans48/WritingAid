@@ -157,6 +157,14 @@ def _record(result: "MoveResult", path: Path, before: Optional[bytes]) -> None:
 
 def _put_bytes(path: Path, data: Optional[bytes]) -> None:
     """Put a state file back exactly (or remove it, if it was not there)."""
+    from src.data import read_cache
+    try:
+        _put_bytes_back(path, data)
+    finally:
+        read_cache.drop(path)                        # SP.3: written here, so read again
+
+
+def _put_bytes_back(path: Path, data: Optional[bytes]) -> None:
     if data is None:
         try:
             path.unlink()

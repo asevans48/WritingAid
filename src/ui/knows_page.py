@@ -144,8 +144,9 @@ def run_from_page(page: Any, chapter_id: Optional[str] = None) -> bool:
             except Exception:
                 pass
             return False
-        from src.ui import tests_tab, write_ribbon
-        write_ribbon.show_tab(ce, tests_tab.TAB)
+        from src.ui import tests_tab
+        # E.3: the test's card comes up in the side panel by itself; the Tests
+        # menu is not opened over it.
         tests_tab.run(ce, ct.KNOWS)
         return True
     except Exception as e:                           # never escape a slot

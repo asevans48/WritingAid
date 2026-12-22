@@ -23,6 +23,7 @@ import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "knows"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 13, "Who knows what", "C.9", cp.READING_TEMPERATURE,
@@ -50,6 +51,7 @@ def fact_line(fact: Dict[str, Any]) -> str:
     return f"- {fact.get('text', '')} ({fact.get('label', '')}; there: {there})"
 
 
+@tests_words.standard("knows", KNOWS_SYSTEM)   # S.12
 def knows_prompt(cards_text: str, facts: Sequence[Dict[str, Any]], notes: Sequence[str],
                  scenes: Sequence[str], compact: bool = False,
                  earlier: str = "") -> Tuple[str, str]:

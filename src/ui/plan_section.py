@@ -109,6 +109,36 @@ def no_plan_html(issues: Any) -> str:
 
 # ── The chart ───────────────────────────────────────────────────────
 
+CHART_PARTS = 6                  # chapters named in the chart's tooltip
+
+
+def _read_title(issues: Any, points: List[Any], chapters: List[Tuple[str, str]]) -> str:
+    """The chart's tooltip (X.10 (c)): what the model read of each chapter
+    whose ratings were made from part of it, as a ``title`` attribute; ""
+    when every rated chapter was read whole."""
+    import html as _html
+    from src.ai import check_room, scene_tension
+    project = _project(issues)
+    rated = {p.chapter_id for p in points if p.tension is not None}
+    said = []
+    for cid, text in chapters:
+        if cid not in rated:
+            continue
+        line = check_room.read_line((scene_tension.stored(project, cid, text) or {}).get("read", ""))
+        if line:
+            chapter = project.find_chapter(cid) if hasattr(project, "find_chapter") else None
+            said.append((str(getattr(chapter, "title", "") or ""), line))
+    if not said:
+        return ""
+    lines = [f"{t}: {line}" if t and len(rated) > 1 else line for t, line in said[:CHART_PARTS]]
+    if len(said) > CHART_PARTS:
+        lines.append(f"And {len(said) - CHART_PARTS} more, read in part.")
+    # Qt hands a title on as it is written, so it is one that is drawn: <qt>
+    # reads &lt; and wraps a long line.
+    lines = [_html.escape(x, quote=True) for x in lines]
+    return " title='<qt>Tension, as a model rates it.<br><br>" + "<br>".join(lines) + "</qt>'"
+
+
 def chart_html(issues: Any, chapter_report: Any, text: str) -> str:
     """One small chart: every scene of the manuscript (or this chapter's,
     when the book is not known)."""
@@ -139,6 +169,7 @@ def chart_html(issues: Any, chapter_report: Any, text: str) -> str:
     issues.outline_charts = {name: outline_chart.render(points, chapter_report.chapter_id,
                                                         width, ratio)}
     tension = any(p.tension is not None for p in points)
+    title = _read_title(issues, points, chapters) if tension else ""
     n_ch = len({p.chapter_id for p in points})
     scope = "the book" if n_ch > 1 else "this chapter"
     if tension:
@@ -152,7 +183,7 @@ def chart_html(issues: Any, chapter_report: Any, text: str) -> str:
                   "dialogue. Without a model this shows pacing, not tension.")
     return (f"<div style='margin-top:6px; color:{PALETTE['ink_soft']}'>Scenes across {scope} "
             f"({len(points)}):</div><div><img src='{name}' width='{width}' height='"
-            f"{outline_chart.HEIGHT}'></div><div style='color:{PALETTE['ink_faint']}'>{legend}</div>")
+            f"{outline_chart.HEIGHT}'{title}></div><div style='color:{PALETTE['ink_faint']}'>{legend}</div>")
 
 
 def load_chart(issues: Any, name: str):

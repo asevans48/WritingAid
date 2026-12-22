@@ -171,6 +171,9 @@ def read_back(mw: Any, only_if_changed: bool = False) -> bool:
     """The Plot screen into the plot it shows, when that is the one open.
     A box Qt has deleted raises, as the save expects."""
     project, w = _project(mw), _widget(mw)
+    from src.ui import project_screens
+    if not project_screens.filled(mw, project_screens.PLOT):     # SP.12: not this project's
+        return False
     if project is None or w is None or not shows_open(mw):
         return False
     if only_if_changed and not getattr(w, "_plot_dirty", True):

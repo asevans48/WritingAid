@@ -55,6 +55,13 @@ DESCRIPTION_TITLE = "Subproject Description"
 CRITIQUE_THIS = "Critique this subproject"
 ACROSS = "continuity across subprojects"
 MAIN = "Main manuscript"                          # the first subproject's fallback name
+NOVELLA = "Novella"                               # E.13: the kind of a subproject that is a Novel
+# E.13: the first manuscript while it is empty, on the project's own row.
+FIRST_EMPTY = "Main manuscript (empty)"
+FIRST_EMPTY_TIP = ("The main manuscript is empty, so it has no row here. Right-click ▸ Main manuscript "
+                   "(empty) has everything its row had; it has a row again with its first chapter.")
+FIRST_OPEN = "Open it"
+FIRST_OPEN_TIP = "Open it: the main manuscript in Write, to start its first chapter"
 SKIP = "kind_words_skip"                          # the kind filter's own mark
 
 # J.6: whose plot the Plot screen shows ({name}: the open subproject;
@@ -322,7 +329,21 @@ def offered_name(project: Any, kind: Optional[str]) -> str:
         return ""
     if not kind or kind == pk.NOVEL:
         return project.next_subproject_name()
+    if kind == "academic":                       # Z.11b (Z.11 (c)): "Paper 1", the kind's word
+        return project.next_subproject_name(base=pk.words_for(project, "novella", kind)[0])
     return project.next_subproject_name(base=pk.label(kind))
+
+
+def kind_label(project: Any, scope: Optional[str], kind: str) -> str:
+    """The name of a subproject's kind (E.13): "Novella" for one that is a
+    Novel and was made as a novella (``Subproject.kind``, read and never
+    written here), else the kind's own label. The first manuscript is a
+    Novel."""
+    if scope and kind == pk.NOVEL:
+        sp = project.get_subproject(scope) if hasattr(project, "get_subproject") else None
+        if sp is not None and (getattr(sp, "kind", "novella") or "novella") == "novella":
+            return NOVELLA
+    return pk.label(kind)
 
 
 def kind_word(project: Any, scope: Optional[str]) -> str:

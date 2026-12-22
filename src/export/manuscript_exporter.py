@@ -9,7 +9,7 @@ format's own italics, bold and headings, or plain text, never asterisks
 import html
 import uuid
 import zipfile
-from typing import Any, List, Optional
+from typing import Any, List, Optional, Tuple
 from xml.sax.saxutils import escape as _xml_escape
 
 from docx import Document
@@ -90,6 +90,64 @@ def _paragraphs(content: str) -> List[str]:
         # Single-newline prose — treat each non-empty line as a para.
         paras = [ln.strip() for ln in text.split("\n") if ln.strip()]
     return paras or [text.strip()]
+
+
+#: The e-book's style sheet (lifted out of ``export_for_kindle`` in E.6: the
+#: preview draws with the same one).
+EPUB_CSS = ("p { text-indent: 1.5em; margin: 0; }\n"
+            "p.first, p.break { text-indent: 0; }\n"
+            "p.break { text-align: center; margin: 1em 0; }\n"
+            "h1, h2 { text-align: center; }\n")
+
+
+def epub_chapter(chapter: Any, i: int) -> Tuple[str, List[str]]:
+    """Chapter ``i`` of an e-book: its heading, and its body as a list, the
+    heading's ``<h1>`` and then one piece for each paragraph of the text in
+    order ("" for the chapter's own title, written again and left out). The
+    file's body is the pieces joined."""
+    heading = (chapter.title or "").strip() or _say(f"Chapter {i}")
+    body = [f'<h1>{html.escape(heading, quote=False)}</h1>']
+    first = True
+    for para in _paragraphs(chapter.content or ""):
+        if is_scene_break(para):
+            body.append('<p class="break">* * *</p>')
+            first = True
+            continue
+        kind, text = get_line_style(para)
+        if kind != MarkdownStyle.NORMAL:
+            own = text.strip().lower() == heading.lower()
+            body.append("" if own else f'<h2>{html.escape(text.strip(), quote=False)}</h2>')
+            first = True
+            continue
+        cls = ' class="first"' if first else ''
+        body.append(f'<p{cls}>{_html_runs(para)}</p>')
+        first = False
+    return heading, body
+
+
+CENTRED, TEXT = "centred", "text"
+
+
+def document_heading(chapter: Any, i: int) -> str:
+    """Chapter ``i``'s heading in a Word document."""
+    return chapter.title or _say(f"Chapter {i}")
+
+
+def document_parts(content: str, centre_breaks: bool = False) -> List[Tuple[str, str]]:
+    """A chapter's text as the Word document has it (lifted out of
+    ``_write_docx`` in E.8: the preview's Script and Transcript are made of
+    the same): ``CENTRED``, a heading's words or, with ``centre_breaks``, a
+    scene break; ``TEXT``, a paragraph with its Markdown."""
+    out = []
+    for para in _paragraphs(content):
+        style, text = get_line_style(para)
+        if centre_breaks and is_scene_break(para):
+            out.append((CENTRED, para.strip()))
+        elif style != MarkdownStyle.NORMAL:
+            out.append((CENTRED, text.strip()))
+        else:
+            out.append((TEXT, para))
+    return out
 
 
 class ManuscriptExporter:
@@ -182,15 +240,14 @@ class ManuscriptExporter:
                 if i < len(chapters) - 1:
                     doc.add_page_break()
                 continue
-            doc.add_heading(chapter.title or _say(f"Chapter {i + 1}"), 2 if parts else 1)
-            for para in _paragraphs(chapter.content):
-                style, text = get_line_style(para)
-                if self._centred(para):
-                    doc.add_paragraph(para.strip()).alignment = WD_ALIGN_PARAGRAPH.CENTER
-                elif style != MarkdownStyle.NORMAL:
-                    doc.add_paragraph(text.strip()).alignment = WD_ALIGN_PARAGRAPH.CENTER
+            doc.add_heading(document_heading(chapter, i + 1), 2 if parts else 1)
+            for what, text in document_parts(chapter.content, self._centre()):
+                para = doc.add_paragraph()
+                if what == CENTRED:
+                    para.add_run(text)
+                    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 else:
-                    _add_runs(doc.add_paragraph(), para)
+                    _add_runs(para, text)
             if i < len(chapters) - 1:
                 doc.add_page_break()
         doc.save(output_path)
@@ -459,10 +516,7 @@ class ManuscriptExporter:
                 book.add_author(author)
             style = epub.EpubItem(
                 uid="style", file_name="style/book.css", media_type="text/css",
-                content=("p { text-indent: 1.5em; margin: 0; }\n"
-                         "p.first, p.break { text-indent: 0; }\n"
-                         "p.break { text-align: center; margin: 1em 0; }\n"
-                         "h1, h2 { text-align: center; }\n"))
+                content=EPUB_CSS)
             book.add_item(style)
 
             epub_chapters = []
@@ -481,25 +535,9 @@ class ManuscriptExporter:
                     toc.append((page, []))
                     continue
                 i += 1
-                heading = (chapter.title or "").strip() or _say(f"Chapter {i}")
+                heading, body = epub_chapter(chapter, i)
                 c = epub.EpubHtml(title=heading, file_name=f'chapter_{i:03d}.xhtml', lang='en')
                 c.add_item(style)
-                body = [f'<h1>{html.escape(heading, quote=False)}</h1>']
-                first = True
-                for para in _paragraphs(chapter.content or ""):
-                    if is_scene_break(para):
-                        body.append('<p class="break">* * *</p>')
-                        first = True
-                        continue
-                    kind, text = get_line_style(para)
-                    if kind != MarkdownStyle.NORMAL:
-                        if text.strip().lower() != heading.lower():
-                            body.append(f'<h2>{html.escape(text.strip(), quote=False)}</h2>')
-                        first = True
-                        continue
-                    cls = ' class="first"' if first else ''
-                    body.append(f'<p{cls}>{_html_runs(para)}</p>')
-                    first = False
                 c.content = "".join(body)
                 book.add_item(c)
                 epub_chapters.append(c)

@@ -301,9 +301,11 @@ def test_shadow_sends_today_and_logs_what_it_would_use(server, tmp_path, limits)
 def test_on_sends_the_policys_settings_and_logs_the_probability(server, tmp_path, limits):
     _tick()
     model_setup.turn_on(model_setup.server_key(URL, "fast"), "chat")
+    # what the policy chooses before the reply: the reply's episode is then learned from,
+    # which may move the choice for the next one (S.14: the refitted policy's margin is small)
+    want = tuple(controller.policy_for("chat-fast").act(_context()).levels)
     choice, gid = _chat(_client(), _project(tmp_path))
-    pol = controller.policy_for("chat-fast")
-    assert choice.levels == tuple(pol.act(_context()).levels)
+    assert choice.levels == want
     row = log.read().steps[-1]
     assert row["applied"] == list(choice.levels) and row["propensity"] == 1.0
     assert row["policy"] == "linear-v1:chat-fast" and row["controller"]["mode"] == "on"
@@ -491,7 +493,10 @@ def test_forty_poor_episodes_send_it_back_and_restore_the_gated_file(tmp_path, l
     for i in range(60, 120):
         controller.learn(_episode(i, mode="shadow", v=1.0, r=0.3))
     assert model_setup.mode("chat", "box", "fast", key)[0] == "shadow"
-    assert controller.pending_words() == []
+    # nothing says it is on again; what it learned in shadow may say a refit is due (S.14:
+    # the refitted policy chooses further from today's settings, which these episodes used)
+    assert all(w.startswith("Settings while it writes: a refit is due")
+               for w in controller.pending_words())
 
 
 def test_the_monitor_line():

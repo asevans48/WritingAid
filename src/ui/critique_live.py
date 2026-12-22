@@ -85,7 +85,8 @@ def _bar_of(widget: Any):
         return None
     if isinstance(widget, QTextBrowser):
         return widget.verticalScrollBar()
-    found = widget.findChild(QTextBrowser)
+    from src.ui.kind_words import kid
+    found = kid(widget, QTextBrowser)
     return found.verticalScrollBar() if found is not None else None
 
 

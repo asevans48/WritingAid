@@ -50,6 +50,19 @@ DESCRIPTION_MAX_CHARS = 160
 
 SYSTEM = ("You describe a writer's prose voice for the writer: how it is written, "
           "never what happens in it. Be brief and concrete. Follow the answer format exactly.")
+JOB = "voice.naming"
+from src.ai import prompt_standard as _ps                  # S.18: in the bank, word for word
+_ps.register(JOB, SYSTEM)
+
+
+def system_for(llm: Any) -> str:
+    """The system sent: ``SYSTEM``, or (``rules_people``) the bank's with the
+    house rules for lines the app reads, in their short wording (the reply is
+    80 tokens), and without a project's words (the voice spans projects)."""
+    from src.ai import model_tier
+    from src.ai import people_kind as pk
+    return pk.system(JOB, SYSTEM, llm, None, pk.LINES, skip=pk.NAMING_SKIP,
+                     tier=model_tier.SMALL)
 
 
 class Busy(Exception):
@@ -279,8 +292,9 @@ def ask(llm, prompt: str, max_tokens: int = 80, wait: float = BUSY_WAIT) -> str:
     """One short call. An on-device model is used only while no other
     feature is generating with it (waits up to ``wait`` seconds, then
     raises :class:`Busy`)."""
+    system = system_for(llm)                                # S.18
     if not _on_device(llm):
-        return llm.generate_text(prompt, SYSTEM, max_tokens=max_tokens, temperature=0.3)
+        return llm.generate_text(prompt, system, max_tokens=max_tokens, temperature=0.3)
     from src.ai.mlx_utils import MLX_GENERATE_LOCK
     deadline = time.monotonic() + max(0.0, wait)
     while not MLX_GENERATE_LOCK.acquire(blocking=False):
@@ -288,7 +302,7 @@ def ask(llm, prompt: str, max_tokens: int = 80, wait: float = BUSY_WAIT) -> str:
             raise Busy()
         time.sleep(1.0)
     try:
-        return llm.generate_text(prompt, SYSTEM, max_tokens=max_tokens, temperature=0.3)
+        return llm.generate_text(prompt, system, max_tokens=max_tokens, temperature=0.3)
     finally:
         MLX_GENERATE_LOCK.release()
 

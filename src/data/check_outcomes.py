@@ -66,7 +66,8 @@ LAST, KINDS, TRIAL = "last", "kinds", "trial"        # M.2
 
 NOVEL, SCRIPT, ARTICLE = "novel", "script", "article"
 FAMILY = {"video_series": SCRIPT, "podcast": SCRIPT,
-          "editorial_series": ARTICLE, "journalism": ARTICLE}
+          "editorial_series": ARTICLE, "journalism": ARTICLE,
+          "academic": ARTICLE}              # Z.11: scored with the articles
 FOUR_IN_FIVE = 0.8          # decision 3: the quality target
 # Checks counted here that are not readiness checks or style kinds (M.2):
 # never toned down; a report decides from their figure.
@@ -206,7 +207,7 @@ def counts(project: Any) -> Dict[str, Dict[str, Any]]:
         hit = _cache.get(str(path))
         if hit is not None and hit[0] == stamp:
             return hit[1]
-        raw = rs.load(project).get(KEY)
+        raw = rs.view(project).get(KEY)
         data = ({str(k): _clean(v) for k, v in raw.items() if is_check(str(k))}
                 if isinstance(raw, dict) else {})
         if len(_cache) > 50:

@@ -43,6 +43,7 @@ from PyQt6.QtWidgets import (
 from src.ui import fonts
 from src.ui.model_controls import ONLINE, LauncherControls, WriteControls, _deleted
 from src.ui.styles import T
+from src.ui.kind_words import kids
 
 MAIN = ("Main", "violet_ink")
 
@@ -694,7 +695,7 @@ def build_write(dlg: Any, model_settings: QWidget, api_keys: QWidget,
         print(f"[model pages] Settings keeps its old pages: {e}")
         return None
     old = _inner(local_models)
-    for group in old.findChildren(QGroupBox):    # now on the page above: hidden here
+    for group in kids(old, QGroupBox):    # now on the page above: hidden here
         if group.title() in ("Models", "Download Models") or \
                 group.title().startswith("Hugging Face Inference API"):
             group.setVisible(False)

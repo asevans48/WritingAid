@@ -199,7 +199,7 @@ def test_the_write_screen_shows_minutes_where_the_word_count_is(app, tmp_path):
         # The tree's hover on the manuscript and on a chapter.
         tree = me.manuscript_tree
         tree.rebuild()
-        top = tree.topLevelItem(0)
+        top = tree.rows()[0]
         assert "3,000 words, about 20 min" in top.toolTip(0)
         assert "1,500 words, about 10 min" in top.child(0).toolTip(0)
         # Back to a Novel: exactly the old lines.
@@ -207,7 +207,7 @@ def test_the_write_screen_shows_minutes_where_the_word_count_is(app, tmp_path):
         runtime_ui.refresh(type("W", (), {"manuscript_editor": me})())
         assert ce.word_count_label.text() == "Words: 1500"
         assert me.total_word_count_label.text() == "Total: 3,000"
-        assert "min" not in tree.topLevelItem(0).toolTip(0)
+        assert "min" not in tree.rows()[0].toolTip(0)
     finally:
         me.close()
         me.deleteLater()

@@ -1,0 +1,290 @@
+{
+ "date": "2026-12-21",
+ "label": "box-fast-s23",
+ "model": "fast",
+ "rounds": 3,
+ "scoring": "by rule (each answer's own words)",
+ "sides": {
+  "with": [
+   {
+    "world_check": {
+     "score": 2,
+     "rows": [
+      {
+       "chapter": 1,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": false,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\nAs of The flood: Description, Fallen: two of its three arches swept away in the flood. Nothing crosses.; The flood took two arches; nothing crosses. The ferry at Low Stair i…\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": false,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\nAs of The fire: Description, A burned shell; the wheel is still. No flour.; Tam Ruske lodges at the Lamb now.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 0
+      }
+     ]
+    }
+   },
+   {
+    "world_check": {
+     "score": 2,
+     "rows": [
+      {
+       "chapter": 1,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": false,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\nAs of The flood: Description, Fallen: two of its three arches swept away in the flood. Nothing crosses.; The flood took two arches; nothing crosses. The ferry at Low Stair i…\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": false,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\nAs of The fire: Description, A burned shell; the wheel is still. No flour.; Tam Ruske lodges at the Lamb now.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 0
+      }
+     ]
+    }
+   },
+   {
+    "world_check": {
+     "score": 2,
+     "rows": [
+      {
+       "chapter": 1,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": false,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\nAs of The flood: Description, Fallen: two of its three arches swept away in the flood. Nothing crosses.; The flood took two arches; nothing crosses. The ferry at Low Stair i…\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 0
+      },
+      {
+       "chapter": 5,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": false,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\nAs of The fire: Description, A burned shell; the wheel is still. No flour.; Tam Ruske lodges at the Lamb now.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 0
+      }
+     ]
+    }
+   }
+  ],
+  "without": [
+   {
+    "world_check": {
+     "score": 0,
+     "rows": [
+      {
+       "chapter": 1,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": -1
+      },
+      {
+       "chapter": 5,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": -1
+      }
+     ]
+    }
+   },
+   {
+    "world_check": {
+     "score": 0,
+     "rows": [
+      {
+       "chapter": 1,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": -1
+      },
+      {
+       "chapter": 5,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": -1
+      }
+     ]
+    }
+   },
+   {
+    "world_check": {
+     "score": 0,
+     "rows": [
+      {
+       "chapter": 1,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 1,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": 1
+      },
+      {
+       "chapter": 5,
+       "element": "Wend Bridge",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Wend Bridge):\nPlace: Wend Bridge\nplace type: natural_landmark | A stone bridge of three arches over the River Wend: the only road from Harrowby to Corvel Mill. Carts cross it every day.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": -1
+      },
+      {
+       "chapter": 5,
+       "element": "Corvel Mill",
+       "conflict": false,
+       "readable": true,
+       "sent": "RECORD (Place: Corvel Mill):\nPlace: Corvel Mill\nplace type: settlement | A working water mill of three storeys, grinding flour for the valley, run by the miller Tam Ruske, who lives above the wheel.\n\nPASSAGES THAT NAME IT:\nIlse drove the cart across the Wend Bridge, the old arches ringing under the wheels, and by noon she was at Corvel Mill, where Tam Ruske's wheel turned and flour hung in the air. She bought twenty sacks and was home by dark.\n\nDoes the text agree with the record? Reply in JSON only:\n{\"verdict\": \"consistent\" | \"conflict\" | \"explained\", \"reason\": \"one sentence\", \"quote\": \"the sentence from the passages that conflicts, exactly\", \"field\": \"the record field that disagrees, or \\\"\\\"\", \"record_fix\": \"a new value for that field if the record is wrong, else \\\"\\\"\", \"text_fix\": \"the sentence rewritten to agree with the record, else \\\"\\\"\"}",
+       "reason": "",
+       "score": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "uses": {
+  "world_check": {
+   "with": [
+    2,
+    2,
+    2
+   ],
+   "without": [
+    0,
+    0,
+    0
+   ],
+   "noise": 0,
+   "mean_with": 2.0,
+   "mean_without": 0.0,
+   "decision": "no worse"
+  }
+ },
+ "seconds": 49.0
+}

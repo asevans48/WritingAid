@@ -69,8 +69,8 @@ def boxes(monkeypatch):
 
 def _rows(tree):
     out = []
-    for i in range(tree.topLevelItemCount()):
-        top = tree.topLevelItem(i)
+    assert tree.topLevelItemCount() == 1          # E.13: the project's row, all else under it
+    for top in tree.rows():
         out.append((top.text(0), top.text(1)))
         for j in range(top.childCount()):
             out.append(("  " + top.child(j).text(0), ""))
@@ -92,7 +92,8 @@ def test_the_tree_shows_every_manuscript_and_chapter(app, tmp_path):
     assert _rows(tree)[:4] == [("📖 Main Manuscript", "3"), ("  1. The Storm", ""),
                                ("  2. The Pier", ""), ("  3. The Letter", "")]
     assert _rows(tree)[4] == ("📘 The Fall", "2")
-    assert tree.topLevelItem(2).text(0) == mt.NEW_NOVELLA
+    assert tree.topLevelItem(0).text(0) == "Saga"
+    assert tree.rows()[2].text(0) == mt.NEW_NOVELLA
     # The open manuscript is expanded, the others collapsed; the open chapter is current.
     assert tree.manuscript_item(None).isExpanded()
     assert not tree.manuscript_item(fall).isExpanded()
@@ -116,10 +117,10 @@ def test_the_old_row_is_gone_and_the_counts_fall(app, tmp_path):
     buttons = [b.text() for b in w.findChildren((QPushButton, QToolButton))
                if b.isVisibleTo(w) and (b.text().strip() or not b.icon().isNull())]
     # D.13: 18 became 11 (the top row and the toolbar became a ribbon whose
-    # tab shows its own row), and its tab names are the one tab bar shown.
-    assert "Novellas ▾" not in buttons and len(buttons) == 12, buttons   # 12: Details (27 Nov)
-    ribbon_bar = w.current_chapter_editor.write_ribbon.bar
-    assert not any(b.isVisibleTo(w) for b in w.findChildren(QTabBar) if b is not ribbon_bar)
+    # tab shows its own row). E.3: its five tabs are four menu buttons, so
+    # 15 and no tab bar at all.
+    assert "Novellas ▾" not in buttons and len(buttons) == 15, buttons
+    assert not any(b.isVisibleTo(w) for b in w.findChildren(QTabBar))
     # Kept, hidden, and still kept right: other code reads them.
     assert w.subproject_tabs.count() == 2 and w.chapter_list.count() == 3
 

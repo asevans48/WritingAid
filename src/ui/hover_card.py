@@ -33,7 +33,8 @@ def watch_editor(card, editor) -> None:
         if card.isVisible() and not still_flagged(card, editor):
             card.hide()
 
-    editor.document().contentsChange.connect(on_edit)
+    from src.ui.kept import kept
+    editor.document().contentsChange.connect(kept(card, on_edit))
     editor.textChanged.connect(on_redraw)
 
 

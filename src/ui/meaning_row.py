@@ -25,6 +25,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
 
+from src.ui.kind_words import kids
+
 LABEL = "Search by meaning"
 OBJECT = "meaningCombo"
 LINE_OBJECT = "meaningLine"
@@ -201,7 +203,7 @@ def to_models(dialog: Any) -> bool:
                 dialog._category_list.setCurrentRow(row)
                 return True
         from PyQt6.QtWidgets import QTabWidget
-        for tabs in dialog.findChildren(QTabWidget):
+        for tabs in kids(dialog, QTabWidget):
             for i in range(tabs.count()):
                 if tabs.tabText(i) == "Models":
                     tabs.setCurrentIndex(i)

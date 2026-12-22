@@ -179,7 +179,8 @@ class Least:
 #: checks each against what that task's builder really sends.
 LEAST: Dict[str, Least] = {
     "model_for_rephrase": Least("the beat outline", "draft: outline", 3700, 0, 1300),
-    "model_for_adaptation": Least("an adaptation's first draft", "adaptation", 660, 700, 1620),
+    "model_for_adaptation": Least("an adaptation's first draft", "adaptation", 790, 700, 1620),
+    #                         (660 until round 297: S.23b's house rules for rewording add ~100)
     "model_for_plot": Least("the Plot assistant", "plot tab: discuss", 3350, 1500, 810,
                             fixed=False),
     "model_for_worldbuilding": Least("World check", "world check", 580, 300, 612),
@@ -187,7 +188,8 @@ LEAST: Dict[str, Least] = {
                                  1770, 700, 470),
     "model_for_critique": Least("the critique reports", "critique: pacing", 2810, 1700, 1720),
     "model_for_book": Least("loose threads", "loose threads", 3620, 0, 800),
-    "model_for_voice": Least("the reading of your voice", "voice reading", 260, 1400, 340),
+    "model_for_voice": Least("the reading of your voice", "voice reading", 310, 1400, 340),
+    #                     (260 until round 297: S.23b's house rules for the characters add ~50)
     "model_for_general": Least("the chat", "chat: general", 3300, 1500, 540, fixed=False),
 }
 

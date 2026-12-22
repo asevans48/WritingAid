@@ -18,6 +18,7 @@ import re
 from typing import Any, Dict, Optional, Sequence
 
 from src.ai import character_prompts as cp
+from src.ai import tests_words
 
 KEY = "setups"
 cp.PROMPTS[KEY] = cp.Prompt(KEY, 20, "Setups and payoffs", "C.18",
@@ -57,6 +58,7 @@ def earlier_lines(earlier: Sequence[Dict[str, Any]]) -> str:
     return "\n".join(out)
 
 
+@tests_words.standard("setups", SETUPS_SYSTEM)   # S.12
 def setups_prompt(earlier: Sequence[Dict[str, Any]], numbered: str, compact: bool = False):
     """(system, user) for prompt 20. ``earlier``: the earlier setups not yet
     paid off ({what, number, quote}), already cut to the limit; ``numbered``:

@@ -156,6 +156,7 @@ class WorldPlan:
     entries: List[Entry] = field(default_factory=list)
     real_source: bool = False       # the other project's people are real
     sources_file: bool = False      # it has a sources list (F.7)
+    interviews_file: bool = False   # it has interviews brought in (Z.9): they stay behind too
 
     def groups(self) -> List[Tuple[str, List[Entry]]]:
         out: Dict[str, List[Entry]] = {}
@@ -269,6 +270,11 @@ def offer(source: Any, target: Any) -> WorldPlan:
         wp.sources_file = sources_store.has_any(source)
     except Exception:
         wp.sources_file = False
+    try:
+        from src.data import interviews
+        wp.interviews_file = interviews.has_any(source)
+    except Exception:
+        wp.interviews_file = False
     swb, twb = source.worldbuilding, target.worldbuilding
     for kind in (CHARACTERS,) + tuple(k for k, _g in WORLD_LISTS):
         mine = {}
@@ -446,6 +452,8 @@ class WorldAdded:
     fills: List[Fill] = field(default_factory=list)
     files: Dict[str, str] = field(default_factory=dict)   # copied picture → the entry's id
     events: List[str] = field(default_factory=list)       # timeline events added
+    event_ids: Dict[str, str] = field(default_factory=dict)  # PC.5: the other's event id → the added one's
+    element_ids: Dict[str, str] = field(default_factory=dict)  # PC.7: "<kind>:<old id>" → the added one's
     people: Dict[str, Dict[str, Any]] = field(default_factory=dict)        # new id → entry
     people_fills: Dict[str, Dict[str, Any]] = field(default_factory=dict)  # id → {key: value}
     missing_pictures: List[str] = field(default_factory=list)
@@ -631,8 +639,10 @@ def apply(p: Any, added: Any, project_dir: Path, scope_map: Dict[str, str],
         pictures.copy(obj, e.kind, obj.id, name_of(e.kind, obj, wb))
         lists[e.kind].append(obj)
         rec.added.append((e.kind, str(obj.id), _dump(obj), name_of(e.kind, obj, wb)))
+        rec.element_ids[f"{e.kind}:{e.key}"] = str(obj.id)   # PC.7: its changes at points follow
         if e.kind == "historical_events":
             rec.events.append(str(obj.id))
+            rec.event_ids[str(e.key)] = str(obj.id)      # PC.5: its point of change follows
     _encyclopedia(wp, swb, wb, rec)
     _sections(wp, swb, wb, rec)
     target.worldbuilding, target.characters = wb, chars

@@ -26,6 +26,8 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from src.ai import prompt_standard
+
 MAX_ITEMS = 40               # per stage per chapter (cloud models)
 MAX_ITEMS_COMPACT = 20       # on-device models
 LAZY_SHARE = 0.9             # a model that clears nearly everything isn't trusted
@@ -69,6 +71,13 @@ SYSTEM = ("You are an experienced fiction editor reviewing an automatic checker'
           "one chapter. You keep real problems a good editor would fix, and clear false "
           "alarms: deliberate style, dialogue and dialect, names and invented words, and the "
           "author's own stated habits.")
+prompt_standard.register("judge.readiness", SYSTEM)          # S.13
+
+
+def system(llm: Any) -> str:
+    """The system prompt as sent: the kind's words and the house rules."""
+    return prompt_standard.system("judge.readiness", llm, "lines", "rules_judges")
+
 
 STAGE_WORDS = {"line": "sentence-level style", "copyedit": "spelling, grammar and consistency",
                "scene": "dialogue", "structure": "structure", "proof": "proofreading"}
@@ -169,7 +178,8 @@ def rounds(llm: Any, stage: str, cands: List[Dict], context: str = "",
     try:
         from src.ai import check_room
         asked = PER_REPLY + PER_ITEM * len(cands)
-        got = check_room.held(llm, asked, build_prompt(stage, cands, context, compact), SYSTEM)
+        got = check_room.held(llm, asked, build_prompt(stage, cands, context, compact),
+                              system(llm))
     except Exception:                                       # noqa: BLE001
         return [(0, cands)]
     if not got or got >= asked:
@@ -190,7 +200,7 @@ def judge_stage(llm: Any, stage: str, stage_results, text: str, context: str = "
     verdicts: Dict[int, Tuple[bool, str]] = {}
     for at, group in rounds(llm, stage, cands, context, compact):
         try:
-            reply = llm.generate_text(build_prompt(stage, group, context, compact), SYSTEM,
+            reply = llm.generate_text(build_prompt(stage, group, context, compact), system(llm),
                                       max_tokens=PER_REPLY + PER_ITEM * len(group),
                                       temperature=0.2)
         except Exception as e:

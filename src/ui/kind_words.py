@@ -105,6 +105,21 @@ def _label_ok(label: QLabel) -> bool:
     return not label.property("kind_words_skip")
 
 
+def kids(root: QWidget, kind: type, name: str = "") -> list:
+    """``findChildren``, less any whose Python object is an older one of
+    another type (a tooltip's label Qt made and deleted, its place taken by
+    something else): asking that for its words ends the app (E.11; and in a
+    full run on 20 Dec, as a project was opened). For every look through a
+    window's parts (round 244); ``name``: only those called so."""
+    found = root.findChildren(kind, name) if name else root.findChildren(kind)
+    return [w for w in found if w.inherits(kind.__name__)]
+
+
+def kid(root: QWidget, kind: type) -> Any:
+    """The first of them, or None: ``findChild``, with the same care."""
+    return next(iter(kids(root, kind)), None)
+
+
 def relabel(root: QWidget) -> None:
     """Buttons, group titles and short labels under ``root``, and its title."""
     if root is None or not active():
@@ -116,25 +131,25 @@ def relabel(root: QWidget) -> None:
 
         def mine(w):                             # not a card or popup of its own
             return w.window() is win
-        for b in root.findChildren(QAbstractButton):
+        for b in kids(root, QAbstractButton):
             if mine(b):
                 _swap(b, "t", b.text, b.setText)
                 _short_words(b)                    # F.15: a narrow row's words too
-        for g in root.findChildren(QGroupBox):
+        for g in kids(root, QGroupBox):
             if mine(g):
                 _swap(g, "t", g.title, g.setTitle)
-        for lab in root.findChildren(QLabel):
+        for lab in kids(root, QLabel):
             if mine(lab) and _label_ok(lab):
                 _swap(lab, "t", lab.text, lab.setText)
-        for box in root.findChildren((QLineEdit, QTextEdit, QPlainTextEdit)):   # F.15
+        for box in (w for kind in (QLineEdit, QTextEdit, QPlainTextEdit) for w in kids(root, kind)):   # F.15
             if mine(box) and box.property(LONG):
                 _swap(box, "h", box.placeholderText, box.setPlaceholderText)
-        for bar in root.findChildren(QTabBar):   # F.15: tab names are the app's
+        for bar in kids(root, QTabBar):   # F.15: tab names are the app's
             if mine(bar) and not bar.property("kind_words_skip"):
                 for i in range(bar.count()):
                     _swap(bar, f"tab{i}", lambda b=bar, n=i: b.tabText(n),
                           lambda t, b=bar, n=i: b.setTabText(n, t))
-        for box in root.findChildren(QComboBox):          # F.15: a list of the app's own words
+        for box in kids(root, QComboBox):          # F.15: a list of the app's own words
             if mine(box) and box.property(LONG):
                 for i in range(box.count()):
                     _swap(box, f"i{i}", lambda c=box, n=i: c.itemText(n),
@@ -142,6 +157,9 @@ def relabel(root: QWidget) -> None:
         combo = getattr(root, "draft_selector", None)    # "Editing: Main Manuscript ▾"
         if combo is not None and combo.count() and not combo.itemData(0):
             _swap(combo, "0", lambda: combo.itemText(0), lambda t: combo.setItemText(0, t))
+        panel = getattr(root, "left_panel", None)        # E.2: Write's list, in the window's own box
+        if isinstance(panel, QWidget) and not root.isAncestorOf(panel):
+            relabel(panel)
     except Exception as e:
         print(f"[kind words] relabel: {e}")
 

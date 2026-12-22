@@ -1,0 +1,131 @@
+{
+ "part": "analyze",
+ "switch": "rules_analyze",
+ "size": "standard",
+ "cases": {
+  "claims": {
+   "before": [
+    50.0,
+    50.0,
+    47.4,
+    50.0
+   ],
+   "after": [
+    52.9,
+    52.9,
+    42.1,
+    42.1
+   ],
+   "noise": 2.6000000000000014,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "score": 50.0,
+   "right": 9,
+   "wrong": 9,
+   "precision": 0.5,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 0,
+   "seconds": 10.8
+  },
+  {
+   "score": 52.9,
+   "right": 9,
+   "wrong": 8,
+   "precision": 0.5294117647058824,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 0,
+   "seconds": 8.2
+  },
+  {
+   "score": 50.0,
+   "right": 9,
+   "wrong": 9,
+   "precision": 0.5,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 1,
+   "seconds": 10.2
+  },
+  {
+   "score": 52.9,
+   "right": 9,
+   "wrong": 8,
+   "precision": 0.5294117647058824,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 1,
+   "seconds": 8.9
+  },
+  {
+   "score": 47.4,
+   "right": 9,
+   "wrong": 10,
+   "precision": 0.47368421052631576,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 2,
+   "seconds": 10.3
+  },
+  {
+   "score": 42.1,
+   "right": 8,
+   "wrong": 11,
+   "precision": 0.42105263157894735,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 2,
+   "seconds": 8.7
+  },
+  {
+   "score": 50.0,
+   "right": 9,
+   "wrong": 9,
+   "precision": 0.5,
+   "plain_marked": 11,
+   "plain_found": 9,
+   "meets": false,
+   "id": "claims",
+   "after": false,
+   "repeat": 3,
+   "seconds": 10.3
+  },
+  {
+   "score": 42.1,
+   "right": 8,
+   "wrong": 11,
+   "precision": 0.42105263157894735,
+   "plain_marked": 11,
+   "plain_found": 8,
+   "meets": false,
+   "id": "claims",
+   "after": true,
+   "repeat": 3,
+   "seconds": 9.0
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-20 11:23"
+}

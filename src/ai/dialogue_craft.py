@@ -24,6 +24,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from src.ai import prompt_standard
 from src.ai.dialogue_speakers import Line, attribute_lines
 
 _QUOTE_RX = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
@@ -121,7 +122,7 @@ class SpeechProfile:
                 habits.append("swears")
             if self.favourite_words:
                 habits.append("favourite words: " + ", ".join(self.favourite_words[:6]))
-            parts.append(f"  In the manuscript ({len(self.lines)} lines): " + "; ".join(habits))
+            parts.append(f"  {prompt_standard.words(None, 'In the manuscript')} ({len(self.lines)} lines): " + "; ".join(habits))
         if self.lines:
             parts.append("  Sounds like: " + " / ".join(f"“{_short(l, 70)}”"
                                                       for l in self.lines[-3:]))

@@ -129,20 +129,23 @@ def run_background(fn: Callable[..., Any], on_done: Callable[[Any, str], None], 
     alive = {"owner": True}
     if owner is not None:
         try:
-            owner.destroyed.connect(lambda *_: alive.__setitem__("owner", False))
+            # Round 294: a dict's own method, never a lambda: a lambda here was
+            # emptied when Python collected the owner in a ring, and Qt then
+            # called it as the owner went (a segmentation fault).
+            owner.destroyed.connect(alive.clear)
         except (AttributeError, RuntimeError):
             pass
 
     def deliver(result, error):
-        if task.stopping or not alive["owner"]:
+        if task.stopping or not alive.get("owner"):
             return                          # stopped, or its window has gone
         on_done(result, error)
 
     task.done.connect(safe(deliver, label))
     if on_progress is not None:
-        task.progress.connect(safe(lambda m: alive["owner"] and on_progress(m), label))
+        task.progress.connect(safe(lambda m: alive.get("owner") and on_progress(m), label))
     if on_data is not None:
-        task.data.connect(safe(lambda v: alive["owner"] and not task.stopping and on_data(v),
+        task.data.connect(safe(lambda v: alive.get("owner") and not task.stopping and on_data(v),
                                label))
     start(task)
     return task

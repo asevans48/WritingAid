@@ -16,13 +16,17 @@ the overall timeline, worldbuilding, and characters."
   whichever was used last
   (World the first time; ``project_title/last``). Its right-click holds
   what is about the whole project. Under 200 px wide the links are one
-  **Project ▾** button with the same four entries.
+  **Project ▾** button with the same four entries. In the main window the
+  links are rows of the list instead (E.2b, ``screen_rows``); ``LINKS`` and
+  ``go`` are what the rows use.
 * The card is drawn as chosen while one of the project's screens is
   in front; otherwise the open subproject's row is (:func:`paint_row`).
 * A subproject row has a chip with its kind when the project's subprojects
   are of more than one kind (:func:`mark_row`, :func:`paint_row`): the
   name elides first, then the chip is dropped (the kind is in the row's
-  tooltip), then the count.
+  tooltip), then the count. A novella's row has its chip always (E.13).
+* Since E.13 the project's name is the list's first row (``project_root``),
+  so the card does not say it again while that row is there.
 
 Nothing is stored but the last of World and Characters (in the app's
 settings); no screen is built and no control moves. The label
@@ -89,10 +93,11 @@ def shows_chips(project: Any) -> bool:
 
 
 def chip_text(project: Any, scope: Optional[str]) -> str:
-    if not shows_chips(project):
-        return ""
+    """"Novella" on each of them (E.13); any other kind's name only when the
+    subprojects are of more than one."""
     from src.models import project_kind as pk
-    return pk.label(kinds(project).get(scope, pk.NOVEL))
+    said = _sw.kind_label(project, scope, kinds(project).get(scope, pk.NOVEL))
+    return said if said == _sw.NOVELLA or shows_chips(project) else ""
 
 
 def _manuscript(project: Any, scope: Optional[str]) -> Any:
@@ -130,11 +135,14 @@ def _minutes(project: Any, scope: Optional[str], chapters: List[Any]) -> Optiona
 def size_line(project: Any) -> str:
     """One subproject: "3 chapters · 9,210 words", or "8 episodes · 96 min"
     for a timed kind. More: "3 subprojects · 84,210 words", with " · 96 min"
-    when a timed kind is among them."""
+    when a timed kind is among them. An empty first manuscript, which has no
+    row (E.13), is not counted."""
     if project is None:
         return ""
     from src.models import project_kind as pk
+    from src.ui import project_root
     all_scopes = scopes(project) if hasattr(project, "subprojects") else [None]
+    stands = project_root.stands_for_first(project)
     if len(all_scopes) <= 1:
         try:
             chapters = list(project.manuscript.chapters)
@@ -153,7 +161,8 @@ def size_line(project: Any) -> str:
         m = _minutes(project, scope, chapters)
         if m is not None:
             timed, mins = True, mins + m
-    line = f"{len(all_scopes)} {SUBPROJECT[1]} · {words:,} words"
+    n = len(all_scopes) - stands
+    line = f"{n} {SUBPROJECT[n != 1]} · {words:,} words"
     return line + (f" · {int(round(mins))} min" if timed else "")
 
 
@@ -170,7 +179,7 @@ def link_words(project: Any) -> Dict[str, str]:
     except Exception:                                       # noqa: BLE001
         pass
     return {"characters": chars, "world": "World", "timeline": "Timeline",
-            "encyclopedia": "Encyclopedia"}
+            "encyclopedia": "Encyclopedia", "changes": "Changes"}   # PC.8: a row under World, not a link
 
 
 # ── Where the links go ───────────────────────────────────────────────────
@@ -241,6 +250,8 @@ def go(mw: Any, where: str) -> bool:
         _section(widget, "history_widget")
     elif where == "encyclopedia":
         _section(widget, "encyclopedia_widget")
+    elif where == "changes":                                # PC.8: World ▸ Changes
+        _section(widget, "changes_widget")
     screen_groups.show(mw, widget)
     remember("characters" if where == "characters" else "world")
     return True
@@ -270,6 +281,7 @@ class ProjectTitle(QFrame):
         self.me = manuscript_editor
         self.nocturne = theme.is_nocturne()
         self.chosen = False
+        self.rows = None                         # E.2b: the links are rows of the list
         self.setObjectName("projectTitle")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
@@ -356,13 +368,12 @@ class ProjectTitle(QFrame):
         project = getattr(self.me, "project", None)
         name = getattr(project, "name", "") or ""
         self.name.setText(name)
-        self.name.setVisible(bool(name))
+        from src.ui import project_root
+        self.name.setVisible(bool(name) and not project_root.drawn(self.me))   # E.13: it is on its row
         self.size.setText(size_line(project) if project is not None else "")
         self.size.setVisible(project is not None)
         self.links.setText(self._links_html())
         words = link_words(project)
-        self.links.setVisible(project is not None and self.width() >= NARROW)
-        self.menu_button.setVisible(project is not None and self.width() < NARROW)
         self.setToolTip(f"{name or 'This project'}: what every {SUBPROJECT[0]} shares. "
                         f"{words['characters']}, World, Timeline, Encyclopedia."
                         "\n\nClick for World or Characters · right-click for more")
@@ -371,9 +382,10 @@ class ProjectTitle(QFrame):
 
     def _fit(self) -> None:
         narrow = self.width() < NARROW
-        has = getattr(self.me, "project", None) is not None
+        has = getattr(self.me, "project", None) is not None and self.rows is None
         self.links.setVisible(has and not narrow)
         self.menu_button.setVisible(has and narrow)
+        from src.ui import screen_rows; screen_rows.first_line_fits(self)   # E.2b
 
     def resizeEvent(self, event):                # noqa: N802 (Qt)
         super().resizeEvent(event)
@@ -460,6 +472,11 @@ class ProjectTitle(QFrame):
             project_add_ui.add_to_title_menu(me, menu, actions)
         except Exception as e:                   # noqa: BLE001
             print(f"[project title] add a project: {e}")
+        try:                                     # E.13: the empty first manuscript's own entries
+            from src.ui import project_root
+            project_root.add_first(me, menu, actions)
+        except Exception as e:                   # noqa: BLE001
+            print(f"[project title] the first manuscript: {e}")
         return menu, actions
 
     def contextMenuEvent(self, event):           # noqa: N802 (Qt)
@@ -509,11 +526,16 @@ def paint_row(delegate: Any, painter: QPainter, option: Any, index: Any) -> bool
         return False
 
 
+def _is_subproject(index: Any) -> bool:
+    from src.ui import manuscript_tree as mt
+    return index.data(mt.KIND) == mt.MS
+
+
 def _paint_row(delegate: Any, painter: QPainter, option: Any, index: Any) -> bool:
     chip = index.data(CHIP) or ""
     tree = delegate.parent()
     active = bool(index.data(ACTIVE)) and not getattr(tree, "_title_chosen", False)
-    if not chip and not active:
+    if not chip and not active and not _is_subproject(index):
         return False
     from src.ui.styles import T
     opt = QStyleOptionViewItem(option)
@@ -535,7 +557,12 @@ def _paint_row(delegate: Any, painter: QPainter, option: Any, index: Any) -> boo
         fm = QFontMetrics(opt.font)
         chip_font = _chip_font()
         chip_fm = QFontMetrics(chip_font)
-        show_chip, chip_w, name_room = row_layout(opt.font, chip, text_rect.width())
+        from src.ui import long_names                       # a long name has two lines
+        said, show_chip = long_names.lines(opt.font, name, chip, text_rect.width())
+        chip_w = row_layout(opt.font, chip, text_rect.width())[1]
+        # Where each line is: the one, or the two together, in the row's middle.
+        step = fm.lineSpacing()
+        top = text_rect.center().y() + 0.5 - step * len(said) / 2
         painter.setFont(opt.font)
         painter.setPen(QColor(T["on-primary"]) if selected else opt.palette.color(
             opt.palette.ColorRole.Text))
@@ -545,14 +572,15 @@ def _paint_row(delegate: Any, painter: QPainter, option: Any, index: Any) -> boo
                 painter.setPen(fg.color())
             except Exception:                               # noqa: BLE001
                 pass
-        painter.drawText(QRectF(text_rect.x(), text_rect.y(), max(0, name_room),
-                                text_rect.height()),
-                         int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft),
-                         fm.elidedText(name, Qt.TextElideMode.ElideRight, max(0, name_room)))
+        rows = ([text_rect] if len(said) == 1 else
+                [QRectF(text_rect.x(), top + i * step, text_rect.width(), step) for i in (0, 1)])
+        for words, r in zip(said, rows):
+            painter.drawText(QRectF(r), int(Qt.AlignmentFlag.AlignVCenter
+                                            | Qt.AlignmentFlag.AlignLeft), words)
         if show_chip:
             h = min(text_rect.height() - 4, chip_fm.height() + 4)
             r = QRectF(text_rect.right() - chip_w + 0.5,
-                       text_rect.center().y() - h / 2 + 0.5, chip_w - 1, h)
+                       QRectF(rows[-1]).center().y() - h / 2, chip_w - 1, h)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             painter.setPen(QPen(QColor(T["on-primary"] if selected else T["primary"]), 1))
             painter.setBrush(QColor(T["primary-fill"] if selected else T["primary-tint"]))
@@ -649,7 +677,7 @@ def _screen_changed(manuscript_editor: Any) -> None:
         except Exception:                                   # noqa: BLE001
             pass
     if isinstance(head, ProjectTitle) and not _deleted(head):
-        head.set_chosen(chosen)
+        head.set_chosen(chosen and head.rows is None)    # E.2b: a row is drawn as chosen instead
     tree = getattr(me, "manuscript_tree", None)
     if tree is not None and not _deleted(tree):
         if getattr(tree, "_title_chosen", False) != chosen:

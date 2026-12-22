@@ -199,7 +199,7 @@ def test_only_earlier_chapters_facts_reach_the_card_and_the_prompt(tmp_path):
            "pier\"" in prompt
     assert "Mara is tall, with green eyes and red hair. (their page)" in prompt
     assert "she sank the boat" not in prompt and "a harbour pilot" not in prompt
-    assert llm.calls[0]["system"] == pf.FACTS_SYSTEM
+    assert llm.calls[0]["system"].startswith(pf.FACTS_SYSTEM)
     assert res["none"] and not res["items"]
 
 

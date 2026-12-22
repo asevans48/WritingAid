@@ -263,6 +263,10 @@ def test_the_room_follows_the_window():
 def test_every_use_with_nothing_read_is_byte_for_byte_as_before(tmp_path, monkeypatch,
                                                                 every_use):
     every_use(True)
+    from src.ai import prompt_mends                  # S.10 to S.13 add the house rules to the
+    monkeypatch.setattr(prompt_mends, "OFF",         # reports after these copies were kept
+                        prompt_mends.OFF | set(prompt_mends.STANDARD)
+                        | prompt_mends.BATCH)          # S.23 turned some of the batch on
     before = json.loads((ROOT / "tests" / "data" / "j11_uses_before.json")
                         .read_text(encoding="utf-8"))
     now = j11_prompts.capture(tmp_path, monkeypatch.setattr)

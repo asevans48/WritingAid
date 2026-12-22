@@ -149,7 +149,7 @@ def test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure(app, tmp_
         "New", "Delete", "Compact"]
     for b in (chat.new_chat_btn, chat.delete_chat_btn, chat.compact_btn):
         assert b.toolTip().split(":")[0] in ("New chat", "Delete chat", "Compact chat")
-    assert PALETTE["success"] in chat.usage_label.styleSheet()
+    assert PALETTE["success_ink"] in chat.usage_label.styleSheet()
     assert " / " in chat.usage_label.text() and "%" not in chat.usage_label.text()
     ui.saved(h, str(tmp_path / "P.writerproj"))      # rule 11: no chat, no new file
     assert not (tmp_path / "P.chats.json").exists()

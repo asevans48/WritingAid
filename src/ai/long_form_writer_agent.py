@@ -196,6 +196,8 @@ Output the updated synopsis as plain text. No headers, no commentary."""
 def _register() -> None:
     from src.ai import lf_fit                              # X.12: in the prompt bank
     lf_fit.register(PLAN_SYSTEM_PROMPT, EXECUTE_SYSTEM_PROMPT)
+    from src.ai import prompt_standard                     # S.16: the running synopsis's too
+    prompt_standard.register("lf.synopsis", SYNOPSIS_UPDATE_PROMPT)
 
 
 _register()
@@ -272,9 +274,10 @@ class LongFormWriterAgent:
         shaped = lf_fit.plan_request(self.primary_llm, self._plan_blocks(
             chapter, instructions, mode, existing_text, target_points), sys_prompt,
             lf_fit.points_wanted(chapter, target_points))
+        from src.ai import chat_kind                      # S.16: the app's lines in the kind's words
         response, _ = run_with_lookups(
             llm=self.primary_llm,
-            prompt=shaped.prompt,
+            prompt=chat_kind.lines(self.project, shaped.prompt),
             system_prompt=sys_prompt,
             project=self.project,
             rag_search=self.rag_provider,
@@ -719,7 +722,8 @@ class LongFormWriterAgent:
                                    self.project, LOOKUP_TOOLS_PROMPT_BLOCK)    # X.12
         shaped = lf_fit.beat_request(self.primary_llm, blocks, sys_prompt,
                                      int(point.target_words * 2.2))   # ≈ 2.2× words
-        prompt = shaped.prompt
+        from src.ai import chat_kind                      # S.16: the app's lines in the kind's words
+        prompt = chat_kind.lines(self.project, shaped.prompt)
         response, _ = run_with_lookups(
             llm=self.primary_llm,
             prompt=prompt,
@@ -924,9 +928,10 @@ class LongFormWriterAgent:
                 "Produce the UPDATED running synopsis. Plain text, "
                 "under 200 words. No headers."
             )
+            from src.ai import chat_kind                  # S.16: the bank, the kind's words, the rules
             response = self.primary_llm.generate_text(
                 prompt,
-                SYNOPSIS_UPDATE_PROMPT,
+                chat_kind.synopsis_system(SYNOPSIS_UPDATE_PROMPT, self.primary_llm, self.project),
                 max_tokens=400,
                 temperature=0.3,
             )

@@ -560,6 +560,7 @@ def test_a_project_from_before_opens_looks_and_saves_unchanged(app, main_window,
     texts = {(s, c.id): c.content for s, ms in _load(path).iter_manuscripts() for c in ms.chapters}
     win.current_project = p = _load(path)
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     _tour(app, win, p)
     win._save_to_path(str(path))
@@ -570,6 +571,7 @@ def test_a_project_from_before_opens_looks_and_saves_unchanged(app, main_window,
     settled, folder = _unstamped(path), _names(app, path.parent)
     win.current_project = p = _load(path)        # reopen, look, save
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     _tour(app, win, p)
     win._save_to_path(str(path))
@@ -622,6 +624,7 @@ def test_save_and_load_a_storyboard_in_a_studio_of_its_own(app, main_window, tmp
     p.save_project(str(path))
     win.current_project = p = _load(path)
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     win.manuscript_editor.switch_subproject(FALL)
     app.processEvents()
@@ -664,6 +667,7 @@ def test_a_board_from_another_studio_loads_as_copies(app, main_window, tmp_path,
     p.save_project(str(path))
     win.current_project = p = _load(path)
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     win.manuscript_editor.switch_subproject(FALL)
     app.processEvents()

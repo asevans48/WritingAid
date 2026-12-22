@@ -15,9 +15,15 @@ app's own stores:
   "A true story" as F.0 asked): sources with private details, words linked
   to one and a claim left unlinked, People's fields and dated events;
 * Editorial series and Journalism: an article with a standfirst, pull
-  quotes and a date (the Article package);
+  quotes and a date (the Article package); Journalism's first article a
+  News story and its second an Op-ed, the Editorial series' first part a
+  Column (Z.2);
 * every kind but a Novel: a published part with a link and a date (the
-  series page).
+  series page);
+* Academic writing (Z.11): an invented paper on a town's reservoir levels
+  and its council's decisions, in sections with headings (an Introduction,
+  Methods and Results), a second paper ("The Fall"), its references as
+  sources (documents, one with private notes) and one link.
 
 ``build_hybrid(folder)`` (G.1) saves a Novel project whose novellas have
 kinds of their own: the novel, "The Fall" as a podcast season and "Night
@@ -39,7 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-KINDS = ("novel", "video_series", "podcast", "editorial_series", "journalism")
+KINDS = ("novel", "video_series", "podcast", "editorial_series", "journalism", "academic")
 NEW_KINDS = KINDS[1:]
 TRUE_STORIES = ("video_series", "editorial_series", "journalism")
 LONG_WORD = ("Investigative series", "Investigative series")     # 20 letters, one and many
@@ -63,7 +69,37 @@ ARTICLE = ("The council voted 5–2 on Tuesday to sell the reservoir to a privat
 NOVEL = ("The rain kept on. Mara Venn walked to the end of the pier and waited for the "
          "lights to go out.\n\n\"You came,\" Walt said.\n")
 TITLES = ("Cold Case", "Episode 12: The Night the Harbour Lanterns Burned Down", "Ash Road")
+PAPER = ("Ashford's reservoir fell below a third of its capacity in three of the last five "
+         "summers, and the town council met to discuss it on eleven occasions.\n"
+         "## Data and approach\n"
+         "Weekly levels for 2019 to 2024 were taken from the water board's published "
+         "records and set beside the council's minutes for the same years.\n"
+         "## What the records show\n"
+         "In each dry summer the council voted on a measure within four weeks of the level "
+         "falling below 35 per cent, but no measure was carried before the level recovered.\n")
+REFERENCES = (("Hollis, R. and Marr, T. (2024). Reservoir levels in small towns",
+               "Journal of Water Policy 12(3), 201-219"),
+              ("Ashford Water Board (2025). Weekly reservoir levels, 2019-2024",
+               "Published records"),
+              ("Okafor, N. (2023). Councils and drought", "Riverbank Press"))
+# Z.12: each reference's kind and details (invented). The third stays a
+# "document" with details, so the Sources list never shows the word "Book".
+REFERENCE_DETAILS = (
+    ("article", {"authors": [{"family": "Hollis", "given": "R."}, {"family": "Marr", "given": "T."}],
+                 "year": "2024", "title": "Reservoir levels in small towns",
+                 "container": "Journal of Water Policy", "volume": "12", "issue": "3",
+                 "pages": "201–219", "doi": "10.5555/invented.2024.12"}),
+    ("report", {"authors": [{"literal": "Ashford Water Board"}], "year": "2025",
+                "title": "Weekly reservoir levels, 2019–2024", "publisher": "Ashford Water Board",
+                "place": "Ashford"}),
+    ("document", {"authors": [{"family": "Okafor", "given": "N."}], "year": "2023",
+                  "title": "Councils and drought", "publisher": "Riverbank Press"}),
+)
+LINKED = "Weekly levels for 2019 to 2024 were taken from the water board's published records"
 HYBRID_NOVEL_TITLE = "Chapter 12: The Night the Harbour Lanterns Burned Down"
+SAMPLE_FORMS = {"journalism": {"c1": "news", "c2": "op_ed"},      # Z.2
+                "editorial_series": {"c1": "column"},
+                "academic": {"c1": "introduction", "c2": "methods", "c3": "results"}}  # Z.11
 
 
 def text_for(kind: str) -> str:
@@ -71,6 +107,8 @@ def text_for(kind: str) -> str:
         return SCRIPT
     if kind in ("editorial_series", "journalism"):
         return ARTICLE
+    if kind == "academic":
+        return PAPER
     return NOVEL
 
 
@@ -148,6 +186,11 @@ def _side_files(p: Any, kind: str, folder: Path) -> None:
         _video(p, folder)
     if kind in TRUE_STORIES:
         _true_story(p)
+    if kind == "academic":                              # Z.11: references, one link, forms
+        _references(p)
+        from src.data import part_forms
+        for cid, form in SAMPLE_FORMS[kind].items():
+            part_forms.set_form(p, cid, form)
     if kind in ("editorial_series", "journalism"):
         from src.ai import article_package as ap
         from src.data import submission_store as store
@@ -155,6 +198,9 @@ def _side_files(p: Any, kind: str, folder: Path) -> None:
         store.set_text(p, scope, ap.STANDFIRST, "Why a county sold its water, and who knew.")
         store.set_text(p, scope, ap.PULL, "“We were told it was routine,” said Councillor Ana Shaw.")
         store.set_text(p, scope, ap.DATE, "20 November 2026")
+        from src.data import part_forms                # Z.2: forms, so the sweep draws them
+        for cid, form in (SAMPLE_FORMS.get(kind) or {}).items():
+            part_forms.set_form(p, cid, form)
 
 
 def _video(p: Any, folder: Path) -> None:
@@ -186,3 +232,19 @@ def _true_story(p: Any) -> None:
                   source=shaw["id"], say_as="WALT OH-ber")
     pt.set_event(p, "e1", date="2026-11-18", chapters=["c1"])
     pt.set_event(p, "e2", date="2026-11-24", chapters=["c3"])
+
+
+def _references(p: Any) -> None:
+    """Z.11: the paper's references, as sources, with their details (Z.12),
+    one with private notes; one sentence linked to the second."""
+    from src.data import source_links as sl
+    from src.data import sources_store as store
+    from src.data import references as refs
+    added = [store.add(p, name, REFERENCE_DETAILS[i][0], about=where,
+                       **({"notes": PRIVATE[1]} if i == 0 else {}))
+             for i, (name, where) in enumerate(REFERENCES)]
+    for s, (_kind, details) in zip(added, REFERENCE_DETAILS):     # Z.12
+        refs.set_details(p, s["id"], **details)
+    ch = p.manuscript.chapters[0]
+    line = next(i for i, t in enumerate(ch.content.splitlines(), 1) if LINKED in t)
+    sl.make(ch, added[1], LINKED, line)

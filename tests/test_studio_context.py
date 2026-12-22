@@ -256,8 +256,10 @@ def test_a_cards_own_text_held_back_while_a_use_is_on(tmp_path):
     assert stc.holds_back(p, held, c1) and not stc.holds_back(p, held, p.find_chapter("c2"))
 
 
-def test_with_every_use_off_each_request_is_as_before(tmp_path):
+def test_with_every_use_off_each_request_is_as_before(tmp_path, monkeypatch):
     _all_off()                       # B.10 turned uses on; off, each is as it was
+    from src.ai import prompt_mends  # S.23b turned the Studio's words and house rules on
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | prompt_mends.BATCH)
     saved = json.loads(b9.SAVED.read_text(encoding="utf-8"))
     got = b9.capture(tmp_path / "a")
     assert got == saved
@@ -389,8 +391,8 @@ def test_nothing_is_written_and_fits_baseline_names_no_studio_request(tmp_path):
     base = json.loads((ROOT / "docs" / "publishing" / "fits_baseline.json").read_text())
     assert not [k for k in base if "studio" in k.lower() or "director" in k.lower()]
     from tests.fits import tasks
-    assert "src/video_studio/ai_director.py" in tasks.EXCLUDED        # the Studio's own phase
-    assert not [n for n in tasks.TASKS if "studio" in n.lower()]
+    assert "src/video_studio/ai_director.py" not in tasks.EXCLUDED    # S.9: in the sweep now
+    assert len([n for n in tasks.TASKS if n.startswith("studio: ")]) >= 12
 
 
 # ── B.10: measured, then on ────────────────────────────────────────────
@@ -499,6 +501,8 @@ def test_b10_a_use_that_is_off_builds_todays_request(tmp_path, monkeypatch):
     """A server model's AI fill with its entry off (as it was until 17 Dec)
     sends the request saved before B.9, byte for byte; on (B.10 (a), 17
     Dec), it adds the block; the uses on there add the block."""
+    from src.ai import prompt_mends  # S.23b turned the Studio's words and house rules on
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | prompt_mends.BATCH)
     saved = json.loads(b9.SAVED.read_text(encoding="utf-8"))
     p, _l = _hybrid(tmp_path)
     fall = p.get_subproject(b9.FALL).manuscript.chapters

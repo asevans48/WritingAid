@@ -35,6 +35,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from src.data import plot_links
 from src.ui import subproject_words as sw
+from src.ui.kind_words import kids
 
 BUTTON_NAME = "plotBringIn"
 HOST_NAME = "plotLinkedGroups"
@@ -610,7 +611,7 @@ def choose(pm: Any, kind: str, item_id: str) -> bool:
         pm.event_timeline.select_event(item_id)
         pm.event_timeline._selected_event_id = item_id
         from PyQt6.QtWidgets import QFrame
-        for card in pm.event_timeline.findChildren(QFrame, CARD_NAME):
+        for card in kids(pm.event_timeline, QFrame, CARD_NAME):
             if getattr(card, "event_id", None) == item_id:
                 try:
                     pm.event_timeline._scroll.ensureWidgetVisible(card)
@@ -674,9 +675,9 @@ def _pyramid_clicked(mw: Any, event_id: str) -> None:
     if host is None:
         return
     from PyQt6.QtWidgets import QFrame, QScrollArea
-    for card in host.findChildren(QFrame, CARD_NAME):
+    for card in kids(host, QFrame, CARD_NAME):
         if getattr(card, "event_id", None) == event_id and getattr(card, "linked_from", 0) != 0:
-            area = next(iter(pm.findChildren(QScrollArea)), None)
+            area = next(iter(kids(pm, QScrollArea)), None)
             if area is not None:
                 area.ensureWidgetVisible(card)
             return

@@ -19,6 +19,10 @@ too. Layout: piece 1.2a, *Design* §7.
 * Before the first write of results into a file written by 1.1 (route
   only), that file is copied aside once (``readiness.before-1.2.json``).
 * Nothing here writes the project file or a chapter file.
+* The file is read and taken apart once for each time it changes
+  (``read_cache``, SP.3). To look something up, ask ``view`` (the shared
+  copy, which nobody can change) or ``part`` (a copy of one key). To change
+  and save, use ``update``; ``load`` gives the whole file as the caller's own.
 """
 
 from __future__ import annotations
@@ -28,7 +32,7 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Set
 
-from src.data import safe_store
+from src.data import read_cache, safe_store
 
 FORMAT_VERSION = 1
 MAIN = "main"
@@ -58,10 +62,36 @@ def scope_key(scope: Optional[str]) -> str:
 
 
 def load(project: Any) -> Dict[str, Any]:
-    """The whole file, or an empty one. Missing → empty, quietly;
-    unreadable → set aside, the writer told, then empty."""
-    from src.data import state_files
+    """The whole file, or an empty one, as the caller's own: it may be
+    changed and saved. Missing → empty, quietly; unreadable → set aside, the
+    writer told, then empty. Made from the file as it is on disk now."""
     path = read_path(project)
+    return read_cache.own(path, lambda: _read(project, path))
+
+
+def view(project: Any) -> Dict[str, Any]:
+    """The same as ``load``, **for reading only**: the one copy every reader
+    shares, which raises if anything in it is changed. Costs a look at the
+    file's time while the file has not changed."""
+    path = read_path(project)
+    return read_cache.get(path, lambda: _read(project, path))
+
+
+def kept(project: Any) -> Optional[Dict[str, Any]]:
+    """The shared copy when there is one of the file as it is now, else
+    None: for a reader that must never set an unreadable file aside (the
+    Feedback tab, which then reads the file its own way)."""
+    return read_cache.kept(read_path(project))
+
+
+def part(project: Any, key: str) -> Any:
+    """What the file holds under ``key`` (None when nothing), as the
+    caller's own."""
+    return read_cache.own_copy(view(project).get(key))
+
+
+def _read(project: Any, path: Path) -> Dict[str, Any]:
+    from src.data import state_files
     if state_files.is_legacy(path, state_files.legacy_path(project, LEGACY_NAME)):
         data = state_files.read_legacy(path, {}, expect=dict)
     else:
@@ -85,10 +115,13 @@ def save(project: Any, data: Dict[str, Any]) -> bool:
         print("[readiness] the readiness file is from a newer version; not saving")
         return False
     path = readiness_path(project)
-    _copy_aside_before_results(path, data)
+    _copy_aside_before_results(project, path, data)
     # Compact: the file holds every chapter's results and can run to a few
     # megabytes; indentation made each save several times slower.
-    return safe_store.save(path, data, indent=None)
+    try:
+        return safe_store.save(path, data, indent=None)
+    finally:
+        read_cache.drop(path)
 
 
 def update(project: Any, change: Callable[[Dict[str, Any]], Any]) -> bool:
@@ -107,7 +140,7 @@ def _has_results(data: Dict[str, Any]) -> bool:
                for m in (data.get("manuscripts") or {}).values())
 
 
-def _copy_aside_before_results(path: Path, new: Dict[str, Any]) -> None:
+def _copy_aside_before_results(project: Any, path: Path, new: Dict[str, Any]) -> None:
     """Rule 15: before the first write in the fuller layout, keep the 1.1
     file as it was."""
     if not _has_results(new) or not path.exists():
@@ -116,7 +149,7 @@ def _copy_aside_before_results(path: Path, new: Dict[str, Any]) -> None:
     if aside.exists():
         return
     try:
-        old = safe_store.load(path, {}, expect=dict)
+        old = read_cache.own(path, lambda: _read(project, path))
         if not _has_results(old):
             shutil.copy2(path, aside)
     except Exception as e:
@@ -146,9 +179,9 @@ def chapter_entry(data: Dict[str, Any], scope: Optional[str], chapter_id: str) -
 
 def stored_chapter(project: Any, scope: Optional[str], chapter_id: str) -> Dict[str, Any]:
     """The stored results for one chapter (a copy; {} when none)."""
-    m = load(project)["manuscripts"].get(scope_key(scope), {})
+    m = view(project)["manuscripts"].get(scope_key(scope), {})
     ch = (m.get("chapters") or {}).get(chapter_id) if isinstance(m, dict) else None
-    return dict(ch) if isinstance(ch, dict) else {}
+    return read_cache.own_copy(ch) if isinstance(ch, dict) else {}
 
 
 def store_chapter(project: Any, scope: Optional[str], chapter_id: str,
@@ -190,9 +223,9 @@ def store_chapters(project: Any, scope: Optional[str],
 
 def stored_book(project: Any, scope: Optional[str]) -> Dict[str, Any]:
     """The stored whole-book results for a manuscript (a copy; {} when none)."""
-    m = load(project)["manuscripts"].get(scope_key(scope), {})
+    m = view(project)["manuscripts"].get(scope_key(scope), {})
     b = m.get("book") if isinstance(m, dict) else None
-    return dict(b) if isinstance(b, dict) else {}
+    return read_cache.own_copy(b) if isinstance(b, dict) else {}
 
 
 def store_book(project: Any, scope: Optional[str], results: Dict[str, Any]) -> bool:
@@ -212,9 +245,9 @@ HISTORY_DAYS = 365
 
 def history(project: Any, scope: Optional[str]) -> list:
     """The manuscript's daily readiness record, oldest first (2.4)."""
-    m = load(project)["manuscripts"].get(scope_key(scope), {})
+    m = view(project)["manuscripts"].get(scope_key(scope), {})
     h = m.get("history") if isinstance(m, dict) else None
-    return [e for e in (h or []) if isinstance(e, dict) and "date" in e]
+    return [read_cache.own_copy(e) for e in (h or []) if isinstance(e, dict) and "date" in e]
 
 
 def record_history(project: Any, scope: Optional[str], entry: Dict[str, Any]) -> bool:
@@ -233,5 +266,5 @@ def record_history(project: Any, scope: Optional[str], entry: Dict[str, Any]) ->
 
 def dismissed_keys(project: Any) -> Set[str]:
     """Pattern keys the writer dismissed (3.3); empty until then."""
-    d = load(project).get("dismissed")
+    d = view(project).get("dismissed")
     return set(d) if isinstance(d, dict) else set()

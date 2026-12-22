@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 from src.ai import device_lock
+from src.utils.heavy_imports import load_quietly
 
 
 def is_apple_silicon():
@@ -295,6 +296,7 @@ def _load_with_fallback(model_id: str) -> Tuple[Any, Any]:
     architectures or environments mlx_lm can't handle."""
     guard_torchvision_if_mismatched()
     ensure_torchvision_usable()
+    load_quietly("mlx_lm")
     try:
         from mlx_lm import load as mlx_load
     except ImportError:

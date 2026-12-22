@@ -9,6 +9,7 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from src.ai import readiness as rd
+from src.ui import panel_tabs  # noqa: E402
 from src.models.project import Chapter, Manuscript, WriterProject
 
 ONE = "The rain fell. She walked slowly to the door. It was quiet.\n\nThe boats rocked.\n"
@@ -69,7 +70,7 @@ def test_one_click_to_the_sentence_and_accept(qapp, tmp_path):
     queue = ce.companion.queue                                   # D.6: on the next-fix card
     assert len(queue.entries) == len(items) > 0
     assert queue.given.startswith("From the scorecard: Spelling and grammar left")
-    assert ce.right_panel.currentWidget() is panel               # the Companion is showing
+    assert panel_tabs.in_front(ce, panel)               # the Companion is showing
     assert ce.editor.textCursor().selectedText() == panel.queue.fix.excerpt
     # Accept the editor's own suggestion through the Companion.
     fixes = [queue._fix_for(e) for e in queue.entries]

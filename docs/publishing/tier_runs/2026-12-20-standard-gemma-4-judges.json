@@ -1,0 +1,119 @@
+{
+ "part": "judges",
+ "switch": "rules_judges",
+ "size": "compact",
+ "cases": {
+  "style": {
+   "before": [
+    34,
+    32
+   ],
+   "after": [
+    30,
+    34
+   ],
+   "noise": 2,
+   "verdict": "no worse"
+  },
+  "overdesc": {
+   "before": [
+    5,
+    4
+   ],
+   "after": [
+    4,
+    4
+   ],
+   "noise": 1,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "format": true,
+   "rules": 34,
+   "read": 71,
+   "items": 71,
+   "score": 34,
+   "reply": "",
+   "id": "style",
+   "after": false,
+   "repeat": 0,
+   "seconds": 28.7
+  },
+  {
+   "format": true,
+   "rules": 30,
+   "read": 71,
+   "items": 71,
+   "score": 30,
+   "reply": "",
+   "id": "style",
+   "after": true,
+   "repeat": 0,
+   "seconds": 27.3
+  },
+  {
+   "score": 5,
+   "wrong": 2,
+   "unreadable": 0,
+   "id": "overdesc",
+   "after": false,
+   "repeat": 0,
+   "seconds": 18.3
+  },
+  {
+   "score": 4,
+   "wrong": 3,
+   "unreadable": 0,
+   "id": "overdesc",
+   "after": true,
+   "repeat": 0,
+   "seconds": 19.7
+  },
+  {
+   "format": true,
+   "rules": 32,
+   "read": 71,
+   "items": 71,
+   "score": 32,
+   "reply": "",
+   "id": "style",
+   "after": false,
+   "repeat": 1,
+   "seconds": 28.1
+  },
+  {
+   "format": true,
+   "rules": 34,
+   "read": 71,
+   "items": 71,
+   "score": 34,
+   "reply": "",
+   "id": "style",
+   "after": true,
+   "repeat": 1,
+   "seconds": 29.0
+  },
+  {
+   "score": 4,
+   "wrong": 3,
+   "unreadable": 0,
+   "id": "overdesc",
+   "after": false,
+   "repeat": 1,
+   "seconds": 19.6
+  },
+  {
+   "score": 4,
+   "wrong": 3,
+   "unreadable": 0,
+   "id": "overdesc",
+   "after": true,
+   "repeat": 1,
+   "seconds": 20.1
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-20 12:52"
+}

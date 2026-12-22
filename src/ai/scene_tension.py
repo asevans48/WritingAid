@@ -38,8 +38,11 @@ MAX_WORDS = 3500
 MAX_WORDS_COMPACT = 1500
 TEMPERATURE = 0.2
 
-SYSTEM = ("You are a developmental editor rating the tension of each scene in one chapter "
-          "of a novel. You rate what the text does, not how well it is written.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+SYSTEM = _register("reading.tension", (
+    "You are a developmental editor rating the tension of each scene in one chapter "
+    "of a novel. You rate what the text does, not how well it is written."))
 
 PROMPT = 2               # 2: the firmer prompt (27 Nov); a "couldn't be read" from an
                          # older prompt is asked again
@@ -160,11 +163,14 @@ def rate_chapter(llm: Any, chapter: Any, text: str, compact: bool = False,
     from src.ai.model_profile import chapter_words   # 8.3: the whole chapter when large
     allow = 120 + 40 * len(spans)
     total = sum(len(text[s:e].split()) for s, e in spans)
+    from src.ai import reading_kind as rk          # S.17: from the bank, the house rules once
+    system = rk.system("reading.tension", SYSTEM, llm, None, rk.LINES, lambda t: _kind(None, t))
     prompt, cap = context_budget.shrink_size(
-        llm, lambda n: build_prompt(chapter, text, spans, compact, cap=n), SYSTEM,
+        llm, lambda n: build_prompt(chapter, text, spans, compact, cap=n),
+        rk.measured(SYSTEM, system),
         chapter_words(llm, compact, MAX_WORDS_COMPACT, MAX_WORDS), allow, least=40 * len(spans),
         actual=total)
-    reply = llm.generate_text(prompt, _kind(None, SYSTEM), max_tokens=allow,
+    reply = llm.generate_text(prompt, system, max_tokens=allow,
                               temperature=temperature) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply.split(":", 1)[1].strip())

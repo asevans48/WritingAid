@@ -57,6 +57,7 @@ class BeatWindow(QWidget):
         self.versions: List[Any] = []
         self.shown = 0
         self.measure: Callable[[str], Any] = lambda _t: None
+        self.reporting: Callable[[str], List[Any]] = lambda _t: []    # Z.5
         self.on_typing: Callable[[int, str], None] = lambda _b, _t: None
         self.own_lines: List[str] = []
         self._counting = False
@@ -132,6 +133,12 @@ class BeatWindow(QWidget):
         self.body.setContentsMargins(0, 0, 0, 0)
         root.addLayout(self.body, 1)
 
+        # Z.5: Not in your reporting, above the button that takes the beat;
+        # drawn only when it has a row (``reporting_view.ReportingBox``).
+        from src.ui.reporting_view import ReportingBox
+        self.reporting_box = ReportingBox()
+        root.addWidget(self.reporting_box)
+
         # Buttons.
         brow_host = QWidget()
         brow = ui_kit.FlowLayout(brow_host)
@@ -193,7 +200,8 @@ class BeatWindow(QWidget):
     def show_beat(self, beat: int, of: int, title: str, versions: Sequence[Any], *,
                   start: str = "", measure: Optional[Callable[[str], Any]] = None,
                   on_typing: Optional[Callable[[int, str], None]] = None,
-                  own_lines: Sequence[str] = ()) -> None:
+                  own_lines: Sequence[str] = (),
+                  reporting: Optional[Callable[[str], List[Any]]] = None) -> None:
         """Show beat ``beat`` (0-based) of ``of``; ``start``: the right-hand
         text kept from before (else the best-ranked version)."""
         from src.ai import beat_choice
@@ -203,6 +211,7 @@ class BeatWindow(QWidget):
             self.measure = measure
         if on_typing is not None:
             self.on_typing = on_typing
+        self.reporting = reporting or (lambda _t: [])       # Z.5: none given, none shown
         self.own_lines = [l for l in own_lines if l.strip()]
         self.title.setText(f"Beat {beat + 1} of {of} · {title}")
         self.setWindowTitle(f"Beat {beat + 1} of {of}")
@@ -316,6 +325,11 @@ class BeatWindow(QWidget):
             self._counting = False
         self._draw_bar()
         self._tint_lines()
+        try:                                                # Z.5: the check, every recount
+            self.reporting_box.show_rows(self.reporting(self.editor.toPlainText()))
+        except Exception as e:                          # noqa: BLE001
+            print(f"[beat window] reporting check: {e}")
+            self.reporting_box.show_rows([])
         if self._open_list:
             self._show_list(self._open_list)
 

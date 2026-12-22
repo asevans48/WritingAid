@@ -100,7 +100,7 @@ def load(project: Any) -> None:
         stamp = f"{path}:{path.stat().st_mtime_ns}" if path.exists() else ""
         if not stamp or stamp == _state["loaded"]:
             return
-        data = rs.load(project).get(KEY)
+        data = rs.part(project, KEY)
         _state["loaded"] = stamp
         if not isinstance(data, dict):
             return

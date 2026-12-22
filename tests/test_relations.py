@@ -201,7 +201,7 @@ def test_a_chapters_prompt_holds_only_that_chapter_the_cards_and_its_lines(tmp_p
     assert "Mara assumes, about Jonah: Jonah blames her for the storm" in prompt
     assert "fetch the twine" not in prompt                    # another chapter's C.9 line
     assert "chapter 3: “The Letter”" in prompt
-    assert fake.calls[0]["system"] == pr.RELATION_SYSTEM
+    assert fake.calls[0]["system"].startswith(pr.RELATION_SYSTEM)
     assert fake.calls[0]["max_tokens"] == 600 and fake.calls[0]["temperature"] == 0.2
 
 

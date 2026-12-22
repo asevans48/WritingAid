@@ -10,7 +10,9 @@ import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from src.ai import house_rules as hr, model_tier as mt, prompt_bank as pb
+from src.ai import chat_short, house_rules as hr, model_tier as mt, prompt_bank as pb
+
+chat_short.register()          # S.8: as main_window does when read; a test run alone needs it
 
 ROOT = Path(__file__).resolve().parent.parent
 

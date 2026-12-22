@@ -102,7 +102,7 @@ def install(chapter_editor: Any) -> QMenu:
     def refresh() -> None:
         from src.ui import check_outcomes_ui                    # 4.3: how often it's taken
         from src.utils import ear_checks
-        from src.ui import claims_ui
+        from src.ui import claims_ui, source_words
         found = counts(chapter_editor.editor)
         on = chapter_editor.editor.writing_highlighter._style_kinds
         project = getattr(chapter_editor, "project", None)
@@ -111,7 +111,11 @@ def install(chapter_editor: Any) -> QMenu:
             n = found.get(kind, 0)
             act.blockSignals(True)
             act.setChecked(kind in on)
-            act.setText(f"{KINDS[kind][0]}  ({n})" + (check_outcomes_ui.TONED_MARK
+            label = KINDS[kind][0]
+            if kind == "claim":                                 # Z.11b: "Uncited claims"
+                label = source_words.say(project, label)
+            act.setText(f"{label}  ({n})"
+                        + (check_outcomes_ui.TONED_MARK
                         if check_outcomes_ui.menu_toned(project, kind) else ""))
             act.setToolTip("Untick to stop highlighting (and listing) this check.\n"
                            + check_outcomes_ui.menu_tip(project, kind)
@@ -119,6 +123,8 @@ def install(chapter_editor: Any) -> QMenu:
                            + claims_ui.menu_tip(kind))                 # F.8
             act.blockSignals(False)
         claims_ui.show_in_menu(chapter_editor, actions, claims_head)   # F.8: true story only
+        from src.ui import house_style_ui; house_style_ui.show_in_menu(chapter_editor, actions)  # Z.10
+        from src.utils import overclaim; overclaim.show_in_menu(chapter_editor, actions)  # Z.16
     sub.aboutToShow.connect(refresh)
     before = next((a for a in menu.actions() if a.text() == "Style issues panel…"), None)
     if before is not None:

@@ -71,7 +71,11 @@ def material(big: Any) -> str:
     """The invented project's own words: its text (``run_all.project_text``)
     and every string the saved project file holds (cards, plans, the world)."""
     from tests.fits.run_all import project_text
+    from tests.fits.tasks import ASKED, PAYOFF
     out = [project_text(big)]
+    out += [_norm(f"{k}: {v}") for k, v in PAYOFF.items()]   # S.15: the writer's agreed
+                                                             # payoff, as the brief lists it
+    out += [_norm(q) for q in ASKED]                         # S.16: what the writer asks
 
     def walk(x: Any) -> None:
         if isinstance(x, str):
@@ -90,6 +94,33 @@ def material(big: Any) -> str:
     return "\n".join(out)
 
 
+def kept(big: Any) -> List[str]:
+    """S.16: words in the app's lines that are not the app's to change: the
+    name of the genre the writer set ("Literary Fiction"), and what the app
+    reads in a reply (the search tool's categories, ``chat_kind.KEEP``)."""
+    out: List[str] = []
+    try:
+        from src.ai import chat_kind
+        out += list(chat_kind.KEEP)
+    except Exception:
+        pass
+    try:
+        from src.ai.chapter_analysis_agent import resolve_genre_profile
+        genre = getattr(getattr(big.project, "prose_profile", None), "genre", "") or ""
+        if genre:
+            out.append(resolve_genre_profile(genre).name)
+    except Exception:
+        pass
+    try:                       # S.19: the genre the writer set, as the submission package
+        from src.data import publishing_goal    # says it ("a literary fiction podcast")
+        label = publishing_goal.genre_of(big.project)[1]
+        if label:
+            out.append(label.lower())
+    except Exception:
+        pass
+    return [k for k in out if k]
+
+
 def _own_lines(text: str, mat: str) -> List[str]:
     lines = []
     for line in (text or "").splitlines():
@@ -98,6 +129,12 @@ def _own_lines(text: str, mat: str) -> List[str]:
             continue
         lines.append(ln)
     return lines
+
+
+def _without(line: str, keep: List[str]) -> str:
+    for k in keep:
+        line = line.replace(k, "")
+    return line
 
 
 def measure(task: Any, big: Any, mat: str) -> Standard:
@@ -131,6 +168,8 @@ def _measure(task: Any, big: Any, mat: str) -> Standard:
         return real_chat(*a, **k)
     counts: List[int] = []
     ends: List[bool] = []
+    from tests.fits.tasks import ASKED              # S.16: the words asked about end a chat
+    questions = {_norm(q) for q in ASKED}
     for tier in ("small", "large"):
         with patched((prompt_bank, "get", get), (prompt_bank, "chat_system", chat)):
             _f, rec, _r = sweep.run(task, (ROOMY[0], ROOMY[1], tier), big)
@@ -139,7 +178,7 @@ def _measure(task: Any, big: Any, mat: str) -> Standard:
             last = rec.sent[-1]
             lines = [_norm(x) for x in (last.prompt or last.system or "").splitlines()
                      if x.strip()]
-            ends.append(any(x not in mat for x in lines[-2:]))
+            ends.append(any(x not in mat or x in questions for x in lines[-2:]))
     st.bank = bool(asked)
     if counts and max(counts) > 1:
         st.rules = "twice"
@@ -155,9 +194,10 @@ def _measure(task: Any, big: Any, mat: str) -> Standard:
     finally:
         pk.set_kind(big.project, was)
     found: Dict[str, str] = {}
+    keep = kept(big)
     for s in rec.sent:
         for ln in _own_lines(s.text(), mat):
-            for w in NOVEL_WORDS.findall(bare(ln)):
+            for w in NOVEL_WORDS.findall(bare(_without(ln, keep))):
                 found.setdefault(w.lower(), ln)
     st.kind_words = sorted(found)
     st.kind_line = next(iter(found.values()), "")
@@ -204,6 +244,8 @@ WHY: Tuple[Tuple[str, str], ...] = (
                              "in the bank, no house rules"),
     ("world: ", "the world and character cards' own prompts (field_synthesizer, "
                 "character_profile); not in the bank, no house rules"),
+    ("studio: ", "a Video Studio request (S.9 gave it the budget, not new words); not in the "
+                 "bank, no house rules"),
     ("rephrase window", "the Rephrase window (rephrasing_agent.py, over 3,000 lines): its own "
                         "prompts; its chat turn and who-speaks request carry no house rules"),
     ("", "its prompt is written in its own module, outside the bank and the house rules "

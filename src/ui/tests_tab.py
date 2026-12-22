@@ -68,6 +68,7 @@ from PyQt6.QtWidgets import QInputDialog, QLabel, QMenu, QSizePolicy, QToolButto
 from src.ai import character_prompts as cp
 from src.ai import character_tests as ct
 from src.ui import read_once_ui, tests_cards
+from src.ui.layout_words import WRITERS_WORDS
 from src.ui.ui_kit import ElidedLabel, plain, text_style
 
 TAB = "Tests"
@@ -218,6 +219,7 @@ class _Row:
         self.lines_out.setToolTip("The lines here that don't sound like their speaker.")
         self.lines_out.triggered.connect(lambda _=False: run(ce, ct.VOICE))
         self.test_menu = menu.addMenu(TEST_AN_EMOTION)
+        self.test_menu.setProperty(WRITERS_WORDS, True)
         self.test_menu.aboutToShow.connect(lambda: self._fill_test_menu())
         self.who = menu.addAction(WHO_SAID)            # C.4
         self.who.setToolTip(who_tip())
@@ -293,6 +295,8 @@ class _Row:
         self.setups = self.reader_menu.addAction(SETUPS_PAYOFFS)     # C.18: after engagement
         self.setups.setToolTip(setups_tip())
         self.setups.triggered.connect(lambda _=False: run(ce, ct.SETUPS))
+        from src.ui import objections_ui                            # Z.7: forms that argue
+        self.objections = objections_ui.add_entry(self.reader_menu, lambda: run(ce, ct.OBJECTIONS))
         self.reader.setMenu(self.reader_menu)
         self.interview = _button(INTERVIEW, "interview")
         self.interview.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -370,6 +374,9 @@ class _Row:
             self.pace.setToolTip(pace_tip(project))
             self.engage.setToolTip(engage_tip(project))
             self.setups.setToolTip(setups_tip(project))
+            from src.ui import objections_ui                        # Z.7: an argued form only
+            objections_ui.sync(self.objections, project, getattr(ce, "chapter", None)
+                               if ce is not None else None)
             chosen = ct.choice()
             if chosen is None:
                 self.model.setText("Model: none")
@@ -488,6 +495,7 @@ class _Row:
         🎭 Character ▾ ▸ 🎤 Interview (G.19)."""
         try:
             menu = self.interview_menu if menu is None else menu
+            menu.setProperty(WRITERS_WORDS, True)
             menu.clear()
             ce = self.ce()
             project = getattr(ce, "project", None) if ce is not None else None
@@ -806,6 +814,10 @@ def open_change(ce: Any) -> None:
     if row is None:
         return
     try:
+        line = ce.write_ribbon.line
+        if line is not None:                       # E.3: that menu, where Tests ▾ is
+            line.open_own_menu(TAB, row.change)
+            return
         from src.ui import write_ribbon
         write_ribbon.show_tab(ce, TAB)
         row.change.showMenu()
@@ -946,7 +958,7 @@ def _run(ce: Any, kind: str, character: Any, emotion: str, situation: str):
         return None
     passage = None
     if kind != ct.TEST:
-        passage = (knows_of(ce) if kind == ct.KNOWS else
+        passage = (knows_of(ce) if kind in (ct.KNOWS, ct.OBJECTIONS) else   # Z.7: the whole part
                    hook_of(ce) if kind == ct.HOOK else          # C.15: or the opening
                    exchange_of(ce) if kind == ct.WANTS else
                    scene_of(ce) if kind in SCENE_KINDS else passage_of(ce))
@@ -1039,6 +1051,8 @@ def _start(ce: Any, row: Any, chosen: ct.Choice, request: Dict[str, Any]) -> Non
             "what": passage.what() if passage else "",
             "title": getattr(chapter, "title", "") or "", "about": _about(request),
             "waiting": False}
+    if kind == ct.OBJECTIONS:                       # Z.16: "A reviewer's objections" for a paper
+        from src.ai import objections; card["test_title"] = objections.title(project)
     limit = ct.LINE_LIMIT_S if kind == ct.TEST else ct.READING_LIMIT_S
     state = {"elapsed": 0, "over": False}
     second = request.get("second")                  # L.4: Ask another model ▾
@@ -1068,7 +1082,7 @@ def _start(ce: Any, row: Any, chosen: ct.Choice, request: Dict[str, Any]) -> Non
         if kind == ct.VOICE:
             return ct.model_voice(llm, project, passage, chapter, task=task)
         if kind in (ct.WHO, ct.COLD, ct.TONE, ct.KNOWS, ct.FACTS, ct.NARRATION, ct.HOOK,
-                    ct.PACE, ct.ENGAGE, ct.SETUPS):
+                    ct.PACE, ct.ENGAGE, ct.SETUPS, ct.OBJECTIONS):
             return ct.RUNNERS[kind](llm, project, passage, chapter,
                                     text=request.get("text", ""))
         return ct.RUNNERS[kind](llm, project, passage, chapter)

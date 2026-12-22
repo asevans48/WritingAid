@@ -1,9 +1,13 @@
 """Write's ribbon (pieces D.13 and D.13b).
 
+**Since E.3 the tab names are not drawn:** Home is always in view and the
+other four pages are menus (``write_line.dress``). This module still builds
+them and is still where a tool is added. Below is what it draws by itself.
+
 Five tabs over one row of controls, like Word's tab names, in D.8's one
 look (plain buttons)::
 
-    ◂ Chapters   Home · Review · Insert · Draft · Tests
+    Home · Review · Insert · Draft · Tests
     [Arial] [12] │ B I U │ [Normal] │ ✨ Improve
 
 * **Home:** font, size, B I U, heading style and ✨ Improve (Ctrl+R).
@@ -27,12 +31,12 @@ others, and the keyboard focus draws a ring. Every control has an icon
 buttons, B I U and the boxes excepted. Every control has hover text that
 leads with its name, then its shortcut, then what it does (``TIPS``), and
 the same as its accessible name and description; Tab reaches each one and
-shows a focus ring. On a narrow Write the tab names wrap under "◂
-Chapters" rather than scroll.
+shows a focus ring. On a narrow Write the tab names wrap rather than
+scroll.
 
 The top row is gone: its Total joins the bottom row ("Words: 67  Total:
-12,480"), its ◂ (hide the chapter sidebar) sits before the tab names, and
-its draft controls are on Draft. The Chapter Title row is hidden too:
+12,480"), its ◂ (hide the chapter sidebar) is ‹ List, at the list's head
+(``list_strip``, E.2), and its draft controls are on Draft. The Chapter Title row is hidden too:
 chapters are renamed in the manuscript tree (``manuscript_tree``,
 double-click, F2 or right-click ▸ Rename…).
 
@@ -43,8 +47,7 @@ actions); each action with a shortcut is also put on the chapter editor,
 so Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+R, Ctrl+Shift+N and Ctrl+Shift+H work
 whichever tab is showing. The title box is kept, hidden, and still saved.
 
-**Home is shown first**; the tab last chosen is remembered (``TAB_KEY`` in
-the window-state settings; anything unreadable there means Home).
+**Home is shown first.** (Until E.3 the tab last chosen was remembered.)
 
 **Narrow screens:** each tab's row is a ``FlowLayout``: a few buttons take
 shorter words, then the row wraps; nothing is cut off.
@@ -67,6 +70,7 @@ from PyQt6.QtWidgets import (
 
 from src.ui import ui_kit
 from src.ui.ui_kit import PALETTE, FlowLayout, plain, short_label
+from src.ui.kind_words import kids
 
 HOME, REVIEW, INSERT, DRAFT, TESTS = TABS = ("Home", "Review", "Insert", "Draft", "Tests")
 TAB_KEY = "write/ribbon_tab"
@@ -82,7 +86,6 @@ IMPROVE = "✨ Improve"
 SCENE_ICON = "🎬"
 CHAPTER_MENU = f"📄 {CHAPTER.capitalize()} ▾"        # was "📄 Draft ▾" (this chapter's drafts)
 MANUSCRIPT_MENU = f"📚 {MANUSCRIPT.capitalize()} ▾"  # was "Drafts ▾" (the manuscript's drafts)
-SIDEBAR = f"{CHAPTER.capitalize()}s"                  # the ◂ before the tab names
 
 # Hover text and screen-reader words for every control (D.13b): its full
 # name, its shortcut (added from the action when it has one), then what it
@@ -127,6 +130,8 @@ _TOOLBAR_TABS = {"checks_btn": REVIEW, "tts_speak_btn": REVIEW}
 
 
 # ── The remembered tab ─────────────────────────────────────────────────
+# Neither read nor written since E.3; ``TAB_KEY`` is left in place for the main
+# line's app. E.12 takes these two out.
 
 def saved_tab() -> str:
     try:
@@ -230,13 +235,14 @@ class Ribbon(QWidget):
         outer.setContentsMargins(6, 0, 6, 3)
         outer.setSpacing(1)
 
-        # The ◂ and the tab names: a row that wraps (D.13b), so on a narrow
-        # Write the tab names go under "◂ Chapters" rather than scrolling.
+        # The tab names: a row that wraps (D.13b) rather than scrolls. The
+        # ◂ Chapters that led it is ‹ List, at the list's head (E.2).
         self.strip = QWidget(self)
         strip = FlowLayout(self.strip, spacing=6)
         strip.setContentsMargins(0, 0, 0, 0)
         lead_box = QWidget(self.strip)
-        self.lead = QHBoxLayout(lead_box)        # the sidebar's ◂ when in Write
+        self.lead = QHBoxLayout(lead_box)        # empty since E.2
+        lead_box.setVisible(False)
         self.lead.setContentsMargins(0, 0, 0, 0)
         strip.addWidget(lead_box)
         self.bar = QTabBar(self)
@@ -271,24 +277,25 @@ class Ribbon(QWidget):
         # As tall as its row needs, never taller: the rest is the text's.
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
 
-        self._remember = True
+        self.line = None                         # E.3: ``write_line``, once it draws the pages
         self.bar.currentChanged.connect(self._changed)
-        self.show_tab(saved_tab(), remember=False)
+        self.show_tab(HOME)                      # the tab last used is no longer read (E.3)
         from src.ui import page_sheet; page_sheet.one_row(self)   # N.6: tools on the tab row
 
     def current(self) -> str:
         return TABS[max(0, self.bar.currentIndex())]
 
     def show_tab(self, name: str, remember: bool = True) -> None:
+        """Opens the menu of that name (E.3; Home does nothing). Without the
+        one line, the tab. ``remember`` is for older callers: nothing is."""
+        if self.line is not None:
+            self.line.open(name)
+            return
         i = TABS.index(name) if name in TABS else 0
-        self._remember = remember
-        try:
-            if self.bar.currentIndex() != i:
-                self.bar.setCurrentIndex(i)
-            else:
-                self._changed(i)
-        finally:
-            self._remember = True
+        if self.bar.currentIndex() != i:
+            self.bar.setCurrentIndex(i)
+        else:
+            self._changed(i)
 
     def _changed(self, i: int) -> None:
         try:
@@ -307,8 +314,6 @@ class Ribbon(QWidget):
                         and not self.rows[t].itemAt(n).widget().isHidden()), default=0)
             self.stack.setMinimumHeight(line + 2 if line else 0)
             self.stack.updateGeometry()
-            if self._remember:
-                save_tab(TABS[i])
             self.tab_shown.emit(TABS[i])
         except Exception as e:                   # never escape a slot
             print(f"[write ribbon] {e}")
@@ -347,27 +352,37 @@ def _layout_holding(layout: Any, widget: QWidget) -> Any:
     return None
 
 
+def _same(a: Any, b: Any) -> bool:
+    """One Qt object, though PyQt handed it back as two Python ones (memory
+    used again after an editor closes), which ``is`` takes for two."""
+    from PyQt6 import sip
+    if a is b:
+        return True
+    if not (isinstance(a, sip.simplewrapper) and isinstance(b, sip.simplewrapper)):
+        return False
+    return (not sip.isdeleted(a) and not sip.isdeleted(b)
+            and sip.unwrapinstance(a) == sip.unwrapinstance(b))
+
+
 def _placed_widget(toolbar: QToolBar, act: Any) -> Optional[QWidget]:
     """The editor's own widget that ``act`` puts on ``toolbar`` (the font
     box, the size box, a menu button…), or None for a plain action (B, I,
     U, ✨), which the toolbar draws as its own button.
 
-    Asked of the toolbar rather than by ``isinstance(act, QWidgetAction)``:
-    in a long run PyQt can hand back an older Python wrapper for a new
-    action, so the type test sometimes failed and the widget was left on
-    the hidden toolbar."""
-    widget = toolbar.widgetForAction(act)
-    if widget is None:
-        return None
-    if isinstance(widget, QToolButton) and widget.defaultAction() is act:
+    Asked of Qt by its own class name. In a long run PyQt can hand back an
+    older Python object for a new Qt one, of another type: ``isinstance``
+    and the button's ``defaultAction()`` both go by that Python type, and U
+    (a QToolButton Python knew as a QMenu) was lost from Home (19 Dec).
+    ``QToolBar.addWidget`` always makes a QWidgetAction, so this is enough."""
+    if not act.inherits("QWidgetAction"):
         return None                              # the toolbar's own button for a plain action
-    return widget
+    return toolbar.widgetForAction(act)
 
 
 def _build(ce: Any) -> Ribbon:
     editor_widget = ce.main_splitter.widget(0)
     lay = editor_widget.layout()
-    toolbar = next(t for t in editor_widget.findChildren(QToolBar)
+    toolbar = next(t for t in kids(editor_widget, QToolBar)
                    if lay.indexOf(t) >= 0)
     bottom = _layout_holding(lay, ce.word_count_label)
     title_row = _layout_holding(lay, ce.title_edit)
@@ -378,11 +393,12 @@ def _build(ce: Any) -> Ribbon:
     toolbar.hide()
     ce.write_ribbon = ribbon
     ce.ribbon_bottom = bottom
+    from src.ui import quiet; quiet.status(ce, bottom)      # E.9: one quiet text
 
     # Home (and Review / Insert for the widgets that go there), in the
     # toolbar's order; a toolbar separator becomes a line on Home.
     annotations_btn = getattr(toolbar, "annotations_btn", None)
-    homes = {id(getattr(ce, a, None)): t for a, t in _TOOLBAR_TABS.items()}
+    homes = [(getattr(ce, a, None), t) for a, t in _TOOLBAR_TABS.items()]
     gap = False
     for act in list(toolbar.actions()):
         if act.isSeparator():
@@ -392,10 +408,10 @@ def _build(ce: Any) -> Ribbon:
             ce.addAction(act)                    # its keys work whichever tab shows
         widget = _placed_widget(toolbar, act)
         if widget is not None:
-            if widget is annotations_btn:
+            if _same(widget, annotations_btn):
                 tab = INSERT
             else:
-                tab = homes.get(id(widget), HOME)
+                tab = next((t for w, t in homes if _same(widget, w)), HOME)
             toolbar.removeAction(act)            # the toolbar lets go of it, hidden
             ribbon.add(tab, widget, separate=gap and tab == HOME)
             widget.setVisible(True)
@@ -442,6 +458,7 @@ def _build(ce: Any) -> Ribbon:
             ce.view_annotations_btn = vbtn
     ce.scene_break_btn = _scene_button(ce, ribbon)
     ribbon.add(INSERT, ce.scene_break_btn, separate=True)
+    from src.ui import citation_ui; citation_ui.add_to_insert(ce, ribbon)   # Z.13: a paper only
     from src.ui import script_marks_ui              # F.4: cues and speakers (a script only)
     script_marks_ui.add_to_insert(ce, annotations_btn.menu() if annotations_btn else None)
     script_marks_ui.install(ce)
@@ -472,7 +489,7 @@ def _build(ce: Any) -> Ribbon:
     describe(ce.checks_btn, "checks", tip=False)
     _keep_checks_tip(ce)
     for page in (ribbon.stack.widget(n) for n in range(ribbon.stack.count())):
-        for w in page.findChildren(QWidget):
+        for w in kids(page, QWidget):
             focus_ring(w)
 
     # The Chapter Title row: hidden, kept (the tree renames; it still saves).
@@ -505,7 +522,7 @@ def _home_button(btn: QToolButton, act: Any) -> None:
         btn.setText(IMPROVE)
         btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
         btn.setAutoRaise(False)
-        plain(btn, 12, "3px 9px")
+        plain(btn, 12, "3px 6px")
         act.changed.connect(lambda b=btn: b.setText(IMPROVE))
 
 
@@ -682,7 +699,7 @@ def install(manuscript_editor: Any) -> None:
 
 def _name_manuscript_controls(me: Any) -> None:
     """D.13b: "Drafts ▾" → "📚 Manuscript ▾" (same menu, same entries);
-    hover text and names for the draft controls; ◂ gets its word."""
+    hover text and names for the draft controls."""
     try:
         drafts = getattr(me, "drafts_menu_btn", None)
         if drafts is not None:
@@ -692,51 +709,20 @@ def _name_manuscript_controls(me: Any) -> None:
         describe(me.draft_selector, "editing")
         describe(me.compare_drafts_btn, "split")
         plain(me.compare_drafts_btn, 12, "3px 9px")
-        for w in me.write_header.findChildren(QLabel):
+        for w in kids(me.write_header, QLabel):
             if w.text() == "Editing:":
                 w.setBuddy(me.draft_selector)    # a screen reader names the box
+                w.setAccessibleName(TIPS["editing"][0])
         for w in (drafts, me.draft_selector, me.compare_drafts_btn):
             if w is not None:
                 focus_ring(w)
-        _sidebar_words(me)
     except Exception as e:                       # the words stay as they were
         print(f"[write ribbon] draft controls not named: {e}")
 
 
-def _sidebar_words(me: Any) -> None:
-    """The sidebar's ◂ with a word beside it ("◂ Chapters"): no icon-only
-    button on the ribbon. Its arrow and hover text are still the editor's."""
-    btn = me.sidebar_toggle_btn
-    btn.setMinimumSize(0, 0)
-    btn.setMaximumSize(16777215, 16777215)
-    btn.setText(SIDEBAR)
-    btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-    btn.setStyleSheet(
-        f"QToolButton {{ border: none; border-radius: 3px; background: transparent;"
-        f" color: {PALETTE['ink_soft']}; font-size: 12px; padding: 2px 4px; }}"
-        f" QToolButton:hover {{ background: {PALETTE['surface_hover']}; }}"
-        f" QToolButton:focus {{ border: 2px solid {PALETTE['primary_dark']}; }}")
-
-    def name():
-        panel = getattr(me, "left_panel", None)
-        shown = panel is None or not panel.isHidden()
-        what = f"{'Hide' if shown else 'Show'} the {CHAPTER} list on the left."
-        btn.setToolTip(tip_text(SIDEBAR, what))
-        btn.setAccessibleName(SIDEBAR)
-        btn.setAccessibleDescription(what)
-
-    def after_click(_=False):
-        try:
-            name()
-        except Exception as e:
-            print(f"[write ribbon] sidebar words: {e}")
-    btn.clicked.connect(after_click)             # after the editor's own toggle
-    name()
-
-
 def attach(manuscript_editor: Any, ce: Any) -> None:
-    """The open chapter's ribbon takes the sidebar's ◂ (before the tab
-    names) and the draft controls (Draft tab); its bottom row takes Total.
+    """The open chapter's ribbon takes the draft controls (Draft tab); its
+    bottom row takes Total. (‹ List is at the list's head since E.2.)
     The call line after a chapter editor is put in place."""
     me = manuscript_editor
     try:
@@ -744,7 +730,6 @@ def attach(manuscript_editor: Any, ce: Any) -> None:
         if ribbon is None or getattr(me, "write_header", None) is None:
             return
         detach(me)
-        ribbon.lead.addWidget(me.sidebar_toggle_btn)
         row = ribbon.rows[DRAFT]
         for n, w in enumerate(me._ribbon_draft):
             row.insertWidget(n, w)
@@ -767,7 +752,7 @@ def attach(manuscript_editor: Any, ce: Any) -> None:
 
 
 def detach(manuscript_editor: Any) -> None:
-    """Put the sidebar's ◂, Total and the draft controls back in the top
+    """Put Total and the draft controls back in the top
     row, shown while no chapter is open."""
     me = manuscript_editor
     ce = getattr(me, "_ribbon_host", None)
@@ -783,9 +768,9 @@ def detach(manuscript_editor: Any) -> None:
             except RuntimeError:
                 pass
         row = header.layout()
-        row.insertWidget(0, me.sidebar_toggle_btn)
-        row.insertWidget(1, me.total_word_count_label)
+        row.insertWidget(0, me.total_word_count_label)
         me.total_word_count_label.setStyleSheet(me._ribbon_total_style)
+        me.total_word_count_label.setVisible(True)      # E.9 puts it away while a part is open
         for w in me._ribbon_draft:
             row.addWidget(w)
         header.setVisible(True)
@@ -794,7 +779,8 @@ def detach(manuscript_editor: Any) -> None:
 
 
 def show_tab(manuscript_editor_or_ce: Any, name: str, remember: bool = True) -> bool:
-    """Show a tab of the open chapter's ribbon (the harness, tests)."""
+    """Open the menu of that name on the open chapter's line of tools (E.3;
+    its tab, where the line could not be drawn)."""
     obj = manuscript_editor_or_ce
     ce = getattr(obj, "current_chapter_editor", None) or obj
     ribbon = getattr(ce, "write_ribbon", None)

@@ -44,12 +44,13 @@ FIELD_REPLY = rb.Reply(words=80)
 
 
 def snapshot_request(llm: Any, system: str, lead: List[str], chapter_head: str,
-                     chapter_text: str, old_prompt: str) -> Tuple[str, int, str]:
+                     chapter_text: str, old_prompt: str, tail: str = "") -> Tuple[str, int, str]:
     """(the prompt, the reply to ask for, the sentence saying what was read)
     for the personality snapshot. ``lead`` are the prompt's blocks before
     the chapter (the task line, the known card, the earlier snapshots);
     ``chapter_head`` the chapter's heading line. ``old_prompt`` is the
-    prompt before X.11 (sent when ``OLD_WAY``). Never raises."""
+    prompt before X.11 (sent when ``OLD_WAY``). ``tail``: the format, after
+    the chapter, never cut (S.18; "" as before). Never raises."""
     if OLD_WAY:
         return old_prompt, SNAPSHOT_WANT, ""
     try:
@@ -62,6 +63,8 @@ def snapshot_request(llm: Any, system: str, lead: List[str], chapter_head: str,
         head = f"{chapter_head}\n\n"
         parts.append(cb.Part("chapter", head + (chapter_text or ""), cb.WORDS, "the chapter",
                              head=head))
+        if tail:
+            parts.append(cb.Part("format", tail, cb.NEVER))
         shaped = request_fit.shape(llm, "characters", SNAPSHOT_REPLY, parts, system=system,
                                    want=SNAPSHOT_WANT)
         return shaped.prompt, shaped.max_tokens, check_room.read_line(shaped.read)

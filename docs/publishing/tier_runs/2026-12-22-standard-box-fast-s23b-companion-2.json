@@ -1,0 +1,2095 @@
+{
+ "part": "companion",
+ "switch": "kind_companion",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "kind_companion": [
+   [
+    "companion: reader pass",
+    "podcast"
+   ],
+   [
+    "companion: reader pass",
+    "journalism"
+   ],
+   [
+    "companion: three fixes",
+    "podcast"
+   ],
+   [
+    "companion: three fixes",
+    "journalism"
+   ],
+   [
+    "companion: fix options",
+    "podcast"
+   ],
+   [
+    "companion: fix options",
+    "journalism"
+   ],
+   [
+    "submission package: blurb",
+    "podcast"
+   ],
+   [
+    "submission package: blurb",
+    "journalism"
+   ],
+   [
+    "submission package: query",
+    "podcast"
+   ],
+   [
+    "submission package: query",
+    "journalism"
+   ],
+   [
+    "submission package: synopsis",
+    "podcast"
+   ],
+   [
+    "submission package: synopsis",
+    "journalism"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_companion": {
+   "before": [
+    6,
+    0,
+    2,
+    9
+   ],
+   "after": [
+    4,
+    7,
+    5,
+    7
+   ],
+   "noise": 9,
+   "read_before": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "read_after": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "runs": 12,
+   "lower_in": 2,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_companion",
+   "after": false,
+   "repeat": 0,
+   "score": 6,
+   "read": 12,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 228.4,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "Not until the is .",
+      "felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"nobody spoke of it\" — the first few times this appears, I felt a real pull: a community holding a secret, a shared silence around something the tide keeps moving. I wanted to know what they were hiding.\n\nDIPS:\n- \"Rain came in off the water while\" — by the third paragraph this phrase had lost all meaning. It appears dozens of times with no variation, and I stopped reading it entirely.\n- \"felt [emotion] for the first time since the storm\" — this construction repeats so many times that the emotions (ashamed, calm, angry, afraid, certain, uneasy, tired, glad) become interchangeable noise. No feeling lands because every feeling is claimed.\n- \"Not yet,\" said [Name]. \"Not until the [object] is [verb].\" — this refrain, which might build tension in small doses, becomes a metronome that puts me to sleep.\n\nQUESTIONS:\n- Is this a placeholder, a stress-test of a template system, or a deliberate formal experiment? Because as a narrative, it has no scene, no character arc, no cause and effect — and I want to know what the author intends the listener to take from it.\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — fell flat. The phrase \"for the first time since the storm\" appears so many times across so many characters that it drains all specific emotion from every instance.\n- \"Next time, we open the coat at the Drowned Abbey.\" — this is the only line that gestures toward a future, a plan, a story moving forward. It landed slightly because it broke the pattern, bu"
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "the tide mended a letter",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House\" — the opening line suggested a place, an object, a tide, and a silence. I wanted to know what had happened.\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — this felt like a real line of dialogue with stakes behind it. I wanted to know why the ledger needed burning.\n\nDIPS:\n- \"Rain came in off the water while Tamsin found the fire.\" — by the third repetition of this exact sentence structure, I stopped reading the words and started pattern-matching.\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — the \"[object] was [adjective], and [name] felt [emotion] for the first time since the storm\" template repeated so many times it became white noise.\n- \"By evening the tide had mended the letter along Kestle Quay\" — \"the tide mended a letter\" is not a thing that can happen, and by this point I'd stopped trying to make sense of the sentences.\n- \"Why did you clos the boat?\" — the truncated verbs (h, trad, carri, ke, dropp, clos, fou, lo) broke whatever trust I had that this was intentional prose.\n\nQUESTIONS:\n- What is this article actually reporting? I cannot identify a single fact, event, or claim being communicated.\n\nBEATS:\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — this landed as the only line in the entire piece that felt like a human being speaking with intention. It made me briefly hopeful something was building. Then I realized it "
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and meaning.\nPICK 24 — Fixes broken word \"carri\" to restore clarity and meaning.\nPICK 25 — Fixes broken word \"ke\" to restore clarity and meaning."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and reader trust.\nPICK 24 — Fixes broken word \"carri\" to maintain immersion and flow.\nPICK 25 — Fixes broken word \"ke\" to ensure the dialogue makes sense."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Splitting"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked Jonah.\nWHY: Splitting the dialogue and the tag into two separate sentences creates a harder full stop after the long paragraph, giving the reader a rhythmic break without adding new content.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" from the tag shortens the beat to its bare minimum, letting the long paragraph's momentum land on a single clipped question rather than a full clause."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Fronting"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping the addressee trims the attribution to match the clipped rhythm of the surrounding dialogue tags, letting the line land faster.\n\nSUGGESTION 2 (alternative):\nHollis asked Jonah: \"When did you trad the window?\"\nWHY: Fronting the speaker and using a colon compresses the beat before the question hits, giving the line a harder snap."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The lantern stays at the Weir House. The ledger stays at the Weir House. Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The fire is burned. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. Jonah asked why Mara counted the lantern. The tide mended the ledger along the Lantern Stair. The salt grey air held its breath. The storm came. Water rose. The first time felt wrong. Since then the silence grew. The lantern waits. The map remains hidden. The winter tide approaches. Will they find the map before the water takes everything"
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. The water rose along the coast. Corin remembered the small shell and the promise made at Kestle Quay. He felt the weight of the ledger. The lantern stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House. Nothing moved from its place. The fire is burned. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The salt grey air held the silence. Jonah asked why she counted the lantern. The tide mended the ledger along the Lantern Stair. The storm came. The first time felt like the last. The water rose. The promise held. The map remained hidden. The winter tide approached. The stakes rose with the water. The answer remained out of reach."
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market. The promise came with a map, and the map came with a debt.\n\nMara Penhallow wanted to find the map before the winter tide. The tide would burn the lamp along Morrow Fell and mend the ledger along the Lantern Stair. Nobody spoke of it. Jonah Trevail stood in the way. He kept the coat and the bell and the rope at the Weir House. He kept the key and the letter and the oar. The fire was burned. The water came up the coast, and Mara felt the first cold since the storm.\n\nCorin remembered the small shell and the promise made at Kestle Quay. The shell held a name, and the name held a warning. Mara asked Jonah about the lantern, and he did not answer. The salt-grey light fell over the coast, and the winter tide came closer. Mara knew the map would surface or the water would take the last of it. She felt the weight of the promise since the first time she heard the bell.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nThe tide had burned the lamp along Morrow Fell, and nobody spoke of it. The tide had mended the ledger along the Lantern Stair, and nobody spoke of it. Isolde remembered the small lantern and the promise made at the Glass Market. The fire is burned.\n\nMara Penhallow wants to find the map before the winter tide. Jonah Trevail stands in the way. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stays at the Weir House, and the ledger stays at the Weir House, and the coat stays at the Weir House. Nobody spoke of what came after the storm.\n\nThe bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. Mara felt the weight of the water and the first cold since the promise was made. She asked Jonah why he counted the lantern. He did not answer. The winter tide came, and the water rose, and the coast held its silence.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow lives on a coast where the harbour forgets nothing and forgives nothing. A storm has passed through the community, and its aftermath shapes everything. Mara wants to find the map before the winter tide.\n\nThe season opens with the characters bound by promises made at places like Kestle Quay, the Glass Market, the Saltmarsh, and the Lantern Stair. Each person remembers a different object and a different promise. Tamsin Kitto, Jonah Trevail, Owen Rosewarne, Bram, Isolde, Corin, and Elspeth carry fragments of what was lost.\n\nRain comes in off the water. The tide transforms objects by evening. It burns the jar along Fennick Light. It hides the knife along the Glass Market. It carries the gate along Kestle Quay. Nobody speaks of these changes. The characters asked each other when and where and why, and the answers come as refusals. Not yet, they say. Not until the knife is watched. Not until the letter is found. Not until the net is lost.\n\nMara moves through the locations of the coast. She follows the heavy boat at the Drowned Abbey. She closes the bell while rain comes in off the water. She loses the cold gate at the Lantern Stair. She mends the map. She lifts the gate. She carries the pale chart at the Drowned Abbey. Each action brings her closer to the map she seeks.\n\nThe others move too. Jonah Trevail remembers promises at Harrow Point and the Saltmarsh. He mends the small ledger at Fennick Light. He trades the narrow oar at Tidewell. Owen Rosewarne remembers the"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow lives in a coastal community where the harbour forgets nothing and forgives nothing. A storm has passed through, and its aftermath shapes everything that follows. She wants to find the map before the winter tide.\n\nThe community includes Owen Rosewarne, Jonah Trevail, Tamsin Kitto, Isolde, Bram, Corin, and Elspeth. They move through places named for their function and their history. Kestle Quay, the Glass Market, the Saltmarsh, Carrick Down, Morrow Fell, Fennick Light, Tidewell, the Lantern Stair, the Drowned Abbey, Greywater, Harrow Point. Each place holds a promise made in the past. Each promise remains unfinished.\n\nRain comes in off the water. Objects pass between hands. A lantern, a ledger, a coat, a bell, a rope, a key, a letter, an oar. They are carried and dropped, opened and closed, traded and counted, watched and hid, burned and mended, lost and found, kept and turned and lifted and followed. The tide moves them along the shore. By evening the tide has done something to something, and nobody speaks of it.\n\nThe pattern of waiting defines the community. They say not yet. Not until the knife is watched. Not until the letter is found. Not until the net is lost. Not until the window is mended. Not until the bell is mended. Not until the coat is found. Not until the boat is counted. Not until the chart is lost. Not until the gate is kept. Not until the key is followed. Not until the rope is opened. Not until the map is closed. Not until the fire is counted. N"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": true,
+   "repeat": 0,
+   "score": 4,
+   "read": 12,
+   "notin": 8,
+   "lost": 0,
+   "seconds": 207.6,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Same"
+     ],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "hundreds of identical",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Next time, we open the coat at the Drowned Abbey.\" — This is the only line that gestures toward a future, a plan, a character with intention. It pulled me forward by a single sentence before the episode ended.\n\nDIPS:\n- \"By evening the tide had hid the fire along Tidewell, and nobody spoke of it.\" — The exact same sentence structure has appeared dozens of times by this point, with only nouns swapped. My brain stopped parsing it as language and started treating it as texture.\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — This template (\"[object] was [adjective], and [name] felt [emotion] for the first time since the storm\") repeats so many times that the emotion words lose all meaning. I stopped feeling anything.\n- \"Rain came in off the water while Tamsin found the fire.\" — Same structure, same rhythm, same nothing. By the third section I was skimming.\n\nQUESTIONS:\n- What is the storm? What happened before this episode that would make every single character feel something \"for the first time since the storm\"?\n\nBEATS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — This is the closest the episode comes to a beat: a refusal, a condition, a small act of will. But it's buried in hundreds of identical \"Not yet\" lines, so it lands flat. I couldn't tell which refusal mattered.\n\nOVERALL:\nThe episode reads as a generative template exercise rather than a narrative — the same five or six sentence patterns cycle endlessly with sw"
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House\" — the opening line has a real rhythm and a sense of something arriving that people are trying not to acknowledge; I wanted to know what the ledger was and why nobody spoke of it.\n- \"Next time, we open the coat at the Drowned Abbey.\" — the very last line broke the pattern and made me feel like a door had finally opened; I wanted to know what was inside the coat.\n\nDIPS:\n- \"The lamp was crooked, and Elspeth felt ashamed for the first time since the storm.\" — I'd seen this exact sentence structure so many times by this point that my eyes slid right over it; it stopped being language and became noise.\n- \"Rain came in off the water while Tamsin found the fire.\" — the \"Rain came in off the water while\" construction appears dozens of times and by the second page it had become a metronome I was counting beats on rather than reading.\n- \"By evening the tide had dropped the lantern along the Weir House, and nobody spoke of it.\" — the tide doing random verbs to random objects at random places became a slot machine I stopped watching.\n\nQUESTIONS:\n- Is there a story here, or is this a system generating sentences from a grammar of nouns, verbs, and emotions, and if so, what is the author trying to show me about language or memory or repetition?\n\nBEATS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — this is the closest the article gets to an emotional moment, but it fell flat"
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Cut-off",
+      "Truncated"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 1 — The truncated text breaks immersion and leaves the scene unresolved.\nPICK 2 — Truncated sentences obscure character actions and plot clarity.\nPICK 3 — Cut-off dialogue prevents understanding character motivations and stakes."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes the truncated word \"h\" to restore clarity.\nPICK 24 — Fixes the truncated word \"carri\" to restore clarity.\nPICK 25 — Fixes the truncated word \"ke\" to restore clarity."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" shortens the tag to two words, matching the clipped rhythm of the surrounding staccato lines without losing the speaker.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" — Hollis asked Jonah.\nWHY: The em-dash breaks the line into two visual beats, making the eye skip faster through the tag while keeping the full attribution."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Breaking",
+      "Contracting"
+     ],
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV",
+      "Trad the window — when?",
+      "When'd",
+      "When'd you trad the window?"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When'd you trad the window?\" Hollis asked.\nWHY: Contracting \"When did\" to \"When'd\" and dropping the redundant \"Jonah\" (already the POV character) tightens the beat to match the clipped rhythm of the surrounding lines.\n\nSUGGESTION 2 (alternative):\n\"Trad the window — when?\" Hollis asked.\nWHY: Breaking the question into two shorter bursts matches Hollis's crooked, short-sentence speech style and speeds the exchange."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast\n\nMara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. The water rose against the stone. The storm came without warning. Corin remembered the small shell and the promise made at Kestle Quay. He felt the cold in his bones. The tide burned the lamp along Morrow Fell. Nobody spoke of it.\n\nThe ledger sits at the Weir House. The coat hangs by the door. The bell waits in silence. The rope holds fast. The key turns in the lock. The letter remains unread. The oar rests in the boat. Everything stays where it belongs.\n\nMara asked Jonah why he counted the lantern. The fire is burned. The salt-grey light fades. The season turns. The water rises. The promise holds. The question hangs in the air. Who will find the map first."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. Why did you count the lantern. Mara asked Jonah. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The fire is burned. The water rose. The storm came. The time felt wrong. Since the first promise, the salt-grey mood held. The plain truth waited in the dark. [The question a reader will want answered. Don't give away the ending.]"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nThe winter tide was coming, and the map was still missing.\n\nMara Penhallow remembered the small lantern and the promise made at the Glass Market. She wanted to find the map before the tide came. Jonah Trevail stood in the way. The fire had burned the lamp along Morrow Fell, and nobody spoke of it. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stayed at the Weir House, and the ledger stayed there too. The coat, the bell, the rope, the key, the letter, the oar. All of it waited at the Weir House while the water rose.\n\nMara felt the weight of the promise since the first time she heard the storm. The tide mended the ledger along the Lantern Stair, and nobody spoke of it. She asked Jonah why he counted the lantern. The fire was burned. The winter tide would not wait for anyone.\n\nTHE LANTERN COAST is a literary fiction podcast, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this show, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market.\n\nMara Penhallow wanted to find the map before the winter tide. She felt the weight of that promise since the first time the water came high at the Weir House. Jonah Trevail stood in the way. The tide had burned the lamp along Morrow Fell, and nobody spoke of it. The fire was burned, and the coast held its silence like a held breath.\n\nCorin remembered the small shell and the promise made at Kestle Quay. The tide had mended the ledger along the Lantern Stair, and nobody spoke of that either. Mara asked Jonah why he counted the lantern. The answer did not come. What remained at the Weir House was all that stood between the coast and the water that would take it.\n\nThe winter tide was coming. If the map stayed lost, the lantern would go dark for the last time, and the people along the shore would face the storm without a guide.\n\nTHE LANTERN COAST is a literary fiction series, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this collection, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. A storm has passed over the coast, and the water carries what it takes. The people of this place remember promises made at the Glass Market, at Kestle Quay, at the Saltmarsh, at the Drowned Abbey. Each one holds a piece of what the storm scattered.\n\nOwen Rosewarne keeps the dark jar at Greywater. He waits for the oar to be followed before he moves. Tamsin Kitto trades the broken oar at Kestle Quay and follows the bright chart at Morrow Fell. She keeps the quiet letter at Tidewell. Jonah Trevail remembers the pale lantern and the promise made at Harrow Point. He hides the wet boat at the Weir House. The others say not yet. They say not until the map is watched, not until the boat is hid, not until the lamp is followed.\n\nRain comes in off the water. Mara turns the lamp and lifts the bell. Owen keeps the boat. The key is heavy, and Tamsin Kitto feels uneasy for the first time since the storm. The tide finds the shell along the Saltmarsh. Mara carries the pale chart at the Drowned Abbey and mends the map while the rain falls.\n\nThe objects move through the coast like a slow current. The compass is lost at Tidewell. The lantern is hid at Greywater. The chart is opened at the Drowned Abbey. The map is dropped at Carrick Down. Each person guards what they hold and waits for the others to release theirs. Owen carries the wet coat at Fennick Light. Tamsin drops the lamp. "
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow lives on a stretch of coast where the water takes what it wants and gives back nothing she can trust. A storm has passed through the harbour, and the damage it left runs deeper than broken glass and torn rope. The people of the coast carry promises made before the storm, and those promises bind them now as the tide binds the shore.\n\nMara wants to find the map before the winter tide comes. She believes the harbour forgets nothing and forgives nothing. This belief drives her through the wet streets and along the quays where the salt has eaten everything it touched. She asks Tamsin Kitto about the letter. She asks Owen Rosewarne about the lantern. She asks Jonah Trevail about the bell. Each answer comes back the same. Not yet. Not until the thing she needs is ready to be found.\n\nThe lantern stays at the Weir House. The ledger stays at the Weir House. The coat, the bell, the rope, the key, the letter, and the oar all stay at the Weir House. These objects move through the hands of the people on the coast, and each person who holds them carries a weight that has nothing to do with the thing itself. Owen Rosewarne remembers the wet rope and the promise made at Morrow Fell. Jonah Trevail remembers the pale lamp and the promise made at the Glass Market. Tamsin Kitto remembers the small bell and the promise made at Morrow Fell. Bram remembers the patient letter and the promise made at the Drowned Abbey. Isolde remembers the small lantern and the promise made at the Glass"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": false,
+   "repeat": 1,
+   "score": 0,
+   "read": 12,
+   "notin": 12,
+   "lost": 0,
+   "seconds": 211.3,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "counting",
+      "mending",
+      "watching"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, Elspeth said, we open the coat at the Drowned Abbey.",
+      "hundreds of repetitions"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — The first line creates a small mystery: something happened, and the silence around it is tense. I wanted to know what \"followed\" meant here.\n- \"Not until the ledger is burned.\" — This is the only line that feels like a character with a plan, a condition, a stake. I briefly thought there might be a story underneath.\n\nDIPS:\n- \"Rain came in off the water while Tamsin found the fire.\" — I stopped reading this as language around the third repetition of \"Rain came in off the water while.\" It became wallpaper.\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — The phrase \"for the first time since the storm\" appears dozens of times. By the fifth instance it stopped carrying any emotional weight and became a metronome.\n- \"By evening the tide had mended the letter along Kestle Quay, and nobody spoke of it.\" — The tide \"mending\" a letter, \"counting\" a fire, \"watching\" a map — the verbs rotate through objects with no logic, and I stopped trying to parse meaning entirely.\n- \"Not yet,\" said Ivo. \"Not until the fire is turned.\" — The \"Not yet\" refrain, which might have worked as a recurring motif, appears so many times it becomes indistinguishable from noise.\n\nQUESTIONS:\n- What is the storm, and what happened during it? The text gestures at it constantly but never lets me see it, and after hundreds of repetitions the question stops feeling like a mystery "
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 6,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -5,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "100",
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "Not until the is .",
+      "felt for the first time since the storm",
+      "hundreds of identical"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" — the only line that breaks the pattern and suggests a future, which made me want to know what happens next.\n- \"By evening the tide had followed the ledger along the Weir House\" — the opening line's rhythm and specificity briefly suggested a place and a thing with weight.\n\nDIPS:\n- \"Rain came in off the water while\" — appeared over 100 times; by the third occurrence I stopped reading these sentences entirely.\n- \"felt [emotion] for the first time since the storm\" — the identical structure repeated dozens of times with shuffled adjectives and names made the words lose all meaning.\n- \"Not yet,\" said [name]. \"Not until the [noun] is [past participle].\" — dozens of these with no context for what any of them are waiting for; I stopped registering them as dialogue.\n- \"By evening the tide had [verb] the [noun] along [place], and nobody spoke of it.\" — the repetition of this exact frame made me skim entire paragraphs.\n\nQUESTIONS:\n- What is the story? I cannot identify a single event, conflict, or character arc across the entire text.\n- Is this a draft, a placeholder, a procedural test, or a finished piece? The title \"The Salt-Stained Lamp\" implies a subject, but the lamp is described with every possible adjective randomly.\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — fell flat; the emotion is asserted with no cause, no scene, no context, so it carries zero weight.\n- \"The rope was salt-stai"
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity.\nPICK 24 — Fixes broken word \"carri\" to restore clarity.\nPICK 25 — Fixes broken word \"ke\" to restore clarity."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and reader trust.\nPICK 24 — Fixes broken word \"carri\" to maintain immersion and flow.\nPICK 25 — Fixes broken word \"ke\" to ensure the dialogue makes sense."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Trimming"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\"\nWHY: Dropping the dialogue tag cuts the beat to its shortest form, matching Hollis's clipped speech and keeping the scene's rhythm from dragging.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked.\nWHY: Trimming the addressee keeps attribution while shortening the line, since Jonah is the POV character and the listener is already clear."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Crooking",
+      "Dropping"
+     ],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV",
+      "When trad you the window?",
+      "trad you"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" tightens the line since the POV is Jonah, so the addressee is already clear, and the shorter beat keeps the staccato rhythm the scene runs on.\n\nSUGGESTION 2 (alternative):\n\"When trad you the window?\" Hollis asked Jonah.\nWHY: Crooking the word order to \"trad you\" instead of \"did you trad\" matches Hollis's \"crooked words\" voice and trims a syllable, keeping the line clipped without losing the speaker tag."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the same promise. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The fire is burned. The water came. The storm felt close. [The question a reader will want answered. Don't give away the ending.]"
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The salt wind came hard against the Weir House. Nobody spoke of the broken lamp along Morrow Fell. The tide burned the light. It mended the ledger along the Lantern Stair. The fire is burned.\n\nThe lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House.\n\nMara asked Jonah why he counted the lantern. The water rose. The storm came. The first time felt like the last. The promise held. The map waited in the dark. [The question a reader will want answered. Don't give away the ending.]"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nMara Penhallow wants to find the map before the winter tide. Jonah Trevail stands in the way. The fire is burned. Isolde remembered the small lantern and the promise made at the Glass Market, and the water came up the stair. By evening the tide had burned the lamp along Morrow Fell, and nobody spoke of it.\n\nCorin remembered the small shell and the promise made at Kestle Quay. The lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. By evening the tide had mended the ledger along the Lantern Stair, and nobody spoke of it.\n\nMara asked Jonah why he counted the lantern. The first time she felt the weight of the promise, the storm was already behind her. The winter tide was coming, and the map was not found.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nMara Penhallow remembered the small lantern and the promise made at the Glass Market. She wanted to find the map before the winter tide. Jonah Trevail stood in the way. The fire had burned along Morrow Fell, and nobody spoke of it.\n\nThe Weir House held the lantern and the ledger and the coat. It held the bell and the rope and the key and the letter and the oar. Mara felt the weight of each thing since the first storm came. The water rose past the stair. The promise held, but the tide did not wait.\n\nCorin remembered the small shell and the promise made at Kestle Quay. The ledger along the Lantern Stair had mended by evening, and nobody spoke of it. Mara asked Jonah why he counted the lantern. He did not answer. The salt-grey light came over the fell, and the water found the door.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast follows Mara Penhallow through a season of salt and memory in a coastal community still reeling from a storm. The harbour forgets nothing and forgives nothing, and Mara carries that belief like a weight through every episode of the season.\n\nMara wants to find the map before the winter tide. This is the engine of the story. The map is lost, and the tide is coming, and the people around her move through the landscape carrying objects and promises they cannot set down.\n\nThe season opens with the community scattered across its places. Kestle Quay, the Glass Market, the Saltmarsh, Carrick Down, Morrow Fell, Fennick Light, the Lantern Stair, Tidewell, the Drowned Abbey, Greywater, Harrow Point. Each place holds a promise made before the storm, and the characters remember these promises in fragments. Owen Rosewarne remembers the wet rope at Morrow Fell. Jonah Trevail remembers the old map at Tidewell. Tamsin Kitto remembers the dark rope at Fennick Light. Bram remembers the patient letter at the Drowned Abbey. The memories surface like objects washed up on the shore, half-buried and difficult to hold.\n\nThe objects move through the episodes in patterns that resist easy reading. A lantern is remembered and dropped. A ledger is opened and carried. A coat is traded and hid. A bell is counted and kept. A rope is lost and mended. A key is dropped and opened. A letter is watched and carried. An oar is mended and traded. The characters ask each other where and when these t"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow feels afraid for the first time since the storm. The shell is low and the fire is bright. Owen Rosewarne says not until the gate is carried. Rain comes in off the water and Mara Penhallow loses the lantern.\n\nMara Penhallow remembers the dark lamp and the promise made at Greywater. The jar is salt-stained and Owen Rosewarne feels uneasy. She keeps the dark jar at Greywater. Tamsin Kitto keeps the quiet letter at Tidewell. Owen Rosewarne says not until the oar is followed.\n\nJonah Trevail remembers the pale lamp and the promise made at the Glass Market. The tide follows the compass along Harrow Point. The tide opens the chart along the Drowned Abbey. The tide hides the lantern along Greywater and nobody speaks of it.\n\nTamsin Kitto trades the broken oar at Kestle Quay. She remembers the small bell and the promise made at Morrow Fell. She follows the bright chart at Morrow Fell. The tide drops the map along Carrick Down. Rain comes in off the water and Jonah Trevail trades the shell.\n\nOwen Rosewarne says not until the map is watched. Jonah Trevail says not until the boat is hid. The letter is dark and Jonah Trevail feels tired for the first time since the storm.\n\nJonah Trevail remembers the pale lantern and the promise made at Harrow Point. Tamsin Kitto turns the low window at the Glass Market. The tide loses the compass along Tidewell. Rain comes in off the water and Owen Rosewarne watches the boat.\n\nThe tide follows the jar along Kestle Quay. Rain comes in off the"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": true,
+   "repeat": 1,
+   "score": 7,
+   "read": 12,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 199.7,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "hundreds of times",
+      "opening the coat"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Not until the ledger is burned.\" — The first \"Not yet\" exchange felt like it might be a real conditional, a gate that could open. I wanted to know what would happen when it did.\n- \"Next time, we open the coat at the Drowned Abbey.\" — This is the only line that points forward with specificity. It made me briefly curious about what \"opening the coat\" means.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — The phrase \"for the first time since the storm\" initially suggested a shared trauma I wanted to understand.\n\nDIPS:\n- \"By evening the tide had hid the fire along Tidewell, and nobody spoke of it.\" — This is the third time this sentence pattern appeared and I stopped processing it as meaning. It became wallpaper.\n- \"Rain came in off the water while Tamsin found the fire. Rain came in off the water while Isolde found the boat.\" — Two consecutive \"Rain came in off the water\" lines made me stop reading the second one entirely.\n- \"The shell was small, and Corin felt certain for the first time since the storm.\" — I realized around here that the adjective-object-emotion combinations were interchangeable and I stopped trying to build a mental model of who these people are.\n- \"Why did you clos the boat?\" Jonah asked Jonah.\" — A character asking themselves a question broke whatever illusion of scene I had left.\n\nQUESTIONS:\n- What is the storm? It's referenced hundreds of times as a shared reference point but never described, and I eventu"
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "burning"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"and nobody spoke of it\" — the repeated silence creates a genuine sense of collective guilt or conspiracy that made me want to know what was being hidden.\n- \"Ivo felt ashamed for the first time since the storm\" — the phrase \"for the first time since the storm\" implies a long emotional numbness, and I wanted to know what the storm was.\n\nDIPS:\n- \"Rain came in off the water while Hollis opened the letter\" — by the third repetition of this exact sentence structure with only nouns swapped, my eyes stopped reading and started pattern-matching instead of imagining.\n- \"The key was pale, and Elspeth felt certain for the first time since the storm\" — this is the same sentence as five others on the same page with only the adjective and emotion changed; it reads as noise.\n- \"By evening the tide had burned the boat along the Weir House, and nobody spoke of it\" — the tide \"burning\" a boat is the kind of impossible verb that only works once; by the tenth iteration it signals that nothing here is meant to be visualized.\n\nQUESTIONS:\n- What is the storm, and why does every single emotional state in this piece be measured against it as a before/after line?\n\nBEATS:\n- \"Not yet,\" said Owen. \"Not until the ledger is burned.\" — this is the closest the piece gets to dramatic tension, a refusal with a condition, but it lands flat because the same structure appears dozens of times with no escalation or variation in stakes.\n- \"Next time,\" Elspeth said, \"we open the coat at the Drowned Abbey.\" —"
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Illogical",
+      "Repetitive"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 1 — The truncated text breaks immersion and leaves the reader confused.\nPICK 2 — Repetitive phrasing creates a monotonous, robotic rhythm.\nPICK 3 — Illogical character actions undermine narrative coherence."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 1 — The quoted text does not exist in the provided article.\nPICK 2 — The quoted text does not exist in the provided article.\nPICK 3 — The quoted text does not exist in the provided article."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Said"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" (the POV character, already implied) shortens the tag and matches the clipped rhythm of the surrounding lines.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis said.\nWHY: \"Said\" is one syllable shorter than \"asked\" and keeps the flat, low-word register Hollis uses elsewhere."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked Jonah.\nWHY: The passage is already tight; no trim is needed without cutting the speaker attribution the instructions require.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" cuts a word while the surrounding text already makes clear who Hollis is addressing."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The fire is burned. Why did you count the lantern. Mara asked Jonah. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The water rose. The storm came. The first time felt wrong. Since the promise broke. The salt grey air hung heavy. The tense silence grew. The stakes remained high. The winter tide approached. The map remained hidden. The lantern coast waited."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast is a literary fiction series of 30 articles. It spans about 75,000 words. Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the same promise. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The fire is burned.\n\nThis project is journalism. Each article is nonfiction. The lantern stays at the Weir House. The ledger stays there. The coat stays there. The bell stays there. The rope stays there. The key stays there. The letter stays there. The oar stays there.\n\nMara asked Jonah why he counted the lantern. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The water rose. The storm came. Felt was the weight of the silence. First light brought no answer. Since the promise, the coast held its breath. What will the tide reveal when the last article ends."
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nMara Penhallow remembered the small lantern and the promise made at the Glass Market. She wanted to find the map before the winter tide came. Jonah Trevail stood in the way. The lantern stayed at the Weir House, and the ledger stayed there too. The coat, the bell, the rope, the key, the letter, the oar. All of them stayed at the Weir House, and the water pressed against the door each night. The tide had burned the lamp along Morrow Fell, and nobody spoke of it. The tide had mended the ledger along the Lantern Stair, and nobody spoke of it. The fire had burned. Isolde remembered the small lantern and the promise made at the Glass Market. Corin remembered the small shell and the promise made at Kestle Quay. The winter tide was coming, and the map was still lost. Mara asked Jonah why he counted the lantern. The answer did not come. The salt-grey water rose against the Weir House, and the first storm of the season came from the open coast.\n\nTHE LANTERN COAST is a literary fiction podcast, complete at about 75,000 words across 30 episodes. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this show, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market. The promise came before the first storm, and nobody spoke of it again.\n\nMara Penhallow wants to find the map before the winter tide. Jonah Trevail stands in the way. The tide had burned the lamp along Morrow Fell, and nobody spoke of it. The tide had mended the ledger along the Lantern Stair, and nobody spoke of it. The fire is burned.\n\nThe Weir House holds the lantern and the ledger and the coat and the bell and the rope and the key and the letter and the oar. Each item stayed there since the first storm came. Nobody moved them. Nobody asked why. Corin remembered the small shell and the promise made at Kestle Quay. The water rose and fell, and the water kept its silence.\n\nThe stakes are the map and the tide and the time between them. Mara felt the weight of that silence for the first time since the storm. Jonah stood at the edge of the Lantern Stair and said nothing. The coast held its breath. Nobody knew what the winter would take.\n\nTHE LANTERN COAST is a nonfiction series of 30 articles, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this collection, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast is a literary fiction podcast of thirty episodes. It follows Mara Penhallow across a salt-grey coast where the tide carries secrets and the storm never passes.\n\nMara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. This belief drives her through the season as she moves between Kestle Quay, the Glass Market, the Saltmarsh, and the Drowned Abbey. She searches for what the water has taken and what the people around her refuse to give up.\n\nJonah Trevail carries his own weight of memory. He remembers promises made at the Saltmarsh and the Glass Market. He keeps saying not yet, not until the net is lost, not until the coat is found, not until the bell is mended. His refusals hold the others in place while the tide keeps moving.\n\nOwen Rosewarne watches the boat at Fennick Light and drops the compass when the rain comes in off the water. Tamsin Kitto follows the lantern and trades the broken oar at Kestle Quay. Bram feels calm for the first time since the storm when the net breaks, and he watches the small lantern at Greywater. Isolde remembers the small lantern and the promise made at the Glass Market. Corin turns the gate at Tidewell and remembers the old shell. Elspeth counts the oar and feels afraid for the first time since the storm.\n\nThe season moves through a landscape of objects passed hand to hand. The map is lost. The key is dropped and opened. The net is traded and kept. The fire is bur"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. The storm has passed but its weight sits on everyone at the coast. She moves through the articles of this series carrying that belief like a stone in her pocket.\n\nAt Kestle Quay she counts what the water has left behind. Owen Rosewarne watches from the edge of the quay. Tamsin Kitto keeps a letter she will not give up yet. Jonah Trevail remembers a promise made at the Glass Market and holds it close. The lantern, the key, the bell, the rope, the coat, the ledger, the oar, the letter. Each one matters. Each one stays at the Weir House when the tide is done with it.\n\nThe series follows Mara Penhallow as she searches for the map through a landscape of salt and stone. She asks Owen Rosewarne about the bell. She asks Tamsin Kitto about the gate. She asks Jonah Trevail about the lantern. Each answer comes wrapped in a promise made at a different place along the coast. The Drowned Abbey. Harrow Point. Morrow Fell. Tidewell. Carrick Down. Greywater. The Lantern Stair. The Saltmarsh. Fennick Light.\n\nThe net is broken. The rope is lost. The map is lost. Each loss marks a turn in the articles, and Mara Penhallow feels the absence of each thing for the first time since the storm. She remembers the quiet bell and the promise made at the Lantern Stair. She remembers the patient fire and the promise made at Kestle Quay. She remembers the broken shell and the promise ma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": false,
+   "repeat": 2,
+   "score": 2,
+   "read": 12,
+   "notin": 10,
+   "lost": 0,
+   "seconds": 212.1,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, … we open the coat at the Drowned Abbey.",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — The opening line has a real cadence and a withheld secret; I wanted to know what nobody was speaking of.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — This is the only line that briefly made me feel a character had interiority, because \"ashamed\" is specific and the storm is implied as a shared trauma.\n\nDIPS:\n- \"Rain came in off the water while Tamsin found the fire.\" — I lost the thread by roughly line fifteen. The sentence structure is identical to dozens before it, and no new information arrives.\n- \"Not yet,\" said Elspeth. \"Not until the compass is carried.\" — This construction repeats over sixty times. By the third instance I stopped reading it as dialogue and started reading it as a metronome.\n- \"The key was pale, and Elspeth felt certain for the first time since the storm.\" — The \"[object] was [adjective], and [person] felt [emotion] for the first time since the storm\" template appears dozens of times with no variation in rhythm or meaning. It becomes white noise.\n- \"Why did you clos the boat?\" Jonah asked Jonah. — A character asking himself a question in the third person broke my trust in the text's intentionality.\n\nQUESTIONS:\n- What is the storm, and what happened during it? Every emotional beat references it, but nothing in this episode shows or tells me what it was.\n- What is the \"promise made at [place]\"? It appears over "
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Same"
+     ],
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "By evening the tide had the along , and nobody spoke of it.",
+      "Next time, we open the coat at the Drowned Abbey.",
+      "Rain came in off the water while the .",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"Next time, we open the coat at the Drowned Abbey.\" — The only line that felt like a human choice, a forward gesture that implied intention. It made me look back through the whole article wondering if anything else had been chosen rather than generated.\n\nDIPS:\n- \"By evening the tide had [verb] the [object] along [location], and nobody spoke of it.\" — This sentence appears dozens of times with only the slots swapped. By the third repetition I stopped reading it as language and started reading it as a pattern. It never recovered.\n- \"Rain came in off the water while [character] [verb] the [object].\" — Same problem. The rhythm becomes a metronome that measures nothing.\n\nQUESTIONS:\n- What is this article actually about? I could not identify a single fact, event, or claim it is making. If this is journalism, what is the story?\n\nBEATS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — This is the closest the text gets to an emotional beat, but it falls flat because the same structure (\"[object] was [adjective], and [character] felt [emotion] for the first time since the storm\") repeats dozens of times with different slots filled. The emotion is a variable, not a feeling.\n\nOVERALL:\nThis article reads as procedurally generated text shaped like prose — it has the surface grammar of a story but no information, no argument, no narrative, and no human voice, and I could not identify what it is trying to communicate."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and reader trust.\nPICK 24 — Fixes broken word \"carri\" to maintain immersion and coherence.\nPICK 25 — Fixes broken word \"ke\" to ensure the dialogue makes sense."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and reader trust.\nPICK 24 — Fixes broken word \"carri\" to maintain narrative coherence.\nPICK 25 — Fixes broken word \"ke\" to ensure the dialogue makes sense."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV",
+      "remembered the … and the promise made at …"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" tightens the line to match the clipped rhythm of the surrounding sentences, since the POV is Jonah and the addressee is already clear.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked Jonah.\nWHY: The line is already short; the real drag may be that it sits unbroken between two long \"remembered the … and the promise made at …\" sentences, so splitting it onto its own line with a blank line before and after would give the reader a beat without changing the words."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Fronting"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" from the tag shortens the sentence while keeping the speaker identified; the POV character is the obvious addressee.\n\nSUGGESTION 2 (alternative):\nHollis asked: \"When did you trad the window?\"\nWHY: Fronting the speaker and using a colon trims the beat and lands the question with more punch."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House.\n\nBy evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The fire is burned. The water rises. The storm comes.\n\nMara asked Jonah why he counted the lantern. The answer remains hidden in the salt-grey dark. The promise holds. The tide waits. Will the map surface before the water claims the coast"
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The fire is burned. The salt-grey water rose against the stone. Jonah asked why she counted the lantern. The silence held heavy in the air. The storm came without warning. The water felt cold against the skin. The promise remained unbroken in the dark. The tide mended the ledger along the Lantern Stair. The night pressed close against the glass. The map lay hidden in the deep. The winter tide waited for its due. Will Mara find the map before the winter tide."
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Everything Mara"
+     ],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's Name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market. That memory came back to her when the water rose and the winter tide began to turn.\n\nMara Penhallow wants to find the map before the winter tide. She felt the weight of it since the first time she saw the lantern at the Weir House. The lantern stays there. The ledger stays there. The coat and the bell and the rope and the key and the letter and the oar all stay there. Everything Mara needs sits inside that house, and the tide will take it if she does not move.\n\nJonah Trevail stands in the way. He asked her why she counted the lantern, and she did not answer. Corin remembered the small shell and the promise made at Kestle Quay, and that memory pulled at something Mara could not name. By evening the tide had burned the lamp along Morrow Fell, and nobody spoke of it. By evening the tide had mended the ledger along the Lantern Stair, and nobody spoke of it. The fire is burned.\n\nThe stakes are the map itself and what it holds. If the winter tide takes the Weir House, the map goes with it, and the promise made at the Glass Market will never be kept.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nThe tide came in and the lantern went dark along the Lantern Stair. Nobody spoke of it.\n\nMara Penhallow remembered the small lantern and the promise made at the Glass Market. She wants to find the map before the winter tide. Jonah Trevail stands in the way. The fire is burned. The lantern stays at the Weir House, and the ledger stays at the Weir House, and the key stays at the Weir House. Corin remembered the small shell and the promise made at Kestle Quay. By evening the tide had burned the lamp along Morrow Fell, and nobody spoke of it.\n\nMara felt the weight of what was lost since the first storm. The water came up and took what it wanted. She asked Jonah why he counted the lantern. He did not answer. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. What Mara does not know is that the winter tide will not wait for her, and that the map she seeks may already be gone.\n\nTHE LANTERN COAST is a literary fiction series, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you:\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. A storm has passed over the coast, and its aftermath still holds the town in a grey and salt-stained grip. Rain comes in off the water without end. The tide moves through the evening and carries things along the shore, and nobody speaks of it.\n\nMara moves through the coastal places she knows. Kestle Quay, the Glass Market, the Saltmarsh, Carrick Down, Morrow Fell, Fennick Light, Tidewell, the Drowned Abbey, Greywater, Harrow Point, the Lantern Stair. Each place holds a memory of a promise made before the storm. She remembers the quiet bell at the Lantern Stair. She remembers the patient fire at Kestle Quay. She remembers the broken shell at Tidewell. The promises bind the people of the coast to one another and to the water.\n\nJonah Trevail moves alongside her. He remembers the low rope at the Saltmarsh and the old map at Tidewell and the bright coat at the Saltmarsh. He watches the heavy compass at Fennick Light. He counts the low bell at the Glass Market. He turns the crooked window at Tidewell. He asks Mara when she opened the coat and where she turned the window. His questions carry the weight of waiting.\n\nTamsin Kitto keeps the quiet letter at Tidewell. She trades the broken oar at Kestle Quay. She follows the bright chart at Morrow Fell. She mends the compass in the rain. She asks Jonah why he burned the map and when he closed the gate. She feels afr"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. A storm has passed through the coast and left its mark on everyone who stayed. The water came in and the water went out, and the people of the coast carry what the tide left behind.\n\nThe lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. These objects hold the weight of promises made at Kestle Quay and the Glass Market and the Saltmarsh and the Drowned Abbey.\n\nOwen Rosewarne remembers the wet rope and the promise made at Morrow Fell. Jonah Trevail remembers the old map and the promise made at Tidewell. Tamsin Kitto remembers the dark rope and the promise made at Fennick Light. Isolde remembers the small lantern and the promise made at the Glass Market. Bram remembers the patient letter and the promise made at the Drowned Abbey. Corin remembers the small shell and the promise made at Kestle Quay. Elspeth carries the pale window at Fennick Light.\n\nMara Penhallow follows the heavy boat at the Drowned Abbey. She remembers the patient fire and the promise made at Kestle Quay. She remembers the broken shell and the promise made at Tidewell. She remembers the dark lamp and the promise made at Greywater. The map is lost. The chart is lost. The "
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": true,
+   "repeat": 2,
+   "score": 5,
+   "read": 12,
+   "notin": 7,
+   "lost": 0,
+   "seconds": 202.0,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"and nobody spoke of it\" — the implication of a shared, unspoken secret is the one thing that creates even a flicker of narrative tension; it makes me want to know what the silence is about.\n- \"Not until the ledger is burned\" — the \"Not yet\" structure is the only thing generating forward momentum; it implies a deadline, a condition, a story that hasn't started yet.\n- \"we open the coat at the Drowned Abbey\" — the final line is the only moment that feels like a promise of something to come, a next step, a direction.\n\nDIPS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm\" — this exact syntactic template repeats dozens of times across the episode; by the third or fourth occurrence, my brain stops parsing it as language and starts hearing it as texture.\n- \"Rain came in off the water while\" — this opener appears so many times it becomes white noise; I stopped registering the actions that followed it.\n- \"Where did you h the gate?\" — the truncated verbs (h, carri, trad, dropp, clos, fou, lo, ke) feel like a rendering error rather than a stylistic choice, and they pull me out of the world into wondering if the file is corrupted.\n\nQUESTIONS:\n- Is this episode meant to be heard in its entirety, or is it a generative score meant to be sampled, looped, or performed selectively? Because as a linear listening experience, it runs far past the point where any human ear can sustain attention.\n\nBEATS:\n- \"The lantern was cold, and Elspeth felt calm "
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it\" — the phrase \"nobody spoke of it\" creates a silence I want to fill; it implies a shared secret the text is withholding\n- \"Next time, we open the coat at the Drowned Abbey\" — the only line that breaks the template and points forward; it made me want to know what happens next\n\nDIPS:\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm\" — this exact sentence structure repeats dozens of times across the article; by the third or fourth instance the emotional claim stops registering because nothing has built toward it\n- \"Rain came in off the water while\" — this opener appears so many times it becomes a metronome I stop hearing; my eyes begin scanning past it rather than reading through it\n- \"Where did you h the gate?\" — the truncated verbs (h, carri, dropp, trad, fou, lo, clos, ke) initially felt like a deliberate stylistic choice, but their sheer repetition made them feel like a rendering error, which pulled me out of the fiction entirely\n\nQUESTIONS:\n- What actually happened in the storm, and what were the promises made? The text gestures at a shared history among these characters but never lets a single concrete memory surface, so I'm left wondering whether the withholding is the point or whether the story hasn't yet committed to its own content.\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — fell flat; because every character fee"
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Repeated",
+      "Typos"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 1 — The text is truncated mid-sentence, breaking the episode's continuity.\nPICK 2 — Repeated \"first time since the storm\" phrases dilute emotional impact.\nPICK 3 — Typos like \"fou\" and \"h\" disrupt reader immersion and clarity."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Corrects",
+      "Fixes",
+      "Repairs"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "carry,"
+     ],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes the broken word \"h\" in dialogue, restoring clarity.\nPICK 24 — Corrects \"carri\" to \"carry,\" fixing a glaring typo.\nPICK 25 — Repairs \"ke\" to \"keep,\" ensuring the dialogue makes sense."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Contracting",
+      "Dropping"
+     ],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Trad the window?",
+      "When'd",
+      "When'd you trad the window?"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When'd you trad the window?\" Hollis asked Jonah.\nWHY: Contracting \"When did\" to \"When'd\" trims a syllable and tightens the rhythm without changing meaning or speaker.\n\nSUGGESTION 2 (alternative):\n\"Trad the window?\" Hollis asked Jonah.\nWHY: Dropping the interrogative frame to a bare verb fits Hollis's crooked-word style and cuts the line to its shortest possible form."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV",
+      "X asked Y"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping the addressee from the tag shortens the sentence to match the clipped rhythm of the rest of the scene, and Jonah is already the POV character so the listener is clear from context.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked Jonah.\nWHY: This is already short; if the paragraph feels slow it is the run of sentences before it, not this one — leaving it as-is avoids breaking the established \"X asked Y\" pattern used throughout the scene."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. Why did you count the lantern. Mara asked Jonah. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The fire is burned. The water rose. The storm came. The time felt long. The first light failed. The salt grey mood held. The tension grew. The stakes remained high. [The question a reader will want answered. Don't give away the ending.]"
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast is a literary fiction series of thirty articles. Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the same promise. The weight of those words settled on them. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The silence grew heavy.\n\nThis project is journalism. Each chapter is one article. It is nonfiction. The lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. These objects remain fixed while the water moves.\n\nMara asked Jonah why he counted the lantern. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The fire is burned. The salt-grey mood hangs over the coast. The tension rises with the water. The question a reader will want answered remains open. What will the winter tide reveal."
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nMara Penhallow remembered the small lantern and the promise made at the Glass Market. She wanted to find the map before the winter tide came. Jonah Trevail stood in the way. The tide had burned the lamp along Morrow Fell, and nobody spoke of it. The fire was burned.\n\nCorin remembered the small shell and the promise made at Kestle Quay. The tide had mended the ledger along the Lantern Stair, and nobody spoke of it. Mara asked Jonah why he had counted the lantern. The water rose and the water fell, and the season closed around them.\n\nThe Lantern Coast is a literary fiction podcast, complete at about 75,000 words across 30 episodes. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this show, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nThe tide came along Morrow Fell and burned the lamp, and nobody spoke of it. Isolde remembered the small lantern and the promise made at the Glass Market.\n\nMara Penhallow wants to find the map before the winter tide. Jonah Trevail stands in the way. The lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. Everything that matters is kept in one place, and the water keeps coming.\n\nBy evening the tide had mended the ledger along the Lantern Stair, and nobody spoke of it. Corin remembered the small shell and the promise made at Kestle Quay. The fire is burned. Mara asked Jonah why he counted the lantern, and the answer did not come. What stands between Mara and the map is not only Jonah. It is the silence that came after the storm, and the things people chose not to say.\n\nThe winter tide will not wait. If Mara does not find the map before it arrives, the water will take what remains at the Weir House, and the promises made at the Glass Market and at Kestle Quay will be lost to the coast.\n\nTHE LANTERN COAST is a literary fiction series, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this collection, and any writing credits.]\n\nThank you for your t"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. The storm has passed but it has left its mark on everyone in the town along the coast. The net is broken, the key is lost, the lantern is hidden, and the people of the harbour carry their wounds in silence.\n\nJonah Trevail remembers the low rope and the promise made at the Saltmarsh. Tamsin Kitto remembers the quiet bell and the promise made at the Lantern Stair. Owen Rosewarne remembers the wet rope and the promise made at Morrow Fell. Bram remembers the patient letter and the promise made at the Drowned Abbey. Isolde remembers the small lantern and the promise made at the Glass Market. Each of them holds a piece of what the storm took, and none of them speaks first.\n\nMara follows the heavy boat at the Drowned Abbey. She keeps the dark jar at Greywater. She carries the pale chart at the Drowned Abbey. She mends the map. She turns the lamp and lifts the bell while rain comes in off the water. The harbour gives up its secrets slowly and only to those who ask the right questions.\n\n\"Not yet,\" says Tamsin Kitto. \"Not until the knife is watched.\" \"Not yet,\" says Mara. \"Not until the letter is found.\" \"Not yet,\" says Jonah Trevail. \"Not until the net is lost.\" The town circles around what it cannot name. The tide carries the gate along Kestle Quay and burns the jar along Fennick Light. Nobody speaks of it.\n\nThe map is lost. The net is traded. The rope is lost. "
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast is a literary fiction series of thirty articles, about 75,000 words, by A. Sweep.\n\nMara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. [The inciting event that sets Mara on this path is not yet filled in.]\n\nThe story moves through a coastal landscape of named places: Kestle Quay, the Glass Market, the Saltmarsh, Carrick Down, the Lantern Stair, Morrow Fell, Fennick Light, Tidewell, the Drowned Abbey, Greywater, Harrow Point, and the Weir House. [The specific sequence of locations and the order in which Mara travels between them is not yet filled in.]\n\nMara Penhallow is joined by Owen Rosewarne, Jonah Trevail, and Tamsin Kitto. [The nature of each character's relationship to Mara and to one another is not yet filled in.] Other figures appear: Isolde, Bram, Corin, and Elspeth. [Their roles and connections to the central arc are not yet filled in.]\n\nA storm sits at the centre of the story's emotional geography. [What happened during the storm, and what each character lost or carried away from it, is not yet filled in.]\n\nThe series tracks a set of objects: the lantern, the ledger, the coat, the bell, the rope, the key, the letter, and the oar. Each of these objects stays at the Weir House. [The circumstances that bring each object to the Weir House, and what each object means to the characters who handle it, are not yet filled in.]\n\n[The major turning points across the thirty articles are no"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": false,
+   "repeat": 3,
+   "score": 9,
+   "read": 12,
+   "notin": 3,
+   "lost": 0,
+   "seconds": 196.3,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, we open the coat at the Drowned Abbey.",
+      "hundreds of identical",
+      "was , and felt for the first time since the storm"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House\" — The opening line has a genuine rhythm and specificity that made me lean in, expecting a story to unfold from this image.\n- \"Next time, we open the coat at the Drowned Abbey.\" — The final line is the only sentence in the entire episode that feels like a human chose it, pointing toward a future. It made me briefly wonder if there was a story hiding underneath.\n\nDIPS:\n- \"Rain came in off the water while Hollis opened the letter.\" — This exact sentence structure appears dozens of times. By the third or fourth repetition, my brain stopped processing it as language and started treating it as texture, like wallpaper.\n- \"The lamp was crooked, and Elspeth felt ashamed for the first time since the storm.\" — The \"[object] was [adjective], and [name] felt [emotion] for the first time since the storm\" formula repeats so many times that the emotions become meaningless. I stopped believing anyone felt anything.\n- \"Not yet,\" said Elspeth. \"Not until the lantern is dropped.\" — The \"Not yet\" refrain appears so frequently that it loses all dramatic weight. It becomes a metronome rather than a promise.\n\nQUESTIONS:\n- What is the storm? What happened before this episode? I couldn't tell because nothing is ever referenced with enough specificity to build a world — only nouns and adjectives shuffled like a deck.\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm.\" — This should land as a character moment, but b"
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "burning",
+      "hundreds"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"The Salt-Stained Lamp\" — the title alone made me expect a specific object and a specific place; I wanted to meet them.\n- \"nobody spoke of it\" — the repetition of this phrase at least made me wonder what the silence was protecting.\n\nDIPS:\n- \"Rain came in off the water while Ivo burned the lamp.\" — I had seen this exact sentence structure dozens of times by this point; my eyes slid past it without registering content.\n- \"The key was pale, and Elspeth felt certain for the first time since the storm.\" — every sentence follows this same template; by the third page I stopped expecting any of them to mean anything.\n- \"By evening the tide had burned the boat along the Weir House, and nobody spoke of it.\" — the tide \"burning\" a boat is the kind of nonsense that should be a signal but here it's just one more permutation among hundreds.\n\nQUESTIONS:\n- What is this article actually about, and who is the reader it was written for?\n\nBEATS:\n- \"Not yet,\" said Elspeth. \"Not until the ledger is burned.\" — I felt nothing; the line is mechanically identical to the forty other \"Not yet\" lines that follow, so it carries no weight.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — this is the only line that gestures toward interiority, but it's buried in a wall of identical constructions and lands flat.\n\nOVERALL:\nThis reads as a text-generation exercise rather than a finished article — the templates are visible, the characters are interchangeable, an"
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and meaning.\nPICK 24 — Fixes broken word \"carri\" to restore clarity and meaning.\nPICK 25 — Fixes broken word \"ke\" to restore clarity and meaning."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 1 — The quoted text does not exist in the provided article.\nPICK 2 — The quoted text does not exist in the provided article.\nPICK 3 — The quoted text does not exist in the provided article."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping the addressee tightens the line to match the clipped rhythm of the surrounding sentences, since the context already makes clear who is being addressed.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked Jonah.\nWHY: The line is already short; if the drag comes from the paragraph's cumulative length rather than this sentence alone, the fix belongs in the preceding sentences and this line can stand unchanged."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Trimming"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\"\nWHY: Dropping the tag removes the extra clause that drags the beat, and the speaker is already clear from the surrounding exchange pattern.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\" Hollis asked.\nWHY: Trimming \"Jonah\" from the tag keeps attribution without the extra syllable, tightening the line to match the short-sentence rhythm of the scene."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the same promise. The salt air hung heavy over the Weir House. It held the lantern and the ledger. It held the coat and the bell. The rope and the key waited in the dark. The letter and the oar lay still. Nobody spoke of the evening tide that burned the lamp along Morrow Fell. Nobody spoke of the tide that mended the ledger along the Lantern Stair. The fire is burned. The water rose. The storm came. Mara asked Jonah why he counted the lantern. The silence grew thick. The past returned with the grey light. The present held its breath. The Weir House kept its secrets close. The lantern stayed. The ledger stayed. The coat stayed. The bell stayed. The rope stayed. The key stayed. The letter stayed. The oar stayed. The tide moved on. The memory remained. The promise bound them. The map remained hidden. The winter approached. The stakes rose with the water."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the same promise. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House.\n\nBy evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. Why did you count the lantern. Mara asked Jonah. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The fire is burned.\n\nThe water came. The storm felt close. Mara felt tired for the first time since the storm. She remembered the wet compass and the promise made at the Drowned Abbey. Greer remembered the pale net. Fenwick remembered the quiet boat. The salt-grey light faded. The stakes rose with the tide. Will they find the truth before the water takes everything."
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market.\n\nMara Penhallow wanted to find the map before the winter tide. But Jonah Trevail stood in the way. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat and the bell and the rope and the key and the letter and the oar all stayed at the Weir House. By evening the tide had burned the lamp along Morrow Fell, and nobody spoke of it. By evening the tide had mended the ledger along the Lantern Stair, and nobody spoke of it. The fire is burned.\n\nCorin remembered the small shell and the promise made at Kestle Quay. The water came up the coast and the storm felt close. Mara felt the first cold since the season turned. She asked Jonah what he knew. He did not answer. The winter tide would come whether the map was found or not.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nMara Penhallow remembered the small lantern and the promise made at the Glass Market. She wanted to find the map before the winter tide. Jonah Trevail stood in the way. The fire had burned the lamp along Morrow Fell, and nobody spoke of it.\n\nThe lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House.\n\nThe tide came. The water rose. Mara felt the first cold since the storm. Corin remembered the small shell and the promise made at Kestle Quay. The stakes were the coast itself.\n\nTHE LANTERN COAST is a literary fiction novel, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this book, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The season opens on a coast where a storm has passed and left its mark on everything. Mara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. The water holds what it takes. The land remembers what the water gives back.\n\nJonah Trevail and Tamsin Kitto move through the same places. They remember promises made at the Glass Market, at Tidewell, at the Saltmarsh. Owen Rosewarne carries a wet coat at Fennick Light. Bram watches a small lantern at Greywater. Isolde drops a knife in the rain. Corin turns a gate while the water comes in off the sea. Elspeth counts an oar while the rain falls.\n\nThe characters pass objects between them. A lantern, a bell, a net, a coat, a key, a letter, an oar, a rope. Each object carries a weight that no one names. When asked what they have done with these things, the answer is always the same. Not yet. Not until the thing is found, or lost, or mended, or watched. The deferral holds the season together.\n\nRain comes in off the water. It comes again and again. The tide burns a jar along Fennick Light. The tide hides a knife along the Glass Market. The tide carries a gate along Kestle Quay. The tide mends a net along the Glass Market. Nobody speaks of what the tide does. The harbour keeps its silence the way it keeps everything else.\n\nMara Penhallow follows the heavy boat at the Drowned Abbey. She closes a bell while the rain falls. She carries a pale chart at the Drowned Abbey. She lifts"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. The storm has passed but its weight remains on everyone along the coast. Each article in the series returns to the same pattern of remembering and waiting.\n\nMara Penhallow moves through the coastal places where promises were made. She remembers the patient fire and the promise made at Kestle Quay. She follows the heavy boat at the Drowned Abbey. She closes the bell while rain comes in off the water. She mends the map and lifts the gate and carries the pale chart at the Drowned Abbey. She asks questions of Owen Rosewarne and Tamsin Kitto and Jonah Trevail about what they have done with objects.\n\nOwen Rosewarne remembers the wet rope and the promise made at Morrow Fell. He drops the compass while rain comes in off the water. He watches the boat and the oar. He carries the wet coat at Fennick Light. He mends the patient oar at Greywater. He keeps the boat and burns the key.\n\nJonah Trevail remembers the pale lantern and the promise made at Harrow Point. He follows the heavy compass at Fennick Light. He counts the low bell at the Glass Market. He hides the cold fire at the Drowned Abbey. He turns the crooked window at Tidewell. He trades the narrow oar at Tidewell. He hid the wet boat at the Weir House.\n\nTamsin Kitto remembers the dark rope and the promise made at Fennick Light. She trades the broken oar at Kestle Quay. She follows the bright chart at Morrow "
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_companion",
+   "after": true,
+   "repeat": 3,
+   "score": 7,
+   "read": 12,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 203.4,
+   "tasks": [
+    {
+     "task": "companion: reader pass",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Next time, Elspeth said, we open the coat at the Drowned Abbey.",
+      "Not until the is ."
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House\" — the opening line establishes a place and a mood that made me want to orient myself, even briefly.\n- \"Next time, Elspeth said, we open the coat at the Drowned Abbey.\" — the only line that breaks the pattern and points forward; it made me want the next episode, if only to see if the pattern breaks again.\n\nDIPS:\n- \"Rain came in off the water while\" — this phrase appears dozens of times; by the third or fourth instance I stopped reading the rest of the sentence entirely.\n- \"felt ashamed for the first time since the storm\" — the emotional beat is identical every time it appears, with only the name and adjective changing; it became white noise.\n- \"Not yet,\" said [name]. \"Not until the [object] is [verb].\" — this call-and-response structure loses all meaning through sheer repetition; I stopped parsing it around the fifth occurrence.\n\nQUESTIONS:\n- What actually happened during the storm, and what is the promise that keeps being remembered?\n\nBEATS:\n- \"Ivo felt ashamed for the first time since the storm\" — fell flat; the emotion is asserted but never dramatized, and because the same sentence structure appears with every character and every emotion, none of them carry weight.\n- \"The rope was salt-stained\" — this is the only image that felt like it belonged to a specific object in a specific place; everything else felt interchangeable.\n\nOVERALL:\nThis episode reads as a procedural text rather than a narrative — "
+     ]
+    },
+    {
+     "task": "companion: reader pass",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Certain"
+     ],
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "felt for the first time since the storm",
+      "hundreds of lines"
+     ],
+     "corrections": 0,
+     "replies": [
+      "HOOKS:\n- \"By evening the tide had followed the ledger along the Weir House, and nobody spoke of it.\" — The rhythm and the \"nobody spoke of it\" created a small mystery, a sense of collective silence around something that mattered.\n- \"The rope was salt-stained, and Ivo felt ashamed for the first time since the storm.\" — This was the first moment a specific emotion attached to a specific object and a specific person, and it briefly made me wonder what the storm was and what Ivo had done.\n\nDIPS:\n- \"Rain came in off the water while\" — This phrase appears dozens of times and by the third or fourth use it becomes pure noise; my eyes began skipping it entirely.\n- \"felt [emotion] for the first time since the storm\" — The template is so visible that by the second page I was no longer reading the emotion but watching the slot being filled, which killed all feeling.\n- The entire middle third of the article — Once the pattern was fully established (roughly paragraph four), nothing new arrived for hundreds of lines; I was scanning, not reading.\n\nQUESTIONS:\n- What actually happened during the storm, and what is the promise that everyone keeps remembering?\n\nBEATS:\n- \"Not yet,\" said Elspeth. \"Not until the lantern is dropped.\" — This is the closest the piece comes to dramatic tension, a refusal with stakes, but it falls flat because \"the lantern is dropped\" has no established weight; it's interchangeable with any other object in the rotation.\n- \"The shell was small, and Corin felt certain for"
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Incomplete",
+      "Truncated"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 1 — The text is truncated mid-sentence, breaking the narrative flow immediately.\nPICK 2 — Truncated text prevents the reader from understanding the scene's conclusion.\nPICK 3 — Incomplete sentences destroy immersion and clarity in the final paragraph."
+     ]
+    },
+    {
+     "task": "companion: three fixes",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Fixes"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "PICK 21 — Fixes broken word \"h\" to restore clarity and meaning.\nPICK 24 — Fixes broken word \"carri\" to restore clarity and meaning.\nPICK 25 — Fixes broken word \"ke\" to restore clarity and meaning."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Front-loading"
+     ],
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "POV"
+     ],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping \"Jonah\" — he's the POV character, so the reader already knows who's being addressed — cuts the sentence to its shortest possible beat and matches the clipped rhythm around it.\n\nSUGGESTION 2 (alternative):\nHollis asked Jonah: \"When did you trad the window?\"\nWHY: Front-loading the speaker puts the name first and lets the question land as its own hard beat, which reads faster than the trailing attribution."
+     ]
+    },
+    {
+     "task": "companion: fix options",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [
+      "Dropping",
+      "Splitting"
+     ],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "SUGGESTION 1 (fix):\n\"When did you trad the window?\" Hollis asked.\nWHY: Dropping the addressee trims the sentence and lets the paragraph breathe, since the scene has already established Jonah as the person Hollis is confronting.\n\nSUGGESTION 2 (alternative):\n\"When did you trad the window?\"\nHollis asked Jonah.\nWHY: Splitting the dialogue from the attribution on its own line shortens each unit and gives the question a beat of silence before the answer lands."
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wants to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House. By evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. The fire is burned. Why did you count the lantern. Mara asked Jonah. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The salt-grey water rose. The storm came. Time felt heavy. The first time felt far away. The water carried the promise. The lantern stayed. The map remained hidden. The winter tide approached. [The question a reader will want answered. Don't give away the ending.]"
+     ]
+    },
+    {
+     "task": "submission package: blurb",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow wanted to find the map before the winter tide. She remembered the patient fire and the promise made at Kestle Quay. Corin remembered the small shell and the promise made at Kestle Quay. The lantern stayed at the Weir House. The ledger stayed at the Weir House. The coat stayed at the Weir House. The bell stayed at the Weir House. The rope stayed at the Weir House. The key stayed at the Weir House. The letter stayed at the Weir House. The oar stayed at the Weir House.\n\nBy evening the tide had burned the lamp along Morrow Fell. Nobody spoke of it. By evening the tide had mended the ledger along the Lantern Stair. Nobody spoke of it. The fire is burned. The water rose. The storm came. Mara asked Jonah why he counted the lantern. The salt-grey light failed. The tension held. The first time felt different. The time passed slow. The water touched the door. The promise remained. The question hangs in the air. [The question a reader will want answered. Don't give away the ending.]"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market. The promise was broken.\n\nMara Penhallow wants to find the map before the winter tide. Jonah Trevail stands in the way. By evening the tide had burned the lamp along Morrow Fell, and nobody spoke of it. The fire is burned. Corin remembered the small shell and the promise made at Kestle Quay. The water came, and the coast held its breath.\n\nTHE LANTERN COAST is a literary fiction podcast, complete at about 75,000 words. [Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this show, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: query",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Dear [Agent's name],\n\nIsolde remembered the small lantern and the promise made at the Glass Market. The water came up the stair and nobody spoke of it. The fire is burned.\n\nMara Penhallow wants to find the map before the winter tide. Jonah Trevail stands in the way. Corin remembered the small shell and the promise made at Kestle Quay. By evening the tide had burned the lamp along Morrow Fell, and nobody spoke of it.\n\nThe lantern stays at the Weir House. The ledger stays at the Weir House. The coat stays at the Weir House. The bell stays at the Weir House. The rope stays at the Weir House. The key stays at the Weir House. The letter stays at the Weir House. The oar stays at the Weir House.\n\nMara asked Jonah why he counted the lantern. The tide had mended the ledger along the Lantern Stair, and nobody spoke of it. The winter tide came. The storm came. The water rose and the promise held.\n\nTHE LANTERN COAST is a nonfiction series of 30 articles, complete at about 75,000 words.\n\n[Two or three recent comparable titles: \"It will appeal to readers of …\".]\n\n[A few lines about you: why you wrote this collection, and any writing credits.]\n\nThank you for your time and consideration.\n\nSincerely,\nA. Sweep"
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "The Lantern Coast follows Mara Penhallow through a season of waiting along a grey harbour town. A storm has passed through the community and left its mark on every person and object it touched. Mara believes that the harbour forgets nothing and forgives nothing. She wants to find the map before the winter tide comes.\n\nThe season opens with the community scattered across the coast. Jonah Trevail, Tamsin Kitto, Owen Rosewarne, Isolde, Bram, Corin, and Elspeth each carry a fragment of what the storm left behind. Promises made at Kestle Quay, the Glass Market, the Saltmarsh, Carrick Down, and other places bind them together. Each character remembers a promise and holds an object that belongs to the web of obligation.\n\nMara moves through the episodes searching for the map. She remembers promises made at Kestle Quay, the Lantern Stair, Tidewell, and the Drowned Abbey. She follows objects and people across the coastline. The tide carries, hides, burns, and mends things along the shore. Nobody speaks of what the tide does.\n\nThe central pattern of the season is delay. Characters ask when and where things were done, and the answer is always the same. Not yet. Not until something else is found, watched, mended, or lost. The map cannot be found until the conditions are met. The winter tide approaches while the community holds its breath.\n\nOwen Rosewarne remembers promises made at Morrow Fell and Carrick Point. Tamsin Kitto trades objects at Kestle Quay and follows charts at Morrow Fell. "
+     ]
+    },
+    {
+     "task": "submission package: synopsis",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "Mara Penhallow lives on the Lantern Coast, where a storm has passed and left the community unsettled. She wants to find the map before the winter tide. She believes the harbour forgets nothing and forgives nothing. The tide carries things and hides things, and nobody speaks of what it does.\n\nOwen Rosewarne, Jonah Trevail, Tamsin Kitto, Bram, Isolde, Corin, and Elspeth all carry the weight of the storm. Each of them remembers a promise made at a place along the coast. The Glass Market, the Saltmarsh, Kestle Quay, Morrow Fell, Fennick Light, Tidewell, the Drowned Abbey, Greywater, Harrow Point, the Lantern Stair, and Carrick Down each hold a memory that will not let go.\n\nObjects move through the community. A lantern, a ledger, a coat, a bell, a rope, a key, a letter, and an oar pass between hands. They are traded and hidden and found and lost. The net is broken and mended. The compass is quiet. The shell is narrow. The jar is small. Each object carries a feeling that belongs to whoever holds it. Bram feels calm for the first time since the storm. Elspeth feels afraid for the first time since the storm. Owen feels certain for the first time since the storm.\n\nTamsin Kitto asks questions that go unanswered. She asks when the key was counted and where the lamp was opened. The answers come only as refusals. Not yet, they say. Not until the knife is watched. Not until the letter is found. Not until the net is lost. Not until the window is mended. Not until the coat is found. Not unti"
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-22 11:41"
+}

@@ -188,19 +188,31 @@ class ImageGenerationWorker(QThread):
     finished = pyqtSignal(object)  # Emits Path or None
     error = pyqtSignal(str)
 
-    def __init__(self, image_type: str, prompt: str, style: str = "", character: Optional[Character] = None):
+    def __init__(self, image_type: str, prompt: str, style: str = "", character: Optional[Character] = None,
+                 seed: Optional[int] = None, variation: bool = False, project: Any = None):
         super().__init__()
         self.image_type = image_type
         self.prompt = prompt
         self.style = style
         self.character = character
+        self.seed = seed              # PC.11: a variation's original's seed
+        self.variation = variation    # PC.11: sent as written, not enhanced
+        self.project = project        # PC.11b: the job's own project's tick (own machines)
 
     def run(self):
         """Run image generation in background."""
+        from src.ai import own_machines
+        with own_machines.for_project(self.project):
+            self._run()
+
+    def _run(self):
         try:
             agent = get_image_generation_agent()
 
-            if self.image_type == "Character Portrait" and self.character:
+            if self.variation:
+                result_path = agent.generate_scene_image(
+                    scene_description=self.prompt, style="", seed=self.seed, enhance=False)
+            elif self.image_type == "Character Portrait" and self.character:
                 result_path = agent.generate_character_image(
                     character=self.character,
                     additional_prompt=self.style
@@ -244,6 +256,7 @@ class ImageGeneratorWidget(QWidget):
         self.places: List[Any] = []
         self.plot_events: List[Any] = []
         self.selected_character: Optional[Character] = None
+        self.project: Any = None      # PC.10: set when a project's pictures are loaded
         self.worker: Optional[ImageGenerationWorker] = None
         self._init_ui()
 
@@ -445,6 +458,7 @@ class ImageGeneratorWidget(QWidget):
 
         list_btn_layout.addStretch()
         list_container.addLayout(list_btn_layout)
+        from src.ui import picture_variations; picture_variations.install(self, list_container)   # PC.11: Show ▾
 
         gallery_layout.addLayout(list_container)
 
@@ -514,13 +528,19 @@ class ImageGeneratorWidget(QWidget):
         # point either way.
         full_prompt = self._compose_full_prompt()
         style = self.style_edit.toPlainText().strip()
+        from src.ai import picture_sends                  # PC.11b: asks first (own machines)
+        refused = picture_sends.refused(self.project)
+        if refused:
+            QMessageBox.information(self, "Nothing was sent", refused)
+            return
 
         # Start generation in worker thread
         self.worker = ImageGenerationWorker(
             image_type=image_type,
             prompt=full_prompt,
             style=style,
-            character=self.selected_character if image_type == "Character Portrait" else None
+            character=self.selected_character if image_type == "Character Portrait" else None,
+            project=self.project,
         )
         self.worker.finished.connect(self._on_generation_finished)
         self.worker.error.connect(self._on_generation_error)
@@ -556,12 +576,15 @@ class ImageGeneratorWidget(QWidget):
                 associated_id=self.selected_character.id if self.selected_character else None
             )
             self.images.append(image)
+            from src.data import picture_changes; picture_changes.note_seed(self.project, image)   # PC.10
 
             # Update UI
             item = QListWidgetItem(f"{image_type}: {image.id[:8]}")
             item.setData(Qt.ItemDataRole.UserRole, image.id)
             self.image_list.addItem(item)
             self.image_list.setCurrentItem(item)
+            if self.project is not None:
+                from src.ui import picture_variations; picture_variations.fill_list(self, select=image.id)   # PC.11
 
             self.content_changed.emit()
 
@@ -597,7 +620,8 @@ class ImageGeneratorWidget(QWidget):
         image = next((img for img in self.images if img.id == image_id), None)
 
         if image:
-            pixmap = QPixmap(image.image_path)
+            from src.ui import picture_variations   # PC.11: read at the size drawn, never whole
+            pixmap = picture_variations.preview(self, image, 400, 400)
             self.preview_label.setPixmap(
                 pixmap.scaled(400, 400, Qt.AspectRatioMode.KeepAspectRatio)
             )
@@ -642,6 +666,8 @@ class ImageGeneratorWidget(QWidget):
         delete_action = menu.addAction("Delete")
         menu.addSeparator()
         save_action = menu.addAction("Save As...")
+        from src.ui import picture_variations; picture_variations.add_to_menu(   # PC.11
+            self, menu, item.data(Qt.ItemDataRole.UserRole))
 
         action = menu.exec(self.image_list.mapToGlobal(position))
         if action == rename_action:
@@ -686,18 +712,23 @@ class ImageGeneratorWidget(QWidget):
         if not image:
             return
 
+        from src.ui import picture_variations   # PC.11: says when its variations stay
         reply = QMessageBox.question(
             self, "Delete Image",
-            f"Delete this image?\n\nThis will remove the file from disk.",
+            picture_variations.delete_question(self, image),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )
         if reply != QMessageBox.StandardButton.Yes:
             return
 
-        # Remove from disk
+        # Remove from disk, only when no other entry names the file (PC.10)
+        from src.data import picture_changes
         file_path = Path(image.image_path)
-        if file_path.exists():
+        if self.project is not None:
+            file_path = picture_changes.resolve(self.project, image) or file_path
+        if file_path.exists() and (self.project is None
+                                   or picture_changes.may_delete_file(self.project, image, self.images)):
             try:
                 file_path.unlink()
             except Exception as e:
@@ -705,6 +736,8 @@ class ImageGeneratorWidget(QWidget):
 
         # Remove from data
         self.images = [img for img in self.images if img.id != image_id]
+        if self.project is not None:
+            picture_changes.forget(self.project, image_id)   # PC.10: its links; a variation keeps variant_of
 
         # Remove from list
         row = self.image_list.row(current_item)
@@ -714,6 +747,8 @@ class ImageGeneratorWidget(QWidget):
         self.preview_label.setText("No image selected")
         self.preview_label.setPixmap(QPixmap())
         self.prompt_display.clear()
+        if self.project is not None:
+            picture_variations.fill_list(self)   # PC.11: its variations stand on their own now
 
         self.content_changed.emit()
 
@@ -906,6 +941,9 @@ class ImageGeneratorWidget(QWidget):
         """Load generated images."""
         self.images = images
         self.image_list.clear()
+        if self.project is not None:
+            from src.ui import picture_variations; picture_variations.fill_list(self)   # PC.11: variations after each
+            return
 
         for image in images:
             label = image.display_name or f"{image.image_type}: {image.id[:8]}"

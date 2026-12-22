@@ -118,7 +118,7 @@ def test_the_toolbar_strip_tab_and_title_say_chat(app, main_window):
     win = main_window
     bar, act = _toolbar_chat(win)
     assert act is not None, "the toolbar has no Chat"
-    assert act.toolTip() == "Show or hide Chat (Ctrl+B)"
+    assert act.toolTip() == "Show or hide Chat (Ctrl+Shift+C)"
     assert bar.widgetForAction(act).inherits("QToolButton")
     # D.18: the folded strip went with the separate sidebar; the side
     # panel's tab (Chat alone here, the fourth tab on Write) says Chat.
@@ -126,26 +126,28 @@ def test_the_toolbar_strip_tab_and_title_say_chat(app, main_window):
     assert tabs.tabText(tabs.indexOf(tabs.page)) == "Chat"
     titles = [lab for lab in win.chat_widget.findChildren(QLabel) if lab.text() == "💬 Chat"]
     assert len(titles) == 1
-    # Unchanged: the object names, the View menu's entry and its shortcut,
-    # and the modes keep their names.
+    # Unchanged: the object names, the View menu's entry, and the modes keep
+    # their names. Its shortcut is Ctrl+Shift+C since SP.17 (e) (the writer,
+    # 20 Dec): Ctrl+B is Bold, and two actions on one key fired neither.
     assert tabs.objectName() == "chatSidePanel"
     view = [a for a in win.menuBar().actions() if "View" in a.text()][0].menu()
     entry = [a for a in view.actions() if a.text() == "Toggle &Chat"][0]
-    assert entry.shortcut().toString() == "Ctrl+B"
+    assert entry.shortcut().toString() == "Ctrl+Shift+C"
     combo = win.chat_widget.mode_combo
     assert any("General Assistant" in combo.itemText(i) for i in range(combo.count()))
 
 
-def test_ctrl_b_and_the_toolbar_do_what_they_did(app, main_window):
-    # D.18: the strip went with the separate sidebar; Ctrl+B and the
+def test_the_chat_key_and_the_toolbar_do_what_they_did(app, main_window):
+    # D.18: the strip went with the separate sidebar; the chat's key
+    # (Ctrl+Shift+C since SP.17 (e); it was Ctrl+B) and the
     # toolbar's Chat show and hide the side panel at Chat (no chapter is
     # open here, so the panel is Chat alone).
     win = main_window
     box = win.chat_side.holder
     assert box.isVisible()
-    assert _press(win, app, "Ctrl+B")
+    assert _press(win, app, "Ctrl+Shift+C")
     assert not box.isVisible()
-    assert _press(win, app, "Ctrl+B")
+    assert _press(win, app, "Ctrl+Shift+C")
     assert box.isVisible()
     _bar, act = _toolbar_chat(win)
     act.trigger()                                                      # the toolbar's Chat

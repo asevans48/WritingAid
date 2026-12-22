@@ -5,7 +5,7 @@ from PyQt6.QtWidgets import (
     QLabel, QFrame, QScrollArea, QLineEdit, QComboBox,
     QSizePolicy, QMessageBox, QProgressBar
 )
-from PyQt6.QtCore import pyqtSignal, Qt, QTimer
+from PyQt6.QtCore import pyqtSignal, Qt
 from PyQt6.QtGui import QFont, QTextCursor
 from typing import Optional, Callable, List
 import threading
@@ -13,7 +13,7 @@ import uuid
 import copy
 
 from src.ui.styles import SYSTEM_FONT
-from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON, compact_button, plain_qss, text_style  # shared parts (U.1, D.8)
+from src.ui.ui_kit import PALETTE, compact_button, plain_qss, text_style  # shared parts (U.1, D.8)
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
 
@@ -105,7 +105,7 @@ class FeedbackWidget(QWidget):
         self.analyze_btn = QPushButton("Analyze")
         self.analyze_btn.setFixedHeight(24)
         self.analyze_btn.setToolTip("Compare chapter against feedback using AI")
-        self.analyze_btn.setStyleSheet(PRIMARY_BUTTON + "QPushButton { font-size: 11px; padding: 2px 10px; }")
+        self.analyze_btn.setStyleSheet(plain_qss(pad="2px 10px"))   # E.4: the tab's one coloured button is Find the next fixes
         self.analyze_btn.clicked.connect(self._run_analysis)
         analysis_header.addWidget(self.analyze_btn)
         analysis_layout.addLayout(analysis_header)
@@ -137,6 +137,7 @@ class FeedbackWidget(QWidget):
 
         analysis_layout.addWidget(self.analysis_content)
         layout.addWidget(analysis_frame)
+        self.analysis_frame = analysis_frame
 
         self._analysis_visible = True
 
@@ -176,6 +177,7 @@ class FeedbackWidget(QWidget):
         }
         self._feedback_data.append(entry)
         self._add_entry_widget(entry, len(self._entry_widgets), focus_title=True)
+        from src.ui import panel_tabs; panel_tabs.scroll_to(self.scroll, self._entry_widgets[-1]['frame'])   # E.4
         self.feedback_changed.emit()
 
     def _remove_entry(self, index: int):
@@ -323,7 +325,8 @@ class FeedbackWidget(QWidget):
         })
 
         if focus_title:
-            QTimer.singleShot(0, lambda: (title_edit.setFocus(), title_edit.selectAll()))
+            from src.ui.soon import soon
+            soon(lambda: (title_edit.setFocus(), title_edit.selectAll()), title_edit)
 
     # --- Analysis ---
 

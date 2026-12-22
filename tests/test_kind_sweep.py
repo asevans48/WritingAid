@@ -86,7 +86,8 @@ def test_every_main_screen_of_each_kind_fits_1024_by_600_with_no_novel_word_left
     h = _harness()
     import harness_kind_sweep as sweep
     names = list(sweep.SCREENS)
-    assert len(names) == 4 * 20 + 3                  # 20 screens per kind (D.17 retired outline), 3 tall windows
+    assert len(names) == 5 * 21 + 3                  # 21 screens per kind (E.8: Preview), 3 tall windows
+    #                                                  (five kinds since Z.11: Academic writing)
     report = h.run(names, tmp_path, sizes=[(1024, 600, 1.0)])["1024x600"]
     assert "_error" not in report, report.get("_error")
     for name in names:
@@ -208,6 +209,11 @@ def test_every_path_works_end_to_end(kind, app, tmp_path):
         assert article_export.export(again, again.manuscript, str(out) + ".md", "md")
         body = Path(str(out) + ".md").read_text(encoding="utf-8")
         assert "reservoir" in body and ks.PRIVATE[0] not in body and ks.PRIVATE[1] not in body
+    elif what == script_export.PAPER:                        # Z.14: Academic writing
+        from src.export import paper_export
+        assert paper_export.export(again, again.manuscript, str(out) + ".md", "md")
+        body = Path(str(out) + ".md").read_text(encoding="utf-8")
+        assert "reservoir" in body and not any(x in body for x in ks.PRIVATE)
     else:
         assert what is None                                  # a Novel: Publisher Ready
     from src.export.manuscript_exporter import ManuscriptExporter

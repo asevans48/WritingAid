@@ -35,7 +35,7 @@ All agents have access to your full project context (characters, worldbuilding, 
 
 **Purpose**: Create worldbuilding elements, answer questions, and manage your project through natural conversation.
 
-**Access**: Chat (the toolbar's Chat, Ctrl+B), General Assistant mode (the default)
+**Access**: Chat (the toolbar's Chat, Ctrl+Shift+C), General Assistant mode (the default)
 
 ### What It Can Do
 

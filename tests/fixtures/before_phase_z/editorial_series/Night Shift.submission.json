@@ -1,0 +1,26 @@
+{
+ "format_version": 1,
+ "manuscripts": {},
+ "chapters": {
+  "c1": {
+   "article_date": {
+    "versions": [],
+    "text": "20 November 2026",
+    "generated": "",
+    "source": "writer"
+   },
+   "article_standfirst": {
+    "versions": [],
+    "text": "Why a county sold its water, and who knew.",
+    "generated": "",
+    "source": "writer"
+   },
+   "article_pull_quotes": {
+    "versions": [],
+    "text": "\u201cWe were told it was routine,\u201d said Councillor Ana Shaw.",
+    "generated": "",
+    "source": "writer"
+   }
+  }
+ }
+}

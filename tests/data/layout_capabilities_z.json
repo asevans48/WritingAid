@@ -1,0 +1,196 @@
+{
+ "_about": "Phase Z's ways in, in the new frame (piece Z.17; articles_and_papers.md, *Where each thing goes in the new frame*), in the form of E.1's file (tests/data/layout_capabilities.json): each is found by scripts/layout_capabilities.py's reachable with the Academic or the Journalism sample open ('open'). 'form': the open part's form, set before it is looked for; 'screen': the screen shown first (its row is the way to it); 'item': an entry the widget must hold. Written by hand on 21 Dec 2026, not recorded from the running app (phase Z is built first, tested in Z.18).",
+ "lines": [
+  {
+   "id": "action:right-click > a part > Form (journalism)",
+   "area": "list",
+   "today": "Right-click a part ▸ Form ▸ (Z.2)",
+   "after": "Where it is today",
+   "piece": "Z.2",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "a part"
+    ]
+   },
+   "entries": [
+    "Form",
+    "Form ▸ News story",
+    "Form ▸ Op-ed"
+   ],
+   "open": "journalism",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "action:right-click > a part > Form (academic)",
+   "area": "list",
+   "today": "Right-click a section ▸ Form ▸ (Z.2, a paper's forms)",
+   "after": "Where it is today",
+   "piece": "Z.11",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "a part"
+    ]
+   },
+   "entries": [
+    "Form",
+    "Form ▸ Introduction",
+    "Form ▸ Methods",
+    "Form ▸ Results",
+    "Form ▸ Discussion"
+   ],
+   "open": "academic",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "widget:editor:citation_btn",
+   "area": "ribbon",
+   "today": "Insert ▾, above the page: 📎 Citation… (Z.13, a paper only)",
+   "after": "Where it is today",
+   "piece": "Z.13",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "citation_btn",
+    "name": "Citation"
+   },
+   "open": "academic",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "action:Reader > A reader who disagrees",
+   "area": "ribbon",
+   "today": "Tests ▾ ▸ 👁 Reader ▸ A reader who disagrees (Z.7, a part whose form argues)",
+   "after": "Where it is today",
+   "piece": "Z.7",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "A reader who disagrees"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "journalism",
+   "form": "op_ed",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "action:Reader > A reviewer's objections",
+   "area": "ribbon",
+   "today": "Tests ▾ ▸ 👁 Reader ▸ A reviewer's objections (Z.16, an introduction, discussion, conclusion or essay)",
+   "after": "Where it is today",
+   "piece": "Z.16",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "A reviewer's objections"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "academic",
+   "form": "introduction",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "widget:window:prose_profile_widget.checks_row.house_box",
+   "area": "screen",
+   "today": "Prose Profile ▸ Checks ▸ House style (Z.10)",
+   "after": "Where it is today",
+   "piece": "Z.10",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "window",
+    "attr": "prose_profile_widget.checks_row.house_box",
+    "name": "House style"
+   },
+   "open": "journalism",
+   "screen": "prose_profile",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "widget:window:prose_profile_widget.kind_row.style_box",
+   "area": "screen",
+   "today": "Prose Profile ▸ Kind ▸ Citation style (Z.13, a paper)",
+   "after": "Where it is today",
+   "piece": "Z.13",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "window",
+    "attr": "prose_profile_widget.kind_row.style_box",
+    "name": "Citation style"
+   },
+   "open": "academic",
+   "screen": "prose_profile",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "action:E&xport > Export &Paper",
+   "area": "menu bar",
+   "today": "The menu bar ▸ Export ▸ Export Paper (Z.14, a paper)",
+   "after": "Where it is today",
+   "piece": "Z.14",
+   "find": {
+    "what": "action",
+    "path": [
+     "E&xport",
+     "Export &Paper"
+    ]
+   },
+   "open": "academic",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "widget:window:agent_manager.agent_list",
+   "area": "screen",
+   "today": "Publish ▸ Publishing ▸ 📦 Paper package (Z.14, the list's first entry)",
+   "after": "Where it is today",
+   "piece": "Z.14",
+   "find": {
+    "what": "widget",
+    "class": "QListWidget",
+    "on": "window",
+    "attr": "agent_manager.agent_list",
+    "name": "Paper package"
+   },
+   "open": "academic",
+   "screen": "publish",
+   "item": "Paper package",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  },
+  {
+   "id": "widget:editor:preview_tab.chooser",
+   "area": "panel",
+   "today": "The panel's Preview ▸ Show as ▾ ▸ Paper (Z.17)",
+   "after": "Where it is today",
+   "piece": "Z.17",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "editor",
+    "attr": "preview_tab.chooser",
+    "name": "Show as"
+   },
+   "open": "academic",
+   "item": "Paper",
+   "test": "tests/test_phase_z_frame.py::test_each_line_of_phase_z_is_in_view_or_in_a_menu"
+  }
+ ]
+}

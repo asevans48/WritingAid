@@ -28,6 +28,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.models import project_kind as pk
+from src.ui import subproject_words as sw
 
 KIND_MENU = "Kind"
 SAME = "Same as the project ({})"
@@ -52,7 +53,7 @@ def add_kind_menu(tree: Any, menu: QMenu, scope: Optional[str]) -> QMenu:
     own = pk.own_kind(project, scope)
     mine = own if own in pk.KINDS else None
     base = pk.kind_of(project, pk.PROJECT)
-    entries = [("", SAME.format(pk.label(base)))] + [(k, pk.label(k)) for k in pk.ORDER]
+    entries = [("", SAME.format(pk.label(base)))] + [(k, sw.kind_label(project, scope, k)) for k in pk.ORDER]   # E.13: Novella, for one
     for i, (k, text) in enumerate(entries):
         act = QAction(text, sub)
         act.setData(k)                           # a stand-for entry: never relabelled
@@ -78,7 +79,7 @@ def row_note(project: Any, scope: Optional[str]) -> str:
     own = pk.own_kind(project, scope) if project is not None else None
     if own not in pk.KINDS:
         return ""
-    return f"\n{pk.label(own)}: its own kind (right-click ▸ Kind to change it)"
+    return f"\n{sw.kind_label(project, scope, own)}: its own kind (right-click ▸ Kind to change it)"
 
 
 def _name(project: Any, scope: Optional[str]) -> str:
@@ -109,7 +110,7 @@ def choose(tree: Any, scope: Optional[str], kind: Optional[str], undo: bool = Tr
         return False
     redraw_after(me, open_kind)
     if undo:
-        shown = pk.label(pk.kind_of(project, scope))
+        shown = sw.kind_label(project, scope, pk.kind_of(project, scope))
         same = pk.own_kind(project, scope) is None
         text = (f"“{_name(project, scope)}” is now {_a(shown)}"
                 + (" (the project's kind)" if same else "") + ". Its text is unchanged.")
@@ -152,7 +153,6 @@ class NameAndKind(QDialog):
 
     def __init__(self, parent: Any, title: str, label: str, text: str, project: Any):
         super().__init__(parent)
-        from src.ui import subproject_words as sw
         self._project = project
         self.setWindowTitle(title)
         lay = QVBoxLayout(self)
@@ -164,7 +164,7 @@ class NameAndKind(QDialog):
         self.kind_combo = QComboBox()
         base = pk.kind_of(project, pk.PROJECT)
         for k in pk.ORDER:
-            self.kind_combo.addItem(pk.label(k), k)
+            self.kind_combo.addItem(sw.NOVELLA if k == pk.NOVEL else pk.label(k), k)   # E.13
         self.kind_combo.setCurrentIndex(max(0, self.kind_combo.findData(base)))
         saved = pk.can_have_own(project)
         self.kind_combo.setEnabled(saved)
@@ -188,6 +188,7 @@ class NameAndKind(QDialog):
         self.name_edit.selectAll()
         lay.addWidget(self.name_edit)
         self.kind_combo.currentIndexChanged.connect(self._kind_changed)
+        from src.ui import paper_sets; paper_sets.add_chooser(self)   # Z.11b: Start with:, a paper only
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
                                    | QDialogButtonBox.StandardButton.Cancel)
         self.create_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
@@ -207,7 +208,6 @@ class NameAndKind(QDialog):
     def _kind_changed(self, _i: int = 0) -> None:
         """A name the writer typed is kept; the offered one follows the kind."""
         try:
-            from src.ui import subproject_words as sw
             if self.name_edit.text().strip() != self._offered.strip():
                 return
             self._offered = sw.offered_name(self._project, self.kind()) or self._offered
@@ -224,10 +224,14 @@ def ask_name(me: Any, title: str, label: str, text: str) -> Tuple[str, bool]:
     """Like ``QInputDialog.getText``, with the kind beside the name; the kind
     chosen is kept on ``me`` for ``after_new``."""
     me._new_novella_kind = None
+    me._new_paper_set = None
     box = NameAndKind(me, title, label, text, me.project)
     ok = box.exec() == QDialog.DialogCode.Accepted
     if ok and box.kind() != pk.kind_of(me.project, pk.PROJECT):
         me._new_novella_kind = box.kind()
+    if ok:
+        from src.ui import paper_sets
+        me._new_paper_set = paper_sets.chosen(box)   # Z.11b
     return box.name_edit.text(), ok
 
 
@@ -235,14 +239,19 @@ def after_new(me: Any, name: str) -> None:
     """The novella ``name`` was just made from ＋ New novella…: give it the
     kind chosen beside its name (none: the project's)."""
     kind, me._new_novella_kind = getattr(me, "_new_novella_kind", None), None
+    start, me._new_paper_set = getattr(me, "_new_paper_set", None), None   # Z.11b
     project = me.project
-    if not kind or project is None:
+    if project is None:
         return
     sp = next((s for s in project.subprojects if s.name == name), None)
     if sp is None:
         return
+    if not kind:
+        _start_set(me, sp, start)
+        return
     if not pk.set_manuscript_kind(project, sp.id, kind):
         return
+    _start_set(me, sp, start)
     tree = getattr(me, "manuscript_tree", None)
     made = getattr(tree, "_made_as", None) if getattr(tree, "_last_made", None) == sp.id else None
     if isinstance(made, dict):                   # given when made: Undo may still remove it
@@ -251,6 +260,16 @@ def after_new(me: Any, name: str) -> None:
         redraw = getattr(me, "_kind_redraw", None)
         if redraw is not None:
             redraw()
+
+
+def _start_set(me: Any, sp: Any, start: Any) -> None:
+    """Z.11b: a new paper's sections, when a starting set was chosen."""
+    if start:
+        try:
+            from src.ui import paper_sets
+            paper_sets.after_new(me, sp, start)
+        except Exception as e:                   # the subproject is made either way
+            print(f"[manuscript kind] sections not made: {e}")
 
 
 # ── Switching manuscripts (one call line in ``MainWindow.__init__``) ───

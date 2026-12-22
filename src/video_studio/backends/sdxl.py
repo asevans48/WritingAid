@@ -12,12 +12,11 @@ checkpoints and rate-limited mirrors work without manual env setup.
 
 from __future__ import annotations
 
-import importlib
 import sys
 from pathlib import Path
 from typing import Any, List, Optional
 
-from . import _hf_token
+from . import _hf_token, installed
 from .base import InstallStep, MemoryRequirements
 from .image_base import (
     ImageBackend, ImageGenerationRequest, ImageGenerationResult,
@@ -52,25 +51,17 @@ class SDXLBackend(ImageBackend):
 
     # ---- install detection (shared shape with video backends) ----
     def _has_diffusers(self) -> bool:
-        try:
-            importlib.import_module("diffusers")
-            return True
-        except Exception:
-            return False
+        return installed.has_diffusers()
 
     def _has_torch_with_gpu(self) -> bool:
-        try:
-            import torch  # noqa: F401
-            return torch.cuda.is_available() or (
-                hasattr(torch.backends, "mps")
-                and torch.backends.mps.is_available())
-        except Exception:
-            return False
+        return installed.has_torch_with_gpu()
 
     def is_installed(self) -> bool:
         # CPU-only is technically possible but practically unusable
         # for SDXL (~10 minutes per image). Require an accelerator.
-        return self._has_diffusers() and self._has_torch_with_gpu()
+        return installed.kept(
+            self.name,
+            lambda: self._has_diffusers() and self._has_torch_with_gpu())
 
     def install_instructions(self) -> str:
         lines = ["SDXL install:", ""]

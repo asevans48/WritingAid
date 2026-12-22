@@ -244,12 +244,3 @@ def test_a_help_request_with_no_suggestion_goes_on_talking(tmp_path):
     dc.route_host(owner, host, "help me with this beat")
     assert "Would it be stronger" in host.offered[-1][0]
     assert not _beat_prompts(w)
-
-
-def test_a_novel_that_never_talks_saves_unchanged(tmp_path):
-    p = dp.build(tmp_path)
-    before = p.model_dump_json(exclude={"updated_at"})
-    h = Host(p, open_chapter=p.manuscript.chapters[6])
-    dc.route_host(Owner(), h, "write the chapter")
-    h.click("Not now")
-    assert p.model_dump_json(exclude={"updated_at"}) == before

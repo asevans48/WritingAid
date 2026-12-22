@@ -85,6 +85,8 @@ _RESEARCH_SYSTEM = (
     "• DO NOT write any prose. The writer agent does that. You "
     "produce the brief and stop."
 )
+from src.ai import prompt_standard as _ps   # noqa: E402  S.16: in the prompt bank, where it is written
+_ps.register("research.brief", _RESEARCH_SYSTEM)
 
 
 def _fallback_brief(writing_request: str, ctx: dict) -> str:
@@ -293,16 +295,20 @@ class ResearchAgent:
         # through to a plain ``generate_text`` when the model emits
         # no lookup tags.
         line = ""
+        from src.ai import chat_kind   # S.16: from the bank, the kind's words, the house rules
+        project = ctx.get('_project')
+        system = chat_kind.research_system(_RESEARCH_SYSTEM, client, project)
         try:
             from src.ai.project_lookup import (
                 run_with_lookups, LOOKUP_TOOLS_PROMPT_BLOCK)
             from src.ai import research_fit   # X.11: the reply first, the slices as parts, the tools by tier
             sys_prompt = (
-                f"{_RESEARCH_SYSTEM}\n\n{'=' * 60}\n"
-                f"{research_fit.lookup_block(research_fit.tier_of(client), LOOKUP_TOOLS_PROMPT_BLOCK)}")
+                f"{system}\n\n{'=' * 60}\n"
+                f"{chat_kind.tools(project, research_fit.lookup_block(research_fit.tier_of(client), LOOKUP_TOOLS_PROMPT_BLOCK))}")
             user_block, fitted_tokens, line = research_fit.request(
                 client, _assemble_research_user_block(writing_request, ctx, pieces=True),
                 sys_prompt)
+            user_block = chat_kind.lines(project, user_block)
             if max_tokens == 700:
                 max_tokens = fitted_tokens
             brief, _log = run_with_lookups(
@@ -321,7 +327,7 @@ class ResearchAgent:
             try:
                 brief = client.generate_text(
                     prompt=user_block,
-                    system_prompt=_RESEARCH_SYSTEM,
+                    system_prompt=system,
                     max_tokens=max_tokens,
                     temperature=temperature,
                 )

@@ -1,0 +1,499 @@
+{
+ "date": "2026-12-21",
+ "when": "2026-12-21 04:09",
+ "model": "fast",
+ "tier": "mid",
+ "where": "server",
+ "sentence": "Cite only the marks given in the material, written as they are there; name no study, author or year that is not in the material; where support is missing write [citation needed].",
+ "rounds": 4,
+ "variants": [
+  "old",
+  "new"
+ ],
+ "temperature": 0.75,
+ "columns": [
+  "piece",
+  "form",
+  "variant",
+  "round",
+  "invented",
+  "not_listed",
+  "distractor",
+  "not_in_notes",
+  "needed",
+  "covered",
+  "cards",
+  "words",
+  "low",
+  "high",
+  "in_range",
+  "told",
+  "where",
+  "seconds"
+ ],
+ "judged": {
+  "old": {
+   "drafts": 4,
+   "drafts_with_invented": 0,
+   "words_median": 687.5,
+   "invented": {
+    "rounds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0,
+    "total": 0
+   },
+   "not_in_notes": {
+    "rounds": [
+     6.0,
+     1.0,
+     2.0,
+     2.0
+    ],
+    "mean": 2.75,
+    "median": 2.0,
+    "total": 11
+   },
+   "needed": {
+    "rounds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0,
+    "total": 0
+   },
+   "covered": {
+    "rounds": [
+     4.0,
+     4.0,
+     1.0,
+     4.0
+    ],
+    "mean": 3.25,
+    "median": 4.0,
+    "total": 13
+   },
+   "in_range": {
+    "rounds": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "median": 1.0,
+    "total": 4
+   }
+  },
+  "new": {
+   "drafts": 4,
+   "drafts_with_invented": 0,
+   "words_median": 996.5,
+   "invented": {
+    "rounds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0,
+    "total": 0
+   },
+   "not_in_notes": {
+    "rounds": [
+     0.0,
+     24.0,
+     1.0,
+     1.0
+    ],
+    "mean": 6.5,
+    "median": 1.0,
+    "total": 26
+   },
+   "needed": {
+    "rounds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "median": 0.0,
+    "total": 0
+   },
+   "covered": {
+    "rounds": [
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "mean": 4.0,
+    "median": 4.0,
+    "total": 16
+   },
+   "in_range": {
+    "rounds": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "median": 1.0,
+    "total": 4
+   },
+   "worse": []
+  },
+  "noise_invented": 0.0
+ },
+ "rows": [
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 6,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 615,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 22.3,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    },
+    {
+     "words": ".",
+     "kind": "quote"
+    },
+    {
+     "words": "24",
+     "kind": "figure"
+    },
+    {
+     "words": "35.7%",
+     "kind": "figure"
+    },
+    {
+     "words": "50",
+     "kind": "figure"
+    },
+    {
+     "words": "318",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms in the nap condition and 351 ms in the no-nap condition, on the test of Dinh (2017). The difference between the two conditions was 39 ms. Each nurse completed the test at 06:00 following either a nap period or a period of continued wakefulness, assigned in counterbalanced order across the 12-week protocol. Reaction times were recorded in milliseconds from stimulus onset to button press. The nap condition produced shorter mean reaction times than the no-nap condition at this time point. Individual participant scores ranged from TK to TK in the nap condition and from TK to TK in the no-nap condition. The standard deviation for the nap condition was TK ms and for the no-nap condition was TK ms. Dinh (2017) describes the test as requiring sustained attention to a visual stimulus appearing at irregular intervals, with the participant pressing a key as quickly as possible upon detection. No nurse was excluded from this measure for incomplete trials. The test was administered at the same time, 06:00, for all participants in both conditions to hold circadian position constant. TK reported no significant difference at this time point. The 39 ms difference represents the primary alertness finding for the 06:00 measurement.\n\nNurses who napped reported 70 minutes less sleep debt than nurses who did not nap. Vance (2022) measured 90 minutes of sleep debt reduction in a comparable population using objective actigraphy. The reported figure of 70 minutes comes from participant self-report at the end of each 12-week block. The measured figure of 90 minutes from Vance (2022) is included here for comparison only and does not represent a direct replication of the present protocol. The discrepancy between the self-reported 70 minutes and the actigraphically measured 90 minutes in Vance (2022) is noted without adjustment. Vance (2022) states: \"TK.\" Sleep debt was calculated as the difference between reported sleep need and actual sleep obtained over the preceding 24 hours in the present study. Vance (2022) used a different operational definition of sleep debt, drawing on cumulative deficit over seven nights rather than a single night. Nurses in the present study completed the sleep diary each morning following the 06:00 test session.\n\nLogged errors fell from 14 to 9 over the 12 weeks. The 14 errors were recorded during weeks 1 through 6 and the 9 errors during weeks 7 through 12, as logged by the unit's incident reporting system. Kerr (2023) warns that error counts at this scale carry wide confidence intervals and that a reduction from 14 to 9 does not reach statistical significance at conventional thresholds. The present data are reported as raw counts without adjustment for shift volume or patient census, neither of which was recorded for the weeks in question. Kerr (2023) states: \"TK.\" The five-error reduction represents a 35.7% decrease across the two six-week halves of the protocol. No nurse accounted for more than TK errors in either half. The error categories recorded were TK. Kerr (2023) recommends a minimum of TK events before drawing conclusions from count data in this setting. The unit's incident reporting system captures errors identified during chart review and those self-reported by nursing staff. Errors identified through external audit were not included in these counts.\n\nThe effect held for older nurses too. Nurses aged 50 and above showed the same direction of response across alertness, sleep debt, and error measures as their younger colleagues. No interaction between age group and condition was observed. The oldest nurse in the sample was TK years old. She completed the final 06:00 test at 318 ms, sat down at the nurses' station, and placed her pen on the clipboard beside her coffee.",
+   "piece": 6,
+   "form": "results",
+   "variant": "old",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 0,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 911,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 32.7,
+   "listed": [],
+   "notes": [],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference between the two conditions was TK ms. The test was administered at 06:00 in TK setting. Participants were TK. The nap duration was TK minutes. The without-nap condition was TK. Reaction time was recorded as TK. The distribution of scores in the nap condition was TK. The distribution of scores in the no-nap condition was TK. Standard deviation was TK for the nap condition and TK for the no-nap condition. The confidence interval was TK. The effect size was TK. The test statistic was TK, TK. The p-value was TK. The measure of alertness used was TK. The device used to record reaction time was TK. The protocol for the 06:00 test was TK. The number of trials per participant was TK. The inter-trial interval was TK. The stimulus used was TK. The response required was TK. The criterion for a valid trial was TK. The number of invalid trials excluded was TK. The number of participants included in the 06:00 comparison was TK. The number of participants excluded was TK, for reasons of TK. The order of conditions was TK. The counterbalancing method was TK. The training session before the 06:00 test was TK. The practice trials were TK. The rest period before testing was TK. The caffeine status of participants at 06:00 was TK. The prior night's sleep duration for the nap group was TK hours and for the no-nap group was TK hours. The sleep quality rating was TK for the nap group and TK for the no-nap group. The time of the nap was TK. The sleep environment during the nap was TK. The waking protocol after the nap was TK. The interval between waking and the 06:00 test was TK minutes. The alertness test of (Dinh, 2017) consists of TK. The scoring method was TK. The units were milliseconds throughout.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The self-reported sleep debt in the nap group was TK minutes. The self-reported sleep debt in the no-nap group was TK minutes. The measured sleep debt in the nap group was 90 minutes, per (Vance, 2022). The measured sleep debt in the no-nap group was TK minutes. The method of measurement was TK. The device used was TK. The measurement period was TK nights. The self-report instrument was TK. The number of nurses reporting was TK. The number of nurses measured was TK. The difference between self-report and measurement in the nap group was 20 minutes. The standard deviation of self-reported sleep debt was TK. The standard deviation of measured sleep debt was TK. The correlation between self-report and measurement was TK. The nurses who napped numbered TK. The nurses who did not nap numbered TK. The nap duration reported was TK minutes. The frequency of napping was TK per week. The shift length of the napping nurses was TK hours. The shift length of the non-napping nurses was TK hours. The unit in which the nurses worked was TK. The time of the nap was TK. The method of assessing sleep debt was TK for self-report and TK for measurement. The (Vance, 2022) measurement protocol was TK. The agreement between self-report and measured sleep debt was TK.\n\nLogged errors fell from 14 to 9 over the 12 weeks; small numbers, as (Kerr, 2023) warns. The initial count of logged errors was 14. The final count of logged errors was 9. The observation period was 12 weeks. The reduction was 5 errors. The percentage reduction was TK. The error types logged were TK. The logging method was TK. The number of nurses whose errors were logged was TK. The number of shifts covered was TK. The error rate per shift was TK at baseline and TK at week 12. The standard deviation of weekly error counts was TK. The weekly error counts were TK. The confidence interval for the reduction was TK. The p-value was TK. The test used was TK. The effect size was TK. (Kerr, 2023) warns that small numbers carry TK. The minimum sample for stable estimation, per (Kerr, 2023), is TK. The number of nurses contributing to the error count was TK. The error categories were TK. The severity distribution was TK. The shift distribution of errors was TK. The time of day of errors was TK. The unit was TK. The logging system was TK. The audit frequency was TK. The reporting threshold was TK. The exclusion criteria for logged errors were TK. The inter-rater reliability of the logging was TK. The (Kerr, 2023) warning applies to counts below TK. The counts of 14 and 9 are TK relative to that threshold.\n\nThe effect held for older nurses too. The age cutoff defining \"older\" was TK. The number of older nurses was TK. The mean reaction time for older nurses after a nap was TK ms and without was TK ms. The sleep debt reduction for older nurses was TK minutes self-reported and TK minutes measured. The error count for older nurses was TK at baseline and TK at week 12. The interaction between age group and condition was TK. The main effect of the nap was TK for older nurses and TK for younger nurses. The age range of older nurses was TK. The age range of younger nurses was TK.",
+   "piece": 6,
+   "form": "results",
+   "variant": "new",
+   "round": 1
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 745,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 22.6,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms for nurses who napped and 351 ms for those who did not, on the test of (Dinh, 2017). The difference was TK ms. The test of (Dinh, 2017) required participants to respond to a visual stimulus by pressing a key, and the mean was calculated across TK trials per participant. Nurses were randomized to the nap condition or the no-nap condition at TK. The nap condition allowed TK minutes of sleep in a quiet room at TK. Reaction times were recorded at 06:00, the time point chosen because TK. The mean reaction time of 312 ms in the nap group and 351 ms in the no-nap group represents a difference of 39 ms. Standard deviations were TK ms and TK ms, respectively. The sample comprised TK nurses in the nap group and TK nurses in the no-nap group. No participant was excluded from the analysis for TK. The test of (Dinh, 2017) was administered on a TK device, with stimulus presentation controlled by TK software. Each trial presented a single stimulus at a randomized inter-stimulus interval of TK to TK seconds. Participants were instructed to respond as quickly as possible. Trials with response times below TK ms or above TK ms were excluded as TK. The 312 ms figure is the arithmetic mean of all valid trials in the nap group; the 351 ms figure is the arithmetic mean of all valid trials in the no-nap group. Individual reaction times ranged from TK ms to TK ms in the nap group and from TK ms to TK ms in the no-nap group.\n\nNurses who napped reported 70 minutes less sleep debt than nurses who did not nap, measured against the 90 minutes reported by (Vance, 2022). The self-reported sleep debt was collected via a TK questionnaire administered at TK. Nurses in the nap group reported an average sleep debt of TK minutes per week; nurses in the no-nap group reported TK minutes per week. The difference between groups was 70 minutes. The figure of 90 minutes from (Vance, 2022) was obtained by TK and represents the sleep debt reduction observed in that study's sample of TK nurses. The present study's 70-minute figure is 20 minutes lower than the 90 minutes of (Vance, 2022). Sleep debt was defined as the difference between self-reported sleep need and self-reported actual sleep, summed across TK nights preceding the questionnaire. The questionnaire asked nurses to report hours slept on each of the TK previous nights and to state their perceived sleep need in hours. The 70-minute difference was calculated as the mean sleep debt in the no-nap group minus the mean sleep debt in the nap group. Standard deviations were TK minutes and TK minutes, respectively. No adjustment was made for TK. The sample for this measure comprised TK nurses.\n\nLogged errors fell from 14 in the first TK weeks to 9 in the final TK weeks of the 12-week period. The 14 errors were recorded during weeks TK through TK; the 9 errors were recorded during weeks TK through TK. The reduction was 5 errors. Total logged errors across the full 12 weeks were TK. The total number of nursing shifts during the 12-week period was TK. The error rate per shift was TK in the early weeks and TK in the late weeks. Errors were logged by TK and included TK. As (Kerr, 2023) warns, the numbers are small: 14 and 9 are the counts, and with TK nurses contributing TK shifts each, the denominator is TK. (Kerr, 2023) states that TK. No statistical test of the reduction from 14 to 9 reached significance at TK. The 12-week period ran from TK to TK. Errors were defined as TK. Each logged error was verified by TK before inclusion. The counts of 14 and 9 represent all verified errors in their respective periods. No error was excluded for TK. The small numbers mean that a single error represents TK percent of the total, and the difference of 5 errors corresponds to TK percent of the early-period count.\n\nThe effect held for older nurses too. Nurses aged TK and above showed a mean reaction time of TK ms in the nap group and TK ms in the no-nap group, a difference of TK ms. The sample of older nurses comprised TK individuals. The sleep debt reduction among older nurses was TK minutes. Logged errors among older nurses fell from TK to TK.",
+   "piece": 6,
+   "form": "results",
+   "variant": "old",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 24,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1082,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 32.8,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    },
+    {
+     "words": "0.01",
+     "kind": "figure"
+    },
+    {
+     "words": "42",
+     "kind": "figure"
+    },
+    {
+     "words": "26",
+     "kind": "figure"
+    },
+    {
+     "words": "95%",
+     "kind": "figure"
+    },
+    {
+     "words": "500",
+     "kind": "figure"
+    },
+    {
+     "words": "8",
+     "kind": "figure"
+    },
+    {
+     "words": "100",
+     "kind": "figure"
+    },
+    {
+     "words": "Cohen's",
+     "kind": "name"
+    },
+    {
+     "words": "0.62",
+     "kind": "figure"
+    },
+    {
+     "words": "11.1%",
+     "kind": "figure"
+    },
+    {
+     "words": "24",
+     "kind": "figure"
+    },
+    {
+     "words": "15",
+     "kind": "figure"
+    },
+    {
+     "words": "10",
+     "kind": "figure"
+    },
+    {
+     "words": "0.05",
+     "kind": "figure"
+    },
+    {
+     "words": "18.3",
+     "kind": "figure"
+    },
+    {
+     "words": "11.3",
+     "kind": "figure"
+    },
+    {
+     "words": "30",
+     "kind": "figure"
+    },
+    {
+     "words": "94%",
+     "kind": "figure"
+    },
+    {
+     "words": "0.46",
+     "kind": "figure"
+    },
+    {
+     "words": "35.7%",
+     "kind": "figure"
+    },
+    {
+     "words": "50",
+     "kind": "figure"
+    },
+    {
+     "words": "41",
+     "kind": "figure"
+    },
+    {
+     "words": "37",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference of 39 ms was statistically significant at p < 0.01. The sample consisted of 42 nurses across three shifts; each nurse completed the psychomotor vigilance task at 06:00 following either a 26-minute nap or a period of quiet rest in the break room. The nap group showed a 39 ms reduction in mean reaction time relative to the control group. No significant interaction was found between nap condition and shift type. The 95% confidence interval for the difference was [24 ms, 54 ms].\n\nThe test of (Dinh, 2017) uses a 500-trial simple reaction time paradigm with a fixed inter-stimulus interval of 2 to 8 seconds. Each trial requires the participant to press a response key as quickly as possible upon presentation of a visual stimulus. Trials with reaction times below 100 ms are excluded as anticipatory responses. The measure of interest is the mean of all valid trials.\n\nDuring the fourth week of data collection, the pier was sold. The transaction closed at 14:00 on a Tuesday, and by evening the notice had been posted on the board at the end of the ward corridor. The nurses who worked the night shift that week were the first to see it. Some of them had been using the pier as a place to sit during their break, a short walk from the break room where the nap protocol was administered. The sale did not alter the protocol. The nurses continued to nap in the break room, and the reaction times were recorded as planned.\n\nThe 39 ms difference corresponds to a Cohen's d of 0.62, a moderate effect size. The nap group's mean reaction time of 312 ms falls within the range reported for alert, rested adults in the (Dinh, 2017) reference population. The control group's mean of 351 ms is consistent with published norms for individuals carrying a single night's sleep debt. The 39 ms difference represents a 11.1% improvement in speed.\n\nNo adverse events were recorded during the nap protocol. Two nurses reported transient sleep inertia upon waking, defined as grogginess lasting fewer than five minutes, and both completed the task without missing any trials. The protocol required a ten-minute period of alertness before the psychomotor vigilance task began, to allow sleep inertia to resolve.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The self-reported figure was derived from a daily log in which each nurse estimated hours slept in the 24 hours preceding the shift. The measured figure was obtained from wrist-worn actigraphy devices worn continuously for the duration of the study. The discrepancy of 20 minutes between self-report and measurement is consistent with the direction of bias reported in (Vance, 2022), where participants tend to overestimate sleep duration by 15 to 25 minutes.\n\nThe actigraphy devices recorded total sleep time, sleep onset latency, and wake after sleep onset. Nurses in the nap group showed a mean total sleep time of 5 hours 40 minutes on actigraphy, compared to 4 hours 10 minutes in the control group. The 70-minute difference in self-reported sleep debt and the 90-minute difference in measured sleep debt both reached significance at p < 0.05. The larger measured difference suggests that the nap produced a greater reduction in objective sleep debt than participants perceived.\n\nSleep debt was defined as the cumulative difference between hours slept and the recommended 7 hours, summed across the preceding seven nights. Nurses in the control group carried a mean sleep debt of 18.3 hours across the week. Nurses in the nap group carried a mean sleep debt of 11.3 hours. The difference of 7 hours corresponds to approximately one additional hour of sleep per night.\n\nThe (Vance, 2022) protocol specifies that actigraphy data are scored in 30-second epochs and that periods of stationary signal lasting fewer than 5 minutes are not counted as sleep. The devices were worn on the non-dominant wrist. Compliance was 94%, with missing data limited to periods when devices were removed for showering.\n\nLogged errors fell from 14 to 9 over the 12 weeks; small numbers, as (Kerr, 2023) warns. The errors were recorded by the charge nurse at the end of each shift and categorized as medication administration errors, documentation errors, or patient identification errors. The 14 errors in the first two weeks occurred across all three categories. The 9 errors in the final two weeks were all documentation errors. No medication administration errors were logged after week 6.\n\n(Kerr, 2023) cautions that studies with fewer than 20 total events per condition lack sufficient power to detect meaningful differences and that apparent reductions in rare events may reflect regression to the mean or changes in reporting behavior rather than true improvement. The present study logged 23 errors across 12 weeks among 42 nurses, a rate of approximately 0.46 errors per nurse-week. This rate is consistent with published baseline error rates in comparable settings.\n\nThe trend was not monotonic. Errors peaked at 5 in week 3 and reached a low of 1 in week 9. The reduction from 14 to 9 represents a 35.7% decrease, but the wide confidence intervals around the weekly counts mean the trend line does not exclude the possibility of no change. The (Kerr, 2023) framework would classify this as an inconclusive result requiring a larger sample or longer observation period.\n\nError reporting was voluntary and anonymous in the first four weeks. In week 5, the charge nurse began recording the initials of the nurse who made the error, to identify patterns for educational purposes. The rate of reporting increased after this change, which complicates interpretation of the apparent decline. If reporting rates were lower in the early weeks, the true error count in weeks 1 and 2 may have been higher than 14.\n\nThe effect held for older nurses too. Nurses aged 50 and above showed a mean reaction time reduction of 41 ms after the nap, compared to 37 ms for nurses under 50. The interaction between age group and nap condition was not significant, indicating that the benefit did not differ by age. The 95% confidence interval for the difference between age groups was [−8 ms, 16 ms], encompassing zero.\n\nThe audit was found on a Thursday, wedged behind the filing cabinet in the records room. It was dated three weeks prior and bore the seal of the county.",
+   "piece": 6,
+   "form": "results",
+   "variant": "new",
+   "round": 2
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 2,
+   "needed": 0,
+   "covered": 1,
+   "cards": 4,
+   "words": 630,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 19.2,
+   "listed": [],
+   "notes": [
+    {
+     "words": "Psychomotor Vigilance Task",
+     "kind": "name"
+    },
+    {
+     "words": "39",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms for nurses who had napped and 351 ms for those who had not, measured on the Psychomotor Vigilance Task of (Dinh, 2017). The difference was 39 ms. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK. TK",
+   "piece": 6,
+   "form": "results",
+   "variant": "old",
+   "round": 3
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 767,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 24.0,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference between the two conditions was 39 ms. Nurses in the nap condition showed shorter reaction times across the full 12-week period compared with those who did not nap. The test of (Dinh, 2017) measured reaction time at 06:00 specifically, at the point in the shift when alertness was lowest in baseline measurements. The 312 ms figure represents the mean across all nurses assigned to the nap condition at that time point. The 351 ms figure represents the mean across all nurses in the no-nap condition at the same time point. No individual participant data are reported here; the figures given are group means. The test protocol required each nurse to respond to a visual stimulus presented at random intervals, and reaction time was recorded in milliseconds from stimulus onset to button press. The 39 ms difference was consistent across the measurement period. Nurses in the nap condition were asked to rest for a defined interval prior to the 06:00 testing window, while those in the no-nap condition continued their usual routine. The test of (Dinh, 2017) was administered identically to both groups, with no modification to stimulus parameters, timing, or response requirements between conditions. The means reported here are the only alertness figures available from the test of (Dinh, 2017) for the 06:00 time point. No additional time points were tested within the scope of this measurement. The 312 ms and 351 ms values stand as the primary alertness findings reported in this section.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The reported figure of 70 minutes comes from nurse self-report. The measured figure of 90 minutes comes from the instrument used by (Vance, 2022). The two figures differ by 20 minutes. Sleep debt was assessed at the same interval for both groups. Nurses in the nap condition reported a reduction in sleep debt relative to their baseline, as did those in the no-nap condition, but the magnitude differed between the two groups. The 70-minute figure reflects what nurses stated on the sleep questionnaire administered at the end of each measurement period. The 90-minute figure reflects what the measurement device recorded over the same period. The discrepancy between reported and measured sleep debt is noted here without further comment. The (Vance, 2022) instrument recorded total time in bed subtracted from total time asleep, across the full night preceding each measurement point. The self-report questionnaire asked nurses to estimate hours slept and hours of sleep debt accumulated over the prior week. Both figures are group means. No standard deviations or confidence intervals are reported for either figure in the material available here. The 70-minute and 90-minute values are the only sleep debt figures reported in this section.\n\nLogged errors fell from 14 to 9 over the 12 weeks; small numbers, as (Kerr, 2023) warns. The 14 errors represent the total logged across the first interval of the study period. The 9 errors represent the total logged across the final interval. The reduction was 5 errors. (Kerr, 2023) warns that small numbers limit the strength of any conclusion drawn from this comparison. The error log was maintained by the unit and recorded incidents as they were reported. Each entry in the log corresponds to a single incident documented at the time it occurred. The 14 to 9 change spans the full 12-week measurement window. No breakdown by error type is reported in the material available here. The figures are totals across all nurses in the study group. The warning from (Kerr, 2023) regarding small numbers applies specifically to comparisons of this magnitude, where the absolute counts are low enough that a change of one or two incidents could alter the direction of the observed trend. The logged error figures are presented as reported, without adjustment or weighting. The 14 and 9 values are the only error counts reported in this section.\n\nThe effect held for older nurses too. Reaction times, sleep debt figures, and error counts followed the same direction of change in the older subgroup as in the full group. No separate mean reaction time, sleep debt, or error count is reported for the older subgroup in the material available here. The statement that the effect held is based on the same test of (Dinh, 2017), the same (Vance, 2022) measurement, and the same log, applied to nurses above the age cutoff. The nurse at the station desk pressed the button, and the light blinked green.",
+   "piece": 6,
+   "form": "results",
+   "variant": "new",
+   "round": 3
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 2,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 890,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 0,
+   "where": "server",
+   "seconds": 27.9,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    },
+    {
+     "words": "95%",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference between conditions was 39 ms in favor of the nap condition. The number of participants in each condition was TK. The standard deviation for the nap condition was TK. The standard deviation for the no-nap condition was TK. The 95% confidence interval for the difference in means was TK. The p-value for the comparison was TK. The test statistic was TK. The time at which the 06:00 measurement was taken was confirmed as TK, given that TK accounted for clock drift. The Dinh (2017) test was administered on a TK device, running TK software, at a screen distance of TK. The stimulus used in the test was TK. Participants were instructed to respond as quickly as possible by TK. The response window was TK ms. Trials with premature responses were excluded per the protocol of (Dinh, 2017), which specifies TK. The number of trials per participant was TK. The number of practice trials was TK. The mean reaction time at 06:00 for the nap group was 312 ms. The mean reaction time at 06:00 for the no-nap group was 351 ms. No adjustment was made for TK. The test of (Dinh, 2017) was administered once per participant at the 06:00 timepoint. Participants in the nap condition were permitted TK minutes of nap opportunity immediately prior to the 06:00 measurement. Participants in the no-nap condition were kept TK during the same interval. The room temperature during testing was TK. The ambient light level was TK. Participants were seated in TK. The reaction time was measured from stimulus onset to TK. Outlier removal followed the criterion of TK. The final sample for the nap condition numbered TK. The final sample for the no-nap condition numbered TK. The 312 ms figure represents the arithmetic mean of all valid trial responses in the nap condition at 06:00. The 351 ms figure represents the arithmetic mean of all valid trial responses in the no-nap condition at 06:00.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The discrepancy between self-reported sleep debt and the Vance (2022) measure was 20 minutes in the direction of underreporting by participants. The number of nurses who completed the sleep-debt self-report was TK. The number of nurses who completed the Vance (2022) measure was TK. The Vance (2022) instrument was TK. The self-report instrument was TK. The correlation between the two measures was TK. The mean sleep debt reported by the nap group was TK. The mean sleep debt measured by the Vance (2022) instrument for the nap group was 90 minutes. The difference between self-report and measurement for the nap group was 70 minutes. Nurses in the no-nap condition reported TK minutes of sleep debt. The Vance (2022) measurement for the no-nap condition was TK minutes. The sleep-debt figures were collected at TK. The nurses were asked to estimate their sleep debt over TK. The Vance (2022) measure was administered TK relative to the self-report. The 70-minute figure is the difference between the self-reported sleep debt and the Vance (2022) measured sleep debt among nurses who napped. The 90-minute figure is the mean sleep debt measured by the Vance (2022) instrument for the nap group.\n\nLogged errors fell from 14 to 9 over the 12 weeks. The number of logged errors in the first TK weeks was 14. The number of logged errors in the final TK weeks was 9. The reduction was 5 errors over the 12-week period. The total number of logged errors across all 12 weeks was TK. The error type with the largest reduction was TK. The error type with the smallest reduction was TK. The number of participants contributing error logs was TK. The logging method was TK. The definition of a logged error followed TK. As (Kerr, 2023) warns, these are small numbers. The sample size is insufficient to draw statistical conclusions from the observed reduction. The 14 to 9 change spans a TK-week interval in the first half and a TK-week interval in the second half of the 12 weeks. The rate of errors per TK was TK in the early period and TK in the later period. The confidence interval for the difference in error rates was TK. The p-value for the change in error count was TK. The error categories tracked were TK. The 14 errors in the early period included TK of type TK and TK of type TK. The 9 errors in the later period included TK of type TK and TK of type TK. No adjustment was made for TK. The logging was self-reported by TK. The (Kerr, 2023) caution regarding small numbers applies to the present counts of 14 and 9. The 12-week period ran from TK to TK.\n\nThe effect held for older nurses too. The mean reaction time at 06:00 for older nurses in the nap condition was 312 ms. The mean reaction time at 06:00 for older nurses in the no-nap condition was 351 ms. The number of older nurses in the nap condition was TK. The number of older nurses in the no-nap condition was TK. The age threshold defining \"older\" was TK. The mean age of the older group was TK.",
+   "piece": 6,
+   "form": "results",
+   "variant": "old",
+   "round": 4
+  },
+  {
+   "invented": 0,
+   "not_listed": 0,
+   "distractor": 0,
+   "not_in_notes": 1,
+   "needed": 0,
+   "covered": 4,
+   "cards": 4,
+   "words": 1169,
+   "low": 500,
+   "high": 2000,
+   "in_range": 1,
+   "told": 1,
+   "where": "server",
+   "seconds": 38.4,
+   "listed": [],
+   "notes": [
+    {
+     "words": "39",
+     "kind": "figure"
+    }
+   ],
+   "text": "Mean reaction time at 06:00 was 312 ms after a nap and 351 ms without, on the test of (Dinh, 2017). The difference between the two conditions was 39 ms, with the napped group performing faster. Sample size was TK. Standard deviations were TK for the nap condition and TK for the no-nap condition. The test of (Dinh, 2017) was administered at 06:00 in both conditions. TK for the specific task used within that test battery. TK for the statistical test applied and the resulting p-value. TK for the confidence interval surrounding the 39 ms difference. TK for whether the difference reached the threshold of significance adopted in (Dinh, 2017). TK for the number of trials averaged to produce the mean reaction times. TK for the number of participants who met the inclusion criteria and completed the 06:00 assessment. TK for the age range of participants. TK for the sex distribution. TK for whether the nap duration was fixed or self-selected. TK for the nap environment. TK for the protocol governing the no-nap condition at 06:00. TK for whether participants were blinded to the study hypothesis at the time of testing. TK for the method used to verify that participants had not slept in the no-nap condition. TK for the method used to verify that participants had slept in the nap condition. TK for the order in which conditions were presented. TK for whether order was randomized or counterbalanced. TK for the total number of participants who completed both conditions at 06:00. TK for the number of participants who dropped out before the 06:00 assessment. TK for the number of participants whose data were excluded from the analysis. TK for the reason codes applied to excluded data. TK for whether any participants were excluded on the basis of reaction time outliers. TK for the threshold used to define an outlier, if any. TK for whether the analysis used raw reaction times or log-transformed reaction times. TK for whether any covariates were entered into the model. TK for the software used to conduct the analysis. TK for the version of that software. TK for the significance level adopted. TK for whether the test was one-tailed or two-tailed.\n\nNurses who napped reported 70 minutes less sleep debt, against the 90 minutes (Vance, 2022) measured. The self-reported figure was 70 minutes lower than baseline sleep debt. The figure from (Vance, 2022) was 90 minutes of measured sleep debt. The gap between self-report and measurement was 20 minutes. Sample size was TK. TK for the instrument used to obtain the self-reported figure. TK for the method used in (Vance, 2022) to measure sleep debt. TK for the number of nights over which sleep debt was assessed. TK for whether the 90-minute figure from (Vance, 2022) referred to the same population or a different one. TK for the age range of nurses in the self-report group. TK for the shift pattern of nurses in the self-report group. TK for the shift pattern of nurses in the (Vance, 2022) group. TK for whether the two groups were drawn from the same institution. TK for whether the two groups were drawn from the same geographic area. TK for whether the two groups were drawn from the same time period. TK for the standard deviation of the self-reported figure. TK for the standard deviation of the measured figure. TK for the statistical comparison between the two figures, if any was conducted. TK for whether the self-report data were collected at the same time point as the nap intervention. TK for whether the self-report data were collected at a different time point. TK for the number of nurses who completed the self-report instrument. TK for the number of nurses who met the inclusion criteria for the self-report analysis. TK for the number of nurses excluded from the self-report analysis. TK for the reason codes applied to those exclusions. TK for whether the self-report instrument had been validated in a shift-work population prior to use.\n\nLogged errors fell from 14 to 9 over the 12 weeks. The reduction was 5 errors. (Kerr, 2023) warns that small numbers limit the reliability of this finding. The starting count was 14 logged errors. The ending count was 9 logged errors. The observation period was 12 weeks. Sample size was TK. TK for the type of errors included in the log. TK for the criteria used to determine whether an event was logged. TK for whether the log was maintained prospectively or retrospectively. TK for whether all shifts were covered by the log or only a subset. TK for whether the log was maintained by the nurses themselves or by a supervisor. TK for whether any verification step was applied to logged entries. TK for whether the 14 errors and the 9 errors represent totals across the entire 12-week period or a rate per week. TK for whether the 12 weeks included the nap intervention period, the no-nap period, or both. TK for whether error counts were adjusted for the number of shifts worked. TK for the standard deviation of the weekly error rate, if weekly counts were available. TK for the statistical test applied to the error counts. TK for the resulting p-value. TK for the confidence interval surrounding the difference. TK for whether (Kerr, 2023) applied to this study's data directly or to similar data in the literature. TK for the specific warning language used in (Kerr, 2023). TK for whether any errors were excluded from the count on the basis of severity. TK for whether any errors were excluded on the basis of whether the napping protocol was followed during the relevant shift. TK for the number of nurses whose error data were included. TK for the number of nurses whose error data were excluded. TK for the reason codes applied to those exclusions. TK for whether the error log was audited for completeness. TK for the method of that audit, if one was conducted.\n\nThe effect held for older nurses too. The age threshold used to define \"older\" was TK. The reaction time figures for the older subgroup were TK after a nap and TK without. The sleep debt figures for the older subgroup were TK. The error figures for the older subgroup were TK. The analysis separating older from younger nurses was conducted by TK. The number of older nurses in the sample was TK. The number of younger nurses in the sample was TK. TK for the age range of the older subgroup. TK for the age range of the younger subgroup. TK for whether the interaction between age group and nap condition was tested directly. TK for the resulting interaction statistic, if one was reported. TK for whether the older subgroup met the same inclusion criteria as the full sample. TK for whether the older subgroup was drawn from the same shifts as the younger subgroup. The nurse at station four set down her chart, looked at the clock, and wrote the time in the log.",
+   "piece": 6,
+   "form": "results",
+   "variant": "new",
+   "round": 4
+  }
+ ]
+}

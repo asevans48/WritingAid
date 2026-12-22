@@ -1,5 +1,8 @@
 """The whole side panel on every screen (piece D.20).
 
+Since E.7 the panel's tabs are Preview · Planner · Feedback · Chat, and the
+Companion named below is inside Feedback.
+
 Asked for by the writer (30 Nov 2026): "we need to make sure we can open
 the companion with the chat window from outside the write module", meaning
 the whole side panel, **Planner · Feedback · Companion · Chat**, not Chat
@@ -44,15 +47,15 @@ from PyQt6.QtCore import QEvent, QObject, Qt
 from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout,
                              QWidget)
 
+from src.ui import panel_tabs
+
 OPEN_HERE = "Open a chapter here, or in Write"
 NONE_OPEN = "No chapter open"
 CHANGE = "Change ▾"
-CHANGE_TIP = ("Change: show another chapter's Planner, Feedback and Companion here, "
-              "without going to Write")
+from src.ui.layout_words import CHANGE_TIP, PANEL_ELSEWHERE as WINDOW_NOTE  # noqa: E402
 NO_CHAPTERS = "No chapters yet"
 NOTE = "The side panel is in the main window: ◧ Panel shows and hides it."
-WINDOW_NOTE = "The side panel (Planner · Feedback · Companion · Chat) is in the main window."
-HIDE_TIP = "Hide the side panel: show it again with ✨ Chat (Ctrl+B) or Ctrl+\\"
+HIDE_TIP = "Hide the side panel: show it again with ✨ Chat (Ctrl+Shift+C) or Ctrl+\\"
 BOOK_TIP = "This chapter: " + OPEN_HERE
 NOTE_W = 180
 # The box's least width: the Planner's own least (320 px of content, its
@@ -154,6 +157,9 @@ class _Follow(QObject):
                 shown = kind == QEvent.Type.ShowToParent
                 self.side.want_open = shown
                 self.side.box.setVisible(shown)
+                if shown:
+                    from src.ui import list_room
+                    list_room.settle(self.side.mw, list_room.PANEL)   # E.2
         except Exception:
             pass
         return False
@@ -186,14 +192,14 @@ def take(side: Any, ce: Any) -> None:
     give_back(side)                              # another chapter's, home first
     role = side.away_role
     if role is None and not side.holder.isHidden():
-        role = side.holder.currentIndex()        # the box's own tab, last used
+        role = panel_tabs.current(side.holder)   # the box's own tab, last used
     side.away_role = None
     side.write_open = not rp.isHidden()
     side.write_sizes = list(ce.main_splitter.sizes())
     side.box.put(rp)
     side.holder.setVisible(False)
-    if role is not None and 0 <= role < rp.count():
-        rp.setCurrentWidget(rp.widget(role))
+    if role is not None:
+        panel_tabs.show(rp, role)                # by name (E.4)
     side.away_ce = ce
     rp.setVisible(side.want_open)
     rp.installEventFilter(_follow(side))
@@ -216,7 +222,7 @@ def give_back(side: Any, leaving: bool = False) -> None:
         return
     rp.removeEventFilter(_follow(side))
     if leaving:
-        side.away_role = rp.currentIndex()
+        side.away_role = panel_tabs.current(rp)
     if rp.parentWidget() is side.box:
         side.want_open = not rp.isHidden()
     splitter = ce.main_splitter
@@ -279,8 +285,8 @@ def window_note(window: Any, unit: Any) -> None:
 def no_chapter(side: Any) -> None:
     """The box's own four tabs, on the tab last used."""
     side.holder.setVisible(True)
-    if side.away_role is not None and 0 <= side.away_role < side.holder.count():
-        side.holder.setCurrentIndex(side.away_role)
+    if side.away_role is not None:
+        panel_tabs.show(side.holder, side.away_role)
     side.away_role = None
     book(side)
 

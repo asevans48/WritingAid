@@ -53,7 +53,7 @@ def _report_kind(project: Any) -> bool:
     """A spoken kind or an article: the Hook report is the full one."""
     try:
         from src.ai import hook_report
-        return hook_report.applies(project)
+        return hook_report.applies(project) and not hook_report.for_paper(project)  # Z.16: Form
     except Exception:
         return False
 

@@ -104,7 +104,7 @@ def _before():
 
 
 @pytest.mark.parametrize("key", sorted(_before()))
-def test_a_roomy_model_is_sent_what_it_was_before(big, key):
+def test_a_roomy_model_is_sent_what_it_was_before(big, key, monkeypatch):
     from tests.fits import sweep, tasks
     name, case_key = key.split("|")
     if name in CHANGED_ON_PURPOSE:
@@ -112,6 +112,11 @@ def test_a_roomy_model_is_sent_what_it_was_before(big, key):
     c, o, t = case_key.split("/")
     from src.models import project_kind as pk
     pk.set_current(big.project)             # as when the copies were made
+    from src.ai import prompt_mends          # S.10 to S.13: the house rules, tested on their own
+    monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | set(prompt_mends.STANDARD)
+                        | prompt_mends.BATCH)          # S.23 turned some of the batch on
+    if name == "tests tab: character test":  # the voice lines, on since 18 Dec: all else as it was
+        monkeypatch.setattr(prompt_mends, "OFF", prompt_mends.OFF | {"voice_tests"})
     _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
     was = _before()[key]
     got = [[_h(s.prompt), _h(s.system), _h(json.dumps(s.history, sort_keys=True))]

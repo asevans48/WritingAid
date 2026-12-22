@@ -75,9 +75,11 @@ def default_backend() -> VideoBackend:
     immediately exercise the UX. Once they install a real backend
     they can switch via the picker.
     """
-    avail = available_backends()
-    if avail:
-        return avail[0]
+    # The first that is installed, and no asking after it (SP.2):
+    # asking a real backend loads torch and diffusers.
+    for b in _BACKENDS:
+        if b.is_installed():
+            return b
     # Should never happen — placeholder is always installed — but
     # guard anyway so a partial install doesn't crash the studio.
     return _BACKENDS[0]
@@ -101,5 +103,5 @@ def default_image_backend() -> ImageBackend:
     configured = get_image_backend("configured")
     if configured is not None and configured.is_installed():
         return configured
-    avail = available_image_backends()
-    return avail[0] if avail else _IMAGE_BACKENDS[0]
+    return next((b for b in _IMAGE_BACKENDS if b.is_installed()),
+                _IMAGE_BACKENDS[0])

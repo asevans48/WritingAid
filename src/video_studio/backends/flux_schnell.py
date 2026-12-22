@@ -13,11 +13,10 @@ acceptance), the same code works — point ``_FLUX_REPO_ID`` at the
 
 from __future__ import annotations
 
-import importlib
 import sys
 from typing import Any, List, Optional
 
-from . import _hf_token
+from . import _hf_token, installed
 from .base import InstallStep, MemoryRequirements
 from .image_base import (
     ImageBackend, ImageGenerationRequest, ImageGenerationResult,
@@ -51,23 +50,15 @@ class FluxSchnellBackend(ImageBackend):
 
     # ---- install detection ----
     def _has_diffusers(self) -> bool:
-        try:
-            importlib.import_module("diffusers")
-            return True
-        except Exception:
-            return False
+        return installed.has_diffusers()
 
     def _has_torch_with_gpu(self) -> bool:
-        try:
-            import torch
-            return torch.cuda.is_available() or (
-                hasattr(torch.backends, "mps")
-                and torch.backends.mps.is_available())
-        except Exception:
-            return False
+        return installed.has_torch_with_gpu()
 
     def is_installed(self) -> bool:
-        return self._has_diffusers() and self._has_torch_with_gpu()
+        return installed.kept(
+            self.name,
+            lambda: self._has_diffusers() and self._has_torch_with_gpu())
 
     def install_instructions(self) -> str:
         lines = ["FLUX.1-schnell install:", ""]

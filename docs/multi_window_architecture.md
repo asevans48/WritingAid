@@ -39,6 +39,14 @@ first; where it differs from them, it is what the code does.
   `old_tab` land on the Studio in both places. With the Studio out in its
   own window nothing moves; it takes its place when it comes back. The
   Studio shows the open subproject's Studio (phase B).
+- **Since phase E (19 December 2026): rows, not tabs.** The two lines of
+  tabs are built and not drawn; each screen is a row of the list at the left
+  (`src/ui/screen_rows.py`), read from its tab. **Right-click the row** →
+  "Open … in Its Own Window" or "Bring … Back": the tab's own menu. A screen
+  that is out keeps its row, with "in its own window" after its name; a click
+  on the row raises the window. The list, the side panel and Find anything
+  (Ctrl+K) are the main window's; a screen's own window has none of them.
+  With Write out, the list stays in the main window.
 - **Showing a screen from code:** `screen_groups.show(main_window, widget)`.
   `tab_widget.setCurrentWidget(widget)` and `tab_widget.currentWidget()` are
   routed through it, so older code still lands on the right screen;
@@ -93,7 +101,7 @@ first; where it differs from them, it is what the code does.
 │ │ │ ┌─────────────────────────┐ │  │ Message input... │   │ │ │
 │ │ │ │  Tab Content Area       │ │  └──────────────────┘   │ │ │
 │ │ │ │  (Active widget shown)  │ │                          │ │ │
-│ │ │ │                         │ │  Toggle: Ctrl+B          │ │ │
+│ │ │ │                         │ │  Toggle: Ctrl+Shift+C    │ │ │
 │ │ │ └─────────────────────────┘ │                          │ │ │
 │ │ └─────────────────────────────┴──────────────────────────┘ │ │
 │ └────────────────────────────────────────────────────────────┘ │

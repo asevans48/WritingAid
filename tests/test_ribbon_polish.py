@@ -157,16 +157,18 @@ def test_checks_hover_text_keeps_its_name_as_the_checks_change(app, tmp_path):
 
 
 def test_the_sidebar_arrow_has_its_word_and_says_what_a_click_does(app, tmp_path):
+    """E.2: it is ‹ List at the list's head; closed, the strip's List › opens it."""
+    from src.ui import layout_words as words
     p = _project(tmp_path)
     w = _editor(app, p)
     btn = w.sidebar_toggle_btn
-    assert btn.text() == wr.SIDEBAR and not btn.icon().isNull()
-    assert btn.toolTip().startswith(f"{wr.SIDEBAR}: Hide")
+    assert btn.text() == words.LIST_SHUT and btn.toolTip().startswith("List: close")
     btn.click()
     app.processEvents()
-    assert w.left_panel.isHidden() and btn.toolTip().startswith(f"{wr.SIDEBAR}: Show")
-    btn.click()
-    assert btn.toolTip().startswith(f"{wr.SIDEBAR}: Hide")
+    again = w.list_strip.button
+    assert w.left_panel.isHidden() and again.isVisibleTo(w) and again.toolTip().startswith("List: open")
+    again.click()
+    assert not w.left_panel.isHidden()
     _done(app, w)
 
 
@@ -239,7 +241,7 @@ def test_publisher_ready_marks_the_scenes_the_writer_marked(tmp_path):
     assert ms.chapters[0].content == TEXT               # the chapter itself: untouched
 
 
-def test_main_window_publisher_ready_passes_the_project(tmp_path, monkeypatch):
+def test_main_window_publisher_ready_passes_the_project(app, tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QFileDialog, QWidget
     from src.export import manuscript_exporter as mx
     from src.ui import notify

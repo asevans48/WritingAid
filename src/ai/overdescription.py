@@ -29,6 +29,8 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
+from src.ai import prompt_standard
+
 # ── Data ─────────────────────────────────────────────────────────────
 
 
@@ -354,6 +356,13 @@ SYSTEM_PROMPT = (
     "You are a fiction line editor who spots statements that tell the reader how something "
     "is instead of showing it, and rewrites them in the author's own voice. You quote the "
     "text exactly, are specific, and never pad.")
+prompt_standard.register("judge.overdescribed", SYSTEM_PROMPT)   # S.13
+
+
+def _system(llm: Any, task: str) -> str:
+    """As sent: the kind's words, and the house rules for ``task``."""
+    return prompt_standard.system("judge.overdescribed", llm, task, "rules_judges")
+
 
 DEFINITION = (
     "An overly descriptive statement tells the reader how something is — how dark, how "
@@ -429,9 +438,10 @@ def build_chapter_prompt(sentences: Sequence[str], numbers: Sequence[int], voice
                  + "\n".join(f"[{n}] {sentences[n - 1]}" for n in numbers))
     parts.append(
         DEFINITION + "\n\n"
-        "Judge each candidate." + (" Then add up to three other sentences from the chapter "
-                                   "that are overly descriptive without those words, quoted "
-                                   "exactly, numbered [+]." if excerpt.strip() else "") +
+        "Judge each candidate." + (prompt_standard.words(
+            None, " Then add up to three other sentences from the chapter that are overly "
+                  "descriptive without those words, quoted exactly, numbered [+].")
+            if excerpt.strip() else "") +
         "\n\nAnswer in exactly this format, one block per sentence:\n\n"
         "STATEMENT [<number>]: <the sentence, quoted exactly>\n"
         "VERDICT: overly descriptive | fine\n"
@@ -609,12 +619,13 @@ def review_passage(llm: Any, ctx: Any, voice: Any = None, *,
     numbers = {k: i + 1 for k, i in enumerate(sorted(by_index))}
     say("Looking for overly descriptive statements…")
     from src.ai import overdesc_fit
+    system = _system(llm, "mend")
     sent = overdesc_fit.passage(llm, ctx, build_passage_prompt(ctx, sentences, flags, numbers,
                                                                compact=compact),
-                                sentences, max(len(flags), 3), SYSTEM_PROMPT)
+                                sentences, max(len(flags), 3), system)
     try:
-        from src.ai import check_prompts   # X.13 (P10): 0.3, as the chapter's; the kind's words
-        asked = overdesc_fit.ask(llm, sent, check_prompts.say(None, SYSTEM_PROMPT),
+        from src.ai import check_prompts   # X.13 (P10): 0.3, as the chapter's
+        asked = overdesc_fit.ask(llm, sent, system,
                                  check_prompts.overdesc_temperature())
         judgements = parse_judgements(overdesc_fit.whole_blocks(asked.text, asked.cut))
     except Exception as e:
@@ -644,7 +655,7 @@ def expand_more(llm: Any, ctx: Any, flag: Flag, voice: Any = None, note: str = "
             f"- {t}" for t in have)
     if note.strip():
         prompt += f"\n\nThe author asks: {note.strip()}"
-    raw = llm.generate_text(prompt, SYSTEM_PROMPT, max_tokens=700, temperature=0.85)
+    raw = llm.generate_text(prompt, _system(llm, "mend"), max_tokens=700, temperature=0.85)
     found = [x for j in parse_judgements(raw) for x in j.expansions]
     tmp = Flag(flag.start, flag.end, flag.text, expansions=found)
     passage = getattr(ctx, "passage", "")
@@ -692,12 +703,12 @@ def review_chapter(text: str, llm: Any = None, voice: Any = None, *,
     excerpt = overdesc_fit.excerpt(text, compact)
     if not judged and not excerpt:
         return Review([], used_ai=True)
+    system = _system(llm, "lines")
     sent = overdesc_fit.chapter(llm, build_chapter_prompt(
         sentences, [i + 1 for i in sorted(judged)], voice_text, excerpt), excerpt,
-        len(judged) + (3 if excerpt else 0), SYSTEM_PROMPT)
+        len(judged) + (3 if excerpt else 0), system)
     try:
-        from src.ai.chat_short import say as _kind   # X.13: the kind's words
-        asked = overdesc_fit.ask(llm, sent, _kind(None, SYSTEM_PROMPT), 0.3)
+        asked = overdesc_fit.ask(llm, sent, system, 0.3)
         judgements = parse_judgements(overdesc_fit.whole_blocks(asked.text, asked.cut))
     except Exception as e:
         print(f"[overdescription] chapter review failed: {e}")

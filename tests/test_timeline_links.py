@@ -258,6 +258,7 @@ def main_window(app, monkeypatch):
 def _open(app, win, path):
     win.current_project = WriterProject.load_project(str(path))
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     return win.current_project
 
@@ -519,6 +520,7 @@ def test_unsaved_project_greys_the_buttons(app, main_window):
     p = WriterProject(name="Scratch")
     win.current_project = p
     win._load_project_into_ui()
+    from src.ui import background as _bg; _bg.wait_all(10000)   # its summary is made (E.11)
     app.processEvents()
     box = _event_box(win)
     assert not box._tl_appears.button.isEnabled()

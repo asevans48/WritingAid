@@ -51,7 +51,10 @@ import re
 import threading
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
+from typing import (Any, Callable, Dict, FrozenSet, Iterator, List, Mapping, Optional, Sequence,
+                    Tuple)
+
+from src.ai.retrieval import stemmer
 
 #: The gate (see :func:`gate`). True: the search's order is this module's.
 #: False gives X.4's TF-IDF order: for comparison only (X.14), it stays
@@ -110,16 +113,6 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 
 # ── words ─────────────────────────────────────────────────────────────
 
-def _load_stemmer():
-    try:
-        from nltk.stem.snowball import SnowballStemmer
-        s = SnowballStemmer("english")
-        s.stem("rules")
-        return s.stem
-    except Exception:
-        return None
-
-
 _SUFFIXES = ("ational", "ization", "fulness", "iveness", "ations", "nesses", "ments", "ingly",
              "ation", "ings", "ness", "ment", "edly", "ies", "ing", "ers", "est", "ed",
              "er", "ly", "s")
@@ -142,7 +135,7 @@ def suffix_stem(word: str) -> str:
     return stem[:-1] if len(stem) > 3 and stem.endswith("e") else stem
 
 
-_stem_fn = _load_stemmer() or suffix_stem
+_stem_fn = stemmer.load() or suffix_stem
 _stems: Dict[str, str] = {}
 
 
@@ -197,6 +190,7 @@ class Index:
     signature: Any = None
     by_hash: Dict[Tuple[str, str, str], _Doc] = field(default_factory=dict)
     likes: Dict[Tuple[str, str], float] = field(default_factory=dict)   #: likeness, kept
+    ahead: bool = False      #: made before anyone asked (``later``): the names are read again then
 
     def idf(self, term: str) -> float:
         n = len(self.docs)
@@ -247,34 +241,54 @@ def index_of(rag: Any) -> Index:
             rag.rebuild_index()
         sig = _signature(rag)
         idx: Optional[Index] = getattr(rag, "_x6_rank_index", None)
-        if idx is not None and idx.signature == sig:
+        if idx is not None and idx.signature == sig and not idx.ahead:
             return idx
         table = name_table(getattr(rag, "project", None))
         same_names = idx is not None and idx.table == table
-        old = idx.by_hash if same_names else {}
+        kept = idx.by_hash if same_names else {}
+        if same_names and idx.signature == sig:        # made ahead, and nothing has changed since
+            idx.ahead = False
+            return idx
         idx = Index(signature=sig, table=table)
-        hashes = rag.search_engine._document_hashes
-        for cid, chunk in rag.search_engine.tfidf_index.documents.items():
-            key = (cid, hashes.get(cid, ""), chunk.source_name or "")
-            doc = old.get(key)
-            if doc is None:
-                doc = _make_doc(chunk, table)
-            idx.by_hash[key] = doc
-            idx.docs[cid] = doc
-        total = 0.0
-        for cid, doc in idx.docs.items():
-            total += doc.length
-            for t in doc.tf:
-                idx.df[t] = idx.df.get(t, 0) + 1
-                idx.postings.setdefault(t, []).append(cid)
-            for n in doc.names:
-                idx.named.setdefault(n, []).append(cid)
-        idx.avg_len = total / max(1, len(idx.docs))
+        for _ in _fill(rag, idx, kept):
+            pass
         try:
             rag._x6_rank_index = idx
         except Exception:
             pass
         return idx
+
+
+def ahead(rag: Any) -> Iterator[None]:
+    """:func:`index_of`'s tables, made an item at a time before anyone has
+    asked (SP.10, 6: in the index's own turns, ``later``; ``rag`` is still only
+    that build's). Not answered from before the last step."""
+    idx = Index(signature=_signature(rag), table=name_table(getattr(rag, "project", None)), ahead=True)
+    yield
+    yield from _fill(rag, idx, {})
+    rag._x6_rank_index = idx
+
+
+def _fill(rag: Any, idx: Index, kept: Mapping[Tuple[str, str, str], _Doc]) -> Iterator[None]:
+    hashes = rag.search_engine._document_hashes
+    for cid, chunk in rag.search_engine.tfidf_index.documents.items():
+        key = (cid, hashes.get(cid, ""), chunk.source_name or "")
+        doc = kept.get(key)
+        if doc is None:
+            doc = _make_doc(chunk, idx.table)
+            yield
+        idx.by_hash[key] = doc
+        idx.docs[cid] = doc
+    total = 0.0
+    for cid, doc in idx.docs.items():
+        total += doc.length
+        for t in doc.tf:
+            idx.df[t] = idx.df.get(t, 0) + 1
+            idx.postings.setdefault(t, []).append(cid)
+        for n in doc.names:
+            idx.named.setdefault(n, []).append(cid)
+        yield
+    idx.avg_len = total / max(1, len(idx.docs))
 
 
 def _make_doc(chunk: Any, table: Mapping[str, List[str]]) -> _Doc:

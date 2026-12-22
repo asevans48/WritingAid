@@ -18,6 +18,7 @@ from src.ui.plot.freytag_pyramid_visual import FreytagPyramidVisual
 from src.ui.plot.plot_event_editor import PlotEventEditor
 from src.ui.plot.plot_event_ordering import normalize_sort_orders
 from src.ui.plot.plot_timeline import PlotTimelineWidget
+from src.ui.plot.kept_words import KeptWords  # SP.7: wrapped words, their height worked out once
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE, main_button, make_main, plain, plain_qss  # one look (D.8)
 from src.ui.styles import T  # the theme's tokens (N.9)
@@ -426,40 +427,22 @@ def _ask_plot_ai(question: str, history: list, ctx: dict) -> str:
     """
     full_prompt = _build_plot_ai_user_block(question, ctx)
 
-    # 1. Per-task plot model
-    llm = None
+    from src.ai import plot_ask       # S.8: built in one place, for the request and the Preview
     try:
-        from src.ai.task_llm import build_task_llm_override
-        llm = build_task_llm_override("plot")
+        llm = plot_ask.model(ctx)
+        if llm is None:
+            return ("⚠️ No AI is configured. Add an API key in "
+                    "Settings → AI, or pick a plot-task trained "
+                    "model in Settings → CreativeOS.")
     except Exception as e:
-        print(f"[plot-ai] task LLM lookup failed: {e}")
-
-    # 2. Host-supplied cloud LLM
-    if llm is None and ctx.get('llm_client') is not None:
-        llm = ctx['llm_client']
-
-    # 3. Build from settings as last resort
-    if llm is None:
-        try:
-            from src.ai import default_models
-            llm = default_models.cloud_only()
-            if llm is None:
-                return ("⚠️ No AI is configured. Add an API key in "
-                        "Settings → AI, or pick a plot-task trained "
-                        "model in Settings → CreativeOS.")
-        except Exception as e:
-            return f"Couldn't initialise an AI client: {e}"
-
-    from src.ai import subproject_uses; full_prompt = subproject_uses.into_plot_ai(full_prompt, ctx, llm)   # J.11: the other subprojects, when on
-    from src.ai import chat_parts     # X.11: every block fitted, the chapter last, the reply first
-    from src.ai import chat_short; system = chat_short.plot_system(llm, ctx.get('_project'))   # X.13: a small model's short prompt; the kind's words
-    full_prompt, history, reply_tokens = chat_parts.fit_plot(llm, full_prompt, system, history, 1500)
+        return f"Couldn't initialise an AI client: {e}"
+    req = plot_ask.request(full_prompt, history, ctx, llm)
     return llm.generate_text(
-        full_prompt,
-        system,
-        max_tokens=reply_tokens,
+        req.prompt,
+        req.system,
+        max_tokens=req.max_tokens,
         temperature=0.5,
-        conversation_history=history,
+        conversation_history=req.history,
     )
 
 
@@ -793,7 +776,7 @@ class PlotManagerWidget(QWidget):
 
         header.addStretch()
 
-        help_text = QLabel(
+        help_text = KeptWords(
             "Timeline view — events ordered within each act. "
             "Use the per-card buttons to edit, reorder, or delete.")
         help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
@@ -942,7 +925,7 @@ class PlotManagerWidget(QWidget):
         promise_sections_layout.setContentsMargins(0, 0, 0, 0)
 
         # Info labels about each type
-        type_info = QLabel(
+        type_info = KeptWords(
             "<b>Types of promises:</b><br/>"
             "• <b>Tone</b> - Emotional atmosphere (dark, humorous, hopeful)<br/>"
             "• <b>Plot</b> - Story structure expectations (mystery solved, hero wins)<br/>"
@@ -1080,7 +1063,7 @@ class PlotManagerWidget(QWidget):
         # Stays separate from the title strip because its text is
         # dynamic and can grow longer ("Context: ready — 12
         # chapters · 8k chars excerpts · plot map ✓ · …").
-        self._ai_ctx_label = QLabel("Context: not yet checked.")
+        self._ai_ctx_label = KeptWords("Context: not yet checked.")
         self._ai_ctx_label.setStyleSheet(
             f"color:{PALETTE['ink_faint']};font-size:11px;"
             "padding:2px 4px;")
@@ -1536,19 +1519,18 @@ class PlotManagerWidget(QWidget):
                 self, "Plot AI context",
                 "No context available. Open a project first.")
             return
-        # Build the user-block exactly as _ask_plot_ai does — same
-        # question (or a placeholder when the input is empty), same
-        # context, same per-section budgets — so the preview is
-        # byte-accurate.
-        preview_question = question or "<your question here>"
+        # S.8: what asking now would send, built as _ask_plot_ai builds it
+        from src.ai import chat_fit, plot_ask
         try:
-            user_block = _build_plot_ai_user_block(
-                preview_question, ctx)
+            req = plot_ask.preview(
+                _build_plot_ai_user_block, question, ctx,
+                list(getattr(self, '_ai_history', []) or [])[getattr(self, '_ai_sent_from', 0):],
+                getattr(self, '_ai_history_summary', ''),
+                lambda turns, summary: chat_fit.fold(
+                    turns, summary, keep_recent=self._COMPACT_KEEP_RECENT_TURNS,
+                    trigger_turns=self._COMPACT_TRIGGER_TURNS, max_chars=self._COMPACT_MAX_CHARS))
         except Exception as e:
-            user_block = f"(could not assemble preview: {e})"
-        # Inject any history summary captured by compaction so the
-        # preview reflects what the worker would actually send.
-        history = list(getattr(self, '_ai_history', []) or [])[getattr(self, '_ai_sent_from', 0):]
+            req = plot_ask.Request(f"(could not assemble preview: {e})", _PLOT_AI_SYSTEM)
         # Pull the RAG breakdown out of the context dict for its
         # own dialog tab.
         from src.ui.context_preview_dialog import (
@@ -1563,14 +1545,15 @@ class PlotManagerWidget(QWidget):
             "Type a question in the input box and click Preview "
             "again to see RAG-selected context for that specific "
             "question. The preview below uses a placeholder.")
+        intro = "  ".join([intro, *req.lines])
         show_context_preview(
             self,
             title="Plot AI — context preview",
             intro=intro,
-            system_prompt=_PLOT_AI_SYSTEM,
-            user_block=user_block,
+            system_prompt=req.system,
+            user_block=req.prompt,
             rag_summary=rag_summary,
-            conversation_history=history)
+            conversation_history=req.history)
 
     def _on_ai_clear(self):
         """Reset the transcript + history."""
@@ -2176,8 +2159,8 @@ class PlotManagerWidget(QWidget):
     def _ai_scroll_to_bottom(self):
         sb = self._ai_transcript_scroll.verticalScrollBar()
         # Defer the scroll so layout has a chance to settle first.
-        from PyQt6.QtCore import QTimer
-        QTimer.singleShot(0, lambda: sb.setValue(sb.maximum()))
+        from src.ui.soon import soon
+        soon(lambda: sb.setValue(sb.maximum()), sb)
 
     @staticmethod
     def _ai_text_to_html(text: str) -> str:
@@ -2299,7 +2282,7 @@ class PlotManagerWidget(QWidget):
         layout.addLayout(toolbar)
 
         # Type-info banner so users know what each tension type means.
-        info = QLabel(
+        info = KeptWords(
             "<b>Tension types:</b><br/>"
             "• <b>Internal</b> — struggle inside one character "
             "(grief, doubt, addiction)<br/>"
@@ -2450,7 +2433,7 @@ class PlotManagerWidget(QWidget):
         toolbar.addStretch()
         layout.addLayout(toolbar)
 
-        info = QLabel(
+        info = KeptWords(
             "<b>A good theme has:</b><br/>"
             "• A short title — the label you'll reference<br/>"
             "• A statement — the argument your story makes "
@@ -2956,6 +2939,7 @@ class PlotManagerWidget(QWidget):
 
         # Update visual
         self.pyramid_visual.set_acts(value, self.freytag_pyramid.act_names)
+        self._update_event_list(update_pyramid=False)     # round 244: the Timeline's headings too
         self.content_changed.emit()
 
     def _edit_act_names(self):
@@ -2971,6 +2955,7 @@ class PlotManagerWidget(QWidget):
                 self.freytag_pyramid.num_acts,
                 self.freytag_pyramid.act_names
             )
+            self._update_event_list(update_pyramid=False)
             self.content_changed.emit()
 
     def _on_pyramid_event_clicked(self, event_id: str):

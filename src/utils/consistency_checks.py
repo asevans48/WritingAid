@@ -419,9 +419,11 @@ class ConsistencyChecker:
 
 
 def _default_known_word() -> Callable[[str], bool]:
+    """Ordinary English, by the dictionary the app has in memory (SP.10). A
+    project's own words are not in it: those are the checker's ``canon``."""
     try:
-        from spellchecker import SpellChecker
-        sp = SpellChecker()
+        from src.utils.spell_checker import shared_pyspell
+        sp = shared_pyspell()
         cache: Dict[str, bool] = {}
 
         def known(w: str) -> bool:

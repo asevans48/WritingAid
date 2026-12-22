@@ -222,7 +222,7 @@ def test_the_manuscript_tree_elides_long_names_and_shows_the_undo_line(app):
     _settle(app)
     assert w.minimumSizeHint().width() <= SMALL[0]           # long names do not widen Write
     assert tree.textElideMode() == Qt.TextElideMode.ElideRight
-    item = tree.topLevelItem(1)
+    item = tree.rows()[1]
     assert tree.visualItemRect(item).width() < tree.fontMetrics().horizontalAdvance(item.text(0))
     notice = tree.notice
     assert notice.isVisible() and notice.wordWrap() and "undo" in notice.text().lower()

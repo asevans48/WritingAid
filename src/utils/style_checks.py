@@ -23,6 +23,9 @@ Checks (``KINDS``):
   breath, hard_to_say, say_aloud, misheard, lost_thread — F.5, checks for the
                      ear, in ``ear_checks``; off until ticked (a Video series
                      or a Podcast starts with the measured ones ticked)
+  overclaim        — Z.16, "Claims too much", in ``overclaim``: on at the start
+                     for Academic writing only; offered unticked where a
+                     true story is, never for a Novel
   claim            — F.8, unsourced claims of a true story, in ``claim_flags``
                      (it needs the project and its source links, so
                      ``analyze_paragraph`` never runs it); off until ticked
@@ -81,16 +84,35 @@ KINDS: Dict[str, Tuple[str, str, bool]] = {
     # F.8 (claim_checks.py, claim_flags.py): a true story's claims with no source
     # attached; drawn with a dotted line, read with the project (never here).
     "claim": ("Unsourced claims", _T["kind-claim"], False),
+    # Z.16 (overclaim.py): words that claim more than evidence can; on at the
+    # start for Academic writing only, offered where a true story is.
+    "overclaim": ("Claims too much", _T["kind-overclaim"], False),
+    # Z.10 (house_style.py): AP or Chicago, the basics; run only when the
+    # writer chose a style (never for a Novel).
+    "house_style": ("House style", _T["kind-house-style"], False),
 }
 # On in a fresh editor. The P.2a and P.2b kinds stay off until the writer ticks
 # them, so every existing project shows what it showed before (rule 11).
 from src.utils.style_reports import NEW_KINDS  # noqa: E402
 from src.utils.style_reports_more import MORE_KINDS  # noqa: E402
 from src.utils.ear_checks import EAR_KINDS  # noqa: E402
-DEFAULT_KINDS = set(KINDS) - set(NEW_KINDS) - set(MORE_KINDS) - set(EAR_KINDS) - {"claim"}
+DEFAULT_KINDS = set(KINDS) - set(NEW_KINDS) - set(MORE_KINDS) - set(EAR_KINDS) - {"claim", "house_style", "overclaim"}
 NEW_KIND_SET = frozenset(NEW_KINDS)
 MORE_KIND_SET = frozenset(MORE_KINDS)
 EAR_KIND_SET = frozenset(EAR_KINDS)
+
+# A word or sentence one kind marks is not marked by the other beside it
+# ("really" is a weak intensifier, so not an adverb too): to count the second by
+# itself, the first must be looked for as well.
+MARKED_FIRST = {"adverb": "intensifier", "sticky_sentence": "long_sentence"}
+
+
+def to_count(kinds: Iterable[str]) -> Set[str]:
+    """The kinds to look for so that ``kinds`` come out as they do with every
+    kind on (SP.10)."""
+    kinds = set(kinds)
+    return kinds | {MARKED_FIRST[k] for k in kinds if k in MARKED_FIRST}
+
 
 GLUE = set("""the a an and or but in on at to for of with by from as is was are were been be
 have has had do does did will would could should may might must shall can need it its this
@@ -342,6 +364,9 @@ def _analyze(text: str, kinds, document: Optional[str] = None) -> List[StyleIssu
     if kinds & EAR_KIND_SET:
         from src.utils import ear_checks
         ear_checks.analyze(text, sentences, kinds, add, document)
+    if "overclaim" in kinds:                   # Z.16: Claims too much
+        from src.utils import overclaim
+        overclaim.analyze(text, sentences, kinds, add, document)
     return sorted(issues, key=lambda x: (x.start, -(x.end - x.start)))
 
 

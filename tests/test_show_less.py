@@ -45,21 +45,23 @@ def _visible_buttons(top):
             if b.isVisibleTo(top) and (b.text().strip() or not b.icon().isNull())]
 
 
-def test_the_write_screen_shows_11_buttons_not_24(me):
+def test_the_write_screen_shows_15_buttons_and_no_tabs(me):
     # D.7 made 24 into 19; D.10 folded Novellas ▾ into the manuscript tree,
     # and D.11 retired it with the old row (its entries are the tree's).
     # D.13 made 18 into 11: the ribbon shows one tab's row (Home first);
     # Drafts ▾ and ⇅ Split View are on its Draft tab (D.13b renamed
     # Drafts ▾ to 📚 Manuscript ▾: the same menu).
     texts = [b.text() for b in _visible_buttons(me)]
-    assert len(texts) == 12, texts   # 12: Details after Draft (27 Nov)
+    # E.3: the five tabs became four menu buttons, and Companion is ◧ Panel.
+    assert len(texts) == 15, texts
+    assert {"Review ▾", "Insert ▾", "Draft ▾", "Tests ▾"} <= set(texts)
     for gone in ("＋ Novella", "⇢ Move main chapters…", "🗑 Drop novella", "↗", "📋",
                  "Novellas ▾", "⇅ Split View"):
         assert gone not in texts
-    from src.ui import write_ribbon
-    write_ribbon.show_tab(me, write_ribbon.DRAFT, remember=False)
-    texts = [b.text() for b in _visible_buttons(me)]
-    assert "📚 Manuscript ▾" in texts and "⇅ Split View" in texts
+    line = me.current_chapter_editor.write_ribbon.line
+    line.fill("Draft")
+    texts = [a.text() for a in line.menus["Draft"].actions()]
+    assert "📚 Manuscript" in texts and "⇅ Split View" in texts
 
 
 @pytest.mark.parametrize("menu_attr,label,button_attr", [
@@ -178,6 +180,10 @@ def test_the_panel_applies_it_when_a_chapter_opens(app, project):
     panel = CompanionPanel()
     panel.set_project(project)
     panel.set_chapter(project.manuscript.chapters[0], "Teh rain.")
+    assert not panel.sections["style_sheet"].is_open()       # E.4b: nothing in it yet
+    from src.ai import style_sheet
+    style_sheet.add(project, "prefer grey over gray")
+    panel.refresh_style_sheet()
     assert panel.sections["style_sheet"].is_open() and not panel.sections["reader"].is_open()
     panel.sections["reader"].header.click()                  # by hand: opened
     panel.set_chapter(project.manuscript.chapters[0], "Teh rain.")

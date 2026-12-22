@@ -20,6 +20,9 @@ stage. Now:
   file already held section states from before this piece counts them all
   as chosen by hand, so nothing the writer set moves.
 
+* **Nothing in it: shut** (E.4b, ``empty_shut``), at any stage and with
+  none, unless the writer set it by hand. It opens when something arrives.
+
 Nothing new is stored beyond the list of sections set by hand.
 """
 
@@ -49,15 +52,18 @@ def stage_for(project: Any, chapter: Any) -> str:
 
 
 def closed(project: Any, chapter: Any, keys: Iterable[str]) -> Set[str]:
-    """The section keys to show closed."""
+    """The section keys to show closed. ``keys``: the sections by key, or
+    the keys alone (then none is known to be empty)."""
     from src.data import companion_state as cs
+    from src.ui import empty_shut
+    empty = empty_shut.empty_keys(keys)              # E.4b
     keys = list(keys)
     stored = cs.collapsed_sections(project) if project is not None else set(cs.DEFAULT_COLLAPSED)
     stage = stage_for(project, chapter)
-    if stage not in BY_STAGE:
-        return stored
     touched = cs.touched_sections(project)
     if cs.ALL_TOUCHED in touched:
         return stored
+    if stage not in BY_STAGE:
+        return stored | (empty - touched)
     wanted = ALWAYS_OPEN | BY_STAGE[stage]
-    return {k for k in keys if (k in stored if k in touched else k not in wanted)}
+    return {k for k in keys if (k in stored if k in touched else k in empty or k not in wanted)}

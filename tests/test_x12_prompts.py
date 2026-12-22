@@ -96,7 +96,8 @@ def _same_as_before(big, key):
     name, case_key = key.split("|")
     c, o, t = case_key.split("/")
     pk.set_current(big.project)
-    _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
+    with tasks.as_recorded(name):           # round 297: the builder's input as when copied
+        _f, rec, _r = sweep.run(tasks.TASKS[name], (int(c), int(o), t), big)
     was = _before()[key]
     got = [[_h(s.prompt), _h(s.system), _h(json.dumps(s.history, sort_keys=True))]
            for s in rec.sent]

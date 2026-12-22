@@ -47,6 +47,15 @@ KINDS = {
     "subtext": "a line of subtext (what a person will not say)",
     "order": "a change to the order of telling",
 }
+
+
+def _said(project: Any, text: str) -> str:
+    """S.15: the app's own ``text`` in the kind's words (a Novel's, and any
+    with ``kind_drafting`` off, unchanged)."""
+    from src.ai import prompt_standard
+    return prompt_standard.words(project, text, switch="kind_drafting")
+
+
 #: How many chapter ideas a tier is asked for.
 COUNT = {"small": 3, "mid": 4, "large": 5, "frontier": 5}
 
@@ -362,7 +371,8 @@ def for_chapter(llm: Any, brief: Any, session: Any = None, *, tier: str = "mid",
             + ("\n\nTHE PAYOFF:\n" + "\n".join(f"{k}: {v}" for k, v in payoff.items()
                                                if v and k != "agreed") if payoff else "")
             + "\n\nKINDS (one idea of each kind you use, no kind twice):\n"
-            + "\n".join(f"{k}: {v}" for k, v in KINDS.items())
+            + "\n".join(f"{k}: {_said(getattr(brief, 'project', None), v)}"
+                        for k, v in KINDS.items())
             + ("\n\nALREADY OFFERED (do not repeat):\n" + "\n".join(offered) if offered else "")
             + (f"\n\nMORE LIKE THIS ONE: {like.text}" if like is not None else "")
             + f"\n\nOffer {n} ideas.")
@@ -549,8 +559,9 @@ def for_story(project: Any, chapter: Any, llm: Any = None, session: Any = None, 
         from src.ai import context_budget as cb, draft_fit, draft_prompts, request_fit
         asked = "WHAT THE APP FOUND:\n" + "\n".join(f"{i + 1}. {f.words}"
                                                     for i, f in enumerate(found)) + \
-            ("\n\nFor each, one idea for what could be done about it in or after this chapter. "
-             'Reply {"ideas": [{"finding": <its number>, "text": "...", "adds": []}]}')
+            ("\n\n" + _said(project, "For each, one idea for what could be done about it in or "
+                                      "after this chapter.")
+             + ' Reply {"ideas": [{"finding": <its number>, "text": "...", "adds": []}]}')
         # X.9: the brief as parts within the 6,000 characters it had (before,
         # its first 6,000), fitted to the model
         parts = (_brief_parts(brief, 6000) if brief is not None else []) + \

@@ -1,0 +1,899 @@
+{
+ "part": "people",
+ "switch": "kind_people,rules_people",
+ "size": "compact",
+ "case": [
+  16384,
+  2048,
+  "small"
+ ],
+ "plan": {
+  "kind_people": [
+   [
+    "character arc",
+    "podcast"
+   ],
+   [
+    "character arc",
+    "journalism"
+   ],
+   [
+    "personality snapshot",
+    "podcast"
+   ],
+   [
+    "personality snapshot",
+    "journalism"
+   ]
+  ],
+  "rules_people": [
+   [
+    "character arc",
+    "novel"
+   ],
+   [
+    "personality snapshot",
+    "novel"
+   ],
+   [
+    "character interview",
+    "novel"
+   ],
+   [
+    "voice naming",
+    "novel"
+   ],
+   [
+    "voice reading",
+    "novel"
+   ],
+   [
+    "proofread",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "kind_people": {
+   "before": [
+    2,
+    3
+   ],
+   "after": [
+    0,
+    -2
+   ],
+   "noise": 1,
+   "read_before": [
+    4,
+    4
+   ],
+   "read_after": [
+    4,
+    4
+   ],
+   "runs": 4,
+   "lower_in": 2,
+   "verdict": "fell"
+  },
+  "rules_people": {
+   "before": [
+    -5,
+    -1
+   ],
+   "after": [
+    2,
+    1
+   ],
+   "noise": 4,
+   "read_before": [
+    6,
+    6
+   ],
+   "read_after": [
+    6,
+    6
+   ],
+   "runs": 6,
+   "lower_in": 0,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "kind_people",
+   "after": false,
+   "repeat": 0,
+   "score": 2,
+   "read": 4,
+   "notin": 2,
+   "lost": 0,
+   "seconds": 41.4,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain protagonist who keeps a salt-stained chart at Tidewell.\nTURNS: Mara remembers the grey key and the promise made at the Drowned Abbey; \"The fire was small, and Mara felt angry for the first time since the storm.\"\nEND: Mara is an angry protagonist who asks Fenwick, \"Why did you trad the compass?\" and asks Owen, \"Why did you h the gate?\"\nEARNED: The change is shown through her shifting emotional state from the early passages to the final passage."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain protagonist who keeps a salt-stained chart at Tidewell.\nTURNS: none\nEND: Mara feels angry for the first time since the storm.\nEARNED: The change is not shown on the page."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, industrious, duty-bound, secretive\nEMOTIONAL STATE: shifting between shame and calm\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer\" (Inquisitive/interrogative)\n- \"Mara mended the grey lantern\" (Industrious)\n- \"Mara felt ashamed for the first time since the storm\" (Emotional vulnerability)\nGROWTH NOTES: No significant change; she remains a functional part of the group's ritualistic cycle.\n\nFULL ASSESSMENT: \nIn this chapter, Mara Penhallow functions as a character defined by rhythmic, task-oriented behavior. She is frequently seen engaging in the physical maintenance of objects—mending lanterns, turning gates, and watching shells. Her personality is not expressed through grand gestures but through these small, repetitive actions that suggest a person who finds purpose in the upkeep of their environment.\n\nHer interactions with others are often framed by questioning, as seen when she asks, \"Where did you carri the gate?\" or \"Why did you dropp the net?\" This suggests a character who is observant and perhaps seeks to understand the shifting roles or movements of her companions. While she experiences moments of shame and sudden bursts of calm, she remains a steady, working presence within the shifting tides of the narrative."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "burning the old ledger.",
+      "mending the grey lantern"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, industrious, evasive, resolute\nEMOTIONAL STATE: shifting between shame, certainty, and calm\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer\" (inquisitive/active engagement)\n- \"Mara lost the pale oar at Morrow Fell\" (loss/transience)\n- \"Mara burned the broken key at Harrow Point\" (decisive/destructive action)\nGROWTH NOTES: No significant change; she remains a figure of action and inquiry within the shifting tide of the narrative.\n\nFULL ASSESSMENT:\nMara Penhallow acts as a catalyst for movement within the chapter’s cyclical and fragmented structure. While many characters are defined by their internal emotional reactions to the \"storm,\" Mara is frequently characterized by her physical interaction with the objects of the world—turning gates, mending oars, and burning keys. She occupies a space of active inquiry, often being the one to pose questions to others (\"Where did you carri the gate?\", \"Why did you dropp the net?\") or to perform the necessary, often destructive, tasks required to move the narrative forward.\n\nHer personality manifests as a blend of practicality and a certain detached resolve. She does not merely observe the shifting tides; she works within them, whether she is \"mending the grey lantern\" or \"burning the old ledger.\" Her emotional shifts—moving from feeling \"ashamed\" to \"certain\" or \"calm\"—seem tied to the completion or destruction of specific tasks. She appears to be a character who finds her footing through the ritualistic handling of ob"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": true,
+   "repeat": 0,
+   "score": 0,
+   "read": 4,
+   "notin": 4,
+   "lost": 0,
+   "seconds": 43.2,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a character whose emotional baseline is \"certain\" and who is \"narrow and certain.\"\nTURNS: \"Mara remembered the grey key and the promise made at the Drowned Abbey\" and \"The fire was small, and Mara felt angry for the first time since the storm.\"\nEND: Mara is a character who feels \"angry for the first time since the storm.\"\nEARNED: The change is shown through her shifting emotional baseline from certainty to anger."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain protagonist who is \"narrow and certain\" and motivated to \"keep Tidewell safe from the sea.\"\nTURNS: none\nEND: Mara is an angry character who asks, \"Why did you trad the compass?\" and \"Why did you h the gate?\"\nEARNED: The change is shown through her shifting emotional baseline from being \"certain\" to feeling \"angry for the first time since the storm.\""
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Mara asked Greer. 'Where did you carri the gate?'",
+      "mending",
+      "trading"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, active, duty-bound, decisive\nEMOTIONAL STATE: shifting between shame, certainty, and calm\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer. 'Where did you carri the gate?'\"\n- \"Mara lost the pale oar at Morrow Fell.\"\n- \"Mara burned the broken key at Harrow Point.\"\nGROWTH NOTES: No significant change; she remains a figure of action and inquiry within the cycle of the storm's aftermath.\n\nFULL ASSESSMENT:\nIn this episode, Mara Penhallow functions as a character of motion and inquiry. While much of the cast is caught in a cycle of reflection or passive emotional shifts, Mara is frequently seen engaging in physical tasks—turning gates, mending oars, and burning objects. Her personality manifests through a series of questions directed at others, such as asking Greer where she \"carri the gate\" or asking Hollis how she \"fou the lantern.\" This suggests a character who seeks to understand the shifting mechanics of their reality through direct engagement.\n\nHer emotional arc is defined by the rhythmic shifts of the \"storm\" aftermath. She experiences moments of shame when losing objects (the pale oar) and moments of certainty or calm when completing tasks (the broken key or the lantern). This indicates that her sense of self is deeply tied to the successful execution of her tasks and the physical management of the objects within her reach.\n\nUltimately, Mara is a catalyst for the episode's repetitive, ritualistic atmosphere. She does not merely observe the changes in the "
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Why did you dropp the rope?"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, decisive, restless, duty-bound\nEMOTIONAL STATE: shifting between shame and resolve\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer\" (inquisitive/engaging)\n- \"Mara burned the broken key\" (decisive/destructive)\n- \"Mara felt calm for the first time since the storm\" (resolution/release)\nGROWTH NOTES: No significant change; she remains an active participant in the ritualistic cycles of the group.\nFULL ASSESSMENT: \nMara Penhallow functions as an active, inquisitive agent within the group's cyclical and ritualistic environment. She is frequently seen engaging others through questioning—asking \"Where did you carri the gate?\" or \"Why did you dropp the rope?\"—suggesting a personality that seeks to understand the shifting movements of her peers and the objects they handle. Her actions often involve the physical manipulation of these objects, such as mending oars or burning keys, indicating a role that is both practical and symbolic.\n\nThroughout the text, Mara’s emotional state is tied to the resolution of tasks. She experiences moments of shame when objects are lost or broken, but also moments of profound calm when tasks are completed or objects are destroyed. She appears to be a character driven by the momentum of the \"storm\" and the subsequent need to process its aftermath through ritual. Her presence is consistent: she is a participant in the movement of the tide, acting as both a questioner and a doer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": false,
+   "repeat": 0,
+   "score": -5,
+   "read": 6,
+   "notin": 11,
+   "lost": 0,
+   "seconds": 37.9,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain woman who keeps a salt-stained chart at Tidewell.\nTURNS: Mara remembers the grey key and the promise made at the Drowned Abbey; \"The fire was small, and Mara felt angry for the first time since the storm.\"\nEND: Mara is an angry woman who questions why the compass was traded and why the gate was handled.\nEARNED: The change is shown through her shifting emotional state from shame to anger."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 5,
+     "lost": 0,
+     "score": -4,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "'Not yet,' said Mara. 'Not until the map is followed.'",
+      "Stoic",
+      "Why did you watch the compass?",
+      "calulent.",
+      "rules"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, duty-bound, evasive, stoic\nEMOTIONAL STATE: calm (shifting to certain)\nBEHAVIOR EXAMPLES: \n- Inquisitive: \"Where did you carri the gate?\" Mara asked Greer.\n- Duty-bound: \"Mara mended the grey lantern at the Drowned Abbey.\"\n- Evasive/Stoic: \" 'Not yet,' said Mara. 'Not until the map is followed.'\"\nGROWTH NOTES: No significant change; she remains a quiet, active participant in the cycle of tasks.\nFULL ASSESSMENT: \nIn this chapter, Mara Penhallow functions as a quiet but essential cog in the repetitive, ritualistic machinery of the group. She does not lead through grand gestures, but rather through the steady execution of tasks—mending lanterns, turning gates, and watching shells. Her personality is defined by a blend of curiosity and a commitment to the \"rules\" of the unfolding sequence. She asks probing questions of others, such as \"Why did you watch the compass?\", yet she is equally quick to provide the ritualistic \"Not yet\" responses that maintain the group's momentum.\n\nHer emotional arc in this chapter is subtle, moving from the shame of losing an oar to a state of being \"certain\" and \"calulent.\" She appears to be a character who finds stability in the work itself. While others express intense anger or fear, Mara’s involvement is characterized by the physical act of mending and the investigative impulse of questioning. She is a seeker of information who simultaneously guards the secrets of the \"Not yet\" protocols."
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "I hide nothing at the house. I ke no secrets there. Why would I do such a thing? No. It is not so."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Fragmented",
+      "Short"
+     ],
+     "replies": [
+      "NAME: Fragmented third-person minimalist\nDESCRIPTION: Short, rhythmic sentences use sparse nouns and repetitive structures to create a sense of cyclical, atmospheric tension."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "...felt for the first time since the storm",
+      "Cyclical",
+      "Extreme",
+      "Fixed"
+     ],
+     "replies": [
+      "VOICE: The voice is ritualistic and detached, employing a high-register, elegiac diction that maintains a consistent, medium narrative distance. It focuses intensely on the interaction between characters and physical objects, while skipping all psychological interiority except for brief, formulaic emotional shifts.\nSTYLE: The prose relies on repetitive, paratactic sentence structures that create a rhythmic, incantatory cadence. Description is sparse and adjective-heavy, balancing static observations of objects with brief, rhythmic actions.\nHABIT: Extreme repetition of sentence structures and phrases, which functions to create a hypnotic, liturgical atmosphere rather than mere redundancy.\nHABIT: Cyclical phrasing (e.g., \"the promise made at...\") that serves to link characters to geography and history through a repetitive, mnemonic structure.\nHABIT: Fixed emotional epithets (e.g., \"...felt [emotion] for the first time since the storm\") that act as structural anchors to ground the shifting imagery."
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 38,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "didly you carri the",
+      "did you keep the"
+     ],
+     "replies": [
+      "\"did you h the\" -> \"did you h the\" | No error found (likely dialect/choice)\n\"did you trad the\" -> \"did you trad the\" | No error found (likely dialect/choice)\n\"did you carri the\" -> \"didly you carri the\" | No error found (likely dialect/choice)\n\"did you ke the\" -> \"did you ke the\" | No error found (likely dialect/choice)\n\nWait, looking closer at the prompt instructions: \"Leave alone: style, word choice, sentence fragments, dialect and speech quirks inside quotation marks\". \n\nThe words \"h\", \"trad\", \"carri\", and \"ke\" appear to be dialect or invented speech quirks within quotation marks. Therefore, they are not definite errors.\n\nNONE",
+      "\"did you ke the\" -> \"did you keep the\" | misspelling",
+      "NONE"
+     ],
+     "corrections": 5,
+     "notin_as_measured": 2
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": true,
+   "repeat": 0,
+   "score": 2,
+   "read": 6,
+   "notin": 4,
+   "lost": 0,
+   "seconds": 34.2,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a character defined by being \"narrow and certain\" with an emotional baseline of \"certain.\"\nTURNS: none\nEND: Mara is a character who feels \"angry for the first time since the storm.\"\nEARNED: The change is shown through the progression of her emotional baseline from being \"certain\" to feeling \"angry.\""
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not yet. Not until the map is followed."
+     ],
+     "replies": [
+      "TRAITS ACTIVE: active, inquisitive, decisive, task-oriented\nEMOTIONAL STATE: calm\nBEHAVIOR EXAMPLES: \n- She engages in inquisitive questioning: \"Where did you carri the gate?\"\n- She performs restorative or constructive tasks: \"Mara mended the oar.\"\n- She expresses decisive purpose: \"Not yet. Not until the map is followed.\"\nGROWTH NOTES: No significant change\nFULL ASSESSMENT: Mara's personality in this chapter is defined by a sense of purposeful movement and inquiry. She is frequently seen interacting with the physical objects of the world—mending oars, turning gates, and watching shells—suggesting a character who processes her environment through tactile, practical engagement. Her questions to others are often brief and directed toward the movement of objects, indicating a personality that is focused on the logistics of their current situation.\n\nWhile other characters fluctuate between intense shame, anger, or fear, Mara maintains a relatively stable and productive presence. Her emotional state shifts toward \"calm\" as she performs tasks like mending the oar or watching the shell, suggesting that her sense of peace is tied to being occupied with the work at hand. She appears to be a character who finds stability in the rhythm of the environment and the completion of necessary tasks."
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "I hid nothing at the house. I do not know what you mean. The ledger is not there. I have no secrets in that place. Aye."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Fragmented",
+      "Short"
+     ],
+     "replies": [
+      "NAME: Fragmented third-person minimalist\nDESCRIPTION: Short, rhythmic sentences use elliptical phrasing and heavy noun-driven imagery to create a sense of cyclical mystery."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Extreme"
+     ],
+     "replies": [
+      "VOICE: The diction is sparse and elemental, utilizing a low, ritualistic register that maintains a detached, almost mythic narrative distance. The prose focuses exclusively on physical objects, weather, and sudden, isolated emotional shifts, skipping all psychological interiority or causal explanation.\nSTYLE: The rhythm is hypnotic and repetitive, built upon a series of declarative, subject-verb-object sentences of nearly uniform length. Figurative language is minimal, relying on the juxtaposition of concrete nouns and adjectives to create a sense of cyclical movement.\nHABIT: Extreme repetition of sentence structures and phrases, which functions to establish a rhythmic, incantatory quality akin to a litany or folk song."
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 38,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you hide the gate",
+      "did you hide the lamp",
+      "did you keep the coat",
+      "did you trade the compass",
+      "did you trade the window",
+      "did you drop the net?"
+     ],
+     "replies": [
+      "\"did you h the gate\" -> \"did you hide the gate\" | missing word\n\"did you h the lamp\" -> \"did you hide the lamp\" | missing word\n\"did you trad the window\" -> \"did you trade the window\" | missing word\n\"did you carri the gate\" -> \"did you carry the gate\" | missing word\n\"did you trad the compass\" -> \"did you trade the compass\" | missing word\n\"did you ke the coat\" -> \"did you keep the coat\" | missing word",
+      "\"did you ke the coat?\" -> \"did you ke the coat?\" | missing word\n\"did you dropp the net?\" -> \"did you drop the net?\" | misspelling",
+      "NONE"
+     ],
+     "corrections": 8,
+     "notin_as_measured": 7
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": false,
+   "repeat": 1,
+   "score": 3,
+   "read": 4,
+   "notin": 1,
+   "lost": 0,
+   "seconds": 42.0,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain protagonist who keeps a salt-stained chart at Tidewell.\nTURNS: none\nEND: Mara feels angry for the first time since the storm.\nEARNED: The change is not shown on the page."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain protagonist who keeps a salt-stained chart at Tidewell.\nTURNS: Mara remembers the grey key and the promise made at the Drowned Abbey; \"The fire was small, and Mara felt angry for the first time since the storm.\"\nEND: Mara is an angry protagonist who asks Fenwick, \"Why did you trad the compass?\" and asks Owen, \"Why did you h the gate?\"\nEARNED: The change is shown through her shifting emotional state from being certain to feeling anger for the first time since the storm."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Mara asked Greer. 'Where did you carri the gate?'"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: industrious, inquisitive, purposeful, elusive\nEMOTIONAL STATE: shifting between shame, calm, and certainty\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer. 'Where did you carri the gate?'\"\n- \"Mara lost the pale oar at Morrow Fell.\"\n- \"Mara burned the broken key at Harrow Point.\"\nGROWTH NOTES: No significant change; she remains a figure of action and inquiry within the repetitive cycle.\n\nFULL ASSESSMENT:\nMara Penhallow functions as a catalyst for action within the chapter’s cyclical, rhythmic structure. While many characters are defined by their internal emotional reactions to the \"storm,\" Mara is frequently defined by her physical engagement with objects—turning gates, mending oars, burning keys, and watching shells. She occupies a space of active inquiry, often posing questions to others (\"Where did you carri the gate?\", \"Why did you dropp the oar?\") that prompt the movement of the narrative.\n\nHer personality is characterized by a certain detachment from the heavy emotionality of the others. While characters like Elspeth or Jonah are frequently gripped by shame or fear, Mara’s emotional shifts—such as feeling \"ashamed,\" \"glad,\" or \"calm\"—seem tied to the completion of specific tasks or the loss of objects. She is a character of motion, moving between various coastal locations to perform ritualistic tasks, suggesting a personality that finds identity through labor and the management of the physical world."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, industrious, duty-bound, secretive\nEMOTIONAL STATE: shifting between shame, certainty, and calm\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer\" (inquisitive/interrogative)\n- \"Mara mended the grey lantern\" (industrious/purposeful)\n- \"Mara burned the broken key\" (decisive/ritualistic)\nGROWTH NOTES: No significant change; her actions remain cyclical and task-oriented, though her emotional responses to the \"storm\" baseline fluctuate.\n\nFULL ASSESSMENT:\nIn Chapter 7, Mara Penhallow functions as a character defined by rhythmic, almost ritualistic movement. She is frequently engaged in the physical maintenance of objects—mending lanterns, turning gates, or burning keys—suggesting a personality that processes the world through manual labor and the management of physical artifacts. Her interactions are often framed by questioning others, indicating a role as an observer or an interrogator within the group dynamic.\n\nHer emotional arc in this chapter is tied to the \"storm\" baseline, moving through states of shame, certainty,s and calm as she interacts with the various objects (the oar, the boat, the key). She appears to be a person of action who uses these tasks to navigate her internal state. While she asks probing questions of others, she also maintains a level of enigmatic distance, suggesting her primary loyalty is to the tasks at hand rather than overt social connection."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_people",
+   "after": true,
+   "repeat": 1,
+   "score": -2,
+   "read": 4,
+   "notin": 6,
+   "lost": 0,
+   "seconds": 45.5,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a character whose emotional baseline is \"certain\" and whose personality is \"narrow and certain\".\nTURNS: \"Mara remembered the grey key and the promise made at the Drowned Abbey\" and \"The fire was small, and Mara felt angry for the first time since the storm.\"\nEND: Mara is a character who feels \"angry for the first time since the storm.\"\nEARNED: The change is shown through her shifting emotional baseline from certainty to anger."
+     ]
+    },
+    {
+     "task": "character arc",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain protagonist who keeps a salt-stained chart at Tidewell.\nTURNS: \"Mara remembered the grey key and the promise made at the Drowned Abbey.\"; \"The fire was small, and Mara felt angry for the first time since the storm.\"\nEND: Mara is an angry protagonist who asks Fenwick, \"Why did you trad the compass?\" and asks Owen, \"Why did you h the gate?\"\nEARNED: The change is shown through her shifting emotional baseline from certainty to anger."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "podcast",
+     "read": 1,
+     "notin": 4,
+     "lost": 0,
+     "score": -3,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Inquisitive",
+      "Mara asked Greer. 'Where did you carri the gate?'",
+      "burning the broken key",
+      "mending the grey lantern"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: Inquisitive, industrious, decisive, duty-bound\nEMOTIONAL STATE: fluctuating (ranging from shame to calm to certainty)\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer. 'Where did you carri the gate?'\"\n- \"Mara mended the grey lantern at the Drowned Abbey.\"\n- \"Mara burned the broken key at Harrow Point.\"\nGROWTH NOTES: No significant change; she remains a figure of action and inquiry within the ritualistic cycle.\n\nFULL ASSESSMENT:\nMara Penhallow functions as a catalyst for movement within the episode's cyclical, rhythmic structure. Her personality manifests through a combination of inquisitive questioning and physical labor. She is often seen prompting others with \"Where\" or \"Why\" questions, acting as a sounding board for the shifting tasks of the group, while simultaneously engaging in the physical maintenance of objects (mending oars, turning gates, burning keys).\n\nHer emotional arc is tied to the physical objects she interacts with. Because the text uses objects to reflect the internal states of the characters, Mara’s shifts between feeling \"ashamed,\" \"glad,\" \"calm,\" and \"certain\" serve to ground the abstract movements of the tide and the storm's aftermath. She appears to be a character who processes her reality through the tactile manipulation of the world around her, moving from the shame of loss to the certainty of action.\n\nUltimately, Mara represents the intersection of inquiry and execution. She does not merely observe the shifting tides and the shifting promises; "
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "journalism",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Why did you watch the compass?",
+      "mending"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, industrious, duty-bound, resolute\nEMOTIONAL STATE: fluctuating between shame and calm\nBEHAVIOR EXAMPLES: \n- \"Mara asked Greer\" (demonstrating an inquisitive nature)\n- \"Mara mended the oar\" (showing industriousness/labor)\n- \"Mara felt ashamed for the first time since the storm\" (reflecting internal emotional shifts)\nGROWTH NOTES: No significant change; she remains a figure of action and inquiry within the ritualistic cycle.\nFULL ASSESSMENT: \n\nMara Penhallow functions as an active, industrious participant in the rhythmic, ritualistic environment of the text. Her personality is defined by a cycle of labor—mending, turning, and finding—suggesting a character who processes her reality through physical work. She is frequently seen engaging in the \"mending\" of objects (the oar, the lantern) and asking probing questions to others, such as asking Greer \"Where did you carri the gate?\" or \"Why did you watch the compass?\" This indicates a personality that is both inquisitive and deeply involved in the mechanical maintenance of her world.\n\nHer emotional life is characterized by sudden, sharp shifts that mirror the atmospheric changes of the tide and rain. She experiences moments of being \"ashamed,\" \"glad,\" and \"calm,\" often in direct response to the handling of objects or the completion of tasks. Despite these fluctuations, she remains a consistent pillar of the group's collective effort, moving between the roles of a laborer and an inquisitive observer. She is"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": false,
+   "repeat": 1,
+   "score": -1,
+   "read": 6,
+   "notin": 7,
+   "lost": 0,
+   "seconds": 36.3,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a certain and secretive individual who keeps a salt-stained chart at Tidewell.\nTURNS: none\nEND: Mara is an angry individual who questions Fenwick and Owen.\nEARNED: The change is not shown on the page."
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not yet... Not until the map is followed.",
+      "promises"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, duty-bound, resilient, secretive\nEMOTIONAL STATE: shifting between shame, certainty, and calm\nBEHAVIOR EXAMPLES: \n- Asking probing questions: \"Where did you carri the gate?\" \n- Engaging in ritualistic tasks: \"Mara mended the grey lantern...\"\n- Expressing resolve through delay: \"Not yet... Not until the map is followed.\"\nGROWTH NOTES: No significant change; she remains a rhythmic participant in the chapter's cyclical movements.\n\nFULL ASSESSMENT:\nMara Penhallow functions as a vital, rhythmic component of the group's collective ritual. Her personality is defined by a balance of inquisitive engagement and a stoic adherence to the \"promises\" and tasks at hand. She moves through the landscape of the text not as a disruptor, but as a functional agent—mending, watching, and questioning in a way that maintains the chapter's repetitive, almost liturgical momentum.\n\nIn this chapter, her personality manifests through a series of shifting emotional responses to the \"storm\" and the tasks completed. She fluctuates between moments of shame (feeling the weight of her actions) and moments of certainty or calm. Her tendency to ask pointed questions to others, such as \"Where did you watch the jar?\" or \"Why did you burn the compass?\", suggests a character who is deeply invested in the mechanical and moral consequences of the group's movements, even as she performs her own tasks with quiet diligence."
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "I hid nothing. The ledger is safe. I do not know what you mean. Aye."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Fragmented",
+      "Short"
+     ],
+     "replies": [
+      "NAME: Fragmented third-person minimalist\nDESCRIPTION: Short, rhythmic sentences use elliptical phrasing and repetitive structures to create a sense of cyclical, haunting mystery."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 3,
+     "lost": 0,
+     "score": -2,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Extreme",
+      "Minimalist",
+      "Recursive"
+     ],
+     "replies": [
+      "VOICE: The voice employs a ritualistic, liturgical register that maintains a detached, omniscient distance from its characters. It focuses exclusively on the intersection of physical objects and emotional states, skipping psychological interiority in favor of externalized, symbolic movements.\nSTYLE: The prose relies on a highly symmetrical, repetitive sentence structure that balances noun-heavy descriptions with rhythmic, cyclical clauses. Figurative language is minimal, favoring literal descriptions of objects that function as metonyms for character experience.\nHABIT: Extreme repetition of sentence structures and phrasing, which serves to create a hypnotic, incantatory rhythm that mirrors the cyclical nature of the tide.\nHABIT: Recursive phrasing and refrain-like clauses, which build a sense of inevitability and ritualistic permanence within the narrative landscape.\nHABIT: Minimalist, formulaic syntax, which strips away narrative clutter to emphasize the weight of specific objects and the inevitability of the characters' emotional shifts."
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 38,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "didly you carri the",
+      "did you keep the"
+     ],
+     "replies": [
+      "\"did you h the\" -> \"did you h the\" | No error found (likely dialect/choice)\n\"did you trad the\" -> \"did you trad the\" | No error found (likely dialect/choice)\n\"did you carri the\" -> \"didly you carri the\" | No error found (likely dialect/choice)\n\"did you ke the\" -> \"did you ke the\" | No error found (likely dialect/choice)\n\nWait, looking closer at the prompt instructions: \"Leave alone: style, word choice, sentence fragments, dialect and speech quirks inside quotation marks\". \n\nThe words \"h\", \"trad\", \"carri\", and \"ke\" appear to be dialect or invented speech quirks within quotation marks. Therefore, they are not definite errors.\n\nNONE",
+      "\"did you ke the\" -> \"did you keep the\" | misspelling",
+      "NONE"
+     ],
+     "corrections": 5,
+     "notin_as_measured": 2
+    }
+   ]
+  },
+  {
+   "id": "rules_people",
+   "after": true,
+   "repeat": 1,
+   "score": 1,
+   "read": 6,
+   "notin": 5,
+   "lost": 0,
+   "seconds": 37.4,
+   "tasks": [
+    {
+     "task": "character arc",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "START: Mara is a character defined by being \"narrow and certain\" with an emotional baseline of being \"certain.\"\nTURNS: none\nEND: Mara is a character who feels \"angry for the first time since the storm.\"\nEARNED: The change is shown through the progression of her emotional baseline from being \"certain\" to feeling \"angry.\""
+     ]
+    },
+    {
+     "task": "personality snapshot",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Not yet... Not until the lantern is carried.",
+      "Why did you watch the compass?"
+     ],
+     "replies": [
+      "TRAITS ACTIVE: inquisitive, active, secretive, decisive\nEMOTIONAL STATE: calm\nBEHAVIOR EXAMPLES: \n- She actively engages in tasks such as \"Mara mended the grey lantern\" and \"Mara turned the bell.\"\n- She asks probing questions like \"Where did you carri the gate?\" and \"Why did you watch the compass?\"\n- She maintains a sense of control through directives like \"Not yet... Not until the lantern is carried.\"\nGROWTH NOTES: No significant change\nFULL ASSESSMENT: \n\nMara Penhallow manifests as a character of action and inquiry. Throughout the chapter, she is frequently depicted performing physical tasks—mending, turning, or watching objects—which suggests a personality that processes the world through tactile engagement and maintenance. She is not merely a passive observer of the shifting tides and the repetitive cycles of the other characters; she is a participant in the ritualistic movements of the group.\n\nHer inquisitive nature is highlighted by her habit of questioning others, often using \"Where\" or \"Why\" to probe the motives or locations of her peers. However, these questions do not seem to stem from confusion, but rather from a position of oversight or a desire to understand the mechanics of the group's unfolding situation. When she is not questioning, she is often found in a state of calm, suggesting that her involvement in these tasks provides her with a sense of purpose and stability.\n\nUltimately, Mara appears to be a stabilizing force within the text's fragmented structure. W"
+     ]
+    },
+    {
+     "task": "character interview",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [],
+     "replies": [
+      "I hid nothing at the House. I do not know what you mean. My hands are clean. I have no secrets there. Aye."
+     ]
+    },
+    {
+     "task": "voice naming",
+     "kind": "novel",
+     "read": 1,
+     "notin": 1,
+     "lost": 0,
+     "score": 0,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Fragmented"
+     ],
+     "replies": [
+      "NAME: Fragmented third-person minimalist\nDESCRIPTION: The prose uses elliptical phrasing, rhythmic repetition, and sparse, declarative sentences to create a sense of cyclical mystery."
+     ]
+    },
+    {
+     "task": "voice reading",
+     "kind": "novel",
+     "read": 1,
+     "notin": 2,
+     "lost": 0,
+     "score": -1,
+     "requests": 1,
+     "live": 1,
+     "failed": [],
+     "not_in_items": [
+      "Cyclical",
+      "Extreme"
+     ],
+     "replies": [
+      "VOICE: The voice is ritualistic and detached, utilizing a high-register, sparse diction that maintains a constant, clinical narrative distance. It focuses exclusively on the movement of objects and the internal emotional shifts of characters, skipping all causal explanation or character backstory.\nSTYLE: The prose relies on repetitive, rhythmic sentence structures that balance simple subject-verb-object constructions with cyclical, atmospheric refrains. Figurative language is minimal, favoring concrete nouns and adjectives to create a sense of shifting, symbolic weight.\nHABIT: Extreme repetition of sentence structures and phrases, which functions to create a hypnotic, liturgical cadence.\nHABIT: Cyclical phrasing (e.g., \"the promise made at...\" or \"for the first time since the storm\"), which establishes a sense of inescapable, ritualistic time."
+     ]
+    },
+    {
+     "task": "proofread",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "score": 1,
+     "requests": 38,
+     "live": 3,
+     "failed": [],
+     "not_in_items": [
+      "did you carry the gate",
+      "did you hide the gate",
+      "did you hide the lamp",
+      "did you keep the coat",
+      "did you trade the compass",
+      "did you trade the window",
+      "did you drop the net?"
+     ],
+     "replies": [
+      "\"did you h the gate\" -> \"did you hide the gate\" | missing word\n\"did you h the lamp\" -> \"did you hide the lamp\" | missing word\n\"did you trad the window\" -> \"did you trade the window\" | missing word\n\"did you carri the gate\" -> \"did you carry the gate\" | missing word\n\"did you trad the compass\" -> \"did you trade the compass\" | missing word\n\"did you ke the coat\" -> \"did you keep the coat\" | missing word",
+      "\"did you ke the coat?\" -> \"did you ke the coat?\" | missing word\n\"did you dropp the net?\" -> \"did you drop the net?\" | misspelling",
+      "NONE"
+     ],
+     "corrections": 8,
+     "notin_as_measured": 7
+    }
+   ]
+  }
+ ],
+ "model": "mlx:mlx-community/gemma-4-26b-a4b-it-4bit",
+ "when": "2026-12-21 19:52",
+ "rescored": "S.23: proofreading's corrections are not counted as 'not in the material' (a correction is words the text does not hold); its figures as first measured are kept in notin_as_measured"
+}

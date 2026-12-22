@@ -6,6 +6,7 @@ path still works.
 """
 
 import re
+import threading
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 
@@ -16,8 +17,22 @@ def _apos(text: str) -> str:
 
 
 # pyspellchecker's dictionary is read-only here (custom and project words
-# live on each SpellChecker), so one copy serves every editor.
+# live on each SpellChecker), so one copy serves every editor, and every check
+# (SP.10). Nothing may add a word to it: another project would know it too.
 _SHARED_PYSPELL = None
+_SHARED_LOCK = threading.Lock()
+
+
+def shared_pyspell() -> Any:
+    """pyspellchecker's English dictionary, read from disk once in a run (it is
+    unzipped and taken apart: about 60 ms in which nothing else gets a turn).
+    For looking words up only. ImportError when it is not installed."""
+    global _SHARED_PYSPELL
+    with _SHARED_LOCK:                      # asked for by a check and by an editor at once
+        if _SHARED_PYSPELL is None:
+            from spellchecker import SpellChecker as PySpellChecker
+            _SHARED_PYSPELL = PySpellChecker()
+        return _SHARED_PYSPELL
 
 
 class SpellChecker:
@@ -38,11 +53,7 @@ class SpellChecker:
         """Load dictionary - try multiple sources."""
         # First try pyspellchecker (pure Python, works everywhere)
         try:
-            from spellchecker import SpellChecker as PySpellChecker
-            global _SHARED_PYSPELL
-            if _SHARED_PYSPELL is None:
-                _SHARED_PYSPELL = PySpellChecker()
-            self._pyspellchecker = _SHARED_PYSPELL
+            self._pyspellchecker = shared_pyspell()
             self._use_pyspellchecker = True
             print("Spell checker: Using pyspellchecker")
             return

@@ -240,7 +240,7 @@ def test_the_article_package_shows_headline_variants_with_lengths(app, tmp_path)
     w, view = _package(app, p)
     try:
         assert [view.doc_pick.itemText(i) for i in range(view.doc_pick.count())] == \
-            ["Headline", "Standfirst", "Byline", "Date", "Pull quotes"]
+            ["Headline", "Standfirst", "Byline", "Date", "Pull quotes", "Pitch"]  # Z.8
         assert view.kind == ap.HEADLINE
         assert view.editor.toPlainText().startswith("1. Reservoir 1\n2. [Another headline")
         part = view.variants_part

@@ -4,7 +4,7 @@ Under the data-collection ticks, beside X.5's *Tune what the app finds
 from my use*, both off until ticked:
 
 * **Tune the model's settings from my use**, with **Delete what was
-  learned…** beside it (asks first; removes the sampling log and the
+  learned about settings…** beside it (asks first; removes the sampling log and the
   files learned from it, nothing else);
 * **Ask me about replies in the chat**, greyed while the first is off;
   under it, while the questions are paused, "Paused until 12 January ·
@@ -24,7 +24,7 @@ from src.ai import asking
 from src.ai.sampling import switches
 from src.ui.styles import T
 
-ASK_TITLE = "Delete what was learned"
+ASK_TITLE = "Delete what was learned about settings"
 ASK_AGAIN = "Ask again"
 
 

@@ -2813,14 +2813,9 @@ class SlideEditorDialog(QDialog):
             return ""
         try:
             n_groups = len(self._deck.groups)
-            prompt = (
-                "You are helping polish a narrated slide-deck video. "
-                f"It has {n_groups} group(s) and runs about "
-                f"{duration:.0f} seconds. In 2-3 sentences, "
-                "recommend a target export size for easy sharing and "
-                "suggest one title-card and one ending-card idea and "
-                "any material that would strengthen it. Be concise.")
-            out = llm.generate_text(prompt)
+            from src.ai import studio_kind; prompt, system = studio_kind.export_tip(n_groups, duration, llm)   # S.22: moved word for word
+            from src.ai import request_budget as rb; from src.video_studio import studio_requests as sr   # S.9
+            out = sr.ask(llm, "studio export tip", rb.Reply(words=90), 300, prompt, system, 0.7, table=())
             return (out or "").strip()[:600]
         except Exception:
             return ""

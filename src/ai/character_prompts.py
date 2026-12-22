@@ -33,6 +33,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from src.ai import tests_words
+
 # ── The list of emotions ───────────────────────────────────────────────
 
 EMOTIONS = ("joy", "anger", "fear", "sadness", "surprise", "disgust", "calm",
@@ -504,6 +506,7 @@ EMOTION_SYSTEM = ("You are a careful fiction editor reading for what the charact
                   "never invent events, and you never rewrite the writer's words.")
 
 
+@tests_words.standard("emotion", EMOTION_SYSTEM)   # S.12
 def emotion_prompt(cards_text: str, known: str, passage: str,
                    compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 1."""
@@ -614,6 +617,7 @@ PERSONALITY_SYSTEM = ("You are a careful fiction editor reading for character. Y
                       "written.")
 
 
+@tests_words.standard("personality", PERSONALITY_SYSTEM)   # S.12
 def personality_prompt(cards_text: str, passage: str, compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 2."""
     traits = 2 if compact else 3
@@ -706,12 +710,18 @@ def parse_personality(reply: str, passage: Passage, names: Sequence[str],
 
 # ── 3. Test an emotion: three lines in their voice ─────────────────────
 
+#: S.12: in the prompt bank (``tests.character_test``), the name filled in here.
+TEST_SYSTEM = ("You are writing three short lines AS {name}, a character in the writer's story, "
+               "so the writer can hear whether you have their voice. You are not writing the "
+               "story, and nothing you write goes into it. Keep their words, their sentence "
+               "length and their habits from the lines you are shown. Never use words or turns "
+               "of phrase they would not.")
+tests_words.register("character_test", TEST_SYSTEM)
+
+
 def test_system(name: str) -> str:
-    return (f"You are writing three short lines AS {name}, a character in the writer's story, "
-            "so the writer can hear whether you have their voice. You are not writing the "
-            "story, and nothing you write goes into it. Keep their words, their sentence "
-            "length and their habits from the lines you are shown. Never use words or turns "
-            "of phrase they would not.")
+    from src.ai import prompt_bank
+    return prompt_bank.get("tests.character_test", "mid").replace("{name}", name)
 
 
 def situation_line(emotion: str = "", situation: str = "") -> str:
@@ -736,7 +746,7 @@ def test_prompt(name: str, card_line: str, lines: Sequence[str], voice_reading: 
               "Spoken words only: no actions, no narration, no quotation marks, each",
               "under 30 words. Then one line:",
               "WHY: <under 25 words: which of their habits you used>"]
-    return test_system(name), "\n".join(parts)
+    return tests_words.sent("character_test", test_system(name), "\n".join(parts), compact)
 
 
 def parse_test(reply: str) -> Dict[str, Any]:
@@ -763,6 +773,7 @@ VOICE_SYSTEM = ("You are a careful fiction editor listening for a character's vo
                 "the difference plainly. You never suggest new wording.")
 
 
+@tests_words.standard("voice", VOICE_SYSTEM)   # S.12
 def voice_prompt(name: str, usual: Sequence[str], to_check: Sequence[str]) -> Tuple[str, str]:
     """(system, user) for prompt 4 (the compact form differs only in how
     many usual lines it is given)."""
@@ -1097,6 +1108,7 @@ def _cut_words(text: str, n: int) -> str:
     return " ".join(words[:n]) + " …"
 
 
+@tests_words.standard("arc", ARC_SYSTEM)   # S.12
 def arc_prompt(cards_text: str, known: str, scenes: Sequence[str],
                compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 6. ``scenes``: each scene's text, in the
@@ -1647,6 +1659,7 @@ WHO_SYSTEM = ("You are a careful reader listening to how characters speak. You a
               "so.")
 
 
+@tests_words.standard("who", WHO_SYSTEM)   # S.12
 def who_prompt(speakers: Sequence[Tuple[str, Sequence[str]]], lines: Sequence[str],
                compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 8. ``speakers``: [(name, their usual lines)],
@@ -1826,6 +1839,7 @@ POV_SYSTEM = ("You are a careful fiction editor reading for point of view. For e
               "point-of-view character. You never rewrite.")
 
 
+@tests_words.standard("pov", POV_SYSTEM)   # S.12
 def pov_prompt(names: Sequence[str], planned: str, numbered: str,
                compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 9. ``names``: the characters' names only;
@@ -1956,6 +1970,7 @@ COLD_SYSTEM = ("You are reading this passage for the first time, with no idea of
                "guess beyond the page: where the page doesn't say, write UNSURE.")
 
 
+@tests_words.standard("cold", COLD_SYSTEM)   # S.12
 def cold_prompt(numbered: str, compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 10: the numbered paragraphs and nothing
     else. Compact: WHEN and READ ON left out, at most three UNCLEAR lines."""
@@ -2177,6 +2192,7 @@ def wants_card(character: Any, compact: bool = False) -> str:
     return f"- {character.name} ({role}): {body}"
 
 
+@tests_words.standard("wants", WANTS_SYSTEM)   # S.12
 def wants_prompt(characters: Sequence[Any], numbered: str,
                  compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 11. Compact: the cards cut to name, role
@@ -2454,6 +2470,7 @@ def alike(a: str, b: str) -> bool:
     return a == b or b in family_of(a)
 
 
+@tests_words.standard("tone", TONE_SYSTEM)   # S.12
 def tone_prompt(numbered: str, compact: bool = False) -> Tuple[str, str]:
     """(system, user) for prompt 12: the numbered paragraphs only (never the
     planned tone). Compact: ALSO left out, one SET BY line, at most two

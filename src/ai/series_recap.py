@@ -32,9 +32,12 @@ HINT = ("[A chapter shown by its scenes has no summary yet: write one in its pla
         "(Description) to say what happens.]")
 DOC = "previously"
 LABEL = "Previously"
-SYSTEM = ("You write the \"previously\" recap at the start of the next book in a writer's "
-          "series. You write only from the summaries and facts you are given: never invent "
-          "events, characters, places or details, and never add a moral or a review.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+SYSTEM = _register("reading.recap", (
+    "You write the \"previously\" recap at the start of the next book in a writer's "
+    "series. You write only from the summaries and facts you are given: never invent "
+    "events, characters, places or details, and never add a moral or a review."))
 ASK = ("Write \"Previously\": a recap of the earlier book or books for a reader about to start "
        "the next one, about one page (300 to 450 words) of prose, past tense, in the author's "
        "voice. Tell what happened in order, the ending included, and where the main "
@@ -236,7 +239,10 @@ def draft(llm: Any, project: Any, scope: Optional[str]) -> Dict[str, Any]:
     shortened = not OLD_WAY and (len(filled) > (3000 if compact else 9000)
                                  or len("\n\n".join(outlines)) > (1500 if compact else 6000))
     from src.ai.chat_short import say as _kind      # X.13: the kind's words
-    reply = sp.generate(llm, prompt, 900, system=_kind(project, SYSTEM, book="manuscript"))
+    from src.ai import reading_kind as rk          # S.17: from the bank, the house rules once
+    system = rk.system("reading.recap", SYSTEM, llm, project, rk.LETTER,
+                       lambda t: _kind(project, t, book="manuscript"))
+    reply = sp.generate(llm, prompt, 900, system=system)
     if len(reply.split()) < 30:
         raise RuntimeError("the model's recap was too short to use")
     fit = None

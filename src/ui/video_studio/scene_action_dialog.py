@@ -754,6 +754,10 @@ class SceneActionDialog(QDialog):
         finally:
             self._enrich_btn.setEnabled(True)
             self._enrich_btn.setText(prev_label)
+        from src.video_studio import studio_requests
+        said = studio_requests.tell()          # S.9: what a small model was not given
+        if said:
+            self._enrich_btn.setToolTip(said)
         if not suggestion:
             QMessageBox.information(
                 self, "Nothing to enrich",

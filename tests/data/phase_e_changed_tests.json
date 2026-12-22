@@ -1,0 +1,789 @@
+{
+ "_about": "Each test there was before phase E that the phase changed, once, with what it proves now (E.11; rule 5 of docs/publishing/simple_layout.md). Compared with the tests of the copy made on 19 Dec before E.1's later pieces. 'was' is its name then, 'now' its name now, 'line' the capability of layout_capabilities.json it proves, null when it is about something else.",
+ "tests": [
+  {
+   "file": "test_write_frame.py",
+   "was": "test_the_list_moves_beside_another_screen_and_back",
+   "now": "test_the_list_is_beside_every_screen_at_every_width",
+   "piece": "E.2",
+   "line": "widget:write:sidebar_toggle_btn",
+   "proves": "the list is in its box beside every screen, in both themes at every width"
+  },
+  {
+   "file": "test_write_frame.py",
+   "was": "test_light_never_moves_the_list_or_dresses_the_frame",
+   "now": "test_light_is_not_dressed_by_the_frame",
+   "piece": "E.2",
+   "line": "widget:write:sidebar_toggle_btn",
+   "proves": "Light is not dressed as Nocturne is, and has the list too"
+  },
+  {
+   "file": "test_ribbon_polish.py",
+   "was": "test_the_sidebar_arrow_has_its_word_and_says_what_a_click_does",
+   "now": "test_the_sidebar_arrow_has_its_word_and_says_what_a_click_does",
+   "piece": "E.2",
+   "line": "widget:write:sidebar_toggle_btn",
+   "proves": "‹ List is at the list's head, and List › opens it again"
+  },
+  {
+   "file": "test_ribbon_polish.py",
+   "was": "test_main_window_publisher_ready_passes_the_project",
+   "now": "test_main_window_publisher_ready_passes_the_project",
+   "piece": "E.3",
+   "line": null,
+   "proves": "Publisher Ready is given the project; the test asks for the application it needs"
+  },
+  {
+   "file": "test_screen_lines.py",
+   "was": "test_the_main_window_has_both_lines_and_the_names_follow_a_switch",
+   "now": "test_the_main_window_has_both_lines_and_the_names_follow_a_switch",
+   "piece": "E.2b",
+   "line": "tab:main:plot",
+   "proves": "the two lines of tabs are built, follow a switch of subproject, and are not drawn"
+  },
+  {
+   "file": "test_write_ribbon.py",
+   "was": "test_every_control_is_on_its_tab_and_nothing_is_lost",
+   "now": "test_every_control_is_on_its_tab_and_nothing_is_lost",
+   "piece": "E.3",
+   "line": "tab:ribbon:Review",
+   "proves": "every control is on its page and in its menu"
+  },
+  {
+   "file": "test_write_ribbon.py",
+   "was": "test_every_shortcut_works_whichever_tab_shows",
+   "now": "test_every_shortcut_works_from_the_text",
+   "piece": "E.3",
+   "line": "widget:ribbon:Bold",
+   "proves": "each shortcut works from the text"
+  },
+  {
+   "file": "test_write_ribbon.py",
+   "was": "test_the_last_tab_is_remembered_and_junk_means_home",
+   "now": "test_home_is_always_shown_and_the_last_tab_is_left_in_place",
+   "piece": "E.3",
+   "line": "tab:ribbon:Home",
+   "proves": "Home is always shown; the last tab's setting is left in place"
+  },
+  {
+   "file": "test_write_ribbon.py",
+   "was": "test_the_draft_controls_follow_the_open_chapter_and_survive_switches",
+   "now": "test_the_draft_controls_follow_the_open_chapter_and_survive_switches",
+   "piece": "E.9",
+   "line": "text:write:total_word_count_label",
+   "proves": "the draft controls follow the open part; the total is in the one quiet text"
+  },
+  {
+   "file": "test_write_ribbon.py",
+   "was": "test_every_tab_fits_and_wraps_rather_than_cutting",
+   "now": "test_every_tab_fits_and_wraps_rather_than_cutting",
+   "piece": "E.3",
+   "line": "widget:ribbon:bar",
+   "proves": "each page fits when the tab names come back"
+  },
+  {
+   "file": "test_write_ribbon.py",
+   "was": "test_the_harness_counts_the_shown_tab_and_reports_the_others",
+   "now": "test_the_harness_counts_the_shown_tab_and_reports_the_others",
+   "piece": "E.3",
+   "line": "tab:ribbon:Insert",
+   "proves": "the harness counts the line and its menus' entries"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_details_sits_after_draft_and_the_blue_line_is_gone",
+   "now": "test_details_is_kept_and_the_blue_line_is_gone",
+   "piece": "E.3",
+   "line": "widget:editor:details_tab",
+   "proves": "Companion on the ribbon is built and not drawn"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_details_toggles_the_panel_and_shows_it_is_open",
+   "now": "test_details_toggles_the_panel_and_shows_it_is_open",
+   "piece": "E.3",
+   "line": "widget:editor:toggle_planner_btn",
+   "proves": "◧ Panel is drawn as on while the panel is open"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_the_old_details_button_still_works",
+   "now": "test_the_old_details_button_still_works",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "the older button still brings the Companion"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_side_panel_tab_names_are_measured_as_drawn_and_whole",
+   "now": "test_side_panel_tab_names_are_measured_as_drawn_and_whole",
+   "piece": "E.4",
+   "line": "tab:panel:feedback_widget",
+   "proves": "the panel's names are whole at each width, Feedback (3) too"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_feedback_tab_keeps_its_own_and_lists_three_sources",
+   "now": "test_feedback_tab_keeps_its_own_and_lists_three_sources",
+   "piece": "E.4",
+   "line": "tab:panel:feedback_widget",
+   "proves": "what came from elsewhere is under its headings in Feedback"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_companion_notes_and_readers_eye_with_go_to_and_open",
+   "now": "test_companion_notes_and_readers_eye_with_go_to_and_open",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "a note is in the Companion's own section of the same tab, once"
+  },
+  {
+   "file": "test_left_off_feedback.py",
+   "was": "test_headings_fold_and_remember",
+   "now": "test_headings_fold_and_remember",
+   "piece": "E.4b",
+   "line": "tab:panel:feedback_widget",
+   "proves": "a heading with findings folds and is remembered"
+  },
+  {
+   "file": "test_page_sheet.py",
+   "was": "test_the_ribbon_puts_its_tools_on_the_tab_row_in_nocturne",
+   "now": "test_the_ribbon_is_one_line_in_nocturne",
+   "piece": "E.3",
+   "line": "tab:ribbon:Home",
+   "proves": "one line of tools in Nocturne; the older row if it cannot be drawn"
+  },
+  {
+   "file": "test_page_sheet.py",
+   "was": "test_light_keeps_its_page_but_rounds_it",
+   "now": "test_light_keeps_its_page_but_rounds_it",
+   "piece": "E.3",
+   "line": "tab:ribbon:Home",
+   "proves": "one line of tools in Light too"
+  },
+  {
+   "file": "test_tests_tab.py",
+   "was": "test_write_has_five_tabs_and_the_tests_row",
+   "now": "test_write_has_five_pages_and_the_tests_menu",
+   "piece": "E.3",
+   "line": "tab:ribbon:Tests",
+   "proves": "the five pages are built, and Tests ▾ holds the tests"
+  },
+  {
+   "file": "test_tests_tab.py",
+   "was": "test_a_true_story_hides_the_character_tests_and_says_why",
+   "now": "test_a_true_story_hides_the_character_tests_and_says_why",
+   "piece": "E.3",
+   "line": "tab:ribbon:Tests",
+   "proves": "a true story has no character tests, and it says why"
+  },
+  {
+   "file": "test_tests_tab.py",
+   "was": "test_the_tab_fits_at_1024_by_600_and_at_150_percent",
+   "now": "test_the_tab_fits_at_1024_by_600_and_at_150_percent",
+   "piece": "E.3",
+   "line": "widget:tests:scene",
+   "proves": "the Tests row fits when the tab names come back"
+  },
+  {
+   "file": "test_character_interview.py",
+   "was": "test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat",
+   "now": "test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat",
+   "piece": "E.3",
+   "line": "widget:tests:interview",
+   "proves": "Tests ▾ ▸ Interview ▸ lists the characters and opens the chat; no 📌 entry in an interview"
+  },
+  {
+   "file": "test_character_interview.py",
+   "was": "test_a_true_story_has_no_interview",
+   "now": "test_a_true_story_has_no_interview",
+   "piece": "E.3",
+   "line": "widget:tests:interview",
+   "proves": "a true story has no Interview in Tests ▾"
+  },
+  {
+   "file": "test_whose_head.py",
+   "was": "test_six_buttons_fit_at_1024_by_600_and_at_150_percent_and_the_card_wraps",
+   "now": "test_six_buttons_fit_at_1024_by_600_and_at_150_percent_and_the_card_wraps",
+   "piece": "E.3",
+   "line": "widget:tests:voice",
+   "proves": "the six buttons fit when the tab names come back, and the card wraps"
+  },
+  {
+   "file": "test_hook_opening.py",
+   "was": "test_the_row_fits_with_reader_at_1024_by_600_and_at_150_percent",
+   "now": "test_the_row_fits_with_reader_at_1024_by_600_and_at_150_percent",
+   "piece": "E.3",
+   "line": "widget:tests:reader",
+   "proves": "the row fits with Reader when the tab names come back"
+  },
+  {
+   "file": "test_phase_g_sweep.py",
+   "was": "test_the_folded_character_menu_holds_the_interview_with_each_character",
+   "now": "test_the_folded_character_menu_holds_the_interview_with_each_character",
+   "piece": "E.3",
+   "line": "widget:tests:interview",
+   "proves": "the folded Character ▾ holds the interview with each character"
+  },
+  {
+   "file": "test_who_knows.py",
+   "was": "test_a_characters_page_runs_it_on_the_open_chapter",
+   "now": "test_a_characters_page_runs_it_on_the_open_chapter",
+   "piece": "E.3",
+   "line": "tab:ribbon:Tests",
+   "proves": "a character's page runs it on the open part: its card comes up, with no menu over it"
+  },
+  {
+   "file": "test_show_less.py",
+   "was": "test_the_write_screen_shows_11_buttons_not_24",
+   "now": "test_the_write_screen_shows_15_buttons_and_no_tabs",
+   "piece": "E.3",
+   "line": "tab:ribbon:Home",
+   "proves": "Write shows 15 buttons and no tabs"
+  },
+  {
+   "file": "test_show_less.py",
+   "was": "test_the_panel_applies_it_when_a_chapter_opens",
+   "now": "test_the_panel_applies_it_when_a_chapter_opens",
+   "piece": "E.4b",
+   "line": "tab:panel:companion.panel",
+   "proves": "at copyedit the style sheet opens once it has a line"
+  },
+  {
+   "file": "test_manuscript_tree.py",
+   "was": "test_the_old_row_is_gone_and_the_counts_fall",
+   "now": "test_the_old_row_is_gone_and_the_counts_fall",
+   "piece": "E.3",
+   "line": "tab:list:chapter",
+   "proves": "the list's older row is gone, and what Write shows is counted as it is drawn"
+  },
+  {
+   "file": "test_chat_side_panel.py",
+   "was": "test_write_has_four_tabs_and_chat_holds_every_control",
+   "now": "test_write_has_four_tabs_and_chat_holds_every_control",
+   "piece": "E.7",
+   "line": "tab:panel:chat_page",
+   "proves": "the panel's tabs by name; every control of the chat is in the Chat tab or its More ▾"
+  },
+  {
+   "file": "test_chat_side_panel.py",
+   "was": "test_no_widget_of_the_old_sidebar_is_left",
+   "now": "test_no_widget_of_the_old_sidebar_is_left",
+   "piece": "E.2",
+   "line": "widget:editor:toggle_planner_btn",
+   "proves": "nothing of the older sidebar is left; the window holds its four parts"
+  },
+  {
+   "file": "test_chat_side_panel.py",
+   "was": "test_the_four_names_are_whole_or_shortened",
+   "now": "test_the_four_names_are_whole_or_shortened",
+   "piece": "E.7",
+   "line": "tab:panel:chat_page",
+   "proves": "the four names are whole or shortened"
+  },
+  {
+   "file": "test_chat_side_panel.py",
+   "was": "test_the_recorded_counts",
+   "now": "test_the_recorded_counts",
+   "piece": "E.5",
+   "line": "widget:chat:clear_btn",
+   "proves": "three buttons in the chat, the rest entries of More ▾"
+  },
+  {
+   "file": "test_chat_sessions.py",
+   "was": "test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure",
+   "now": "test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure",
+   "piece": "E.5",
+   "line": "text:chat:usage_label",
+   "proves": "the chats' controls, and a token count that can be read in green"
+  },
+  {
+   "file": "test_companion.py",
+   "was": "test_finished_paragraph_gets_notes_and_beat_can_be_marked",
+   "now": "test_finished_paragraph_gets_notes_and_beat_can_be_marked",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "finished paragraphs get notes, with the Companion in Feedback"
+  },
+  {
+   "file": "test_companion.py",
+   "was": "test_side_panel_can_always_be_closed_and_reopened",
+   "now": "test_side_panel_can_always_be_closed_and_reopened",
+   "piece": "E.4",
+   "line": "widget:editor:close_panel_btn",
+   "proves": "the panel can always be closed and opened again"
+  },
+  {
+   "file": "test_companion.py",
+   "was": "test_sections_open_close_and_remember",
+   "now": "test_sections_open_close_and_remember",
+   "piece": "E.4b",
+   "line": "tab:panel:companion.panel",
+   "proves": "notes are shut until there is one, then open; a click is remembered"
+  },
+  {
+   "file": "test_companion_views.py",
+   "was": "test_notes_and_readers_eye_show_no_empty_box_and_no_greyed_buttons",
+   "now": "test_notes_and_readers_eye_show_no_empty_box_and_no_greyed_buttons",
+   "piece": "E.4b",
+   "line": "tab:panel:companion.panel",
+   "proves": "empty notes are shut, and opened show no empty box"
+  },
+  {
+   "file": "test_companion_views.py",
+   "was": "test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons",
+   "now": "test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons",
+   "piece": "E.4b",
+   "line": "tab:panel:companion.panel",
+   "proves": "the harness counts the Companion's views, sections and buttons"
+  },
+  {
+   "file": "test_companion_views.py",
+   "was": "test_cards_fit_a_narrow_panel_actions_under_their_row",
+   "now": "test_cards_fit_a_narrow_panel_actions_under_their_row",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "the cards fit as the panel is narrowed"
+  },
+  {
+   "file": "test_editor_toolbar.py",
+   "was": "test_checks_menu_controls_modes",
+   "now": "test_checks_menu_controls_modes",
+   "piece": "E.4",
+   "line": "widget:editor:checks_btn",
+   "proves": "the checks' ticks, and style issues open in the Companion"
+  },
+  {
+   "file": "test_feedback_shown_again.py",
+   "was": "test_qt_is_asked_once_for_each_card_and_width",
+   "now": "test_qt_is_asked_once_for_each_card_and_width",
+   "piece": "E.4",
+   "line": "tab:panel:feedback_widget",
+   "proves": "Feedback shown again builds nothing, with the Companion in it"
+  },
+  {
+   "file": "test_feedback_shown_again.py",
+   "was": "test_first_each_card_once_and_again_none",
+   "now": "test_first_each_card_once_and_again_none",
+   "piece": "E.4",
+   "line": "tab:panel:feedback_widget",
+   "proves": "Feedback shown again builds nothing, with the Companion in it"
+  },
+  {
+   "file": "test_feedback_shown_again.py",
+   "was": "test_a_note_dismissed_in_the_companion_goes",
+   "now": "test_a_note_dismissed_in_the_companion_goes",
+   "piece": "E.4",
+   "line": "tab:panel:feedback_widget",
+   "proves": "Feedback shown again builds nothing, with the Companion in it"
+  },
+  {
+   "file": "test_feedback_shown_again.py",
+   "was": "test_a_note_that_comes_while_the_tab_is_in_view_shows",
+   "now": "test_a_note_that_comes_while_the_tab_is_in_view_shows",
+   "piece": "E.4",
+   "line": "tab:panel:feedback_widget",
+   "proves": "Feedback shown again builds nothing, with the Companion in it"
+  },
+  {
+   "file": "test_kind_sweep.py",
+   "was": "test_every_main_screen_of_each_kind_fits_1024_by_600_with_no_novel_word_left",
+   "now": "test_every_main_screen_of_each_kind_fits_1024_by_600_with_no_novel_word_left",
+   "piece": "E.8",
+   "line": null,
+   "proves": "each kind's screens fit and say no Novel's word, the Preview among them"
+  },
+  {
+   "file": "test_measure_speed.py",
+   "was": "test_the_steps_run_to_the_end_and_give_every_counted_figure",
+   "now": "test_the_steps_run_to_the_end_and_give_every_counted_figure",
+   "piece": "E.4",
+   "line": null,
+   "proves": "the measured steps run, the Companion's in Feedback"
+  },
+  {
+   "file": "test_next_fixes.py",
+   "was": "test_the_style_switches_are_in_the_checks_menu_and_the_style_tab_follows",
+   "now": "test_the_style_switches_are_in_the_checks_menu_and_the_style_tab_follows",
+   "piece": "E.7",
+   "line": "tab:panel:companion.panel",
+   "proves": "the style switches are in Checks, and the panel's tabs are the four"
+  },
+  {
+   "file": "test_outline_in_planner.py",
+   "was": "test_the_sidebar_has_no_outline_tab_and_outline_panel_is_the_planners",
+   "now": "test_the_sidebar_has_no_outline_tab_and_outline_panel_is_the_planners",
+   "piece": "E.7",
+   "line": "tab:panel:planner_widget",
+   "proves": "the outline is the Planner's, and the panel's tabs are the four"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_plot_characters_world_and_revise_show_the_whole_panel",
+   "now": "test_plot_characters_world_and_revise_show_the_whole_panel",
+   "piece": "E.7",
+   "line": "text:panel away:name",
+   "proves": "the whole panel is beside every screen, its four tabs the same"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_change_switches_the_chapter_without_going_to_write",
+   "now": "test_change_switches_the_chapter_without_going_to_write",
+   "piece": "E.2",
+   "line": "widget:panel away:change",
+   "proves": "Change ▾ opens another part without leaving the screen"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_with_no_chapter_open_the_panel_says_how_and_the_companion_shows_whole_book",
+   "now": "test_with_no_chapter_open_the_panel_says_how_and_the_companion_shows_whole_book",
+   "piece": "E.4",
+   "line": "tab:panel away:companion_page",
+   "proves": "with no part open, the Companion is Feedback's Whole book"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_open_in_the_companion_from_feedback_stays_beside_the_screen",
+   "now": "test_open_in_the_companion_from_feedback_stays_beside_the_screen",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "Open in the Companion stays beside the screen"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_the_panel_beside_a_screen_fits",
+   "now": "test_the_panel_beside_a_screen_fits",
+   "piece": "E.2",
+   "line": "widget:editor:toggle_planner_btn",
+   "proves": "the panel fits beside a screen, opened first where the list had the room"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_moving_the_panel_stores_nothing",
+   "now": "test_moving_the_panel_stores_nothing",
+   "piece": "E.2",
+   "line": null,
+   "proves": "moving the panel stores nothing"
+  },
+  {
+   "file": "test_panel_every_screen.py",
+   "was": "test_the_harness_draws_the_panel_away_and_records_the_four_tabs",
+   "now": "test_the_harness_draws_the_panel_away_and_records_the_four_tabs",
+   "piece": "E.7",
+   "line": "tab:panel away:page",
+   "proves": "the harness draws the panel beside a screen and counts its four tabs"
+  },
+  {
+   "file": "test_readiness_fixes.py",
+   "was": "test_one_click_to_the_sentence_and_accept",
+   "now": "test_one_click_to_the_sentence_and_accept",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "one click from Revise to the sentence, with the Companion in front"
+  },
+  {
+   "file": "test_retire_trial_screens.py",
+   "was": "test_the_side_panel_has_no_style_tab",
+   "now": "test_the_side_panel_has_no_style_tab",
+   "piece": "E.11",
+   "line": "tab:panel:feedback_widget",
+   "proves": "the panel's tabs are the four, and none is Style"
+  },
+  {
+   "file": "test_retire_trial_screens.py",
+   "was": "test_each_old_tab_number_opens_the_tab_it_meant",
+   "now": "test_each_old_tab_number_opens_the_tab_it_meant",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "each older tab number lands on what it meant"
+  },
+  {
+   "file": "test_retire_trial_screens.py",
+   "was": "test_style_issues_panel_opens_every_style_issue_on_the_card_with_a_note_once",
+   "now": "test_style_issues_panel_opens_every_style_issue_on_the_card_with_a_note_once",
+   "piece": "E.4",
+   "line": "tab:panel:companion.panel",
+   "proves": "Style issues opens every one on the card in the Companion"
+  },
+  {
+   "file": "test_retire_trial_screens.py",
+   "was": "test_a_project_from_before_the_piece_opens_and_saves_unchanged",
+   "now": "test_a_project_from_before_the_piece_opens_and_saves_unchanged",
+   "piece": "E.4",
+   "line": null,
+   "proves": "a project from before opens and saves unchanged"
+  },
+  {
+   "file": "test_senses.py",
+   "was": "test_across_the_manuscript_is_worked_out_when_asked_and_kept_in_memory_only",
+   "now": "test_across_the_manuscript_is_worked_out_when_asked_and_kept_in_memory_only",
+   "piece": "E.11",
+   "line": "widget:tests:scene",
+   "proves": "a whole-manuscript count is kept in memory only; the one setting written is the panel's tab"
+  },
+  {
+   "file": "test_project_kind.py",
+   "was": "test_the_main_window_follows_the_kind_and_changing_it_back",
+   "now": "test_the_main_window_follows_the_kind_and_changing_it_back",
+   "piece": "E.11",
+   "line": "tab:list:new",
+   "proves": "the window and its list follow the kind and back"
+  },
+  {
+   "file": "test_project_add.py",
+   "was": "test_add_opens_the_first_and_undo_is_offered_until_the_save",
+   "now": "test_add_opens_the_first_and_undo_is_offered_until_the_save",
+   "piece": "E.11",
+   "line": "action:right-click > the project's card",
+   "proves": "adding a project is on the card in the list, and Undo until the save"
+  },
+  {
+   "file": "test_project_add.py",
+   "was": "test_an_unsaved_project_is_told_to_save_first",
+   "now": "test_an_unsaved_project_is_told_to_save_first",
+   "piece": "E.11",
+   "line": "action:right-click > the project's card",
+   "proves": "the entry on the card is off until the project is saved"
+  },
+  {
+   "file": "test_chapter_opens.py",
+   "was": "test_a_scroll_moves_the_check_to_what_is_in_view",
+   "now": "test_a_scroll_moves_the_check_to_what_is_in_view",
+   "piece": "E.11",
+   "line": null,
+   "proves": "what is in view is checked first, and the first whole line does not move"
+  },
+  {
+   "file": "test_chapter_opens.py",
+   "was": "test_a_line_more_above_the_view_does_not_move_the_page",
+   "now": "test_a_line_more_above_the_view_does_not_move_the_page",
+   "piece": "E.11",
+   "line": null,
+   "proves": "what is in view is checked first, and the first whole line does not move"
+  },
+  {
+   "file": "test_timeline_links.py",
+   "was": "test_unsaved_project_greys_the_buttons",
+   "now": "test_unsaved_project_greys_the_buttons",
+   "piece": "E.11",
+   "line": null,
+   "proves": "as before; it waits for the project's summary to be made"
+  },
+  {
+   "file": "test_bring_in_ui.py",
+   "was": "test_in_the_window_the_status_bar_says_it_with_undo_until_the_writers_save",
+   "now": "test_in_the_window_the_status_bar_says_it_with_undo_until_the_writers_save",
+   "piece": "E.11",
+   "line": null,
+   "proves": "as before; it waits for the project's summary to be made"
+  },
+  {
+   "file": "test_phase_b_sweep.py",
+   "was": "test_a_project_from_before_opens_looks_and_saves_unchanged",
+   "now": "test_a_project_from_before_opens_looks_and_saves_unchanged",
+   "piece": "E.11",
+   "line": null,
+   "proves": "as before; it waits for the project's summary to be made"
+  },
+  {
+   "file": "test_phase_b_sweep.py",
+   "was": "test_save_and_load_a_storyboard_in_a_studio_of_its_own",
+   "now": "test_save_and_load_a_storyboard_in_a_studio_of_its_own",
+   "piece": "E.11",
+   "line": null,
+   "proves": "as before; it waits for the project's summary to be made"
+  },
+  {
+   "file": "test_phase_b_sweep.py",
+   "was": "test_a_board_from_another_studio_loads_as_copies",
+   "now": "test_a_board_from_another_studio_loads_as_copies",
+   "piece": "E.11",
+   "line": null,
+   "proves": "as before; it waits for the project's summary to be made"
+  },
+  {
+   "file": "test_manuscript_tree.py",
+   "was": "test_the_tree_shows_every_manuscript_and_chapter",
+   "now": "test_the_tree_shows_every_manuscript_and_chapter",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the project is the only root, and every manuscript, its parts and the add row are under it in the order they were"
+  },
+  {
+   "file": "test_manuscript_tree.py",
+   "was": "test_with_no_novellas_main_shows_its_chapters_underneath",
+   "now": "test_with_no_novellas_main_shows_its_chapters_underneath",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the same for a project with one manuscript, under the project's row"
+  },
+  {
+   "file": "test_fit_sweep_u3a.py",
+   "was": "test_the_manuscript_tree_elides_long_names_and_shows_the_undo_line",
+   "now": "test_the_manuscript_tree_elides_long_names_and_shows_the_undo_line",
+   "piece": "E.13",
+   "line": null,
+   "proves": "a subproject's long name elides, one level down"
+  },
+  {
+   "file": "test_manuscript_kinds.py",
+   "was": "test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them",
+   "now": "test_the_tree_shows_each_manuscripts_words_and_switching_keeps_them",
+   "piece": "E.13",
+   "line": null,
+   "proves": "each subproject's row, under the project, has its own kind's words"
+  },
+  {
+   "file": "test_project_kind.py",
+   "was": "test_each_kind_shows_its_words_on_write_the_tree_the_menus_and_an_export",
+   "now": "test_each_kind_shows_its_words_on_write_the_tree_the_menus_and_an_export",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the subproject's row, under the project, has the kind's words"
+  },
+  {
+   "file": "test_project_kind.py",
+   "was": "test_a_renamed_word_shows_everywhere_and_survives_save_and_reopen",
+   "now": "test_a_renamed_word_shows_everywhere_and_survives_save_and_reopen",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the subproject's row, under the project, has the kind's words"
+  },
+  {
+   "file": "test_project_title.py",
+   "was": "test_a_chip_on_each_row_of_the_hybrid_sample_only",
+   "now": "test_a_chip_on_each_row_of_the_hybrid_sample_and_on_each_novella",
+   "piece": "E.13",
+   "line": null,
+   "proves": "chips as before where the kinds are mixed, and Novella on every novella"
+  },
+  {
+   "file": "test_project_title.py",
+   "was": "test_the_open_subproject_s_row_is_marked",
+   "now": "test_the_open_subproject_s_row_is_marked",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the open subproject's row is marked, one level down"
+  },
+  {
+   "file": "test_project_title.py",
+   "was": "test_a_row_paints_its_chip_and_drops_it_when_narrow",
+   "now": "test_a_row_paints_its_chip_and_drops_it_when_narrow",
+   "piece": "E.13",
+   "line": null,
+   "proves": "a subproject's row draws its chip, one level down"
+  },
+  {
+   "file": "test_runtime_targets.py",
+   "was": "test_the_write_screen_shows_minutes_where_the_word_count_is",
+   "now": "test_the_write_screen_shows_minutes_where_the_word_count_is",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the subproject's row, under the project, has the minutes"
+  },
+  {
+   "file": "test_speakers_and_cues.py",
+   "was": "test_the_counts_leave_cues_and_labels_out",
+   "now": "test_the_counts_leave_cues_and_labels_out",
+   "piece": "E.13",
+   "line": null,
+   "proves": "the subproject's row, under the project, counts the spoken words"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_a_heading_is_drawn_over_its_members_in_the_projects_order",
+   "now": "test_a_heading_is_drawn_over_its_members_in_the_projects_order",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_the_first_subproject_in_a_group",
+   "now": "test_the_first_subproject_in_a_group",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_an_empty_group_is_drawn_at_the_end",
+   "now": "test_an_empty_group_is_drawn_at_the_end",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_a_member_that_is_gone_is_not_drawn",
+   "now": "test_a_member_that_is_gone_is_not_drawn",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_a_folded_heading_hides_its_members_and_is_remembered",
+   "now": "test_a_folded_heading_hides_its_members_and_is_remembered",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_new_group_from_the_title_card",
+   "now": "test_new_group_from_the_title_card",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_rename_in_place_and_remove_asked_first_with_undo",
+   "now": "test_rename_in_place_and_remove_asked_first_with_undo",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_a_row_dropped_on_a_heading_joins_it",
+   "now": "test_a_row_dropped_on_a_heading_joins_it",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_groups.py",
+   "was": "test_dropping_a_subproject_leaves_its_group_entry",
+   "now": "test_dropping_a_subproject_leaves_its_group_entry",
+   "piece": "E.13",
+   "line": null,
+   "proves": "groups work as before, one level down, under the project's row"
+  },
+  {
+   "file": "test_subproject_words.py",
+   "was": "test_the_sidebar_says_subproject",
+   "now": "test_the_sidebar_says_subproject",
+   "piece": "E.13",
+   "line": null,
+   "proves": "every row of the list, the project's too, says subproject"
+  },
+  {
+   "file": "test_subproject_words.py",
+   "was": "test_the_kind_filter_leaves_the_texts_after_a_switch",
+   "now": "test_the_kind_filter_leaves_the_texts_after_a_switch",
+   "piece": "E.13",
+   "line": null,
+   "proves": "every row of the list, the project's too, says subproject"
+  },
+  {
+   "file": "test_manuscript_kinds.py",
+   "was": "test_kind_menu_sets_the_kind_and_undo_puts_it_back",
+   "now": "test_kind_menu_sets_the_kind_and_undo_puts_it_back",
+   "piece": "E.13",
+   "line": "action:right-click > another subproject's row",
+   "proves": "the same, and that Kind ▸ says Novella for a novella"
+  }
+ ]
+}

@@ -139,8 +139,11 @@ def reader_pull(ctx: CheckContext) -> CheckOutput:
 
 # ── Across the book ────────────────────────────────────────────────────
 
-THREADS_SYSTEM = ("You are a developmental editor checking a novel's outline for threads "
-                  "left hanging. You answer only from the outline you are given.")
+from src.ai.prompt_standard import register as _register   # S.17: in the bank, where written
+
+THREADS_SYSTEM = _register("reading.threads", (
+    "You are a developmental editor checking a novel's outline for threads "
+    "left hanging. You answer only from the outline you are given."))
 
 
 # One unpaid setup per line, in the ways models write a numbered list:
@@ -200,7 +203,10 @@ def loose_threads(ctx: CheckContext) -> CheckOutput:
             raise RuntimeError(f"the model's answer couldn't be read: “{snippet}”")
         read = ""
     else:
-        hits, read = threads_fit.ask(ctx.llm, current, setups, THREADS_SYSTEM, parse_threads)
+        from src.ai import reading_kind as rk    # S.17: the bank, the kind's words, the rules
+        system = rk.system("reading.threads", THREADS_SYSTEM, ctx.llm, ctx.project, rk.LINES,
+                           lambda t: rk.words(ctx.project, t))
+        hits, read = threads_fit.ask(ctx.llm, current, setups, system, parse_threads)
     items, seen = [], set()
     for number, why in hits:
         n = int(number)

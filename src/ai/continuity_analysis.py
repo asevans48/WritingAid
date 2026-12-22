@@ -91,19 +91,34 @@ class ContinuityAnalyzer:
     LOCAL_MAX_ENTITIES = 6
     PASSAGE_WORDS = 160
 
-    _SYSTEM = ("You are a series continuity editor. Several books share one fictional "
-               "world. Compare how the same character or element is presented in each "
-               "book against its record and each other. Be specific and brief; quote the "
-               "passages. Follow the answer format exactly.")
+    from src.ai.prompt_standard import register as _register   # S.17: in the bank
+    _SYSTEM = _register("reading.continuity", (
+        "You are a series continuity editor. Several books share one fictional "
+        "world. Compare how the same character or element is presented in each "
+        "book against its record and each other. Be specific and brief; quote the "
+        "passages. Follow the answer format exactly."))
+    del _register
 
     def _system(self) -> str:
-        """The system prompt in the kind's words (X.13; a Novel's unchanged)."""
+        """The system prompt in the kind's words (X.13; a Novel's unchanged);
+        S.17: from the bank, the house rules once ("lines": the app reads the
+        tagged lines), while ``rules_readings`` is on."""
+        from src.ai import reading_kind as rk
         from src.ai.chat_short import say
-        return say(self.project, self._SYSTEM, book="manuscript")
+        return rk.system("reading.continuity", self._SYSTEM, self.llm, self.project, rk.LINES,
+                         lambda t: say(self.project, t, book="manuscript"))
 
     def _say(self, text: str) -> str:
         from src.ai.chat_short import say
         return say(self.project, text, book="manuscript")
+
+    def _format(self, text: str, keep: Tuple[str, ...] = ()) -> str:
+        """A format the app wrote: X.13's words; S.17 (``kind_readings``):
+        the words inside its <…> too, the names in ``keep`` as they are."""
+        from src.ai import reading_kind as rk
+        if rk.kinds(self.project):
+            return rk.slots(self.project, text, book="manuscript", keep=keep)
+        return self._say(text)
 
     def __init__(self, project: Any, llm: Any = None,
                  progress_cb: Optional[Callable[[str], None]] = None):
@@ -251,6 +266,10 @@ class ContinuityAnalyzer:
                               "system": self._system(), "prompt": prompt, "output": out})
         return out
 
+    def _chapters_head(self) -> str:
+        from src.ai import reading_kind as rk       # S.17: the kind's words (``kind_readings``)
+        return rk.words(self.project, "Chapters:", book="manuscript")
+
     def _narrate(self, section) -> None:
         from src.ai.chapter_analysis_agent import _clean_items, _keep_named
         books = self._books
@@ -271,14 +290,14 @@ class ContinuityAnalyzer:
             prompt = (
                 f"RECORD (the author's canon):\n{record_text}\n\n"
                 + self._say(f"HOW {name.upper()} APPEARS IN EACH BOOK (books in story order):\n\n")
-                + "\n\n".join(parts) + self._say(
+                + "\n\n".join(parts) + self._format(
                 "\n\nDoes the presentation stay consistent from book to book (facts, "
                 "status, relationships, abilities, appearance, allegiance)? Reply with ONLY "
                 "lines in this format:\n"
                 f"[CONSISTENT] {name} — <what stays consistent, with a short quote>\n"
                 f"[CONFLICT] {name} — <book A> vs <book B>: <the contradiction, quoting both>\n"
                 f"[EVOLVES] {name} — <a change between books that the text explains>\n"
-                "Write [CONFLICT] none if there is no contradiction.\n\n") +
+                "Write [CONFLICT] none if there is no contradiction.\n\n", (name,)) +
                 self._say(
                 "FORMAT EXAMPLE (made-up, not from these books):\n"
                 "[CONSISTENT] Pell Quorry — still fears heights in both books (\"he kept "
@@ -309,11 +328,11 @@ class ContinuityAnalyzer:
             words = b["text"].split()
             digests.append(
                 f"[BOOK: {b['label']}]" + (f"\nAbout: {desc[:300]}" if desc else "")
-                + "\nChapters:\n" + "\n".join(plan[:30])
+                + "\n" + self._chapters_head() + "\n" + "\n".join(plan[:30])
                 + f"\nOpening: {' '.join(words[:120])}\nEnding: {' '.join(words[-150:])}")
         prompt = (
             self._say("These books are set in the same world, in story order:\n\n")
-            + "\n\n".join(digests) + self._say(
+            + "\n\n".join(digests) + self._format(
             "\n\nCheck continuity ACROSS the books. Reply with ONLY lines in this format:\n"
             "[TIMELINE] <an order / timing problem between books>\n"
             "[THREAD] <a thread opened in one book and dropped or unresolved later>\n"

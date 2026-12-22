@@ -27,7 +27,9 @@ from src.ai import model_tier
 WRITING = ("chat", "writer", "rephrase", "long_form", "passage", "mend")
 #: X.12 (P3): tasks whose reply is prose only: told "do not invent story
 #: facts" alone, never "if the project does not say, say so".
-PROSE_ONLY = ("long_form", "revise", "rephrase", "mend")
+PROSE_ONLY = ("long_form", "revise", "rephrase", "mend", "lines")
+#: S.10: "lines" is a task whose whole reply the app reads line by line: it
+#: is told not to invent, never to "say so" outside the lines asked for.
 #: X.12 (P3): "do not invent story facts" for a prose-only task.
 PROSE_NO_INVENTING = ("Do not invent story facts.",
                       "Do not invent story facts: names, events, relationships or details the "
@@ -227,7 +229,8 @@ def lines(task: str, tier: str, project: Any = None, skip: Tuple[str, ...] = ())
             continue
         text = r.short if small else r.full
         if text:
-            out.append(text)
+            from src.ai import prompt_standard as ps          # S.10: in the kind's words
+            out.append(ps.words(project, text))
     return out
 
 

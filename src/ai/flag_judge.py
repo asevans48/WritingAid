@@ -19,8 +19,11 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 import threading
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from src.ai import prompt_standard
 
 BATCH = 16
 CATEGORIES = ("style", "grammar", "spelling")
@@ -29,6 +32,7 @@ LIMITS = {"style": 24, "grammar": 16, "spelling": 16}
 SYSTEM = ("You are an experienced fiction editor reviewing an automatic checker's flags. "
           "You keep real problems and drop false alarms — dialogue, dialect, deliberate "
           "style, names and invented words are not errors.")
+prompt_standard.register("judge.flags", SYSTEM)              # S.13
 
 _QUESTIONS = {
     "style": ("Each item is a STYLE flag from an automatic checker (passive voice, adverb, "
@@ -68,8 +72,13 @@ def key(category: str, text: str, sentence: str = "", kind: str = "") -> str:
 
 
 def verdict(category: str, text: str, sentence: str = "", kind: str = "") -> Optional[Tuple[bool, str]]:
+    k = key(category, text, sentence, kind)
     with _LOCK:
-        return _CACHE.get(key(category, text, sentence, kind))
+        found = _CACHE.get(k)
+    watching = sys.modules.get("src.utils.kept_marks")
+    if watching is not None:
+        watching.looked_up(k, found)             # SP.14: a kept mark is checked against it
+    return found
 
 
 def dropped(category: str, text: str, sentence: str = "", kind: str = "") -> bool:
@@ -122,8 +131,8 @@ def judge(llm: Any, category: str, items: List[Dict[str, Any]], context: str = "
     for start in range(0, len(todo), BATCH):
         batch = todo[start:start + BATCH]
         try:
-            from src.ai.chat_short import say as _kind      # X.13: the kind's words
-            reply = llm.generate_text(build_prompt(category, batch, context), _kind(None, SYSTEM),
+            system = prompt_standard.system("judge.flags", llm, "lines", "rules_judges")   # S.13
+            reply = llm.generate_text(build_prompt(category, batch, context), system,
                                       max_tokens=40 + 26 * len(batch), temperature=0.2)
         except Exception as e:
             print(f"[flags] {category} review failed: {e}")

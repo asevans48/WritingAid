@@ -408,6 +408,10 @@ set of ticks is made:
 - No tab is added: `top_level_tabs` stays 9. Visuals stays on the
   project's line: generated pictures are the project's.
 
+*19 Dec (phase E, E.2b): no tab is drawn. Studio's place is its row's: the
+rows under the open subproject are read from the tabs in their order, so in
+a Video series Studio is the first of them and in every other kind the last.*
+
 ## What follows the subproject now
 
 [subprojects.md](subprojects.md)'s table, with one line moved:

@@ -387,7 +387,8 @@ def test_the_sidebar_menus(app, main_window, tmp_path):
         return m.actions()[0]
     from PyQt6.QtCore import QPoint
     assert beside_window.other_part_menu(tree, fall, "f2", QPoint(0, 0), choose=choose)
-    assert seen == [["Show beside", "Open it and show every entry…"]]
+    assert seen[0][:2] == ["Show beside", "Open it and show every entry…"]
+    assert len(seen[0]) == 3 and seen[0][2].startswith("Prose Profile of this ")   # PC.3
     assert bw.what == "f2" and p.active_subproject_id is None
     # A part of the open subproject: Show beside heads its own menu.
     assert not beside_window.other_part_menu(tree, None, "c1", QPoint(0, 0), choose=choose)

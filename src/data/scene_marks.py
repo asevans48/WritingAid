@@ -155,7 +155,7 @@ def _all(project: Any) -> Dict[str, Any]:
         hit = _cache.get(str(path))
         if hit is not None and hit[0] == stamp:
             return hit[1]
-        store = rs.load(project).get(KEY, {})
+        store = rs.part(project, KEY)
         store = store if isinstance(store, dict) else {}
         _cache[str(path)] = (stamp, store)
         return store
@@ -457,15 +457,16 @@ def insert_breaks(text: str, at: Sequence[int]) -> str:
     return "".join(out)
 
 
-def with_breaks(project: Any, chapters: Sequence[Any]) -> List[Any]:
+def with_breaks(project: Any, chapters: Sequence[Any], scope: Any = ANY) -> List[Any]:
     """Copies of ``chapters`` with a "#" at each marked scene, for an export
     only; a chapter without markers is passed as it is. The chapters
-    themselves are never changed."""
+    themselves are never changed. ``scope``: their manuscript, when the caller
+    knows it (E.6: the chapter may be a copy)."""
     out = []
     for ch in chapters:
         text = getattr(ch, "content", "") or ""
         at = offsets(project, getattr(ch, "id", ""), text,
-                     scope_of(project, getattr(ch, "id", ""), ch))
+                     scope_of(project, getattr(ch, "id", ""), ch) if scope is ANY else scope)
         if not at:
             out.append(ch)
             continue

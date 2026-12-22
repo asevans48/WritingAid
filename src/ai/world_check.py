@@ -210,24 +210,43 @@ def model_items(project: Any, chapters: List[Any], limit: int = 12) -> List[Dict
     entities = _world_entities(project)
     wv = world_name_variants(entities)
     seen_w = find_mentions(text, wv)
+    from src.ai import world_check_as_of as wca             # S.20: as of the part (PC.13 (a))
+    asof = wca.lines(project, chapters)
     for e in entities:
         if e.name not in seen_w:
             continue
-        items.append({"kind": e.category, "name": e.name,
-                      "element_type": e.category.lower().replace(" ", "_"),
-                      "record": f"{e.label}\n{e.summary}",
-                      "passages": passages_mentioning(text, wv.get(e.name) or [e.name], 420),
-                      "count": seen_w[e.name]["count"]})
+        item = {"kind": e.category, "name": e.name,
+                "element_type": e.category.lower().replace(" ", "_"),
+                "record": f"{e.label}\n{e.summary}",
+                "passages": passages_mentioning(text, wv.get(e.name) or [e.name], 420),
+                "count": seen_w[e.name]["count"]}
+        if asof:
+            wca.give(project, item, e, asof)
+        items.append(item)
     items.sort(key=lambda i: -i["count"])
     return items[:limit]
 
 
 SYSTEM = ("You check a novel's text against the writer's own records of its characters and "
           "world. Say only what the records and the passages show. Be brief.")
+CHECK_JOB = "world.check"
+from src.ai import prompt_standard as _ps                     # noqa: E402  (S.20)
+_ps.register(CHECK_JOB, SYSTEM)
+
+
+def system_for(llm: Any = None, project: Any = None) -> str:
+    """The system prompt each verdict is asked with: :data:`SYSTEM` in the
+    kind's words (X.13), as before while S.20's switches are off; else from
+    the bank, with the house rules ("lines": the app reads the JSON) once."""
+    from src.ai import world_kind
+    from src.ai.chat_short import say as _kind      # X.13: the kind's words
+    return world_kind.system(CHECK_JOB, SYSTEM, llm, project, world_kind.LINES,
+                             say=lambda text: _kind(project, text))
 
 
 def prompt(item: Dict[str, Any]) -> str:
-    return (f"RECORD ({item['kind']}: {item['name']}):\n{item['record']}\n\n"
+    record = item.get("sent_record") or item["record"]     # S.20: as of the part, when told
+    return (f"RECORD ({item['kind']}: {item['name']}):\n{record}\n\n"
             f"PASSAGES THAT NAME IT:\n{item['passages']}\n\n"
             "Does the text agree with the record? Reply in JSON only:\n"
             '{"verdict": "consistent" | "conflict" | "explained", '
@@ -291,12 +310,12 @@ def readable(reply: str) -> bool:
         "consistent", "conflict", "explained")
 
 
-def ask(llm: Any, item: Dict[str, Any], model_name: str = "") -> Tuple[Optional[Finding], bool]:
+def ask(llm: Any, item: Dict[str, Any], model_name: str = "",
+        project: Any = None) -> Tuple[Optional[Finding], bool]:
     """(the conflict, or None; whether the reply could be read) for one
     item. A failed request raises, as the model client's error text."""
-    from src.ai.chat_short import say as _kind      # X.13: the kind's words
-    reply = llm.generate_text(prompt(item), _kind(None, SYSTEM), max_tokens=reply_tokens(llm),
-                              temperature=0.2) or ""
+    reply = llm.generate_text(prompt(item), system_for(llm, project),
+                              max_tokens=reply_tokens(llm), temperature=0.2) or ""
     if reply.startswith("Error generating text:"):
         raise RuntimeError(reply[len("Error generating text:"):].strip())
     return read_reply(item, reply, model_name), readable(reply)

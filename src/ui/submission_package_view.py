@@ -248,8 +248,9 @@ class PackageView(QWidget):
         from src.ui import corrections_ui      # G.10: a published article's Corrections
         from src.ui import title_variants_ui   # G.11: an article's Headline first
         from src.ui import series_recap_ui     # G.16: Previously, for a later book
-        return series_recap_ui.docs(self, title_variants_ui.docs(
-            self, corrections_ui.docs(self, mp.docs(self.project) or sp.DOCS)))
+        from src.ui import article_drafts_ui   # Z.8: a part's Pitch
+        return series_recap_ui.docs(self, title_variants_ui.docs(self, article_drafts_ui.docs(
+            self, corrections_ui.docs(self, mp.docs(self.project) or sp.DOCS))))
 
     def _sync_kind(self, keep_part: bool = True) -> bool:
         """Show the package of the project's kind: a Video series' or a
@@ -329,6 +330,8 @@ class PackageView(QWidget):
         from src.ui import corrections_ui, series_recap_ui
         corrections_ui.sync_picker(self)        # G.10
         series_recap_ui.sync_picker(self)       # G.16
+        from src.ui import article_drafts_ui
+        article_drafts_ui.sync_picker(self)     # Z.8
         if kind not in self.docs():
             kind = self.docs()[0]
         self.kind = kind
@@ -622,6 +625,9 @@ class PackageView(QWidget):
         self.flush()
         from src.ui import corrections_ui
         if corrections_ui.add(self):            # G.10: one more correction at the end
+            return
+        from src.ui import paper_package_ui
+        if not paper_package_ui.may_replace(self):  # Z.14: a typed abstract, asked first
             return
         if use_model is None:
             use_model = ai_available()

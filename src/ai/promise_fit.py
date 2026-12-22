@@ -63,6 +63,10 @@ def check(checker: Any, llm: Any, prompt: str, chapter_title: str, chapter_text:
     (``checker._parse_check_result``); the summary says when not all of the
     chapter was read or the answer was cut."""
     system = checker.PROMISE_CHECK_SYSTEM
+    from src.ai import analysis_words                        # S.11: the standard
+    if system == analysis_words.SYSTEMS["promises"]:
+        system = analysis_words.system("promises", llm)
+    prompt = analysis_words.prompt(None, prompt, chapter_text)
     if OLD_WAY:
         response = llm.generate_text(prompt, system, max_tokens=WANT, temperature=0.3)
         return checker._parse_check_result(response, chapter_title)

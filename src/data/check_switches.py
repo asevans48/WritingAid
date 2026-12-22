@@ -112,13 +112,13 @@ def default_kinds(project: Any, kind: Optional[str] = None) -> Set[str]:
 def _stored(project: Any) -> Dict[str, Any]:
     if project is None:
         return {}
-    entry = companion_state.load(project).get(KEY)
+    entry = companion_state.view(project).get(KEY)        # read only: not changed below
     if isinstance(entry, dict) and entry:
         return entry
     # Ticked before the first save: kept under the unsaved project's file.
     if getattr(project, "project_path", "") and is_new_project(project):
         unsaved = SimpleNamespace(name=getattr(project, "name", ""), project_path="")
-        entry = companion_state.load(unsaved).get(KEY)
+        entry = companion_state.view(unsaved).get(KEY)
         created = _created(project)
         if (isinstance(entry, dict) and created is not None
                 and entry.get("project_created") == created.isoformat(timespec="seconds")):

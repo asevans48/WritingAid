@@ -572,7 +572,6 @@ def test_changing_the_point_starts_a_new_interview(app, tmp_path, monkeypatch):
 
 def test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat(app, tmp_path):
     from PyQt6.QtWidgets import QMainWindow, QSplitter
-    from src.ui import write_ribbon
     from src.ui.chat_widget import ChatWidget
     from src.ui.manuscript_editor import ChapterEditor
     p = _project(tmp_path)
@@ -587,10 +586,12 @@ def test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat(ap
     win.resize(1440, 900)
     win.show()
     try:
-        write_ribbon.show_tab(ed, "Tests", remember=False)
+        line = ed.write_ribbon.line               # E.3: a menu, read from the page
+        line.fill("Tests")
+        shown = [a.text() for a in line.menus["Tests"].actions()]
         app.processEvents()
         row = ed.tests_row
-        assert row.interview.isEnabled() and row.interview.isVisible()
+        assert row.interview.isEnabled() and "🎤 Interview" in shown
         assert row.interview.toolTip().startswith("Interview:")
         row._fill_interview_menu()
         names = [a.text() for a in row.interview_menu.actions()]
@@ -601,24 +602,28 @@ def test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat(ap
         assert chat.get_current_mode() == "interview"
         assert chat._interview_panel.who.text() == "🎤 Jonah ▾"
         assert chat.mode_combo.currentText() == "Interview"
-        assert not chat.remember_btn.isVisible()                      # nothing to story memory
-        chat.set_mode("general")
-        assert chat.remember_btn.isVisible() and not chat._interview_panel.widget.isVisible()
+        chat.more_btn.menu().aboutToShow.emit()                       # E.5: its entry, in More ▾
+        assert "📌 Remember" not in [a.text() for a in chat.more_btn.menu().actions()]
+        chat.set_mode("general")                                      # nothing went to story memory
+        chat.more_btn.menu().aboutToShow.emit()
+        assert "📌 Remember" in [a.text() for a in chat.more_btn.menu().actions()] and not chat._interview_panel.widget.isVisible()
     finally:
         win.close()
 
 
 def test_a_true_story_has_no_interview(app, tmp_path):
-    from src.ui import interview_chat, write_ribbon
+    from src.ui import interview_chat
     from src.ui.characters_widget import CharacterWidget
     from src.ui.manuscript_editor import ChapterEditor
     p = _project(tmp_path, kind="journalism")
     ed = ChapterEditor(p.manuscript.chapters[1], project=p)
     ed.show()
     try:
-        write_ribbon.show_tab(ed, "Tests", remember=False)
-        ed.tests_row.sync()
-        assert ed.tests_row.interview.isHidden() and ed.tests_row.hidden_why.isVisible()
+        line = ed.write_ribbon.line               # E.3: a menu, read from the page
+        line.fill("Tests")
+        shown = [a.text() for a in line.menus["Tests"].actions()]
+        assert ed.tests_row.interview.isHidden() and "🎤 Interview" not in shown
+        assert ed.tests_row.hidden_why.text() in shown
     finally:
         ed.close()
     page = CharacterWidget(p.characters[0], project=p)

@@ -63,7 +63,7 @@ class Ledger:
         self.entries: Dict[str, Dict[str, Any]] = {}
         try:
             from src.data import readiness_state as rs
-            stored = rs.load(project).get(KEY, {})
+            stored = rs.part(project, KEY)
             entries = stored.get(rs.scope_key(scope), {}) if isinstance(stored, dict) else {}
             self.entries = {k: v for k, v in entries.items() if isinstance(v, dict)}
         except Exception:

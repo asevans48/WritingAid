@@ -233,6 +233,22 @@ def tokens_of(turns: List[Dict[str, Any]]) -> int:
 
 # ── Compacting ──────────────────────────────────────────────────────────
 
+#: The summariser's instructions (S.20: moved here word for word from
+#: ``chat_sessions_ui._summariser`` and registered in the prompt bank).
+SUMMARY_SYSTEM = "You summarise conversations. Be concise and specific. Use names and details."
+SUMMARY_JOB = "chat.compact"
+from src.ai import prompt_standard as _ps                     # noqa: E402
+_ps.register(SUMMARY_JOB, SUMMARY_SYSTEM)
+
+
+def summary_system(llm: Any = None) -> str:
+    """The summariser's system prompt: as before while S.20's switches are
+    off; else from the bank with the house rules ("lines": the summary is kept
+    as the chat's own message) once."""
+    from src.ai import world_kind
+    return world_kind.system(SUMMARY_JOB, SUMMARY_SYSTEM, llm, None, world_kind.LINES)
+
+
 def _summary_prompt(turns: List[Dict[str, Any]]) -> str:
     lines = []
     for t in turns:

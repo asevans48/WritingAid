@@ -44,6 +44,7 @@ from PyQt6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QLabe
 from src.data import reader_import as ri
 from src.data import reader_notes as rn
 from src.models import project_kind as pk
+from src.ui.kept_words import KeptWords         # SP.9: a card's height worked out once
 
 TITLE = "Import readers' comments"
 ENTRY = "Import Readers' Comments…"
@@ -331,7 +332,7 @@ def start_from_window(mw: Any) -> Optional[int]:
         ce = getattr(me, "current_chapter_editor", None) if me is not None else None
         added = start(mw, project, None if ce is not None else _scope_of(project), ce)
         if added and ce is not None and getattr(ce, "feedback_widget", None) is not None:
-            ce._show_right_panel(ce.feedback_widget)
+            ce._show_right_panel(getattr(ce, "readers_view", None) or ce.feedback_widget)   # E.4
         return added
     except Exception as e:                       # never escape a slot (rule 7)
         print(f"[readers] {e}")
@@ -471,6 +472,28 @@ def queue_dismiss(queue: Any, entry: Any) -> bool:
 
 # ── Readers, in the Feedback tab ───────────────────────────────────────
 
+def _stamp(here: List[Dict[str, Any]], whole: List[Dict[str, Any]], say: Any) -> Any:
+    """What the notes' cards are drawn from, by value (SP.9, as
+    ``feedback_stamp`` is for the headings above): they are kept while this is
+    the same. None: draw them whatever they were. A note's id and where its
+    words were are not shown; a click reads them from ``ReadersView.shown``."""
+    from PyQt6.QtWidgets import QApplication
+    from src.ui import theme
+    from src.ui.feedback_sources import when_words
+    try:
+        lists = tuple((len(notes), tuple(
+            (*(str(n.get(k) or "") for k in ("reader", "kind", "place", "page", "state", "text",
+                                             "quote", "before", "after")),
+             when_words(str(n.get("when") or ""))) for n in notes[:MAX_SHOWN]))
+            for notes in (here, whole))
+        words = tuple(say(w) for w in ("Nothing from readers on this chapter.",
+                                       "For the whole manuscript (not placed)"))
+        return lists, words, theme.active_name(), QApplication.font().toString()
+    except Exception as e:                       # not sure: draw them
+        print(f"[readers] stamp: {e}")
+        return None
+
+
 class ReadersView(QWidget):
     """Under the Feedback tab's other headings: what readers said about the
     open chapter and the whole manuscript, and the import link."""
@@ -482,6 +505,7 @@ class ReadersView(QWidget):
         from PyQt6.QtWidgets import QSizePolicy        # never squeezed: the tab scrolls instead
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         self.shown: List[Dict[str, Any]] = []
+        self._drawn: Any = None                  # what the cards were built from (SP.9)
         self.reader = EVERYONE
         self._undo: List[str] = []
         lay = QVBoxLayout(self)
@@ -600,33 +624,33 @@ class ReadersView(QWidget):
                 links.append(f"<a href='dismiss-reader'>Dismiss {_esc(name)}'s notes…</a>")
         self.actions.setText(" · ".join(links))
         self.actions.setVisible(bool(links))
-        same = (cid, [(n.get("id"), n.get("state"), n.get("offset")) for n in shown_here],
-                [n.get("id") for n in shown_whole])
-        if same == getattr(self, "_drawn", None) and self._items:
+        self.shown = shown_here[:MAX_SHOWN] + shown_whole[:MAX_SHOWN]     # what a click reads
+        same = _stamp(shown_here, shown_whole, lambda words: _say(project, scope, words))
+        if same is not None and same == self._drawn:
             return                                # as drawn: the labels keep their places
-        self._drawn = same
+        self._drawn = None                        # until every card is there
         for w in self._items:
             self.items_layout.removeWidget(w)
             w.deleteLater()
         self._items = []
-        self.shown = []
         from src.ui.feedback_sources import _note
         if not shown_here:
             self._put(_note(_esc(_say(project, scope, "Nothing from readers on this chapter."))))
-        self._add(shown_here, text)
+        self._add(shown_here, text, 0)
         if shown_whole:
-            head = QLabel(_say(project, scope, "For the whole manuscript (not placed)")
-                          + f" ({len(shown_whole)})")
+            head = KeptWords(_say(project, scope, "For the whole manuscript (not placed)")
+                             + f" ({len(shown_whole)})")
             head.setStyleSheet("font-weight: 600; font-size: 11px; padding-top: 4px;")
-            head.setWordWrap(True)
             self._put(head)
-            self._add(shown_whole, text, whole=True)
+            self._add(shown_whole, text, len(shown_here[:MAX_SHOWN]), whole=True)
+        self._drawn = same
 
-    def _add(self, notes: List[Dict[str, Any]], text: str, whole: bool = False) -> None:
+    def _add(self, notes: List[Dict[str, Any]], text: str, first: int,
+             whole: bool = False) -> None:
+        """``first``: the first one's place in ``self.shown``."""
         from src.ui.feedback_sources import _note
-        for n in notes[:MAX_SHOWN]:
-            self.shown.append(n)
-            self._put(self._label(n, len(self.shown) - 1, text, whole))
+        for i, n in enumerate(notes[:MAX_SHOWN], first):
+            self._put(self._label(n, i, text, whole))
         if len(notes) > MAX_SHOWN:
             self._put(_note(f"… and {len(notes) - MAX_SHOWN} more (choose one reader above "
                             "to see fewer)."))
@@ -667,12 +691,11 @@ class ReadersView(QWidget):
         if state:
             links.append(f"<a href='back:{i}'>Bring back</a>")
         links.append(f"<a href='dismiss:{i}'>Dismiss</a>")
-        label = QLabel(
+        label = KeptWords(
             f"<div style='color:{c['ink_faint']};font-size:10px'>{_esc(head)}</div>"
             f"<div style='color:{c['ink']}'>{body}</div>"
             f"<div style='font-size:11px'>{' · '.join(links)}</div>")
         label.setTextFormat(Qt.TextFormat.RichText)
-        label.setWordWrap(True)
         label.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByMouse
                                       | Qt.TextInteractionFlag.LinksAccessibleByKeyboard)
         label.setStyleSheet(f"QLabel {{ padding: 3px 2px 5px 2px; border-bottom: 1px solid "

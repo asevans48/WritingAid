@@ -1,0 +1,5192 @@
+{
+ "_about": "What a writer can do from the tabs, the ribbon, the side panel, the chat, the list and the status line, made from the running app by scripts/layout_capabilities.py on 19 Dec 2026, before phase E changed any of it (piece E.1; docs/publishing/simple_layout.md). 'today' is where it is, 'after' where the design puts it, 'piece' the piece that moves it, 'find' how a program finds the thing itself wherever it is drawn, 'test' the test that proves it in its new place (filled by that piece), 'open' the subproject's kind it was read with, 'when' a thing shown only at times. 'goes' is the one thing the design lets go. 'callers' is every place in src/ that uses a way in which phase E changes, as it was on 19 Dec.",
+ "goes": [
+  "Dragging the subproject's tabs into another order: never stored, so it lasted until the app closed. The rows have one order (E.2b; section 3, E (p))."
+ ],
+ "lines": [
+  {
+   "id": "tab:main:characters",
+   "area": "tabs",
+   "today": "The project's line of tabs ▸ 👥 Characters",
+   "after": "A row of the list, under the project's card: 👥 Characters",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "characters"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:world",
+   "area": "tabs",
+   "today": "The project's line of tabs ▸ 🌍 World",
+   "after": "A row of the list, under the project's card: 🌍 World",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "world"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:prose_profile",
+   "area": "tabs",
+   "today": "The project's line of tabs ▸ 🎯 Prose Profile",
+   "after": "A row of the list, under the project's card: 🎯 Prose Profile",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "prose_profile"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:visuals",
+   "area": "tabs",
+   "today": "The project's line of tabs ▸ 🎨 Visuals",
+   "after": "A row of the list, under the project's card: 🎨 Visuals",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "visuals"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:write",
+   "area": "tabs",
+   "today": "The subproject's line of tabs ▸ ✍️ Write",
+   "after": "The open subproject's row and its parts, in the list: a part chosen is Write on it",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "write"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:plot",
+   "area": "tabs",
+   "today": "The subproject's line of tabs ▸ 📖 Plot",
+   "after": "A row of the list, under the open subproject: 📖 Plot",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "plot"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:revise",
+   "area": "tabs",
+   "today": "The subproject's line of tabs ▸ 📊 Revise",
+   "after": "A row of the list, under the open subproject: 📊 Revise",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "revise"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:publish",
+   "area": "tabs",
+   "today": "The subproject's line of tabs ▸ 📧 Publish",
+   "after": "A row of the list, under the open subproject: 📧 Publish",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "publish"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:main:studio",
+   "area": "tabs",
+   "today": "The subproject's line of tabs ▸ 🎬 Studio",
+   "after": "A row of the list, under the open subproject: 🎬 Studio",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "main",
+    "key": "studio"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:revise:critique",
+   "area": "tabs",
+   "today": "Revise ▸ 📊 Critique",
+   "after": "Unchanged, inside Revise",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "revise",
+    "key": "critique"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:revise:attributions",
+   "area": "tabs",
+   "today": "Revise ▸ 📚 Attributions",
+   "after": "Unchanged, inside Revise",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "revise",
+    "key": "attributions"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:lines:bar",
+   "area": "tabs",
+   "today": "The project's line of tabs itself",
+   "after": "built, not drawn, until E.12",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "widget",
+    "class": "QTabBar",
+    "on": "lines",
+    "attr": "bar",
+    "name": "projectLine"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:window:tab_widget.tabBar()",
+   "area": "tabs",
+   "today": "The subproject's line of tabs itself",
+   "after": "built, not drawn, until E.12",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "widget",
+    "class": "QTabBar",
+    "on": "window",
+    "attr": "tab_widget.tabBar()",
+    "name": ""
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:lines:project_name",
+   "area": "tabs",
+   "today": "The project's name, at the head of its line",
+   "after": "built, not drawn, until E.12",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "text",
+    "on": "lines",
+    "attr": "project_name",
+    "name": "projectLineName"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:lines:sub_name",
+   "area": "tabs",
+   "today": "The open subproject's name, at the head of its line",
+   "after": "built, not drawn, until E.12",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "text",
+    "on": "lines",
+    "attr": "sub_name",
+    "name": "subprojectLineName"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:ribbon:Home",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "tab",
+    "of": "ribbon",
+    "key": "Home"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:font_combo",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ Font",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "editor",
+    "attr": "font_combo",
+    "name": "Font"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:font_size_spin",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ Font size",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QSpinBox",
+    "on": "editor",
+    "attr": "font_size_spin",
+    "name": "Font size"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:ribbon:Bold",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ B",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "ribbon",
+    "name": "Bold"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:ribbon:Italic",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ I",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "ribbon",
+    "name": "Italic"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:ribbon:Underline",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ U",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "ribbon",
+    "name": "Underline"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:heading_combo",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ Heading style",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "editor",
+    "attr": "heading_combo",
+    "name": "Heading style"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:ribbon:Improve",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Home ▸ ✨ Improve",
+   "after": "On the one line of tools, always",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "ribbon",
+    "name": "Improve"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:ribbon:Review",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review",
+   "after": "Review ▾, above the page: Review",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_show_tab_opens_the_menu_of_that_name",
+   "find": {
+    "what": "tab",
+    "of": "ribbon",
+    "key": "Review"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:checks_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks",
+   "after": "Review ▾, above the page: Checks",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "checks_btn",
+    "name": "Checks"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Show highlights",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Show highlights",
+   "after": "Review ▾, above the page: Checks ▸ Show highlights",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Show highlights"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Spelling",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Spelling",
+   "after": "Review ▾, above the page: Checks ▸ Spelling",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Spelling"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Grammar",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Grammar",
+   "after": "Review ▾, above the page: Checks ▸ Grammar",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Grammar"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Overused words",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Overused words",
+   "after": "Review ▾, above the page: Checks ▸ Overused words",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Overused words"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style",
+   "after": "Review ▾, above the page: Checks ▸ Style",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Re-check grammar & overuse as I type",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Re-check grammar & overuse as I type",
+   "after": "Review ▾, above the page: Checks ▸ Re-check grammar & overuse as I type",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Re-check grammar & overuse as I type"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > ⟳ Re-check now",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ ⟳ Re-check now",
+   "after": "Review ▾, above the page: Checks ▸ ⟳ Re-check now",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "⟳ Re-check now"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Mode",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Mode",
+   "after": "Review ▾, above the page: Checks ▸ Mode",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Mode"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Mode > Switch as I write",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Mode ▸ Switch as I write",
+   "after": "Review ▾, above the page: Checks ▸ Mode ▸ Switch as I write",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Mode",
+     "Switch as I write"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Mode > Drafting — spelling and grammar",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Mode ▸ Drafting — spelling and grammar",
+   "after": "Review ▾, above the page: Checks ▸ Mode ▸ Drafting — spelling and grammar",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Mode",
+     "Drafting — spelling and grammar"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Mode > Revising — every check",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Mode ▸ Revising — every check",
+   "after": "Review ▾, above the page: Checks ▸ Mode ▸ Revising — every check",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Mode",
+     "Revising — every check"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Focus: top issues per paragraph",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Focus: top issues per paragraph",
+   "after": "Review ▾, above the page: Checks ▸ Focus: top issues per paragraph",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Focus: top issues per paragraph"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks",
+   "after": "Review ▾, above the page: Checks ▸ Style checks",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Passive voice",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Passive voice",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Passive voice",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Passive voice"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Adverbs",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Adverbs",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Adverbs",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Adverbs"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Weak intensifiers",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Weak intensifiers",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Weak intensifiers",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Weak intensifiers"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Wordy phrases",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Wordy phrases",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Wordy phrases",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Wordy phrases"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Clichés",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Clichés",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Clichés",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Clichés"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Repeated sentence starts",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Repeated sentence starts",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Repeated sentence starts",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Repeated sentence starts"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Echoes",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Echoes",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Echoes",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Echoes"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Your style sheet",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Your style sheet",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Your style sheet",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Your style sheet"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Long sentences",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Long sentences",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Long sentences",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Long sentences"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Hard-to-read sentences",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Hard-to-read sentences",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Hard-to-read sentences",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Hard-to-read sentences"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Sticky sentences",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Sticky sentences",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Sticky sentences",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Sticky sentences"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Few transitions",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Few transitions",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Few transitions",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Few transitions"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Pronouns",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Pronouns",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Pronouns",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Pronouns"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Alliteration",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Alliteration",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Alliteration",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Alliteration"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Acronyms",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Acronyms",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Acronyms",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Acronyms"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Homonyms",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Homonyms",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Homonyms",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Homonyms"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Sensory detail",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Sensory detail",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Sensory detail",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Sensory detail"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Sentence structure",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Sentence structure",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Sentence structure",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Sentence structure"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Vague words",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Vague words",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Vague words",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Vague words"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > For the ear (scripts read aloud):",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ For the ear (scripts read aloud):",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ For the ear (scripts read aloud):",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "For the ear (scripts read aloud):"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Too long for one breath",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Too long for one breath",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Too long for one breath",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Too long for one breath"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Hard to say",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Hard to say",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Hard to say",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Hard to say"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Reads badly aloud",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Reads badly aloud",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Reads badly aloud",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Reads badly aloud"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Could be misheard",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Could be misheard",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Could be misheard",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Could be misheard"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style checks > Losing the thread",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style checks ▸ Losing the thread",
+   "after": "Review ▾, above the page: Checks ▸ Style checks ▸ Losing the thread",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style checks",
+     "Losing the thread"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Style issues panel…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Style issues panel…",
+   "after": "Review ▾, above the page: Checks ▸ Style issues panel…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Style issues panel…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > Check consistency (names, spellings)…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ Check consistency (names, spellings)…",
+   "after": "Review ▾, above the page: Checks ▸ Check consistency (names, spellings)…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "Check consistency (names, spellings)…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > 🧹 Final sweep of the book…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ 🧹 Final sweep of the book…",
+   "after": "Review ▾, above the page: Checks ▸ 🧹 Final sweep of the book…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "🧹 Final sweep of the book…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:tts_speak_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔊 Read Aloud",
+   "after": "Review ▾, above the page: Read Aloud",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_split_button_is_its_click_then_its_menu",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "tts_speak_btn",
+    "name": "Read Aloud"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Read Aloud > ⏹ Stop reading",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔊 Read Aloud ▸ ⏹ Stop reading",
+   "after": "Review ▾, above the page: Read Aloud ▸ ⏹ Stop reading",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_split_button_is_its_click_then_its_menu",
+   "find": {
+    "what": "action",
+    "path": [
+     "Read Aloud",
+     "⏹ Stop reading"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "tts_speak_btn",
+     "name": "Read Aloud"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Read Aloud > 👂 Listen and mark",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔊 Read Aloud ▸ 👂 Listen and mark",
+   "after": "Review ▾, above the page: Read Aloud ▸ 👂 Listen and mark",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_split_button_is_its_click_then_its_menu",
+   "find": {
+    "what": "action",
+    "path": [
+     "Read Aloud",
+     "👂 Listen and mark"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "tts_speak_btn",
+     "name": "Read Aloud"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Read Aloud > Read chapters…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔊 Read Aloud ▸ Read chapters…",
+   "after": "Review ▾, above the page: Read Aloud ▸ Read chapters…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_split_button_is_its_click_then_its_menu",
+   "find": {
+    "what": "action",
+    "path": [
+     "Read Aloud",
+     "Read chapters…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "tts_speak_btn",
+     "name": "Read Aloud"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Read Aloud > 🎙 Export audio file…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔊 Read Aloud ▸ 🎙 Export audio file…",
+   "after": "Review ▾, above the page: Read Aloud ▸ 🎙 Export audio file…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_split_button_is_its_click_then_its_menu",
+   "find": {
+    "what": "action",
+    "path": [
+     "Read Aloud",
+     "🎙 Export audio file…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "tts_speak_btn",
+     "name": "Read Aloud"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:analyze_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze",
+   "after": "Review ▾, above the page: Analyze",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "analyze_btn",
+    "name": "Analyze"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Critique this chapter (all reports)",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Critique this chapter (all reports)",
+   "after": "Review ▾, above the page: Analyze ▸ Critique this chapter (all reports)",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Critique this chapter (all reports)"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Promises & character consistency",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Promises & character consistency",
+   "after": "Review ▾, above the page: Analyze ▸ Promises & character consistency",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Promises & character consistency"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Prose — tone, style & voice",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Prose — tone, style & voice",
+   "after": "Review ▾, above the page: Analyze ▸ Prose — tone, style & voice",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Prose — tone, style & voice"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Characters",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Characters",
+   "after": "Review ▾, above the page: Analyze ▸ Characters",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Characters"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Worldbuilding",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Worldbuilding",
+   "after": "Review ▾, above the page: Analyze ▸ Worldbuilding",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Worldbuilding"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Plot & pacing",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Plot & pacing",
+   "after": "Review ▾, above the page: Analyze ▸ Plot & pacing",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Plot & pacing"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Writing hints",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Writing hints",
+   "after": "Review ▾, above the page: Analyze ▸ Writing hints",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Writing hints"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Analyze > Check consistency (names, spellings)…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ 🔍 Analyze ▸ Check consistency (names, spellings)…",
+   "after": "Review ▾, above the page: Analyze ▸ Check consistency (names, spellings)…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Analyze",
+     "Check consistency (names, spellings)…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "analyze_btn",
+     "name": "Analyze"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:write_draft_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✍ Write a draft",
+   "after": "Review ▾, above the page: Write a draft",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "write_draft_btn",
+    "name": "Write a draft"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:ribbon:Insert",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert",
+   "after": "Insert ▾, above the page: Insert",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_show_tab_opens_the_menu_of_that_name",
+   "find": {
+    "what": "tab",
+    "of": "ribbon",
+    "key": "Insert"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:ribbon:Annotation",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation",
+   "after": "Insert ▾, above the page: Annotation",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "ribbon",
+    "name": "Annotation"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Annotation > 📝 Add annotation here",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 📝 Add annotation here",
+   "after": "Insert ▾, above the page: Annotation ▸ 📝 Add annotation here",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "📝 Add annotation here"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Annotation > 📋 View all annotations",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 📋 View all annotations",
+   "after": "Insert ▾, above the page: Annotation ▸ 📋 View all annotations",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "📋 View all annotations"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:view_annotations_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📋 View annotations",
+   "after": "Insert ▾, above the page: View annotations",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "view_annotations_btn",
+    "name": "View annotations"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:scene_break_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 🎬 Scene break here",
+   "after": "Insert ▾, above the page: Scene break here",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "scene_break_btn",
+    "name": "Scene break here"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:ribbon:Draft",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft",
+   "after": "Draft ▾, above the page: Draft",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_show_tab_opens_the_menu_of_that_name",
+   "find": {
+    "what": "tab",
+    "of": "ribbon",
+    "key": "Draft"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:ribbon:Editing:",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ Editing:",
+   "after": "Draft ▾, above the page: Editing:",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "text",
+    "class": "QLabel",
+    "on": "ribbon",
+    "name": "Editing:"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:draft_selector",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ Editing",
+   "after": "Draft ▾, above the page: Editing",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "write",
+    "attr": "draft_selector",
+    "name": "Editing"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:drafts_menu_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📚 Manuscript",
+   "after": "Draft ▾, above the page: Manuscript",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "write",
+    "attr": "drafts_menu_btn",
+    "name": "Manuscript"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Manuscript > ＋ Save the manuscript as a new draft",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📚 Manuscript ▸ ＋ Save the manuscript as a new draft",
+   "after": "Draft ▾, above the page: Manuscript ▸ ＋ Save the manuscript as a new draft",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Manuscript",
+     "＋ Save the manuscript as a new draft"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "write",
+     "attr": "drafts_menu_btn",
+     "name": "Manuscript"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Manuscript > 🗑 Drop this draft…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📚 Manuscript ▸ 🗑 Drop this draft…",
+   "after": "Draft ▾, above the page: Manuscript ▸ 🗑 Drop this draft…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Manuscript",
+     "🗑 Drop this draft…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "write",
+     "attr": "drafts_menu_btn",
+     "name": "Manuscript"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Manuscript > ↗ Open a draft in its own window…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📚 Manuscript ▸ ↗ Open a draft in its own window…",
+   "after": "Draft ▾, above the page: Manuscript ▸ ↗ Open a draft in its own window…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Manuscript",
+     "↗ Open a draft in its own window…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "write",
+     "attr": "drafts_menu_btn",
+     "name": "Manuscript"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:compare_drafts_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ ⇅ Split View",
+   "after": "Draft ▾, above the page: Split View",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "write",
+    "attr": "compare_drafts_btn",
+    "name": "Split View"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:draft_btn",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📄 Chapter",
+   "after": "Draft ▾, above the page: Chapter",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "draft_btn",
+    "name": "Chapter"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Chapter > Save draft",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📄 Chapter ▸ Save draft",
+   "after": "Draft ▾, above the page: Chapter ▸ Save draft",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Chapter",
+     "Save draft"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "draft_btn",
+     "name": "Chapter"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Chapter > View drafts…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📄 Chapter ▸ View drafts…",
+   "after": "Draft ▾, above the page: Chapter ▸ View drafts…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Chapter",
+     "View drafts…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "draft_btn",
+     "name": "Chapter"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Chapter > Import from Word…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📄 Chapter ▸ Import from Word…",
+   "after": "Draft ▾, above the page: Chapter ▸ Import from Word…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Chapter",
+     "Import from Word…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "draft_btn",
+     "name": "Chapter"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Chapter > Export to Word…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📄 Chapter ▸ Export to Word…",
+   "after": "Draft ▾, above the page: Chapter ▸ Export to Word…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Chapter",
+     "Export to Word…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "draft_btn",
+     "name": "Chapter"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Chapter > Clean up formatting",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Draft ▸ 📄 Chapter ▸ Clean up formatting",
+   "after": "Draft ▾, above the page: Chapter ▸ Clean up formatting",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Chapter",
+     "Clean up formatting"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "draft_btn",
+     "name": "Chapter"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:ribbon:Tests",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests",
+   "after": "Tests ▾, above the page: Tests",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_show_tab_opens_the_menu_of_that_name",
+   "find": {
+    "what": "tab",
+    "of": "ribbon",
+    "key": "Tests"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:emotion",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎭 Emotion",
+   "after": "Tests ▾, above the page: Emotion",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "emotion",
+    "name": "Emotion"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:personality",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🧠 Personality",
+   "after": "Tests ▾, above the page: Personality",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "personality",
+    "name": "Personality"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:voice",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice",
+   "after": "Tests ▾, above the page: Voice",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "voice",
+    "name": "Voice"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Lines out of voice",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Lines out of voice",
+   "after": "Tests ▾, above the page: Voice ▸ Lines out of voice",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Lines out of voice"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > joy",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ joy",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ joy",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "joy"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > anger",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ anger",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ anger",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "anger"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > fear",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ fear",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ fear",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "fear"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > sadness",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ sadness",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ sadness",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "sadness"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > surprise",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ surprise",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ surprise",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "surprise"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > disgust",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ disgust",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ disgust",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "disgust"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > calm",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ calm",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ calm",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "calm"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > tenderness",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ tenderness",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ tenderness",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "tenderness"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > contempt",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ contempt",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ contempt",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "contempt"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > shame",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ shame",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ shame",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "shame"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > longing",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ longing",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ longing",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "longing"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Walt Ober > A situation…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Walt Ober ▸ A situation…",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Walt Ober ▸ A situation…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Walt Ober",
+     "A situation…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > joy",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ joy",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ joy",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "joy"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > anger",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ anger",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ anger",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "anger"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > fear",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ fear",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ fear",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "fear"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > sadness",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ sadness",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ sadness",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "sadness"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > surprise",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ surprise",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ surprise",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "surprise"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > disgust",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ disgust",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ disgust",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "disgust"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > calm",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ calm",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ calm",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "calm"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > tenderness",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ tenderness",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ tenderness",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "tenderness"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > contempt",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ contempt",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ contempt",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "contempt"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > shame",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ shame",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ shame",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "shame"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > longing",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ longing",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ longing",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "longing"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Test an emotion > Host > A situation…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Test an emotion ▸ Host ▸ A situation…",
+   "after": "Tests ▾, above the page: Voice ▸ Test an emotion ▸ Host ▸ A situation…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Test an emotion",
+     "Host",
+     "A situation…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Who said it?",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Who said it?",
+   "after": "Tests ▾, above the page: Voice ▸ Who said it?",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Who said it?"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Whose narration?",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Whose narration?",
+   "after": "Tests ▾, above the page: Voice ▸ Whose narration?",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Whose narration?"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Voice > Say it aloud",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🗣 Voice ▸ Say it aloud",
+   "after": "Tests ▾, above the page: Voice ▸ Say it aloud",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Voice",
+     "Say it aloud"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "voice",
+     "name": "Voice"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:scene",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene",
+   "after": "Tests ▾, above the page: Scene",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "scene",
+    "name": "Scene"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Scene > Tone",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene ▸ Tone",
+   "after": "Tests ▾, above the page: Scene ▸ Tone",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Scene",
+     "Tone"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "scene",
+     "name": "Scene"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Scene > Senses",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene ▸ Senses",
+   "after": "Tests ▾, above the page: Scene ▸ Senses",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Scene",
+     "Senses"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "scene",
+     "name": "Scene"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Scene > Whose head?",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene ▸ Whose head?",
+   "after": "Tests ▾, above the page: Scene ▸ Whose head?",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Scene",
+     "Whose head?"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "scene",
+     "name": "Scene"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Scene > Wants and subtext",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene ▸ Wants and subtext",
+   "after": "Tests ▾, above the page: Scene ▸ Wants and subtext",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Scene",
+     "Wants and subtext"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "scene",
+     "name": "Scene"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Scene > Who knows what",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene ▸ Who knows what",
+   "after": "Tests ▾, above the page: Scene ▸ Who knows what",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Scene",
+     "Who knows what"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "scene",
+     "name": "Scene"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Scene > Check against the facts",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎬 Scene ▸ Check against the facts",
+   "after": "Tests ▾, above the page: Scene ▸ Check against the facts",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Scene",
+     "Check against the facts"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "scene",
+     "name": "Scene"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:reader",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 👁 Reader",
+   "after": "Tests ▾, above the page: Reader",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "reader",
+    "name": "Reader"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Reader > Cold read",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 👁 Reader ▸ Cold read",
+   "after": "Tests ▾, above the page: Reader ▸ Cold read",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "Cold read"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Reader > Hook and opening",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 👁 Reader ▸ Hook and opening",
+   "after": "Tests ▾, above the page: Reader ▸ Hook and opening",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "Hook and opening"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Reader > Pacing and tension",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 👁 Reader ▸ Pacing and tension",
+   "after": "Tests ▾, above the page: Reader ▸ Pacing and tension",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "Pacing and tension"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Reader > Reader engagement",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 👁 Reader ▸ Reader engagement",
+   "after": "Tests ▾, above the page: Reader ▸ Reader engagement",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "Reader engagement"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Reader > Setups and payoffs",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 👁 Reader ▸ Setups and payoffs",
+   "after": "Tests ▾, above the page: Reader ▸ Setups and payoffs",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Reader",
+     "Setups and payoffs"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "reader",
+     "name": "Reader"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:interview",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎤 Interview",
+   "after": "Tests ▾, above the page: Interview",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "interview",
+    "name": "Interview"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Interview > Walt Ober",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎤 Interview ▸ Walt Ober",
+   "after": "Tests ▾, above the page: Interview ▸ Walt Ober",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Interview",
+     "Walt Ober"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "interview",
+     "name": "Interview"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Interview > Host",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ 🎤 Interview ▸ Host",
+   "after": "Tests ▾, above the page: Interview ▸ Host",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Interview",
+     "Host"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "interview",
+     "name": "Interview"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:tests:model",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ Model: none",
+   "after": "Tests ▾, above the page: Model: none",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "tests",
+    "attr": "model",
+    "name": "Model: none"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:tests:change",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ ⇄ Change…",
+   "after": "Tests ▾, above the page: Change",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "tests",
+    "attr": "change",
+    "name": "Change"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Change > As in Settings: none",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ ⇄ Change… ▸ As in Settings: none",
+   "after": "Tests ▾, above the page: Change ▸ As in Settings: none",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Change",
+     "As in Settings: none"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "change",
+     "name": "Change"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Change > Use for Character tasks",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ ⇄ Change… ▸ Use for Character tasks",
+   "after": "Tests ▾, above the page: Change ▸ Use for Character tasks",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Change",
+     "Use for Character tasks"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "change",
+     "name": "Change"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Change > Get a model…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Tests ▸ ⇄ Change… ▸ Get a model…",
+   "after": "Tests ▾, above the page: Change ▸ Get a model…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_every_widget_of_a_page_is_one_entry_in_its_order",
+   "find": {
+    "what": "action",
+    "path": [
+     "Change",
+     "Get a model…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "tests",
+     "attr": "change",
+     "name": "Change"
+    }
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:sidebar_toggle_btn",
+   "area": "ribbon",
+   "today": "Before the ribbon's tabs ▸ ◂ Chapters",
+   "after": "‹ List, at the list's head on every screen; List › on the strip while it is shut",
+   "piece": "E.2",
+   "test": "tests/test_list_strip.py::test_list_button_is_at_the_lists_head_and_not_on_the_ribbon",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "write",
+    "attr": "sidebar_toggle_btn",
+    "name": "List"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:ribbon:bar",
+   "area": "ribbon",
+   "today": "The ribbon's line of tabs itself",
+   "after": "built, not drawn, until E.12",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_homes_tools_and_four_menus_and_no_tabs",
+   "find": {
+    "what": "widget",
+    "class": "QTabBar",
+    "on": "ribbon",
+    "attr": "bar",
+    "name": "writeRibbonTabs"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:details_tab",
+   "area": "ribbon",
+   "today": "After the ribbon's tabs ▸ Companion (◧ Panel opens the same panel)",
+   "after": "built, not drawn, until E.12",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_the_panels_button_is_on_while_the_panel_is_open",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "details_tab",
+    "name": "Companion"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel:planner_widget",
+   "area": "panel",
+   "today": "The side panel ▸ Planner",
+   "after": "The side panel's tab of the same name",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "panel",
+    "key": "planner_widget"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel:feedback_widget",
+   "area": "panel",
+   "today": "The side panel ▸ Feedback",
+   "after": "The side panel's Feedback tab, with the Companion inside it",
+   "piece": "E.4",
+   "test": "tests/test_panel_tabs.py::test_the_tabs_are_four_in_the_editor_and_with_no_part_open",
+   "find": {
+    "what": "tab",
+    "of": "panel",
+    "key": "feedback_widget"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel:companion.panel",
+   "area": "panel",
+   "today": "The side panel ▸ Companion",
+   "after": "Inside the side panel's Feedback tab",
+   "piece": "E.4",
+   "test": "tests/test_feedback_whole.py::test_the_same_companion_once_inside_feedback",
+   "find": {
+    "what": "tab",
+    "of": "panel",
+    "key": "companion.panel"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel:chat_page",
+   "area": "panel",
+   "today": "The side panel ▸ Chat •",
+   "after": "The side panel's tab of the same name",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "panel",
+    "key": "chat_page"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel away:planner_page",
+   "area": "panel",
+   "today": "The side panel with no part open ▸ Planner",
+   "after": "The side panel's tab of the same name",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "panel away",
+    "key": "planner_page"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel away:feedback_page",
+   "area": "panel",
+   "today": "The side panel with no part open ▸ Feedback",
+   "after": "The side panel's Feedback tab, with the Companion inside it",
+   "piece": "E.4",
+   "test": "tests/test_panel_tabs.py::test_the_tabs_are_four_in_the_editor_and_with_no_part_open",
+   "find": {
+    "what": "tab",
+    "of": "panel away",
+    "key": "feedback_page"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel away:companion_page",
+   "area": "panel",
+   "today": "The side panel with no part open ▸ Companion",
+   "after": "Inside the side panel's Feedback tab",
+   "piece": "E.4",
+   "test": "tests/test_panel_tabs.py::test_with_no_part_open_feedback_is_the_whole_book",
+   "find": {
+    "what": "tab",
+    "of": "panel away",
+    "key": "companion_page"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:panel away:page",
+   "area": "panel",
+   "today": "The side panel with no part open ▸ Chat •",
+   "after": "The side panel's tab of the same name",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "panel away",
+    "key": "page"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:toggle_planner_btn",
+   "area": "panel",
+   "today": "The status line ▸ ◧ Panel (Ctrl+\\)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "editor",
+    "attr": "toggle_planner_btn",
+    "name": "◧ Panel"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:editor:close_panel_btn",
+   "area": "panel",
+   "today": "The side panel's head ▸ Hide ✕",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "editor",
+    "attr": "close_panel_btn",
+    "name": "Hide ✕"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:panel away:change",
+   "area": "panel",
+   "today": "The side panel beside another screen, its head ▸ Change ▾",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "panel away",
+    "attr": "change",
+    "name": "Change"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:holder:close_btn",
+   "area": "panel",
+   "today": "The side panel with no part open, its head ▸ Hide ✕",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QToolButton",
+    "on": "holder",
+    "attr": "close_btn",
+    "name": "Hide ✕"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:panel away:name",
+   "area": "panel",
+   "today": "The side panel beside another screen, its head: the part it shows",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "panel away",
+    "attr": "name",
+    "name": "Chapter 1 · Cold Case"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:clear_btn",
+   "area": "chat",
+   "today": "The chat's head ▸ Clear",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "clear_btn",
+    "name": "Clear"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:add_event_btn",
+   "area": "chat",
+   "today": "The chat's head ▸ + Arc event",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "add_event_btn",
+    "name": "+ Arc event"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:remember_btn",
+   "area": "chat",
+   "today": "The chat's head ▸ 📌 Remember",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "remember_btn",
+    "name": "📌 Remember"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:new_chat_btn",
+   "area": "chat",
+   "today": "The chat's head ▸ New",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "new_chat_btn",
+    "name": "New"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:delete_chat_btn",
+   "area": "chat",
+   "today": "The chat's head ▸ Delete",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "delete_chat_btn",
+    "name": "Delete"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:compact_btn",
+   "area": "chat",
+   "today": "The chat's head ▸ Compact",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "compact_btn",
+    "name": "Compact"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:preview_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ 👁 Preview",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "preview_btn",
+    "name": "👁 Preview"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:input_shrink_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ −",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "input_shrink_btn",
+    "name": "−"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:input_grow_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ +",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "input_grow_btn",
+    "name": "+"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:input_size_reset_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ Reset",
+   "after": "The chat's More ▾",
+   "piece": "E.5",
+   "test": "tests/test_chat_more.py::test_each_button_put_away_has_one_entry_that_clicks_it",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "input_size_reset_btn",
+    "name": "Reset"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:rating_excellent_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ ⭐ Excellent",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "rating_excellent_btn",
+    "name": "⭐ Excellent"
+   },
+   "when": "a reply can be rated",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:rating_good_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ 👍 Good",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "rating_good_btn",
+    "name": "👍 Good"
+   },
+   "when": "a reply can be rated",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:rating_skip_btn",
+   "area": "chat",
+   "today": "The chat's foot ▸ Skip",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "rating_skip_btn",
+    "name": "Skip"
+   },
+   "when": "a reply can be rated",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:Send",
+   "area": "chat",
+   "today": "The chat's foot ▸ Send",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "name": "Send"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:mic_button",
+   "area": "chat",
+   "today": "The chat's foot ▸ 🎤",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "chat",
+    "attr": "mic_button",
+    "name": "🎤"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:chats_combo",
+   "area": "chat",
+   "today": "The chat's head ▸ Your chats",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "chat",
+    "attr": "chats_combo",
+    "name": "Your chats"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:mode_combo",
+   "area": "chat",
+   "today": "The chat's foot ▸ Mode",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "chat",
+    "attr": "mode_combo",
+    "name": "Mode"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:insert_combo",
+   "area": "chat",
+   "today": "The chat's foot ▸ Insert",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "chat",
+    "attr": "insert_combo",
+    "name": "Insert"
+   },
+   "when": "Mode is Writer",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:output_combo",
+   "area": "chat",
+   "today": "The chat's foot ▸ Output",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "chat",
+    "attr": "output_combo",
+    "name": "Output"
+   },
+   "when": "Mode is Writer",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:char_pov_combo",
+   "area": "chat",
+   "today": "The chat's foot ▸ Character",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "chat",
+    "attr": "char_pov_combo",
+    "name": "Character"
+   },
+   "when": "Mode is Writer",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:writing_pov_combo",
+   "area": "chat",
+   "today": "The chat's foot ▸ Narrative",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "chat",
+    "attr": "writing_pov_combo",
+    "name": "Narrative"
+   },
+   "when": "Mode is Writer",
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:input_field",
+   "area": "chat",
+   "today": "The chat's foot ▸ the box to type in",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "_ChatInput",
+    "on": "chat",
+    "attr": "input_field",
+    "name": ""
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:chat:usage_label",
+   "area": "chat",
+   "today": "The chat's head: this chat's tokens",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "text",
+    "class": "QLabel",
+    "on": "chat",
+    "attr": "usage_label",
+    "name": "chatUsage"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:chat:look_over_link",
+   "area": "chat",
+   "today": "The chat's head ▸ Look over replies (n)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "_ShortLink",
+    "on": "chat",
+    "attr": "look_over_link",
+    "name": "lookOverLink"
+   },
+   "when": "a reply waits to be looked over",
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:chapters_head",
+   "area": "list",
+   "today": "The list ▸ the project's card (a click: World or Characters, the last used)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "ProjectTitle",
+    "on": "write",
+    "attr": "chapters_head",
+    "name": "projectTitle"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:card:characters",
+   "area": "list",
+   "today": "The project's card ▸ Characters (in Project ▾ while the list is narrow)",
+   "after": "A row of the list, under the project's card: Characters",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "card",
+    "key": "characters"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:card:world",
+   "area": "list",
+   "today": "The project's card ▸ World (in Project ▾ while the list is narrow)",
+   "after": "A row of the list, under the project's card: World",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_each_screen_is_reached_from_the_list_and_no_tab_is_drawn",
+   "find": {
+    "what": "tab",
+    "of": "card",
+    "key": "world"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:card:timeline",
+   "area": "list",
+   "today": "The project's card ▸ Timeline (in Project ▾ while the list is narrow)",
+   "after": "A row of the list, under the project's card: Timeline",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_timeline_and_encyclopedia_are_worlds_sections",
+   "find": {
+    "what": "tab",
+    "of": "card",
+    "key": "timeline"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:card:encyclopedia",
+   "area": "list",
+   "today": "The project's card ▸ Encyclopedia (in Project ▾ while the list is narrow)",
+   "after": "A row of the list, under the project's card: Encyclopedia",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_timeline_and_encyclopedia_are_worlds_sections",
+   "find": {
+    "what": "tab",
+    "of": "card",
+    "key": "encyclopedia"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:list:manuscript",
+   "area": "list",
+   "today": "The list ▸ a subproject's row",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "list",
+    "key": "manuscript"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:list:chapter",
+   "area": "list",
+   "today": "The list ▸ a part's row",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "list",
+    "key": "chapter"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:list:group",
+   "area": "list",
+   "today": "The list ▸ a group's heading",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "list",
+    "key": "group"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:list:new",
+   "area": "list",
+   "today": "The list ▸ ＋ New subproject…",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "tab",
+    "of": "list",
+    "key": "new"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:prev_chapter_btn",
+   "area": "list",
+   "today": "The list ▸ ◀ Prev (Go to previous chapter)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "write",
+    "attr": "prev_chapter_btn",
+    "name": "◀ Prev"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:next_chapter_btn",
+   "area": "list",
+   "today": "The list ▸ Next ▶ (Go to next chapter)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "write",
+    "attr": "next_chapter_btn",
+    "name": "Next ▶"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:list:+",
+   "area": "list",
+   "today": "The list ▸ + (Add new chapter at end)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "list",
+    "name": "+"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:list:↑",
+   "area": "list",
+   "today": "The list ▸ ↑ (Move chapter up)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "list",
+    "name": "↑"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:list:↓",
+   "area": "list",
+   "today": "The list ▸ ↓ (Move chapter down)",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "widget",
+    "class": "QPushButton",
+    "on": "list",
+    "name": "↓"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:write:goal_foot",
+   "area": "list",
+   "today": "The list's foot ▸ the daily target",
+   "after": "Set a daily target…, one quiet link, until a target is set; then the box as today",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_the_daily_target_is_a_link_until_one_is_set",
+   "find": {
+    "what": "widget",
+    "class": "GoalFoot",
+    "on": "write",
+    "attr": "goal_foot",
+    "name": "goalFoot"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:list:Right-click chapter for more options",
+   "area": "list",
+   "today": "The list: “Right-click chapter for more options”",
+   "after": "The list's tooltip",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_the_hint_heads_the_lists_tooltip",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "list",
+    "name": "Right-click chapter for more options"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab write",
+   "area": "tabs",
+   "today": "Right-click the Write tab ▸ Open “Write” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab write"
+    ]
+   },
+   "entries": [
+    "Open “Write” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab plot",
+   "area": "tabs",
+   "today": "Right-click the Plot tab ▸ Open “Plot” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab plot"
+    ]
+   },
+   "entries": [
+    "Open “Plot” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab characters",
+   "area": "tabs",
+   "today": "Right-click the Characters tab ▸ Open “Characters” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab characters"
+    ]
+   },
+   "entries": [
+    "Open “Characters” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab world",
+   "area": "tabs",
+   "today": "Right-click the World tab ▸ Open “World” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab world"
+    ]
+   },
+   "entries": [
+    "Open “World” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab attributions",
+   "area": "tabs",
+   "today": "Right-click the Attributions tab ▸ Open “Attributions” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Unchanged, inside Revise",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab attributions"
+    ]
+   },
+   "entries": [
+    "Open “Attributions” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab visuals",
+   "area": "tabs",
+   "today": "Right-click the Visuals tab ▸ Open “Visuals” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab visuals"
+    ]
+   },
+   "entries": [
+    "Open “Visuals” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab prose_profile",
+   "area": "tabs",
+   "today": "Right-click the Prose Profile tab ▸ Open “Prose Profile” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab prose_profile"
+    ]
+   },
+   "entries": [
+    "Open “Prose Profile” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab critique",
+   "area": "tabs",
+   "today": "Right-click the Critique tab ▸ Open “Critique” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Unchanged, inside Revise",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab critique"
+    ]
+   },
+   "entries": [
+    "Open “Critique” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab video_studio",
+   "area": "tabs",
+   "today": "Right-click the Studio tab ▸ Open “Video Studio” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab video_studio"
+    ]
+   },
+   "entries": [
+    "Open “Video Studio” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab publishing",
+   "area": "tabs",
+   "today": "Right-click the Publish tab ▸ Open “Publishing” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab publishing"
+    ]
+   },
+   "entries": [
+    "Open “Publishing” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > tab revise",
+   "area": "tabs",
+   "today": "Right-click the Revise tab ▸ Open “Revise” in Its Own Window (Bring … Back, while it is there)",
+   "after": "Right-click its row in the list",
+   "piece": "E.2b",
+   "test": "tests/test_screen_rows.py::test_a_row_opens_its_screen_in_a_window_raises_it_and_brings_it_back",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "tab revise"
+    ]
+   },
+   "entries": [
+    "Open “Revise” in Its Own Window"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > the project's card",
+   "area": "list",
+   "today": "Right-click the project's card",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "the project's card"
+    ]
+   },
+   "entries": [
+    "＋ New subproject…",
+    "🧐 Critique main project + continuity across subprojects…",
+    "🔗 Check continuity across subprojects…",
+    "New group…",
+    "Add a project as a subproject…"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > the first subproject's row",
+   "area": "list",
+   "today": "Right-click the first subproject's row",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "the first subproject's row"
+    ]
+   },
+   "entries": [
+    "🧐 Critique main manuscript “Night Shift”…",
+    "🧐 Critique main project + continuity across subprojects…",
+    "🔗 Check continuity across subprojects…",
+    "Rename…",
+    "Kind",
+    "Kind ▸ Same as the project (Novel)",
+    "Kind ▸ Novel",
+    "Kind ▸ Video series",
+    "Kind ▸ Podcast",
+    "Kind ▸ Editorial series",
+    "Kind ▸ Journalism",
+    "▶ Add a video…",
+    "Order in the series…",
+    "Turn main manuscript into a subproject…",
+    "Move to group",
+    "Move to group ▸ Season one",
+    "Move to group ▸ No group",
+    "Move to group ▸ A new group…",
+    "Show its plot beside",
+    "Reads from",
+    "Reads from ▸ The Fall",
+    "Reads from ▸ Night Shift: the series",
+    "＋ New subproject…"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > another subproject's row",
+   "area": "list",
+   "today": "Right-click another subproject's row",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "another subproject's row"
+    ]
+   },
+   "entries": [
+    "🧐 Critique this subproject “The Fall”…",
+    "Rename…",
+    "Kind",
+    "Kind ▸ Same as the project (Novel)",
+    "Kind ▸ Novella",
+    "Kind ▸ Video series",
+    "Kind ▸ Podcast",
+    "Kind ▸ Editorial series",
+    "Kind ▸ Journalism",
+    "▶ Add a video…",
+    "Order in the series…",
+    "Edit description…",
+    "Move main episodes into this subproject (3)…",
+    "Drop subproject and its content…",
+    "Move to group",
+    "Move to group ▸ Season one",
+    "Move to group ▸ No group",
+    "Move to group ▸ A new group…",
+    "Show its plot beside",
+    "Reads from",
+    "Reads from ▸ Night Shift",
+    "Reads from ▸ Night Shift: the series",
+    "＋ New episode from a transcript…",
+    "＋ New subproject…"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > a part of a subproject that is not open",
+   "area": "list",
+   "today": "Right-click a part of a subproject that is not open",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "a part of a subproject that is not open"
+    ]
+   },
+   "entries": [
+    "Show beside",
+    "Open it and show every entry…"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > a part",
+   "area": "list",
+   "today": "Right-click a part",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "a part"
+    ]
+   },
+   "entries": [
+    "Show beside",
+    "Rename…",
+    "Insert Before",
+    "New Draft",
+    "Drafts...",
+    "Revert to Saved Copy",
+    "Revert to Saved Copy ▸ (a date and time)",
+    "Move to",
+    "Move to ▸ 📘 The Fall",
+    "Move to ▸ 📘 Night Shift: the series",
+    "Move to ▸ ＋ A new subproject…",
+    "Adapted from",
+    "Adapted from ▸ 📘 The Fall · Podcast",
+    "Adapted from ▸ 📘 The Fall · Podcast ▸ # Low Tide",
+    "Adapted from ▸ 📘 The Fall · Podcast ▸ # The Call Log",
+    "Adapted from ▸ 📘 Night Shift: the series · Video series",
+    "Adapted from ▸ 📘 Night Shift: the series · Video series ▸ # Trailer",
+    "Adapt into",
+    "Adapt into ▸ 📘 The Fall · Podcast",
+    "Adapt into ▸ 📘 Night Shift: the series · Video series",
+    "Adapt into ▸ ＋ New manuscript…",
+    "Prose Profile of this chapter",
+    "Mark a point of change here…",
+    "▶ Add a video…",
+    "Delete Chapter",
+    "🗑 Bulk Cut Chapters…"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "action:right-click > a group's heading",
+   "area": "list",
+   "today": "Right-click a group's heading",
+   "after": "Where it is today",
+   "piece": "unchanged",
+   "test": "tests/test_phase_e_sweep.py::test_each_thing_is_reached_the_way_the_design_says",
+   "find": {
+    "what": "action",
+    "path": [
+     "right-click",
+     "a group's heading"
+    ]
+   },
+   "entries": [
+    "Rename…",
+    "New subproject in this group…",
+    "Remove the group…"
+   ],
+   "open": "novel"
+  },
+  {
+   "id": "text:editor:word_count_label",
+   "area": "status",
+   "today": "The status line: the words in this part",
+   "after": "The status line: the words and the total always, the rest at a click on it",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_one_text_says_the_count_and_the_total_and_follows_typing",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "editor",
+    "attr": "word_count_label"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:write:total_word_count_label",
+   "area": "status",
+   "today": "The status line: the total",
+   "after": "The status line: the words and the total always, the rest at a click on it",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_one_text_says_the_count_and_the_total_and_follows_typing",
+   "find": {
+    "what": "text",
+    "class": "QLabel",
+    "on": "write",
+    "attr": "total_word_count_label"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:editor:readability_label",
+   "area": "status",
+   "today": "The status line: FK grade and reading ease",
+   "after": "The status line: the words and the total always, the rest at a click on it",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_a_click_opens_the_rest_and_it_is_remembered",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "editor",
+    "attr": "readability_label"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "text:editor:grammar_status_label",
+   "area": "status",
+   "today": "The status line: the grammar checker",
+   "after": "The status line: the words and the total always, the rest at a click on it",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_a_click_opens_the_rest_and_it_is_remembered",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "editor",
+    "attr": "grammar_status_label"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "action:Checks > 🧹 Final sweep of the show…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ 🧹 Final sweep of the show…",
+   "after": "Review ▾, above the page: Checks ▸ 🧹 Final sweep of the show…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "🧹 Final sweep of the show…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > A cue at the cursor:",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ A cue at the cursor:",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ A cue at the cursor:",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "A cue at the cursor:"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Visual",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Visual",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Visual",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Visual"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > B-roll",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ B-roll",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ B-roll",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "B-roll"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Music",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Music",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Music",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Music"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Sound",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Sound",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Sound",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Sound"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Ad break",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Ad break",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Ad break",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Ad break"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Note",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Note",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Note",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Note"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Break",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Break",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Break",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Break"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Speaker",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Speaker",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Speaker",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Speaker"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Speaker > Narrator",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Narrator",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Narrator",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Speaker",
+     "Narrator"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Speaker > Host",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Host",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Host",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Speaker",
+     "Host"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Speaker > Co-host",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Co-host",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Co-host",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Speaker",
+     "Co-host"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Speaker > Guest",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Guest",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Guest",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Speaker",
+     "Guest"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Speaker > Walt Ober",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Walt Ober",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Speaker ▸ Walt Ober",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Speaker",
+     "Walt Ober"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Who speaks…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Who speaks…",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Who speaks…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Who speaks…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Cue list",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Cue list",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Cue list",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Cue list"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Cue list > Copy cue list",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Cue list ▸ Copy cue list",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Cue list ▸ Copy cue list",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Cue list",
+     "Copy cue list"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "text:list:Right-click episode for more options",
+   "area": "list",
+   "today": "The list: “Right-click episode for more options”",
+   "after": "The list's tooltip",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_the_hint_follows_the_kind",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "list",
+    "name": "Right-click episode for more options"
+   },
+   "open": "podcast"
+  },
+  {
+   "id": "action:Checks > 🧹 Final sweep of the series…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Review ▸ ✓ Checks ▸ 🧹 Final sweep of the series…",
+   "after": "Review ▾, above the page: Checks ▸ 🧹 Final sweep of the series…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Checks",
+     "🧹 Final sweep of the series…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "editor",
+     "attr": "checks_btn",
+     "name": "Checks"
+    }
+   },
+   "open": "video_series"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > On-screen text",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ On-screen text",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ On-screen text",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "On-screen text"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "video_series"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Graphic",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Graphic",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Graphic",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Graphic"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "video_series"
+  },
+  {
+   "id": "action:Annotation > 🎬 Cue or speaker > Two columns…",
+   "area": "ribbon",
+   "today": "Write's ribbon ▸ Insert ▸ 📝 Annotation ▸ 🎬 Cue or speaker ▸ Two columns…",
+   "after": "Insert ▾, above the page: Annotation ▸ 🎬 Cue or speaker ▸ Two columns…",
+   "piece": "E.3",
+   "test": "tests/test_write_line.py::test_a_scripts_marks_are_in_insert",
+   "find": {
+    "what": "action",
+    "path": [
+     "Annotation",
+     "🎬 Cue or speaker",
+     "Two columns…"
+    ],
+    "button": {
+     "class": "QToolButton",
+     "on": "ribbon",
+     "name": "Annotation"
+    }
+   },
+   "open": "video_series"
+  },
+  {
+   "id": "text:list:Right-click video for more options",
+   "area": "list",
+   "today": "The list: “Right-click video for more options”",
+   "after": "The list's tooltip",
+   "piece": "E.9",
+   "test": "tests/test_quiet.py::test_the_hint_follows_the_kind",
+   "find": {
+    "what": "text",
+    "class": "ElidedLabel",
+    "on": "list",
+    "name": "Right-click video for more options"
+   },
+   "open": "video_series"
+  },
+  {
+   "id": "widget:window:prose_profile_widget.levels.combo",
+   "area": "tabs",
+   "today": "Prose Profile ▸ Project and scope ▸ Measuring ▾ (new, PC.2, 21 Dec)",
+   "after": "Where it is today",
+   "piece": "PC.2",
+   "test": "tests/test_prose_levels.py::test_each_entry_of_measuring_measures_its_scope",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "window",
+    "attr": "prose_profile_widget.levels.combo"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:card:prose_profile_sub",
+   "area": "list",
+   "today": "The list ▸ the open subproject ▸ Prose Profile (new, PC.3, 21 Dec)",
+   "after": "A row of the list, under the open subproject, last of its screens: Prose Profile",
+   "piece": "PC.3",
+   "test": "tests/test_screen_rows.py::test_prose_profiles_rows_open_it_at_their_level",
+   "find": {
+    "what": "tab",
+    "of": "card",
+    "key": "prose_profile_sub"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "tab:card:changes",
+   "area": "list",
+   "today": "The list ▸ World ▸ Changes (new, PC.8, 21 Dec); also World's section list ▸ Over the story",
+   "after": "A row of the list, under the project's card, under World, after Encyclopedia: Changes",
+   "piece": "PC.8",
+   "test": "tests/test_screen_rows.py::test_timeline_and_encyclopedia_are_worlds_sections",
+   "find": {
+    "what": "tab",
+    "of": "card",
+    "key": "changes"
+   },
+   "open": "novel"
+  },
+  {
+   "id": "widget:window:image_generator.show_combo",
+   "area": "tabs",
+   "today": "Visuals ▸ the gallery ▸ Show ▾ (new, PC.11, 21 Dec)",
+   "after": "Where it is today",
+   "piece": "PC.11",
+   "test": "tests/test_picture_variations.py::test_show_groups_the_pictures_by_what_they_show",
+   "find": {
+    "what": "widget",
+    "class": "QComboBox",
+    "on": "window",
+    "attr": "image_generator.show_combo"
+   },
+   "open": "novel"
+  }
+ ],
+ "callers": {
+  "write_ribbon.show_tab": [
+   "src/ui/knows_page.py:148 in run_from_page",
+   "src/ui/tests_tab.py:810 in open_change",
+   "src/ui/write_ribbon.py:276 in Ribbon.__init__",
+   "src/ui/write_ribbon.py:813 in show_tab"
+  ],
+  "Ribbon.add": [
+   "src/ui/write_ribbon.py:410 in _build",
+   "src/ui/write_ribbon.py:417 in _build",
+   "src/ui/write_ribbon.py:422 in _build",
+   "src/ui/write_ribbon.py:451 in _build",
+   "src/ui/write_ribbon.py:454 in _build"
+  ],
+  "ribbon.rows (a widget put on a page without add)": [
+   "src/ui/draft_button.py:45 in install",
+   "src/ui/tests_tab.py:189 in _Row.__init__",
+   "src/ui/tests_tab.py:578 in install",
+   "src/ui/write_ribbon.py:465 in _build",
+   "src/ui/write_ribbon.py:469 in _build",
+   "src/ui/write_ribbon.py:758 in attach"
+  ],
+  "_show_right_panel": [
+   "src/ui/chat_side.py:322 in ChatSide.place",
+   "src/ui/chat_side.py:324 in ChatSide.place",
+   "src/ui/chat_side.py:405 in ChatSide.show_chat",
+   "src/ui/companion_panel.py:870 in CompanionController.open_panel",
+   "src/ui/feedback_sources.py:499 in open_source",
+   "src/ui/final_sweep.py:368 in go_to",
+   "src/ui/manuscript_editor.py:707 in ChapterEditor._toggle_side_panel",
+   "src/ui/manuscript_editor.py:714 in ChapterEditor._toggle_feedback",
+   "src/ui/planner_outline.py:569 in show_events",
+   "src/ui/readers_ui.py:335 in start_from_window",
+   "src/ui/readers_ui.py:404 in go_through",
+   "src/ui/retired_screens.py:52 in open_style_issues",
+   "src/ui/review_cards.py:181 in reveal",
+   "src/ui/revision_controller.py:118 in RevisionController.open_fixes",
+   "src/ui/tests_cards.py:202 in reveal",
+   "src/ui/tone_card.py:218 in open_plan"
+  ],
+  "CompanionController.open_panel": [
+   "src/ui/companion_panel.py:761 in CompanionController.__init__"
+  ],
+  "screen_lines.retitle": [
+   "src/ui/people_timeline_ui.py:65 in _story_tab"
+  ],
+  "_toggle_sidebar": [
+   "src/ui/manuscript_editor.py:3031 in ManuscriptEditor._init_ui"
+  ]
+ }
+}
