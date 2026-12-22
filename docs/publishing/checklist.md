@@ -2720,6 +2720,19 @@ the dark theme at the next start.
   - **Left for a full run:** 312 test files the picker reaches only from
     further off or through the main window (first run), 360 and 370 for
     the mended files.
+- **Round 298** (22 December): **the full suite before the merge,** by Opus 5.5.
+  **11,860 passed, 125 skipped, 2 failed, 18 min 56 s** (`-n 4`, on 8c1aeb0
+  "pre-merge"). Both were the tests' own, and neither was about saving or your words.
+  - `test_preview_paper.py::test_the_other_kinds_looks_are_what_they_were`: an
+    article not yet dated is dated the day it is shown, and the pages were recorded
+    on 21 December. The test now fixes the day at 21 December 2026. It also failed
+    alone, so it was not tests sharing state.
+  - `test_audio_export_speech.py::test_the_text_is_sent_and_the_reply_is_spoken`:
+    it expected the text last. S.21's format line now follows it (measured on in
+    S.23b). It now proves the whole text is sent once and the format line follows.
+  - Both files after the mend: 21 passed. Then main and master were fast-forwarded to
+    the merge commit and pushed (the writer, 22 Dec: "merge the changes into the
+    original repo").
 - **Rounds 245 to 253, what your yes of 18 December asked for, the second part:
   the prompts** (20 December), by Opus 5.5, for review.
   **The full suite, after the last change: 10,176 passed, 120 skipped, none failed, 17 min 57 s** (the first run, before three tests were mended, 3 failed: see brief 341). **The harness:**

@@ -171,7 +171,12 @@ def test_nothing_private_is_drawn(tmp_path):
 
 # ── The other kinds' looks, as before ──────────────────────────────────
 
-def test_the_other_kinds_looks_are_what_they_were(tmp_path):
+def test_the_other_kinds_looks_are_what_they_were(tmp_path, monkeypatch):
+    """An article not yet dated is dated the day it is shown (``article_package.
+    today``): the pages were recorded on 21 December 2026, so that is the day here.
+    Failed from 22 Dec on before (the full suite before the merge)."""
+    from src.ai import article_package as ap
+    monkeypatch.setattr(ap, "today", lambda: "21 December 2026")
     seen = 0
     for kind in ("novel", "video_series", "podcast", "editorial_series", "journalism"):
         pk.forget()

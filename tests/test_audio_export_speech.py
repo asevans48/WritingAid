@@ -35,7 +35,10 @@ def test_the_text_is_sent_and_the_reply_is_spoken(monkeypatch):
     w, built = _worker(monkeypatch, llm)
     assert w._format_for_speech(TEXT) == said and w._format_for_speech(TEXT) == said
     assert len(llm.asked) == 2 and len(built) == 1          # one model for the whole export
-    assert llm.asked[0][0].endswith(TEXT)
+    sent = llm.asked[0][0]
+    assert sent.count(TEXT) == 1                             # the whole text, once
+    # S.21 (rules_rewording, measured on in S.23b): the format line comes after it
+    assert sent.rstrip().endswith("Output ONLY the complete reformatted text.")
 
 
 @pytest.mark.parametrize("reply", ["", "Vale.", "Error generating text: down",
