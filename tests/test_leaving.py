@@ -25,6 +25,8 @@ from src.ui import leaving, new_project_box, save_guard, save_location  # noqa: 
 from src.ui.main_window import MainWindow  # noqa: E402
 
 WORDS = "Nobody else has these words. "
+from PyQt6.QtWidgets import QApplication as _QApp  # noqa: E402
+REAL_QUIT = _QApp.quit                                          # before any fixture stands in for it
 
 
 @pytest.fixture
@@ -227,6 +229,194 @@ def test_checkpoints_open_only_when_the_words_are_on_disk_or_the_writer_says(win
     win._open_project_checkpoints()
     assert opened == [1, 1]
     monkeypatch.setattr(WriterProject, "save_project", real)
+
+
+# ── The tray's Exit: asked once (S.25) ──────────────────────────────────
+
+@pytest.mark.parametrize("hidden", [False, True], ids=["shown", "hidden to the tray"])
+@pytest.mark.parametrize("answer, quits", [("Discard", True), ("Save", True),
+                                           ("Cancel", False), ("Save fails", False)])
+def test_the_trays_exit_asks_once_and_quits_only_when_kept(answer, quits, hidden, win, app, tmp_path,
+                                                           monkeypatch):  # noqa: F811
+    """With Qt's own quit, in a running event loop: it closes every window
+    still shown, so a question asked before it was asked again by the
+    window's close. Once, whichever the answer; the app quits only after
+    Discard or a save that kept the words; the window's close runs (and with
+    it its flush and stops) even when the window was hidden to the tray."""
+    from PyQt6.QtCore import QTimer
+    from PyQt6.QtWidgets import QMessageBox
+    from src.ui import job_queue
+    asks, closings, errors = [], [], []
+    monkeypatch.setattr(MainWindow, "_confirm_unsaved_changes", lambda self: asks.append(1) or ASKED(self))
+    monkeypatch.setattr(job_queue, "closing", lambda _w: closings.append(1))
+    monkeypatch.setattr(_QApp, "quit", staticmethod(lambda: win.quits.append(1) or REAL_QUIT()))
+    win.answer = getattr(QMessageBox.StandardButton, answer.split()[0])
+    path = tmp_path / "Ash.writerproj"
+    if answer == "Save":
+        win.save_as = str(path)
+    if hidden:
+        win._toggle_window_visibility()                         # the tray's Show/Hide
+    project = win.current_project
+
+    def tray_exit():
+        try:
+            win._quit_application()
+        except BaseException as e:                              # noqa: BLE001: said after the loop
+            errors.append(e)
+        finally:
+            app.exit(0)
+    QTimer.singleShot(0, tray_exit)
+    app.exec()
+    assert not errors, errors
+    assert len(asks) == 1, f"asked {len(asks)} times"
+    assert bool(win.quits) is quits and len(closings) == int(quits)
+    assert win.current_project is project
+    if quits:
+        assert not win.isVisible()
+    else:
+        assert win.isVisible() is not hidden                    # as it was: nothing closed
+        assert WORDS in _write(win, app).editor.toPlainText()
+    if answer == "Save":
+        assert WORDS in WriterProject.load_project(str(path)).manuscript.chapters[0].content
+
+
+# ── A quit from outside the app: the Dock's Quit, a shutdown (S.25b) ───
+
+def _outside_quit(win, app):
+    """What the Dock's Quit (or a logout) sends on a Mac: the app is asked to
+    end with a ``QEvent.Quit``; Qt closes the windows shown, and the quit goes
+    on only when the event comes back accepted. True when the app quit."""
+    from PyQt6.QtCore import QEvent, QTimer
+    went, errors = [], []
+
+    def outside():
+        try:
+            e = QEvent(QEvent.Type.Quit)
+            app.sendEvent(app, e)
+            went.append(e.isAccepted())
+        except BaseException as e:                              # noqa: BLE001: said after the loop
+            errors.append(e)
+        finally:
+            app.exit(0)
+    QTimer.singleShot(0, outside)
+    app.exec()
+    assert not errors, errors
+    return went == [True]
+
+
+def _counted(win, monkeypatch):
+    from src.ui import job_queue
+    asks, closings = [], []
+    monkeypatch.setattr(MainWindow, "_confirm_unsaved_changes", lambda self: asks.append(1) or ASKED(self))
+    monkeypatch.setattr(job_queue, "closing", lambda _w: closings.append(1))
+    return asks, closings
+
+
+@pytest.mark.parametrize("hidden", [False, True], ids=["shown", "hidden to the tray"])
+@pytest.mark.parametrize("answer, quits", [("Discard", True), ("Save", True),
+                                           ("Cancel", False), ("Save fails", False)])
+def test_a_quit_from_outside_asks_once_and_goes_on_only_when_kept(answer, quits, hidden, win, app,
+                                                                  tmp_path, monkeypatch):  # noqa: F811
+    """Before S.25b, with the window hidden to the tray, Qt closed only the
+    windows shown: the app quit without asking and the window's close never
+    ran. Now once, shown or hidden; Cancel or a save that kept nothing
+    refuses the quit and leaves the window as it was."""
+    from PyQt6.QtWidgets import QMessageBox
+    asks, closings = _counted(win, monkeypatch)
+    win.answer = getattr(QMessageBox.StandardButton, answer.split()[0])
+    path = tmp_path / "Ash.writerproj"
+    if answer == "Save":
+        win.save_as = str(path)
+    if hidden:
+        win._toggle_window_visibility()                         # the tray's Show/Hide
+    project = win.current_project
+    assert _outside_quit(win, app) is quits
+    assert len(asks) == 1, f"asked {len(asks)} times"
+    assert len(closings) == int(quits)                          # the window's close ran when the app quit
+    assert win.current_project is project
+    if quits:
+        assert not win.isVisible() and not getattr(win, "_put_away", False)
+    else:
+        assert win.isVisible() is not hidden                    # as it was
+        assert WORDS in _write(win, app).editor.toPlainText()
+    if answer == "Save":
+        assert WORDS in WriterProject.load_project(str(path)).manuscript.chapters[0].content
+
+
+@pytest.mark.parametrize("hidden", [False, True], ids=["shown", "hidden to the tray"])
+def test_a_quit_from_outside_with_no_project_asks_nothing(hidden, win, app, monkeypatch):  # noqa: F811
+    asks, closings = _counted(win, monkeypatch)
+    win.current_project = None
+    if hidden:
+        win._toggle_window_visibility()
+    assert _outside_quit(win, app)
+    assert asks == [] and closings == [1] and not win.isVisible()
+
+
+def test_the_watcher_goes_with_its_window(app):  # noqa: F811
+    """Released when its owner goes: while the window is there a quit from
+    outside reaches it (here it refuses); once it has gone, nothing of it is
+    asked and the quit goes on."""
+    from PyQt6 import sip
+    from PyQt6.QtWidgets import QWidget
+    from src.ui.outside_quit import OutsideQuit
+    owner = QWidget()
+    owner._put_away, owner.current_project = True, object()     # hidden to the tray
+    closes = []
+    owner.close = lambda: closes.append(1) or False             # the writer cancels
+    watcher = OutsideQuit(owner, app)
+    assert not _outside_quit(None, app) and closes == [1]
+    sip.delete(owner)
+    assert sip.isdeleted(watcher)
+    assert _outside_quit(None, app) and closes == [1]
+
+
+class _Session:
+    """A session manager as Qt hands one to ``commitDataRequest``."""
+
+    def __init__(self, may_ask=True):
+        self.may_ask, self.cancelled, self.released = may_ask, 0, 0
+
+    def allowsInteraction(self):  # noqa: N802 (Qt's name)
+        return self.may_ask
+
+    def cancel(self):
+        self.cancelled += 1
+
+    def release(self):
+        self.released += 1
+
+
+@pytest.mark.parametrize("hidden", [False, True], ids=["shown", "hidden to the tray"])
+@pytest.mark.parametrize("answer, ends", [("Discard", True), ("Cancel", False), ("Save fails", False)])
+def test_a_shutdown_asks_once_and_is_cancelled_when_the_window_stays(answer, ends, hidden, win, app,
+                                                                     monkeypatch):  # noqa: F811
+    """Windows and Linux: ``commitDataRequest`` while the session manager lets
+    the app ask. The window is closed (asked once) and the end cancelled when
+    it stayed; the end's own quit that follows asks nothing more."""
+    from PyQt6.QtWidgets import QMessageBox
+    from src.ui.outside_quit import OutsideQuit
+    asks, closings = _counted(win, monkeypatch)
+    win.answer = getattr(QMessageBox.StandardButton, answer.split()[0])
+    if hidden:
+        win._toggle_window_visibility()
+    from src.ui import kind_words
+    (watcher,) = kind_words.kids(win, OutsideQuit)
+    session = _Session()
+    watcher.session_ends(session)
+    assert len(asks) == 1 and session.released == 1
+    assert session.cancelled == int(not ends)
+    if ends:
+        assert _outside_quit(win, app) and len(asks) == 1 and closings == [1]
+    else:
+        assert win.isVisible() is not hidden and closings == []
+
+
+def test_a_shutdown_that_may_not_ask_does_nothing(win, monkeypatch):
+    asks, closings = _counted(win, monkeypatch)
+    session = _Session(may_ask=False)
+    leaving.on_session_end(win, session)
+    assert asks == [] and closings == [] and session.cancelled == 0 and win.isVisible()
 
 
 # ── The launcher: the tile of a window that is only hidden ─────────────

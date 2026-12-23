@@ -85,6 +85,85 @@ def ask(mw: Any, text: str, more: str, go_on: str) -> str:
     return GO_ON if box.clickedButton() is go else STAY
 
 
+def quit_app(mw: Any) -> bool:
+    """The tray's Exit (S.25). It asked Save, Discard or Cancel itself and
+    then called ``QApplication.quit()``, which in Qt 6 closes every window
+    still shown, so the window's own ``closeEvent`` asked again; with the
+    window hidden to the tray, ``closeEvent`` never ran at all (the Studio's
+    last edit not flushed, a draft or a job not stopped). Now the window is
+    closed first, shown or hidden: its ``closeEvent`` asks once and does
+    everything a close does, and the app quits only when it closed. Cancel,
+    or a save that kept nothing, leaves the app open as it was. No mark is
+    kept between the two, so none can outlive a quit refused. True when the
+    app was asked to quit."""
+    if not _closed(mw):
+        return False
+    from PyQt6.QtWidgets import QApplication
+    if QApplication.instance() is not None:
+        QApplication.quit()                       # any other window shown is asked by its own close
+    return True
+
+
+def _closed(mw: Any) -> bool:
+    """The window's own close (it asks, once, and does all a close does).
+    Closed, it is no longer put away to the tray: nothing shows it again and
+    a later quit leaves it be."""
+    if not mw.close():
+        return False
+    mw._put_away = False
+    return True
+
+
+# ── A quit from outside the app (S.25b) ────────────────────────────────
+#
+# The Dock's Quit on a Mac, a logout or a shutdown reach Qt as the app being
+# asked to end: a ``QEvent.Quit`` sent to the application (on a Mac through
+# ``applicationShouldTerminate``; ignoring the event refuses the quit). Qt
+# then closes only the windows shown, so a window hidden to the tray was never
+# asked about saving and its close never ran. On Windows and Linux a session
+# ending first sends ``commitDataRequest``, while the session manager can still
+# let the app ask and cancel. Both now close the hidden window first, as the
+# tray's Exit does; a window shown is left to Qt's own close (asked once).
+
+def ask_on_outside_quit(mw: Any) -> Any:
+    """One call line in ``MainWindow.__init__``: the watcher is the window's
+    child, so it goes, and its filter with it, when the window goes."""
+    from PyQt6.QtWidgets import QApplication
+    app = QApplication.instance()
+    if app is None:
+        return None
+    from src.ui.outside_quit import OutsideQuit
+    return OutsideQuit(mw, app)
+
+
+def on_outside_quit(mw: Any) -> bool:
+    """The app is asked to end from outside. A window hidden to the tray is
+    closed first (its close asks); False when it stayed open, so the quit is
+    refused. A window shown, or closed already, is left to Qt."""
+    if not getattr(mw, "_put_away", False) or mw.isVisible():
+        return True
+    return _closed(mw)
+
+
+def on_session_end(mw: Any, manager: Any) -> None:
+    """``commitDataRequest``: the computer is logging out or shutting down
+    (Windows, Linux). When the session manager lets the app ask, the window,
+    shown or hidden, is closed (asked once; the end's later quit then finds it
+    closed) and the end is cancelled if the window stayed. When it may not
+    ask, nothing is done: no dialog may hold it, and nothing is saved that the
+    writer did not choose."""
+    open_ = mw.isVisible() or getattr(mw, "_put_away", False)
+    if not open_ or not getattr(mw, "current_project", None):
+        return
+    if not manager.allowsInteraction():
+        return
+    try:
+        if not _closed(mw):
+            manager.cancel()
+    finally:
+        manager.release()
+
+
 def still_there(window: Any) -> bool:
     """The launcher's tile for a tool already open: its window comes to the
     front. One that is only hidden (the tray's Show/Hide) is shown again;

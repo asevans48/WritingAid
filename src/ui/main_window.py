@@ -1619,6 +1619,7 @@ class MainWindow(QMainWindow):
         self._create_minimal_toolbar()
         self._create_status_bar()
         self._setup_system_tray()
+        from src.ui import leaving; leaving.ask_on_outside_quit(self)   # S.25b: the Dock's Quit, a shutdown
 
         # Try to load last project, or prompt for new one
         self._startup_load_project()
@@ -2173,18 +2174,8 @@ class MainWindow(QMainWindow):
             self._toggle_window_visibility()
 
     def _quit_application(self):
-        """Quit the application properly."""
-        # Check for unsaved changes
-        if self.current_project and not self._confirm_unsaved_changes():
-            return
-
-        # Hide tray icon
-        if hasattr(self, 'tray_icon'):
-            self.tray_icon.hide()
-
-        # Close the application
-        from PyQt6.QtWidgets import QApplication
-        QApplication.quit()
+        """The tray's Exit: asked once, by the window's own close (S.25)."""
+        from src.ui import leaving; leaving.quit_app(self)
 
     def _connect_signals(self):
         """Connect signals between widgets."""
