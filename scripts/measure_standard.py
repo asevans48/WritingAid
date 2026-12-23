@@ -685,6 +685,8 @@ def run_group(name: str, make_llm: Callable[[], Any], args: Any) -> Dict[str, An
         tasks.prepare(big)
         llm = make_llm()                  # inside the scratch settings, after the stand-in's
         names = names or sorted(n for n in tasks.TASKS if n.startswith("studio: "))
+        cases = [x for x in args.cases_only.split(",") if x]   # S.23b (b): was not read here
+        names = [n for n in names if not cases or n in cases]
         stored = set(pm.OFF)
         for sw in switches:
             kinds = OTHER_KINDS if sw.startswith("kind_") else ("novel",)

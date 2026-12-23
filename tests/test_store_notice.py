@@ -6,6 +6,12 @@ found when ``test_project_kind`` ran before ``test_readiness``."""
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
 import pytest
 from PyQt6.QtWidgets import QApplication, QWidget
 
@@ -56,3 +62,48 @@ def test_a_queued_focus_on_a_deleted_editor_is_skipped(app):
     sip.delete(w)
     store_notice.focus_if_alive(w)        # no RuntimeError
     store_notice.focus_if_alive(None)
+
+
+_WINDOWS_IN_A_RING = """
+import gc
+from PyQt6.QtWidgets import QApplication, QMainWindow
+app = QApplication([])
+from src.ui import {name}
+class Ring:
+    pass
+for _ in range(200):
+    r = Ring(); w = QMainWindow(); w.r = r; r.w = w      # a ring, as a window makes
+    {name}.install(w)
+    del r, w
+gc.collect()
+print("whole")
+"""
+
+
+@pytest.mark.parametrize("name", ["store_notice", "model_notice", "server_notice"])
+def test_a_window_thrown_away_in_a_ring_does_not_end_the_app(name):
+    """Round 299: the window's ``destroyed`` went to an inner function, which
+    Python could empty when it collected the window in a ring while Qt still
+    called it. All three ended the process before the mend (a segmentation
+    fault, "line ??? in gone"). Run apart, since the fault ends the process."""
+    root = Path(__file__).resolve().parents[1]
+    with tempfile.TemporaryDirectory() as home:
+        env = dict(os.environ, HOME=home, QT_QPA_PLATFORM="offscreen", PYTHONPATH=str(root))
+        out = subprocess.run([sys.executable, "-c", _WINDOWS_IN_A_RING.format(name=name)],
+                             env=env, cwd=str(root), capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0 and out.stdout.strip().endswith("whole"), out.stderr[-1500:]
+
+
+def test_the_closed_windows_bridge_lets_go_of_the_notices(app):
+    """The method that replaced the inner function does what it did."""
+    from PyQt6 import sip
+    from src.ai import task_server
+    from src.ui import model_notice, server_notice
+    w = QWidget()
+    store_notice.install(w)
+    model_notice.install(w)
+    assert store_notice._bridge is not None and model_notice._bridge is not None
+    sip.delete(w)
+    assert store_notice._bridge is None and safe_store._notifier is None
+    assert model_notice._bridge is None and server_notice._bridge is None
+    assert task_server._notifier is None and task_server._wait_notifier is None

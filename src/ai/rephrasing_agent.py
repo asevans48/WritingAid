@@ -14,6 +14,7 @@ from src.ai.mlx_utils import (
     can_use_mlx, _mlx_cache as mlx_cache, register_model_release_hook,
 )
 from src.ai.writer_voice import WriterVoice
+from src.ai import offline_load   # PC.11d: offline when all of it is here
 
 # macOS-specific: Increase stack size (addresses C stack overflow issues)
 # macOS has a default C stack size of 500KB which is too small for deep model architectures
@@ -1095,8 +1096,8 @@ For each option, briefly explain what makes it different from the original."""
 
                 print("\n[Step 1] Loading tokenizer...")
                 step_start = time.time()
-                tokenizer = AutoTokenizer.from_pretrained(
-                    model_id,
+                tokenizer = offline_load.pretrained(
+                    AutoTokenizer, model_id,
                     token=hf_token
                 )
                 print(f"[OK] Tokenizer loaded ({time.time() - step_start:.2f}s)")
@@ -1162,8 +1163,8 @@ For each option, briefly explain what makes it different from the original."""
                     print(f"\n⏰ Started at: {time.strftime('%H:%M:%S')}")
                     print(f"   Please wait...\n")
 
-                    model = AutoModelForCausalLM.from_pretrained(
-                        model_id,
+                    model = offline_load.pretrained(
+                        AutoModelForCausalLM, model_id,
                         **model_kwargs
                     )
                     loading_time = time.time() - step_start
@@ -1179,8 +1180,8 @@ For each option, briefly explain what makes it different from the original."""
                         torch.cuda.empty_cache()
 
                         # Reload without device_map, then move to CUDA
-                        model = AutoModelForCausalLM.from_pretrained(
-                            model_id,
+                        model = offline_load.pretrained(
+                            AutoModelForCausalLM, model_id,
                             dtype=dtype,
                             low_cpu_mem_usage=True,
                             attn_implementation="eager",
@@ -1237,8 +1238,8 @@ For each option, briefly explain what makes it different from the original."""
                         torch.cuda.empty_cache()
 
                         try:
-                            model = AutoModelForCausalLM.from_pretrained(
-                                model_id,
+                            model = offline_load.pretrained(
+                                AutoModelForCausalLM, model_id,
                                 dtype=dtype,
                                 device_map="auto",
                                 offload_folder="offload",
@@ -1255,8 +1256,8 @@ For each option, briefly explain what makes it different from the original."""
                             print("\nFalling back to CPU-only...")
 
                             torch.cuda.empty_cache()
-                            model = AutoModelForCausalLM.from_pretrained(
-                                model_id,
+                            model = offline_load.pretrained(
+                                AutoModelForCausalLM, model_id,
                                 dtype=torch.float32,
                                 low_cpu_mem_usage=True,
                                 attn_implementation="eager",
@@ -1272,8 +1273,8 @@ For each option, briefly explain what makes it different from the original."""
                             if device_name == "cuda":
                                 torch.cuda.empty_cache()
 
-                            model = AutoModelForCausalLM.from_pretrained(
-                                model_id,
+                            model = offline_load.pretrained(
+                                AutoModelForCausalLM, model_id,
                                 dtype=torch.float32,
                                 low_cpu_mem_usage=True,
                                 attn_implementation="eager",

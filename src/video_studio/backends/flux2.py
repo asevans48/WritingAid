@@ -144,8 +144,9 @@ class Flux2Backend(ImageBackend):
         kwargs = {"torch_dtype": dtype}
         if token:
             kwargs["token"] = token
-        self._pipe = FluxPipeline.from_pretrained(
-            _FLUX2_REPO_ID, **kwargs)
+        from src.ai import offline_load
+        self._pipe = offline_load.pretrained(
+            FluxPipeline, _FLUX2_REPO_ID, **kwargs)
         try:
             import torch
             if (device == "cuda"

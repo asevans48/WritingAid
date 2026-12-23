@@ -123,11 +123,14 @@ class _Follow(QObject):
 
     def __init__(self, manuscript_editor: Any):
         super().__init__(manuscript_editor.left_panel)
-        self.me = manuscript_editor
+        self.me, self.panel = manuscript_editor, manuscript_editor.left_panel
 
     def eventFilter(self, obj, event) -> bool:              # noqa: N802
         if event.type() in (QEvent.Type.ShowToParent, QEvent.Type.HideToParent):
-            sync(self.me)
+            from src.ui.ui_kit import filter_parts       # looks first that it is whole (S.24b)
+            parts = filter_parts(self, obj, "panel", "me")
+            if parts is not None:
+                sync(parts[1])
         return False
 
 

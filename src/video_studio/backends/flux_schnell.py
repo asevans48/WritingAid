@@ -150,8 +150,9 @@ class FluxSchnellBackend(ImageBackend):
         kwargs = {"torch_dtype": dtype}
         if token:
             kwargs["token"] = token
-        self._pipe = FluxPipeline.from_pretrained(
-            _FLUX_REPO_ID, **kwargs)
+        from src.ai import offline_load
+        self._pipe = offline_load.pretrained(
+            FluxPipeline, _FLUX_REPO_ID, **kwargs)
         # FLUX is large — on 12 GB GPUs enable CPU offload so users
         # don't OOM. On bigger cards the move-to-device path is
         # faster; we hit it via .to(device).

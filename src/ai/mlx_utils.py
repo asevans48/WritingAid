@@ -28,7 +28,7 @@ import weakref
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-from src.ai import device_lock
+from src.ai import device_lock, offline_load
 from src.utils.heavy_imports import load_quietly
 
 
@@ -308,10 +308,10 @@ def _load_with_fallback(model_id: str) -> Tuple[Any, Any]:
         extra = mistral_tokenizer_fix(model_id)
         if extra:
             try:
-                return mlx_load(model_id, tokenizer_config=extra)
+                return offline_load.mlx(mlx_load, model_id, tokenizer_config=extra)
             except TypeError:
                 pass                    # an mlx-lm or tokenizer without the flag
-        return mlx_load(model_id)
+        return offline_load.mlx(mlx_load, model_id)
     except Exception as e:
         msg = str(e).lower()
         if "'list' object has no attribute 'keys'" in msg:
@@ -329,7 +329,7 @@ def _load_with_fallback(model_id: str) -> Tuple[Any, Any]:
             raise RuntimeError(
                 f"Model type not supported by mlx_lm. Install mlx_vlm:\n"
                 f"  pip install --upgrade mlx mlx-lm mlx-vlm")
-        return vlm_load(model_id)
+        return offline_load.mlx(vlm_load, model_id)
 
 
 def _reuse_loaded(model_id: str, use_slot: bool) -> Optional[Tuple[Any, Any]]:

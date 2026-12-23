@@ -11,6 +11,7 @@ import sys
 
 from src.config.genai_config import get_genai_config, ImageGenProvider
 from src.ai.mlx_utils import can_use_mlx
+from src.ai import offline_load   # PC.11d: offline when all of it is here
 from src.ai.llm_client import LLMClient, LLMProvider
 from src.models.project import Character
 
@@ -859,7 +860,7 @@ Keep it under 150 words. Focus on VISUAL storytelling."""
                 pipe_kwargs["token"] = hf_token
 
             # Load pipeline
-            pipe = DiffusionPipeline.from_pretrained(model_id, **pipe_kwargs)
+            pipe = offline_load.pretrained(DiffusionPipeline, model_id, **pipe_kwargs)
 
             # Memory management: use CPU offload on GPUs with < 14 GB free
             if device == "cuda":
@@ -1022,3 +1023,31 @@ def get_image_generation_agent() -> ImageGenerationAgent:
     if _image_generation_agent is None:
         _image_generation_agent = ImageGenerationAgent()
     return _image_generation_agent
+
+
+def settings_saved() -> bool:
+    """PC.11e: Settings ▸ Image Generation was saved. When what was saved
+    differs from what the kept generator read when it was made (its Provider,
+    Local Model, Model or any other value there), the kept one is dropped, so
+    the next picture makes a new one that reads them afresh: no restart.
+
+    Nothing is cut off: a picture being made holds its own generator (each
+    picture's worker asks ``get_image_generation_agent()`` once, at its start)
+    and finishes with the values it began with; its prompt model on this
+    computer is let go after the enhance, as PC.11c does. The same values
+    saved again keep the kept generator. None kept yet: none is made.
+    Returns whether the kept one was dropped. Reads only; stores nothing."""
+    global _image_generation_agent
+    agent = _image_generation_agent
+    if agent is None:
+        return False
+    try:
+        now = get_genai_config().get_settings()
+    except Exception as e:                     # an unreadable config: keep what works
+        logger.debug(f"Image settings not read again: {e}")
+        return False
+    if now == getattr(agent, "settings", None):
+        return False
+    if _image_generation_agent is agent:
+        _image_generation_agent = None
+    return True

@@ -148,8 +148,13 @@ class AsOf:
         hl.addWidget(self.lines)
         self.watch = _EditNote(self)
         detail.builder.installEventFilter(self.watch)
-        detail.destroyed.connect(lambda *_: _safe(self._release))
+        # A method, never a lambda (round 299): a lambda here could be emptied
+        # when Python collected the detail in a ring, while Qt still called it.
+        detail.destroyed.connect(self._gone)
         detail.show_element = self.show_element
+
+    def _gone(self, *_a) -> None:
+        _safe(self._release)
 
     def _release(self) -> None:
         from PyQt6 import sip

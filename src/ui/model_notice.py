@@ -17,6 +17,15 @@ SHOW_MS = 20000
 class _Bridge(QObject):
     notice = pyqtSignal(str)
 
+    def gone(self, *_a) -> None:
+        """The window is closing: stop sending it notices (they go to the
+        console only, as before install)."""
+        global _bridge
+        from src.ai import task_server
+        if _bridge is self:
+            _bridge = None
+            task_server.set_notifier(None)
+
 
 _bridge = None
 
@@ -29,15 +38,10 @@ def install(parent: QWidget) -> None:
     bridge.notice.connect(lambda message: _show(parent, message))
     _bridge = bridge
     task_server.set_notifier(bridge.notice.emit)
-
-    def gone(*_a) -> None:
-        """The window is closing: stop sending it notices (they go to the
-        console only, as before install)."""
-        global _bridge
-        if _bridge is bridge:
-            _bridge = None
-            task_server.set_notifier(None)
-    parent.destroyed.connect(gone)
+    # A method of the bridge, never an inner function (round 299): one was
+    # emptied when Python collected the window in a ring, and Qt then
+    # called it as the window went (a segmentation fault).
+    parent.destroyed.connect(bridge.gone)
     from src.ui import server_notice           # L.2: waits with Cancel; a server's key
     server_notice.install(parent)
 

@@ -293,14 +293,15 @@ def test_the_gate_reads_an_entry():
 def test_nothing_in_the_app_reads_the_gate_or_imports_offline():
     # T.5 (round 196): the gate is read by the controller and the per-model
     # row's store, and by nothing else; offline.py is still never imported.
+    # The module's whole name: PC.11d's `src.ai.offline_load` is another module.
+    import re
     readers = ("offline.py", "gate.py", "controller.py", "model_setup.py")
     for p in (ROOT / "src").rglob("*.py"):
         if p.parent.name == "sampling" and p.name in readers:
             continue
         text = p.read_text(encoding="utf-8", errors="replace")
-        assert "sampling.offline" not in text and "import offline" not in text, p
+        assert not re.search(r"sampling\.offline\b|import offline\b", text), p
         assert "sampling.gate" not in text and "sampling import gate" not in text, p
-    import re
     for name in ("controller.py", "model_setup.py"):
         text = (ROOT / "src" / "ai" / "sampling" / name).read_text(encoding="utf-8")
         assert not re.search(r"^\s*(from|import)\s.*\b(offline|env)\b", text, re.M), name

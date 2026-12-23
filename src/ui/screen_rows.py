@@ -551,6 +551,12 @@ class ScreenRows(QObject):
 
     def eventFilter(self, obj, event) -> bool:     # noqa: N802 (Qt)
         t = event.type()
+        if t not in (QEvent.Type.ChildAdded, QEvent.Type.ChildRemoved, QEvent.Type.Show):
+            return False
+        from src.ui.ui_kit import filter_parts           # looks first that it is whole (S.24b)
+        if filter_parts(self, obj, "mw", "head") is None \
+                and filter_parts(self, obj, "_stack", "mw", "head") is None:
+            return False
         if t in (QEvent.Type.ChildAdded, QEvent.Type.ChildRemoved):
             soon(lambda: refresh(self.mw), self, self.mw)       # a tab added, or taken away
         elif t == QEvent.Type.Show and not getattr(self, "_seen", False):

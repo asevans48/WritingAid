@@ -341,6 +341,16 @@ is `SP.16`; now is `SP.18 before`, no app code having changed):
 | The five seconds after that, small | 47.8 | 57, or SP.17's share said | **198.5**; 51.7 with SP.17's editor off |
 | Prose Profile after a start, large | 139.4 | 167 | **294.0, missed** (PC.1's whole subproject; SP.18b) |
 
+**SP.18b's** (22 December; Prose Profile counts only what it shows; five runs;
+before is `SP.18b before` with `--kept-full` and `SP.18b before prose` with
+`--prose`, the same day; after, `SP.18b` and `SP.18b prose`):
+
+| What | Before | Target | Now |
+|---|---|---|---|
+| Prose Profile after a start, large | 290.2 | 167 | **154.1** |
+| The whole large project, to the last part in (`--prose`) | 1,077.7 | said | **539.4** |
+| The open chapter's own figures at a start, large | 119.2 | no worse | 107.1 |
+
 In SP.10's first run Plot shown again was 34 (of 30) and Feedback the first time
 84 (of 80); on 20 December they were 27 and 70.
 
@@ -1218,3 +1228,15 @@ app mended; left:**
    78.0, large 45.8 → 55.8; the repeated words reviewed after typing,
    large, 14.7 → 26.2. The window built is 925.5 ms (824.5 in SP.16; within
    a fifth). They came after SP.16; which piece made them is not known.
+
+**SP.18b (22 December): Prose Profile counts only what it shows; left:**
+
+1. **Revise's first check of the large book had a longest pause of 60.6 ms**
+   (49.2 in `SP.18b before`, the same day). That check counts every statistic,
+   as before: nothing of SP.18b's runs in it. With the old way put back in
+   every child it was 60.3, so it is not SP.18b's; the same code gave 49.2 at
+   14:00 and 60.5 to 60.7 from 14:30. The machine, not traced (as SP.17's 3).
+2. **The rest of a part's measuring for Prose Profile** (about 13 ms a part of
+   the large sample) is the two checks' adverbs and passive voice, the words and
+   sentences counted and the readability. Kept from one run to the next it would
+   be SP.15's (question SP.18b (a)).

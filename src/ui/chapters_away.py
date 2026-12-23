@@ -57,8 +57,11 @@ class _Watch(QObject):
         self.mw = main_window
 
     def eventFilter(self, obj, event) -> bool:              # noqa: N802
-        if obj is self.mw and event.type() == QEvent.Type.Resize:
-            place(self.mw)
+        if event.type() == QEvent.Type.Resize:
+            from src.ui.ui_kit import filter_parts       # looks first that it is whole (S.24b)
+            parts = filter_parts(self, obj, "mw")
+            if parts is not None:
+                place(parts[0])
         return False
 
 

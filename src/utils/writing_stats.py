@@ -18,6 +18,23 @@ from src.utils import style_checks as _style_checks
 EDITOR_STYLE_KINDS = {"passive", "adverb", "cliche", "sticky_sentence", "echo",
                       "long_sentence"}
 
+# SP.18b: the parts of the analysis and the fields each one fills. The words,
+# sentences, paragraphs and average lengths are always counted. ``analyze``
+# with ``only`` runs the parts named and leaves the rest at their defaults.
+PARTS: Dict[str, Tuple[str, ...]] = {
+    "lengths": ("short_sentences", "medium_sentences", "long_sentences",
+                "very_long_sentences", "sentence_length_score", "sentence_length_n",
+                "sentence_length_sum", "sentence_length_sumsq"),
+    "sticky": ("sticky_sentences", "sticky_sentence_count", "avg_glue_index"),
+    "echoes": ("echoes", "echo_count"),
+    "passive": ("passive_sentences", "passive_count", "passive_percentage"),
+    "dialogue": ("dialogue_percentage", "dialogue_tags", "overused_dialogue_tags"),
+    "readability": ("flesch_reading_ease", "flesch_grade_level", "syllable_count"),
+    "adverbs": ("adverbs", "adverb_count", "adverb_percentage"),
+    "cliches": ("cliches", "cliche_count"),
+}
+_NEED_STYLE = frozenset({"echoes", "adverbs", "cliches"})   # read the editor's style checks
+
 
 @dataclass
 class WritingStats:
@@ -123,15 +140,22 @@ class ProWritingAnalyzer:
     def __init__(self):
         """Initialize analyzer."""
 
-    def analyze(self, text: str) -> WritingStats:
+    def analyze(self, text: str, only: Optional[Iterable[str]] = None) -> WritingStats:
         """Perform comprehensive text analysis.
 
         Args:
             text: The text to analyze
+            only: SP.18b: the parts of ``PARTS`` to run; the fields of the
+                others keep their defaults (``counted`` names the fields that
+                hold figures). None: every part, as always.
 
         Returns:
             WritingStats with all metrics
         """
+        want = set(PARTS) if only is None else set(only)
+        unknown = want - set(PARTS)
+        if unknown:
+            raise ValueError(f"no such part of the analysis: {sorted(unknown)}")
         stats = WritingStats()
 
         if not text or not text.strip():
@@ -158,33 +182,44 @@ class ProWritingAnalyzer:
         stats.avg_word_length = sum(len(w) for w in words) / len(words)
 
         # The editor's style checks, once, for the measures they share (R.4).
-        self._style = _style_checks.analyze_document(text, EDITOR_STYLE_KINDS)
+        self._style = self._run_style_checks(text) if want & _NEED_STYLE else []
 
         # Sentence length analysis
-        self._analyze_sentence_lengths(sentences, stats)
+        if "lengths" in want:
+            self._analyze_sentence_lengths(sentences, stats)
 
         # Sticky sentences
-        self._analyze_sticky_sentences(sentences, stats)
+        if "sticky" in want:
+            self._analyze_sticky_sentences(sentences, stats)
 
         # Echoes
-        self._analyze_echoes(text, stats)
+        if "echoes" in want:
+            self._analyze_echoes(text, stats)
 
         # Passive voice
-        self._analyze_passive_voice(sentences, stats)
+        if "passive" in want:
+            self._analyze_passive_voice(sentences, stats)
 
         # Dialogue analysis
-        self._analyze_dialogue(text, sentences, stats)
+        if "dialogue" in want:
+            self._analyze_dialogue(text, sentences, stats)
 
         # Readability
-        self._calculate_readability(text, words, sentences, stats)
+        if "readability" in want:
+            self._calculate_readability(text, words, sentences, stats)
 
         # Adverbs
-        self._analyze_adverbs(words, stats)
+        if "adverbs" in want:
+            self._analyze_adverbs(words, stats)
 
         # Clichés
-        self._detect_cliches(text, stats)
+        if "cliches" in want:
+            self._detect_cliches(text, stats)
 
         return stats
+
+    def _run_style_checks(self, text: str) -> list:
+        return _style_checks.analyze_document(text, EDITOR_STYLE_KINDS)
 
     def _split_sentences(self, text: str) -> List[str]:
         """Split text into sentences."""
@@ -363,3 +398,36 @@ class ProWritingAnalyzer:
 
     def _style_of(self, kind: str) -> list:
         return [i for i in getattr(self, "_style", []) if i.kind == kind]
+
+
+def counted(only: Iterable[str]) -> frozenset:
+    """SP.18b: the fields of ``WritingStats`` that hold figures after
+    ``analyze(text, only)``."""
+    from dataclasses import fields
+    left = {f for part, names in PARTS.items() if part not in set(only) for f in names}
+    return frozenset(f.name for f in fields(WritingStats) if f.name not in left)
+
+
+class FewStats:
+    """SP.18b: the figures of an analysis run for a few parts, read as a
+    ``WritingStats``. A field of a part that was not run is never answered
+    with its default: it is read from ``whole()``, the whole analysis, worked
+    out the first time it is asked for. Read only."""
+
+    __slots__ = ("_few", "_whole", "_counted")
+
+    def __init__(self, few: WritingStats, only: Iterable[str],
+                 whole: Callable[[], WritingStats]):
+        object.__setattr__(self, "_few", few)
+        object.__setattr__(self, "_whole", whole)
+        object.__setattr__(self, "_counted", counted(only))
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("__") or name in FewStats.__slots__:    # not made yet (a copy)
+            raise AttributeError(name)
+        if name in self._counted:
+            return getattr(self._few, name)
+        return getattr(self._whole(), name)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        raise AttributeError("the figures are read only")

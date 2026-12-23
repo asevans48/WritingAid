@@ -4,6 +4,7 @@ import gc
 import weakref
 from typing import Optional, Dict, List, TYPE_CHECKING
 from enum import Enum
+from src.ai import offline_load
 from src.ai.device_utils import detect_device, can_use_quantization
 from src.ai.mlx_utils import register_model_release_hook as _register_model_release_hook
 
@@ -412,16 +413,16 @@ class LLMClient:
                     model_kwargs["trust_remote_code"] = True
 
                 # Load tokenizer
-                self._hf_tokenizer = AutoTokenizer.from_pretrained(
-                    self.hf_config.model_id,
+                self._hf_tokenizer = offline_load.pretrained(
+                    AutoTokenizer, self.hf_config.model_id,
                     trust_remote_code=self.hf_config.trust_remote_code
                 )
 
                 print(f"Loading model on {device_name} with dtype {dtype}")
 
                 # Load model
-                model = AutoModelForCausalLM.from_pretrained(
-                    self.hf_config.model_id,
+                model = offline_load.pretrained(
+                    AutoModelForCausalLM, self.hf_config.model_id,
                     torch_dtype=dtype,
                     **model_kwargs
                 )

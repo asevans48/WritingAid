@@ -805,7 +805,8 @@ def window_of(mw: Any, make: bool = False) -> Optional[BesideWindow]:
         win = BesideWindow(mw)
         try:
             setattr(mw, ATTR, win)
-            win.destroyed.connect(lambda *_a, m=mw: _forget(m))
+            from src.ui.kept import kept         # round 299: never a bare lambda here
+            win.destroyed.connect(kept(win, lambda *_a, m=mw: _forget(m)))
         except Exception:
             pass
     return win

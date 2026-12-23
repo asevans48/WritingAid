@@ -29,6 +29,15 @@ class _Bridge(QObject):
     wait = pyqtSignal(str, str)
     key = pyqtSignal(str)
 
+    def gone(self, *_a) -> None:
+        """The window is closing: stop sending it waits and key questions."""
+        global _bridge
+        from src.ai import task_server
+        if _bridge is self:
+            _bridge = None
+            task_server.set_wait_notifier(None)
+            task_server.set_key_asker(None)
+
 
 def install(parent: QWidget) -> None:
     global _bridge
@@ -39,14 +48,10 @@ def install(parent: QWidget) -> None:
     _bridge = bridge
     task_server.set_wait_notifier(bridge.wait.emit)
     task_server.set_key_asker(bridge.key.emit)
-
-    def gone(*_a) -> None:
-        global _bridge
-        if _bridge is bridge:
-            _bridge = None
-            task_server.set_wait_notifier(None)
-            task_server.set_key_asker(None)
-    parent.destroyed.connect(gone)
+    # A method of the bridge, never an inner function (round 299): one was
+    # emptied when Python collected the window in a ring, and Qt then
+    # called it as the window went (a segmentation fault).
+    parent.destroyed.connect(bridge.gone)
 
 
 def _alive(parent: QWidget) -> bool:

@@ -168,14 +168,42 @@ def _visible_rect(rect: QRect, screen_name: str) -> Optional[QRect]:
     return None
 
 
+def filter_parts(keeper: QObject, obj, *names: str) -> Optional[tuple]:
+    """A filter's own parts, or None when it should do nothing (S.24b).
+
+    Python can empty a filter that is thrown away in a ring with what it
+    watches (its attributes go) while Qt, deleting the window, still sends it
+    the window's Hide event: reading ``self.window`` then ended the process.
+    An emptied filter lets go of ``obj`` so Qt sends it nothing more; with no
+    application, or what it watches deleted, it does nothing."""
+    parts = tuple(getattr(keeper, n, None) for n in names)
+    if any(p is None for p in parts):
+        try:
+            obj.removeEventFilter(keeper)
+        except Exception:
+            pass
+        return None
+    try:
+        from PyQt6 import sip
+        from PyQt6.QtWidgets import QApplication
+        if QApplication.instance() is None or sip.isdeleted(parts[0]) \
+                or sip.unwrapinstance(obj) != sip.unwrapinstance(parts[0]):
+            return None
+    except Exception:
+        return None
+    return parts
+
+
 class _GeometryKeeper(QObject):
     def __init__(self, window: QWidget, key: str):
         super().__init__(window)
         self.window, self.key = window, key
 
     def eventFilter(self, obj, event) -> bool:
-        if obj is self.window and event.type() in (QEvent.Type.Close, QEvent.Type.Hide):
-            save_geometry(self.window, self.key)
+        if event.type() in (QEvent.Type.Close, QEvent.Type.Hide):
+            parts = filter_parts(self, obj, "window", "key")
+            if parts is not None:
+                save_geometry(*parts)
         return False
 
 
@@ -670,9 +698,10 @@ class _GrowWithText(QObject):
         edit.document().contentsChanged.connect(self.fit)
 
     def eventFilter(self, obj, event) -> bool:
-        if obj is self.edit and event.type() in (
+        if event.type() in (
                 QEvent.Type.Show, QEvent.Type.Resize, QEvent.Type.FontChange,
-                QEvent.Type.StyleChange, QEvent.Type.Polish):
+                QEvent.Type.StyleChange, QEvent.Type.Polish) \
+                and filter_parts(self, obj, "edit", "max_lines") is not None:
             self.fit()
         return False
 
@@ -1039,7 +1068,8 @@ class _StackWhenNarrow(QObject):
         self.row, self.host, self.room = row, host, room
 
     def eventFilter(self, obj, event) -> bool:
-        if obj is self.host and event.type() in (QEvent.Type.Resize, QEvent.Type.Show):
+        if event.type() in (QEvent.Type.Resize, QEvent.Type.Show) \
+                and filter_parts(self, obj, "host", "row", "room") is not None:
             self.fit()
         return False
 

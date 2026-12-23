@@ -420,6 +420,115 @@ def test_a_context_for_two_kinds_asked_for_another_looks_for_every_kind(tmp_path
     assert set(looked_for) == {frozenset(set(style_checks.KINDS) - {"preference"})}
 
 
+# ── SP.18b: Prose Profile counts only what it shows ───────────────────
+
+# Sticky sentences, an echo, a cliché, passive voice and adverbs, so every
+# part of the analysis left out finds something.
+EVERY_PART = (PROSE + "It was as cold as ice, as cold as ice. The man was in the house and "
+              "it was the case that he was there for the most part of the time of the day. "
+              "The wind was cold and the cold wind blew.\n" + TEXT)
+
+LEFT_OUT = ("_analyze_sticky_sentences", "_analyze_echoes", "_analyze_passive_voice",
+            "_analyze_adverbs", "_detect_cliches", "_run_style_checks")
+
+
+def _with_every_statistic(monkeypatch, work: Callable[[], Any]) -> Any:
+    """``work`` as it was before SP.18b: the whole writing analysis for every
+    part, whatever is shown."""
+    from src.ai import prose_scope as ps
+    from src.utils.writing_stats import ProWritingAnalyzer
+
+    def whole(self: Any) -> Any:
+        return self._lazy("stats", lambda: ProWritingAnalyzer().analyze(self.text))
+    with monkeypatch.context() as m:
+        m.setattr(rd.CheckContext, "stats", whole)
+        m.setattr(prose_snapshot, "_CACHE", {})
+        ps.forget()
+        try:
+            return work()
+        finally:
+            ps.forget()
+
+
+def _shown(s: Any) -> Any:
+    """Everything of a snapshot: what is shown and every count kept for a whole."""
+    return None if s is None else (s, s.counts)
+
+
+def _sample(name: str, tmp_path: Path) -> Any:
+    if name in speed_samples.SAMPLES:
+        return WriterProject.load_project(str(speed_samples.build(name, tmp_path)))
+    return (kind_samples.build_hybrid(tmp_path) if name == "kinds_hybrid"
+            else kind_samples.build(name, tmp_path))
+
+
+@pytest.mark.parametrize("name", ["small", "hybrid", "kinds_hybrid", *kind_samples.KINDS])
+def test_every_figure_and_count_of_every_part_and_whole_is_the_same(name, tmp_path,
+                                                                    monkeypatch):
+    """Danger 1 of SP.18b: each part of every sample, each with a passage that
+    has every kind of finding added, and the whole project, its subprojects and
+    its parts as a run of Prose Profile puts them together, field by field."""
+    from src.ai import prose_scope as ps
+    p = _sample(name, tmp_path)
+
+    def figures() -> Any:
+        ps.forget()
+        prose_snapshot._CACHE.clear()
+        res = ps.walk(p, ps.Scope.whole())
+        assert res is not None and res.complete
+        alone = [_shown(prose_snapshot.measure(p, (ch.content or "") + extra, ch.title, scope,
+                                               remember=False))
+                 for scope, ch in _chapters(p) for extra in ("", "\n" + EVERY_PART)]
+        return (_shown(res.snapshot), {k: _shown(v) for k, v in res.parts.items()},
+                {k: _shown(v) for k, v in res.subs.items()}, sorted(res.unread), alone)
+    now = figures()
+    assert any(s and s[0].rows for s in now[4]) and now[0] is not None
+    assert now == _with_every_statistic(monkeypatch, figures)
+
+
+def test_a_statistic_not_counted_is_worked_out_when_it_is_read(tmp_path):
+    """Danger 2 of SP.18b: a context made for Prose Profile's few never answers a
+    statistic it left out with its default."""
+    from dataclasses import fields
+
+    from src.utils.writing_stats import WritingStats
+    p = _project(tmp_path, texts=(EVERY_PART,))
+    few, whole = _context(p, ("adverb", "passive")), _context(p, None)
+    got, want = few.stats(), whole.stats()
+    assert want.sticky_sentence_count and want.echo_count and want.cliche_count
+    assert want.passive_count and want.adverb_count
+    for f in fields(WritingStats):
+        assert getattr(got, f.name) == getattr(want, f.name), f.name
+    with pytest.raises(AttributeError):
+        got.word_count = 0                               # read only: one answer for every reader
+
+
+def test_a_run_of_prose_profile_counts_nothing_it_does_not_show(tmp_path, monkeypatch):
+    """SP.18b: the statistics Prose Profile never shows from the analysis are
+    not counted in a run (they were, once a part, before)."""
+    from src.ai import prose_scope as ps
+    from src.utils import writing_stats as ws
+    called: List[str] = []
+    for name in LEFT_OUT:
+        real = getattr(ws.ProWritingAnalyzer, name)
+
+        def noted(self: Any, *a: Any, _name: str = name, _real: Any = real) -> Any:
+            called.append(_name)
+            return _real(self, *a)
+        monkeypatch.setattr(ws.ProWritingAnalyzer, name, noted)
+    p = _project(tmp_path, texts=(EVERY_PART, PROSE), novella=(EVERY_PART,))
+    ps.forget()
+    try:
+        res = ps.walk(p, ps.Scope.whole())
+    finally:
+        ps.forget()
+    assert res is not None and res.complete and len(res.parts) == 3
+    assert any(r.label == "Adverbs" for r in res.snapshot.rows)
+    assert called == []
+    ws.ProWritingAnalyzer().analyze(EVERY_PART)          # the whole analysis still runs them all
+    assert sorted(set(called)) == sorted(LEFT_OUT)
+
+
 # ── The whole book, measured in the background ────────────────────────
 
 class _Held:

@@ -460,7 +460,8 @@ def _follow(page: Any) -> None:
         except Exception:
             pass
     try:
-        page.destroyed.connect(let_go)
+        from src.ui.kept import kept            # round 299: never a bare inner function here
+        page.destroyed.connect(kept(page, let_go))
     except Exception:
         pass
 

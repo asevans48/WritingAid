@@ -16,6 +16,14 @@ from src.data import safe_store
 class _StoreNotice(QObject):
     notice = pyqtSignal(str)
 
+    def gone(self, *_a) -> None:
+        """The window is closing: stop sending it notices (a notice shown over a
+        deleted window aborts Qt). Later notices wait, as before install."""
+        global _bridge
+        if _bridge is self:
+            _bridge = None
+            safe_store.set_notifier(None)
+
 
 _bridge = None
 
@@ -28,15 +36,10 @@ def install(parent: QWidget) -> None:
     _bridge = bridge                       # keep it alive with the window
     emit = bridge.notice.emit
     safe_store.set_notifier(emit)
-
-    def gone(*_a) -> None:
-        """The window is closing: stop sending it notices (a notice shown over a
-        deleted window aborts Qt). Later notices wait, as before install."""
-        global _bridge
-        if _bridge is bridge:
-            _bridge = None
-            safe_store.set_notifier(None)
-    parent.destroyed.connect(gone)
+    # A method of the bridge, never an inner function (round 299): one was
+    # emptied when Python collected the window in a ring, and Qt then
+    # called it as the window went (a segmentation fault).
+    parent.destroyed.connect(bridge.gone)
 
 
 def _show(parent: QWidget, message: str) -> None:

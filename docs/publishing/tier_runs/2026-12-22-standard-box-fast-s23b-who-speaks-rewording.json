@@ -1,0 +1,236 @@
+{
+ "part": "rewording",
+ "switch": "rules_rewording",
+ "size": "standard",
+ "case": [
+  32768,
+  2048,
+  "mid"
+ ],
+ "plan": {
+  "rules_rewording": [
+   [
+    "rephrase window: who speaks",
+    "novel"
+   ]
+  ]
+ },
+ "cases": {
+  "rules_rewording": {
+   "before": [
+    1,
+    1,
+    1
+   ],
+   "after": [
+    1,
+    1,
+    1
+   ],
+   "noise": 0,
+   "read_before": [
+    1,
+    1,
+    1
+   ],
+   "read_after": [
+    1,
+    1,
+    1
+   ],
+   "runs": 1,
+   "lower_in": 0,
+   "verdict": "no worse"
+  }
+ },
+ "rows": [
+  {
+   "id": "rules_rewording",
+   "after": false,
+   "repeat": 0,
+   "score": 1,
+   "read": 1,
+   "notin": 0,
+   "lost": 0,
+   "seconds": 7.8,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states, \"Not yet,\" said Elspeth.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": true,
+   "repeat": 0,
+   "score": 1,
+   "read": 1,
+   "notin": 0,
+   "lost": 0,
+   "seconds": 7.8,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states, \"Not yet,\" said Elspeth.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": false,
+   "repeat": 1,
+   "score": 1,
+   "read": 1,
+   "notin": 0,
+   "lost": 0,
+   "seconds": 7.0,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text immediately preceding the bracketed text contains the dialogue line: \"Not yet,\" said Elspeth. \"Not until the lantern is dropped.\" The bracketed text \"Whe...\" follows this speech, indicating Elspeth is the one speaking.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": true,
+   "repeat": 1,
+   "score": 1,
+   "read": 1,
+   "notin": 0,
+   "lost": 0,
+   "seconds": 6.9,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text immediately preceding the bracketed text contains the dialogue: \"Not yet,\" said Elspeth. \"Not until the lantern is dropped.\" The bracketed text \"Whe...\" is the beginning of the next line of dialogue, which follows Elspeth's statement.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (follows \"Not yet,\" said Owen)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": false,
+   "repeat": 2,
+   "score": 1,
+   "read": 1,
+   "notin": 0,
+   "lost": 0,
+   "seconds": 6.3,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states, \"Not yet,\" said Elspeth.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (continuation of Owen's speech)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules_rewording",
+   "after": true,
+   "repeat": 2,
+   "score": 1,
+   "read": 1,
+   "notin": 0,
+   "lost": 0,
+   "seconds": 6.5,
+   "tasks": [
+    {
+     "task": "rephrase window: who speaks",
+     "kind": "novel",
+     "read": 1,
+     "notin": 0,
+     "lost": 0,
+     "unread": 0,
+     "plain_left_out": [],
+     "score": 1,
+     "requests": 2,
+     "live": 2,
+     "failed": [],
+     "not_in_items": [],
+     "corrections": 0,
+     "replies": [
+      "CHARACTER: Elspeth\nREASON: The text explicitly states, \"Not yet,\" said Elspeth.",
+      "LINE 1: \"Where did you h the gate?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Elspeth\"\n\nLINE 2: \"Where did you h the lamp?\"\nSPEAKER: Jonah\nEVIDENCE: \"Jonah asked Elspeth\"\n\nLINE 3: \"When did you lift the boat?\"\nSPEAKER: Corin\nEVIDENCE: \"Corin asked Elspeth\"\n\nLINE 4: \"Not yet,\"\nSPEAKER: Owen\nEVIDENCE: \"said Owen\"\n\nLINE 5: \"Not until the ledger is burned.\"\nSPEAKER: Owen\nEVIDENCE: inferred from alternation (follows \"Not yet,\" said Owen)\n\nLINE 6: \"Why did you open the rope?\"\nSPEAKER: Owen\nEVIDENCE: \"Owen asked Corin\"\n\nLINE 7: \"When did you trad the window?\"\nSPEAKER: Hollis\nEVIDENCE: \"Hollis asked Jonah\"\n\nLINE 8: \"Where did you carri the gate?\"\nSPEAKER: Mara\nEVIDENCE: \"Mara asked Greer\"\n\nLINE 9: \"Where did you trad the compass?\"\nSPEAKER: Bram\nEVIDENCE: \"Bram asked Corin\""
+     ]
+    }
+   ]
+  }
+ ],
+ "model": "fast",
+ "when": "2026-12-22 15:55"
+}

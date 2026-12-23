@@ -3850,6 +3850,8 @@ class SettingsDialog(QDialog):
                 self.vs_video_backend_combo.currentData()
                 or "placeholder",
         })
+        from src.ai.image_generation_agent import settings_saved
+        settings_saved()            # PC.11e: the next picture reads them afresh
 
     def get_settings(self) -> dict:
         """Get updated settings."""

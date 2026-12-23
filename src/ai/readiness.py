@@ -447,6 +447,12 @@ class Book:
         return _hash(blob + "|" + "|".join(plans))
 
 
+# SP.18b: the parts of the writing analysis Prose Profile shows (sentence
+# lengths and variety, the dialogue share, readability; the words and sentences
+# are always counted). Its adverbs and passive voice are the checks' own.
+SHOWN_STATS = ("lengths", "dialogue", "readability")
+
+
 class CheckContext:
     def __init__(self, project, scope, chapter, text, *, is_opening, route, genre,
                  llm=None, scanner: Optional[Scanner] = None, book: Optional[Book] = None,
@@ -526,8 +532,17 @@ class CheckContext:
         return self._lazy("overdescribed", lambda: scan(self.text))
 
     def stats(self):
-        from src.utils.writing_stats import ProWritingAnalyzer
-        return self._lazy("stats", lambda: ProWritingAnalyzer().analyze(self.text))
+        """The writing statistics. A context made for a few style kinds (Prose
+        Profile, SP.10) counts only the parts Prose Profile shows (SP.18b); any
+        other figure read from it is worked out then, with the whole analysis."""
+        from src.utils.writing_stats import FewStats, ProWritingAnalyzer
+
+        def whole():
+            return self._lazy("stats", lambda: ProWritingAnalyzer().analyze(self.text))
+        if self._only is None or "stats" in self._cache:
+            return whole()
+        return self._lazy(("stats", SHOWN_STATS), lambda: FewStats(
+            ProWritingAnalyzer().analyze(self.text, only=SHOWN_STATS), SHOWN_STATS, whole))
 
     def paragraph_of(self, pos: int) -> int:
         return self.text.count("\n", 0, max(0, pos))

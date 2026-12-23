@@ -502,7 +502,10 @@ def start(owner, speaker: Optional[Speaker] = None) -> Optional[ListenSession]:
                             on_finish=lambda why: _finished(owner, why), parent=owner)
     owner._listen_session = session
     # The chapter editor is deleted when another chapter opens: stop then.
-    owner.destroyed.connect(lambda *_: _quiet_stop(speaker))
+    # Through ``kept`` (round 299): a bare lambda could be emptied when Python
+    # collected the editor in a ring, while Qt still called it.
+    from src.ui.kept import kept
+    owner.destroyed.connect(kept(owner, lambda *_: _quiet_stop(speaker)))
     cur = owner.editor.textCursor()
     if cur.hasSelection():
         a, b = cur.selectionStart(), cur.selectionEnd()

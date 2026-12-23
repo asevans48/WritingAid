@@ -159,8 +159,9 @@ class SDXLBackend(ImageBackend):
         kwargs = {"torch_dtype": dtype, "use_safetensors": True}
         if token:
             kwargs["token"] = token
-        self._pipe = StableDiffusionXLPipeline.from_pretrained(
-            _SDXL_REPO_ID, **kwargs)
+        from src.ai import offline_load
+        self._pipe = offline_load.pretrained(
+            StableDiffusionXLPipeline, _SDXL_REPO_ID, **kwargs)
         self._pipe.to(device)
         # Memory-saver: SDXL's slicing tricks let it run on smaller
         # GPUs at a slight speed cost. Cheap to enable; if VRAM

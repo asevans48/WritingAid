@@ -19,6 +19,7 @@ from PyQt6.QtCore import QEvent, QObject, Qt
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLayout, QWidget
 
 from src.ui import fonts, theme
+from src.ui.ui_kit import filter_parts      # S.24b: a filter looks first that it is whole
 
 MEASURE = 720            # the longest line, in px (DESIGN.md, Layout)
 INSET = 6                # children sit inside the rounded edge
@@ -35,7 +36,7 @@ class Column(QObject):
         self._last = None
 
     def eventFilter(self, obj, event) -> bool:                  # noqa: N802
-        if obj is self.editor and event.type() == QEvent.Type.Resize:
+        if event.type() == QEvent.Type.Resize and filter_parts(self, obj, "editor") is not None:
             self.fit()
         return False
 

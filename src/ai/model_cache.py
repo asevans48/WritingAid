@@ -329,6 +329,7 @@ class LoadedModelCache:
         load_quietly("transformers:AutoTokenizer", "torch")
         from transformers import AutoTokenizer, AutoModelForCausalLM
         import torch
+        from src.ai import offline_load
 
         # Pick a sensible dtype. bf16 for accelerators that support it
         # (CUDA, MPS); fp32 on plain CPU. Dtype matters for the RAM
@@ -347,11 +348,11 @@ class LoadedModelCache:
                 raise ValueError(
                     f"Trained adapter {registry_entry.id!r} has no "
                     f"base_model recorded in the registry; cannot load.")
-            tokenizer = AutoTokenizer.from_pretrained(
-                path,
+            tokenizer = offline_load.pretrained(
+                AutoTokenizer, path,
                 trust_remote_code=trust_remote_code)
-            base_model = AutoModelForCausalLM.from_pretrained(
-                base,
+            base_model = offline_load.pretrained(
+                AutoModelForCausalLM, base,
                 torch_dtype=dtype,
                 device_map="auto",
                 trust_remote_code=trust_remote_code)
@@ -361,11 +362,11 @@ class LoadedModelCache:
 
         # Trained full model OR pretrained (built-in or pinned).
         load_id = path if path else base or registry_entry.id
-        tokenizer = AutoTokenizer.from_pretrained(
-            load_id,
+        tokenizer = offline_load.pretrained(
+            AutoTokenizer, load_id,
             trust_remote_code=trust_remote_code)
-        model = AutoModelForCausalLM.from_pretrained(
-            load_id,
+        model = offline_load.pretrained(
+            AutoModelForCausalLM, load_id,
             torch_dtype=dtype,
             device_map="auto",
             trust_remote_code=trust_remote_code)

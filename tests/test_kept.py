@@ -163,3 +163,48 @@ def test_none_is_connected_loose():
     loose = {k: v for k, v in loose.items() if v}
     # after a fix: the document is kept on purpose (``_docs``) until it has gone
     assert set(loose) <= {"answer_scores_ui.py"} and len(loose.get("answer_scores_ui.py", [])) <= 2, loose
+
+
+#: Where a lambda on ``destroyed`` is safe (round 299): the part that says it
+#: is going is held by a list of the module's own until then, so Python never
+#: throws it away in a ring and the lambda cannot be emptied first.
+HELD_UNTIL_GONE = {"answer_scores_ui.py": 1,   # the document, in ``_docs``
+                   "kept.py": 1,               # the part, in ``_GOING``
+                   "model_pages.py": 1}        # the page, in ``per_task_model_picker._live``
+
+
+def _loose_on_going(tree):
+    """Lines where a lambda or an inner function is connected straight to a
+    ``destroyed`` signal (``kept(...)`` or a method is what it should be)."""
+    found = set()
+    for fn in ast.walk(tree):
+        if not isinstance(fn, ast.FunctionDef):
+            continue
+        inner = {n.name for n in ast.walk(fn) if isinstance(n, ast.FunctionDef) and n is not fn}
+        for n in ast.walk(fn):
+            if _getter(n) != "connect" or not n.args or not isinstance(n.func.value, ast.Attribute):
+                continue
+            work = n.args[0]
+            if n.func.value.attr == "destroyed" and (
+                    isinstance(work, ast.Lambda)
+                    or isinstance(work, ast.Name) and work.id in inner):
+                found.add(n.lineno)
+    return sorted(found)
+
+
+def test_the_going_watch_finds_one():
+    src = ("def f(w, s):\n    w.destroyed.connect(lambda *_: s.clear())\n"
+           "    def gone(*_a):\n        pass\n    w.destroyed.connect(gone)\n"
+           "    w.destroyed.connect(kept(w, lambda: 1))\n    w.destroyed.connect(s.clear)\n")
+    assert _loose_on_going(ast.parse(src)) == [2, 5]
+
+
+def test_nothing_is_told_of_its_own_going_through_a_loose_function():
+    """Round 294 mended ``background.py``; round 299 the same in
+    ``world_as_of``, ``listen_mark``, ``beside_window``, ``main_window``,
+    ``relation_page`` and the three notices (which ended the process:
+    ``test_store_notice.py``). Failed before round 299 with those eight lines."""
+    loose = {p.name: _loose_on_going(ast.parse(p.read_text(encoding="utf-8")))
+             for p in sorted((ROOT / "src").rglob("*.py")) if not p.name.startswith("._")}
+    loose = {k: len(v) for k, v in loose.items() if v}
+    assert loose == HELD_UNTIL_GONE, loose

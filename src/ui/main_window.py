@@ -11840,8 +11840,9 @@ class MainWindow(QMainWindow):
                                 initial_draft_id=draft.id, parent=self)
         # Persist edits when the user saves in the secondary window
         win.draft_saved.connect(lambda _id: self._on_draft_saved())
-        win.destroyed.connect(lambda: self._draft_windows.remove(win)
-                              if win in self._draft_windows else None)
+        from src.ui.kept import kept  # round 299: never a bare lambda on destroyed
+        win.destroyed.connect(kept(win, lambda: self._draft_windows.remove(win)
+                                   if win in self._draft_windows else None))
         self._draft_windows.append(win)
         win.show()
 
