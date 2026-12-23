@@ -290,6 +290,39 @@ def test_one_word_asked_about_checks_one_paragraph(app, counted):
     assert len(counted) == 1 and left(ed)
 
 
+def test_the_spelling_setting_is_looked_up_once_a_turn_not_once_a_word(app, tmp_path,
+                                                                       monkeypatch):
+    """SP.20: the setting for British spellings is worked out once for the
+    first screenful and once for each turn after it, where it was asked of
+    the disk for every word the dictionary does not know; the marks are the
+    ones the chapter checked in one go gets, and a change of setting shows
+    in the next drawing."""
+    from src.models.project import WriterProject
+    from src.utils import spelling_auto
+    p = WriterProject(name="b")
+    p.project_path = str(tmp_path / "b.writerproj")            # a new book: "auto"
+    text = "\n".join(["The colour of the harbour was grey, and the splendour of the "
+                      "parlour held. She recieve the note."] * 120)
+    looked, turns = [], []
+    stored, turn = spelling_auto._stored, first_check.FirstCheck._turn
+    monkeypatch.setattr(spelling_auto, "_stored", lambda pr: looked.append(1) or stored(pr))
+    monkeypatch.setattr(first_check.FirstCheck, "_turn",
+                        lambda self: turns.append(1) or turn(self))
+    ed = opened(text, project=p).editor
+    let_run(app, ed)
+    assert 0 < len(looked) <= len(turns) + 3         # it was 480 and more: 4 words a line
+    old = opened(text, at_once=True, project=p).editor
+    assert shown(ed) == shown(old)
+    words = {e.word for errs in ed.writing_highlighter._errors.values() for e in errs
+             if e.error_type == ErrorType.SPELLING}
+    assert words == {"recieve"}                      # the British forms stand
+    assert spelling_auto.choose(p, "american")       # the Critique's link …
+    ed.writing_highlighter.rehighlight()             # … draws the chapter again
+    words = {e.word for errs in ed.writing_highlighter._errors.values() for e in errs
+             if e.error_type == ErrorType.SPELLING}
+    assert {"colour", "harbour", "recieve"} <= words
+
+
 # The flags are read through ``_errors``, which finishes the check, or one
 # paragraph at a time through ``get_error_at`` and ``phrase_error_at``. The
 # store itself is touched here only.

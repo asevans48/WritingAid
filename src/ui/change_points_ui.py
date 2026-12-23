@@ -245,17 +245,38 @@ def set_card_mark(card: Any, on: bool) -> None:
         card._pc_mark = None
 
 
-def decorate_card(timeline: Any, card: Any) -> None:
+class Drawing:
+    """What every card of one drawing of Plot ▸ Timeline needs (SP.19): the
+    project, and the marked points with the plot's key, the changes file
+    asked for once for the drawing, not once for each card. Made afresh for
+    each drawing (``PlotTimelineWidget._render``), so a mark made
+    between two drawings is drawn."""
+
+    def __init__(self, timeline: Any):
+        from src.ui import timeline_links_ui as tlu
+        self.project = tlu.project_of(timeline)
+        self.points: dict = {}
+        self.key: Optional[str] = None
+        if self.project is None:
+            return
+        data = change_store.read(self.project)
+        if data.get(cp.POINTS):                  # no key worked out with no marks
+            self.points = cp._book(data, cp.POINTS)  # noqa: SLF001
+            self.key = _key_for(timeline)[1]
+
+
+def decorate_card(timeline: Any, card: Any, drawing: Optional[Drawing] = None) -> None:
     """A card on Plot ▸ Timeline: its chip when marked, and its right-click
-    (the call in ``PlotTimelineWidget._render_act_section``)."""
-    from src.ui import timeline_links_ui as tlu
-    project = tlu.project_of(timeline)
+    (the call in ``PlotTimelineWidget._render_act_section``). ``drawing``:
+    what the cards of this drawing share (SP.19); made here when not given."""
+    if drawing is None:
+        drawing = Drawing(timeline)
+    project = drawing.project
     if project is None:
         return
     eid = getattr(card, "event_id", "") or ""
-    if eid and change_store.read(project).get(cp.POINTS):     # no key worked out with no marks
-        _p, key = _key_for(timeline)
-        set_card_mark(card, cp.is_marked(project, cp.plot_id(key, eid)))
+    if eid and drawing.key is not None:
+        set_card_mark(card, cp.plot_id(drawing.key, eid) in drawing.points)
     if getattr(card, "_pc_menu", False):
         return
     from PyQt6.QtCore import Qt

@@ -1,3 +1,3 @@
-The last test round that ran clean: round 297, 22 Dec 2026, rounds 295 and 296 (S.23, S.23b: sixteen prompt switches and the world check as of the part turned on), limited to what changed (no full suite): 2,569 passed, 120 skipped after the mends; the last full suite is round 281's (11,275 passed, 122 skipped, 0 failed).
+The last test round that ran clean: round 310, 23 Dec 2026, rounds 308 and 309 (SP.19, SP.20: opening a large project back under 120 ms; the spelling setting worked out once a check), limited to what changed (no full suite): 7,194 passed, 4 skipped, none failed; the last full suite is round 307's (11,919 passed, 125 skipped, 0 failed).
 This file's modified time is the mark: a test round picks the tests for every file in src/, scripts/ and tests/ changed after it,
 then sets the mark again (touch) when it ends clean. Never touched otherwise.

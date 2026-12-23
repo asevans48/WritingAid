@@ -389,6 +389,30 @@ longest pause, 49.9 → 59.9: SP.17's 3 and SP.18b's 1, the machine); against
 SP.8c. Against `SP.10b` 313 are listed, nearly all of them counts that record
 did not yet have (SP.13's splits, counted from nought); not a comparison.
 
+**SP.19's** (22 December; opening a large project back under 120 ms; five runs,
+`--kept-full`, the samples large and small; before is `SP.19 before`, after
+`SP.19`, the same day):
+
+| What | SP.8c | Before | Target | Now |
+|---|---|---|---|---|
+| The project put into the window, large | 124.2 | 124.9 | 120 | **102.4: met** |
+| The same, small | 70.5 | 62.0 | no worse | 51.6 |
+| The window with the last project in it at a start, large | | 1,007.9 | no worse | 981.7 |
+| Plot shown the first time; again | 102.7; 27.5 | 103.3; 27.0 | no worse | 103.0; 28.2 |
+| Feedback shown the first time in a chapter | 80.4 | 80.2 | 80 | **82.5, missed** (as before) |
+
+**SP.20's** (22 December; the spelling setting worked out once a check;
+five runs, `--kept-full`, the samples large and small; before is `SP.20
+before`, after `SP.20`, the same day):
+
+| What | SP.19 | Before | Target | Now |
+|---|---|---|---|---|
+| Another chapter opened, 600 words | 84.6 | 85.8 | 80 (SP.17's) | **90.4, missed** (its flags 9.0 → 8.9; the spread) |
+| Another chapter opened, 5,000 words | 118.4 | 119.0 | 120 (SP.17's) | 119.5 |
+| 60 keys at a chapter's start, the flags: small; large | | 78.0; 56.4 | less | 73.2; 56.8 |
+| 200 keys in the middle, the flags: small; large | | 262.6; 149.2 | less | 252.2; 151.0 |
+| A key typed, large: median, worst | 2.4 | 2.4, 7.1 | no worse | 2.4, 7.4 |
+
 In SP.10's first run Plot shown again was 34 (of 30) and Feedback the first time
 84 (of 80); on 20 December they were 27 and 70.
 
@@ -524,6 +548,8 @@ SP.5 because both are measured with the results file read once.
 | [SP.15](pieces/358-SP.15-a-chapters-figures-kept.md) | A chapter's figures kept: the counts made after a chapter opens, and Prose Profile's | S–M | SP.13; PC.1 if it is built |
 | [SP.16](pieces/359-SP.16-the-searchs-index-kept-between-runs.md) | The search's index kept between runs: only the passages that changed are counted | M | SP.13 (the writer said yes to SP.13 (b), 20 Dec) |
 | [SP.17](pieces/360-SP.17-the-chapters-editor-built-ahead.md) | The chapter's editor built ahead: the next editor made in quiet moments, empty; each editor still used for one chapter, once (*The chapter's editor built ahead*, below) | M–L | SP.5, SP.12, E.4 |
+| [SP.19](pieces/380-SP.19-opening-a-large-project-back-under-120-ms.md) | Opening a large project back under 120 ms: Plot's marks for a point of change read once a drawing, the Companion with no chapter built when first shown (question SP.8c (a)) | S | SP.8c |
+| [SP.20](pieces/381-SP.20-the-spelling-setting-worked-out-once-a-check.md) | The spelling setting worked out once a check, not once for each unknown word (question SP.8c (b)) | S | SP.8c |
 
 ## Work kept from one time to the next (planned 20 December)
 
@@ -1354,3 +1380,27 @@ the app unchanged):
    project, World's part 6.9 → 23.8 ms against `SP.10b` (the whole still 142.4
    of its 150), and Revise's first check, its longest pause 59.9 of 50 and one
    pause over 50 (SP.17's 3, SP.18b's 1).
+
+**SP.19 (22 December): opening a large project back under 120 ms; left:**
+
+1. **Python's own full collection moved into the first chapter's opening.**
+   With the Companion with no chapter no longer built as the project opens,
+   the collector's next automatic full collection (10.9 ms with the large
+   sample's objects) comes later, inside `OveruseDetector.update_cache` as
+   the first chapter opens (`chapter_first.repeats_counted_ms` 6.6 → 17.5;
+   seen with a `gc` callback in a scratch run). The project opened and the
+   first chapter together are 10.8 ms less. Not more work; left (rule 8).
+2. **What is left of the opening** (102.4 ms, large): SP.8c's other shares,
+   the screens filled (Plot's cards 33 without the marks' asking, the Plot's
+   AI line 10, Publishing 8.6), code of phases PC and Z loaded at first use
+   (about 7) and Qt's own work after. None planned.
+
+**SP.20 (22 December): the spelling setting worked out once a check; left:**
+
+1. **Another chapter's opening never had much of this to lose.** `mode` is asked
+   17 times as a small chapter opens (15 words, 2 by `kept_marks`' stamp), under
+   a millisecond in all; SP.8c's 5 to 6 ms came from holding the setting for the
+   whole session in a scratch runner. Another chapter at 600 words is 90.4 ms
+   (85.8 before, the spread 73.1 to 92); SP.17's 80 is still missed. In that
+   step the grammar request rose 11.6 → 14.5 and is the largest part that moved;
+   not looked into (one cause a piece).

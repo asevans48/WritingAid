@@ -23,15 +23,29 @@ project. So a book written the British way had every "colour" and
 
 The choice and the "told" day are kept in the project's readiness file
 (``readiness_state``) under ``"spelling"``; every other key is left alone.
+
+**Worked out once for each check (SP.20).** The editor asks ``mode`` for
+every word the dictionary does not know, and each asking looked at two files
+on disk: the results file's time and the project file's. A check of the
+flags in one go (one paragraph, the first screenful of a chapter, one turn of
+the rest: ``one_check``) now works it out once for each project, on its own
+thread. What can change the answer in this process is still seen at once,
+inside a check too: the Settings switch and the setting for the session (read
+each time, as before), a write of the results file by this process
+(``read_cache.written``), another project, or its path or date. A change made
+on disk by another program is seen at the next check, as it was at the next
+word. Outside a check, each asking looks at the files as before.
 No Qt.
 """
 
 from __future__ import annotations
 
 import re
+import threading
 from collections import Counter
+from contextlib import contextmanager
 from datetime import date
-from typing import Any, Callable, Dict, Iterable, Optional
+from typing import Any, Callable, Dict, Iterable, Iterator, Optional
 
 from src.utils import spelling_varieties as sv
 
@@ -44,6 +58,7 @@ NOTE_MIN_WORDS = 3
 
 _override: Dict[str, Optional[str]] = {"mode": None}
 _cache: Dict[str, Any] = {"stored": {}, "lean": {}}
+_checks = threading.local()     # SP.20: each thread's check under way, and its answers
 
 # American spellings whose British twins are clearly different. -ize is
 # left out: British (Oxford) spelling uses it too.
@@ -87,12 +102,48 @@ def _stored(project: Any) -> Dict[str, Any]:
         return {}
 
 
+@contextmanager
+def one_check() -> Iterator[None]:
+    """One check of the flags, done in one go: while it lasts, ``mode`` looks
+    at each project's files once (SP.20, the module note). Checks inside it
+    share its answers; on its own thread only."""
+    depth = getattr(_checks, "depth", 0)
+    if not depth:
+        _checks.answers = {}
+    _checks.depth = depth + 1
+    try:
+        yield
+    finally:
+        _checks.depth = depth
+        if not depth:
+            _checks.answers = {}
+
+
+def _written() -> int:
+    from src.data import read_cache
+    return read_cache.written()
+
+
 def mode(project: Any) -> str:
     """"british", "auto" or "american" for this project (see the module note)."""
     if sv.current()["british"]:
         return "british"
     if _override["mode"]:
         return _override["mode"]
+    if project is None or not getattr(_checks, "depth", 0):
+        return _from_files(project)
+    made_from = (getattr(project, "project_path", None), getattr(project, "created_at", None),
+                 _written())
+    held = _checks.answers.get(id(project))
+    if held is not None and held[0] is project and held[1] == made_from:
+        return held[2]
+    answer = _from_files(project)
+    _checks.answers[id(project)] = (project, made_from, answer)
+    return answer
+
+
+def _from_files(project: Any) -> str:
+    """``mode`` from the results file and the project file, looked at now."""
     chosen = _stored(project).get("variety")
     if chosen in ("british", "american"):
         return chosen
@@ -192,6 +243,8 @@ def _write(project: Any, fields: Dict[str, Any]) -> bool:
             entry.update(fields)
         ok = rs.update(project, change)
         _cache["stored"].clear()
+        if getattr(_checks, "depth", 0):
+            _checks.answers = {}             # this thread's check: the next word sees it
         return bool(ok)
     except Exception as e:
         print(f"[spelling] not saved: {e}")

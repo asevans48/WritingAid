@@ -236,3 +236,53 @@ def test_with_no_part_open_feedback_is_the_whole_book(app, window):  # noqa: F81
     ce = _ce(window)
     assert pt.current(ce.right_panel) == "Feedback" and side.box.isVisible()
     assert _seen(ce.companion.panel) and side.book_panel is None
+
+
+def _book_look(side) -> dict:
+    """What the Companion with no part open shows, word for word."""
+    from src.ui import companion_views as cv
+    book = side.book_panel
+    bar = book.views.bar
+    return {"view": book.views.current(), "label": book.chapter_label.text(),
+            "tabs": [(bar.tabText(i), bar.isTabEnabled(i), bar.tabToolTip(i))
+                     for i in range(bar.count())],
+            "project": book.project is side.mw.current_project,
+            "placeholder shown": not side.holder.companion_page.label.isHidden(),
+            "book": cv.BOOK}
+
+
+def test_with_no_part_open_the_whole_book_is_built_when_feedback_first_shows(app, window):  # noqa: F811
+    """SP.19: the Companion with no part open is not built while Feedback is
+    not showing (as a project opens, on Chat); the first time Feedback shows it
+    is built, and it looks and reads as one built at once with Feedback
+    showing. Failed before SP.19 (it was built in ``panel_away.book`` at once)."""
+    from src.ui import panel_away
+    from src.ui.kind_words import kids
+    from PyQt6.QtWidgets import QWidget
+    side = window.chat_side
+    pt.show(side.holder, "Chat")
+    _close_chapter(app, window)
+    _away(app, window)
+    assert side.holder.isVisible() and pt.current(side.holder) == "Chat"
+    panel_away.book(side)                                   # as a project opens (``no_chapter``)
+    _settle(app)
+    page = side.holder.companion_page
+    assert side.book_panel is None and not kids(page, QWidget, "bookCompanion")
+    pt.show(side.holder, "Feedback")                       # the first time it is shown
+    _settle(app)
+    assert side.book_panel is not None and _seen(side.book_panel)
+    assert len(kids(page, QWidget, "bookCompanion")) == 1
+    later = _book_look(side)
+    panel_away.drop_book(side)                             # the same, built with Feedback showing
+    _settle(app)
+    panel_away.book(side)
+    _settle(app)
+    assert side.book_panel is not None and _seen(side.book_panel)
+    assert _book_look(side) == later and not later["placeholder shown"]
+    pt.show(side.holder, "Chat")
+    panel_away.book(side)                                   # built already: kept, not built again
+    assert len(kids(page, QWidget, "bookCompanion")) == 1
+    side.box.change.menu().aboutToShow.emit()
+    side.box.change.menu().actions()[1].trigger()          # a part opens: its Companion is the one
+    _settle(app)
+    assert side.book_panel is None

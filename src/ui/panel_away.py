@@ -23,8 +23,8 @@ opens another there without going to Write. Nothing is stored.
 (``chat_side.Holder``): Planner and Feedback say "Open a chapter here, or
 in Write"; the Companion is a Companion with no chapter, on **Whole book**
 (story memory and your style sheet, read from the project), the only
-Companion while no chapter editor exists, dropped when one opens; Chat is
-the chat.
+Companion while no chapter editor exists, dropped when one opens, and built
+the first time Feedback shows it (SP.19); Chat is the chat.
 
 **What changes the text happens in Write.** Away from Write, the editor's
 two ways in for a panel's actions, selecting words (``setTextCursor``: Go
@@ -307,15 +307,46 @@ def placeholder(text: str = OPEN_HERE) -> QWidget:
     return page
 
 
+class _BookWhenShown(QObject):
+    """SP.19: the Companion with no chapter is built the first time its page
+    shows (Feedback, with no chapter open), not as every project opens."""
+
+    def __init__(self, side: Any):
+        super().__init__(side)
+        self.side = side
+
+    def eventFilter(self, obj, event):
+        try:
+            if event.type() == QEvent.Type.Show and getattr(self.side, "book_wanted", False):
+                book(self.side)
+        except Exception as e:                   # never escape a slot
+            print(f"[panel away] {e}")
+        return False
+
+
+def _book_when_shown(side: Any, page: QWidget) -> None:
+    if getattr(side, "_book_shown", None) is None:
+        side._book_shown = _BookWhenShown(side)
+        page.installEventFilter(side._book_shown)
+
+
 def book(side: Any) -> None:
-    """The Companion with no chapter: Whole book, from the project."""
+    """The Companion with no chapter: Whole book, from the project. Built the
+    first time its page is shown (SP.19): while the page is out of sight it
+    is only wanted, and the page's showing builds it, before it is drawn."""
     project = getattr(side.mw, "current_project", None)
     page = side.holder.companion_page
     panel = getattr(side, "book_panel", None)
     if project is None:
+        side.book_wanted = False
         drop_book(side)
         page.label.setVisible(True)
         return
+    if _deleted(panel) and not page.isVisible():
+        side.book_wanted = True
+        _book_when_shown(side, page)
+        return
+    side.book_wanted = False
     if _deleted(panel):
         from src.ui.companion_panel import CompanionPanel
         panel = CompanionPanel()
@@ -328,6 +359,8 @@ def book(side: Any) -> None:
     if panel.project is not project:
         panel.set_project(project)
     panel.chapter_label.setText(_say(OPEN_HERE, project))
+    if page.isVisible() and panel.isHidden():    # built as its page shows: shown with it
+        panel.setVisible(True)
     views = getattr(panel, "views", None)
     if views is not None:
         from src.ui import companion_views as cv
@@ -339,6 +372,7 @@ def book(side: Any) -> None:
 
 def drop_book(side: Any) -> None:
     """A chapter editor exists: its Companion is the one."""
+    side.book_wanted = False
     panel, side.book_panel = getattr(side, "book_panel", None), None
     if not _deleted(panel):
         panel.setParent(None)

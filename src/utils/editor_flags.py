@@ -290,7 +290,16 @@ class FlagRules:
         trimmed them — the ones kept, in the order Focus ranks them (else
         None). ``block_position`` is the paragraph's offset in the full
         text (for repeated phrases). A grammar flag that overlaps earlier
-        flags carries ``draw_segments``: the parts to underline."""
+        flags carries ``draw_segments``: the parts to underline.
+
+        One paragraph is one check: the book's spelling setting is worked
+        out once for it, not for each unknown word (SP.20)."""
+        from src.utils import spelling_auto
+        with spelling_auto.one_check():
+            return self._paragraph_flags(text, block_number, block_position)
+
+    def _paragraph_flags(self, text: str, block_number: int, block_position: int
+                         ) -> Tuple[List[WritingError], Optional[List[WritingError]]]:
         errors: List[WritingError] = []
         drafting = self.phase == "drafting"
 

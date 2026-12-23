@@ -271,6 +271,7 @@ class ChatSide(QObject):
         self.write_sizes = []
         self.write_tip = ""
         self.book_panel = None                # the Companion with no chapter (Whole book)
+        self.book_wanted = False              # SP.19: built when its page first shows
         self.bring_open = False               # Write shown for a panel's action: its panel open
         self.holder.page.take(self.chat)
         self._seen = _Seen(self)

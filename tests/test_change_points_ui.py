@@ -271,6 +271,41 @@ def test_the_mark_is_drawn_on_a_marked_card_and_not_on_others(app, tmp_path):
     host.deleteLater()
 
 
+@pytest.mark.parametrize("marks", [(), ("plot:main:e2",), ("plot:main:e1", "plot:main:e3")])
+def test_the_changes_file_is_asked_once_for_each_drawing_of_plot(app, tmp_path, monkeypatch, marks):
+    """SP.19: one drawing of Plot ▸ Timeline asks for the changes file once,
+    whatever the number of cards (it was once for each card), and the marks
+    drawn are the same; each new drawing asks again, so a mark made between
+    two drawings is drawn."""
+    from PyQt6.QtWidgets import QFrame
+    from src.ui.kind_words import kids
+    from src.ui.plot.plot_timeline import PlotTimelineWidget
+    p = WriterProject.load_project(str(_copy(tmp_path)))
+    host = _host(app, p)
+    for point in marks:
+        assert cp.mark(p, point)
+    asked = []
+    real = store.read
+    monkeypatch.setattr(store, "read", lambda project: asked.append(1) or real(project))
+    tl = PlotTimelineWidget(host)
+    fp = p.story_planning.freytag_pyramid
+    tl.set_events(fp.events, fp.num_acts, fp.act_names)
+    cards = {c.event_id: c for c in kids(tl, QFrame, "plotEventCard")}
+    assert len(cards) == 3 and len(asked) == 1
+    drawn = {eid for eid, c in cards.items() if getattr(c, "_pc_mark", None) is not None}
+    assert drawn == {m.rsplit(":", 1)[1] for m in marks}
+    monkeypatch.setattr(store, "read", real)
+    assert cp.mark(p, "plot:main:e1") or "plot:main:e1" in marks
+    monkeypatch.setattr(store, "read", lambda project: asked.append(1) or real(project))
+    asked.clear()
+    tl.set_events(fp.events, fp.num_acts + 1, list(fp.act_names) + ["More"])   # drawn again
+    cards = {c.event_id: c for c in kids(tl, QFrame, "plotEventCard")}
+    assert len(asked) == 1
+    drawn = {eid for eid, c in cards.items() if getattr(c, "_pc_mark", None) is not None}
+    assert drawn == {m.rsplit(":", 1)[1] for m in marks} | {"e1"}
+    host.deleteLater()
+
+
 def test_a_marked_world_row_and_place_it(app, tmp_path):
     from src.ui import change_points_ui as ui
     from src.ui.worldbuilding.timeline_builder import TimelineBuilderWidget

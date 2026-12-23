@@ -335,7 +335,12 @@ class PlotTimelineWidget(QWidget):
         if stamp is not None and stamp == self._drawn:
             return                                       # the cards on screen are these
         self._drawn = None                               # until every card is built
-        self._build_cards()
+        from src.ui import change_points_ui              # SP.19: the changes file asked once a drawing
+        self._pc_drawing = change_points_ui._safe(change_points_ui.Drawing, self)
+        try:
+            self._build_cards()
+        finally:
+            self._pc_drawing = None
         self._drawn = stamp
 
     def _build_cards(self) -> None:
@@ -513,7 +518,8 @@ class PlotTimelineWidget(QWidget):
                     timeline_by_date.decorate(card, self._timeline_extra[0], ev,
                                               self._timeline_extra[1])
                 from src.ui import change_points_ui    # PC.6: its mark and right-click
-                change_points_ui._safe(change_points_ui.decorate_card, self, card)
+                change_points_ui._safe(change_points_ui.decorate_card, self, card,
+                                       getattr(self, "_pc_drawing", None))
                 place(card)
 
         if taken_out:

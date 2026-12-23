@@ -38,6 +38,13 @@ from PyQt6.QtGui import QSyntaxHighlighter, QTextBlock, QTextCursor
 SLICE_S = 0.008                 # as long as one look lasts: well under a frame
 
 
+def _one_check():
+    """The paragraphs checked in one go are one check for the book's spelling
+    setting: worked out once, not once a paragraph (SP.20)."""
+    from src.utils import spelling_auto
+    return spelling_auto.one_check()
+
+
 class FirstCheck:
     """What is left to check in one editor, and the timer that does it."""
 
@@ -158,7 +165,7 @@ class FirstCheck:
         try:
             if self.active:
                 until = time.perf_counter() + SLICE_S
-                with self._page_held() as top:
+                with _one_check(), self._page_held() as top:
                     for block in self._waiting(top):
                         self._check(block)
                         if time.perf_counter() >= until:
@@ -187,7 +194,7 @@ class FirstCheck:
         """Check what is left, now."""
         if not self.active or self.at is not None:
             return
-        with self._page_held():
+        with _one_check(), self._page_held():
             block = self.hl.document().begin()
             while block.isValid():
                 self._check(block)
@@ -203,7 +210,8 @@ class FirstCheck:
         if opening:
             self.opening = True
             try:
-                QSyntaxHighlighter.rehighlight(self.hl)
+                with _one_check():
+                    QSyntaxHighlighter.rehighlight(self.hl)
             finally:
                 self.opening = False
         if self.active:

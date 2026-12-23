@@ -167,6 +167,82 @@ def test_saving_and_reopening_keeps_which_projects_are_new(tmp_path):
             or existing                                   # only an existing book is told
 
 
+# ── SP.20: the setting worked out once for each check, not each word ──
+
+BRITISH_LINE = "The colour of the harbour was grey, and the splendour of the parlour held. Teh end."
+
+
+def _asked(monkeypatch):
+    """Each time the setting is looked up in the project's two files: the
+    results file (``_stored``) and the project file's time
+    (``is_new_project``)."""
+    from src.data import check_switches
+    seen = []
+    stored, new = spelling_auto._stored, check_switches.is_new_project
+    monkeypatch.setattr(spelling_auto, "_stored", lambda p: seen.append("results") or stored(p))
+    monkeypatch.setattr(check_switches, "is_new_project",
+                        lambda p: seen.append("project") or new(p))
+    return seen
+
+
+def _state(p, spell):
+    from src.utils.editor_flags import FlagState
+    from src.utils.overuse import OveruseDetector
+    st = FlagState(spell, overuse_detector=OveruseDetector(), project=p)
+    st.update_full_text("\n".join([BRITISH_LINE] * 3))
+    return st
+
+
+def _marked(st, text=BRITISH_LINE):
+    from src.utils.editor_flags import ErrorType
+    errors, _keep = st.paragraph_flags(text)
+    return sorted(e.word.lower() for e in errors if e.error_type == ErrorType.SPELLING)
+
+
+def test_the_setting_is_looked_up_once_for_each_check_not_for_each_word(tmp_path, monkeypatch,
+                                                                        spell):
+    p = _project(tmp_path, BRITISH_LINE, name="once")
+    st = _state(p, spell)
+    asked = _asked(monkeypatch)
+    assert _marked(st) == ["teh"]                    # the British forms stand (a new book)
+    assert asked == ["results", "project"]           # once, not once for each of 5 words
+    del asked[:]
+    with spelling_auto.one_check():                  # three paragraphs in one go
+        for _ in range(3):
+            assert _marked(st) == ["teh"]
+    assert asked == ["results", "project"]
+    del asked[:]
+    assert _marked(st) == ["teh"]                    # each check looks again
+    assert asked == ["results", "project"]
+
+
+@pytest.mark.parametrize("change", ["settings", "chosen", "on_disk", "another_project",
+                                    "its_date"])
+def test_a_change_of_setting_or_project_is_marked_at_once(tmp_path, monkeypatch, spell, change):
+    """Whatever changes the setting shows in the next word checked, as before
+    SP.20 (on disk, by another program: in the next check)."""
+    old = _project(tmp_path, BRITISH_LINE, existing=True, name="old")
+    st = _state(old, spell)
+    american = ["colour", "harbour", "parlour", "splendour", "teh"]
+    with spelling_auto.one_check():
+        assert _marked(st) == american               # a book from before P.5
+        if change == "settings":
+            sv.set_for_session(True, False)          # Settings ▸ Accept British spellings
+        elif change == "chosen":
+            assert spelling_auto.choose(old, "british")      # the Critique's link
+        elif change == "another_project":
+            st.project = _project(tmp_path, BRITISH_LINE, name="new")
+        elif change == "its_date":
+            old.created_at = datetime.now()          # the same object, now a new book
+        if change != "on_disk":
+            assert _marked(st) == ["teh"]            # within the same check, at once
+    if change == "on_disk":                          # another program writes the file
+        path = Path(rs.readiness_path(old))
+        path.write_text('{"spelling": {"variety": "british"}}', encoding="utf-8")
+        os.utime(path, ns=(path.stat().st_atime_ns, path.stat().st_mtime_ns + 5_000_000_000))
+    assert _marked(st) == ["teh"]                    # and in the next check
+
+
 # ── The model's proofreading ──────────────────────────────────────────
 
 PARA = ("Daisy had her little girl, and they went to France. I saw them in Cannes, and "

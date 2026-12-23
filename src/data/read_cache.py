@@ -132,6 +132,7 @@ class _Kept:
 _lock = threading.Lock()
 _kept: "OrderedDict[str, _Kept]" = OrderedDict()
 _drops: Dict[str, int] = {}              # times each file was dropped
+_written = [0]                           # every drop, of any file (SP.20)
 
 
 def get(path: Any, read: Callable[[], Any]) -> Any:
@@ -176,6 +177,7 @@ def drop(path: Any) -> None:
     with _lock:
         _kept.pop(key, None)
         _drops[key] = _drops.get(key, 0) + 1
+        _written[0] += 1
 
 
 def forget_all() -> None:
@@ -183,6 +185,14 @@ def forget_all() -> None:
         for key in _kept:
             _drops[key] = _drops.get(key, 0) + 1
         _kept.clear()
+        _written[0] += 1
+
+
+def written() -> int:
+    """Goes up each time this process writes a file it keeps (``drop``) or
+    forgets them all: for an answer made from one, held for a moment
+    (``spelling_auto.one_check``, SP.20)."""
+    return _written[0]
 
 
 # ── Inside ─────────────────────────────────────────────────────────────
