@@ -351,6 +351,44 @@ before is `SP.18b before` with `--kept-full` and `SP.18b before prose` with
 | The whole large project, to the last part in (`--prose`) | 1,077.7 | said | **539.4** |
 | The open chapter's own figures at a start, large | 119.2 | no worse | 107.1 |
 
+**SP.8c's sweep** (22 December; every figure again, `--kept-full`, five runs,
+every sample; record `SP.8c`; *before* is `SP.18b`, or `SP.18 before` for the
+rows of samples SP.18b did not measure). **23 of the script's 28 targets met,
+5 missed;** `--compare --against SP.18b`: **no slower**.
+
+| What | SP.8 (19 Dec) | Before | Target | Now (SP.8c) |
+|---|---|---|---|---|
+| The window built | 817 | 904.8 | 1,100 | 902.1 |
+| Memory when the window is built | 224 MB | 233.6 MB | 260 MB | 233.6 MB |
+| Heavy libraries loaded by then | none | none | none | none |
+| The results file parsed, another chapter; while Revise checks, a write | 0; 1 | 0; 1 | 1; 1 | 0; 1 |
+| Revise shown again | 83 | 35.8 | 30 (SP.10's one check a visit: 50) | **36.4, missed** (50: met) |
+| Publish shown again | 27 | 24.7 | 30 | 25.5 |
+| The longest pause after typing stops; the work in those six seconds | 32; 113 | 40.6; 119.5 | 50; 300 | 40.8; 120.8 |
+| A key typed: median, worst | 3.0, 7.9 | 2.4, 7.1 | no worse | 2.4, 6.9 |
+| Another chapter opened, 5,000 words | 207 | 118.8 | 150 (SP.17's 120) | 120.2: met (**SP.17's missed by 0.2**) |
+| Another chapter opened, 600 words | 163 | 87.2 | 100 (SP.17's 80) | 88.4: met (**SP.17's missed**) |
+| The project put into the window | 98 | 125.1 | 120 | **124.2, missed** |
+| Plot shown again; the first time | 28; 100 | 27.0; 101.8 | 30; 150 | 27.5; 102.7 |
+| Feedback shown the first time in a chapter | 333 (SP.9: 80.2) | 82.8 | 80 | **80.4, missed** |
+| Feedback shown again; the longest pause after | 427; 385 | 15.4; 0 | 30; 16 | 14.2; 0 |
+| Revise's first check of the large book: pauses over 50; the longest | | 1; 60.6 | none; 50 | **1; 59.9, missed** |
+| The same, one chapter of 20,000 words | | 56.5 | 60 | 57.7 |
+| Prose Profile the first time, a chapter open; after a change; 20,000 words | | 107.1; 73.4; 156.5 | 200; 120; 300 | 106.5; 73.8; 99.0 |
+| Revise after typing, hybrid | 188 | 44.3 | 120 | 40.5 |
+| The first search after opening; after an edit | 896 | 20.8; 57.4 | 200; 120 | 19.5; 56.8 |
+| Another project chosen (`big_world`); the longest pause after | | 142.9; 14.4 | 150; 50 | 142.4; 12.4 |
+| The search's first index at a start, large (SP.18) | | 228.0 | 263 | 226.6 |
+| Prose Profile after a start, large (SP.18) | | 154.1 | 167 | 156.3 |
+| The whole way through: large, small, hybrid (seconds) | 2.8, 2.9, 2.5 | 2.72, 2.68, 2.47 | said | 2.72, 2.65, 2.48 |
+
+Against `SP.18 before`, one figure more than a fifth worse (Revise's check, its
+longest pause, 49.9 → 59.9: SP.17's 3 and SP.18b's 1, the machine); against
+`SP.16`, 23: what SP.17's editor built ahead adds after each chapter opens
+(SP.18's 2), and SP.18's four, whose causes are under *Found while building*,
+SP.8c. Against `SP.10b` 313 are listed, nearly all of them counts that record
+did not yet have (SP.13's splits, counted from nought); not a comparison.
+
 In SP.10's first run Plot shown again was 34 (of 30) and Feedback the first time
 84 (of 80); on 20 December they were 27 and 70.
 
@@ -1240,3 +1278,79 @@ app mended; left:**
    the large sample) is the two checks' adverbs and passive voice, the words and
    sentences counted and the readability. Kept from one run to the next it would
    be SP.15's (question SP.18b (a)).
+
+**SP.8c (22 December): the sweep again, and SP.18's four rises looked into;
+nothing in the app or the script mended** (large sample unless said; split by
+scratch scripts that build the window as the script does and time each part,
+five runs each, and by the profiler for shares; things taken out from outside,
+the app unchanged):
+
+1. **The project put into the window, 124.2 ms (101.4 in SP.16; target 120).**
+   It is 80 ms filling the screens, 17 for the Companion with no chapter
+   (Whole book, `panel_away.book`, built as the project opens: `CompanionPanel()`
+   alone 13.6; in the small sample 19.3 of its 68), and 23 for what Qt does
+   next (the list of parts rebuilt 8, the screen list 5, the rest inside Qt).
+   Of the screens: Plot 39 (of which **PC.6's mark on each card, 6.4**:
+   `change_points_ui.decorate_card` asks `change_store.read` once for each of
+   the 80 cards), the Plot's AI line 10 (`refresh_ai_status` builds the whole
+   chat context to say "ready"), Publishing 8.6, Characters 5.4, World 4.8.
+   **About 9 ms is code loaded the first time it is used** (43 modules); those
+   that came with phases PC and Z are about 7 of it (`prose_scope` 3.2,
+   `media_package` 1.8, `paper_checks`, `source_words`, `genres`). So PC.6 and
+   the new modules are about 13 of the 23 ms; the rest could not be pinned
+   without the code of SP.16 to run. In the small sample the rise came with
+   SP.17's record (54.3 → 68.1), but SP.17's own call there is 0.5 ms. *Not
+   Python's collector:* 1.1 ms of collecting in the step. Recommended: one
+   piece, the two named causes: PC.6's marks read once a drawing, not once a
+   card (6 ms), and the Companion with no chapter built when it is first shown
+   rather than as the project opens (17 ms, 23 in a small project). Together
+   about 23 ms: back under 120 (question SP.8c (a)).
+2. **The window shown, 24.7 ms (19.7 in SP.16), in every sample alike.** It
+   moved in the same step as the window built (836.5 in SP.17 to 925.5 in SP.18
+   before, now 902.1), its memory (227 → 234 MB) and the modules it loads
+   (1,350 → 1,368): phases PC and Z, built between those two records, gave the
+   window more parts (2,748 widgets now; those of modules new in PC alone,
+   `change_points_ui`, `over_the_story`, `world_changes_page`, about 210). Of
+   the 24.7: `show()` 4.2, then 18.3 of events, 15 of them inside Qt (laying
+   out and drawing the 75 parts on screen) and about 3 the screen list
+   refreshed 46 times, once for each part added to the window's frame while it
+   was built (`screen_rows` queues one refresh each, and none is merged).
+   *Not Python's collector* (0.06 ms). 1,000 more hidden parts added before the
+   first showing cost 9 ms more, so the size of the window is felt there.
+   Recommended: no piece of its own; the 46 refreshes could be merged into one
+   by any later piece that touches `screen_rows`, and the rest belongs with
+   building each screen when it is first shown (SP (c)).
+3. **The flags' share of 60 keys typed at a chapter's start, small 48.4 → 78.3,
+   large 45.8 → 56.9: the measuring, not the app.** The flags code is the same,
+   and each step makes the same 107 calls. Since SP.17 the script's new step
+   `chapter_at_once` leaves the second chapter open, so everything typed from
+   there on is typed in chapter 2, not chapter 1. Chapter 2's first paragraph is
+   longer (small 604 letters against 374, large 492 against 374) and its middle
+   one shorter (620 against 868, 318 against 547): the flags at the start rose
+   by 1.6 and 1.24 times and those in the middle fell (`keys_middle.flags_ms`
+   small 397 → 263, large 228 → 149), by the same proportions. Typing as a
+   whole is cheaper: the two steps' flags together, small 446 → 346. Found on
+   the way: **the spelling setting is looked up on disk for every word the
+   dictionary does not know** (`spelling_auto.mode`: the results file's time and
+   the project file's time, 404 times in 60 keys). Holding it from outside took
+   the 60 keys' flags 77.0 → 70 (small) and 56.5 → 53.5 (large), and another
+   chapter opened 80.4 → 74–75.5 (small) and 111.7 → 110 (large), in the same
+   scratch runner (three runs; that runner's figures run a few ms under the
+   script's). Recommended: compare `keys_*` only with records from SP.17 on (the
+   script stays as it is, so that SP.8c compares with them), and a small piece
+   for the setting worked out once while neither file changes (question SP.8c
+   (b)); it is the most likely way to bring another chapter at 600 words under
+   SP.17's 80.
+4. **The repeated words reviewed after typing, large 14.7 → 25.2: two ways the
+   same code goes, not a slowdown.** The step is mostly **full collections**
+   (`gc.collect()` before each reviewer starts, which stay: danger 6): one when
+   only the repeated words are sent, two when the flags are sent too, each 13 to
+   17 ms with the large sample's 128,000 objects. Which happens depends on
+   whether the last review's thread has ended. The figure has run either way
+   since SP.13: SP.13 21.0 (13.6 to 27.7), SP.14 24.3 (13.1 to 25.3), SP.16 14.7
+   (13.5 to 15.4: all five runs one way), SP.18 before 23.5, SP.18b 27.7, now
+   25.2 (23.1 to 31.6). Recommended: nothing.
+5. **Not looked into (one cause a piece):** the `big_world` sample's change of
+   project, World's part 6.9 → 23.8 ms against `SP.10b` (the whole still 142.4
+   of its 150), and Revise's first check, its longest pause 59.9 of 50 and one
+   pause over 50 (SP.17's 3, SP.18b's 1).
