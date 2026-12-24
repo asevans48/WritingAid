@@ -452,3 +452,113 @@ def test_a_project_from_before_is_saved_the_same_after_the_menus_are_used(app, m
         p.save_project(str(path))
         saved.append((_unstamped(path), sorted(f.name for f in path.parent.iterdir())))
     assert saved[0] == saved[1]
+
+
+# ── Spacing that grows with the window and the text (S.26) ─────────────
+
+def test_the_gap_grows_with_the_width_and_the_text_and_never_touches():
+    narrow, low = wl.gaps(700)
+    assert low >= wl.LEAST_GAP and narrow >= low
+    assert wl.gaps(1100)[0] == 6                              # DESIGN.md's gap, mid-size
+    widths = range(0, 3001, 50)
+    seen = [wl.gaps(w)[0] for w in widths]
+    assert seen == sorted(seen) and seen[-1] > seen[0]        # never shrinks as it widens
+    for room in (700, 1100, 2000):                            # larger text, larger gaps
+        assert wl.gaps(room, 20)[0] > wl.gaps(room, 13)[0]
+        assert wl.gaps(room, 20)[1] >= wl.gaps(room, 13)[1]
+    assert all(wl.divider_width(g) % 2 == 1 and wl.divider_width(g) >= g for g in range(1, 20))
+
+
+def _gaps_between(line):
+    parts = _one_row(line)
+    at = sorted((w.mapTo(line, w.rect().topLeft()).x(), w) for w in parts)
+    return [after - (x + w.width()) for (x, w), (after, _n) in zip(at, at[1:])]
+
+
+def test_the_lines_parts_are_evenly_spaced_and_wider_apart_on_a_wide_window(app, win):
+    ce, line = _ce(win), _line(win)
+    found = {}
+    win.show()
+    for size in ((1024, 600), (1920, 1080)):
+        win.resize(*size)
+        _settle(app, 8)
+        width = size[0]
+        assert line.level == 0                                # nothing folded at either
+        between = _gaps_between(line)
+        assert min(between) >= line.gap >= wl.gaps(0)[1], (width, between, line.gap)
+        for box in (ce.font_combo, ce.heading_combo):         # a chooser keeps its words
+            box.ensurePolished()
+            words = box.fontMetrics().horizontalAdvance(box.currentText())
+            assert box.width() >= words + 16, (box.currentText(), box.width(), words)
+        found[width] = (line.width(), line.gap)
+    assert found[1920][0] > found[1024][0] and found[1920][1] > found[1024][1], found
+    print("S.26 line width and gap:", found)
+
+
+def test_the_gap_shrinks_before_anything_folds(app, win):
+    line = _line(win)
+    low = wl.gaps(0)[1]
+    line.resize(line._need(0, low), line.height())             # just room at the least gap
+    assert line.level == 0 and line.gap == low
+    _gaps_between(line)
+
+
+# ── The size box's room on its right (S.26b) ────────────────────────────
+
+SIZE_BOX = """
+import os, sys
+sys.path[:0] = [{root!r}, {root!r} + "/tests"]
+from PyQt6.QtWidgets import QApplication, QStyle, QStyleOptionSpinBox
+app = QApplication([])
+from src.ui import styles, fonts
+try:
+    fonts.apply(app)
+except Exception:
+    pass
+app.setStyleSheet(styles.get_modern_style())
+import src.utils.proofing as pf
+pf.LanguageToolEngine.ensure_started = lambda self: False
+import test_write_line as t
+from src.models.project import Chapter, WriterProject
+from src.ui import size_box
+from src.ui.manuscript_editor import ManuscriptEditor
+p = WriterProject(name="S")
+p.manuscript.chapters = [Chapter(id="c1", number=1, title="One", content="Rain fell. " * 40)]
+w = ManuscriptEditor(); w.set_project(p); w.load_manuscript(p.manuscript); w.open_chapter("c1")
+w.resize({w}, {h}); w.show()
+t._settle(app, 8)
+ce = w.current_chapter_editor
+box, line = ce.font_size_spin, ce.write_ribbon.line
+for value in (72, 12):
+    box.setValue(value)
+    t._settle(app, 3)
+    edit = box.lineEdit()
+    words = edit.fontMetrics().horizontalAdvance(str(value))
+    assert edit.width() >= words + 4, (value, edit.width(), words)       # the number uncut
+opt = QStyleOptionSpinBox()
+box.initStyleOption(opt)
+for part in (QStyle.SubControl.SC_SpinBoxUp, QStyle.SubControl.SC_SpinBoxDown):
+    r = box.style().subControlRect(QStyle.ComplexControl.CC_SpinBox, opt, part, box)
+    assert r.width() > 0 and box.width() - (r.x() + r.width()) >= size_box.INSET, (r, box.width())
+    assert r.x() >= edit.geometry().right() + size_box.ROOM - 1, (r, edit.geometry())  # room before the arrows
+parts = t._one_row(line)
+at = sorted((x.mapTo(line, x.rect().topLeft()).x(), x) for x in parts)
+spot = [i for i, (_x, x) in enumerate(at) if t._same(x, box)]
+assert spot and spot[0] + 1 < len(at), "the size box is on the line, with something after it"
+x, _b = at[spot[0]]
+after = at[spot[0] + 1][0]
+assert after - (x + box.width()) >= line.gap, (after, x, box.width(), line.gap)   # S.26's gap to B's group
+print("size box", box.width(), line.gap)
+sys.stdout.flush(); os._exit(0)
+"""
+
+
+@pytest.mark.parametrize("theme", ["light", "nocturne"])
+@pytest.mark.parametrize("size,scale", [((1024, 600), "1"), ((960, 600), "1.5")])
+def test_the_size_box_shows_72_whole_with_its_arrows_inset(tmp_path, theme, size, scale):
+    env = {**os.environ, "HOME": str(tmp_path), "QT_QPA_PLATFORM": "offscreen",
+           "WRITINGAID_THEME": theme, "QT_SCALE_FACTOR": scale,
+           "WRITINGAID_SCRATCH_SETTINGS": str(tmp_path / "s")}
+    run = subprocess.run([sys.executable, "-c", SIZE_BOX.format(root=str(ROOT), w=size[0], h=size[1])],
+                         env=env, capture_output=True, text=True, timeout=110)
+    assert run.returncode == 0 and "size box" in run.stdout, run.stdout + run.stderr[-3000:]

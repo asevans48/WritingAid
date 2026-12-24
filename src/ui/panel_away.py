@@ -230,7 +230,8 @@ def give_back(side: Any, leaving: bool = False) -> None:
     rp.setVisible(side.write_open)
     sizes = side.write_sizes or []
     if side.write_open:
-        splitter.setSizes(sizes if len(sizes) > 1 and sizes[1] > 0 else [600, 400])
+        from src.ui import panel_width            # S.27: 20 % of the window, or the width dragged
+        splitter.setSizes(sizes if len(sizes) > 1 and sizes[1] > 0 else panel_width.sizes(ce))
     else:
         splitter.setSizes([1000, 0])
     _note(ce, False)

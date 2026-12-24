@@ -2969,6 +2969,61 @@ the dark theme at the next start.
   - **Marks:** S.25 and S.25b to `[x]`.
   - **Left for a full run:** 325 test files the picker reaches only from
     further off or through the main window.
+- **Round 316** (23 December): **S.27, the side panel opens at a fifth of
+  the window** (brief 386), as you asked ("lets start with 20% of the screen
+  on the right. the placement is perfect"), by Opus 5.5, on
+  `look_and_feel_v4`. Placement unchanged; nothing removed or stored.
+  - **Before:** the panel (Preview · Planner · Feedback · Chat) opened at 40 %
+    of Write every time anything showed it, even when it was open, so a width
+    you dragged was lost. **After:** it opens at **20 % of the window**, never
+    under its 300 px minimum: 300 px at 1024 and 1440 wide (408 and 574
+    before), 384 px at 1920 (766), 512 px at 2560 (1022). A width you drag is
+    kept until the app closes; showing a tab while it is open keeps its width.
+  - **Changed:** `src/ui/panel_width.py` (new), call lines in
+    `src/ui/manuscript_editor.py` and `src/ui/panel_away.py`,
+    `tests/test_panel_width.py` (new).
+  - **Tests:** the changed files compile and import; the new test, three
+    panel test files and the `ALWAYS` files: **143 passed, none failed,
+    14 s.** The harness for Chat and Planner in the panel at the four sizes,
+    both themes: no problems, counts unchanged. `layout_capabilities.py
+    --check` passed. **Not tested: due in the next test round.**
+- **Round 315** (23 December): **S.26b, the size box with room on its
+  right** (brief 385), as you asked ("the font size picker needs better
+  spacing on the right"), by Opus 5.5, on `look_and_feel_v4`. Only the size
+  box beside the font chooser: nothing removed, moved or added; nothing stored.
+  - **Before:** its up and down arrows were drawn against its right edge
+    (1 px in), the number close up to them. **After:** the arrows sit **3 px
+    inside the right edge**, with **4 px between the number and the arrows**,
+    drawn as small grey chevrons in both themes; the box is as wide as "72"
+    needs (50 px in Light, 54 in Nocturne; 56 before), so no number is cut
+    off, at 100% or 150%. B I U follow at S.26's gap. The app's other number
+    boxes keep their look (the app-wide rule was not the cause).
+  - **Changed:** `src/ui/size_box.py` (new: `SizeBox`), `assets/ui/arrow-up.svg`
+    (new), `src/ui/chapter_parts.py` (the box made as a `SizeBox`),
+    `tests/test_write_line.py` (one new test, four cases).
+  - **Tests:** the changed files compile and import; `test_write_line.py` and
+    the `ALWAYS` files: **88 passed, none failed, 25 s.** The harness for
+    Write at the four sizes, both themes: no problems, counts unchanged.
+    `layout_capabilities.py --check` passed. **Not tested: due in the next
+    test round** (no picker run, full harness or full suite).
+- **Round 314** (23 December): **S.26, the Write line's tools spaced for the
+  window** (brief 384), as you asked ("the ribbon bar above the writing block
+  … crowded together"), by Opus 5.5, on `look_and_feel_v4`. Only spacing:
+  nothing removed, moved, renamed or added; nothing stored.
+  - **Before:** 2 px between Home's tools and 3 px on the line, at every size.
+    **After:** the gap grows with the window and the text: **5 px at
+    1024 × 600, 6 (Light) or 7 (Nocturne) at 1440 × 900, 9 at 1920 × 1080,
+    10 or 11 at 2560 × 1440**; a divider between groups is as wide as a gap, so
+    groups are about three times as far apart. At 150% the gaps grow with
+    everything else. The gap shrinks before anything folds into More ▾, so
+    the line folds at the same width as before.
+  - **Changed:** `src/ui/write_line.py` (`gaps`, `divider_width`,
+    `Line._space`; `Line.fit`), `tests/test_write_line.py` (three new tests).
+  - **Tests:** the changed files compile and import; `test_write_line.py` and
+    the `ALWAYS` files: **84 passed, none failed, 28 s.** The harness for
+    Write at the four sizes, both themes: no problems, counts unchanged.
+    `layout_capabilities.py --check` passed. **Not tested: due in the next
+    test round** (no picker run, full harness or full suite).
 - **Round 307** (22 December): **the full suite before the merge**, as you
   asked, by Opus 5.5, on `look_and_feel_v4` after round 306: **11,919 passed,
   125 skipped, none failed, 18 min 5 s** (`-n 4`, nothing else running, no
@@ -8067,6 +8122,31 @@ words; yours will differ in size, not in kind.
 - [ ] With no project open, hidden or shown, the Dock's Quit: it quits with
       no question.
 
+**S.26 The Write line's tools spaced for the window** (round 314)
+- [ ] Write, at a small window (or 1024 × 600): the tools above the page
+      (font, size, B I U, heading style, Improve, Review ▾ … Tests ▾) are
+      evenly spaced, none touching, with more room either side of each
+      divider; all four menus still on the line.
+- [ ] Make the window large (full screen on a big display): the gaps grow;
+      nothing is cut off or moved.
+- [ ] Narrow the window slowly: the gaps close up first, then the menus fold
+      into More ▾ as before, and every tool is still in reach.
+
+**S.26b The size box with room on its right** (round 315)
+- [ ] Write: the size box beside the font chooser has its up and down arrows
+      a little inside its right edge, with room after the number, in both
+      themes; set it to 72 and to 8: the number shows whole.
+- [ ] Click the arrows, and Tab to the box and use the arrow keys: the size
+      changes as before.
+
+**S.27 The side panel opens at a fifth of the window** (round 316)
+- [ ] Write, full screen: ◧ Panel (or Chat): the panel opens on the right at
+      about a fifth of the window, the page wider than before. At 1024 × 600
+      it opens at its least width (300 px), nothing in Chat cut off.
+- [ ] Drag its edge wider, ✕ Hide it and open it again: it comes back at
+      your width; click another tab (or Find, Details): it does not jump.
+- [ ] Drag it all the way shut, then open it: a fifth of the window again.
+
 ### Every level, and every point of change (phase PC, planned in round 254)
 
 Not built yet. Each piece is tested in PC.14; try them as they come.
@@ -10164,6 +10244,23 @@ Not built yet. Each piece is tested in PC.14; try them as they come.
       383, this file, the README). No code changed. Tested: the picker's
       choice (3,195 passed, none failed), the harness and the safety check;
       full suite not run: 325 files left for a full run.
+- [ ] Commit round 314: S.26, the Write line's tools spaced for the window
+      (`src/ui/write_line.py`, `tests/test_write_line.py`; brief 384 (new),
+      this file, the README). Tested: `test_write_line.py` and the `ALWAYS`
+      files (84 passed), the harness for Write; not tested: due in the next
+      test round.
+- [ ] Commit round 315: S.26b, the size box with room on its right
+      (`src/ui/size_box.py` (new), `assets/ui/arrow-up.svg` (new),
+      `src/ui/chapter_parts.py`, `tests/test_write_line.py`; brief 385 (new),
+      brief 384's *What has changed*, this file, the README). Tested:
+      `test_write_line.py` and the `ALWAYS` files (88 passed), the harness
+      for Write; not tested: due in the next test round.
+- [ ] Commit round 316: S.27, the side panel opens at a fifth of the window
+      (`src/ui/panel_width.py` (new), `src/ui/manuscript_editor.py`,
+      `src/ui/panel_away.py`, `tests/test_panel_width.py` (new); brief 386
+      (new), this file, the README). Tested: the new test, three panel test
+      files and the `ALWAYS` files (143 passed), the harness for the panel;
+      not tested: due in the next test round.
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -14835,6 +14932,27 @@ Three questions. None holds the piece back.
   Built as S.25b (round 312, brief 383): the Dock's Quit, a logout or a
   shutdown close the hidden window first, so it asks once.
 
+### S.26, the Write line's tools spaced for the window (round 314)
+
+- [ ] **S.26 (a): how much room.** The gap is now 5 px on a small window, 6 to
+  7 at 1440 × 900 and 10 to 11 on a large screen, with three gaps either side
+  of a divider. Recommended: try it as it is; if it still feels tight (or too
+  loose) say "wider" or "tighter" and one number in `write_line.py`
+  (`HIGH_SHARE`, or `LOW_SHARE` for small windows) is changed. Or leave it.
+
+### S.27, the side panel opens at a fifth of the window (round 316)
+
+- [ ] **S.27 (a): a width you dragged, the next time the app starts.** Today
+  a width you drag is kept until the app closes; the next start opens at a
+  fifth of the window again (before S.27 no width was ever kept). Recommended:
+  yes, your drag wins: a small piece keeps the panel's width as a share of the
+  window in the app's settings (not in any project), so it opens next time as
+  you left it, and a fifth only until you first drag it. Or leave it as it is.
+- [ ] **S.27 (b): the panel beside other screens.** Away from Write the same
+  panel sits in its own box (300 to 460 px, about a quarter of the window).
+  Recommended: leave it, as you said the placement is right; or say "the same
+  there" and it opens at a fifth too.
+
 ## 4. For every piece from here on
 
 **The routine**
@@ -15180,6 +15298,9 @@ for any of them.
 - [x] [S.24b](pieces/377-S.24b-a-windows-keeper-looks-first-that-it-is-whole.md) A window's keeper looks first that it is whole (S; question S.24 (a)) — built 22 Dec (round 300): three filters mended, each shown to end the process before; the four of question S.24b (a) given the same look first in round 305; tested 22 Dec in round 305 (the test round: 10,951 passed, 125 skipped, 1 failed, a test's, mended)
 - [x] [S.25](pieces/382-S.25-quitting-from-the-tray-asks-once.md) Quitting from the tray asks once (S; the fault S.6 left) — built 23 Dec (round 311): the tray's Exit closes the window first, so it asks once; 4 of the new test's 8 cases failed with the old code. Tested in round 313 (3,195 passed, none failed).
 - [x] [S.25b](pieces/383-S.25b-a-quit-from-outside-the-app-asks-once.md) A quit from outside the app asks once (S; question S.25 (a)) — built 23 Dec (round 312): the Dock's Quit, a logout or a shutdown close the window hidden to the tray first, so it asks once, and are refused on Cancel; 11 of the 18 new cases failed with the old code. Tested in round 313 (3,195 passed, none failed).
+- [~] [S.26](pieces/384-S.26-the-write-lines-tools-spaced-for-the-window.md) The Write line's tools spaced for the window (S; the writer's word of 23 Dec) — built 23 Dec (round 314): the gaps grow with the window and the text (5 px at 1024 × 600 to 11 at 2560 × 1440; 2 to 3 before), and shrink before anything folds. Not tested: due in the next test round.
+- [~] [S.26b](pieces/385-S.26b-the-size-box-with-room-on-its-right.md) The size box with room on its right (S; the writer's word of 23 Dec) — built 23 Dec (round 315): the arrows 3 px inside the right edge, 4 px after the number; as wide as "72" needs. Not tested: due in the next test round.
+- [~] [S.27](pieces/386-S.27-the-panel-opens-at-a-fifth-of-the-window.md) The side panel opens at a fifth of the window (S; the writer's word of 23 Dec) — built 23 Dec (round 316): 20 % of the window, never under 300 px (384 at 1920; 766 before); a drag kept for the session. Not tested: due in the next test round.
 
 **Phase PC. Every level, and every point of change** (planned 20 Dec; [points_of_change.md](points_of_change.md); after the follow-ups of 18 Dec, before phase Z; built first, tested after: `[~]` until PC.14)
 - [x] [PC.1](pieces/342-PC.1-every-part-read-and-measured-part-by-part.md) Every part read, and measured part by part (M) — built 21 Dec (round 265); tested in round 279 (the test round, limited to what changed; full suite not run)

@@ -238,6 +238,7 @@ class ChapterEditor(QWidget):
         sizes = self.main_splitter.sizes()
         if self.right_panel.isVisible() and len(sizes) > 1 and sizes[1] == 0:
             self.right_panel.setVisible(False)
+        from src.ui import panel_width; panel_width.dragged(self)   # S.27: the writer's width, kept
         self._sync_panel_state()
 
     def _sync_panel_state(self) -> None:
@@ -252,8 +253,9 @@ class ChapterEditor(QWidget):
     def _show_right_panel(self, tab=None):
         """Show the side panel, optionally at ``tab``: a tab's page, anything
         inside one, or an index for older callers (``panel_tabs.land``)."""
+        from src.ui import panel_width; was_open = panel_width.is_open(self)   # S.27
         from src.ui import panel_tabs; panel_tabs.land(self, tab)   # E.4
-        self.main_splitter.setSizes([600, 400])
+        panel_width.place(self, was_open)   # S.27: 20 % of the window, or the width dragged
         self._sync_panel_state()
 
     def _hide_right_panel(self):

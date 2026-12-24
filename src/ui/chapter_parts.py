@@ -22,12 +22,13 @@ from typing import Any, Callable, List, Tuple
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QAction, QFont
 from PyQt6.QtWidgets import (
-    QComboBox, QHBoxLayout, QLabel, QMenu, QPushButton, QSpinBox, QSplitter, QTabWidget,
+    QComboBox, QHBoxLayout, QLabel, QMenu, QPushButton, QSplitter, QTabWidget,
     QTextEdit, QToolBar, QToolButton, QVBoxLayout, QWidget,
 )
 
 from src.ui.chapter_planner_widget import ChapterPlannerWidget
 from src.ui.enhanced_text_editor import EnhancedTextEditor
+from src.ui.size_box import SizeBox
 from src.ui.ui_kit import ElidedLabel, grow_with_text, plain, plain_qss, text_style
 
 
@@ -57,11 +58,11 @@ def _tools(ce: Any) -> None:
     toolbar.addWidget(ce.font_combo)
 
     # Font size - compact
-    ce.font_size_spin = QSpinBox()
+    # S.26b: as wide as "72" needs, its arrows inset from the right edge
+    # (U.3a: "12" was cut off once; src/ui/size_box.py keeps every number whole).
+    ce.font_size_spin = SizeBox()
     ce.font_size_spin.setRange(8, 72)
     ce.font_size_spin.setValue(12)
-    ce.font_size_spin.setMaximumWidth(56)
-    ce.font_size_spin.setStyleSheet("QSpinBox { padding: 4px 2px; }")   # U.3a: "12" was cut off
     # Block signals initially to prevent spurious valueChanged during initialization
     ce.font_size_spin.blockSignals(True)
     ce.font_size_spin.valueChanged.connect(ce._change_font_size)

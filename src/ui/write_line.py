@@ -19,6 +19,11 @@ a menu with its tab's name.
   small box of its own (``_Box``), and goes back where it was.
 * **Narrow:** the line never wraps. The four menus fold into More ▾, then the
   font and its size, then the heading style, then whatever is left but B, I, U.
+* **Spacing (S.26):** the gap between tools grows with the line's width and
+  the body text (``gaps``): DESIGN.md's 6 px at a middling window, tighter
+  but never under ``low`` when narrow, wider on a large screen; a divider
+  between groups is as wide as a gap (``divider_width``). The gap shrinks to
+  ``low`` before anything folds, so nothing goes into More ▾ sooner.
 * **If it cannot be drawn** the tab names come back for that run
   (``fall_back``).
 """
@@ -42,9 +47,13 @@ from src.ui.kind_words import kids
 
 #: ``QWIDGETSIZE_MAX``, which PyQt does not name.
 NO_LIMIT = 16777215
-#: Close together, so that the four menus are on the line beside an open side
-#: panel at 1440 px, as the design draws it. ``HOME_GAP``: between Home's tools.
+#: Until S.26 the fixed gaps (``HOME_GAP`` between Home's tools); now the gaps
+#: come from ``gaps`` and these are only the first ones, before ``fit`` runs.
 GAP, HOME_GAP = 3, 2
+#: S.26: the gap as a share of the body text's size, least and most, and the
+#: line's widths over which it goes from the one to the other.
+LOW_SHARE, HIGH_SHARE, LEAST_GAP = 0.3, 0.8, 4
+NARROW, WIDE = 600, 2000
 #: How far the line can fold; see ``Line._stays``.
 MOST = 4
 
@@ -84,6 +93,29 @@ def _wide(widget: QWidget) -> int:
     widget.ensurePolished()                        # a hint asked before the style is stale
     hint = max(widget.sizeHint().width(), widget.minimumSizeHint().width())
     return max(widget.minimumWidth(), min(hint, widget.maximumWidth()))
+
+
+def _body_px() -> int:
+    """The body text's size in the active theme and size set."""
+    from src.ui import fonts
+    return fonts.px("body") if fonts.theme.is_nocturne() else fonts.LIGHT_ROLES["body"][0]
+
+
+def gaps(room: int, body: int = 13) -> Tuple[int, int]:
+    """(the gap between tools, the least it may be) for a line ``room`` px
+    wide and body text of ``body`` px (S.26). Both grow with the text, so
+    larger text spaces in step; the gap grows with the width, from the least
+    at ``NARROW`` to the most at ``WIDE``."""
+    low = max(LEAST_GAP, round(body * LOW_SHARE))
+    high = max(low, round(body * HIGH_SHARE))
+    t = min(1.0, max(0.0, (room - NARROW) / (WIDE - NARROW)))
+    return round(low + (high - low) * t), low
+
+
+def divider_width(gap: int) -> int:
+    """A group's divider: as wide as a gap (odd, so its line is centred), so
+    that between two groups there is three gaps' room and a line."""
+    return gap if gap % 2 else gap + 1
 
 
 def _tip(text: str) -> str:
@@ -286,6 +318,7 @@ class Line(QWidget):
         self.setObjectName("writeLine")
         self.ribbon = ribbon
         self.level = 0
+        self.gap = HOME_GAP                        # S.26: set by ``fit`` from the width
         self._font = {_addr(ce.font_combo), _addr(ce.font_size_spin)}
         self._style = _addr(ce.heading_combo)
         self._away: set = set()                    # what ``fit`` has hidden of Home's
@@ -425,14 +458,31 @@ class Line(QWidget):
             out.append((w, on))
         return out
 
-    def _home_wide(self, level: int) -> int:
-        shown = [_wide(w) for w, on in self._plan(level) if on]
-        return sum(shown) + self.ribbon.rows[wr.HOME].spacing() * max(0, len(shown) - 1)
+    def _home_wide(self, level: int, gap: Optional[int] = None) -> int:
+        gap = self.gap if gap is None else gap
+        shown = [divider_width(gap) if _is_divider(w) else _wide(w)
+                 for w, on in self._plan(level) if on]
+        return sum(shown) + gap * max(0, len(shown) - 1)
 
-    def _need(self, level: int) -> int:
-        tail = [_wide(self.divider)] + [_wide(b) for b in (
+    def _need(self, level: int, gap: Optional[int] = None) -> int:
+        gap = self.gap if gap is None else gap
+        tail = [divider_width(gap)] + [_wide(b) for b in (
             [self.more] if level else self.buttons.values())]
-        return self._home_wide(level) + sum(tail) + GAP * len(tail)
+        return self._home_wide(level, gap) + sum(tail) + gap * len(tail)
+
+    def _space(self, gap: int) -> None:
+        """The gaps on the line and Home's page, and the dividers' widths
+        (S.26). Only what changed is set, so ``fit`` does not call itself."""
+        self.gap = gap
+        if self.layout().spacing() != gap:
+            self.layout().setSpacing(gap)
+        home = self.ribbon.rows[wr.HOME]
+        if home.spacing() != gap:
+            home.setSpacing(gap)
+        wide = divider_width(gap)
+        for w in [self.divider] + [w for w in _widgets(home) if _is_divider(w)]:
+            if w.minimumWidth() != wide or w.maximumWidth() != wide:
+                w.setFixedWidth(wide)
 
     def fit(self) -> None:
         if self._busy or self.put_by or _gone(self.ribbon) or _gone(self.ribbon.stack):
@@ -440,7 +490,11 @@ class Line(QWidget):
         self._busy = True
         try:
             room = self.width()
-            level = next((n for n in range(MOST) if self._need(n) <= room), MOST)
+            want, low = gaps(room, _body_px())
+            # The least gap decides what folds; then the widest gap that fits.
+            level = next((n for n in range(MOST) if self._need(n, low) <= room), MOST)
+            self._space(next((g for g in range(want, low - 1, -1)
+                              if self._need(level, g) <= room), low))
             self.level = level
             plan = self._plan(level)
             for w, on in plan:
@@ -479,7 +533,8 @@ class Line(QWidget):
 
     def minimumSizeHint(self) -> QSize:            # noqa: N802
         """As narrow as it can fold, so it never makes the page wider."""
-        return QSize(self._need(MOST), super().minimumSizeHint().height())
+        return QSize(self._need(MOST, gaps(0, _body_px())[1]),
+                     super().minimumSizeHint().height())
 
 
 # ── Call lines (rule 14) ───────────────────────────────────────────────
