@@ -66,6 +66,16 @@ def is_open(ce: Any) -> bool:
         return False
 
 
+def frame(ce: Any) -> None:
+    """``chapter_parts._frame``'s call line (S.27b): when Write's splitter is
+    resized (the editor laid out after a chapter change, the window resized)
+    the room goes to the page, and the panel keeps its width in px. Before,
+    the splitter shared it out in proportion, so a panel opened before its
+    editor was laid out grew to half the window."""
+    ce.main_splitter.setStretchFactor(0, 1)
+    ce.main_splitter.setStretchFactor(1, 0)
+
+
 def place(ce: Any, was_open: bool) -> None:
     """``_show_right_panel``'s call line: the opening width, unless the panel
     was open already."""

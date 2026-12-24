@@ -2969,6 +2969,25 @@ the dark theme at the next start.
   - **Marks:** S.25 and S.25b to `[x]`.
   - **Left for a full run:** 325 test files the picker reaches only from
     further off or through the main window.
+- **Round 317** (23 December): **S.27b, the side panel keeps its width from
+  chapter to chapter** (brief 387), the fault you found ("hitting next or
+  previous causes the chat to enlarge"), by Opus 5.5, on `main` (as you
+  chose). Nothing removed or stored.
+  - **The cause:** each chapter has its own editor; the panel was given its
+    width in the next chapter's editor before that editor was laid out, and
+    when it took the window's width the room was shared in proportion, so the
+    panel grew: at 1920 wide 384 px became 1,002, and a dragged 600 became
+    1,285, at Next, Prev or any other chapter.
+  - **The mend:** a resize now goes to the page and the panel keeps its width
+    in px, in every chapter and every project opened in the window. Resizing
+    the window now widens the page, not the panel.
+  - **Changed:** `src/ui/panel_width.py` (`frame`, new), a call line in
+    `src/ui/chapter_parts.py`, `tests/test_panel_width.py` (a new test, which
+    failed with the old code).
+  - **Tests:** the changed files compile and import; the panel width, chapter
+    opening, changing projects, panel tabs, editor built ahead and panel
+    beside every screen tests, and the `ALWAYS` files: **222 passed, none
+    failed, 69 s.** **Not tested: due in the next test round.**
 - **Round 316** (23 December): **S.27, the side panel opens at a fifth of
   the window** (brief 386), as you asked ("lets start with 20% of the screen
   on the right. the placement is perfect"), by Opus 5.5, on
@@ -8147,6 +8166,15 @@ words; yours will differ in size, not in kind.
       your width; click another tab (or Find, Details): it does not jump.
 - [ ] Drag it all the way shut, then open it: a fifth of the window again.
 
+**S.27b The side panel keeps its width from chapter to chapter** (round 317)
+- [ ] Write: open Chat, drag the panel's edge to a width you like, then press
+      Next ▶ and ◀ Prev, and click another chapter in the list: the panel
+      keeps your width each time, it does not grow.
+- [ ] Open another project (File ▸ Open): in its chapters the panel keeps the
+      same width.
+- [ ] Make the window narrower and wider: the page changes, the panel stays
+      as wide as it was.
+
 ### Every level, and every point of change (phase PC, planned in round 254)
 
 Not built yet. Each piece is tested in PC.14; try them as they come.
@@ -10261,6 +10289,12 @@ Not built yet. Each piece is tested in PC.14; try them as they come.
       (new), this file, the README). Tested: the new test, three panel test
       files and the `ALWAYS` files (143 passed), the harness for the panel;
       not tested: due in the next test round.
+- [ ] Commit round 317: S.27b, the side panel keeps its width from chapter to
+      chapter (`src/ui/panel_width.py`, `src/ui/chapter_parts.py`,
+      `tests/test_panel_width.py`; brief 387 (new), brief 386's *What has
+      changed*, this file, the README). Tested: the panel and chapter test
+      files and the `ALWAYS` files (222 passed); not tested: due in the next
+      test round.
 - [ ] For anything you reject, untick it in the README tracker and write
       why under the piece's *Review notes*.
 
@@ -15301,6 +15335,7 @@ for any of them.
 - [~] [S.26](pieces/384-S.26-the-write-lines-tools-spaced-for-the-window.md) The Write line's tools spaced for the window (S; the writer's word of 23 Dec) — built 23 Dec (round 314): the gaps grow with the window and the text (5 px at 1024 × 600 to 11 at 2560 × 1440; 2 to 3 before), and shrink before anything folds. Not tested: due in the next test round.
 - [~] [S.26b](pieces/385-S.26b-the-size-box-with-room-on-its-right.md) The size box with room on its right (S; the writer's word of 23 Dec) — built 23 Dec (round 315): the arrows 3 px inside the right edge, 4 px after the number; as wide as "72" needs. Not tested: due in the next test round.
 - [~] [S.27](pieces/386-S.27-the-panel-opens-at-a-fifth-of-the-window.md) The side panel opens at a fifth of the window (S; the writer's word of 23 Dec) — built 23 Dec (round 316): 20 % of the window, never under 300 px (384 at 1920; 766 before); a drag kept for the session. Not tested: due in the next test round.
+- [~] [S.27b](pieces/387-S.27b-the-panel-keeps-its-width-from-chapter-to-chapter.md) The side panel keeps its width from chapter to chapter (S; the writer's word of 23 Dec) — built 23 Dec (round 317): a resize goes to the page, so Next, Prev, another chapter or project leave the panel's width as it was (1,002 px from 384 before, at 1920 wide). Not tested: due in the next test round.
 
 **Phase PC. Every level, and every point of change** (planned 20 Dec; [points_of_change.md](points_of_change.md); after the follow-ups of 18 Dec, before phase Z; built first, tested after: `[~]` until PC.14)
 - [x] [PC.1](pieces/342-PC.1-every-part-read-and-measured-part-by-part.md) Every part read, and measured part by part (M) — built 21 Dec (round 265); tested in round 279 (the test round, limited to what changed; full suite not run)

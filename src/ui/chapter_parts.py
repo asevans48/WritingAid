@@ -502,6 +502,7 @@ def _frame(ce: Any) -> None:
 
     # Set initial splitter sizes (100% editor when panel hidden)
     ce.main_splitter.setSizes([1000, 0])
+    from src.ui import panel_width; panel_width.frame(ce)   # S.27b: a resize goes to the page
     # Dragging the divider all the way closes the panel properly, so
     # ◧ Panel and Details still know to reopen it.
     ce.main_splitter.splitterMoved.connect(lambda _p, _i: ce._on_splitter_moved())
